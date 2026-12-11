@@ -4,7 +4,7 @@ title: archiframe brief
 description: The problem archiframe solves, the four questions it answers, and the constraints the owner has fixed. Confirmed by the owner as correct on 2026-12-11.
 status: confirmed
 tags: [archiframe, brief, architecture, visualization]
-timestamp: 2026-12-11T15:25:35+09:00
+timestamp: 2026-12-11T15:28:17+09:00
 ---
 
 # The problem
@@ -31,7 +31,13 @@ A graphic view of a codebase that answers four questions:
 
 - **Design first.** This effort produces a spec. Nothing is built until the
   spec is agreed.
-- **Reader.** The owner of the codebase, returning after agents have worked.
+- **Reader.** A person who reads less and less code: the owner returning
+  after agents have worked, a product manager who must understand the app, a
+  "vibe coder" who needs to understand the engine they are building on.
+- **No manual setup.** archiframe finds the structure of a repository itself.
+  Nobody describes the architecture by hand for each repository.
+- **It keeps improving.** archiframe is a living framework or skill. It gets
+  better over time as people rely on it more and read code less.
 - **Generic.** Not built for one project. It must work on any repository.
 - **Rust and Go first, other languages later.** The owner builds in Rust and
   Go. The design must allow other languages to be added later.

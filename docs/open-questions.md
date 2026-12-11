@@ -3,7 +3,7 @@ type: Open Questions
 title: Open questions
 description: Questions about archiframe that are parked or not yet answered. A question leaves this file when the owner decides it; the decision then goes to the decision log.
 tags: [archiframe, questions]
-timestamp: 2026-12-11T15:25:35+09:00
+timestamp: 2026-12-11T15:28:17+09:00
 ---
 
 # Parked on 2026-12-11
@@ -28,7 +28,7 @@ were asked and not answered. They wait.
 | O8 | Which tool draws the interactive view? | PR Lens is an inspiration only (D15). |
 | O9 | How does a contributor add a language? | Open source plus "other languages later" needs a clear boundary for language support. |
 | O10 | Are pages, templates, forms and browser JavaScript parts on the map? | The owner's front ends are plain HTML, vanilla JavaScript and CSS, served by Rust or Go. They are part of "what does what", but they are not Rust or Go code. |
-| O11 | Is "almost no manual setup for each repository" a constraint? | Proposed by the agent because the owner has many repositories. Asked, not yet answered. |
+| O12 | In which words does the map speak? | The readers do not read code (D19). Code words (crate, module, handler) are exact but may mean nothing to a product manager. Product words (feature, what the user can do) are clear but cannot be extracted from code directly. |
 
 # Related
 
