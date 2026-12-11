@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of archiframe, with the date. A decision is listed only after the owner said yes.
 tags: [archiframe, decisions]
-timestamp: 2026-12-11T22:54:54+09:00
+timestamp: 2026-12-11T22:59:48+09:00
 ---
 
 # Confirmed decisions
@@ -54,6 +54,13 @@ timestamp: 2026-12-11T22:54:54+09:00
 | D42 | 2026-12-11 | The reader **starts at level 1**. A level with only one code part opens that part automatically. |
 | D43 | 2026-12-11 | A selected part shows a **card**: name, kind, output, what it does, tags, entry points and pages, what it uses and what uses it, and the link to its code. The markdown has the same items for each part. |
 | D44 | 2026-12-11 | In the change view, a part has the "changed" colour when **a part inside it changed**. |
+| D45 | 2026-12-11 | v0 has **one relation, "A uses B"**. It comes from a Cargo dependency, a Go import, a `use` line or a path in Rust code, or a binding name in the code. Calls over the network, SQL tables and calls through a trait are not relations in v0. |
+| D46 | 2026-12-11 | The map **says what it did not look for**, for example "calls over the network are not shown". |
+| D47 | 2026-12-11 | The impact view shows **both directions** for the selected part, each with its own name and colour: "used by" and "uses". |
+| D48 | 2026-12-11 | An **exact relation is a solid line**, an **approximate relation is a dashed line**, and the card says how each relation was found. No relation in v0 comes from a language model. |
+| D49 | 2026-12-11 | The impact view shows **direct** parts in a strong colour and **indirect** parts in a light colour. The markdown shows the direct parts, with the number of indirect parts. |
+| D50 | 2026-12-11 | A relation between two parts inside **shows on the parts that contain them**. |
+| D51 | 2026-12-11 | The change view also marks the parts that **"may be affected"**: a part that directly uses a changed part, and a data store that a changed part uses. |
 
 # Notes
 
@@ -69,6 +76,9 @@ timestamp: 2026-12-11T22:54:54+09:00
   [Wayfinder map](/wayfinder/map.md) indexes the tickets.
 - D24–D29 come from
   [Build or adopt?](/wayfinder/tickets/05-build-or-adopt.md).
+- D45–D51 come from
+  [What does impact mean?](/wayfinder/tickets/08-what-does-impact-mean.md).
+  The limits of v0 are on that ticket.
 - D38–D44 come from
   [Which views does v0 show?](/wayfinder/tickets/07-which-views-does-v0-show.md).
 - D30 is a remark of the owner during the session of
