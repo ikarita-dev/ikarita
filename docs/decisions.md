@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of archiframe, with the date. A decision is listed only after the owner said yes.
 tags: [archiframe, decisions]
-timestamp: 2026-12-11T15:31:43+09:00
+timestamp: 2026-12-11T15:35:42+09:00
 ---
 
 # Confirmed decisions
@@ -28,8 +28,9 @@ timestamp: 2026-12-11T15:31:43+09:00
 | D16 | 2026-12-11 | archiframe is **open source from the start**. |
 | D17 | 2026-12-11 | The first two languages are **Rust and Go**. Rails, Next.js and other stacks are not a target for now. This sharpens D5. |
 | D18 | 2026-12-11 | **No manual setup for each repository.** The tool finds the structure itself. |
-| D19 | 2026-12-11 | The reader is **a developer**. Readers who do not code (product managers, vibe coders) are a possible later audience, not a target now. This keeps D2 simple. |
+| D19 | 2026-12-11 | In **v0** the reader is **a developer**. This keeps D2 simple. |
 | D20 | 2026-12-11 | archiframe is a framework or skill that **keeps improving** over time. |
+| D21 | 2026-12-11 | **After v0, the goal** is to keep the depth for the developer and also serve people who work in software but do not write code daily, such as product managers. The regular vibe coder comes later still. |
 
 # Notes
 
@@ -38,9 +39,13 @@ timestamp: 2026-12-11T15:31:43+09:00
 - D16 replaces an earlier proposal ("personal tool first") that the owner did
   not accept.
 - D19 was first recorded as "people who read less and less code". The owner
-  chose the simpler form the same day: the reader is a developer.
+  chose the simpler form the same day: the reader is a developer in v0, and the
+  wider readership is the goal after v0 (D21).
+- These are the decisions made while charting. Decisions made after the map
+  was created are recorded on their ticket and indexed in the
+  [Wayfinder map](/wayfinder/map.md).
 
 # Related
 
 - [Brief](/brief.md)
-- [Open questions](/open-questions.md)
+- [Wayfinder map](/wayfinder/map.md)

@@ -4,7 +4,7 @@ title: archiframe brief
 description: The problem archiframe solves, the four questions it answers, and the constraints the owner has fixed. Confirmed by the owner as correct on 2026-12-11.
 status: confirmed
 tags: [archiframe, brief, architecture, visualization]
-timestamp: 2026-12-11T15:31:43+09:00
+timestamp: 2026-12-11T15:35:42+09:00
 ---
 
 # The problem
@@ -31,9 +31,12 @@ A graphic view of a codebase that answers four questions:
 
 - **Design first.** This effort produces a spec. Nothing is built until the
   spec is agreed.
-- **Reader.** A developer who returns to a codebase after agents have worked
-  on it. Readers who do not code (product managers, vibe coders) are a possible
-  later audience, not a target now.
+- **Reader in v0.** A developer who returns to a codebase after agents have
+  worked on it.
+- **Reader after v0 (the goal).** Keep the depth for the developer, and also
+  serve people who work in software and know it well but do not write code
+  every day, such as product managers. The regular vibe coder comes later
+  still.
 - **No manual setup.** archiframe finds the structure of a repository itself.
   Nobody describes the architecture by hand for each repository.
 - **It keeps improving.** archiframe is a living framework or skill. It gets
@@ -89,5 +92,5 @@ owner's architectures.
 # Related
 
 - [Decisions](/decisions.md)
-- [Open questions](/open-questions.md)
+- [Wayfinder map](/wayfinder/map.md)
 - [Prior art](/prior-art.md)

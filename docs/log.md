@@ -16,3 +16,9 @@
   is new.
 - The owner simplified D19: the reader is a developer. O12 is closed, because
   a developer reads code words.
+- The owner fixed the readers: a developer in v0 (D19); after v0, also people
+  who know software but do not code daily (D21).
+- Created the [Wayfinder map](/wayfinder/map.md) with 14 tickets. The open
+  questions file was removed: each question is now a ticket or a line in the
+  map's "Not yet specified".
+- Started the four research tickets (01–04).

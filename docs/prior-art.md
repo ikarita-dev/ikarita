@@ -4,14 +4,15 @@ title: Prior art — tools that work on the same problem
 description: Existing tools for seeing and documenting the architecture of a codebase. Written from the agent's memory on 2026-12-11 and not yet verified against primary sources.
 status: unverified
 tags: [archiframe, research, prior-art]
-timestamp: 2026-12-11T14:27:05+09:00
+timestamp: 2026-12-11T15:35:42+09:00
 ---
 
 # Status
 
 **Unverified.** This list comes from the agent's memory. Names are reliable;
 details such as current maintenance, licence and features may be out of date.
-A research pass must check each one before any decision uses it.
+The ticket [What do existing tools already do?](/wayfinder/tickets/01-what-do-existing-tools-already-do.md)
+checks each one before any decision uses it.
 
 # Tools
 
@@ -38,4 +39,4 @@ A research pass must check each one before any decision uses it.
 # Related
 
 - [Brief](/brief.md)
-- [Open questions](/open-questions.md)
+- [Wayfinder map](/wayfinder/map.md)
