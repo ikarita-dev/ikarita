@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of archiframe, with the date. A decision is listed only after the owner said yes.
 tags: [archiframe, decisions]
-timestamp: 2026-12-11T22:59:48+09:00
+timestamp: 2026-12-12T07:34:14+09:00
 ---
 
 # Confirmed decisions
@@ -61,6 +61,9 @@ timestamp: 2026-12-11T22:59:48+09:00
 | D49 | 2026-12-11 | The impact view shows **direct** parts in a strong colour and **indirect** parts in a light colour. The markdown shows the direct parts, with the number of indirect parts. |
 | D50 | 2026-12-11 | A relation between two parts inside **shows on the parts that contain them**. |
 | D51 | 2026-12-11 | The change view also marks the parts that **"may be affected"**: a part that directly uses a changed part, and a data store that a changed part uses. |
+| D52 | 2026-12-12 | In v0, the **description of a part is its doc comment in the code**. A part without one says "no description in the code", and the map shows the number of such parts. A data store is described by its facts. |
+| D53 | 2026-12-12 | The card shows **when the description last changed** and how many commits changed the part after that. In the change view, a changed part whose description did not change has the mark "description not updated". |
+| D54 | 2026-12-12 | **No text from a language model goes directly into the map in v0.** An agent writes or corrects the doc comment in the code, through a normal commit. This sharpens D10. |
 
 # Notes
 
@@ -76,6 +79,8 @@ timestamp: 2026-12-11T22:59:48+09:00
   [Wayfinder map](/wayfinder/map.md) indexes the tickets.
 - D24–D29 come from
   [Build or adopt?](/wayfinder/tickets/05-build-or-adopt.md).
+- D52–D54 come from
+  [Who writes what each part does?](/wayfinder/tickets/09-who-writes-what-each-part-does.md).
 - D45–D51 come from
   [What does impact mean?](/wayfinder/tickets/08-what-does-impact-mean.md).
   The limits of v0 are on that ticket.

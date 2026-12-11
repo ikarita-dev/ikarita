@@ -62,3 +62,10 @@
   one relation, "A uses B"; two directions, direct and indirect; solid and
   dashed lines; the change view marks the parts that "may be affected"
   (D45–D51). The prototype ticket 14 is now unblocked.
+
+## 2026-12-12
+
+- Resolved the grilling ticket [Who writes what each part does?](/wayfinder/tickets/09-who-writes-what-each-part-does.md):
+  the description of a part is its doc comment in the code; no text from a
+  language model goes directly into the map in v0 (D52–D54). Notes are on
+  tickets 10, 11, 13 and 14. Ticket 10 is now unblocked.

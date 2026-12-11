@@ -3,7 +3,7 @@ type: Glossary
 title: archiframe glossary
 description: The words archiframe uses for the things on its map. Each term is added when the owner confirms it.
 tags: [archiframe, glossary]
-timestamp: 2026-12-11T22:59:48+09:00
+timestamp: 2026-12-12T07:34:14+09:00
 ---
 
 # archiframe
@@ -105,6 +105,11 @@ A set of parts with a name that is not in the code. A person or a language
 model chooses the name. Groups are not in v0. A part that contains parts is
 not a group.
 _Avoid_: Area, cluster, layer, domain
+
+**Description**:
+The text that says what a part does. In v0 it is the doc comment of the part
+in the code.
+_Avoid_: Summary, explanation, docstring, documentation
 
 **Data store**:
 A part that holds data and is declared in configuration, not in Rust or Go
