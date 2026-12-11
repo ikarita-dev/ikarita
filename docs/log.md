@@ -14,3 +14,5 @@
 - The owner confirmed: no manual setup (D18), readers are people who read less
   and less code (D19), and archiframe keeps improving (D20). O11 is closed; O12
   is new.
+- The owner simplified D19: the reader is a developer. O12 is closed, because
+  a developer reads code words.
