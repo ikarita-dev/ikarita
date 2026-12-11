@@ -4,7 +4,7 @@ title: archiframe brief
 description: The problem archiframe solves, the four questions it answers, and the constraints the owner has fixed. Confirmed by the owner as correct on 2026-12-11.
 status: confirmed
 tags: [archiframe, brief, architecture, visualization]
-timestamp: 2026-12-11T16:21:04+09:00
+timestamp: 2026-12-11T18:00:52+09:00
 ---
 
 # The problem
@@ -50,7 +50,9 @@ A graphic view of a codebase that answers four questions:
 - **No dependence on agent memory.** Freshness must not rely on an agent that
   remembers a rule.
 - **Graphic.** A visual view, not only text. The HTML view matters as much
-  as the markdown view.
+  as the markdown view. The diagram is the centre of archiframe.
+- **Linked to the code.** Each part and each relation in a view links to its
+  place in the code.
 - **Shareable with a team.** A developer can send a web link to a team member,
   and the team member opens the same view in a browser.
 

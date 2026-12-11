@@ -5,7 +5,7 @@ description: "What does a developer see when they open the map of a real reposit
 ticket_type: prototype
 status: open
 blocked_by: ["04", "07", "08"]
-timestamp: 2026-12-11T16:21:04+09:00
+timestamp: 2026-12-11T18:00:52+09:00
 ---
 
 ## Question
@@ -13,6 +13,20 @@ timestamp: 2026-12-11T16:21:04+09:00
 What does a developer see when they open the map of a real repository, with a change and its impact highlighted?
 
 Make a rough, concrete view of one real Rust repository in two or three candidate forms, so the owner can react. This settles the tool behind the interactive view and the form of the markdown view. The interactive view must work both as a local file and behind a web link that a team member opens (D22), so the prototype shows it in both places.
+
+## Notes
+
+Recorded 2026-12-11, from the session of
+[ticket 05](/wayfinder/tickets/05-build-or-adopt.md).
+
+- **The owner's example of the result.** A sequence view in the style of
+  LikeC4: parts in named areas, a shape and a technology label for each kind
+  of part, and numbered steps between them. It is an example of the quality
+  the owner wants, not a requirement to use a tool (D15, D26).
+- **The prototype shows groups and a shape for each kind of part** (D29).
+- **Each part and each relation links to its place in the code** (D28). The
+  prototype shows this link.
+- **The flow view is after v0** (D29). The prototype does not need it.
 
 ## Blocked by
 

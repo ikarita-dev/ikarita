@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the archiframe spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [archiframe, wayfinder, map]
-timestamp: 2026-12-11T17:50:45+09:00
+timestamp: 2026-12-11T18:00:52+09:00
 ---
 
 ## Destination
@@ -20,7 +20,7 @@ readers who know software but do not write code daily.
 - **Domain.** Developer tooling: architecture extraction and visualisation for
   Rust and Go repositories.
 - **Start from.** The [Brief](/brief.md) and the
-  [confirmed decisions](/decisions.md) (D1–D27). They are settled;
+  [confirmed decisions](/decisions.md) (D1–D29). They are settled;
   do not reopen them without the owner.
 - **Plan, do not build.** Every ticket resolves a decision. Nothing is built
   except the rough artefacts of a prototype ticket.
@@ -61,7 +61,7 @@ readers who know software but do not write code daily.
 - [What can be extracted from a Rust repository?](/wayfinder/tickets/02-what-can-be-extracted-from-a-rust-repository.md): crates, their dependencies, Worker bindings, doc comments and the module tree are cheap and exact; `use` relations and call graphs need a type-check on unstable formats; no tool finds entry points, each framework needs a syntax pattern.
 - [What can be extracted from a Go repository?](/wayfinder/tickets/03-what-can-be-extracted-from-a-go-repository.md): packages, imports, `main` packages and doc comments are cheap and exact; types and call graphs need a type-check; routes, commands and MCP tools need pattern matching.
 - [Which tools can draw an interactive architecture view?](/wayfinder/tickets/04-which-tools-can-draw-an-interactive-architecture-view.md): GitHub draws only Mermaid in markdown and runs no script, so the markdown view is static; the interactive view needs its own page, and hand-written SVG with vanilla JavaScript or Cytoscape.js fit the owner's stack.
-- [Build or adopt?](/wayfinder/tickets/05-build-or-adopt.md): a new core with its own model and its own views; v0 stands only on the cheap and exact extraction layer (`cargo metadata`, `go list`, a parse, the Wrangler configuration); no fork, no engine, no external viewer; Mermaid for the markdown view (D24–D27).
+- [Build or adopt?](/wayfinder/tickets/05-build-or-adopt.md): a new core with its own model and its own views; v0 stands only on the cheap and exact extraction layer (`cargo metadata`, `go list`, a parse, the Wrangler configuration); no fork, no engine, no external viewer; Mermaid for the markdown view (D24–D27). Also decided: each part and relation links to the code in v0 (D28); the flow view is after v0 (D29).
 
 ## Not yet specified
 
@@ -83,6 +83,9 @@ readers who know software but do not write code daily.
   better over time (D20). What that loop is.
 - **The cut for v0, and the shape of the spec.** What is in v0, what is named
   as later, and how the spec document is organised. It waits for most tickets.
+- **The flow view after v0.** One request drawn as numbered steps through
+  the parts (D29). Which facts it needs, and whether they come from the
+  costly extraction layer, from a language model, or from both.
 - **The path to the readers after v0.** What the v0 design must keep open so
   that people who do not code daily can be served later (D21).
 

@@ -5,7 +5,7 @@ description: "Does archiframe adopt an existing tool and add the missing part, o
 ticket_type: grilling
 status: resolved
 blocked_by: ["01", "02", "03"]
-timestamp: 2026-12-11T17:50:45+09:00
+timestamp: 2026-12-11T18:00:52+09:00
 ---
 
 ## Question
@@ -67,6 +67,34 @@ core. It adopts no complete tool.**
 - The owner's picture of the problem shows a database as a part and marks it
   as impacted. This is recorded as a note on
   [ticket 08](/wayfinder/tickets/08-what-does-impact-mean.md).
+
+## Also decided in this session
+
+The owner showed an example of the result that the owner wants later: a
+sequence view in the style of LikeC4, with parts in named areas, a shape for
+each kind of part, and one request drawn as numbered steps. The owner said
+that the emphasis of archiframe is the graphic diagram, with links to the code.
+
+| Decision | What the owner decided | # |
+| --- | --- | --- |
+| Link to code | In v0, each part and each relation in a view links to its place in the code. | D28 |
+| Flow view | The flow view (numbered steps of one request) is a goal after v0. v0 shows the structure, with groups and a shape for each kind of part. | D29 |
+
+**Reasons:**
+
+- A link is cheap and exact: archiframe already knows the file and line of
+  each crate, package, module and entry point.
+- The steps of a request come from call relations between parts. D25 keeps
+  call graphs out of v0. A flow view without exact facts is a guess.
+- The kind of a part comes from extraction: a database from the Wrangler
+  configuration, a binary or a library from `cargo metadata`.
+- The example is not a requirement to use LikeC4. D26 and D27 stay as they
+  are. Export to LikeC4 (later than v0) is one path to that exact picture.
+
+Notes are on tickets
+[06](/wayfinder/tickets/06-what-is-a-part-on-the-map.md),
+[07](/wayfinder/tickets/07-which-views-does-v0-show.md) and
+[14](/wayfinder/tickets/14-what-does-the-map-look-like.md).
 
 ## Related
 

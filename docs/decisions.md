@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of archiframe, with the date. A decision is listed only after the owner said yes.
 tags: [archiframe, decisions]
-timestamp: 2026-12-11T17:50:45+09:00
+timestamp: 2026-12-11T18:00:52+09:00
 ---
 
 # Confirmed decisions
@@ -37,6 +37,8 @@ timestamp: 2026-12-11T17:50:45+09:00
 | D25 | 2026-12-11 | v0 stands only on the **cheap and exact extraction layer**: `cargo metadata`, `go list`, a parse of the source, and the Wrangler configuration. The costly layer (rust-analyzer, rustdoc JSON, call graphs) is not in v0; the design keeps a place for it later. |
 | D26 | 2026-12-11 | archiframe **draws its own views**. It does not produce a model for another viewer. The markdown view uses Mermaid, because GitHub draws only Mermaid. |
 | D27 | 2026-12-11 | archiframe has **its own model** of parts and relations. Export to other tools is later than v0. |
+| D28 | 2026-12-11 | In v0, each part and each relation in a view **links to its place in the code**. |
+| D29 | 2026-12-11 | The **flow view** (numbered steps of one request through the parts) is a goal **after v0**. v0 shows the structure, with groups and a shape for each kind of part. |
 
 # Notes
 
@@ -50,8 +52,11 @@ timestamp: 2026-12-11T17:50:45+09:00
 - D1–D23 are the decisions made while charting. From D24, each decision comes
   from a resolved ticket. The reasons are on the ticket, and the
   [Wayfinder map](/wayfinder/map.md) indexes the tickets.
-- D24–D27 come from
+- D24–D29 come from
   [Build or adopt?](/wayfinder/tickets/05-build-or-adopt.md).
+- D28 and D29 follow an example picture from the owner: a sequence view in
+  the style of LikeC4. It is an example of the result, not a requirement to
+  use a tool (see D15).
 
 # Related
 
