@@ -43,3 +43,9 @@
   with numbered steps, groups and a shape for each kind of part. The owner
   confirmed: each part and relation links to the code in v0 (D28); the flow
   view is a goal after v0 (D29). Notes are on tickets 06, 07 and 14.
+- The owner said that "archiframe" is a working name and can change (D30).
+- Resolved the grilling ticket [What is a part on the map?](/wayfinder/tickets/06-what-is-a-part-on-the-map.md):
+  the map is a tree of parts; parts in v0 are crates, Rust modules, Go
+  modules, Go packages and Wrangler data stores; groups are not in v0
+  (D31–D37). Created the [Glossary](/glossary.md). A first list of the parts
+  after v0 is on the ticket.

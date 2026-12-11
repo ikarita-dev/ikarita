@@ -5,7 +5,7 @@ description: "What does a developer see when they open the map of a real reposit
 ticket_type: prototype
 status: open
 blocked_by: ["04", "07", "08"]
-timestamp: 2026-12-11T18:00:52+09:00
+timestamp: 2026-12-11T22:06:20+09:00
 ---
 
 ## Question
@@ -23,7 +23,12 @@ Recorded 2026-12-11, from the session of
   LikeC4: parts in named areas, a shape and a technology label for each kind
   of part, and numbered steps between them. It is an example of the quality
   the owner wants, not a requirement to use a tool (D15, D26).
-- **The prototype shows groups and a shape for each kind of part** (D29).
+- **The prototype shows a shape for each kind of part** (D29) and its
+  output: library, binary, Worker or desktop app (D36). Groups are not in
+  v0 (D37), so the prototype must show how the inside of an open part is
+  drawn without them.
+- **Entry points and pages are lists on a part**, with a badge for each
+  interface type (D33). The prototype shows this list.
 - **Each part and each relation links to its place in the code** (D28). The
   prototype shows this link.
 - **The flow view is after v0** (D29). The prototype does not need it.
