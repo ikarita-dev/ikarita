@@ -5,7 +5,7 @@ description: "How does a developer share the interactive view with team members 
 ticket_type: grilling
 status: open
 blocked_by: ["11"]
-timestamp: 2026-12-11T16:21:04+09:00
+timestamp: 2026-12-11T17:01:20+09:00
 ---
 
 ## Question
@@ -17,7 +17,7 @@ The owner wants a web version, for example under `mobayilo.com` or a new domain,
 Decide:
 
 - What the link opens: a fixed snapshot of one commit, or the current view of a branch.
-- What "exchange" includes: a read-only link, a link that points at one part, comments, or more.
+- Already decided (D23): in v0 the link is read-only and opens the same view at the same part. Comments and live collaboration come later; the design keeps the door open for them.
 - Who can open a link, and how the map of a private repository is protected.
 - What runs behind the link: static files on a host, or a service with storage.
 - How this fits an open-source tool: whether the sharing service is part of the open-source project, and whether other people can host their own.

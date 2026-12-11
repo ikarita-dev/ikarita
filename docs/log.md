@@ -32,3 +32,4 @@
 - The owner added a requirement: the interactive view is shareable with a team
   by a web link (D22). New ticket:
   [How is a view shared with a team?](/wayfinder/tickets/15-how-is-a-view-shared-with-a-team.md).
+- The owner confirmed: sharing in v0 is a read-only link (D23).
