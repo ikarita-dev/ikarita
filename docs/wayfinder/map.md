@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the archiframe spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [archiframe, wayfinder, map]
-timestamp: 2026-12-11T22:50:41+09:00
+timestamp: 2026-12-11T22:54:54+09:00
 ---
 
 ## Destination
@@ -94,8 +94,8 @@ readers who know software but do not write code daily.
 - **The flow view after v0.** One request drawn as numbered steps through
   the parts (D29). Which facts it needs, and whether they come from the
   costly extraction layer, from a language model, or from both.
-- **Groups.** What a group of parts is, and where it comes from. Not in v0
-  (D37).
+- **Groups.** A group is a set of parts with a name that is not in the
+  code (D37). Not in v0. Who chooses the names, and how a group is drawn.
 - **The name of the product.** "archiframe" is a working name (D30). The
   final name, and the one place in the spec that holds it.
 - **The path to the readers after v0.** What the v0 design must keep open so

@@ -56,3 +56,5 @@
   structure view and the neighbours of each part; each part with parts
   inside has its own picture; a selected part shows a card (D38–D44). Notes
   are on tickets 08, 14 and 15.
+- The owner confirmed the definition of a group: a set of parts with a name
+  that is not in the code. Groups stay out of v0 (D37).

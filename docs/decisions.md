@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of archiframe, with the date. A decision is listed only after the owner said yes.
 tags: [archiframe, decisions]
-timestamp: 2026-12-11T22:50:41+09:00
+timestamp: 2026-12-11T22:54:54+09:00
 ---
 
 # Confirmed decisions
@@ -46,7 +46,7 @@ timestamp: 2026-12-11T22:50:41+09:00
 | D34 | 2026-12-11 | Each part has a **stable name** made from its kind and its path in the code. In v0 a renamed part shows as one part removed and one part added. |
 | D35 | 2026-12-11 | **Not parts**: third-party crates and Go modules (the important ones are a tag on the part), tests, examples, benchmarks, build scripts, and environments. |
 | D36 | 2026-12-11 | The label of a crate or a Go package says its **output**: a library, a binary, a Worker or a desktop app. |
-| D37 | 2026-12-11 | **Groups are not in v0.** What a group is, is decided later. This changes D29. |
+| D37 | 2026-12-11 | **Groups are not in v0.** A group is a set of parts with a name that is not in the code; a person or a language model chooses the name. A part that contains parts is not a group. This changes D29. |
 | D38 | 2026-12-11 | v0 has **three views of one map**: the structure view, the change view and the impact view. A part stays in the same place in all three. "What each part does" is text on the part. |
 | D39 | 2026-12-11 | **Views for later**: the flow view (D29), the data view and the deployment view. |
 | D40 | 2026-12-11 | The **interactive page** has all three views. The **markdown** has the structure view, and for each part a small picture of its neighbours. The change view is not in the committed markdown. |
@@ -78,6 +78,8 @@ timestamp: 2026-12-11T22:50:41+09:00
 - D31 first said that a Go package shows its name only. The owner changed
   it the same day to the short path, because each command in Go is a
   package with the name `main`.
+- D37 first left the meaning of "group" open. The owner confirmed the
+  definition the same day, during the ticket on the views.
 - D37 changes D29: the owner said that the idea of a group is not yet clear,
   and that it can confuse in v0.
 - D28 and D29 follow an example picture from the owner: a sequence view in

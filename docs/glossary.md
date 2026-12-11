@@ -3,7 +3,7 @@ type: Glossary
 title: archiframe glossary
 description: The words archiframe uses for the things on its map. Each term is added when the owner confirms it.
 tags: [archiframe, glossary]
-timestamp: 2026-12-11T22:50:41+09:00
+timestamp: 2026-12-11T22:54:54+09:00
 ---
 
 # archiframe
@@ -73,6 +73,12 @@ _Avoid_: Panel, tooltip, sidebar, detail page
 **Neighbour**:
 A part that a given part uses, or a part that uses it.
 _Avoid_: Dependency (one direction only), related part
+
+**Group**:
+A set of parts with a name that is not in the code. A person or a language
+model chooses the name. Groups are not in v0. A part that contains parts is
+not a group.
+_Avoid_: Area, cluster, layer, domain
 
 **Data store**:
 A part that holds data and is declared in configuration, not in Rust or Go
