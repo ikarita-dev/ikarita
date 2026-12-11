@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the archiframe spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [archiframe, wayfinder, map]
-timestamp: 2026-12-11T15:46:23+09:00
+timestamp: 2026-12-11T15:48:40+09:00
 ---
 
 ## Destination
@@ -53,6 +53,7 @@ readers who know software but do not write code daily.
 
 <!-- one line per resolved ticket: [ticket title](link): one-line gist -->
 
+- [What do existing tools already do?](/wayfinder/tickets/01-what-do-existing-tools-already-do.md): no tool answers the four questions for Rust and Go; code graphs for agents are the closest family; six gaps remain, among them the "last looked" marker and a map that fails CI when stale.
 - [What can be extracted from a Rust repository?](/wayfinder/tickets/02-what-can-be-extracted-from-a-rust-repository.md): crates, their dependencies, Worker bindings, doc comments and the module tree are cheap and exact; `use` relations and call graphs need a type-check on unstable formats; no tool finds entry points, each framework needs a syntax pattern.
 - [What can be extracted from a Go repository?](/wayfinder/tickets/03-what-can-be-extracted-from-a-go-repository.md): packages, imports, `main` packages and doc comments are cheap and exact; types and call graphs need a type-check; routes, commands and MCP tools need pattern matching.
 
