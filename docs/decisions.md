@@ -1,0 +1,40 @@
+---
+type: Decision Log
+title: Decisions confirmed by the owner
+description: Each decision the owner has confirmed during the design of archiframe, with the date. A decision is listed only after the owner said yes.
+tags: [archiframe, decisions]
+timestamp: 2026-12-11T14:27:05+09:00
+---
+
+# Confirmed decisions
+
+| # | Date | Decision |
+| --- | --- | --- |
+| D1 | 2026-12-11 | The destination of this effort is a **spec** for archiframe. Building comes after. |
+| D2 | 2026-12-11 | The first reader is the **owner** of the codebase. |
+| D3 | 2026-12-11 | The priority is a **clear view of the current architecture**, always up to date. |
+| D4 | 2026-12-11 | archiframe is **generic**. It is not built for one project. |
+| D5 | 2026-12-11 | **Rust first**, with a design that lets other languages be added later. |
+| D6 | 2026-12-11 | The design record lives as **local markdown** in this repository, in OKF. |
+| D7 | 2026-12-11 | The **change view is in scope**: the owner wants to know where a change happened. |
+| D8 | 2026-12-11 | The default comparison point for "what changed" is **the last time the owner looked**, built on the ability to compare against any point. |
+| D9 | 2026-12-11 | "Where" is shown at the **module / crate level** first. Function level is later. |
+| D10 | 2026-12-11 | **No update depends on agent memory.** Extracted facts update automatically on commit; a language-model explanation layer may run on demand. |
+| D11 | 2026-12-11 | One view covers **one repository** (for example a Cargo workspace). Views across repositories are later. |
+| D12 | 2026-12-11 | Two viewing places: **markdown with diagrams in the repository**, and an **interactive view**. |
+| D13 | 2026-12-11 | On **`development` and `main`**, when everything is committed, the archiframe view is up to date. |
+| D14 | 2026-12-11 | The view must also show **impact**: what each part affects. |
+| D15 | 2026-12-11 | PR Lens, `/engineering:architecture` and Mermaid are **inspirations, not requirements**. |
+| D16 | 2026-12-11 | archiframe is **open source from the start**. |
+
+# Notes
+
+- D12 first named PR Lens for the interactive view. D15 removed that
+  commitment: the tool behind the interactive view is open.
+- D16 replaces an earlier proposal ("personal tool first") that the owner did
+  not accept.
+
+# Related
+
+- [Brief](/brief.md)
+- [Open questions](/open-questions.md)

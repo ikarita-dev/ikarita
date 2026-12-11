@@ -1,0 +1,9 @@
+# Log
+
+## 2026-12-11
+
+- Bundle created. The owner and the agent reached a shared understanding of the
+  problem and the goal; it is recorded in [Brief](/brief.md).
+- Recorded the decisions confirmed so far in [Decisions](/decisions.md).
+- Parked the questions from grilling round 3 in [Open questions](/open-questions.md).
+- Listed known existing tools, unverified, in [Prior art](/prior-art.md).
