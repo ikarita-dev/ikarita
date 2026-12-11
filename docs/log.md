@@ -34,3 +34,12 @@
   [How is a view shared with a team?](/wayfinder/tickets/15-how-is-a-view-shared-with-a-team.md).
 - The owner confirmed: sharing in v0 is a read-only link (D23).
 - Charting is complete. Merged the charting branch into `development`.
+- Resolved the grilling ticket [Build or adopt?](/wayfinder/tickets/05-build-or-adopt.md):
+  a new core with its own model and its own views, on the cheap and exact
+  extraction layer only (D24–D27). The owner's picture of the problem shows
+  impact in two directions and a database as a part; both are recorded as
+  notes on [What does impact mean?](/wayfinder/tickets/08-what-does-impact-mean.md).
+- The owner showed an example of the result wanted later: a sequence view
+  with numbered steps, groups and a shape for each kind of part. The owner
+  confirmed: each part and relation links to the code in v0 (D28); the flow
+  view is a goal after v0 (D29). Notes are on tickets 06, 07 and 14.
