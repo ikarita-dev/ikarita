@@ -26,3 +26,4 @@
   agents run on Opus 5.5 at medium effort. The four research agents were
   restarted with that setting.
 - Resolved the research ticket [What can be extracted from a Go repository?](/wayfinder/tickets/03-what-can-be-extracted-from-a-go-repository.md).
+- Resolved the research ticket [What can be extracted from a Rust repository?](/wayfinder/tickets/02-what-can-be-extracted-from-a-rust-repository.md).
