@@ -4,8 +4,10 @@ title: archiframe brief
 description: The problem archiframe solves, the four questions it answers, and the constraints the owner has fixed. Confirmed by the owner as correct on 2026-12-11.
 status: confirmed
 tags: [archiframe, brief, architecture, visualization]
-timestamp: 2026-12-11T18:00:52+09:00
+timestamp: 2026-12-11T21:51:32+09:00
 ---
+
+> "archiframe" is a working name. The owner may change it (D30).
 
 # The problem
 

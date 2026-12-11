@@ -1,0 +1,67 @@
+---
+type: Glossary
+title: archiframe glossary
+description: The words archiframe uses for the things on its map. Each term is added when the owner confirms it.
+tags: [archiframe, glossary]
+timestamp: 2026-12-11T21:51:32+09:00
+---
+
+# archiframe
+
+archiframe draws the architecture of one repository as a map. These are the
+words for the things on that map. "archiframe" itself is a working name and
+can change (D30).
+
+## Language
+
+**Map**:
+The picture of one repository that archiframe draws from the code.
+_Avoid_: Diagram (a diagram is one drawing of the map), architecture document
+
+**Part**:
+One box on the map. A part can contain other parts.
+_Avoid_: Component, node, element, block
+
+**Kind**:
+What sort of thing a part is. The box shows the word of its language: crate,
+module, Go module, Go package, or the type of a data store.
+_Avoid_: Type, category, level name
+
+**Open**:
+To go from a part to the parts inside it.
+_Avoid_: Zoom, drill down, expand
+
+**Stable name**:
+The permanent name of a part, made from its kind and its path in the code.
+Two points in time show the same part when the stable name is the same.
+_Avoid_: Id, key, identifier
+
+**Output**:
+What a crate or a Go package produces: a library, a binary, a Worker or a
+desktop app.
+_Avoid_: Target, artefact, role
+
+**Tag**:
+A short label on a part that names an important third-party library it uses,
+for example "axum". A third-party library is not a part.
+_Avoid_: Dependency box, badge
+
+**Data store**:
+A part that holds data and is declared in configuration, not in Rust or Go
+code. For example a D1 database or an R2 bucket.
+_Avoid_: Database (a database is one kind of data store), resource
+
+**Entry point**:
+One place where a request from outside enters a part: a REST route, an MCP
+tool, a CLI command or a Worker handler. An entry point is not a part. It is
+listed on the part that owns it.
+_Avoid_: Endpoint, handler, door
+
+**Interface type**:
+The family of an entry point: REST, MCP, UTCP or CLI.
+_Avoid_: Protocol, channel
+
+## Related
+
+- [Brief](/brief.md)
+- [What is a part on the map?](/wayfinder/tickets/06-what-is-a-part-on-the-map.md)
