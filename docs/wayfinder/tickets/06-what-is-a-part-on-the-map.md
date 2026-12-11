@@ -5,7 +5,7 @@ description: "What are the things the map shows, what are they called, and how m
 ticket_type: grilling
 status: resolved
 blocked_by: ["02", "03"]
-timestamp: 2026-12-11T22:06:20+09:00
+timestamp: 2026-12-11T22:27:25+09:00
 ---
 
 ## Question
@@ -45,7 +45,7 @@ see the parts inside it.**
 
 | Decision | What the owner decided | # |
 | --- | --- | --- |
-| The levels | Level 1 is the repository: it shows Rust crates, Go modules and data stores. Inside a crate are its Rust modules, as deep as the code goes. Inside a Go module are its Go packages: one flat list, each shown by its name. The end is a module or a package; from there the link goes to the code. | D31 |
+| The levels | Level 1 is the repository: it shows Rust crates, Go modules and data stores. Inside a crate are its Rust modules, as deep as the code goes. Inside a Go module are its Go packages: one flat list, each shown by its short path inside the Go module, for example `internal/api`. The end is a module or a package; from there the link goes to the code. | D31 |
 | The words | archiframe has two words of its own: **part** and **kind**. Each box shows the word of its language: crate, module, Go module, Go package. | D32 |
 | The parts in v0 | Crate, Rust module, Go module, Go package, and each data store in the Wrangler configuration (D1, R2, KV, queue, Durable Object). | D33 |
 | Entry points and pages | Not boxes. A REST route, an MCP tool, a CLI command, a Worker handler and a template are listed on the part that owns them, with a badge for each interface type. | D33 |
@@ -80,8 +80,13 @@ see the parts inside it.**
   [14](/wayfinder/tickets/14-what-does-the-map-look-like.md) decide how.
 - How the inside of an open part is drawn, without groups, is for
   [ticket 14](/wayfinder/tickets/14-what-does-the-map-look-like.md).
-- Two Go packages can have the same name. The stable name has the full
-  path; the box shows the name.
+- The box of a Go package shows its short path, not its package name. The
+  owner first chose the name only, then changed it the same day. Reason:
+  each command in Go is a package with the name `main`, and two packages in
+  different folders can have the same name. A path is always unique, it is
+  the name a Go developer already uses, and it shows `cmd/` and `internal/`
+  with no extra level. Go packages are not inside each other in the
+  language, so a flat list is the true picture.
 - The stable name contains no product name, so a change of the name
   "archiframe" (D30) does not touch it.
 - Relations between parts are for

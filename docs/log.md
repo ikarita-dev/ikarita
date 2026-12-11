@@ -49,3 +49,5 @@
   modules, Go packages and Wrangler data stores; groups are not in v0
   (D31–D37). Created the [Glossary](/glossary.md). A first list of the parts
   after v0 is on the ticket.
+- The owner sharpened D31: a Go package stays in a flat list and shows its
+  short path inside the Go module, not its package name.

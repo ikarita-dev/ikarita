@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of archiframe, with the date. A decision is listed only after the owner said yes.
 tags: [archiframe, decisions]
-timestamp: 2026-12-11T22:06:20+09:00
+timestamp: 2026-12-11T22:27:25+09:00
 ---
 
 # Confirmed decisions
@@ -40,7 +40,7 @@ timestamp: 2026-12-11T22:06:20+09:00
 | D28 | 2026-12-11 | In v0, each part and each relation in a view **links to its place in the code**. |
 | D29 | 2026-12-11 | The **flow view** (numbered steps of one request through the parts) is a goal **after v0**. v0 shows the structure, with groups and a shape for each kind of part. (D37 moved groups to later.) |
 | D30 | 2026-12-11 | **"archiframe" is a working name.** The owner may replace it with a name that is easier to understand. The design does not put the name into things that are hard to change. |
-| D31 | 2026-12-11 | The map is a **tree of parts**. Level 1 shows crates, Go modules and data stores. Inside a crate are its Rust modules, as deep as the code goes. Inside a Go module are its Go packages, as one flat list shown by name. The reader opens a part to see the parts inside it. |
+| D31 | 2026-12-11 | The map is a **tree of parts**. Level 1 shows crates, Go modules and data stores. Inside a crate are its Rust modules, as deep as the code goes. Inside a Go module are its Go packages, as one flat list; each box shows the short path inside the Go module, for example `internal/api`. The reader opens a part to see the parts inside it. |
 | D32 | 2026-12-11 | archiframe has two words of its own, **part** and **kind**. Each box shows the word of its language: crate, module, Go module, Go package. |
 | D33 | 2026-12-11 | **Parts in v0**: crate, Rust module, Go module, Go package, and each data store in the Wrangler configuration. Entry points and pages are **not boxes**: they are lists on the part that owns them, with a badge for each interface type. External services are later. |
 | D34 | 2026-12-11 | Each part has a **stable name** made from its kind and its path in the code. In v0 a renamed part shows as one part removed and one part added. |
@@ -66,6 +66,9 @@ timestamp: 2026-12-11T22:06:20+09:00
   [What is a part on the map?](/wayfinder/tickets/06-what-is-a-part-on-the-map.md).
   D31–D37 come from that ticket. The words are in the
   [Glossary](/glossary.md).
+- D31 first said that a Go package shows its name only. The owner changed
+  it the same day to the short path, because each command in Go is a
+  package with the name `main`.
 - D37 changes D29: the owner said that the idea of a group is not yet clear,
   and that it can confuse in v0.
 - D28 and D29 follow an example picture from the owner: a sequence view in
