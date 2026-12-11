@@ -3,7 +3,7 @@ type: Glossary
 title: archiframe glossary
 description: The words archiframe uses for the things on its map. Each term is added when the owner confirms it.
 tags: [archiframe, glossary]
-timestamp: 2026-12-11T21:51:32+09:00
+timestamp: 2026-12-11T22:50:41+09:00
 ---
 
 # archiframe
@@ -45,6 +45,34 @@ _Avoid_: Target, artefact, role
 A short label on a part that names an important third-party library it uses,
 for example "axum". A third-party library is not a part.
 _Avoid_: Dependency box, badge
+
+**View**:
+One way to draw the map to answer one question. All views show the same
+parts in the same places.
+_Avoid_: Diagram, mode, layer, perspective
+
+**Structure view**:
+The view that shows the parts of one level as they are now.
+_Avoid_: Architecture diagram, overview
+
+**Change view**:
+The structure view with a colour on each part that is new, changed or removed
+since a chosen point in time.
+_Avoid_: Diff, history
+
+**Impact view**:
+The structure view with a colour on the parts related to one part that the
+reader selected.
+_Avoid_: Blast radius, dependency view
+
+**Card**:
+The detail of one selected part: its name, kind, output, what it does, its
+tags, entry points and pages, its neighbours, and the link to its code.
+_Avoid_: Panel, tooltip, sidebar, detail page
+
+**Neighbour**:
+A part that a given part uses, or a part that uses it.
+_Avoid_: Dependency (one direction only), related part
 
 **Data store**:
 A part that holds data and is declared in configuration, not in Rust or Go

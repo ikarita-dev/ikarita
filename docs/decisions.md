@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of archiframe, with the date. A decision is listed only after the owner said yes.
 tags: [archiframe, decisions]
-timestamp: 2026-12-11T22:27:25+09:00
+timestamp: 2026-12-11T22:50:41+09:00
 ---
 
 # Confirmed decisions
@@ -47,6 +47,13 @@ timestamp: 2026-12-11T22:27:25+09:00
 | D35 | 2026-12-11 | **Not parts**: third-party crates and Go modules (the important ones are a tag on the part), tests, examples, benchmarks, build scripts, and environments. |
 | D36 | 2026-12-11 | The label of a crate or a Go package says its **output**: a library, a binary, a Worker or a desktop app. |
 | D37 | 2026-12-11 | **Groups are not in v0.** What a group is, is decided later. This changes D29. |
+| D38 | 2026-12-11 | v0 has **three views of one map**: the structure view, the change view and the impact view. A part stays in the same place in all three. "What each part does" is text on the part. |
+| D39 | 2026-12-11 | **Views for later**: the flow view (D29), the data view and the deployment view. |
+| D40 | 2026-12-11 | The **interactive page** has all three views. The **markdown** has the structure view, and for each part a small picture of its neighbours. The change view is not in the committed markdown. |
+| D41 | 2026-12-11 | Each part with parts inside has **its own picture**. "Open" goes to that picture, and a path at the top goes back. The markdown has one page for each such part. |
+| D42 | 2026-12-11 | The reader **starts at level 1**. A level with only one code part opens that part automatically. |
+| D43 | 2026-12-11 | A selected part shows a **card**: name, kind, output, what it does, tags, entry points and pages, what it uses and what uses it, and the link to its code. The markdown has the same items for each part. |
+| D44 | 2026-12-11 | In the change view, a part has the "changed" colour when **a part inside it changed**. |
 
 # Notes
 
@@ -62,6 +69,8 @@ timestamp: 2026-12-11T22:27:25+09:00
   [Wayfinder map](/wayfinder/map.md) indexes the tickets.
 - D24–D29 come from
   [Build or adopt?](/wayfinder/tickets/05-build-or-adopt.md).
+- D38–D44 come from
+  [Which views does v0 show?](/wayfinder/tickets/07-which-views-does-v0-show.md).
 - D30 is a remark of the owner during the session of
   [What is a part on the map?](/wayfinder/tickets/06-what-is-a-part-on-the-map.md).
   D31–D37 come from that ticket. The words are in the

@@ -51,3 +51,8 @@
   after v0 is on the ticket.
 - The owner sharpened D31: a Go package stays in a flat list and shows its
   short path inside the Go module, not its package name.
+- Resolved the grilling ticket [Which views does v0 show?](/wayfinder/tickets/07-which-views-does-v0-show.md):
+  three views of one map (structure, change, impact); the markdown has the
+  structure view and the neighbours of each part; each part with parts
+  inside has its own picture; a selected part shows a card (D38–D44). Notes
+  are on tickets 08, 14 and 15.

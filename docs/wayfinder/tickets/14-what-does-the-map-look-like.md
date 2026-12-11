@@ -5,7 +5,7 @@ description: "What does a developer see when they open the map of a real reposit
 ticket_type: prototype
 status: open
 blocked_by: ["04", "07", "08"]
-timestamp: 2026-12-11T22:27:25+09:00
+timestamp: 2026-12-11T22:50:41+09:00
 ---
 
 ## Question
@@ -34,6 +34,16 @@ Recorded 2026-12-11, from the session of
 - **Each part and each relation links to its place in the code** (D28). The
   prototype shows this link.
 - **The flow view is after v0** (D29). The prototype does not need it.
+- **From [ticket 07](/wayfinder/tickets/07-which-views-does-v0-show.md).**
+  Three views of one map, with each part in the same place in all three
+  (D38). Each part with parts inside has its own picture, with a path at
+  the top to go back (D41). A selected part shows a card (D43). The markdown
+  has the structure view and a small picture of the neighbours of each part
+  (D40).
+- **The hard case.** One real level had 31 parts and about 140 relations.
+  The prototype must show a level of that size and prove that the picture
+  stays readable. It must also show, in the picture of the inside of a part,
+  the related parts that are outside it.
 
 ## Blocked by
 
