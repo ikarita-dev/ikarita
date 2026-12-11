@@ -5,7 +5,7 @@ description: "How does a developer share the interactive view with team members 
 ticket_type: grilling
 status: open
 blocked_by: ["11"]
-timestamp: 2026-12-11T17:01:20+09:00
+timestamp: 2026-12-11T22:50:41+09:00
 ---
 
 ## Question
@@ -24,6 +24,18 @@ Decide:
 - The domain. Links that people keep break when the domain changes, so the domain is chosen before the first public link.
 
 Known facts: the interactive view can be one self-contained HTML file that works offline (see [Which tools can draw an interactive architecture view?](/wayfinder/tickets/04-which-tools-can-draw-an-interactive-architecture-view.md)). The owner's stack for hosted services is Rust on Cloudflare Workers with D1 and R2.
+
+## Notes
+
+Recorded 2026-12-11, from
+[ticket 07](/wayfinder/tickets/07-which-views-does-v0-show.md).
+
+- The link must hold the view (structure, change or impact), the open part
+  and the selected part, so that the team member sees the same thing (D23,
+  D38, D41).
+- The change view compares with "the last time the owner looked" (D8). That
+  marker belongs to one person. Decide what a team member sees when a link
+  to the change view is opened.
 
 ## Blocked by
 

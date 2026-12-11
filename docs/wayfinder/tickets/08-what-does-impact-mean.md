@@ -5,7 +5,7 @@ description: "When the map says a part impacts other parts, what exactly does it
 ticket_type: grilling
 status: open
 blocked_by: ["02", "03", "06"]
-timestamp: 2026-12-11T17:50:45+09:00
+timestamp: 2026-12-11T22:50:41+09:00
 ---
 
 ## Question
@@ -43,6 +43,12 @@ The owner drew this picture of the problem:
 - **Exact and approximate relations.** In v0, relations between Rust modules
   come from a parse of `use` lines (D25). They are an approximation. Relations
   between crates and between Go packages are exact.
+- **From [ticket 07](/wayfinder/tickets/07-which-views-does-v0-show.md).**
+  The impact view is the structure view with a colour on the parts related
+  to one selected part (D38). In the change view, a change inside a part
+  shows on the part (D44). Decide whether impact follows the same rule. One
+  real level had 31 parts and about 140 relations, so the answer must work
+  at that size.
 
 ## Blocked by
 

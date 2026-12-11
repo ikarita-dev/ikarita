@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the archiframe spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [archiframe, wayfinder, map]
-timestamp: 2026-12-11T22:06:20+09:00
+timestamp: 2026-12-11T22:54:54+09:00
 ---
 
 ## Destination
@@ -20,7 +20,7 @@ readers who know software but do not write code daily.
 - **Domain.** Developer tooling: architecture extraction and visualisation for
   Rust and Go repositories.
 - **Start from.** The [Brief](/brief.md) and the
-  [confirmed decisions](/decisions.md) (D1–D37). They are settled;
+  [confirmed decisions](/decisions.md) (D1–D44). They are settled;
   do not reopen them without the owner.
 - **Plan, do not build.** Every ticket resolves a decision. Nothing is built
   except the rough artefacts of a prototype ticket.
@@ -63,12 +63,15 @@ readers who know software but do not write code daily.
 - [Which tools can draw an interactive architecture view?](/wayfinder/tickets/04-which-tools-can-draw-an-interactive-architecture-view.md): GitHub draws only Mermaid in markdown and runs no script, so the markdown view is static; the interactive view needs its own page, and hand-written SVG with vanilla JavaScript or Cytoscape.js fit the owner's stack.
 - [Build or adopt?](/wayfinder/tickets/05-build-or-adopt.md): a new core with its own model and its own views; v0 stands only on the cheap and exact extraction layer (`cargo metadata`, `go list`, a parse, the Wrangler configuration); no fork, no engine, no external viewer; Mermaid for the markdown view (D24–D27). Also decided: each part and relation links to the code in v0 (D28); the flow view is after v0 (D29).
 - [What is a part on the map?](/wayfinder/tickets/06-what-is-a-part-on-the-map.md): the map is a tree of parts that the reader opens; parts in v0 are crates, Rust modules, Go modules, Go packages and Wrangler data stores; entry points and pages are lists on a part; each part has a stable name and an output; groups are not in v0 (D31–D37). The words are in the [Glossary](/glossary.md).
+- [Which views does v0 show?](/wayfinder/tickets/07-which-views-does-v0-show.md): three views of one map (structure, change, impact) with each part in the same place; the interactive page has all three, the markdown has the structure view and a picture of the neighbours of each part; each part with parts inside has its own picture; a selected part shows a card; a change inside a part shows on the part (D38–D44).
 
 ## Not yet specified
 
 - **The mechanics of the change view.** Where the "last time the owner looked"
   marker lives, and how the comparison against any other point is computed and
-  stored. A part now has a stable name to compare (D34).
+  stored. A part now has a stable name to compare (D34). In v0 the change
+  view is only in the interactive page (D40), so the marker does not need to
+  be in a committed file.
 - **The output inside a repository.** Which files archiframe writes, where,
   and in what format. OKF is a candidate: one part as one concept file, with
   links as the dependency graph.
@@ -91,8 +94,8 @@ readers who know software but do not write code daily.
 - **The flow view after v0.** One request drawn as numbered steps through
   the parts (D29). Which facts it needs, and whether they come from the
   costly extraction layer, from a language model, or from both.
-- **Groups.** What a group of parts is, and where it comes from. Not in v0
-  (D37).
+- **Groups.** A group is a set of parts with a name that is not in the
+  code (D37). Not in v0. Who chooses the names, and how a group is drawn.
 - **The name of the product.** "archiframe" is a working name (D30). The
   final name, and the one place in the spec that holds it.
 - **The path to the readers after v0.** What the v0 design must keep open so
