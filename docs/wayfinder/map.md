@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the archiframe spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [archiframe, wayfinder, map]
-timestamp: 2026-12-11T22:59:48+09:00
+timestamp: 2026-12-12T07:34:14+09:00
 ---
 
 ## Destination
@@ -20,7 +20,7 @@ readers who know software but do not write code daily.
 - **Domain.** Developer tooling: architecture extraction and visualisation for
   Rust and Go repositories.
 - **Start from.** The [Brief](/brief.md) and the
-  [confirmed decisions](/decisions.md) (D1–D51). They are settled;
+  [confirmed decisions](/decisions.md) (D1–D54). They are settled;
   do not reopen them without the owner.
 - **Plan, do not build.** Every ticket resolves a decision. Nothing is built
   except the rough artefacts of a prototype ticket.
@@ -65,6 +65,7 @@ readers who know software but do not write code daily.
 - [What is a part on the map?](/wayfinder/tickets/06-what-is-a-part-on-the-map.md): the map is a tree of parts that the reader opens; parts in v0 are crates, Rust modules, Go modules, Go packages and Wrangler data stores; entry points and pages are lists on a part; each part has a stable name and an output; groups are not in v0 (D31–D37). The words are in the [Glossary](/glossary.md).
 - [Which views does v0 show?](/wayfinder/tickets/07-which-views-does-v0-show.md): three views of one map (structure, change, impact) with each part in the same place; the interactive page has all three, the markdown has the structure view and a picture of the neighbours of each part; each part with parts inside has its own picture; a selected part shows a card; a change inside a part shows on the part (D38–D44).
 - [What does impact mean?](/wayfinder/tickets/08-what-does-impact-mean.md): one relation, "A uses B", from four facts in the code; the impact view shows "used by" and "uses", direct and indirect; exact relations are solid lines and approximate relations are dashed; the change view also marks the parts that "may be affected"; the map says what it did not look for (D45–D51).
+- [Who writes what each part does?](/wayfinder/tickets/09-who-writes-what-each-part-does.md): the description of a part is its doc comment in the code; a missing description is shown as missing; the card shows the age of a description; no text from a language model goes directly into the map in v0, an agent writes doc comments in the code (D52–D54).
 
 ## Not yet specified
 
@@ -105,7 +106,9 @@ readers who know software but do not write code daily.
 - **The name of the product.** "archiframe" is a working name (D30). The
   final name, and the one place in the spec that holds it.
 - **The path to the readers after v0.** What the v0 design must keep open so
-  that people who do not code daily can be served later (D21).
+  that people who do not code daily can be served later (D21). Doc comments
+  are written for developers (D52); simpler text needs a second source of
+  the description, from a language model.
 
 ## Out of scope
 

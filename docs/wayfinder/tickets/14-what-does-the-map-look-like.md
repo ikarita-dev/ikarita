@@ -5,7 +5,7 @@ description: "What does a developer see when they open the map of a real reposit
 ticket_type: prototype
 status: open
 blocked_by: ["04", "07", "08"]
-timestamp: 2026-12-11T22:59:48+09:00
+timestamp: 2026-12-12T07:34:14+09:00
 ---
 
 ## Question
@@ -51,6 +51,11 @@ Recorded 2026-12-11, from the session of
   "may be affected" (D51); solid lines for exact relations and dashed lines
   for approximate relations (D48); and the sentence that says what the map
   did not look for (D46).
+- **From [ticket 09](/wayfinder/tickets/09-who-writes-what-each-part-does.md).**
+  The box shows the first sentence of the description, and the card shows
+  the full text (D52). The prototype also shows the state "no description
+  in the code", the age of a description on the card, and the mark
+  "description not updated" in the change view (D53).
 
 ## Blocked by
 
