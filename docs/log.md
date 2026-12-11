@@ -29,3 +29,6 @@
 - Resolved the research ticket [What can be extracted from a Rust repository?](/wayfinder/tickets/02-what-can-be-extracted-from-a-rust-repository.md).
 - Resolved the research ticket [What do existing tools already do?](/wayfinder/tickets/01-what-do-existing-tools-already-do.md). [Prior art](/prior-art.md) is now superseded by its answer.
 - Resolved the research ticket [Which tools can draw an interactive architecture view?](/wayfinder/tickets/04-which-tools-can-draw-an-interactive-architecture-view.md). All four research tickets are resolved.
+- The owner added a requirement: the interactive view is shareable with a team
+  by a web link (D22). New ticket:
+  [How is a view shared with a team?](/wayfinder/tickets/15-how-is-a-view-shared-with-a-team.md).

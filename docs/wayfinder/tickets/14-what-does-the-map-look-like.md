@@ -5,14 +5,14 @@ description: "What does a developer see when they open the map of a real reposit
 ticket_type: prototype
 status: open
 blocked_by: ["04", "07", "08"]
-timestamp: 2026-12-11T15:35:42+09:00
+timestamp: 2026-12-11T16:21:04+09:00
 ---
 
 ## Question
 
 What does a developer see when they open the map of a real repository, with a change and its impact highlighted?
 
-Make a rough, concrete view of one real Rust repository in two or three candidate forms, so the owner can react. This settles the tool behind the interactive view and the form of the markdown view.
+Make a rough, concrete view of one real Rust repository in two or three candidate forms, so the owner can react. This settles the tool behind the interactive view and the form of the markdown view. The interactive view must work both as a local file and behind a web link that a team member opens (D22), so the prototype shows it in both places.
 
 ## Blocked by
 

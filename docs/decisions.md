@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of archiframe, with the date. A decision is listed only after the owner said yes.
 tags: [archiframe, decisions]
-timestamp: 2026-12-11T15:35:42+09:00
+timestamp: 2026-12-11T16:21:04+09:00
 ---
 
 # Confirmed decisions
@@ -31,6 +31,7 @@ timestamp: 2026-12-11T15:35:42+09:00
 | D19 | 2026-12-11 | In **v0** the reader is **a developer**. This keeps D2 simple. |
 | D20 | 2026-12-11 | archiframe is a framework or skill that **keeps improving** over time. |
 | D21 | 2026-12-11 | **After v0, the goal** is to keep the depth for the developer and also serve people who work in software but do not write code daily, such as product managers. The regular vibe coder comes later still. |
+| D22 | 2026-12-11 | The interactive view is **shareable with a team by a web link**. The owner can host it under `mobayilo.com` or under a new domain. |
 
 # Notes
 
