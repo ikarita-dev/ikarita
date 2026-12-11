@@ -4,7 +4,7 @@ title: archiframe brief
 description: The problem archiframe solves, the four questions it answers, and the constraints the owner has fixed. Confirmed by the owner as correct on 2026-12-11.
 status: confirmed
 tags: [archiframe, brief, architecture, visualization]
-timestamp: 2026-12-11T14:27:05+09:00
+timestamp: 2026-12-11T15:19:59+09:00
 ---
 
 # The problem
@@ -65,6 +65,17 @@ The owner's repositories give the range of shapes archiframe will meet:
 
 Many repositories mix languages, for example a Rust core with a React UI, or a
 Rust Worker with a Go CLI.
+
+The owner's apps expose several interfaces to the same logic: **MCP, UTCP,
+REST and CLI**. "What does each part do" must include these entry points.
+
+# Owner's direction (context, out of scope)
+
+The owner is moving towards agent-to-agent products: a user asks a language
+model, and the model reaches the app through an interface (MCP, UTCP, REST,
+CLI) instead of the user navigating a website. This is not part of archiframe.
+It is recorded because it explains why agent-facing interfaces matter in the
+owner's architectures.
 
 # Related
 
