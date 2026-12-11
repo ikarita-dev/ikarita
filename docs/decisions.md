@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of archiframe, with the date. A decision is listed only after the owner said yes.
 tags: [archiframe, decisions]
-timestamp: 2026-12-11T17:01:20+09:00
+timestamp: 2026-12-11T17:50:45+09:00
 ---
 
 # Confirmed decisions
@@ -33,6 +33,10 @@ timestamp: 2026-12-11T17:01:20+09:00
 | D21 | 2026-12-11 | **After v0, the goal** is to keep the depth for the developer and also serve people who work in software but do not write code daily, such as product managers. The regular vibe coder comes later still. |
 | D22 | 2026-12-11 | The interactive view is **shareable with a team by a web link**. The owner can host it under `mobayilo.com` or under a new domain. |
 | D23 | 2026-12-11 | In v0, sharing is a **read-only link**: the team member sees the same view at the same part. Comments and live collaboration come later. |
+| D24 | 2026-12-11 | archiframe is built as a **new core**. It is not a fork of an existing tool, and it does not run an existing tool as its engine. |
+| D25 | 2026-12-11 | v0 stands only on the **cheap and exact extraction layer**: `cargo metadata`, `go list`, a parse of the source, and the Wrangler configuration. The costly layer (rust-analyzer, rustdoc JSON, call graphs) is not in v0; the design keeps a place for it later. |
+| D26 | 2026-12-11 | archiframe **draws its own views**. It does not produce a model for another viewer. The markdown view uses Mermaid, because GitHub draws only Mermaid. |
+| D27 | 2026-12-11 | archiframe has **its own model** of parts and relations. Export to other tools is later than v0. |
 
 # Notes
 
@@ -43,9 +47,11 @@ timestamp: 2026-12-11T17:01:20+09:00
 - D19 was first recorded as "people who read less and less code". The owner
   chose the simpler form the same day: the reader is a developer in v0, and the
   wider readership is the goal after v0 (D21).
-- These are the decisions made while charting. Decisions made after the map
-  was created are recorded on their ticket and indexed in the
-  [Wayfinder map](/wayfinder/map.md).
+- D1–D23 are the decisions made while charting. From D24, each decision comes
+  from a resolved ticket. The reasons are on the ticket, and the
+  [Wayfinder map](/wayfinder/map.md) indexes the tickets.
+- D24–D27 come from
+  [Build or adopt?](/wayfinder/tickets/05-build-or-adopt.md).
 
 # Related
 
