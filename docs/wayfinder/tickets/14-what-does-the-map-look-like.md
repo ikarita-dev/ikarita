@@ -5,7 +5,7 @@ description: "What does a developer see when they open the map of a real reposit
 ticket_type: prototype
 status: open
 blocked_by: ["04", "07", "08"]
-timestamp: 2026-12-11T22:06:20+09:00
+timestamp: 2026-12-11T22:27:25+09:00
 ---
 
 ## Question
@@ -27,6 +27,8 @@ Recorded 2026-12-11, from the session of
   output: library, binary, Worker or desktop app (D36). Groups are not in
   v0 (D37), so the prototype must show how the inside of an open part is
   drawn without them.
+- **A Go package shows its short path** inside the Go module, in one flat
+  list (D31).
 - **Entry points and pages are lists on a part**, with a badge for each
   interface type (D33). The prototype shows this list.
 - **Each part and each relation links to its place in the code** (D28). The
