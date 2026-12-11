@@ -4,7 +4,7 @@ title: archiframe brief
 description: The problem archiframe solves, the four questions it answers, and the constraints the owner has fixed. Confirmed by the owner as correct on 2026-12-11.
 status: confirmed
 tags: [archiframe, brief, architecture, visualization]
-timestamp: 2026-12-11T15:19:59+09:00
+timestamp: 2026-12-11T15:25:35+09:00
 ---
 
 # The problem
@@ -33,8 +33,8 @@ A graphic view of a codebase that answers four questions:
   spec is agreed.
 - **Reader.** The owner of the codebase, returning after agents have worked.
 - **Generic.** Not built for one project. It must work on any repository.
-- **Rust first, other languages later.** The owner builds mainly in Rust. The
-  design must allow other languages to be added later.
+- **Rust and Go first, other languages later.** The owner builds in Rust and
+  Go. The design must allow other languages to be added later.
 - **Open source.** Public from the start, so that other people can contribute.
 - **Always current on the protected branches.** On `development` and `main`,
   when everything is committed, the archiframe view agrees with the code.
@@ -55,16 +55,19 @@ part of archiframe. The spec may use them, replace them, or ignore them.
 
 # The codebases it must handle in time
 
-The owner's repositories give the range of shapes archiframe will meet:
+The owner's stack, now and in the near future, is the first target:
 
-- Rust: Axum servers, Cloudflare Workers (WebAssembly) with D1, Tauri desktop
-  apps, CLI crates in a Cargo workspace.
-- TypeScript: Next.js apps, Cloudflare Workers and Pages.
-- Go: command-line tools, often beside a main app in another language.
-- Ruby on Rails and Python: older or smaller projects.
+- **Rust**: Axum servers, Cloudflare Workers (WebAssembly) with D1, Tauri
+  desktop apps, CLI crates in a Cargo workspace.
+- **Go**: command-line tools and services, often beside a Rust app in the same
+  repository.
+- **HTML, vanilla JavaScript and plain CSS**: pages built with progressive
+  enhancement. Content and forms work with JavaScript off, so a language model
+  can read every page.
 
-Many repositories mix languages, for example a Rust core with a React UI, or a
-Rust Worker with a Go CLI.
+Not a target for now: Ruby on Rails, Next.js and other TypeScript frameworks,
+Python. The owner has older projects in them but does not plan new work there.
+A contributor may add them later.
 
 The owner's apps expose several interfaces to the same logic: **MCP, UTCP,
 REST and CLI**. "What does each part do" must include these entry points.

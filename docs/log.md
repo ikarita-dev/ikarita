@@ -9,3 +9,5 @@
 - Listed known existing tools, unverified, in [Prior art](/prior-art.md).
 - Added to [Brief](/brief.md): the owner's apps expose MCP, UTCP, REST and CLI
   interfaces; the owner's agent-to-agent direction, as context only.
+- The owner fixed the first languages: Rust and Go, with plain HTML, vanilla
+  JavaScript and CSS front ends (D17). Rails and Next.js are not a target for now.

@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of archiframe, with the date. A decision is listed only after the owner said yes.
 tags: [archiframe, decisions]
-timestamp: 2026-12-11T14:27:05+09:00
+timestamp: 2026-12-11T15:25:35+09:00
 ---
 
 # Confirmed decisions
@@ -26,6 +26,7 @@ timestamp: 2026-12-11T14:27:05+09:00
 | D14 | 2026-12-11 | The view must also show **impact**: what each part affects. |
 | D15 | 2026-12-11 | PR Lens, `/engineering:architecture` and Mermaid are **inspirations, not requirements**. |
 | D16 | 2026-12-11 | archiframe is **open source from the start**. |
+| D17 | 2026-12-11 | The first two languages are **Rust and Go**. Rails, Next.js and other stacks are not a target for now. This sharpens D5. |
 
 # Notes
 
