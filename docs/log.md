@@ -58,3 +58,7 @@
   are on tickets 08, 14 and 15.
 - The owner confirmed the definition of a group: a set of parts with a name
   that is not in the code. Groups stay out of v0 (D37).
+- Resolved the grilling ticket [What does impact mean?](/wayfinder/tickets/08-what-does-impact-mean.md):
+  one relation, "A uses B"; two directions, direct and indirect; solid and
+  dashed lines; the change view marks the parts that "may be affected"
+  (D45–D51). The prototype ticket 14 is now unblocked.

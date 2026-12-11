@@ -5,7 +5,7 @@ description: "What does a developer see when they open the map of a real reposit
 ticket_type: prototype
 status: open
 blocked_by: ["04", "07", "08"]
-timestamp: 2026-12-11T22:50:41+09:00
+timestamp: 2026-12-11T22:59:48+09:00
 ---
 
 ## Question
@@ -44,6 +44,13 @@ Recorded 2026-12-11, from the session of
   The prototype must show a level of that size and prove that the picture
   stays readable. It must also show, in the picture of the inside of a part,
   the related parts that are outside it.
+- **From [ticket 08](/wayfinder/tickets/08-what-does-impact-mean.md).**
+  The prototype must show these marks together and stay readable, also for
+  a reader who does not see colours well: the selected part; "used by" and
+  "uses" (D47); direct and indirect (D49); new, changed and removed (D38);
+  "may be affected" (D51); solid lines for exact relations and dashed lines
+  for approximate relations (D48); and the sentence that says what the map
+  did not look for (D46).
 
 ## Blocked by
 

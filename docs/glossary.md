@@ -3,7 +3,7 @@ type: Glossary
 title: archiframe glossary
 description: The words archiframe uses for the things on its map. Each term is added when the owner confirms it.
 tags: [archiframe, glossary]
-timestamp: 2026-12-11T22:54:54+09:00
+timestamp: 2026-12-11T22:59:48+09:00
 ---
 
 # archiframe
@@ -69,6 +69,32 @@ _Avoid_: Blast radius, dependency view
 The detail of one selected part: its name, kind, output, what it does, its
 tags, entry points and pages, its neighbours, and the link to its code.
 _Avoid_: Panel, tooltip, sidebar, detail page
+
+**Uses**:
+The one relation between two parts in v0. A uses B when the code of A names
+B: a Cargo dependency, a Go import, a `use` line or a path in Rust code, or
+the name of a binding. Seen from B, the same relation is "used by".
+_Avoid_: Depends on, calls, imports, references, impacts
+
+**Exact relation**:
+A relation that comes from a fact with no doubt, such as a Cargo dependency
+or a Go import. The view draws it as a solid line.
+_Avoid_: Confirmed, verified, hard
+
+**Approximate relation**:
+A relation found by a parse of the text of the code, without a type-check.
+The view draws it as a dashed line.
+_Avoid_: Inferred, guessed, soft, heuristic
+
+**Direct, indirect**:
+A uses B directly when the code of A names B. A uses C indirectly when A
+uses a part that uses C, through one step or more.
+_Avoid_: Transitive, upstream, downstream
+
+**May be affected**:
+The mark in the change view on a part that directly uses a changed part, and
+on a data store that a changed part uses.
+_Avoid_: Impacted, broken, at risk
 
 **Neighbour**:
 A part that a given part uses, or a part that uses it.
