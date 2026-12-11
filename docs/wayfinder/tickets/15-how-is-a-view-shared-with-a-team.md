@@ -1,0 +1,35 @@
+---
+type: Ticket
+title: "How is a view shared with a team?"
+description: "How does a developer share the interactive view with team members by a web link, and what runs behind that link?"
+ticket_type: grilling
+status: open
+blocked_by: ["11"]
+timestamp: 2026-12-11T17:01:20+09:00
+---
+
+## Question
+
+How does a developer share the interactive view with team members by a web link, and what runs behind that link?
+
+The owner wants a web version, for example under `mobayilo.com` or a new domain, so that team members can exchange views by link, as PR Lens does with its hosted canvas (a link holds an identifier and the position of the viewer).
+
+Decide:
+
+- What the link opens: a fixed snapshot of one commit, or the current view of a branch.
+- Already decided (D23): in v0 the link is read-only and opens the same view at the same part. Comments and live collaboration come later; the design keeps the door open for them.
+- Who can open a link, and how the map of a private repository is protected.
+- What runs behind the link: static files on a host, or a service with storage.
+- How this fits an open-source tool: whether the sharing service is part of the open-source project, and whether other people can host their own.
+- The domain. Links that people keep break when the domain changes, so the domain is chosen before the first public link.
+
+Known facts: the interactive view can be one self-contained HTML file that works offline (see [Which tools can draw an interactive architecture view?](/wayfinder/tickets/04-which-tools-can-draw-an-interactive-architecture-view.md)). The owner's stack for hosted services is Rust on Cloudflare Workers with D1 and R2.
+
+## Blocked by
+
+- [What form does the tool take?](/wayfinder/tickets/11-what-form-does-the-tool-take.md)
+
+## Related
+
+- [Wayfinder map](/wayfinder/map.md)
+- [Brief](/brief.md)

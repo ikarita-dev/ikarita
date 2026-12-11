@@ -1,0 +1,94 @@
+---
+type: Map
+title: Wayfinder map — the route to the archiframe spec
+description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
+tags: [archiframe, wayfinder, map]
+timestamp: 2026-12-11T17:27:23+09:00
+---
+
+## Destination
+
+A **spec for archiframe v0** that an agent can build from: a tool that gives a
+developer a graphic, always-current view of one Rust or Go repository, and
+answers the four questions of the [Brief](/brief.md) — what the architecture
+is now, what each part does, what changed, and what each part impacts. The
+spec also names the goal after v0: the same depth for the developer, plus
+readers who know software but do not write code daily.
+
+## Notes
+
+- **Domain.** Developer tooling: architecture extraction and visualisation for
+  Rust and Go repositories.
+- **Start from.** The [Brief](/brief.md) and the
+  [decisions made while charting](/decisions.md) (D1–D21). They are settled;
+  do not reopen them without the owner.
+- **Plan, do not build.** Every ticket resolves a decision. Nothing is built
+  except the rough artefacts of a prototype ticket.
+- **Pace.** Ask the owner a few questions at a time. Restate the shared
+  understanding in plain words and get it confirmed before the next round. A
+  tool the owner names as an example is not a requirement.
+- **Roles.** The lead agent acts as CTO: it gives the owner a clear
+  recommendation, with reasons, on each decision, including whether archiframe
+  is best as a framework, a skill, or both. The owner decides.
+- **Workers.** Every worker agent (research and other background work) runs on
+  Opus 5.5 at medium effort.
+- **Language.** Write to the owner in Simplified Technical English.
+- **Skills.** Grilling tickets use the grilling and domain-modeling skills.
+  Research tickets use the research skill. Every file follows OKF v0.1.
+- **Tracker convention.** The map and its tickets are OKF concepts in this
+  bundle. The map is `type: Map`. A ticket is `type: Ticket` in
+  `/wayfinder/tickets/NN-<slug>.md`, with `ticket_type` (`research`,
+  `prototype`, `grilling`, `task`), `status` (`open`, `claimed`, `resolved`,
+  `out-of-scope`) and `blocked_by: ["NN"]` in its frontmatter, not in body
+  lines. A ticket is unblocked when every ticket in `blocked_by` is `resolved`.
+  The frontier is the tickets that are `open` and unblocked; the lowest number
+  goes first. To resolve a ticket, append the answer under `## Answer`, set
+  `status: resolved`, and add one line to "Decisions so far" below.
+- **Research findings.** Each research ticket's findings are a file on a
+  throwaway branch `research/<name>`, never merged. The ticket's answer carries
+  the gist and points at the branch and file.
+- **Record.** Add a line to [log.md](/log.md) for each resolved ticket.
+- **Branches.** Each session starts a new branch from `development`, named
+  `docs/<ticket-slug>`. It commits locally when the ticket is resolved, then
+  asks the owner before it merges into `development` and before it deletes
+  the branch. Nothing is pushed unless the owner asks.
+
+## Decisions so far
+
+<!-- one line per resolved ticket: [ticket title](link): one-line gist -->
+
+- [What do existing tools already do?](/wayfinder/tickets/01-what-do-existing-tools-already-do.md): no tool answers the four questions for Rust and Go; code graphs for agents are the closest family; six gaps remain, among them the "last looked" marker and a map that fails CI when stale.
+- [What can be extracted from a Rust repository?](/wayfinder/tickets/02-what-can-be-extracted-from-a-rust-repository.md): crates, their dependencies, Worker bindings, doc comments and the module tree are cheap and exact; `use` relations and call graphs need a type-check on unstable formats; no tool finds entry points, each framework needs a syntax pattern.
+- [What can be extracted from a Go repository?](/wayfinder/tickets/03-what-can-be-extracted-from-a-go-repository.md): packages, imports, `main` packages and doc comments are cheap and exact; types and call graphs need a type-check; routes, commands and MCP tools need pattern matching.
+- [Which tools can draw an interactive architecture view?](/wayfinder/tickets/04-which-tools-can-draw-an-interactive-architecture-view.md): GitHub draws only Mermaid in markdown and runs no script, so the markdown view is static; the interactive view needs its own page, and hand-written SVG with vanilla JavaScript or Cytoscape.js fit the owner's stack.
+
+## Not yet specified
+
+- **The mechanics of the change view.** Where the "last time the owner looked"
+  marker lives, and how the comparison against any other point is computed and
+  stored. It waits for the definition of a part.
+- **The output inside a repository.** Which files archiframe writes, where,
+  and in what format. OKF is a candidate: one part as one concept file, with
+  links as the dependency graph.
+- **Architecture that lives in configuration.** Cloudflare Worker bindings,
+  databases, queues and external services are declared outside Rust and Go
+  code. How they are found and shown.
+- **How an agent uses the map.** Whether agents read the map before they work,
+  and through which interface.
+- **How archiframe keeps improving.** The owner wants a framework that gets
+  better over time (D20). What that loop is.
+- **The cut for v0, and the shape of the spec.** What is in v0, what is named
+  as later, and how the spec document is organised. It waits for most tickets.
+- **The path to the readers after v0.** What the v0 design must keep open so
+  that people who do not code daily can be served later (D21).
+
+## Out of scope
+
+- **Building archiframe.** This map ends at the spec.
+- **Views across several repositories.** One repository first (D11).
+- **Detail at the function level.** Module and crate level first (D9).
+- **Languages other than Rust and Go.** Rails, Next.js, Python and others are
+  for contributors later (D17). Only the boundary that lets them be added is
+  in scope.
+- **The regular vibe coder as a reader.** Later than the readers after v0 (D21).
+- **The owner's agent-to-agent product direction.** Context only.

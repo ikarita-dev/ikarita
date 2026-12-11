@@ -1,0 +1,36 @@
+# Log
+
+## 2026-12-11
+
+- Bundle created. The owner and the agent reached a shared understanding of the
+  problem and the goal; it is recorded in [Brief](/brief.md).
+- Recorded the decisions confirmed so far in [Decisions](/decisions.md).
+- Parked the questions from grilling round 3 in an open-questions file (later replaced by the Wayfinder map).
+- Listed known existing tools, unverified, in [Prior art](/prior-art.md).
+- Added to [Brief](/brief.md): the owner's apps expose MCP, UTCP, REST and CLI
+  interfaces; the owner's agent-to-agent direction, as context only.
+- The owner fixed the first languages: Rust and Go, with plain HTML, vanilla
+  JavaScript and CSS front ends (D17). Rails and Next.js are not a target for now.
+- The owner confirmed: no manual setup (D18), readers are people who read less
+  and less code (D19), and archiframe keeps improving (D20). O11 is closed; O12
+  is new.
+- The owner simplified D19: the reader is a developer. O12 is closed, because
+  a developer reads code words.
+- The owner fixed the readers: a developer in v0 (D19); after v0, also people
+  who know software but do not code daily (D21).
+- Created the [Wayfinder map](/wayfinder/map.md) with 14 tickets. The open
+  questions file was removed: each question is now a ticket or a line in the
+  map's "Not yet specified".
+- Started the four research tickets (01–04).
+- The owner set the roles: the lead agent acts as CTO and advises; worker
+  agents run on Opus 5.5 at medium effort. The four research agents were
+  restarted with that setting.
+- Resolved the research ticket [What can be extracted from a Go repository?](/wayfinder/tickets/03-what-can-be-extracted-from-a-go-repository.md).
+- Resolved the research ticket [What can be extracted from a Rust repository?](/wayfinder/tickets/02-what-can-be-extracted-from-a-rust-repository.md).
+- Resolved the research ticket [What do existing tools already do?](/wayfinder/tickets/01-what-do-existing-tools-already-do.md). [Prior art](/prior-art.md) is now superseded by its answer.
+- Resolved the research ticket [Which tools can draw an interactive architecture view?](/wayfinder/tickets/04-which-tools-can-draw-an-interactive-architecture-view.md). All four research tickets are resolved.
+- The owner added a requirement: the interactive view is shareable with a team
+  by a web link (D22). New ticket:
+  [How is a view shared with a team?](/wayfinder/tickets/15-how-is-a-view-shared-with-a-team.md).
+- The owner confirmed: sharing in v0 is a read-only link (D23).
+- Charting is complete. Merged the charting branch into `development`.
