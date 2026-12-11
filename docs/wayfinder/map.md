@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the archiframe spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [archiframe, wayfinder, map]
-timestamp: 2026-12-11T15:35:42+09:00
+timestamp: 2026-12-11T15:39:18+09:00
 ---
 
 ## Destination
@@ -27,6 +27,11 @@ readers who know software but do not write code daily.
 - **Pace.** Ask the owner a few questions at a time. Restate the shared
   understanding in plain words and get it confirmed before the next round. A
   tool the owner names as an example is not a requirement.
+- **Roles.** The lead agent acts as CTO: it gives the owner a clear
+  recommendation, with reasons, on each decision, including whether archiframe
+  is best as a framework, a skill, or both. The owner decides.
+- **Workers.** Every worker agent (research and other background work) runs on
+  Opus 5.5 at medium effort.
 - **Language.** Write to the owner in Simplified Technical English.
 - **Skills.** Grilling tickets use the grilling and domain-modeling skills.
   Research tickets use the research skill. Every file follows OKF v0.1.

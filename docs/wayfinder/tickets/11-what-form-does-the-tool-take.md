@@ -5,14 +5,14 @@ description: "What does a developer install and run: a command-line tool, an age
 ticket_type: grilling
 status: open
 blocked_by: ["05"]
-timestamp: 2026-12-11T15:35:42+09:00
+timestamp: 2026-12-11T15:39:18+09:00
 ---
 
 ## Question
 
 What does a developer install and run: a command-line tool, an agent skill, or both?
 
-It must work with no manual setup for each repository. Decide the form, the language it is written in, and the first commands.
+It must work with no manual setup for each repository. Decide the form, the language it is written in, and the first commands. The owner asked the lead agent, as CTO, to advise whether a framework, a skill, or both is the best solution.
 
 ## Blocked by
 

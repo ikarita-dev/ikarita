@@ -22,3 +22,6 @@
   questions file was removed: each question is now a ticket or a line in the
   map's "Not yet specified".
 - Started the four research tickets (01–04).
+- The owner set the roles: the lead agent acts as CTO and advises; worker
+  agents run on Opus 5.5 at medium effort. The four research agents were
+  restarted with that setting.
