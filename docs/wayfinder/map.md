@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the archiframe spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [archiframe, wayfinder, map]
-timestamp: 2026-12-11T15:52:06+09:00
+timestamp: 2026-12-11T17:27:23+09:00
 ---
 
 ## Destination
@@ -48,6 +48,10 @@ readers who know software but do not write code daily.
   throwaway branch `research/<name>`, never merged. The ticket's answer carries
   the gist and points at the branch and file.
 - **Record.** Add a line to [log.md](/log.md) for each resolved ticket.
+- **Branches.** Each session starts a new branch from `development`, named
+  `docs/<ticket-slug>`. It commits locally when the ticket is resolved, then
+  asks the owner before it merges into `development` and before it deletes
+  the branch. Nothing is pushed unless the owner asks.
 
 ## Decisions so far
 
