@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T14:23:17+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T18:03:35+09:00" }
 ---
 
 # Confirmed decisions
@@ -89,6 +89,17 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T14:23:17+09:00"
 | D77 | 2026-12-12 | **Each reader comes with small example repositories and the expected map for each.** The tests compare them. |
 | D78 | 2026-12-12 | **A reader can give a relation to a part of a different reader.** The core joins the two by a name that they share. |
 | D79 | 2026-12-12 | **The entry-point patterns of a framework are separate small units inside a reader**, and each pattern has its own example. |
+| D80 | 2026-12-12 | A shared link opens a **fixed snapshot**: exactly what the developer saw at that moment. It never changes afterwards. For the change view, the snapshot holds the two commits that the developer compared; the "last looked" marker of the team member is not used. |
+| D81 | 2026-12-12 | **The position is in the link.** The position is the view, the open part and the selected part. The address changes while the reader moves. The position has the same text in the local page and in the shared page. The local page has a control "copy position", and `ikarita share <position>` makes a link that opens there. |
+| D82 | 2026-12-12 | v0 has **two ways to share**. The file: `open` can write the page to a file, and the developer puts it on a host or sends it. The link: `ikarita share` sends the map to the share service and prints a short link. |
+| D83 | 2026-12-12 | **The share service cannot read the map.** The tool locks (encrypts) the map data on the developer's computer, with a new key for each share. The key is only in the part of the link after `#`, which a browser never sends to a server. The service stores only locked data. There is no account in v0. Each person who has the complete link can open the map. |
+| D84 | 2026-12-12 | `share` sends **only the map data, not a page**. The service gives the view, which is the same code as the view in the local page. Each share records the version of the tool, and the service keeps the view of each released version. `share` and `unshare` are the only commands that use the network. `share` prints the address and the size of what it sent. |
+| D85 | 2026-12-12 | **A link stops after 30 days by default.** The developer can choose a shorter time, or a longer time up to 90 days. `ikarita unshare <link>` deletes it immediately. The tool keeps the delete key of each share on the developer's computer, outside the repository. |
+| D86 | 2026-12-12 | The share service is **Rust on Cloudflare Workers with R2**. It holds only locked data, with a size limit and a limit of requests for each sender. It has **no database in v0**. |
+| D87 | 2026-12-12 | The code of the share service is **in the same repository, with the same licence** (D63). A developer can send to their own service with `ikarita share --service <address>` or with an environment variable. |
+| D88 | 2026-12-12 | The links are under **`ikarita.dev`**, in the form `https://ikarita.dev/s/<identifier>#<key and position>`. `/s/` stands for "share". The owner registers the domain before the first public link. |
+| D89 | 2026-12-12 | **A shared page says what it is.** One line shows the commit, the date of the snapshot and the date when the link stops. It also says when the snapshot includes changes that are not committed. The age of a description (D53) is shown as it was at the moment of the snapshot. `share` sends what `open` shows at that moment. |
+| D90 | 2026-12-12 | **The private link for a company team is after v0.** Only the signed-in members of one team can open such a link. In v0 a company can host its own share service behind its own sign-in, or put the file on an internal host. The design keeps the door open: each share is one item with its own identifier, and the form of the link does not change. |
 
 # Notes
 
@@ -107,6 +118,12 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T14:23:17+09:00"
 - D74–D79 come from
   [How does a contributor add a language?](/wayfinder/tickets/13-how-does-a-contributor-add-a-language.md).
   The list of the facts that a reader gives is on that ticket.
+- D80–D90 come from
+  [How is a view shared with a team?](/wayfinder/tickets/15-how-is-a-view-shared-with-a-team.md).
+  D84 narrows D59: `share` and `unshare` are the only commands that use
+  the network. D88 chooses the domain that D22 left open. D90 is the
+  owner's wish for a private link for developer teams in companies. The
+  owner registered `ikarita.dev` on 2026-12-12.
 - D66–D73 come from
   [How is freshness enforced?](/wayfinder/tickets/10-how-is-freshness-enforced.md).
   The base is the owner's idea: the tool updates the map at each commit.

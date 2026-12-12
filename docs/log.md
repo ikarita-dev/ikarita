@@ -42,6 +42,14 @@
   a language is one reader inside the one binary; a reader gives facts only;
   each reader comes with example repositories; a pattern is the small unit
   of contribution (D74–D79). A note is on ticket 14.
+- Resolved the grilling ticket [How is a view shared with a team?](/wayfinder/tickets/15-how-is-a-view-shared-with-a-team.md):
+  a shared link opens a fixed snapshot at a position; the share service
+  stores only locked map data and cannot read it; a link stops after 30
+  days by default; the links are under `ikarita.dev`; the private link for
+  a company team is after v0 (D80–D90). A note is on ticket 14. Ticket 14
+  is now the last open ticket.
+- The owner registered the domain `ikarita.dev` (D88), at the registrar
+  Cloudflare. The registration ends on 2027-12-12 unless it is renewed.
 
 ## 2026-12-11
 
