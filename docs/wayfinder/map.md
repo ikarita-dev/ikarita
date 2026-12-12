@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the ikarita spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [ikarita, wayfinder, map]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T14:17:39+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T14:23:17+09:00" }
 ---
 
 ## Destination
@@ -20,7 +20,7 @@ readers who know software but do not write code daily.
 - **Domain.** Developer tooling: architecture extraction and visualisation for
   Rust and Go repositories.
 - **Start from.** The [Brief](/brief.md) and the
-  [confirmed decisions](/decisions.md) (D1–D73). They are settled;
+  [confirmed decisions](/decisions.md) (D1–D79). They are settled;
   do not reopen them without the owner.
 - **Name.** The product has the name "ikarita" (D62). Until 2026-12-12 the
   working name was "archiframe". The folder of this repository and the
@@ -91,6 +91,7 @@ readers who know software but do not write code daily.
 - [What form does the tool take?](/wayfinder/tickets/11-what-form-does-the-tool-take.md): one command-line tool in Rust and one small skill inside it; the commands are `map`, `check`, `open` and `skill`; no configuration file, no build, no network, no partial map; `open` writes the interactive view as one page with no server (D55–D61).
 - [Which licence?](/wayfinder/tickets/12-which-licence.md): the double licence `MIT OR Apache-2.0` for the tool, the skill text and the design record; the map of a repository belongs to its owner; a contributor gives their work under the same licence (D63–D65).
 - [How is freshness enforced?](/wayfinder/tickets/10-how-is-freshness-enforced.md): the markdown map is committed in `docs/ikarita/`, in the same branch as the code; a git hook runs `map` at each commit and local merge; CI runs `check` as the guard and does not repair; the committed map depends only on the code; the first run sets up the folder, the hook and the CI job; no conflict in the map folder is solved by hand; the hook never stops a commit (D66–D73).
+- [How does a contributor add a language?](/wayfinder/tickets/13-how-does-a-contributor-add-a-language.md): a language is one reader, Rust code inside the one binary; v0 has the readers Rust, Go and Wrangler; a reader gives facts only and the core does the other work; each reader comes with example repositories and the expected map; the core joins the facts of two readers by a shared name; an entry-point pattern of a framework is the small unit of contribution (D74–D79).
 
 ## Not yet specified
 
@@ -117,7 +118,9 @@ readers who know software but do not write code daily.
   shown.
 - **The place for the costly extraction layer.** v0 does not use
   rust-analyzer, rustdoc JSON or call graphs (D25). The design keeps a place
-  for them as an optional source. What that place is.
+  for them as an optional source. What that place is. A reader as an
+  outside program can use the same door (D75); it needs an answer for
+  safety, because a hook runs the tool at each commit.
 - **The relations that v0 does not find.** A call over the network (for
   example a command-line tool that calls a server), the SQL tables that a
   part reads or writes, and the path from a module to a data store through

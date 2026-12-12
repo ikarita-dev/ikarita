@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T13:46:02+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T14:23:17+09:00" }
 ---
 
 # ikarita
@@ -137,6 +137,22 @@ The text that tells an agent how to use the tool. It has no logic of its
 own, and it is inside the binary of the tool.
 _Avoid_: Plugin, agent, framework, rule
 
+**Reader**:
+The code inside the tool that reads one type of thing in a repository and
+gives facts to the core. v0 has three readers: Rust, Go and Wrangler. A
+reader gives facts only; it never draws and never writes a file.
+_Avoid_: Plugin, adapter, extractor, language support, parser
+
+**Pattern**:
+A small unit inside a reader that finds the entry points of one framework,
+for example the routes of one web framework.
+_Avoid_: Rule, matcher, query, plugin
+
+**Core**:
+The part of the tool that is not a reader. It joins the facts of all readers
+into one map, draws the views, writes the files and runs the check.
+_Avoid_: Engine, framework, kernel
+
 **Committed map**:
 The markdown pages of the map in the folder `docs/ikarita/` of a
 repository. The committed map of a commit is the map of the code in that
@@ -158,4 +174,5 @@ _Avoid_: Dashboard, web app, viewer, site
 - [Brief](/brief.md)
 - [What form does the tool take?](/wayfinder/tickets/11-what-form-does-the-tool-take.md)
 - [How is freshness enforced?](/wayfinder/tickets/10-how-is-freshness-enforced.md)
+- [How does a contributor add a language?](/wayfinder/tickets/13-how-does-a-contributor-add-a-language.md)
 - [What is a part on the map?](/wayfinder/tickets/06-what-is-a-part-on-the-map.md)
