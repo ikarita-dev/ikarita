@@ -1,5 +1,39 @@
 # Log
 
+## 2026-12-12
+
+- Resolved the grilling ticket [Who writes what each part does?](/wayfinder/tickets/09-who-writes-what-each-part-does.md):
+  the description of a part is its doc comment in the code; no text from a
+  language model goes directly into the map in v0 (D52–D54). Notes are on
+  tickets 10, 11, 13 and 14. Ticket 10 is now unblocked.
+- Resolved the grilling ticket [What form does the tool take?](/wayfinder/tickets/11-what-form-does-the-tool-take.md):
+  one command-line tool in Rust and one small skill inside it; the commands
+  `map`, `check`, `open` and `skill`; `open` writes one page with no server
+  (D55–D61). Notes are on tickets 10, 12, 13, 14 and 15. Ticket 15 is now
+  unblocked. The owner's idea for freshness (update the map at each commit)
+  is a note on ticket 10.
+- The owner chose the name of the product: **ikarita**, the Kinyarwanda word
+  for "map" (D62). It replaces the working name "archiframe". The files of
+  this bundle now use the new name; the earlier lines of this log keep the
+  old name. The GitHub organisation will be `ikarita-dev`. Nothing
+  is registered yet.
+- The owner made the GitHub organisation `ikarita-dev`. The repository is
+  public at `github.com/ikarita-dev/ikarita`, with the branches `main` and
+  `development`.
+- Resolved the grilling ticket [Which licence?](/wayfinder/tickets/12-which-licence.md):
+  the double licence `MIT OR Apache-2.0`; the map of a repository belongs to
+  its owner; no agreement to sign for a contributor (D63–D65). The files
+  `LICENSE-MIT`, `LICENSE-APACHE` and `README.md` are new. Notes are on
+  tickets 13, 14 and 15.
+- Resolved the grilling ticket [How is freshness enforced?](/wayfinder/tickets/10-how-is-freshness-enforced.md):
+  the map is committed in `docs/ikarita/`; a git hook updates it at each
+  commit, which was the owner's idea; a check in CI is the guard; the
+  committed map depends only on the code (D66–D73). Notes are on tickets
+  13, 14 and 15.
+- The format of this bundle was checked against the specification: the
+  dates of this log are now in the order "newest first", and the index is a
+  list. The README links to the home of the Open Knowledge Format.
+
 ## 2026-12-11
 
 - Bundle created. The owner and the agent reached a shared understanding of the
@@ -62,34 +96,3 @@
   one relation, "A uses B"; two directions, direct and indirect; solid and
   dashed lines; the change view marks the parts that "may be affected"
   (D45–D51). The prototype ticket 14 is now unblocked.
-
-## 2026-12-12
-
-- Resolved the grilling ticket [Who writes what each part does?](/wayfinder/tickets/09-who-writes-what-each-part-does.md):
-  the description of a part is its doc comment in the code; no text from a
-  language model goes directly into the map in v0 (D52–D54). Notes are on
-  tickets 10, 11, 13 and 14. Ticket 10 is now unblocked.
-- Resolved the grilling ticket [What form does the tool take?](/wayfinder/tickets/11-what-form-does-the-tool-take.md):
-  one command-line tool in Rust and one small skill inside it; the commands
-  `map`, `check`, `open` and `skill`; `open` writes one page with no server
-  (D55–D61). Notes are on tickets 10, 12, 13, 14 and 15. Ticket 15 is now
-  unblocked. The owner's idea for freshness (update the map at each commit)
-  is a note on ticket 10.
-- The owner chose the name of the product: **ikarita**, the Kinyarwanda word
-  for "map" (D62). It replaces the working name "archiframe". The files of
-  this bundle now use the new name; the lines of this log above this one
-  keep the old name. The GitHub organisation will be `ikarita-dev`. Nothing
-  is registered yet.
-- The owner made the GitHub organisation `ikarita-dev`. The repository is
-  public at `github.com/ikarita-dev/ikarita`, with the branches `main` and
-  `development`.
-- Resolved the grilling ticket [Which licence?](/wayfinder/tickets/12-which-licence.md):
-  the double licence `MIT OR Apache-2.0`; the map of a repository belongs to
-  its owner; no agreement to sign for a contributor (D63–D65). The files
-  `LICENSE-MIT`, `LICENSE-APACHE` and `README.md` are new. Notes are on
-  tickets 13, 14 and 15.
-- Resolved the grilling ticket [How is freshness enforced?](/wayfinder/tickets/10-how-is-freshness-enforced.md):
-  the map is committed in `docs/ikarita/`; a git hook updates it at each
-  commit, which was the owner's idea; a check in CI is the guard; the
-  committed map depends only on the code (D66–D73). Notes are on tickets
-  13, 14 and 15.

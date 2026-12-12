@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the ikarita spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [ikarita, wayfinder, map]
-timestamp: 2026-12-12T13:46:02+09:00
+timestamp: 2026-12-12T13:54:27+09:00
 ---
 
 ## Destination
@@ -57,7 +57,11 @@ readers who know software but do not write code daily.
 - **Branches.** Each session starts a new branch from `development`, named
   `docs/<ticket-slug>`. It commits locally when the ticket is resolved, then
   asks the owner before it merges into `development` and before it deletes
-  the branch. Nothing is pushed unless the owner asks.
+  the branch. After each merge that the owner approves, `development` and
+  `main` are pushed with no new question; `main` follows `development`. A
+  ticket branch is never pushed.
+- **Log.** In [log.md](/log.md) the newest date is first. A new entry goes
+  at the end of the section of its date.
 - **Public repository.** Since 2026-12-12 the repository is public at
   `github.com/ikarita-dev/ikarita`, with the branches `main` and
   `development`. The research branches stay local. Do not write private
