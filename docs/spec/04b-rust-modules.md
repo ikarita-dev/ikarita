@@ -1,0 +1,251 @@
+---
+type: Spec
+title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
+description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+---
+
+This file is the second of four files on the Rust reader. It specifies the
+module tree of a crate, the module parts, the descriptions, and the files
+of each part. [The first file](/spec/04a-rust-reader.md) gives the rules
+for the whole reader, the crates and the words "test item" and
+"candidate" that this file uses.
+
+# Modules
+
+## The module tree
+
+The reader finds the modules of a crate from the root file of each target
+that counts, by `mod` items (D31). It runs these steps for each such
+target, in the order of [the stable names](/spec/02d-stable-names.md):
+the library target first, then the `bin` targets in byte order of `name`.
+
+1. Parse the root file. The root module of a target is the crate itself:
+   it is not a module part.
+2. Visit the items of the file in source order. Visit also the items inside
+   an inline module (`mod x { ... }`). Do not visit the items inside a
+   function body, an `impl` block, a trait or a macro call: a `mod` item
+   there is not a module of the tree, and its code belongs to the module
+   that contains the function.
+3. For each `mod` item that is not a test item and not a test module
+   (next section), make a module with the name of its identifier, without
+   a `r#` prefix. Its path is the path of the containing module and this
+   name. A module in its own file and a module written inside a file
+   (`mod x { ... }`) are both parts (D118).
+4. For a `mod x;` item (with no body), find its file with the table below.
+   If the file is in the tree, parse it and continue at step 2 with that
+   file. If no file is found, the module is not a part; add the entry
+   `Rust modules with no file`, with the place of the `mod` item.
+5. For a `mod x { ... }` item, continue at step 2 with its items, in the
+   same file.
+6. Do not follow a file that is already on the chain of files from the root
+   to this point (a loop by `#[path]`).
+
+The file of `mod x;`. Let F be the file that holds the item, D the folder of
+F, and i1…ik the inline modules around the item inside F, from the outside
+in (k = 0 when there is none). Let M be the **module folder** of F: M = D
+when F is a root file of a target, a file named `mod.rs`, or a file that a
+`#[path]` attribute gave; else M = D/`<file name of F without .rs>`. Let I
+= M/s1/…/sk, where each sj is the value of the `#[path]` attribute of the
+inline module ij, or else its name.
+
+| Item | File |
+| --- | --- |
+| `#[path = "p"] mod x;`, k = 0 | D/p |
+| `#[path = "p"] mod x;`, k > 0 | I/p |
+| `mod x;` | I/x.rs if it is in the tree, else I/x/mod.rs |
+
+Examples: in `src/lib.rs`, `mod orders;` gives `src/orders.rs` or
+`src/orders/mod.rs`. In `src/routes.rs`, `mod orders;` gives
+`src/routes/orders.rs`. In `src/routes.rs`, `mod admin { mod users; }`
+gives `src/routes/admin/users.rs`. In `src/a/b.rs`,
+`#[path = "c.rs"] mod c;` gives `src/a/c.rs`.
+
+The reader removes `.` and `..` from a path. A path that leaves the root of
+the tree gives no file. When both `x.rs` and `x/mod.rs` exist, the reader
+uses `x.rs`. The attribute `#[cfg_attr(..., path = "...")]` is not read.
+
+## Test modules
+
+A `mod` item is a **test module** when it has a `#[cfg(...)]` attribute
+whose condition needs `test`. The name of the module does not matter: a
+module with the name `tests` and no such attribute is in the real program,
+so it is a normal module. A condition needs `test` by these rules: `test`
+needs `test`; `all(a, b, …)` needs `test` when one of its parts needs it; `any(a, b, …)` needs `test` when
+each of its parts needs it; `not(…)` and each other form do not.
+
+A test module is not a part (D35, D118). The reader still finds its files
+with the table above, and puts each of them, and the files of the modules
+inside it, in `notOwned` as **test files**. It gives no other fact from
+them.
+
+## cfg conditions
+
+The reader does not evaluate `cfg` (D25). It treats each `mod` item as if
+its condition is true. So two items with the same name give one module
+path:
+
+```rust
+#[cfg(unix)]
+#[path = "imp_unix.rs"]
+mod imp;
+#[cfg(windows)]
+#[path = "imp_windows.rs"]
+mod imp;
+```
+
+The rule for one module path inside one target: **all `mod` items of the
+target that give the same module path are one part.** The part has the
+files of all of them. Its `code` and its description come from the first
+item, in the order of the steps above, that has one. The modules inside
+them are joined by the same rule. The example above gives one part
+`module:<crate key>::imp` with the files `src/imp_unix.rs` and
+`src/imp_windows.rs`.
+
+Across targets, the rules 5 and 6 of "Crates with a library and binaries"
+in [the stable names](/spec/02d-stable-names.md) apply: two modules with
+the same module path and a file in common are one part (a module `cli`
+that the library and a binary both declare with the file `src/cli.rs`);
+with no file in common, the module of the later target takes the crate
+key `<crate key>~<target name>`, and so does each module inside it. When
+modules of several targets are one part, its `code` and its description
+come from the first target, in the order of the targets, that gives one.
+
+## Other cases
+
+- **A `mod` line inside a macro call** (for example inside
+  `cfg_if::cfg_if! { ... }`): the reader does not see it, because a macro
+  call is a token tree that `syn` does not parse. Its file is not a
+  module. The entry `Rust code inside macro calls` says so.
+- **A file that no `mod` item reaches:** not a part. It belongs to the
+  part with the deepest folder that contains it (see "The files of each
+  part" below).
+- **A file that does not parse:** see the next section.
+
+## A file with a syntax error
+
+When `syn` cannot parse a file (a syntax error), the reader does not stop
+(see [the reader boundary](/spec/03a-reader-boundary.md)):
+
+1. The module of that file stays a part, with its file and its `code`, but
+   with no description, and with no relation, entry point, page or binding
+   from the content of the file.
+2. The reader reads the file as a token stream (`proc-macro2`). If that
+   works, it takes the `mod` items from the tokens: at the top level, and
+   inside the braces of a top-level `mod name { … }`, each sequence
+   `mod <identifier> ;` or `mod <identifier> { … }`, after optional
+   visibility tokens (`pub`, `pub(…)`). The attributes `#[…]` directly
+   before it are read by the normal rules (`cfg` for a test module,
+   `path`). The modules found this way are parts, by the normal rules, and
+   their files are parsed as usual. A `mod <identifier> { … }` found this
+   way is a module written inside a file, with its `span`; its doc
+   comments are not read.
+3. If the token stream also fails (a bracket that is not closed), or the
+   file is not UTF-8, the reader finds no module in that file. If it is a
+   root file, the crate has no modules from that target.
+4. In both cases the reader adds the entry `files with a syntax error`,
+   with the place of the file and a null line.
+
+## Module parts
+
+- **Kind:** `module`.
+- **Stable name:** `module:<crate key>::<module path>`, with `::` between
+  the names, for example `module:shop-api::routes::orders` (D34). A module
+  of a `bin` target has the same form: the name of the target is not in
+  it, except in the one case with `~` above
+  ([the stable names](/spec/02d-stable-names.md) owns this rule).
+- **Label:** the last name of the path, for example `orders`.
+- **Parent:** the module that contains it, or the crate.
+- **`code`:** for a module in its own file, `{ path: <file of its first
+  mod item>, line: null }`. For a module written inside a file,
+  `{ path: <file>, line: <line of the word mod> }` (D28).
+- **`span`:** null for a module in its own file. For a module written
+  inside a file: `{ path: <file>, firstLine, lastLine }`, from the first
+  line of its attributes and doc comments to the line of its closing brace
+  (see "The span of a module written inside a file" in
+  [the parts](/spec/02a-parts.md)).
+
+# Descriptions
+
+The description is the doc comment as written in the code (D52). The
+reader reads the doc attributes that `syn` gives: `///` and `/** */` are
+outer `#[doc]` attributes, `//!` and `/*! */` are inner `#![doc]`
+attributes. An explicit `#[doc = "..."]` or `#![doc = "..."]` counts when
+its value is a string literal. A value that is a macro call, for example
+`#![doc = include_str!("../README.md")]`, does not count.
+
+**A module:** the inner doc attributes at the top of its file, or inside
+its braces for an inline module. If it has none: the outer doc attributes
+on its `mod` item. Else no description.
+
+**A crate:** two texts, both given by the reader (D117):
+
+- the **Cargo description**: `packages[].description`, with the place
+  `{ path: <Cargo.toml>, line: <line of the key description> }`;
+- the **root doc comment**: the inner doc attributes at the top of the
+  root file of its main target.
+
+The reader gives them in `cargoDescription` and `docComment`. The box
+shows the Cargo description, or the first sentence of the root doc comment
+when there is no Cargo description. The card shows both (D117). The core
+cuts the first sentence (see
+[the content of a part](/spec/02b-part-content.md)).
+
+To make one text from a set of doc attributes:
+
+1. Take the string values of the attributes, in source order.
+2. Split each value into lines at each `\n`, and put all lines in one list.
+3. For a value from a block comment (`/** */`, `/*! */`): remove from the
+   start of each of its lines the white space and one `*` when every
+   non-blank line of that value starts with them.
+4. Remove the white space that all non-blank lines have at their start
+   (the same number of characters in each line).
+5. Remove the white space at the end of each line. Remove blank lines at
+   the start and at the end.
+6. Join the lines with `\n`. If the text is empty, there is no
+   description (`null`).
+
+The `place` of a description is the file and the line of its first doc
+attribute.
+
+# The files of each part
+
+The core computes the `files` of each part (see "The files of a part" in
+[the content of a part](/spec/02b-part-content.md), which also gives the
+rule for each other file of a folder). The reader gives only these facts:
+
+| Part | `ownFiles` | `folder` |
+| --- | --- | --- |
+| a module in its own file | its files (one file, or more by the rule for one module path) | its module folder: the folder where the files of its child modules are (`src/routes/` for `src/routes.rs` or `src/routes/mod.rs`) |
+| a module written inside a file | none | null |
+| a crate | its `Cargo.toml` and the `src_path` of each library and `bin` target | the folder of its `Cargo.toml` |
+
+`notOwned` holds the test files, the `src_path` of each `test`,
+`example`, `bench` and `custom-build` target, and each file in the folders
+`tests`, `examples` and `benches` of a crate folder. Paths are relative,
+in byte order.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D25 | Modules (no `cfg`, no macro expansion) |
+| D28 | Module parts (`code`); Descriptions (`place`) |
+| D31 | The module tree |
+| D34 | Module parts (stable name) |
+| D35 | Test modules; The files of each part (`notOwned`) |
+| D52 | Descriptions |
+| D117 | Descriptions (a crate) |
+| D118 | The module tree; Test modules; Module parts (`span`) |
+
+# Related
+
+- [The parts](/spec/02a-parts.md)
+- [The content of a part](/spec/02b-part-content.md)
+- [The stable names](/spec/02d-stable-names.md)
+- [The reader boundary](/spec/03a-reader-boundary.md)
+- [The Rust reader: files, cargo, crates](/spec/04a-rust-reader.md)
+- [The Rust reader: relations](/spec/04c-rust-relations.md)
+- [The change view](/spec/13-change-view.md)

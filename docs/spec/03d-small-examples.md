@@ -1,0 +1,153 @@
+---
+type: Spec
+title: "ikarita v0 spec — the smaller example repositories"
+description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+---
+
+This file lists the smaller example repositories of v0, each with what it
+proves. Together with `example-shop` and `example-fleet` in
+[Example repositories](/spec/03b-example-repositories.md), it is the
+complete list of the example repositories of v0 (D77). The form of an
+example and the way that the tests compare it are in
+[Example repositories](/spec/03b-example-repositories.md).
+
+A reader file names the examples that it needs by the names of this list.
+A reader file that needs a new case adds it here. No case has two names.
+
+# Names
+
+Each case below has its own small example. The name starts with the
+reader (`rust`, `go`, `wrangler`), with `mixed` for more than one reader,
+or with `places` for a case of the places of the boxes and the lines. The
+example of a pattern is `<reader>-pattern-<identifier>` (D79), and each
+pattern of v0 has one (D106).
+
+# The Rust reader
+
+| Example | What it proves |
+| --- | --- |
+| `rust-one-crate` | A repository with one crate (one package as its own root, with `src/lib.rs` and `src/main.rs`): level 1 has one code part. |
+| `rust-lib-and-bins` | The crate `shop-cli`: `src/lib.rs` has `mod args; mod cli; mod plan;`, `src/main.rs` has `mod cli; mod commands;`, and `src/bin/shop-migrate.rs` has `mod plan;`. It gives `module:shop-cli::args`, `module:shop-cli::commands`, one part `module:shop-cli::cli` (the file `src/cli.rs` in common), `module:shop-cli::plan`, and `module:shop-cli~shop-migrate::plan` (a library and a binary with the same module name and different files). |
+| `rust-bin-only` | Two crates with binaries and no library: in one, the main target is the `bin` target with `src/main.rs`; in the other (no `src/main.rs`), the first `bin` target in byte order of `name`. |
+| `rust-module-files` | `x.rs`, `x/mod.rs`, both of them (`x.rs` wins), a file that no `mod` reaches (it belongs to the part with the deepest folder), a module with no file (the entry `Rust modules with no file`), a loop by `#[path]`. |
+| `rust-inline-module` | `mod x { mod y { … } }` with its `span`, `mod admin { mod users; }` (a module inside a module written inside a file), a module with `#[path]`, and a module name with `r#`. |
+| `rust-cfg-modules` | Two `mod imp;` with `cfg` and `#[path]`: one part with two files. |
+| `rust-tests-not-parts` | `#[cfg(test)] mod tests`, `#[cfg(all(test, unix))]`, a module `tests` with no `cfg` (a normal module), `tests/`, `examples/`, `benches/`, `build.rs`: no parts, files in `notOwned`. |
+| `rust-workspace` | A virtual manifest with a glob in `members`, an excluded package (a second workspace), a package that its workspace does not include (the entry `Cargo packages under a workspace that does not include them`), a package in `examples/`, a test-only package, a `Cargo.toml` in `target/` and in `vendor/` (skipped); path, workspace, renamed, optional, target-specific, dev and build dependencies. |
+| `rust-same-package-name` | Two workspaces with a crate `xtask` each: the `@<folder>` keys. |
+| `rust-outputs` | One crate for each output and for each pair of outputs of the Rust reader. |
+| `rust-uses` | `use` lines and paths: `crate`, `self`, `super`, crate names with `-` and `_` and a rename, groups, globs, `as`, `pub use`, paths in types and expressions, a path in a macro call, edition 2015 with `extern crate`; the deepest part, an item that stops at its module, several facts for one pair, no relation to a containing part. |
+| `rust-descriptions` | The first sentence: an abbreviation, a code span, a heading, an empty first line, a link, no end sign; each doc comment form, also block comments; `///` on a `mod` item; `include_str!`; a missing description; a crate with and with no `description` in `Cargo.toml`. |
+| `rust-syntax-error` | A file with a syntax error that declares modules: the token scan finds them, the entry `files with a syntax error`, the other facts stay. A file with a bracket that is not closed: no module from it. |
+| `rust-broken-manifest` | A `Cargo.toml` that `cargo metadata` refuses: the error, no map. |
+
+# The Rust patterns
+
+| Example | What it proves |
+| --- | --- |
+| `rust-pattern-axum-route` | The pattern `axum-route`: routes, several methods, `.nest` with a literal router and with a function, a path that is not a string literal. |
+| `rust-pattern-worker-event` | The pattern `worker-event`: `#[event]` handlers, `worker::Router` routes, binding names as string literals and not. |
+| `rust-pattern-rmcp-tool` | The pattern `rmcp-tool`: `#[tool]` with and with no `name`. |
+| `rust-pattern-clap-command` | The pattern `clap-command`: a root with no subcommands, nested subcommands, `name`, `rename_all`, `flatten`, `skip`, an optional subcommand, an enum in a different file. |
+| `rust-pattern-tauri-command` | The pattern `tauri-command`: `#[tauri::command]`, and `#[command]` after `use tauri::command`. |
+| `rust-pattern-askama-template` | The pattern `askama-template`: templates with `path`, and one with `source`. |
+
+# The Go reader
+
+| Example | What it proves |
+| --- | --- |
+| `go-root-module` | `go.mod` in the root folder: `go-module:.`, its label from the module path, the root package `go-package:.` with label `.`. |
+| `go-nested-modules` | A Go module inside the folder of a different Go module; the ownership of the files. |
+| `go-test-only-package` | A folder with only `_test.go` files, and an external test package (`package x_test`): no parts, their files in `notOwned`, their imports no relation. |
+| `go-descriptions` | A package doc comment, a missing one, a Go module with and with no root package (D112); doc comments in two files, a `//go:build` line with and with no blank line after it, a `//go:generate` line inside the comment, a `/* */` comment, a `// Package x` line. |
+| `go-broken-manifest` | An invalid `go.mod`: the error, no map. |
+| `go-build-constraints` | `x_darwin.go` (an own file of its package, no relation from it), a folder with only `x_darwin.go` (no part, the entry `Go code that build constraints exclude for linux/amd64` with its place), a cgo file (a built file, in `CgoFiles`), a folder with only a cgo file (a part), a `//go:build ignore` file, `x_darwin_test.go` (not owned). |
+| `go-skipped-folders` | `vendor/`, `testdata/`, `node_modules/`, `target/`, `.hidden/` and `_examples/`, each with a `go.mod` or a Go file: no parts; no part owns the files of the five first folders, and the files of `_examples/` belong to a part by the folder rule. |
+| `go-imports` | An import inside the Go module, an import of a second Go module with a `go.work` and no `require`, the standard library, a third-party module that is not in the module cache, blank, dot and alias imports, `import "C"`, test imports, an external test package, one file with two imports of one package (one fact), two `go.mod` with the same module path (ambiguous: the entry `Go imports of a path that two Go modules of the repository give`). |
+| `go-syntax-error` | A syntax error after the imports, in the imports, in the package clause, and a file that is not UTF-8: the entry `files with a syntax error`, the package stays a part. |
+| `go-two-package-names` | A folder with `package alpha` and `package beta`: one part, and the entry `Go files with a second package name in one folder`. |
+| `go-module-no-packages` | A `go.mod` with no Go file: a Go module with no part inside. |
+| `go-tags` | An import of each entry of the list of tags, also with a major version and a sub-package (`chi/v5/middleware`). |
+
+# The Go patterns
+
+| Example | What it proves |
+| --- | --- |
+| `go-pattern-net-http-route` | The pattern `net-http-route`: `http.HandleFunc` and `http.Handle`; a mux as a parameter, from `http.NewServeMux`, from `&http.ServeMux{}` and from a function of the package; `http.DefaultServeMux`; a method as written (`get /x` gives `get`), a host, no method (`ANY`); a pattern that is not a string literal and one with no `/` (the entry); a mux that the receiver rule does not know. |
+| `go-pattern-chi-route` | The pattern `chi-route`: `Get` to `Trace`; `Method` and `MethodFunc` with a method in lowercase; `Handle` with and with no method; `Route` and `Mount` prefixes, nested; `Group`; `With`; a `/` under a prefix; a pattern that is not a string literal or that does not start with `/` (the entry); `Mount` of a router from a function (no prefix). |
+| `go-pattern-cobra-command` | The pattern `cobra-command`: a package-level `var`, a constructor, a local name; `AddCommand` with several children; a child that cannot be resolved (the entry); a command with no `Use` (the entry); a parent with no `Run` (not an entry point) and one with `Run`; a command added to two parents; a loop; a command of a different Go package (a root of its own). |
+
+# The Wrangler reader
+
+| Example | What it proves |
+| --- | --- |
+| `wrangler-all-kinds` | One TOML file with one entry of each kind: a D1 database, an R2 bucket, a KV namespace, a queue with a producer and a consumer, and a Durable Object. |
+| `wrangler-same-resource` | Two Wrangler files (one TOML, one JSONC) that bind the same D1 database with two binding names: one part. |
+| `wrangler-environments` | A different database name in an environment; a resource declared only in environments; an environment with no entries of a kind (no inheritance). |
+| `wrangler-broken-file` | A TOML file that does not parse: the error, no map. |
+| `wrangler-file-preference` | `wrangler.json`, `wrangler.jsonc` and `wrangler.toml` in one folder: only `wrangler.json` is read, and one entry for each of the two others; a `wrangler.json` with comments and a trailing comma; a byte order mark; CR LF lines. |
+| `wrangler-skipped-folders` | Wrangler files in `examples/`, `node_modules/`, `.wrangler/` and `tests/`: no parts. |
+| `wrangler-wrong-type` | A `binding` that is a number: `BrokenManifest`, no map. |
+| `wrangler-duplicate-binding` | Two D1 entries with the binding `DB` in one scope: `BrokenManifest`, no map. |
+| `wrangler-env-cross` | The environment of Worker A uses the top-level database of Worker B; a queue consumer of the name of an environment. |
+| `wrangler-kv-identity` | The same KV `id` with two binding names (one part); two `id`s with one binding name in two Workers (`@<folder>`); a KV entry with no `id`. |
+| `wrangler-durable-objects` | A `script_name` that a Wrangler file of the tree has (also the name of an environment), one that no file has, and the same `class_name` in two Workers. |
+| `wrangler-missing-names` | A D1 entry with no `database_name`, an R2 entry with no `bucket_name`, and a named D1 database whose name is the binding name of the first (the qualifier). |
+| `wrangler-not-read` | Each key of "What the reader does not read" of [The Wrangler reader](/spec/06a-wrangler-reader.md), at the top level and in an environment. |
+
+# More than one reader
+
+| Example | What it proves |
+| --- | --- |
+| `mixed-root-folder` | `Cargo.toml` and `go.mod` in the same root folder: the order of ownership of the files. |
+| `mixed-binding-join` | The Workers `workers/a` and `workers/b` each bind `DB`, to `d1:db-a` and to `d1:db-b`; a library that only `workers/a` uses (`d1:db-a` only); a library that both use (both); a crate that no Worker uses (both: all candidates); a binding `NOT_BOUND` with no data store (no relation, and the entry `binding names with no data store in a Wrangler file`). It tests the join by folder of [The core](/spec/07a-core-map.md). |
+
+# The places
+
+Each example is one Cargo workspace with library crates only, so that only
+the case of the places changes. An example of a removed part or line is a
+pair: `<name>-before` is the same repository at an earlier time, and the
+test compares the map of `<name>` with the map of `<name>-before`, as for
+`example-shop-before` (see "Tests" in
+[The places: lines](/spec/08b-places-lines.md)).
+
+| Example | What it proves |
+| --- | --- |
+| `places-one-box` | One crate with no modules: a level with one box and no line. |
+| `places-cycle` | One crate with two modules that use each other by `use` lines (Cargo refuses a cycle of crates): a cycle in a level. |
+| `places-wide-rank` | Eight crates that use nothing: a level with more than 6 parts of one rank. |
+| `places-open-no-outside` | A crate with modules, and no relation between them and a part outside the crate: an open part with no outside part. |
+| `places-six-outside` | A crate `core` with modules, and six other crates that each use a module of `core`: an open part with 6 outside parts of the band `uses-level`. |
+| `places-removed-part`, `places-removed-part-before` | The before example has one more crate: a removed part. |
+| `places-removed-line`, `places-removed-line-before` | The before example has a Cargo dependency between two crates that the other example does not have: a removed line between two parts of now. |
+
+# A missing command
+
+A missing command is not an example repository: a test runs the tool with
+a `PATH` that has no `cargo` (or no `go`) on `example-shop`, and checks the
+message and that no map was made. A `go` directive newer than the
+installed `go` is not an example either: the message names the installed
+version, so the expected text would depend on the computer.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D77 | The introduction |
+| D79 | Names; The Rust patterns; The Go patterns |
+| D106 | The Rust patterns; The Go patterns |
+| D112 | The Go reader (`go-descriptions`) |
+
+# Related
+
+- [Example repositories](/spec/03b-example-repositories.md)
+- [The patterns](/spec/03c-patterns.md)
+- [The Rust reader: files, cargo, crates and tags](/spec/04a-rust-reader.md)
+- [The Go reader: patterns](/spec/05c-go-patterns.md)
+- [The Wrangler reader](/spec/06a-wrangler-reader.md)
+- [The core](/spec/07a-core-map.md)
+- [The places: rows](/spec/08a-places-rows.md)
+- [The places: lines](/spec/08b-places-lines.md)

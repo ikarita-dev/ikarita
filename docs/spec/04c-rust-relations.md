@@ -1,0 +1,204 @@
+---
+type: Spec
+title: "ikarita v0 spec — the Rust reader: relations"
+description: "How the Rust reader of ikarita v0 makes the relations: Cargo dependencies, use lines and paths in Rust code with the resolution of a path by its text, and binding names."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+---
+
+This file is the third of four files on the Rust reader. It specifies the
+three facts in Rust code that make the relation "A uses B": a Cargo
+dependency, a `use` line or a path, and a binding name (D45). The parts
+are in [the first file](/spec/04a-rust-reader.md) and
+[the second file](/spec/04b-rust-modules.md).
+
+# Relations
+
+The reader gives facts, not relations: each `UsesFact` has `from`, `to`
+(or `toName`), `fact` and `place` (D28). `from` and `to` are the two
+deepest parts that the fact names (D50). For one `from`, one `to` (or one
+`toName`), one `fact` and one file, the reader gives one `UsesFact`: the
+one with the lowest line. The core merges the facts into one relation for
+each pair, with `exact` and `found` (D48), as
+[the content of a part](/spec/02b-part-content.md) says. The reader does
+not choose between an exact and an approximate fact. The core shows the
+relations on the parts that contain them.
+
+## Cargo dependencies
+
+Exact, `fact: "cargo-dependency"` (D45).
+
+1. For each crate A and each entry of its `dependencies[]` with
+   `kind: null` (a normal dependency):
+2. If the entry has a `path`, and the folder of a crate B is that path,
+   then A uses B. An entry with no `path` (a registry or a git source) is
+   never a crate of this repository, also when its name is the same.
+3. Optional dependencies and dependencies under
+   `[target.'cfg(...)'.dependencies]` count. `cfg` and features are not
+   evaluated.
+4. A renamed dependency (`x = { package = "shop-b", ... }`) counts. The
+   rename matters only for the names in the code (next section).
+5. Dependencies with `kind: "dev"` or `kind: "build"` do not count, because
+   tests and build scripts are not parts (D35).
+6. Several entries for the same B give one `UsesFact`, because they are
+   in one file.
+7. The `place` is `{ path: <Cargo.toml of A>, line: <line of the key> }`:
+   the lowest line of a key of B in a table of normal dependencies:
+   `[dependencies]` (also in the forms `[dependencies.x]` and
+   `dependencies.x = ...`) or a `[target.*.dependencies]` table. The key
+   is the `rename` when there is one, else `name`. The reader finds the
+   line with the TOML parser `toml_edit`, which keeps the position of each
+   key (see [the reader boundary](/spec/03a-reader-boundary.md)). If it
+   does not find the key, `line` is `null`.
+
+## use lines and paths in Rust code
+
+Approximate, `fact: "use-line"` for a path in a `use` item and
+`fact: "path"` for each other path (D45, D48). The reader
+resolves by the text only. There is no type-check and no macro expansion.
+
+**The names of the crates in the code.** For a target T of crate A, the
+**crate names** are:
+
+- for each normal dependency of A on a crate B of this repository (rule
+  above) that has a library target: the `rename` with each `-` changed to
+  `_`, or else the `name` of the library target of B (Cargo gives it with
+  `_`, for example `shop_core`);
+- for a `bin` target, when A has a library target: the `name` of the
+  library target of A, which names A itself;
+- for each `extern crate x as y;` in the root file of T, where x is a crate
+  name: also y.
+
+**The paths that the reader visits** in the code of a module M (its own
+items, as in step 2 of "The module tree" in
+[the modules](/spec/04b-rust-modules.md), without test items):
+
+- each `use` item, also inside a function body;
+- each path in an expression, a type, a pattern, a trait bound, an `impl`
+  line (the trait and the type), a generic argument, and the path of a
+  macro call (`shop_core::price!(...)`), when the path has two names or
+  more, or starts with `::`.
+
+It does not visit: the paths inside attributes and derive lists, and the
+tokens inside a macro call. A path with one name outside a `use` item
+gives nothing new, so the reader skips it.
+
+**`use` items** expand into paths: `use a::{b, c::d, self};` gives `a::b`,
+`a::c::d` and `a`. `use a::b::*;` gives `a::b`. `use a::b as c;` gives
+`a::b`. The reader processes the `use` items of M in source order and keeps
+an **alias table** for M: for each `use` path that does not end in `*`, the
+last name (or the name after `as`, except `_`) points to the resolved path.
+
+**The resolution of one path** P = s1::s2::…::sn, found in module M of
+target T of crate A:
+
+1. Find the start:
+   - `crate`: the root of T in A; the rest is s2…sn.
+   - `self`: M; the rest is s2…sn.
+   - `super`: the module that contains M, one step for each `super`. Past
+     the root: no relation.
+   - A leading `::` in edition 2018 or later: s1 must be a crate name. In
+     edition 2015: the root of T.
+   - s1 is in the alias table of M: replace s1 with the resolved path of
+     the alias, and start again at step 1.
+   - s1 is the name of a module inside M: that module; the rest is s2…sn.
+   - s1 is a crate name: the root of that crate B; the rest is s2…sn.
+   - Edition 2015 and P is in a `use` item: the root of T; the rest is
+     s1…sn.
+   - Else (the standard library, a third-party crate, a type, a local
+     name): no relation.
+2. From the start, take each next name of the rest while it is the name of
+   a module inside the current one. Stop at the first name that is not.
+   The result is the **deepest module that the text names and that
+   exists**. A test module is not a module for this walk.
+3. `to` is the part of that module, or the crate when the walk stays at a
+   root.
+4. `from` is the part of M (the crate when M is a root).
+5. Give no fact when `to` is `from` (a path to an item of the same
+   module), or when one of them contains the other (see below).
+
+The edition is the `edition` of the target in the result of `cargo`.
+
+**Containment gives no relation.** A part and a part inside it are never on
+the same level of the map, and the change view already marks a part when a
+part inside it changes (D44). A relation between them would only be a line
+from a box to the frame around it. So the reader gives no fact from a
+part to itself, to a module or crate that contains it, or to a module
+inside it. The core also drops such a fact if it gets one.
+
+**One fact for each file.** For one `from`, one `to` and one `fact`, the
+reader gives one `UsesFact` for each file: the one with the lowest line.
+A `use-line` fact and a `path` fact for the same pair are two facts.
+
+**A path into a different crate.** A path in a module of crate A that
+resolves into crate B gives a fact from that module to the deepest
+module of B that the text names, or to the crate B (D45). Example:
+`use shop_core::money::Money;` in `module:shop-api::routes` gives
+`module:shop-api::routes` uses `module:shop-core::money`.
+
+**What this resolution misses**, which a type-check would find. The
+entries `Rust relations through a re-export, a glob import or a method
+call`, `which Rust code a cfg condition or a feature turns off` and
+`Rust code inside macro calls` say so (see
+[the patterns](/spec/04d-rust-patterns.md)):
+
+- A re-export is not followed. `shop_core::Money`, which `shop_core`
+  re-exports from its module `money` with `pub use money::Money;`, gives
+  a relation to `crate:shop-core`, not to `module:shop-core::money`.
+- A name that comes from a glob (`use a::*;`) is not in the alias table.
+- A local item or variable that has the same name as a crate name or an
+  alias gives a wrong relation.
+- Paths inside a macro call, and paths that a macro makes, are not seen.
+- A method call (`store.save()`) has no path, so it gives no relation.
+
+## Binding names
+
+Exact, `fact: "binding"` (D45, D48). This rule applies only in a crate
+with a normal dependency on `worker`.
+
+1. Visit each method call `<receiver>.<method>(<one argument>)` in the code
+   of each module and root file (without test items), where `<method>` is
+   one of: `d1`, `bucket`, `kv`, `queue`, `durable_object`. The receiver is
+   not checked: it is often `env`, `ctx` or `ctx.env`.
+2. If the argument is a string literal, give a `UsesFact` with
+   `from: <the deepest part that contains the call>` and
+   `toName: { type: "binding", kind: <kind>, name: <the text of the
+   literal> }`. The `kind` comes from the method: `d1` gives `d1`,
+   `bucket` gives `r2`, `kv` gives `kv`, `queue` gives `queue` and
+   `durable_object` gives `durable-object`. The `place` is the line of the
+   literal. The core joins the name with the
+   binding of a data store that the Wrangler reader gives (D78); see
+   [the core](/spec/07a-core-map.md).
+3. If the argument is not a string literal (a constant, a variable, a
+   `format!`), give no fact and add the entry `binding names that are not
+   a string literal`, with the place of the call (the line of the name of
+   the method).
+4. Several calls in one file with the same `from`, the same kind and the
+   same name give one `UsesFact`, with the lowest line.
+
+The names of these methods come from `worker::Env` of the `worker` crate:
+`d1` (D1 database), `bucket` (R2 bucket), `kv` (KV namespace), `queue`
+(queue) and `durable_object` (Durable Object). `worker::RouteContext` has
+the same names, except `queue`.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D28 | Relations (`place`) |
+| D35 | Cargo dependencies (no dev or build dependencies) |
+| D44 | use lines and paths (containment) |
+| D45 | Relations |
+| D48 | Relations (the core makes `exact` and `found`) |
+| D50 | Relations (the deepest parts) |
+| D78 | Binding names |
+
+# Related
+
+- [The content of a part](/spec/02b-part-content.md)
+- [The reader boundary](/spec/03a-reader-boundary.md)
+- [The Rust reader: files, cargo, crates](/spec/04a-rust-reader.md)
+- [The Rust reader: modules](/spec/04b-rust-modules.md)
+- [The Wrangler reader: data stores](/spec/06b-wrangler-stores.md)
+- [The core](/spec/07a-core-map.md)

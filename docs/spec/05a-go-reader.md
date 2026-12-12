@@ -1,0 +1,304 @@
+---
+type: Spec
+title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages"
+description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+---
+
+This file is the first of three files on the Go reader. It specifies how
+the reader finds its files, the calls of `go`, the Go modules and Go
+packages with their outputs and files, a file that does not parse, and the
+rules of sameness.
+[The Go reader: descriptions, relations and tags](/spec/05b-go-content.md)
+and [The Go reader: patterns](/spec/05c-go-patterns.md) specify the rest:
+the entry-point patterns, the entries of "what the map did not look for"
+and the example repositories that this reader needs.
+
+These files do not specify the reader boundary, the shape of a fact or the
+map data. [The reader boundary](/spec/03a-reader-boundary.md),
+[The parts](/spec/02a-parts.md), [The stable names](/spec/02d-stable-names.md)
+and [The content of a part](/spec/02b-part-content.md) specify them. The
+core joins, sorts and draws (D76).
+
+# Rules for the whole reader
+
+- The reader identifier is `go`. It reads only the files of the list that
+  the core gives (see [The reader boundary](/spec/03a-reader-boundary.md)).
+  When `go` reports a file that is not in the list (for example a file
+  that git ignores), the reader drops it.
+- It never builds the code, never uses the network and writes no file
+  (D59). The only program that it runs is `go`, through the command
+  runner of the core, with the two calls below (D56).
+- It parses Go files with the crate `tree-sitter-go` (version 0.25, licence
+  MIT) and the crate `tree-sitter` (licence MIT). Reasons: `go list` gives
+  no line of an import and only the first sentence of a doc comment; the
+  patterns need a full syntax tree; the parser is Rust code inside the
+  binary (D75), needs no Go toolchain, and gives a tree also for a file
+  with an error. The tree-sitter node names in these files are the names
+  of that grammar (`import_spec`, `call_expression`, `composite_literal`,
+  …).
+- A parse is a parse only: no type-check (D25).
+- A file **does not parse** when it is not valid UTF-8, or when the root
+  node of its tree has an error (`has_error()`). Such a file gives no fact
+  from its content (see "A file that does not parse").
+- "Byte order" is the order of the UTF-8 bytes. A line number starts at 1.
+- A **string literal** is an `interpreted_string_literal` or a
+  `raw_string_literal`. Its value is decoded by the rules of Go (for
+  example `\t`, `\"`, `\x41`, `é`). Any other expression, also a
+  constant name or a `+` of two literals, is not a string literal.
+
+# How the reader finds its files
+
+The reader finds the Go modules itself (D18).
+
+1. A **candidate** is each file with the exact name `go.mod` in the list,
+   except a file in a skipped folder (see "Skipped folders" in
+   [The reader boundary](/spec/03a-reader-boundary.md)) and a file with a
+   folder in its path whose name starts with `_`, which the Go reader also
+   skips, as `go` does in `./...`. Reason: these folders hold copies of
+   third-party code, test data, build output and examples (D35). A path
+   that the Go reader skips is a **skipped path** in these files.
+2. When there is no candidate, the reader gives no fact and does not run
+   `go` (D59).
+3. Each candidate is one **Go module**. The **module folder** is the folder
+   of its `go.mod`. The reader handles the Go modules in byte order of the
+   path of their `go.mod`.
+
+These cases follow:
+
+| Case | Result |
+| --- | --- |
+| `go.mod` in the root folder | The Go module `go-module:.`. |
+| A Go module inside the folder of a different Go module (nested) | Two Go modules, both on level 1 (D31). `go list ./...` of the outer one does not enter the folder of the inner one, so each package belongs to the Go module of the nearest `go.mod` above it. |
+| `go.work` | Not read. The runner sets `GOWORK=off`, so each Go module is read alone, with only its own `go.mod`. An import of a package of a different Go module of the repository is still a relation (see [the relations](/spec/05b-go-content.md)); `go` reports it as an error, which the reader ignores. The `go.work` file belongs to a part by the folder rule of the core. |
+| A `vendor` or `testdata` folder | Not read: `./...` skips it, and `GOFLAGS=-mod=readonly` makes `go` use the module cache, not `vendor`. No part owns its files (see [The content of a part](/spec/02b-part-content.md)). |
+| A folder whose name starts with `.` or `_` | Not read: `./...` skips it. No part. |
+| A `node_modules` or `target` folder | `./...` enters it, but it is a skipped path: the reader ignores each package in it (step 4 of the next section). No part owns its files. |
+| A `go.mod` in a skipped path | Not a Go module (step 1). |
+
+# The calls of go
+
+For each Go module, the reader runs exactly these two commands, in this
+order, through the command runner. The working folder is the module folder.
+The runner sets the environment variables and the time limit of 60 seconds
+for each run (see [The command runner](/spec/03e-command-runner.md)). The
+reader sets no variable itself.
+
+```text
+go list -m -json
+go list -e -json=ImportPath,Name,GoFiles,CgoFiles,IgnoredGoFiles,TestGoFiles,XTestGoFiles ./...
+```
+
+1. The first call gives one JSON object. The reader uses only `Path`, the
+   **module path**. When the call ends with a code that is not 0, or
+   `Path` is missing or empty, the reader fails with `BrokenManifest`
+   (`path`: the `go.mod`, `line`: null).
+2. The second call gives a **stream of JSON objects**, one for each
+   package, one after the other, not one JSON array. The reader reads them
+   one by one until the end of the output. An empty output is a Go module
+   with no package; `go` then prints a warning on standard error and ends
+   with 0, which is not an error. When the call ends with a code that is
+   not 0, or an object is not valid JSON, the reader fails with
+   `CommandFailed`.
+3. The reader uses only the seven fields of the call. A missing field is
+   an empty value. The field list keeps each absolute path of the computer
+   (`Dir`, `Root`, `Target`, `Module.Dir`) out of the output.
+4. The **short path** of a package is its `ImportPath` without the module
+   path and the `/` after it, or `.` when `ImportPath` is the module path.
+   An object whose `ImportPath` does not start with the module path is
+   ignored. The **package folder** is the module folder joined with the
+   short path (`.` joined with a path is that path). An object whose
+   package folder is in a skipped path is ignored.
+5. Each name in the five file lists is a file name in the package folder.
+
+What these calls do, measured with go 1.27.2 on macOS with this
+environment, in a temporary module:
+
+- They build nothing, use no network and write no file in the tree: no
+  `go.sum`, and no change of `go.mod`, also when `go.mod` is not tidy.
+- A `require` of a module that is not in the module cache, or an import
+  that no `require` gives: the call ends with 0. The package is still in
+  the output with its `GoFiles` and its imports. `go` adds `DepsErrors`
+  and `Incomplete`; the reader does not read them.
+- A syntax error after the imports of a file: `go list` does not see it
+  (it reads only the package clause and the imports). A syntax error in
+  the imports or the package clause: the package is still in the output,
+  with the file in `GoFiles` and in `InvalidGoFiles`, and with `Error`.
+- A `go` directive newer than the installed `go` (for example `go 1.99`):
+  both calls end with 1 and the message
+  `go: go.mod requires go >= 1.99 (running go 1.27.2; GOTOOLCHAIN=local)`.
+  So the reader fails with `BrokenManifest`. A `toolchain` line alone
+  gives no error.
+- A folder with only `_test.go` files: in the output, with only
+  `TestGoFiles` or `XTestGoFiles`.
+- `x_darwin.go` and a file with `//go:build ignore` are in
+  `IgnoredGoFiles`. A file with `import "C"` is in `CgoFiles`, because
+  the runner sets `CGO_ENABLED=1`, and `go list` runs no C compiler for
+  it. A folder in which build constraints exclude each Go file is not in
+  the output of `./...`.
+- The output is sorted by `ImportPath`. The reader does not rely on this.
+
+## When go is missing
+
+When the runner gives `MissingCommand` for `go`, the reader fails with this
+message, and the tool writes no partial map (D59):
+
+```text
+ikarita needs the command "go" to read the Go code of this repository, and it is not installed. Install Go from https://go.dev/dl and run the command again.
+```
+
+## When a call of go fails
+
+The message of `BrokenManifest` or `CommandFailed` is:
+
+```text
+ikarita could not read <relative path of the go.mod> with "<call>":
+<standard error of go>
+```
+
+`<call>` is `go list -m` for the first call and `go list` for the second.
+In the standard error, the reader removes the absolute root of the tree,
+as "Errors that stop the tool" in
+[The reader boundary](/spec/03a-reader-boundary.md) says (on macOS `go`
+can write `/private/var/…` for `/var/…`). The tool writes no partial map
+(D59). [The commands](/spec/10-commands.md) shows the message.
+
+# Go modules
+
+Each Go module is one part (D31, D33).
+
+| Field | Value |
+| --- | --- |
+| kind | `go-module` |
+| stable name | `go-module:<module folder>` (see [The stable names](/spec/02d-stable-names.md)) |
+| label | the module folder; for the root folder, the module path (D31) |
+| parent | none (level 1) |
+| outputs | none (an empty list) |
+| `code` | the `go.mod`, line null |
+| `span` | null |
+| tags, entry points, pages, facts | none |
+| `docComment` | the `docComment` of its root package, the package whose short path is `.`; null when it has no root package (D112) |
+
+# Go packages
+
+Each package of a Go module that has at least one **built file** is one
+part (D31). The files of one package, each only when it is in the list of
+files:
+
+| Name | Files |
+| --- | --- |
+| built files | the names in `GoFiles` and `CgoFiles` |
+| files of other systems | the names in `IgnoredGoFiles` that do not end in `_test.go` |
+| test files | the names in `TestGoFiles` and `XTestGoFiles`, and the names in `IgnoredGoFiles` that end in `_test.go` |
+
+| Field | Value |
+| --- | --- |
+| kind | `go-package` |
+| stable name | `go-package:<package folder>` (see [The stable names](/spec/02d-stable-names.md)) |
+| label | the short path; `.` for the root package (D31) |
+| parent | its Go module; all packages of a Go module are one flat list (D31) |
+| outputs | `["binary"]` when `Name` is `main`, else `["library"]`, also when `Name` is empty (D36) |
+| `code` | the first file that gives the package doc comment (see [the descriptions](/spec/05b-go-content.md)); else the first built file in byte order; line null |
+| `span` | null |
+
+These cases follow:
+
+- `cmd/<name>` with `package main` is a `binary`; `internal/…` is a
+  normal package. The short path shows both (D31).
+- A folder with only test files is not a part (D35). Its test files are
+  in `notOwned`.
+- A `_test.go` file and an external test package (`package x_test`) are
+  not parts. Their files are in `notOwned`. Their imports are not
+  relations.
+- A folder in which build constraints exclude each Go file (only
+  `x_darwin.go`, only `//go:build ignore`) is not in the
+  output of `go`, so it is not a part. The reader gives an entry in
+  `notLookedFor` (see [the patterns](/spec/05c-go-patterns.md)).
+- A folder with two package names is an error of Go; `go list` gives the
+  name of the first file in `Name`. The package is still a part, with
+  that name. Each built file whose package clause has a different name
+  gives no fact from its content, and an entry in `notLookedFor`. A name
+  that ends in `_test` is never in a built file.
+- A package in a nested Go module belongs to that Go module.
+
+# The files of each part
+
+The reader gives only `ownFiles`, `folder` and `notOwned`; the core
+computes `files` (see [The content of a part](/spec/02b-part-content.md)).
+
+| Part | `ownFiles` | `folder` |
+| --- | --- | --- |
+| Go module | its `go.mod` (never `go.sum`, which no part owns) | the module folder |
+| Go package | its built files and its files of other systems | the package folder |
+
+`notOwned` holds, for each Go module, and only files of the list, the test
+files of each package in the output of `go`, also of a folder with only
+test files. No part owns a file in a skipped folder (`vendor`,
+`testdata`, …), by the rule of
+[The content of a part](/spec/02b-part-content.md).
+
+The files of other systems belong to their package, so a change in
+`x_darwin.go` makes the package "changed". Their imports and their
+content give no fact.
+
+# A file that does not parse
+
+A built file that does not parse (see the reader boundary):
+
+1. stays in `ownFiles`, and its package stays a part, with the `Name` and
+   the file lists that `go list -e` still gives;
+2. gives no relation, no tag, no entry point and no description;
+3. gives the entry `files with a syntax error` with the place of the file
+   and a null line (D46).
+
+A package whose built files all do not parse is still a part, with no
+description and the `code` of its first built file.
+
+# Sameness
+
+The same tree gives the same facts on each computer (D69, D72).
+
+- `GOOS=linux`, `GOARCH=amd64` and `CGO_ENABLED=1` are fixed by the
+  runner. So the set of built files is the same on macOS and on Linux. A
+  file of other systems belongs to its package, but its imports and its
+  entry points are not on the map, and one entry says so.
+- No fact holds an absolute path, `Dir`, `Root`, `Target`, the version of
+  `go`, a value of the environment or of `go env`.
+- The reader gives each list in the order of "The facts" in
+  [The reader boundary](/spec/03a-reader-boundary.md). The order of the
+  output of `go` has no effect.
+- Known limit: a file with a constraint `//go:build go1.N` is a built file
+  only when the installed `go` has version 1.N or later. Two computers
+  with different versions of `go` can give a different map for such a
+  file.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D18 | How the reader finds its files |
+| D25 | Rules for the whole reader |
+| D31 | Go modules; Go packages |
+| D33 | Go modules; Go packages |
+| D35 | How the reader finds its files; Go packages; The files of each part |
+| D36 | Go packages (outputs) |
+| D46 | A file that does not parse |
+| D56 | The calls of go |
+| D59 | Rules for the whole reader; The calls of go; When go is missing |
+| D69, D72 | Sameness |
+| D75, D76 | Rules for the whole reader |
+| D112 | Go modules |
+
+# Related
+
+- [The parts](/spec/02a-parts.md)
+- [The content of a part](/spec/02b-part-content.md)
+- [The stable names](/spec/02d-stable-names.md)
+- [The reader boundary](/spec/03a-reader-boundary.md)
+- [The patterns](/spec/03c-patterns.md)
+- [The Go reader: descriptions, relations and tags](/spec/05b-go-content.md)
+- [The Go reader: patterns](/spec/05c-go-patterns.md)
+- [The command runner](/spec/03e-command-runner.md)
+- [The commands](/spec/10-commands.md)
