@@ -3,9 +3,9 @@ type: Ticket
 title: "What does the map look like?"
 description: "What does a developer see when they open the map of a real repository, with a change and its impact highlighted?"
 x-wayfinder-type: prototype
-x-wayfinder-status: open
+x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["04", "07", "08"]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T17:24:13+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T18:03:45+09:00" }
 ---
 
 ## Question
