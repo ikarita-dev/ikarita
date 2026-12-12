@@ -50,6 +50,13 @@
   is now the last open ticket.
 - The owner registered the domain `ikarita.dev` (D88), at the registrar
   Cloudflare. The registration ends on 2027-12-12 unless it is renewed.
+- Resolved the prototype ticket [What does the map look like?](/wayfinder/tickets/14-what-does-the-map-look-like.md):
+  ikarita draws the interactive page itself; a tree of parts, a path and
+  the open part on top show where the reader is; two grounds, ink and
+  paper; in the committed map a level has the list of its parts by row
+  (D91–D101). The prototype is on a local research branch, and the owner
+  keeps it to compare it with the product. All tickets
+  of the map are now resolved. The next step is the spec.
 
 ## 2026-12-11
 

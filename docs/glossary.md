@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T17:24:13+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T23:14:52+09:00" }
 ---
 
 # ikarita
@@ -193,6 +193,42 @@ _Avoid_: Server, backend, cloud, hosted version
 A shared link that only the signed-in members of one team can open. It is
 not in v0.
 _Avoid_: Team link, protected link, secret link
+
+**Level**:
+The parts that the map shows together: the top parts of the repository, or
+the parts inside one open part.
+_Avoid_: Layer, depth, zoom level
+
+**Tree**:
+The list of all parts of the repository at the left of the interactive
+page. A part is under the part that contains it.
+_Avoid_: Sidebar, explorer, outline, navigation
+
+**Path**:
+The names at the top of the interactive page: the open part and the parts
+that contain it. Each name is a link to its level.
+_Avoid_: Breadcrumb, trail, back button
+
+**Line**:
+The drawing of one relation between two parts, with an arrow head at the
+used part.
+_Avoid_: Edge, connector, arrow, link
+
+**Frame**:
+The border around the parts of an open level. The box of the open part is
+at its top. The related outside parts are outside it.
+_Avoid_: Container, group, boundary, panel
+
+**Mark**:
+What a view puts on a part or a line to say its state: new, changed,
+removed, may be affected, used by or uses. A mark has a colour, a sign and
+a word.
+_Avoid_: Highlight, badge, status, colour
+
+**Ground**:
+The set of colours of the interactive page. There are two: ink, which is
+dark, and paper, which is light.
+_Avoid_: Theme, mode, skin
 
 ## Related
 
