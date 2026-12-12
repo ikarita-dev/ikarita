@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T01:28:34+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T01:37:52+09:00" }
 ---
 
 # Confirmed decisions
@@ -128,9 +128,12 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T01:28:34+09:00"
 | D116 | 2026-12-13 | **The name of a data store is the name of the resource in the Wrangler configuration**: the database name, the bucket name, the queue name, or the class name of a Durable Object. A KV namespace has no name there, so it takes the name of its binding. Two Workers that bind the same resource show one part. |
 | D117 | 2026-12-13 | **The description of a crate on the box is the `description` of `Cargo.toml`.** If there is none, the box shows the first sentence of the doc comment of the root file. The card shows both. |
 | D118 | 2026-12-13 | **A Rust module written inside a file is a part**, the same as a module in its own file. A module only for tests is not a part (D35). |
+| D119 | 2026-12-13 | **No file of the code of ikarita has more than 350 lines.** An exception, up to 600 lines, is permitted only when it is clearly the best for the code. |
 
 # Notes
 
+- D119 is a rule of the owner on 2026-12-13 for the code of ikarita. The
+  lead agent applies the same limit to the files of the spec.
 - D111–D118 are decisions of the owner in the second round of the spec
   session on 2026-12-13, on the advice of the lead agent as CTO. They are
   rules that the tickets left for the spec, or that no ticket gave. D114

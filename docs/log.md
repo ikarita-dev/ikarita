@@ -21,6 +21,9 @@
   (D115), the name of a data store (D116), the description of a crate
   (D117) and a module written inside a file (D118). The glossary has the
   two new interface types.
+- The owner gave a rule for the code of ikarita: no file has more than
+  350 lines, with an exception up to 600 lines only when it is clearly the
+  best for the code (D119).
 
 ## 2026-12-12
 
