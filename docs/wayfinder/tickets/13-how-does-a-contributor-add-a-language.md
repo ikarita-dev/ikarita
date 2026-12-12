@@ -5,7 +5,7 @@ description: "What is the boundary between the core of ikarita and the support f
 ticket_type: grilling
 status: open
 blocked_by: ["06"]
-timestamp: 2026-12-12T13:02:33+09:00
+timestamp: 2026-12-12T13:46:02+09:00
 ---
 
 ## Question
@@ -42,6 +42,14 @@ Recorded 2026-12-12, from
 
 - **A contributor gives their work under the same licence**,
   `MIT OR Apache-2.0`, with no agreement to sign (D63, D65).
+
+Recorded 2026-12-12, from
+[ticket 10](/wayfinder/tickets/10-how-is-freshness-enforced.md).
+
+- **The same code must give the same output, in a fixed order** (D69, D72).
+  The check compares the committed map exactly (D68), so the support for a
+  language cannot use a value that changes from run to run, such as a time
+  or the order of a hash map.
 
 ## Blocked by
 

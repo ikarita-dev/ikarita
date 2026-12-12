@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-timestamp: 2026-12-12T13:02:33+09:00
+timestamp: 2026-12-12T13:46:02+09:00
 ---
 
 # Confirmed decisions
@@ -75,6 +75,14 @@ timestamp: 2026-12-12T13:02:33+09:00
 | D63 | 2026-12-12 | All things in the repository have the double licence **`MIT OR Apache-2.0`**: the tool, the skill text and the design record. |
 | D64 | 2026-12-12 | **The map of a repository belongs to the owner of that repository.** The licence of ikarita does not apply to it. The tool writes the licence notice of its own script into the page, as one comment line. |
 | D65 | 2026-12-12 | **A contributor gives their work under the same licence.** There is no separate agreement to sign. |
+| D66 | 2026-12-12 | The markdown map is **committed in the same branch as the code**. The map in a commit is the map of the code in that commit. |
+| D67 | 2026-12-12 | **A git hook runs `map` at each commit and at each local merge**, and adds the new map to that same commit. This is the normal path. |
+| D68 | 2026-12-12 | **CI runs `check` at each push and each pull request.** It is red when the map is old. CI does not repair the map. The repair is `ikarita map` and one commit. |
+| D69 | 2026-12-12 | **The committed map depends only on the code of the commit.** The date when a description last changed, the number of commits after that date (D53) and the "last looked" marker (D8) are only in the interactive page. |
+| D70 | 2026-12-12 | **Setup with no step to remember.** The first `map` in a repository writes the map folder, installs the git hook and writes the CI job file for GitHub Actions, and says what it did. In each other clone, the first run of any command installs the hook. The tool keeps the hooks that a repository already has. |
+| D71 | 2026-12-12 | The map is in the folder **`docs/ikarita/`**, and the tool owns this folder completely: each file says that ikarita made it, and the tool deletes the page of a part that no longer exists. |
+| D72 | 2026-12-12 | **No person solves a conflict in the map folder by hand.** With the hook, git reports no conflict there: at a merge the tool makes the map again from the merged code. With no hook, the repair is `ikarita map` and a commit. The files are written to make conflicts rare. |
+| D73 | 2026-12-12 | **The hook never stops a commit.** When it cannot make the map, it prints one clear line and lets the commit pass with the old map. |
 
 # Notes
 
@@ -90,6 +98,12 @@ timestamp: 2026-12-12T13:02:33+09:00
   [Wayfinder map](/wayfinder/map.md) indexes the tickets.
 - D24–D29 come from
   [Build or adopt?](/wayfinder/tickets/05-build-or-adopt.md).
+- D66–D73 come from
+  [How is freshness enforced?](/wayfinder/tickets/10-how-is-freshness-enforced.md).
+  The base is the owner's idea: the tool updates the map at each commit.
+  D69 makes D53 narrower: the age of a description is only in the
+  interactive page. D70 and D71 put the name of the product in a third
+  place, the CI job file; ticket 11 named two places.
 - D63–D65 come from
   [Which licence?](/wayfinder/tickets/12-which-licence.md).
 - D62 is a decision of the owner on 2026-12-12, after a check of the names

@@ -88,3 +88,8 @@
   its owner; no agreement to sign for a contributor (D63–D65). The files
   `LICENSE-MIT`, `LICENSE-APACHE` and `README.md` are new. Notes are on
   tickets 13, 14 and 15.
+- Resolved the grilling ticket [How is freshness enforced?](/wayfinder/tickets/10-how-is-freshness-enforced.md):
+  the map is committed in `docs/ikarita/`; a git hook updates it at each
+  commit, which was the owner's idea; a check in CI is the guard; the
+  committed map depends only on the code (D66–D73). Notes are on tickets
+  13, 14 and 15.

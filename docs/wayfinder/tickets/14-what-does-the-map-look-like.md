@@ -5,7 +5,7 @@ description: "What does a developer see when they open the map of a real reposit
 ticket_type: prototype
 status: open
 blocked_by: ["04", "07", "08"]
-timestamp: 2026-12-12T13:02:33+09:00
+timestamp: 2026-12-12T13:46:02+09:00
 ---
 
 ## Question
@@ -67,6 +67,14 @@ Recorded 2026-12-11, from the session of
   A library inside the page must have a permissive licence. The page
   carries the licence notice of ikarita and of each library, as comment
   lines that the tool writes (D64).
+
+- **From [ticket 10](/wayfinder/tickets/10-how-is-freshness-enforced.md).**
+  The markdown pages are in `docs/ikarita/`, one file for each part, with
+  one item on each line in a fixed order (D71, D72). They do not show the
+  age of a description or the "last looked" marker; these are only in the
+  interactive page (D69). The first page of the folder explains what the
+  folder is. Show a real git diff of two versions of a page, to prove that
+  a change of the architecture is easy to read as a diff (D66).
 
 ## Blocked by
 
