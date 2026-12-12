@@ -5,7 +5,7 @@ description: "What does a developer see when they open the map of a real reposit
 x-wayfinder-type: prototype
 x-wayfinder-status: open
 x-wayfinder-blocked-by: ["04", "07", "08"]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T14:23:17+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T17:24:13+09:00" }
 ---
 
 ## Question
@@ -83,6 +83,16 @@ Recorded 2026-12-11, from the session of
   must not show code, names or numbers of a private repository. The hard
   case (about 30 parts and 140 relations) needs a made-up example of that
   size.
+
+- **From [ticket 15](/wayfinder/tickets/15-how-is-a-view-shared-with-a-team.md).**
+  The position (the view, the open part and the selected part) is text in
+  the address of the page, and the address changes while the reader moves
+  (D81). The page has a control "copy position". The view draws the map
+  data as text and shapes only; it never puts data into the page as HTML
+  (D84). The same view code works in two places: in the local page, with
+  the data inside, and on the share service, where the browser gets the
+  data and unlocks it. Show the one line of a shared page: the commit, the
+  date of the snapshot and the date when the link stops (D89).
 
 ## Blocked by
 

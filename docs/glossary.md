@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T14:23:17+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T17:24:13+09:00" }
 ---
 
 # ikarita
@@ -169,10 +169,36 @@ The one page, with everything inside it, that shows all three views in a
 browser. The tool writes it; no server is behind it.
 _Avoid_: Dashboard, web app, viewer, site
 
+**Snapshot**:
+The map of one moment, as the interactive page of the developer showed it.
+A snapshot never changes.
+_Avoid_: Export, backup, live view, copy
+
+**Position**:
+The view, the open part and the selected part that a reader looks at. The
+position is text in the address of the page.
+_Avoid_: State, location, deep link, route
+
+**Shared link**:
+A web address that opens a snapshot in a browser, at a position. Each
+person who has the complete link can open it. It stops after a time limit.
+_Avoid_: Permalink, public link, URL
+
+**Share service**:
+The service that stores locked snapshots and gives the view for a shared
+link. It cannot read a snapshot.
+_Avoid_: Server, backend, cloud, hosted version
+
+**Private link**:
+A shared link that only the signed-in members of one team can open. It is
+not in v0.
+_Avoid_: Team link, protected link, secret link
+
 ## Related
 
 - [Brief](/brief.md)
 - [What form does the tool take?](/wayfinder/tickets/11-what-form-does-the-tool-take.md)
 - [How is freshness enforced?](/wayfinder/tickets/10-how-is-freshness-enforced.md)
+- [How is a view shared with a team?](/wayfinder/tickets/15-how-is-a-view-shared-with-a-team.md)
 - [How does a contributor add a language?](/wayfinder/tickets/13-how-does-a-contributor-add-a-language.md)
 - [What is a part on the map?](/wayfinder/tickets/06-what-is-a-part-on-the-map.md)
