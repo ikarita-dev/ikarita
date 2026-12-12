@@ -3,13 +3,14 @@ type: Glossary
 title: archiframe glossary
 description: The words archiframe uses for the things on its map. Each term is added when the owner confirms it.
 tags: [archiframe, glossary]
-timestamp: 2026-12-12T07:34:14+09:00
+timestamp: 2026-12-12T09:35:15+09:00
 ---
 
 # archiframe
 
 archiframe draws the architecture of one repository as a map. These are the
-words for the things on that map. "archiframe" itself is a working name and
+words for the things on that map, and for the things that a developer
+installs. "archiframe" itself is a working name and
 can change (D30).
 
 ## Language
@@ -126,7 +127,23 @@ _Avoid_: Endpoint, handler, door
 The family of an entry point: REST, MCP, UTCP or CLI.
 _Avoid_: Protocol, channel
 
+**Tool**:
+The command-line program that reads the code, writes the map, checks it and
+opens the interactive page. It is one binary and it uses no language model.
+_Avoid_: App, engine, framework, generator
+
+**Skill**:
+The text that tells an agent how to use the tool. It has no logic of its
+own, and it is inside the binary of the tool.
+_Avoid_: Plugin, agent, framework, rule
+
+**Interactive page**:
+The one page, with everything inside it, that shows all three views in a
+browser. The tool writes it; no server is behind it.
+_Avoid_: Dashboard, web app, viewer, site
+
 ## Related
 
 - [Brief](/brief.md)
+- [What form does the tool take?](/wayfinder/tickets/11-what-form-does-the-tool-take.md)
 - [What is a part on the map?](/wayfinder/tickets/06-what-is-a-part-on-the-map.md)

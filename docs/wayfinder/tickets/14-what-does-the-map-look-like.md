@@ -5,7 +5,7 @@ description: "What does a developer see when they open the map of a real reposit
 ticket_type: prototype
 status: open
 blocked_by: ["04", "07", "08"]
-timestamp: 2026-12-12T07:34:14+09:00
+timestamp: 2026-12-12T09:35:15+09:00
 ---
 
 ## Question
@@ -56,6 +56,12 @@ Recorded 2026-12-11, from the session of
   the full text (D52). The prototype also shows the state "no description
   in the code", the age of a description on the card, and the mark
   "description not updated" in the change view (D53).
+
+- **From [ticket 11](/wayfinder/tickets/11-what-form-does-the-tool-take.md).**
+  The interactive view is one page that contains everything: HTML, script,
+  style and data (D61). There is no server process, and the page works with
+  no network, so it cannot load a library from the internet. The prototype
+  has this form. Check the size of the page for the hard case.
 
 ## Blocked by
 

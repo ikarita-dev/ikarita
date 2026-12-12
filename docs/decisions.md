@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of archiframe, with the date. A decision is listed only after the owner said yes.
 tags: [archiframe, decisions]
-timestamp: 2026-12-12T07:34:14+09:00
+timestamp: 2026-12-12T09:35:15+09:00
 ---
 
 # Confirmed decisions
@@ -64,6 +64,13 @@ timestamp: 2026-12-12T07:34:14+09:00
 | D52 | 2026-12-12 | In v0, the **description of a part is its doc comment in the code**. A part without one says "no description in the code", and the map shows the number of such parts. A data store is described by its facts. |
 | D53 | 2026-12-12 | The card shows **when the description last changed** and how many commits changed the part after that. In the change view, a changed part whose description did not change has the mark "description not updated". |
 | D54 | 2026-12-12 | **No text from a language model goes directly into the map in v0.** An agent writes or corrects the doc comment in the code, through a normal commit. This sharpens D10. |
+| D55 | 2026-12-12 | v0 ships **one command-line tool and one small skill**. The tool does all exact work, with no language model. The skill has no logic of its own: it tells an agent how to use the tool. This sharpens D20. |
+| D56 | 2026-12-12 | The tool is written in **Rust**. It gets the exact facts of a Go repository from the `go` command. |
+| D57 | 2026-12-12 | The first commands are **`map`** (writes the map), **`check`** (fails when the committed map is not the map that the code gives) and **`open`** (opens the interactive view). There is **no configuration file**. Each command can print JSON. There is no MCP server in v0. |
+| D58 | 2026-12-12 | In v0 the **skill does two jobs**: it tells an agent to read the map before it changes code, and to write a doc comment where the map says "no description in the code". |
+| D59 | 2026-12-12 | The tool is **one binary with no runtime**. It needs the `cargo` command for a Rust repository and the `go` command for a Go repository. When one is missing, it stops with a clear message and writes **no partial map**. It **never builds the code and never uses the network**. |
+| D60 | 2026-12-12 | **The binary contains the skill text.** The command `skill` installs it for the developer, one time, not for each repository. |
+| D61 | 2026-12-12 | `open` writes the interactive view as **one page that contains everything** and opens it in the browser. There is no server process and no account. |
 
 # Notes
 
@@ -79,6 +86,11 @@ timestamp: 2026-12-12T07:34:14+09:00
   [Wayfinder map](/wayfinder/map.md) indexes the tickets.
 - D24–D29 come from
   [Build or adopt?](/wayfinder/tickets/05-build-or-adopt.md).
+- D55–D61 come from
+  [What form does the tool take?](/wayfinder/tickets/11-what-form-does-the-tool-take.md).
+  The other forms that were compared are on that ticket. D57 names the
+  command `check` before ticket 10 decides if the map is committed, so
+  ticket 10 can change it.
 - D52–D54 come from
   [Who writes what each part does?](/wayfinder/tickets/09-who-writes-what-each-part-does.md).
 - D45–D51 come from

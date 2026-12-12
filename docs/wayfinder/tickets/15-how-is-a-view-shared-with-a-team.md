@@ -5,7 +5,7 @@ description: "How does a developer share the interactive view with team members 
 ticket_type: grilling
 status: open
 blocked_by: ["11"]
-timestamp: 2026-12-11T22:50:41+09:00
+timestamp: 2026-12-12T09:35:15+09:00
 ---
 
 ## Question
@@ -36,6 +36,17 @@ Recorded 2026-12-11, from
 - The change view compares with "the last time the owner looked" (D8). That
   marker belongs to one person. Decide what a team member sees when a link
   to the change view is opened.
+
+Recorded 2026-12-12, from
+[ticket 11](/wayfinder/tickets/11-what-form-does-the-tool-take.md).
+
+- **The thing to share is one page** (D61). `open` writes the interactive
+  view as one page that contains everything. Sharing can put this same page
+  behind a link, so a second version of the view is not necessary.
+- **The page has no server behind it in v0.** So the view, the open part
+  and the selected part must be in the link itself.
+- **Sharing gets its command in this ticket** (D57 names only `map`,
+  `check`, `open` and `skill`). The tool has no account in v0.
 
 ## Blocked by
 
