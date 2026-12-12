@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-timestamp: 2026-12-12T09:54:28+09:00
+timestamp: 2026-12-12T13:46:02+09:00
 ---
 
 # ikarita
@@ -137,6 +137,17 @@ The text that tells an agent how to use the tool. It has no logic of its
 own, and it is inside the binary of the tool.
 _Avoid_: Plugin, agent, framework, rule
 
+**Committed map**:
+The markdown pages of the map in the folder `docs/ikarita/` of a
+repository. The committed map of a commit is the map of the code in that
+commit.
+_Avoid_: Generated docs, architecture document, snapshot
+
+**Check**:
+The comparison of the committed map with the map that the code gives. It
+fails when they are different.
+_Avoid_: Lint, validation, test
+
 **Interactive page**:
 The one page, with everything inside it, that shows all three views in a
 browser. The tool writes it; no server is behind it.
@@ -146,4 +157,5 @@ _Avoid_: Dashboard, web app, viewer, site
 
 - [Brief](/brief.md)
 - [What form does the tool take?](/wayfinder/tickets/11-what-form-does-the-tool-take.md)
+- [How is freshness enforced?](/wayfinder/tickets/10-how-is-freshness-enforced.md)
 - [What is a part on the map?](/wayfinder/tickets/06-what-is-a-part-on-the-map.md)

@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the ikarita spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [ikarita, wayfinder, map]
-timestamp: 2026-12-12T13:02:33+09:00
+timestamp: 2026-12-12T13:46:02+09:00
 ---
 
 ## Destination
@@ -20,13 +20,14 @@ readers who know software but do not write code daily.
 - **Domain.** Developer tooling: architecture extraction and visualisation for
   Rust and Go repositories.
 - **Start from.** The [Brief](/brief.md) and the
-  [confirmed decisions](/decisions.md) (D1–D65). They are settled;
+  [confirmed decisions](/decisions.md) (D1–D73). They are settled;
   do not reopen them without the owner.
 - **Name.** The product has the name "ikarita" (D62). Until 2026-12-12 the
   working name was "archiframe". The folder of this repository and the
-  research branches still use the working name. The name appears in two
-  places of the product only: the name of the command, and the folder that
-  the tool writes into a repository. The code defines it in one place.
+  research branches still use the working name. The name appears in three
+  places of the product only: the name of the command, the folder
+  `docs/ikarita/` and the CI job file (D70, D71). The code defines it in
+  one place.
 - **Plan, do not build.** Every ticket resolves a decision. Nothing is built
   except the rough artefacts of a prototype ticket.
 - **Pace.** Ask the owner a few questions at a time. Restate the shared
@@ -78,19 +79,26 @@ readers who know software but do not write code daily.
 - [Who writes what each part does?](/wayfinder/tickets/09-who-writes-what-each-part-does.md): the description of a part is its doc comment in the code; a missing description is shown as missing; the card shows the age of a description; no text from a language model goes directly into the map in v0, an agent writes doc comments in the code (D52–D54).
 - [What form does the tool take?](/wayfinder/tickets/11-what-form-does-the-tool-take.md): one command-line tool in Rust and one small skill inside it; the commands are `map`, `check`, `open` and `skill`; no configuration file, no build, no network, no partial map; `open` writes the interactive view as one page with no server (D55–D61).
 - [Which licence?](/wayfinder/tickets/12-which-licence.md): the double licence `MIT OR Apache-2.0` for the tool, the skill text and the design record; the map of a repository belongs to its owner; a contributor gives their work under the same licence (D63–D65).
+- [How is freshness enforced?](/wayfinder/tickets/10-how-is-freshness-enforced.md): the markdown map is committed in `docs/ikarita/`, in the same branch as the code; a git hook runs `map` at each commit and local merge; CI runs `check` as the guard and does not repair; the committed map depends only on the code; the first run sets up the folder, the hook and the CI job; no conflict in the map folder is solved by hand; the hook never stops a commit (D66–D73).
 
 ## Not yet specified
 
 - **The mechanics of the change view.** Where the "last time the owner looked"
   marker lives, and how the comparison against any other point is computed and
   stored. A part now has a stable name to compare (D34). In v0 the change
-  view is only in the interactive page (D40), so the marker does not need to
-  be in a committed file.
+  view is only in the interactive page (D40), and the marker is not in a
+  committed file (D69).
 - **The output inside a repository.** Which files ikarita writes, where,
   and in what format. OKF is a candidate: one part as one concept file, with
   links as the dependency graph. The interactive view is one page (D61).
-  [Ticket 10](/wayfinder/tickets/10-how-is-freshness-enforced.md) decides
-  if the map is committed, and the folder.
+  The markdown map is committed in `docs/ikarita/`, one file for each part
+  (D66, D71, D72). Still open: the exact format of the files. A value that
+  changes from run to run, such as a time in the frontmatter, is not
+  possible (D69).
+- **Freshness after v0.** A CI job file for hosts other than GitHub, a hook
+  of the agent tool that runs `map`, a repair by CI as an option, and what
+  a hook does after a rebase. Named on
+  [ticket 10](/wayfinder/tickets/10-how-is-freshness-enforced.md).
 - **Architecture that lives in configuration.** Cloudflare Worker bindings,
   databases, queues and external services are declared outside Rust and Go
   code. Data stores in the Wrangler configuration are parts in v0 (D33).

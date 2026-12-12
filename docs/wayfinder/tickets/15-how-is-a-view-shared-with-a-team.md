@@ -5,7 +5,7 @@ description: "How does a developer share the interactive view with team members 
 ticket_type: grilling
 status: open
 blocked_by: ["11"]
-timestamp: 2026-12-12T13:02:33+09:00
+timestamp: 2026-12-12T13:46:02+09:00
 ---
 
 ## Question
@@ -63,6 +63,14 @@ Recorded 2026-12-12, from
   same licence or a stricter one, in its own repository.
 - **A shared page belongs to the owner of the repository that it shows**
   (D64).
+
+Recorded 2026-12-12, from
+[ticket 10](/wayfinder/tickets/10-how-is-freshness-enforced.md).
+
+- **The committed map of a commit is always the map of that commit** (D66).
+  So a link can name a commit, and the page behind it does not change.
+- **The age of a description and the "last looked" marker are not in a
+  committed file** (D69). Decide if a shared page shows them.
 
 ## Blocked by
 
