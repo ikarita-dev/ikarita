@@ -5,7 +5,7 @@ description: "What does a developer see when they open the map of a real reposit
 x-wayfinder-type: prototype
 x-wayfinder-status: open
 x-wayfinder-blocked-by: ["04", "07", "08"]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T13:46:02+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T14:23:17+09:00" }
 ---
 
 ## Question
@@ -75,6 +75,14 @@ Recorded 2026-12-11, from the session of
   interactive page (D69). The first page of the folder explains what the
   folder is. Show a real git diff of two versions of a page, to prove that
   a change of the architecture is easy to read as a diff (D66).
+
+- **From [ticket 13](/wayfinder/tickets/13-how-does-a-contributor-add-a-language.md).**
+  The input of the prototype can be an example repository of a reader
+  (D77): a small made-up repository with Rust crates, a Go module and a
+  Wrangler configuration. This repository is public, so the prototype
+  must not show code, names or numbers of a private repository. The hard
+  case (about 30 parts and 140 relations) needs a made-up example of that
+  size.
 
 ## Blocked by
 

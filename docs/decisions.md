@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T13:46:02+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T14:23:17+09:00" }
 ---
 
 # Confirmed decisions
@@ -83,6 +83,12 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T13:46:02+09:00"
 | D71 | 2026-12-12 | The map is in the folder **`docs/ikarita/`**, and the tool owns this folder completely: each file says that ikarita made it, and the tool deletes the page of a part that no longer exists. |
 | D72 | 2026-12-12 | **No person solves a conflict in the map folder by hand.** With the hook, git reports no conflict there: at a merge the tool makes the map again from the merged code. With no hook, the repair is `ikarita map` and a commit. The files are written to make conflicts rare. |
 | D73 | 2026-12-12 | **The hook never stops a commit.** When it cannot make the map, it prints one clear line and lets the commit pass with the old map. |
+| D74 | 2026-12-12 | The code that reads one type of thing in a repository is a **reader**. v0 has three readers: Rust, Go and Wrangler. |
+| D75 | 2026-12-12 | In v0 **a reader is Rust code inside the one binary**. The tool runs no outside program as a reader. |
+| D76 | 2026-12-12 | **A reader gives facts only.** It never draws, writes a file, reads git, or decides how the map looks. The core does all of that. |
+| D77 | 2026-12-12 | **Each reader comes with small example repositories and the expected map for each.** The tests compare them. |
+| D78 | 2026-12-12 | **A reader can give a relation to a part of a different reader.** The core joins the two by a name that they share. |
+| D79 | 2026-12-12 | **The entry-point patterns of a framework are separate small units inside a reader**, and each pattern has its own example. |
 
 # Notes
 
@@ -98,6 +104,9 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T13:46:02+09:00"
   [Wayfinder map](/wayfinder/map.md) indexes the tickets.
 - D24–D29 come from
   [Build or adopt?](/wayfinder/tickets/05-build-or-adopt.md).
+- D74–D79 come from
+  [How does a contributor add a language?](/wayfinder/tickets/13-how-does-a-contributor-add-a-language.md).
+  The list of the facts that a reader gives is on that ticket.
 - D66–D73 come from
   [How is freshness enforced?](/wayfinder/tickets/10-how-is-freshness-enforced.md).
   The base is the owner's idea: the tool updates the map at each commit.

@@ -38,6 +38,10 @@
   `x-wayfinder-blocked-by`; the prior-art file is `deprecated` with
   `superseded_by`; the index declares the version, a title, a description
   and the licence.
+- Resolved the grilling ticket [How does a contributor add a language?](/wayfinder/tickets/13-how-does-a-contributor-add-a-language.md):
+  a language is one reader inside the one binary; a reader gives facts only;
+  each reader comes with example repositories; a pattern is the small unit
+  of contribution (D74–D79). A note is on ticket 14.
 
 ## 2026-12-11
 
