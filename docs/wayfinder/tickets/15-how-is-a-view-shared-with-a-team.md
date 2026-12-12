@@ -5,7 +5,7 @@ description: "How does a developer share the interactive view with team members 
 x-wayfinder-type: grilling
 x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["11"]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T17:24:13+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T18:03:35+09:00" }
 ---
 
 ## Question
@@ -106,6 +106,10 @@ it needs no service.**
 | D88 | The links are under **`ikarita.dev`**, in the form `https://ikarita.dev/s/<identifier>#<key and position>`. `/s/` stands for "share". The owner registers the domain before the first public link. |
 | D89 | **A shared page says what it is.** One line shows the commit, the date of the snapshot and the date when the link stops. It also says when the snapshot includes changes that are not committed. The age of a description (D53) is shown as it was at the moment of the snapshot. `share` sends what `open` shows at that moment. |
 | D90 | **The private link for a company team is after v0.** Only the signed-in members of one team can open such a link. In v0 a company can host its own share service behind its own sign-in, or put the file on an internal host. The design keeps the door open: each share is one item with its own identifier, and the form of the link does not change. |
+
+**The domain is registered.** The owner registered `ikarita.dev` on
+2026-12-12, at the registrar Cloudflare. The registration ends on
+2027-12-12 unless it is renewed.
 
 **The parts of a link:**
 

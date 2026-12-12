@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T17:24:13+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T18:03:35+09:00" }
 ---
 
 # Confirmed decisions
@@ -122,7 +122,8 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T17:24:13+09:00"
   [How is a view shared with a team?](/wayfinder/tickets/15-how-is-a-view-shared-with-a-team.md).
   D84 narrows D59: `share` and `unshare` are the only commands that use
   the network. D88 chooses the domain that D22 left open. D90 is the
-  owner's wish for a private link for developer teams in companies.
+  owner's wish for a private link for developer teams in companies. The
+  owner registered `ikarita.dev` on 2026-12-12.
 - D66–D73 come from
   [How is freshness enforced?](/wayfinder/tickets/10-how-is-freshness-enforced.md).
   The base is the owner's idea: the tool updates the map at each commit.
