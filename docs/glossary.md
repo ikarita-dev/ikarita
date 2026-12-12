@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T00:13:14+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T00:55:00+09:00" }
 ---
 
 # ikarita
@@ -248,8 +248,9 @@ shows the map.
 _Avoid_: Canvas, viewport, main area
 
 **Home**:
-Level 1 of the map, in the structure view, with no part selected. A click
-on the name "ikarita" goes there.
+Where the interactive page starts: level 1 of the map, in the structure
+view, with no part selected. When level 1 has only one code part, that part
+is open. A click on the name "ikarita" goes there.
 _Avoid_: Start page, landing page, dashboard
 
 ## Related

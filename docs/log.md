@@ -6,6 +6,13 @@
   after one more round of the prototype: the card can become large; each
   page has the same bar, aside and stage; a click on "ikarita" goes home
   (D102–D104).
+- Started the spec on the branch `docs/spec`. The owner decided the two
+  open items of the map: the shape of the spec (several files in
+  `docs/spec/`, D105) and the cut for v0 (the entry-point patterns, the
+  things after v0, the platforms and the installation, D106–D108). The
+  automatic open applies only at the start and at home, which solves a
+  disagreement between D42 and D104 (D109). The committed map has one page
+  for each part (D110). The glossary has the new meaning of "home".
 
 ## 2026-12-12
 

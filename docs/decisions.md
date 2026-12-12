@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T00:13:14+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T00:55:00+09:00" }
 ---
 
 # Confirmed decisions
@@ -114,9 +114,22 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T00:13:14+09:00"
 | D102 | 2026-12-13 | **The card can become large.** A button in the top-right corner of the card makes the card cover the stage, which is the area of the map. The tree stays. The content is in the centre, at most 1440 points wide, in two columns. The same button, or the Escape key, makes the card small again. While the card is large, a click on a related part or on a row of the tree shows that part in the large card. The size of the card is not part of the position (D81). |
 | D103 | 2026-12-13 | **Each page has the same three areas:** the bar at the top, the aside at the left for the navigation of that page, and the stage for the content. The name "ikarita" is always at the left end of the bar, and the switch of the ground is always at the right end. Only the middle of the bar and the content of the aside and of the stage change from page to page. |
 | D104 | 2026-12-13 | **A click on "ikarita" goes home.** Home is level 1 of the map, in the structure view, with no part selected. |
+| D105 | 2026-12-13 | **The spec is several files in `docs/spec/`**, with numbers for the reading order, each of type `Spec`. The spec contains each value itself, because a builder has no other document. The order is: the overview; the model; the reader boundary and the example repositories; the Rust reader; the Go reader; the Wrangler reader; the core; the places; the committed map; the commands; freshness; the interactive page; the change view; sharing; the skill; the repository of ikarita; after v0; coverage. The build order puts `map` and `check` first and the share service last. |
+| D106 | 2026-12-13 | **The entry-point patterns of v0.** Rust: Axum routes, Worker handlers, rmcp tools, clap derive commands, Tauri commands, and Askama templates as pages. Go: `net/http` and chi routes, and cobra commands. UTCP has no fixed pattern, so v0 has no pattern for it, and the map says so (D46). A pattern for each other framework is a later contribution (D79). |
+| D107 | 2026-12-13 | **Named as after v0:** a search in the tree, the mark "may be affected" in the tree, a layout for a narrow window, the font file inside the page, a hook after a rebase, and a CI job file for hosts other than GitHub. The interactive page of v0 is the page that the owner accepted in the prototype. |
+| D108 | 2026-12-13 | **v0 supports macOS and Linux.** Windows is after v0. A developer installs the tool with `cargo install ikarita`, or takes a binary from GitHub Releases. Homebrew is after v0. |
+| D109 | 2026-12-13 | **The automatic open applies only at the start and at home.** Home is where the page starts: level 1 in the structure view with no part selected, and, when level 1 has only one code part, with that part open. The path, the tree and the Escape key can still show level 1. This sharpens D42 and D104. |
+| D110 | 2026-12-13 | **The committed map has one page for each part**, also for a part with no parts inside. This sharpens D41 and D43. |
 
 # Notes
 
+- D105–D110 are decisions of the owner at the start of the spec session on
+  2026-12-13, on the advice of the lead agent as CTO. They are the two
+  open items of the [Wayfinder map](/wayfinder/map.md): the cut for v0
+  (D106–D108) and the shape of the spec (D105). D109 solves a disagreement
+  between D42 and D104: if the automatic open always applied, a reader of
+  a repository with one crate could never see level 1. D110 records the
+  form that ticket 10 and the accepted prototype already have.
 - D12 first named PR Lens for the interactive view. D15 removed that
   commitment: the tool behind the interactive view is open.
 - D16 replaces an earlier proposal ("personal tool first") that the owner did
