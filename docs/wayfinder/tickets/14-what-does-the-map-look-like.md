@@ -2,10 +2,10 @@
 type: Ticket
 title: "What does the map look like?"
 description: "What does a developer see when they open the map of a real repository, with a change and its impact highlighted?"
-ticket_type: prototype
-status: open
-blocked_by: ["04", "07", "08"]
-timestamp: 2026-12-12T13:46:02+09:00
+x-wayfinder-type: prototype
+x-wayfinder-status: open
+x-wayfinder-blocked-by: ["04", "07", "08"]
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T13:46:02+09:00" }
 ---
 
 ## Question

@@ -2,10 +2,10 @@
 type: Ticket
 title: "What form does the tool take?"
 description: "What does a developer install and run: a command-line tool, an agent skill, or both?"
-ticket_type: grilling
-status: resolved
-blocked_by: ["05"]
-timestamp: 2026-12-12T09:54:28+09:00
+x-wayfinder-type: grilling
+x-wayfinder-status: resolved
+x-wayfinder-blocked-by: ["05"]
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T09:54:28+09:00" }
 ---
 
 ## Question

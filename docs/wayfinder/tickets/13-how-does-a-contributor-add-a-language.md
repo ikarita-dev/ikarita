@@ -2,10 +2,10 @@
 type: Ticket
 title: "How does a contributor add a language?"
 description: "What is the boundary between the core of ikarita and the support for one language?"
-ticket_type: grilling
-status: open
-blocked_by: ["06"]
-timestamp: 2026-12-12T13:46:02+09:00
+x-wayfinder-type: grilling
+x-wayfinder-status: open
+x-wayfinder-blocked-by: ["06"]
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T13:46:02+09:00" }
 ---
 
 ## Question

@@ -2,10 +2,10 @@
 type: Ticket
 title: "What is a part on the map?"
 description: "What are the things the map shows, what are they called, and how many zoom levels are there?"
-ticket_type: grilling
-status: resolved
-blocked_by: ["02", "03"]
-timestamp: 2026-12-12T09:54:28+09:00
+x-wayfinder-type: grilling
+x-wayfinder-status: resolved
+x-wayfinder-blocked-by: ["02", "03"]
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T09:54:28+09:00" }
 ---
 
 ## Question

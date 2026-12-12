@@ -33,6 +33,11 @@
 - The format of this bundle was checked against the specification: the
   dates of this log are now in the order "newest first", and the index is a
   list. The README links to the home of the Open Knowledge Format.
+- Migrated this bundle from OKF v0.1 to OKF v0.3: `generated` replaces
+  `timestamp`; the tickets use `x-wayfinder-type`, `x-wayfinder-status` and
+  `x-wayfinder-blocked-by`; the prior-art file is `deprecated` with
+  `superseded_by`; the index declares the version, a title, a description
+  and the licence.
 
 ## 2026-12-11
 

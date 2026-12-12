@@ -2,10 +2,10 @@
 type: Ticket
 title: "What can be extracted from a Rust repository?"
 description: "Which exact facts about architecture can tools extract from a Rust repository with no manual setup?"
-ticket_type: research
-status: resolved
-blocked_by: []
-timestamp: 2026-12-11T15:46:23+09:00
+x-wayfinder-type: research
+x-wayfinder-status: resolved
+x-wayfinder-blocked-by: []
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-11T15:46:23+09:00" }
 ---
 
 ## Question

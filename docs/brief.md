@@ -2,9 +2,9 @@
 type: Brief
 title: ikarita brief
 description: The problem ikarita solves, the four questions it answers, and the constraints the owner has fixed. Confirmed by the owner as correct on 2026-12-11.
-status: confirmed
+x-ikarita-status: confirmed
 tags: [ikarita, brief, architecture, visualization]
-timestamp: 2026-12-12T09:54:28+09:00
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T09:54:28+09:00" }
 ---
 
 > The name of the product is "ikarita", the Kinyarwanda word for "map" (D62).

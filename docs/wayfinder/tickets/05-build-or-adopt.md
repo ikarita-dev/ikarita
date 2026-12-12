@@ -2,10 +2,10 @@
 type: Ticket
 title: "Build or adopt?"
 description: "Does ikarita adopt an existing tool and add the missing part, or is it built new?"
-ticket_type: grilling
-status: resolved
-blocked_by: ["01", "02", "03"]
-timestamp: 2026-12-12T09:54:28+09:00
+x-wayfinder-type: grilling
+x-wayfinder-status: resolved
+x-wayfinder-blocked-by: ["01", "02", "03"]
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T09:54:28+09:00" }
 ---
 
 ## Question

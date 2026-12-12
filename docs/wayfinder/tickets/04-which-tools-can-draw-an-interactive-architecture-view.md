@@ -2,10 +2,10 @@
 type: Ticket
 title: "Which tools can draw an interactive architecture view?"
 description: "Which tools or libraries can draw an architecture view that a reader can explore, and what are the limits of each?"
-ticket_type: research
-status: resolved
-blocked_by: []
-timestamp: 2026-12-12T09:54:28+09:00
+x-wayfinder-type: research
+x-wayfinder-status: resolved
+x-wayfinder-blocked-by: []
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T09:54:28+09:00" }
 ---
 
 ## Question

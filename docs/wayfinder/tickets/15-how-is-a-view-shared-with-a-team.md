@@ -2,10 +2,10 @@
 type: Ticket
 title: "How is a view shared with a team?"
 description: "How does a developer share the interactive view with team members by a web link, and what runs behind that link?"
-ticket_type: grilling
-status: open
-blocked_by: ["11"]
-timestamp: 2026-12-12T13:46:02+09:00
+x-wayfinder-type: grilling
+x-wayfinder-status: open
+x-wayfinder-blocked-by: ["11"]
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T13:46:02+09:00" }
 ---
 
 ## Question

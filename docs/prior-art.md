@@ -2,9 +2,10 @@
 type: Research
 title: Prior art — tools that work on the same problem
 description: Existing tools for seeing and documenting the architecture of a codebase. Written from the agent's memory on 2026-12-11 and not yet verified against primary sources.
-status: superseded
+status: deprecated
+superseded_by: /wayfinder/tickets/01-what-do-existing-tools-already-do.md
 tags: [ikarita, research, prior-art]
-timestamp: 2026-12-12T09:54:28+09:00
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T09:54:28+09:00" }
 ---
 
 # Status
