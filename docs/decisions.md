@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T23:14:52+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T00:13:14+09:00" }
 ---
 
 # Confirmed decisions
@@ -111,6 +111,9 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T23:14:52+09:00"
 | D99 | 2026-12-12 | **A mark is never a colour only.** Each mark has a colour, a sign and a word: new (green), changed (amber), removed (red, dashed border), may be affected (purple, dotted border), used by (teal) and uses (pink). A new line and a removed line carry their sign. The change view starts with the number of parts for each mark. |
 | D100 | 2026-12-12 | In the committed map, **the page of a level always has the list of its parts by row, and it has the Mermaid picture only when the level is small.** The spec gives the limit. The small picture of the neighbours of each part (D40) stays. |
 | D101 | 2026-12-12 | **Each page of `docs/ikarita/` starts with a small header** in the Open Knowledge Format: `type`, `title` and `description`. It has no date, because the committed map depends only on the code (D69). The first page of the folder is `README.md`. |
+| D102 | 2026-12-13 | **The card can become large.** A button in the top-right corner of the card makes the card cover the stage, which is the area of the map. The tree stays. The content is in the centre, at most 1440 points wide, in two columns. The same button, or the Escape key, makes the card small again. While the card is large, a click on a related part or on a row of the tree shows that part in the large card. The size of the card is not part of the position (D81). |
+| D103 | 2026-12-13 | **Each page has the same three areas:** the bar at the top, the aside at the left for the navigation of that page, and the stage for the content. The name "ikarita" is always at the left end of the bar, and the switch of the ground is always at the right end. Only the middle of the bar and the content of the aside and of the stage change from page to page. |
+| D104 | 2026-12-13 | **A click on "ikarita" goes home.** Home is level 1 of the map, in the structure view, with no part selected. |
 
 # Notes
 
@@ -129,6 +132,11 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T23:14:52+09:00"
 - D74–D79 come from
   [How does a contributor add a language?](/wayfinder/tickets/13-how-does-a-contributor-add-a-language.md).
   The list of the facts that a reader gives is on that ticket.
+- D102–D104 come from the same ticket,
+  [What does the map look like?](/wayfinder/tickets/14-what-does-the-map-look-like.md),
+  after one more round of the prototype on 2026-12-13. They are requests
+  of the owner: a card with more room to read, one consistent bar on each
+  page, and a way home.
 - D91–D101 come from
   [What does the map look like?](/wayfinder/tickets/14-what-does-the-map-look-like.md),
   a prototype ticket. D91 completes D26 and answers the question that

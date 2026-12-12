@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T23:14:52+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T00:13:14+09:00" }
 ---
 
 # ikarita
@@ -69,7 +69,9 @@ _Avoid_: Blast radius, dependency view
 **Card**:
 The detail of one selected part: its name, kind, output, what it does, its
 tags, entry points and pages, its neighbours, and the link to its code.
-_Avoid_: Panel, tooltip, sidebar, detail page
+The card is small, over the right side of the map, or large, over the
+stage.
+_Avoid_: Pane, panel, tooltip, sidebar, detail page
 
 **Uses**:
 The one relation between two parts in v0. A uses B when the code of A names
@@ -229,6 +231,26 @@ _Avoid_: Highlight, badge, status, colour
 The set of colours of the interactive page. There are two: ink, which is
 dark, and paper, which is light.
 _Avoid_: Theme, mode, skin
+
+**Bar**:
+The area at the top of each page. The name "ikarita" is at its left end
+and the switch of the ground is at its right end.
+_Avoid_: Toolbar, navbar, top menu
+
+**Aside**:
+The area at the left of each page, for the navigation of that page. On the
+interactive page it holds the tree.
+_Avoid_: Sidebar, menu, drawer
+
+**Stage**:
+The area of a page that shows the content. On the interactive page it
+shows the map.
+_Avoid_: Canvas, viewport, main area
+
+**Home**:
+Level 1 of the map, in the structure view, with no part selected. A click
+on the name "ikarita" goes there.
+_Avoid_: Start page, landing page, dashboard
 
 ## Related
 

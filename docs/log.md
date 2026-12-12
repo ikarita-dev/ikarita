@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-13
+
+- Added three decisions to [What does the map look like?](/wayfinder/tickets/14-what-does-the-map-look-like.md)
+  after one more round of the prototype: the card can become large; each
+  page has the same bar, aside and stage; a click on "ikarita" goes home
+  (D102–D104).
+
 ## 2026-12-12
 
 - Resolved the grilling ticket [Who writes what each part does?](/wayfinder/tickets/09-who-writes-what-each-part-does.md):
