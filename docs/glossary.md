@@ -1,22 +1,22 @@
 ---
 type: Glossary
-title: archiframe glossary
-description: The words archiframe uses for the things on its map. Each term is added when the owner confirms it.
-tags: [archiframe, glossary]
-timestamp: 2026-12-12T09:35:15+09:00
+title: ikarita glossary
+description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
+tags: [ikarita, glossary]
+timestamp: 2026-12-12T09:54:28+09:00
 ---
 
-# archiframe
+# ikarita
 
-archiframe draws the architecture of one repository as a map. These are the
+ikarita draws the architecture of one repository as a map. These are the
 words for the things on that map, and for the things that a developer
-installs. "archiframe" itself is a working name and
-can change (D30).
+installs. "ikarita" is the Kinyarwanda word for "map" (D62). The working
+name before it was "archiframe" (D30).
 
 ## Language
 
 **Map**:
-The picture of one repository that archiframe draws from the code.
+The picture of one repository that ikarita draws from the code.
 _Avoid_: Diagram (a diagram is one drawing of the map), architecture document
 
 **Part**:

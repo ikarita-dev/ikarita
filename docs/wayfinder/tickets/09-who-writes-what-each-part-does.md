@@ -5,7 +5,7 @@ description: "Where does the explanation of each part come from, and how does it
 ticket_type: grilling
 status: resolved
 blocked_by: ["06"]
-timestamp: 2026-12-12T07:34:14+09:00
+timestamp: 2026-12-12T09:54:28+09:00
 ---
 
 ## Question
@@ -23,7 +23,7 @@ Candidates: doc comments already in the code, a language model that writes from 
 Resolved 2026-12-12. The owner decided on the recommendation of the lead agent.
 
 **In v0, the description of a part comes from the doc comments in the code.
-archiframe reads it and never invents it. A language model can help, but it
+ikarita reads it and never invents it. A language model can help, but it
 writes into the code, not into the map.**
 
 | Decision | What the owner decided | # |
@@ -56,7 +56,7 @@ The box shows the first sentence. The card shows the full text.
   the same map. It costs no tokens and needs no account with a model
   provider.
 - A missing description is visible, so it gets fixed in the right place.
-- archiframe cannot know if an old text is wrong. It can show that agents
+- ikarita cannot know if an old text is wrong. It can show that agents
   changed a part and did not touch its description. Both signals of D53 are
   exact facts from git.
 - With D54, text from a model has the same path as all other code: a diff, a
@@ -77,7 +77,7 @@ demand. In v0 that layer does not write into the map. It writes doc comments.
   can be exact. One point to decide there: the two signals of D53 need the
   git history, and a CI job often has only the last commit.
 - [Ticket 11](/wayfinder/tickets/11-what-form-does-the-tool-take.md) decides
-  if archiframe ships a skill that writes or corrects doc comments.
+  if ikarita ships a skill that writes or corrects doc comments.
 - [Ticket 13](/wayfinder/tickets/13-how-does-a-contributor-add-a-language.md):
   each language must say where the description of a part comes from.
 - [Ticket 14](/wayfinder/tickets/14-what-does-the-map-look-like.md): the

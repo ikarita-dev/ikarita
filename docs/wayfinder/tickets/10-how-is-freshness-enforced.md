@@ -5,7 +5,7 @@ description: "What makes the view current on `development` and `main` without re
 ticket_type: grilling
 status: open
 blocked_by: ["05", "09"]
-timestamp: 2026-12-12T09:35:15+09:00
+timestamp: 2026-12-12T09:54:28+09:00
 ---
 
 ## Question
@@ -52,8 +52,8 @@ Recorded 2026-12-12, from the answer of
   `map`, and a CI job can run `check`. This ticket can change `check`, and
   can add a command that installs the hook.
 - **This ticket decides the folder** that the tool writes into a
-  repository. The working name appears there, and the name can change
-  (D30).
+  repository. The name of the product appears there. The name is now
+  "ikarita" (D62).
 - **The tool is fast and safe for a hook** (D59): it never builds the code
   and never uses the network. Measured: `cargo metadata --no-deps` 0.07 s,
   `go list` 0.09 s.

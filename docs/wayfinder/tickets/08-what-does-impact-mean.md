@@ -5,7 +5,7 @@ description: "When the map says a part impacts other parts, what exactly does it
 ticket_type: grilling
 status: resolved
 blocked_by: ["02", "03", "06"]
-timestamp: 2026-12-11T22:59:48+09:00
+timestamp: 2026-12-12T09:54:28+09:00
 ---
 
 ## Question
@@ -37,7 +37,7 @@ The owner drew this picture of the problem:
 - **A database is a part.** `db` is declared in configuration, not in Rust or
   Go code. See "Architecture that lives in configuration" in the
   [Wayfinder map](/wayfinder/map.md).
-- **A limit from the research.** archiframe can find that a Worker has a D1
+- **A limit from the research.** ikarita can find that a Worker has a D1
   database, and which code uses that binding. It cannot find which SQL tables
   a part writes to, because table names are inside query strings.
 - **Exact and approximate relations.** In v0, relations between Rust modules

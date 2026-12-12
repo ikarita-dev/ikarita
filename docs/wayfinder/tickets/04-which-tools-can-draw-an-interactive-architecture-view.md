@@ -5,7 +5,7 @@ description: "Which tools or libraries can draw an architecture view that a read
 ticket_type: research
 status: resolved
 blocked_by: []
-timestamp: 2026-12-11T15:52:06+09:00
+timestamp: 2026-12-12T09:54:28+09:00
 ---
 
 ## Question
@@ -48,10 +48,10 @@ and does not pick a winner; the owner decides in the prototype ticket.
 | Graphviz, Viz.js | Needs own JavaScript | Partly | As an image | Yes | Yes | Yes | EPL-2.0, MIT |
 | Cytoscape.js | Yes | Yes | No | Yes | Yes | Yes | MIT |
 | React Flow, Svelte Flow | Yes | Yes | No | No | Yes | No | MIT |
-| Hand-written SVG and vanilla JavaScript | Yes (own code) | Yes (own code) | As an image | Yes | Yes | Yes | archiframe's own |
+| Hand-written SVG and vanilla JavaScript | Yes (own code) | Yes (own code) | As an image | Yes | Yes | Yes | ikarita's own |
 
 **Candidates for the markdown view:** Mermaid flowchart blocks; SVG files drawn
-ahead of time (D2, Graphviz, or archiframe's own); PR Lens SVG. Levels come
+ahead of time (D2, Graphviz, or ikarita's own); PR Lens SVG. Levels come
 from `<details>` sections and linked pages.
 
 **Candidates for the interactive view:** hand-written SVG and vanilla

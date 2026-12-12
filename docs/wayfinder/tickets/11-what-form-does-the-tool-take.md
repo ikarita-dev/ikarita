@@ -5,7 +5,7 @@ description: "What does a developer install and run: a command-line tool, an age
 ticket_type: grilling
 status: resolved
 blocked_by: ["05"]
-timestamp: 2026-12-12T09:35:15+09:00
+timestamp: 2026-12-12T09:54:28+09:00
 ---
 
 ## Question
@@ -21,9 +21,9 @@ Recorded 2026-12-12, from
 
 - **The language model writes into the code, not into the map** (D54). When
   a description is missing or old, an agent writes or corrects the doc
-  comment through a normal commit. Decide if archiframe ships a skill that
+  comment through a normal commit. Decide if ikarita ships a skill that
   does this work, and if it is in v0.
-- **The name "archiframe" can change** (D30). The command name and the
+- **The name of the product can change** (D30). The command name and the
   folder that the tool writes into a repository are the places where the
   name matters. Keep the name in one place.
 
@@ -115,7 +115,7 @@ obeys `.gitignore` (D18).
 | A desktop app | No. The browser page is sufficient. |
 | A mode of `open` that refreshes the page when the code changes | Later. |
 
-**The name (D30).** The working name appears in two places only: the name of
+**The name (D30).** The name of the product appears in two places only: the name of
 the command, and the folder that the tool writes into a repository. The code
 defines the name in one place. Ticket 10 decides the folder.
 

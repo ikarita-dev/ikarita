@@ -5,7 +5,7 @@ description: "How does a developer share the interactive view with team members 
 ticket_type: grilling
 status: open
 blocked_by: ["11"]
-timestamp: 2026-12-12T09:35:15+09:00
+timestamp: 2026-12-12T09:54:28+09:00
 ---
 
 ## Question
@@ -47,6 +47,13 @@ Recorded 2026-12-12, from
   and the selected part must be in the link itself.
 - **Sharing gets its command in this ticket** (D57 names only `map`,
   `check`, `open` and `skill`). The tool has no account in v0.
+
+Recorded 2026-12-12, after the owner chose the name of the product (D62).
+
+- **A candidate for the domain: `ikarita.dev`.** The owner proposed it. It
+  was not registered on 2026-12-12. `ikarita.com` expired on 2026-12-03 and
+  is not free yet. `ikarita.io` has a high price. This ticket decides the
+  domain.
 
 ## Blocked by
 
