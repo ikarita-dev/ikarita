@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the ikarita spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [ikarita, wayfinder, map]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T00:55:00+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T01:28:34+09:00" }
 ---
 
 ## Destination
@@ -20,7 +20,7 @@ readers who know software but do not write code daily.
 - **Domain.** Developer tooling: architecture extraction and visualisation for
   Rust and Go repositories.
 - **Start from.** The [Brief](/brief.md) and the
-  [confirmed decisions](/decisions.md) (D1–D110). They are settled;
+  [confirmed decisions](/decisions.md) (D1–D118). They are settled;
   do not reopen them without the owner.
 - **Name.** The product has the name "ikarita" (D62). Until 2026-12-12 the
   working name was "archiframe". The name appears in four
@@ -94,6 +94,7 @@ readers who know software but do not write code daily.
 - [How is a view shared with a team?](/wayfinder/tickets/15-how-is-a-view-shared-with-a-team.md): a shared link opens a fixed snapshot, and the position is in the link; two ways to share, the page as a file and `ikarita share`; the share service (Rust on Cloudflare Workers with R2, same repository, same licence, own hosting possible) stores only locked map data and cannot read it; a link stops after 30 days by default; the links are under `ikarita.dev`; the private link for a company team is after v0 (D80–D90).
 - [What does the map look like?](/wayfinder/tickets/14-what-does-the-map-look-like.md): ikarita draws the interactive page itself, with no outside library, and the tool calculates the places; the parts of a level are in rows; one form of line, in the accent colour; a tree of parts, a path and the open part on top, in a frame, show where the reader is; the card lies over the map; two grounds, ink and paper, with the look of the owner's identity; a mark is never a colour only; in the committed map the page of a level has the list of its parts by row, and the Mermaid picture only when the level is small; each page has a small header and no date; the card can become large; each page has the same bar, aside and stage; a click on "ikarita" goes home (D91–D104).
 - The cut for v0 and the shape of the spec (no ticket; the owner decided at the start of the spec session): the spec is several files in `docs/spec/`, in a fixed reading order, and it contains each value itself; the entry-point patterns of v0 are fixed; v0 supports macOS and Linux; the automatic open applies only at the start and at home; the committed map has one page for each part (D105–D110).
+- The rules that the tickets left for the spec, second round (no ticket): two more interface types, Worker and Desktop; the description of a Go module; the order of the items in the page of a part; one limit for each Mermaid picture; the colours of the marks and the strength of a line, from the accepted prototype; the name of a data store; the description of a crate; a module written inside a file is a part (D111–D118).
 
 ## Not yet specified
 
@@ -107,11 +108,11 @@ readers who know software but do not write code daily.
   links as the dependency graph. The interactive view is one page (D61).
   The markdown map is committed in `docs/ikarita/`, one file for each part
   (D66, D71, D72). Each page has a small header and no date, and the
-  page of a level has the list of its parts by row (D100, D101). Still
-  open: the exact order of the items in a page, and the limit for the
-  Mermaid picture of a level.
+  page of a level has the list of its parts by row (D100, D101). The
+  order of the items in a page is decided (D113). One limit applies to
+  each Mermaid picture (D114); the spec fixes its number after a test.
 - **The details of the interactive page.** The exact strength of a line
-  at rest (D93) and the exact colour of each mark: the spec gives them. A
+  at rest (D93) and the exact colour of each mark are decided (D115). A
   search in the tree, the mark "may be affected" in the tree, the page in
   a narrow window and the font file inside the page are after v0 (D107).
 - **Freshness after v0.** A CI job file for hosts other than GitHub, a hook

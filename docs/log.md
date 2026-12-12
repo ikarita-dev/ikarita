@@ -13,6 +13,14 @@
   automatic open applies only at the start and at home, which solves a
   disagreement between D42 and D104 (D109). The committed map has one page
   for each part (D110). The glossary has the new meaning of "home".
+- Second round of the spec session. The owner decided the rules that the
+  tickets left for the spec: the interface types Worker and Desktop
+  (D111), the description of a Go module (D112), the order of the items in
+  the page of a part (D113), one limit for each Mermaid picture, which
+  changes D100 (D114), the colours of the marks and the strength of a line
+  (D115), the name of a data store (D116), the description of a crate
+  (D117) and a module written inside a file (D118). The glossary has the
+  two new interface types.
 
 ## 2026-12-12
 

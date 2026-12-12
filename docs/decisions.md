@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T00:55:00+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T01:28:34+09:00" }
 ---
 
 # Confirmed decisions
@@ -120,9 +120,22 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T00:55:00+09:00"
 | D108 | 2026-12-13 | **v0 supports macOS and Linux.** Windows is after v0. A developer installs the tool with `cargo install ikarita`, or takes a binary from GitHub Releases. Homebrew is after v0. |
 | D109 | 2026-12-13 | **The automatic open applies only at the start and at home.** Home is where the page starts: level 1 in the structure view with no part selected, and, when level 1 has only one code part, with that part open. The path, the tree and the Escape key can still show level 1. This sharpens D42 and D104. |
 | D110 | 2026-12-13 | **The committed map has one page for each part**, also for a part with no parts inside. This sharpens D41 and D43. |
+| D111 | 2026-12-13 | **Two more interface types: Worker and Desktop.** "Worker" is for the handlers `fetch`, `scheduled` and `queue` of a Cloudflare Worker. "Desktop" is for a command that the window of a desktop app calls, for example a Tauri command. The interface types are then REST, MCP, UTCP, CLI, Worker and Desktop. |
+| D112 | 2026-12-13 | **The description of a Go module is the doc comment of the package in its root folder.** If no package is there, the part says "no description in the code", as each other part does (D52). The skill tells an agent to add a `doc.go` file there (D58). |
+| D113 | 2026-12-13 | **The order of the items in the page of a part** in `docs/ikarita/`: the header (`type`, `title`, `description`, and one key that says that ikarita made the page and gives the version of the format); the path, as links; the facts (kind, output, code, tags); what it does; the entry points and pages; "Uses", then "Used by", each with the number of indirect parts; the picture of the neighbours; the inside, with the picture when it is small and then the list of the parts by row. |
+| D114 | 2026-12-13 | **One limit applies to each Mermaid picture of the committed map**: the picture of a level, of the inside of a part, and of the neighbours of a part. A picture above the limit is not drawn; the lists always carry the facts. The first value is at most 12 boxes and at most 24 lines; the spec fixes the number after a test. This changes D100, which kept the picture of the neighbours in each case. |
+| D115 | 2026-12-13 | **The colours of the marks and the strength of a line are the values of the accepted prototype.** A line at rest has the strength 0.55 on both grounds. On ink and on paper: new `#9ece6a` and `#4e6832`; changed `#e0af68` and `#7e590d`; removed `#f7768e` and `#b81d45`; may be affected `#bb9af7` and `#7a3fbf`; used by `#7dcfff` and `#016675`; uses `#ff77c6` and `#b02a6b`; the line (the accent) `#22c55e` and `#2e7de9`. |
+| D116 | 2026-12-13 | **The name of a data store is the name of the resource in the Wrangler configuration**: the database name, the bucket name, the queue name, or the class name of a Durable Object. A KV namespace has no name there, so it takes the name of its binding. Two Workers that bind the same resource show one part. |
+| D117 | 2026-12-13 | **The description of a crate on the box is the `description` of `Cargo.toml`.** If there is none, the box shows the first sentence of the doc comment of the root file. The card shows both. |
+| D118 | 2026-12-13 | **A Rust module written inside a file is a part**, the same as a module in its own file. A module only for tests is not a part (D35). |
 
 # Notes
 
+- D111–D118 are decisions of the owner in the second round of the spec
+  session on 2026-12-13, on the advice of the lead agent as CTO. They are
+  rules that the tickets left for the spec, or that no ticket gave. D114
+  changes D100: a part that many parts use gives a picture of the
+  neighbours that is too wide, for the same reason as a large level.
 - D105–D110 are decisions of the owner at the start of the spec session on
   2026-12-13, on the advice of the lead agent as CTO. They are the two
   open items of the [Wayfinder map](/wayfinder/map.md): the cut for v0
