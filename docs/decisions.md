@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-timestamp: 2026-12-12T09:54:28+09:00
+timestamp: 2026-12-12T13:02:33+09:00
 ---
 
 # Confirmed decisions
@@ -72,6 +72,9 @@ timestamp: 2026-12-12T09:54:28+09:00
 | D60 | 2026-12-12 | **The binary contains the skill text.** The command `skill` installs it for the developer, one time, not for each repository. |
 | D61 | 2026-12-12 | `open` writes the interactive view as **one page that contains everything** and opens it in the browser. There is no server process and no account. |
 | D62 | 2026-12-12 | **The name of the product is "ikarita"**, the Kinyarwanda word for "map". It replaces the working name "archiframe" (D30). The command and the crate have the name `ikarita`. The GitHub organisation is `ikarita-dev`. |
+| D63 | 2026-12-12 | All things in the repository have the double licence **`MIT OR Apache-2.0`**: the tool, the skill text and the design record. |
+| D64 | 2026-12-12 | **The map of a repository belongs to the owner of that repository.** The licence of ikarita does not apply to it. The tool writes the licence notice of its own script into the page, as one comment line. |
+| D65 | 2026-12-12 | **A contributor gives their work under the same licence.** There is no separate agreement to sign. |
 
 # Notes
 
@@ -87,6 +90,8 @@ timestamp: 2026-12-12T09:54:28+09:00
   [Wayfinder map](/wayfinder/map.md) indexes the tickets.
 - D24–D29 come from
   [Build or adopt?](/wayfinder/tickets/05-build-or-adopt.md).
+- D63–D65 come from
+  [Which licence?](/wayfinder/tickets/12-which-licence.md).
 - D62 is a decision of the owner on 2026-12-12, after a check of the names
   "virunga", "karisimbi" and "ikarita". On that day the crate name `ikarita`
   was free on crates.io, npm, PyPI and Homebrew, the GitHub organisation

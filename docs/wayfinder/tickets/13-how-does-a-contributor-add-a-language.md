@@ -5,7 +5,7 @@ description: "What is the boundary between the core of ikarita and the support f
 ticket_type: grilling
 status: open
 blocked_by: ["06"]
-timestamp: 2026-12-12T09:54:28+09:00
+timestamp: 2026-12-12T13:02:33+09:00
 ---
 
 ## Question
@@ -36,6 +36,12 @@ Recorded 2026-12-12, from
 - **Rules that each language must obey** (D57, D59): no configuration
   file; no build of the code; no network; when a command of the language
   is missing, the tool stops and writes no partial map.
+
+Recorded 2026-12-12, from
+[ticket 12](/wayfinder/tickets/12-which-licence.md).
+
+- **A contributor gives their work under the same licence**,
+  `MIT OR Apache-2.0`, with no agreement to sign (D63, D65).
 
 ## Blocked by
 

@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the ikarita spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [ikarita, wayfinder, map]
-timestamp: 2026-12-12T09:54:28+09:00
+timestamp: 2026-12-12T13:02:33+09:00
 ---
 
 ## Destination
@@ -20,7 +20,7 @@ readers who know software but do not write code daily.
 - **Domain.** Developer tooling: architecture extraction and visualisation for
   Rust and Go repositories.
 - **Start from.** The [Brief](/brief.md) and the
-  [confirmed decisions](/decisions.md) (D1–D62). They are settled;
+  [confirmed decisions](/decisions.md) (D1–D65). They are settled;
   do not reopen them without the owner.
 - **Name.** The product has the name "ikarita" (D62). Until 2026-12-12 the
   working name was "archiframe". The folder of this repository and the
@@ -57,6 +57,11 @@ readers who know software but do not write code daily.
   `docs/<ticket-slug>`. It commits locally when the ticket is resolved, then
   asks the owner before it merges into `development` and before it deletes
   the branch. Nothing is pushed unless the owner asks.
+- **Public repository.** Since 2026-12-12 the repository is public at
+  `github.com/ikarita-dev/ikarita`, with the branches `main` and
+  `development`. The research branches stay local. Do not write private
+  facts of the owner, or the names of the owner's other repositories, into
+  a file.
 
 ## Decisions so far
 
@@ -72,6 +77,7 @@ readers who know software but do not write code daily.
 - [What does impact mean?](/wayfinder/tickets/08-what-does-impact-mean.md): one relation, "A uses B", from four facts in the code; the impact view shows "used by" and "uses", direct and indirect; exact relations are solid lines and approximate relations are dashed; the change view also marks the parts that "may be affected"; the map says what it did not look for (D45–D51).
 - [Who writes what each part does?](/wayfinder/tickets/09-who-writes-what-each-part-does.md): the description of a part is its doc comment in the code; a missing description is shown as missing; the card shows the age of a description; no text from a language model goes directly into the map in v0, an agent writes doc comments in the code (D52–D54).
 - [What form does the tool take?](/wayfinder/tickets/11-what-form-does-the-tool-take.md): one command-line tool in Rust and one small skill inside it; the commands are `map`, `check`, `open` and `skill`; no configuration file, no build, no network, no partial map; `open` writes the interactive view as one page with no server (D55–D61).
+- [Which licence?](/wayfinder/tickets/12-which-licence.md): the double licence `MIT OR Apache-2.0` for the tool, the skill text and the design record; the map of a repository belongs to its owner; a contributor gives their work under the same licence (D63–D65).
 
 ## Not yet specified
 

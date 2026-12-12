@@ -5,7 +5,7 @@ description: "What does a developer see when they open the map of a real reposit
 ticket_type: prototype
 status: open
 blocked_by: ["04", "07", "08"]
-timestamp: 2026-12-12T09:35:15+09:00
+timestamp: 2026-12-12T13:02:33+09:00
 ---
 
 ## Question
@@ -62,6 +62,11 @@ Recorded 2026-12-11, from the session of
   style and data (D61). There is no server process, and the page works with
   no network, so it cannot load a library from the internet. The prototype
   has this form. Check the size of the page for the hard case.
+
+- **From [ticket 12](/wayfinder/tickets/12-which-licence.md).**
+  A library inside the page must have a permissive licence. The page
+  carries the licence notice of ikarita and of each library, as comment
+  lines that the tool writes (D64).
 
 ## Blocked by
 
