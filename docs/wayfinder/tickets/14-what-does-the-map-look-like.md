@@ -5,7 +5,7 @@ description: "What does a developer see when they open the map of a real reposit
 x-wayfinder-type: prototype
 x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["04", "07", "08"]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T23:18:53+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T00:13:14+09:00" }
 ---
 
 ## Question
@@ -142,7 +142,7 @@ made-up repositories (D77): "example-shop", with 10 parts on level 1, and
 "example-fleet", the hard case, with 31 parts and 140 relations on level 1
 and 154 parts in all. No name, text or number comes from a real
 repository. The prototype is on the local branch `research/map-prototype`,
-at commit `4044e99`, with the local tag `map-prototype-accepted`. That
+at commit `1d64805`, with the local tag `map-prototype-accepted`. That
 branch is not in the public repository and is never merged. The prototype
 is not the product: the product calculates the picture in Rust. **The
 owner keeps the prototype to compare it with the product.**
@@ -153,8 +153,8 @@ owner keeps the prototype to compare it with the product.**
 | --- | --- |
 | The three views (D38) | One level, three views, each part in the same place. The position is in the address, and "Copy position" gives it (D81). |
 | The hard case | The level of 31 parts and 140 relations fits in a window of 1440 by 900 at 77 %, with the tree open. The boxes and the marks are clear. The text of a box is small at that size, and the lines are dense between the rows. |
-| The page as one file (D61) | 104 KB for the small repository and 286 KB for the hard one, with everything inside and no network. |
-| The shared page (D83, D89) | 115 KB. The data is locked in the page and the browser unlocks it with the key after `#`. Without the key, or with a wrong key, the page says so. The line of a shared page is shown. |
+| The page as one file (D61) | 111 KB for the small repository and 293 KB for the hard one, with everything inside and no network. |
+| The shared page (D83, D89) | 122 KB. The data is locked in the page and the browser unlocks it with the key after `#`. Without the key, or with a wrong key, the page says so. The line of a shared page is shown. |
 | The marks (ticket 08) | All marks together stay readable on both grounds. Each text has a contrast of 4.5 to 1 or more. |
 | The committed map (D66, D71) | One page for each part, one item on each line. One change of the small repository (one new part, one removed part, changed parts) gives a git diff of 469 lines in 13 files that a person can read. |
 | A Mermaid picture of the hard level | It is 6195 points wide. In a local preview at the width of a GitHub page it is too small to read; it was not tested on GitHub itself. This is the reason for D100. The picture of a small level, of the neighbours of a part and of the inside of a part read well. |
@@ -221,9 +221,32 @@ owner keeps the prototype to compare it with the product.**
 | The mark "may be affected" in the tree | The tree shows new, changed and removed only. |
 | A narrow window | At 1280 by 800 the card can cover parts, and the line of facts is cut. |
 
+**Added on 2026-12-13, after one more round of the prototype.** The owner
+used the prototype and asked for three more things.
+
+| # | Decision |
+| --- | --- |
+| D102 | **The card can become large.** A button in the top-right corner of the card makes the card cover the stage, which is the area of the map. The tree stays. The content is in the centre, at most 1440 points wide, in two columns. The same button, or the Escape key, makes the card small again. While the card is large, a click on a related part or on a row of the tree shows that part in the large card. The size of the card is not part of the position (D81). |
+| D103 | **Each page has the same three areas:** the bar at the top, the aside at the left for the navigation of that page, and the stage for the content. The name "ikarita" is always at the left end of the bar, and the switch of the ground is always at the right end. Only the middle of the bar and the content of the aside and of the stage change from page to page. |
+| D104 | **A click on "ikarita" goes home.** Home is level 1 of the map, in the structure view, with no part selected. |
+
+- **The large card.** The small card is narrow. A part with many relations
+  needs room to read. The large card shows the same content as the small
+  card; two columns keep each line short. The size is not in the position,
+  so a person who gets a link sees the map first.
+- **The same three areas.** In the prototype, the name "ikarita" was in
+  the bar on one page and in the aside on another page. A reader expects
+  the bar at the top and the navigation at the left, at the same place on
+  each page. This is a rule for each page that ikarita gives: the
+  interactive page, the shared page and the pages of the share service.
+- **Home.** The reader has one fixed way back to the start. The prototype
+  has a start page with the list of its examples, so "ikarita" goes to
+  that page there. The product has one page, so home is level 1 of the
+  map.
+
 **Consequences for the spec:**
 
-- The spec describes the page from the picture above and from D91–D101.
+- The spec describes the page from the picture above and from D91–D104.
   The rules of the rows and of the routes of the lines are part of the
   spec, with the example repositories as tests (D77).
 - The spec gives the exact format of a page of `docs/ikarita/`: the
