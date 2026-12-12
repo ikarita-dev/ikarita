@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T01:37:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:56:44+09:00" }
 ---
 
 # Confirmed decisions
@@ -129,9 +129,18 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T01:37:52+09:00"
 | D117 | 2026-12-13 | **The description of a crate on the box is the `description` of `Cargo.toml`.** If there is none, the box shows the first sentence of the doc comment of the root file. The card shows both. |
 | D118 | 2026-12-13 | **A Rust module written inside a file is a part**, the same as a module in its own file. A module only for tests is not a part (D35). |
 | D119 | 2026-12-13 | **No file of the code of ikarita has more than 350 lines.** An exception, up to 600 lines, is permitted only when it is clearly the best for the code. |
+| D120 | 2026-12-13 | **At a local merge, and at one `git cherry-pick` or one `git revert`, the hook replaces the commit that git just made** with the same commit plus the new map: the same parents, the same message, and a signature again when the first commit had one. It prints one line with the old and the new commit. It never does this during a rebase or a sequence of commits. Reason: git writes the tree of a merge commit before a hook can add the map, and a cherry-pick or a revert runs no `pre-commit` hook. This completes D67. |
+| D121 | 2026-12-13 | **When a repository sends git to its own folder of hooks (`core.hooksPath`, for example a hook manager), the tool writes no hook there.** Each command in that repository checks that the hooks of the repository call `ikarita hook`. When they do not, it prints a warning with the exact line to add, at each run, until they do. The skill tells an agent to add that line through a normal commit that a person reviews. CI still guards `development` and `main`. This sharpens D70: the hook must be used, because it is the normal path that keeps the map current. |
+| D122 | 2026-12-13 | **One case still gives a conflict in `docs/ikarita/`**: one branch removed a part and the other branch changed the same part. The repair is `ikarita map` and then `git commit`. Nobody edits the map by hand. This sharpens D72. |
 
 # Notes
 
+- D120–D122 are decisions of the owner on 2026-12-13, after real runs of
+  git that a worker made for the spec. D120 and D121 follow the lead's
+  recommendation. For D121 the owner added that the hook of ikarita must
+  be used, because it is the one way that keeps the architecture current;
+  so the warning repeats until the hooks call the tool. D122 states the one
+  case where D72 is not true as written.
 - D119 is a rule of the owner on 2026-12-13 for the code of ikarita. The
   lead agent applies the same limit to the files of the spec.
 - D111–D118 are decisions of the owner in the second round of the spec

@@ -24,6 +24,13 @@
 - The owner gave a rule for the code of ikarita: no file has more than
   350 lines, with an exception up to 600 lines only when it is clearly the
   best for the code (D119).
+- A worker tested the hooks with real runs of git. The owner decided three
+  points: at a local merge, a cherry-pick or a revert the hook replaces the
+  commit that git just made with the same commit plus the map (D120); when
+  a repository uses its own folder of hooks, the tool writes no hook there
+  and warns at each run until the hooks call it (D121); one case still
+  gives a conflict in the map folder, and the repair is `ikarita map` and a
+  commit (D122).
 
 ## 2026-12-12
 
