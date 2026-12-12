@@ -5,14 +5,14 @@ description: "What are the things the map shows, what are they called, and how m
 ticket_type: grilling
 status: resolved
 blocked_by: ["02", "03"]
-timestamp: 2026-12-11T22:27:25+09:00
+timestamp: 2026-12-12T09:54:28+09:00
 ---
 
 ## Question
 
 What are the things the map shows, what are they called, and how many zoom levels are there?
 
-Candidates: repository, crate or package, module, entry point (MCP, UTCP, REST, CLI), data store, external service, page or template or form. Decide which of these are parts in v0, which words archiframe uses for them in both Rust and Go, and how the reader moves between levels. This fixes the glossary.
+Candidates: repository, crate or package, module, entry point (MCP, UTCP, REST, CLI), data store, external service, page or template or form. Decide which of these are parts in v0, which words ikarita uses for them in both Rust and Go, and how the reader moves between levels. This fixes the glossary.
 
 ## Notes
 
@@ -46,7 +46,7 @@ see the parts inside it.**
 | Decision | What the owner decided | # |
 | --- | --- | --- |
 | The levels | Level 1 is the repository: it shows Rust crates, Go modules and data stores. Inside a crate are its Rust modules, as deep as the code goes. Inside a Go module are its Go packages: one flat list, each shown by its short path inside the Go module, for example `internal/api`. The end is a module or a package; from there the link goes to the code. | D31 |
-| The words | archiframe has two words of its own: **part** and **kind**. Each box shows the word of its language: crate, module, Go module, Go package. | D32 |
+| The words | ikarita has two words of its own: **part** and **kind**. Each box shows the word of its language: crate, module, Go module, Go package. | D32 |
 | The parts in v0 | Crate, Rust module, Go module, Go package, and each data store in the Wrangler configuration (D1, R2, KV, queue, Durable Object). | D33 |
 | Entry points and pages | Not boxes. A REST route, an MCP tool, a CLI command, a Worker handler and a template are listed on the part that owns them, with a badge for each interface type. | D33 |
 | The stable name | Each part has a permanent name made from its kind and its path in the code, for example `crate:billing` or `module:billing::web::invoices`. A renamed part shows as one part removed and one part added. | D34 |
@@ -88,7 +88,7 @@ see the parts inside it.**
   with no extra level. Go packages are not inside each other in the
   language, so a flat list is the true picture.
 - The stable name contains no product name, so a change of the name
-  "archiframe" (D30) does not touch it.
+  of the product (D30) does not touch it.
 - Relations between parts are for
   [ticket 08](/wayfinder/tickets/08-what-does-impact-mean.md).
 
@@ -97,7 +97,7 @@ see the parts inside it.**
 An idea of the parts after v0. The owner asked for it. It is input for the
 cut of v0 and v1, not a decision.
 
-| Possible part | How archiframe can find it | Exact? |
+| Possible part | How ikarita can find it | Exact? |
 | --- | --- | --- |
 | Interface as a box ("REST API", "MCP server", "CLI"): one box for each interface type of a part | The entry points that v0 already lists | Yes, for literal patterns |
 | Actor in front of an interface ("Browser", "Agent", "Terminal") | From the interface type | A fixed rule |

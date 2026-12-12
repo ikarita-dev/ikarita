@@ -5,7 +5,7 @@ description: "Which views of the architecture are in v0, and which come later?"
 ticket_type: grilling
 status: resolved
 blocked_by: ["06"]
-timestamp: 2026-12-11T22:50:41+09:00
+timestamp: 2026-12-12T09:54:28+09:00
 ---
 
 ## Question
@@ -31,7 +31,7 @@ Recorded 2026-12-11, from the session of
 - **The structure is a tree of parts** (D31). The reader opens a part to see
   the parts inside it. A repository with one crate must open it at the
   start; decide how.
-- **The emphasis is graphic.** The owner said that the centre of archiframe
+- **The emphasis is graphic.** The owner said that the centre of ikarita
   is the diagram, with links to the code (D28).
 
 ## Blocked by

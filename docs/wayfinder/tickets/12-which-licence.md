@@ -1,18 +1,18 @@
 ---
 type: Ticket
 title: "Which licence?"
-description: "Under which open-source licence is archiframe published?"
+description: "Under which open-source licence is ikarita published?"
 ticket_type: grilling
 status: open
 blocked_by: ["05"]
-timestamp: 2026-12-12T09:35:15+09:00
+timestamp: 2026-12-12T09:54:28+09:00
 ---
 
 ## Question
 
-Under which open-source licence is archiframe published?
+Under which open-source licence is ikarita published?
 
-Open source from the start is decided. The licence must also be compatible with anything archiframe adopts.
+Open source from the start is decided. The licence must also be compatible with anything ikarita adopts.
 
 ## Notes
 
@@ -21,7 +21,7 @@ Recorded 2026-12-12, from
 
 - **Three things carry the licence** (D55, D60, D61): the binary, the skill
   text inside it, and the page that `open` writes. The page contains
-  script and style of archiframe, and a developer can share that page
+  script and style of ikarita, and a developer can share that page
   (ticket 15) or commit it. The licence must permit this with no burden on
   the developer.
 - **The tool is written in Rust** (D56). The licences of the Rust libraries

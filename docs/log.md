@@ -75,3 +75,8 @@
   (D55–D61). Notes are on tickets 10, 12, 13, 14 and 15. Ticket 15 is now
   unblocked. The owner's idea for freshness (update the map at each commit)
   is a note on ticket 10.
+- The owner chose the name of the product: **ikarita**, the Kinyarwanda word
+  for "map" (D62). It replaces the working name "archiframe". The files of
+  this bundle now use the new name; the lines of this log above this one
+  keep the old name. The GitHub organisation will be `ikarita-dev`. Nothing
+  is registered yet.

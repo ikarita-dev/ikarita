@@ -1,18 +1,18 @@
 ---
 type: Ticket
 title: "Build or adopt?"
-description: "Does archiframe adopt an existing tool and add the missing part, or is it built new?"
+description: "Does ikarita adopt an existing tool and add the missing part, or is it built new?"
 ticket_type: grilling
 status: resolved
 blocked_by: ["01", "02", "03"]
-timestamp: 2026-12-11T18:00:52+09:00
+timestamp: 2026-12-12T09:54:28+09:00
 ---
 
 ## Question
 
-Does archiframe adopt an existing tool and add the missing part, or is it built new?
+Does ikarita adopt an existing tool and add the missing part, or is it built new?
 
-The research shows what existing tools cover and how hard extraction is. Decide how much of archiframe is new work, and which existing pieces it stands on.
+The research shows what existing tools cover and how hard extraction is. Decide how much of ikarita is new work, and which existing pieces it stands on.
 
 ## Blocked by
 
@@ -24,25 +24,25 @@ The research shows what existing tools cover and how hard extraction is. Decide 
 
 Resolved 2026-12-11. The owner decided on the recommendation of the lead agent.
 
-**archiframe is built as a new core. It adopts small, stable pieces below the
+**ikarita is built as a new core. It adopts small, stable pieces below the
 core. It adopts no complete tool.**
 
 | Decision | What the owner decided | # |
 | --- | --- | --- |
-| The core | New. archiframe has its own extraction logic. It is not a fork of a code graph for agents, and it does not run one as an engine. | D24 |
+| The core | New. ikarita has its own extraction logic. It is not a fork of a code graph for agents, and it does not run one as an engine. | D24 |
 | The foundation for extraction | v0 stands only on the cheap and exact layer: `cargo metadata`, `go list`, a parse of the source (`syn`, tree-sitter), and the Wrangler configuration. The costly layer (rust-analyzer, rustdoc JSON, call graphs) is not in v0. The design keeps a place for it as an optional source later. | D25 |
-| The views | archiframe draws its own views. It does not produce a model for LikeC4 or Structurizr to draw. One exception: the markdown view uses Mermaid, because GitHub draws only Mermaid. | D26 |
-| The model | archiframe has its own model of parts and relations. The C4 model, the Structurizr DSL and SCIP are not its base. Export to other tools is later than v0. | D27 |
+| The views | ikarita draws its own views. It does not produce a model for LikeC4 or Structurizr to draw. One exception: the markdown view uses Mermaid, because GitHub draws only Mermaid. | D26 |
+| The model | ikarita has its own model of parts and relations. The C4 model, the Structurizr DSL and SCIP are not its base. Export to other tools is later than v0. | D27 |
 
 **Reasons:**
 
 - The six gaps of [ticket 01](/wayfinder/tickets/01-what-do-existing-tools-already-do.md)
   are the product. An adopted tool gives only the parts that are already solved.
-- The closest tools store functions and calls. archiframe needs crates,
+- The closest tools store functions and calls. ikarita needs crates,
   packages and modules with stable names. To change that level in a fork is
   to rewrite its core.
 - A fork must follow each release of its parent, and these tools release
-  every few weeks. An engine makes archiframe depend on a database format
+  every few weeks. An engine makes ikarita depend on a database format
   that another project can change, and the user must install a second tool.
 - `cargo metadata` has a written compatibility promise and runs in 0.1 s.
   `go list` runs in 0.6 s. The rust-analyzer API is declared unstable and
@@ -50,7 +50,7 @@ core. It adopts no complete tool.**
 - The existing viewers have no view for "changed since I last looked" and no
   computed impact view. LikeC4 needs React and Node.js; Structurizr needs
   Java. The share link must open the same view at the same part (D23), and
-  that is certain only when the view belongs to archiframe.
+  that is certain only when the view belongs to ikarita.
 - The existing model formats have no place for "changed", for "last looked",
   or for the source of each fact.
 
@@ -73,7 +73,7 @@ core. It adopts no complete tool.**
 The owner showed an example of the result that the owner wants later: a
 sequence view in the style of LikeC4, with parts in named areas, a shape for
 each kind of part, and one request drawn as numbered steps. The owner said
-that the emphasis of archiframe is the graphic diagram, with links to the code.
+that the emphasis of ikarita is the graphic diagram, with links to the code.
 
 | Decision | What the owner decided | # |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ that the emphasis of archiframe is the graphic diagram, with links to the code.
 
 **Reasons:**
 
-- A link is cheap and exact: archiframe already knows the file and line of
+- A link is cheap and exact: ikarita already knows the file and line of
   each crate, package, module and entry point.
 - The steps of a request come from call relations between parts. D25 keeps
   call graphs out of v0. A flow view without exact facts is a guess.

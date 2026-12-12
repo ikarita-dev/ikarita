@@ -1,14 +1,14 @@
 ---
 type: Map
-title: Wayfinder map — the route to the archiframe spec
+title: Wayfinder map — the route to the ikarita spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
-tags: [archiframe, wayfinder, map]
-timestamp: 2026-12-12T09:35:15+09:00
+tags: [ikarita, wayfinder, map]
+timestamp: 2026-12-12T09:54:28+09:00
 ---
 
 ## Destination
 
-A **spec for archiframe v0** that an agent can build from: a tool that gives a
+A **spec for ikarita v0** that an agent can build from: a tool that gives a
 developer a graphic, always-current view of one Rust or Go repository, and
 answers the four questions of the [Brief](/brief.md) — what the architecture
 is now, what each part does, what changed, and what each part impacts. The
@@ -20,15 +20,20 @@ readers who know software but do not write code daily.
 - **Domain.** Developer tooling: architecture extraction and visualisation for
   Rust and Go repositories.
 - **Start from.** The [Brief](/brief.md) and the
-  [confirmed decisions](/decisions.md) (D1–D61). They are settled;
+  [confirmed decisions](/decisions.md) (D1–D62). They are settled;
   do not reopen them without the owner.
+- **Name.** The product has the name "ikarita" (D62). Until 2026-12-12 the
+  working name was "archiframe". The folder of this repository and the
+  research branches still use the working name. The name appears in two
+  places of the product only: the name of the command, and the folder that
+  the tool writes into a repository. The code defines it in one place.
 - **Plan, do not build.** Every ticket resolves a decision. Nothing is built
   except the rough artefacts of a prototype ticket.
 - **Pace.** Ask the owner a few questions at a time. Restate the shared
   understanding in plain words and get it confirmed before the next round. A
   tool the owner names as an example is not a requirement.
 - **Roles.** The lead agent acts as CTO: it gives the owner a clear
-  recommendation, with reasons, on each decision, including whether archiframe
+  recommendation, with reasons, on each decision, including whether ikarita
   is best as a framework, a skill, or both. The owner decides.
 - **Workers.** Every worker agent (research and other background work) runs on
   Opus 5.5 at medium effort.
@@ -75,7 +80,7 @@ readers who know software but do not write code daily.
   stored. A part now has a stable name to compare (D34). In v0 the change
   view is only in the interactive page (D40), so the marker does not need to
   be in a committed file.
-- **The output inside a repository.** Which files archiframe writes, where,
+- **The output inside a repository.** Which files ikarita writes, where,
   and in what format. OKF is a candidate: one part as one concept file, with
   links as the dependency graph. The interactive view is one page (D61).
   [Ticket 10](/wayfinder/tickets/10-how-is-freshness-enforced.md) decides
@@ -99,7 +104,7 @@ readers who know software but do not write code daily.
 - **The forms after v0.** An MCP server, an editor extension, and a mode of
   `open` that refreshes the page when the code changes. Named as later on
   [ticket 11](/wayfinder/tickets/11-what-form-does-the-tool-take.md).
-- **How archiframe keeps improving.** The owner wants a framework that gets
+- **How ikarita keeps improving.** The owner wants a framework that gets
   better over time (D20). The skill is inside the binary (D60), so one new
   version of the tool improves both. What the loop is that finds the
   improvements.
@@ -112,10 +117,6 @@ readers who know software but do not write code daily.
   costly extraction layer, from a language model, or from both.
 - **Groups.** A group is a set of parts with a name that is not in the
   code (D37). Not in v0. Who chooses the names, and how a group is drawn.
-- **The name of the product.** "archiframe" is a working name (D30). The
-  final name, and the one place in the spec that holds it. The name appears
-  in two places only: the name of the command, and the folder that the tool
-  writes into a repository.
 - **The path to the readers after v0.** What the v0 design must keep open so
   that people who do not code daily can be served later (D21). Doc comments
   are written for developers (D52); simpler text needs a second source of
@@ -123,7 +124,7 @@ readers who know software but do not write code daily.
 
 ## Out of scope
 
-- **Building archiframe.** This map ends at the spec.
+- **Building ikarita.** This map ends at the spec.
 - **Views across several repositories.** One repository first (D11).
 - **Detail at the function level.** Module and crate level first (D9).
 - **Languages other than Rust and Go.** Rails, Next.js, Python and others are

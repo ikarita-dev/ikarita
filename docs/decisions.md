@@ -1,19 +1,19 @@
 ---
 type: Decision Log
 title: Decisions confirmed by the owner
-description: Each decision the owner has confirmed during the design of archiframe, with the date. A decision is listed only after the owner said yes.
-tags: [archiframe, decisions]
-timestamp: 2026-12-12T09:35:15+09:00
+description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
+tags: [ikarita, decisions]
+timestamp: 2026-12-12T09:54:28+09:00
 ---
 
 # Confirmed decisions
 
 | # | Date | Decision |
 | --- | --- | --- |
-| D1 | 2026-12-11 | The destination of this effort is a **spec** for archiframe. Building comes after. |
+| D1 | 2026-12-11 | The destination of this effort is a **spec** for ikarita. Building comes after. |
 | D2 | 2026-12-11 | The first reader is the **owner** of the codebase. |
 | D3 | 2026-12-11 | The priority is a **clear view of the current architecture**, always up to date. |
-| D4 | 2026-12-11 | archiframe is **generic**. It is not built for one project. |
+| D4 | 2026-12-11 | ikarita is **generic**. It is not built for one project. |
 | D5 | 2026-12-11 | **Rust first**, with a design that lets other languages be added later. |
 | D6 | 2026-12-11 | The design record lives as **local markdown** in this repository, in OKF. |
 | D7 | 2026-12-11 | The **change view is in scope**: the owner wants to know where a change happened. |
@@ -22,26 +22,26 @@ timestamp: 2026-12-12T09:35:15+09:00
 | D10 | 2026-12-11 | **No update depends on agent memory.** Extracted facts update automatically on commit; a language-model explanation layer may run on demand. |
 | D11 | 2026-12-11 | One view covers **one repository** (for example a Cargo workspace). Views across repositories are later. |
 | D12 | 2026-12-11 | Two viewing places: **markdown with diagrams in the repository**, and an **interactive view**. |
-| D13 | 2026-12-11 | On **`development` and `main`**, when everything is committed, the archiframe view is up to date. |
+| D13 | 2026-12-11 | On **`development` and `main`**, when everything is committed, the ikarita view is up to date. |
 | D14 | 2026-12-11 | The view must also show **impact**: what each part affects. |
 | D15 | 2026-12-11 | PR Lens, `/engineering:architecture` and Mermaid are **inspirations, not requirements**. |
-| D16 | 2026-12-11 | archiframe is **open source from the start**. |
+| D16 | 2026-12-11 | ikarita is **open source from the start**. |
 | D17 | 2026-12-11 | The first two languages are **Rust and Go**. Rails, Next.js and other stacks are not a target for now. This sharpens D5. |
 | D18 | 2026-12-11 | **No manual setup for each repository.** The tool finds the structure itself. |
 | D19 | 2026-12-11 | In **v0** the reader is **a developer**. This keeps D2 simple. |
-| D20 | 2026-12-11 | archiframe is a framework or skill that **keeps improving** over time. |
+| D20 | 2026-12-11 | ikarita is a framework or skill that **keeps improving** over time. |
 | D21 | 2026-12-11 | **After v0, the goal** is to keep the depth for the developer and also serve people who work in software but do not write code daily, such as product managers. The regular vibe coder comes later still. |
 | D22 | 2026-12-11 | The interactive view is **shareable with a team by a web link**. The owner can host it under `mobayilo.com` or under a new domain. |
 | D23 | 2026-12-11 | In v0, sharing is a **read-only link**: the team member sees the same view at the same part. Comments and live collaboration come later. |
-| D24 | 2026-12-11 | archiframe is built as a **new core**. It is not a fork of an existing tool, and it does not run an existing tool as its engine. |
+| D24 | 2026-12-11 | ikarita is built as a **new core**. It is not a fork of an existing tool, and it does not run an existing tool as its engine. |
 | D25 | 2026-12-11 | v0 stands only on the **cheap and exact extraction layer**: `cargo metadata`, `go list`, a parse of the source, and the Wrangler configuration. The costly layer (rust-analyzer, rustdoc JSON, call graphs) is not in v0; the design keeps a place for it later. |
-| D26 | 2026-12-11 | archiframe **draws its own views**. It does not produce a model for another viewer. The markdown view uses Mermaid, because GitHub draws only Mermaid. |
-| D27 | 2026-12-11 | archiframe has **its own model** of parts and relations. Export to other tools is later than v0. |
+| D26 | 2026-12-11 | ikarita **draws its own views**. It does not produce a model for another viewer. The markdown view uses Mermaid, because GitHub draws only Mermaid. |
+| D27 | 2026-12-11 | ikarita has **its own model** of parts and relations. Export to other tools is later than v0. |
 | D28 | 2026-12-11 | In v0, each part and each relation in a view **links to its place in the code**. |
 | D29 | 2026-12-11 | The **flow view** (numbered steps of one request through the parts) is a goal **after v0**. v0 shows the structure, with groups and a shape for each kind of part. (D37 moved groups to later.) |
 | D30 | 2026-12-11 | **"archiframe" is a working name.** The owner may replace it with a name that is easier to understand. The design does not put the name into things that are hard to change. |
 | D31 | 2026-12-11 | The map is a **tree of parts**. Level 1 shows crates, Go modules and data stores. Inside a crate are its Rust modules, as deep as the code goes. Inside a Go module are its Go packages, as one flat list; each box shows the short path inside the Go module, for example `internal/api`. The reader opens a part to see the parts inside it. |
-| D32 | 2026-12-11 | archiframe has two words of its own, **part** and **kind**. Each box shows the word of its language: crate, module, Go module, Go package. |
+| D32 | 2026-12-11 | ikarita has two words of its own, **part** and **kind**. Each box shows the word of its language: crate, module, Go module, Go package. |
 | D33 | 2026-12-11 | **Parts in v0**: crate, Rust module, Go module, Go package, and each data store in the Wrangler configuration. Entry points and pages are **not boxes**: they are lists on the part that owns them, with a badge for each interface type. External services are later. |
 | D34 | 2026-12-11 | Each part has a **stable name** made from its kind and its path in the code. In v0 a renamed part shows as one part removed and one part added. |
 | D35 | 2026-12-11 | **Not parts**: third-party crates and Go modules (the important ones are a tag on the part), tests, examples, benchmarks, build scripts, and environments. |
@@ -71,6 +71,7 @@ timestamp: 2026-12-12T09:35:15+09:00
 | D59 | 2026-12-12 | The tool is **one binary with no runtime**. It needs the `cargo` command for a Rust repository and the `go` command for a Go repository. When one is missing, it stops with a clear message and writes **no partial map**. It **never builds the code and never uses the network**. |
 | D60 | 2026-12-12 | **The binary contains the skill text.** The command `skill` installs it for the developer, one time, not for each repository. |
 | D61 | 2026-12-12 | `open` writes the interactive view as **one page that contains everything** and opens it in the browser. There is no server process and no account. |
+| D62 | 2026-12-12 | **The name of the product is "ikarita"**, the Kinyarwanda word for "map". It replaces the working name "archiframe" (D30). The command and the crate have the name `ikarita`. The GitHub organisation is `ikarita-dev`. |
 
 # Notes
 
@@ -86,6 +87,14 @@ timestamp: 2026-12-12T09:35:15+09:00
   [Wayfinder map](/wayfinder/map.md) indexes the tickets.
 - D24–D29 come from
   [Build or adopt?](/wayfinder/tickets/05-build-or-adopt.md).
+- D62 is a decision of the owner on 2026-12-12, after a check of the names
+  "virunga", "karisimbi" and "ikarita". On that day the crate name `ikarita`
+  was free on crates.io, npm, PyPI and Homebrew, the GitHub organisation
+  `ikarita-dev` was free, and the domain `ikarita.dev` was not registered.
+  A different, small project has the GitHub organisation `ikarita`. Nothing
+  is registered yet: the owner registers the names. The rows above D62 were
+  written with the working name "archiframe" and now show the new name. The
+  rule of D30 stays: the code defines the name in one place.
 - D55–D61 come from
   [What form does the tool take?](/wayfinder/tickets/11-what-form-does-the-tool-take.md).
   The other forms that were compared are on that ticket. D57 names the
