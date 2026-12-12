@@ -2,10 +2,10 @@
 type: Ticket
 title: "How is freshness enforced?"
 description: "What makes the view current on `development` and `main` without relying on an agent that remembers a rule?"
-ticket_type: grilling
-status: resolved
-blocked_by: ["05", "09"]
-timestamp: 2026-12-12T13:46:02+09:00
+x-wayfinder-type: grilling
+x-wayfinder-status: resolved
+x-wayfinder-blocked-by: ["05", "09"]
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T13:46:02+09:00" }
 ---
 
 ## Question

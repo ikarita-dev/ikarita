@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the ikarita spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [ikarita, wayfinder, map]
-timestamp: 2026-12-12T13:54:27+09:00
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T14:17:39+09:00" }
 ---
 
 ## Destination
@@ -40,16 +40,20 @@ readers who know software but do not write code daily.
   Opus 5.5 at medium effort.
 - **Language.** Write to the owner in Simplified Technical English.
 - **Skills.** Grilling tickets use the grilling and domain-modeling skills.
-  Research tickets use the research skill. Every file follows OKF v0.1.
+  Research tickets use the research skill. Every file follows OKF v0.3.
 - **Tracker convention.** The map and its tickets are OKF concepts in this
   bundle. The map is `type: Map`. A ticket is `type: Ticket` in
-  `/wayfinder/tickets/NN-<slug>.md`, with `ticket_type` (`research`,
-  `prototype`, `grilling`, `task`), `status` (`open`, `claimed`, `resolved`,
-  `out-of-scope`) and `blocked_by: ["NN"]` in its frontmatter, not in body
-  lines. A ticket is unblocked when every ticket in `blocked_by` is `resolved`.
+  `/wayfinder/tickets/NN-<slug>.md`, with `x-wayfinder-type`
+  (`research`, `prototype`, `grilling`, `task`), `x-wayfinder-status`
+  (`open`, `claimed`, `resolved`, `out-of-scope`) and
+  `x-wayfinder-blocked-by: ["NN"]` in its frontmatter, not in body lines. In
+  OKF v0.3 the key `status` has a different meaning, so a ticket does not
+  use it. A ticket is unblocked when every ticket in
+  `x-wayfinder-blocked-by` is `resolved`.
   The frontier is the tickets that are `open` and unblocked; the lowest number
   goes first. To resolve a ticket, append the answer under `## Answer`, set
-  `status: resolved`, and add one line to "Decisions so far" below.
+  `x-wayfinder-status: resolved`, and add one line to "Decisions so far"
+  below.
 - **Research findings.** Each research ticket's findings are a file on a
   throwaway branch `research/<name>`, never merged. The ticket's answer carries
   the gist and points at the branch and file.
@@ -60,6 +64,9 @@ readers who know software but do not write code daily.
   the branch. After each merge that the owner approves, `development` and
   `main` are pushed with no new question; `main` follows `development`. A
   ticket branch is never pushed.
+- **Dates.** The date of the last change of a file is
+  `generated: { by, at }` on one line, with the time of Japan (`+09:00`).
+  Set it in the same edit when the meaning of a file changes.
 - **Log.** In [log.md](/log.md) the newest date is first. A new entry goes
   at the end of the section of its date.
 - **Public repository.** Since 2026-12-12 the repository is public at
@@ -70,7 +77,7 @@ readers who know software but do not write code daily.
 
 ## Decisions so far
 
-<!-- one line per resolved ticket: [ticket title](link): one-line gist -->
+<!-- one line per resolved ticket: the ticket title as a link, then a one-line gist -->
 
 - [What do existing tools already do?](/wayfinder/tickets/01-what-do-existing-tools-already-do.md): no tool answers the four questions for Rust and Go; code graphs for agents are the closest family; six gaps remain, among them the "last looked" marker and a map that fails CI when stale.
 - [What can be extracted from a Rust repository?](/wayfinder/tickets/02-what-can-be-extracted-from-a-rust-repository.md): crates, their dependencies, Worker bindings, doc comments and the module tree are cheap and exact; `use` relations and call graphs need a type-check on unstable formats; no tool finds entry points, each framework needs a syntax pattern.

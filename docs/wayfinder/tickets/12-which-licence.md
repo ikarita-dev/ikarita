@@ -2,10 +2,10 @@
 type: Ticket
 title: "Which licence?"
 description: "Under which open-source licence is ikarita published?"
-ticket_type: grilling
-status: resolved
-blocked_by: ["05"]
-timestamp: 2026-12-12T13:02:33+09:00
+x-wayfinder-type: grilling
+x-wayfinder-status: resolved
+x-wayfinder-blocked-by: ["05"]
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T13:02:33+09:00" }
 ---
 
 ## Question

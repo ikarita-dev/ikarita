@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-timestamp: 2026-12-12T13:46:02+09:00
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T13:46:02+09:00" }
 ---
 
 # ikarita

@@ -2,10 +2,10 @@
 type: Ticket
 title: "Which views does v0 show?"
 description: "Which views of the architecture are in v0, and which come later?"
-ticket_type: grilling
-status: resolved
-blocked_by: ["06"]
-timestamp: 2026-12-12T09:54:28+09:00
+x-wayfinder-type: grilling
+x-wayfinder-status: resolved
+x-wayfinder-blocked-by: ["06"]
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T09:54:28+09:00" }
 ---
 
 ## Question

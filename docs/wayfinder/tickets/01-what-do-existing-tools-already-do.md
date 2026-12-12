@@ -2,10 +2,10 @@
 type: Ticket
 title: "What do existing tools already do?"
 description: "For each existing tool that tries to give a view of a codebase's architecture, what does it do today against the four questions of the brief?"
-ticket_type: research
-status: resolved
-blocked_by: []
-timestamp: 2026-12-11T15:48:40+09:00
+x-wayfinder-type: research
+x-wayfinder-status: resolved
+x-wayfinder-blocked-by: []
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-11T15:48:40+09:00" }
 ---
 
 ## Question

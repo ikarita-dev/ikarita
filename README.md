@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. The design record for a tool that gives a developer a graphic, always-current view of the architecture of one Rust or Go repository."
 tags: [ikarita, readme]
-timestamp: 2026-12-12T13:54:27+09:00
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T14:17:39+09:00" }
 ---
 
 # ikarita
@@ -36,7 +36,7 @@ record. The record ends at a spec for ikarita v0.
 
 The documents follow the
 [Open Knowledge Format (OKF)](https://github.com/open-knowledge-format/open-knowledge-format),
-version 0.1. The branch `development` holds the current work.
+version 0.3. The branch `development` holds the current work.
 
 ## Licence
 

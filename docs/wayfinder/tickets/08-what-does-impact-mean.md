@@ -2,10 +2,10 @@
 type: Ticket
 title: "What does impact mean?"
 description: "When the map says a part impacts other parts, what exactly does it claim?"
-ticket_type: grilling
-status: resolved
-blocked_by: ["02", "03", "06"]
-timestamp: 2026-12-12T09:54:28+09:00
+x-wayfinder-type: grilling
+x-wayfinder-status: resolved
+x-wayfinder-blocked-by: ["02", "03", "06"]
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T09:54:28+09:00" }
 ---
 
 ## Question

@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-timestamp: 2026-12-12T13:46:02+09:00
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T13:46:02+09:00" }
 ---
 
 # Confirmed decisions
