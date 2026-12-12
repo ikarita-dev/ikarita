@@ -5,7 +5,7 @@ description: "What is the boundary between the core of archiframe and the suppor
 ticket_type: grilling
 status: open
 blocked_by: ["06"]
-timestamp: 2026-12-12T07:34:14+09:00
+timestamp: 2026-12-12T09:35:15+09:00
 ---
 
 ## Question
@@ -25,6 +25,17 @@ Recorded 2026-12-12, from
   the facts that make a relation, and if each is exact or approximate (D45,
   D48); the patterns for entry points (D33); the tags (D35); and where the
   description of a part comes from (D52).
+
+Recorded 2026-12-12, from
+[ticket 11](/wayfinder/tickets/11-what-form-does-the-tool-take.md).
+
+- **The tool is written in Rust** (D56). Decide if a contributor adds a
+  language as Rust code inside the tool, or through a different boundary,
+  for example a program that the tool runs. Rust is harder for an outside
+  contributor than Go; this ticket can reduce that cost.
+- **Rules that each language must obey** (D57, D59): no configuration
+  file; no build of the code; no network; when a command of the language
+  is missing, the tool stops and writes no partial map.
 
 ## Blocked by
 

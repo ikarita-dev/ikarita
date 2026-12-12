@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the archiframe spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [archiframe, wayfinder, map]
-timestamp: 2026-12-12T07:34:14+09:00
+timestamp: 2026-12-12T09:35:15+09:00
 ---
 
 ## Destination
@@ -20,7 +20,7 @@ readers who know software but do not write code daily.
 - **Domain.** Developer tooling: architecture extraction and visualisation for
   Rust and Go repositories.
 - **Start from.** The [Brief](/brief.md) and the
-  [confirmed decisions](/decisions.md) (D1–D54). They are settled;
+  [confirmed decisions](/decisions.md) (D1–D61). They are settled;
   do not reopen them without the owner.
 - **Plan, do not build.** Every ticket resolves a decision. Nothing is built
   except the rough artefacts of a prototype ticket.
@@ -66,6 +66,7 @@ readers who know software but do not write code daily.
 - [Which views does v0 show?](/wayfinder/tickets/07-which-views-does-v0-show.md): three views of one map (structure, change, impact) with each part in the same place; the interactive page has all three, the markdown has the structure view and a picture of the neighbours of each part; each part with parts inside has its own picture; a selected part shows a card; a change inside a part shows on the part (D38–D44).
 - [What does impact mean?](/wayfinder/tickets/08-what-does-impact-mean.md): one relation, "A uses B", from four facts in the code; the impact view shows "used by" and "uses", direct and indirect; exact relations are solid lines and approximate relations are dashed; the change view also marks the parts that "may be affected"; the map says what it did not look for (D45–D51).
 - [Who writes what each part does?](/wayfinder/tickets/09-who-writes-what-each-part-does.md): the description of a part is its doc comment in the code; a missing description is shown as missing; the card shows the age of a description; no text from a language model goes directly into the map in v0, an agent writes doc comments in the code (D52–D54).
+- [What form does the tool take?](/wayfinder/tickets/11-what-form-does-the-tool-take.md): one command-line tool in Rust and one small skill inside it; the commands are `map`, `check`, `open` and `skill`; no configuration file, no build, no network, no partial map; `open` writes the interactive view as one page with no server (D55–D61).
 
 ## Not yet specified
 
@@ -76,7 +77,9 @@ readers who know software but do not write code daily.
   be in a committed file.
 - **The output inside a repository.** Which files archiframe writes, where,
   and in what format. OKF is a candidate: one part as one concept file, with
-  links as the dependency graph.
+  links as the dependency graph. The interactive view is one page (D61).
+  [Ticket 10](/wayfinder/tickets/10-how-is-freshness-enforced.md) decides
+  if the map is committed, and the folder.
 - **Architecture that lives in configuration.** Cloudflare Worker bindings,
   databases, queues and external services are declared outside Rust and Go
   code. Data stores in the Wrangler configuration are parts in v0 (D33).
@@ -90,10 +93,16 @@ readers who know software but do not write code daily.
   part reads or writes, and the path from a module to a data store through
   an internal module (D45). How later versions find them, and how sure they
   are.
-- **How an agent uses the map.** Whether agents read the map before they work,
-  and through which interface.
+- **How an agent uses the map.** In v0 an agent reads the markdown of the
+  map and runs the tool with JSON output, and the skill tells it to do so
+  (D57, D58). An MCP server is later. Which questions it answers.
+- **The forms after v0.** An MCP server, an editor extension, and a mode of
+  `open` that refreshes the page when the code changes. Named as later on
+  [ticket 11](/wayfinder/tickets/11-what-form-does-the-tool-take.md).
 - **How archiframe keeps improving.** The owner wants a framework that gets
-  better over time (D20). What that loop is.
+  better over time (D20). The skill is inside the binary (D60), so one new
+  version of the tool improves both. What the loop is that finds the
+  improvements.
 - **The cut for v0, and the shape of the spec.** What is in v0, what is named
   as later, and how the spec document is organised. It waits for most tickets.
   A first list of the parts after v0 is on
@@ -104,7 +113,9 @@ readers who know software but do not write code daily.
 - **Groups.** A group is a set of parts with a name that is not in the
   code (D37). Not in v0. Who chooses the names, and how a group is drawn.
 - **The name of the product.** "archiframe" is a working name (D30). The
-  final name, and the one place in the spec that holds it.
+  final name, and the one place in the spec that holds it. The name appears
+  in two places only: the name of the command, and the folder that the tool
+  writes into a repository.
 - **The path to the readers after v0.** What the v0 design must keep open so
   that people who do not code daily can be served later (D21). Doc comments
   are written for developers (D52); simpler text needs a second source of

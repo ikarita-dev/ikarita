@@ -69,3 +69,9 @@
   the description of a part is its doc comment in the code; no text from a
   language model goes directly into the map in v0 (D52–D54). Notes are on
   tickets 10, 11, 13 and 14. Ticket 10 is now unblocked.
+- Resolved the grilling ticket [What form does the tool take?](/wayfinder/tickets/11-what-form-does-the-tool-take.md):
+  one command-line tool in Rust and one small skill inside it; the commands
+  `map`, `check`, `open` and `skill`; `open` writes one page with no server
+  (D55–D61). Notes are on tickets 10, 12, 13, 14 and 15. Ticket 15 is now
+  unblocked. The owner's idea for freshness (update the map at each commit)
+  is a note on ticket 10.

@@ -5,7 +5,7 @@ description: "What makes the view current on `development` and `main` without re
 ticket_type: grilling
 status: open
 blocked_by: ["05", "09"]
-timestamp: 2026-12-12T07:34:14+09:00
+timestamp: 2026-12-12T09:35:15+09:00
 ---
 
 ## Question
@@ -30,6 +30,36 @@ Recorded 2026-12-12, from
   output, or only in the interactive page.
 - **The change view is only in the interactive page** (D40), so the "last
   looked" marker is not in a committed file.
+
+Recorded 2026-12-12, during
+[ticket 11](/wayfinder/tickets/11-what-form-does-the-tool-take.md).
+
+- **The owner's first idea**: when a developer or an agent makes a commit,
+  the tool sees the commit and updates the map. This is the candidate
+  "generation at commit time". Weigh it first.
+- **Two limits of a git hook to weigh**: a commit can skip a hook
+  (`--no-verify`), and a hook is installed in each clone, which D18 (no
+  manual setup for each repository) does not permit as a manual step.
+- **The interactive page reads the code when it opens**, so it is current
+  also for work that is not committed. The mechanism of this ticket is for
+  the committed output only.
+
+Recorded 2026-12-12, from the answer of
+[ticket 11](/wayfinder/tickets/11-what-form-does-the-tool-take.md).
+
+- **The commands exist** (D57): `map` writes the map, and `check` fails
+  when the committed map is not the map that the code gives. A hook can run
+  `map`, and a CI job can run `check`. This ticket can change `check`, and
+  can add a command that installs the hook.
+- **This ticket decides the folder** that the tool writes into a
+  repository. The working name appears there, and the name can change
+  (D30).
+- **The tool is fast and safe for a hook** (D59): it never builds the code
+  and never uses the network. Measured: `cargo metadata --no-deps` 0.07 s,
+  `go list` 0.09 s.
+- **A CI job needs the `cargo` or `go` command** of the repository on its
+  machine (D59). When one is missing, the tool stops and writes no partial
+  map.
 
 ## Blocked by
 
