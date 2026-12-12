@@ -1,0 +1,283 @@
+---
+type: Spec
+title: "ikarita v0 spec — the interactive page: the views and the marks"
+description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view, the legend panel and the legend of each view, and the rule of contrast."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+---
+
+This file specifies what each view of the interactive page shows, and how
+the page draws each mark. Which part or line has which mark in the change
+view comes from the change data
+([The core: the change](/spec/07c-core-change.md)). The compared point and
+its words are in [The compared point](/spec/13a-compared-point.md). The
+impact walk is in [The core: the impact](/spec/07d-core-impact.md). The
+drawing of a box and of a line at rest is in
+[The map of a level](/spec/12b-page-map.md).
+
+# The three views
+
+v0 has three views of one map: the structure view, the change view and the
+impact view (D38). The reader chooses one with the view tabs of the bar. A
+part stays in the same place in the three views (D38): the places of a
+level are the same, and only the marks, the strength of the lines and the
+boxes and lines that only the change view shows are different.
+
+| View | Shows | Marks |
+| --- | --- | --- |
+| Structure | the boxes and the lines of now | none |
+| Change | the boxes and lines of now, plus each box with `changeOnly` true and each line with `removed` true; the frame with `frame.height` | new, changed, removed, may be affected, description not updated (D38, D44, D51, D53) |
+| Impact | the boxes and the lines of now | used by and uses, direct and indirect, of the selected part (D47, D49) |
+
+What each part does is text on the box and on the card in each view
+(D38). The card shows in each view (D43).
+
+# The marks
+
+A mark is never a colour only: each mark has a colour, a sign and a word,
+and some have a border pattern (D99). The colours are those of D115.
+
+| Mark | Token | Ink | Paper | Sign | Word on a box | Border of a box |
+| --- | --- | --- | --- | --- | --- | --- |
+| new | `--new` | `#9ece6a` | `#4e6832` | `+` | `+ new` | solid |
+| changed | `--changed` | `#e0af68` | `#7e590d` | `~` | `~ changed` | solid |
+| changed inside | `--changed` | `#e0af68` | `#7e590d` | `~` | `~ changed inside` | solid |
+| removed | `--removed` | `#f7768e` | `#b81d45` | `−` (U+2212) | `− removed` | dashed: `7 4` |
+| may be affected | `--affected` | `#bb9af7` | `#7a3fbf` | `!` | `! may be affected` | dotted: `1.6 3.4`, round ends, 2 units |
+| used by | `--usedby` | `#7dcfff` | `#016675` | `▲` | `▲ used by · direct`, `▲ used by · indirect` | solid |
+| uses | `--uses` | `#ff77c6` | `#b02a6b` | `▼` | `▼ uses · direct`, `▼ uses · indirect` | solid |
+
+A part has the mark "changed" also when a part inside it is new, changed
+or removed (D44); the box then says `~ changed inside`. The colour of the
+lines at rest (the accent) is `#22c55e` on ink and `#2e7de9` on paper
+(D93, D115). The accent is never the mark of a part.
+
+## A mark on a box
+
+- The border of the shape takes the colour of the mark, 1.6 units wide,
+  with the pattern of the table. The extra line of the shape takes the
+  same colour.
+- The fill is the **wash** of the mark: `color-mix(in srgb, <mark> 16%,
+  --box)` on ink and 12 % on paper (the token `--wash`).
+- The word of the mark is a tag at the top left of the box: 12 units from
+  its left side, its middle on the top border (13 units above the text
+  area, 4 px from the top of the `foreignObject`). The tag: 700 10px, line
+  height 14 px, padding 0 6 px, a 1 px border and a background in the
+  colour of the mark, text `--bg`, one line.
+- The kind word on a box with a mark takes `--soft`.
+- The label of a removed part has a line through it, 1.5 px thick.
+- A box that is selected keeps its border `--text`, 2.4 units (the tag
+  still says the mark).
+
+## The mark "description not updated"
+
+In the change view, a part that changed and whose description did not
+change has the mark "description not updated" (D53; which parts:
+[The core: the change](/spec/07c-core-change.md)). It is a second tag, at
+the bottom left of the box, 12 units from its left side, with its middle
+on the bottom border: the words `description not updated`, 600 10px, line
+height 14 px, padding 0 6 px, a 1 px border `--earth`, background `--box`,
+text `--earth`. It is a word and a colour, so it is not a colour only.
+
+## A mark on a line in the change view
+
+| Line | Colour | Width | Strength | Dash | Sign |
+| --- | --- | --- | --- | --- | --- |
+| new | `--new` | 2 | 1 | solid, or `5 4` when approximate | `+` |
+| removed | `--removed` | 2 | 1 | `7 4` | `−` |
+| no change | `--edge` | 1 | 0.32 | solid, or `5 4` when approximate | none |
+
+- A new line and a removed line carry their sign (D99), because the mark
+  "new" and the accent of ink are both green. The sign is a square of
+  14 × 14 units, filled `--box`, with a 1 unit border in the colour of the
+  line, and the sign in its middle: 700 12px, the colour of the line.
+- The place of the sign: the point at half of the length of the path. When
+  that point is less than 12 units from a border of the frame that the
+  view draws (its y is within 12 units of the top or of the bottom, and its
+  x is between the x of the frame − 12 and its right side + 12), the page
+  tries the points at 0.4, 0.6, 0.3 and 0.7 of the length, in this order,
+  and takes the first that is not near a border; else the half.
+- The lines with a mark are drawn above the lines with no change.
+- The lines of the part under the pointer, and of the selected part, keep
+  the look of [The map of a level](/spec/12b-page-map.md) (strength 1).
+
+# The change view
+
+- The marks of each box and of each line of the level come from the change
+  data ([The core: the change](/spec/07c-core-change.md)). The box of the
+  open part has the mark of its box on the level above.
+- The note under the bar starts with the summary (D99): four tags, 6 px
+  apart, then 10 px of space, then the words of the compared point of
+  [The compared point](/spec/13a-compared-point.md). Each tag is
+  `<sign><n> <word>`: `+<n> new`, `~<n> changed`, `−<n> removed`,
+  `!<n> may be affected`. n is the count of `counts` of the level in the
+  change data ([The core: the change](/spec/07c-core-change.md)): the boxes
+  that the change view shows, the outside boxes included and the box of
+  the open part not; "changed" counts "changed" and "changed inside". A tag: 700, padding 0 6 px, a
+  1 px border and the text in the colour of the mark, the wash as fill,
+  one line. A tag with n = 0: weight 500, text `--quiet`, border
+  `--line-bright`, no fill. The summary has the tooltip
+  `The parts at this level, by mark`.
+- With no compared point, or when the map of the compared point cannot be
+  made, the change view shows the boxes and lines of now with no mark, and
+  the note shows, in place of the summary, the words of
+  [The compared point](/spec/13a-compared-point.md) that say why.
+
+# The impact view
+
+The reader selects one part. The impact view shows the parts that use it
+("used by") and the parts that it uses ("uses"), each with its own name
+and colour (D47), direct in a strong look and indirect in a light look
+(D49).
+
+The script runs the walk of [The core: the impact](/spec/07d-core-impact.md)
+when the reader selects a part: the seeds (the selected part; for the open
+part, the parts of the level), the walk on the lines of now of the level
+("uses" and "used by"; depth 1 is direct, 2 or more is indirect), one
+mark for a box in both walks, and the mark of each line. A test checks
+that the script and the core give the same marks (see
+[The tests](/spec/12g-page-grounds-tests.md)). This file gives the looks:
+
+| Thing | Direct (strong) | Indirect (light) |
+| --- | --- | --- |
+| box border | the mark colour, 1.6 units | the mark colour, 1 unit |
+| box fill | the wash | `--box` (no wash) |
+| tag of the box | background in the mark colour, text `--bg` | background `--box`, text and border in the mark colour |
+| line | the mark colour, 2.4 units, strength 1 | the mark colour, 1.2 units, strength 0.8 |
+
+- Each line with no mark has the strength 0.2. Each box that is not a
+  seed, not the box of the open part and has no mark has the opacity 0.4.
+- The selected box has the look "selected". When the box of the open part
+  is selected, the boxes inside the frame are not dimmed.
+- The lines of the part under the pointer take `--accent-strong` at
+  strength 1, with their width of this view.
+- With no selected part, the impact view shows no mark, and the note says
+  `Select a part to see what it impacts.`
+- A box that the change view only shows is never selected in the impact
+  view (see [The position](/spec/12f-page-position-keys.md)).
+
+# The marks in the tree
+
+The tree shows a mark at the right end of a row (D107: in the change view
+only new, changed and removed; "may be affected" in the tree is after
+v0):
+
+| View | Part | Mark in the row |
+| --- | --- | --- |
+| change | new, changed, removed | `+`, `~`, `−`, filled |
+| change | changed inside | `~`, light |
+| impact | a box of the level with a mark | `▲` (used by) or `▼` (uses); filled when direct, light when indirect |
+
+A mark in the tree: at least 17 px wide, 16 px high, padding 0 3 px, a
+1 px border in the colour of the mark, 700 12px, line height 14 px,
+centred. Filled: background in the colour of the mark, text `--bg`.
+Light: the wash as background, text in the colour of the mark. Its
+tooltip is the word of the mark. The row of a removed part shows only in
+the change view, with its name through a line and in `--removed`.
+
+# The legend panel
+
+The panel lies over the stage: 12 px from the left, 40 px from the bottom,
+400 px wide, at most the height of the stage − 60 px, its own vertical
+scroll, background `--raise`, a 1 px border `--text`, padding 14 px 16 px.
+The button `Legend` of the line of facts
+([The interactive page](/spec/12a-interactive-page.md)) shows it. It has
+the role `dialog` and the label `Legend`. Its content, in order:
+
+1. The heading `Marks in this view` (700 10.5px, capitals, letter spacing
+   0.05em, `--quiet`), then the entries of the view ("The legend of each
+   view").
+2. The heading `This map`, then one line:
+   `<n> of <m> parts have no description in the code` for the whole map
+   ([The core: the map data](/spec/07a-core-map.md)), in `--earth` when n
+   is not 0.
+3. The heading `The map did not look for`, then one item for each text of
+   `notLookedFor`, and under it each place of that text as a place of the
+   code (see [The card](/spec/12e-page-card.md)).
+
+A change of the view or of the level draws the panel again and keeps it
+open. Escape, the button `Legend` and a large card close it.
+
+# The legend of each view
+
+The legend panel lists the entries of the view, each as a sample (30 px wide) and its words
+(12px, `--soft`). When a part is open, the list starts with the frame and
+the outside box.
+
+| View | Sample | Words |
+| --- | --- | --- |
+| each, when a part is open | the frame | `The open part: a frame around its parts, with its box at the top-left corner. Its related parts outside are outside the frame.` |
+| each, when a part is open | an outside box | `A related part that is outside the open part.` |
+| structure | a solid line | `An exact relation: "A uses B". The arrow is at the part that is used.` |
+| structure | a dashed line | ``An approximate relation, from a parse of a `use` line or a path in Rust code.`` |
+| change | a box, new | `+ new` |
+| change | a box, changed | `~ changed, or a part inside it changed` |
+| change | a box, removed | `− removed` |
+| change | a box, may be affected | `! may be affected: it directly uses a changed part, or it is a data store that a changed part uses` |
+| change | the tag `description not updated` | `The part changed, and its description did not.` |
+| change | a new line with `+` | `a new relation: a "+" sign on the line` |
+| change | a removed line with `−` | `a removed relation: a "−" sign, and the line is dashed` |
+| change | a quiet line | `a relation that did not change: quieter in this view` |
+| impact | a box, used by, direct | `▲ used by, direct: it uses the selected part` |
+| impact | a box, used by, indirect | `▲ used by, indirect: through other parts` |
+| impact | a box, uses, direct | `▼ uses, direct: the selected part uses it` |
+| impact | a box, uses, indirect | `▼ uses, indirect: through other parts` |
+
+The samples: a box is 26 × 16 px with a 2 px border in the mark colour and
+the wash (dashed for removed, dotted for may be affected; 1 px and
+`--box` for indirect; 1 px `--line-bright` and `--box-out` for an outside
+box). A line is 26 px wide, 2 px, `--edge` at strength 0.55 (dashed when
+approximate; `--new` or `--removed` at strength 1 with the sign in a
+12 × 12 px square for a new or a removed line; strength 0.32 for a quiet
+line). The frame is 26 × 18 px with a 1 px border `--line-bright` and a
+small box of 11 × 6 px at 2, 2 with a 1 px border `--box-line`. Words
+between backticks are in the code style.
+
+# Contrast
+
+- Each text of the page has a contrast of 4.5 to 1 or more with its real
+  background, on ink and on paper. The marks, the signs and the borders
+  that carry information have 3 to 1 or more.
+- The tokens of [The grounds](/spec/12g-page-grounds-tests.md) meet this.
+  These pairs are near the limit and need care when a token changes:
+
+| Pair | Ink | Paper |
+| --- | --- | --- |
+| `--muted` on `--bg` (only on `--bg`; elsewhere use `--quiet`) | 4.54 | 4.78 |
+| a mark colour as text on its wash (removed on ink; each mark on paper) | 4.57 | 4.62 to 4.98 |
+| `--bg` as text on a filled mark (paper) | — | 4.79 to 5.14 |
+| `--quiet` on `--panel-3` | 5.28 | 4.92 |
+
+- On a box with a mark, a secondary text takes `--soft`, not `--quiet`.
+- The automatic check measures each of these pairs
+  ([The tests](/spec/12g-page-grounds-tests.md)).
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D38 | The three views |
+| D43 | The three views |
+| D44 | The marks; The change view |
+| D46, D52 | The legend panel |
+| D47, D49 | The impact view |
+| D48 | A mark on a line (dash of an approximate line) |
+| D51 | The marks (may be affected) |
+| D53 | The mark "description not updated" |
+| D93, D115 | The marks; A mark on a line |
+| D99 | The marks; A mark on a line; The change view (summary) |
+| D107 | The marks in the tree |
+
+# Related
+
+- [The interactive page](/spec/12a-interactive-page.md)
+- [The map of a level](/spec/12b-page-map.md)
+- [The tree and the path](/spec/12d-page-tree-path.md)
+- [The grounds and the tests](/spec/12g-page-grounds-tests.md)
+- [The core: levels](/spec/07b-core-levels.md)
+- [The core: the map data](/spec/07a-core-map.md)
+- [The card](/spec/12e-page-card.md)
+- [The core: the change](/spec/07c-core-change.md)
+- [The core: the impact](/spec/07d-core-impact.md)
+- [The compared point](/spec/13a-compared-point.md)

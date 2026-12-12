@@ -1,0 +1,346 @@
+---
+type: Spec
+title: "ikarita v0 spec — the skill"
+description: "Specifies the skill of ikarita v0: what it is, its complete text and header, where the command ikarita skill installs it, and how a new version of the tool updates it."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+---
+
+This file specifies the skill: the text that tells an agent how to use the
+tool. It gives the complete text, its header, the installation by
+`ikarita skill`, the notice when an installed skill is for a different
+version of the tool.
+
+The options, the exit codes and the general rules of output of
+`ikarita skill` are in
+[The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md)
+and [The commands: the common rules](/spec/10a-commands.md). This file
+gives what the command does and the exact lines that it prints.
+
+# What the skill is
+
+- v0 ships one tool and one small skill (D55). The tool does all exact
+  work. The skill has no logic of its own: it tells an agent how to use
+  the tool (D55).
+- The skill does two jobs (D58). It tells an agent to read the map before
+  it changes code. It tells an agent to write a doc comment where the map
+  says "no description in the code".
+- It also gives the rules that follow from the ownership of the map
+  folder (D71) and from the merges (D72): an agent never edits a file in
+  `docs/ikarita/` by hand, and after a merge conflict in that folder it
+  runs `ikarita map`.
+- It tells an agent what to do when the tool warns that a git hook does
+  not run it (D121): add the line that the warning gives, in a normal
+  commit that a person reviews, and say so to the person.
+- The binary contains the text of the skill (D60). So the skill and the
+  tool always have the same version, and the skill cannot name a command
+  that the tool does not have.
+- `ikarita skill` installs it for the developer, one time, not for each
+  repository (D60). The skill is never written into a repository.
+- The skill uses the open `SKILL.md` format of Agent Skills: one markdown
+  file with a YAML header that has `name` and `description`, in a folder
+  with the name of the skill.
+- The skill text has the licence `MIT OR Apache-2.0` (D63).
+- The skill is not a rule that keeps the map current. The hook and the
+  check do that (D10, D67, D68).
+
+# The text of the skill
+
+The repository of ikarita holds the text in one file, `skill/SKILL.md`
+([The repository of ikarita](/spec/16a-repository.md)). The binary
+includes the bytes of that file at build time. The file has two tokens:
+`{{NAME}}`, at each place of the name of the product (the folder, `name`,
+the key of the mark, the command and the folder `docs/ikarita/` in the
+text), and `{{VERSION}}`. When the tool prints or writes the text, it
+replaces `{{NAME}}` with the one definition of the name (D30, D62) and
+`{{VERSION}}` with its own version, for example `0.1.0`. No other change
+is made.
+The bytes are UTF-8, with LF line ends and one LF at the end.
+
+The complete text, after the replacement, with the version `0.1.0`:
+
+````markdown
+---
+name: ikarita
+description: Read and keep the ikarita map of a repository. Use in a repository that has docs/ikarita/ before you change code, to see what the change can break; when the map says "No description in the code."; when git reports a merge conflict in docs/ikarita/; when the CI check of the map fails; when ikarita warns that a git hook does not run it.
+license: MIT OR Apache-2.0
+metadata:
+  ikarita-version: "0.1.0"
+---
+
+# ikarita
+
+`docs/ikarita/` is the map of the architecture of this repository. The tool
+`ikarita` writes it from the code. A git hook writes it again at each
+commit, and CI runs `ikarita check`. So the map is the map of the code of
+the last commit. It does not show changes that are not committed.
+
+## Before you change code
+
+1. Read `docs/ikarita/README.md`. It shows the top parts of the repository,
+   the parts with no description, and "What the map did not look for".
+2. Read the page of each part that you will change. Follow the links of
+   the path and of "Inside" to find it.
+3. Read "Used by" on each of these pages. These parts use the part, so your
+   change can break them. Check them after your change. "Indirect" gives
+   the number of parts that use it through other parts.
+4. Read "What the map did not look for". The map shows only the relations
+   that it looks for. Two parts with no line between them can still be
+   related, for example by a call over the network.
+5. An `approximate` relation comes from a parse of the text, with no
+   type-check. An `exact` relation comes from a Cargo dependency, a Go
+   import or a binding name.
+6. When you need the data as JSON, run `ikarita map --json --dry-run`. It
+   writes no file. The key `data` inside `map` holds the parts and the
+   relations.
+
+## Write a missing description
+
+A part with no doc comment says "No description in the code.". The
+section "Descriptions" of the README lists each such part with its file.
+Write the description in the code, as a doc comment:
+
+- Crate: a `//!` comment at the top of the file on the line "Code" of its
+  page (`src/lib.rs` or `src/main.rs`). The `description` in `Cargo.toml`
+  also counts.
+- Rust module: a `//!` comment at the top of its file. For a module
+  written inside a file (`mod name { … }`), the `//!` lines go first
+  inside its braces.
+- Go package: a comment directly above `package name`, with no empty line
+  between. It starts with `// Package name`. Put it in one file of the
+  package only, best in `doc.go`.
+- Go module: the description is the comment of the Go package in the
+  folder of `go.mod`. When that folder has no `.go` file, add `doc.go`
+  there with only the comment and the package clause:
+
+  ```go
+  // Package fleet syncs the stock of each depot with the supplier.
+  package fleet
+  ```
+
+  The package name is the last element of the module path, without a
+  version element such as `v2`, in lower case, with only letters and
+  digits. This adds one Go package to the map. Then run `go build .` in
+  that folder. When the folder has `.go` files but no package (only test
+  files, or files that a build constraint excludes), do not add
+  `doc.go`. Tell the person.
+
+The first sentence must stand alone. It says what the part does, for a
+developer. The box on the map shows only this sentence. Read the code
+first, and write what the code does now. Add more sentences only when
+they help. Commit the comment as a normal change, so that a person can
+review it. The hook then updates the map.
+
+## The map folder
+
+- `ikarita` owns `docs/ikarita/`. Change the code, and the tool changes
+  the map. Never edit or add a file in that folder by hand.
+- A commit updates the map. You do not need to run `ikarita map` before a
+  commit.
+- After a merge conflict in `docs/ikarita/`: resolve the conflicts in the
+  code, run `ikarita map`, then `git commit`. `ikarita map` marks the
+  conflicts in `docs/ikarita/` as resolved.
+- When CI says that the map is not current, or after a rebase, run
+  `ikarita check`. When it fails, run `ikarita map` and commit
+  `docs/ikarita/`.
+- A line that starts with `ikarita:` after a commit says what was not done
+  and how to repair it. Do what it says.
+- When ikarita says that a git hook does not run ikarita, add the line
+  that it gives to the file that it names, and change nothing else in
+  that file. Do it in a normal commit that a person reviews, and tell the
+  person what you added and why: the hook keeps the map current.
+- Run `ikarita map` in a repository with no `docs/ikarita/` only when the
+  person asks: the first run sets up the map, the git hooks and a CI job.
+- `ikarita open` opens the map in a browser, for a person. Use
+  `ikarita map --json --dry-run` for the data.
+````
+
+The text has 93 lines, the header included. The Go example is for a
+made-up module with the path `example.com/fleet`.
+
+# The header
+
+| Key | Value | Rule |
+| --- | --- | --- |
+| `name` | `ikarita` | The name of the skill. The format requires that it is the name of the folder that holds `SKILL.md`, so each installation is `<folder>/ikarita/SKILL.md`. |
+| `description` | the text above | At most 1024 characters (a limit of the format). Agent tools load it at each start and use it to decide when to load the skill. It names each trigger: a repository with `docs/ikarita/`, a change of code, a missing description, a merge conflict in the map, a failed check of the map, the warning of a git hook that does not run the tool (D121). |
+| `license` | `MIT OR Apache-2.0` | D63. An optional key of the format. |
+| `metadata` | a map with one key, `ikarita-version` | The version of the tool, as a string in double quotes. |
+
+The format allows only the keys `name`, `description`, `license`,
+`compatibility`, `metadata` and `allowed-tools`; some agent tools refuse a
+file with a different top-level key. So the mark of ikarita is not a
+top-level key. It is the key `ikarita-version` inside `metadata`, which
+the format gives for the keys of a program. This key is the **mark**: a
+`SKILL.md` that has it was written by ikarita.
+
+The words `ikarita` in the text, in `name` and in the key of the mark are
+the token `{{NAME}}` in `skill/SKILL.md`, so they come from the one
+definition of the name in the code (D30, D62).
+
+# Where ikarita skill installs it
+
+`ikarita skill` needs no git repository. It never uses the network and
+never asks a question.
+
+## The targets
+
+With no option, the targets are, in this order:
+
+| Target | When | Read by |
+| --- | --- | --- |
+| `$HOME/.claude/skills/ikarita/SKILL.md` | only when `$HOME/.claude` is a folder | Claude Code (its folder for the skills of a person) |
+| `$HOME/.agents/skills/ikarita/SKILL.md` | always | OpenAI Codex, Gemini CLI and GitHub Copilot read this folder for the skills of a person |
+
+- Each target is independent. The command tries each one, also after a
+  failure of the one before.
+- When `HOME` is not set or is empty, and no `--dir` is given, the command
+  stops with exit code 2 and the line
+  `ikarita: HOME is not set. Give the folder with --dir <folder>.`
+- `--dir <folder>` replaces the targets with one target:
+  `<folder>/ikarita/SKILL.md`. `<folder>` is the folder of skills of the
+  agent tool (for example `~/.config/example-tool/skills`). A relative
+  `<folder>` is relative to the current folder.
+- `--print` writes the text to standard output, exactly the bytes of the
+  text with the version, and nothing else. It installs nothing.
+  `--print` with `--dir` is an error of the arguments (exit 2).
+
+## The steps for each target
+
+1. Create the folders of the path that do not exist (mode 755, less the
+   umask). A folder of the path can be a symbolic link to a folder; the
+   tool follows it.
+2. When `SKILL.md` does not exist: write it. Result `installed`.
+3. When `SKILL.md` is a symbolic link, or is not a regular file: do not
+   write. Result `refused`.
+4. Read the file. When its first line is `---`, the lines up to the next
+   line `---` parse as YAML, and that YAML has `name: ikarita` and a
+   string at `metadata.ikarita-version`, the file is a file of ikarita.
+   Else it is a foreign file: do not write. Result `refused`. ikarita
+   never overwrites a `SKILL.md` that it did not write.
+5. When its bytes are equal to the text: write nothing. Result
+   `unchanged`.
+6. Else write the text. Result `updated`. This is also true when the
+   installed version is newer than the tool: the skill must match the
+   tool that the agent runs.
+
+A write goes to a temporary file `.ikarita-<16 random hexadecimal
+digits>.tmp` in the same folder, with mode 644, then a rename to
+`SKILL.md`. The tool never changes or deletes another file in the folder
+`ikarita/`. A write that fails (no access, no space) is result `failed`.
+
+## What it prints
+
+One result line for each target, to standard output, in the order of the
+targets. A result line has no prefix `ikarita: ` (`10a`):
+
+| Result | The line |
+| --- | --- |
+| `installed` | `Installed the skill for ikarita 0.1.0 at /home/dev/.agents/skills/ikarita/SKILL.md.` |
+| `updated` | `Updated the skill at /home/dev/.agents/skills/ikarita/SKILL.md from ikarita 0.0.9 to 0.1.0.` |
+| `unchanged` | `The skill at /home/dev/.agents/skills/ikarita/SKILL.md is already the skill of ikarita 0.1.0.` |
+
+A `refused` or `failed` target prints one error line to standard error
+(the codes `skill-foreign`, `skill-not-file` and `skill-write-failed` of
+[The commands: JSON and messages](/spec/10d-commands-output.md)):
+
+- `ikarita: did not write /home/dev/.claude/skills/ikarita/SKILL.md: a different SKILL.md is there. Move it, or install with --dir <folder>.`
+- `ikarita: did not write <path>: it is not a regular file.`
+- `ikarita: could not write <path> (<system message>).`
+
+The paths are absolute. The exit code is 0 when no target is `refused`
+or `failed`, else 2.
+
+With `--json`, standard output is one JSON document, also for a failure:
+
+```json
+{
+  "skill": {
+    "version": "0.1.0",
+    "text": null,
+    "targets": [
+      {
+        "path": "/home/dev/.claude/skills/ikarita/SKILL.md",
+        "result": "installed",
+        "before": null,
+        "message": null
+      },
+      {
+        "path": "/home/dev/.agents/skills/ikarita/SKILL.md",
+        "result": "updated",
+        "before": "0.0.9",
+        "message": null
+      }
+    ],
+    "warnings": []
+  }
+}
+```
+
+`before` is the version of the mark of the file before the command, or
+null. `message` is always present: the text of the error line without
+`ikarita: ` for a target with `refused` or `failed`, else null.
+`--print` with `--json` gives the same shape, with the skill text in
+`text` and `targets` `[]`.
+
+# A new version of the tool
+
+A new version of the tool has a new text of the skill. The developer runs
+`ikarita skill` again. No command updates the skill by itself, because
+the developer installed it with one explicit command (D60).
+
+So that the developer knows, `ikarita map` and `ikarita open` check the
+default targets at the end of each run:
+
+1. Look only at the default targets above, and only at a file of ikarita
+   (step 4). With `HOME` not set, skip the check.
+2. When the version of its mark is not the version of the tool, print the
+   note `skill-outdated` to standard error, once for each such file:
+   `ikarita: the skill at <path> is for ikarita 0.1.0, and this is ikarita 0.2.0. Run "ikarita skill" to update it.`
+3. Print nothing when no skill is installed, and nothing for a skill in a
+   folder of `--dir`: the tool does not know it.
+
+The check reads at most two small files. It uses no network and asks no
+question. It never changes the exit code. `ikarita hook`, `ikarita check`,
+`share` and `unshare` do not check: a hook prints nothing on success, and
+a CI job has no skill.
+
+# Tests
+
+The tests of the skill (its header, the commands and the fixed words that
+it names, its length, its tokens, `--print`, the installation and the
+notice) are in [The commands: tests](/spec/10e-commands-tests.md), "The
+tests of the skill".
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D10 | What the skill is (not the mechanism of freshness) |
+| D30, D62 | The header (the name from one definition) |
+| D46 | The text ("What the map did not look for") |
+| D52, D112, D117 | The text (Write a missing description) |
+| D54 | The text (the description goes into the code, by a normal commit) |
+| D55 | What the skill is |
+| D57 | The text (`ikarita map --json --dry-run`) |
+| D58 | What the skill is; The text |
+| D60 | What the skill is; Where ikarita skill installs it; A new version of the tool |
+| D63 | What the skill is; The header |
+| D67, D68 | The text (The map folder) |
+| D71, D72 | What the skill is; The text (The map folder) |
+| D121 | What the skill is; The text (The map folder); The header |
+
+# Related
+
+- [The commands: the common rules](/spec/10a-commands.md)
+- [The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md)
+- [The commands: JSON and messages](/spec/10d-commands-output.md)
+- [The commands: tests](/spec/10e-commands-tests.md)
+- [The committed map: pages](/spec/09c-committed-map-pages.md)
+- [The content of a part](/spec/02b-part-content.md)
+- [The Go reader: descriptions, relations and tags](/spec/05b-go-content.md)
+- [Freshness: the hooks](/spec/11a-freshness-hooks.md)
+- [Freshness: the setup](/spec/11b-freshness-setup.md)
+- [The repository of ikarita](/spec/16a-repository.md)
+- [The tests and the release](/spec/16b-tests-release.md)

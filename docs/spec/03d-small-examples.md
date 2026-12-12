@@ -4,13 +4,14 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
 proves. Together with `example-shop` and `example-fleet` in
 [Example repositories](/spec/03b-example-repositories.md), it is the
-complete list of the example repositories of v0 (D77). The form of an
+complete list of the example repositories of v0 (D77), with
+[The example repository example-shop](/spec/03f-example-shop.md). The form of an
 example and the way that the tests compare it are in
 [Example repositories](/spec/03b-example-repositories.md).
 
@@ -21,7 +22,9 @@ A reader file that needs a new case adds it here. No case has two names.
 
 Each case below has its own small example. The name starts with the
 reader (`rust`, `go`, `wrangler`), with `mixed` for more than one reader,
-or with `places` for a case of the places of the boxes and the lines. The
+with `places` for a case of the places of the boxes and the lines, with
+`change` for a case of the change data, or with `committed-map` for a case
+of the committed map. The
 example of a pattern is `<reader>-pattern-<identifier>` (D79), and each
 pattern of v0 has one (D106).
 
@@ -66,7 +69,7 @@ pattern of v0 has one (D106).
 | `go-broken-manifest` | An invalid `go.mod`: the error, no map. |
 | `go-build-constraints` | `x_darwin.go` (an own file of its package, no relation from it), a folder with only `x_darwin.go` (no part, the entry `Go code that build constraints exclude for linux/amd64` with its place), a cgo file (a built file, in `CgoFiles`), a folder with only a cgo file (a part), a `//go:build ignore` file, `x_darwin_test.go` (not owned). |
 | `go-skipped-folders` | `vendor/`, `testdata/`, `node_modules/`, `target/`, `.hidden/` and `_examples/`, each with a `go.mod` or a Go file: no parts; no part owns the files of the five first folders, and the files of `_examples/` belong to a part by the folder rule. |
-| `go-imports` | An import inside the Go module, an import of a second Go module with a `go.work` and no `require`, the standard library, a third-party module that is not in the module cache, blank, dot and alias imports, `import "C"`, test imports, an external test package, one file with two imports of one package (one fact), two `go.mod` with the same module path (ambiguous: the entry `Go imports of a path that two Go modules of the repository give`). |
+| `go-imports` | An import inside the Go module, an import of a second Go module of the repository with a `go.work` and no `require` (the runner sets `GOWORK=off`, so the tool ignores the `go.work`: `go` does not resolve the import, and the reader gives the relation by the module path, as [The Go reader: descriptions, relations and tags](/spec/05b-go-content.md) says), the standard library, a third-party module that is not in the module cache, blank, dot and alias imports, `import "C"`, test imports, an external test package, one file with two imports of one package (one fact), two `go.mod` with the same module path (ambiguous: the entry `Go imports of a path that two Go modules of the repository give`). |
 | `go-syntax-error` | A syntax error after the imports, in the imports, in the package clause, and a file that is not UTF-8: the entry `files with a syntax error`, the package stays a part. |
 | `go-two-package-names` | A folder with `package alpha` and `package beta`: one part, and the entry `Go files with a second package name in one folder`. |
 | `go-module-no-packages` | A `go.mod` with no Go file: a Go module with no part inside. |
@@ -124,6 +127,29 @@ test compares the map of `<name>` with the map of `<name>-before`, as for
 | `places-removed-part`, `places-removed-part-before` | The before example has one more crate: a removed part. |
 | `places-removed-line`, `places-removed-line-before` | The before example has a Cargo dependency between two crates that the other example does not have: a removed line between two parts of now. |
 
+# The change
+
+A pair, as for the places: `change-cases-before` and `change-cases`. Each
+case of [The core: the change](/spec/07c-core-change.md) that
+`example-shop-before` and `example-shop` do not cover is here, because a
+change of `example-shop` would change the expected places of its level 1.
+
+| Example | What it proves |
+| --- | --- |
+| `change-cases`, `change-cases-before` | A Cargo workspace with a Worker crate `app` (its Wrangler file binds `DB` and, only before, the KV namespace `SESSIONS`), a library `data` whose module `cache` writes `SESSIONS` in both (now: a removed data store whose binding is still written: the line is removed, `cache` gets "may be affected", and now has the entry `binding names with no data store in a Wrangler file`); a module `jobs` with no parts inside before and one module inside now (a new level: each line of it is new); three blank lines added above a module written inside a file (the module is not changed; the module that holds the file is changed); a route that `app` has before and not now, and one that it has now and not before (an entry point removed and one new, on a part of both); a page added to a part of both. |
+
+# The committed map
+
+These cases of [The committed map](/spec/09a-committed-map.md) need their
+own example.
+
+| Example | What it proves |
+| --- | --- |
+| `committed-map-names` | The path rule and the identifiers: Go modules `tools/sync` and `tools-sync`, a root Go module with a root package, a Go folder `api.v2` and one with a space, crates `xtask` in two folders and one in the root folder, a `bin` target module (`~`), modules `Cart` and `cart`, `con`, `café`, a module name of 120 bytes, KV `CACHE`, a Durable Object `Cart` with a qualifier. The test makes the folders with names that Windows does not accept in a temporary folder; they are not committed in the repository of ikarita. |
+| `committed-map-descriptions` | The quote: headings at each level, a setext heading, a fence with hidden `#` lines, a fence that is not closed, `<!--` that is not closed, `<pre>`, a `---` line, a Go code block with a tab; a first sentence with `"`, `\`, `:`, `#` and a backtick for the YAML string; a crate with both texts. |
+| `committed-map-limit` | A level with exactly 10 boxes, 20 lines and 5 boxes in one rank (drawn); the same plus one box, one line, or one box in a rank (not drawn); a part with 5 and with 6 parts that use it. `example-fleet` proves the large case (31 parts, 140 relations). |
+| `committed-map-safety` | A `repo/docs/ikarita/` that exists before the run: an old page of ikarita (deleted), a foreign file (kept, a warning, `check` reports `foreign`), a folder that becomes empty (removed), a left `.ikarita-*.tmp` (deleted); and a second case with a foreign file at the path of a page (an error, nothing written). The example needs `expected/messages.txt` with the warnings. |
+
 # A missing command
 
 A missing command is not an example repository: a test runs the tool with
@@ -151,3 +177,5 @@ version, so the expected text would depend on the computer.
 - [The core](/spec/07a-core-map.md)
 - [The places: rows](/spec/08a-places-rows.md)
 - [The places: lines](/spec/08b-places-lines.md)
+- [The committed map](/spec/09a-committed-map.md)
+- [The example repository example-shop](/spec/03f-example-shop.md)

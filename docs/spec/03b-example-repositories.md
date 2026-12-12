@@ -4,15 +4,16 @@ title: "ikarita v0 spec — adding a reader and the example repositories"
 description: "Specifies how a contributor adds a reader after v0, and the example repositories that test each reader, each pattern and the core."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
 ---
 
 This file specifies how a contributor adds a reader after v0, and the
 example repositories: where they are, their form, how the tests compare
-them, and the content of the two large examples. This file and
+them, and the content of `example-fleet`. This file,
+[The example repository example-shop](/spec/03f-example-shop.md) and
 [The smaller examples](/spec/03d-small-examples.md) hold the complete list
 of the example repositories of v0; a reader file names the examples that
-it needs by the names of these two files. The boundary of a reader is in
+it needs by the names of these files. The boundary of a reader is in
 [The reader boundary](/spec/03a-reader-boundary.md), and the patterns are
 in [The patterns](/spec/03c-patterns.md). The model is in
 [The parts](/spec/02a-parts.md),
@@ -64,6 +65,9 @@ repository of ikarita:
 | `expected/map.json` | The expected map data. |
 | `expected/docs/ikarita/` | The expected committed map. |
 | `expected/error.txt` | Only for an example that must stop: the exact message, and no `map.json`. |
+| `expected/messages.txt` | Only for an example whose run prints a warning or a note: the exact lines of standard error, in order. |
+| `expected/change.json` | Only for the `now` example of a pair: the expected change data of [The core: the change](/spec/07c-core-change.md), with `<name>-before` as the compared map. |
+| `expected/places.json` | The expected `LevelPlaces` of each level ([The places: boxes and rows](/spec/08a-places-rows.md)), with no compared map, and, for the `now` example of a pair, with the compared map. |
 
 The root `Cargo.toml` of ikarita excludes `testdata` from its workspace, so
 that `cargo metadata` reads an example as a repository of its own.
@@ -77,6 +81,8 @@ For each example, the test does these steps:
 2. Run the readers and the core, as `ikarita map` does.
 3. Compare the map data with `expected/map.json`, byte for byte. Compare
    the set of files and the bytes of each file with `expected/docs/ikarita/`.
+   Compare each other expected file of the example (`messages.txt`,
+   `change.json`, `places.json`) with the result, byte for byte.
    For an error example, compare the message with `expected/error.txt`,
    and check that no map was made.
 4. Run steps 2 and 3 a second time, and check the same bytes.
@@ -100,71 +106,13 @@ Only the tests read `IKARITA_UPDATE_EXAMPLES`. The tool never reads it.
 
 ## example-shop
 
-**Purpose.** The small, complete example: each kind of v0 except the queue,
-the KV namespace and the Durable Object, all three readers, a cross-reader
-relation, and most patterns. The interactive page of v0 is accepted on this
-example (D107). A second example, `example-shop-before`, is the same
-repository at an earlier time; the core and the change view use the pair
-(see [The core: the change](/spec/07c-core-change.md) and
-[The change view](/spec/13-change-view.md)).
-
-Level 1 of `example-shop` has 9 parts and 12 relations. The table gives
-the machine values. The entry points and pages are those
-of the part and of the parts inside it, by interface type.
-
-| Stable name | Outputs | Tags | Entry points and pages |
-| --- | --- | --- | --- |
-| `crate:shop-api` | `worker` | `axum`, `rmcp`, `worker` | `rest`: `GET /products`, `POST /orders`, `GET /orders/{id}`, `POST /orders/{id}/refund`; `mcp`: `tool find_product`, `tool place_order`; `worker`: `fetch` |
-| `crate:shop-admin` | `desktop-app` | `askama`, `tauri` | `desktop`: `command list_orders`, `command set_price`; pages: `pages/orders.html`, `pages/stock.html` |
-| `crate:shop-cli` | `binary` | `clap` | `cli`: `shop export`, `shop import` |
-| `crate:shop-core` | `library` | none | none |
-| `crate:shop-notify` | `library` | none | none |
-| `crate:shop-store` | `library` | `worker` | none |
-| `go-module:tools/sync` | none | none | none |
-| `d1:shop-production` | none | none | none |
-| `r2:shop-files` | none | none | none |
-
-- The parts inside: `shop-api` has the modules `routes`, `routes::orders`,
-  `routes::products`, `routes::refunds`, `mcp`, `auth`, `state`, `error`.
-  `shop-core` has `order`, `pricing`, `product`, `stock`, `money`.
-  `shop-store` has `orders`, `products`, `files`, `migrate`. `tools/sync`
-  has the Go packages `.`, `cmd/sync` (`binary`; `cli`: `sync`),
-  `internal/supplier`, `internal/diff`, `internal/shopapi`. In all, 31 parts.
-- The relations on level 1: the Cargo dependencies `shop-api` → `shop-core`,
-  `shop-store`, `shop-notify`; `shop-admin` → `shop-core`, `shop-store`;
-  `shop-cli` → `shop-core`, `shop-store`; `shop-store` → `shop-core`;
-  `shop-notify` → `shop-core`; and the bindings `shop-store` →
-  `d1:shop-production` (`DB`), `shop-store` → `r2:shop-files` (`FILES`),
-  `shop-api` → `r2:shop-files` (`FILES`).
-- 5 of 29 code parts have no description: `shop-notify`, `shop-api::state`,
-  `shop-core::money`, `shop-store::migrate`, `internal/shopapi`.
-
-It must cover these cases:
-
-- a Worker crate with a Wrangler file in its folder, and an environment
-  `staging` with the different database name `shop-staging`;
-- library crates that write a binding name (`shop-store`, with a normal
-  dependency on `worker`, so with the tag `worker`), so that the join
-  gives the relation to the data store;
-- a crate with a `description` in `Cargo.toml` (`shop-store`) and crates
-  with only a doc comment;
-- a binary target whose name is not the package name (`shop` in
-  `shop-cli`), with the clap root `#[command(name = "shop")]`, so that
-  the labels start with `shop`;
-- crates with third-party dependencies that are not in the list of tags
-  of the Rust reader (for example `serde` in `shop-core` and in
-  `shop-notify`), so they give no tag;
-- a build script (`shop-admin`) and a test module (`shop-core::pricing`
-  has `#[cfg(test)] mod tests;`), which are not parts;
-- a Go module with a root package, which gives its description (D112);
-- `use` lines between modules and to other crates, and Go imports.
-
-`example-shop-before` differs in this way: it has the crate
-`shop-legacy-export` (output `binary`; `cli`: `legacy-export`, from the
-clap root `#[command(name = "legacy-export")]`; a Cargo dependency on
-`shop-store`); it has no `shop-notify` and no `shop-api::routes::refunds`;
-the doc comments of `shop-core` and `shop-core::order` are older; and
-`shop-core::pricing` has a different body.
+The small, complete example. Level 1 has 9 parts and 12 relations; the
+repository has 31 parts, 29 of them code parts, and 5 code parts have no
+description. A second example, `example-shop-before`, is the same
+repository at an earlier time; the core and the change view use the pair.
+[The example repository example-shop](/spec/03f-example-shop.md) gives
+the content of both: the parts, the relations, the texts and the lines
+that the other spec files show, and the Wrangler file.
 
 ## example-fleet
 
@@ -280,8 +228,8 @@ what it proves.
 | D25, D75 | Adding a reader after v0 |
 | D77 | The example repositories |
 | D79 | Smaller examples (one for each pattern) |
-| D107 | example-shop |
-| D112 | example-shop; example-fleet |
+| D107 | example-shop (the content is in the example-shop file) |
+| D112 | example-fleet |
 | D116 | example-fleet (KV names) |
 
 # Related
@@ -292,6 +240,7 @@ what it proves.
 - [The parts](/spec/02a-parts.md)
 - [The stable names](/spec/02d-stable-names.md)
 - [The Rust reader: files, cargo, crates and tags](/spec/04a-rust-reader.md)
+- [The example repository example-shop](/spec/03f-example-shop.md)
 - [The core: the change](/spec/07c-core-change.md)
-- [The change view](/spec/13-change-view.md)
-- [The repository of ikarita](/spec/16-repository.md)
+- [The places: boxes and rows](/spec/08a-places-rows.md)
+- [The repository of ikarita](/spec/16a-repository.md)

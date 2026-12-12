@@ -19,6 +19,10 @@ design progresses. Nothing is built yet.
 * [Wayfinder map](/wayfinder/map.md) - The route to the spec: the open decisions as tickets, what is not yet specified, and what is out of scope.
 * [Prior art](/prior-art.md) - The first list of existing tools. Superseded by the answer of ticket 01.
 
+## Spec
+
+* [ikarita v0 spec — overview](/spec/01a-overview.md) - The spec of ikarita v0, the destination of the wayfinder map. It starts with the overview, which lists each file of the spec in reading order. Status: draft.
+
 ## History
 
 See [log.md](/log.md).

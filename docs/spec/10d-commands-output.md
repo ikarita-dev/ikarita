@@ -1,0 +1,315 @@
+---
+type: Spec
+title: "ikarita v0 spec — the commands: JSON and messages"
+description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:31:19+09:00" }
+---
+
+This file is the fourth of five files on the commands. It gives the JSON
+result of `map`, `check`, `open` and `skill`, and the table of all
+messages. The tests are in [The commands: tests](/spec/10e-commands-tests.md). The form of each JSON document (one object
+with one key, the error object, `warnings`, the bytes) is in
+[The commands: the common rules](/spec/10a-commands.md). The results of
+`share`, `share --list` and `unshare` are in
+[Sharing: the commands](/spec/14c-share-commands.md).
+
+# The JSON results
+
+Each listing gives the keys in their order. The examples are the bytes,
+shortened only where `…` stands.
+
+## map
+
+```text
+map { dryRun, first, folder, files: [FileAction], counts, setup: [SetupAction],
+      hooks, hooksMissing: [string], resolvedConflicts, foreign: [string],
+      warnings: [Warning], data: Map }
+FileAction  { path, action }       // action: "new" | "changed" | "deleted" | "unchanged"
+counts      { new, changed, deleted, unchanged, parts, codeParts, noDescription }
+SetupAction { action, path, done }
+Warning     { code, message }
+```
+
+| Key | Value |
+| --- | --- |
+| `dryRun` | true with `--dry-run` |
+| `first` | true at the first map of the repository (no `docs/ikarita/README.md` before) |
+| `folder` | `"docs/ikarita"` |
+| `files` | each map file and each deleted file, sorted by `path` in byte order; `path` from the root; with `--dry-run`, the action that the command would do |
+| `counts` | the counts of the actions in `files`; `parts`: all parts; `codeParts` and `noDescription`: the m and the n of "n of m parts have no description in the code" ([The core](/spec/07a-core-map.md)) |
+| `setup` | each action of the setup or of the repair of [Freshness: the setup](/spec/11b-freshness-setup.md) in this run, in the order of `11b`: `action` is a code of `11b`, `path` the file that it wrote (or null), `done` false with `--dry-run` |
+| `hooks` | the result of the check of the hooks of `11b` (D121): `"installed"` (each event calls `ikarita hook`), `"missing"` (at least one does not), or `"not-checked"` (with `CI` or `GITHUB_ACTIONS` = `true`, or when the repository does not use ikarita yet, as at a first map with `--dry-run`) |
+| `hooksMissing` | the events that do not call `ikarita hook`, in the order `pre-commit`, `pre-merge-commit`, `post-commit`, `post-merge`; `[]` unless `hooks` is `"missing"` |
+| `resolvedConflicts` | true when the command marked the unmerged paths under `docs/ikarita/` as resolved |
+| `foreign` | the path of each foreign file of the folder, sorted ([The committed map](/spec/09a-committed-map.md)) |
+| `data` | the complete map data of [The map data](/spec/02c-map-data.md), also with `--dry-run` |
+
+```json
+{
+  "map": {
+    "dryRun": true,
+    "first": false,
+    "folder": "docs/ikarita",
+    "files": [
+      {
+        "path": "docs/ikarita/.gitattributes",
+        "action": "unchanged"
+      },
+      {
+        "path": "docs/ikarita/README.md",
+        "action": "changed"
+      },
+      …
+    ],
+    "counts": {
+      "new": 1,
+      "changed": 2,
+      "deleted": 1,
+      "unchanged": 28,
+      "parts": 33,
+      "codeParts": 29,
+      "noDescription": 5
+    },
+    "setup": [],
+    "hooks": "installed",
+    "hooksMissing": [],
+    "resolvedConflicts": false,
+    "foreign": [],
+    "warnings": [],
+    "data": {
+      "format": 1,
+      "parts": [
+        …
+      ],
+      …
+    }
+  }
+}
+```
+
+## check
+
+```text
+check { current, noMap, folder, version, files: [FileGroup], counts,
+        setup: [SetupAction], hooks, hooksMissing: [string], warnings: [Warning] }
+version   { map, tool }            // map: null when the README has no x-ikarita-version
+FileGroup { path, group }          // group: "different" | "missing" | "extra" | "foreign"
+counts    { same, different, missing, extra, foreign }
+```
+
+- `current` is true exactly when the exit code is 0. `noMap` is true in
+  the case "no map yet" of `check`.
+- `files` holds only the files in a group, sorted by `path`.
+- `version.map` is `x-ikarita-version` of the README in the folder;
+  `version.tool` is the version of the tool.
+- `hooks` and `hooksMissing` are those of `map`.
+
+## open
+
+```text
+open { mode, page, bytes, browser, repository, commit, uncommitted, start,
+       compared, comparedWords, lookRecorded, setup: [SetupAction],
+       warnings: [Warning] }
+```
+
+| Key | Value |
+| --- | --- |
+| `mode` | `"local"`, or `"file"` with `--out` |
+| `page` | the absolute path of the page that the command wrote |
+| `bytes` | the size of the page in bytes |
+| `browser` | true when the browser is open; false when it could not be opened; null with `--out` |
+| `repository`, `commit`, `uncommitted`, `start`, `compared` | the values of the snapshot, with their shapes ([Sharing](/spec/14a-sharing.md)); `commit` is `{ id, date }` or null |
+| `comparedWords` | the words of the compared point ([The compared point](/spec/13a-compared-point.md)), as line 3 of the text output |
+| `lookRecorded` | true when the look was recorded; false with `--out` and when the record failed |
+
+## skill
+
+The result `skill` is the one of [The skill](/spec/15-skill.md), with
+one shape for each case:
+
+```text
+skill  { version, text: string | null, targets: [Target], warnings: [Warning] }
+Target { path, result, before: string | null, message: string | null }
+```
+
+`text` is the skill text with `--print`, else null. `targets` is `[]`
+with `--print`. `message` is null when `result` is not `refused` or
+`failed`.
+
+# The messages
+
+In the tables with the columns "Reason" and "Repair", the line on
+standard error is `ikarita: <reason>. <repair>`. In the other tables, the
+column "Text" is the whole line. The JSON `message` is the same text
+without `ikarita: `. Each text that names a command writes it in double
+quotes. A hook prints its failure in one form ("The messages of the
+hook").
+Values in `<…>` are filled in; paths are from the root. "Detail" means
+the detail lines of the common rules. The exit code of each error is 2; a
+warning and a note change no exit code.
+
+## The common errors
+
+| Code | When | Reason | Repair |
+| --- | --- | --- | --- |
+| `usage` | an unknown command | `unknown command '<word>'` | `The commands are map, check, open, share, unshare and skill. Run "ikarita --help".` |
+| `usage` | an unknown option | `unknown option '<option>' for "ikarita <command>"` | `Run "ikarita <command> --help".` |
+| `usage` | an option two times | `the option <option> is given two times` | `Give it one time.` |
+| `usage` | an option with no value | `the option <option> needs a value` | `For example: ikarita <command> <option> <example>.` — the examples: `--since HEAD~1`, `--out map.html`, `--days 7`, `--service https://ikarita.dev`, `--dir ~/.config/example-tool/skills` |
+| `usage` | `unshare` with no argument | `"ikarita unshare" needs a link or an identifier` | `For example: ikarita unshare 3q2-7wAAAAC-ASNFZ4mrzQ.` |
+| `usage` | one argument too many | `"ikarita <command>" takes <no argument / one position> and got '<word>'` | `Put a position in single quotes. Run "ikarita <command> --help".` |
+| `usage` | two options that cannot go together | `<option> cannot go with <option>` | `Run "ikarita <command> --help".` |
+| `not-a-repository` | no working folder of git | `the current folder is not inside the working folder of a git repository` | `Run the command inside the repository to map.` |
+| `git-missing` | no `git` on the `PATH` | `the command "git" was not found` | `Install git 2.31 or later, then run the command again.` |
+| `git-too-old` | git older than 2.31 | `this is git <version>, and ikarita needs git 2.31 or later` | `Install a newer git, then run the command again.` |
+| `git-failed` | a git call fails or passes 60 seconds | `"git <sub-command>" failed: <first line of its standard error, or: it did not stop in 60 seconds>` | `Run the command again; if it fails again, run that git command to see why.` Detail: the other lines. |
+| `write-failed` | a file cannot be written | `<path> cannot be written (<message of the system>)` | `Check the folder and its permissions, then run the command again.` |
+| `internal` | a defect of the tool, or of a reader ([The reader boundary](/spec/03a-reader-boundary.md), "The core checks the facts") | `internal error: <message>` | `Report it at https://github.com/ikarita-dev/ikarita/issues with the output of "ikarita --version".` |
+
+## The errors of the readers
+
+These are the errors of [The reader boundary](/spec/03a-reader-boundary.md).
+`map`, `check`, `open` and `share` give them for the map of now.
+
+| Code | When | Reason | Repair |
+| --- | --- | --- | --- |
+| `missing-command` | `MissingCommand`, `cargo` | `the command "cargo" is needed for <neededFor> and was not found` | `Install Rust from https://rustup.rs, then run the command again.` |
+| `missing-command` | `MissingCommand`, `go` | `the command "go" is needed for <neededFor> and was not found` | `Install Go from https://go.dev/dl, then run the command again.` |
+| `broken-manifest` | `cargo metadata` refuses a `Cargo.toml` ([The Rust reader](/spec/04a-rust-reader.md)) | `<path>: "cargo metadata" refused it` | `Repair the file, then run the command again.` Detail: the standard error of `cargo`. |
+| `broken-manifest` | a Cargo workspace outside the repository (`04a`) | `<path> belongs to a Cargo workspace outside the repository` | `Run the command in the repository of that workspace: one map shows one repository.` |
+| `broken-manifest` | `go list -m` refuses a `go.mod` ([The Go reader](/spec/05a-go-reader.md)) | `<path>: "go list -m" refused it` | `Repair the file, then run the command again.` Detail: the standard error of `go`. |
+| `broken-manifest` | a Wrangler file ([The Wrangler reader](/spec/06a-wrangler-reader.md)) | `<path>:<line>: <message of 06a>`, or `<path>: <message of 06a>` when the line is null | `Repair the file, then run the command again.` |
+| `command-failed` | `CommandFailed` | `"<command>" failed in <folder>: <first line of its message>` (`<folder>` is `the root of the repository` for `.`; a time-out gives the message of [The command runner](/spec/03e-command-runner.md); output that is not JSON gives `its output is not valid JSON`) | `Run the command again; if it fails again, run "<command>" in that folder to see why.` Detail: the other lines. |
+| `same-stable-name` | `SameStableName` ([The stable names](/spec/02d-stable-names.md)) | `two parts have the stable name <name>: <place> and <place>` (each place `<path>:<line>`; more than two joined with `, ` and a last ` and `) | `Rename the folder or the file of one of them, then run the command again.` |
+| `nothing-to-map` | `NothingToMap` ([The core](/spec/07a-core-map.md)) | `found no Cargo.toml, go.mod or Wrangler file in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with ".")` | `ikarita v0 maps Rust and Go code.` |
+
+The row of `broken-manifest` comes from the `BrokenManifest` of the
+reader: its `path` and its `message`. For a `Cargo.toml`, the `message`
+`belongs to a Cargo workspace outside the repository` (the fixed text of
+[The Rust reader](/spec/04a-rust-reader.md)) gives the row of the
+workspace outside the repository, with no detail line; each other
+`message` is the refusal of `cargo metadata`: the first row of
+`Cargo.toml`, with the lines of `message` as detail lines. A `go.mod`
+gives the row of `go list -m`, with `message` as detail lines. A Wrangler
+file gives the row of the Wrangler file, with `message` in the reason.
+
+Example, with the detail lines:
+
+```text
+ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the file, then run the command again.
+  error: failed to parse manifest at `crates/shop-api/Cargo.toml`
+  Caused by:
+    TOML parse error at line 12, column 1
+```
+
+## The messages of map and check
+
+`09a`, `11a`, `11b` and `11c` copy these texts exactly.
+
+| Code | Kind | When | Text |
+| --- | --- | --- | --- |
+| `tool-older` | error | the README is newer than the tool (`11c`) | `ikarita: the map was made by ikarita <map version>, and this is ikarita <tool version>. Install ikarita <map version> or later: cargo install ikarita --locked` |
+| `map-older` | note (`check`, exit 1) | the README is older than the tool (`11c`) | `ikarita: the map was made by ikarita <map version>, and this is ikarita <tool version>. Run "ikarita map" and commit to update the map.` |
+| `version-raised` | note (`map`) | the map gets the newer version (`11c`) | `ikarita: the map now has the version <tool version> (it had <map version>). The CI job file installs <tool version>.` |
+| `map-folder-blocked` | error | `docs/ikarita` is not a folder (`09a`, step 1) | `ikarita: docs/ikarita is not a folder. Move it away, then run "ikarita map" again.` |
+| `map-folder-blocked` | error | a foreign file, a folder, or a file where a folder must be, at a path of the map (`09a`, step 2) | `ikarita: <path> was not made by ikarita, and the map needs this path. Move it out of docs/ikarita/, then run "ikarita map" again.` (for a folder: `<path> is a folder, and the map needs this path for a page`; for a file: `<path> is a file, and the map needs a folder there`) |
+| `foreign-file` | warning | a foreign file in the folder (`09a`, step 5); also in the hook | `ikarita: <path> was not made by ikarita. Move it out of docs/ikarita/: ikarita owns this folder.` |
+| `conflicts-resolved` | note | `map` put the map of unmerged paths into the index (`11d`) | `ikarita: the conflicts in docs/ikarita/ are resolved with the new map.` |
+| `hooks-not-installed` | warning | a write of the setup fails (`11b`) | `ikarita: the git hooks were not installed: <path>: <system message>.` |
+| `hooks-missing` | warning, at each run | a hook does not call `ikarita hook` (`11b`, D121); one line for each such event | `ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add the line 'ikarita hook <event> "$@" \|\| true' to <file>.` |
+| `setup` | note | each line of the setup and of the repair (`11b`) | the lines of `11b`, "The setup" |
+
+## The messages of the hook
+
+`ikarita hook` prints at most one failure line, never a detail line, and
+always exits 0 (D73; [Freshness: the hooks](/spec/11a-freshness-hooks.md)).
+
+| Code | Kind | When | Text |
+| --- | --- | --- | --- |
+| `hook-failed` | warning | the hook cannot make or write the map: each error of this file that `map` gives in that case | `ikarita: the map was not updated: <reason>. Run "ikarita map" for the details, then commit.` `<reason>` is the reason of that error; for `tool-older`: `the map was made by ikarita <map version>, and this is ikarita <tool version>`; for `map-folder-blocked`: its text up to the first `.` |
+| `hook-no-tool` | warning | the hook script finds no `ikarita` (`11b`) | `ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.` |
+| `commit-replaced` | note | the hook replaced a commit (D120) | `ikarita: the map was added to the commit <short old>; it is now <short new>.` |
+| `commit-not-replaced` | warning | the replacement of a commit fails (D120) | `ikarita: the commit <short> has an old map: <reason>. Run "ikarita map" and commit.` `<reason>`: `it has an encoding header`, `HEAD changed during the hook`, or the reason of `git-failed` |
+
+## The messages of open
+
+| Code | Kind | When | Text |
+| --- | --- | --- | --- |
+| `bad-position` | error | a position that fails a step of "The position text" (`10a`) | `ikarita: the position '<text>' is not valid: <reason>.` (the text of `14c`) |
+| `since-not-commit` | error | `--since` is not a commit (`13a`) | `ikarita: --since "<revision>" is not a commit of this repository.` (the text of `13a`) |
+| `no-cache-folder` | error | `HOME` is not set | `ikarita: the cache folder of the user cannot be found, because HOME is not set. Set HOME, or write the page with --out <file>.` |
+| `out-is-folder` | error | `--out` names a folder | `ikarita: --out names a folder: <path>. Give the path of a file, for example --out map.html.` |
+| `out-in-map-folder` | error | `--out` is inside `docs/ikarita/` | `ikarita: --out cannot write in docs/ikarita/: ikarita owns this folder. Choose a file outside it.` |
+| `look-not-recorded` | warning | the look cannot be recorded (`13a`) | `ikarita: could not record this look (<reason>). The next open compares as if this look did not happen.` (the text of `13a`) |
+| `compared-map-failed` | warning | the map of the compared point cannot be made (`13a`) | `ikarita: no change to show: the map of <short> could not be made. <message of the error, without "ikarita: ">` |
+
+## The messages of skill
+
+The texts of [The skill](/spec/15-skill.md), copied exactly:
+
+| Code | Kind | When | Text |
+| --- | --- | --- | --- |
+| `no-home` | error | `HOME` is not set and no `--dir` | `ikarita: HOME is not set. Give the folder with --dir <folder>.` |
+| `skill-foreign` | error (one target) | a different `SKILL.md` | `ikarita: did not write <path>: a different SKILL.md is there. Move it, or install with --dir <folder>.` |
+| `skill-not-file` | error (one target) | a link or not a regular file | `ikarita: did not write <path>: it is not a regular file.` |
+| `skill-write-failed` | error (one target) | the write fails | `ikarita: could not write <path> (<system message>).` |
+| `skill-outdated` | note (`map`, `open`) | an installed skill of a different version | `ikarita: the skill at <path> is for ikarita <its version>, and this is ikarita <tool version>. Run "ikarita skill" to update it.` |
+
+## The messages of share and unshare
+
+[Sharing: the commands](/spec/14c-share-commands.md) owns when each one
+happens; this table owns the codes and the texts, and `14c` copies them.
+
+| Code | Kind | Text |
+| --- | --- | --- |
+| `too-large` | error | `ikarita: the locked map is <n> bytes; the share service accepts at most 2097152 bytes (2 MiB). Share the page as a file: "ikarita open --out <file>".` (before the lock: `the map is <n> bytes before the lock; the limit is 33554432 bytes (32 MiB)`) |
+| `share-network` | error | `ikarita: cannot reach the share service at <address>: <reason>. Nothing was shared. Check the network, then run the command again.` |
+| `share-timeout` | error | `ikarita: the share service at <address> did not answer in 60 seconds. If it stored the map, nobody can open it, because the key is not kept; it stops by itself. Run the command again.` |
+| `version-unknown` | error | `ikarita: the share service at <address> has no view for ikarita <version>. Install a released version of ikarita, or send to your own service with --service.` |
+| `too-many-requests` | error | `ikarita: the share service received too many shares from this address. Wait <s> seconds, then run the command again.` |
+| `share-refused` | error | `ikarita: the share service refused the map: <message of the service> (<code of the service>).` |
+| `share-answer` | error | `ikarita: the answer of <address> (HTTP <status>) is not an answer of an ikarita share service. Check the address.` |
+| `bad-days` | error | `ikarita: --days must be a whole number from 1 to 90, not '<value>'.` |
+| `bad-service` | error | `ikarita: the address of the share service is not valid: <address>. Use https://<host>, or http://localhost:<port> for a local test.` ([Sharing](/spec/14a-sharing.md)) |
+| `shares-damaged` | error | `ikarita: the record of shares <path> is damaged. Move it away, then run the command again.` |
+| `bad-share-argument` | error | `ikarita: '<argument>' is not a shared link or an identifier.` |
+| `share-unknown` | error | `ikarita: this computer did not make the share <id>, so it has no delete key for it. Only the computer that made a share can delete it. It stops by itself on its date.` |
+| `delete-refused` | error | `ikarita: the share service refused the delete key of <id>.` |
+| `record-not-written` | warning | `ikarita: the share was made, but this computer could not record its delete key (<reason>). It cannot be deleted before it stops on <date>.` |
+
+`share` also gives the common errors, the errors of the readers,
+`bad-position`, `since-not-commit` and the warnings of `open`.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D57 | The JSON results |
+| D59 | The errors of the readers |
+| D68 | check |
+| D70 | map (`setup`) |
+| D73, D120 | The messages of the hook |
+| D121 | map (`hooks`); The messages of map and check (`hooks-missing`) |
+| D71 | The messages of map and check |
+| D82 | open (`mode`) |
+| D84, D85 | The messages of share and unshare |
+
+# Related
+
+- [The commands: the common rules](/spec/10a-commands.md)
+- [The commands: map and check](/spec/10b-commands-map-check.md)
+- [The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md)
+- [The map data](/spec/02c-map-data.md)
+- [The reader boundary](/spec/03a-reader-boundary.md)
+- [The Rust reader](/spec/04a-rust-reader.md)
+- [The Go reader](/spec/05a-go-reader.md)
+- [The Wrangler reader](/spec/06a-wrangler-reader.md)
+- [The committed map](/spec/09a-committed-map.md)
+- [The commands: tests](/spec/10e-commands-tests.md)
+- [Freshness: the hooks](/spec/11a-freshness-hooks.md)
+- [Freshness: the setup](/spec/11b-freshness-setup.md)
+- [Freshness: the CI job and the versions](/spec/11c-freshness-ci.md)
+- [The compared point](/spec/13a-compared-point.md)
+- [Sharing: the commands](/spec/14c-share-commands.md)

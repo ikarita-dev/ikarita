@@ -1,0 +1,312 @@
+---
+type: Spec
+title: "ikarita v0 spec — the interactive page: the card"
+description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, how a place in the code shows and when it is a link, and the large card."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:31:19+09:00" }
+---
+
+This file specifies the card: the detail of the selected part (D43). It
+specifies its sections, the words, how a place in the code shows (D28),
+and the large card (D102). The neighbours of a part come from
+[The core: levels](/spec/07b-core-levels.md); the age of a description
+and its words come from [The age of a description](/spec/13b-description-age.md).
+
+# When the card shows
+
+- The card shows when a part is selected, in each view (D43): a box that
+  the view shows, or the open part (the box of the open part). With no
+  part selected, there is no card.
+- The small card lies over the right side of the stage, 10 px from the
+  top and from the right, 42 px from the bottom (above the line of facts),
+  380 px wide (D96). The parts of the map do not move when the card opens
+  or closes (D96); the page only moves the picture to show the selected
+  box ([The map of a level](/spec/12b-page-map.md)).
+- The card: background `--raise`, a 1 px border `--text`, no shadow,
+  square corners (D98). Its body scrolls: padding 18 px 20 px 28 px. A new
+  selected part starts at the top of the body.
+- The card has the role `region` and the label `Card of <label>`.
+
+# The sections, in order
+
+All parts of the card use the monospace font of the page, 13px, `--text`.
+A section has a 1 px border `--line` at its top, padding 14 px 0 2 px,
+14 px of space above it, and a heading: 700 10.5px, capitals, letter
+spacing 0.05em, `--quiet`. A heading with a count has the count in a chip
+after it (600, background `--panel-3`, a 1 px border `--line`, padding 0
+5 px, `--soft`). A section with nothing in it is not shown, except
+"Uses", "Used by" and "Code".
+
+## The head of the card
+
+1. The kind word (as on the box), then one chip for each output.
+2. The label: 700 18px, line height 1.3, letter spacing −0.02em, wrapped
+   at any character. In the change view, the label of a removed part has a
+   line through it.
+3. In the change view and in the impact view, the tag of the mark of the
+   part, and the tag `description not updated` when the part has that
+   mark ([The views](/spec/12c-page-views.md)); 6 px apart, 10 px of space
+   below.
+4. The buttons, 8 px apart:
+   - `Open · <n> parts inside` (`Open · 1 part inside`), the main button,
+     for a part of the level that has parts inside. It opens the part.
+   - `Go to this part`, the main button, for an outside box. It shows the
+     part: the level that it is on, with the part selected.
+   - `Close`, always. It removes the selection; the card closes at each
+     size.
+   A button: a 1 px border `--line-bright`, background `--panel`, padding
+   5 px 11 px, 600, `--text`; under the pointer: border `--quiet`,
+   background `--panel-3`. The main button: background and border
+   `--accent-fill`, text `--bg`; under the pointer, opacity 0.88.
+
+The head has 34 px of space at its right for the button of the size.
+
+## What it does (a code part)
+
+The heading is `What it does`. Its content:
+
+- A module, a Go package, a Go module: the text of its doc comment, 13px,
+  `--soft` (D52).
+- A crate: both texts (D117), each as a block with a small label (12px,
+  `--quiet`): `From Cargo.toml`, then the `description` of `Cargo.toml`;
+  `From the doc comment`, then the doc comment. A block whose text is null
+  is not shown.
+- A part with a null description: in italic, `--earth`:
+  `No description in the code. The description of a part is its doc comment.`
+  (D52).
+- After the texts, the age of the description, in one paragraph (12px,
+  `--quiet`; `--earth` when the part has the mark "description not
+  updated" in the change view). The words and the values are those of
+  [The age of a description](/spec/13b-description-age.md) (D53). A part with a null
+  description has no age.
+
+A text of a doc comment shows as plain text: an empty line starts a new
+paragraph; the other line ends become spaces; a line that starts with
+```` ``` ```` or `~~~` starts or ends a block that shows as it is, in the
+code style, with its line ends; a text between two backticks shows in the
+code style without the backticks. No other markdown is read: a `#`, a `*`
+or a link shows as written.
+
+## Facts (a data store)
+
+The heading is `Facts`. One line for each fact of the data store, in the
+order of [The parts](/spec/02a-parts.md), as `<word> <value>`, the value
+in the code style, `--soft`, 2 px of padding above and below. A data
+store has no section "What it does": its facts describe it (D52).
+
+## Tags
+
+The heading is `Tags`. One chip for each tag: 600 11px, background
+`--panel-3`, a 1 px border `--line`, padding 0 7 px, `--soft`, 6 px apart.
+
+## Entry points and pages
+
+The heading is `Entry points and pages`, with the count of the items. The
+items are the entry points and the pages of the part and of each part
+inside it, at each depth, as the page of the part in the committed map
+lists them ([The committed map: pages](/spec/09c-committed-map-pages.md)):
+first the entry points, in the order of
+[The content of a part](/spec/02b-part-content.md) (by interface type,
+then label, then place), then the pages (by label, then place)
+(D33, D43, D111). One row for each item:
+
+- the badge of its interface type (`REST`, `MCP`, `UTCP`, `CLI`, `Worker`,
+  `Desktop`), or `Page` for a page: the look of a badge of a box, at least
+  34 px wide, centred;
+- the label: 500 12px;
+- when the owner of the item is a part inside: ` · `, then the owner as a
+  link (its kind word, a space, its label; 12px, `--soft`), with the
+  click of a related part ("Uses, Used by");
+- in the change view, a chip `new` or `removed` when an `ItemChange` of
+  `entryPoints` or `pages` of the `PartChange` of its owner marks the item
+  so ([The core: the change](/spec/07c-core-change.md)): 600 11px, the
+  colour of the mark as text and border, the wash as fill;
+- on its own line, 40 px from the left, its place in the code (below).
+
+In the change view, the list also has each removed item: the `item` of
+each `ItemChange` with `removed`, of the part and of the parts inside, in
+the same order, with its place in the map of the compared point. In the
+other views it has only the items of now.
+
+## Uses, Used by
+
+The headings are `Uses` and `Used by`, each with the count of its items.
+The items are `uses` and `usedBy` of the neighbours of the part
+([The core: levels](/spec/07b-core-levels.md)), in their order. The card
+of the open part shows the neighbours of its box on the level above. Each
+item is a row, padding 5 px 0 6 px, with a 1 px dashed border `--line`
+between two rows:
+
+1. A sample of the line, 26 px wide, 2 px, `--edge` at strength 0.55,
+   solid when `exact`, dashed when not (D48). Its tooltip is `exact` or
+   `approximate`.
+2. The other part as a link: its kind word (as on a box), a space, its
+   label; 600 12.5px, `--text`, underline under the pointer. A click: when
+   the part has a box in the view, it selects that box; else it shows the
+   part (the level that it is on, with the part selected).
+3. In the change view, a chip `new` or `removed` for a new or a removed
+   line.
+4. How it was found (D48), 12px, `--quiet`: `exact` or `approximate`,
+   then `: ` and the words of the items of `found` of `direct`, in their
+   order, each word one time, joined with `, `. Then, when `insideCount` is
+   not 0: `, and <n> relations of parts inside` (`, and 1 relation of a
+   part inside`); without `direct`: `<n> relations of parts inside`.
+   Example: `exact: Cargo dependency, and 4 relations of parts inside`.
+5. Under it, one place in the code for each item of `found` of `direct`
+   (D28).
+
+| `fact` | Words |
+| --- | --- |
+| `cargo-dependency` | `Cargo dependency` |
+| `go-import` | `Go import` |
+| `use-line` | `` `use` line `` |
+| `path` | `path in the code` |
+| `binding` | ``binding `<name>` ``, where `<name>` is `name` of the `Found` ([The map data](/spec/02c-map-data.md)); two `Found` with two names give two words, for example ``binding `DB`, binding `FILES` `` |
+
+The same five words are in
+[The committed map: pictures](/spec/09b-committed-map-pictures.md).
+
+After the rows, when the number of indirect parts is not 0:
+`Indirect: <n> more parts, through the parts above.` (`1 more part`)
+(D49). With no item: `None at this level.` in italic, `--quiet`.
+
+## Code
+
+The heading is `Code`. The place of `code` of the part (D28), then a line
+`Stable name: ` and the stable name in the code style (12px, `--quiet`).
+
+# A place in the code
+
+Each part, each relation and each entry point links to its place in the
+code (D28). A place shows as text: `<path>:<line>`, or `<path>` when the
+line is null; 11px, wrapped at any character, selectable, so that the
+reader can copy it. The text is a link only when `codeLinks` gives a web
+address of the code at that exact place; this is the same in each mode
+of the page ([The interactive page](/spec/12a-interactive-page.md)). A
+local file address is never used: it does not work in a shared page and
+it shows the folders of a computer.
+
+```text
+CodeLinks { now: string | null, before: string | null, notCommitted: [string] }
+```
+
+The tool fills `codeLinks` with these steps. It uses no network.
+
+1. It reads the remote `origin` (`git remote get-url origin`). With no
+   such remote, `now` and `before` are null.
+2. It accepts only these forms, with an optional `.git` and an optional
+   `/` at the end: `https://github.com/<owner>/<name>`,
+   `ssh://git@github.com/<owner>/<name>`, `git@github.com:<owner>/<name>`.
+   `<owner>` and `<name>` must match `[A-Za-z0-9._-]+`. Each other form
+   (another host, a user name or a password in the address, a port, more
+   names in the path) gives null for both. The tool never copies the
+   address of the remote: it writes only the two names.
+3. `now` is `https://github.com/<owner>/<name>/blob/<commit>/`, where
+   `<commit>` is the full commit of `HEAD` (40 hexadecimal digits), when a
+   branch of the remote (a reference under `refs/remotes/origin/`)
+   contains it: `git branch -r --contains <commit>`. Else null, because
+   the web does not have that commit yet. A commit of 64 digits gives
+   null: GitHub has no such commit.
+4. `before` is the same, with the commit of the compared point, for the
+   places of the map of the compared point. Null with no compared point.
+5. `notCommitted` lists, sorted in byte order, each path that the
+   `git status` call of "Now" in
+   [The compared point](/spec/13a-compared-point.md) prints (both paths of
+   a rename): the files of the working folder that are not the files of
+   `HEAD`.
+
+The page makes a link from a place with these rules:
+
+- A place of the map of now: when `now` is not null and the path is not in
+  `notCommitted`, the address is `now`, then the path with each name
+  percent-encoded (each byte except `A`–`Z`, `a`–`z`, `0`–`9`, `-`, `.`,
+  `_`, `~` as `%XX`, `/` between the names), then `#L<line>` when the line
+  is not null. So the line number is always right: the file is the file
+  of that commit.
+- A place of the map of the compared point (a removed part, line or entry
+  point): the same with `before`, and no test of `notCommitted`.
+- Else the place is text only.
+- The page accepts `now` and `before` only when they match
+  `^https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/blob/[0-9a-f]{40}/$`;
+  else it takes them as null. So a false snapshot cannot make a link to a
+  different site.
+- A link opens in a new tab (`target="_blank"`, `rel="noopener
+  noreferrer"`). Its colour is `--teal`, with an underline in
+  `--line-bright` 2 px below the text; under the pointer the underline
+  takes the colour of the text. A place that is text only is `--soft`, with
+  no underline.
+- A shared page uses the `codeLinks` of the moment of the snapshot (D89).
+  `codeLinks` is a key of the snapshot
+  ([Sharing](/spec/14a-sharing.md)), and its one exception to "no remote
+  address": it holds only the two checked names, in the fixed form of
+  step 3, never the address of the remote.
+
+# The large card
+
+The card can become large (D102).
+
+- The button of the size is in the top-right corner of the card: 28 ×
+  28 px, 8 px from the top and from the right, a 1 px border
+  `--line-bright`, background `--raise`, `--soft`; under the pointer:
+  border `--quiet`, background `--panel-3`, text `--text`. Its icon is
+  16 × 16, a line of 1.25 px in the colour of the text, square ends:
+  to make larger `M9.5 6.5 13.5 2.5M9.5 2.5h4v4M6.5 9.5 2.5 13.5M2.5 9.5v4h4`;
+  to make smaller `M13.5 2.5 9.5 6.5M9.5 2.5v4h4M2.5 13.5 6.5 9.5M2.5 9.5h4v4`.
+  Its label and tooltip: `Make the card larger`, `Make the card smaller`.
+- The large card covers the stage completely: the picture, the title, the
+  line of facts, the size controls and the legend (D102). It has no
+  border. The bar, the note and the aside with the tree stay (D102).
+  These covered things are `inert`, and an open legend panel closes.
+- Its body has padding 26 px 40 px 48 px. The content is in the centre, at
+  most 1440 px wide (D102). The button stays at the top-right corner of
+  the content: 10 px from the top, max(12 px, (width − 1520 px) / 2 +
+  12 px) from the right. It does not scroll.
+- When the content is 760 px wide or more, it has two columns (D102), with
+  56 px between them: the head over both columns; at the left, "What it
+  does" (or "Facts"), "Tags", "Entry points and pages" and "Code"; at the
+  right, "Uses" and "Used by". When it is narrower, one column in the
+  order of the small card.
+- While the card is large, a click on a related part in the card, or on a
+  row of the tree, shows that part in the large card (D102). The position
+  changes as usual, but the picture behind does not move.
+- The same button, or the Escape key, makes the card small again (D102).
+  Then the map shows the level and the part of the card: a fit when the
+  level changed, else the move that shows the selected box.
+- `Close` closes the card at each size. The next card is small.
+- The size of the card is not part of the position (D102, D81), and the
+  browser does not keep it. A page always opens with the small card.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D28 | Uses, Used by; Code; A place in the code |
+| D33, D111 | Entry points and pages (also of the parts inside) |
+| D43 | When the card shows; The sections |
+| D48 | Uses, Used by |
+| D49 | Uses, Used by (indirect) |
+| D52 | What it does; Facts |
+| D53 | What it does (the age) |
+| D81 | The large card |
+| D89 | A place in the code (shared page) |
+| D96 | When the card shows |
+| D98 | When the card shows |
+| D102 | The large card |
+| D117 | What it does |
+
+# Related
+
+- [The interactive page](/spec/12a-interactive-page.md)
+- [The map of a level](/spec/12b-page-map.md)
+- [The views and the marks](/spec/12c-page-views.md)
+- [The tree and the path](/spec/12d-page-tree-path.md)
+- [The position and the keys](/spec/12f-page-position-keys.md)
+- [The map data](/spec/02c-map-data.md)
+- [The core: levels](/spec/07b-core-levels.md)
+- [The core: the change](/spec/07c-core-change.md)
+- [The committed map: pictures](/spec/09b-committed-map-pictures.md)
+- [The committed map: pages](/spec/09c-committed-map-pages.md)
+- [The compared point](/spec/13a-compared-point.md)
+- [The age of a description](/spec/13b-description-age.md)
+- [Sharing: the snapshot and the link](/spec/14a-sharing.md)

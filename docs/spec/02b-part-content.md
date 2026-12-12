@@ -4,10 +4,10 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
 ---
 
-This file is the second of four files on the model of ikarita v0. It
+This file is the second of five files on the model of ikarita v0. It
 specifies what a part holds besides its name and kind: the entry points
 and pages, the description, the relation "uses", what the map did not look
 for, and the files of each part. The words "part", "kind", "stable name"
@@ -78,7 +78,7 @@ from a language model goes into the map data (D54).
 
 ```text
 Description { summary, docComment: Text | null, cargoDescription: Text | null }
-Text        { text, place }
+Text        { text, place, lastLine }
 ```
 
 | Kind | `docComment` | `cargoDescription` |
@@ -97,7 +97,11 @@ Text        { text, place }
   that is not null. Else it is the first sentence of the `docComment` text
   (D117). The card shows both texts (D117).
 - `place` is the first line of the doc comment, or the line of
-  `description` in `Cargo.toml`.
+  `description` in `Cargo.toml`. `lastLine` is the last line of the doc
+  comment, or the last line of the value of `description` (the same line
+  for a value on one line). The age of a description needs the whole
+  range (see
+  [The change view: the age of a description](/spec/13b-description-age.md)).
 - The description is null when both texts are null. A null description
   shows as "no description in the code" (D52).
 - A data store always has a null description. Its facts describe it (D52).
@@ -171,7 +175,7 @@ v0 has one relation: A uses B (D45). It comes only from these facts:
 
 ```text
 Relation { from, to, exact, found: [Found] }
-Found    { fact, place }
+Found    { fact, place, name }
 ```
 
 - The map data holds a relation between the two deepest parts that the fact
@@ -189,9 +193,13 @@ Found    { fact, place }
 - The core merges the facts into one relation for each pair (from, to).
   `found` lists each fact that gives the pair. `exact` is true when at
   least one fact in `found` is exact (D48).
-- `found` has at most one item for each pair (fact, file): the place with
-  the lowest line. The items are in this order: by fact in the order of
-  the table above, then by path, then by line (null first).
+- `name` is the binding name that the code writes, for the fact
+  `binding` (for example `DB`); it is null for each other fact. The views
+  write it: "binding `DB`".
+- `found` has at most one item for each triple (fact, file, name): the
+  place with the lowest line. The items are in this order: by fact in the
+  order of the table above, then by path, then by line (null first), then
+  by name (null first).
 - The map data has no relation from a part to itself, to a part that
   contains it, or to a part inside it. A reader does not give such a fact,
   and the core drops one if it gets it.
@@ -254,7 +262,7 @@ The core computes `files`. A reader gives only three facts for it (see
    "changed":
    - the files in `docs/ikarita/`;
    - the CI job file that the tool writes (see
-     [Freshness](/spec/11-freshness.md));
+     [Freshness: the CI job](/spec/11c-freshness-ci.md));
    - the files in `notOwned`: the files of tests, examples, benchmarks
      and build scripts (D35), which each reader lists;
    - each file in a skipped folder: a folder of the list of skipped
@@ -318,4 +326,5 @@ that it changed (D118).
 - [The Go reader](/spec/05a-go-reader.md)
 - [The core: the levels](/spec/07b-core-levels.md)
 - [The core: the change](/spec/07c-core-change.md)
-- [Freshness](/spec/11-freshness.md)
+- [Freshness: the CI job](/spec/11c-freshness-ci.md)
+- [The change view: the age of a description](/spec/13b-description-age.md)

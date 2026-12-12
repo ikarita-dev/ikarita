@@ -1,0 +1,300 @@
+---
+type: Spec
+title: "ikarita v0 spec — sharing: the commands"
+description: "Specifies ikarita share as far as sharing goes, its request, output and errors, the local record of shares, ikarita unshare and share --list."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+---
+
+This file is the third of five files on sharing. It specifies the steps
+of `ikarita share`, its output and its errors, the local record of the
+shares that a computer made, `ikarita unshare` and `ikarita share --list`.
+
+The snapshot and the link are in [Sharing: the snapshot and the link](/spec/14a-sharing.md). The lock
+is in [Sharing: the lock](/spec/14d-share-lock.md). What the browser does with a link
+is in [Sharing: the shared page](/spec/14e-shared-page.md). The
+API of the service is in [The share service](/spec/14b-share-service.md).
+The full reference of the options, the exit codes and the form of the JSON
+output is in [The commands: the common rules](/spec/10a-commands.md) and
+[The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md).
+[The commands: JSON and messages](/spec/10d-commands-output.md) owns the
+code and the text of each message; this file says when each one happens
+and copies the texts.
+
+# ikarita share
+
+```text
+ikarita share [position] [--days <n>] [--service <address>] [--since <revision>] [--json]
+ikarita share --list [--json]
+```
+
+`share` and `unshare` are the only commands that use the network (D84).
+`share --list` uses no network.
+
+## The steps
+
+1. Check the options. `--days` is a whole number from 1 to 90; the default
+   is 30 (D85). Else stop with `bad-days`:
+   `ikarita: --days must be a whole number from 1 to 90, not '<value>'.`
+   Check the address of the service (`bad-service`,
+   [Sharing: the snapshot and the link](/spec/14a-sharing.md)).
+2. Find the repository (`git rev-parse --show-toplevel`), and do the
+   repair of the setup and the check of the hooks (D70, D121) of
+   [The commands: the common rules](/spec/10a-commands.md). Check the
+   position with "The position text" of `10a`. When it is not valid, stop
+   with `bad-position`: `ikarita: the position '<text>' is not valid: <reason>.`
+3. Make the snapshot of the working folder, with the same code as `open`,
+   with `mode` = `shared`, `start` = the position and the compared point
+   of `--since` or the default (D80, D89).
+4. Lock it (the steps of the tool in
+   [Sharing: the lock](/spec/14d-share-lock.md)).
+   The limits of the plain text and of the locked bytes are checked here,
+   before any network request.
+5. Make a delete token: 32 bytes from the random source of the system,
+   written as base64url with no padding (43 characters). Its hash is the
+   SHA-256 of the 43 ASCII bytes of that text, as 64 lowercase
+   hexadecimal characters.
+6. Send the request below. Do not follow a redirect: an answer `3xx` is an
+   error (`share-answer`).
+7. On `201`, read the answer. Check that `id` has the form of an
+   identifier and that `url` is exactly `<address>/s/<id>`. Else the error
+   `share-answer`.
+8. Write the record of the share ("The local record"). When the record
+   cannot be written, print on standard error the warning
+   `record-not-written`
+   `ikarita: the share was made, but this computer could not record its delete key (<reason>). It cannot be deleted before it stops on <date>.`
+   and continue; the exit code stays 0.
+9. Make the link: `url` + `#k=` + the key + (`&` + the position, when the
+   position is not empty).
+10. Print the result. Forget the key.
+
+## The request
+
+`share` sends exactly one request, with the locked bytes and three headers
+of its own. It sends nothing else about the repository or the computer.
+
+```text
+POST <address>/api/v1/shares HTTP/1.1
+Host: <host of the address>
+User-Agent: ikarita/<version of the tool>
+Content-Type: application/octet-stream
+Content-Length: <number of the locked bytes>
+Ikarita-Version: <version of the tool>
+Ikarita-Days: <days>
+Ikarita-Delete-Hash: <64 hexadecimal characters>
+
+<the locked bytes>
+```
+
+- The three headers of its own are `Ikarita-Version`, `Ikarita-Days` and
+  `Ikarita-Delete-Hash`. `Host`, `User-Agent`, `Content-Type` and
+  `Content-Length` are the headers that each HTTP request has. No cookie,
+  no `Authorization`, no other header.
+- The time limit is 10 seconds to connect and 60 seconds for the whole
+  request. A time-out stops the command (`share-timeout`).
+- The tool uses TLS with the root certificates of the system, so a company
+  that has its own certificate authority works. It obeys the environment
+  variables `HTTPS_PROXY`, `ALL_PROXY` and `NO_PROXY` (also in lowercase).
+- The HTTP client is `ureq` (`MIT OR Apache-2.0`) with `rustls`
+  (`Apache-2.0 OR ISC OR MIT`), its `ring` provider (`Apache-2.0 AND ISC`)
+  and `rustls-platform-verifier` (`MIT OR Apache-2.0`). The builder checks
+  these licences in `Cargo.lock`.
+
+## The output
+
+```text
+Shared the map of example-shop at commit 3f2a9c1, with changes that are not committed.
+https://ikarita.dev/s/3q2-7wAAAAC-ASNFZ4mrzQ#k=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8&view=impact&open=crate:shop-api
+Sent 49357 bytes of locked data to https://ikarita.dev.
+The link stops on 2027-01-12 08:15 UTC. To delete it before: ikarita unshare 3q2-7wAAAAC-ASNFZ4mrzQ
+Each person who has the complete link can open the map.
+```
+
+- Line 1 ends with `.` and no clause when `uncommitted` is false. With no
+  commit, it says `with no commit yet`.
+- Line 2 is the link alone, so that a person or a script can copy it.
+- The date of line 4 is the `expires` of the answer, in UTC, to the
+  minute (D84, D85).
+
+With `--json`, standard output is (the form of `10a`):
+
+```json
+{
+  "share": {
+    "id": "3q2-7wAAAAC-ASNFZ4mrzQ",
+    "link": "https://ikarita.dev/s/3q2-7wAAAAC-ASNFZ4mrzQ#k=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8&view=impact&open=crate:shop-api",
+    "service": "https://ikarita.dev",
+    "bytes": 49357,
+    "created": "2026-12-13T08:15:42Z",
+    "expires": "2027-01-12T08:15:42Z",
+    "repository": "example-shop",
+    "commit": {
+      "id": "3f2a9c1e5b7d…",
+      "date": "2026-12-13T08:10:02Z"
+    },
+    "uncommitted": true,
+    "recorded": true,
+    "warnings": []
+  }
+}
+```
+
+`commit` has the shape of the snapshot (null with no commit).
+
+## The errors
+
+Each error stops the command with exit code 2 and nothing shared, except
+where it says otherwise. With `--json`, the error is the error object of
+`10a`: `{ "error": { "code", "message", "details" } }`, with the code of
+the table and `details` `[]`.
+
+| Code | When | Message |
+| --- | --- | --- |
+| `too-large` | the plain text is larger than 32 MiB, or the locked bytes are larger than 2 MiB (checked by the tool, or `413` from the service) | `ikarita: the locked map is <n> bytes; the share service accepts at most 2097152 bytes (2 MiB). Share the page as a file: "ikarita open --out <file>".` (for the plain text: `the map is <n> bytes before the lock; the limit is 33554432 bytes (32 MiB)`) |
+| `share-network` | no connection (name not found, refused, TLS error) | `ikarita: cannot reach the share service at <address>: <reason>. Nothing was shared. Check the network, then run the command again.` |
+| `share-timeout` | the time limit ends | `ikarita: the share service at <address> did not answer in 60 seconds. If it stored the map, nobody can open it, because the key is not kept; it stops by itself. Run the command again.` |
+| `version-unknown` | `422` with this code | `ikarita: the share service at <address> has no view for ikarita <version>. Install a released version of ikarita, or send to your own service with --service.` |
+| `too-many-requests` | `429` | `ikarita: the share service received too many shares from this address. Wait <s> seconds, then run the command again.` (`<s>` from `Retry-After`; 60 when absent) |
+| `share-refused` | each other answer `4xx` or `5xx` with the JSON error of the API | `ikarita: the share service refused the map: <message of the service> (<code of the service>).` |
+| `share-answer` | an answer that is not an answer of the API (no JSON error, a redirect, a wrong `id` or `url`) | `ikarita: the answer of <address> (HTTP <status>) is not an answer of an ikarita share service. Check the address.` |
+
+# The local record
+
+The tool keeps the delete token of each share on the computer of the
+developer, outside the repository (D85). It does not keep the key of the
+link, so the record cannot give the link again.
+
+- The file is `shares.json` in the data folder of the user:
+  `$XDG_DATA_HOME/ikarita/shares.json`, else
+  `~/.local/share/ikarita/shares.json` on Linux;
+  `~/Library/Application Support/ikarita/shares.json` on macOS.
+- The folder has the mode 700 and the file has the mode 600 (only the
+  user can read it). The tool makes them with these modes, and sets the
+  modes again at each write.
+- A write takes an exclusive lock on `shares.json.lock` in the same folder
+  (`std::fs::File::lock`), reads the file, changes it, writes a temporary
+  file with the mode 600 in the same folder, and renames it over
+  `shares.json`. So two commands at the same time lose no record.
+- Each write also removes the records whose `expires` is in the past.
+- A file that is not valid JSON is not overwritten: the command stops with
+  `shares-damaged`: `ikarita: the record of shares <path> is damaged. Move it away, then run the command again.`
+
+```json
+{
+  "format": 1,
+  "shares": [
+    {
+      "id": "3q2-7wAAAAC-ASNFZ4mrzQ",
+      "service": "https://ikarita.dev",
+      "deleteToken": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8",
+      "created": "2026-12-13T08:15:42Z",
+      "expires": "2027-01-12T08:15:42Z",
+      "repository": "example-shop",
+      "commit": "3f2a9c1e5b7d…"
+    }
+  ]
+}
+```
+
+`shares` is sorted by `created`, the newest first. The service stores only
+the hash of the delete token, never the token
+([The share service](/spec/14b-share-service.md)).
+
+Only the computer that made a share can delete it before its time. This
+is a cost that the owner accepted: a lost or deleted record means that the
+share stops only at its date.
+
+# ikarita share --list
+
+Lists the shares of the record whose `expires` is in the future, newest
+first, one line each. It uses no network and does not write the record.
+
+```text
+3q2-7wAAAAC-ASNFZ4mrzQ  example-shop  3f2a9c1  made 2026-12-13 08:15 UTC  stops 2027-01-12 08:15 UTC  https://ikarita.dev
+```
+
+With no share: `This computer has no share that has not stopped yet.`
+With `--json`: `{ "shares": { "items": [ { "id", "service", "created",
+"expires", "repository", "commit" } ], "warnings": [] } }`; `commit` is
+the full commit of the record, or null. The delete token is never
+printed.
+
+# ikarita unshare
+
+```text
+ikarita unshare <link or identifier> [--json]
+```
+
+`unshare` needs no repository. It deletes the share now (D85).
+
+1. Read the argument. When it starts with `https://` or `http://`, it is a
+   link: its path must be `/s/<identifier>`; the service is its scheme,
+   host and port; the part after `#` is ignored. Else it must be an
+   identifier (22 characters of base64url). Else stop with
+   `bad-share-argument`:
+   `ikarita: '<argument>' is not a shared link or an identifier.`
+2. Find the record with this identifier (and this service, for a link).
+   When there is none, stop with `share-unknown`, exit 2:
+   `ikarita: this computer did not make the share <id>, so it has no delete key for it. Only the computer that made a share can delete it. It stops by itself on its date.`
+3. When the record has `expires` in the past: remove the record and print
+   `The share <id> already stopped on <date>. Nothing to delete.` Exit 0.
+4. Send `DELETE <service>/api/v1/shares/<id>` with the header
+   `Ikarita-Delete-Token: <token>`, the `User-Agent` of `share`, the same
+   time limits and no body.
+5. The answer:
+
+| Answer | Record | Message | Exit |
+| --- | --- | --- | --- |
+| `204` | removed | `Deleted the share <id>. The link no longer opens the map.` | 0 |
+| `404` or `410` | removed | `The share <id> no longer exists on the service: it stopped or was deleted.` | 0 |
+| `403` | kept | `delete-refused`: `ikarita: the share service refused the delete key of <id>.` | 2 |
+| no answer, time-out, other | kept | the messages of `share-network`, `share-timeout` or `share-refused` | 2 |
+
+With `--json`, the result is
+`{ "unshare": { "id", "service", "result", "warnings" } }`, where `result`
+is `deleted` (`204`), `gone` (`404` or `410`) or `already-stopped` (step
+3). An error gives the error object of `10a`.
+
+A page that a browser already shows stays on that screen until it is
+loaded again.
+
+# Tests
+
+1. `share` against the local service (`wrangler dev`): the printed link
+   opens in a browser, at its position, and the line shows the dates of
+   the answer.
+2. The request that the local service receives has exactly the headers of
+   "The request", and its body is the locked bytes.
+3. Each error of the table: with a service that is stopped (`share-network`),
+   one that waits 61 seconds (`share-timeout`), an unknown version, more
+   locked bytes than the limit, more requests than the limit, and an
+   address that answers HTML (`share-answer`).
+4. The record: the modes 700 and 600; two `share` at the same time keep
+   two records; an expired record is removed at the next write; the delete
+   token never appears in the output.
+5. `unshare` for each row of its table, and for an identifier that this
+   computer did not make.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D80 | The steps (3) |
+| D83 | The request; The local record |
+| D84 | ikarita share; The output |
+| D70, D121 | The steps (2) |
+| D85 | The steps (1); The local record; ikarita unshare |
+| D89 | The steps (3) |
+
+# Related
+
+- [Sharing: the snapshot and the link](/spec/14a-sharing.md)
+- [Sharing: the lock](/spec/14d-share-lock.md)
+- [Sharing: the shared page](/spec/14e-shared-page.md)
+- [The share service](/spec/14b-share-service.md)
+- [The commands: the common rules](/spec/10a-commands.md)
+- [The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md)
+- [The commands: JSON and messages](/spec/10d-commands-output.md)
+- [Freshness: the setup](/spec/11b-freshness-setup.md)
+- [The compared point](/spec/13a-compared-point.md)

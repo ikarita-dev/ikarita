@@ -1,0 +1,338 @@
+---
+type: Spec
+title: "ikarita v0 spec — the change view: now, the looks and the compared point"
+description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+---
+
+This file specifies the two points in time that the change view compares:
+"now", and the compared point. It gives the record of the looks, the rule
+that chooses the compared point, the words that the page shows, how the
+tool makes the map of a commit, and the cache.
+
+What the core calculates from the two maps is in
+[The core: the change](/spec/07c-core-change.md). The age of a description
+is in [The change view: the age of a description](/spec/13b-description-age.md).
+The page draws the words of this file (see
+[The interactive page: the views and the marks](/spec/12c-page-views.md)).
+
+Each git call of this file runs as `git -C <top> …`, where `<top>` is the
+root folder of the worktree (`git rev-parse --show-toplevel`). The tool
+reads git only with the `git` command. It needs git 2.31 or later
+(`--path-format=absolute`); the commands check the version (see
+[The commands: the common rules](/spec/10a-commands.md)).
+
+# Now
+
+- "Now" is the map of the working folder at the moment of `open` or
+  `share`: the tracked files and the files that git does not track and
+  does not ignore, with their content at that moment, also the changes
+  that are not committed (D89). The list of files is the list of the
+  working folder of [The reader boundary](/spec/03a-reader-boundary.md).
+- `HEAD` is `git rev-parse --verify --quiet HEAD^{commit}`. In a
+  repository with no commit, it fails: then there is no `HEAD`, no look
+  and no compared point.
+- **Changes that are not committed.** The working folder has them when
+  this call prints at least one entry:
+
+  ```text
+  git status --porcelain=v1 -z --untracked-files=all --ignore-submodules=all -- ':/' ':/!docs/ikarita'
+  ```
+
+  It reports changes in the index and in the working folder, and the
+  files that git does not track and does not ignore, in the whole
+  repository, from any folder. Submodules do not count: they are not in
+  the list of files. `docs/ikarita/` does not count: it is the committed
+  map, which the tool writes, and it never changes the facts.
+- The page and a snapshot say "includes changes that are not committed"
+  when this is true (D89). This call is the one definition of "changes
+  that are not committed" for each command (`open`, `share`) and for a
+  snapshot.
+
+# The looks
+
+The default compared point is the last time the owner looked (D8). The
+tool records each look in the file `<common>/ikarita/looks`, where
+`<common>` is `git rev-parse --path-format=absolute --git-common-dir`.
+All worktrees of one clone have the same `<common>`, so they share the
+looks. The file is inside the git folder, so it is never in a commit
+(D69). Each clone has its own looks.
+
+## The format
+
+```text
+ikarita looks 1
+<commit> <time>
+<commit> <time>
+```
+
+- The first line is exactly `ikarita looks 1`.
+- Each other line is one look: the full commit of `HEAD` (40 or 64
+  lowercase hexadecimal digits), one space, and the time of the look in
+  UTC, in the form `YYYY-MM-DDTHH:MM:SSZ`. Each line ends with LF.
+- The newest look is last. Each commit is in at most one line.
+- At most 200 looks.
+- A line that does not have this form is ignored, and is not written
+  again. When the first line is not the header, the tool reads no look.
+- The file holds no path, no name of a branch and no name of a person.
+
+## When a look is recorded
+
+| Command | Records a look | Reason |
+| --- | --- | --- |
+| `open` (with or without a position, `--since` or `--json`) | yes | The page goes to the browser of the developer. |
+| `open --out <file>` | no | The page goes to a file for other people (D82). The developer did not look. |
+| `share` | no | A share is for a team member. To share must not change what the developer's next `open` compares with. |
+| `map`, `check`, `skill`, `unshare`, the hook | no | No page. |
+
+- The tool records the look after it wrote the page, and after it chose
+  the compared point of that page. So the look of this `open` never
+  changes the comparison of this `open`.
+- It records the look also when the browser cannot be opened and the tool
+  prints the path of the file: the developer opens the file.
+- In a repository with no commit, there is no look.
+
+## How a look is written
+
+The write must not lose a look or break the file, also with two runs at
+the same time in two worktrees.
+
+1. Make the folder `<common>/ikarita/` when it does not exist.
+2. Open or create `<common>/ikarita/looks.lock`, and take an exclusive
+   lock on it (`flock`). Try again each 50 ms for at most 2 seconds.
+3. Read `looks`, if it exists. Remove the line with the commit of this
+   look, if there is one. Add this look at the end. Keep the last 200
+   looks.
+4. Write the result to `<common>/ikarita/looks.tmp-<process id>`, flush
+   it to the disk, and rename it to `looks`. A rename replaces the file in
+   one step, so a reader sees the old file or the new file, never a part.
+5. Release the lock. The lock file stays.
+
+A failure of any step never stops `open`. The tool writes one line to
+standard error, and `open` exits as if the look was recorded:
+
+```text
+ikarita: could not record this look (<reason>). The next open compares as if this look did not happen.
+```
+
+# The compared point
+
+## The default rule
+
+1. When there is no `HEAD`: there is no compared point. Case "no commit".
+2. Read the looks. Take them from the newest to the oldest. Skip a look
+   whose commit is `HEAD`. For each other look, run
+   `git merge-base --is-ancestor <commit> HEAD`. Exit 0: this commit is
+   the compared point; stop. Exit 1 (not an ancestor, for example after a
+   rebase or on a different branch) and each other exit (128: the commit
+   no longer exists, for example after a rebase and a garbage collection):
+   take the next look. Case "look".
+3. When no look is chosen: the first parent of `HEAD`,
+   `git rev-parse --verify --quiet HEAD^1^{commit}`. Case "parent". In a
+   merge commit, this is the commit of the branch that received the merge.
+4. When `HEAD` has no parent: there is no compared point. Case "first
+   commit", or case "shallow" when
+   `git rev-parse --is-shallow-repository` prints `true` (the parent is
+   not in this clone).
+
+`git merge-base --is-ancestor X X` gives 0. Step 2 skips `HEAD` itself
+for this reason.
+
+These cases follow from the rule:
+
+- **Two `open` with no new commit.** The first `open` at `HEAD` = C2
+  compares with the look at C1, and records the look C2. The second `open`
+  skips the look C2, because it is `HEAD`, and again compares with C1. The
+  change view does not become empty when the developer opens the page
+  again.
+- **The last look was at `HEAD`, and the working folder changed since.**
+  The rule is the same: the compared point is the newest look at an older
+  commit. The page shows what changed since that commit, with all the
+  changes that are not committed. The tool does not compare with `HEAD`,
+  because the developer often runs `open` again to see the new work of an
+  agent, and the work committed since the earlier look must stay marked.
+  To see only the changes that are not committed, the developer runs
+  `ikarita open --since HEAD`.
+- **A new commit after a look.** The look at the old `HEAD` is now an
+  ancestor of `HEAD`, so it is the compared point.
+
+## `--since <revision>`
+
+`open --since <revision>` and `share --since <revision>` choose the
+compared point. Case "since".
+
+1. Run `git rev-parse --verify --quiet --end-of-options <revision>^{commit}`.
+   It accepts each revision that git accepts: a commit, a short commit, a
+   branch, a tag, `HEAD~3`, `main@{yesterday}`.
+2. Exit 0: the printed commit is the compared point. It can be any commit:
+   `HEAD` itself (then only the changes that are not committed show), an
+   ancestor, or a commit of a different branch.
+3. Else the command stops with exit 2, writes no page and records no look:
+
+   ```text
+   ikarita: --since "<revision>" is not a commit of this repository.
+   ```
+
+`--since` does not read the looks.
+
+## The words
+
+The page shows one line for the compared point at the start of the change
+view. `<short>` is the first 7 digits of the commit. `<date>` is the date
+in UTC, `YYYY-MM-DD`. The page shows the full commit and the full time
+when the pointer is on the line.
+
+| Case | Words |
+| --- | --- |
+| look | `Compared with <short>, your last look on <date>.` |
+| parent | `Compared with <short>, the parent of HEAD. No earlier look at an older commit of this branch.` |
+| since | `Compared with <short> (--since <revision>).` |
+| first commit | `Nothing to compare: HEAD is the first commit.` |
+| shallow | `Nothing to compare: the parent of HEAD is not in this clone (a shallow clone).` |
+| no commit | `Nothing to compare: the repository has no commit yet.` |
+| the map of the compared point failed | `No change to show: the map of <short> could not be made. <message>` |
+
+- In the cases look, parent and since, when the working folder has changes
+  that are not committed, the line goes on:
+  `The map of now includes changes that are not committed.`
+- `<revision>` is the text that the developer gave. The page shows it as
+  text.
+- `<message>` is the one-line message of the error (see "When the old tree
+  cannot be read").
+
+# The map of the compared point
+
+The core exports the tree of the compared commit to a temporary folder and
+runs the readers there, with the same tool. So the comparison never
+depends on an older committed map or on an older version of the tool, and
+it works for a commit made before ikarita was installed.
+
+## The export
+
+1. Make a new folder `<tmp>` in the temporary folder of the system
+   (`$TMPDIR`, else `/tmp`), with the name `ikarita-<16 random
+   hexadecimal digits>` and mode 700. It is never inside the repository: a
+   `cargo` command in an exported tree inside the repository could find
+   the `Cargo.toml` of the repository above it.
+2. `GIT_INDEX_FILE=<tmp>/index git read-tree <commit>`. The path must be
+   absolute: git reads a relative `GIT_INDEX_FILE` from the root of the
+   worktree. The index of the worktree does not change.
+3. `GIT_INDEX_FILE=<tmp>/index git ls-files -z --stage`. Keep the entries
+   of stage 0 whose mode is `100644` or `100755`: the regular files. A
+   symbolic link (`120000`) and a submodule (`160000`) are not exported
+   and are not in the list of files (`03a`).
+4. Find the filters of the git configuration:
+   `git config -z --name-only --get-regexp '^filter\..+\.(clean|smudge|process|required)$'`.
+   The name of a filter is the text between `filter.` and the last `.`.
+5. `GIT_INDEX_FILE=<tmp>/index GIT_LFS_SKIP_SMUDGE=1 git <off> checkout-index -z --stdin --prefix=<tmp>/tree/`,
+   with the paths of step 3 on standard input, each ending with a NUL
+   byte. `<off>` is, for each filter name N of step 4,
+   `-c filter.N.smudge= -c filter.N.process=`, and also
+   `-c filter.N.required=false` when N is `lfs`.
+6. The tree is the root folder `<tmp>/tree` and the paths of step 3,
+   sorted in byte order. The readers run on it as on the working folder
+   ([The core: the map data](/spec/07a-core-map.md)).
+
+The export turns off each filter of the user's git configuration, so that
+no program of the user runs and no network is used (D59). So the bytes of
+a file are the bytes of the commit, with the line-end conversion of
+`.gitattributes` (it is not a filter). For Git LFS, the file is the
+pointer file: the hash of a Git LFS pointer is the `oid` that the pointer
+names, which is the SHA-256 of the content in the working folder (`07a`).
+So a file that did not change has the same hash in the two maps.
+
+A filter other than `lfs` with `required = true`: git stops, because the
+filter has no command. The export fails, and the compared map cannot be
+made: the page shows the case "the map of the compared point failed",
+with the message of git (see "When the old tree cannot be read"). A filter
+that is not required and that is turned off can give bytes that are not
+the bytes of the working folder (for example an encrypted file): such a
+file shows as changed.
+
+## The cleanup
+
+- The tool deletes `<tmp>` and all files in it when it has the map of the
+  commit, and also after each error.
+- On `SIGINT`, `SIGTERM` and `SIGHUP`, the tool deletes `<tmp>` before it
+  stops.
+- When `open` or `share` starts, it deletes each folder `ikarita-*` in the
+  temporary folder of the system that the user owns and that is older than
+  24 hours: a folder that a stopped process left.
+
+## The cache
+
+The core keeps the map of a commit in
+`<common>/ikarita/cache/<tool version>/<commit>.json`:
+
+```text
+{ "cache": 1, "tool": "<tool version>", "commit": "<full commit>",
+  "map": <map data>, "content": [PartContent] }
+```
+
+- `map` is the map data of [The map data](/spec/02c-map-data.md).
+  `content` is the list of `PartContent` of `07a`. These two are all that
+  the change needs from the compared map.
+- The tool reads the file only when `cache` is 1, `tool` is its own
+  version, `commit` is the commit of the name, and the JSON is valid.
+  Else it ignores the file, makes the map again and writes the file
+  again.
+- Writes: to `<commit>.json.tmp-<process id>`, then a rename. Two runs at
+  the same time write the same content, so no lock is needed.
+- A read sets the modification time of the file to now. After each write,
+  when `<common>/ikarita/cache/` holds more than 50 files of maps (in all
+  version folders), the tool deletes the oldest by modification time. An
+  empty version folder is deleted.
+- Only a map that was made with no error is kept. The map of now is never
+  kept.
+- A failure to read or to write the cache never stops the command.
+
+## When the old tree cannot be read
+
+The old tree can need `cargo` or `go`, as the working folder does (D59).
+
+| Result in the old tree | What the tool does |
+| --- | --- |
+| `NothingToMap` (the commit has no Rust, Go or Wrangler file) | The map of the compared point is an empty map: each part of now is new. |
+| `MissingCommand`, `BrokenManifest`, `CommandFailed`, `SameStableName`, an internal error, or a failure of the export | No change data. The page shows the structure view and the impact view. The change view shows the case "the map of the compared point failed", with the message of the error, which names the commit. |
+
+In each case, `open` and `share` do not stop and exit with 0. The tool
+writes the message also to standard error, in the line of
+[The commands: output and messages](/spec/10d-commands-output.md) (code
+`compared-map-failed`):
+`ikarita: no change to show: the map of <short> could not be made. <message>`.
+
+# Commands and the git history
+
+| Command | Reads the git history |
+| --- | --- |
+| `open`, `share` | yes: the looks, the compared point, the map of a commit, the age of a description |
+| `map`, `check`, the hook | never (D69) |
+| `skill`, `unshare` | never |
+
+So a CI job that has only the last commit runs `check` with no change
+(D69). `open` in a shallow clone works; the page then says what it cannot
+compare (the case "shallow").
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D8 | The looks; The compared point |
+| D59 | The export (no program of the user, no network); When the old tree cannot be read |
+| D69 | The looks; Commands and the git history |
+| D80 | The compared point (a snapshot keeps it, see the age file) |
+| D82 | When a look is recorded |
+| D89 | Now |
+
+# Related
+
+- [The reader boundary](/spec/03a-reader-boundary.md)
+- [The core: the map data](/spec/07a-core-map.md)
+- [The core: the change](/spec/07c-core-change.md)
+- [The commands: the common rules](/spec/10a-commands.md)
+- [The commands: output and messages](/spec/10d-commands-output.md)
+- [The interactive page: the views and the marks](/spec/12c-page-views.md)
+- [The change view: the age of a description](/spec/13b-description-age.md)
+- [Sharing: the snapshot and the link](/spec/14a-sharing.md)

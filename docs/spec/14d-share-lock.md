@@ -1,0 +1,183 @@
+---
+type: Spec
+title: "ikarita v0 spec — sharing: the lock"
+description: "Specifies the lock of a snapshot byte for byte: the compression, AES-256-GCM, the key, the nonce, the layout of the locked bytes, the limits of size, the libraries, the versions of the layout and a test vector."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:28+09:00" }
+---
+
+This file specifies the lock of a snapshot: how the tool makes the locked
+bytes and how the view in the browser unlocks them, byte for byte, with a
+test vector that both must pass.
+
+The snapshot itself is in
+[Sharing: the snapshot and the link](/spec/14a-sharing.md). The messages
+that the browser shows when an unlock fails are in
+[Sharing: the shared page](/spec/14e-shared-page.md). The service, which
+stores the locked bytes and cannot read them, is in
+[The share service](/spec/14b-share-service.md).
+
+# The lock
+
+The tool locks the snapshot on the computer of the developer. The share
+service stores only locked bytes and cannot read them (D83). The script of
+the view unlocks them in the browser with the Web Crypto API. This section
+gives each byte, so that the tool and the view agree.
+
+## The steps of the tool
+
+1. Encode the snapshot as UTF-8 bytes (the encoding of
+   [Sharing: the snapshot and the link](/spec/14a-sharing.md)). This is
+   the **plain text**. If it is larger than 33554432 bytes (32 MiB), stop
+   with the error `too-large` of
+   [Sharing: the commands](/spec/14c-share-commands.md).
+2. Compress the plain text with raw DEFLATE (RFC 1951, no zlib header, no
+   checksum), at the best compression level. This is the **compressed
+   text**.
+3. Take a new key: 32 bytes (256 bits) from the random source of the
+   system. Take a new nonce: 12 bytes (96 bits) from the same source. A key
+   and a nonce are never used two times (D83).
+4. Encrypt the compressed text with AES-256-GCM: the key of step 3, the
+   nonce of step 3, a tag of 16 bytes (128 bits), and the additional
+   authenticated data `49 4B 53 31` (the ASCII text `IKS1`).
+5. Write the **locked bytes**:
+
+| Offset | Length | Content |
+| --- | --- | --- |
+| 0 | 4 | the magic and version: `49 4B 53 31` (`IKS1`) |
+| 4 | 12 | the nonce |
+| 16 | n | the ciphertext (n = the length of the compressed text) |
+| 16 + n | 16 | the tag |
+
+6. If the locked bytes are larger than 2097152 bytes (2 MiB), stop with
+   the error `too-large`. The share service has the same limit
+   ([The share service](/spec/14b-share-service.md), "Limits").
+7. Keep the key in memory only, for the link. The key is never sent to the
+   service and never written to a file (D83, D85).
+
+The smallest valid locked item has 32 bytes (an empty ciphertext). The
+magic is the additional authenticated data, so a changed magic also fails
+the check of the tag.
+
+## The steps of the view
+
+1. Check that the locked bytes have at least 32 bytes and start with
+   `IKS1`. Else the data is damaged.
+2. Import the key: `crypto.subtle.importKey("raw", key, "AES-GCM", false,
+   ["decrypt"])`.
+3. Decrypt: `crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes 4 to 15,
+   additionalData: bytes 0 to 3, tagLength: 128 }, key, bytes from 16)`.
+   A failure means a wrong key or damaged data. The view cannot tell them
+   apart, and it shows one message for both.
+4. Decompress with `new DecompressionStream("deflate-raw")`. Stop when the
+   output becomes larger than 33554432 bytes: the data is damaged.
+5. Decode the bytes as UTF-8 with `new TextDecoder("utf-8", { fatal: true
+   })`, and parse the text as JSON.
+6. Check that the view knows the values of `snapshot` and `now.format`.
+
+The messages of each failure are in
+[Sharing: the shared page](/spec/14e-shared-page.md).
+
+## What the browser needs
+
+The view needs these features of the browser. Each is in Chrome and Edge
+103, Firefox 113 and Safari 16.4 and in each newer version (the browser
+compatibility data of MDN, December 2026):
+
+| Feature | Chrome, Edge | Firefox | Safari |
+| --- | --- | --- | --- |
+| `crypto.subtle.importKey`, `crypto.subtle.decrypt` with AES-GCM | 37 | 34 | 7 |
+| `DecompressionStream` | 80 | 113 | 16.4 |
+| `DecompressionStream("deflate-raw")` | 103 | 113 | 16.4 |
+
+`crypto.subtle` exists only in a secure context (an `https` page, or
+`http://localhost`). The view uses no newer feature, for example not
+`Uint8Array.fromBase64` (Chrome 140) and not `Response.bytes()` (Chrome
+132): it decodes base64url and reads a stream with its own small code.
+Without a feature, the view shows the message `no-feature`.
+
+## Why raw DEFLATE
+
+The browser has `DecompressionStream` with three formats that each browser
+of "What the browser needs" supports: `gzip`, `deflate` (zlib) and `deflate-raw`. The
+lock uses `deflate-raw`. It is the smallest of the three, and the checksum
+of `gzip` and of `deflate` adds nothing, because the tag of AES-GCM already
+proves that each byte is the byte that the tool wrote. Brotli and zstd are
+not in each browser.
+
+## The libraries of the tool
+
+| Work | Crate | Licence |
+| --- | --- | --- |
+| raw DEFLATE | `flate2` (`DeflateEncoder`, `Compression::best()`), with its default Rust back end `miniz_oxide` | `MIT OR Apache-2.0`; `miniz_oxide`: `MIT OR Zlib OR Apache-2.0` |
+| AES-256-GCM | `aes-gcm` (RustCrypto, the type `Aes256Gcm`) | `Apache-2.0 OR MIT` |
+| the random source of the system | `getrandom` | `MIT OR Apache-2.0` |
+| SHA-256 (the delete token) | `sha2` (RustCrypto) | `MIT OR Apache-2.0` |
+| base64url | `base64` (`URL_SAFE_NO_PAD`) | `MIT OR Apache-2.0` |
+
+Each licence is in the allowed list of
+[The reader boundary](/spec/03a-reader-boundary.md). The builder checks
+the licence of the version that `Cargo.lock` holds.
+
+## A new version of the layout
+
+The magic `IKS1` names version 1 of the layout. A new version (`IKS2`) is
+necessary for each change of: the order or the length of a field, the
+cipher, the length of the key, the nonce or the tag, the additional
+authenticated data, or the compression. A change of the snapshot document
+is not a change of the layout: it changes `snapshot` only. The view of a
+version of the tool unlocks each layout that this version can write. The
+service checks only the magic of the first four bytes.
+
+## The test vector
+
+Each implementation of the lock (the Rust tool and the script of the view)
+must give these bytes. The compressed text is given, because two DEFLATE
+libraries can give different bytes for the same plain text.
+
+| Item | Bytes (hexadecimal) |
+| --- | --- |
+| plain text | `7b22736e617073686f74223a317d0a` (`{"snapshot":1}` and LF) |
+| compressed text (17 bytes) | `ab562ace4b2c28cec82f51b232ace50200` |
+| key | `000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f` |
+| key in a link | `AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8` |
+| nonce | `a0a1a2a3a4a5a6a7a8a9aaab` |
+| additional authenticated data | `494b5331` |
+| ciphertext | `4d4e56e30ee72a71aa4ad66135d625dc70` |
+| tag | `e34c6dd22a068da245e75c8d07c55334` |
+| locked bytes (49 bytes) | `494b5331` `a0a1a2a3a4a5a6a7a8a9aaab` `4d4e56e30ee72a71aa4ad66135d625dc70` `e34c6dd22a068da245e75c8d07c55334` |
+
+# Tests
+
+1. The tool: the lock of the compressed text of the test vector, with its
+   key and its nonce, gives exactly its locked bytes.
+2. The view, in a browser: the unlock of the locked bytes of the test
+   vector with its key in the link gives the compressed text, and its
+   decompression gives the plain text.
+3. Across the two: the tool locks the snapshot of `example-fleet` with its
+   own compression, and the view in a browser unlocks it and gets the same
+   plain text.
+4. A changed byte at each offset (magic, nonce, ciphertext, tag) makes the
+   unlock fail.
+5. Two runs of the lock on the same snapshot give two different keys and
+   two different nonces.
+6. A plain text of 33554433 bytes, and locked bytes of 2097153 bytes, are
+   refused before any network request.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D83 | The lock; The steps of the tool; The steps of the view |
+| D84 | The steps of the view |
+| D85 | The steps of the tool (step 7) |
+| D86 | The steps of the tool (step 6) |
+
+# Related
+
+- [Sharing: the snapshot and the link](/spec/14a-sharing.md)
+- [Sharing: the shared page](/spec/14e-shared-page.md)
+- [Sharing: the commands](/spec/14c-share-commands.md)
+- [The share service](/spec/14b-share-service.md)
+- [The reader boundary](/spec/03a-reader-boundary.md)

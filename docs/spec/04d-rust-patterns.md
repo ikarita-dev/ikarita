@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: entry-point patterns"
 description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
 ---
 
 This file is the fourth of four files on the Rust reader. It specifies the
@@ -41,7 +41,7 @@ Each pattern is a separate small unit in the reader, with its own example
 | `axum-route` | `axum` | entry points | `rest` | `GET /products` |
 | `worker-event` | `worker` | entry points | `worker` | `fetch` |
 | `rmcp-tool` | `rmcp` | entry points | `mcp` | `tool find_product` |
-| `clap-command` | `clap` | entry points | `cli` | `shop-cli orders export` |
+| `clap-command` | `clap` | entry points | `cli` | `shop export` |
 | `tauri-command` | `tauri` | entry points | `desktop` | `command load_orders` |
 | `askama-template` | `askama` | pages | none | `orders/list.html` |
 
@@ -84,7 +84,7 @@ prefixes that are not a string literal`, with the place of the call.
   and .nest prefixes across functions` says so.
 
 ```rust
-// crates/shop-api/src/routes/mod.rs
+// the example rust-pattern-axum-route: crates/api/src/routes/mod.rs
 pub fn router() -> Router<AppState> {
     Router::new()
         .route("/products", get(products::list).post(products::create))
@@ -93,7 +93,7 @@ pub fn router() -> Router<AppState> {
 }
 ```
 
-Gives, owned by `module:shop-api::routes`: `REST GET /products`,
+Gives, owned by `module:api::routes`: `REST GET /products`,
 `REST POST /products`, `REST GET /orders/{id}`. The routes inside
 `admin::router()` are found in their own module, with no prefix `/admin`.
 
@@ -192,7 +192,7 @@ string literal is not read: the reader uses the name of the crate or of
 the variant.
 
 ```rust
-// package shop-cli, src/main.rs
+// the example rust-pattern-clap-command: package jobs-cli, src/main.rs
 #[derive(Parser)]
 struct Cli { #[command(subcommand)] command: Commands }
 #[derive(Subcommand)]
@@ -201,8 +201,8 @@ enum Commands { #[command(subcommand)] Orders(OrdersCommand), Sync }
 enum OrdersCommand { Export, ListOpen }
 ```
 
-Gives `CLI shop-cli orders export`, `CLI shop-cli orders list-open`,
-`CLI shop-cli sync`, owned by `crate:shop-cli`.
+Gives `CLI jobs-cli orders export`, `CLI jobs-cli orders list-open`,
+`CLI jobs-cli sync`, owned by `crate:jobs-cli`.
 
 ## Tauri commands
 

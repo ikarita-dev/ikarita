@@ -1,0 +1,145 @@
+---
+type: Spec
+title: "ikarita v0 spec — the commands: tests"
+description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:31:19+09:00" }
+---
+
+This file is the fifth file on the commands. It gives the tests of the
+commands. The rules that they test are in
+[The commands: the common rules](/spec/10a-commands.md),
+[The commands: map and check](/spec/10b-commands-map-check.md),
+[The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md)
+and [The commands: JSON and messages](/spec/10d-commands-output.md). The
+tests of freshness are in
+[Freshness: the CI job and the versions](/spec/11c-freshness-ci.md).
+
+# Tests
+
+The tests run the binary. Each test makes a temporary git repository with
+`mktemp -d` outside the repository of ikarita, copies an example
+repository of [Example repositories](/spec/03b-example-repositories.md)
+into it (`example-shop` of
+[The example repository example-shop](/spec/03f-example-shop.md),
+`example-fleet`, and the small examples of [The small examples](/spec/03d-small-examples.md)), commits it, runs the
+command with a fixed `HOME`, `XDG_*` and `TMPDIR` inside the temporary
+folder, and deletes the folder at the end.
+
+1. **Each command.** `map`, `check`, `open`, `skill`, `share`, `unshare`
+   and `hook` each run on `example-shop` and `example-fleet`, in text and
+   with `--json`. The text output, the JSON and the exit code are compared
+   with expected files.
+2. **Each message.** Each row of each table of messages of `10d` has one test that makes
+   the case and checks the line on standard error, the exit code, and
+   `code` and `message` of the JSON. Examples of the cases: a `PATH` with
+   no `cargo`, `go` or `git`; a fake `git` that prints `git version
+   2.30.0`; a temporary folder with no git; a broken `Cargo.toml`; a
+   foreign file in `docs/ikarita/`; a read-only folder; `HOME` not set.
+3. **Help.** Each `--help` text is equal, byte for byte, to the text of
+   this spec; each line has at most 78 characters; `ikarita`,
+   `ikarita help` and `ikarita -h` print the help of the tool; `--help`
+   wins over a wrong option.
+4. **JSON.** Each document parses, is the only text on standard output,
+   has its keys in the order of `10d`, ends with one LF, and has
+   `warnings`. A usage error with `--json` gives the error object.
+5. **map.** A second run writes nothing (each modification time stays)
+   and prints that the map is current. `--dry-run` changes no byte of the
+   repository and of `.git` (a hash of each file before and after). The
+   first map does the setup of `11b`; a later map does not. A file of a
+   part that no longer exists is deleted. After a merge with a conflict in
+   `docs/ikarita/`, `map` marks it resolved, and a foreign file there stays
+   out of the index.
+6. **No partial map.** With a reader error, and with a write that fails
+   in the middle (a read-only page), `docs/ikarita/` keeps its bytes and
+   no temporary file stays.
+7. **check.** Exit 0 on a fresh map; exit 1 for each group and for "no
+   map yet"; exit 2 for a reader error and for `tool-older`; it changes no
+   byte of the working folder and of the index.
+8. **open.** A fake `open` (macOS) or `xdg-open` (Linux) on the `PATH`
+   records its arguments: it gets the absolute path, with no `#`. A fake
+   that exits 1 gives the path and exit 0; a fake that waits 30 seconds
+   gives a result after about 5 seconds. Two repositories with the same
+   folder name get two page files. `--out` writes the mode `file`,
+   records no look, and prints the line "The page is not locked".
+9. **skill.** "The tests of the skill" (below), and: it runs
+   in a folder with no git; a `skill-foreign` target keeps its bytes and
+   the other target is still installed, with exit 2.
+10. **Streams.** Colour only on a pseudo-terminal, never with `NO_COLOR=1`
+    or `TERM=dumb`. Each command ends with a standard input that never
+    closes. `map`, `check`, `open` and `skill` give the same results with
+    the network turned off (a network namespace on Linux).
+11. **Signals.** `SIGINT` during `open` removes the temporary folder and
+    exits 130.
+12. **The hooks (D121).** In a clone with `core.hooksPath` and no line of
+    `11b`: `map`, `check`, `open` and `share` print `hooks-missing` for
+    each event at each run, and `map --json` and `check --json` give
+    `"hooks": "missing"` with the four events; `skill`, `unshare` and
+    `hook` print nothing of it; with `CI=true` or `GITHUB_ACTIONS=true`,
+    no command writes or checks a hook, and `hooks` is `"not-checked"`.
+13. **The hook.** Each row of "The messages of the hook" is one test: the
+    one line on standard error, exit 0, and the commit passes.
+
+# The tests of the skill
+
+The tests of the repository of ikarita check the text of the skill of
+[The skill](/spec/15-skill.md) and `ikarita skill`
+([The tests and the release](/spec/16b-tests-release.md)):
+
+1. **The header.** The YAML of the header parses. `name` is `ikarita`.
+   `description` has 1 to 1024 characters and contains `docs/ikarita/`,
+   `No description in the code.`, `merge conflict` and `CI`. `license` is
+   `MIT OR Apache-2.0`. `metadata` has only the key `ikarita-version`, and
+   its value is the version of the tool. The header has no other key.
+2. **The commands.** Each code span in the text that starts with
+   `ikarita ` is parsed as a command line by the parser of the arguments
+   of the tool, and must be accepted: `ikarita check`, `ikarita map`,
+   `ikarita map --json --dry-run`, `ikarita open`. Each such code span is
+   in a list in the test, so a new one fails until a person adds it.
+3. **The fixed words.** Each text that the skill quotes from the map is
+   in the output of the tool for the example `example-shop`:
+   `docs/ikarita/README.md`, `What the map did not look for`,
+   `Descriptions`, `Used by`, `Uses`, `Inside`, `Indirect`, `Code`,
+   `No description in the code.`, `exact`, `approximate`, the key `data`
+   inside `map` of `ikarita map --json --dry-run`. The words
+   `does not run ikarita` are in the text of the warning `hooks-missing`
+   of [The commands: JSON and messages](/spec/10d-commands-output.md).
+4. **The length.** The text has at most 100 lines. Each line has at most
+   78 characters, except the line `description:`.
+5. **The tokens.** The file `skill/SKILL.md` has `{{VERSION}}` exactly one
+   time, has `{{NAME}}` at each place of the name and no word `ikarita`
+   ([The repository of ikarita](/spec/16a-repository.md), "The name in one
+   place"), and the text that the tool writes has no `{{`.
+6. **`--print`.** It gives the text with the version, byte for byte.
+7. **The installation**, in a temporary `HOME`: no `~/.claude` (one
+   target); `~/.claude` present (two targets); a second run (`unchanged`);
+   a file of an older version (`updated`); a foreign `SKILL.md`
+   (`refused`, the file is not changed, exit 2); `SKILL.md` as a symbolic
+   link (`refused`); `--dir`; `HOME` not set; no write access (`failed`).
+8. **The notice.** `ikarita map` in an example with an installed skill of
+   a different version prints the line of the notice; with the same
+   version, or with a foreign `SKILL.md`, it prints none.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D59 | Tests (6) |
+| D68 | Tests (7) |
+| D73, D120 | Tests (13) |
+| D121 | Tests (12); The tests of the skill |
+| D60, D63 | The tests of the skill |
+
+# Related
+
+- [The commands: the common rules](/spec/10a-commands.md)
+- [The tests and the release](/spec/16b-tests-release.md)
+- [The commands: map and check](/spec/10b-commands-map-check.md)
+- [The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md)
+- [The commands: JSON and messages](/spec/10d-commands-output.md)
+- [Example repositories](/spec/03b-example-repositories.md)
+- [The example repository example-shop](/spec/03f-example-shop.md)
+- [The small examples](/spec/03d-small-examples.md)
+- [Freshness: the setup](/spec/11b-freshness-setup.md)
+- [The skill](/spec/15-skill.md)

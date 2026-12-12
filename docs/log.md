@@ -31,6 +31,14 @@
   and warns at each run until the hooks call it (D121); one case still
   gives a conflict in the map folder, and the repair is `ikarita map` and a
   commit (D122).
+- Drafted the spec of ikarita v0 in `docs/spec/` (63 files, status
+  draft): the overview and the words, the model, the reader boundary and
+  the example repositories, the readers of Rust, Go and Wrangler, the core,
+  the places, the committed map, the commands, freshness, the interactive
+  page, the change view, sharing and the share service, the skill, the
+  repository with the build order, and after v0. Workers verified the
+  behaviour of `cargo`, `go`, git, Mermaid, Cloudflare and the browsers by
+  real runs or current documents. A check of the whole spec follows.
 
 ## 2026-12-12
 

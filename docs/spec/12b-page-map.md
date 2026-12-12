@@ -1,0 +1,300 @@
+---
+type: Spec
+title: "ikarita v0 spec — the interactive page: the map of a level"
+description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each kind, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:47:33+09:00" }
+---
+
+This file specifies how the interactive page draws one level. The page
+draws the places that the tool calculated
+([The places: boxes and rows](/spec/08a-places-rows.md) and
+[The places: lines](/spec/08b-places-lines.md)); it calculates no place
+and no route (D91). It also specifies the fit, the size and the move of
+the picture in the stage.
+
+The marks of the change view and of the impact view, and the look of a
+line in these views, are in [The views and the marks](/spec/12c-page-views.md).
+The colour tokens (`--box`, `--accent`, …) are in
+[The grounds](/spec/12g-page-grounds-tests.md). A size in "px" is a CSS
+pixel; a size in units is a unit of the picture, which the page scales.
+
+# The SVG
+
+The picture is one `<svg>` element that fills the stage, with the role
+`group` and the label `Map`. Its `viewBox` is the part of the picture that
+the stage shows (see "The fit, the size and the move"). It has two
+groups, in this order:
+
+1. `lines`: one group for each line of the level that the view shows.
+2. `boxes`: one group for each box that the view shows, and the group of
+   the box of the open part. The groups are in order of y, then x, so
+   that the Tab key goes through the boxes row by row, from the left.
+
+The class of the `<svg>` names the view (`view-structure`, `view-change`,
+`view-impact`), and the impact view with a selected part adds `has-focus`.
+
+A view shows each box and line of `places`, except those that only the
+change view shows: a box with `changeOnly` true, and a line with
+`removed` true, show only in the change view (see
+[The views](/spec/12c-page-views.md)).
+
+# The box of a part
+
+A box is a group `<g>` with `transform="translate(x y)"` of its
+`BoxPlace`. Its size is the `width` and `height` of its place: 204 × 96
+units for a part of the level, 172 × 54 for an outside part. Inside the
+group, in this order:
+
+1. The shape of its kind (below), filled `--box`, with a 1 unit border
+   `--box-line`.
+2. The extra line of the shape, when the kind has one, with no fill and
+   the same border.
+3. A `foreignObject` at (−6, −13), of size (width + 12) × (height + 26).
+   It holds the text of the box (below), built with DOM calls. The 13
+   units above and below the box are room for the mark of the box and for
+   the mark "description not updated" (see [The views](/spec/12c-page-views.md)).
+4. An SVG `<title>`: the kind word and the label, for example
+   `crate shop-api`.
+
+## The text of a box of the level
+
+The text area is exactly the size of the box, with a padding of 8 px at
+the top, 11 px at the sides and 6 px at the bottom; 17 px at the top for a
+data store (below the rim of its shape). The font is the monospace font
+of the page, 11px with a line height of 1.3, `--text`. Nothing goes out of
+the box: each line has its rule for a long text.
+
+| Line | Content | Look | Long text |
+| --- | --- | --- | --- |
+| 1 | the kind word, then one chip for each output | 14 px high; gap 6 px. The kind word: 600 9.5px, capitals, letter spacing 0.03em, `--quiet` (`--soft` on a box with a mark). An output chip: 600 10px, line height 12px, padding 0 5px, 1 px border `--line-bright`, `--soft`, not in capitals | cut at the end of the box |
+| 2 | the label | 600 13.5px, line height 1.4, letter spacing −0.02em, margin 1 px at the top | one line, cut with `…` |
+| 3 | the description (a code part) or the facts (a data store) | 11px, line height 1.3, `--soft`, margin 1 px at the top | two lines at most, cut with `…` at the end of the second |
+| 4 | the badges, then the count of the parts inside | at the bottom of the box, 17 px high; only for a code part | the badges are cut at the right; the count is never cut |
+
+- The kind word and the output words are those of
+  [The parts](/spec/02a-parts.md): `crate`, `module`, `Go module`,
+  `Go package`, `D1 database`, `R2 bucket`, `KV namespace`, `queue`,
+  `Durable Object`; `library`, `binary`, `Worker`, `desktop app`.
+- Line 3 of a code part is `summary` of its description
+  ([The content of a part](/spec/02b-part-content.md)): for a crate, the
+  `description` of `Cargo.toml` when it has one, else the first sentence
+  of the doc comment (D52, D117). A text between two backticks is shown in
+  the code style (0.95em, background `--code-bg`, padding 0 3 px), without
+  the backticks. A part with a null description shows
+  `no description in the code` in italic, `--earth` (D52).
+- Line 3 of a data store is its facts, in the order of
+  [The parts](/spec/02a-parts.md), each as `<word> <value>` with the value
+  in the code style, joined with ` · `; for example
+  `binding DB · database name shop-production`. A data store has no line 4
+  (D52).
+- Line 4 starts with one badge for each interface type of its entry
+  points, in the order of [The content of a part](/spec/02b-part-content.md)
+  (`REST`, `MCP`, `UTCP`, `CLI`, `Worker`, `Desktop`), then the badge
+  `Page` when the part has pages (D33, D111). A badge: 700 9px, line
+  height 13 px, letter spacing 0.02em, padding 0 4 px, 1 px border
+  `--line-bright`, `--soft`, 4 px apart.
+- At the right end of line 4, a part with parts inside has the button
+  `<n> inside ›`, where n is the number of `parts` of its level
+  ([The core: levels](/spec/07b-core-levels.md)). The button: 600 10px,
+  line height 15 px, padding 0 5 px 0 7 px, 1 px border `--line-bright`,
+  background `--box`, `--soft`; the sign `›` is 13px. Under the pointer:
+  background `--text`, border `--text`, text `--bg`. Its tooltip is
+  `Open: show the parts inside`. A click opens the part; it does not
+  select the box.
+
+## The shape of each kind
+
+The shape says the kind of the part (D29, D98). It is a path in the units
+of the box, with w and h the size of the box. A shape is a symbol of the
+kind, so it keeps its round or cut corners; the square corners of D98 are
+for the bars, the buttons, the tree and the card.
+
+| Kind | Shape | Path | Extra line |
+| --- | --- | --- | --- |
+| crate | rectangle with round corners, radius 11 | a rounded rectangle 0, 0, w, h, r = 11 | none |
+| module | rectangle with small round corners, radius 2.5 | a rounded rectangle, r = 2.5 | none |
+| Go module | octagon: each corner cut by 12 | `M12 0H(w−12)L(w) 12V(h−12)L(w−12) (h)H12L0 (h−12)V12Z` | none |
+| Go package | rectangle with a folded top-right corner of 15 | `M0 0H(w−15)L(w) 15V(h)H0Z` | `M(w−15) 0V15H(w)` |
+| each data store | cylinder; r = 8, or 5 when h < 70 | `M0 rA(w/2) r 0 0 1 (w) rV(h−r)A(w/2) r 0 0 1 0 (h−r)Z` | `M0 rA(w/2) r 0 0 0 (w) r` |
+
+The five kinds of data store share the cylinder; the kind word tells
+them apart. A rounded rectangle with radius r is
+`M r 0 H(w−r) A r r 0 0 1 w r V(h−r) A r r 0 0 1 (w−r) h H r A r r 0 0 1 0 (h−r) V r A r r 0 0 1 r 0 Z`.
+
+## The box of an outside part
+
+An outside part (band `uses-level` or `used-by-level`) is a related part
+outside the open part (D95). Its box is 172 × 54 units, filled
+`--box-out`, with a 1 unit border `--line-bright`. Its text has a padding
+of 11 px at the top (13 px for a data store), 10 px at the sides and 6 px
+at the bottom, and two lines only: line 1 with the kind word and the chip
+`outside` (a 1 px dashed border `--faint`, `--quiet`, weight 500; no
+output chip), and line 2 with the label in 12.5px. It has no description,
+no badges and no count.
+
+# The box of the open part and the frame
+
+When a part is open, `openPart` of the places gives its box, at the top
+left of the frame (D95). The page draws it as a box of the level above:
+the same size, shape and text (D95), with two differences:
+
+- At the right end of line 4, the text `<n> parts` (`1 part`) in place of
+  the button: n is the number of boxes of the band `code` or `store` that
+  the view shows. It has no border and is not a button.
+- Its group holds the frame first: a rectangle at the `x`, `y` and
+  `width` of `frame`, with no fill and a 1 unit border `--line-bright`,
+  that takes no pointer. Its height is `frame.heightNow` in the structure
+  view and in the impact view, and `frame.height` in the change view
+  ([The places: boxes and rows](/spec/08a-places-rows.md)).
+- When the box of the open part is under the pointer or has the focus,
+  the frame takes `--soft`. When the box has a mark, the frame takes the
+  colour and the pattern of that mark. When it is selected, the frame
+  takes `--text`, 1.5 units.
+
+The aria label of this box ends with `, open, <n> parts inside`. A double
+click on it does nothing.
+
+# The look of a box
+
+| State | Border of the shape | Fill |
+| --- | --- | --- |
+| at rest | `--box-line`, 1 unit (`--line-bright` for an outside box) | `--box` (`--box-out`) |
+| under the pointer, or with the focus of the keyboard | `--soft`, 1.6 units | no change |
+| with a mark | see [The views](/spec/12c-page-views.md) | see there |
+| selected | `--text`, 2.4 units; this wins over each other state | no change |
+
+The extra line of a shape takes the colour of the border.
+
+# The line
+
+A line is a group with, in this order: an SVG `<title>`; a hit path (the
+same path, no fill, a transparent stroke 9 units wide, which takes the
+pointer on its stroke); the visible path (`path` of its `LinePlace`, no
+fill); the arrow head.
+
+- A line at rest: the accent colour of the ground (`--edge`, which is
+  `--accent`), 1 unit wide, at the strength 0.55 (the opacity of the
+  group; the token `--rest`) on both grounds (D93, D115).
+- An exact relation is a solid line. An approximate relation is a dashed
+  line: `stroke-dasharray: 5 4` (D48). `exact` comes from the line of the
+  level ([The core: levels](/spec/07b-core-levels.md)).
+- The lines of the part under the pointer (on the map or in the tree):
+  `--accent-strong`, 2 units wide, strength 1 (D93).
+- The lines of the selected part, in the structure view and in the change
+  view: `--accent-strong`, 2.8 units wide, strength 1 (D93).
+- A line with one of these looks is drawn after the other lines, so it is
+  above them. The boxes are always above the lines.
+- The arrow head is a filled triangle in the colour of the line, with its
+  tip at the `arrow` point of the `LinePlace`, 7.5 units long and 8.4
+  units wide ([The places: lines](/spec/08b-places-lines.md)). For
+  `down`: `M x y l −4.2 −7.5 h 8.4 Z`; for `up`: `M x y l −4.2 7.5 h 8.4 Z`;
+  for `right`: `M x y l −7.5 −4.2 v 8.4 Z`.
+- The title of a line is `<label of from> uses <label of to> — exact` (or
+  `— approximate`), then `, ` and the words of how it was found (see
+  [The card](/spec/12e-page-card.md)).
+- The pointer on a line shows its title, as the browser shows a tooltip.
+  A click on a line does nothing. A line takes no focus.
+
+# The pointer and the click on a box
+
+| Action | Result |
+| --- | --- |
+| The pointer comes on a box, or the box gets the focus of the keyboard | the box takes the look "under the pointer", its lines take their look "under the pointer", and its row in the tree is marked (D94) |
+| The pointer leaves the box, or the focus leaves it | these looks go away |
+| A click on a box | selects the part; a click on the selected box removes the selection |
+| Enter or Space on a box with the focus | the same as a click |
+| A double click on a box of the level that has parts inside | opens the part |
+| A click on `<n> inside ›` | opens the part |
+| A click on the empty stage (not after a move) | removes the selection |
+
+A box is `role="button"` with `tabindex="0"`, `aria-pressed` true when it
+is selected, and the label `<kind word> <label>`, then `, <mark word>`
+when it has a mark. When the page draws a level again, the box that had
+the focus keeps it. These looks change no position (D81).
+
+# The fit, the size and the move
+
+The page shows a part of the picture through the `viewBox` of the SVG.
+The scale k is the width of the stage in px divided by the width of the
+`viewBox`. The places never change (D96); only the `viewBox` changes.
+
+## The fit
+
+Let cw, ch be the width and the height of the stage in px, W, H the
+`width` and `height` of the places, and ah = ch − 26 − 14 (the room of the
+title at the top, 26 px, and 14 px at the bottom).
+
+1. fit(a) = min(a / W, ah / H, 1.2).
+2. k = fit(cw − 16); free = cw.
+3. When the small card shows, let c = its width + 12 px (392 px). Let
+   ks = fit(cw − c − 16 − 16). When ks ≥ min(0.85 × k, 0.8): k = ks and
+   free = cw − c − 16. So a small level goes into the space at the left
+   of the card, and a large level keeps the full width (D96).
+4. The `viewBox` is: width cw / k, height ch / k,
+   x = (W − free / k) / 2, y = −26 / k − max(0, ah / k − H) × 0.35.
+
+So the level is centred in the free width, and a low level is a little
+above the middle.
+
+The page fits the level: when a level is drawn for the first time after
+the open part changed (when the card is small); when the window changes
+its size; when the tree is hidden or shown; and at a click on `Fit`. When
+the card is large, the fit waits until the card is small again.
+
+## Showing the selected box
+
+The card lies over the right side of the stage (D96). After the selected
+part changes, or after a fit with a selected part, when the card is small:
+let left and right be the sides of the selected box in px in the stage,
+and limit = cw − c − 16. When right > limit, the picture moves to the left
+by min(right − limit, max(0, left − 16)). When a box gets the focus of the
+keyboard and is not completely in the stage, the picture moves by the
+smallest amount that shows it, with 16 px of space.
+
+## The size and the move
+
+- The scale is between 0.25 and 3 (25 % and 300 %). A fit is at most 1.2.
+- `+` multiplies k by 1.25 and `−` by 0.8, around the centre of the stage.
+- The wheel with Ctrl or Cmd (and a pinch on a trackpad) multiplies k by
+  e^(−deltaY × 0.01), around the pointer.
+- The wheel without a key moves the picture by deltaX and deltaY px (a
+  trackpad moves it in two directions). The page takes the wheel from the
+  browser on the stage.
+- A press of the main button on the empty stage, then a move, moves the
+  picture with the pointer. The pointer is `grab`, and `grabbing` during
+  the move. A press and a release less than 3 px apart is a click.
+- The size and the move are not part of the position (D81).
+
+## A new level
+
+When the open part changes, the boxes and the lines of the new level come
+in with a change of opacity from 0.15 to 1 in 250 ms (ease-out). When the
+browser asks for reduced motion, there is no such change.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D29, D98 | The shape of each kind |
+| D33, D111 | The text of a box of the level (badges) |
+| D38 | The SVG |
+| D48 | The line |
+| D52, D117 | The text of a box of the level |
+| D81 | The pointer and the click; The size and the move |
+| D91 | The introduction |
+| D93, D115 | The line |
+| D94 | The pointer and the click on a box |
+| D95 | The box of an outside part; The box of the open part and the frame |
+| D96 | The fit; Showing the selected box |
+
+# Related
+
+- [The interactive page](/spec/12a-interactive-page.md)
+- [The views and the marks](/spec/12c-page-views.md)
+- [The card](/spec/12e-page-card.md)
+- [The grounds and the tests](/spec/12g-page-grounds-tests.md)
+- [The core: levels](/spec/07b-core-levels.md)
+- [The places: boxes and rows](/spec/08a-places-rows.md)
+- [The places: lines](/spec/08b-places-lines.md)

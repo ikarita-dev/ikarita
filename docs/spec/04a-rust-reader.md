@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:32:01+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -83,8 +83,12 @@ The reader finds the Cargo packages itself (D18). It runs these steps.
       `cargo metadata` fails").
    4. If `workspace_root` of the result is outside the root of the tree,
       the reader fails with `BrokenManifest { path: C, line: null }` and
-      the message "`<C>` belongs to a Cargo workspace outside the
-      repository. ikarita maps one repository only."
+      the message `belongs to a Cargo workspace outside the repository`.
+      The tool prints the line of
+      [The commands: output and messages](/spec/10d-commands-output.md)
+      (code `broken-manifest`): `ikarita: <C> belongs to a Cargo workspace
+      outside the repository. Run the command in the repository of that
+      workspace: one map shows one repository.`
    5. Add to "covered": `<workspace_root>/Cargo.toml`, and the
       `manifest_path` of each package of the result.
    6. If no earlier result has the same `workspace_root`, keep the result
@@ -153,10 +157,12 @@ root of the tree and in each path from `cargo`, so that `/tmp` and
 
 If the runner gives `MissingCommand { command: "cargo", neededFor: <the
 candidate> }`, the reader fails with it, and the tool writes no partial
-map (D59). [The commands](/spec/10-commands.md) shows this message:
+map (D59). The tool prints the line of
+[The commands: output and messages](/spec/10d-commands-output.md) (code
+`missing-command`), for example:
 
 ```text
-ikarita needs the command "cargo" to read the Rust code of this repository, and it is not installed. Install Rust from https://rustup.rs and run the command again.
+ikarita: the command "cargo" is needed for crates/shop-api/Cargo.toml and was not found. Install Rust from https://rustup.rs, then run the command again.
 ```
 
 ## When cargo metadata fails
@@ -164,18 +170,22 @@ ikarita needs the command "cargo" to read the Rust code of this repository, and 
 If `cargo metadata` stops with a code that is not 0, the reader fails with
 `BrokenManifest { path: <the candidate>, line: null, message }`, except in
 step 5.2 above. If its output is not valid JSON, or the run passes the
-time limit, the reader fails with `CommandFailed`. The `message` is:
+time limit, the reader fails with `CommandFailed`. `message` is the
+standard error of `cargo`. In it, the reader removes the absolute root of
+the tree, as "Errors that stop the tool" in
+[the reader boundary](/spec/03a-reader-boundary.md) says. The tool writes
+no partial map (D59). It prints the line of
+[The commands: output and messages](/spec/10d-commands-output.md) (code
+`broken-manifest` or `command-failed`), with the lines of `message` as
+detail lines, each indented by two spaces:
 
 ```text
-ikarita could not read <relative path of the candidate> with "cargo metadata":
-<standard error of cargo>
+ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the file, then run the command again.
+  error: failed to parse manifest at `crates/shop-api/Cargo.toml`
 ```
 
-In the standard error, the reader removes the absolute root of the tree,
-as "Errors that stop the tool" in
-[the reader boundary](/spec/03a-reader-boundary.md) says. The tool writes
-no partial map (D59). How a command and the hook show a failure is in
-[the commands](/spec/10-commands.md) and [freshness](/spec/11-freshness.md).
+How the hook shows a failure is in
+[Freshness: the hooks](/spec/11a-freshness-hooks.md).
 
 # Crates
 
@@ -327,5 +337,5 @@ the complete list. The Rust reader needs these examples of that list:
 - [The Rust reader: patterns](/spec/04d-rust-patterns.md)
 - [The smaller examples](/spec/03d-small-examples.md)
 - [The command runner](/spec/03e-command-runner.md)
-- [The commands](/spec/10-commands.md)
-- [Freshness](/spec/11-freshness.md)
+- [The commands: output and messages](/spec/10d-commands-output.md)
+- [Freshness: the hooks](/spec/11a-freshness-hooks.md)

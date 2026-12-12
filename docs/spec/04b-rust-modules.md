@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -248,4 +248,4 @@ in byte order.
 - [The reader boundary](/spec/03a-reader-boundary.md)
 - [The Rust reader: files, cargo, crates](/spec/04a-rust-reader.md)
 - [The Rust reader: relations](/spec/04c-rust-relations.md)
-- [The change view](/spec/13-change-view.md)
+- [The change view: the compared point](/spec/13a-compared-point.md)

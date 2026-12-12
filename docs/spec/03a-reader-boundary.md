@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -161,7 +161,8 @@ are in byte order, `entryPoints`, `pages` and `facts` in the order of the
 model, and `sharedNames` by `kind`, `name`, place path, place line. The
 core sorts each list again; the order of the reader is a second guard.
 
-A reader gives the raw text of a description, without the comment markers.
+A reader gives the raw text of a description, without the comment markers,
+with its first line (`place`) and its last line (`lastLine`).
 The core makes the text uniform and cuts the first sentence (see the model).
 The core computes `exact`, the merged relations and `files`.
 
@@ -201,7 +202,8 @@ does not know that part. It gives a shared name instead of the stable name:
    [The Rust reader: relations](/spec/04c-rust-relations.md)).
 3. The core replaces `toName` with the stable name of each part that
    carries a shared name with the same `type`, `kind` and `name`. The
-   result is a normal relation with the fact `binding`. A fact whose
+   result is a normal relation with the fact `binding`; its item of
+   `found` has `name` = the `name` of `toName`. A fact whose
    shared name no part carries gives no relation and no error: the core
    adds one entry to `notLookedFor`, with the text `binding names with no
    data store in a Wrangler file` and the place of the fact.
@@ -212,7 +214,8 @@ The core does the join, also when several parts carry the same shared name
 ## Errors that stop the tool
 
 These errors stop the tool. It writes no map, also no part of a map (D59).
-The exact messages are in [The commands](/spec/10-commands.md); each
+The exact messages are in
+[The commands: output and messages](/spec/10d-commands-output.md); each
 message names the file or the command. When the hook gets such an error, it
 prints one line and lets the commit pass with the old map (D73).
 
@@ -301,21 +304,10 @@ names the reader:
 
 # Outside commands
 
-A reader can run only these commands, through the `CommandRunner` of the
-core (D59, D75). The reader files give the exact arguments.
-
-| Command | Reader | Purpose |
-| --- | --- | --- |
-| `cargo metadata --format-version 1 --no-deps --offline` | `rust` | The crates, their targets and their dependencies |
-| `go list` | `go` | The packages, their files and their imports |
-| `go list -m` | `go` | The Go module |
-
-[The command runner](/spec/03e-command-runner.md) specifies how the core
-runs them: the search on the `PATH`, the environment variables, the time
-limit of 60 seconds for each run, and the arguments that are not
-permitted. `cargo` and `go` are tools of the language, not readers. The
-reader is the code inside the tool that calls them and turns their output
-into facts (D75).
+A reader can run only `cargo metadata`, `go list` and `go list -m`,
+through the `CommandRunner` of the core (D59, D75).
+[The command runner](/spec/03e-command-runner.md) lists them and gives
+the rules of each run.
 
 # Decisions covered
 
@@ -347,4 +339,4 @@ into facts (D75).
 - [The Wrangler reader](/spec/06a-wrangler-reader.md)
 - [The Wrangler reader: data stores](/spec/06b-wrangler-stores.md)
 - [The core](/spec/07a-core-map.md)
-- [The commands](/spec/10-commands.md)
+- [The commands: output and messages](/spec/10d-commands-output.md)

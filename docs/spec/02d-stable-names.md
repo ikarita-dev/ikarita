@@ -4,10 +4,10 @@ title: "ikarita v0 spec — the stable names"
 description: "Specifies the stable name of each part: the grammar, the crate key, the modules of a crate with several targets, the Go modules and packages, the data stores, and the error when two parts get the same stable name."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
 ---
 
-This file is the fourth of four files on the model of ikarita v0. It
+This file is the fourth of five files on the model of ikarita v0. It
 specifies the stable name of each part. [The parts](/spec/02a-parts.md)
 specifies the tree of parts, the kinds and the other fields of a part. This file does not specify how a
 reader finds a module or a data store (see the reader files).

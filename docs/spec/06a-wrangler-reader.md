@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: files, parse and fields"
 description: "How the Wrangler reader of ikarita v0 finds the Wrangler files, parses TOML, JSON and JSONC with lines, which keys it reads for each kind of data store, its errors, what it does not read, and its example repositories."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
 ---
 
 This file is the first of two files on the Wrangler reader. The Wrangler
@@ -176,7 +176,13 @@ messages. `<key>` is the key path with list indexes from 0, for example
 
 The line of a parse error is the line that the parser reports. For a
 missing field, it is the line of the start of the entry. The tool prints
-the message as [The commands](/spec/10-commands.md) says.
+the line of
+[The commands: output and messages](/spec/10d-commands-output.md) (code
+`broken-manifest`), for example:
+
+```text
+ikarita: crates/shop-api/wrangler.toml:9: d1_databases[0].binding must be a string. Repair the file, then run the command again.
+```
 
 # What the reader does not read
 
@@ -289,4 +295,4 @@ needs these examples of that list:
 - [The content of a part](/spec/02b-part-content.md)
 - [The stable names](/spec/02d-stable-names.md)
 - [The core](/spec/07a-core-map.md)
-- [The commands](/spec/10-commands.md)
+- [The commands: output and messages](/spec/10d-commands-output.md)

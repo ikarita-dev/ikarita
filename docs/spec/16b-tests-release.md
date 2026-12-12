@@ -1,0 +1,235 @@
+---
+type: Spec
+title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the release"
+description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:19:10+09:00" }
+---
+
+This file is the second of three files on the repository of ikarita. It
+collects the tests that the spec files give into one plan, gives the CI of
+the repository of ikarita, and gives the steps of a release.
+
+Each spec file owns the content of its tests: the cases and what each
+checks. This file owns where a test lives, what it needs, and when it
+runs. The layout of the repository is in
+[The repository of ikarita](/spec/16a-repository.md).
+
+# The rules of all tests
+
+- Each test is automatic and gives the same result at each run. A test
+  that fails only sometimes is a defect, and it is repaired, not run again.
+- The tests never use the network. The only exception is the tests of the
+  share service and of `share` and `unshare`, which talk to the service in
+  its local Workers runtime on `localhost`. The readers run `cargo` with
+  `--offline` and `go` with `GOPROXY=off`
+  ([The command runner](/spec/03e-command-runner.md)). On Linux, the tests
+  of the commands also run in a network namespace with no network
+  ([The commands: JSON and messages](/spec/10d-commands-output.md)).
+- A test that needs git makes a repository in a new temporary folder
+  outside the repository of ikarita, with `GIT_CONFIG_GLOBAL=/dev/null`,
+  `GIT_CONFIG_NOSYSTEM=1`, a fixed author and committer and fixed dates,
+  and `HOME`, `XDG_CACHE_HOME`, `XDG_DATA_HOME` and `TMPDIR` inside that
+  folder. It deletes the folder at the end. So the setting of the
+  developer has no effect, and tests can run at the same time.
+- A test that compares a text with the spec puts the fixed version text
+  of that spec in place of the version of the build: `0.0.0` in the
+  committed map of an example
+  ([The committed map: tests](/spec/09e-committed-map-tests.md)), and
+  `0.1.0` in the help, the skill and the messages. So a new version
+  changes no expected file.
+- `IKARITA_UPDATE_EXAMPLES=1` makes the tests write each result over its
+  expected file ([Example repositories](/spec/03b-example-repositories.md)).
+  Only the tests read this variable.
+
+# The suites
+
+| Suite | Where | Command | Needs | Spec files |
+| --- | --- | --- | --- | --- |
+| Unit tests | each crate, in files named `tests.rs` next to the code | `cargo test` | `cargo` | each file |
+| The example repositories | `tests/examples.rs` | `cargo test` | `cargo`, `go` | `03b`, `03d`, `04a`–`09e` |
+| The commands | `tests/commands/` | `cargo test` | `cargo`, `go`, `git` | `10a`–`10d`, `15` |
+| Freshness and history | `tests/freshness/`, `tests/history/` | `cargo test` | `cargo`, `git` | `11a`, `11b`, `13a`, `13b` |
+| The share service | `share-service/tests/`, and `tests/share.rs` (`test = false`) | `cargo test --test share` | the above, Node.js, `wrangler`, `worker-build` | `14b`, `14c`, `14e` |
+| The page | `tests/browser/` | `npm test` there | Node.js, Playwright and its browsers, a release build of `ikarita`, `wrangler` | `12a`–`12g`, `14d`, `14e` |
+| The repository | `xtask` | `cargo xtask lines`, `cargo xtask name` | `cargo`, `git` | `16a` |
+
+`cargo test` with no option runs the first four suites. It needs only
+`cargo`, `go` and `git`, which each developer of ikarita has.
+
+## The example repositories
+
+The test of `tests/examples.rs` runs each folder of `testdata/examples/`
+as [Example repositories](/spec/03b-example-repositories.md) says: no
+git, two runs, the same bytes. An example folder can hold these expected
+files:
+
+| File | Content | Owner |
+| --- | --- | --- |
+| `expected/map.json` | the map data | `02c` |
+| `expected/docs/ikarita/` | the committed map | `09a`–`09e` |
+| `expected/error.txt` | the message of an example that must stop | `03b` |
+| `expected/messages.txt` | the warnings of an example | `09e` |
+| `expected/places.json` | the places of each level | `08b` |
+| `expected/change.json` | the change data against `<name>-before` | `07c` |
+
+Each file is compared byte for byte. The test also checks the rules that
+the spec files add: the byte rules and the links of the committed map
+(`09e`), the overlaps and the routes of the places (`08b`), the impact of
+`07d`, and the time of `example-fleet` (below).
+
+`example-fleet` proves the speed: `ikarita map --dry-run` on it must end
+in less than 5 seconds on a runner of the CI, the time of `cargo
+metadata` included.
+
+## The commands, freshness and history
+
+These tests run the built binary, as a person or a hook does:
+
+- each command, each message, each help text, each JSON result
+  ([The commands: JSON and messages](/spec/10d-commands-output.md));
+- each git event, each merge case, each git fact, the installation of the
+  hooks, the setup, the CI job file and the versions
+  ([Freshness: the setup](/spec/11b-freshness-setup.md),
+  [Freshness: the hooks](/spec/11a-freshness-hooks.md));
+- the looks, the default compared point, `--since`, the export of a tree
+  with a filter and with Git LFS, the cache
+  ([The compared point](/spec/13a-compared-point.md));
+- the age of each description, a change that is not committed, the time
+  limit of a git call ([The age of a description](/spec/13b-description-age.md));
+- the skill: the eight tests of [The skill](/spec/15-skill.md).
+
+A fake program on the `PATH` replaces a program that a test must control:
+`open` or `xdg-open`, a `git` that prints an old version, a `cargo` that
+waits.
+
+## The share service
+
+`tests/share.rs` starts the service with `wrangler dev` (the local Workers
+runtime `workerd`, with a local bucket) on a free port of `localhost`,
+and stops it at the end. It runs the tests of
+[The share service](/spec/14b-share-service.md) and of
+[Sharing: the commands](/spec/14c-share-commands.md). The time of the
+service comes from one function that the test can replace. The lock is
+tested with its test vector ([Sharing: the lock](/spec/14d-share-lock.md))
+in the unit tests of `ikarita-share`.
+
+## The page
+
+`tests/browser/` uses Playwright, with its version pinned in
+`package-lock.json`. Its pages are made by `ikarita open --out` of the
+same build, on `example-shop` and `example-fleet` with a compared point.
+It runs:
+
+- the automatic check of the page and the other tests of
+  [The grounds and the tests](/spec/12g-page-grounds-tests.md);
+- the unlock of the test vector and of a snapshot of `example-fleet` that
+  the tool locked ([Sharing: the lock](/spec/14d-share-lock.md));
+- the tests of [Sharing: the shared page](/spec/14e-shared-page.md),
+  against `wrangler dev`.
+
+Each runs in Chromium, Firefox and WebKit, the three engines of
+Playwright. The CI installs the browsers in a step before the tests, so
+no test downloads a browser. Safari itself is tested by hand before each
+release.
+
+# The CI of the repository of ikarita
+
+The file `.github/workflows/ci.yml` runs on each push and each pull
+request. Each action is pinned by its full commit hash. The jobs:
+
+| Job | Runner | Steps |
+| --- | --- | --- |
+| `lint` | Linux x86-64 | `cargo fmt --check`; `cargo clippy --all-targets --locked -- -D warnings`; `cargo xtask lines`; `cargo xtask name`; `cargo deny check`; `cargo package --workspace --locked` (each package builds from its published form, so each `include_str!` path is inside its package) |
+| `test` | Linux x86-64, Linux arm64, macOS arm64, macOS x86-64 | `cargo test --locked`, with the Go of `.go-version` and the git of the runner |
+| `git-2.31` | Linux x86-64 | builds git 2.31.8 from source (kept in the cache of the job), puts it first on the `PATH`, and runs the tests of the commands, freshness and history |
+| `msrv` | Linux x86-64 | `cargo +1.89 build --locked --package ikarita` |
+| `service` | Linux x86-64 | builds the Worker with `worker-build`; `cargo test --locked --test share` |
+| `browser` | Linux x86-64 | `cargo build --release --locked`; `npm ci` and the installation of the three browsers of Playwright; `npm test` in `tests/browser/` |
+| `view` | Linux x86-64 | when `share-service/assets/v/<version of the workspace>/` exists: `cargo xtask view --check` (its bytes are the bytes that the view crate makes); each other folder of `assets/v/` has the same bytes as on `main` |
+
+The job `lint` uses the network for `cargo deny` (the database of
+advisories); that is a check of the repository, not a test.
+
+# The release
+
+One version for all things of one release: the crates, the binary, the
+skill (its mark), the view (`assets/v/<version>/`), the key
+`x-ikarita-version` of a map, and `IKARITA_VERSION` of a CI job file. It
+is `MAJOR.MINOR.PATCH`, with numbers only, because the tool compares
+versions number by number ([Freshness: the setup](/spec/11b-freshness-setup.md)).
+The first release is `0.1.0`.
+
+The steps, in this order. A step starts only when the step before it
+succeeded:
+
+1. **Set the version.** On `development`: set `[workspace.package]
+   version` and the exact versions between the crates; update
+   `Cargo.lock`; review the pinned actions of the CI job file
+   ([Freshness: the setup](/spec/11b-freshness-setup.md)).
+2. **Build the view.** `cargo xtask view <version>` writes
+   `share-service/assets/v/<version>/` and `assets/site/`. It refuses to
+   change a folder of a different version.
+3. **Commit, merge and test.** The owner approves the merge into
+   `development` and `main`. The CI of that commit of `main` passes, each
+   job.
+4. **Tag.** The owner pushes the tag `v<version>` on that commit. The
+   workflow `.github/workflows/release.yml` starts. Its steps 5 to 9 run
+   in a GitHub environment `release` that the owner approves; it holds the
+   secrets `CLOUDFLARE_API_TOKEN` and `CARGO_REGISTRY_TOKEN`.
+5. **Build the binaries.** For the four targets of
+   [The repository of ikarita](/spec/16a-repository.md), with
+   `cargo build --release --locked`, on a native runner of each system
+   (the Linux targets with musl). Each binary runs `ikarita --version`
+   and `ikarita map --dry-run` on `example-shop`. Each archive is
+   `ikarita-<version>-<target>.tar.gz` with the binary, `LICENSE-MIT`,
+   `LICENSE-APACHE` and `README.md`. The workflow writes `SHA256SUMS` and
+   a build provenance attestation for each archive. Nothing is public yet.
+6. **Deploy the service.** `npx wrangler deploy` from `share-service/`.
+7. **Check the service.** `GET https://ikarita.dev/v/<version>/view.html`
+   answers `200`, and the bytes of the four files of the view are the
+   bytes of the commit. `GET /v/<v>/view.html` answers `200` for each
+   older version in `assets/v/`, so the old links still open. On a
+   failure the workflow stops: no tool of this version is published, and
+   no person can send a share that the service cannot show (D84).
+8. **Publish the crates.** `cargo publish --locked` for each crate of the
+   tool, in the order of their dependencies: `ikarita-model`, the three
+   readers, `ikarita-core`, `ikarita-exec`, `ikarita-git`, `ikarita-view`,
+   `ikarita-share`, `ikarita`. A crate whose version is already on
+   crates.io is skipped, so the step can run again after a failure. After
+   it, `cargo install ikarita --locked --version <version>` works (D108).
+9. **Publish the binaries.** The GitHub Release `v<version>` with the four
+   archives, `SHA256SUMS` and the attestations (D108).
+
+The binary is published after the service has its view (steps 6–7 before
+8–9), as [The share service](/spec/14b-share-service.md) requires. The
+share service of a different operator (D87) deploys the same commit
+itself.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D59 | The rules of all tests (no network) |
+| D68 | The CI of the repository of ikarita |
+| D77 | The example repositories |
+| D84 | The release (steps 6–7); The CI (`view`) |
+| D87 | The release (own service) |
+| D105 | The release (the share service before the tool) |
+| D108 | The release (crates.io, GitHub Releases, four targets); The CI (`test`) |
+| D119 | The CI (`lint`) |
+
+# Related
+
+- [The repository of ikarita](/spec/16a-repository.md)
+- [The build order](/spec/16c-build-order.md)
+- [Example repositories](/spec/03b-example-repositories.md)
+- [The smaller examples](/spec/03d-small-examples.md)
+- [The commands: JSON and messages](/spec/10d-commands-output.md)
+- [Freshness: the setup](/spec/11b-freshness-setup.md)
+- [The grounds and the tests](/spec/12g-page-grounds-tests.md)
+- [The share service](/spec/14b-share-service.md)
+- [Sharing: the lock](/spec/14d-share-lock.md)
+- [Sharing: the shared page](/spec/14e-shared-page.md)
+- [The skill](/spec/15-skill.md)

@@ -1,19 +1,34 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the command runner"
-description: "Specifies how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit, the environment variables, and the arguments that are not permitted."
+description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit, the environment variables, and the arguments that are not permitted."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
 ---
 
-This file specifies the `CommandRunner` of the core: how it runs the
-outside commands that a reader can use. The list of these commands, the
-`CommandRunner` interface and the errors are in
+This file specifies the outside commands that a reader can use, and the
+`CommandRunner` of the core that runs them. The `CommandRunner` interface
+and the errors are in
 [The reader boundary](/spec/03a-reader-boundary.md). The exact arguments
 of each command are in the reader files:
 [The Rust reader](/spec/04a-rust-reader.md) for `cargo metadata` and
 [The Go reader](/spec/05a-go-reader.md) for `go list`.
+
+# The outside commands
+
+A reader can run only these commands, through the `CommandRunner` of the
+core (D59, D75). The reader files give the exact arguments.
+
+| Command | Reader | Purpose |
+| --- | --- | --- |
+| `cargo metadata --format-version 1 --no-deps --offline` | `rust` | The crates, their targets and their dependencies |
+| `go list` | `go` | The packages, their files and their imports |
+| `go list -m` | `go` | The Go module |
+
+The runner of this file runs them. `cargo` and `go` are tools of the
+language, not readers. The reader is the code inside the tool that calls
+them and turns their output into facts (D75).
 
 # The rules of the runner
 
@@ -59,9 +74,9 @@ result that depends on the computer (D59, D69):
 
 | Decision | Where in this file |
 | --- | --- |
-| D59 | The rules of the runner; Environment variables |
+| D59 | The outside commands; The rules of the runner; Environment variables |
 | D69 | Environment variables |
-| D75 | The rules of the runner |
+| D75 | The outside commands; The rules of the runner |
 
 # Related
 

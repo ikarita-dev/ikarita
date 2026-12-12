@@ -4,10 +4,10 @@ title: "ikarita v0 spec — the parts"
 description: "Specifies the tree of parts, the kinds, the labels, the outputs, the tags, the link to the code, the span of a module written inside a file, the facts of a data store, and the rules of sameness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
 ---
 
-This file is the first of four files on the model of ikarita v0. It
+This file is the first of five files on the model of ikarita v0. It
 specifies the tree of parts, the kinds, the labels, the outputs, the tags,
 the link to the code, the span of a module written inside a file, and the
 facts of a data store. It also gives the rules of sameness that apply to

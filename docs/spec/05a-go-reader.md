@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -142,28 +142,31 @@ environment, in a temporary module:
 
 ## When go is missing
 
-When the runner gives `MissingCommand` for `go`, the reader fails with this
-message, and the tool writes no partial map (D59):
+When the runner gives `MissingCommand` for `go`, the reader fails with it,
+and the tool writes no partial map (D59). The tool prints the line of
+[The commands: output and messages](/spec/10d-commands-output.md) (code
+`missing-command`), for example:
 
 ```text
-ikarita needs the command "go" to read the Go code of this repository, and it is not installed. Install Go from https://go.dev/dl and run the command again.
+ikarita: the command "go" is needed for tools/sync/go.mod and was not found. Install Go from https://go.dev/dl, then run the command again.
 ```
 
 ## When a call of go fails
 
-The message of `BrokenManifest` or `CommandFailed` is:
-
-```text
-ikarita could not read <relative path of the go.mod> with "<call>":
-<standard error of go>
-```
-
-`<call>` is `go list -m` for the first call and `go list` for the second.
-In the standard error, the reader removes the absolute root of the tree,
-as "Errors that stop the tool" in
+`message` of `BrokenManifest` or `CommandFailed` is the standard error of
+`go`. In it, the reader removes the absolute root of the tree, as "Errors
+that stop the tool" in
 [The reader boundary](/spec/03a-reader-boundary.md) says (on macOS `go`
 can write `/private/var/…` for `/var/…`). The tool writes no partial map
-(D59). [The commands](/spec/10-commands.md) shows the message.
+(D59). It prints the line of
+[The commands: output and messages](/spec/10d-commands-output.md) (code
+`broken-manifest` for `go list -m`, `command-failed` for `go list`), with
+the lines of `message` as detail lines, each indented by two spaces:
+
+```text
+ikarita: tools/sync/go.mod: "go list -m" refused it. Repair the file, then run the command again.
+  go: errors parsing go.mod:
+```
 
 # Go modules
 
@@ -301,4 +304,4 @@ The same tree gives the same facts on each computer (D69, D72).
 - [The Go reader: descriptions, relations and tags](/spec/05b-go-content.md)
 - [The Go reader: patterns](/spec/05c-go-patterns.md)
 - [The command runner](/spec/03e-command-runner.md)
-- [The commands](/spec/10-commands.md)
+- [The commands: output and messages](/spec/10d-commands-output.md)
