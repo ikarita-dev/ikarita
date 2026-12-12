@@ -80,3 +80,11 @@
   this bundle now use the new name; the lines of this log above this one
   keep the old name. The GitHub organisation will be `ikarita-dev`. Nothing
   is registered yet.
+- The owner made the GitHub organisation `ikarita-dev`. The repository is
+  public at `github.com/ikarita-dev/ikarita`, with the branches `main` and
+  `development`.
+- Resolved the grilling ticket [Which licence?](/wayfinder/tickets/12-which-licence.md):
+  the double licence `MIT OR Apache-2.0`; the map of a repository belongs to
+  its owner; no agreement to sign for a contributor (D63–D65). The files
+  `LICENSE-MIT`, `LICENSE-APACHE` and `README.md` are new. Notes are on
+  tickets 13, 14 and 15.
