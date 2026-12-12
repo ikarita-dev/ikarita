@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T22:55:43+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T23:14:52+09:00" }
 ---
 
 # ikarita
@@ -213,6 +213,11 @@ _Avoid_: Breadcrumb, trail, back button
 The drawing of one relation between two parts, with an arrow head at the
 used part.
 _Avoid_: Edge, connector, arrow, link
+
+**Frame**:
+The border around the parts of an open level. The box of the open part is
+at its top. The related outside parts are outside it.
+_Avoid_: Container, group, boundary, panel
 
 **Mark**:
 What a view puts on a part or a line to say its state: new, changed,

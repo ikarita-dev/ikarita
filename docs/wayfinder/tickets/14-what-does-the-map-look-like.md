@@ -5,7 +5,7 @@ description: "What does a developer see when they open the map of a real reposit
 x-wayfinder-type: prototype
 x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["04", "07", "08"]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T22:55:43+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T23:18:53+09:00" }
 ---
 
 ## Question
@@ -127,9 +127,9 @@ the parts inside it. The page has the colours of the owner's palette.**
 | --- | --- |
 | D91 | The interactive page is **drawn by ikarita itself**: shapes (SVG), text and style, with a small script and no outside library. The tool calculates the place of each part and the route of each line. The script in the page only shows them and answers the reader. If a library becomes necessary, it is a library of ikarita. This completes D26. |
 | D92 | **The parts of a level are in rows, and the same map always gives the same picture.** A part is above the parts that it uses. The data stores are in the last row. The related outside parts are above and below the level. A removed part has a place of its own after the other parts, so no other part moves (D38). The lines go through the space between the boxes. |
-| D93 | **One form of line: the quiet line.** A relation is a thin line with an arrow head at the used part. It has the accent colour of the ground: the green `#22c55e` on ink. The lines of the part under the pointer and of the selected part are stronger. The reader does not choose between forms of lines. |
+| D93 | **One form of line: the quiet line.** A relation is a thin line with an arrow head at the used part. It has the accent colour of the ground: the green `#22c55e` on ink. A line at rest has a lower strength, about 55 %. The lines of the part under the pointer and of the selected part have the full strength. The reader does not choose between forms of lines. |
 | D94 | **The reader always sees where they are.** A tree of all parts is at the left. A path at the top names the open part and the parts that contain it, and each name is a link. There is no "Back" button; the Escape key goes up one level. The map and the tree mark each other: the pointer on a box marks its row, and the pointer on a row marks its box and its lines. |
-| D95 | **The open part stays visible on top of its level**, as the parent of the parts inside it. It shows the same content as its box on the level above. |
+| D95 | **The open part stays visible on top of its level**, as the parent of the parts inside it. A frame goes around the parts of the level, and the box of the open part is at the top left of the frame, with the same content as on the level above. The related outside parts are outside the frame. |
 | D96 | **The card lies over the right side of the map** when a part is selected (D43). The parts do not move when the card opens or closes. |
 | D97 | **The page has two grounds: ink and paper.** The colours come from the palette of the owner. Ink is dark, with the Tokyo Night colours, and it is the default. Paper is light. A ground changes the colours only. The browser keeps the choice of the reader. |
 | D98 | **The look of the page:** square corners, thin borders, no shadows and no gradients for the bars, the buttons, the tree and the card; a monospace font for the interface. The shape of a box says the kind of the part (D29). The page names the font Inconsolata and uses the monospace font of the computer when that font is not installed. No font file is inside the page. |
@@ -137,14 +137,15 @@ the parts inside it. The page has the colours of the owner's palette.**
 | D100 | In the committed map, **the page of a level always has the list of its parts by row, and it has the Mermaid picture only when the level is small.** The spec gives the limit. The small picture of the neighbours of each part (D40) stays. |
 | D101 | **Each page of `docs/ikarita/` starts with a small header** in the Open Knowledge Format: `type`, `title` and `description`. It has no date, because the committed map depends only on the code (D69). The first page of the folder is `README.md`. |
 
-**What the prototype is.** A throwaway program made the pages from two
+**What the prototype is.** A small program made the pages from two
 made-up repositories (D77): "example-shop", with 10 parts on level 1, and
 "example-fleet", the hard case, with 31 parts and 140 relations on level 1
 and 154 parts in all. No name, text or number comes from a real
 repository. The prototype is on the local branch `research/map-prototype`,
-at commit `212c8ee`. That branch is not in the public repository and is
-never merged. The prototype is not the product: the product calculates
-the picture in Rust.
+at commit `4044e99`, with the local tag `map-prototype-accepted`. That
+branch is not in the public repository and is never merged. The prototype
+is not the product: the product calculates the picture in Rust. **The
+owner keeps the prototype to compare it with the product.**
 
 **What the prototype showed:**
 
@@ -175,11 +176,12 @@ the picture in Rust.
   for the selected part, and one thick line for a set of lines. The owner
   chose the quiet line and removed the others. One form is less to learn
   and less to maintain.
-- **Tree, path and the open part on top.** In the first rounds the owner
+- **Tree, path and the frame of the open part.** In the first rounds the owner
   did not see the path after they opened a part. A reader who opens a part
   must not lose the place. The tree shows the whole repository, the path
   shows the way up, and the open part on top says which part the level
-  belongs to. A "Back" button repeats the path, so the owner removed it.
+  belongs to. The frame shows which parts are inside and which are
+  outside, and it adds no lines. A "Back" button repeats the path, so the owner removed it.
 - **The card over the map.** When the card pushes the map, each part
   moves. That breaks the rule of the same place.
 - **Two grounds and one look.** The colours and the look are the identity
@@ -210,8 +212,7 @@ the picture in Rust.
 
 | Thing | Note |
 | --- | --- |
-| The form of the open part (D95) | The prototype draws it as a frame around its parts, with its box at the top left. The owner asked for "the parent on top". The spec fixes the form. |
-| The strength of the lines on a large level | 140 green lines at full strength take much of the eye. The spec decides the strength of a line at rest. |
+| The exact strength of a line at rest (D93) | About 55 %. 140 green lines at full strength took more of the eye than the boxes. The spec gives the value. |
 | The exact colour of each mark | The spec gives the names of the colours of both grounds. |
 | The limit for the Mermaid picture of a level (D100) | A number of parts or of relations. The spec decides. |
 | A search in the tree | The tree of the hard case has 154 rows. |

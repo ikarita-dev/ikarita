@@ -54,7 +54,8 @@
   ikarita draws the interactive page itself; a tree of parts, a path and
   the open part on top show where the reader is; two grounds, ink and
   paper; in the committed map a level has the list of its parts by row
-  (D91–D101). The prototype is on a local research branch. All tickets
+  (D91–D101). The prototype is on a local research branch, and the owner
+  keeps it to compare it with the product. All tickets
   of the map are now resolved. The next step is the spec.
 
 ## 2026-12-11
