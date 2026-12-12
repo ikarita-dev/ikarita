@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the ikarita spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [ikarita, wayfinder, map]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T17:24:13+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T22:55:43+09:00" }
 ---
 
 ## Destination
@@ -20,7 +20,7 @@ readers who know software but do not write code daily.
 - **Domain.** Developer tooling: architecture extraction and visualisation for
   Rust and Go repositories.
 - **Start from.** The [Brief](/brief.md) and the
-  [confirmed decisions](/decisions.md) (D1–D90). They are settled;
+  [confirmed decisions](/decisions.md) (D1–D101). They are settled;
   do not reopen them without the owner.
 - **Name.** The product has the name "ikarita" (D62). Until 2026-12-12 the
   working name was "archiframe". The folder of this repository and the
@@ -93,6 +93,7 @@ readers who know software but do not write code daily.
 - [How is freshness enforced?](/wayfinder/tickets/10-how-is-freshness-enforced.md): the markdown map is committed in `docs/ikarita/`, in the same branch as the code; a git hook runs `map` at each commit and local merge; CI runs `check` as the guard and does not repair; the committed map depends only on the code; the first run sets up the folder, the hook and the CI job; no conflict in the map folder is solved by hand; the hook never stops a commit (D66–D73).
 - [How does a contributor add a language?](/wayfinder/tickets/13-how-does-a-contributor-add-a-language.md): a language is one reader, Rust code inside the one binary; v0 has the readers Rust, Go and Wrangler; a reader gives facts only and the core does the other work; each reader comes with example repositories and the expected map; the core joins the facts of two readers by a shared name; an entry-point pattern of a framework is the small unit of contribution (D74–D79).
 - [How is a view shared with a team?](/wayfinder/tickets/15-how-is-a-view-shared-with-a-team.md): a shared link opens a fixed snapshot, and the position is in the link; two ways to share, the page as a file and `ikarita share`; the share service (Rust on Cloudflare Workers with R2, same repository, same licence, own hosting possible) stores only locked map data and cannot read it; a link stops after 30 days by default; the links are under `ikarita.dev`; the private link for a company team is after v0 (D80–D90).
+- [What does the map look like?](/wayfinder/tickets/14-what-does-the-map-look-like.md): ikarita draws the interactive page itself, with no outside library, and the tool calculates the places; the parts of a level are in rows; one form of line, in the accent colour; a tree of parts, a path and the open part on top show where the reader is; the card lies over the map; two grounds, ink and paper, with the look of the owner's identity; a mark is never a colour only; in the committed map the page of a level has the list of its parts by row, and the Mermaid picture only when the level is small; each page has a small header and no date (D91–D101).
 
 ## Not yet specified
 
@@ -105,9 +106,15 @@ readers who know software but do not write code daily.
   and in what format. OKF is a candidate: one part as one concept file, with
   links as the dependency graph. The interactive view is one page (D61).
   The markdown map is committed in `docs/ikarita/`, one file for each part
-  (D66, D71, D72). Still open: the exact format of the files. A value that
-  changes from run to run, such as a time in the frontmatter, is not
-  possible (D69).
+  (D66, D71, D72). Each page has a small header and no date, and the
+  page of a level has the list of its parts by row (D100, D101). Still
+  open: the exact order of the items in a page, and the limit for the
+  Mermaid picture of a level.
+- **The details of the interactive page.** The form in which the open
+  part is drawn (D95), the strength of the lines on a large level, the
+  exact colour of each mark, a search in the tree, and the page in a
+  narrow window. Named as later on
+  [ticket 14](/wayfinder/tickets/14-what-does-the-map-look-like.md).
 - **Freshness after v0.** A CI job file for hosts other than GitHub, a hook
   of the agent tool that runs `map`, a repair by CI as an option, and what
   a hook does after a rebase. Named on

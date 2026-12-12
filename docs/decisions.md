@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T18:03:35+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T22:55:43+09:00" }
 ---
 
 # Confirmed decisions
@@ -100,6 +100,17 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T18:03:35+09:00"
 | D88 | 2026-12-12 | The links are under **`ikarita.dev`**, in the form `https://ikarita.dev/s/<identifier>#<key and position>`. `/s/` stands for "share". The owner registers the domain before the first public link. |
 | D89 | 2026-12-12 | **A shared page says what it is.** One line shows the commit, the date of the snapshot and the date when the link stops. It also says when the snapshot includes changes that are not committed. The age of a description (D53) is shown as it was at the moment of the snapshot. `share` sends what `open` shows at that moment. |
 | D90 | 2026-12-12 | **The private link for a company team is after v0.** Only the signed-in members of one team can open such a link. In v0 a company can host its own share service behind its own sign-in, or put the file on an internal host. The design keeps the door open: each share is one item with its own identifier, and the form of the link does not change. |
+| D91 | 2026-12-12 | The interactive page is **drawn by ikarita itself**: shapes (SVG), text and style, with a small script and no outside library. The tool calculates the place of each part and the route of each line. The script in the page only shows them and answers the reader. If a library becomes necessary, it is a library of ikarita. This completes D26. |
+| D92 | 2026-12-12 | **The parts of a level are in rows, and the same map always gives the same picture.** A part is above the parts that it uses. The data stores are in the last row. The related outside parts are above and below the level. A removed part has a place of its own after the other parts, so no other part moves (D38). The lines go through the space between the boxes. |
+| D93 | 2026-12-12 | **One form of line: the quiet line.** A relation is a thin line with an arrow head at the used part. It has the accent colour of the ground: the green `#22c55e` on ink. The lines of the part under the pointer and of the selected part are stronger. The reader does not choose between forms of lines. |
+| D94 | 2026-12-12 | **The reader always sees where they are.** A tree of all parts is at the left. A path at the top names the open part and the parts that contain it, and each name is a link. There is no "Back" button; the Escape key goes up one level. The map and the tree mark each other: the pointer on a box marks its row, and the pointer on a row marks its box and its lines. |
+| D95 | 2026-12-12 | **The open part stays visible on top of its level**, as the parent of the parts inside it. It shows the same content as its box on the level above. |
+| D96 | 2026-12-12 | **The card lies over the right side of the map** when a part is selected (D43). The parts do not move when the card opens or closes. |
+| D97 | 2026-12-12 | **The page has two grounds: ink and paper.** The colours come from the palette of the owner. Ink is dark, with the Tokyo Night colours, and it is the default. Paper is light. A ground changes the colours only. The browser keeps the choice of the reader. |
+| D98 | 2026-12-12 | **The look of the page:** square corners, thin borders, no shadows and no gradients for the bars, the buttons, the tree and the card; a monospace font for the interface. The shape of a box says the kind of the part (D29). The page names the font Inconsolata and uses the monospace font of the computer when that font is not installed. No font file is inside the page. |
+| D99 | 2026-12-12 | **A mark is never a colour only.** Each mark has a colour, a sign and a word: new (green), changed (amber), removed (red, dashed border), may be affected (purple, dotted border), used by (teal) and uses (pink). A new line and a removed line carry their sign. The change view starts with the number of parts for each mark. |
+| D100 | 2026-12-12 | In the committed map, **the page of a level always has the list of its parts by row, and it has the Mermaid picture only when the level is small.** The spec gives the limit. The small picture of the neighbours of each part (D40) stays. |
+| D101 | 2026-12-12 | **Each page of `docs/ikarita/` starts with a small header** in the Open Knowledge Format: `type`, `title` and `description`. It has no date, because the committed map depends only on the code (D69). The first page of the folder is `README.md`. |
 
 # Notes
 
@@ -118,6 +129,14 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T18:03:35+09:00"
 - D74–D79 come from
   [How does a contributor add a language?](/wayfinder/tickets/13-how-does-a-contributor-add-a-language.md).
   The list of the facts that a reader gives is on that ticket.
+- D91–D101 come from
+  [What does the map look like?](/wayfinder/tickets/14-what-does-the-map-look-like.md),
+  a prototype ticket. D91 completes D26 and answers the question that
+  D15 left open: no outside tool is behind the interactive page. D93,
+  D94 and D95 follow the words of the owner during the rounds of the
+  prototype. D100 narrows D26: the committed map does not always have
+  a Mermaid picture of a level. The form in which the open part is
+  drawn (D95) and the exact colours of each mark are for the spec.
 - D80–D90 come from
   [How is a view shared with a team?](/wayfinder/tickets/15-how-is-a-view-shared-with-a-team.md).
   D84 narrows D59: `share` and `unshare` are the only commands that use
