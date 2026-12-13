@@ -4,10 +4,11 @@
 
 use std::path::Path;
 
-use ikarita_model::{Kind, Output, PartFact, Place, ReaderError, StableName, Text};
+use ikarita_model::{Kind, NotLookedFor, Output, PartFact, Place, ReaderError, StableName, Text};
 
 use crate::modules::{Module, Package};
 use crate::parse::{GoFile, GoParser};
+use crate::patterns::{self, GoSource, GoUnit};
 use crate::tags::tag_of;
 
 /// A Go package that is a part, with the files that give facts from
@@ -24,6 +25,8 @@ pub(crate) struct ReadPackage {
     pub broken: Vec<String>,
     /// The built files whose package clause has a different name.
     pub second: Vec<String>,
+    /// The entries of the cases that a pattern cannot read (05c).
+    pub pattern_entries: Vec<NotLookedFor>,
 }
 
 /// Reads the built files of a package with at least one built file, and
@@ -39,20 +42,28 @@ pub(crate) fn read_package(
     package: &Package,
 ) -> Result<ReadPackage, ReaderError> {
     let mut content = Vec::new();
+    let mut sources = Vec::new();
     let mut broken = Vec::new();
     let mut second = Vec::new();
     for path in &package.built {
         let bytes = std::fs::read(root.join(path)).map_err(|error| ReaderError::Internal {
             message: format!("{path} cannot be read: {error}"),
         })?;
-        match parser.parse(&bytes) {
+        match parser.parse_with_tree(&bytes) {
             None => broken.push(path.clone()),
             // A name that differs from `Name` of `go` is a second package
             // name; with no `Name`, no file is.
-            Some(file) if !package.name.is_empty() && file.package != package.name => {
+            Some((file, _)) if !package.name.is_empty() && file.package != package.name => {
                 second.push(path.clone());
             }
-            Some(file) => content.push((path.clone(), file)),
+            Some((file, syntax)) => {
+                sources.push(GoSource {
+                    path: path.clone(),
+                    syntax,
+                    imports: file.imports.iter().filter_map(|i| i.path.clone()).collect(),
+                });
+                content.push((path.clone(), file));
+            }
         }
     }
     let doc = package_doc(&content);
@@ -87,6 +98,8 @@ pub(crate) fn read_package(
         .cloned()
         .collect();
     part.folder = Some(package.folder.clone());
+    let (entry_points, pattern_entries) = patterns::apply(&GoUnit { files: sources });
+    part.entry_points = entry_points;
     part.sort();
     let import_path = if package.short == "." {
         module.path.clone()
@@ -99,6 +112,7 @@ pub(crate) fn read_package(
         content,
         broken,
         second,
+        pattern_entries,
     })
 }
 

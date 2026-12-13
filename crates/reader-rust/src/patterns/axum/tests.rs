@@ -99,3 +99,20 @@ fn the_budget_stops_the_pattern() {
     // The outer call is read first: `.route("/b", …)`.
     assert_eq!(lines(&found), ["GET /b src/lib.rs:1"]);
 }
+
+#[test]
+fn a_long_prefix_over_many_routes_stops_at_the_budget() {
+    let prefix = "p".repeat(1 << 20);
+    let inner: Vec<&str> = (0..2000)
+        .map(|_| "Router::new().route(\"/x\", get(h))")
+        .collect();
+    let text = format!(
+        "fn r() {{ Router::new().nest(\"/{prefix}\", ({},)); }}",
+        inner.join(", ")
+    );
+    let unit = unit_of("api", &[("src/lib.rs", &text)]);
+    let started = std::time::Instant::now();
+    let found = AxumRoute.find(&unit, &mut Budget::default());
+    assert!(started.elapsed() < std::time::Duration::from_secs(20));
+    assert!(found.items.len() < 20);
+}

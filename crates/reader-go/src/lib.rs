@@ -15,7 +15,9 @@ mod modules;
 mod package;
 mod parse;
 mod paths;
+mod patterns;
 mod relations;
+mod stack;
 mod tags;
 
 #[cfg(test)]
@@ -25,6 +27,7 @@ use ikarita_model::{CommandRunner, Facts, Reader, ReaderError, ReaderId, Tree};
 
 use crate::package::{module_part, read_package};
 use crate::parse::GoParser;
+use crate::stack::on_large_stack;
 
 /// The Go reader (05a). Its identifier is `go`.
 #[derive(Clone, Copy, Debug, Default)]
@@ -44,20 +47,30 @@ impl Reader for GoReader {
         if modules.is_empty() {
             return Ok(Facts::default());
         }
-        let mut parser = GoParser::new().map_err(|message| ReaderError::Internal { message })?;
-        let mut packages = Vec::new();
         let mut not_owned = Vec::new();
         for module in &modules {
             for package in &module.packages {
                 not_owned.extend(package.tests.iter().cloned());
-                if !package.built.is_empty() {
+            }
+        }
+        // The parse and the patterns run on a large stack.
+        let mut packages = on_large_stack(|| {
+            let mut parser =
+                GoParser::new().map_err(|message| ReaderError::Internal { message })?;
+            let mut packages = Vec::new();
+            for module in &modules {
+                for package in module.packages.iter().filter(|p| !p.built.is_empty()) {
                     packages.push(read_package(&mut parser, &tree.root, module, package)?);
                 }
             }
-        }
+            Ok::<_, ReaderError>(packages)
+        })??;
         let (uses, ambiguous) = relations::relations(&packages);
         let mut not_looked_for = entries::entries(&tree.files, &modules, &packages);
         not_looked_for.extend(ambiguous);
+        for package in &mut packages {
+            not_looked_for.append(&mut package.pattern_entries);
+        }
         let mut parts: Vec<_> = modules
             .iter()
             .map(|module| module_part(module, &packages))

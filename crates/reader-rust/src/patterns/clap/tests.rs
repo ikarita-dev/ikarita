@@ -100,3 +100,23 @@ fn a_root_with_a_missing_enum_is_not_an_entry_point() {
         ["! clap subcommands that the map does not find src/main.rs:4"]
     );
 }
+
+#[test]
+fn a_tree_with_many_paths_stops_at_the_budget() {
+    // Each enum has two variants with the next enum: 2^40 paths.
+    let mut text =
+        String::from("#[derive(Parser)]\nstruct Cli { #[command(subcommand)] sub: E0 }\n");
+    for at in 0..40 {
+        let next = at + 1;
+        text.push_str(&format!(
+            "#[derive(Subcommand)]\nenum E{at} {{ #[command(subcommand)] A(E{next}), #[command(subcommand)] B(E{next}) }}\n"
+        ));
+    }
+    text.push_str("#[derive(Subcommand)]\nenum E40 { Leaf }\n");
+    let unit = unit_of("x", &[("src/main.rs", &text)]);
+    let started = std::time::Instant::now();
+    let found = ClapCommand.find(&unit, &mut Budget::default());
+    assert!(started.elapsed() < std::time::Duration::from_secs(20));
+    assert!(!found.items.is_empty());
+    assert!(found.items.len() < 1 << 20);
+}

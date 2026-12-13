@@ -65,6 +65,7 @@ fn package(module: &Module, short: &str, doc: Option<Text>) -> ReadPackage {
         content: Vec::new(),
         broken: Vec::new(),
         second: Vec::new(),
+        pattern_entries: Vec::new(),
     }
 }
 
