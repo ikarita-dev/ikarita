@@ -53,6 +53,13 @@
 - Drafted the [build map](/build/map.md) with 21 tickets in
   `build/tickets/`, one for each step of the build order. The build has
   five milestones, and the owner approves each milestone one time.
+- Milestone M1 of the build (steps 1–13) is complete on the branch
+  `feat/m1-map-and-check`: the readers of Rust, Go and Wrangler, the core,
+  the levels, the change, the places and the pages, and the commands
+  `ikarita map` and `ikarita check`. Each step was reviewed by the lead
+  and by review workers before its merge. The map of this repository is
+  in `docs/ikarita/` (D151). The design map notes that the research notes
+  are now in `docs/research/`.
 
 ## 2026-12-12
 

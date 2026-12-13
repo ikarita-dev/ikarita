@@ -3,11 +3,11 @@ type: Ticket
 title: "git, map and check"
 description: "Builds ikarita-git and the commands map and check, so that ikarita maps its own repository."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["12"]
 x-ikarita-milestone: "M1"
 tags: [ikarita, build, m1]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T18:20:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T20:00:42+09:00" }
 ---
 
 ## Question
@@ -62,7 +62,22 @@ milestone M1 of [the build map](/build/map.md).
 
 ## Answer
 
-Not resolved yet.
+Resolved 2026-12-13, on the branch `feat/step-13-map-check`, merged into
+`feat/m1-map-and-check` after the review of the lead and of two review
+workers.
+
+- `ikarita-git`, the common rules of the commands, `ikarita map` (with
+  `--dry-run` and `--json`) and `ikarita check` (the four groups). The
+  writes use temporary files and renames under one lock, so a signal
+  never leaves a partial map or a temporary file; a symbolic link never
+  lets `map` touch a file outside `docs/ikarita/`; a child process stops
+  with the tool. The git calls keep the environment of a hook (`11a`).
+- The two safety examples, and the CI jobs `git-2.31` and `map`.
+- The first real use, on this repository, found that a module named
+  `index` gave a page `index.md`, which OKF reserves: `index` and `log`
+  are now reserved names (`09a`).
+- The map of this repository is committed in `docs/ikarita/` (D151):
+  165 files, 163 parts, written in 0.3 seconds.
 
 ## Related
 
