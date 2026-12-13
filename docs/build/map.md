@@ -1,0 +1,87 @@
+---
+type: Map
+title: "Build map — ikarita v0"
+description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
+tags: [ikarita, wayfinder, map, build]
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+---
+
+## Destination
+
+**ikarita v0, released as version 0.1.0**, built from the spec in
+`/spec/`. The spec starts with [the overview](/spec/01a-overview.md).
+The order of the work is [the build order](/spec/16c-build-order.md): 21
+steps, each one a ticket in `/build/tickets/`.
+
+## Notes
+
+- **Start from.** The spec. Its decisions are settled; do not reopen them
+  without the owner. The words are in [The words](/spec/01b-words.md).
+- **Tracker convention.** The map and its tickets are OKF concepts in this
+  bundle. The map is `type: Map`. A ticket is `type: Ticket` in
+  `/build/tickets/NN-<slug>.md`, with `x-wayfinder-type: task`,
+  `x-wayfinder-status` (`open`, `claimed`, `resolved`, `out-of-scope`),
+  `x-wayfinder-blocked-by: ["NN"]` and `x-ikarita-milestone` in its
+  frontmatter, not in body lines. In OKF v0.3 the key `status` has a
+  different meaning, so a ticket does not use it. A ticket is unblocked
+  when every ticket in `x-wayfinder-blocked-by` is `resolved`. The
+  frontier is the tickets that are `open` and unblocked; the lowest number
+  goes first. To resolve a ticket, append the answer under `## Answer`,
+  set `x-wayfinder-status: resolved`, and add one line to "Decisions so
+  far" below.
+- **Milestones.** Five milestones. Each one ends with something that the
+  owner can try.
+  - **M1 — map and check** (steps 1–13). ikarita maps a repository and CI
+    checks the map. From step 13 on, ikarita maps its own repository
+    (D151).
+  - **M2 — always current** (steps 14–15). The hooks, the CI job file and
+    the skill.
+  - **M3 — the picture** (steps 16–17). The compared point, the age of a
+    description, the interactive page and `open`.
+  - **M4 — sharing** (steps 18–20). The lock, the share service, `share`
+    and `unshare`.
+  - **M5 — the release** (step 21). Version 0.1.0.
+- **Branches.** Each milestone has one branch `feat/mN-<name>` from
+  `development`: `feat/m1-map-and-check`, `feat/m2-always-current`,
+  `feat/m3-the-picture`, `feat/m4-sharing`, `feat/m5-release`. Each step
+  has one branch `feat/step-NN-<name>` from its milestone branch. A step
+  branch is merged into its milestone branch after the lead's review. The
+  milestone branch is merged into `development` after the owner's
+  approval: one approval for each milestone. `main` follows
+  `development`.
+- **Roles.**
+  - The **owner** decides. The owner tries the tool at the end of each
+    milestone and approves the milestone.
+  - The **lead** acts as CTO. It plans, gives the work to the workers and
+    reviews it. It writes no code.
+  - **Build workers** write the code, test first.
+  - **Two review workers** check each step: one checks the rules of the
+    code, one checks the result against the spec.
+- **A conflict in the spec.** When a step finds that two spec files do not
+  agree, the step stops. The lead takes the question to the owner. The
+  owner's decision goes into [the decisions](/decisions.md) and into the
+  spec, and then the step continues.
+- **Pace.** At most two steps are in work at the same time.
+- **Done.** A step is done when each check of the step passes in CI, the
+  earlier checks still pass, and the rules of the code of
+  [the repository](/spec/16a-repository.md) hold: no file over 350 lines,
+  clippy with no warning, the name in one place
+  ([the build order](/spec/16c-build-order.md)).
+- **A comparison.** One step of M2 is built with the owner's software
+  factory, to compare it with the method of this map.
+- **Record.** Add a line to [log.md](/log.md) for each resolved ticket and
+  for each approved milestone.
+- **Dates.** The date of the last change of a file is
+  `generated: { by, at }` on one line, with the time of Japan (`+09:00`).
+- **Public repository.** The repository is public. Do not write private
+  facts of the owner into a file.
+
+## Decisions so far
+
+<!-- one line per resolved ticket: the ticket title as a link, then a one-line gist -->
+
+## Not yet specified
+
+## Out of scope
+
+- Everything in [After v0](/spec/17-after-v0.md).
