@@ -3,9 +3,9 @@
 //! its built files that parse and have the name of the package. The owner
 //! of each entry point is the Go package.
 
-mod chi;
-mod cobra;
-mod net_http;
+pub(crate) mod chi;
+pub(crate) mod cobra;
+pub(crate) mod net_http;
 mod node;
 mod receiver;
 
@@ -31,7 +31,7 @@ pub(crate) trait GoPattern: Sync {
 
 /// The patterns of the Go reader, in the order of 05c. A new pattern adds
 /// one line here (03c).
-const PATTERNS: [&dyn GoPattern; 3] = [
+pub(crate) const PATTERNS: [&dyn GoPattern; 3] = [
     &net_http::NetHttpRoute,
     &chi::ChiRoute,
     &cobra::CobraCommand,

@@ -81,6 +81,7 @@ impl<'a> Graph<'a> {
     /// lines from `from` to `to` (`uses`) or against them (`used_by`).
     /// The seeds have depth 0; a box that the walk does not reach has
     /// none.
+    #[cfg(any(test, feature = "reference"))]
     pub(crate) fn depths(&self, seeds: &[usize], against: bool) -> Vec<Option<usize>> {
         let edges = if against { &self.used_by } else { &self.uses };
         let mut depth: Vec<Option<usize>> = vec![None; self.names.len()];

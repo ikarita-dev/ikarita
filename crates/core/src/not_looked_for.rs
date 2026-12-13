@@ -38,5 +38,17 @@ pub(crate) fn not_looked_for(all: &[ReaderFacts], core: Vec<NotLookedFor>) -> Ve
     list
 }
 
+/// Each fixed text of `notLookedFor` that the core gives (09c): a test
+/// checks that each one is safe as markdown.
+#[must_use]
+pub fn not_looked_for_texts() -> Vec<String> {
+    GENERAL
+        .iter()
+        .copied()
+        .chain([crate::join::NO_DATA_STORE])
+        .map(str::to_owned)
+        .collect()
+}
+
 #[cfg(test)]
 mod tests;

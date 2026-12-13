@@ -17,6 +17,8 @@ mod stores;
 mod toml;
 mod tree;
 
+pub use entry::not_looked_for_texts;
+
 use ikarita_model::{
     CommandRunner, Facts, NotLookedFor, Place, Reader, ReaderError, ReaderId, Tree,
 };

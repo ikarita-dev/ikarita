@@ -171,3 +171,18 @@ pub(crate) const CONSUMES: &str = "relations between a Worker and the queue that
 /// The entry of a second candidate of a folder.
 pub(crate) const REPLACED: &str =
     "Wrangler files that a different Wrangler file in the same folder replaces";
+
+/// Each fixed text of `notLookedFor` that the Wrangler reader can give
+/// (09c): a test checks that each one is safe as markdown.
+#[must_use]
+pub fn not_looked_for_texts() -> Vec<String> {
+    let mut texts: Vec<String> = NOT_READ
+        .iter()
+        .map(|(_, text)| *text)
+        .chain([OTHER, DEAD_LETTER, CONSUMES, REPLACED])
+        .map(str::to_owned)
+        .collect();
+    texts.sort();
+    texts.dedup();
+    texts
+}

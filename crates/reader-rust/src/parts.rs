@@ -15,7 +15,7 @@ use crate::source::Sources;
 use crate::walk::{Scope, Walker};
 
 /// The entry for each Rust file that `syn` cannot parse (03a, 04b).
-const SYNTAX_ERROR: &str = "files with a syntax error";
+pub(crate) const SYNTAX_ERROR: &str = "files with a syntax error";
 
 /// The folders directly in a crate folder whose files no part owns (04b).
 const NOT_OWNED_FOLDERS: [&str; 2] = ["target", "vendor"];

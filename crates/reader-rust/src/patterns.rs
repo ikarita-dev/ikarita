@@ -5,8 +5,8 @@
 //! part that contains its place.
 
 mod askama;
-mod axum;
-mod clap;
+pub(crate) mod axum;
+pub(crate) mod clap;
 mod owner;
 mod rmcp;
 mod strip;
@@ -39,7 +39,7 @@ pub(crate) trait RustPattern: Sync {
 
 /// The patterns of the Rust reader, in the order of 04d. A new pattern
 /// adds one line here (03c).
-const PATTERNS: [&dyn RustPattern; 6] = [
+pub(crate) const PATTERNS: [&dyn RustPattern; 6] = [
     &axum::AxumRoute,
     &worker::WorkerEvent,
     &rmcp::RmcpTool,

@@ -126,6 +126,35 @@ fn excluded_folders(
     entries
 }
 
+/// Each fixed text of `notLookedFor` that the Go reader can give (09c): a
+/// test checks that each one is safe as markdown.
+#[must_use]
+pub fn not_looked_for_texts() -> Vec<String> {
+    let fixed = [
+        CHI_ROUTERS,
+        COBRA_TREES,
+        SYNTAX_ERROR,
+        SECOND_NAME,
+        REFUSED,
+        crate::relations::AMBIGUOUS,
+        crate::patterns::cobra::NOT_FOUND,
+        crate::patterns::cobra::NO_NAME,
+        crate::patterns::net_http::UNREADABLE,
+        crate::patterns::chi::UNREADABLE,
+    ];
+    ALWAYS
+        .iter()
+        .copied()
+        .chain(fixed)
+        .map(str::to_owned)
+        .chain(
+            crate::patterns::PATTERNS
+                .iter()
+                .map(|pattern| ikarita_model::over_the_limit(pattern.id())),
+        )
+        .collect()
+}
+
 fn entry(text: &str, place: Option<Place>) -> NotLookedFor {
     NotLookedFor {
         text: text.to_owned(),

@@ -16,6 +16,7 @@ mod examples {
     pub mod shop_join;
     pub mod shop_levels;
     pub mod shop_pages;
+    pub mod texts;
 }
 
 use examples::harness;

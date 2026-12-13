@@ -95,7 +95,7 @@ fn first_difference(
 /// Each rule of 09e, "Tests", that the files break.
 pub fn problems(map: &Map, files: &[MapFile], repo: &Path) -> Vec<String> {
     let mut found = Vec::new();
-    found.extend(not_looked_for_texts(map));
+    found.extend(super::texts::not_listed(map));
     let paths: HashSet<&str> = files.iter().map(|file| file.path.as_str()).collect();
     let summaries: HashMap<String, String> = page_paths(map)
         .into_iter()
@@ -270,31 +270,6 @@ fn decode(target: &str) -> String {
     String::from_utf8_lossy(&out).into_owned()
 }
 
-/// The rule of the texts of `notLookedFor` (09c): none has `*`, a
-/// backtick, `[`, `]`, `<`, `>`, `\`, `~`, `#`, `|`, a `_` at the start
-/// or at the end of a word, or a text of the form `:word:`.
-pub fn not_looked_for_texts(map: &Map) -> Vec<String> {
-    let mut found = Vec::new();
-    for entry in &map.not_looked_for {
-        let text = &entry.text;
-        let bad_char = text.contains(['*', '`', '[', ']', '<', '>', '\\', '~', '#', '|']);
-        let bad_underscore = text
-            .split(|c: char| c.is_whitespace())
-            .any(|word| word.starts_with('_') || word.ends_with('_'));
-        let pieces: Vec<&str> = text.split(':').collect();
-        let inner = pieces.get(1..pieces.len().saturating_sub(1)).unwrap_or(&[]);
-        let emoji = inner.iter().any(|word| {
-            !word.is_empty() && word.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
-        });
-        if bad_char || bad_underscore || emoji {
-            found.push(format!(
-                "the text of notLookedFor {text:?} is not safe markdown"
-            ));
-        }
-    }
-    found
-}
-
 #[test]
 fn the_checks_of_09e_find_a_broken_file() {
     assert!(byte_rules("a\n").is_empty());
@@ -303,17 +278,4 @@ fn the_checks_of_09e_find_a_broken_file() {
     let paths = HashSet::from(["README.md", "crate/a.md"]);
     let text = "[a](crate/a.md) [b](crate/b.md)\n> [c](nothing.md)\n";
     assert_eq!(links(text, "README.md", &paths, Path::new("/")).len(), 1);
-    let mut map = Map {
-        format: 1,
-        parts: Vec::new(),
-        relations: Vec::new(),
-        not_looked_for: Vec::new(),
-    };
-    for text in ["a *b*", "a :tada: b", "_a b", "a `b`", "ok: a, b"] {
-        map.not_looked_for.push(ikarita_model::NotLookedFor {
-            text: text.to_owned(),
-            place: None,
-        });
-    }
-    assert_eq!(not_looked_for_texts(&map).len(), 4);
 }

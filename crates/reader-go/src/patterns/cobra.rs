@@ -15,10 +15,10 @@ use self::literal::is_cobra;
 use super::{GoPattern, GoUnit};
 
 /// The entry of a child or a parent that cannot be resolved.
-const NOT_FOUND: &str = "cobra subcommands that the map does not find";
+pub(crate) const NOT_FOUND: &str = "cobra subcommands that the map does not find";
 
 /// The entry of a command with no name.
-const NO_NAME: &str = "cobra commands whose Use is not a string literal";
+pub(crate) const NO_NAME: &str = "cobra commands whose Use is not a string literal";
 
 pub(crate) struct CobraCommand;
 
