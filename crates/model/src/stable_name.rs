@@ -26,6 +26,14 @@ pub struct CrateKey {
     folder: Option<Folder>,
 }
 
+/// The qualifier of a data store (02d): a folder, or the `script_name`
+/// of a Durable Object.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum Qualifier {
+    Folder(Folder),
+    Script(String),
+}
+
 /// A value that cannot be in a stable name.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum NameError {
@@ -35,6 +43,9 @@ pub enum NameError {
     EmptySegment,
     /// The text is not a folder in the form of 02d.
     BadFolder(String),
+    /// The text is not a script name that a stable name can hold: it is
+    /// empty, or it has `/`, `:`, `@` or `~`.
+    BadScriptName(String),
 }
 
 impl fmt::Display for NameError {
@@ -42,6 +53,12 @@ impl fmt::Display for NameError {
         match self {
             NameError::EmptyModulePath => formatter.write_str("a module path has no segment"),
             NameError::EmptySegment => formatter.write_str("a module path has an empty segment"),
+            NameError::BadScriptName(text) => {
+                write!(
+                    formatter,
+                    "{text:?} cannot be the script name of a stable name"
+                )
+            }
             NameError::BadFolder(text) => {
                 write!(formatter, "{text:?} is not a folder of the repository")
             }
@@ -114,13 +131,37 @@ impl StableName {
         StableName(format!("{}:{folder}", Kind::GoPackage))
     }
 
-    /// `<kind>:<label>`, or `<kind>:<label>@<qualifier>`. The qualifier
-    /// is a folder or the `script_name` of a Durable Object (02d, 06b).
+    /// `<kind>:<label>`, or `<kind>:<label>@<qualifier>` (02d, 06b).
     #[must_use]
-    pub fn of_store(kind: StoreKind, label: &str, qualifier: Option<&str>) -> Self {
+    pub fn of_store(kind: StoreKind, label: &str, qualifier: Option<Qualifier>) -> Self {
         match qualifier {
             Some(qualifier) => StableName(format!("{kind}:{label}@{qualifier}")),
             None => StableName(format!("{kind}:{label}")),
+        }
+    }
+}
+
+impl Qualifier {
+    /// The qualifier of a `script_name`.
+    ///
+    /// # Errors
+    ///
+    /// `BadScriptName` for an empty name, or a name with `/`, `:`, `@` or
+    /// `~`.
+    pub fn script(name: &str) -> Result<Self, NameError> {
+        if name.is_empty() || name.contains(['/', ':', '@', '~']) {
+            Err(NameError::BadScriptName(name.to_owned()))
+        } else {
+            Ok(Qualifier::Script(name.to_owned()))
+        }
+    }
+}
+
+impl fmt::Display for Qualifier {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Qualifier::Folder(folder) => folder.fmt(formatter),
+            Qualifier::Script(name) => formatter.write_str(name),
         }
     }
 }

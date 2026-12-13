@@ -1,6 +1,6 @@
 //! Each case of the grammar of the stable names (02d).
 
-use super::{CrateKey, Folder, NameError, StableName};
+use super::{CrateKey, Folder, NameError, Qualifier, StableName};
 use crate::values::StoreKind;
 
 fn folder(text: &str) -> Folder {
@@ -148,18 +148,32 @@ fn a_data_store_is_its_kind_and_its_label() {
 
 #[test]
 fn a_data_store_with_a_qualifier_takes_it_after_the_label() {
+    let in_folder = |text: &str| Some(Qualifier::Folder(folder(text)));
     assert_eq!(
-        StableName::of_store(StoreKind::Kv, "CACHE", Some("workers/a")).as_str(),
+        StableName::of_store(StoreKind::Kv, "CACHE", in_folder("workers/a")).as_str(),
         "kv:CACHE@workers/a"
     );
     assert_eq!(
-        StableName::of_store(StoreKind::DurableObject, "Counter", Some("shop-counter")).as_str(),
-        "durable-object:Counter@shop-counter"
-    );
-    assert_eq!(
-        StableName::of_store(StoreKind::Kv, "CACHE", Some(".")).as_str(),
+        StableName::of_store(StoreKind::Kv, "CACHE", in_folder(".")).as_str(),
         "kv:CACHE@."
     );
+    let script = Qualifier::script("shop-counter").expect("a script name");
+    assert_eq!(
+        StableName::of_store(StoreKind::DurableObject, "Counter", Some(script)).as_str(),
+        "durable-object:Counter@shop-counter"
+    );
+}
+
+#[test]
+fn a_script_name_has_no_separator_of_a_stable_name() {
+    assert!(Qualifier::script("shop_counter.v2").is_ok());
+    for bad in ["", "a/b", "a:b", "a@b", "a~b"] {
+        assert_eq!(
+            Qualifier::script(bad),
+            Err(NameError::BadScriptName(bad.to_owned())),
+            "{bad:?}"
+        );
+    }
 }
 
 #[test]

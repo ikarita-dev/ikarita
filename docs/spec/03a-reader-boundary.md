@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:40:50+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -170,8 +170,9 @@ benchmark or a build script that the reader knows).
 [The content of a part](/spec/02b-part-content.md) gives their rules, and
 the files that no part owns.
 
-A reader gives the lists of `Facts` in this order, in byte order of each
-text: `parts` by `name`; `uses` by `from`, then `to`, then `fact`, then
+A reader gives the lists of `Facts` in this order (a text sorts in byte
+order; a machine value sorts in the order of its table in the model):
+`parts` by `name`; `uses` by `from`, then `to`, then `fact`, then
 the path of `place`, then its line (null first), where a fact with
 `toName` comes after each fact with `to` of the same `from` and is sorted
 by the `kind`, then the `name` of `toName`; `notOwned` in byte order;
@@ -243,7 +244,7 @@ prints one line and lets the commit pass with the old map (D73).
 | `MissingCommand` | A reader needs `cargo` or `go`, and the command is not found (D59). `neededFor` names the `Cargo.toml` or `go.mod` that needs it. |
 | `BrokenManifest` | A `Cargo.toml`, a `go.mod` or a Wrangler file cannot be read: it is not valid, `cargo metadata` or `go list -m` refuses it, or a Wrangler file has a value that the reader cannot use (see [The Wrangler reader](/spec/06a-wrangler-reader.md)). The list of parts would be wrong. |
 | `CommandFailed` | `cargo` or `go` fails for a different reason: its output is not valid JSON, it does not stop in 60 seconds, or a call after the first fails. `command` is exactly `cargo metadata`, `go list -m` or `go list`. `folder` is the folder of the run, relative to the root (`.` for the root). |
-| `SameStableName` | Two parts get the same stable name (see [The stable names](/spec/02d-stable-names.md)). |
+| `SameStableName` | Two parts get the same stable name (see [The stable names](/spec/02d-stable-names.md)). `places` holds the `code` place of each of these parts, sorted. |
 | `Internal` | A defect of the tool: for example a reader asks the runner for a forbidden argument. The tool stops with the error `internal` of [The commands: output and messages](/spec/10d-commands-output.md). |
 | `NothingToMap` | No reader recognises a file. The core gives this error, not a reader; it has no field. |
 

@@ -3,8 +3,9 @@
 //! `Span`, `Text`, `Fact`, `EntryPoint`, `Page` and `NotLookedFor` are
 //! those of the map data.
 //!
-//! A reader gives its lists in the order of 03a, in byte order of each
-//! text; `Facts::sort` puts them in that order. The core sorts each list
+//! A reader gives its lists in the order of 03a: a text in byte order, a
+//! machine value in the order of its table in the model; `Facts::sort`
+//! puts them in that order. The core sorts each list
 //! again.
 
 use std::cmp::Ordering;
@@ -161,9 +162,11 @@ fn sort_unique<T: Ord>(list: &mut Vec<T>) {
 }
 
 impl Facts {
-    /// Puts each list in the order of 03a, with no equal items. Two
-    /// parts with the same stable name both stay, so that
-    /// `check_unique_names` can still find them.
+    /// Puts each list in the order of 03a. It removes only equal items:
+    /// keeping the lowest line for each (from, to or toName, fact, file)
+    /// is a rule of the reader (02b), not of this sort. Two parts with the
+    /// same stable name both stay, so that `check_unique_names` can still
+    /// find them.
     pub fn sort(&mut self) {
         for part in &mut self.parts {
             part.sort();
@@ -206,8 +209,8 @@ impl Facts {
 }
 
 /// The order of the target of a `UsesFact` (03a): a stable name before
-/// each shared name; the stable names in byte order; the shared names by
-/// kind, then by name, each in byte order of its text.
+/// each shared name; the stable names in byte order; the shared names in
+/// the order of `SharedName`.
 impl Ord for UsesTarget {
     fn cmp(&self, other: &Self) -> Ordering {
         match (self, other) {
@@ -225,14 +228,11 @@ impl PartialOrd for UsesTarget {
     }
 }
 
-/// By type, kind and name, each in byte order of its text.
+/// By type, kind and name: a machine value in the order of its table in
+/// the spec, a text in byte order.
 impl Ord for SharedName {
     fn cmp(&self, other: &Self) -> Ordering {
-        (self.name_type.as_str(), self.kind.as_str(), &self.name).cmp(&(
-            other.name_type.as_str(),
-            other.kind.as_str(),
-            &other.name,
-        ))
+        (self.name_type, self.kind, &self.name).cmp(&(other.name_type, other.kind, &other.name))
     }
 }
 
@@ -243,13 +243,14 @@ impl PartialOrd for SharedName {
 }
 
 /// The order of `uses` (03a): by `from`, then the target, then `fact` in
-/// byte order of its text, then the place (path, then line, null first).
+/// the order of its table in the spec, then the place (path, then line,
+/// null first).
 impl Ord for UsesFact {
     fn cmp(&self, other: &Self) -> Ordering {
         self.from
             .cmp(&other.from)
             .then_with(|| self.target.cmp(&other.target))
-            .then_with(|| self.fact.as_str().cmp(other.fact.as_str()))
+            .then_with(|| self.fact.cmp(&other.fact))
             .then_with(|| self.place.cmp(&other.place))
     }
 }
@@ -260,13 +261,16 @@ impl PartialOrd for UsesFact {
     }
 }
 
-/// The order of `sharedNames` (03a): by kind, name, place path and place
-/// line, each text in byte order; the type decides last.
+/// The order of `sharedNames` (03a): by kind (in the order of its table
+/// in the spec), name, place path and place line; the type decides last.
 impl Ord for PartSharedName {
     fn cmp(&self, other: &Self) -> Ordering {
-        (self.kind.as_str(), &self.name, &self.place)
-            .cmp(&(other.kind.as_str(), &other.name, &other.place))
-            .then_with(|| self.name_type.as_str().cmp(other.name_type.as_str()))
+        (self.kind, &self.name, &self.place, self.name_type).cmp(&(
+            other.kind,
+            &other.name,
+            &other.place,
+            other.name_type,
+        ))
     }
 }
 

@@ -25,7 +25,7 @@ pub use map::{
 pub use name::NAME;
 pub use path::is_relative_path;
 pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
-pub use stable_name::{CrateKey, Folder, NameError, StableName};
+pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};
 pub use values::{
     FactKind, FactName, Interface, Kind, Output, Program, ReaderId, SharedNameType, StoreKind,
 };

@@ -3,6 +3,7 @@
 //! always present, also when its value is null.
 
 use std::cmp::Ordering;
+use std::collections::HashSet;
 
 use serde::{Deserialize, Deserializer, Serialize};
 
@@ -225,14 +226,23 @@ fn sort_unique<T: Ord>(list: &mut Vec<T>) {
 impl Map {
     /// Puts each list of the map data in the order of the spec, and
     /// removes the equal items where the spec makes them one item (02a,
-    /// 02b, 02c). It also sets `exact` of each relation from its `found`.
+    /// 02b, 02c); in `found`, it keeps only the item with the lowest line
+    /// of each (fact, file, name). It also sets `exact` of each relation
+    /// from its `found`.
     pub fn sort(&mut self) {
         for part in &mut self.parts {
             part.sort();
         }
         self.parts.sort_by(|a, b| a.name.cmp(&b.name));
         for relation in &mut self.relations {
-            sort_unique(&mut relation.found);
+            relation.found.sort();
+            // At most one item for each (fact, file, name): the one with
+            // the lowest line, a null line first (02b). The sort puts it
+            // first among the items of its triple.
+            let mut triples = HashSet::new();
+            relation.found.retain(|found| {
+                triples.insert((found.fact, found.place.path.clone(), found.name.clone()))
+            });
             relation.exact = Relation::exact_from_found(&relation.found);
         }
         self.relations

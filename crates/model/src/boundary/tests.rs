@@ -43,6 +43,8 @@ fn uses_name(from: &str, kind: StoreKind, binding: &str, line: u32) -> UsesFact 
 }
 
 #[test]
+/// A machine value sorts in the order of its table in the spec; a text
+/// sorts in byte order.
 fn uses_sort_by_from_to_fact_and_place_then_the_shared_names() {
     let list = vec![
         uses_name("crate:b", StoreKind::Kv, "CACHE", 1),
@@ -87,7 +89,6 @@ fn uses_sort_by_from_to_fact_and_place_then_the_shared_names() {
                 "Cargo.toml",
                 Some(7)
             ),
-            uses_part("crate:a", "crate:c", FactKind::Path, "src/lib.rs", Some(1)),
             uses_part(
                 "crate:a",
                 "crate:c",
@@ -95,10 +96,11 @@ fn uses_sort_by_from_to_fact_and_place_then_the_shared_names() {
                 "src/lib.rs",
                 Some(3)
             ),
+            uses_part("crate:a", "crate:c", FactKind::Path, "src/lib.rs", Some(1)),
             uses_name("crate:a", StoreKind::D1, "DB", 2),
             uses_name("crate:a", StoreKind::D1, "DB", 9),
-            uses_name("crate:a", StoreKind::DurableObject, "COUNTER", 1),
             uses_name("crate:a", StoreKind::R2, "FILES", 1),
+            uses_name("crate:a", StoreKind::DurableObject, "COUNTER", 1),
             uses_name("crate:b", StoreKind::Kv, "CACHE", 1),
         ]
     );

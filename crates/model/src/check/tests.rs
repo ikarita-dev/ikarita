@@ -1,8 +1,6 @@
 //! The rules of the map data that `Map::check` enforces (02a, 02b, 02c).
 
-use crate::map::{
-    Description, EntryPoint, Fact, Found, Map, NotLookedFor, Page, Place, Span, Text,
-};
+use crate::map::{Description, EntryPoint, Fact, Found, Map, NotLookedFor, Page, Place, Text};
 use crate::stable_name::StableName;
 use crate::tests::example;
 use crate::values::{FactKind, FactName, Interface, Kind, Output};
@@ -99,6 +97,28 @@ fn found_is_never_empty_and_is_sorted() {
         later.place.line = Some(10);
         map.relations[0].found.insert(0, later);
     });
+}
+
+#[test]
+fn found_has_at_most_one_item_for_each_fact_file_and_name() {
+    let found = problem(|map| {
+        let mut later = map.relations[0].found[0].clone();
+        later.place.line = Some(12);
+        map.relations[0].found.push(later);
+    });
+    assert!(found.contains("fact, file and name"), "{found}");
+    let mut map = example::map();
+    let mut other_file = map.relations[0].found[0].clone();
+    other_file.place = Place::line("crates/shop-store/src/lib.rs", 1);
+    map.relations[0].found.push(other_file);
+    map.relations[0].found.sort();
+    assert_eq!(map.check(), Ok(()));
+    let mut map = example::map();
+    let mut other_name = map.relations[2].found[0].clone();
+    other_name.name = Some("FILES".to_owned());
+    other_name.place.line = Some(2);
+    map.relations[2].found.insert(0, other_name);
+    assert_eq!(map.check(), Ok(()));
 }
 
 #[test]
@@ -224,21 +244,6 @@ fn entry_points_and_pages_are_sorted() {
         place: Place::line("crates/shop-store/src/lib.rs", 4),
     };
     problem(|map| map.parts[STORE].pages = vec![page("b.html"), page("a.html")]);
-}
-
-#[test]
-fn a_span_is_only_on_a_module_and_its_lines_are_in_order() {
-    let span = |first, last| Span {
-        path: "crates/shop-store/src/orders.rs".to_owned(),
-        first_line: first,
-        last_line: last,
-    };
-    problem(|map| map.parts[CORE].span = Some(span(1, 2)));
-    problem(|map| map.parts[ORDERS].span = Some(span(3, 2)));
-    let mut map = example::map();
-    map.parts[ORDERS].span = Some(span(2, 3));
-    map.parts[ORDERS].files.clear();
-    assert_eq!(map.check(), Ok(()));
 }
 
 #[test]

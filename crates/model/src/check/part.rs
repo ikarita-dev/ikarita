@@ -15,6 +15,11 @@ pub(super) fn check_part(
 ) -> Result<(), MapProblem> {
     let name = &part.name;
     ensure!(!name.as_str().is_empty(), "a part has an empty name");
+    ensure!(
+        name.as_str().starts_with(&format!("{}:", part.kind)),
+        "{name}: the stable name does not start with its kind {}",
+        part.kind
+    );
     ensure!(!part.label.is_empty(), "{name}: the label is empty");
     match &part.parent {
         None => ensure!(
@@ -78,10 +83,7 @@ pub(super) fn check_part(
     for page in &part.pages {
         check_place(&page.place, name.as_str())?;
     }
-    check_place(&part.code, name.as_str())?;
-    if let Some(span) = &part.span {
-        check_span(part, span)?;
-    }
+    check_code(part)?;
     ensure!(
         strictly_sorted(&part.files),
         "{name}: the files are not sorted"
@@ -133,6 +135,12 @@ fn check_description(part: &Part, description: &Description) -> Result<(), MapPr
         part.kind == Kind::Crate || description.cargo_description.is_none(),
         "{name}: only a crate has a description in Cargo.toml"
     );
+    if let Some(cargo) = &description.cargo_description {
+        ensure!(
+            description.summary == cargo.text,
+            "{name}: the summary is not the description in Cargo.toml"
+        );
+    }
     for text in [&description.doc_comment, &description.cargo_description]
         .into_iter()
         .flatten()
@@ -155,6 +163,30 @@ fn check_text(name: &StableName, text: &Text) -> Result<(), MapProblem> {
     Ok(())
 }
 
+/// The link to the code and the span (02a): a data store has a line; a
+/// crate, a Go module and a Go package have none; a module has a line
+/// exactly when it is written inside a file, and then its span is in the
+/// same file and contains that line.
+fn check_code(part: &Part) -> Result<(), MapProblem> {
+    let name = &part.name;
+    let code = &part.code;
+    check_place(code, name.as_str())?;
+    let line_ok = match part.kind {
+        Kind::Crate | Kind::GoModule | Kind::GoPackage => code.line.is_none(),
+        Kind::Module => code.line.is_some() == part.span.is_some(),
+        Kind::D1 | Kind::R2 | Kind::Kv | Kind::Queue | Kind::DurableObject => code.line.is_some(),
+    };
+    ensure!(
+        line_ok,
+        "{name}: the line of code does not fit a {}",
+        part.kind
+    );
+    if let Some(span) = &part.span {
+        check_span(part, span)?;
+    }
+    Ok(())
+}
+
 fn check_span(part: &Part, span: &Span) -> Result<(), MapProblem> {
     let name = &part.name;
     ensure!(
@@ -162,12 +194,17 @@ fn check_span(part: &Part, span: &Span) -> Result<(), MapProblem> {
         "{name}: only a module has a span"
     );
     ensure!(
-        is_relative_path(&span.path),
-        "{name}: the span has a bad path"
+        span.path == part.code.path,
+        "{name}: the span is not in the file of code"
     );
     ensure!(
         span.first_line >= 1 && span.first_line <= span.last_line,
         "{name}: the lines of the span are not in order"
+    );
+    let line = part.code.line.unwrap_or(0);
+    ensure!(
+        span.first_line <= line && line <= span.last_line,
+        "{name}: the span does not contain the line of code"
     );
     ensure!(
         part.files.is_empty(),
@@ -175,3 +212,6 @@ fn check_span(part: &Part, span: &Span) -> Result<(), MapProblem> {
     );
     Ok(())
 }
+
+#[cfg(test)]
+mod tests;

@@ -201,6 +201,31 @@ fn equal_items_are_one_item() {
 }
 
 #[test]
+fn sort_keeps_the_lowest_line_of_each_fact_file_and_name() {
+    let mut map = example::map();
+    let found = &mut map.relations[2].found;
+    let mut later = found[0].clone();
+    later.place.line = Some(20);
+    let mut whole_file = found[0].clone();
+    whole_file.place.line = None;
+    let mut other_name = found[0].clone();
+    other_name.name = Some("FILES".to_owned());
+    other_name.place.line = Some(30);
+    let mut other_file = found[0].clone();
+    other_file.place = Place::line("crates/shop-store/src/lib.rs", 40);
+    found.extend([later, other_name.clone(), other_file.clone()]);
+    found.insert(0, whole_file.clone());
+    map.sort();
+    assert_eq!(map.relations[2].found, [other_file, whole_file, other_name]);
+    let mut map = example::map();
+    let mut later = map.relations[0].found[0].clone();
+    later.place.line = Some(20);
+    map.relations[0].found.insert(0, later);
+    map.sort();
+    assert_eq!(map, example::map());
+}
+
+#[test]
 fn sort_sets_exact_from_found() {
     let mut map: Map = example::map();
     map.relations[1].exact = true;

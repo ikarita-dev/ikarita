@@ -4,7 +4,7 @@
 //! path and line. The reader of the map data refuses data that breaks
 //! one of them.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fmt;
 
 use crate::map::{FORMAT, Map, Part, Place, Relation};
@@ -160,7 +160,12 @@ fn check_relation(
         relation.exact == Relation::exact_from_found(&relation.found),
         "the relation {from} -> {to} has a wrong exact"
     );
+    let mut triples = HashSet::new();
     for found in &relation.found {
+        ensure!(
+            triples.insert((found.fact, &found.place.path, &found.name)),
+            "the relation {from} -> {to} has two items of found with the same fact, file and name"
+        );
         check_place(&found.place, from.as_str())?;
         let named = found.name.as_ref().is_some_and(|name| !name.is_empty());
         let binding = found.fact == FactKind::Binding;

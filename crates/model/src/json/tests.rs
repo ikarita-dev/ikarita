@@ -187,3 +187,11 @@ fn map_data_that_breaks_a_rule_of_the_model_is_refused() {
     let json = map.to_json();
     assert!(matches!(Map::from_json(&json), Err(ReadError::Invalid(_))));
 }
+
+#[test]
+fn a_document_with_cr_lf_is_read_and_written_again_with_lf_only() {
+    let crlf = spec_example().replace('\n', "\r\n");
+    let read = Map::from_json(&crlf).expect("the reader is lenient on the line ends");
+    assert_eq!(read, example::map());
+    assert_eq!(read.to_json(), spec_example());
+}
