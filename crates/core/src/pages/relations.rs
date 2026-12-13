@@ -18,11 +18,15 @@ const NONE_AT_THIS_LEVEL: &str = "None at this level.";
 /// The items of "Entry points and pages" (D33, D43): the entry points,
 /// then the pages, of the part and of each part inside it.
 pub(crate) fn entry_points(pages: &Pages, part: &Part, path: &str) -> Vec<String> {
-    let mut owners = vec![part];
+    // Only the parts with an entry point or a page below them are walked.
+    let mut owners: Vec<&Part> = Vec::new();
+    if pages.has_items(&part.name) {
+        owners.push(part);
+    }
     let mut at = 0;
     while let Some(owner) = owners.get(at) {
         let inside = pages.children(&owner.name);
-        owners.extend(inside.iter().copied());
+        owners.extend(inside.iter().copied().filter(|p| pages.has_items(&p.name)));
         at += 1;
     }
     let mut points: Vec<_> = owners

@@ -200,3 +200,33 @@ fn the_pages_of_a_large_level_are_fast() {
     assert_eq!(files.len(), 10_003);
     assert!(took < LARGE_LIMIT, "it took {took:?}");
 }
+
+#[test]
+fn the_entry_point_of_a_deep_part_is_on_the_page_of_each_part_above() {
+    // A chain of 64 modules; the deepest one has an entry point.
+    let names: Vec<String> = (1..=64)
+        .map(|depth| format!("module:a::{}", vec!["m"; depth].join("::")))
+        .collect();
+    let mut maker = MapMaker::new().tops(&["crate:a"]);
+    let mut parent = "crate:a".to_owned();
+    for name in &names {
+        maker = maker.inside(&parent, &[name.as_str()]);
+        parent.clone_from(name);
+    }
+    let map = maker
+        .with(&parent, |part| {
+            part.entry_points.push(ikarita_model::EntryPoint {
+                interface: ikarita_model::Interface::Rest,
+                label: "GET /deep".to_owned(),
+                pattern: "axum-route".to_owned(),
+                place: ikarita_model::Place::line("src/lib.rs", 9),
+            });
+        })
+        .build();
+    let files = map_files(&map, "0.0.0");
+    let paths = page_paths(&map);
+    for (_, path) in &paths {
+        let page = file(&files, path);
+        assert!(page.contains("`GET /deep`"), "{path}");
+    }
+}
