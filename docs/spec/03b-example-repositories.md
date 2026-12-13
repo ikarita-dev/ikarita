@@ -4,7 +4,7 @@ title: "ikarita v0 spec — adding a reader and the example repositories"
 description: "Specifies how a contributor adds a reader after v0, and the example repositories that test each reader, each pattern and the core."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:59:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T15:58:30+09:00" }
 ---
 
 This file specifies how a contributor adds a reader after v0, and the
@@ -262,6 +262,12 @@ It must cover these cases:
   is a Cargo dependency, so level 1 has exactly 140 relations;
 - Go modules with no root package, so with no description (D112).
 
+Its entry points are these, and no other: `Worker fetch` of `fleet-api`,
+`fleet-dispatch` and `fleet-webhooks` (in each root file); `Desktop
+command list_trips` and `Desktop command move_trip` (module
+`fleet-admin::handlers`); `CLI fleet assign` and `CLI fleet status` (module
+`fleet-cli::routes`, with the clap root `#[command(name = "fleet")]`).
+
 ## example-fleet-before
 
 `example-fleet-before` differs from `example-fleet` in these ways, and in
@@ -278,7 +284,9 @@ no other (D153):
 3. **Three changed crates.**
    - `fleet-billing`: the root doc comment of `src/lib.rs` is different.
    - `fleet-routing`: its `Cargo.toml` has no dependency on `fleet-geo`,
-     and no module of it names `fleet_geo`. So the line `fleet-routing` →
+     and no module of it names `fleet_geo`: in `example-fleet`, the line
+     `use fleet_geo::Unit as GeoUnit;` comes after the last `use` line of
+     `src/service.rs`, and each other line of the crate is the same. So the line `fleet-routing` →
      `fleet-geo` is new in the pair.
    - `fleet-api`: one line of the body of its root file `src/lib.rs` is
      different; its doc comment is the same.
