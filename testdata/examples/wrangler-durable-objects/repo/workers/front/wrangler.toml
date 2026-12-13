@@ -17,3 +17,9 @@ script_name = "billing"
 [[durable_objects.bindings]]
 name = "SESSIONS"
 class_name = "Session"
+
+# The class Cart of the Worker cart, by its top-level name.
+[[durable_objects.bindings]]
+name = "CARTS_LIVE"
+class_name = "Cart"
+script_name = "cart"

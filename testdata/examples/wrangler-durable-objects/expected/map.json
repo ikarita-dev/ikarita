@@ -53,6 +53,10 @@
           "value": "CARTS"
         },
         {
+          "name": "binding",
+          "value": "CARTS_LIVE"
+        },
+        {
           "name": "class-name",
           "value": "Cart"
         },
