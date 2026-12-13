@@ -109,6 +109,58 @@ impl<'a> Graph<'a> {
     }
 }
 
+/// The walk of the indirect parts, with buffers that each walk uses
+/// again, so that a level does not make two lists of its size for each
+/// part.
+struct Walk {
+    /// The number of the last walk that reached each box.
+    seen: Vec<usize>,
+    walks: usize,
+    round: Vec<usize>,
+    next: Vec<usize>,
+}
+
+impl Walk {
+    fn new(boxes: usize) -> Self {
+        Walk {
+            seen: vec![0; boxes],
+            walks: 0,
+            round: Vec::new(),
+            next: Vec::new(),
+        }
+    }
+
+    /// The number of parts at depth 2 or more from the box (07b): the
+    /// same count as `Graph::depths` gives, with no list of depths.
+    fn indirect(&mut self, graph: &Graph, at: usize, against: bool) -> usize {
+        let edges = if against { &graph.used_by } else { &graph.uses };
+        self.walks += 1;
+        let walk = self.walks;
+        self.seen[at] = walk;
+        self.round.clear();
+        self.round.push(at);
+        let mut depth = 0;
+        let mut count = 0;
+        while !self.round.is_empty() {
+            depth += 1;
+            self.next.clear();
+            for &from in &self.round {
+                for &(other, _) in &edges[from] {
+                    if self.seen[other] != walk {
+                        self.seen[other] = walk;
+                        self.next.push(other);
+                        if depth >= 2 {
+                            count += 1;
+                        }
+                    }
+                }
+            }
+            std::mem::swap(&mut self.round, &mut self.next);
+        }
+        count
+    }
+}
+
 /// The neighbours of each part of one level (the parts whose parent is
 /// its open part).
 pub(crate) fn of_level(level: &Level) -> Vec<Neighbours> {
@@ -119,13 +171,7 @@ pub(crate) fn of_level(level: &Level) -> Vec<Neighbours> {
         direct: line.direct.clone(),
         inside_count: line.inside_count,
     };
-    // The number of parts at depth 2 or more.
-    let indirect = |depths: Vec<Option<usize>>| {
-        depths
-            .into_iter()
-            .filter(|depth| depth.is_some_and(|depth| depth >= 2))
-            .count()
-    };
+    let mut walk = Walk::new(graph.names.len());
     level
         .parts
         .iter()
@@ -141,8 +187,8 @@ pub(crate) fn of_level(level: &Level) -> Vec<Neighbours> {
                 part: part.clone(),
                 uses,
                 used_by,
-                indirect_uses: indirect(graph.depths(&[at], false)),
-                indirect_used_by: indirect(graph.depths(&[at], true)),
+                indirect_uses: walk.indirect(&graph, at, false),
+                indirect_used_by: walk.indirect(&graph, at, true),
             })
         })
         .collect()

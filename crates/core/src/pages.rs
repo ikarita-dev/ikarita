@@ -2,6 +2,7 @@
 //! file of the folder `docs/<name>/`, made in memory from the map data.
 //! The core writes no file: it gives each file as a path and bytes.
 
+mod index;
 mod levels;
 mod mermaid;
 mod names;
@@ -17,6 +18,7 @@ use ikarita_model::{Map, NAME, Part, Relation, StableName};
 
 use crate::levels::{Level, levels};
 use crate::neighbours::{Neighbours, of_level};
+use index::LevelIndex;
 use names::PagePaths;
 
 /// The version of the format of the pages, `x-<name>-format` (D113). It
@@ -43,7 +45,8 @@ pub fn map_folder() -> String {
 /// tool, for `x-<name>-version` of the README (D154).
 #[must_use]
 pub fn map_files(map: &Map, version: &str) -> Vec<MapFile> {
-    let pages = Pages::new(map);
+    let all = levels(map, None);
+    let pages = Pages::new(map, &all);
     let mut files = Vec::with_capacity(map.parts.len() + 2);
     files.push(MapFile {
         path: ".gitattributes".to_owned(),
@@ -99,7 +102,9 @@ pub(crate) struct Pages<'a> {
     /// The parts directly inside each part, by stable name.
     children: HashMap<&'a StableName, Vec<&'a Part>>,
     relations: HashMap<(&'a StableName, &'a StableName), &'a Relation>,
-    pub levels: Vec<Level>,
+    pub levels: &'a [Level],
+    /// The index of each level, in the order of the levels.
+    indexes: Vec<LevelIndex<'a>>,
     /// The number of the level that each part is on.
     level_of: HashMap<StableName, usize>,
     /// The number of the level of each open part.
@@ -108,7 +113,7 @@ pub(crate) struct Pages<'a> {
 }
 
 impl<'a> Pages<'a> {
-    fn new(map: &'a Map) -> Self {
+    fn new(map: &'a Map, levels: &'a [Level]) -> Self {
         let parts: HashMap<&StableName, &Part> = map.parts.iter().map(|p| (&p.name, p)).collect();
         let paths = PagePaths::new(&parts);
         let mut children: HashMap<&StableName, Vec<&Part>> = HashMap::new();
@@ -123,7 +128,7 @@ impl<'a> Pages<'a> {
             .iter()
             .map(|relation| ((&relation.from, &relation.to), relation))
             .collect();
-        let levels = levels(map, None);
+        let indexes = levels.iter().map(LevelIndex::new).collect();
         let mut level_of = HashMap::new();
         let mut inside = HashMap::new();
         let mut neighbours = HashMap::new();
@@ -145,6 +150,7 @@ impl<'a> Pages<'a> {
             children,
             relations,
             levels,
+            indexes,
             level_of,
             inside,
             neighbours,
@@ -172,12 +178,12 @@ impl<'a> Pages<'a> {
     }
 
     /// The level that the part is on: the level of its parent, or level 1.
-    pub(crate) fn level_of(&self, name: &StableName) -> Option<&Level> {
-        self.level_of.get(name).map(|at| &self.levels[*at])
+    pub(crate) fn level_of(&self, name: &StableName) -> Option<&LevelIndex<'a>> {
+        self.level_of.get(name).map(|at| &self.indexes[*at])
     }
 
     /// The level of the inside of a part with parts inside.
-    pub(crate) fn inside(&self, name: &StableName) -> Option<&Level> {
+    pub(crate) fn inside(&self, name: &StableName) -> Option<&'a Level> {
         self.inside.get(name).map(|at| &self.levels[*at])
     }
 

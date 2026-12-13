@@ -1,7 +1,9 @@
 //! The tests of the pages on map data made in the test. The four pages of
 //! `example-shop` that the spec gives are compared in the example tests.
 
-use ikarita_model::{FactKind, Map};
+use std::time::{Duration, Instant};
+
+use ikarita_model::{FactKind, Map, StableName};
 
 use super::{MapFile, map_files, page_paths};
 use crate::tests::maps::MapMaker;
@@ -143,4 +145,58 @@ fn the_paths_of_the_pages_are_by_part() {
             ("module:a::y", "crate/a/y.md"),
         ]
     );
+}
+
+/// One crate with 10 000 modules on one level and 40 000 relations:
+/// module `i` uses the modules `i + 1` to `i + 4`, so module 0 reaches
+/// each module of the level.
+fn large() -> Map {
+    const MODULES: usize = 10_000;
+    let names: Vec<String> = (0..MODULES).map(|n| format!("module:a::m{n:05}")).collect();
+    let refs: Vec<&str> = names.iter().map(String::as_str).collect();
+    let mut map = MapMaker::new()
+        .tops(&["crate:a"])
+        .inside("crate:a", &refs)
+        .map;
+    for from in 0..MODULES {
+        for to in from + 1..(from + 5).min(MODULES) {
+            map.relations.push(ikarita_model::Relation {
+                from: StableName::from_text(&names[from]),
+                to: StableName::from_text(&names[to]),
+                exact: false,
+                found: vec![ikarita_model::Found {
+                    fact: FactKind::UseLine,
+                    place: ikarita_model::Place::line("a.rs", 1),
+                    name: None,
+                }],
+            });
+        }
+    }
+    map.sort();
+    map
+}
+
+/// The pages of the large level, in a release build, take less than
+/// this: a limit far above the time that the build measures (about 0.5
+/// s), so that the test is never flaky. A debug build is about ten times
+/// slower, so it has a limit ten times higher.
+const LARGE_LIMIT: Duration = if cfg!(debug_assertions) {
+    Duration::from_secs(60)
+} else {
+    Duration::from_secs(5)
+};
+
+#[test]
+fn the_pages_of_a_large_level_are_fast() {
+    let map = large();
+    assert_eq!(map.relations.len(), 39_990);
+    let started = Instant::now();
+    let files = map_files(&map, "0.0.0");
+    let took = started.elapsed();
+    eprintln!(
+        "{} map files of a level of 10 000 parts took {took:?}",
+        files.len()
+    );
+    assert_eq!(files.len(), 10_003);
+    assert!(took < LARGE_LIMIT, "it took {took:?}");
 }

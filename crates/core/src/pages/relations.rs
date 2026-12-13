@@ -9,7 +9,7 @@ use super::readme::count;
 use super::text::{code_link, code_span};
 use super::words::{interface_word, relation_fact_word};
 use super::{Blocks, Pages};
-use crate::levels::{Level, LevelLine};
+use crate::levels::LevelLine;
 use crate::neighbours::Neighbour;
 
 /// The text of a section with no item at this level.
@@ -99,7 +99,7 @@ pub(crate) fn uses_and_used_by(pages: &Pages, part: &Part, path: &str, blocks: &
                 } else {
                     (&other.part, &part.name)
                 };
-                let line = level.and_then(|level| find_line(level, from, to));
+                let line = level.and_then(|level| level.line(from, to));
                 relation_item(pages, path, other, line)
             })
             .collect();
@@ -111,13 +111,6 @@ pub(crate) fn uses_and_used_by(pages: &Pages, part: &Part, path: &str, blocks: &
             ));
         }
     }
-}
-
-/// The line of the level from `from` to `to`.
-fn find_line<'a>(level: &'a Level, from: &StableName, to: &StableName) -> Option<&'a LevelLine> {
-    level
-        .lines_of_now()
-        .find(|line| &line.from == from && &line.to == to)
 }
 
 /// `- <link> · <exact or approximate> · <how> · <code link>`.
@@ -177,12 +170,6 @@ pub(crate) fn neighbours(pages: &Pages, part: &Part) -> String {
         return too_many_neighbours();
     }
     let path = |name: &StableName| pages.path(name);
-    let outside = |name: &StableName| {
-        level
-            .boxes
-            .iter()
-            .any(|item| &item.part == name && item.band.is_outside())
-    };
     let mut names: Vec<&StableName> = item
         .uses
         .iter()
@@ -200,12 +187,8 @@ pub(crate) fn neighbours(pages: &Pages, part: &Part) -> String {
         Some(PictureBox {
             part: pages.part(name)?,
             path: path(name),
-            class: outside(name).then_some(Class::Outside),
+            class: level.is_outside(name).then_some(Class::Outside),
         })
     }));
-    let lines: Vec<&LevelLine> = level
-        .lines_of_now()
-        .filter(|line| line.from == part.name || line.to == part.name)
-        .collect();
-    picture(boxes, None, &lines, &path)
+    picture(boxes, None, level.lines_of(&part.name), &path)
 }
