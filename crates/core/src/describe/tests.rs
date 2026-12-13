@@ -96,3 +96,24 @@ fn a_data_store_always_has_no_description() {
     store.doc_comment = Some(text("A text.", "wrangler.toml", 1, 1));
     assert_eq!(description(&store), None);
 }
+
+#[test]
+fn an_empty_first_sentence_makes_the_doc_comment_null() {
+    for raw in ["#", "# ", "![](logo.svg)", "[](x)"] {
+        let mut module = part("module:a::b", Kind::Module, "src/b.rs");
+        module.doc_comment = Some(text(raw, "src/b.rs", 1, 1));
+        assert_eq!(description(&module), None, "{raw:?}");
+    }
+}
+
+#[test]
+fn a_doc_comment_that_starts_with_a_list_stays() {
+    let mut module = part("module:a::b", Kind::Module, "src/b.rs");
+    module.doc_comment = Some(text("- Reads the file. Then.\n- Writes.", "src/b.rs", 1, 2));
+    let made = description(&module).expect("a description");
+    assert_eq!(made.summary, "Reads the file.");
+    assert_eq!(
+        made.doc_comment.map(|t| t.text).as_deref(),
+        Some("- Reads the file. Then.\n- Writes.")
+    );
+}

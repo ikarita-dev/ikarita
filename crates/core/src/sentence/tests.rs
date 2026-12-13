@@ -67,7 +67,34 @@ fn no_paragraph_text_is_null() {
     assert_eq!(first(""), None);
     assert_eq!(first("\n\n"), None);
     assert_eq!(first("```\ncode only\n```"), None);
-    assert_eq!(first("- a list first"), None);
+}
+
+#[test]
+fn an_empty_first_sentence_is_null() {
+    assert_eq!(first("#"), None);
+    assert_eq!(first("# "), None);
+    assert_eq!(first("![](logo.svg)"), None);
+    assert_eq!(first("[](x)"), None);
+    assert_eq!(first("![](logo.svg)\n\nMore text."), None);
+}
+
+#[test]
+fn a_list_as_the_first_block_gives_the_text_of_its_first_item() {
+    is("- a list first", "a list first");
+    is("# Title\n\n* First item. More.\n* Second.", "First item.");
+    is("1. One\n   two lines\n2. Next", "One two lines");
+    is("  + [Link](x) item", "Link item");
+}
+
+#[test]
+fn nested_brackets_and_parentheses_of_links() {
+    assert_eq!(remove_link_targets("[![b](i.svg)](l)"), "b");
+    assert_eq!(remove_link_targets("[a](https://x/(b)) c"), "a c");
+    assert_eq!(remove_link_targets("[a [b] c](t) d"), "a [b] c d");
+    is(
+        "See [![badge](i.svg)](https://x.example/(a)). Then",
+        "See badge.",
+    );
 }
 
 #[test]

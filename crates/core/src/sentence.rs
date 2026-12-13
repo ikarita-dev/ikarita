@@ -11,22 +11,25 @@ const ABBREVIATIONS: &[&str] = &[
     "e.g", "i.e", "etc", "vs", "cf", "approx", "incl", "no", "fig", "mr", "mrs", "dr", "st",
 ];
 
-/// The first sentence, or `None` when the text has no paragraph text (then
-/// the doc comment counts as null).
+/// The first sentence, or `None` when the text has no paragraph text or
+/// the sentence is empty (then the doc comment counts as null).
 pub(crate) fn first_sentence(text: &str) -> Option<String> {
     let lines: Vec<&str> = text.split('\n').collect();
-    let paragraph = match first_paragraph(&lines)? {
-        Start::Heading(heading) => return Some(heading),
-        Start::Paragraph(lines) => lines,
+    let sentence = match first_paragraph(&lines)? {
+        Start::Heading(heading) => heading,
+        Start::Paragraph(lines) => {
+            let joined = lines
+                .iter()
+                .map(|line| line.trim())
+                .collect::<Vec<_>>()
+                .join(" ");
+            let plain: Vec<char> = remove_link_targets(&joined).chars().collect();
+            let end = sentence_end(&plain).unwrap_or(plain.len());
+            plain[..end].iter().collect()
+        }
     };
-    let joined = paragraph
-        .iter()
-        .map(|line| line.trim())
-        .collect::<Vec<_>>()
-        .join(" ");
-    let plain: Vec<char> = remove_link_targets(&joined).chars().collect();
-    let end = sentence_end(&plain).unwrap_or(plain.len());
-    Some(plain[..end].iter().collect())
+    let sentence = sentence.trim();
+    (!sentence.is_empty()).then(|| sentence.to_owned())
 }
 
 /// What step 2 and step 3 find: the text of the first heading when only
@@ -52,17 +55,32 @@ fn fence(line: &str) -> Option<&'static str> {
         .find(|marker| line.starts_with(marker))
 }
 
-/// A list item: `- `, `* `, `+ `, or a number and `. `.
-fn is_list_item(line: &str) -> bool {
+/// The text of a list item without its marker (`- `, `* `, `+ `, or a
+/// number and `. `), or `None` when the line is not a list item.
+fn list_item_text(line: &str) -> Option<&str> {
     let line = line.trim_start();
-    if ["- ", "* ", "+ "]
+    if let Some(text) = ["- ", "* ", "+ "]
         .iter()
-        .any(|start| line.starts_with(start))
+        .find_map(|marker| line.strip_prefix(marker))
     {
-        return true;
+        return Some(text);
     }
     let digits = line.len() - line.trim_start_matches(|c: char| c.is_ascii_digit()).len();
-    digits > 0 && line[digits..].starts_with(". ")
+    if digits > 0 {
+        line[digits..].strip_prefix(". ")
+    } else {
+        None
+    }
+}
+
+fn is_list_item(line: &str) -> bool {
+    list_item_text(line).is_some()
+}
+
+/// True when the line ends a paragraph: an empty line, a code block, a
+/// heading or a list item.
+fn ends_paragraph(line: &str) -> bool {
+    is_empty(line) || fence(line).is_some() || is_heading(line) || is_list_item(line)
 }
 
 fn first_paragraph<'a>(lines: &[&'a str]) -> Option<Start<'a>> {
@@ -96,18 +114,18 @@ fn first_paragraph<'a>(lines: &[&'a str]) -> Option<Start<'a>> {
             at = (at + 1).min(lines.len());
             continue;
         }
-        let paragraph: Vec<&str> = lines[at..]
-            .iter()
-            .take_while(|line| {
-                !is_empty(line) && fence(line).is_none() && !is_heading(line) && !is_list_item(line)
-            })
-            .copied()
-            .collect();
-        return if paragraph.is_empty() {
-            None
-        } else {
-            Some(Start::Paragraph(paragraph))
+        // A list as the first block: the text of its first item.
+        let (first, rest) = match list_item_text(lines[at]) {
+            Some(text) => (text, at + 1),
+            None => (lines[at], at + 1),
         };
+        let mut paragraph = vec![first];
+        paragraph.extend(
+            lines[rest..]
+                .iter()
+                .take_while(|line| !ends_paragraph(line)),
+        );
+        return Some(Start::Paragraph(paragraph));
     }
 }
 

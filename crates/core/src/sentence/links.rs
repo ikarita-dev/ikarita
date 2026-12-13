@@ -45,31 +45,39 @@ fn code_span(chars: &[char], open: usize) -> Option<(String, usize)> {
     Some((chars[open..=close].iter().collect(), close + 1))
 }
 
-/// The `]` of the `[` at `open`, with no `[` between them.
-fn closing_bracket(chars: &[char], open: usize) -> Option<usize> {
-    let close = find(chars, open + 1, ']')?;
-    if chars[open + 1..close].contains(&'[') {
-        None
-    } else {
-        Some(close)
+/// The position of the `close` that matches the `open` at `at`, with a
+/// count of the depth, so that pairs inside are skipped.
+fn matching(chars: &[char], at: usize, open: char, close: char) -> Option<usize> {
+    let mut depth = 0usize;
+    for (offset, c) in chars.get(at..)?.iter().enumerate() {
+        if *c == open {
+            depth += 1;
+        } else if *c == close {
+            depth -= 1;
+            if depth == 0 {
+                return Some(at + offset);
+            }
+        }
     }
+    None
 }
 
-/// `[text](target)` or `[text][ref]`: the text.
+/// `[text](target)` or `[text][ref]`: the text, with the targets of the
+/// links inside it removed too.
 fn link(chars: &[char], open: usize) -> Option<(String, usize)> {
-    let close = closing_bracket(chars, open)?;
+    let close = matching(chars, open, '[', ']')?;
     let text: String = chars[open + 1..close].iter().collect();
     let end = match chars.get(close + 1) {
-        Some('(') => find(chars, close + 2, ')')?,
-        Some('[') => find(chars, close + 2, ']')?,
+        Some('(') => matching(chars, close + 1, '(', ')')?,
+        Some('[') => matching(chars, close + 1, '[', ']')?,
         _ => return None,
     };
-    Some((text, end + 1))
+    Some((remove_link_targets(&text), end + 1))
 }
 
 /// `` [`Name`] ``: the code span.
 fn code_link(chars: &[char], open: usize) -> Option<(String, usize)> {
-    let close = closing_bracket(chars, open)?;
+    let close = matching(chars, open, '[', ']')?;
     let inner = &chars[open + 1..close];
     let code = inner.len() >= 2 && inner[0] == '`' && inner[inner.len() - 1] == '`';
     code.then(|| (inner.iter().collect(), close + 1))
