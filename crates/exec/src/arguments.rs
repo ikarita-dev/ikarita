@@ -75,3 +75,6 @@ fn flag_name(arg: &str) -> Option<&str> {
 fn internal(message: String) -> RunError {
     RunError::Internal { message }
 }
+
+#[cfg(test)]
+mod tests;

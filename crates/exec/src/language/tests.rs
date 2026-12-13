@@ -158,31 +158,13 @@ fn a_command_that_fails_gives_its_output() {
 #[test]
 fn a_missing_command_is_missing_command() {
     let setup = Setup::new();
-    let runner = setup.runner();
-    assert_eq!(
-        run(&runner, Program::Cargo, CARGO, "."),
-        Err(RunError::MissingCommand {
-            command: Program::Cargo
-        })
-    );
-    assert_eq!(
-        run(&runner, Program::Go, &["list"], "."),
-        Err(RunError::MissingCommand {
-            command: Program::Go
-        })
-    );
-}
-
-#[test]
-fn a_command_on_no_path_is_missing_command() {
-    let setup = Setup::new();
-    let runner = LanguageRunner::with_path(setup.tree.path().to_path_buf(), None);
-    assert_eq!(
-        run(&runner, Program::Go, &["list"], "."),
-        Err(RunError::MissingCommand {
-            command: Program::Go
-        })
-    );
+    let no_path = LanguageRunner::with_path(setup.tree.path().to_path_buf(), None);
+    for runner in [setup.runner(), no_path] {
+        for (command, args) in [(Program::Cargo, CARGO), (Program::Go, &["list"][..])] {
+            let missing = Err(RunError::MissingCommand { command });
+            assert_eq!(run(&runner, command, args, "."), missing);
+        }
+    }
 }
 
 fn internal(message: &str) -> Result<RunOutput, RunError> {
@@ -195,42 +177,15 @@ fn internal(message: &str) -> Result<RunOutput, RunError> {
 fn a_forbidden_argument_of_go_list_is_internal_and_starts_nothing() {
     let setup = Setup::new();
     setup.program("go", &setup.mark());
-    let runner = setup.runner();
-    let cases: &[(&[&str], &str)] = &[
-        (
-            &["list", "-export"],
-            "forbidden argument -export for go list",
+    assert_eq!(
+        run(
+            &setup.runner(),
+            Program::Go,
+            &["list", "-m", "-toolexec=vet"],
+            "."
         ),
-        (
-            &["list", "-json", "-compiled"],
-            "forbidden argument -compiled for go list",
-        ),
-        (
-            &["list", "-toolexec=vet"],
-            "forbidden argument -toolexec=vet for go list",
-        ),
-        (
-            &["list", "-toolexec", "vet"],
-            "forbidden argument -toolexec for go list",
-        ),
-        (
-            &["list", "--export"],
-            "forbidden argument --export for go list",
-        ),
-        (
-            &["list", "-m", "-export=true"],
-            "forbidden argument -export=true for go list -m",
-        ),
-        (&["build", "./..."], "forbidden argument build for go"),
-        (&[], "missing argument list for go"),
-    ];
-    for (args, message) in cases {
-        assert_eq!(
-            run(&runner, Program::Go, args, "."),
-            internal(message),
-            "{args:?}"
-        );
-    }
+        internal("forbidden argument -toolexec=vet for go list -m")
+    );
     assert!(!setup.started());
 }
 
@@ -238,33 +193,15 @@ fn a_forbidden_argument_of_go_list_is_internal_and_starts_nothing() {
 fn a_missing_argument_of_cargo_metadata_is_internal_and_starts_nothing() {
     let setup = Setup::new();
     setup.program("cargo", &setup.mark());
-    let runner = setup.runner();
-    let cases: &[(&[&str], &str)] = &[
-        (
-            &["metadata", "--offline"],
-            "missing argument --no-deps for cargo metadata",
-        ),
-        (
+    assert_eq!(
+        run(
+            &setup.runner(),
+            Program::Cargo,
             &["metadata", "--no-deps"],
-            "missing argument --offline for cargo metadata",
+            "."
         ),
-        (
-            &["metadata"],
-            "missing argument --no-deps for cargo metadata",
-        ),
-        (
-            &["build", "--no-deps", "--offline"],
-            "forbidden argument build for cargo",
-        ),
-        (&[], "missing argument metadata for cargo"),
-    ];
-    for (args, message) in cases {
-        assert_eq!(
-            run(&runner, Program::Cargo, args, "."),
-            internal(message),
-            "{args:?}"
-        );
-    }
+        internal("missing argument --offline for cargo metadata")
+    );
     assert!(!setup.started());
 }
 
