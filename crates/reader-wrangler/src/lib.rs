@@ -25,6 +25,10 @@ use crate::entry::REPLACED;
 use crate::stores::WranglerFile;
 use crate::tree::Node;
 
+/// The largest Wrangler file that the reader reads, in bytes: 10 MB (06a).
+/// A real Wrangler file has a few KB.
+pub(crate) const LIMIT: usize = 10_000_000;
+
 /// The Wrangler reader (06a). Its identifier is `wrangler`.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct WranglerReader;
@@ -40,7 +44,7 @@ impl Reader for WranglerReader {
 
     fn read(&self, tree: &Tree, _run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
         read_files(&tree.files, &|path| {
-            std::fs::read(tree.root.join(path)).map_err(|error| ReaderError::Internal {
+            read_at_most(&tree.root.join(path)).map_err(|error| ReaderError::Internal {
                 message: format!("{path} cannot be read: {error}"),
             })
         })
@@ -86,6 +90,17 @@ fn read_files(
     Ok(facts)
 }
 
+/// The bytes of a file, but at most one byte over the limit, so that a
+/// huge file is never read whole.
+fn read_at_most(path: &std::path::Path) -> std::io::Result<Vec<u8>> {
+    use std::io::Read;
+    let mut bytes = Vec::new();
+    std::fs::File::open(path)?
+        .take(LIMIT as u64 + 1)
+        .read_to_end(&mut bytes)?;
+    Ok(bytes)
+}
+
 /// The tree of one Wrangler file (06a, "The parse").
 fn parse_file(path: &str, bytes: &[u8]) -> Result<Node, ReaderError> {
     let broken = |line, message: &str| ReaderError::BrokenManifest {
@@ -93,6 +108,9 @@ fn parse_file(path: &str, bytes: &[u8]) -> Result<Node, ReaderError> {
         line,
         message: message.to_owned(),
     };
+    if bytes.len() > LIMIT {
+        return Err(broken(None, "it is larger than 10000000 bytes (10 MB)"));
+    }
     let bytes = bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(bytes);
     let text = std::str::from_utf8(bytes).map_err(|_| broken(None, "it is not UTF-8 text"))?;
     if path.ends_with(".toml") {

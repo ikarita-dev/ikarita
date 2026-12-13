@@ -278,3 +278,57 @@ fn a_cycle_of_cargo_dependencies_ends() {
     };
     assert_eq!(join(rust, wrangler).0, ["crate:x d1:db DB x/src/lib.rs"]);
 }
+
+#[test]
+fn five_hundred_workers_that_use_one_library_join_one_time_for_each_name() {
+    let mut parts = vec![code_part("crate:lib", Kind::Crate, "crates/lib", None)];
+    let mut uses = Vec::new();
+    let mut stores = Vec::new();
+    for n in 0..500 {
+        let worker = format!("crate:w{n}");
+        parts.push(code_part(
+            &worker,
+            Kind::Crate,
+            &format!("workers/w{n}"),
+            None,
+        ));
+        uses.push(dependency(&worker, "crate:lib"));
+        stores.push(store(
+            &format!("d1:db-{n}"),
+            Kind::D1,
+            &[("DB", &format!("workers/w{n}/wrangler.toml"), 1)],
+        ));
+    }
+    for line in 0..200 {
+        let mut fact = binding("crate:lib", StoreKind::D1, "DB", "crates/lib/src/lib.rs");
+        fact.place = Place::line("crates/lib/src/lib.rs", line + 1);
+        uses.push(fact);
+    }
+    let rust = Facts {
+        parts,
+        uses,
+        ..Facts::default()
+    };
+    let wrangler = Facts {
+        parts: stores,
+        ..Facts::default()
+    };
+    let all = [
+        ReaderFacts {
+            reader: ReaderId::Rust,
+            facts: rust,
+        },
+        ReaderFacts {
+            reader: ReaderId::Wrangler,
+            facts: wrangler,
+        },
+    ];
+    let (joined, entries) = joined_uses(&all);
+    let bindings = joined
+        .iter()
+        .filter(|fact| fact.fact == FactKind::Binding)
+        .count();
+    assert_eq!(bindings, 200 * 500);
+    assert!(entries.is_empty());
+    assert_eq!(super::TARGETS_COMPUTED.with(std::cell::Cell::get), 1);
+}

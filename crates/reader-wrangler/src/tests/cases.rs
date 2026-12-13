@@ -233,3 +233,72 @@ fn read_bytes(path: &str, bytes: &[u8]) -> Result<ikarita_model::Facts, ReaderEr
     let owned = bytes.to_vec();
     crate::read_files(&[path.to_owned()], &|_| Ok(owned.clone()))
 }
+
+fn broken_manifest(
+    path: &str,
+    line: Option<u32>,
+    message: &str,
+) -> Result<ikarita_model::Facts, ReaderError> {
+    Err(ReaderError::BrokenManifest {
+        path: path.to_owned(),
+        line,
+        message: message.to_owned(),
+    })
+}
+
+#[test]
+fn a_key_with_no_value_in_a_json_file_stops_the_reader() {
+    let json =
+        "{\n  \"d1_databases\": [\n    { \"binding\": \"DB\", \"database_name\": }\n  ]\n}\n";
+    assert_eq!(
+        read(&[("w/wrangler.json", json)]),
+        broken_manifest("w/wrangler.json", Some(3), "it is not valid JSON")
+    );
+}
+
+#[test]
+fn a_script_name_that_is_not_a_worker_name_stops_the_reader() {
+    for script in ["a/b", "a:b", "a@b", "a~b", "a b", "a\\tb", "a\\u0001b"] {
+        let text = format!(
+            "[[durable_objects.bindings]]\nname = \"C\"\nclass_name = \"Cart\"\nscript_name = \"{script}\"\n"
+        );
+        assert_eq!(
+            read(&[(WA, &text)]),
+            broken_manifest(
+                WA,
+                Some(4),
+                "durable_objects.bindings[0].script_name is not a Worker name"
+            ),
+            "{script}"
+        );
+    }
+}
+
+#[test]
+fn a_file_over_10_mb_stops_the_reader() {
+    let limit = crate::LIMIT;
+    let mut text = String::from("name = \"big\"\n");
+    text.push_str(&"#".repeat(limit - text.len()));
+    assert!(read_bytes(WA, text.as_bytes()).is_ok());
+    text.push('#');
+    assert_eq!(
+        read_bytes(WA, text.as_bytes()),
+        broken_manifest(WA, None, "it is larger than 10000000 bytes (10 MB)")
+    );
+}
+
+#[test]
+fn an_unnamed_top_level_entry_with_a_named_variant_names_it_in_the_environment() {
+    let text = "[[d1_databases]]\nbinding = \"DB\"\n[[env.staging.d1_databases]]\nbinding = \"DB\"\ndatabase_name = \"db-staging\"\n[[r2_buckets]]\nbinding = \"FILES\"\n[[env.staging.r2_buckets]]\nbinding = \"FILES\"\n";
+    assert_eq!(
+        lines(&[(WA, text)]),
+        [
+            format!(
+                "d1:DB (DB) {WA}:2 | binding: DB, environment: staging: db-staging, wrangler-file: {WA} | d1 DB {WA}:2, d1 DB {WA}:4"
+            ),
+            format!(
+                "r2:FILES (FILES) {WA}:7 | binding: FILES, environment: staging, wrangler-file: {WA} | r2 FILES {WA}:7, r2 FILES {WA}:9"
+            ),
+        ]
+    );
+}

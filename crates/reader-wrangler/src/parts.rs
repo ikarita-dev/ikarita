@@ -89,17 +89,13 @@ fn qualified(
                 .unwrap_or_default();
             folder(first)?
         }
-        Identity::Class(Home::Outside(script), _) => match Qualifier::script(script) {
-            Ok(qualifier) => qualifier,
-            // A Worker name cannot hold `/`, `:`, `@` or `~`; such a
-            // `script_name` names no Worker, and it stays as written.
-            Err(_) => {
-                return Ok(StableName::from_text(&format!(
-                    "{}:{label}@{script}",
-                    store.kind
-                )));
-            }
-        },
+        // The reader refuses a `script_name` that is not a Worker name
+        // (06a), so the error is a defect.
+        Identity::Class(Home::Outside(script), _) => {
+            Qualifier::script(script).map_err(|error| ReaderError::Internal {
+                message: error.to_string(),
+            })?
+        }
         Identity::Named(..) => return Ok(StableName::of_store(store.kind, label, None)),
     };
     Ok(StableName::of_store(store.kind, label, Some(qualifier)))
@@ -149,7 +145,6 @@ fn part(
         Identity::Class(Home::Outside(script), _) => fact(FactName::ScriptName, script.clone()),
         _ => {}
     }
-    let plain = matches!(store.identity, Identity::KvId(_) | Identity::Set(..));
     for at in &store.entries {
         let entry = &entries[*at];
         if let Some(binding) = &entry.binding {
@@ -157,7 +152,7 @@ fn part(
         }
         if let Some(environment) = &entry.scope {
             let value = match &entry.resource {
-                Some(resource) if !plain && resource != label => {
+                Some(resource) if resource != label => {
                     format!("{environment}: {resource}")
                 }
                 _ => environment.clone(),

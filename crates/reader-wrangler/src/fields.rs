@@ -62,6 +62,15 @@ pub(crate) fn fields(path: &str, file: usize, top: &Node) -> Result<FileFields, 
     Ok(reader.out)
 }
 
+/// True when a `script_name` can be the name of a Worker and a qualifier
+/// of a stable name: no `/`, `:`, `@`, `~`, white space or control
+/// character (06a, "Errors").
+fn is_worker_name(text: &str) -> bool {
+    !text
+        .chars()
+        .any(|c| matches!(c, '/' | ':' | '@' | '~') || c.is_whitespace() || c.is_control())
+}
+
 struct Fields<'a> {
     path: &'a str,
     file: usize,
@@ -198,7 +207,12 @@ impl Fields<'_> {
                     if at == 0 {
                         entry.line = member.line;
                     }
-                    Some(self.text(member, &path)?)
+                    let text = self.text(member, &path)?;
+                    if field.slot == Slot::Script && !is_worker_name(&text) {
+                        let message = format!("{path} is not a Worker name");
+                        return Err(self.broken(Some(member.line), message));
+                    }
+                    Some(text)
                 }
                 None if field.required => {
                     return Err(self.broken(Some(item.line), format!("{path} is missing")));

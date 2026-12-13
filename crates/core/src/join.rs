@@ -19,8 +19,10 @@ pub(crate) const NO_DATA_STORE: &str = "binding names with no data store in a Wr
 /// the join.
 pub(crate) fn joined_uses(all: &[ReaderFacts]) -> (Vec<Use>, Vec<NotLookedFor>) {
     let join = Join::new(all);
-    // The top parts that run the code of each top part, computed one time.
+    // The top parts that run the code of each top part, and the targets
+    // of each top part and name, each computed one time.
     let mut runners: HashMap<&StableName, BTreeSet<&StableName>> = HashMap::new();
+    let mut targets: HashMap<(&StableName, &SharedName), BTreeSet<StableName>> = HashMap::new();
     let mut uses = Vec::new();
     let mut entries = Vec::new();
     for fact in all.iter().flat_map(|facts| &facts.facts.uses) {
@@ -34,17 +36,19 @@ pub(crate) fn joined_uses(all: &[ReaderFacts]) -> (Vec<Use>, Vec<NotLookedFor>) 
             }),
             UsesTarget::Shared(shared) => {
                 let top = join.top(&fact.from);
-                let runners = runners.entry(top).or_insert_with(|| join.runners(top));
-                let targets = join.targets(runners, shared);
+                let targets = targets.entry((top, shared)).or_insert_with(|| {
+                    let runners = runners.entry(top).or_insert_with(|| join.runners(top));
+                    join.targets(runners, shared)
+                });
                 if targets.is_empty() {
                     entries.push(NotLookedFor {
                         text: NO_DATA_STORE.to_owned(),
                         place: Some(fact.place.clone()),
                     });
                 }
-                uses.extend(targets.into_iter().map(|to| Use {
+                uses.extend(targets.iter().map(|to| Use {
                     from: fact.from.clone(),
-                    to,
+                    to: to.clone(),
                     fact: FactKind::Binding,
                     place: fact.place.clone(),
                     name: Some(shared.name.clone()),
@@ -53,6 +57,12 @@ pub(crate) fn joined_uses(all: &[ReaderFacts]) -> (Vec<Use>, Vec<NotLookedFor>) 
         }
     }
     (uses, entries)
+}
+
+#[cfg(test)]
+thread_local! {
+    /// How many times `targets` ran on this thread.
+    static TARGETS_COMPUTED: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }
 
 /// One candidate: the part that carries the shared name, and the folder
@@ -159,6 +169,8 @@ impl<'a> Join<'a> {
         runners: &BTreeSet<&'a StableName>,
         shared: &SharedName,
     ) -> BTreeSet<StableName> {
+        #[cfg(test)]
+        TARGETS_COMPUTED.with(|count| count.set(count.get() + 1));
         let key = (shared.name_type, shared.kind, shared.name.as_str());
         let Some(candidates) = self.candidates.get(&key) else {
             return BTreeSet::new();

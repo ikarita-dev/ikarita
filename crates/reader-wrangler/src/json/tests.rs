@@ -113,3 +113,66 @@ fn a_large_flat_file_is_parsed() {
     };
     assert_eq!(entries.len(), 200_000);
 }
+
+#[test]
+fn a_key_needs_a_value_and_each_position_of_the_grammar_is_checked() {
+    let refused = [
+        "{\"a\":}",
+        "{\"a\": }",
+        "{\"a\":\n// c\n}",
+        "{\"a\":1,\"b\":}",
+        "{\"a\":1,\"b\": /* c */ }",
+        "[{\"a\":}]",
+        "{\"d1_databases\":[{\"binding\":\"DB\",\"database_name\":}]}",
+        "[1,,]",
+        "{,}",
+        "{\"a\" 1}",
+        "{\"a\"}",
+        "[1 2]",
+        "{\"a\":1,,\"b\":2}",
+        "{\"a\":1 \"b\":2}",
+        ",",
+        "[,]",
+        "{\"a\":1}]",
+        "[1}",
+        "{\"a\":",
+        "{\"a\":\"text",
+        "{\"a\":[1,",
+        "{\"a\":tru",
+        "{\"a\":-",
+        "{\"a\":1",
+        "{\"a\"",
+        "[",
+    ];
+    for text in refused {
+        assert!(parse(text).is_err(), "{text:?} must be refused");
+    }
+    let accepted = [
+        "{}",
+        "[]",
+        "{ }",
+        "[ ]",
+        "{\"a\":1,}",
+        "[1,]",
+        "{\"a\":{},\"b\":[],}",
+    ];
+    for text in accepted {
+        assert!(parse(text).is_ok(), "{text:?} must be accepted");
+    }
+}
+
+#[test]
+fn a_lone_surrogate_becomes_the_replacement_character() {
+    let top = parse(r#"{"a": "\ud800", "b": "\udc00x", "c": "\ud800A"}"#).expect("valid");
+    assert_eq!(text(&top.member("a").expect("a").node), "\u{fffd}");
+    assert_eq!(text(&top.member("b").expect("b").node), "\u{fffd}x");
+    assert_eq!(text(&top.member("c").expect("c").node), "\u{fffd}A");
+}
+
+#[test]
+fn many_keys_and_many_equal_keys_are_parsed() {
+    let keys: Vec<String> = (0..100_000).map(|n| format!("\"k{n}\": {n}")).collect();
+    let equal = vec!["\"k\": 1"; 100_000].join(",");
+    let top = parse(&format!("{{{}, {equal}}}", keys.join(","))).expect("valid");
+    assert_eq!(top.members().map(<[_]>::len), Some(100_001));
+}

@@ -10,6 +10,7 @@
 mod scan;
 
 use std::collections::HashMap;
+use std::hash::{BuildHasher, RandomState};
 
 use crate::tree::{Lines, Member, Node, ParseError, Value};
 use scan::Scanner;
@@ -18,6 +19,11 @@ use scan::Scanner;
 /// real Wrangler file has fewer than 10 levels; the limit also keeps the
 /// drop of the tree, which recurses, shallow.
 pub(crate) const DEPTH: usize = 1_000;
+
+thread_local! {
+    /// The hasher of the keys of an object.
+    static HASHER: RandomState = RandomState::new();
+}
 
 /// One list or object that is open.
 enum Open {
@@ -28,9 +34,12 @@ enum Open {
     Object {
         line: u32,
         members: Vec<Member>,
-        index: HashMap<String, usize>,
-        /// The key whose value comes next, with its line.
-        key: (String, u32),
+        /// The positions in `members` of the keys with each hash: each
+        /// key is stored one time, in its member.
+        index: HashMap<u64, Vec<usize>>,
+        /// The key whose value comes next, with its line; `None` when no
+        /// key waits for a value, the only state in which `}` can come.
+        key: Option<(String, u32)>,
     },
 }
 
@@ -60,9 +69,9 @@ pub(crate) fn parse(text: &str) -> Result<Node, ParseError> {
                     });
                 } else {
                     let key = if scan.peek() == Some(b'}') {
-                        (String::new(), line)
+                        None
                     } else {
-                        key(&mut scan)?
+                        Some(key(&mut scan)?)
                     };
                     stack.push(Open::Object {
                         line,
@@ -112,7 +121,7 @@ pub(crate) fn parse(text: &str) -> Result<Node, ParseError> {
 fn at_close(stack: &[Open], scan: &Scanner) -> bool {
     match stack.last() {
         Some(Open::List { .. }) => scan.peek() == Some(b']'),
-        Some(Open::Object { .. }) => scan.peek() == Some(b'}'),
+        Some(Open::Object { key, .. }) => key.is_none() && scan.peek() == Some(b'}'),
         None => false,
     }
 }
@@ -165,17 +174,22 @@ fn add(stack: &mut [Open], node: Node, scan: &mut Scanner) -> Result<Option<Node
             key,
             ..
         } => {
-            let (name, line) = std::mem::take(key);
+            let Some((name, line)) = key.take() else {
+                return Err(scan.error());
+            };
+            let hash = HASHER.with(|hasher| hasher.hash_one(&name));
+            let same = index.entry(hash).or_default();
+            let found = same.iter().copied().find(|at| members[*at].key == name);
             let member = Member {
-                key: name.clone(),
+                key: name,
                 line,
                 node,
             };
             // The last of two equal keys wins (06a).
-            match index.get(&name) {
-                Some(&at) => members[at] = member,
+            match found {
+                Some(at) => members[at] = member,
                 None => {
-                    index.insert(name, members.len());
+                    same.push(members.len());
                     members.push(member);
                 }
             }
@@ -189,7 +203,7 @@ fn add(stack: &mut [Open], node: Node, scan: &mut Scanner) -> Result<Option<Node
             if let Open::Object { key, .. } = open
                 && scan.peek() != Some(b'}')
             {
-                *key = self::key(scan)?;
+                *key = Some(self::key(scan)?);
             }
             Ok(None)
         }
