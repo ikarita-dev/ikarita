@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: levels"
 description: "Specifies the levels of the map, how a relation shows on a level, the boxes and the lines of each level, the picture that the places need, the data of a level for the views, where the page starts, and the neighbours of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:02:36+09:00" }
 ---
 
 This file specifies the levels of the map and what the core gives for each
@@ -172,8 +172,11 @@ For one map data and one level P:
 2. Each box of now is a box, with its band of now and `removed: false`.
 3. Each box of the compared map whose part has no box of now is a box with
    its band of the compared map. Its `removed` is true when the part is not
-   in now, else false. (An outside part of now whose lines are all removed
-   is not removed; the places see that only the change view shows it.)
+   in now, or when its band of the compared map is `code` or `store` (the
+   part is in now on a different level, for example a Go package under a
+   new Go module); else false. (An outside part of now whose lines are all
+   removed is not removed; the places see that only the change view shows
+   it.) So a box of the compared map is never a box of now (08a).
 4. Each line of now is a line with `removed: false`. Each line of the
    compared map whose pair (from, to) is not a line of now is a line with
    `removed: true`, and its fields of the compared map.

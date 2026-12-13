@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the change"
 description: "Specifies what the core calculates for the change view: the change of each part, of each relation and of each line, the mark \"may be affected\", the mark \"description not updated\", the counts of a level, the data that the page gets, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:02:36+09:00" }
 ---
 
 This file specifies what the core calculates for the change view: the
@@ -51,10 +51,12 @@ Parts of the two maps are the same part when their stable names are equal
 | `changed` | The part is in both, and its own content or one of its own fields is different (below). |
 | null | The part is in both, and nothing of it is different. |
 
-Besides `change`, each part of now has the flag `changedInside`: true
-when at least one part that it contains (at any depth, in now or in
-before) is `new`, `changed` or `removed` (D44). The two values stay apart
-in the data. A part with `change: "changed"` can also have
+Besides `change`, each part of now that is not `new` has the flag
+`changedInside`: true when at least one part that it contains (at any
+depth, in now or in before) is `new`, `changed` or `removed` (D44). A
+`new` part and a `removed` part always have `changedInside: false`: their
+mark covers the parts inside them. The two values stay apart in the
+data. A part with `change: "changed"` can also have
 `changedInside: true`.
 
 ## What "changed" compares
