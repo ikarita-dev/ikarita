@@ -2,12 +2,6 @@
 
 ## 2026-12-13
 
-- Step 8 review: `06a`, `16d` and `03g` describe the own JSON/JSONC parser
-  of the Wrangler reader (no `jsonc-parser`), the 10 MB limit, the
-  message for a `script_name` that is not a Worker name, and the internal
-  error of a file that cannot be read; `06b` corrects the `environment`
-  fact of a named variant; `03d` names the cases of `mixed-root-folder`
-  and `wrangler-skipped-folders`; `10d` names the two new messages.
 - Added three decisions to [What does the map look like?](/wayfinder/tickets/14-what-does-the-map-look-like.md)
   after one more round of the prototype: the card can become large; each
   page has the same bar, aside and stage; a click on "ikarita" goes home
