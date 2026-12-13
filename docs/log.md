@@ -50,6 +50,9 @@
   now has `verified` with `human:adusingi`. The map notes how the record
   shows who made a file. The spec gets the same record when the owner
   accepts it.
+- Drafted the [build map](/build/map.md) with 21 tickets in
+  `build/tickets/`, one for each step of the build order. The build has
+  five milestones, and the owner approves each milestone one time.
 
 ## 2026-12-12
 

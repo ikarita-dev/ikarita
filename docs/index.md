@@ -23,6 +23,10 @@ design progresses. Nothing is built yet.
 
 * [ikarita v0 spec — overview](/spec/01a-overview.md) - The spec of ikarita v0, the destination of the wayfinder map. It starts with the overview, which lists each file of the spec in reading order. Status: draft.
 
+## Build
+
+* [Build map — ikarita v0](/build/map.md) - The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory.
+
 ## History
 
 See [log.md](/log.md).
