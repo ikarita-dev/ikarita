@@ -21,28 +21,20 @@ x-ikarita-format: "1"
 > each nesting that can make `syn` recurse. A file over the limit counts
 > as a file with a syntax error.
 >
-> The count at a token is the sum, over the open frames, of 1 for the
-> frame and of its open forms. A frame is a group `()` `[]` `{}`, a
-> generic bracket `<…>`, or the parameters `|…|` of a closure. A form
-> is open from its token to the end of the expression, type or pattern
-> that holds it:
->
-> - a **prefix** form (`!`, `-`, `*`, `&`, `let`, `dyn`, `for`, …)
->   closes at the next binary operator after an operand;
-> - a **tail** form (`return`, `break`, `yield`, `in`, `if`, `match`,
->   `while`, a closure, a prefix `..`, `=`, `+=`, `->`, `@`) holds the
->   rest of its frame, and takes in the prefix forms before it: `syn`
->   parses a condition through each binary operator up to its block.
->
-> A `<…>` after `for`, `impl` or `unsafe` holds binders, and the type
-> goes on after it. A `>` that closes a `<…>` gives its open forms to
-> the frame around it, and the punctuation after it counts as a prefix
-> too, because the `<` can be a comparison and the `>` a shift. `;`,
-> `=>`, and a word or a literal after an operand that cannot go on with
-> it (the next item or statement; not after such a `>`) close each form
-> and each bracket of the group; `,` closes the forms of its frame. A
-> count is never lowered while `syn` can still be inside the form: the
-> count can be too high, never too low.
+> The count is **monotone**: it never goes down on a guess about the
+> grammar. The count at a token is the sum, over the open groups `()`
+> `[]` `{}`, of 1 and the count of the group. In a group, each token that
+> can make `syn` recurse adds to the count: each operator (`&&` and `||`
+> add 2), each `<` and `|` (a `>` that closes a `<` adds nothing), and the
+> words `if`, `match`, `while`, `in`, `let`, `return`, `break`, `yield`,
+> `box`, `become` and `as`. The count of a group ends with it, because
+> the recursion of `syn` inside a group ends at its end. In a group the count goes down only where `syn`
+> is surely back: at `;` to 0, and at `,` to the count after the last `<`
+> or `|` that can still be open (each `<` and each `|` marks; a `>` takes
+> off the mark of a `<`; a `|` keeps its mark, because the guard cannot
+> know which `|` ends the parameters of a closure), or to 0. The count
+> can be too high, never too low. The differential test is the gate: the
+> largest count times 4 is at least the depth of the tree of `syn`.
 >
 > Measured with `syn` 3.0.10 in a debug build on the stack of 1 GiB (the
 > parse, the walk and the visit of the reader): nested generics
@@ -50,8 +42,8 @@ x-ikarita-format: "1"
 > 29 000, `impl Fn() -> impl Fn() -> …` from 27 000, `&'a &'a …`,
 > `*const *const …` and `&&…` types from 33 000, nested `{` from 54 000,
 > `match x { _ => match …` from 68 000, `|x| a + |x| a + …` from 48 000;
-> each other measured form later. The limit is 5 times below the lowest
-> of them, and far above real code.
+> each other measured form later. The limit times 4 is 1.3 times below
+> the lowest of them; the largest count of 42 097 real files is 1 400.
 
 ## Entry points and pages
 
@@ -101,4 +93,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-reader-rust::guard::frames`](guard/frames.md) · The frames and the open forms of the guard (see the guard). · uses 0, used by 1
+- [module `ikarita-reader-rust::guard::frames`](guard/frames.md) · The levels and the count of the guard (see the guard). · uses 0, used by 1

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-rust::guard::frames"
-description: "The frames and the open forms of the guard (see the guard)."
+description: "The levels and the count of the guard (see the guard)."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The frames and the open forms of the guard (see the guard).
+> The levels and the count of the guard (see the guard).
 
 ## Entry points and pages
 
