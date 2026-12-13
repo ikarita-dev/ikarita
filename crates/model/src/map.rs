@@ -1,0 +1,258 @@
+//! The map data (02a, 02b, 02c): the one document that holds the model.
+//! The fields are in the order of the JSON keys of 02c, and each key is
+//! always present, also when its value is null.
+
+use std::cmp::Ordering;
+
+use serde::{Deserialize, Deserializer, Serialize};
+
+use crate::stable_name::StableName;
+use crate::values::{FactKind, FactName, Interface, Kind, Output};
+
+/// The value of `format` in v0 (02c).
+pub const FORMAT: u32 = 1;
+
+/// Reads a value that can be null, but refuses a missing key: each key of
+/// the map data is always present (02c).
+fn required<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+where
+    D: Deserializer<'de>,
+    T: Deserialize<'de>,
+{
+    Option::deserialize(deserializer)
+}
+
+/// The map data.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Map {
+    pub format: u32,
+    pub parts: Vec<Part>,
+    pub relations: Vec<Relation>,
+    pub not_looked_for: Vec<NotLookedFor>,
+}
+
+/// One part: one box on the map.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Part {
+    pub name: StableName,
+    pub kind: Kind,
+    pub label: String,
+    #[serde(deserialize_with = "required")]
+    pub parent: Option<StableName>,
+    pub outputs: Vec<Output>,
+    #[serde(deserialize_with = "required")]
+    pub description: Option<Description>,
+    pub facts: Vec<Fact>,
+    pub tags: Vec<String>,
+    pub entry_points: Vec<EntryPoint>,
+    pub pages: Vec<Page>,
+    pub code: Place,
+    #[serde(deserialize_with = "required")]
+    pub span: Option<Span>,
+    pub files: Vec<String>,
+}
+
+/// The link to the code: a file, and a line or the whole file (02a).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Place {
+    pub path: String,
+    #[serde(deserialize_with = "required")]
+    pub line: Option<u32>,
+}
+
+/// The lines of a module written inside a file (02a, D118).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Span {
+    pub path: String,
+    pub first_line: u32,
+    pub last_line: u32,
+}
+
+/// One fact of a data store (02a, D52). The order is by name in the order
+/// of the table of 02a, then by value.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Fact {
+    pub name: FactName,
+    pub value: String,
+}
+
+/// The description of a part (02b, D52, D117).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Description {
+    pub summary: String,
+    #[serde(deserialize_with = "required")]
+    pub doc_comment: Option<Text>,
+    #[serde(deserialize_with = "required")]
+    pub cargo_description: Option<Text>,
+}
+
+/// One text of a description, with its first line and its last line.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Text {
+    pub text: String,
+    pub place: Place,
+    pub last_line: u32,
+}
+
+/// One entry point of a part (02b, D33).
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct EntryPoint {
+    pub interface: Interface,
+    pub label: String,
+    pub pattern: String,
+    pub place: Place,
+}
+
+/// One page of a part: a template that it shows (02b).
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Page {
+    pub label: String,
+    pub pattern: String,
+    pub place: Place,
+}
+
+/// One relation "uses" between two parts (02b, D45, D48).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Relation {
+    pub from: StableName,
+    pub to: StableName,
+    pub exact: bool,
+    pub found: Vec<Found>,
+}
+
+/// One fact that gives a relation. The order is by fact in the order of
+/// the table of 02b, then by path, then by line (null first), then by
+/// name (null first): the order of the fields.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Found {
+    pub fact: FactKind,
+    pub place: Place,
+    #[serde(deserialize_with = "required")]
+    pub name: Option<String>,
+}
+
+/// One thing that the map did not look for (02b, D46). The order is by
+/// text, then by place (null first): the order of the fields.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct NotLookedFor {
+    pub text: String,
+    #[serde(deserialize_with = "required")]
+    pub place: Option<Place>,
+}
+
+/// The order of entry points (02b): by interface type, then by label,
+/// then by place. The pattern decides last, so that two items with
+/// different fields are never equal in the order.
+impl Ord for EntryPoint {
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.interface
+            .cmp(&other.interface)
+            .then_with(|| self.label.cmp(&other.label))
+            .then_with(|| self.place.cmp(&other.place))
+            .then_with(|| self.pattern.cmp(&other.pattern))
+    }
+}
+
+impl PartialOrd for EntryPoint {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+/// The order of pages (02b): by label, then by place, then (last) by
+/// pattern.
+impl Ord for Page {
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.label
+            .cmp(&other.label)
+            .then_with(|| self.place.cmp(&other.place))
+            .then_with(|| self.pattern.cmp(&other.pattern))
+    }
+}
+
+impl PartialOrd for Page {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Place {
+    /// A place with a line.
+    #[must_use]
+    pub fn line(path: &str, line: u32) -> Self {
+        Place {
+            path: path.to_owned(),
+            line: Some(line),
+        }
+    }
+
+    /// A place that is the whole file.
+    #[must_use]
+    pub fn file(path: &str) -> Self {
+        Place {
+            path: path.to_owned(),
+            line: None,
+        }
+    }
+}
+
+impl Relation {
+    /// True when at least one fact of `found` is exact (02b, D48).
+    #[must_use]
+    pub fn exact_from_found(found: &[Found]) -> bool {
+        found.iter().any(|item| item.fact.is_exact())
+    }
+}
+
+/// Sorts a list and removes the equal items.
+fn sort_unique<T: Ord>(list: &mut Vec<T>) {
+    list.sort();
+    list.dedup();
+}
+
+impl Map {
+    /// Puts each list of the map data in the order of the spec, and
+    /// removes the equal items where the spec makes them one item (02a,
+    /// 02b, 02c). It also sets `exact` of each relation from its `found`.
+    pub fn sort(&mut self) {
+        for part in &mut self.parts {
+            part.sort();
+        }
+        self.parts.sort_by(|a, b| a.name.cmp(&b.name));
+        for relation in &mut self.relations {
+            sort_unique(&mut relation.found);
+            relation.exact = Relation::exact_from_found(&relation.found);
+        }
+        self.relations
+            .sort_by(|a, b| (&a.from, &a.to).cmp(&(&b.from, &b.to)));
+        sort_unique(&mut self.not_looked_for);
+    }
+}
+
+impl Part {
+    /// Puts each list of the part in the order of the spec, with no
+    /// equal items.
+    pub fn sort(&mut self) {
+        sort_unique(&mut self.outputs);
+        sort_unique(&mut self.facts);
+        sort_unique(&mut self.tags);
+        sort_unique(&mut self.entry_points);
+        sort_unique(&mut self.pages);
+        sort_unique(&mut self.files);
+    }
+}
+
+#[cfg(test)]
+mod tests;

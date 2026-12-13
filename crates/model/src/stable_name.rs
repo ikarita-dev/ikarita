@@ -1,0 +1,199 @@
+//! The stable names of the parts (02d, D34): the grammar, the crate key,
+//! the folders. The tool never takes a stable name apart: it only makes
+//! one, compares two for equality and sorts them.
+
+use std::fmt;
+
+use serde::{Deserialize, Serialize};
+
+use crate::values::{Kind, StoreKind};
+
+/// The stable name of a part. The order is the byte order of its text.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct StableName(String);
+
+/// A folder of the repository, in the form of 02d: `.` for the root, else
+/// a relative path with `/` between the names and no `.` or `..` name.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct Folder(String);
+
+/// The key of a crate: its package name, and its folder when another
+/// crate of the repository has the same package name (02d).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct CrateKey {
+    package: String,
+    folder: Option<Folder>,
+}
+
+/// A value that cannot be in a stable name.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum NameError {
+    /// A module name needs at least one segment.
+    EmptyModulePath,
+    /// A segment of a module path is empty.
+    EmptySegment,
+    /// The text is not a folder in the form of 02d.
+    BadFolder(String),
+}
+
+impl fmt::Display for NameError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            NameError::EmptyModulePath => formatter.write_str("a module path has no segment"),
+            NameError::EmptySegment => formatter.write_str("a module path has an empty segment"),
+            NameError::BadFolder(text) => {
+                write!(formatter, "{text:?} is not a folder of the repository")
+            }
+        }
+    }
+}
+
+impl std::error::Error for NameError {}
+
+impl StableName {
+    /// The text of the stable name.
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+
+    /// Takes a text that is already a stable name, for example from the
+    /// map data. The text is not checked against the grammar.
+    #[must_use]
+    pub fn from_text(text: &str) -> Self {
+        StableName(text.to_owned())
+    }
+
+    /// `crate:<crate key>`.
+    #[must_use]
+    pub fn of_crate(key: &CrateKey) -> Self {
+        StableName(format!("{}:{key}", Kind::Crate))
+    }
+
+    /// `module:<crate key>[~<target>]::<segment>(::<segment>)*`. A
+    /// leading `r#` of a segment is removed. `target` is the name of a
+    /// later `bin` target only in the case of rule 6 of 02d.
+    ///
+    /// # Errors
+    ///
+    /// `EmptyModulePath` with no segment, `EmptySegment` for an empty one.
+    pub fn of_module(
+        key: &CrateKey,
+        target: Option<&str>,
+        path: &[&str],
+    ) -> Result<Self, NameError> {
+        if path.is_empty() {
+            return Err(NameError::EmptyModulePath);
+        }
+        let mut text = format!("{}:{key}", Kind::Module);
+        if let Some(target) = target {
+            text.push('~');
+            text.push_str(target);
+        }
+        for segment in path {
+            let segment = segment.strip_prefix("r#").unwrap_or(segment);
+            if segment.is_empty() {
+                return Err(NameError::EmptySegment);
+            }
+            text.push_str("::");
+            text.push_str(segment);
+        }
+        Ok(StableName(text))
+    }
+
+    /// `go-module:<folder of go.mod>`.
+    #[must_use]
+    pub fn of_go_module(folder: &Folder) -> Self {
+        StableName(format!("{}:{folder}", Kind::GoModule))
+    }
+
+    /// `go-package:<folder of the package>`.
+    #[must_use]
+    pub fn of_go_package(folder: &Folder) -> Self {
+        StableName(format!("{}:{folder}", Kind::GoPackage))
+    }
+
+    /// `<kind>:<label>`, or `<kind>:<label>@<qualifier>`. The qualifier
+    /// is a folder or the `script_name` of a Durable Object (02d, 06b).
+    #[must_use]
+    pub fn of_store(kind: StoreKind, label: &str, qualifier: Option<&str>) -> Self {
+        match qualifier {
+            Some(qualifier) => StableName(format!("{kind}:{label}@{qualifier}")),
+            None => StableName(format!("{kind}:{label}")),
+        }
+    }
+}
+
+impl fmt::Display for StableName {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str(&self.0)
+    }
+}
+
+impl Folder {
+    /// The root folder of the repository, `.`.
+    #[must_use]
+    pub fn root() -> Self {
+        Folder(".".to_owned())
+    }
+
+    /// A folder from its text.
+    ///
+    /// # Errors
+    ///
+    /// `BadFolder` when the text is not `.` and not a relative path with
+    /// `/` between non-empty names, with no `.`, `..` or `\`.
+    pub fn new(text: &str) -> Result<Self, NameError> {
+        if text == "." || crate::path::is_relative_path(text) {
+            Ok(Folder(text.to_owned()))
+        } else {
+            Err(NameError::BadFolder(text.to_owned()))
+        }
+    }
+
+    /// The text of the folder.
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl fmt::Display for Folder {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str(&self.0)
+    }
+}
+
+impl CrateKey {
+    /// The key of a crate whose package name is unique in the repository.
+    #[must_use]
+    pub fn new(package: &str) -> Self {
+        CrateKey {
+            package: package.to_owned(),
+            folder: None,
+        }
+    }
+
+    /// The key of a crate whose package name another crate also has: the
+    /// package name and the folder of its `Cargo.toml`.
+    #[must_use]
+    pub fn with_folder(package: &str, folder: Folder) -> Self {
+        CrateKey {
+            package: package.to_owned(),
+            folder: Some(folder),
+        }
+    }
+}
+
+impl fmt::Display for CrateKey {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self.folder {
+            Some(folder) => write!(formatter, "{}@{folder}", self.package),
+            None => formatter.write_str(&self.package),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;
