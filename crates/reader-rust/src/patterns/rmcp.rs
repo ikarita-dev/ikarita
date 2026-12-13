@@ -58,7 +58,7 @@ impl Tools<'_> {
             KeyValue::Text(name) => name,
             KeyValue::Missing | KeyValue::Other => unraw(&ident.to_string()),
         };
-        if self.budget.take(name.len() + 5) {
+        if self.budget.item(name.len() + 5) {
             self.found.items.push(PatternItem {
                 label: format!("tool {name}"),
                 place: Place::line(self.path, attr_line(attr)),
@@ -114,5 +114,17 @@ impl NotATool {}
                 "tool place_order src/mcp.rs:6",
             ]
         );
+    }
+
+    #[test]
+    fn the_pattern_stops_at_its_budget() {
+        let unit = unit_of(
+            "x",
+            &[("src/lib.rs", "#[tool]\nfn a() {}\n#[tool]\nfn b() {}\n")],
+        );
+        let mut budget = Budget::new(1, 100, 100);
+        let found = RmcpTool.find(&unit, &mut budget);
+        assert_eq!(found.items.len(), 1);
+        assert!(budget.is_spent());
     }
 }

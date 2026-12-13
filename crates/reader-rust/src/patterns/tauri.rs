@@ -44,7 +44,8 @@ impl RustPattern for TauriCommand {
     }
 }
 
-/// True when a `use` item of the file imports `tauri::command`.
+/// True when a `use` item of the file imports `tauri::command` with no
+/// other name: `use tauri::command as cmd;` does not count.
 #[derive(Default)]
 struct Imports {
     command: bool,
@@ -59,10 +60,9 @@ impl<'ast> Visit<'ast> for Imports {
             &mut Vec::new(),
             &mut paths,
         );
-        if paths
-            .iter()
-            .any(|used| used.path.segments == ["tauri", "command"])
-        {
+        if paths.iter().any(|used| {
+            used.path.segments == ["tauri", "command"] && used.alias.as_deref() == Some("command")
+        }) {
             self.command = true;
         }
     }
@@ -86,7 +86,7 @@ impl Commands<'_> {
             return;
         };
         let name = unraw(&ident.to_string());
-        if self.budget.take(name.len() + 8) {
+        if self.budget.item(name.len() + 8) {
             self.found.items.push(PatternItem {
                 label: format!("command {name}"),
                 place: Place::line(self.path, attr_line(attr)),
@@ -128,7 +128,15 @@ fn r#save() {}
 #[tauri::command(rename_all = "snake_case")]
 fn load() {}
 "#;
-        let unit = unit_of("app", &[("src/main.rs", main), ("src/short.rs", short)]);
+        let alias = "use tauri::command as cmd;\n#[command]\nfn not_a_command() {}\n#[cmd]\nfn nor_this() {}\n";
+        let unit = unit_of(
+            "app",
+            &[
+                ("src/main.rs", main),
+                ("src/short.rs", short),
+                ("src/alias.rs", alias),
+            ],
+        );
         assert_eq!(
             lines(&TauriCommand.find(&unit, &mut Budget::default())),
             [
@@ -137,5 +145,15 @@ fn load() {}
                 "command save src/short.rs:3",
             ]
         );
+    }
+
+    #[test]
+    fn the_pattern_stops_at_its_budget() {
+        let text = "#[tauri::command]\nfn a() {}\n#[tauri::command]\nfn b() {}\n";
+        let unit = unit_of("app", &[("src/main.rs", text)]);
+        let mut budget = Budget::new(1, 100, 100);
+        let found = TauriCommand.find(&unit, &mut budget);
+        assert_eq!(found.items.len(), 1);
+        assert!(budget.is_spent());
     }
 }

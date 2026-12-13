@@ -95,7 +95,9 @@ fn m() { routes!(Router::new().route("/v", get(h))); }
 fn the_budget_stops_the_pattern() {
     let text = r#"fn r() { Router::new().route("/a", get(h)).route("/b", get(h)); }"#;
     let unit = unit_of("api", &[("src/lib.rs", text)]);
-    let found = AxumRoute.find(&unit, &mut Budget::new(8));
+    let mut budget = Budget::new(1, 100, 100);
+    let found = AxumRoute.find(&unit, &mut budget);
+    assert!(budget.is_spent());
     // The outer call is read first: `.route("/b", …)`.
     assert_eq!(lines(&found), ["GET /b src/lib.rs:1"]);
 }

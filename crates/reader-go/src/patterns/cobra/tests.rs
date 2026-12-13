@@ -105,3 +105,20 @@ fn a_tree_with_many_paths_stops_at_the_budget() {
     assert!(!found.items.is_empty());
     assert!(found.items.len() < 1 << 20);
 }
+
+#[test]
+fn the_pattern_stops_at_its_budget() {
+    let text = "package main\n\nimport \"github.com/spf13/cobra\"\n\nvar a = &cobra.Command{Use: \"a\"}\nvar b = &cobra.Command{Use: \"b\"}\n";
+    let mut budget = Budget::new(1, 100, 100);
+    let found = CobraCommand.find(&unit_of(&[("main.go", text)]), &mut budget);
+    assert_eq!(found.items.len(), 1);
+    assert!(budget.is_spent());
+}
+
+#[test]
+fn cobra_turns_on_only_for_its_exact_path() {
+    let accept = CobraCommand.library().expect("cobra has a library");
+    assert!(accept("github.com/spf13/cobra"));
+    assert!(!accept("github.com/spf13/cobra/doc"));
+    assert!(!accept("github.com/spf13/cobra-cli"));
+}

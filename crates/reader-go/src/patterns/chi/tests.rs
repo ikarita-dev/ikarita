@@ -99,3 +99,12 @@ fn a_long_prefix_over_many_routes_stops_at_the_budget() {
     assert!(started.elapsed() < std::time::Duration::from_secs(20));
     assert!(found.items.len() < 20);
 }
+
+#[test]
+fn the_pattern_stops_at_its_budget() {
+    let text = "package a\n\nimport \"github.com/go-chi/chi/v5\"\n\nfunc f(r chi.Router) {\n\tr.Get(\"/a\", h)\n\tr.Get(\"/b\", h)\n}\n";
+    let mut budget = Budget::new(1, 100, 100);
+    let found = ChiRoute.find(&unit_of(&[("a.go", text)]), &mut budget);
+    assert_eq!(found.items.len(), 1);
+    assert!(budget.is_spent());
+}

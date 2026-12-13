@@ -84,6 +84,24 @@
         },
         {
           "interface": "rest",
+          "label": "GET /reports/month",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 41
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /reports/week",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 40
+          }
+        },
+        {
+          "interface": "rest",
           "label": "GET /v1/users",
           "pattern": "chi-route",
           "place": {

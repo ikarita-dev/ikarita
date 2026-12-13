@@ -135,7 +135,7 @@ impl Routes<'_> {
             format!("{}{path}", self.prefix)
         };
         for word in words {
-            if !self.budget.take(word.len() + 1 + full_path.len()) {
+            if !self.budget.item(word.len() + 1 + full_path.len()) {
                 self.stopped = true;
                 return;
             }
@@ -156,7 +156,7 @@ impl Routes<'_> {
         let literal = string_of(prefix);
         match &literal {
             Some((text, _)) => {
-                if !self.budget.take(text.len()) {
+                if !self.budget.bytes(text.len()) {
                     self.stopped = true;
                     return;
                 }

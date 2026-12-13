@@ -56,7 +56,7 @@ impl Events<'_> {
         {
             let tokens = arguments(attr);
             for handler in HANDLERS.iter().filter(|word| has_word(&tokens, word)) {
-                if self.budget.take(handler.len()) {
+                if self.budget.item(handler.len()) {
                     self.found.items.push(PatternItem {
                         label: (*handler).to_owned(),
                         place: Place::line(self.path, attr_line(attr)),
@@ -113,5 +113,20 @@ fn in_test() {}
                 "scheduled src/lib.rs:4"
             ]
         );
+    }
+
+    #[test]
+    fn the_pattern_stops_at_its_budget() {
+        let unit = unit_of(
+            "x",
+            &[(
+                "src/lib.rs",
+                "#[event(fetch)]\nfn a() {}\n#[event(queue)]\nfn b() {}\n",
+            )],
+        );
+        let mut budget = Budget::new(1, 100, 100);
+        let found = WorkerEvent.find(&unit, &mut budget);
+        assert_eq!(found.items.len(), 1);
+        assert!(budget.is_spent());
     }
 }

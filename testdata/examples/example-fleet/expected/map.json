@@ -8294,7 +8294,7 @@
           "fact": "use-line",
           "place": {
             "path": "crates/fleet-routing/src/service.rs",
-            "line": 6
+            "line": 5
           },
           "name": null
         }
@@ -8309,7 +8309,22 @@
           "fact": "use-line",
           "place": {
             "path": "crates/fleet-routing/src/service.rs",
-            "line": 5
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:fleet-routing::service",
+      "to": "crate:fleet-vehicles",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/fleet-routing/src/service.rs",
+            "line": 6
           },
           "name": null
         }

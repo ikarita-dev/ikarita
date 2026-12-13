@@ -68,45 +68,90 @@ impl PatternFound {
     }
 }
 
-/// The work that one pattern may do on one unit: the bytes of the labels
-/// that it makes and the steps of its walks. A label can repeat the text of
-/// a prefix or of a parent command, and a tree of commands can reach one
-/// command by many paths, so hostile code could make the work grow faster
-/// than the code. Real code stays far below the budget; a pattern stops at
-/// its end and gives what it found.
+/// The work that one pattern may do on one unit (03c): its items, the
+/// bytes of the labels that it makes, and the steps of its walks. A label
+/// can repeat the text of a prefix or of a parent command, and a tree of
+/// commands can reach one command by many paths, so hostile code could
+/// make the work grow faster than the code. Real code stays far below the
+/// budget. A pattern stops at the end of its budget, and the reader then
+/// gives the entry of `entry`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Budget {
-    left: usize,
+    items: usize,
+    bytes: usize,
+    steps: usize,
+    spent: bool,
 }
 
 impl Budget {
-    /// The budget of one pattern on one unit: 16 MiB of labels and steps.
-    pub const UNIT: usize = 16 << 20;
+    /// The most items of one pattern on one unit.
+    pub const ITEMS: usize = 20_000;
+    /// The most bytes of labels of one pattern on one unit: 2 MiB.
+    pub const BYTES: usize = 2 << 20;
+    /// The most steps of the walks of one pattern on one unit.
+    pub const STEPS: usize = 1_000_000;
 
     #[must_use]
-    pub fn new(units: usize) -> Self {
-        Budget { left: units }
+    pub fn new(items: usize, bytes: usize, steps: usize) -> Self {
+        Budget {
+            items,
+            bytes,
+            steps,
+            spent: false,
+        }
     }
 
-    /// Takes `cost` from the budget. False when the budget is at its end:
-    /// the pattern stops.
-    pub fn take(&mut self, cost: usize) -> bool {
-        match self.left.checked_sub(cost.max(1)) {
-            Some(left) => {
-                self.left = left;
+    fn spend(left: &mut usize, cost: usize, spent: &mut bool) -> bool {
+        match left.checked_sub(cost) {
+            Some(rest) if !*spent => {
+                *left = rest;
                 true
             }
-            None => {
-                self.left = 0;
+            _ => {
+                *spent = true;
                 false
             }
         }
+    }
+
+    /// Takes one item with a label of `bytes` bytes. False at the end of
+    /// the budget: the pattern stops.
+    pub fn item(&mut self, bytes: usize) -> bool {
+        Self::spend(&mut self.items, 1, &mut self.spent)
+            && Self::spend(&mut self.bytes, bytes, &mut self.spent)
+    }
+
+    /// Takes the bytes of a text that is not an item: a prefix, or the
+    /// label of a parent command.
+    pub fn bytes(&mut self, bytes: usize) -> bool {
+        Self::spend(&mut self.bytes, bytes, &mut self.spent)
+    }
+
+    /// Takes `count` steps of a walk.
+    pub fn steps(&mut self, count: usize) -> bool {
+        Self::spend(&mut self.steps, count, &mut self.spent)
+    }
+
+    /// True when the pattern stopped at the end of the budget.
+    #[must_use]
+    pub fn is_spent(&self) -> bool {
+        self.spent
+    }
+
+    /// The entry of a pattern that stopped at the end of its budget, at the
+    /// place of the unit; `None` when it did not stop.
+    #[must_use]
+    pub fn entry(&self, pattern: &str, unit: Place) -> Option<NotLookedFor> {
+        self.spent.then(|| NotLookedFor {
+            text: format!("entries of {pattern} over the limit of the map"),
+            place: Some(unit),
+        })
     }
 }
 
 impl Default for Budget {
     fn default() -> Self {
-        Budget::new(Budget::UNIT)
+        Budget::new(Budget::ITEMS, Budget::BYTES, Budget::STEPS)
     }
 }
 
@@ -115,13 +160,27 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_budget_stops_at_its_end() {
-        let mut budget = Budget::new(10);
-        assert!(budget.take(4));
-        assert!(budget.take(0));
-        assert!(budget.take(5));
-        assert!(!budget.take(1));
-        assert!(!budget.take(1));
+    fn a_budget_stops_at_its_end_and_gives_its_entry() {
+        let mut budget = Budget::new(2, 10, 3);
+        assert_eq!(budget.entry("x", Place::file("a.rs")), None);
+        assert!(budget.item(4));
+        assert!(budget.bytes(5));
+        assert!(budget.steps(3));
+        assert!(!budget.is_spent());
+        assert!(!budget.item(2));
+        assert!(budget.is_spent());
+        // Once spent, it stays spent.
+        assert!(!budget.steps(0));
+        assert_eq!(
+            budget.entry("clap-command", Place::file("src/main.rs")),
+            Some(NotLookedFor {
+                text: "entries of clap-command over the limit of the map".to_owned(),
+                place: Some(Place::file("src/main.rs")),
+            })
+        );
+        let mut items = Budget::new(1, 100, 100);
+        assert!(items.item(1));
+        assert!(!items.item(1));
     }
 
     #[test]

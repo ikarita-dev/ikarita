@@ -27,7 +27,8 @@ use ikarita_model::{CommandRunner, Facts, Reader, ReaderError, ReaderId, Tree};
 
 use crate::package::{module_part, read_package};
 use crate::parse::GoParser;
-use crate::stack::on_large_stack;
+use crate::stack::STACK;
+use ikarita_model::on_large_stack;
 
 /// The Go reader (05a). Its identifier is `go`.
 #[derive(Clone, Copy, Debug, Default)]
@@ -54,7 +55,7 @@ impl Reader for GoReader {
             }
         }
         // The parse and the patterns run on a large stack.
-        let mut packages = on_large_stack(|| {
+        let mut packages = on_large_stack("go-reader", STACK, || {
             let mut parser =
                 GoParser::new().map_err(|message| ReaderError::Internal { message })?;
             let mut packages = Vec::new();

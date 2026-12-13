@@ -4,12 +4,14 @@
 
 mod collect;
 mod literal;
+mod resolve;
 
 use std::rc::Rc;
 
 use ikarita_model::{Budget, Gives, Interface, PatternFound, PatternItem, Place};
 
 use self::collect::collect;
+use self::literal::is_cobra;
 use super::{GoPattern, GoUnit};
 
 /// The entry of a child or a parent that cannot be resolved.
@@ -50,8 +52,9 @@ impl GoPattern for CobraCommand {
         Gives::Entry(Interface::Cli)
     }
 
-    fn library(&self) -> Option<&'static str> {
-        Some("github.com/spf13/cobra")
+    fn library(&self) -> Option<fn(&str) -> bool> {
+        // cobra turns on only for its exact path (05c).
+        Some(is_cobra)
     }
 
     fn find(&self, unit: &GoUnit, budget: &mut Budget) -> PatternFound {
@@ -74,6 +77,11 @@ impl GoPattern for CobraCommand {
         for root in (0..collected.commands.len()).filter(|at| !is_child[*at]) {
             let mut stack: Vec<Visit> = vec![(root, Rc::from(""), None, 0)];
             while let Some((at, above, path, depth)) = stack.pop() {
+                // The budget is taken before each piece of work: the step,
+                // the check of the path, and the label.
+                if !budget.steps(1 + depth) {
+                    return found;
+                }
                 let Some(command) = collected.commands.get(at) else {
                     continue;
                 };
@@ -87,16 +95,27 @@ impl GoPattern for CobraCommand {
                     );
                     continue;
                 };
+                let below = children.get(at).map_or(&[][..], Vec::as_slice);
+                let entry_point = below.is_empty() || command.runs;
+                let length = if above.is_empty() {
+                    name.len()
+                } else {
+                    above.len() + 1 + name.len()
+                };
+                let taken = if entry_point {
+                    budget.item(length)
+                } else {
+                    budget.bytes(length)
+                };
+                if !taken {
+                    return found;
+                }
                 let label: Rc<str> = if above.is_empty() {
                     Rc::from(name.as_str())
                 } else {
                     Rc::from(format!("{above} {name}"))
                 };
-                if !budget.take(label.len() + depth) {
-                    return found;
-                }
-                let below = children.get(at).map_or(&[][..], Vec::as_slice);
-                if below.is_empty() || command.runs {
+                if entry_point {
                     found.items.push(PatternItem {
                         label: label.to_string(),
                         place: Place::line(path_of(command.file), command.line),

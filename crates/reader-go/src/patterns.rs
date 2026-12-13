@@ -9,10 +9,11 @@ mod net_http;
 mod node;
 mod receiver;
 
-use ikarita_model::{Budget, EntryPoint, Gives, Listed, NotLookedFor, PatternFound};
+pub(crate) use node::is_library;
+
+use ikarita_model::{Budget, EntryPoint, Gives, Listed, NotLookedFor, PatternFound, Place};
 
 use crate::parse::Syntax;
-use crate::tags::is_in_family;
 
 /// One pattern of the Go reader (03c).
 pub(crate) trait GoPattern: Sync {
@@ -20,9 +21,9 @@ pub(crate) trait GoPattern: Sync {
     fn id(&self) -> &'static str;
     /// What it gives.
     fn gives(&self) -> Gives;
-    /// The family of import paths that turns it on, or `None` for a
-    /// pattern that runs on each Go package.
-    fn library(&self) -> Option<&'static str>;
+    /// True for an import path that turns it on; `None` for a pattern that
+    /// runs on each Go package.
+    fn library(&self) -> Option<fn(&str) -> bool>;
     /// The items and the entries of one Go package. It stops when the
     /// budget is at its end.
     fn find(&self, unit: &GoUnit, budget: &mut Budget) -> PatternFound;
@@ -63,16 +64,20 @@ pub(crate) fn apply(unit: &GoUnit) -> (Vec<EntryPoint>, Vec<NotLookedFor>) {
     let mut entry_points = Vec::new();
     let mut entries = Vec::new();
     for pattern in PATTERNS {
-        let on = pattern.library().is_none_or(|family| {
+        let on = pattern.library().is_none_or(|accept| {
             unit.files
                 .iter()
-                .any(|file| file.imports.iter().any(|path| is_in_family(path, family)))
+                .any(|file| file.imports.iter().any(|path| accept(path)))
         });
         if !on {
             continue;
         }
-        let found = pattern.find(unit, &mut Budget::default());
+        let mut budget = Budget::default();
+        let found = pattern.find(unit, &mut budget);
         entries.extend(found.entries);
+        if let Some(first) = unit.files.first() {
+            entries.extend(budget.entry(pattern.id(), Place::file(&first.path)));
+        }
         for item in found.items {
             if let Listed::Entry(entry) = pattern.gives().listed(pattern.id(), item) {
                 entry_points.push(entry);

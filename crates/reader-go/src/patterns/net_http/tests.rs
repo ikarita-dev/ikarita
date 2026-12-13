@@ -79,3 +79,34 @@ fn a_route_label() {
     );
     assert_eq!(route_label("GET x"), None);
 }
+
+#[test]
+fn the_pattern_stops_at_its_budget() {
+    let text = "package a\n\nimport \"net/http\"\n\nfunc init() {\n\thttp.HandleFunc(\"/a\", nil)\n\thttp.HandleFunc(\"/b\", nil)\n}\n";
+    let mut budget = Budget::new(1, 100, 100);
+    let found = NetHttpRoute.find(&unit_of(&[("a.go", text)]), &mut budget);
+    assert_eq!(found.items.len(), 1);
+    assert!(budget.is_spent());
+}
+
+#[test]
+fn a_unit_over_the_limit_gives_the_entry_at_its_first_file() {
+    let routes: String = (0..=Budget::ITEMS)
+        .map(|at| format!("\thttp.HandleFunc(\"/r{at}\", nil)\n"))
+        .collect();
+    let text = format!("package a\n\nimport \"net/http\"\n\nfunc init() {{\n{routes}}}\n");
+    let unit = unit_of(&[("a/a.go", &text), ("a/b.go", "package a\n")]);
+    let (entry_points, entries) = crate::patterns::apply(&unit);
+    assert_eq!(entry_points.len(), Budget::ITEMS);
+    let texts: Vec<String> = entries
+        .iter()
+        .map(|entry| format!("{} {:?}", entry.text, entry.place))
+        .collect();
+    assert_eq!(
+        texts,
+        [format!(
+            "entries of net-http-route over the limit of the map {:?}",
+            Some(ikarita_model::Place::file("a/a.go"))
+        )]
+    );
+}

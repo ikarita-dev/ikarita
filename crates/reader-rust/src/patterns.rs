@@ -15,7 +15,6 @@ mod tauri;
 mod worker;
 
 use std::collections::HashSet;
-use std::rc::Rc;
 
 use ikarita_model::{Budget, Gives, Listed, NotLookedFor, PartFact, PatternFound, Place};
 
@@ -63,7 +62,15 @@ pub(crate) struct RustUnit {
 pub(crate) struct RustFile {
     pub path: String,
     /// The syntax tree, without its test items.
-    pub syntax: Rc<syn::File>,
+    pub syntax: syn::File,
+}
+
+/// True when the crate has a normal dependency on the library of a
+/// pattern: only then the reader keeps the syntax trees of its files.
+pub(crate) fn uses_a_pattern(item: &Crate) -> bool {
+    PATTERNS
+        .iter()
+        .any(|pattern| item.normal.contains(pattern.library()))
 }
 
 /// Runs each pattern of the crate's libraries on the crate, and adds each
@@ -87,9 +94,12 @@ pub(crate) fn apply(
     let unit = unit(item, code, sources, &owners, parts);
     let mut entries = Vec::new();
     let mut listed: Vec<(Place, Listed)> = Vec::new();
+    let unit_place = Place::file(parts.first().map_or("", |part| part.code.path.as_str()));
     for pattern in used {
-        let found = pattern.find(&unit, &mut Budget::default());
+        let mut budget = Budget::default();
+        let found = pattern.find(&unit, &mut budget);
         entries.extend(found.entries);
+        entries.extend(budget.entry(pattern.id(), unit_place.clone()));
         listed.extend(found.items.into_iter().map(|item| {
             let place = item.place.clone();
             (place, pattern.gives().listed(pattern.id(), item))
@@ -130,7 +140,7 @@ fn unit(
     let owned = owners.owners(&places);
     let mut files: Vec<(&str, RustFile)> = Vec::new();
     for (path, at) in paths.into_iter().zip(owned) {
-        let Some(syntax) = sources.get(&path).syntax.clone() else {
+        let Some(syntax) = sources.take_syntax(&path) else {
             continue;
         };
         let name = parts.get(at).map_or("", |part| part.name.as_str());
@@ -153,9 +163,12 @@ pub(crate) fn unit_of(package: &str, texts: &[(&str, &str)]) -> RustUnit {
             .iter()
             .map(|(path, text)| RustFile {
                 path: (*path).to_owned(),
-                syntax: crate::source::parse(text.as_bytes())
-                    .syntax
-                    .expect("the test file parses"),
+                syntax: {
+                    let (_, syntax) = crate::source::parse_full(text.as_bytes());
+                    let mut syntax = syntax.expect("the test file parses");
+                    without_tests(&mut syntax);
+                    syntax
+                },
             })
             .collect(),
     }

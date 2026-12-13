@@ -58,7 +58,7 @@ impl Templates<'_> {
                 KeyValue::Missing | KeyValue::Other => None,
             });
         if let Some((label, line)) = page
-            && self.budget.take(label.len())
+            && self.budget.item(label.len())
         {
             self.found.items.push(PatternItem {
                 label,
@@ -106,5 +106,15 @@ struct NoDerive;
             lines(&AskamaTemplate.find(&unit, &mut Budget::default())),
             ["mail.txt src/lib.rs:6", "orders/list.html src/lib.rs:3"]
         );
+    }
+
+    #[test]
+    fn the_pattern_stops_at_its_budget() {
+        let text = r#"#[derive(Template)] #[template(path = "a.html")] struct A; #[derive(Template)] #[template(path = "b.html")] struct B;"#;
+        let unit = unit_of("x", &[("src/lib.rs", text)]);
+        let mut budget = Budget::new(1, 100, 100);
+        let found = AskamaTemplate.find(&unit, &mut budget);
+        assert_eq!(found.items.len(), 1);
+        assert!(budget.is_spent());
     }
 }

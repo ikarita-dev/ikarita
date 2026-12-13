@@ -46,7 +46,7 @@ impl GoPattern for NetHttpRoute {
         Gives::Entry(Interface::Rest)
     }
 
-    fn library(&self) -> Option<&'static str> {
+    fn library(&self) -> Option<fn(&str) -> bool> {
         None
     }
 
@@ -75,7 +75,7 @@ impl GoPattern for NetHttpRoute {
                 let place = Place::line(&file.path, line(pattern));
                 match label {
                     Some(label) => {
-                        if !budget.take(label.len()) {
+                        if !budget.item(label.len()) {
                             return found;
                         }
                         found.items.push(PatternItem { label, place });

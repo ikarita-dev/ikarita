@@ -12,6 +12,7 @@ mod path;
 mod pattern;
 mod runner;
 mod stable_name;
+mod stack;
 mod values;
 
 pub use boundary::{
@@ -28,6 +29,7 @@ pub use path::is_relative_path;
 pub use pattern::{Budget, Gives, Listed, PatternFound, PatternItem};
 pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
 pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};
+pub use stack::on_large_stack;
 pub use values::{
     FactKind, FactName, Interface, Kind, Output, Program, ReaderId, SharedNameType, StoreKind,
 };

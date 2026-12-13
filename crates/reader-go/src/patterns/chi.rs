@@ -10,6 +10,7 @@ use tree_sitter::Node;
 use super::node::{Step, is_library, line, method_call, string_literal, unparen, walk};
 use super::receiver::{Known, Rule};
 use super::{GoPattern, GoUnit};
+use crate::tags::is_in_family;
 
 /// The entry of a pattern, a prefix or a method that cannot be read.
 const UNREADABLE: &str = "chi route patterns that the map cannot read";
@@ -40,8 +41,10 @@ impl GoPattern for ChiRoute {
         Gives::Entry(Interface::Rest)
     }
 
-    fn library(&self) -> Option<&'static str> {
-        Some("github.com/go-chi/chi")
+    fn library(&self) -> Option<fn(&str) -> bool> {
+        // chi turns on for its path, or a path that starts with it and `/`
+        // (05c).
+        Some(|path| is_in_family(path, "github.com/go-chi/chi"))
     }
 
     fn find(&self, unit: &GoUnit, budget: &mut Budget) -> PatternFound {
@@ -109,7 +112,7 @@ impl Routes<'_> {
                     let before = self.prefix.len();
                     let literal = prefix.is_some();
                     if let Some(prefix) = prefix {
-                        if !budget.take(prefix.len()) {
+                        if !budget.bytes(prefix.len()) {
                             self.stopped = true;
                             return;
                         }
@@ -191,7 +194,7 @@ impl Routes<'_> {
         } else {
             format!("{}{pattern}", self.prefix)
         };
-        if !budget.take(word.len() + 1 + full.len()) {
+        if !budget.item(word.len() + 1 + full.len()) {
             self.stopped = true;
             return;
         }

@@ -6,10 +6,9 @@ use std::collections::HashMap;
 
 use proc_macro2::TokenStream;
 use syn::visit::{self, Visit};
-use syn::{
-    Attribute, Field, Fields, GenericArgument, ItemEnum, ItemStruct, PathArguments, Type,
-    Visibility,
-};
+use syn::{Attribute, ItemEnum, ItemStruct};
+
+use super::fields::{subcommand_field, variant_kind, vis_line};
 
 use crate::patterns::RustUnit;
 use crate::patterns::syntax::{
@@ -141,7 +140,7 @@ struct Collector {
 }
 
 /// The arguments of each `#[command(...)]` and `#[clap(...)]`.
-fn clap_arguments(attrs: &[Attribute]) -> Vec<TokenStream> {
+pub(crate) fn clap_arguments(attrs: &[Attribute]) -> Vec<TokenStream> {
     attrs
         .iter()
         .filter(|attr| attr_is(attr, &[&["command"], &["clap"]]))
@@ -158,112 +157,8 @@ fn text_of(arguments: &[TokenStream], key: &str) -> Option<String> {
         })
 }
 
-fn has(arguments: &[TokenStream], word: &str) -> bool {
+pub(crate) fn has(arguments: &[TokenStream], word: &str) -> bool {
     arguments.iter().any(|tokens| has_word(tokens, word))
-}
-
-fn vis_line(vis: &Visibility) -> Option<u32> {
-    match vis {
-        Visibility::Public(token) => Some(line_of(token.span)),
-        Visibility::Restricted(restricted) => Some(line_of(restricted.pub_token.span)),
-        Visibility::Inherited => None,
-    }
-}
-
-/// The last name of a type, after `Option<…>` and `Box<…>` are removed,
-/// and whether an `Option` was removed.
-fn type_name(ty: &Type) -> (Option<String>, bool) {
-    let mut optional = false;
-    let mut at = ty;
-    loop {
-        let Type::Path(path) = at else {
-            return (None, optional);
-        };
-        let Some(last) = path.path.segments.last() else {
-            return (None, optional);
-        };
-        let name = last.ident.to_string();
-        let inner = match &last.arguments {
-            PathArguments::AngleBracketed(args) if args.args.len() == 1 => {
-                match args.args.first() {
-                    Some(GenericArgument::Type(inner)) => Some(inner),
-                    _ => None,
-                }
-            }
-            _ => None,
-        };
-        match (name.as_str(), inner) {
-            ("Option", Some(inner)) => {
-                optional = true;
-                at = inner;
-            }
-            ("Box", Some(inner)) => at = inner,
-            _ => return (Some(unraw(&name)), optional),
-        }
-    }
-}
-
-/// The line of the first token of a field after its attributes: its
-/// visibility, its name, or the first name of the path of its type. For
-/// another type, the line of the variant.
-fn field_line(field: &Field, other: u32) -> u32 {
-    if let Some(line) = vis_line(&field.vis) {
-        return line;
-    }
-    match (&field.ident, &field.ty) {
-        (Some(ident), _) => line_of(ident.span()),
-        (None, Type::Path(path)) => match (&path.qself, path.path.segments.first()) {
-            (None, Some(first)) if path.path.leading_colon.is_none() => line_of(first.ident.span()),
-            _ => other,
-        },
-        (None, _) => other,
-    }
-}
-
-fn sub_field(field: &Field, other: u32) -> SubField {
-    let (type_name, optional) = type_name(&field.ty);
-    SubField {
-        type_name,
-        optional,
-        line: field_line(field, other),
-    }
-}
-
-/// The first field `#[command(subcommand)]` of named fields.
-fn subcommand_field(fields: &Fields, other: u32) -> Option<SubField> {
-    fields
-        .iter()
-        .find(|field| has(&clap_arguments(&field.attrs), "subcommand"))
-        .map(|field| sub_field(field, other))
-}
-
-fn variant_kind(arguments: &[TokenStream], fields: &Fields, line: u32) -> VariantKind {
-    let one = match fields {
-        Fields::Unnamed(unnamed) if unnamed.unnamed.len() == 1 => unnamed.unnamed.first(),
-        _ => None,
-    };
-    if has(arguments, "skip") || has(arguments, "external_subcommand") {
-        return VariantKind::Skip;
-    }
-    if has(arguments, "flatten") {
-        return one.map_or(VariantKind::Plain, |field| {
-            VariantKind::Flatten(sub_field(field, line))
-        });
-    }
-    if has(arguments, "subcommand") {
-        return one.map_or(VariantKind::Plain, |field| {
-            VariantKind::Sub(sub_field(field, line))
-        });
-    }
-    if let Fields::Named(_) = fields
-        && let Some(field) = subcommand_field(fields, line)
-    {
-        return VariantKind::Sub(field);
-    }
-    match one {
-        Some(field) => VariantKind::Tuple(type_name(&field.ty).0),
-        None => VariantKind::Plain,
-    }
 }
 
 impl<'ast> Visit<'ast> for Collector {

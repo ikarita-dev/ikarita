@@ -14,7 +14,7 @@ use crate::patterns::node::{
 
 /// What an expression names, before the resolution.
 #[derive(Clone, Debug)]
-enum Ref {
+pub(super) enum Ref {
     Command(usize),
     /// A name, in the function with this number, or at package level.
     Name(Option<usize>, String),
@@ -25,17 +25,17 @@ enum Ref {
 
 /// What a name is bound to.
 #[derive(Clone, Debug)]
-enum Bound {
+pub(super) enum Bound {
     Command(usize),
     Call(String),
 }
 
 /// One call `AddCommand`: the parent and each child, with the line of
 /// each argument.
-struct Add {
-    file: usize,
-    parent: Ref,
-    children: Vec<(Ref, u32)>,
+pub(super) struct Add {
+    pub(super) file: usize,
+    pub(super) parent: Ref,
+    pub(super) children: Vec<(Ref, u32)>,
 }
 
 /// The commands of a unit and the steps of their tree.
@@ -48,19 +48,19 @@ pub(crate) struct Collected {
 }
 
 #[derive(Default)]
-struct Collector {
-    commands: Vec<Command>,
+pub(super) struct Collector {
+    pub(super) commands: Vec<Command>,
     /// The command of each literal, by file and node.
-    literals: HashMap<(usize, usize), usize>,
-    package: HashMap<String, usize>,
+    pub(super) literals: HashMap<(usize, usize), usize>,
+    pub(super) package: HashMap<String, usize>,
     /// The names of the constructors, and the function number of each.
-    constructors: HashMap<String, usize>,
+    pub(super) constructors: HashMap<String, usize>,
     /// The command of each constructor, by function number.
-    returns: HashMap<usize, Ref>,
+    pub(super) returns: HashMap<usize, Ref>,
     /// True for the number of each constructor.
-    constructor_numbers: Vec<bool>,
-    locals: Vec<HashMap<String, Bound>>,
-    adds: Vec<Add>,
+    pub(super) constructor_numbers: Vec<bool>,
+    pub(super) locals: Vec<HashMap<String, Bound>>,
+    pub(super) adds: Vec<Add>,
 }
 
 pub(crate) fn collect(unit: &GoUnit) -> Collected {
@@ -285,50 +285,5 @@ impl Collector {
             parent,
             children,
         });
-    }
-
-    /// The command that a reference names. A constructor resolves to the
-    /// command of its first return; the walk through names stops after as
-    /// many steps as there are functions, so that no loop can run on.
-    fn resolve(&self, reference: &Ref) -> Option<usize> {
-        let mut at = reference.clone();
-        for _ in 0..=self.locals.len() + 1 {
-            at = match at {
-                Ref::Command(command) => return Some(command),
-                Ref::Other => return None,
-                Ref::Name(function, name) => {
-                    let local = function.and_then(|number| self.locals.get(number)?.get(&name));
-                    match local {
-                        Some(Bound::Command(command)) => return Some(*command),
-                        Some(Bound::Call(called)) => Ref::Call(called.clone()),
-                        None => return self.package.get(&name).copied(),
-                    }
-                }
-                Ref::Call(called) => {
-                    let number = self.constructors.get(&called)?;
-                    self.returns.get(number)?.clone()
-                }
-            };
-        }
-        None
-    }
-
-    fn resolve_all(self) -> Collected {
-        let mut steps = Vec::new();
-        let mut not_found = Vec::new();
-        for add in &self.adds {
-            let parent = self.resolve(&add.parent);
-            for (child, line) in &add.children {
-                match (parent, self.resolve(child)) {
-                    (Some(parent), Some(child)) => steps.push((parent, child)),
-                    _ => not_found.push((add.file, *line)),
-                }
-            }
-        }
-        Collected {
-            commands: self.commands,
-            steps,
-            not_found,
-        }
     }
 }

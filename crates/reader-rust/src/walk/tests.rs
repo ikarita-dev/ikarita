@@ -262,7 +262,7 @@ fn a_test_file_with_a_syntax_error_gives_no_entry() {
 /// Walks one root file on the large stack: the number of occurrences, and
 /// true when the file counts as a file with a syntax error.
 fn walk_on_large_stack(text: String) -> (usize, bool) {
-    crate::stack::on_large_stack(move || {
+    ikarita_model::on_large_stack("test", crate::stack::STACK, move || {
         let files = BTreeSet::from(["src/lib.rs".to_owned()]);
         let mut sources = Sources::from_texts(&[("src/lib.rs", text.as_str())]);
         let mut walker = Walker::new(&files, &mut sources);
