@@ -24,6 +24,8 @@ mod uses;
 mod walk;
 mod workspaces;
 
+pub use entries::not_looked_for_texts;
+
 use std::collections::BTreeSet;
 
 use ikarita_model::{CommandRunner, Facts, NameError, ReaderError, ReaderId, Tree};

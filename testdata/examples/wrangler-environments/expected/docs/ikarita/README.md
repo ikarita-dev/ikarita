@@ -1,0 +1,47 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- SQL tables
+- UTCP entry points
+- calls over the network
+- calls through a trait
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+0 of 0 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+## Level 1
+
+Level 1 has 3 parts and 0 relations.
+
+```mermaid
+flowchart TB
+  data_store__d1_app_production[("D1 database app-production")]
+  data_store__d1_reports_preview[("D1 database reports-preview")]
+  data_store__r2_app_files[("R2 bucket app-files")]
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [D1 database `app-production`](data-store/d1-app-production.md) · D1 database: binding `DB`, database name `app-production`. · uses 0, used by 0
+- [D1 database `reports-preview`](data-store/d1-reports-preview.md) · D1 database: binding `REPORTS`, database name `reports-preview`. · uses 0, used by 0
+- [R2 bucket `app-files`](data-store/r2-app-files.md) · R2 bucket: binding `FILES`, bucket name `app-files`. · uses 0, used by 0

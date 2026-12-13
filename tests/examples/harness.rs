@@ -276,4 +276,4 @@ mod repo_copy;
 mod tests;
 
 pub use repo_copy::RepoCopy;
-use repo_copy::snapshot;
+pub use repo_copy::snapshot;

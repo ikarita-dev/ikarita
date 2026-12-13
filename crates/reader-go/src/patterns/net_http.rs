@@ -9,7 +9,7 @@ use super::receiver::{Known, Rule};
 use super::{GoPattern, GoUnit};
 
 /// The entry of a pattern that is not a string literal or cannot be read.
-const UNREADABLE: &str = "net/http route patterns that the map cannot read";
+pub(crate) const UNREADABLE: &str = "net/http route patterns that the map cannot read";
 
 fn is_net_http(path: &str) -> bool {
     path == "net/http"

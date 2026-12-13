@@ -11,7 +11,7 @@ use super::collect::{Body, Items, SubField, VariantKind};
 use crate::patterns::RustUnit;
 
 /// The entry of a subcommand enum that the crate does not have.
-const NOT_FOUND: &str = "clap subcommands that the map does not find";
+pub(crate) const NOT_FOUND: &str = "clap subcommands that the map does not find";
 
 /// The walk of the commands of a unit, with what it found and what it
 /// made.

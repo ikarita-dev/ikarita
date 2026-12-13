@@ -44,5 +44,33 @@ pub(crate) fn fixed_entries(crates: &[Crate]) -> Vec<NotLookedFor> {
         .collect()
 }
 
+/// Each fixed text of `notLookedFor` that the Rust reader can give (09c):
+/// a test checks that each one is safe as markdown.
+#[must_use]
+pub fn not_looked_for_texts() -> Vec<String> {
+    let fixed = [
+        crate::uses::NOT_LITERAL,
+        crate::workspaces::NOT_INCLUDED,
+        crate::walk::NO_FILE,
+        crate::walk::SECOND_ITEM,
+        crate::parts::SYNTAX_ERROR,
+        crate::patterns::axum::NOT_LITERAL,
+        crate::patterns::axum::UNREADABLE,
+        crate::patterns::clap::walk::NOT_FOUND,
+    ];
+    CRATE_EXISTS
+        .iter()
+        .copied()
+        .chain(CRATE_USES.iter().map(|(_, text)| *text))
+        .chain(fixed)
+        .map(str::to_owned)
+        .chain(
+            crate::patterns::PATTERNS
+                .iter()
+                .map(|pattern| ikarita_model::over_the_limit(pattern.id())),
+        )
+        .collect()
+}
+
 #[cfg(test)]
 mod tests;

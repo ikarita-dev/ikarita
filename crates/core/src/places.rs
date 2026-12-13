@@ -180,5 +180,16 @@ pub fn places(picture: &LevelPicture) -> LevelPlaces {
     output::output(&level, &rows, &placement, frame.as_ref(), &routes)
 }
 
+/// The rank of each code part of now of a level (08a, "The rank of a
+/// code part"), in no fixed order: the limit of a picture of the
+/// committed map counts the parts of each rank (09b).
+pub(crate) fn ranks(picture: &LevelPicture) -> Vec<usize> {
+    let level = items::Level::new(picture);
+    (0..level.items.len())
+        .filter(|&at| level.is_code_of_now(at))
+        .map(|at| level.items[at].rank)
+        .collect()
+}
+
 #[cfg(test)]
 mod tests;

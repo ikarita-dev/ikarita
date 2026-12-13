@@ -1,0 +1,51 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- Go code that build constraints exclude for linux/amd64
+- Go imports that a replace directive sends to a different module
+- SQL tables
+- UTCP entry points
+- calls over the network
+- calls through a trait
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- net/http routes on a mux that the map does not know by its type or its constructor
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+2 of 8 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+- [Go module `tools/export`](go-module/tools-export.md) · [`tools/export/go.mod`](../../tools/export/go.mod)
+- [Go package `empty`](go-module/@root/empty.md) · [`empty/empty.go`](../../empty/empty.go)
+
+## Level 1
+
+Level 1 has 2 parts and 0 relations.
+
+```mermaid
+flowchart TB
+  go_module___Aroot{{"Go module example.com/catalog"}}
+  go_module__tools_export{{"Go module tools/export"}}
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [Go module `example.com/catalog`](go-module/@root.md) · Package catalog keeps the list of products of the shop. · uses 0, used by 0
+- [Go module `tools/export`](go-module/tools-export.md) · No description in the code. · uses 0, used by 0

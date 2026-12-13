@@ -1,0 +1,70 @@
+//! The fixed texts of `notLookedFor` (09c, "What the map did not look
+//! for"): each reader and the core give their list, each text of a list
+//! is safe as markdown, and each text of the map of an example is in a
+//! list.
+
+use ikarita_model::Map;
+
+/// Each fixed text of each reader and of the core.
+pub fn all_texts() -> Vec<String> {
+    let mut texts = ikarita_core::not_looked_for_texts();
+    texts.extend(ikarita_reader_rust::not_looked_for_texts());
+    texts.extend(ikarita_reader_go::not_looked_for_texts());
+    texts.extend(ikarita_reader_wrangler::not_looked_for_texts());
+    texts.sort();
+    texts.dedup();
+    texts
+}
+
+/// True when the text is safe as plain markdown: it has no `*`, backtick,
+/// `[`, `]`, `<`, `>`, `\`, `~`, `#` or `|`, no `_` at the start or at
+/// the end of a word, and no text of the form `:word:`.
+pub fn is_safe(text: &str) -> bool {
+    let bad_char = text.contains(['*', '`', '[', ']', '<', '>', '\\', '~', '#', '|']);
+    let bad_underscore = text
+        .split(char::is_whitespace)
+        .any(|word| word.starts_with('_') || word.ends_with('_'));
+    let pieces: Vec<&str> = text.split(':').collect();
+    let inner = pieces.get(1..pieces.len().saturating_sub(1)).unwrap_or(&[]);
+    let emoji = inner.iter().any(|word| {
+        !word.is_empty() && word.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
+    });
+    !(bad_char || bad_underscore || emoji)
+}
+
+/// Each text of `notLookedFor` of the map that is in no list.
+pub fn not_listed(map: &Map) -> Vec<String> {
+    let all = all_texts();
+    map.not_looked_for
+        .iter()
+        .filter(|entry| !all.contains(&entry.text))
+        .map(|entry| format!("the text of notLookedFor {:?} is in no list", entry.text))
+        .collect()
+}
+
+#[test]
+fn each_fixed_text_is_safe_as_markdown() {
+    let all = all_texts();
+    // The general entries, and one text over the limit for each pattern.
+    assert!(all.iter().any(|text| text == "calls over the network"));
+    for pattern in [
+        "axum-route",
+        "askama-template",
+        "chi-route",
+        "cobra-command",
+    ] {
+        let text = format!("entries of {pattern} over the limit of the map");
+        assert!(all.contains(&text), "{text}");
+    }
+    let unsafe_texts: Vec<&String> = all.iter().filter(|text| !is_safe(text)).collect();
+    assert!(unsafe_texts.is_empty(), "{unsafe_texts:?}");
+}
+
+#[test]
+fn the_check_finds_a_text_that_is_not_safe() {
+    for text in ["a *b*", "a :tada: b", "_a b", "a `b`", "a [b]"] {
+        assert!(!is_safe(text), "{text}");
+    }
+    assert!(is_safe("ok: a, b"));
+    assert!(is_safe("net/http routes on a mux"));
+}

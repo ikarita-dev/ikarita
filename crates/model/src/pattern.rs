@@ -143,7 +143,7 @@ impl Budget {
     #[must_use]
     pub fn entry(&self, pattern: &str, unit: Place) -> Option<NotLookedFor> {
         self.spent.then(|| NotLookedFor {
-            text: format!("entries of {pattern} over the limit of the map"),
+            text: over_the_limit(pattern),
             place: Some(unit),
         })
     }
@@ -153,6 +153,13 @@ impl Default for Budget {
     fn default() -> Self {
         Budget::new(Budget::ITEMS, Budget::BYTES, Budget::STEPS)
     }
+}
+
+/// The text of the entry of a pattern that stopped at the end of its
+/// budget (03c): one fixed text for each pattern identifier.
+#[must_use]
+pub fn over_the_limit(pattern: &str) -> String {
+    format!("entries of {pattern} over the limit of the map")
 }
 
 #[cfg(test)]
