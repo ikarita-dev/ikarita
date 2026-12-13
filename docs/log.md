@@ -17,6 +17,9 @@
   and a map folder that git ignores each have their rule (`02a`, `02d`,
   `03a`, `06a`, `10a`, `10b`, `10d`); the help lists only the commands that
   the binary has; the crate README describes the alpha.
+- Milestone M2 (steps 14 and 15) starts on the branch
+  `feat/m2-freshness-skill`. The owner postponed the trial of the software
+  factory, so M2 uses the method of M1.
 
 ## 2026-12-13
 

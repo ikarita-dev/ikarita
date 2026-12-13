@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T20:00:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T08:41:09+09:00" }
 ---
 
 ## Destination
@@ -67,8 +67,8 @@ steps, each one a ticket in `/build/tickets/`.
   [the repository](/spec/16a-repository.md) hold: no file over 350 lines,
   clippy with no warning, the name in one place
   ([the build order](/spec/16c-build-order.md)).
-- **A comparison.** One step of M2 is built with the owner's software
-  factory, to compare it with the method of this map.
+- **No comparison in M2.** The owner postponed the trial of the software
+  factory (2026-12-14): M2 uses the same method as M1.
 - **Record.** Add a line to [log.md](/log.md) for each resolved ticket and
   for each approved milestone.
 - **Dates.** The date of the last change of a file is
