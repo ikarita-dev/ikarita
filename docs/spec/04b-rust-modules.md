@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T01:07:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T07:20:48+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -154,30 +154,30 @@ come from the first target, in the order of the targets, that gives one.
   section), with no module from it.
 - **A file over a limit of depth:** before the parse, the reader reads
   the tokens with `proc-macro2`, with a stack of its own, and counts at
-  each token the nestings that can make `syn` recurse: 1 for each open
-  frame (a group `()`, `[]`, `{}`, a generic bracket `<…>`, the
-  parameters `|…|` of a closure) and 1 for each open form in it. A
-  **prefix** form (`!`, `-`, `*`, `&`, `let`, `dyn`, `for`, …) closes at
-  the next binary operator after an operand. A **tail** form (`return`,
-  `break`, `yield`, `in`, `if`, `match`, `while`, a closure, a prefix
-  `..`, `=`, `+=`, `->`, `@`) stays open to the end of its frame, with
-  the prefix forms before it; `else if` opens none. A `<…>` after `for`,
-  `impl` or `unsafe` holds binders: the type goes on after it. A `>`
-  that closes a `<…>` gives its open forms to the frame around it, and
-  the punctuation after it counts as a prefix too (the `<` can be a
-  comparison, the `>` a shift). `;`, `=>` and a word or a literal after
-  an operand that cannot go on with it (the next item or statement; not
-  after such a `>`) close the forms and the brackets of the group; `,` closes the
-  forms of its frame. The count can be too high, never too low. Each
-  token counts for the limit of tokens, also each character of a joined
-  operator and each part of a lifetime. A file whose count passes **4 000**,
-  or that has more than **2 000 000** tokens (`syn` needs about 120 bytes
-  for each token; the largest real file has 1 313 128), counts as a
-  file with a syntax error (next section); the token scan of its modules
-  still runs, on the same tokens, and does not read an attribute whose
-  count passes the limit. The limit is far above real
-  code (no file of 52 720 Rust files of public crates passes it) and at
-  least 5 times below the depth that overflows the stack (measured with
+  each token the nestings that can make `syn` recurse. The count is
+  **monotone**: it never goes down on a guess about the grammar. It is
+  the sum, over the open groups `()`, `[]`, `{}`, of 1 and the count of
+  the group. In a group, each operator adds 1 (`&&` and `||` add 2), each
+  `<` and each `|` adds 1 (a `>` that closes a `<` adds nothing), and the
+  words `if`, `match`, `while`, `in`, `let`, `return`, `break`, `yield`,
+  `box`, `become` and `as` add 1; a `!` of a macro, `:`, `::`, `=>` and
+  `#` add nothing. The count of a group ends with the group, because the
+  recursion of `syn` inside it ends there. In a group the count goes down
+  only where `syn` is surely back: at `;` to 0, and at `,` to the count
+  after the last `<` or `|` that can still be open (each `<` and each
+  `|` marks; a `>` takes off the mark of a `<`; a `|` keeps its mark), or
+  to 0. The count can be too high, never too low. A test is the gate: on
+  random texts with fixed seeds, the largest count times 4 is at least
+  the depth of the tree of `syn`. Each token counts for the limit of
+  tokens, also each character of a joined operator and each part of a
+  lifetime. A file whose count passes **4 000**, or that has more than
+  **2 000 000** tokens (`syn` needs about 120 bytes for each token; the
+  largest real file has 1 313 128), counts as a file with a syntax error
+  (next section); the token scan of its modules still runs, on the same
+  tokens, and does not read an attribute whose count passes the limit.
+  The limit is far above real code (no file of 42 097 Rust files of
+  public crates passes it; the largest count is 1 400) and, times 4, at
+  least 1.3 times below the depth that overflows the stack (measured with
   `syn` 3.0.10 in a debug build: nested generics from 21 000, `fn()->`
   from 29 000, `&'a` and `*const` types from 33 000).
 - **A module deeper than 64 levels:** see "The module tree".

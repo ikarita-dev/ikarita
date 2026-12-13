@@ -2,17 +2,12 @@
 
 use proc_macro2::{Punct, Spacing, TokenTree};
 
-use super::frames::{Guard, Kind, Last, Tokens};
+use super::frames::{Guard, Last, Mark, Tokens};
 
 /// The operators of two or three characters.
 const OPERATORS: [&str; 24] = [
     "::", "->", "=>", "==", "!=", "<=", ">=", "&&", "||", "..", "..=", "...", "+=", "-=", "*=",
     "/=", "%=", "^=", "&=", "|=", "<<", ">>", "<<=", ">>=",
-];
-
-/// The operators that open a tail form after an operand.
-const TAIL: [&str; 13] = [
-    "=", "+=", "-=", "*=", "/=", "%=", "^=", "&=", "|=", "<<=", ">>=", "->", "@",
 ];
 
 /// The operator that starts with this punctuation, with the joined
@@ -35,94 +30,69 @@ fn operator(first: &Punct, tokens: &mut Tokens) -> String {
     operator
 }
 
-/// The rules of one punctuation token.
+/// The rules of one punctuation token. Each operator adds to the count;
+/// only `;` and `,` lower it.
 pub(super) fn punct(guard: &mut Guard, first: &Punct) {
+    let last = guard.last();
     let Some(level) = guard.level() else {
         return;
     };
     if first.as_char() == '\'' {
-        // A lifetime or a label: no form. A label after an operand starts
-        // a statement.
+        // A lifetime or a label: its name is read with it.
         level.tokens.next();
-        let label = matches!(level.tokens.peek(), Some(TokenTree::Punct(p)) if p.as_char() == ':' && p.spacing() == Spacing::Alone);
-        if label && guard.after_operand() {
-            guard.statement_end();
-            guard.set_last(Last::Other);
-        }
+        guard.set_last(Last::Other);
         return;
     }
-    let attribute = level.attribute;
     let operator = operator(first, &mut level.tokens);
-    // After a `>` that closed a `<…>`, the `>` can be a shift: the next
-    // punctuation counts as a prefix too.
-    let prefix = !guard.after_operand() || guard.last() == Last::Closed;
     match operator.as_str() {
         "#" => {
-            let last = guard.last();
-            guard.set_last(Last::Other);
             if let Some(level) = guard.level() {
-                level.attribute = Some(last);
+                level.hash = Some(last);
             }
+            guard.set_last(Last::Hash);
+            return;
         }
-        "!" if attribute.is_some() => {
-            if let Some(level) = guard.level() {
-                level.attribute = attribute;
-            }
+        // `#!` of an inner attribute.
+        "!" if last == Last::Hash => return,
+        // The `!` of a macro call.
+        "!" if last == Last::Ident => {}
+        ";" => {
+            guard.reset();
+            guard.set_last(Last::Boundary);
+            return;
         }
-        ";" | "=>" => {
-            guard.statement_end();
-            guard.set_last(Last::Other);
+        "," => guard.comma(),
+        ":" | "::" | "$" | "=>" => {}
+        "<" => {
+            guard.add(1);
+            guard.mark(Mark::Angle);
         }
-        "," => {
-            guard.close_forms();
-            guard.set_last(Last::Other);
-        }
-        "<" | "<<" => {
-            let binder = guard.last() == Last::Binder;
-            guard.push_frame(if binder { Kind::Binder } else { Kind::Angle });
-            if operator == "<<" {
-                guard.push_frame(Kind::Angle);
-            }
-            guard.set_last(Last::Other);
+        "<<" => {
+            guard.add(1);
+            guard.mark(Mark::Angle);
+            guard.add(1);
+            guard.mark(Mark::Angle);
         }
         ">" | ">>" => {
-            let mut closed = guard.close_angle();
+            // The end of a `<…>`: the count stays, the `<` added its form.
+            // With no `<` open, a comparison or a shift: one more form.
+            let mut closed = guard.unmark(Mark::Angle);
             if operator == ">>" {
-                closed = guard.close_angle().or(closed);
+                closed |= guard.unmark(Mark::Angle);
             }
-            match closed {
-                // `for<'a> fn()`: the type goes on after the binders.
-                Some(Kind::Binder) => guard.set_last(Last::Other),
-                Some(_) => guard.set_last(Last::Closed),
-                None => guard.binary(),
+            if !closed {
+                guard.add(1);
             }
         }
-        "|" => guard.pipe(),
-        "||" if prefix || guard.top_is_pipe() => {
-            guard.pipe();
-            guard.pipe();
+        "|" => {
+            // The start or the end of the parameters of a closure, or an
+            // operator: each `|` marks, and no mark of a `|` goes, because
+            // the guard cannot know which `|` ends the parameters.
+            guard.add(1);
+            guard.mark(Mark::Pipe);
         }
-        "&" | "&&" | "*" | "-" | "!" if prefix => {
-            guard.prefix(if operator == "&&" { 2 } else { 1 });
-            let amp = operator.starts_with('&');
-            guard.set_last(if amp { Last::Amp } else { Last::Other });
-        }
-        // The `!` of a macro call: the call goes on.
-        "!" | "." | "::" | "$" => guard.set_last(Last::Other),
-        // `?Sized` in a bound; after an operand, the `?` operator.
-        "?" if prefix => guard.set_last(Last::Other),
-        "?" => guard.set_last(Last::Operand),
-        ".." | "..=" | "..." if prefix => {
-            guard.tail();
-            guard.set_last(Last::Other);
-        }
-        _ if TAIL.contains(&operator.as_str()) => {
-            if !prefix {
-                guard.close_prefix();
-            }
-            guard.tail();
-            guard.set_last(Last::Other);
-        }
-        _ => guard.binary(),
+        "&&" | "||" => guard.add(2),
+        _ => guard.add(1),
     }
+    guard.set_last(Last::Other);
 }
