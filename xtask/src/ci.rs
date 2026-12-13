@@ -8,12 +8,16 @@ use std::process::Command;
 use ikarita_model::NAME;
 
 use crate::error::Error;
+use crate::git::GitEnv;
 use crate::{lines, name};
 
 /// One step of the job: a cargo command, or a task of this program.
 enum Step {
     Cargo(Vec<String>),
-    Task(&'static str, fn(&Path) -> Result<Vec<String>, Error>),
+    Task(
+        &'static str,
+        fn(&Path, &GitEnv) -> Result<Vec<String>, Error>,
+    ),
 }
 
 fn steps() -> Vec<Step> {
@@ -23,6 +27,7 @@ fn steps() -> Vec<Step> {
         cargo(&["fmt", "--check"]),
         cargo(&[
             "clippy",
+            "--workspace",
             "--all-targets",
             "--locked",
             "--",
@@ -63,7 +68,7 @@ pub fn run(root: &Path) -> Result<bool, Error> {
             }
             Step::Task(task, check) => {
                 eprintln!("xtask ci: cargo xtask {task}");
-                crate::report(task, check(root)?)
+                crate::report(task, check(root, &GitEnv::from_process())?)
             }
         };
         if !passed {

@@ -3,7 +3,7 @@ use crate::test_repo::TestRepo;
 
 fn findings(repo: &TestRepo) -> Vec<String> {
     repo.track_all();
-    check(repo.root()).expect("the task runs")
+    check(repo.root(), &repo.env()).expect("the task runs")
 }
 
 #[test]
@@ -64,7 +64,7 @@ fn a_file_that_git_does_not_track_does_not_count() {
     repo.track_all();
     repo.write_lines("src/new.rs", 400);
     assert_eq!(
-        check(repo.root()).expect("the task runs"),
+        check(repo.root(), &repo.env()).expect("the task runs"),
         Vec::<String>::new()
     );
 }
@@ -118,14 +118,13 @@ fn a_broken_exceptions_file_is_an_error() {
     let repo = TestRepo::new();
     repo.write(EXCEPTIONS, "src/table.rs = 3\n");
     repo.track_all();
-    assert!(check(repo.root()).is_err());
+    assert!(check(repo.root(), &repo.env()).is_err());
 }
 
 #[test]
 fn a_folder_that_is_not_a_git_repository_is_an_error() {
-    let folder = std::env::temp_dir().join(format!("xtask-no-git-{}", std::process::id()));
-    std::fs::create_dir_all(&folder).expect("make the folder");
-    let result = check(&folder);
-    let _ = std::fs::remove_dir_all(&folder);
-    assert!(result.is_err());
+    // The folder home/ is next to the repository, not inside it, and git
+    // looks for a repository only up to the ceiling of the test.
+    let repo = TestRepo::new();
+    assert!(check(&repo.folder().join("home"), &repo.env()).is_err());
 }

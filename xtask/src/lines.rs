@@ -13,6 +13,7 @@ use std::path::Path;
 use crate::error::Error;
 use crate::exceptions;
 use crate::files;
+use crate::git::GitEnv;
 
 /// The most lines of a file of the code.
 pub const LIMIT: usize = 350;
@@ -23,10 +24,11 @@ pub const EXCEPTION_LIMIT: usize = 600;
 /// Checks each file of the code of the repository at `root`. Gives one
 /// finding for each file that breaks the rule; no finding means the check
 /// passes.
-pub fn check(root: &Path) -> Result<Vec<String>, Error> {
+pub fn check(root: &Path, env: &GitEnv) -> Result<Vec<String>, Error> {
     let listed = exceptions::read(root)?;
-    let code = files::code_files(root)?;
-    let mut findings = Vec::new();
+    let listing = files::code_files(root, env)?;
+    let code = listing.files;
+    let mut findings = listing.findings;
     for file in &code {
         let count = files::count_lines(&file.text);
         let is_listed = listed.iter().any(|exception| exception.path == file.path);

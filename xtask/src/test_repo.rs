@@ -2,22 +2,31 @@
 //! folder outside the repository, with no setting of the developer, and
 //! deleted at the end.
 
+use std::ffi::OsString;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
+
+use crate::git::GitEnv;
 
 static NEXT: AtomicU32 = AtomicU32::new(0);
 
 pub struct TestRepo {
     folder: PathBuf,
     root: PathBuf,
+    inherited: Vec<(OsString, OsString)>,
 }
 
 impl TestRepo {
     /// Makes a new folder with `home/`, `tmp/` and an empty git repository
     /// in `repo/`.
     pub fn new() -> TestRepo {
+        TestRepo::with_inherited(Vec::new())
+    }
+
+    /// The same, as if the process also had the variables `extra` (for
+    /// example the variables of a git hook).
+    pub fn with_inherited(extra: Vec<(OsString, OsString)>) -> TestRepo {
         let nanos = SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .map(|d| d.subsec_nanos())
@@ -33,13 +42,49 @@ impl TestRepo {
         for sub in ["home", "tmp", "repo"] {
             std::fs::create_dir_all(folder.join(sub)).expect("make the test folder");
         }
-        let repo = TestRepo { folder, root };
+        let mut inherited: Vec<(OsString, OsString)> = std::env::vars_os().collect();
+        inherited.extend(extra);
+        let repo = TestRepo {
+            folder,
+            root,
+            inherited,
+        };
         repo.git(&["-c", "init.defaultBranch=main", "init", "-q"]);
         repo
     }
 
     pub fn root(&self) -> &Path {
         &self.root
+    }
+
+    pub fn folder(&self) -> &Path {
+        &self.folder
+    }
+
+    /// The isolated environment of 16b for each git call of a test and of
+    /// the task under test.
+    pub fn env(&self) -> GitEnv {
+        let home = self.folder.join("home");
+        let parent = self.folder.parent().unwrap_or(&self.folder);
+        let set: Vec<(OsString, OsString)> = [
+            ("GIT_CONFIG_GLOBAL", OsString::from("/dev/null")),
+            ("GIT_CONFIG_NOSYSTEM", OsString::from("1")),
+            ("GIT_CEILING_DIRECTORIES", parent.as_os_str().to_owned()),
+            ("GIT_AUTHOR_NAME", OsString::from("Test Author")),
+            ("GIT_AUTHOR_EMAIL", OsString::from("author@example.com")),
+            ("GIT_AUTHOR_DATE", OsString::from("2026-01-01T00:00:00Z")),
+            ("GIT_COMMITTER_NAME", OsString::from("Test Author")),
+            ("GIT_COMMITTER_EMAIL", OsString::from("author@example.com")),
+            ("GIT_COMMITTER_DATE", OsString::from("2026-01-01T00:00:00Z")),
+            ("HOME", home.clone().into_os_string()),
+            ("XDG_CACHE_HOME", home.join(".cache").into_os_string()),
+            ("XDG_DATA_HOME", home.join(".local/share").into_os_string()),
+            ("TMPDIR", self.folder.join("tmp").into_os_string()),
+        ]
+        .into_iter()
+        .map(|(key, value)| (OsString::from(key), value))
+        .collect();
+        GitEnv::new(self.inherited.clone(), set)
     }
 
     /// Writes a file, with its folders.
@@ -61,23 +106,16 @@ impl TestRepo {
         self.git(&["add", "-A"]);
     }
 
+    /// Makes a commit of the index.
+    pub fn commit(&self) {
+        self.git(&["commit", "-q", "--allow-empty", "-m", "test"]);
+    }
+
     fn git(&self, args: &[&str]) {
-        let home = self.folder.join("home");
-        let status = Command::new("git")
+        let status = self
+            .env()
+            .command(&self.root)
             .args(args)
-            .current_dir(&self.root)
-            .env("GIT_CONFIG_GLOBAL", "/dev/null")
-            .env("GIT_CONFIG_NOSYSTEM", "1")
-            .env("GIT_AUTHOR_NAME", "Test Author")
-            .env("GIT_AUTHOR_EMAIL", "author@example.com")
-            .env("GIT_AUTHOR_DATE", "2026-01-01T00:00:00Z")
-            .env("GIT_COMMITTER_NAME", "Test Author")
-            .env("GIT_COMMITTER_EMAIL", "author@example.com")
-            .env("GIT_COMMITTER_DATE", "2026-01-01T00:00:00Z")
-            .env("HOME", &home)
-            .env("XDG_CACHE_HOME", home.join(".cache"))
-            .env("XDG_DATA_HOME", home.join(".local/share"))
-            .env("TMPDIR", self.folder.join("tmp"))
             .status()
             .expect("run git");
         assert!(status.success(), "git {args:?} failed");

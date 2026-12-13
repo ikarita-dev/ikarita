@@ -3,7 +3,7 @@ use crate::test_repo::TestRepo;
 
 fn findings(repo: &TestRepo) -> Vec<String> {
     repo.track_all();
-    check(repo.root()).expect("the task runs")
+    check(repo.root(), &repo.env()).expect("the task runs")
 }
 
 fn assert_passes(path: &str, text: &str) {
@@ -145,7 +145,11 @@ fn the_name_elsewhere_in_a_cargo_toml_fails() {
 #[test]
 fn the_name_in_another_toml_file_fails() {
     assert_fails("deny.toml", "# The rules of ikarita.\n");
-    assert_fails("share-service/wrangler.toml", "name = \"ikarita-share\"\n");
+}
+
+#[test]
+fn the_wrangler_file_of_the_service_passes() {
+    assert_passes("share-service/wrangler.toml", "name = \"ikarita-share\"\n");
 }
 
 #[test]
@@ -155,7 +159,68 @@ fn a_file_that_git_does_not_track_is_not_scanned() {
     repo.track_all();
     repo.write("src/new.rs", "// ikarita\n");
     assert_eq!(
-        check(repo.root()).expect("the task runs"),
+        check(repo.root(), &repo.env()).expect("the task runs"),
         Vec::<String>::new()
+    );
+}
+
+#[test]
+fn a_comment_after_a_value_of_a_cargo_toml_is_scanned() {
+    assert_fails("Cargo.toml", "[package]\nname = \"x\" # the ikarita tool\n");
+    assert_fails(
+        "Cargo.toml",
+        "[package]\nrepository = \"https://example.com/x\" # ikarita\n",
+    );
+    assert_fails(
+        "Cargo.toml",
+        "[dependencies]\nikarita-model = { path = \"crates/model\" } # ikarita\n",
+    );
+    assert_fails(
+        "Cargo.toml",
+        "[dependencies.ikarita-view] # ikarita\npath = \"crates/view\"\n",
+    );
+}
+
+#[test]
+fn a_crate_name_after_use_or_extern_crate_passes() {
+    assert_passes(
+        "src/main.rs",
+        "use ikarita_model;\npub use ikarita_core as core;\nextern crate ikarita_view;\nuse ikarita_git\n    ::Repo;\n",
+    );
+}
+
+#[test]
+fn a_crate_name_in_other_code_fails() {
+    assert_fails("src/main.rs", "let ikarita_model = 1;\n");
+    assert_fails("src/main.rs", "fn ikarita_thing() {}\n");
+}
+
+#[test]
+fn a_crate_path_in_a_comment_passes() {
+    assert_passes(
+        "src/main.rs",
+        "/// See [`ikarita_model::NAME`].\nfn f() {}\n",
+    );
+}
+
+#[test]
+fn a_crate_path_inside_a_string_fails() {
+    assert_fails("src/main.rs", "const P: &str = \"ikarita_model::NAME\";\n");
+    assert_fails(
+        "src/main.rs",
+        "const P: &str = r#\"a \"quote\"\nikarita_model::NAME\n\"#;\n",
+    );
+    assert_fails(
+        "src/main.rs",
+        "const P: &str = \"first line\n  use ikarita_model;\";\n",
+    );
+    assert_fails("src/main.rs", "const P: &[u8] = b\"ikarita_model::X\";\n");
+}
+
+#[test]
+fn quotes_in_chars_and_lifetimes_do_not_start_a_string() {
+    assert_passes(
+        "src/main.rs",
+        "const Q: char = '\"';\nfn f<'a>(x: &'a str) -> &'a str { x }\nconst E: char = '\\'';\nuse ikarita_model::NAME;\n",
     );
 }

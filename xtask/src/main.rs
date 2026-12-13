@@ -6,15 +6,17 @@ mod ci;
 mod error;
 mod exceptions;
 mod files;
+mod git;
 mod lines;
 mod name;
 #[cfg(test)]
 mod test_repo;
 
-use std::path::PathBuf;
-use std::process::{Command, ExitCode};
+use std::path::{Path, PathBuf};
+use std::process::ExitCode;
 
 use error::Error;
+use git::GitEnv;
 
 const USAGE: &str = "\
 Usage: cargo xtask <task>
@@ -41,8 +43,10 @@ fn main() -> ExitCode {
         }
     };
     let result = match task {
-        "lines" => repository_root().and_then(|root| lines::check(&root).map(|f| report(task, f))),
-        "name" => repository_root().and_then(|root| name::check(&root).map(|f| report(task, f))),
+        "lines" => repository_root()
+            .and_then(|root| lines::check(&root, &GitEnv::from_process()).map(|f| report(task, f))),
+        "name" => repository_root()
+            .and_then(|root| name::check(&root, &GitEnv::from_process()).map(|f| report(task, f))),
         "ci" => repository_root().and_then(|root| ci::run(&root)),
         "help" | "--help" | "-h" => {
             println!("{USAGE}");
@@ -77,22 +81,14 @@ fn report(task: &str, findings: Vec<String>) -> bool {
     }
 }
 
-/// The root of the git repository that holds the current folder.
+/// The root of the repository: the folder of the workspace, the parent of
+/// the folder of xtask. It does not depend on the current folder.
 fn repository_root() -> Result<PathBuf, Error> {
-    let output = Command::new("git")
-        .args(["rev-parse", "--show-toplevel"])
-        .output()
-        .map_err(|error| Error::Program {
-            program: "git".to_owned(),
-            detail: error.to_string(),
-        })?;
-    if !output.status.success() {
-        return Err(Error::Program {
-            program: "git rev-parse".to_owned(),
-            detail: String::from_utf8_lossy(&output.stderr).trim().to_owned(),
-        });
-    }
-    Ok(PathBuf::from(
-        String::from_utf8_lossy(&output.stdout).trim_end_matches('\n'),
-    ))
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .map(Path::to_path_buf)
+        .ok_or_else(|| Error::Program {
+            program: "xtask".to_owned(),
+            detail: "the folder of xtask has no parent folder".to_owned(),
+        })
 }
