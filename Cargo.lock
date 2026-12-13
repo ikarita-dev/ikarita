@@ -193,6 +193,7 @@ name = "ikarita-reader-wrangler"
 version = "0.1.0"
 dependencies = [
  "ikarita-model",
+ "toml_edit",
 ]
 
 [[package]]

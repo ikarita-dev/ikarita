@@ -1,17 +1,18 @@
 //! The map data of one tree from the facts of the readers (07a): the
-//! check, the merge, the descriptions, the files and their hashes, what
+//! check, the join (07e), the merge, the descriptions, the files and their hashes, what
 //! the map did not look for, and the final sort.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use ikarita_model::{FORMAT, Map, Part, PartFact, StableName, Tree, UsesTarget};
+use ikarita_model::{FORMAT, Map, Part, PartFact, StableName, Tree};
 
 use crate::check::check_facts;
 use crate::content::{PartContent, contents};
 use crate::describe::description;
 use crate::error::CoreError;
 use crate::files::owned_files;
-use crate::merge::{Use, merge};
+use crate::join::joined_uses;
+use crate::merge::merge;
 use crate::not_looked_for::not_looked_for;
 use crate::run::ReaderFacts;
 use crate::source::FileBytes;
@@ -49,7 +50,8 @@ pub fn build_map(
         .iter()
         .map(|part| (part.name.clone(), part.parent.clone()))
         .collect();
-    let relations = merge(joined_uses(&all), &parents);
+    let (uses, joined) = joined_uses(&all);
+    let relations = merge(uses, &parents);
     let not_owned: HashSet<&str> = all
         .iter()
         .flat_map(|facts| &facts.facts.not_owned)
@@ -61,32 +63,13 @@ pub fn build_map(
         format: FORMAT,
         parts: parts.iter().map(|part| map_part(part, &owned)).collect(),
         relations,
-        not_looked_for: not_looked_for(&all, Vec::new()),
+        not_looked_for: not_looked_for(&all, joined),
     };
     map.sort();
     map.check().map_err(|problem| CoreError::Internal {
         message: format!("the map data breaks a rule of the model: {problem}"),
     })?;
     Ok(CoreMap { map, contents })
-}
-
-/// The facts "uses" after the join. The join by a shared name (07e) is
-/// build step 8: until then, each fact with `to` passes as it is, and a
-/// fact with `toName` gives no relation.
-fn joined_uses(all: &[ReaderFacts]) -> Vec<Use> {
-    all.iter()
-        .flat_map(|facts| &facts.facts.uses)
-        .filter_map(|fact| match &fact.target {
-            UsesTarget::Part(to) => Some(Use {
-                from: fact.from.clone(),
-                to: to.clone(),
-                fact: fact.fact,
-                place: fact.place.clone(),
-                name: None,
-            }),
-            UsesTarget::Shared(_) => None,
-        })
-        .collect()
 }
 
 /// The `Part` of a `PartFact`: its fields, without `ownFiles`, `folder`

@@ -9,6 +9,7 @@ mod describe;
 mod error;
 mod files;
 mod hash;
+mod join;
 mod merge;
 mod not_looked_for;
 mod run;
