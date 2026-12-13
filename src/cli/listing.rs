@@ -1,0 +1,132 @@
+//! The commands of this version of the tool, in one place (10a, "Help and
+//! version"): the help of the tool lists them, the message of an unknown
+//! command names them, and the parse of the arguments knows them. Each
+//! build step that adds a command adds it here (16c). The texts of the
+//! setup come with the command `hook` (step 14).
+
+use ikarita_model::NAME;
+
+use super::args::Topic;
+
+/// One command of the binary, as the help of the tool shows it. In each
+/// text, `{name}` stands for the name of the tool.
+pub struct Listed {
+    pub name: &'static str,
+    pub topic: Topic,
+    /// The words after the name in its line of `Commands:`, for example
+    /// `[position]`; empty for none.
+    pub usage: &'static str,
+    pub summary: &'static str,
+    /// Its lines of `Examples:`: the arguments after the name of the tool,
+    /// and what the example does.
+    pub examples: &'static [(&'static str, &'static str)],
+}
+
+/// The commands of this version, in the order of the help (10a).
+pub const COMMANDS: &[Listed] = &[
+    Listed {
+        name: "map",
+        topic: Topic::Map,
+        usage: "",
+        summary: "Write the map of the code to docs/{name}/",
+        examples: &[
+            ("map", "write the map; commit docs/{name}/"),
+            ("map --json --dry-run", "print the map data; write nothing"),
+        ],
+    },
+    Listed {
+        name: "check",
+        topic: Topic::Check,
+        usage: "",
+        summary: "Fail when docs/{name}/ is not the map of the code",
+        examples: &[("check", "in CI: fail when the map is old")],
+    },
+];
+
+/// The text with the name of the tool in place of `{name}`.
+fn named(text: &str) -> String {
+    text.replace("{name}", NAME)
+}
+
+/// The topic of the help of a command of this version.
+#[must_use]
+pub fn topic_of(word: &str) -> Option<Topic> {
+    COMMANDS
+        .iter()
+        .find(|command| command.name == word)
+        .map(|command| command.topic)
+}
+
+/// True when this version has the setup of the first map: the git hooks
+/// and the CI job file. They come with the command `hook` (16c, step 14).
+#[must_use]
+pub fn has_setup() -> bool {
+    COMMANDS.iter().any(|command| command.name == "hook")
+}
+
+/// The lines under `Commands:` of the help of the tool.
+#[must_use]
+pub fn command_lines() -> String {
+    COMMANDS
+        .iter()
+        .map(|command| {
+            let call = format!("{} {}", command.name, command.usage);
+            format!("  {:<19}{}\n", call.trim_end(), named(command.summary))
+        })
+        .collect()
+}
+
+/// The lines under `Examples:` of the help of the tool.
+#[must_use]
+pub fn example_lines() -> String {
+    COMMANDS
+        .iter()
+        .flat_map(|command| command.examples)
+        .map(|(args, what)| {
+            let call = format!("{NAME} {args}");
+            format!("  {call:<33}{}\n", named(what))
+        })
+        .collect()
+}
+
+/// The commands that the message of an unknown command names: each
+/// command except `hook`, joined with `, ` and a last ` and ` (10d).
+#[must_use]
+pub fn names_in_words() -> String {
+    let names: Vec<&str> = COMMANDS
+        .iter()
+        .map(|command| command.name)
+        .filter(|name| *name != "hook")
+        .collect();
+    match names.split_last() {
+        Some((last, rest)) if !rest.is_empty() => format!("{} and {last}", rest.join(", ")),
+        Some((last, _)) => (*last).to_owned(),
+        None => String::new(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_lines_of_the_help() {
+        assert_eq!(
+            command_lines(),
+            format!(
+                "  map                Write the map of the code to docs/{NAME}/\n  check              Fail when docs/{NAME}/ is not the map of the code\n"
+            )
+        );
+        assert!(example_lines().starts_with(&format!(
+            "  {NAME} map                      write the map; commit docs/{NAME}/\n"
+        )));
+    }
+
+    #[test]
+    fn the_names_in_words() {
+        assert_eq!(names_in_words(), "map and check");
+        assert!(!has_setup());
+        assert_eq!(topic_of("check"), Some(Topic::Check));
+        assert_eq!(topic_of("open"), None);
+    }
+}

@@ -21,7 +21,7 @@ fn hex(digest: &[u8]) -> String {
     text
 }
 
-/// The lines of a file: /// The lines of a file: the pieces of its bytes after each LF. Each line
+/// The lines of a file: the pieces of its bytes after each LF. Each line
 /// holds its LF; the last line can have none. A file that ends with LF
 /// has no empty line after it, and a CR is a normal byte. Line 1 is the
 /// first line. The offsets are computed one time for each file.

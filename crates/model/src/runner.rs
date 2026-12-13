@@ -60,6 +60,9 @@ pub enum ReaderError {
         line: Option<u32>,
         message: String,
     },
+    /// A file of the tree that the reader reads itself cannot be read;
+    /// `message` is the message of the system.
+    ReadFailed { path: String, message: String },
     /// `cargo` or `go` fails for a reason that is not a broken manifest.
     CommandFailed {
         command: String,

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T22:57:22+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -44,9 +44,10 @@ folder, and deletes the folder at the end.
    comes from a folder name equal to a `script_name` (`02d`). `internal`
    has only a unit test: no repository can make it.
 3. **Help.** Each `--help` text is equal, byte for byte, to the text of
-   this spec; each line has at most 78 characters; `ikarita`,
-   `ikarita help` and `ikarita -h` print the help of the tool; `--help`
-   wins over a wrong option.
+   this spec, without the lines of a command or of the setup that the
+   binary does not have yet (`10a`, `10b`); each line has at most 78
+   characters; `ikarita`, `ikarita help` and `ikarita -h` print the help
+   of the tool; `--help` wins over a wrong option.
 4. **JSON.** Each document parses, is the only text on standard output,
    has its keys in the order of `10d`, ends with one LF, and has
    `warnings`, with one item for each line of a warning or a note on

@@ -5,6 +5,8 @@
 use ikarita_core::CoreError;
 use ikarita_model::{NAME, Place, Program, ReaderError};
 
+use crate::shown::{shown, shown_detail};
+
 /// At most this many detail lines; then one line says how many more.
 const MAX_DETAILS: usize = 20;
 
@@ -19,13 +21,22 @@ pub struct ErrorMessage {
 }
 
 impl ErrorMessage {
-    /// An error with the line `<reason>. <repair>` and its detail lines.
+    /// An error with the line `<reason>. <repair>` and its detail lines,
+    /// each with the escapes of the characters that cannot be printed
+    /// (10a).
     #[must_use]
     pub fn new(code: &'static str, reason: &str, repair: &str, details: Vec<String>) -> Self {
+        ErrorMessage::whole(code, &format!("{reason}. {repair}"), details)
+    }
+
+    /// An error whose whole line is given, with the escapes of the
+    /// characters that cannot be printed (10a).
+    #[must_use]
+    pub fn whole(code: &'static str, message: &str, details: Vec<String>) -> Self {
         ErrorMessage {
             code,
-            message: format!("{reason}. {repair}"),
-            details,
+            message: shown(message),
+            details: details.iter().map(|line| shown_detail(line)).collect(),
         }
     }
 
@@ -42,15 +53,7 @@ impl ErrorMessage {
             ),
             CoreError::Reader { error, .. } => ErrorMessage::of_reader(error),
             CoreError::Internal { message } => internal(message),
-            CoreError::ReadFailed { path, message } => ErrorMessage::new(
-                "read-failed",
-                &format!(
-                    "{path} cannot be read ({})",
-                    crate::messages::without_number(message)
-                ),
-                "Check the file and its permissions, then run the command again.",
-                Vec::new(),
-            ),
+            CoreError::ReadFailed { path, message } => read_failed(path, message),
         }
     }
 
@@ -104,6 +107,7 @@ impl ErrorMessage {
                 "Rename the folder or the file of one of them, then run the command again.",
                 Vec::new(),
             ),
+            ReaderError::ReadFailed { path, message } => read_failed(path, message),
             ReaderError::Internal { message } => internal(message),
         }
     }
@@ -124,6 +128,20 @@ impl ErrorMessage {
         }
         text
     }
+}
+
+/// `read-failed`: a file of the tree cannot be read, by the core or by a
+/// reader.
+fn read_failed(path: &str, message: &str) -> ErrorMessage {
+    ErrorMessage::new(
+        "read-failed",
+        &format!(
+            "{path} cannot be read ({})",
+            crate::messages::without_number(message)
+        ),
+        "Check the file and its permissions, then run the command again.",
+        Vec::new(),
+    )
 }
 
 fn internal(message: &str) -> ErrorMessage {

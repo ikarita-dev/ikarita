@@ -15,6 +15,7 @@ mod commands {
     pub mod json;
     pub mod map;
     pub mod messages;
+    pub mod names;
     pub mod process;
     pub mod readers;
     pub mod safety;

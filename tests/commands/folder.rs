@@ -144,3 +144,50 @@ fn map_deletes_a_temporary_file_that_git_ignores() {
     );
     assert!(!repo.root.join(left).exists());
 }
+
+/// On a disk that ignores the letter case, `Readme.md` in the index is
+/// the file `README.md` of the map: `map` never deletes it (09a, 10b
+/// step 5), also not at a second or a third run.
+#[test]
+fn a_map_file_under_another_letter_case_is_never_deleted() {
+    let repo = mapped();
+    if !repo.root.join("docs/ikarita/readme.md").is_file() {
+        super::harness::note("this disk does not ignore the letter case");
+        return;
+    }
+    repo.git(&["mv", "docs/ikarita/README.md", "docs/ikarita/Readme.md"]);
+    repo.commit_all();
+    for run in 1..=3 {
+        let ran = repo.run(&["map"]);
+        assert_eq!(ran.code, Some(0), "run {run}: {}", ran.stderr);
+        assert!(!ran.stdout.contains("deleted"), "run {run}: {}", ran.stdout);
+        assert!(
+            repo.root.join("docs/ikarita/README.md").is_file(),
+            "run {run} deleted the README"
+        );
+    }
+}
+
+/// A map folder that git ignores: `map` and `check` name the cause
+/// (10d, `map-folder-ignored`).
+#[test]
+fn a_map_folder_that_git_ignores() {
+    let repo = TestRepo::with_example("rust-one-crate");
+    repo.write(".gitignore", "docs/\n");
+    repo.commit_all();
+    let warning = "ikarita: git ignores docs/ikarita/, so the map cannot be committed and \"ikarita check\" does not see it. Remove the rule that \"git check-ignore -v docs/ikarita/README.md\" shows.\n";
+    for args in [&["map"][..], &["map"], &["check"]] {
+        let ran = repo.run(args);
+        assert_eq!(ran.stderr, warning, "{args:?}");
+    }
+    let ran = repo.run(&["check", "--json"]);
+    let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+    assert_eq!(
+        document["check"]["warnings"][0]["code"],
+        "map-folder-ignored"
+    );
+    // A map that git does not ignore gives no warning.
+    let repo = TestRepo::with_example("rust-one-crate");
+    assert_eq!(repo.run(&["map"]).stderr, "");
+    assert_eq!(repo.run(&["check"]).stderr, "");
+}

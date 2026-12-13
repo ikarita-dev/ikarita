@@ -4,14 +4,13 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T22:57:22+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
 specifies the rules that each command obeys. The main users of the tool
 are coding agents and git hooks, so each command runs with no question,
 fails fast with a message that says what to do, and can print JSON.
-
 `10b` and `10c` specify each command, with its help text; `10d` gives the
 JSON results and all messages; `10e` gives the tests (links in "Related").
 The hooks, the setup and the versions are in `11a`, `11b` and `11c`.
@@ -89,16 +88,13 @@ Before its first other git call, a command that needs a repository runs
   never waits for a person. So a command that is given all its arguments
   always runs to its end, in a terminal, in a hook, in CI and for an agent.
 - A repository **uses ikarita** when `docs/ikarita/README.md` exists and
-  has the key `x-ikarita-format`. Each command that runs inside such a
-  repository (`map`, `check`, `open`, `share`) does two steps first: it
-  repairs the setup (the git hooks of ikarita and the merge setting,
-  D70), then it checks that the hooks of the repository call
-  `ikarita hook` (D121). For each event whose hook does not call it, it
-  prints the warning `hooks-missing` with the exact line to add, at each
-  run (D121). `map --dry-run` does only the check. `hook` does neither. A
-  command with no repository (`skill`, `unshare`, `share --list`) does
-  nothing with the hooks. A failure of the repair is a warning; the
-  command goes on. The steps and the lines are in
+  has the key `x-ikarita-format`. In it, `map`, `check`, `open` and
+  `share` first repair the setup (the git hooks of ikarita and the merge
+  setting, D70), then check that the hooks call `ikarita hook`: for each
+  event whose hook does not, the warning `hooks-missing` with the exact
+  line to add, at each run (D121). `map --dry-run` does only the check;
+  `hook`, `skill`, `unshare` and `share --list` do neither. A failure of
+  the repair is a warning. The steps and the lines are in
   [Freshness: the setup](/spec/11b-freshness-setup.md).
 - When `CI` or `GITHUB_ACTIONS` is `true`, no command repairs or checks
   the hooks: a CI clone is thrown away, and CI is the guard (D68, D121).
@@ -117,6 +113,12 @@ Before its first other git call, a command that needs a repository runs
   lines, each with two spaces at the start: the standard error of `cargo`,
   `go` or `git`, at most 20 lines, then `  … <n> more lines` when there
   are more. A warning is one line, and the command goes on.
+- **Characters that cannot be printed.** In each line on standard error,
+  each `message` and detail of JSON and each path of a line of the text
+  output, each control character and each other character that cannot be
+  printed is its escape of Rust's `str::escape_debug` for a character that
+  is not the first (`\n`, `\t`, `\u{1b}`, `\u{202e}`); a detail line keeps
+  its tabs; `\`, `"` and `'` stay. A path in another JSON value is exact.
 - The exact text of each message is in
   [The commands: JSON and messages](/spec/10d-commands-output.md). The
   messages are in English. A number has no separator of thousands.
@@ -128,14 +130,12 @@ Before its first other git call, a command that needs a repository runs
 
 - A stream gets colour only when it is a terminal, `NO_COLOR` is not set
   or is empty, and `TERM` is not `dumb`. Each stream is tested on its own.
+  The tests compare the text with no colour.
 - The colours: the `ikarita:` of an error in red, the `ikarita:` of a
   warning in yellow, and the group word of a line of `check` in red. No
   other text has colour. JSON never has colour.
-- The tests compare the text with no colour.
 
 # Exit codes
-
-One table for all commands:
 
 | Code | Meaning |
 | --- | --- |
@@ -152,7 +152,8 @@ the map of the code: then it does not know if the map is current.
 Each command takes `--json` (D57), also `hook`.
 
 1. With `--json`, standard output holds exactly one JSON document, for a
-   success and for an error. It holds nothing else.
+   success and for an error (also a usage error, when `--json` is anywhere
+   in the arguments). It holds nothing else.
 2. The document is one object with exactly one key. For a success, the key
    is the result of the command: `map`, `check`, `open`, `skill`, `share`,
    `shares` (`share --list`), `unshare` or `hook`. For an error, the key
@@ -176,8 +177,7 @@ Each command takes `--json` (D57), also `hook`.
   are in the table of messages. A code never changes its meaning; a new
   case gets a new code.
 - `message` is the first line of the error on standard error, without
-  `ikarita: `. `details` is the list of the detail lines, without their
-  two spaces; `[]` when there are none.
+  `ikarita: `. `details`: the detail lines, without their two spaces.
 - Each result object has the key `warnings`: a list of `{ "code",
   "message" }`, one for each line of a warning or a note (a note too) on
   standard error, in the order of the lines; `[]` when there are none.
@@ -187,15 +187,14 @@ Each command takes `--json` (D57), also `hook`.
   listing, each key always present (null or `[]` when empty), field names
   in camelCase, LF line ends, and one LF at the end. A document inside a
   result (the map data) is written with the same rules at its depth.
-- A usage error is also JSON when `--json` is anywhere in the arguments.
 
 # Options and usage errors
 
 - The options of a command come after the name of the command, in any
   order, before or after its argument. An option with a value takes it as
   `--since HEAD~1` or `--since=HEAD~1`. After `--`, each word is an
-  argument, also when it starts with `-`.
-- The only short option is `-h`, the same as `--help`.
+  argument, also when it starts with `-`. The only short option is `-h`,
+  the same as `--help`.
 - Each of these is a usage error, code `usage`, exit 2, with a message
   that names the problem and the way to see the help: an unknown command,
   an unknown option, an option that is given two times, an option that
@@ -220,8 +219,13 @@ Each command takes `--json` (D57), also `hook`.
 - Each line of a help text has at most 78 characters. The help of each
   command is in [The commands: map and check](/spec/10b-commands-map-check.md)
   and [The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md).
-  The test of the help compares the output with the texts of the spec,
-  byte for byte, with the version `0.1.0`.
+- The help of the tool lists only the commands that the binary has: the
+  lines of a command (under `Commands:` and `Examples:`) come with its
+  build step ([The build order](/spec/16c-build-order.md)). The message of
+  an unknown command names the same commands, except `hook`. The test of
+  the help compares the output with the texts of the spec, byte for byte,
+  with the version `0.1.0`, without the lines of each command whose
+  `ikarita help <command>` is a usage error.
 
 The help of the tool, exactly:
 
@@ -321,16 +325,12 @@ No command leaves a partial map (D59):
 
 | Decision | Where in this file |
 | --- | --- |
-| D30, D55, D59, D62 | The commands (D30, D62: the name in one place) |
+| D30, D55, D59, D60, D61, D62, D82, D85 | The commands (D30, D62: the name in one place) |
 | D57 | The commands; Configuration and input; JSON output |
 | D59, D84 | The commands (network); No partial map |
-| D60, D61, D82, D85 | The commands |
-| D68 | Exit codes |
-| D68, D121 | Configuration and input (the hooks; CI) |
-| D70 | Configuration and input (the repair of the setup) |
-| D73 | Exit codes (`hook`) |
+| D68, D73 | Exit codes (D73: `hook`) |
+| D68, D70, D87, D121 | Configuration and input (the hooks, the repair of the setup; CI; `IKARITA_SHARE_SERVICE`) |
 | D81 | The position text |
-| D87 | Configuration and input (`IKARITA_SHARE_SERVICE`) |
 
 # Related
 

@@ -56,3 +56,9 @@ fn the_version_of_a_readme() {
         None
     );
 }
+
+#[test]
+fn a_readme_with_cr_lf_has_its_version() {
+    let text = "---\r\ntype: Map\r\nx-ikarita-version: \"9.9.9\"\r\n---\r\n# Map\r\n";
+    assert_eq!(readme_version(text), Some("9.9.9".to_owned()));
+}

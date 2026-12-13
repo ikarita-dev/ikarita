@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T22:57:22+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -44,7 +44,10 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
 5. Make the map files and compare each with the folder
    ([The committed map](/spec/09a-committed-map.md)): each map file is
    `new` (no file at its path), `changed` (other bytes) or `unchanged`;
-   each file of ikarita that is not a map file is `deleted`. The checks 1
+   each file of ikarita that is not a map file is `deleted`, except a
+   file that is one of the map files under another name (the same device
+   and inode; on a disk that ignores the letter case, `Readme.md` is
+   `README.md`): it is never deleted. The checks 1
    and 2 of the safety rule of `09a` stop the command with
    `map-folder-blocked`, exit 2, before any write.
 6. With `--dry-run`, stop here and print. The command writes nothing: no
@@ -101,8 +104,17 @@ line 4 is not printed, and at a first map one more line comes last:
 `This repository has no map yet. Without --dry-run, the command also installs the git hooks and writes the CI job file.`
 No line of the setup is printed.
 
+The texts of the setup come with step 14 of
+[The build order](/spec/16c-build-order.md), with the command `hook`.
+Before it, the last line of a first map with `--dry-run` is only
+`This repository has no map yet.`, and the help of `map` has no
+paragraph `The first map of a repository …`. The test of the help leaves
+this paragraph out when `ikarita help hook` is a usage error.
+
 Standard error has the warning `foreign-file` of each foreign file of
-`09a`, the lines of the setup and of the repair of `11b`, the warnings
+`09a`, the warning `map-folder-ignored` when git ignores the README of
+the map ([The commands: JSON and messages](/spec/10d-commands-output.md);
+`check` gives it too), the lines of the setup and of the repair of `11b`, the warnings
 `hooks-missing` of the check of the hooks (D121), and the notes of steps
 9 and 10.
 
@@ -115,9 +127,11 @@ Usage: ikarita map [--dry-run] [--json]
 
 Reads the working folder of this git repository, also the changes that
 are not committed. Writes one markdown page for each part and deletes the
-pages of parts that no longer exist. The first map of a repository also
-installs the git hooks of ikarita and writes .github/workflows/ikarita.yml.
-Commit docs/ikarita/ with the code. Never edit docs/ikarita/ by hand.
+pages of parts that no longer exist. Commit docs/ikarita/ with the code.
+Never edit docs/ikarita/ by hand.
+
+The first map of a repository also installs the git hooks of ikarita and
+writes .github/workflows/ikarita.yml.
 
 Options:
   --dry-run   Write nothing; print what would change

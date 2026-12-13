@@ -3,6 +3,7 @@
 
 pub mod args;
 pub mod help;
+pub mod listing;
 
 use std::ffi::OsString;
 use std::io::Write;

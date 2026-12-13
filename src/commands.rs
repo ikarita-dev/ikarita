@@ -16,7 +16,7 @@ use serde::Serialize;
 
 use crate::errors::ErrorMessage;
 use crate::folder::{FolderFile, Kind, prefix};
-use crate::messages::internal;
+use crate::messages::{internal, map_folder_ignored};
 use crate::output::Output;
 use crate::repository::Repository;
 use crate::version::readme_version;
@@ -72,6 +72,22 @@ pub fn map_now(
     Ok((made, files))
 }
 
+/// The warning `map-folder-ignored` (10d) when git ignores the README
+/// of the map: then the map cannot be committed, and `check` does not see
+/// it. A README in the list of the working folder is not ignored, so git
+/// runs only when it is not in the list.
+///
+/// # Errors
+///
+/// `git-failed`.
+pub fn warn_when_ignored(repository: &Repository, output: &mut Output) -> Result<(), ErrorMessage> {
+    let readme = readme_path();
+    if !repository.paths.contains(&readme) && repository.ignores(&readme)? {
+        output.warning(map_folder_ignored());
+    }
+    Ok(())
+}
+
 /// The path of the README of the map, from the root.
 #[must_use]
 pub fn readme_path() -> String {
@@ -120,8 +136,9 @@ pub struct SetupAction {
 pub const HOOKS_NOT_CHECKED: &str = "not-checked";
 
 /// One line of text output: the word in a field of 9 characters, one
-/// space, and the path (10b).
+/// space, and the path, with the escapes of the characters that cannot
+/// be printed (10a, 10b).
 #[must_use]
 pub fn file_line(word: &str, path: &str) -> String {
-    format!("{word} {path}\n")
+    format!("{word} {}\n", crate::shown::shown(path))
 }

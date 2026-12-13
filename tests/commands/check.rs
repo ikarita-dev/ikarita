@@ -195,3 +195,29 @@ fn a_version_of_the_map_that_does_not_parse_is_newer() {
         assert!(repo.all_files() == before, "a file changed");
     }
 }
+
+/// A README with CR LF keeps the version rule (11c): a newer version
+/// still stops `map` and `check` with `tool-older`.
+#[test]
+fn a_readme_with_cr_lf_keeps_the_version_rule() {
+    let repo = mapped();
+    let readme = repo.read("docs/ikarita/README.md");
+    let version = format!("x-ikarita-version: \"{}\"", env!("CARGO_PKG_VERSION"));
+    assert!(readme.contains(&version));
+    let newer = readme
+        .replace(&version, "x-ikarita-version: \"9.9.9\"")
+        .replace('\n', "\r\n");
+    repo.write("docs/ikarita/README.md", &newer);
+    repo.commit_all();
+    for command in ["map", "check"] {
+        let ran = repo.run(&[command]);
+        assert_eq!(ran.code, Some(2), "{command}: {}", ran.stderr);
+        assert!(
+            ran.stderr
+                .starts_with("ikarita: the map was made by ikarita 9.9.9"),
+            "{command}: {}",
+            ran.stderr
+        );
+    }
+    assert_eq!(repo.read("docs/ikarita/README.md"), newer);
+}

@@ -21,11 +21,7 @@ pub struct Notice {
 /// An error whose whole line is fixed (the tables with the column
 /// "Text").
 fn whole(code: &'static str, message: String) -> ErrorMessage {
-    ErrorMessage {
-        code,
-        message,
-        details: Vec::new(),
-    }
+    ErrorMessage::whole(code, &message, Vec::new())
 }
 
 /// `usage`: an unknown command.
@@ -35,7 +31,8 @@ pub fn unknown_command(word: &str) -> ErrorMessage {
         "usage",
         &format!("unknown command '{word}'"),
         &format!(
-            "The commands are map, check, open, share, unshare and skill. Run \"{NAME} --help\"."
+            "The commands are {}. Run \"{NAME} --help\".",
+            crate::cli::listing::names_in_words()
         ),
         Vec::new(),
     )
@@ -216,6 +213,17 @@ pub fn map_older(map: &str, tool: &str) -> Notice {
         code: "map-older",
         message: format!(
             "the map was made by {NAME} {map}, and this is {NAME} {tool}. Run \"{NAME} map\" and commit to update the map."
+        ),
+    }
+}
+
+/// The warning `map-folder-ignored`: git ignores the README of the map.
+#[must_use]
+pub fn map_folder_ignored() -> Notice {
+    Notice {
+        code: "map-folder-ignored",
+        message: format!(
+            "git ignores docs/{NAME}/, so the map cannot be committed and \"{NAME} check\" does not see it. Remove the rule that \"git check-ignore -v docs/{NAME}/README.md\" shows."
         ),
     }
 }

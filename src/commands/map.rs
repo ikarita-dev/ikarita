@@ -9,7 +9,7 @@ use serde::Serialize;
 
 use super::{
     HOOKS_NOT_CHECKED, Run, SetupAction, file_line, map_now, part_counts, readme_path,
-    readme_version_of_tree,
+    readme_version_of_tree, warn_when_ignored,
 };
 use crate::compare::{Action, plan};
 use crate::errors::ErrorMessage;
@@ -77,6 +77,7 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
     for path in &plan.foreign {
         run.output.warning(foreign_file(path));
     }
+    warn_when_ignored(&repository, run.output)?;
     if !dry_run {
         write(root, &plan)?;
     }
@@ -164,9 +165,13 @@ fn text(
     }
     if dry_run {
         if first {
-            text.push_str(
-                "This repository has no map yet. Without --dry-run, the command also installs the git hooks and writes the CI job file.\n",
-            );
+            text.push_str("This repository has no map yet.");
+            if crate::cli::listing::has_setup() {
+                text.push_str(
+                    " Without --dry-run, the command also installs the git hooks and writes the CI job file.",
+                );
+            }
+            text.push('\n');
         }
     } else if wrote {
         text.push_str(&format!("Commit {folder}/ with the code.\n"));

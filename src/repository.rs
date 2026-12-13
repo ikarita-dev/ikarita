@@ -13,6 +13,7 @@ use crate::messages::{git_too_old, not_a_repository, of_git};
 
 /// The working folder of a git repository.
 pub struct Repository {
+    git: Git,
     /// The root: `git rev-parse --show-toplevel`.
     pub root: PathBuf,
     /// Each path of the working folder that git gives (the tracked files
@@ -49,7 +50,19 @@ impl Repository {
             .into_iter()
             .filter_map(|path| String::from_utf8(path).ok())
             .collect();
-        Ok(Repository { root, paths })
+        Ok(Repository { git, root, paths })
+    }
+
+    /// True when git ignores the path (from the root), which is not in
+    /// the list of the working folder.
+    ///
+    /// # Errors
+    ///
+    /// `git-failed`.
+    pub fn ignores(&self, path: &str) -> Result<bool, ErrorMessage> {
+        self.git
+            .ignores(&self.root, path)
+            .map_err(|error| of_git(&error))
     }
 
     /// The tree of the working folder (03a): the paths that are regular

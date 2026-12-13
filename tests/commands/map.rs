@@ -11,6 +11,7 @@ use std::time::SystemTime;
 use serde_json::Value;
 
 use super::harness::{TestRepo, example, files};
+use super::help::binary_has;
 
 /// The expected committed map of the example, with the version of the
 /// build in its README (the expected files have `0.0.0`, 09e).
@@ -66,7 +67,13 @@ fn first_map_text(name: &str, dry_run: bool) -> String {
         ));
     }
     if dry_run {
-        text.push_str("This repository has no map yet. Without --dry-run, the command also installs the git hooks and writes the CI job file.\n");
+        text.push_str("This repository has no map yet.");
+        if binary_has("hook") {
+            text.push_str(
+                " Without --dry-run, the command also installs the git hooks and writes the CI job file.",
+            );
+        }
+        text.push('\n');
     } else {
         text.push_str("Commit docs/ikarita/ with the code.\n");
     }
@@ -108,10 +115,15 @@ fn each_example_in_text_and_json(name: &str) {
     let times = modified_times(&repo);
     let ran = repo.run(&["map"]);
     let (none, code) = descriptions(&expected_data(name));
+    let count = if none == 0 {
+        String::new()
+    } else {
+        format!("{none} of {code} parts have no description in the code.\n")
+    };
     assert_eq!(
         ran.stdout,
         format!(
-            "The map in docs/ikarita/ is current: {} files, nothing to write.\n{none} of {code} parts have no description in the code.\n",
+            "The map in docs/ikarita/ is current: {} files, nothing to write.\n{count}",
             expected_map(name).len()
         )
     );
@@ -272,4 +284,20 @@ fn a_write_that_fails_in_the_middle_changes_no_map_file() {
     );
     assert!(repo.map_folder() == before, "a map file changed");
     assert_eq!(temporary_files(&repo), Vec::<String>::new());
+}
+
+/// A repository with only data stores has no code part: `map` prints no
+/// line "0 of 0 parts" (10b, line 3: only when n is not 0).
+#[test]
+fn no_count_of_descriptions_with_no_code_part() {
+    let repo = TestRepo::with_example("wrangler-all-kinds");
+    for args in [&["map", "--dry-run"][..], &["map"], &["map"]] {
+        let ran = repo.run(args);
+        assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+        assert!(
+            !ran.stdout.contains("have no description"),
+            "{}",
+            ran.stdout
+        );
+    }
 }

@@ -22,16 +22,91 @@ fn spec_block(file: &str, under: Option<&str>, after: &str) -> String {
     rest[..rest.find("```\n").expect("the end of the block")].to_owned()
 }
 
-fn tool_help() -> String {
-    spec_block("10a-commands.md", None, "The help of the tool, exactly:")
+/// True when the binary has the command: `ikarita help <command>` exits
+/// 0, where a command that the binary does not have is a usage error
+/// (10a).
+pub fn binary_has(command: &str) -> bool {
+    let repo = TestRepo::new();
+    repo.run(&["help", command]).code == Some(0)
 }
 
+/// The commands of the help of the tool in the spec, in their order.
+fn spec_commands() -> Vec<String> {
+    let block = spec_block("10a-commands.md", None, "The help of the tool, exactly:");
+    block
+        .split("Commands:\n")
+        .nth(1)
+        .and_then(|rest| rest.split("\n\n").next())
+        .expect("the commands of the help")
+        .lines()
+        .filter_map(|line| line.split_whitespace().next().map(str::to_owned))
+        .collect()
+}
+
+/// The commands that the binary has, in the order of the help (10a).
+pub fn commands_of_binary() -> Vec<String> {
+    spec_commands()
+        .into_iter()
+        .filter(|command| binary_has(command))
+        .collect()
+}
+
+/// The repair of the message `unknown command` (10d): the commands that
+/// the binary has, except `hook`.
+pub fn the_commands_are() -> String {
+    let names: Vec<String> = commands_of_binary()
+        .into_iter()
+        .filter(|command| command != "hook")
+        .collect();
+    let listed = match names.split_last() {
+        Some((last, rest)) if !rest.is_empty() => format!("{} and {last}", rest.join(", ")),
+        Some((last, _)) => last.clone(),
+        None => String::new(),
+    };
+    format!("The commands are {listed}. Run \"ikarita --help\".")
+}
+
+/// The help of the tool in the spec, without the lines of each command
+/// that the binary does not have yet (10a, "Help and version").
+fn tool_help() -> String {
+    let block = spec_block("10a-commands.md", None, "The help of the tool, exactly:");
+    let has = commands_of_binary();
+    let mut text = String::new();
+    let mut section = "";
+    for line in block.split_inclusive('\n') {
+        let indented = line.starts_with(' ');
+        if !indented {
+            section = line.trim_end();
+        }
+        let command = match section {
+            _ if !indented => None,
+            "Commands:" => line.split_whitespace().next(),
+            "Examples:" => line.split_whitespace().nth(1),
+            _ => None,
+        };
+        if command.is_none_or(|command| has.iter().any(|known| known == command)) {
+            text.push_str(line);
+        }
+    }
+    text
+}
+
+/// The help of `map` in the spec, without the paragraph of the setup
+/// before the binary has the setup and `hook` (10b).
 fn map_help() -> String {
-    spec_block(
+    let block = spec_block(
         "10b-commands-map-check.md",
         Some("# ikarita map"),
         "## The help",
-    )
+    );
+    if binary_has("hook") {
+        return block;
+    }
+    let start = block
+        .find("The first map of a repository")
+        .expect("the paragraph of the setup");
+    let end = start + block[start..].find("\n\n").expect("its end") + 2;
+    format!("{}{}", &block[..start], &block[end..])
 }
 
 fn check_help() -> String {
@@ -91,6 +166,19 @@ fn each_line_of_a_help_has_at_most_78_characters() {
             assert!(line.chars().count() <= 78, "{line}");
         }
     }
+}
+
+#[test]
+fn the_help_lists_only_the_commands_of_the_binary() {
+    let repo = TestRepo::new();
+    let help = help_of(&repo, &["--help"]);
+    for command in spec_commands() {
+        let listed = help.contains(&format!("\n  {command} "));
+        assert_eq!(listed, binary_has(&command), "{command}");
+    }
+    assert!(!binary_has("open"), "this version has no open");
+    let setup = help_of(&repo, &["map", "--help"]).contains("hooks");
+    assert_eq!(setup, binary_has("hook"));
 }
 
 #[test]

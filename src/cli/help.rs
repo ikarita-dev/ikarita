@@ -1,9 +1,11 @@
 //! The help texts (10a, 10b), exactly, with the name of the tool from its
-//! one definition and the version of the tool.
+//! one definition and the version of the tool. The commands and the texts
+//! of the setup come from the one listing of this version.
 
 use ikarita_model::NAME;
 
 use super::args::Topic;
+use super::listing::{command_lines, example_lines, has_setup};
 
 /// The help text of the topic, with LF at the end of each line.
 #[must_use]
@@ -16,6 +18,8 @@ pub fn help(topic: Topic, version: &str) -> String {
 }
 
 fn tool(version: &str) -> String {
+    let commands = command_lines();
+    let examples = example_lines();
     format!(
         "\
 {NAME} {version}: an always-current map of the architecture of a repository.
@@ -23,14 +27,7 @@ fn tool(version: &str) -> String {
 Usage: {NAME} <command> [options]
 
 Commands:
-  map                Write the map of the code to docs/{NAME}/
-  check              Fail when docs/{NAME}/ is not the map of the code
-  open [position]    Open the interactive map in the browser
-  share [position]   Send a locked snapshot to a share service; print a link
-  unshare <link>     Delete a shared link now
-  skill              Install the skill that tells an agent how to use {NAME}
-  hook <event>       Only for the git hooks that {NAME} installs
-
+{commands}
 Options:
   -h, --help         Show this help; \"{NAME} <command> --help\" for a command
   --version          Show the version
@@ -39,16 +36,18 @@ Each command takes --json: one JSON document on standard output.
 Exit codes: 0 success, 1 check found an old map, 2 an error.
 
 Examples:
-  {NAME} map                      write the map; commit docs/{NAME}/
-  {NAME} map --json --dry-run     print the map data; write nothing
-  {NAME} check                    in CI: fail when the map is old
-  {NAME} open 'view=change'       see what changed since your last look
-  {NAME} share --days 7           make a link that stops after 7 days
-"
+{examples}"
     )
 }
 
 fn map() -> String {
+    let setup = if has_setup() {
+        format!(
+            "The first map of a repository also installs the git hooks of {NAME} and\nwrites .github/workflows/{NAME}.yml.\n\n"
+        )
+    } else {
+        String::new()
+    };
     format!(
         "\
 Write the map of the code to docs/{NAME}/.
@@ -57,11 +56,10 @@ Usage: {NAME} map [--dry-run] [--json]
 
 Reads the working folder of this git repository, also the changes that
 are not committed. Writes one markdown page for each part and deletes the
-pages of parts that no longer exist. The first map of a repository also
-installs the git hooks of {NAME} and writes .github/workflows/{NAME}.yml.
-Commit docs/{NAME}/ with the code. Never edit docs/{NAME}/ by hand.
+pages of parts that no longer exist. Commit docs/{NAME}/ with the code.
+Never edit docs/{NAME}/ by hand.
 
-Options:
+{setup}Options:
   --dry-run   Write nothing; print what would change
   --json      Print the result and the map data as one JSON document
   -h, --help  Show this help

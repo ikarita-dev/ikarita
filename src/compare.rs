@@ -93,9 +93,18 @@ pub fn plan(
         }
         actions.insert(path, action);
     }
+    // The device and the inode of each map file that is on the disk: on a
+    // disk that ignores the letter case, `Readme.md` of the index is the
+    // file `README.md`, and a delete of it would delete the map file.
+    let kept: BTreeSet<(u64, u64)> = actions
+        .keys()
+        .filter_map(|path| identity(root, path))
+        .collect();
     let mut deletes = BTreeSet::new();
     for file in listed {
-        if actions.contains_key(&file.path) {
+        if actions.contains_key(&file.path)
+            || identity(root, &file.path).is_some_and(|id| kept.contains(&id))
+        {
             continue;
         }
         match file.kind {
@@ -113,6 +122,15 @@ pub fn plan(
     plan.foreign.sort();
     plan.actions = actions.into_iter().collect();
     Ok(plan)
+}
+
+/// The device and the inode of the file at the path (from the root), with
+/// no link followed; `None` when nothing is there.
+fn identity(root: &Path, path: &str) -> Option<(u64, u64)> {
+    use std::os::unix::fs::MetadataExt;
+    fs::symlink_metadata(root.join(path))
+        .ok()
+        .map(|meta| (meta.dev(), meta.ino()))
 }
 
 /// The check 2 of the safety rule for the path of one map file: each

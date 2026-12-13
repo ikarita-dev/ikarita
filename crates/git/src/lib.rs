@@ -184,6 +184,23 @@ impl Git {
         Ok(paths)
     }
 
+    /// True when git ignores the path (from the root) and does not track
+    /// it: `git check-ignore -q -- <path>` exits 0. It exits 1 when git
+    /// does not ignore the path.
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when the call fails.
+    pub fn ignores(&self, root: &Path, path: &str) -> Result<bool, GitError> {
+        const COMMAND: &str = "git check-ignore";
+        let finished = self.call(root, &["check-ignore", "-q", "--", path], COMMAND)?;
+        match finished.code {
+            Some(0) => Ok(true),
+            Some(1) => Ok(false),
+            _ => Err(failed(COMMAND, &finished.stderr)),
+        }
+    }
+
     /// One call: `git -C <folder> <args>`, in the folder, with the clean
     /// environment and the time limit.
     fn call(&self, folder: &Path, args: &[&str], command: &str) -> Result<Finished, GitError> {

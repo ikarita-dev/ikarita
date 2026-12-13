@@ -10,6 +10,7 @@ use std::path::Path;
 use serde_json::Value;
 
 use super::harness::{Ran, TestRepo};
+use super::help::the_commands_are;
 
 /// Checks the one error line, the exit code 2 and the JSON error object.
 pub fn assert_error(text: &Ran, json: &Ran, code: &str, message: &str) {
@@ -49,10 +50,6 @@ fn each_usage_error_of_map_and_check() {
     let repo = TestRepo::new();
     let cases: &[(&[&str], &str)] = &[
         (
-            &["mapp"],
-            "unknown command 'mapp'. The commands are map, check, open, share, unshare and skill. Run \"ikarita --help\".",
-        ),
-        (
             &["map", "--bogus"],
             "unknown option '--bogus' for \"ikarita map\". Run \"ikarita map --help\".",
         ),
@@ -69,6 +66,11 @@ fn each_usage_error_of_map_and_check() {
             "\"ikarita check\" takes no argument and got 'view=change'. Run \"ikarita check --help\".",
         ),
     ];
+    let unknown = format!("unknown command 'mapp'. {}", the_commands_are());
+    let cases: Vec<(&[&str], &str)> = [(&["mapp"][..], unknown.as_str())]
+        .into_iter()
+        .chain(cases.iter().copied())
+        .collect();
     for (args, message) in cases {
         let text = repo.run(args);
         let mut with_json = args.to_vec();
