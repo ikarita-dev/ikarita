@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:46:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T00:28:30+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -50,9 +50,10 @@ core joins, sorts and draws (D76).
   (`has_error()`). tree-sitter needs 300 to 600 bytes of memory for each
   token of a file of short tokens, so the reader counts the tokens before
   the parse, with a linear scan: each word or number, string, raw string,
-  rune and comment is one token, and each other byte that is not a space
-  is one (`a.b` is three; `<<=` counts three). The count can be too high,
-  never too low. Such a file gives no fact
+  rune and comment is one token, each escape sequence in a string or a
+  rune one more, and each other byte that is not a space is one (`a.b`
+  is three; `<<=` counts three). The count can be too high, never too
+  low. Such a file gives no fact
   from its content (see "A file that does not parse").
 - "Byte order" is the order of the UTF-8 bytes. A line number starts at 1.
 - A **string literal** is an `interpreted_string_literal` or a
