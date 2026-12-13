@@ -3,23 +3,16 @@
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{RwLock, RwLockReadGuard};
 
 static COUNTER: AtomicU64 = AtomicU64::new(0);
 
-/// The tests write a program and start programs at the same time. A
-/// program that another thread starts can hold the file of a new fake
-/// program open for a short time (Linux: "text file busy"). So a test
-/// writes a program only when no test starts one.
-static PROGRAMS: RwLock<()> = RwLock::new(());
-
-/// Holds the right to start programs; see `PROGRAMS`.
-pub fn starting() -> RwLockReadGuard<'static, ()> {
-    PROGRAMS
-        .read()
-        .unwrap_or_else(std::sync::PoisonError::into_inner)
-}
+/// The argument of the first run of a fake program: the program exits at
+/// once. The first start of a new executable is slow on macOS (the system
+/// checks it), so the tests that measure time run a program that the
+/// system already knows.
+const WARM: &str = "--warm-up";
 
 /// A new empty folder, deleted at the end of the test.
 pub struct TempDir(PathBuf);
@@ -44,14 +37,33 @@ impl Drop for TempDir {
     }
 }
 
-/// Writes an executable `sh` script with the body in the folder.
+/// Writes an executable `sh` script with the body in the folder, and runs
+/// it one time with `WARM`.
+///
+/// The tests start programs in many threads. A program that another
+/// thread starts gets a copy of each open file of this process until it
+/// runs; when that copy is the new script open for writing, the start of
+/// the script fails ("text file busy" on Linux). So this process never
+/// opens the script for writing: `cp`, another process, writes it from a
+/// text file that is never run.
 pub fn write_program(folder: &Path, name: &str, body: &str) -> PathBuf {
-    let _guard = PROGRAMS
-        .write()
-        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let path = folder.join(name);
-    fs::write(&path, format!("#!/bin/sh\n{body}\n")).expect("a fake program");
+    let text = folder.join(format!("{name}.text"));
+    fs::write(
+        &text,
+        format!("#!/bin/sh\n[ \"$1\" = {WARM} ] && exit 0\n{body}\n"),
+    )
+    .expect("a fake program");
+    let copied = Command::new("/bin/cp")
+        .arg(&text)
+        .arg(&path)
+        .status()
+        .expect("cp");
+    assert!(copied.success());
+    fs::remove_file(&text).expect("no text file");
     fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).expect("an executable");
+    let warm = Command::new(&path).arg(WARM).status().expect("a first run");
+    assert!(warm.success());
     path
 }
 

@@ -4,13 +4,13 @@
 //! from the standard error.
 
 use std::ffi::OsString;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use ikarita_model::{CommandRunner, Folder, Program, RunError, RunOutput};
 
 use crate::arguments;
-use crate::call::{Call, CallError, find_program};
+use crate::call::{Call, CallError, absolute_folders, find_program};
 use crate::strip::RootText;
 
 /// The time limit of each run of `cargo` or `go` (03e, 10a).
@@ -34,13 +34,20 @@ const GO: &[(&str, &str)] = &[
     ("GOOS", "linux"),
     ("GOARCH", "amd64"),
     ("CGO_ENABLED", "1"),
+    ("GO111MODULE", "on"),
+    ("GOAMD64", "v1"),
+    ("GOEXPERIMENT", ""),
 ];
 
 /// Runs `cargo` and `go` for the readers, in the folders of one tree.
 #[derive(Clone, Debug)]
 pub struct LanguageRunner {
     root: PathBuf,
+    /// The root after its symbolic links are resolved.
+    resolved: PathBuf,
     path: Option<OsString>,
+    /// The `PATH` of the child: only the absolute folders of `path`.
+    child_path: OsString,
     root_text: RootText,
     limit: Duration,
 }
@@ -48,62 +55,132 @@ pub struct LanguageRunner {
 impl LanguageRunner {
     /// The runner for the tree at the absolute root, with the PATH of the
     /// person.
-    #[must_use]
-    pub fn new(root: PathBuf) -> Self {
+    ///
+    /// # Errors
+    ///
+    /// `Internal` when the root is not an absolute path of a folder that
+    /// exists: a defect of the tool.
+    pub fn new(root: &Path) -> Result<Self, RunError> {
         Self::with_path(root, std::env::var_os("PATH"))
     }
 
-    /// The runner for the tree at the absolute root, with this PATH. A
-    /// test gives a PATH with fake programs.
-    #[must_use]
-    pub fn with_path(root: PathBuf, path: Option<OsString>) -> Self {
-        let resolved = root.canonicalize().ok();
-        let root_text = RootText::new(&root, resolved.as_deref());
-        LanguageRunner {
-            root,
-            path,
-            root_text,
-            limit: LIMIT,
+    /// The runner for the tree at the absolute root, with this PATH for the
+    /// search and for the child. A test gives a PATH with fake programs.
+    ///
+    /// # Errors
+    ///
+    /// As `new`.
+    pub fn with_path(root: &Path, path: Option<OsString>) -> Result<Self, RunError> {
+        if !root.is_absolute() {
+            return Err(internal(
+                "the root of the tree is not an absolute path".to_owned(),
+            ));
         }
+        let root = std::path::absolute(root)
+            .map_err(|error| internal(format!("the root of the tree is not valid: {error}")))?;
+        let resolved = root.canonicalize().map_err(|error| {
+            internal(format!("the root of the tree cannot be resolved: {error}"))
+        })?;
+        let folders = path.as_deref().map(absolute_folders).unwrap_or_default();
+        // The folders come from a PATH, so they can be joined again.
+        let child_path = std::env::join_paths(folders).unwrap_or_default();
+        Ok(LanguageRunner {
+            root_text: RootText::new(&root, Some(&resolved)),
+            root,
+            resolved,
+            path,
+            child_path,
+            limit: LIMIT,
+        })
+    }
+
+    /// The folder of a run, when it is in the tree.
+    fn directory(&self, command: &str, folder: &Folder) -> Result<PathBuf, RunError> {
+        let directory = if *folder == Folder::root() {
+            self.root.clone()
+        } else {
+            self.root.join(folder.as_str())
+        };
+        let resolved = directory
+            .canonicalize()
+            .map_err(|error| self.could_not_run(command, folder, &error))?;
+        if !resolved.starts_with(&self.resolved) {
+            return Err(internal(format!("the folder {folder} is not in the tree")));
+        }
+        Ok(directory)
+    }
+
+    /// Checks that the manifest path is a file of the tree.
+    fn check_manifest(&self, directory: &Path, manifest: &str) -> Result<(), RunError> {
+        let in_tree = directory
+            .join(manifest)
+            .canonicalize()
+            .is_ok_and(|resolved| resolved.starts_with(&self.resolved) && resolved.is_file());
+        if in_tree {
+            Ok(())
+        } else {
+            let message =
+                format!("forbidden argument --manifest-path {manifest} for cargo metadata");
+            Err(internal(self.root_text.remove_from_text(&message)))
+        }
+    }
+
+    fn failed(&self, command: &str, folder: &Folder, message: &str) -> RunError {
+        RunError::CommandFailed {
+            command: command.to_owned(),
+            folder: folder.clone(),
+            message: self.root_text.remove_from_text(message),
+        }
+    }
+
+    fn could_not_run(&self, command: &str, folder: &Folder, error: &std::io::Error) -> RunError {
+        self.failed(
+            command,
+            folder,
+            &format!("\"{command}\" could not run: {error}"),
+        )
     }
 }
 
 impl CommandRunner for LanguageRunner {
     fn run(&self, program: Program, args: &[&str], folder: &Folder) -> Result<RunOutput, RunError> {
-        let command = arguments::check(program, args)?;
+        let checked = arguments::check(program, args)?;
+        let command = checked.command;
+        let directory = self.directory(command, folder)?;
+        if let Some(manifest) = checked.manifest_path {
+            self.check_manifest(&directory, manifest)?;
+        }
         let Some(found) = find_program(program.as_str(), self.path.as_deref()) else {
             return Err(RunError::MissingCommand { command: program });
-        };
-        let directory = if *folder == Folder::root() {
-            self.root.clone()
-        } else {
-            self.root.join(folder.as_str())
         };
         let variables = match program {
             Program::Cargo => CARGO,
             Program::Go => GO,
         };
         let call = BOTH.iter().chain(variables).fold(
-            Call::new(found, directory, self.limit).args(args),
+            Call::new(found, directory, self.limit)
+                .args(args)
+                .env("PATH", &self.child_path),
             |call, (key, value)| call.env(key, value),
         );
-        let failed = |message: String| RunError::CommandFailed {
-            command: command.clone(),
-            folder: folder.clone(),
-            message: self.root_text.remove_from_text(&message),
-        };
         match call.run() {
             Ok(finished) => Ok(RunOutput {
+                success: finished.success(),
                 stdout: finished.stdout,
                 stderr: self.root_text.remove(&finished.stderr),
-                success: finished.success,
             }),
-            Err(CallError::TimedOut) => Err(failed(time_out_message(&command, self.limit))),
+            Err(CallError::TimedOut) => {
+                Err(self.failed(command, folder, &time_out_message(command, self.limit)))
+            }
             Err(CallError::Start(error) | CallError::Running(error)) => {
-                Err(failed(format!("\"{command}\" could not run: {error}")))
+                Err(self.could_not_run(command, folder, &error))
             }
         }
     }
+}
+
+fn internal(message: String) -> RunError {
+    RunError::Internal { message }
 }
 
 /// The message of a time-out (03e): `"<command>" did not stop in 60

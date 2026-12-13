@@ -1,16 +1,28 @@
 //! The general runner (16a, 10a): it starts one outside program, found on
 //! the PATH, in a folder, with an empty standard input, the environment of
 //! the person plus the variables of the call, and a time limit.
+//!
+//! Each call runs in its own process group. When the program stops, and at
+//! the time limit, the runner kills the whole group, so that no program
+//! that the call started stays. The runner reads both pipes in the thread
+//! of the caller with `poll`: no thread waits for a pipe after `run`.
 
 use std::ffi::{OsStr, OsString};
-use std::io::{self, Read};
+use std::fmt;
+use std::io;
+use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, ExitStatus, Stdio};
-use std::sync::mpsc::{self, Receiver, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
-/// The first and the longest wait between two looks at a running program.
-const FIRST_WAIT: Duration = Duration::from_millis(1);
+use rustix::event::{PollFd, PollFlags, Timespec, poll};
+use rustix::process::{Pid, Signal, kill_process_group};
+
+mod pipe;
+
+use pipe::Pipe;
+
+/// The longest wait between two looks at a running program.
 const LONGEST_WAIT: Duration = Duration::from_millis(20);
 
 /// One call of an outside program.
@@ -28,24 +40,51 @@ pub struct Call {
 pub struct Finished {
     pub stdout: Vec<u8>,
     pub stderr: Vec<u8>,
-    /// True when the program exited with the code 0.
-    pub success: bool,
     /// The exit code, or `None` when a signal stopped the program.
     pub code: Option<i32>,
+}
+
+impl Finished {
+    /// True when the program exited with the code 0.
+    #[must_use]
+    pub fn success(&self) -> bool {
+        self.code == Some(0)
+    }
 }
 
 /// Why a call gave no output.
 #[derive(Debug)]
 pub enum CallError {
-    /// The program, or a program that it started, did not stop or did not
-    /// close its output in the time limit. The runner stopped the program.
+    /// The program did not stop, or a program that it started did not
+    /// close its output, in the time limit. The runner killed the group.
     TimedOut,
     /// The system did not start the program, for example because the
     /// folder does not exist.
     Start(io::Error),
     /// The system failed while the program ran: to wait for it or to read
-    /// its output.
+    /// its output. The runner killed the group.
     Running(io::Error),
+}
+
+impl fmt::Display for CallError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            CallError::TimedOut => {
+                formatter.write_str("the program did not stop in its time limit")
+            }
+            CallError::Start(error) => write!(formatter, "the program could not start: {error}"),
+            CallError::Running(error) => write!(formatter, "the program could not run: {error}"),
+        }
+    }
+}
+
+impl std::error::Error for CallError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            CallError::TimedOut => None,
+            CallError::Start(error) | CallError::Running(error) => Some(error),
+        }
+    }
 }
 
 impl Call {
@@ -82,9 +121,9 @@ impl Call {
         self
     }
 
-    /// Runs the program, and gives its output when it stops and closes its
-    /// output in the time limit. Else it stops the program and gives
-    /// `TimedOut`. An exit code that is not 0 is not an error.
+    /// Runs the program, and gives its output when it stops and its group
+    /// closes the output in the time limit. Else it kills the group and
+    /// gives `TimedOut`. An exit code that is not 0 is not an error.
     ///
     /// # Errors
     ///
@@ -98,95 +137,105 @@ impl Call {
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
+            .process_group(0)
             .spawn()
             .map_err(CallError::Start)?;
-        let readers = read_output(&mut child);
-        let (stdout, stderr) = match readers {
-            Ok(readers) => readers,
-            Err(error) => {
-                stop(&mut child);
-                return Err(CallError::Running(error));
-            }
-        };
-        let status = wait(&mut child, deadline)?;
-        let stdout = receive(&stdout, deadline)?;
-        let stderr = receive(&stderr, deadline)?;
+        let mut stdout = Pipe::new(child.stdout.take());
+        let mut stderr = Pipe::new(child.stderr.take());
+        let result = watch(&mut child, &mut stdout, &mut stderr, deadline);
+        if result.is_err() {
+            stop(&mut child);
+        }
+        let status = result?;
         Ok(Finished {
-            stdout,
-            stderr,
-            success: status.success(),
+            stdout: stdout.into_bytes(),
+            stderr: stderr.into_bytes(),
             code: status.code(),
         })
     }
 }
 
-type Output = Receiver<io::Result<Vec<u8>>>;
-
-/// Reads the standard output and the standard error in two threads, so
-/// that a program that fills one pipe does not wait for the other.
-fn read_output(child: &mut Child) -> io::Result<(Output, Output)> {
-    let stdout = read_in_thread(child.stdout.take())?;
-    let stderr = read_in_thread(child.stderr.take())?;
-    Ok((stdout, stderr))
-}
-
-fn read_in_thread(pipe: Option<impl Read + Send + 'static>) -> io::Result<Output> {
-    let (sender, receiver) = mpsc::channel();
-    std::thread::Builder::new().spawn(move || {
-        let mut bytes = Vec::new();
-        let result = match pipe {
-            Some(mut pipe) => pipe.read_to_end(&mut bytes).map(|_| bytes),
-            None => Ok(bytes),
-        };
-        // The receiver is gone after a time-out; then nobody needs it.
-        let _ = sender.send(result);
-    })?;
-    Ok(receiver)
-}
-
-/// Waits for the program until the deadline, and stops it after.
-fn wait(child: &mut Child, deadline: Instant) -> Result<ExitStatus, CallError> {
-    let mut pause = FIRST_WAIT;
+/// Reads both pipes and waits for the program, until the program stopped
+/// and both pipes are closed, or until the deadline.
+fn watch(
+    child: &mut Child,
+    stdout: &mut Pipe,
+    stderr: &mut Pipe,
+    deadline: Instant,
+) -> Result<ExitStatus, CallError> {
+    let mut status = None;
     loop {
-        match child.try_wait() {
-            Ok(Some(status)) => return Ok(status),
-            Ok(None) => {
-                let now = Instant::now();
-                if now >= deadline {
-                    stop(child);
-                    return Err(CallError::TimedOut);
-                }
-                std::thread::sleep(pause.min(deadline - now));
-                pause = (pause * 2).min(LONGEST_WAIT);
-            }
-            Err(error) => {
-                stop(child);
-                return Err(CallError::Running(error));
+        if status.is_none() {
+            status = child.try_wait().map_err(CallError::Running)?;
+            if status.is_some() {
+                // The leader stopped: kill each program that it started and
+                // that keeps the pipes open. A small race stays: the leader
+                // is already reaped, so when its group is empty, the system
+                // can give its number to a new group before this kill. A
+                // number is reused only after the whole range of numbers,
+                // so this is very rare.
+                kill_group(child);
             }
         }
+        if let Some(status) = status
+            && stdout.is_closed()
+            && stderr.is_closed()
+        {
+            return Ok(status);
+        }
+        let now = Instant::now();
+        if now >= deadline {
+            return Err(CallError::TimedOut);
+        }
+        wait_for_output(stdout, stderr, (deadline - now).min(LONGEST_WAIT))
+            .map_err(CallError::Running)?;
     }
 }
 
-/// The output of one pipe. A program that started another program can
-/// exit while the other program keeps the pipe open; the deadline holds
-/// for that case too.
-fn receive(output: &Output, deadline: Instant) -> Result<Vec<u8>, CallError> {
-    let left = deadline.saturating_duration_since(Instant::now());
-    match output.recv_timeout(left) {
-        Ok(Ok(bytes)) => Ok(bytes),
-        Ok(Err(error)) => Err(CallError::Running(error)),
-        Err(RecvTimeoutError::Timeout) => Err(CallError::TimedOut),
-        Err(RecvTimeoutError::Disconnected) => Err(CallError::Running(io::Error::other(
-            "the output of the program was not read",
-        ))),
+/// Waits until a pipe has bytes or is closed, at most for the time, and
+/// reads each pipe that is ready.
+fn wait_for_output(stdout: &mut Pipe, stderr: &mut Pipe, time: Duration) -> io::Result<()> {
+    let timeout = Timespec {
+        tv_sec: 0,
+        tv_nsec: i64::from(time.subsec_nanos()),
+    };
+    let ready = {
+        let mut fds: Vec<PollFd<'_>> = [&*stdout, &*stderr]
+            .into_iter()
+            .filter_map(Pipe::fd)
+            .map(|fd| PollFd::from_borrowed_fd(fd, PollFlags::IN))
+            .collect();
+        match poll(&mut fds, Some(&timeout)) {
+            Ok(_) | Err(rustix::io::Errno::INTR) => {}
+            Err(error) => return Err(error.into()),
+        }
+        fds.iter()
+            .map(|fd| !fd.revents().is_empty())
+            .collect::<Vec<bool>>()
+    };
+    let mut ready = ready.into_iter();
+    for pipe in [stdout, stderr] {
+        if pipe.fd().is_some() && ready.next() == Some(true) {
+            pipe.read_once()?;
+        }
     }
+    Ok(())
 }
 
+/// Kills the group, then the leader, then reaps the leader. The group goes
+/// first: while the leader is not reaped, its number cannot name another
+/// group.
 fn stop(child: &mut Child) {
+    kill_group(child);
     // The program can have stopped in the meantime; then there is nothing
     // to stop, and nothing else to do.
     let _ = child.kill();
     let _ = child.wait();
+}
+
+fn kill_group(child: &Child) {
+    // An empty group gives an error: nothing is left to kill.
+    let _ = kill_process_group(Pid::from_child(child), Signal::KILL);
 }
 
 /// The first executable file with the name in the folders of the PATH.
@@ -198,22 +247,24 @@ pub fn find_program(name: &str, path: Option<&OsStr>) -> Option<PathBuf> {
     if name.is_empty() || name.contains('/') {
         return None;
     }
-    std::env::split_paths(path?)
-        .filter(|folder| folder.is_absolute())
+    absolute_folders(path?)
+        .into_iter()
         .map(|folder| folder.join(name))
         .find(|candidate| is_executable(candidate))
 }
 
-#[cfg(unix)]
+/// The absolute folders of a PATH, in their order.
+#[must_use]
+pub fn absolute_folders(path: &OsStr) -> Vec<PathBuf> {
+    std::env::split_paths(path)
+        .filter(|folder| folder.is_absolute())
+        .collect()
+}
+
 fn is_executable(path: &Path) -> bool {
     use std::os::unix::fs::PermissionsExt;
     std::fs::metadata(path)
         .is_ok_and(|metadata| metadata.is_file() && metadata.permissions().mode() & 0o111 != 0)
-}
-
-#[cfg(not(unix))]
-fn is_executable(path: &Path) -> bool {
-    path.is_file()
 }
 
 #[cfg(test)]

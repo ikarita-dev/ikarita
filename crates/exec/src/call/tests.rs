@@ -5,14 +5,22 @@ use std::ffi::OsString;
 use std::path::Path;
 use std::time::{Duration, Instant};
 
+use rustix::process::{Pid, test_kill_process};
+
 use super::{Call, CallError, find_program};
-use crate::support::{TempDir, lines, starting, write_program};
+use crate::support::{TempDir, lines, write_program};
 
 const LIMIT: Duration = Duration::from_secs(10);
 
 fn run(call: &Call) -> Result<super::Finished, CallError> {
-    let _guard = starting();
-    call.run()
+    timed(call).0
+}
+
+/// The result and the time of the run, without the wait for the lock.
+fn timed(call: &Call) -> (Result<super::Finished, CallError>, Duration) {
+    let start = Instant::now();
+    let result = call.run();
+    (result, start.elapsed())
 }
 
 #[test]
@@ -81,7 +89,7 @@ fn gives_the_output_the_folder_and_an_empty_input() {
         [real.to_string_lossy().into_owned(), "one two".to_owned()]
     );
     assert_eq!(finished.stderr, b"error\n");
-    assert!(!finished.success);
+    assert!(!finished.success());
     assert_eq!(finished.code, Some(3));
 }
 
@@ -90,7 +98,7 @@ fn a_run_that_succeeds() {
     let folder = TempDir::new();
     let program = write_program(folder.path(), "tool", "true");
     let finished = run(&Call::new(program, folder.path(), LIMIT)).expect("a finished run");
-    assert!(finished.success);
+    assert!(finished.success());
     assert_eq!(finished.code, Some(0));
 }
 
@@ -109,36 +117,73 @@ fn the_variables_of_the_call_are_over_the_values_of_the_person() {
     assert_eq!(lines(&finished.stdout), ["/nowhere||"]);
 }
 
+const SHORT: Duration = Duration::from_millis(200);
+
+/// True when the process with the number in the file still runs. A killed
+/// process can stay a zombie for a short time, until the system reaps it.
+fn still_runs(pid_file: &Path) -> bool {
+    let text = std::fs::read_to_string(pid_file).expect("a pid file");
+    let pid = text
+        .trim()
+        .parse()
+        .ok()
+        .and_then(Pid::from_raw)
+        .expect("a pid");
+    let start = Instant::now();
+    while start.elapsed() < Duration::from_secs(2) {
+        if test_kill_process(pid).is_err() {
+            return false;
+        }
+        std::thread::sleep(Duration::from_millis(10));
+    }
+    true
+}
+
 #[test]
 fn stops_a_run_after_its_time_limit() {
     let folder = TempDir::new();
-    let program = write_program(folder.path(), "tool", "exec sleep 30");
-    let start = Instant::now();
-    let result = run(&Call::new(program, folder.path(), Duration::from_secs(1)));
+    let program = write_program(folder.path(), "tool", "exec sleep 2");
+    let (result, elapsed) = timed(&Call::new(program, folder.path(), SHORT));
     assert!(matches!(result, Err(CallError::TimedOut)), "{result:?}");
-    assert!(start.elapsed() < Duration::from_secs(10));
+    assert!(elapsed < Duration::from_secs(1));
 }
 
 #[test]
-fn the_time_limit_holds_when_a_child_of_the_program_keeps_the_output_open() {
+fn the_time_limit_kills_each_program_of_the_group() {
     let folder = TempDir::new();
-    // The shell waits for its child; the child keeps the pipes open after
-    // the shell is stopped.
-    let program = write_program(folder.path(), "tool", "sleep 5 & wait");
-    let start = Instant::now();
-    let result = run(&Call::new(program, folder.path(), Duration::from_secs(1)));
+    let pid_file = folder.path().join("pid");
+    // The shell waits for its child; the child keeps the pipes open.
+    let body = format!("sleep 2 & echo $! > '{}'; wait", pid_file.display());
+    let program = write_program(folder.path(), "tool", &body);
+    let (result, elapsed) = timed(&Call::new(program, folder.path(), SHORT));
     assert!(matches!(result, Err(CallError::TimedOut)), "{result:?}");
-    assert!(start.elapsed() < Duration::from_secs(4));
+    assert!(elapsed < Duration::from_secs(1));
+    assert!(!still_runs(&pid_file));
 }
 
 #[test]
-fn a_program_that_exits_but_leaves_a_child_with_the_output_open_stops_at_the_limit() {
+fn a_program_that_exits_and_leaves_a_child_gives_its_output_and_the_child_is_killed() {
     let folder = TempDir::new();
-    let program = write_program(folder.path(), "tool", "sleep 5 &");
-    let start = Instant::now();
-    let result = run(&Call::new(program, folder.path(), Duration::from_secs(1)));
-    assert!(matches!(result, Err(CallError::TimedOut)), "{result:?}");
-    assert!(start.elapsed() < Duration::from_secs(4));
+    let pid_file = folder.path().join("pid");
+    let body = format!("echo out; sleep 2 & echo $! > '{}'", pid_file.display());
+    let program = write_program(folder.path(), "tool", &body);
+    let (finished, elapsed) = timed(&Call::new(program, folder.path(), LIMIT));
+    let finished = finished.expect("a finished run");
+    assert_eq!(finished.stdout, b"out\n");
+    assert!(finished.success());
+    assert!(elapsed < Duration::from_secs(1));
+    assert!(!still_runs(&pid_file));
+}
+
+#[test]
+fn the_error_of_a_call_has_a_text() {
+    assert_eq!(
+        CallError::TimedOut.to_string(),
+        "the program did not stop in its time limit"
+    );
+    let error = CallError::Start(std::io::Error::other("no folder"));
+    assert_eq!(error.to_string(), "the program could not start: no folder");
+    assert!(std::error::Error::source(&error).is_some());
 }
 
 #[test]

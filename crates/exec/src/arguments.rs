@@ -2,56 +2,128 @@
 
 use ikarita_model::{Program, RunError};
 
-/// The arguments of `cargo metadata` that each call must have: without
-/// them, a full resolve can need the network.
-const CARGO_NEEDED: &[&str] = &["--no-deps", "--offline"];
-
 /// The flags of `go list` that build code or run a program.
 const GO_FORBIDDEN: &[&str] = &["export", "compiled", "toolexec"];
 
-/// Checks the arguments of a call, and gives the name of the call:
-/// `cargo metadata`, `go list -m` (the arguments hold `-m`) or `go list`.
+/// The one module mode that `go list` may get: the others can change
+/// `go.mod` or read a `vendor` folder.
+const GO_MOD: &str = "readonly";
+
+/// A call that the runner may start.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Checked<'a> {
+    /// The name of the call: `cargo metadata`, `go list -m` (the arguments
+    /// hold `-m`) or `go list`.
+    pub command: &'static str,
+    /// The value of `--manifest-path` of `cargo metadata`. The runner
+    /// checks that it is a file of the tree.
+    pub manifest_path: Option<&'a str>,
+}
+
+/// Checks the arguments of a call.
 ///
 /// # Errors
 ///
 /// `Internal` for a call that the runner does not start: a command other
-/// than `cargo metadata` and `go list`, a forbidden argument of `go list`,
-/// or a missing argument of `cargo metadata`.
-pub fn check(program: Program, args: &[&str]) -> Result<String, RunError> {
+/// than `cargo metadata` and `go list`, an argument of `cargo metadata`
+/// that is not in its list, a forbidden argument of `go list`, or a
+/// missing argument.
+pub fn check<'a>(program: Program, args: &[&'a str]) -> Result<Checked<'a>, RunError> {
     match program {
-        Program::Cargo => {
-            let rest = subcommand(program, args, "metadata")?;
-            let command = "cargo metadata";
-            for needed in CARGO_NEEDED {
-                if !rest.contains(needed) {
-                    return Err(internal(format!("missing argument {needed} for {command}")));
-                }
-            }
-            Ok(command.to_owned())
-        }
-        Program::Go => {
-            let rest = subcommand(program, args, "list")?;
-            let command = if rest.iter().any(|arg| flag_name(arg) == Some("m")) {
-                "go list -m"
-            } else {
-                "go list"
-            };
-            for arg in rest {
-                if flag_name(arg).is_some_and(|name| GO_FORBIDDEN.contains(&name)) {
-                    return Err(internal(format!("forbidden argument {arg} for {command}")));
-                }
-            }
-            Ok(command.to_owned())
-        }
+        Program::Cargo => cargo_metadata(subcommand(program, args, "metadata")?),
+        Program::Go => go_list(subcommand(program, args, "list")?),
     }
 }
 
+/// `cargo metadata` gets only `--format-version 1`, `--no-deps`,
+/// `--offline` and one `--manifest-path`, and always `--no-deps` and
+/// `--offline`: a full resolve can need the network.
+fn cargo_metadata<'a>(args: &[&'a str]) -> Result<Checked<'a>, RunError> {
+    let command = "cargo metadata";
+    let forbidden =
+        |argument: String| internal(format!("forbidden argument {argument} for {command}"));
+    let mut manifest_path = None;
+    let mut index = 0;
+    while let Some(&arg) = args.get(index) {
+        index += 1;
+        let (name, value) = match arg.split_once('=') {
+            Some((name, value)) => (name, Some((value, arg.to_owned()))),
+            None => (arg, None),
+        };
+        match name {
+            "--no-deps" | "--offline" if value.is_none() => {}
+            "--format-version" | "--manifest-path" => {
+                let (value, written) = match value {
+                    Some(value) => value,
+                    None => {
+                        let Some(&next) = args.get(index) else {
+                            return Err(forbidden(arg.to_owned()));
+                        };
+                        index += 1;
+                        (next, format!("{arg} {next}"))
+                    }
+                };
+                let permitted = if name == "--format-version" {
+                    value == "1"
+                } else {
+                    manifest_path.replace(value).is_none()
+                };
+                if !permitted {
+                    return Err(forbidden(written));
+                }
+            }
+            _ => return Err(forbidden(arg.to_owned())),
+        }
+    }
+    for needed in ["--no-deps", "--offline"] {
+        if !args.contains(&needed) {
+            return Err(internal(format!("missing argument {needed} for {command}")));
+        }
+    }
+    Ok(Checked {
+        command,
+        manifest_path,
+    })
+}
+
+/// `go list` must not get a flag that builds code or runs a program, or a
+/// module mode other than `readonly`.
+fn go_list<'a>(args: &[&'a str]) -> Result<Checked<'a>, RunError> {
+    let command = if args.iter().any(|arg| flag(arg) == Some(("m", None))) {
+        "go list -m"
+    } else {
+        "go list"
+    };
+    let forbidden =
+        |argument: String| internal(format!("forbidden argument {argument} for {command}"));
+    let mut index = 0;
+    while let Some(&arg) = args.get(index) {
+        index += 1;
+        match flag(arg) {
+            Some((name, _)) if GO_FORBIDDEN.contains(&name) => {
+                return Err(forbidden(arg.to_owned()));
+            }
+            Some(("mod", Some(value))) if value != GO_MOD => return Err(forbidden(arg.to_owned())),
+            Some(("mod", None)) => match args.get(index) {
+                Some(&GO_MOD) => index += 1,
+                Some(&next) => return Err(forbidden(format!("{arg} {next}"))),
+                None => return Err(forbidden(arg.to_owned())),
+            },
+            _ => {}
+        }
+    }
+    Ok(Checked {
+        command,
+        manifest_path: None,
+    })
+}
+
 /// The arguments after the one permitted subcommand.
-fn subcommand<'a>(
+fn subcommand<'a, 'b>(
     program: Program,
-    args: &'a [&'a str],
+    args: &'b [&'a str],
     permitted: &str,
-) -> Result<&'a [&'a str], RunError> {
+) -> Result<&'b [&'a str], RunError> {
     match args.split_first() {
         Some((first, rest)) if *first == permitted => Ok(rest),
         Some((first, _)) => Err(internal(format!(
@@ -63,13 +135,16 @@ fn subcommand<'a>(
     }
 }
 
-/// The name of a flag of Go: `-name`, `--name`, `-name=value` and
-/// `--name=value` all give `name`. An argument that is not a flag gives
+/// The name and the value of a flag of Go: `-name`, `--name`,
+/// `-name=value` and `--name=value`. An argument that is not a flag gives
 /// `None`.
-fn flag_name(arg: &str) -> Option<&str> {
+fn flag(arg: &str) -> Option<(&str, Option<&str>)> {
     let rest = arg.strip_prefix("--").or_else(|| arg.strip_prefix('-'))?;
-    let name = rest.split_once('=').map_or(rest, |(name, _)| name);
-    (!name.is_empty()).then_some(name)
+    let (name, value) = match rest.split_once('=') {
+        Some((name, value)) => (name, Some(value)),
+        None => (rest, None),
+    };
+    (!name.is_empty()).then_some((name, value))
 }
 
 fn internal(message: String) -> RunError {
