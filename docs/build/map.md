@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:05:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:43:30+09:00" }
 ---
 
 ## Destination
@@ -90,6 +90,7 @@ steps, each one a ticket in `/build/tickets/`.
 - [The Wrangler reader and the join](/build/tickets/08-wrangler-reader-and-join.md): data stores from TOML and JSONC with an own safe parser, and the join of binding names to data stores; 15 examples.
 - [The patterns](/build/tickets/09-patterns.md): nine entry-point patterns with a budget each; the complete expected maps of `example-shop` and `example-fleet`.
 - [Levels, change and impact](/build/tickets/10-levels-change-impact.md): the levels and lines, the neighbours, the change between two maps and the reference impact walk; the change of `example-shop` matches `07f`.
+- [The places](/build/tickets/11-places.md): rows, frame and routes of each level; the worked examples of `08b` byte for byte; examples run in a temporary copy.
 
 ## Not yet specified
 
