@@ -1,17 +1,44 @@
-//! The tool as a library: the fixed list of readers, the messages of the
-//! errors and, from later build steps on, the commands. The binary
-//! `src/main.rs` calls it, and the tests of the repository use it.
+//! The tool as a library: the fixed list of readers, the messages, the
+//! commands `map` and `check` and the writing of the committed map. The
+//! binary `src/main.rs` calls it, and the tests of the repository use it.
 
 #![forbid(unsafe_code)]
 
 pub mod change_json;
+pub mod cli;
+pub mod commands;
+pub mod compare;
 pub mod errors;
+pub mod folder;
+pub mod messages;
+pub mod output;
 pub mod places_json;
 pub mod readers;
+pub mod repository;
+pub mod version;
+pub mod write;
 
 /// Installs a panic hook that prints nothing. A panic is a defect: the
 /// core catches the panic of a reader and gives the error `internal`, so
 /// no line `thread … panicked` reaches standard error.
 pub fn quiet_panics() {
     std::panic::set_hook(Box::new(|_| {}));
+}
+
+/// Deletes the temporary files of the tool and stops with the exit code
+/// `128 + n` on the signals `SIGINT`, `SIGTERM` and `SIGHUP` (10a). It
+/// prints nothing more and no JSON.
+pub fn stop_on_signals() {
+    use signal_hook::consts::{SIGHUP, SIGINT, SIGTERM};
+    // Without the handler, a signal still stops the tool; only the
+    // cleanup is lost.
+    let Ok(mut signals) = signal_hook::iterator::Signals::new([SIGINT, SIGTERM, SIGHUP]) else {
+        return;
+    };
+    std::thread::spawn(move || {
+        if let Some(signal) = signals.forever().next() {
+            write::cleanup();
+            std::process::exit(128 + signal);
+        }
+    });
 }

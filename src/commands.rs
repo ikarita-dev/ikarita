@@ -1,0 +1,121 @@
+//! The commands `map` and `check` (10b), and what they share: the map of
+//! the working folder, the version rule of the README, and the shapes of
+//! their JSON results (10d).
+
+pub mod check;
+pub mod map;
+
+use std::ffi::OsString;
+use std::fs;
+use std::path::Path;
+
+use ikarita_core::{CoreMap, MapFile, map_files, map_tree};
+use ikarita_exec::LanguageRunner;
+use ikarita_model::{Map, Reader, RunError};
+use serde::Serialize;
+
+use crate::errors::ErrorMessage;
+use crate::folder::{Kind, kind, prefix};
+use crate::messages::internal;
+use crate::output::Output;
+use crate::repository::Repository;
+use crate::version::readme_version;
+
+/// What a command gets from the run of the tool.
+pub struct Run<'r, 'o> {
+    /// The current folder.
+    pub folder: &'r Path,
+    pub env: &'r [(OsString, OsString)],
+    /// The version of the tool.
+    pub version: &'r str,
+    pub output: &'r mut Output<'o>,
+}
+
+impl Run<'_, '_> {
+    /// The value of a variable of the environment.
+    #[must_use]
+    pub fn var(&self, name: &str) -> Option<&OsString> {
+        self.env
+            .iter()
+            .rev()
+            .find(|(key, _)| key == name)
+            .map(|(_, value)| value)
+    }
+}
+
+/// The map of the working folder (10b, "Make the map of the working
+/// folder"), and its map files with the version of the tool.
+///
+/// # Errors
+///
+/// The error of a reader or of the core.
+pub fn map_now(
+    repository: &Repository,
+    run: &Run,
+) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
+    let tree = repository.tree();
+    let runner = LanguageRunner::with_path(&tree.root, run.var("PATH").cloned()).map_err(
+        |error| match error {
+            RunError::Internal { message } => internal(&message),
+            other => internal(&format!("{other:?}")),
+        },
+    )?;
+    let readers = crate::readers::readers();
+    let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
+    let made = map_tree(&tree, &readers, &runner).map_err(|error| ErrorMessage::of_core(&error))?;
+    let files = map_files(&made.map, run.version);
+    Ok((made, files))
+}
+
+/// The path of the README of the map, from the root.
+#[must_use]
+pub fn readme_path() -> String {
+    format!("{}README.md", prefix())
+}
+
+/// The version of the README on the disk, when it is a file of the tool
+/// and has `x-<name>-version`.
+#[must_use]
+pub fn readme_version_on_disk(root: &Path) -> Option<String> {
+    let path = root.join(readme_path());
+    if kind(&path) != Some(Kind::Own) {
+        return None;
+    }
+    readme_version(&String::from_utf8_lossy(&fs::read(path).ok()?))
+}
+
+/// The counts of the parts: all parts, the code parts, and the code parts
+/// with no description (07a).
+#[must_use]
+pub fn part_counts(map: &Map) -> (usize, usize, usize) {
+    let code: Vec<_> = map
+        .parts
+        .iter()
+        .filter(|part| !part.kind.is_data_store())
+        .collect();
+    let none = code
+        .iter()
+        .filter(|part| part.description.is_none())
+        .count();
+    (map.parts.len(), code.len(), none)
+}
+
+/// One action of the setup (10d). The setup comes with build step 14;
+/// until then the list is always empty.
+#[derive(Serialize)]
+pub struct SetupAction {
+    pub action: &'static str,
+    pub path: Option<String>,
+    pub done: bool,
+}
+
+/// The result of the check of the hooks (10d), before build step 14
+/// adds the check.
+pub const HOOKS_NOT_CHECKED: &str = "not-checked";
+
+/// One line of text output: the word in a field of 9 characters, one
+/// space, and the path (10b).
+#[must_use]
+pub fn file_line(word: &str, path: &str) -> String {
+    format!("{word} {path}\n")
+}

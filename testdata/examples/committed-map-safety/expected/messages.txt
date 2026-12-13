@@ -1,0 +1,1 @@
+ikarita: docs/ikarita/team-notes.md was not made by ikarita. Move it out of docs/ikarita/: ikarita owns this folder.

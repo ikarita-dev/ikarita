@@ -32,6 +32,9 @@ pub struct Call {
     args: Vec<OsString>,
     folder: PathBuf,
     env: Vec<(OsString, OsString)>,
+    /// True when the run starts from an empty environment, not from the
+    /// environment of the person.
+    clear: bool,
     limit: Duration,
 }
 
@@ -96,6 +99,7 @@ impl Call {
             args: Vec::new(),
             folder: folder.into(),
             env: Vec::new(),
+            clear: false,
             limit,
         }
     }
@@ -121,6 +125,15 @@ impl Call {
         self
     }
 
+    /// Starts the run from an empty environment: the program gets only the
+    /// variables that `env` sets. A caller that must control each variable
+    /// (git, 10a) gives them all.
+    #[must_use]
+    pub fn env_clear(mut self) -> Self {
+        self.clear = true;
+        self
+    }
+
     /// Runs the program, and gives its output when it stops and its group
     /// closes the output in the time limit. Else it kills the group and
     /// gives `TimedOut`. An exit code that is not 0 is not an error.
@@ -130,7 +143,11 @@ impl Call {
     /// See `CallError`.
     pub fn run(&self) -> Result<Finished, CallError> {
         let deadline = Instant::now() + self.limit;
-        let mut child = Command::new(&self.program)
+        let mut command = Command::new(&self.program);
+        if self.clear {
+            command.env_clear();
+        }
+        let mut child = command
             .args(&self.args)
             .current_dir(&self.folder)
             .envs(self.env.iter().map(|(key, value)| (key, value)))

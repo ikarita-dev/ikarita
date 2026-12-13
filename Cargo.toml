@@ -57,6 +57,8 @@ ikarita-view = { path = "crates/view", version = "=0.1.0" }
 ikarita-share = { path = "crates/share", version = "=0.1.0" }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
+getrandom = "0.4.4"
+signal-hook = "0.4.6"
 
 [dev-dependencies]
 # The reference walk of the impact view (07d), only for the tests.

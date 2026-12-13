@@ -178,7 +178,9 @@ fn metadata(tree: &Tree, run: &dyn CommandRunner, candidate: &str) -> Result<Cal
         .map_err(|error| ReaderError::CommandFailed {
             command: "cargo metadata".to_owned(),
             folder,
-            message: format!("its output is not valid JSON: {error}"),
+            // 10d: the first line is the fixed text; the reason of the
+            // parser is a detail line.
+            message: format!("its output is not valid JSON\n{error}"),
         })
 }
 

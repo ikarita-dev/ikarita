@@ -1,0 +1,155 @@
+//! The files of the map folder `docs/<name>/` (09a, "Which files are
+//! files of ikarita"): each file of the tree in the folder is a file of
+//! the tool, a foreign file, or a temporary file that a run left.
+
+use std::fs;
+use std::io;
+use std::path::Path;
+
+use ikarita_core::map_folder;
+use ikarita_model::NAME;
+
+/// What a file in the map folder is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Kind {
+    /// A file that the tool wrote (`x-<name>-format`).
+    Own,
+    /// A file that the tool did not write. A symbolic link is always one.
+    Foreign,
+    /// A regular file `.<name>-*.tmp`, left by a run that stopped.
+    Temporary,
+}
+
+/// One file of the map folder, by its path from the root.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct FolderFile {
+    pub path: String,
+    pub kind: Kind,
+}
+
+/// The prefix of each path in the map folder, from the root.
+#[must_use]
+pub fn prefix() -> String {
+    format!("{}/", map_folder())
+}
+
+/// True when the file name is the name of a temporary file of the tool.
+#[must_use]
+pub fn is_temporary_name(name: &str) -> bool {
+    name.starts_with(&format!(".{NAME}-")) && name.ends_with(".tmp")
+}
+
+/// The files of the tree in the map folder: each path of the list that is
+/// in the folder and exists on the disk, with its kind, in the order of
+/// the list.
+#[must_use]
+pub fn listed(root: &Path, paths: &[String]) -> Vec<FolderFile> {
+    let prefix = prefix();
+    paths
+        .iter()
+        .filter(|path| path.starts_with(&prefix))
+        .filter_map(|path| {
+            kind(&root.join(path)).map(|kind| FolderFile {
+                path: path.clone(),
+                kind,
+            })
+        })
+        .collect()
+}
+
+/// The kind of the thing at the path on the disk, or `None` when nothing
+/// is there. A folder (for example a submodule) is foreign. A file that
+/// cannot be read is foreign: the tool never touches it.
+#[must_use]
+pub fn kind(path: &Path) -> Option<Kind> {
+    let meta = fs::symlink_metadata(path).ok()?;
+    if !meta.is_file() {
+        return Some(Kind::Foreign);
+    }
+    let name = path
+        .file_name()
+        .map(|name| name.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    if is_temporary_name(&name) {
+        return Some(Kind::Temporary);
+    }
+    let own = match fs::read(path) {
+        Ok(bytes) => is_own(&name, &bytes),
+        Err(_) => false,
+    };
+    Some(if own { Kind::Own } else { Kind::Foreign })
+}
+
+/// True when the bytes of the file of the name are a file of the tool: a
+/// `.md` whose first line is `---` and that has a line that starts with
+/// `x-<name>-format:` before the next line `---`; or `.gitattributes`
+/// whose first line starts with `# x-<name>-format:`.
+#[must_use]
+pub fn is_own(name: &str, bytes: &[u8]) -> bool {
+    let mut lines = bytes.split(|byte| *byte == b'\n');
+    let key = format!("x-{NAME}-format:");
+    if name == ".gitattributes" {
+        let comment = format!("# {key}");
+        return lines
+            .next()
+            .is_some_and(|line| line.starts_with(comment.as_bytes()));
+    }
+    if !name.ends_with(".md") || lines.next() != Some(b"---") {
+        return false;
+    }
+    for line in lines {
+        if line == b"---" {
+            return false;
+        }
+        if line.starts_with(key.as_bytes()) {
+            return true;
+        }
+    }
+    false
+}
+
+/// Each regular file with the name of a temporary file of the tool under
+/// the folder on the disk, also one that git ignores, by its path from
+/// the root. The walk never follows a symbolic link.
+///
+/// # Errors
+///
+/// The error of a folder that cannot be read.
+pub fn temporary_on_disk(root: &Path) -> io::Result<Vec<String>> {
+    let mut found = Vec::new();
+    let mut folders = vec![map_folder()];
+    while let Some(folder) = folders.pop() {
+        let entries = match fs::read_dir(root.join(&folder)) {
+            Ok(entries) => entries,
+            // No folder there, or a file in its place: the check of the
+            // safety rule reports it.
+            Err(error)
+                if matches!(
+                    error.kind(),
+                    io::ErrorKind::NotFound | io::ErrorKind::NotADirectory
+                ) =>
+            {
+                continue;
+            }
+            Err(error) => return Err(error),
+        };
+        for entry in entries {
+            let entry = entry?;
+            let Ok(name) = entry.file_name().into_string() else {
+                continue;
+            };
+            let path = format!("{folder}/{name}");
+            let kind = entry.file_type()?;
+            if kind.is_dir() {
+                folders.push(path);
+            } else if kind.is_file() && is_temporary_name(&name) {
+                found.push(path);
+            }
+        }
+    }
+    found.sort();
+    Ok(found)
+}
+
+#[cfg(test)]
+mod tests;

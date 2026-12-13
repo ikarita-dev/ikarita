@@ -1,0 +1,5 @@
+[package]
+name = "shop-labels"
+version = "0.1.0"
+edition = "2021"
+description = "Prints the labels of the shop parcels."

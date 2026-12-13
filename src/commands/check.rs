@@ -1,0 +1,167 @@
+//! `<name> check` (10b): compares the committed map with the map that the
+//! code gives, byte for byte, and writes nothing. The check of the hooks
+//! comes with build step 14.
+
+use ikarita_core::map_folder;
+use ikarita_model::NAME;
+use serde::Serialize;
+
+use super::{HOOKS_NOT_CHECKED, Run, SetupAction, file_line, map_now, readme_path};
+use crate::compare::{Group, groups};
+use crate::errors::ErrorMessage;
+use crate::folder::{Kind, listed};
+use crate::messages::{map_older, tool_older};
+use crate::output::{Output, Warning, json_document};
+use crate::repository::Repository;
+use crate::version::{Rule, readme_version, rule};
+
+#[derive(Serialize)]
+struct VersionPair<'a> {
+    map: Option<&'a str>,
+    tool: &'a str,
+}
+
+#[derive(Serialize)]
+struct FileGroup<'a> {
+    path: &'a str,
+    group: &'static str,
+}
+
+#[derive(Default, Serialize)]
+struct Counts {
+    same: usize,
+    different: usize,
+    missing: usize,
+    extra: usize,
+    foreign: usize,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct CheckResult<'a> {
+    current: bool,
+    no_map: bool,
+    folder: String,
+    version: VersionPair<'a>,
+    files: Vec<FileGroup<'a>>,
+    counts: Counts,
+    setup: Vec<SetupAction>,
+    hooks: &'static str,
+    hooks_missing: Vec<String>,
+    warnings: &'a [Warning],
+}
+
+/// Runs `check`. Gives the exit code: 0 when the map is current, else 1.
+///
+/// # Errors
+///
+/// Each error of 10d that stops `check`: then it does not know if the map
+/// is current (exit 2).
+pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
+    let repository = Repository::open(run.folder, run.env)?;
+    let root = &repository.root;
+    let listed = listed(root, &repository.paths);
+    let readme = readme_path();
+    let map_version = listed
+        .iter()
+        .find(|file| file.path == readme && file.kind == Kind::Own)
+        .and_then(|_| std::fs::read(root.join(&readme)).ok())
+        .and_then(|bytes| readme_version(&String::from_utf8_lossy(&bytes)));
+    let mut different = Vec::new();
+    match rule(map_version.as_deref(), run.version) {
+        Rule::ToolOlder { map } => return Err(tool_older(&map, run.version)),
+        Rule::MapOlder { map } => {
+            run.output.note(map_older(&map, run.version));
+            different.push(readme.clone());
+        }
+        Rule::Same => {}
+    }
+    let (_, files) = map_now(&repository, run)?;
+    let no_map = !listed
+        .iter()
+        .any(|file| file.path == readme || file.kind == Kind::Own);
+    let (found, same) = if no_map {
+        let all = files
+            .iter()
+            .map(|file| (format!("{}/{}", map_folder(), file.path), Group::Missing))
+            .collect();
+        (all, 0)
+    } else {
+        groups(root, &files, &listed, &different)
+    };
+    let mut counts = Counts {
+        same,
+        ..Counts::default()
+    };
+    for (_, group) in &found {
+        match group {
+            Group::Different => counts.different += 1,
+            Group::Missing => counts.missing += 1,
+            Group::Extra => counts.extra += 1,
+            Group::Foreign => counts.foreign += 1,
+        }
+    }
+    let current = found.is_empty();
+    if json {
+        let result = CheckResult {
+            current,
+            no_map,
+            folder: map_folder(),
+            version: VersionPair {
+                map: map_version.as_deref(),
+                tool: run.version,
+            },
+            files: found
+                .iter()
+                .map(|(path, group)| FileGroup {
+                    path,
+                    group: group.word(),
+                })
+                .collect(),
+            counts,
+            setup: Vec::new(),
+            hooks: HOOKS_NOT_CHECKED,
+            hooks_missing: Vec::new(),
+            warnings: run.output.warnings(),
+        };
+        let text = json_document("check", &result);
+        run.output.result(&text);
+    } else {
+        let text = text(run.output, &found, &counts, files.len(), no_map);
+        run.output.result(&text);
+    }
+    Ok(if current { 0 } else { 1 })
+}
+
+/// The text output of `check` (10b, "The text output").
+fn text(
+    output: &Output,
+    found: &[(String, Group)],
+    counts: &Counts,
+    files: usize,
+    no_map: bool,
+) -> String {
+    let folder = map_folder();
+    let again = format!("Run \"{NAME} map\" and commit the result.\n");
+    if no_map {
+        return format!("This repository has no map yet (no {folder}/README.md).\n{again}");
+    }
+    if found.is_empty() {
+        return format!("The map in {folder}/ is current: {files} files.\n");
+    }
+    let mut text = String::new();
+    for (path, group) in found {
+        text.push_str(&file_line(&output.group_word(group.word()), path));
+    }
+    text.push_str(&format!(
+        "The map in {folder}/ is not the map of the code: {} different, {} missing, {} extra, {} foreign.\n",
+        counts.different, counts.missing, counts.extra, counts.foreign
+    ));
+    if counts.foreign != 0 {
+        text.push_str(&format!(
+            "Move each foreign file out of {folder}/: {NAME} owns this folder.\n"
+        ));
+    }
+    text.push_str(&again);
+    text
+}

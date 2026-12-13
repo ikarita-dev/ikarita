@@ -1,0 +1,138 @@
+//! The arguments (10a): the commands, the help, the version and each
+//! usage error.
+
+use super::{Command, Parsed, Topic, parse};
+
+fn parsed(args: &[&str]) -> Parsed {
+    let args: Vec<String> = args.iter().map(|arg| (*arg).to_owned()).collect();
+    parse(&args)
+}
+
+/// The message of a usage error, and if it is JSON.
+fn usage(args: &[&str]) -> (String, bool) {
+    match parsed(args) {
+        Parsed::Usage { error, json } => {
+            assert_eq!(error.code, "usage");
+            (error.message, json)
+        }
+        other => panic!("not a usage error: {other:?}"),
+    }
+}
+
+#[test]
+fn the_help_of_the_tool() {
+    for args in [
+        &[][..],
+        &["--help"],
+        &["-h"],
+        &["help"],
+        &["help", "--help"],
+        &["--version", "-h"],
+        &["nonsense", "--help"],
+    ] {
+        assert_eq!(parsed(args), Parsed::Help(Topic::Tool), "{args:?}");
+    }
+}
+
+#[test]
+fn the_help_of_a_command_wins_over_each_other_argument() {
+    for args in [
+        &["map", "--help"][..],
+        &["map", "-h"],
+        &["help", "map"],
+        &["map", "--bogus", "--help"],
+        &["map", "--json", "--json", "-h"],
+        &["map", "extra", "--help"],
+    ] {
+        assert_eq!(parsed(args), Parsed::Help(Topic::Map), "{args:?}");
+    }
+    assert_eq!(parsed(&["check", "--help"]), Parsed::Help(Topic::Check));
+    assert_eq!(parsed(&["help", "check"]), Parsed::Help(Topic::Check));
+}
+
+#[test]
+fn the_version() {
+    assert_eq!(parsed(&["--version"]), Parsed::Version);
+}
+
+#[test]
+fn the_options_in_any_order() {
+    let map = |dry_run, json| Parsed::Run(Command::Map { dry_run, json });
+    assert_eq!(parsed(&["map"]), map(false, false));
+    assert_eq!(parsed(&["map", "--json", "--dry-run"]), map(true, true));
+    assert_eq!(parsed(&["map", "--dry-run", "--json"]), map(true, true));
+    assert_eq!(parsed(&["map", "--dry-run", "--"]), map(true, false));
+    assert_eq!(
+        parsed(&["check", "--json"]),
+        Parsed::Run(Command::Check { json: true })
+    );
+}
+
+#[test]
+fn each_usage_error() {
+    let cases: &[(&[&str], &str, bool)] = &[
+        (
+            &["mapp"],
+            "unknown command 'mapp'. The commands are map, check, open, share, unshare and skill. Run \"ikarita --help\".",
+            false,
+        ),
+        (
+            &["--json"],
+            "unknown command '--json'. The commands are map, check, open, share, unshare and skill. Run \"ikarita --help\".",
+            true,
+        ),
+        (
+            &["help", "nothing"],
+            "unknown command 'nothing'. The commands are map, check, open, share, unshare and skill. Run \"ikarita --help\".",
+            false,
+        ),
+        (
+            &["map", "--bogus"],
+            "unknown option '--bogus' for \"ikarita map\". Run \"ikarita map --help\".",
+            false,
+        ),
+        (
+            &["check", "--dry-run", "--json"],
+            "unknown option '--dry-run' for \"ikarita check\". Run \"ikarita check --help\".",
+            true,
+        ),
+        (
+            &["map", "--since=HEAD"],
+            "unknown option '--since' for \"ikarita map\". Run \"ikarita map --help\".",
+            false,
+        ),
+        (
+            &["map", "--json=yes"],
+            "unknown option '--json=yes' for \"ikarita map\". Run \"ikarita map --help\".",
+            false,
+        ),
+        (
+            &["map", "-x"],
+            "unknown option '-x' for \"ikarita map\". Run \"ikarita map --help\".",
+            false,
+        ),
+        (
+            &["map", "--json", "--json"],
+            "the option --json is given two times. Give it one time.",
+            true,
+        ),
+        (
+            &["map", "view=change"],
+            "\"ikarita map\" takes no argument and got 'view=change'. Put a position in single quotes. Run \"ikarita map --help\".",
+            false,
+        ),
+        (
+            &["check", "--", "--help"],
+            "\"ikarita check\" takes no argument and got '--help'. Put a position in single quotes. Run \"ikarita check --help\".",
+            false,
+        ),
+        (
+            &["map", "-"],
+            "\"ikarita map\" takes no argument and got '-'. Put a position in single quotes. Run \"ikarita map --help\".",
+            false,
+        ),
+    ];
+    for (args, message, json) in cases {
+        assert_eq!(usage(args), ((*message).to_owned(), *json), "{args:?}");
+    }
+}

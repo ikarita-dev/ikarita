@@ -1,0 +1,20 @@
+//! The tests of the commands (10e, 16b): they run the built binary, as a
+//! person, an agent or CI does, in temporary git repositories that each
+//! test makes, with the isolated environment of 16b.
+
+// The tests start the binary and git as a person does; only the code of
+// the tool must start each program through `ikarita-exec` (16a).
+#![allow(clippy::disallowed_types)]
+
+mod commands {
+    pub mod check;
+    pub mod fleet;
+    pub mod harness;
+    pub mod help;
+    pub mod json;
+    pub mod map;
+    pub mod messages;
+    pub mod readers;
+    pub mod safety;
+    pub mod streams;
+}
