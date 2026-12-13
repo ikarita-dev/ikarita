@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T07:34:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T08:11:26+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -58,13 +58,16 @@ core joins, sorts and draws (D76).
   ASCII is one; a `"` or a back quote is two (a string of spaces is
   three leaves); a `\` and the word after it count the larger of an
   escape sequence and the rest of the word, and of the `\` and the whole
-  word (a `'` one more); each other byte that is not a space is one
+  word (a `'` one more): a valid escape sequence (`\x1f`, `\u00e9`,
+  `\101`, `\n`) is one leaf in a string and two outside a string (in
+  the recovery from an error), so it counts two, and a file of
+  go-bindata up to about 4 MiB passes; each other byte that is not a space is one
   (`a.b` is three; `<<=` counts three). The count can be too high, never
   lower than the leaves that have text: a test compares it with the
   leaves of tree-sitter on random strings, runes and text with errors.
   The leaves with no text that the recovery adds are fewer than the
   count. No file of 19 109 Go files (the library of Go 1.27 and a module
-  cache) passes the limit; the largest count is 1 744 596. Such a file
+  cache) passes the limit; the largest count is 1 627 685. Such a file
   gives no fact
   from its content (see "A file that does not parse").
 - "Byte order" is the order of the UTF-8 bytes. A line number starts at 1.

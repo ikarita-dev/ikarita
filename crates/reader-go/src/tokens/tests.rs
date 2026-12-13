@@ -30,7 +30,22 @@ fn a_string_counts_at_least_its_leaves_in_the_tree_of_tree_sitter() {
     assert_eq!(count(br#""\"""#), 7);
     assert_eq!(count(b"`\\n`"), 6);
     assert_eq!(count(b"` `"), 4);
-    assert_eq!(count(br"'\x41'"), 7);
+    assert_eq!(count(br"'\x41'"), 6);
+}
+
+#[test]
+fn a_valid_escape_sequence_counts_two() {
+    // One leaf in a string; the `\` and a word outside a string.
+    for escape in [r"\x1f", r"\u00e9", r"\U0001F600", r"\101", r"\n", r"\1"] {
+        assert_eq!(count(escape.as_bytes()), 2, "{escape}");
+    }
+    // `\x41` and the number `420`.
+    assert_eq!(count(br"\x41420"), 2);
+    // A bindata file of 2.7 MiB is under the limit.
+    let data = r"\x1f\x8b\x08\x00".repeat(170_000);
+    let file = format!("package p\n\nvar _x = []byte(\"{data}\")\n");
+    assert!(file.len() > 2_700_000, "{}", file.len());
+    assert!(count(file.as_bytes()) < TOKENS);
 }
 
 #[test]
@@ -101,7 +116,10 @@ impl Random {
 }
 
 /// The pieces of strings: text, and each kind of escape sequence.
-const STRING: [&str; 15] = [
+const STRING: [&str; 18] = [
+    "\\x1f\\x8b",
+    "\\1234",
+    "\\x414243",
     "a",
     " ",
     "日",
