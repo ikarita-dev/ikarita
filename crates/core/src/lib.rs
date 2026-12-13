@@ -21,7 +21,7 @@ pub use error::CoreError;
 pub use run::{ReaderFacts, run_readers};
 pub use source::{DiskFiles, FileBytes};
 
-/// Makes the map data of a tree, as `ikarita map` does (07a): runs the
+/// Makes the map data of a tree, as the command `map` does (07a): runs the
 /// readers, then makes the map data from their facts and from the files
 /// of the tree on the disk.
 ///
