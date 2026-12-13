@@ -6,6 +6,7 @@ x-wayfinder-type: research
 x-wayfinder-status: resolved
 x-wayfinder-blocked-by: []
 generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-11T15:46:07+09:00" }
+verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
 ## Question

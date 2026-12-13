@@ -5,6 +5,7 @@ description: The problem ikarita solves, the four questions it answers, and the 
 x-ikarita-status: confirmed
 tags: [ikarita, brief, architecture, visualization]
 generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T09:54:28+09:00" }
+verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
 > The name of the product is "ikarita", the Kinyarwanda word for "map" (D62).
