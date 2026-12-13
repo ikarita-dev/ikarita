@@ -27,7 +27,7 @@ None.
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands.rs:12`](../../../../src/commands.rs#L12)
 - [crate `ikarita-exec`](../ikarita-exec.md) · approximate · `use` line, path in the code · [`src/commands.rs:13`](../../../../src/commands.rs#L13)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:14`](../../../../src/commands.rs#L14)
-- [module `ikarita::cli`](cli.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:169`](../../../../src/commands/map.rs#L169)
+- [module `ikarita::cli`](cli.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:172`](../../../../src/commands/map.rs#L172)
 - [module `ikarita::compare`](compare.md) · approximate · 2 relations of parts inside · [`src/commands/check.rs:13`](../../../../src/commands/check.rs#L13)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:17`](../../../../src/commands.rs#L17)
 - [module `ikarita::folder`](folder.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:18`](../../../../src/commands.rs#L18)
