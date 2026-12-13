@@ -7,7 +7,7 @@ x-wayfinder-status: open
 x-wayfinder-blocked-by: ["12"]
 x-ikarita-milestone: "M1"
 tags: [ikarita, build, m1]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T15:58:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T18:20:11+09:00" }
 ---
 
 ## Question
@@ -56,7 +56,9 @@ milestone M1 of [the build map](/build/map.md).
 
 ## Expected files
 
-None named in `16c`.
+- `expected/docs/ikarita/` and `expected/messages.txt` of the two safety
+  examples `committed-map-safety` and `committed-map-safety-path`, with
+  the test procedure of [`09e`](/spec/09e-committed-map-tests.md).
 
 ## Answer
 
