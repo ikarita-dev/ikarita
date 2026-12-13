@@ -104,3 +104,91 @@ fn a_reader_that_panics_is_an_internal_error() {
     };
     assert!(message.contains("go"), "{message}");
 }
+
+/// A reader that panics in `recognises`.
+struct PanicsInRecognises;
+
+impl Reader for PanicsInRecognises {
+    fn id(&self) -> ReaderId {
+        ReaderId::Wrangler
+    }
+    fn recognises(&self, _: &[String]) -> bool {
+        panic!("a defect of the stand-in reader");
+    }
+    fn read(
+        &self,
+        _: &ikarita_model::Tree,
+        _: &dyn ikarita_model::CommandRunner,
+    ) -> Result<Facts, ReaderError> {
+        Ok(Facts::default())
+    }
+}
+
+#[test]
+fn a_reader_that_panics_in_recognises_is_an_internal_error() {
+    let rust = StandIn::new(ReaderId::Rust, true, Ok(Facts::default()));
+    let readers: [&dyn Reader; 2] = [&rust, &PanicsInRecognises];
+    let result = run_readers(&tree(&["Cargo.toml"]), &readers, &NoCommands);
+    let Err(CoreError::Internal { message }) = result else {
+        panic!("an internal error, not {result:?}");
+    };
+    assert!(message.contains("wrangler"), "{message}");
+}
+
+/// A reader that waits on a barrier, so that it ends only when each
+/// reader of the barrier runs at the same time; it can then wait more.
+struct Waits {
+    id: ReaderId,
+    barrier: std::sync::Arc<std::sync::Barrier>,
+    delay: std::time::Duration,
+}
+
+impl Reader for Waits {
+    fn id(&self) -> ReaderId {
+        self.id
+    }
+    fn recognises(&self, _: &[String]) -> bool {
+        true
+    }
+    fn read(
+        &self,
+        _: &ikarita_model::Tree,
+        _: &dyn ikarita_model::CommandRunner,
+    ) -> Result<Facts, ReaderError> {
+        self.barrier.wait();
+        std::thread::sleep(self.delay);
+        let kind = match self.id {
+            ReaderId::Rust => Kind::Crate,
+            ReaderId::Go => Kind::GoModule,
+            ReaderId::Wrangler => Kind::D1,
+        };
+        Ok(facts_with(&format!("{kind}:x"), kind))
+    }
+}
+
+fn waiting(delays: [u64; 2]) -> Vec<crate::run::ReaderFacts> {
+    let barrier = std::sync::Arc::new(std::sync::Barrier::new(2));
+    let rust = Waits {
+        id: ReaderId::Rust,
+        barrier: barrier.clone(),
+        delay: std::time::Duration::from_millis(delays[0]),
+    };
+    let go = Waits {
+        id: ReaderId::Go,
+        barrier,
+        delay: std::time::Duration::from_millis(delays[1]),
+    };
+    let readers: [&dyn Reader; 2] = [&rust, &go];
+    run_readers(&tree(&["Cargo.toml", "go.mod"]), &readers, &NoCommands).expect("facts")
+}
+
+#[test]
+fn the_readers_run_at_the_same_time_and_the_order_of_their_end_does_not_count() {
+    // With one reader after the other, the first would wait for ever on
+    // the barrier.
+    let rust_last = waiting([50, 0]);
+    let go_last = waiting([0, 50]);
+    assert_eq!(rust_last, go_last);
+    let order: Vec<ReaderId> = rust_last.iter().map(|facts| facts.reader).collect();
+    assert_eq!(order, [ReaderId::Rust, ReaderId::Go]);
+}

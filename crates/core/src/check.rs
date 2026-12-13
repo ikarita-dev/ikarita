@@ -23,13 +23,13 @@ pub(crate) fn check_facts(tree: &Tree, all: &[ReaderFacts]) -> Result<(), CoreEr
         let reader = *reader;
         for part in &facts.parts {
             if let Some(first) = givers.insert(&part.name, reader) {
-                return Err(defect(
-                    reader,
-                    format!(
-                        "the stable name {}, which the reader {first} also gives",
-                        part.name
-                    ),
-                ));
+                let name = &part.name;
+                let message = if first == reader {
+                    format!("the stable name {name} two times")
+                } else {
+                    format!("the stable name {name}, which the reader {first} also gives")
+                };
+                return Err(defect(reader, message));
             }
         }
         let paths = Paths {
@@ -49,17 +49,16 @@ fn check_reader(reader: ReaderId, facts: &Facts, paths: &Paths) -> Result<(), Co
     }
     for fact in &facts.uses {
         check_uses(reader, fact, &parts)?;
-        paths.place(&fact.place, &format!("a use from {}", fact.from))?;
+        paths.place(&fact.place, &|| format!("a use from {}", fact.from))?;
     }
     for path in &facts.not_owned {
-        paths.file(path, "notOwned")?;
+        paths.file(path, &|| "notOwned".to_owned())?;
     }
     for entry in &facts.not_looked_for {
         if let Some(place) = &entry.place {
-            paths.place(
-                place,
-                &format!("the entry {:?} of notLookedFor", entry.text),
-            )?;
+            paths.place(place, &|| {
+                format!("the entry {:?} of notLookedFor", entry.text)
+            })?;
         }
     }
     Ok(())
@@ -125,13 +124,13 @@ fn check_part(
             }
             Some(_) => {}
         }
-        paths.place(&shared.place, &format!("a shared name of {name}"))?;
+        paths.place(&shared.place, &|| format!("a shared name of {name}"))?;
     }
     check_part_paths(part, paths)
 }
 
 fn check_part_paths(part: &PartFact, paths: &Paths) -> Result<(), CoreError> {
-    let owner = format!("the part {}", part.name);
+    let owner = || format!("the part {}", part.name);
     paths.place(&part.code, &owner)?;
     if let Some(span) = &part.span {
         paths.file(&span.path, &owner)?;
@@ -207,18 +206,22 @@ struct Paths<'a> {
 }
 
 impl Paths<'_> {
-    fn file(&self, path: &str, owner: &str) -> Result<(), CoreError> {
+    /// `owner` makes the text of the message only when the check fails.
+    fn file(&self, path: &str, owner: &dyn Fn() -> String) -> Result<(), CoreError> {
         if self.files.contains(path) {
             Ok(())
         } else {
             Err(defect(
                 self.reader,
-                format!("the path {path} in {owner}, which is not in the list of files"),
+                format!(
+                    "the path {path} in {}, which is not in the list of files",
+                    owner()
+                ),
             ))
         }
     }
 
-    fn place(&self, place: &Place, owner: &str) -> Result<(), CoreError> {
+    fn place(&self, place: &Place, owner: &dyn Fn() -> String) -> Result<(), CoreError> {
         self.file(&place.path, owner)
     }
 }

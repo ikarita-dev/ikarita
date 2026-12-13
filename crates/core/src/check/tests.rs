@@ -132,7 +132,10 @@ fn a_stable_name_that_one_reader_gives_two_times() {
     let message = defect(RUST, |facts| {
         facts.parts.push(part("crate:a", Kind::Crate, "Cargo.toml"));
     });
-    assert!(message.contains("crate:a"), "{message}");
+    assert_eq!(
+        message,
+        "the reader rust gave the stable name crate:a two times"
+    );
 }
 
 #[test]
