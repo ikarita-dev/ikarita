@@ -1,0 +1,11 @@
+[package]
+name = "ikarita-reader-go"
+description = "The Go reader: modules, packages, imports and patterns of a Go repository."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ikarita-model = { path = "../model", version = "=0.1.0" }

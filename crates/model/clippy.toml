@@ -1,0 +1,4 @@
+# Only the exec crate starts an outside program (16a).
+disallowed-types = [
+    { path = "std::process::Command", reason = "only the exec crate starts an outside program (16a)" },
+]

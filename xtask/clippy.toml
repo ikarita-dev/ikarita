@@ -1,0 +1,3 @@
+# The tasks of the repository run git and cargo with std::process::Command.
+# They are not part of the tool. Without this file, clippy would read the
+# clippy.toml of the root, which refuses that type.

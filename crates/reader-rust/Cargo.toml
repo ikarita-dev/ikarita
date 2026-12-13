@@ -1,0 +1,11 @@
+[package]
+name = "ikarita-reader-rust"
+description = "The Rust reader: crates, modules, relations and patterns of a Rust repository."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ikarita-model = { path = "../model", version = "=0.1.0" }

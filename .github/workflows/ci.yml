@@ -1,0 +1,61 @@
+# The CI of the repository (16b). Each action is pinned by its full commit
+# hash. Rust comes from rust-toolchain.toml (installed by rustup in the
+# first step of each job); Go comes from .go-version.
+name: ci
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust of rust-toolchain.toml
+        run: rustup toolchain install
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+        with:
+          tool: cargo-deny@0.22.3
+      - run: cargo fmt --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo xtask lines
+      - run: cargo xtask name
+      # --workspace: the check covers each crate of the workspace, also the
+      # share service and xtask (16d).
+      - run: cargo deny --workspace check
+      - run: cargo package --workspace --exclude ikarita-share-service --exclude xtask --locked
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - ubuntu-24.04 # Linux x86-64
+          - ubuntu-24.04-arm # Linux arm64
+          - macos-15 # macOS arm64
+          - macos-15-intel # macOS x86-64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust of rust-toolchain.toml
+        run: rustup toolchain install
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: .go-version
+          cache: false
+      - run: cargo test --locked

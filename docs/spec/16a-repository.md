@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:24:00+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -35,7 +35,10 @@ licence (D65).
   ([Example repositories](/spec/03b-example-repositories.md)).
 - `[workspace.package]` holds `version`, `edition`, `rust-version`,
   `license = "MIT OR Apache-2.0"` and `repository`. Each crate takes them
-  with `version.workspace = true` and the same for the others.
+  with `version.workspace = true` and the same for the others, except
+  that the service does not take `rust-version`: the minimum Rust applies
+  to the published crates only, and the service builds with the Rust of
+  `rust-toolchain.toml`.
 - `resolver = "3"`, so that cargo chooses library versions that work with
   `rust-version`.
 - A crate of the workspace names another crate of the workspace with
@@ -68,7 +71,7 @@ responsibility (D152):
 | `ikarita-view` | `crates/view` | The view: the HTML, the style and the script of the page, without data (`12a`–`12g`, `14e`); it gives the local page and the files of the service; the test page of the lock (`14d`), only in the tests | model |
 | `ikarita-share` | `crates/share` | The share format: the API version 1 (routes, headers, codes, limits, the form of an identifier) and the layout `IKS1` of the locked bytes (`14b`, `14d`). With its feature `lock`, also the lock itself. | model |
 | `ikarita-share-service` | `share-service` | The share service: one Cloudflare Worker (`14b`, `14e`). Not published. | share |
-| `xtask` | `xtask` | The tasks of the repository (below). Not published. | view |
+| `xtask` | `xtask` | The tasks of the repository (below), a tool of the developers. Not published. | view, model |
 
 The reasons:
 
@@ -86,9 +89,10 @@ The reasons:
 - **The fixed list of readers is in `ikarita`**, in `src/readers.rs`, in
   reader order (`rust`, `go`, `wrangler`). The core gets the list as an
   argument, so it does not depend on a reader.
-- **`ikarita-exec` is the only crate that starts a program.** The
-  `clippy.toml` of each other crate refuses the type
-  `std::process::Command` (`disallowed-types`). So
+- **`ikarita-exec` is the only crate of the tool that starts a program.**
+  The `clippy.toml` of each other crate of the tool refuses the type
+  `std::process::Command` (`disallowed-types`). `xtask` is a tool of the
+  developers, not of the tool: it runs `git` and `cargo`. So
   each outside program gets its time limit and its environment in one
   place, and a test can replace each of them.
 - **The service shares only `ikarita-share` with the tool**, not the
@@ -245,11 +249,15 @@ Rules:
   is in a file of the code outside `name.rs`. It scans the files that
   `cargo xtask lines` scans (the same extensions and the same files left
   out). It does not look at: `.github/`, `README.md`, `LICENSE-*`,
-  `docs/`, `testdata/`, `share-service/assets/`, `Cargo.lock`, the files
-  of `tests/` and each file named `tests.rs` (they compare outputs), the
-  names of crates in a `Cargo.toml` and in Rust paths (`ikarita_model`),
-  and the values of the keys `repository` and `homepage` of a
-  `Cargo.toml`.
+  `docs/`, `testdata/`, `Cargo.lock`, each file in a folder named `tests`
+  at any depth and each file named `tests.rs` (they compare outputs),
+  `share-service/wrangler.toml` and `share-service/assets/` (they must
+  hold the name: the Worker, the bucket, the domain, the pages), the
+  names of crates in a `Cargo.toml`, and the values of the keys
+  `repository` and `homepage` of a `Cargo.toml`. In Rust code and
+  comments, a crate name passes in a path (`ikarita_model::NAME`) and
+  after `use` or `extern crate` when `;`, ` as ` or the end of the line
+  follows it; never inside a string literal.
 - The names of the crates contain the name, because crates.io needs one
   name for each package and D62 names the crate `ikarita`. A new name of
   the product changes them in one mechanical step.
@@ -261,12 +269,15 @@ Rules:
   code (D119). Such a file is listed in `xtask/line-exceptions.toml`, with
   its path and one sentence of reason. The task `cargo xtask lines` fails
   for a file over 350 lines that is not listed, for each file over 600
-  lines, and for a listed file that has 350 lines or less. It counts each
+  lines, for a listed file that has 350 lines or less, and for a listed
+  path that is not a tracked file of the code. It counts each
   file that git tracks with the extension `.rs`, `.js`, `.css`, `.html`,
   `.sh`, `.toml`, `.yml` or `.json`, except `Cargo.lock`, the lock files
   of npm, `testdata/`, `docs/` and `share-service/assets/`. The tests of
   `lines` and of `name` run each task on a temporary git repository that
   the test makes, with files of known lengths and texts.
+- **The task `ci`.** `cargo xtask ci` runs the steps of the jobs `lint`
+  and `test` of `ci.yml` in their order, and stops at the first that fails.
 - **Rust.** Edition 2024. `rust-version = "1.89"`, the first version with
   `std::fs::File::lock` ([Sharing: the commands](/spec/14c-share-commands.md)).
   The minimum applies to the published crates; the service builds with the

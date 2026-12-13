@@ -1,0 +1,3 @@
+# The exec crate is the only crate of the tool that starts an outside program
+# (16a), so it may use std::process::Command. Without this file, clippy would
+# read the clippy.toml of the root, which refuses that type.

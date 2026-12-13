@@ -1,0 +1,14 @@
+[package]
+name = "ikarita-share-service"
+description = "The share service: one Cloudflare Worker that stores and serves locked snapshots."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ikarita-share = { path = "../crates/share", version = "=0.1.0" }
