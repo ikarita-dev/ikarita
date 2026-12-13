@@ -7,10 +7,10 @@
 use std::collections::HashMap;
 use std::fmt;
 
-use crate::map::{Description, FORMAT, Map, Part, Place, Relation, Span, Text};
+use crate::map::{FORMAT, Map, Part, Place, Relation};
 use crate::path::is_relative_path;
 use crate::stable_name::StableName;
-use crate::values::{FactKind, Kind, Output};
+use crate::values::FactKind;
 
 /// The first rule of the model that the map data breaks.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -32,6 +32,11 @@ macro_rules! ensure {
         }
     };
 }
+
+// After the macro, so that the module can use it.
+mod part;
+
+use part::check_part;
 
 /// True when each item is less than the next: sorted, with no two equal.
 fn strictly_sorted<T: Ord>(list: &[T]) -> bool {
@@ -124,170 +129,6 @@ fn containers<'a>(
         Some(current)
     })
     .take(parts.len() + 1)
-}
-
-fn check_part(part: &Part, parts: &HashMap<&StableName, &Part>) -> Result<(), MapProblem> {
-    let name = &part.name;
-    ensure!(!name.as_str().is_empty(), "a part has an empty name");
-    ensure!(!part.label.is_empty(), "{name}: the label is empty");
-    match &part.parent {
-        None => ensure!(
-            part.kind.is_level_one(),
-            "{name}: a {} needs a parent",
-            part.kind
-        ),
-        Some(parent_name) => {
-            let parent = parts.get(parent_name);
-            ensure!(
-                parent.is_some(),
-                "{name}: the parent {parent_name} is not a part"
-            );
-            let can_contain = parent.is_some_and(|parent| parent.kind.can_contain(part.kind));
-            ensure!(
-                can_contain,
-                "{name}: the parent {parent_name} cannot contain it"
-            );
-            let depth = containers(part, parts).count();
-            ensure!(depth <= parts.len(), "{name}: the parents make a cycle");
-        }
-    }
-    check_outputs(part)?;
-    if let Some(description) = &part.description {
-        check_description(part, description)?;
-    }
-    let store = part.kind.is_data_store();
-    ensure!(
-        store || part.facts.is_empty(),
-        "{name}: a code part has facts"
-    );
-    ensure!(
-        strictly_sorted(&part.facts),
-        "{name}: the facts are not sorted"
-    );
-    let tagged = matches!(part.kind, Kind::Crate | Kind::GoPackage);
-    ensure!(
-        tagged || part.tags.is_empty(),
-        "{name}: a {} has tags",
-        part.kind
-    );
-    ensure!(
-        strictly_sorted(&part.tags),
-        "{name}: the tags are not sorted"
-    );
-    ensure!(
-        part.tags.iter().all(|tag| !tag.is_empty()),
-        "{name}: a tag is empty"
-    );
-    ensure!(
-        strictly_sorted(&part.entry_points),
-        "{name}: the entry points are not sorted"
-    );
-    for entry in &part.entry_points {
-        check_place(&entry.place, name.as_str())?;
-    }
-    ensure!(
-        strictly_sorted(&part.pages),
-        "{name}: the pages are not sorted"
-    );
-    for page in &part.pages {
-        check_place(&page.place, name.as_str())?;
-    }
-    check_place(&part.code, name.as_str())?;
-    if let Some(span) = &part.span {
-        check_span(part, span)?;
-    }
-    ensure!(
-        strictly_sorted(&part.files),
-        "{name}: the files are not sorted"
-    );
-    ensure!(
-        !store || part.files.is_empty(),
-        "{name}: a data store has files"
-    );
-    for file in &part.files {
-        ensure!(
-            is_relative_path(file),
-            "{name}: the file {file:?} is not a path of the repository"
-        );
-    }
-    Ok(())
-}
-
-fn check_outputs(part: &Part) -> Result<(), MapProblem> {
-    let name = &part.name;
-    ensure!(
-        strictly_sorted(&part.outputs),
-        "{name}: the outputs are not sorted"
-    );
-    let outputs = part.outputs.as_slice();
-    let valid = match part.kind {
-        Kind::Crate => !outputs.is_empty(),
-        Kind::GoPackage => matches!(outputs, [Output::Library] | [Output::Binary]),
-        _ => outputs.is_empty(),
-    };
-    ensure!(valid, "{name}: a {} cannot have these outputs", part.kind);
-    Ok(())
-}
-
-fn check_description(part: &Part, description: &Description) -> Result<(), MapProblem> {
-    let name = &part.name;
-    ensure!(
-        !part.kind.is_data_store(),
-        "{name}: a data store has a description"
-    );
-    ensure!(
-        !description.summary.is_empty(),
-        "{name}: the summary is empty"
-    );
-    ensure!(
-        description.doc_comment.is_some() || description.cargo_description.is_some(),
-        "{name}: a description has no text"
-    );
-    ensure!(
-        part.kind == Kind::Crate || description.cargo_description.is_none(),
-        "{name}: only a crate has a description in Cargo.toml"
-    );
-    for text in [&description.doc_comment, &description.cargo_description]
-        .into_iter()
-        .flatten()
-    {
-        check_text(name, text)?;
-    }
-    Ok(())
-}
-
-fn check_text(name: &StableName, text: &Text) -> Result<(), MapProblem> {
-    ensure!(
-        !text.text.is_empty(),
-        "{name}: a text of the description is empty"
-    );
-    check_place(&text.place, name.as_str())?;
-    ensure!(
-        text.last_line >= text.place.line.unwrap_or(1),
-        "{name}: a text ends before its first line"
-    );
-    Ok(())
-}
-
-fn check_span(part: &Part, span: &Span) -> Result<(), MapProblem> {
-    let name = &part.name;
-    ensure!(
-        part.kind == Kind::Module,
-        "{name}: only a module has a span"
-    );
-    ensure!(
-        is_relative_path(&span.path),
-        "{name}: the span has a bad path"
-    );
-    ensure!(
-        span.first_line >= 1 && span.first_line <= span.last_line,
-        "{name}: the lines of the span are not in order"
-    );
-    ensure!(
-        part.files.is_empty(),
-        "{name}: a module with a span has files"
-    );
-    Ok(())
 }
 
 fn check_relation(
