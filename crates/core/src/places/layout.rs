@@ -1,0 +1,205 @@
+//! Placing the rows (08a, "Placing the rows", "The extra space next to the
+//! frame") and the order in a row (08a, "The order in a row").
+
+use super::items::Level;
+use super::rows::{Row, RowKind};
+use super::{
+    FRAME_BOTTOM, FRAME_INSET, FRAME_PAD, GAP_X, GAP_Y, GATE, MARGIN, OPEN_ROW_NEED, SWEEPS, growth,
+};
+use crate::levels::Band;
+
+/// The places of the boxes of a list of rows.
+#[derive(Clone, Debug)]
+pub(super) struct Placement {
+    /// The x and the y of each box, by its number; 0 for a box in no row.
+    pub x: Vec<f64>,
+    pub y: Vec<f64>,
+    /// The row of each box, by its number; `None` for a box in no row.
+    pub row_of: Vec<Option<usize>>,
+    /// The y of each row.
+    pub row_y: Vec<f64>,
+    /// The width W and the height of the picture.
+    pub width: f64,
+    pub height: f64,
+}
+
+/// Places the rows with the lines of now, or with all lines.
+pub(super) fn place(level: &Level, rows: &[Row], all_lines: bool) -> Placement {
+    let count = level.items.len();
+    let mut placement = Placement {
+        x: vec![0.0; count],
+        y: vec![0.0; count],
+        row_of: vec![None; count],
+        row_y: Vec::with_capacity(rows.len()),
+        width: 0.0,
+        height: 0.0,
+    };
+    // 1. and 2. The need of each row, and the width W.
+    let mut highest: f64 = 0.0;
+    for row in rows {
+        highest = highest.max(need(level, row));
+    }
+    placement.width = highest + 2.0 * MARGIN;
+    // 3. The rows from the top.
+    let extra = extra_space(level, rows, all_lines);
+    let mut y = MARGIN;
+    for (number, row) in rows.iter().enumerate() {
+        y += extra[number];
+        placement.row_y.push(y);
+        for &at in &row.boxes {
+            placement.y[at] = y;
+            placement.row_of[at] = Some(number);
+        }
+        place_row(level, row, placement.width, &mut placement.x);
+        y = y + row_height(level, row) + GAP_Y;
+    }
+    // 4. The height of the picture.
+    placement.height = y - GAP_Y + MARGIN;
+    placement
+}
+
+/// The height of a row: all boxes of one row have the same size.
+pub(super) fn row_height(level: &Level, row: &Row) -> f64 {
+    row.boxes.first().map_or(0.0, |&at| level.items[at].height)
+}
+
+/// The number of centred boxes of a row: its boxes of now, which come
+/// first, or all its boxes when it has no box of now.
+fn centred(level: &Level, row: &Row) -> usize {
+    match row.boxes.iter().filter(|&&at| level.items[at].now).count() {
+        0 => row.boxes.len(),
+        now => now,
+    }
+}
+
+/// The width of a list of boxes: the sum of their widths plus 34 ×
+/// (number of boxes − 1).
+fn width_of(level: &Level, boxes: &[usize]) -> f64 {
+    let mut width = 0.0;
+    for &at in boxes {
+        width += level.items[at].width;
+    }
+    let mut gaps = 0.0;
+    for _ in 1..boxes.len() {
+        gaps += GAP_X;
+    }
+    width + gaps
+}
+
+/// The need of a row (08a, step 1).
+fn need(level: &Level, row: &Row) -> f64 {
+    if row.kind == RowKind::Open {
+        return OPEN_ROW_NEED;
+    }
+    let centred = centred(level, row);
+    let mut tail = 0.0;
+    for &at in &row.boxes[centred..] {
+        tail += GAP_X + level.items[at].width;
+    }
+    let need = width_of(level, &row.boxes[..centred]) + 2.0 * tail;
+    if level.open.is_some() && row.kind.is_code_or_store() {
+        need + 2.0 * FRAME_PAD
+    } else {
+        need
+    }
+}
+
+/// The x of each box of a row: its centred boxes centred on W / 2, and its
+/// tail at the right.
+fn place_row(level: &Level, row: &Row, width: f64, x: &mut [f64]) {
+    let centred = centred(level, row);
+    let mut next = (width - width_of(level, &row.boxes[..centred])) / 2.0;
+    for &at in &row.boxes {
+        x[at] = next;
+        next = next + level.items[at].width + GAP_X;
+    }
+}
+
+/// The extra space above each row (08a, "The extra space next to the
+/// frame"). Only when a part is open.
+fn extra_space(level: &Level, rows: &[Row], all_lines: bool) -> Vec<f64> {
+    let mut extra = vec![0.0; rows.len()];
+    if level.open.is_none() {
+        return extra;
+    }
+    let lines = level.edges.iter().filter(|edge| all_lines || !edge.removed);
+    let (mut u, mut d) = (0, 0);
+    for edge in lines {
+        u += usize::from(level.items[edge.from].band == Band::UsesLevel);
+        d += usize::from(level.items[edge.to].band == Band::UsedByLevel);
+    }
+    let open_row = rows.iter().position(|row| row.kind == RowKind::Open);
+    if let Some(open_row) = open_row {
+        if open_row > 0 {
+            extra[open_row] = FRAME_INSET + 2.0 * GATE + growth(u);
+        }
+        if u > 0 && open_row + 1 < rows.len() {
+            extra[open_row + 1] = growth(u);
+        }
+    }
+    let first_used_by = rows.iter().position(|row| row.kind == RowKind::UsedByLevel);
+    if let Some(first) = first_used_by.filter(|&first| first > 0) {
+        extra[first] = FRAME_BOTTOM + 2.0 * GATE + growth(d);
+    }
+    extra
+}
+
+/// The sweeps of 08a on the rows `which`: the order in each of these rows,
+/// with the other end of each line of now, or of each line, as the
+/// neighbours. Only the x of the swept row changes when it is placed
+/// again: its need and the y of the rows do not depend on its order.
+pub(super) fn sweep(
+    level: &Level,
+    rows: &mut [Row],
+    which: &[usize],
+    all_lines: bool,
+    placement: &mut Placement,
+) {
+    let mut neighbours: Vec<Vec<usize>> = vec![Vec::new(); level.items.len()];
+    for edge in level.edges.iter().filter(|edge| all_lines || !edge.removed) {
+        neighbours[edge.from].push(edge.to);
+        neighbours[edge.to].push(edge.from);
+    }
+    for pass in 0..SWEEPS {
+        let order: Vec<usize> = if pass % 2 == 0 {
+            which.to_vec()
+        } else {
+            which.iter().rev().copied().collect()
+        };
+        for number in order {
+            let mut keyed: Vec<(usize, f64)> = rows[number]
+                .boxes
+                .iter()
+                .map(|&at| (at, key(level, placement, &neighbours[at], at, number)))
+                .collect();
+            keyed.sort_by(|(a, key_a), (b, key_b)| {
+                let (rank_a, rank_b) = (level.items[*a].rank, level.items[*b].rank);
+                rank_b
+                    .cmp(&rank_a)
+                    .then(key_a.total_cmp(key_b))
+                    .then(a.cmp(b))
+            });
+            rows[number].boxes = keyed.into_iter().map(|(at, _)| at).collect();
+            place_row(level, &rows[number], placement.width, &mut placement.x);
+        }
+    }
+}
+
+/// The key of a box: the average of the x of the centre of its neighbours
+/// in a different row, or the x of its own centre.
+fn key(level: &Level, placement: &Placement, neighbours: &[usize], at: usize, row: usize) -> f64 {
+    let centre = |at: usize| placement.x[at] + level.items[at].width / 2.0;
+    let mut sum = 0.0;
+    let mut count = 0.0;
+    for &other in neighbours {
+        if placement.row_of[other].is_some_and(|other_row| other_row != row) {
+            sum += centre(other);
+            count += 1.0;
+        }
+    }
+    if count == 0.0 {
+        centre(at)
+    } else {
+        sum / count
+    }
+}

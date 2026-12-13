@@ -17,6 +17,7 @@ mod levels;
 mod merge;
 mod neighbours;
 mod not_looked_for;
+mod places;
 mod run;
 mod sentence;
 mod source;
@@ -35,6 +36,9 @@ pub use levels::{
     home_open, levels,
 };
 pub use neighbours::{Neighbour, Neighbours, neighbours};
+pub use places::{
+    Arrow, BoxPlace, Decimal, Direction, FramePlace, LevelPlaces, LinePlace, OpenPlace, places,
+};
 pub use run::{ReaderFacts, run_readers};
 pub use source::{DiskFiles, FileBytes};
 
