@@ -1,0 +1,9 @@
+[package]
+name = "fleet-legacy-import"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+fleet-orders = { path = "../fleet-orders" }
+fleet-storage = { path = "../fleet-storage" }

@@ -1,0 +1,15 @@
+[package]
+name = "fleet-reports"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+fleet-billing = { path = "../fleet-billing" }
+fleet-orders = { path = "../fleet-orders" }
+fleet-tracking = { path = "../fleet-tracking" }
+fleet-storage = { path = "../fleet-storage" }
+fleet-telemetry = { path = "../fleet-telemetry" }
+fleet-config = { path = "../fleet-config" }
+fleet-types = { path = "../fleet-types" }
+worker = "0.6"

@@ -1,0 +1,15 @@
+[package]
+name = "fleet-tracking"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+fleet-geo = { path = "../fleet-geo" }
+fleet-domain = { path = "../fleet-domain" }
+fleet-events = { path = "../fleet-events" }
+fleet-storage = { path = "../fleet-storage" }
+fleet-telemetry = { path = "../fleet-telemetry" }
+fleet-errors = { path = "../fleet-errors" }
+fleet-types = { path = "../fleet-types" }
+worker = "0.6"

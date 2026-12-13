@@ -1,0 +1,10 @@
+name = "stock-worker"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "STOCK"
+id = "0000000000000000000000000000000a"
+
+[[queues.consumers]]
+queue = "stock-updates"

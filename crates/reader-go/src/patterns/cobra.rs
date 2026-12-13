@@ -3,6 +3,7 @@
 //! of its own.
 
 mod collect;
+mod literal;
 
 use std::rc::Rc;
 

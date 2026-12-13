@@ -1,0 +1,288 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:api",
+      "kind": "crate",
+      "label": "api",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The HTTP API of the shop.",
+        "docComment": {
+          "text": "The HTTP API of the shop.",
+          "place": {
+            "path": "crates/api/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "axum"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/api/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/api/Cargo.toml",
+        "crates/api/src/lib.rs"
+      ]
+    },
+    {
+      "name": "module:api::routes",
+      "kind": "module",
+      "label": "routes",
+      "parent": "crate:api",
+      "outputs": [],
+      "description": {
+        "summary": "The routes of the API.",
+        "docComment": {
+          "text": "The routes of the API.",
+          "place": {
+            "path": "crates/api/src/routes/mod.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /orders/{id}",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/api/src/routes/mod.rs",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /products",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/api/src/routes/mod.rs",
+            "line": 9
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /products",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/api/src/routes/mod.rs",
+            "line": 9
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/api/src/routes/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/api/src/routes/mod.rs"
+      ]
+    },
+    {
+      "name": "module:api::routes::admin",
+      "kind": "module",
+      "label": "admin",
+      "parent": "module:api::routes",
+      "outputs": [],
+      "description": {
+        "summary": "The routes of the staff of the shop.",
+        "docComment": {
+          "text": "The routes of the staff of the shop.",
+          "place": {
+            "path": "crates/api/src/routes/admin.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /users",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/api/src/routes/admin.rs",
+            "line": 15
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "DELETE /users/:id",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/api/src/routes/admin.rs",
+            "line": 16
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /users",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/api/src/routes/admin.rs",
+            "line": 15
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /users/:id",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/api/src/routes/admin.rs",
+            "line": 16
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/api/src/routes/admin.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/api/src/routes/admin.rs"
+      ]
+    },
+    {
+      "name": "module:api::routes::orders",
+      "kind": "module",
+      "label": "orders",
+      "parent": "module:api::routes",
+      "outputs": [],
+      "description": {
+        "summary": "The handlers of the orders.",
+        "docComment": {
+          "text": "The handlers of the orders.",
+          "place": {
+            "path": "crates/api/src/routes/orders.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/api/src/routes/orders.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/api/src/routes/orders.rs"
+      ]
+    },
+    {
+      "name": "module:api::routes::products",
+      "kind": "module",
+      "label": "products",
+      "parent": "module:api::routes",
+      "outputs": [],
+      "description": {
+        "summary": "The handlers of the product list.",
+        "docComment": {
+          "text": "The handlers of the product list.",
+          "place": {
+            "path": "crates/api/src/routes/products.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/api/src/routes/products.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/api/src/routes/products.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Axum routes from .merge, .route_service, .nest_service and .fallback, and .nest prefixes across functions",
+      "place": null
+    },
+    {
+      "text": "Axum routes or prefixes that are not a string literal",
+      "place": {
+        "path": "crates/api/src/routes/admin.rs",
+        "line": 17
+      }
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[package]
+name = "fleet-simulator"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+fleet-routing = { path = "../fleet-routing" }
+fleet-tracking = { path = "../fleet-tracking" }
+fleet-geo = { path = "../fleet-geo" }
+fleet-domain = { path = "../fleet-domain" }
+fleet-events = { path = "../fleet-events" }
+fleet-config = { path = "../fleet-config" }

@@ -1,0 +1,32 @@
+name = "fleet-api"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-11-01"
+
+[build]
+command = "worker-build --release"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fleet-production"
+database_id = "00000000-0000-0000-0000-000000000011"
+
+[[d1_databases]]
+binding = "AUDIT"
+database_name = "fleet-audit"
+database_id = "00000000-0000-0000-0000-000000000012"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "fleet-files"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "0000000000000000000000000000c0de"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "00000000000000000000000000005e55"
+
+[[env.staging.kv_namespaces]]
+binding = "SESSIONS"
+id = "00000000000000000000000000005e56"

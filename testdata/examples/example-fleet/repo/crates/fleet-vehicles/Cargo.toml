@@ -1,0 +1,11 @@
+[package]
+name = "fleet-vehicles"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+fleet-domain = { path = "../fleet-domain" }
+fleet-storage = { path = "../fleet-storage" }
+fleet-errors = { path = "../fleet-errors" }
+fleet-types = { path = "../fleet-types" }
