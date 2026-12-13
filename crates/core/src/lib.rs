@@ -4,6 +4,7 @@
 
 mod build;
 mod check;
+mod content;
 mod describe;
 mod error;
 mod files;
@@ -16,7 +17,8 @@ mod source;
 
 use ikarita_model::{CommandRunner, Reader, Tree};
 
-pub use build::{CoreMap, FileHash, PartContent, build_map};
+pub use build::{CoreMap, build_map};
+pub use content::{FileHash, PartContent};
 pub use error::CoreError;
 pub use run::{ReaderFacts, run_readers};
 pub use source::{DiskFiles, FileBytes};

@@ -6,7 +6,8 @@ use ikarita_model::{
     UsesTarget,
 };
 
-use super::{FileHash, PartContent, build_map};
+use super::build_map;
+use crate::content::{FileHash, PartContent};
 use crate::error::CoreError;
 use crate::hash::sha256_hex;
 use crate::run::ReaderFacts;

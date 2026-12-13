@@ -4,12 +4,15 @@
 
 use std::fmt::Write as _;
 
-use ikarita_model::Span;
 use sha2::{Digest, Sha256};
 
 /// The SHA-256 of the bytes, as 64 lowercase hexadecimal digits.
 pub(crate) fn sha256_hex(bytes: &[u8]) -> String {
-    let digest = Sha256::digest(bytes);
+    hex(&Sha256::digest(bytes))
+}
+
+/// The bytes as lowercase hexadecimal digits.
+fn hex(digest: &[u8]) -> String {
     let mut text = String::with_capacity(64);
     for byte in digest {
         // Writing to a String cannot fail.
@@ -18,46 +21,116 @@ pub(crate) fn sha256_hex(bytes: &[u8]) -> String {
     text
 }
 
-/// The lines of a file: the pieces of its bytes after each LF. Each line
+/// The lines of a file: /// The lines of a file: the pieces of its bytes after each LF. Each line
 /// holds its LF; the last line can have none. A file that ends with LF
-/// has no empty line after it, and a CR is a normal byte.
+/// has no empty line after it, and a CR is a normal byte. Line 1 is the
+/// first line. The offsets are computed one time for each file.
+pub(crate) struct Lines<'a> {
+    bytes: &'a [u8],
+    /// The offset of the start of each line.
+    starts: Vec<usize>,
+}
+
+/// A range of lines, from the first to the last, both included.
+pub(crate) type LineRange = (u32, u32);
+
+impl<'a> Lines<'a> {
+    pub(crate) fn new(bytes: &'a [u8]) -> Self {
+        let mut starts = Vec::new();
+        if !bytes.is_empty() {
+            starts.push(0);
+        }
+        for (at, byte) in bytes.iter().enumerate() {
+            if *byte == b'\n' && at + 1 < bytes.len() {
+                starts.push(at + 1);
+            }
+        }
+        Lines { bytes, starts }
+    }
+
+    /// The number of lines.
+    fn count(&self) -> u32 {
+        u32::try_from(self.starts.len()).unwrap_or(u32::MAX)
+    }
+
+    /// The bytes of the lines `first` to `last`; the lines past the end of
+    /// the file are not there.
+    fn slice(&self, first: u32, last: u32) -> &'a [u8] {
+        let last = last.min(self.count());
+        if first == 0 || first > last {
+            return &[];
+        }
+        let start = self.starts[first as usize - 1];
+        let end = self
+            .starts
+            .get(last as usize)
+            .copied()
+            .unwrap_or(self.bytes.len());
+        &self.bytes[start..end]
+    }
+
+    /// The SHA-256 of the lines of `range` that are in no range of
+    /// `marked`, which is sorted with no overlap (see `merge_ranges`).
+    fn hash_except(&self, range: LineRange, marked: &[LineRange]) -> String {
+        let (first, last) = range;
+        let mut hasher = Sha256::new();
+        let mut next = first;
+        for &(from, to) in marked {
+            if to < next || from > last {
+                continue;
+            }
+            if from > next {
+                hasher.update(self.slice(next, from - 1));
+            }
+            next = to.saturating_add(1);
+        }
+        if next <= last {
+            hasher.update(self.slice(next, last));
+        }
+        hex(&hasher.finalize())
+    }
+}
+
+/// The lines of the test of the lines.
+#[cfg(test)]
 pub(crate) fn lines(bytes: &[u8]) -> Vec<&[u8]> {
-    bytes.split_inclusive(|byte| *byte == b'\n').collect()
+    let index = Lines::new(bytes);
+    (1..=index.count()).map(|n| index.slice(n, n)).collect()
 }
 
-/// True when the line number `n` is in the span.
-fn in_span(n: u32, span: &Span) -> bool {
-    span.first_line <= n && n <= span.last_line
-}
-
-/// The line numbers start at 1.
-fn numbered(bytes: &[u8]) -> impl Iterator<Item = (u32, &[u8])> {
-    (1..).zip(lines(bytes))
+/// The ranges sorted, with the ranges that overlap or touch joined.
+pub(crate) fn merge_ranges(mut ranges: Vec<LineRange>) -> Vec<LineRange> {
+    ranges.sort_unstable();
+    let mut merged: Vec<LineRange> = Vec::with_capacity(ranges.len());
+    for (first, last) in ranges {
+        match merged.last_mut() {
+            Some(previous) if first <= previous.1.saturating_add(1) => {
+                previous.1 = previous.1.max(last);
+            }
+            _ => merged.push((first, last)),
+        }
+    }
+    merged
 }
 
 /// The hash of a file of `files` (07a): the oid of a Git LFS pointer, or
 /// else the SHA-256 of the lines that are in no span of `spans` (the
 /// spans of all parts in this file).
-pub(crate) fn file_hash(bytes: &[u8], spans: &[&Span]) -> String {
+pub(crate) fn file_hash(bytes: &[u8], spans: Vec<LineRange>) -> String {
     if let Some(oid) = lfs_oid(bytes) {
         return oid.to_owned();
     }
-    let kept: Vec<u8> = numbered(bytes)
-        .filter(|(n, _)| !spans.iter().any(|span| in_span(*n, span)))
-        .flat_map(|(_, line)| line.iter().copied())
-        .collect();
-    sha256_hex(&kept)
+    if spans.is_empty() {
+        return sha256_hex(bytes);
+    }
+    Lines::new(bytes).hash_except((1, u32::MAX), &merge_ranges(spans))
 }
 
 /// The hash of the span of a module M written inside a file (07a): the
-/// SHA-256 of its lines that are in no span of `inner` (the spans of the
-/// modules written inside M, at any depth).
-pub(crate) fn span_hash(bytes: &[u8], span: &Span, inner: &[&Span]) -> String {
-    let kept: Vec<u8> = numbered(bytes)
-        .filter(|(n, _)| in_span(*n, span) && !inner.iter().any(|inside| in_span(*n, inside)))
-        .flat_map(|(_, line)| line.iter().copied())
-        .collect();
-    sha256_hex(&kept)
+/// SHA-256 of its lines that are in no range of `inner` (the spans of the
+/// modules written inside M, at any depth), sorted with no overlap.
+pub(crate) fn span_hash(lines: &Lines, span: LineRange, inner: &[LineRange]) -> String {
+    lines.hash_except(span, inner)
 }
 
 /// The first line of a Git LFS pointer.

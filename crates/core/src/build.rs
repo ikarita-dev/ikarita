@@ -4,13 +4,13 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use ikarita_model::{FORMAT, Map, Part, PartFact, Span, StableName, Tree, UsesTarget};
+use ikarita_model::{FORMAT, Map, Part, PartFact, StableName, Tree, UsesTarget};
 
 use crate::check::check_facts;
+use crate::content::{PartContent, contents};
 use crate::describe::description;
 use crate::error::CoreError;
 use crate::files::owned_files;
-use crate::hash::{file_hash, span_hash};
 use crate::merge::{Use, merge};
 use crate::not_looked_for::not_looked_for;
 use crate::run::ReaderFacts;
@@ -23,23 +23,6 @@ pub struct CoreMap {
     pub map: Map,
     /// One item for each part, sorted by `part`.
     pub contents: Vec<PartContent>,
-}
-
-/// The hashes of the content of one part (07a).
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct PartContent {
-    pub part: StableName,
-    /// One item for each path of `files` of the part, in the same order.
-    pub files: Vec<FileHash>,
-    /// The hash of the span, or `None` when the part has no span.
-    pub span: Option<String>,
-}
-
-/// The hash of one file.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct FileHash {
-    pub path: String,
-    pub sha256: String,
 }
 
 /// Makes the map data from the facts of the readers that ran. `files`
@@ -124,71 +107,6 @@ fn map_part(part: &PartFact, owned: &BTreeMap<StableName, Vec<String>>) -> Part 
         span: part.span.clone(),
         files: owned.get(&part.name).cloned().unwrap_or_default(),
     }
-}
-
-/// The content of each part, sorted by part: the hash of each of its
-/// files, and the hash of its span.
-fn contents(
-    parts: &[&PartFact],
-    owned: &BTreeMap<StableName, Vec<String>>,
-    files: &dyn FileBytes,
-) -> Result<Vec<PartContent>, CoreError> {
-    let mut spans: HashMap<&str, Vec<(&StableName, &Span)>> = HashMap::new();
-    for part in parts {
-        if let Some(span) = &part.span {
-            spans
-                .entry(span.path.as_str())
-                .or_default()
-                .push((&part.name, span));
-        }
-    }
-    let read = |path: &str| {
-        files.bytes(path).map_err(|error| CoreError::ReadFailed {
-            path: path.to_owned(),
-            message: error.to_string(),
-        })
-    };
-    let mut sorted: Vec<&PartFact> = parts.to_vec();
-    sorted.sort_by(|a, b| a.name.cmp(&b.name));
-    let mut contents = Vec::with_capacity(sorted.len());
-    for part in sorted {
-        let mut hashes = Vec::new();
-        for path in owned.get(&part.name).into_iter().flatten() {
-            let in_file: Vec<&Span> = spans
-                .get(path.as_str())
-                .into_iter()
-                .flatten()
-                .map(|(_, span)| *span)
-                .collect();
-            hashes.push(FileHash {
-                path: path.clone(),
-                sha256: file_hash(&read(path)?, &in_file),
-            });
-        }
-        let span = match &part.span {
-            None => None,
-            Some(span) => {
-                let inner: Vec<&Span> = spans
-                    .get(span.path.as_str())
-                    .into_iter()
-                    .flatten()
-                    .filter(|(other, inside)| {
-                        *other != &part.name
-                            && inside.first_line >= span.first_line
-                            && inside.last_line <= span.last_line
-                    })
-                    .map(|(_, inside)| *inside)
-                    .collect();
-                Some(span_hash(&read(&span.path)?, span, &inner))
-            }
-        };
-        contents.push(PartContent {
-            part: part.name.clone(),
-            files: hashes,
-            span,
-        });
-    }
-    Ok(contents)
 }
 
 #[cfg(test)]
