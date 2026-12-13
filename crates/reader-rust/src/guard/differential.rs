@@ -150,12 +150,12 @@ fn the_guard_counts_at_least_the_depth_of_the_tree_of_syn_long() {
     println!("{parsed} texts parse");
 }
 
-/// The false refusals: each Rust file under `IKARITA_SCAN` (for example
+/// The false refusals: each Rust file under `SCAN_FOLDER` (for example
 /// `~/.cargo/registry/src`) that the guard refuses.
 #[test]
 #[ignore = "reads the files of a folder of the computer"]
 fn the_guard_refuses_no_real_file() {
-    let Some(root) = std::env::var_os("IKARITA_SCAN") else {
+    let Some(root) = std::env::var_os("SCAN_FOLDER") else {
         return;
     };
     let mut folders = vec![std::path::PathBuf::from(root)];
