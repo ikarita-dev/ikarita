@@ -222,6 +222,9 @@ fn a_fact_that_the_reader_cannot_give() {
     defect(RUST, |facts| facts.uses[1].fact = FactKind::Path);
 }
 
+/// A change of the facts of one reader.
+type Change = Box<dyn FnOnce(&mut Facts)>;
+
 #[test]
 fn a_path_that_is_not_in_the_list_of_files() {
     let text = |path: &str| Text {
@@ -240,7 +243,7 @@ fn a_path_that_is_not_in_the_list_of_files() {
         pattern: "askama".to_owned(),
         place: Place::line("src/none.rs", 1),
     };
-    let changes: Vec<(usize, Box<dyn FnOnce(&mut Facts)>)> = vec![
+    let changes: Vec<(usize, Change)> = vec![
         (
             RUST,
             Box::new(|f| f.parts[0].code = Place::file("src/none.rs")),

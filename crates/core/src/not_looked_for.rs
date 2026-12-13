@@ -1,0 +1,42 @@
+//! What the map did not look for (07a; 02b, D46): the general entries,
+//! the entries of each reader that ran and the entries of the core.
+
+use ikarita_model::NotLookedFor;
+
+use crate::run::ReaderFacts;
+
+/// The general entries of v0 (02b). No reader gives them; they are always
+/// present, also when a reader did not run.
+pub(crate) const GENERAL: [&str; 8] = [
+    "calls over the network",
+    "calls through a trait",
+    "SQL tables",
+    "the difference between a read and a write",
+    "UTCP entry points",
+    "entry points of frameworks with no pattern",
+    "external services and databases outside Cloudflare",
+    "tests, examples, benchmarks and build scripts",
+];
+
+/// One list: sorted by text in byte order, then by place (a null place
+/// first, then path, then line with a null line first), with each two
+/// equal entries as one.
+pub(crate) fn not_looked_for(all: &[ReaderFacts], core: Vec<NotLookedFor>) -> Vec<NotLookedFor> {
+    let mut list: Vec<NotLookedFor> = GENERAL
+        .iter()
+        .map(|text| NotLookedFor {
+            text: (*text).to_owned(),
+            place: None,
+        })
+        .collect();
+    for facts in all {
+        list.extend(facts.facts.not_looked_for.iter().cloned());
+    }
+    list.extend(core);
+    list.sort();
+    list.dedup();
+    list
+}
+
+#[cfg(test)]
+mod tests;

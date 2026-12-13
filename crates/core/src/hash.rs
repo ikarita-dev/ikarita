@@ -31,7 +31,7 @@ fn in_span(n: u32, span: &Span) -> bool {
 }
 
 /// The line numbers start at 1.
-fn numbered<'a>(bytes: &'a [u8]) -> impl Iterator<Item = (u32, &'a [u8])> {
+fn numbered(bytes: &[u8]) -> impl Iterator<Item = (u32, &[u8])> {
     (1..).zip(lines(bytes))
 }
 
