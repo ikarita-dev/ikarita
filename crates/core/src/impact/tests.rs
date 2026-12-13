@@ -179,3 +179,23 @@ fn a_selected_outside_box_and_a_removed_part() {
             .any(|item| item.part.as_str() == "crate:shop-api")
     );
 }
+
+#[test]
+fn a_box_of_the_change_view_only_is_not_selectable() {
+    let now = MapMaker::new()
+        .tops(&["crate:a", "crate:b"])
+        .inside("crate:a", &["module:a::x"]);
+    let before = now
+        .clone()
+        .uses("module:a::x", "crate:b", FactKind::UseLine);
+    let all = levels(&now.build(), Some(&before.build()));
+    let chosen = impact(&all);
+    let a: Vec<&str> = chosen[1]
+        .selected
+        .iter()
+        .map(|item| item.part.as_str())
+        .collect();
+    assert_eq!(a, ["crate:a", "module:a::x"]);
+    let b = impact_of(level(&all, Some("crate:a")), &stable("crate:b"));
+    assert!(b.boxes.is_empty() && b.lines.is_empty());
+}

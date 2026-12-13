@@ -6,6 +6,8 @@ mod index;
 mod lines;
 mod one_map;
 
+use std::collections::HashSet;
+
 use ikarita_model::{Map, Relation, StableName};
 
 pub(crate) use index::Index;
@@ -135,9 +137,17 @@ impl Level {
         self.lines.iter().filter(|line| !line.removed)
     }
 
-    /// The boxes of now: the boxes that are not removed.
+    /// The boxes of now (08a): the boxes that are not removed and that
+    /// have the band `code` or `store`, or at least one line of now. Each
+    /// other box is a box of the change view only.
     pub fn boxes_of_now(&self) -> impl Iterator<Item = &PictureBox> {
-        self.boxes.iter().filter(|part| !part.removed)
+        let ends: HashSet<&StableName> = self
+            .lines_of_now()
+            .flat_map(|line| [&line.from, &line.to])
+            .collect();
+        self.boxes.iter().filter(move |item| {
+            !item.removed && (!item.band.is_outside() || ends.contains(&item.part))
+        })
     }
 }
 

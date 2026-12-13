@@ -153,10 +153,13 @@ pub(crate) fn level(
         for (at, band) in boxes(&before.index, before_open, before_lines) {
             let part = before.index.name(at);
             if !all_boxes.contains_key(part) {
+                // A part of the level in the compared map that is not a part
+                // of the level now moved to a different level: its box is a
+                // box of the change view only (07b, 08a).
                 let item = PictureBox {
                     part: part.clone(),
                     band,
-                    removed: index.find(part).is_none(),
+                    removed: index.find(part).is_none() || !band.is_outside(),
                 };
                 all_boxes.insert(part.clone(), item);
             }

@@ -253,3 +253,37 @@ fn the_band_of_a_box_of_now_uses_only_the_lines_of_now() {
         ["crate:b -> module:a::x (removed)", "module:a::x -> crate:b",]
     );
 }
+
+#[test]
+fn a_part_that_moved_to_a_different_level_is_removed_on_its_old_level() {
+    let before = MapMaker::new()
+        .tops(&["go-module:a", "go-module:a/b"])
+        .inside("go-module:a", &["go-package:a/b/c", "go-package:a/d"]);
+    let now = MapMaker::new()
+        .tops(&["go-module:a", "go-module:a/b"])
+        .inside("go-module:a", &["go-package:a/d"])
+        .inside("go-module:a/b", &["go-package:a/b/c"]);
+    let all = levels(&now.build(), Some(&before.build()));
+    let a = level(&all, Some("go-module:a"));
+    // The box of the compared map is a box of the change view only.
+    assert_eq!(band(a, "go-package:a/b/c"), Some((Band::Code, true)));
+    let of_now: Vec<&str> = a.boxes_of_now().map(|item| item.part.as_str()).collect();
+    assert_eq!(of_now, ["go-package:a/d"]);
+    let b = level(&all, Some("go-module:a/b"));
+    assert_eq!(band(b, "go-package:a/b/c"), Some((Band::Code, false)));
+}
+
+#[test]
+fn an_outside_box_whose_lines_are_all_removed_is_not_a_box_of_now() {
+    let now = MapMaker::new()
+        .tops(&["crate:a", "crate:b"])
+        .inside("crate:a", &["module:a::x"]);
+    let before = now
+        .clone()
+        .uses("module:a::x", "crate:b", FactKind::UseLine);
+    let all = levels(&now.build(), Some(&before.build()));
+    let a = level(&all, Some("crate:a"));
+    assert_eq!(band(a, "crate:b"), Some((Band::UsedByLevel, false)));
+    let of_now: Vec<&str> = a.boxes_of_now().map(|item| item.part.as_str()).collect();
+    assert_eq!(of_now, ["module:a::x"]);
+}

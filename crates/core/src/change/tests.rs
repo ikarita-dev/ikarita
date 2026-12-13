@@ -94,9 +94,8 @@ fn new_removed_changed_and_changed_inside() {
         .inside("crate:fresh", &["module:fresh::inner"]);
     let now = edited(edited(core(now.build()), "module:a::x::deep"), "crate:b");
     let data = change(&now, &core(before.build()));
-    // A new part of now that contains a new part: changedInside by the
-    // letter of 07c. A removed part is not a part of now: no flag.
-    assert_eq!(kind(&data, "crate:fresh"), (Some(New), true, false));
+    // A new part and a removed part never have changedInside (07c).
+    assert_eq!(kind(&data, "crate:fresh"), (Some(New), false, false));
     // Case 2: each part inside a new part is new, inside a removed part
     // removed.
     assert_eq!(

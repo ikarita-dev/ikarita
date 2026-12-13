@@ -58,7 +58,7 @@ pub(crate) fn part_changes(now: &CoreMap, before: &CoreMap) -> (Vec<PartChange>,
         }
     }
     // changedInside: each part of now that contains, in now or in before,
-    // a part with a change.
+    // a part with a change, and that is not new.
     let mut inside: HashSet<&StableName> = HashSet::new();
     for at in marked_now {
         let chain = &now_index.chains[at];
@@ -77,11 +77,13 @@ pub(crate) fn part_changes(now: &CoreMap, before: &CoreMap) -> (Vec<PartChange>,
                 .filter(|name| now_index.find(name).is_some()),
         );
     }
+    // A new part never has the flag: the mark "new" covers the parts
+    // inside it, as "removed" does for a removed part (07c).
     for name in inside {
-        changes
+        let item = changes
             .entry(name)
-            .or_insert_with(|| PartChange::of_name(name, None))
-            .changed_inside = true;
+            .or_insert_with(|| PartChange::of_name(name, None));
+        item.changed_inside = item.change != Some(PartChangeKind::New);
     }
     (changes.into_values().collect(), removed_parts)
 }
