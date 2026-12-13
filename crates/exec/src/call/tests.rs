@@ -117,6 +117,17 @@ fn the_variables_of_the_call_are_over_the_values_of_the_person() {
     assert_eq!(lines(&finished.stdout), ["/nowhere||"]);
 }
 
+#[test]
+fn an_empty_environment_gives_only_the_variables_of_the_call() {
+    let folder = TempDir::new();
+    let program = write_program(folder.path(), "tool", "echo \"${HOME-unset}|$ONLY\"");
+    let call = Call::new(program, folder.path(), LIMIT)
+        .env_clear()
+        .env("ONLY", "this");
+    let finished = run(&call).expect("a finished run");
+    assert_eq!(lines(&finished.stdout), ["unset|this"]);
+}
+
 const SHORT: Duration = Duration::from_millis(200);
 
 /// True when the process with the number in the file still runs. A killed

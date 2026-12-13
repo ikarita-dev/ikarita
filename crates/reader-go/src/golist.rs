@@ -91,7 +91,7 @@ pub(crate) fn packages(
     let mut packages = Vec::new();
     for item in serde_json::Deserializer::from_slice(&output.stdout).into_iter::<Value>() {
         let value =
-            item.map_err(|error| failed(format!("the output is not valid JSON: {error}")))?;
+            item.map_err(|error| failed(format!("its output is not valid JSON\n{error}")))?;
         if !value.is_object() {
             return Err(failed(
                 "the output is not a stream of JSON objects".to_owned(),

@@ -1,0 +1,175 @@
+//! `<name> map` (10b): writes the committed map of the working folder in
+//! `docs/<name>/`, or with `--dry-run` only says what it would write. The
+//! setup of the first map and the check of the hooks come with build
+//! step 14.
+
+use ikarita_core::map_folder;
+use ikarita_model::Map;
+use serde::Serialize;
+
+use super::{
+    HOOKS_NOT_CHECKED, Run, SetupAction, file_line, map_now, part_counts, readme_path,
+    readme_version_of_tree,
+};
+use crate::compare::{Action, plan};
+use crate::errors::ErrorMessage;
+use crate::folder::{listed, temporary_on_disk};
+use crate::messages::{foreign_file, map_folder_blocked, tool_older, write_failed};
+use crate::output::{Warning, json_document};
+use crate::repository::Repository;
+use crate::version::{Rule, rule};
+use crate::write::write;
+
+#[derive(Serialize)]
+struct FileAction<'a> {
+    path: &'a str,
+    action: &'static str,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct Counts {
+    new: usize,
+    changed: usize,
+    deleted: usize,
+    unchanged: usize,
+    parts: usize,
+    code_parts: usize,
+    no_description: usize,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct MapResult<'a> {
+    dry_run: bool,
+    first: bool,
+    folder: String,
+    files: Vec<FileAction<'a>>,
+    counts: Counts,
+    setup: Vec<SetupAction>,
+    hooks: &'static str,
+    hooks_missing: Vec<String>,
+    resolved_conflicts: bool,
+    foreign: &'a [String],
+    warnings: &'a [Warning],
+    data: &'a Map,
+}
+
+/// Runs `map`. Gives the exit code.
+///
+/// # Errors
+///
+/// Each error of 10d that stops `map`; then no map file changed (D59).
+pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage> {
+    let repository = Repository::open(run.folder, run.env)?;
+    let root = &repository.root;
+    let listed = listed(root, &repository.paths);
+    let map_version = readme_version_of_tree(root, &listed);
+    if let Rule::ToolOlder { map } = rule(map_version.as_deref(), run.version) {
+        return Err(tool_older(&map, run.version));
+    }
+    let (made, files) = map_now(&repository, run)?;
+    let first = std::fs::symlink_metadata(root.join(readme_path())).is_err();
+    let folder = map_folder();
+    let temporary = temporary_on_disk(root).map_err(|error| write_failed(&folder, &error))?;
+    let plan =
+        plan(root, &files, &listed, &temporary).map_err(|blocked| map_folder_blocked(&blocked))?;
+    for path in &plan.foreign {
+        run.output.warning(foreign_file(path));
+    }
+    if !dry_run {
+        write(root, &plan)?;
+    }
+    let count = |action: Action| {
+        plan.actions
+            .iter()
+            .filter(|(_, other)| *other == action)
+            .count()
+    };
+    let (parts, code_parts, no_description) = part_counts(&made.map);
+    let counts = Counts {
+        new: count(Action::New),
+        changed: count(Action::Changed),
+        deleted: count(Action::Deleted),
+        unchanged: count(Action::Unchanged),
+        parts,
+        code_parts,
+        no_description,
+    };
+    if json {
+        let result = MapResult {
+            dry_run,
+            first,
+            folder,
+            files: plan
+                .actions
+                .iter()
+                .map(|(path, action)| FileAction {
+                    path,
+                    action: action.word(),
+                })
+                .collect(),
+            counts,
+            setup: Vec::new(),
+            hooks: HOOKS_NOT_CHECKED,
+            hooks_missing: Vec::new(),
+            resolved_conflicts: false,
+            foreign: &plan.foreign,
+            warnings: run.output.warnings(),
+            data: &made.map,
+        };
+        let text = json_document("map", &result);
+        run.output.result(&text);
+    } else {
+        let text = text(&plan.actions, &counts, files.len(), dry_run, first);
+        run.output.result(&text);
+    }
+    Ok(0)
+}
+
+/// The text output of `map` (10b, "The text output").
+fn text(
+    actions: &[(String, Action)],
+    counts: &Counts,
+    files: usize,
+    dry_run: bool,
+    first: bool,
+) -> String {
+    let mut text = String::new();
+    for (path, action) in actions {
+        if *action != Action::Unchanged {
+            text.push_str(&file_line(&format!("{:<9}", action.word()), path));
+        }
+    }
+    let wrote = counts.new + counts.changed + counts.deleted > 0;
+    let numbers = format!(
+        "{} new, {} changed, {} deleted, {} unchanged.",
+        counts.new, counts.changed, counts.deleted, counts.unchanged
+    );
+    let folder = map_folder();
+    if dry_run {
+        text.push_str(&format!("Nothing was written (--dry-run): {numbers}\n"));
+    } else if wrote {
+        text.push_str(&format!("Wrote the map in {folder}/: {numbers}\n"));
+    } else {
+        text.push_str(&format!(
+            "The map in {folder}/ is current: {files} files, nothing to write.\n"
+        ));
+    }
+    if counts.no_description != 0 {
+        text.push_str(&format!(
+            "{} of {} parts have no description in the code.\n",
+            counts.no_description, counts.code_parts
+        ));
+    }
+    if dry_run {
+        if first {
+            text.push_str(
+                "This repository has no map yet. Without --dry-run, the command also installs the git hooks and writes the CI job file.\n",
+            );
+        }
+    } else if wrote {
+        text.push_str(&format!("Commit {folder}/ with the code.\n"));
+    }
+    text
+}

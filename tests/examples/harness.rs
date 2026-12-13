@@ -8,7 +8,7 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use ikarita_core::{CoreMap, map_tree};
+use ikarita_core::{CoreMap, map_folder, map_tree};
 use ikarita_exec::LanguageRunner;
 use ikarita_model::{CommandRunner, Reader, Tree};
 
@@ -79,6 +79,10 @@ pub fn check_folder(folder: &Path, run: &Run) -> Vec<String> {
     if examples.is_empty() {
         return vec![format!("{} exists and has no example", folder.display())];
     }
+    // An example whose `repo/` already has the map folder tests the
+    // safety rule of `map`, with its own procedure in a git repository
+    // (09e, "The test of the safety rule"; `tests/commands/safety.rs`).
+    examples.retain(|example| !example.join("repo").join(map_folder()).exists());
     examples
         .iter()
         .filter_map(|example| check_example(example, run).err())

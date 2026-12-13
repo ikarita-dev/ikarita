@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -52,6 +52,10 @@ enforces these rules (D59):
 - Each run is in a process group of its own. When the command stops, and
   at the time limit, the runner kills the whole group, so that no program
   that the command started stays and keeps its output open.
+- The runner records the group of each run while it runs. On `SIGINT`,
+  `SIGTERM` and `SIGHUP`, the tool kills each recorded group before it
+  exits, and starts no new run, so that no child runs on
+  ([The commands](/spec/10a-commands.md), "No partial map").
 - It stops a run that takes more than 60 seconds, and gives
   `CommandFailed` with the message `"<command>" did not stop in 60
   seconds`. The limit is for each run. `command` is the name of the call:

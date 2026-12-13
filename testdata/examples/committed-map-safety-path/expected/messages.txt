@@ -1,0 +1,1 @@
+ikarita: docs/ikarita/crate/shop-stamps.md was not made by ikarita, and the map needs this path. Move it out of docs/ikarita/, then run "ikarita map" again.

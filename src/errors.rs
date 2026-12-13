@@ -19,7 +19,9 @@ pub struct ErrorMessage {
 }
 
 impl ErrorMessage {
-    fn new(code: &'static str, reason: &str, repair: &str, details: Vec<String>) -> Self {
+    /// An error with the line `<reason>. <repair>` and its detail lines.
+    #[must_use]
+    pub fn new(code: &'static str, reason: &str, repair: &str, details: Vec<String>) -> Self {
         ErrorMessage {
             code,
             message: format!("{reason}. {repair}"),
@@ -42,7 +44,10 @@ impl ErrorMessage {
             CoreError::Internal { message } => internal(message),
             CoreError::ReadFailed { path, message } => ErrorMessage::new(
                 "read-failed",
-                &format!("{path} cannot be read ({message})"),
+                &format!(
+                    "{path} cannot be read ({})",
+                    crate::messages::without_number(message)
+                ),
                 "Check the file and its permissions, then run the command again.",
                 Vec::new(),
             ),

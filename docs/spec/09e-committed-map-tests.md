@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: more examples and the tests"
 description: "Gives examples of the paths of the pages, the page of a module with no parts inside and the page of a data store of example-shop, written exactly by the rules of the committed map, and the tests of the committed map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
 ---
 
 This file is the fifth of five files on the committed map. It gives
@@ -195,7 +195,9 @@ their own procedure:
    and `GIT_CONFIG_GLOBAL=/dev/null`, as the tests of the commands do
    ([The commands: tests](/spec/10e-commands-tests.md)).
 2. Run `ikarita map` there, with the tool version `0.0.0` and
-   `CI=true`, so that no hook is installed.
+   `CI=true`, so that no hook is installed. The test runs the tool in its
+   own process (`ikarita::cli::run` with the version `0.0.0`), because
+   only a test can give that version (`10a`: no variable sets it).
 3. Compare the standard error, line by line, with
    `expected/messages.txt`.
 4. Compare the folder `docs/ikarita/` of the temporary folder with
