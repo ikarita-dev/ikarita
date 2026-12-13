@@ -1,0 +1,10 @@
+[package]
+name = "ikarita-model"
+description = "The map data, its JSON form, the stable names and the types of the reader boundary."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]

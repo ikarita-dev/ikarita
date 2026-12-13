@@ -1,0 +1,13 @@
+[package]
+name = "xtask"
+description = "The tasks of the repository."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+ikarita-model = { path = "../crates/model", version = "=0.1.0" }
+ikarita-view = { path = "../crates/view", version = "=0.1.0" }

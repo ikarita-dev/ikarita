@@ -1,0 +1,38 @@
+# The rules of `cargo deny` (16d). CI runs `cargo deny --workspace check`,
+# so that the check covers each crate of the workspace, also the share
+# service and xtask.
+
+[graph]
+# Each target, so that the libraries of the share service (WebAssembly)
+# are also checked.
+targets = []
+all-features = true
+
+[advisories]
+# Each library with a security advisory of the RustSec database fails.
+ignore = []
+
+[licenses]
+# Exactly the allowed licences of 16d. Each other licence fails.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+]
+confidence-threshold = 0.8
+exceptions = []
+
+[licenses.private]
+ignore = false
+
+[sources]
+# Only the registry crates.io: no git source and no other registry.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

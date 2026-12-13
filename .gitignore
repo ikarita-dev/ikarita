@@ -1,2 +1,5 @@
 # Worktrees of background agents
 .claude/worktrees/
+
+# Build output of cargo
+/target/

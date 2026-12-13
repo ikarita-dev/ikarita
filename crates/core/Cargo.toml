@@ -1,0 +1,11 @@
+[package]
+name = "ikarita-core"
+description = "From the facts of the readers to the map data, the levels, the change, the impact, the places and the pages of the committed map."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ikarita-model = { path = "../model", version = "=0.1.0" }

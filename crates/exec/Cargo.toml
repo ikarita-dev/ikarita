@@ -1,0 +1,11 @@
+[package]
+name = "ikarita-exec"
+description = "The only code that starts an outside program, with its time limit and its environment."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ikarita-model = { path = "../model", version = "=0.1.0" }
