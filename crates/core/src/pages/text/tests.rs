@@ -156,3 +156,20 @@ fn other_markdown_stays_as_it_is() {
         ]
     );
 }
+
+#[test]
+fn a_backtick_fence_with_a_backtick_after_it_is_not_a_fence() {
+    assert_eq!(quote("``` x ```\n# In"), ["> ``` x ```", "> ### In"]);
+    // A tilde fence can have a backtick in its info string.
+    assert_eq!(
+        quote("~~~ x `y`\n# In\n~~~"),
+        ["> ~~~ x `y`", "> # In", "> ~~~"]
+    );
+}
+
+#[test]
+fn an_empty_text_and_a_text_of_only_spaces() {
+    assert_eq!(code_span(""), "(empty)");
+    assert_eq!(code_span(" "), "` `");
+    assert_eq!(code_span("   "), "`   `");
+}

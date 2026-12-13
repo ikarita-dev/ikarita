@@ -6,8 +6,15 @@ use std::fmt::Write as _;
 
 use ikarita_model::Place;
 
+/// The word of an empty text, in place of a code span.
+const EMPTY: &str = "(empty)";
+
 /// The code span of a text (09c, "Text from the code", 1).
 pub(crate) fn code_span(text: &str) -> String {
+    // An empty code span is not a code span in CommonMark.
+    if text.is_empty() {
+        return EMPTY.to_owned();
+    }
     let text: String = text
         .chars()
         .map(|c| {
@@ -25,7 +32,10 @@ pub(crate) fn code_span(text: &str) -> String {
         longest = longest.max(run);
     }
     let fence = "`".repeat(longest + 1);
-    let pad = text.starts_with(['`', ' ']) || text.ends_with(['`', ' ']);
+    // A text of only spaces needs no padding: CommonMark removes the
+    // padding only when the text has a character that is not a space.
+    let only_spaces = text.bytes().all(|byte| byte == b' ');
+    let pad = !only_spaces && (text.starts_with(['`', ' ']) || text.ends_with(['`', ' ']));
     let space = if pad { " " } else { "" };
     format!("{fence}{space}{text}{space}{fence}")
 }
@@ -130,7 +140,8 @@ struct Fence {
 }
 
 /// The fence that a line opens or closes: after at most 3 spaces, at
-/// least three `` ` `` or three `~`; and the text after the fence.
+/// least three `` ` `` or three `~`, and for `` ` `` no `` ` `` after
+/// them; and the text after the fence.
 fn fence_of(line: &str) -> Option<(Fence, &str)> {
     let rest = line.trim_start_matches(' ');
     if line.len() - rest.len() > 3 {
@@ -138,7 +149,12 @@ fn fence_of(line: &str) -> Option<(Fence, &str)> {
     }
     let character = rest.chars().next().filter(|c| *c == '`' || *c == '~')?;
     let length = rest.chars().take_while(|c| *c == character).count();
-    (length >= 3).then(|| (Fence { character, length }, &rest[length..]))
+    let after = &rest[length..];
+    // A backtick fence has no backtick after it (CommonMark).
+    if length < 3 || (character == '`' && after.contains('`')) {
+        return None;
+    }
+    Some((Fence { character, length }, after))
 }
 
 /// The tabs of a line as spaces, to the next column that is a multiple
