@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T00:28:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T00:36:46+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -163,8 +163,9 @@ come from the first target, in the order of the targets, that gives one.
   `..`, `=`, `+=`, `->`, `@`) stays open to the end of its frame, with
   the prefix forms before it; `else if` opens none. A `<…>` after `for`,
   `impl` or `unsafe` holds binders: the type goes on after it. A `>`
-  that closes a `<…>` gives its open forms to the frame around it (the
-  `<` can be a comparison). `;`, `=>` and a word after an operand that
+  that closes a `<…>` gives its open forms to the frame around it, and
+  the punctuation after it counts as a prefix too (the `<` can be a
+  comparison, the `>` a shift). `;`, `=>` and a word after an operand that
   cannot go on with it (the next item or statement; not after such a
   `>`) close the forms and the brackets of the group; `,` closes the
   forms of its frame. The count can be too high, never too low. Each

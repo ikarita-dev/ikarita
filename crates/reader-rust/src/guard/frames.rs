@@ -252,7 +252,7 @@ impl<'a> Guard<'a> {
             }
             self.tail();
             self.set_last(Last::Other);
-        } else if self.after_operand() {
+        } else if self.after_operand() && self.last() != Last::Closed {
             self.binary();
         } else {
             self.push_frame(Kind::Pipe);

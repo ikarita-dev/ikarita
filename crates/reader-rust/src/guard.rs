@@ -20,8 +20,9 @@
 //!
 //! A `<…>` after `for`, `impl` or `unsafe` holds binders, and the type
 //! goes on after it. A `>` that closes a `<…>` gives its open forms to
-//! the frame around it, because the `<` can be a comparison and the `>` a
-//! shift. `;`, `=>`, and a word after an operand that cannot go on with
+//! the frame around it, and the punctuation after it counts as a prefix
+//! too, because the `<` can be a comparison and the `>` a shift. `;`,
+//! `=>`, and a word after an operand that cannot go on with
 //! it (the next item or statement; not after such a `>`) close each form
 //! and each bracket of the group; `,` closes the forms of its frame. A
 //! count is never lowered while `syn` can still be inside the form: the

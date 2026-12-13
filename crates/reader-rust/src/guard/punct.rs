@@ -53,7 +53,9 @@ pub(super) fn punct(guard: &mut Guard, first: &Punct) {
     }
     let attribute = level.attribute;
     let operator = operator(first, &mut level.tokens);
-    let prefix = !guard.after_operand();
+    // After a `>` that closed a `<…>`, the `>` can be a shift: the next
+    // punctuation counts as a prefix too.
+    let prefix = !guard.after_operand() || guard.last() == Last::Closed;
     match operator.as_str() {
         "#" => {
             let last = guard.last();
