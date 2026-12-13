@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:55:17+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -206,9 +206,11 @@ So `F("tools/sync")` is `tools-sync`, and `F("tools-sync")` is
 A **segment** is one name between two `/` of the path, without `.md`.
 
 1. **Reserved names.** When a segment is `con`, `prn`, `aux`, `nul`,
-   `com0` to `com9` or `lpt0` to `lpt9`, its first letter is written as
-   `~` and two hexadecimal digits (`con` → `~63on`). v0 does not support
-   Windows (D108), but a repository with a map can be cloned there.
+   `com0` to `com9`, `lpt0` to `lpt9`, `index` or `log`, its first letter
+   is written as `~` and two hexadecimal digits (`con` → `~63on`, `index`
+   → `~69ndex`). Windows refuses the first names (D108; a map can be
+   cloned there). OKF reserves `index.md` and `log.md` at each level, and
+   a map is often in an OKF bundle (`docs/`). `Index` is `+i+ndex`.
 2. **Long names.** When a segment has more than 100 bytes, it becomes: its
    first 80 bytes, shortened so that it does not end inside an escape
    (`~` or `~` and one digit), then `~~`, then the first 16 lowercase
@@ -233,17 +235,15 @@ page, so the pages inside a part stay in its folder.
    Inside it, `/`, `@`, and the `-` after the fixed kind are at fixed
    places, and no piece contains `/` or `@`. So equal paths have equal
    pieces, and so equal stable names.
-4. A reserved name keeps the same text when it is read back. A long
-   segment is the only one with `~~`; two long segments are equal only
-   when their SHA-256 values start the same (a collision of SHA-256).
+4. A reserved name reads back to the same text (`~69ndex` is `index`;
+   `E` writes `~` only in an escape). Only a long segment has `~~`; two
+   are equal only when their SHA-256 values start the same.
 5. A file never has the path of a folder: a folder segment never ends with
    `.md`, because a crate key, a module name and the output of `F` have no
    `.`, and no module segment starts with `@`.
 
-A module named `README` or `index` gets `+readme.md` or `index.md` in the
-folder of its crate. This is allowed: the only README of the map is
-`docs/ikarita/README.md`, and no part has a page in that folder. GitHub
-can show such a page under the list of the files of that folder.
+A module `README` gets `+readme.md` in the folder of its crate: allowed,
+as the only README of the map is `docs/ikarita/README.md`.
 
 ## Examples
 

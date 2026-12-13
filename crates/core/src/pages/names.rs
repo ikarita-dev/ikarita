@@ -15,8 +15,10 @@ const LONG_SEGMENT: usize = 100;
 const LONG_KEEP: usize = 80;
 /// The hexadecimal digits of the SHA-256 after `~~`.
 const LONG_HASH: usize = 16;
-/// The names that a segment must not be (09a, "Reserved names").
-const RESERVED: [&str; 4] = ["con", "prn", "aux", "nul"];
+/// The names that a segment must not be (09a, "Reserved names"): names
+/// that Windows refuses, and `index` and `log`, whose `.md` files OKF
+/// reserves at each level of a bundle.
+const RESERVED: [&str; 6] = ["con", "prn", "aux", "nul", "index", "log"];
 
 /// `E` of 09a: one piece of text as a piece of a path.
 pub(crate) fn encode(text: &str) -> String {

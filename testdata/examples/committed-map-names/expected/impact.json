@@ -73,6 +73,16 @@
         "lines": []
       },
       {
+        "part": "module:shop-api::Index",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::LOG",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "module:shop-api::aux",
         "boxes": [],
         "lines": []
@@ -139,6 +149,16 @@
       },
       {
         "part": "module:shop-api::con",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::index",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::log",
         "boxes": [],
         "lines": []
       },
@@ -345,6 +365,21 @@
             "mark": "used-by-direct"
           }
         ]
+      }
+    ]
+  },
+  {
+    "open": "module:shop-api::index",
+    "selected": [
+      {
+        "part": "module:shop-api::index",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::index::log",
+        "boxes": [],
+        "lines": []
       }
     ]
   }

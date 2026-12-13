@@ -29,11 +29,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-28 of 45 parts have no description in the code.
+33 of 50 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 
 - [module `shop-api::Cart`](crate/shop-api/+c+art.md) · [`crates/shop-api/src/lib.rs:3`](../../crates/shop-api/src/lib.rs#L3)
+- [module `shop-api::Index`](crate/shop-api/+i+ndex.md) · [`crates/shop-api/src/lib.rs:35`](../../crates/shop-api/src/lib.rs#L35)
+- [module `shop-api::LOG`](crate/shop-api/+log.md) · [`crates/shop-api/src/lib.rs:36`](../../crates/shop-api/src/lib.rs#L36)
 - [module `shop-api::aux`](crate/shop-api/~61ux.md) · [`crates/shop-api/src/lib.rs:7`](../../crates/shop-api/src/lib.rs#L7)
 - [module `shop-api::café`](crate/shop-api/caf~c3~a9.md) · [`crates/shop-api/src/lib.rs:29`](../../crates/shop-api/src/lib.rs#L29)
 - [module `shop-api::cart`](crate/shop-api/cart.md) · [`crates/shop-api/src/lib.rs:4`](../../crates/shop-api/src/lib.rs#L4)
@@ -48,6 +50,9 @@ The description of a part is its doc comment in the code.
 - [module `shop-api::com8`](crate/shop-api/~63om8.md) · [`crates/shop-api/src/lib.rs:17`](../../crates/shop-api/src/lib.rs#L17)
 - [module `shop-api::com9`](crate/shop-api/~63om9.md) · [`crates/shop-api/src/lib.rs:18`](../../crates/shop-api/src/lib.rs#L18)
 - [module `shop-api::con`](crate/shop-api/~63on.md) · [`crates/shop-api/src/lib.rs:5`](../../crates/shop-api/src/lib.rs#L5)
+- [module `shop-api::index`](crate/shop-api/~69ndex.md) · [`crates/shop-api/src/lib.rs:31`](../../crates/shop-api/src/lib.rs#L31)
+- [module `shop-api::index::log`](crate/shop-api/~69ndex/~6cog.md) · [`crates/shop-api/src/lib.rs:32`](../../crates/shop-api/src/lib.rs#L32)
+- [module `shop-api::log`](crate/shop-api/~6cog.md) · [`crates/shop-api/src/lib.rs:34`](../../crates/shop-api/src/lib.rs#L34)
 - [module `shop-api::lpt0`](crate/shop-api/~6cpt0.md) · [`crates/shop-api/src/lib.rs:19`](../../crates/shop-api/src/lib.rs#L19)
 - [module `shop-api::lpt1`](crate/shop-api/~6cpt1.md) · [`crates/shop-api/src/lib.rs:20`](../../crates/shop-api/src/lib.rs#L20)
 - [module `shop-api::lpt2`](crate/shop-api/~6cpt2.md) · [`crates/shop-api/src/lib.rs:21`](../../crates/shop-api/src/lib.rs#L21)
