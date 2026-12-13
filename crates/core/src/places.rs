@@ -7,6 +7,8 @@
 //! order that the spec gives, so the same level gives the same bytes on
 //! each computer (08b, "Numbers and sameness").
 
+#[cfg(any(test, feature = "reference"))]
+pub mod checks;
 mod frame;
 mod items;
 mod layout;
