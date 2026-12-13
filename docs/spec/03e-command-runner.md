@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:14:31+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -44,11 +44,23 @@ enforces these rules (D59):
   `neededFor` ([The reader boundary](/spec/03a-reader-boundary.md)). The
   command gets a `PATH` with only the absolute entries of the `PATH` of
   the person, in their order.
-- The root of the tree must be an absolute path of a folder. It runs the
-  command in a folder of the tree, with an empty standard input. The
-  folder, after its symbolic links are resolved, must be inside the
-  resolved root; else the runner does not start the command and gives
+- The root of the tree must be an absolute path of a folder. A call
+  names a folder of the tree. The folder, after its symbolic links are
+  resolved, must be inside the resolved root; else the runner does not
+  start the command and gives
   `Internal { message: "the folder <folder> is not in the tree" }`.
+- It runs `go` in that folder. It runs `cargo` in the root folder of the
+  system (`/`), never in the repository, with the absolute path of the
+  manifest: the `--manifest-path` of the call made absolute from the
+  folder of the call, or `<folder>/Cargo.toml` when the call has none.
+  `rustup` reads a toolchain file (`rust-toolchain.toml`,
+  `rust-toolchain`) from the folder of the run and the folders above it,
+  not from the manifest (measured with rustup 1.29.3), and a toolchain
+  file with an absolute `path` runs a program of that folder. So no
+  toolchain file and no `.cargo/config.toml` of the repository has an
+  effect. `/` is owned by the system, where a temporary folder can be
+  written by each person of the computer.
+- Each run has an empty standard input.
 - Each run is in a process group of its own. When the command stops, and
   at the time limit, the runner kills the whole group, so that no program
   that the command started stays and keeps its output open.
@@ -97,12 +109,6 @@ The tool stops with the error `internal`.
   `-mod readonly`), because the other modes can change `go.mod` or read a
   `vendor` folder. Each other flag, for example `-e`, `-find` and
   `-json=…`, is permitted.
-
-## A known limit
-
-A `rust-toolchain.toml` of the repository with an absolute `path` can make
-`cargo` run a different toolchain that is already on the computer. The
-runner does not prevent it; `RUSTUP_AUTO_INSTALL=0` only stops a download.
 
 # Environment variables
 

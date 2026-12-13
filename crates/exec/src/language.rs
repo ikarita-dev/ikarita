@@ -16,6 +16,13 @@ use crate::strip::RootText;
 /// The time limit of each run of `cargo` or `go` (03e, 10a).
 pub const LIMIT: Duration = Duration::from_secs(60);
 
+/// The folder of each run of `cargo` (03e): outside each repository and
+/// owned by the system, so that `rustup` reads no toolchain file of the
+/// repository (`rust-toolchain.toml` with a `path` can run a program),
+/// and `cargo` no `.cargo/config.toml` of it. Both search from the folder
+/// of the run, not from the manifest.
+const CARGO_FOLDER: &str = "/";
+
 /// The variables of each run, over the values of the person (03e).
 const BOTH: &[(&str, &str)] = &[("LC_ALL", "C")];
 const CARGO: &[(&str, &str)] = &[
@@ -153,9 +160,13 @@ impl CommandRunner for LanguageRunner {
         let Some(found) = find_program(program.as_str(), self.path.as_deref()) else {
             return Err(RunError::MissingCommand { command: program });
         };
-        let variables = match program {
-            Program::Cargo => CARGO,
-            Program::Go => GO,
+        let (variables, args, directory) = match program {
+            Program::Cargo => (
+                CARGO,
+                cargo_args(args, &directory, checked.manifest_path),
+                PathBuf::from(CARGO_FOLDER),
+            ),
+            Program::Go => (GO, args.iter().map(OsString::from).collect(), directory),
         };
         let call = BOTH.iter().chain(variables).fold(
             Call::new(found, directory, self.limit)
@@ -177,6 +188,35 @@ impl CommandRunner for LanguageRunner {
             }
         }
     }
+}
+
+/// The arguments of `cargo`, with the absolute path of the manifest: the
+/// `--manifest-path` of the call made absolute from the folder of the
+/// run, or `<folder>/Cargo.toml` when the call has none.
+fn cargo_args(args: &[&str], directory: &Path, manifest: Option<&str>) -> Vec<OsString> {
+    let absolute = directory.join(manifest.unwrap_or("Cargo.toml"));
+    let mut made: Vec<OsString> = Vec::with_capacity(args.len() + 2);
+    let mut value_next = false;
+    for &arg in args {
+        if value_next {
+            made.push(absolute.clone().into_os_string());
+            value_next = false;
+        } else if arg == "--manifest-path" {
+            made.push(OsString::from(arg));
+            value_next = true;
+        } else if arg.starts_with("--manifest-path=") {
+            let mut joined = OsString::from("--manifest-path=");
+            joined.push(&absolute);
+            made.push(joined);
+        } else {
+            made.push(OsString::from(arg));
+        }
+    }
+    if manifest.is_none() {
+        made.push(OsString::from("--manifest-path"));
+        made.push(absolute.into_os_string());
+    }
+    made
 }
 
 fn internal(message: String) -> RunError {

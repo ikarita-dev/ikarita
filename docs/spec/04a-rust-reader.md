@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T20:47:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:14:31+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -137,10 +137,10 @@ cargo metadata --format-version 1 --no-deps --offline --manifest-path <absolute 
 ```
 
 - The reader runs it through the `CommandRunner` of the core, with the
-  folder of the candidate as the working folder. The runner sets the
-  environment variables, the empty standard input and the time limit of
-  60 seconds (see [the command runner](/spec/03e-command-runner.md)). The
-  reader sets no variable itself.
+  folder of the candidate as the folder of the call. The runner runs
+  `cargo` in the root folder of the system, outside the repository, and
+  sets the environment variables, the empty standard input and the time
+  limit (see [the command runner](/spec/03e-command-runner.md)).
 - The reader reads standard output as JSON, and keeps standard error for
   a message.
 
