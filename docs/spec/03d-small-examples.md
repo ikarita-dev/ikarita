@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -145,10 +145,32 @@ own example.
 
 | Example | What it proves |
 | --- | --- |
-| `committed-map-names` | The path rule and the identifiers: Go modules `tools/sync` and `tools-sync`, a root Go module with a root package, a Go folder `api.v2` and one with a space, crates `xtask` in two folders and one in the root folder, a `bin` target module (`~`), modules `Cart` and `cart`, `con`, `café`, a module name of 120 bytes, KV `CACHE`, a Durable Object `Cart` with a qualifier. The test makes the folders with names that Windows does not accept in a temporary folder; they are not committed in the repository of ikarita. |
+| `committed-map-names` | The path rule and the identifiers of [The committed map](/spec/09a-committed-map.md), with the parts of the next section. |
 | `committed-map-descriptions` | The quote: headings at each level, a setext heading, a fence with hidden `#` lines, a fence that is not closed, `<!--` that is not closed, `<pre>`, a `---` line, a Go code block with a tab; a first sentence with `"`, `\`, `:`, `#` and a backtick for the YAML string; a crate with both texts. |
 | `committed-map-limit` | A level with exactly 10 boxes, 20 lines and 5 boxes in one rank (drawn); the same plus one box, one line, or one box in a rank (not drawn); a part with 5 and with 6 parts that use it. `example-fleet` proves the large case (31 parts, 140 relations). |
-| `committed-map-safety` | A `repo/docs/ikarita/` that exists before the run: an old page of ikarita (deleted), a foreign file (kept, a warning, `check` reports `foreign`), a folder that becomes empty (removed), a left `.ikarita-*.tmp` (deleted); and a second case with a foreign file at the path of a page (an error, nothing written). The example needs `expected/messages.txt` with the warnings. |
+| `committed-map-safety` | A `repo/docs/ikarita/` that exists before the run: an old page of ikarita (deleted), a foreign file (kept, a warning, `check` reports `foreign`), a folder that becomes empty (removed), a left `.ikarita-*.tmp` (deleted). The example needs `expected/messages.txt` with the warnings. Its test procedure is in [The committed map: tests](/spec/09e-committed-map-tests.md). |
+| `committed-map-safety-path` | A `repo/docs/ikarita/` with a foreign file at the path of a page: an error, and nothing written. The test procedure is the one of `committed-map-safety`. |
+
+## The parts of committed-map-names
+
+`repo/` holds the code that gives exactly these stable names, and no
+other part:
+
+| Stable names | The code that gives them |
+| --- | --- |
+| `crate:xtask@.` | The root `Cargo.toml`: the package `xtask` (`src/main.rs`), with `[workspace]`, `members = ["crates/*"]` and `exclude = ["tools/release", "tools/my tools"]`. |
+| `crate:xtask@tools/release`, `module:xtask@tools/release::cli` | `tools/release/Cargo.toml`: the package `xtask` with an empty `[workspace]` table; `src/main.rs` has `mod cli;` (`src/cli.rs`). |
+| `crate:xtask@tools/my tools` | `tools/my tools/Cargo.toml`: the package `xtask` with an empty `[workspace]` table; `src/main.rs` only. A folder name with a space. |
+| `crate:shop-api` and its modules | `crates/shop-api/src/lib.rs` has only modules written inside the file, each `mod <name> {}`: `Cart`, `cart`, `con`, `prn`, `aux`, `nul`, `com0` to `com9`, `lpt0` to `lpt9`, `café`, and one name of 120 times `x`. So the stable names are `module:shop-api::Cart`, `module:shop-api::cart`, `module:shop-api::con`, and so on: 28 modules. Modules written inside a file need no file with a name that a system refuses or that differs only in case. |
+| `crate:shop-cli`, `module:shop-cli::plan`, `module:shop-cli~shop-migrate::plan` | `crates/shop-cli/Cargo.toml` has `autobins = false` and one `[[bin]]` with `name = "shop-migrate"` and `path = "src/bin/shop-migrate.rs"`. `src/lib.rs` has `mod plan;` (`src/plan.rs`); `src/bin/shop-migrate.rs` has `mod plan;` (`src/bin/plan.rs`). |
+| `go-module:.`, `go-package:.`, `go-package:api.v2` | The root `go.mod` (`module example.com/names`), a root package (`names.go`, with a package doc comment) and the package in the folder `api.v2`. |
+| `go-module:tools/sync`, `go-package:tools/sync`, `go-package:tools/sync/internal/supplier`, `go-package:tools/sync/cmd/shop-sync` | `tools/sync/go.mod`, a root package and the two packages. |
+| `go-module:tools-sync`, `go-package:tools-sync` | `tools-sync/go.mod` and a root package. |
+| `kv:CACHE`, `durable-object:Cart@crates/shop-api` | `crates/shop-api/wrangler.toml` (Worker `shop-api`): a KV namespace with the binding `CACHE`, and a Durable Object binding `CARTS` of the class `Cart` with no `script_name`. |
+| `durable-object:Cart@shop-billing` | `workers/front/wrangler.toml` (Worker `front`, no crate): a Durable Object binding `CARTS` of the class `Cart` with `script_name = "shop-billing"`, a Worker that is not in the repository. So two data stores have the label `Cart`, and each takes a qualifier. |
+
+A Go folder name with a space is not in the example: `go` refuses such an
+import path. The space is in the folder of a crate.
 
 # A missing command
 

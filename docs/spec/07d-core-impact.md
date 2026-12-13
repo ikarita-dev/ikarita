@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the impact"
 description: "Specifies the impact of a selected part: the graph, the seeds, the walk, the marks of the boxes and the lines, the open part as the selected part, where the walk runs, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file specifies the impact view: which boxes and lines get the marks
@@ -88,7 +88,7 @@ card never disagree.
 
 The script in the page runs the walk when the reader selects a part. It is
 an answer to the reader, and the page already holds the lines of each
-level (D91). The tool does not calculate the impact ahead of time.
+level. The tool does not calculate the impact ahead of time.
 
 Reason: the result, with its line marks, for each box of each level of
 `example-fleet` is about 330 KB of JSON (measured on the data of the
@@ -96,9 +96,30 @@ prototype), more than the whole page (about 293 KB). A short form with
 numbers instead of stable names is about 7 KB, but it needs a second
 format, and the page must still decode it. The walk is a few rounds over
 at most a few hundred lines. The rule is the same as the walk of the
-neighbours in the core (`07b`), and a test of the repository checks that
-the script and the core give the same results on `example-shop` and
-`example-fleet` (see [The repository of ikarita: the tests](/spec/16b-tests-release.md)).
+neighbours in the core (`07b`).
+
+**The reference walk for the tests.** The core crate has a reference
+implementation of the walk of this file. Only the tests use it; the tool
+never calls it. For each example repository, the tests write with it the
+file `expected/impact.json`
+([Example repositories](/spec/03b-example-repositories.md)): the impact of
+each part that the page can select, on each level. The test of the page runs the script of the page on the same data and
+compares its marks with this file (see
+[The repository of ikarita: the tests](/spec/16b-tests-release.md)).
+
+```text
+impact.json = [ LevelImpact… ]                 // in the order of the levels of 07b
+LevelImpact = { open, selected: [Impact…] }   // by `part`
+Impact      = { part, boxes: [{ part, mark }], lines: [{ from, to, mark }] }
+mark        = "uses-direct" | "uses-indirect" | "used-by-direct" | "used-by-indirect"
+```
+
+`selected` holds each box of now of the level (inside and outside) and
+the open part (when the level has one), sorted by `part`. A removed
+part has no impact, so it is not in the list. `boxes` holds each box with a mark,
+sorted by `part`; `lines` each line with a mark, sorted by `from`, then
+`to`. The file has the JSON form of [The map data](/spec/02c-map-data.md)
+(the indent, the escapes and the line ends).
 
 # Tests
 
@@ -127,7 +148,6 @@ and a selected outside box.
 | D47 | The introduction; The mark of a box |
 | D49 | The walk |
 | D50 | The graph (the lines of a level) |
-| D91 | Where the walk runs |
 
 # Related
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the change"
 description: "Specifies what the core calculates for the change view: the change of each part, of each relation and of each line, the mark \"may be affected\", the mark \"description not updated\", the counts of a level, the data that the page gets, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:32:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file specifies what the core calculates for the change view: the
@@ -23,8 +23,10 @@ or the colours, signs and words of the marks (see
 
 # The two maps
 
-- **Now** is the map data of the working folder at the moment of `open` or
-  `share`, with the changes that are not committed (D89).
+- **Now** is the map data of the tree that the command reads
+  ([The words](/spec/01b-words.md)); for `open` and `share`, the working
+  folder at the moment of the command, with the changes that are not
+  committed (D89).
 - **Before** is the map data of the compared point: one commit
   ([The change view: the compared point](/spec/13a-compared-point.md)).
 - Each map has its `PartContent` list
@@ -261,8 +263,14 @@ Counts       { new, changed, removed, mayBeAffected }
   the `EntryPoint` or the `Page` of the model, with its fields of now for
   a new item and of before for a removed item.
 - `removedParts`: the `Part` of before (the form of
-  [The map data](/spec/02c-map-data.md)) of each removed part, sorted by
-  `name`, so that the page can draw its box and its card.
+  [The map data](/spec/02c-map-data.md)) of each removed part, with all
+  its fields, sorted by `name`, so that the page can draw its box and its
+  card. The card of a removed part takes from this item its name, kind,
+  outputs and description, and the tree takes its `parent`, to find its
+  highest removed ancestor (see
+  [The interactive page: the card](/spec/12e-page-card.md)). The page
+  needs no other data for it: a removed part has no neighbours of now and
+  no age of its description.
 - `levels`: one item for each level of the page, in the order of the
   levels of `07b`. `boxes` holds each box of the level with a mark,
   sorted by `part`. `lines` holds each line with a change, sorted by

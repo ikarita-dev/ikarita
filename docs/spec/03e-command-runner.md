@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit, the environment variables, and the arguments that are not permitted."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -36,18 +36,30 @@ A reader runs `cargo` and `go` only through the runner. The runner
 enforces these rules (D59):
 
 - It starts only `cargo` or `go`, found on the `PATH`. When the command is
-  not found, it gives `MissingCommand`.
+  not found, it gives `MissingCommand { command }`. The reader adds
+  `neededFor` ([The reader boundary](/spec/03a-reader-boundary.md)).
 - It runs the command in a folder of the tree, with an empty standard
   input.
 - It stops a run that takes more than 60 seconds, and gives
   `CommandFailed` with the message `"<command>" did not stop in 60
-  seconds`. The limit is for each run.
+  seconds`. The limit is for each run. `command` is the name of the call:
+  `cargo metadata`, `go list -m` (the arguments hold `-m`) or `go list`.
+  `folder` is the folder of the run, relative to the root (`.` for the
+  root).
 - It sets the environment variables of the next section for each run,
   over the values of the person.
 - `go list` must not get `-export`, `-compiled` or `-toolexec`, because
   they build code or run a program. `cargo metadata` must always get
   `--no-deps` and `--offline`, because a full resolve can need the
-  network.
+  network. A call that breaks this rule is a defect of the tool: the
+  runner does not start the command, and gives
+  `Internal { message: "forbidden argument <argument> for <command>" }`
+  (for a missing argument: `missing argument <argument> for <command>`).
+  The tool stops with the error `internal`.
+- It removes the absolute root of the tree from the standard error that it
+  returns and from its own messages: each occurrence of the root followed
+  by `/`, and of the same root after its symbolic links are resolved (on
+  macOS, `/private/var/…` for `/var/…`). The readers do not do it again.
 
 A reader sets no environment variable itself. `cargo` and `go` are tools
 of the language, not readers (D75).

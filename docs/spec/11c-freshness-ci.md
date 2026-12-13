@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the CI job, the versions and the tests"
 description: "Specifies the CI job file for GitHub Actions, the versions of a map and the rule that a map never goes back to an older tool, the local files of the tool in a clone, and the tests of freshness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file specifies the CI job file that the first map writes (D68, D70),
@@ -51,13 +51,24 @@ jobs:
 ```
 
 When the repository has a Go module, the tool puts this step directly
-before "Check the map". `<go.mod>` is the `go.mod` whose `go` line has the
-highest version, the first in byte order of the path for equal versions:
+before "Check the map". `<go.mod>` is the path from the root of the
+`go.mod` whose `go` line has the highest version, the first in byte order
+of the path for equal versions:
+
+1. A version is compared by the numbers of `x.y.z`, number by number; a
+   missing number is 0 (`1.22` is `1.22.0`).
+2. A version with a pre-release (for example `1.23rc1`) is lower than the
+   release with the same numbers (`1.23.0`); two pre-releases of the same
+   numbers compare by the bytes of their text.
+3. A `go.mod` with no `go` line counts as `1.16`.
+
+The path is written as a YAML string in double quotes, with `\` and `"`
+escaped as `\\` and `\"`:
 
 ```yaml
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: <go.mod>
+          go-version-file: "tools/sync/go.mod"
           cache: false
 ```
 
@@ -73,7 +84,7 @@ The reasons:
 - **`cargo install --locked` from crates.io**, not a downloaded binary. A
   version on crates.io never changes, and cargo checks the hash of each
   crate. A pinned SHA-256 of a release binary is not possible: the tool
-  cannot know the hash of its own release without the network (D59), and a
+  cannot know the hash of its own release without the network, and a
   hash file in the same release adds no trust. The build takes some
   minutes one time; the cache makes the next runs fast.
 - **`cargo` and `go` on the runner.** The GitHub runner `ubuntu-latest`
@@ -155,7 +166,8 @@ repositories that the tests make in a temporary folder:
   warning for each event at each run of `map`, `check`, `open` and
   `share`, none of `hook`, `skill` and `unshare`, and none with `CI=true`
   or `GITHUB_ACTIONS=true`; the line added to a plain hook, to
-  `.husky/<event>`, to `lefthook.yml` and to `.pre-commit-config.yaml`
+  `.husky/<event>`, to each of `lefthook.yml`, `lefthook.yaml`,
+  `.lefthook.yml` and `.lefthook.yaml`, and to `.pre-commit-config.yaml`
   ends the warning; a hook that the user cannot run still warns;
   `map --json` and `check --json` report `hooks` and `hooksMissing`.
 - The hook adds only files of ikarita: a foreign file in
@@ -164,12 +176,18 @@ repositories that the tests make in a temporary folder:
 - The setup lines, the CI job file for a Rust, a Go and a mixed repository
   (byte for byte), a deleted CI job file (not written again), and each row
   of the table of versions.
+- The first `map` with `CI=true`: the map and the CI job file are
+  written, no hook and no merge setting, and the one line
+  `hooks-skipped-ci` (`11b`).
+- The `go` version of the CI job file: `1.22` against `1.22.1`, `1.23rc1`
+  against `1.23`, a `go.mod` with no `go` line, and a path with a space.
+- `ikarita hook <event> --json` gives one JSON document and exits 0, also
+  at a failure (`10d`).
 
 # Decisions covered
 
 | Decision | Where in this file |
 | --- | --- |
-| D59 | The CI job file (no network for the hash) |
 | D68 | The CI job file |
 | D69 | The CI job file (depth 1); The local files |
 | D70 | The CI job file |

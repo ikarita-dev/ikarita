@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: lines"
 description: "Specifies the route of each line in the picture of one level, the text form of the numbers, the rules that make the places the same on each computer, the examples and the tests of the places."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file specifies the route of each line in the picture of one level, the
@@ -134,7 +134,7 @@ Free passes and gates do not move.
    add (x, y − 8) and (x, y + h + 8), where y and h are those of the row (h
    is 0 for a gate). End at (x of the port of L, y of L).
 2. When the line goes down, the last point moves 7 up. When it goes up,
-   the first point moves 7 down. The arrow head covers these 7 units.
+   the first point moves 7 down. The arrow head covers these 7 points.
 3. The path starts with `M` at the first point. For each next point
    (x1, y1) after (x0, y0): when |x0 − x1| < 0.5, add `L x1 y1`; else add
    `C x0 (y0 + dy) x1 (y1 − dy) x1 y1`, with dy = (y1 − y0) × 0.5.

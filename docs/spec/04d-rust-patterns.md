@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: entry-point patterns"
 description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file is the fourth of four files on the Rust reader. It specifies the
@@ -108,8 +108,7 @@ Gives, owned by `module:api::routes`: `REST GET /products`,
 
 **Does not match:** `#[event(start)]`, `#[event(email)]`,
 `#[event(connect)]`, and the routes of `worker::Router` (`.get("/path",
-…)`, `.post_async(…)`). D106 names "Worker handlers" only, so these routes
-are not a pattern of v0. The entry `routes of worker::Router` says so.
+…)`, `.post_async(…)`). These routes are not a pattern of v0. The entry `routes of worker::Router` says so.
 
 ```rust
 #[event(fetch)]

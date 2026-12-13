@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Copy position in a shared page, the safety rules of the view and the headers, and the home page and error pages of the share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:01:46+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -36,8 +36,9 @@ are in [The share service](/spec/14b-share-service.md).
    `wrong-key`.
 4. It reads the identifier from the path, and sends
    `fetch("/api/v1/shares/<identifier>", { cache: "no-store", credentials: "omit" })`.
-   `404` gives `not-found`, `410` gives `stopped` (with the date of the
-   JSON error), a failure of the network gives `no-network`, each other
+   `404` gives `not-found`, `410` gives `stopped` (with the date of
+   `expires` of the JSON error, as `YYYY-MM-DD` in UTC, the same form as
+   the page `stopped` of the service), a failure of the network gives `no-network`, each other
    answer gives `service-error`.
 5. It unlocks the bytes (the steps of the view in
    [Sharing: the lock](/spec/14d-share-lock.md)).
@@ -58,14 +59,17 @@ as HTML (D84, "Safety").
 # The messages
 
 A message fills the stage, under the heading `The map cannot be opened`.
-The bar and the aside stay (D103).
+The bar and the aside stay (D103). The heading and the message are
+centred in the stage, in a column at most 560 px wide.
+[The interactive page](/spec/12a-interactive-page.md) draws a message in
+the same way.
 
 | Name | Message |
 | --- | --- |
 | `no-key` | `This link is not complete: the key after # is missing, so the map cannot be opened. Ask the person who shared it for the complete link.` |
 | `wrong-key` | `This link is not correct: its key does not open this map, or the data is damaged. Ask the person who shared it for the complete link.` |
 | `not-found` | `This shared map does not exist. Its link may have stopped, or the person who shared it deleted it.` |
-| `stopped` | `This shared link stopped on <date> UTC. The person who shared it can share the map again.` |
+| `stopped` | `This shared link stopped on <date> UTC. The person who shared it can share the map again.` (`<date>` as `YYYY-MM-DD`, for example `2027-01-12`) |
 | `no-feature` | `This browser cannot open a shared map. It needs the Web Crypto API and DecompressionStream with deflate-raw: Chrome or Edge 103, Firefox 113, Safari 16.4, or a newer version.` |
 | `no-network` | `The map could not be loaded. Check the network, then load the page again.` |
 | `service-error` | `The share service had an error. Load the page again later.` |
@@ -152,7 +156,9 @@ third party.
 Each page of the service has the bar, the aside and the stage (D103):
 "ikarita" at the left end of the bar, the switch of the ground at the
 right end. The page `/` and the error pages use `/site/site.css` and
-`/site/site.js` (only the switch of the ground). On these pages "ikarita"
+`/site/site.js` (only the switch of the ground, and the ground before the
+first paint). `site.js` loads in `<head>`, with no `defer`, before
+`site.css`, so the ground is set before the first paint. On these pages "ikarita"
 links to `/`. In the view of a share, "ikarita" goes home in the map
 (D104).
 

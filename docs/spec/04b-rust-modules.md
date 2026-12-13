@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -183,7 +183,11 @@ on its `mod` item. Else no description.
 **A crate:** two texts, both given by the reader (D117):
 
 - the **Cargo description**: `packages[].description`, with the place
-  `{ path: <Cargo.toml>, line: <line of the key description> }`;
+  `{ path: <Cargo.toml>, line: <line of the key description> }`. When the
+  crate has `description.workspace = true` (or `description = { workspace
+  = true }`), `place` and `lastLine` are the line of the key `description`
+  in the table `[workspace.package]` of the root `Cargo.toml` of the
+  workspace (`workspace_root`), and its path is that file;
 - the **root doc comment**: the inner doc attributes at the top of the
   root file of its main target.
 
@@ -197,9 +201,11 @@ To make one text from a set of doc attributes:
 
 1. Take the string values of the attributes, in source order.
 2. Split each value into lines at each `\n`, and put all lines in one list.
-3. For a value from a block comment (`/** */`, `/*! */`): remove from the
-   start of each of its lines the white space and one `*` when every
-   non-blank line of that value starts with them.
+3. For a value from a block comment (`/** */`, `/*! */`): when every
+   non-blank line of that value starts with spaces or tabs (zero or more)
+   and then one `*`, remove from each of its lines the leading spaces and
+   tabs, then that one `*`, then one space if there is one. Else change
+   nothing.
 4. Remove the white space that all non-blank lines have at their start
    (the same number of characters in each line).
 5. Remove the white space at the end of each line. Remove blank lines at
@@ -218,13 +224,17 @@ rule for each other file of a folder). The reader gives only these facts:
 
 | Part | `ownFiles` | `folder` |
 | --- | --- | --- |
-| a module in its own file | its files (one file, or more by the rule for one module path) | its module folder: the folder where the files of its child modules are (`src/routes/` for `src/routes.rs` or `src/routes/mod.rs`) |
+| a module in its own file | its files (one file, or more by the rule for one module path) | the module folder M of its first file (the file of its first `mod` item, as in `code`): the folder where the files of its child modules are (`src/routes/` for `src/routes.rs` or `src/routes/mod.rs`); null when that first file comes from a `#[path]` attribute |
 | a module written inside a file | none | null |
 | a crate | its `Cargo.toml` and the `src_path` of each library and `bin` target | the folder of its `Cargo.toml` |
 
 `notOwned` holds the test files, the `src_path` of each `test`,
 `example`, `bench` and `custom-build` target, and each file in the folders
-`tests`, `examples` and `benches` of a crate folder. Paths are relative,
+`tests`, `examples`, `benches`, `target` and `vendor` directly in a crate
+folder (`<crate>/tests/`, …). A module folder inside `src/` with one of
+these names, or with a name of the list of skipped folders of
+[the reader boundary](/spec/03a-reader-boundary.md), is read normally: its
+files are the files of its module. Paths are relative,
 in byte order.
 
 # Decisions covered

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -142,8 +142,9 @@ environment, in a temporary module:
 
 ## When go is missing
 
-When the runner gives `MissingCommand` for `go`, the reader fails with it,
-and the tool writes no partial map (D59). The tool prints the line of
+When the runner gives `MissingCommand { command: "go" }`, the reader fails
+with `MissingCommand { command: "go", neededFor: <the go.mod> }`, and the
+tool writes no partial map (D59). The tool prints the line of
 [The commands: output and messages](/spec/10d-commands-output.md) (code
 `missing-command`), for example:
 
@@ -154,10 +155,12 @@ ikarita: the command "go" is needed for tools/sync/go.mod and was not found. Ins
 ## When a call of go fails
 
 `message` of `BrokenManifest` or `CommandFailed` is the standard error of
-`go`. In it, the reader removes the absolute root of the tree, as "Errors
-that stop the tool" in
-[The reader boundary](/spec/03a-reader-boundary.md) says (on macOS `go`
-can write `/private/var/…` for `/var/…`). The tool writes no partial map
+`go`, as the runner returns it: the runner already removed the absolute
+root of the tree, also in its resolved form (on macOS `go` can write
+`/private/var/…` for `/var/…`), so the reader does not do it again (see
+[The command runner](/spec/03e-command-runner.md)). In `CommandFailed`,
+`command` is `go list` and `folder` is the module folder, relative to the
+root. The tool writes no partial map
 (D59). It prints the line of
 [The commands: output and messages](/spec/10d-commands-output.md) (code
 `broken-manifest` for `go list -m`, `command-failed` for `go list`), with
@@ -200,7 +203,7 @@ files:
 | --- | --- |
 | kind | `go-package` |
 | stable name | `go-package:<package folder>` (see [The stable names](/spec/02d-stable-names.md)) |
-| label | the short path; `.` for the root package (D31) |
+| label | the short path; `.` for the root package |
 | parent | its Go module; all packages of a Go module are one flat list (D31) |
 | outputs | `["binary"]` when `Name` is `main`, else `["library"]`, also when `Name` is empty (D36) |
 | `code` | the first file that gives the package doc comment (see [the descriptions](/spec/05b-go-content.md)); else the first built file in byte order; line null |

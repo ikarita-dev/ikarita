@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -110,10 +110,12 @@ The data is the **snapshot** of
 document, the same for the local page and for a shared page (D84, D89).
 In a local page it is in one block:
 `<script type="application/json" id="ikarita-data">…</script>`. The script
-reads the text of the block and parses it with `JSON.parse`. In the JSON
-text, the tool writes each `<` as `\u003c`, so that no text of the data
-can end the block. A shared page gets the same document from the share
-service ([Sharing: the shared page](/spec/14e-shared-page.md)).
+reads the text of the block and parses it with `JSON.parse`. Only in this
+embedding, the tool writes each `<` of the JSON text as `\u003c`, so that
+no text of the data can end the block. The bytes of the snapshot (and the
+plain text that `share` locks) keep each `<` as it is. A shared page gets
+the same document from the share service
+([Sharing: the shared page](/spec/14e-shared-page.md)).
 
 The page uses these values of the snapshot:
 
@@ -142,13 +144,14 @@ the message `The data in this page cannot be read. Run "ikarita open" again.`
 
 ## The page of an error
 
-When the page cannot show a map, the bar keeps only the name "ikarita"
-and the switch of the ground (D103). The note, the aside and the stage
-are not shown. In the middle of the page, at most 560 px wide and 60 px
-from the top, a heading `The map cannot be opened` (700 18px) and one
-paragraph with the message, in `--soft`. A shared page uses the same
-layout for the messages of
-[Sharing: the shared page](/spec/14e-shared-page.md).
+When the page cannot show a map, it keeps the three areas (D103). The
+bar keeps only the name "ikarita" and the switch of the ground. The aside
+stays, empty. The note is not shown. The message fills the stage: a
+heading `The map cannot be opened` (700 18px) and one paragraph with the
+message, in `--soft`, centred in the stage, in a column at most 560 px
+wide, 60 px from the top of the stage. A shared page uses the same layout
+for the messages of [Sharing: the shared page](/spec/14e-shared-page.md),
+which owns this layout.
 
 # The three areas
 
@@ -198,9 +201,9 @@ From the left to the right (D103):
   D109). Its `href` is `#`, and the script handles the click.
 - The tooltips (`title`) of the controls: `Parts`: `Show or hide the
   tree of parts`; `Structure`: `What the architecture is now`; `Change`:
-  `What changed`; `Impact`: `What a part impacts`; `Copy position`: `Copy
-  the position: the view, the open part and the selected part`; the switch:
-  `The colours of the page`.
+  `What changed`; `Impact`: `What a part uses and what uses it`; `Copy
+  position`: `Copy the position: the view, the open part and the selected
+  part`; the switch: `The colours of the page`.
 - A **tool button**: a 1 px border `--line-bright`, background `--panel`,
   padding 5 px 10 px, 600 13px, `--soft`. Under the pointer: border
   `--quiet`, background `--panel-3`, text `--text`. The button of the tree
@@ -232,7 +235,7 @@ of 22 px between items. A word in bold is in `--text`.
 | --- | --- | --- |
 | The line of a snapshot | in the modes `file` and `shared` | the words of [Sharing: the shared page](/spec/14e-shared-page.md) (D89); in a box with a 1 px border `--line-bright`, padding 1 px 8 px, `--soft`; its first words in bold |
 | The summary of the change view | in the change view | the count of each mark (see [The views](/spec/12c-page-views.md), D99), then the words of the compared point of [The compared point](/spec/13a-compared-point.md) |
-| The help of the impact view | in the impact view, no part selected | `Select a part to see what it impacts.` |
+| The help of the impact view | in the impact view, no part selected | `Select a part to see what it uses and what uses it.` |
 | The notice of a position | after the page changed a position that it read | see [The position](/spec/12f-page-position-keys.md) |
 
 # The title of the level
@@ -318,7 +321,7 @@ speed of the page are in [The tests](/spec/12g-page-grounds-tests.md).
 | D91 | What the page is; The data inside the page |
 | D98 | What the page is |
 | D99 | The note |
-| D103 | The three areas; The bar |
+| D103 | The page of an error; The three areas; The bar |
 | D104, D109 | The bar (the name "ikarita") |
 | D107 | A narrow window |
 | D108 | What the page is |

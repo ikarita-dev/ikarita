@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -26,8 +26,9 @@ reads git only with the `git` command. It needs git 2.31 or later
 
 # Now
 
-- "Now" is the map of the working folder at the moment of `open` or
-  `share`: the tracked files and the files that git does not track and
+- "Now" is the map of the tree that the command reads
+  ([The words](/spec/01b-words.md)); for `open` and `share`, the working
+  folder at the moment of the command: the tracked files and the files that git does not track and
   does not ignore, with their content at that moment, also the changes
   that are not committed (D89). The list of files is the list of the
   working folder of [The reader boundary](/spec/03a-reader-boundary.md).
@@ -93,6 +94,8 @@ ikarita looks 1
 - It records the look also when the browser cannot be opened and the tool
   prints the path of the file: the developer opens the file.
 - In a repository with no commit, there is no look.
+- One library function records a look; `open` calls it, and the tests of
+  the looks call it directly.
 
 ## How a look is written
 
@@ -181,8 +184,10 @@ compared point. Case "since".
 
 The page shows one line for the compared point at the start of the change
 view. `<short>` is the first 7 digits of the commit. `<date>` is the date
-in UTC, `YYYY-MM-DD`. The page shows the full commit and the full time
-when the pointer is on the line.
+in UTC, `YYYY-MM-DD`, of the time of the case: for look, the time of the
+look; for parent and since, the author date of that commit
+(`git log -1 --format=%at <commit>`). The page shows the full commit and
+this time, as `YYYY-MM-DDTHH:MM:SSZ`, when the pointer is on the line.
 
 | Case | Words |
 | --- | --- |
@@ -210,6 +215,11 @@ depends on an older committed map or on an older version of the tool, and
 it works for a commit made before ikarita was installed.
 
 ## The export
+
+The export is one function of the crate `ikarita-git`. The hook uses the
+same function for the index ([Freshness: the hooks](/spec/11a-freshness-hooks.md)).
+It sets `GIT_INDEX_FILE` only to its own temporary index, as an absolute
+path; it never sets or removes it for the index of the worktree.
 
 1. Make a new folder `<tmp>` in the temporary folder of the system
    (`$TMPDIR`, else `/tmp`), with the name `ikarita-<16 random
@@ -258,8 +268,8 @@ file shows as changed.
 - On `SIGINT`, `SIGTERM` and `SIGHUP`, the tool deletes `<tmp>` before it
   stops.
 - When `open` or `share` starts, it deletes each folder `ikarita-*` in the
-  temporary folder of the system that the user owns and that is older than
-  24 hours: a folder that a stopped process left.
+  temporary folder of the system that the user owns and whose modification
+  time is older than 24 hours: a folder that a stopped process left.
 
 ## The cache
 
@@ -280,10 +290,11 @@ The core keeps the map of a commit in
   again.
 - Writes: to `<commit>.json.tmp-<process id>`, then a rename. Two runs at
   the same time write the same content, so no lock is needed.
-- A read sets the modification time of the file to now. After each write,
-  when `<common>/ikarita/cache/` holds more than 50 files of maps (in all
-  version folders), the tool deletes the oldest by modification time. An
-  empty version folder is deleted.
+- A read sets the modification time of the file to the time of the read.
+  After each write, when `<common>/ikarita/cache/` holds more than 50 files
+  `<commit>.json` (in all version folders), the tool deletes the oldest of
+  them by modification time. The files `ages-*.json` do not count: they
+  have their own limit of 5 (`13b`). An empty version folder is deleted.
 - Only a map that was made with no error is kept. The map of now is never
   kept.
 - A failure to read or to write the cache never stops the command.

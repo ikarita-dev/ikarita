@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -77,19 +77,27 @@ In each case:
 
 ## Skipped folders
 
-This is the one list of skipped folders for all readers. Each reader skips
-each path of the list that has a folder with one of these names:
-`testdata` (test data; the example repositories of ikarita are in such a
-folder), `node_modules` (packages of other projects), `target` (the build
-output of Cargo), `vendor` (copies of third-party code), or a name that
-starts with `.` (for example `.git`, `.wrangler`).
+This is the one list of skipped folders for all readers: `testdata` (test
+data; the example repositories of ikarita are in such a folder),
+`node_modules` (packages of other projects), `target` (the build output of
+Cargo), `vendor` (copies of third-party code), and each name that starts
+with `.` (for example `.git`, `.wrangler`). A **skipped path** is a path
+that has a folder with one of these names.
 
-A skipped path gives no part and no fact, and `recognises` does not see
-it. No part owns a file in a skipped folder (see
-[The content of a part](/spec/02b-part-content.md)). A reader can skip more
-folders for its own files, and its file says which: the Rust reader and the
-Wrangler reader skip `tests`, `examples` and `benches`; the Go reader skips
-a name that starts with `_`, as `go` does.
+The list applies to the **candidates of manifests** only: a `Cargo.toml`,
+a `go.mod` or a Wrangler file in a skipped path is not a candidate, and
+`recognises` does not see it. The list does not apply to the files of a
+module: a module folder of the Rust reader with such a name (for example
+`src/target/` for the module `target`) is read normally, and its files
+belong to that module. No part owns each other file in a skipped path (see
+[The content of a part](/spec/02b-part-content.md)).
+
+A reader can skip more folders, and its file says which and where: the Rust
+reader skips `tests`, `examples` and `benches` for its candidates and as
+the folders directly in a crate folder
+([The Rust reader](/spec/04a-rust-reader.md)); the Wrangler reader skips
+`tests`, `examples` and `benches` for its candidates; the Go reader skips
+the folders that `go list ./...` skips, also a name that starts with `_`.
 
 # The boundary
 
@@ -120,14 +128,25 @@ StoreKind      = "d1" | "r2" | "kv" | "queue" | "durable-object"
 FactKind       = "cargo-dependency" | "go-import" | "binding" | "use-line" | "path"
 
 CommandRunner
-  run(command: "cargo" | "go", args: [string], folder: Path) -> Output | ReaderError
-Output         { stdout: bytes, stderr: bytes, success: bool }
+  run(command: "cargo" | "go", args: [string], folder: Path) -> Output | RunError
+Output         { stdout: bytes, stderr: bytes, success: bool }  // stderr without the root
+RunError       = MissingCommand   { command: "cargo" | "go" }
+               | CommandFailed    { command: string, folder: Path, message: string }
+               | Internal         { message: string }
 
 ReaderError    = MissingCommand   { command: "cargo" | "go", neededFor: Path }
                | BrokenManifest   { path: Path, line: int | null, message: string }
                | CommandFailed    { command: string, folder: Path, message: string }
                | SameStableName   { name: StableName, places: [Place] }
+               | Internal         { message: string }
 ```
+
+The reader turns a `RunError` into a `ReaderError`: it adds `neededFor`
+(the `Cargo.toml` or `go.mod` that needs the command) to
+`MissingCommand`, and it gives `CommandFailed` and `Internal` as they are.
+The runner gives `CommandFailed` only for a time-out, and `Internal` only
+for a forbidden argument
+([The command runner](/spec/03e-command-runner.md)).
 
 ## The facts
 
@@ -223,15 +242,18 @@ prints one line and lets the commit pass with the old map (D73).
 | --- | --- |
 | `MissingCommand` | A reader needs `cargo` or `go`, and the command is not found (D59). `neededFor` names the `Cargo.toml` or `go.mod` that needs it. |
 | `BrokenManifest` | A `Cargo.toml`, a `go.mod` or a Wrangler file cannot be read: it is not valid, `cargo metadata` or `go list -m` refuses it, or a Wrangler file has a value that the reader cannot use (see [The Wrangler reader](/spec/06a-wrangler-reader.md)). The list of parts would be wrong. |
-| `CommandFailed` | `cargo` or `go` fails for a different reason: its output is not valid JSON, it does not stop in 60 seconds, or a call after the first fails. |
+| `CommandFailed` | `cargo` or `go` fails for a different reason: its output is not valid JSON, it does not stop in 60 seconds, or a call after the first fails. `command` is exactly `cargo metadata`, `go list -m` or `go list`. `folder` is the folder of the run, relative to the root (`.` for the root). |
 | `SameStableName` | Two parts get the same stable name (see [The stable names](/spec/02d-stable-names.md)). |
+| `Internal` | A defect of the tool: for example a reader asks the runner for a forbidden argument. The tool stops with the error `internal` of [The commands: output and messages](/spec/10d-commands-output.md). |
 | `NothingToMap` | No reader recognises a file. The core gives this error, not a reader; it has no field. |
 
 `message` is the text that the reader file gives. When it holds the
-standard error of a command, the reader removes from it each occurrence of
-the absolute root of the tree followed by `/`, and of the same root after
-its symbolic links are resolved (on macOS, `/private/var/…` for
-`/var/…`). So no message holds a path of the computer.
+standard error of a command, the root is already out of it: the runner
+removes from the standard error that it returns (and from its own
+messages) each occurrence of the absolute root of the tree followed by
+`/`, and of the same root after its symbolic links are resolved (on macOS,
+`/private/var/…` for `/var/…`). The readers do not do it again. So no
+message holds a path of the computer.
 
 When several readers give an error, the core reports the error of the
 first reader in reader order that gave one.
@@ -274,33 +296,17 @@ names the reader:
 - a `fact` that the reader cannot give (`cargo-dependency`, `use-line` and
   `path` come only from the Rust reader, `go-import` only from the Go
   reader; `binding` with `toName` only);
-- a path that is not in the list of files.
+- a path that is not in the list of files, in `code`, in `span`, in
+  `ownFiles`, in `notOwned`, or in any `Place` (of a text, an entry point,
+  a page, a `UsesFact`, a shared name or an entry of `notLookedFor`). The
+  check does not apply to `folder`, because a folder is not a file.
 
 # The rules that each reader obeys
 
-1. **No configuration.** A reader reads no configuration file of ikarita,
-   and needs no setting from the person (D18, D57).
-2. **No build, no network.** A reader never builds the code and never uses
-   the network (D59). It runs only the commands of "Outside commands".
-3. **Facts only.** A reader never draws, never writes a file, never reads
-   git, and never decides how the map looks (D76). It never changes a file
-   of the tree.
-4. **The same code gives the same facts.** No fact depends on the time, on
-   the computer, on the system, on the user, on an environment variable of
-   the person, on the order of the file system, on a hash order or on a
-   random number (D69, D72). A reader reads the files in the order of the
-   list, and gives each list in the order that the model gives.
-5. **The licence.** A contributor gives a reader under the licence of
-   ikarita, `MIT OR Apache-2.0` (D63, D65). A library that a reader uses
-   must have a licence that allows this: MIT, Apache-2.0, BSD, ISC, Zlib or
-   Unicode. The libraries that the readers of v0 use to parse:
-
-| Library | Reader | Parses | Licence |
-| --- | --- | --- | --- |
-| `syn`, `proc-macro2` | `rust` | Rust files | `MIT OR Apache-2.0` |
-| `toml_edit` | `rust`, `wrangler` | `Cargo.toml`, `wrangler.toml`, with the line of each key | `MIT OR Apache-2.0` |
-| `tree-sitter`, `tree-sitter-go` | `go` | Go files | MIT |
-| `jsonc-parser` | `wrangler` | `wrangler.json`, `wrangler.jsonc`, with the line of each key | MIT |
+Each reader obeys the rules of
+[The rules of a reader](/spec/03g-reader-rules.md): no configuration, no
+build and no network, facts only, the same facts for the same code, and
+the licence.
 
 # Outside commands
 
@@ -313,15 +319,14 @@ the rules of each run.
 
 | Decision | Where in this file |
 | --- | --- |
-| D18, D57 | The files that a reader sees; Recognising files; The rules |
+| D18, D57 | The files that a reader sees; Recognising files |
 | D28, D46 | The facts; A file that cannot be parsed |
 | D31–D36, D45, D48, D52 | The facts |
-| D59 | Errors that stop the tool; Outside commands; The rules |
-| D63, D65 | The rules (the licence) |
-| D69, D72 | The rules; A file that cannot be parsed |
+| D59 | Errors that stop the tool; Outside commands |
+| D69, D72 | A file that cannot be parsed |
 | D35 | Skipped folders |
 | D73 | Errors that stop the tool |
-| D74, D76 | Readers and the core; The files that a reader sees; The rules |
+| D74, D76 | Readers and the core; The files that a reader sees |
 | D75 | Readers and the core; Outside commands |
 | D78 | A relation to a part of a different reader |
 | D79, D106 | Readers and the core (the patterns; the rules are in the patterns file) |
@@ -334,6 +339,7 @@ the rules of each run.
 - [Example repositories](/spec/03b-example-repositories.md)
 - [The patterns](/spec/03c-patterns.md)
 - [The command runner](/spec/03e-command-runner.md)
+- [The rules of a reader](/spec/03g-reader-rules.md)
 - [The Rust reader: modules](/spec/04b-rust-modules.md)
 - [The Rust reader: relations](/spec/04c-rust-relations.md)
 - [The Wrangler reader](/spec/06a-wrangler-reader.md)

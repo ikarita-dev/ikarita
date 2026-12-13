@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: links, text from the code and the
 description: "Specifies the links, the text from the code in a page, and, line by line, the README page of docs/ikarita/ (level 1) and the page of each part: the path, the facts, what it does, the entry points and pages, Uses, Used by, Neighbours and Inside."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file is the third of five files on the committed map. It specifies
@@ -140,7 +140,12 @@ page, and a git diff shows each part that gets a description.
 
 # The page of a part
 
-Each part has a page (D110). Its items are in the order of D113. The kind
+Each part has a page (D110). Its items are in this order (D113): the
+header; the path; the heading and the facts (kind, output, code, tags);
+"What it does"; "Entry points and pages"; "Uses", then "Used by", each
+with the number of indirect parts; "Neighbours" (the picture of the
+neighbours); "Inside" (the picture when it is below the limit, then the
+list of the parts by row). The kind
 word, the name and the title are those of
 [The pictures](/spec/09b-committed-map-pictures.md).
 

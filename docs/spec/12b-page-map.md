@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each kind, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:47:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -18,7 +18,8 @@ The marks of the change view and of the impact view, and the look of a
 line in these views, are in [The views and the marks](/spec/12c-page-views.md).
 The colour tokens (`--box`, `--accent`, …) are in
 [The grounds](/spec/12g-page-grounds-tests.md). A size in "px" is a CSS
-pixel; a size in units is a unit of the picture, which the page scales.
+pixel; a size in points is a point of the SVG picture, which the page
+scales.
 
 # The SVG
 
@@ -44,16 +45,16 @@ change view shows: a box with `changeOnly` true, and a line with
 
 A box is a group `<g>` with `transform="translate(x y)"` of its
 `BoxPlace`. Its size is the `width` and `height` of its place: 204 × 96
-units for a part of the level, 172 × 54 for an outside part. Inside the
+points for a part of the level, 172 × 54 for an outside part. Inside the
 group, in this order:
 
-1. The shape of its kind (below), filled `--box`, with a 1 unit border
+1. The shape of its kind (below), filled `--box`, with a 1 point border
    `--box-line`.
 2. The extra line of the shape, when the kind has one, with no fill and
    the same border.
 3. A `foreignObject` at (−6, −13), of size (width + 12) × (height + 26).
    It holds the text of the box (below), built with DOM calls. The 13
-   units above and below the box are room for the mark of the box and for
+   points above and below the box are room for the mark of the box and for
    the mark "description not updated" (see [The views](/spec/12c-page-views.md)).
 4. An SVG `<title>`: the kind word and the label, for example
    `crate shop-api`.
@@ -103,11 +104,17 @@ the box: each line has its rule for a long text.
   background `--text`, border `--text`, text `--bg`. Its tooltip is
   `Open: show the parts inside`. A click opens the part; it does not
   select the box.
+- A part of now can have a level only because of the map of the compared
+  point: each part inside it is removed. In the structure view and the
+  impact view, n counts only the parts of now inside it; with n = 0 the
+  box has no button and no count, and a double click does nothing. In the
+  change view the box has the button, and n is the number of boxes of the
+  bands `code` and `store` that the change view shows on that level.
 
 ## The shape of each kind
 
-The shape says the kind of the part (D29, D98). It is a path in the units
-of the box, with w and h the size of the box. A shape is a symbol of the
+The shape says the kind of the part (D29, D98). It is a path in the coordinates
+of the box, in points, with w and h the size of the box. A shape is a symbol of the
 kind, so it keeps its round or cut corners; the square corners of D98 are
 for the bars, the buttons, the tree and the card.
 
@@ -126,8 +133,8 @@ them apart. A rounded rectangle with radius r is
 ## The box of an outside part
 
 An outside part (band `uses-level` or `used-by-level`) is a related part
-outside the open part (D95). Its box is 172 × 54 units, filled
-`--box-out`, with a 1 unit border `--line-bright`. Its text has a padding
+outside the open part (D95). Its box is 172 × 54 points, filled
+`--box-out`, with a 1 point border `--line-bright`. Its text has a padding
 of 11 px at the top (13 px for a data store), 10 px at the sides and 6 px
 at the bottom, and two lines only: line 1 with the kind word and the chip
 `outside` (a 1 px dashed border `--faint`, `--quiet`, weight 500; no
@@ -144,51 +151,51 @@ the same size, shape and text (D95), with two differences:
   the button: n is the number of boxes of the band `code` or `store` that
   the view shows. It has no border and is not a button.
 - Its group holds the frame first: a rectangle at the `x`, `y` and
-  `width` of `frame`, with no fill and a 1 unit border `--line-bright`,
+  `width` of `frame`, with no fill and a 1 point border `--line-bright`,
   that takes no pointer. Its height is `frame.heightNow` in the structure
   view and in the impact view, and `frame.height` in the change view
   ([The places: boxes and rows](/spec/08a-places-rows.md)).
 - When the box of the open part is under the pointer or has the focus,
   the frame takes `--soft`. When the box has a mark, the frame takes the
   colour and the pattern of that mark. When it is selected, the frame
-  takes `--text`, 1.5 units.
+  takes `--text`, 1.5 points.
 
 The aria label of this box ends with `, open, <n> parts inside`. A double
 click on it does nothing.
 
 # The look of a box
 
-| State | Border of the shape | Fill |
+| Look | Border of the shape | Fill |
 | --- | --- | --- |
-| at rest | `--box-line`, 1 unit (`--line-bright` for an outside box) | `--box` (`--box-out`) |
-| under the pointer, or with the focus of the keyboard | `--soft`, 1.6 units | no change |
+| at rest | `--box-line`, 1 point (`--line-bright` for an outside box) | `--box` (`--box-out`) |
+| under the pointer, or with the focus of the keyboard | `--soft`, 1.6 points | no change |
 | with a mark | see [The views](/spec/12c-page-views.md) | see there |
-| selected | `--text`, 2.4 units; this wins over each other state | no change |
+| selected | `--text`, 2.4 points; this wins over each other look | no change |
 
 The extra line of a shape takes the colour of the border.
 
 # The line
 
 A line is a group with, in this order: an SVG `<title>`; a hit path (the
-same path, no fill, a transparent stroke 9 units wide, which takes the
+same path, no fill, a transparent stroke 9 points wide, which takes the
 pointer on its stroke); the visible path (`path` of its `LinePlace`, no
 fill); the arrow head.
 
-- A line at rest: the accent colour of the ground (`--edge`, which is
-  `--accent`), 1 unit wide, at the strength 0.55 (the opacity of the
-  group; the token `--rest`) on both grounds (D93, D115).
+- A line at rest: the accent colour of the ground (`--accent`), 1 point
+  wide, at the strength 0.55 (the opacity of the group; the token
+  `--rest`) on both grounds (D93, D115).
 - An exact relation is a solid line. An approximate relation is a dashed
   line: `stroke-dasharray: 5 4` (D48). `exact` comes from the line of the
   level ([The core: levels](/spec/07b-core-levels.md)).
 - The lines of the part under the pointer (on the map or in the tree):
-  `--accent-strong`, 2 units wide, strength 1 (D93).
+  `--accent`, 2 points wide, strength 1 (D93, D115).
 - The lines of the selected part, in the structure view and in the change
-  view: `--accent-strong`, 2.8 units wide, strength 1 (D93).
+  view: `--accent`, 2.8 points wide, strength 1 (D93, D115).
 - A line with one of these looks is drawn after the other lines, so it is
   above them. The boxes are always above the lines.
 - The arrow head is a filled triangle in the colour of the line, with its
-  tip at the `arrow` point of the `LinePlace`, 7.5 units long and 8.4
-  units wide ([The places: lines](/spec/08b-places-lines.md)). For
+  tip at the `arrow` point of the `LinePlace`, 7.5 points long and 8.4
+  points wide ([The places: lines](/spec/08b-places-lines.md)). For
   `down`: `M x y l −4.2 −7.5 h 8.4 Z`; for `up`: `M x y l −4.2 7.5 h 8.4 Z`;
   for `right`: `M x y l −7.5 −4.2 v 8.4 Z`.
 - The title of a line is `<label of from> uses <label of to> — exact` (or

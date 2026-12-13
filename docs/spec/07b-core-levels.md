@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: levels"
 description: "Specifies the levels of the map, how a relation shows on a level, the boxes and the lines of each level, the picture that the places need, the data of a level for the views, where the page starts, and the neighbours of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file specifies the levels of the map and what the core gives for each
@@ -27,7 +27,9 @@ of the views (see [The interactive page](/spec/12a-interactive-page.md) and
 - The **chain** of a part P is P and each part that contains P. The chain
   of level 1 is empty.
 - A **code part** is a part whose kind is not a kind of data store.
-- **Now** is the map data of the tree that the command reads. The
+- **Now** is the map data of the tree that the command reads
+  ([The words](/spec/01b-words.md)); for `open` and `share`, the working
+  folder. The
   **compared map** is the map data of the compared point (see
   [The change view: the compared point](/spec/13a-compared-point.md)). The committed map has no
   compared map.
@@ -256,7 +258,7 @@ Neighbour  { part, exact, direct: Relation | null, insideCount }
    found (D48).
 2. The **indirect walk** goes on the lines of now of the same level, the
    same graph as the impact view on that level (see
-   [The core: the change](/spec/07c-core-change.md)). Start at S with depth
+   [The core: the impact](/spec/07d-core-impact.md)). Start at S with depth
    0. Visit the parts in rounds: in round k, each part that a line of now
    reaches from a part of depth k − 1 (from → to for `uses`, to → from for
    `usedBy`) and that has no depth yet gets depth k.

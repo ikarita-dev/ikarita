@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:31:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -67,8 +67,8 @@ Warning     { code, message }
       "new": 1,
       "changed": 2,
       "deleted": 1,
-      "unchanged": 28,
-      "parts": 33,
+      "unchanged": 30,
+      "parts": 31,
       "codeParts": 29,
       "noDescription": 5
     },
@@ -101,9 +101,14 @@ counts    { same, different, missing, extra, foreign }
 
 - `current` is true exactly when the exit code is 0. `noMap` is true in
   the case "no map yet" of `check`.
-- `files` holds only the files in a group, sorted by `path`.
-- `version.map` is `x-ikarita-version` of the README in the folder;
-  `version.tool` is the version of the tool.
+- `files` holds only the files in a group, sorted by `path`. With no map
+  yet, `files` holds each map file that the code gives, each in the group
+  `missing`.
+- `counts` are the numbers of the files of each group in `files`; `same`
+  is the number of map files with equal bytes (0 with no map yet).
+- `version.map` is `x-ikarita-version` of the README in the folder, or
+  null when there is no README (no map yet); `version.tool` is the version
+  of the tool.
 - `hooks` and `hooksMissing` are those of `map`.
 
 ## open
@@ -123,6 +128,24 @@ open { mode, page, bytes, browser, repository, commit, uncommitted, start,
 | `repository`, `commit`, `uncommitted`, `start`, `compared` | the values of the snapshot, with their shapes ([Sharing](/spec/14a-sharing.md)); `commit` is `{ id, date }` or null |
 | `comparedWords` | the words of the compared point ([The compared point](/spec/13a-compared-point.md)), as line 3 of the text output |
 | `lookRecorded` | true when the look was recorded; false with `--out` and when the record failed |
+
+## hook
+
+```text
+hook { event, files: [FileAction], replaced, warnings: [Warning] }
+replaced { old, new }              // full hashes; null when no commit was replaced
+```
+
+- `event` is the event of the call, or the word that was given in its
+  place; with no event, null.
+- `files` holds each map file that the hook wrote or deleted, with the
+  `action` `new`, `changed` or `deleted`, sorted by `path`; `[]` when it
+  wrote nothing or stopped.
+- A failure of the hook is the item `hook-failed` (or
+  `commit-not-replaced`) of `warnings`, never the error object. The exit
+  code stays 0 (D73).
+- `--json` can be at any place in the arguments; git never gives an
+  argument `--json` to a hook, and the hook script never adds it.
 
 ## skill
 
@@ -146,9 +169,11 @@ column "Text" is the whole line. The JSON `message` is the same text
 without `ikarita: `. Each text that names a command writes it in double
 quotes. A hook prints its failure in one form ("The messages of the
 hook").
-Values in `<…>` are filled in; paths are from the root. "Detail" means
+Values in `<…>` are filled in. "Detail" means
 the detail lines of the common rules. The exit code of each error is 2; a
-warning and a note change no exit code.
+warning and a note change no exit code. Each line of a warning or a note
+is one item of `warnings` in the JSON result, with its code (`10a`).
+Paths are from the root, except the absolute paths of `10a`.
 
 ## The common errors
 
@@ -171,7 +196,8 @@ warning and a note change no exit code.
 ## The errors of the readers
 
 These are the errors of [The reader boundary](/spec/03a-reader-boundary.md).
-`map`, `check`, `open` and `share` give them for the map of now.
+`map`, `check`, `open` and `share` give them for the map of now; `hook`
+gives them as `hook-failed`.
 
 | Code | When | Reason | Repair |
 | --- | --- | --- | --- |
@@ -182,7 +208,7 @@ These are the errors of [The reader boundary](/spec/03a-reader-boundary.md).
 | `broken-manifest` | `go list -m` refuses a `go.mod` ([The Go reader](/spec/05a-go-reader.md)) | `<path>: "go list -m" refused it` | `Repair the file, then run the command again.` Detail: the standard error of `go`. |
 | `broken-manifest` | a Wrangler file ([The Wrangler reader](/spec/06a-wrangler-reader.md)) | `<path>:<line>: <message of 06a>`, or `<path>: <message of 06a>` when the line is null | `Repair the file, then run the command again.` |
 | `command-failed` | `CommandFailed` | `"<command>" failed in <folder>: <first line of its message>` (`<folder>` is `the root of the repository` for `.`; a time-out gives the message of [The command runner](/spec/03e-command-runner.md); output that is not JSON gives `its output is not valid JSON`) | `Run the command again; if it fails again, run "<command>" in that folder to see why.` Detail: the other lines. |
-| `same-stable-name` | `SameStableName` ([The stable names](/spec/02d-stable-names.md)) | `two parts have the stable name <name>: <place> and <place>` (each place `<path>:<line>`; more than two joined with `, ` and a last ` and `) | `Rename the folder or the file of one of them, then run the command again.` |
+| `same-stable-name` | `SameStableName` ([The stable names](/spec/02d-stable-names.md)) | `two parts have the stable name <name>: <place> and <place>` (each place `<path>:<line>`, or `<path>` when its line is null; more than two joined with `, ` and a last ` and `) | `Rename the folder or the file of one of them, then run the command again.` |
 | `nothing-to-map` | `NothingToMap` ([The core](/spec/07a-core-map.md)) | `found no Cargo.toml, go.mod or Wrangler file in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with ".")` | `ikarita v0 maps Rust and Go code.` |
 
 The row of `broken-manifest` comes from the `BrokenManifest` of the
@@ -251,7 +277,7 @@ The texts of [The skill](/spec/15-skill.md), copied exactly:
 
 | Code | Kind | When | Text |
 | --- | --- | --- | --- |
-| `no-home` | error | `HOME` is not set and no `--dir` | `ikarita: HOME is not set. Give the folder with --dir <folder>.` |
+| `no-home` | error | `HOME` is not set and no `--dir`; with `--json`, the result is the error object with this code | `ikarita: HOME is not set. Give the folder with --dir <folder>.` |
 | `skill-foreign` | error (one target) | a different `SKILL.md` | `ikarita: did not write <path>: a different SKILL.md is there. Move it, or install with --dir <folder>.` |
 | `skill-not-file` | error (one target) | a link or not a regular file | `ikarita: did not write <path>: it is not a regular file.` |
 | `skill-write-failed` | error (one target) | the write fails | `ikarita: could not write <path> (<system message>).` |
@@ -290,6 +316,7 @@ happens; this table owns the codes and the texts, and `14c` copies them.
 | D59 | The errors of the readers |
 | D68 | check |
 | D70 | map (`setup`) |
+| D57, D73 | hook |
 | D73, D120 | The messages of the hook |
 | D121 | map (`hooks`); The messages of map and check (`hooks-missing`) |
 | D71 | The messages of map and check |

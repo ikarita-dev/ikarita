@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -12,16 +12,10 @@ specifies the rules that each command obeys. The main users of the tool
 are coding agents and git hooks, so each command runs with no question,
 fails fast with a message that says what to do, and can print JSON.
 
-[The commands: map and check](/spec/10b-commands-map-check.md) and
-[The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md)
-specify each command, with its help text.
-[The commands: JSON and messages](/spec/10d-commands-output.md) specifies
-the JSON result of each command and the table of all messages;
-[The commands: tests](/spec/10e-commands-tests.md) gives the tests. The
-hooks are in [Freshness: the hooks](/spec/11a-freshness-hooks.md), the
-setup and the check of the hooks in
-[Freshness: the setup](/spec/11b-freshness-setup.md), and the versions in
-[Freshness: the CI job and the versions](/spec/11c-freshness-ci.md).
+`10b` and `10c` specify each command, with its help text; `10d` gives
+the JSON results and the table of all messages; `10e` gives the tests
+(links in "Related"). The hooks, the setup and the versions are in `11a`,
+`11b` and `11c`.
 
 # The commands
 
@@ -52,12 +46,19 @@ D84). There is no MCP server in v0 (D57).
 2. Each git call of a command runs as `git -C <root> …`. The tool reads git
    only with the `git` command.
 3. Each path that a command prints, in text or in JSON, is relative to the
-   root, with `/`, for example `docs/ikarita/README.md`. Three paths are
-   absolute: the page of `open`, the file of `open --out` in JSON, and
-   the file of `skill`.
+   root, with `/`, for example `docs/ikarita/README.md`. These paths are
+   absolute: the page of `open`; the file of `open --out` in JSON; each
+   path of `skill` and of its messages (`skill-foreign`, `skill-not-file`,
+   `skill-write-failed`, `skill-outdated`); the record of shares
+   (`shares-damaged`); a hook file outside the worktree (`hooks-missing`,
+   `hooks-not-installed`).
 4. Outside the working folder of a git repository (also in a bare
    repository and inside the `.git` folder), the command stops with the
    error `not-a-repository`, exit 2.
+5. A place with a line is written `<path>:<line>`. A place whose line is
+   null is written `<path>`, with no `:<line>`.
+6. Each date in a line of text that a command prints is `YYYY-MM-DD`, in
+   UTC. A JSON value keeps the form that its file gives.
 
 ## The version of git
 
@@ -88,14 +89,16 @@ Before its first other git call, a command that needs a repository runs
 - A command never asks a question and never reads standard input. It
   never waits for a person. So a command that is given all its arguments
   always runs to its end, in a terminal, in a hook, in CI and for an agent.
-- `map`, `check`, `open` and `share`, in a repository that uses ikarita
-  (`docs/ikarita/README.md` exists), do two steps first: they repair the
-  setup (the git hooks of ikarita and the merge setting, D70), then they
-  check that the hooks of the repository call `ikarita hook` (D121). For
-  each event whose hook does not call it, they print the warning
-  `hooks-missing` with the exact line to add, at each run (D121).
-  `map --dry-run` does only the check. `hook`, `skill`, `unshare` and
-  `share --list` do neither. A failure of the repair is a warning; the
+- A repository **uses ikarita** when `docs/ikarita/README.md` exists and
+  has the key `x-ikarita-format`. Each command that runs inside such a
+  repository (`map`, `check`, `open`, `share`) does two steps first: it
+  repairs the setup (the git hooks of ikarita and the merge setting,
+  D70), then it checks that the hooks of the repository call
+  `ikarita hook` (D121). For each event whose hook does not call it, it
+  prints the warning `hooks-missing` with the exact line to add, at each
+  run (D121). `map --dry-run` does only the check. `hook` does neither. A
+  command with no repository (`skill`, `unshare`, `share --list`) does
+  nothing with the hooks. A failure of the repair is a warning; the
   command goes on. The steps and the lines are in
   [Freshness: the setup](/spec/11b-freshness-setup.md).
 - When `CI` or `GITHUB_ACTIONS` is `true`, no command repairs or checks
@@ -108,9 +111,8 @@ Before its first other git call, a command that needs a repository runs
 - **Standard error** holds each error, warning and note. Each line of an
   error, a warning or a note starts with `ikarita: `. A line of the result
   never starts with `ikarita: `.
-- Standard error has the same lines with and without `--json`. So a person
-  sees the same messages, and an agent can read JSON from standard output
-  only.
+- Standard error has the same lines with and without `--json`. So a
+  person sees the same messages, and an agent reads only standard output.
 - **An error** is one line: what happened, and what to do, in one or two
   short sentences in plain words. After it, a command can print detail
   lines, each with two spaces at the start: the standard error of `cargo`,
@@ -147,16 +149,17 @@ the map of the code: then it does not know if the map is current.
 
 # JSON output
 
-Each command except `hook` takes `--json` (D57).
+Each command takes `--json` (D57), also `hook`.
 
 1. With `--json`, standard output holds exactly one JSON document, for a
    success and for an error. It holds nothing else.
 2. The document is one object with exactly one key. For a success, the key
    is the result of the command: `map`, `check`, `open`, `skill`, `share`,
-   `shares` (`share --list`) or `unshare`. For an error, the key is
-   `error`. One exception: `skill` has independent targets, so it gives
-   its result also when one target fails, with exit 2
-   ([The skill](/spec/15-skill.md)).
+   `shares` (`share --list`), `unshare` or `hook`. For an error, the key
+   is `error`. Two exceptions: `skill` has independent targets, so it
+   gives its result also when one target fails, with exit 2
+   ([The skill](/spec/15-skill.md)); `hook` always gives its result, and
+   its failure is an item of `warnings`.
 3. The error object is the same for each command:
 
 ```json
@@ -176,8 +179,9 @@ Each command except `hook` takes `--json` (D57).
   `ikarita: `. `details` is the list of the detail lines, without their
   two spaces; `[]` when there are none.
 - Each result object has the key `warnings`: a list of
-  `{ "code", "message" }`, one for each warning line, in the order of the
-  lines; `[]` when there are none.
+  `{ "code", "message" }`, one for each line of a warning or a note on
+  standard error, in the order of the lines; `[]` when there are none.
+  A note is an item of `warnings` too.
 - The form of the bytes is the form of
   [The map data](/spec/02c-map-data.md) ("Order and form"): UTF-8, two
   spaces of indent for each level, the keys in the fixed order of their
@@ -240,7 +244,7 @@ Options:
   -h, --help         Show this help; "ikarita <command> --help" for a command
   --version          Show the version
 
-Each command except hook takes --json: one JSON document on standard output.
+Each command takes --json: one JSON document on standard output.
 Exit codes: 0 success, 1 check found an old map, 2 an error.
 
 Examples:

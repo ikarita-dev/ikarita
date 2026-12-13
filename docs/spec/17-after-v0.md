@@ -4,12 +4,13 @@ title: "ikarita v0 spec — after v0, and the doors that stay open"
 description: "Names each thing that comes after v0, so that a builder does not build it, and the door that the design of v0 keeps open for each; lists what is out of scope of ikarita and the rules that protect the doors."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:31:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:05:07+09:00" }
 ---
 
 This file names each thing that is after v0. A builder of v0 must not
 build it, and must not close its door. For each thing it gives the
-decision that names it and the door: what the design of v0 does so that
+decision that names it as later, or "named as later during the design"
+when no decision says it, and the door: what the design of v0 does so that
 the thing can come later with no break.
 
 Nothing in this file is designed for after v0. The file gives no order
@@ -59,14 +60,14 @@ Each new kind is format + 1, and is added by a reader
 
 | Thing | What it is | Named by | The door that v0 keeps open |
 | --- | --- | --- | --- |
-| Interfaces as boxes | One box for each interface type of a part ("REST API", "MCP server", "CLI") | D33 | v0 lists each entry point with its interface type (D33, D111). The boxes can be made from these lists with no new reader. |
-| Actors | A box in front of an interface ("Browser", "Agent", "Terminal") | D33 | A fixed rule from the interface type, which v0 already has. |
+| Interfaces as boxes | One box for each interface type of a part ("REST API", "MCP server", "CLI") | named as later during the design | v0 lists each entry point with its interface type (D33, D111). The boxes can be made from these lists with no new reader. |
+| Actors | A box in front of an interface ("Browser", "Agent", "Terminal") | named as later during the design | A fixed rule from the interface type, which v0 already has. |
 | Tables | The tables inside a data store, from `CREATE TABLE` in the migration files | D39, D45 | A data store can later contain parts. In v0 the migration files are only files of the part whose folder holds them. |
 | External services | A payment service, an email service | D33 | The map says `external services and databases outside Cloudflare` in "What the map did not look for" (D46). Such a part would come from a pattern, with a mark that it is not exact. |
-| Pages as parts | Templates, grouped | D33 | v0 lists each page on the part that owns it, with its place (D33, D106). |
-| Databases outside Cloudflare | From database libraries, a migration folder, a Compose file | D33 | The same entry of "What the map did not look for". The data stores of v0 come only from the Wrangler reader; a new reader can give more. |
+| Pages as parts | Templates, grouped | named as later during the design | v0 lists each page on the part that owns it, with its place (D33, D106). |
+| Databases outside Cloudflare | From database libraries, a migration folder, a Compose file | named as later during the design | The same entry of "What the map did not look for". The data stores of v0 come only from the Wrangler reader; a new reader can give more. |
 | Deployment units | A Compose service, an environment, a cron trigger | D39 | The facts of a data store keep its environments (D35). |
-| Go packages as a tree | The Go packages of a Go module in a tree by their folders | D31 | The stable name `go-package:<package folder>` holds the whole folder ([The stable names](/spec/02d-stable-names.md)). A tree changes `parent` and the files of the pages, never a stable name, so the change view still compares. |
+| Go packages as a tree | The Go packages of a Go module in a tree by their folders | named as later during the design | The stable name `go-package:<package folder>` holds the whole folder ([The stable names](/spec/02d-stable-names.md)). A tree changes `parent` and the files of the pages, never a stable name, so the change view still compares. |
 | The function level | Functions inside a module | D9 | Each kind has its own prefix in the grammar of stable names. A function can get a new kind below `module`, with a name after the module path. |
 
 ## Relations
@@ -89,7 +90,7 @@ Each new kind is format + 1, and is added by a reader
 | A reader as an outside program | A reader that is not inside the binary | D75 | The boundary is data: `Facts` has a JSON form with the field names of the boundary ([The reader boundary](/spec/03a-reader-boundary.md)). It needs an answer for safety first, because the hook runs the tool at each commit (D75). |
 | Other languages | Readers for other languages, also the HTML, JavaScript and CSS pages of the brief, and Rails, Next.js and Python | D17, D74–D79 | A reader is the boundary. A contributor adds a reader with the steps of [Adding a reader](/spec/03b-example-repositories.md): it goes after the readers of v0 in the fixed list, and all old examples must still pass. |
 | Patterns for other frameworks | The entry points of a framework that v0 does not read | D79, D106 | A pattern is a small unit inside a reader, with its own example ([The patterns](/spec/03c-patterns.md)). The general entry `entry points of frameworks with no pattern` says so. |
-| Routes of `worker::Router` | The routes that a Worker declares with `worker::Router` | D106 | v0 reads the `#[event]` handlers of a Worker only; the map says `routes of worker::Router` ([The Rust patterns](/spec/04d-rust-patterns.md)). A new pattern adds them, with the interface type `rest`. |
+| Routes of `worker::Router` | The routes that a Worker declares with `worker::Router` | named as later during the design | v0 reads the `#[event]` handlers of a Worker only, a rule of the spec; the map says `routes of worker::Router` ([The Rust patterns](/spec/04d-rust-patterns.md)). A new pattern adds them, with the interface type `rest`. |
 | UTCP patterns | The entry points of UTCP | D106 | UTCP has no fixed pattern, so v0 has none, and the map says `UTCP entry points` (D106). The interface type `utcp` is already in the closed list (D111), so a pattern adds no new value. |
 | MCP and UTCP in Go | The MCP tools and UTCP entry points of a Go package | D106 | v0 has no such Go pattern ([The Go patterns](/spec/05c-go-patterns.md)). The interface types exist. |
 | A pattern as data | A pattern written as data, not as code | D79 | Each pattern gets the parsed files of one unit and gives items with a label and a place ([The patterns](/spec/03c-patterns.md)). That interface does not depend on how the pattern is written. |
@@ -99,10 +100,10 @@ Each new kind is format + 1, and is added by a reader
 | Thing | What it is | Named by | The door that v0 keeps open |
 | --- | --- | --- | --- |
 | An MCP server | A thin layer for agents on the same binary | D57 | Each command can print JSON (D57). `ikarita map --json --dry-run` gives the whole map data, with `format`. |
-| An editor extension | The map inside an editor | D57 | The same JSON, and the page of `open`, which works with each editor. |
-| A mode of `open` that refreshes | The page shows the new map when the code changes | D61 | The view and the data are separate: the page reads its data from one block, and the share service uses the same view with no data (D84). |
+| An editor extension | The map inside an editor | named as later during the design | The same JSON, and the page of `open`, which works with each editor. |
+| A mode of `open` that refreshes | The page shows the new map when the code changes | named as later during the design | The view and the data are separate: the page reads its data from one block, and the share service uses the same view with no data (D84). |
 | Export to other tools | A model for LikeC4, Structurizr or another viewer | D27 | The map data has one documented format with a version ([The map data](/spec/02c-map-data.md)). An export reads it. |
-| A hook of an agent tool | A hook of an agent tool (for example Claude Code) that runs `map` | D67 | `ikarita map` works with no git hook. Such a hook only calls it. |
+| A hook of an agent tool | A hook of an agent tool (for example Claude Code) that runs `map` | named as later during the design | `ikarita map` works with no git hook. Such a hook only calls it. |
 | How ikarita keeps improving | The loop that finds the improvements | D20 | Not designed. v0 gives the inputs: the skill is inside the binary, so one new version improves both (D60); the map names each gap in "What the map did not look for" (D46); an example repository is the unit of a contribution (D77, D79). The tool uses the network only for `share` and `unshare` (D84), so a loop must never send data from the computer of a developer by itself. |
 
 ## Freshness
@@ -110,7 +111,7 @@ Each new kind is format + 1, and is added by a reader
 | Thing | What it is | Named by | The door that v0 keeps open |
 | --- | --- | --- | --- |
 | A CI job file for other hosts | A job file for a host that is not GitHub | D107 | `ikarita check` is the whole guard (D68). Each CI that installs the tool in the version of the map and runs `check` works ([Freshness: the CI job and the versions](/spec/11c-freshness-ci.md)). |
-| A repair by CI, as an option | CI commits the new map, for teams that merge only on GitHub | D68 | v0 CI does not repair (D68). The repair `ikarita map` and one commit works on each computer. |
+| A repair by CI, as an option | CI commits the new map, for teams that merge only on GitHub | named as later during the design | v0 CI does not repair (D68). The repair `ikarita map` and one commit works on each computer. |
 | A hook after a rebase | The map is made again after each pick of a rebase | D107, D120 | In a rebase `post-commit` does nothing, and the hook never replaces a commit there (D120, [Freshness: the hooks](/spec/11a-freshness-hooks.md)); the guard catches an old map. Each run of the tool repairs the hooks, so a new version can add a hook with no step for the developer (D70). With `core.hooksPath`, the check of the hooks names each line to add (D121, [Freshness: the setup](/spec/11b-freshness-setup.md)). |
 
 ## The interactive page
@@ -121,16 +122,16 @@ Each new kind is format + 1, and is added by a reader
 | "May be affected" in the tree | The mark in the rows of the tree | D107 | The tree of v0 shows new, changed and removed. The change data already has the mark for each part. |
 | A narrow window | A layout for a window under 1280 × 800 | D107 | The page of v0 has a minimum width ([The interactive page](/spec/12a-interactive-page.md)). |
 | The font file inside the page | Inconsolata inside the page | D98, D107 | The page names the font and uses the monospace font of the computer when it is not installed (D98). |
-| Clearer words for "used by" and "uses" | Words that a reader understands faster | D47 | The words are in the view only; the map data has no word. |
+| Clearer words for "used by" and "uses" | Words that a reader understands faster | named as later during the design | The words are in the view only; the map data has no word. |
 
 ## Sharing
 
 | Thing | What it is | Named by | The door that v0 keeps open |
 | --- | --- | --- | --- |
-| The private link for a company team | A link that only the signed-in members of one team can open | D90 | Each share is one item with its own identifier, and the form of the link does not change (D90). A check of the reader can be added at the routes that give a share, with no change of the link, the lock or the tool ([The share service](/spec/14b-share-service.md)). It needs accounts, teams, a database and a sign-in (D90). |
-| A link to the current state of a branch | A link that always shows the newest map of a branch | D80 | A link of `/s/` always opens a fixed snapshot (D80), and its meaning never changes. A live link needs an owner, so an account, and a different form of address. |
+| The private link for a company team | A link that only the signed-in members of one team can open | D90 | Each share is one item with its own identifier, and the form of the link does not change (D90). A check of the reader can be added at the routes that give a share, with no change of the link, the lock or the tool ([The share service: safety and own hosting](/spec/14f-share-service-safety.md)). It needs accounts, teams, a database and a sign-in (D90). |
+| A link to the current state of a branch | A link that always shows the newest map of a branch | named as later during the design | A link of `/s/` always opens a fixed snapshot (D80), and its meaning never changes. A live link needs an owner, so an account, and a different form of address. |
 | Comments and live work together | People write comments on a shared map | D23 | v0 sharing is read-only (D23). The share service has no account and no database in v0 (D86). |
-| A stricter limit of requests | One limit over all locations of Cloudflare | D86 | The limits are rate limiting bindings ([The share service](/spec/14b-share-service.md)). A Durable Object can replace them with no change of the API. |
+| A stricter limit of requests | One limit over all locations of Cloudflare | named as later during the design | The limits are rate limiting bindings ([The share service](/spec/14b-share-service.md)). A Durable Object can replace them with no change of the API. |
 
 ## Platforms and scale
 
@@ -166,7 +167,7 @@ each one exactly.
 | The snapshot has `snapshot`, which goes up at each change of the snapshot. | [Sharing](/spec/14a-sharing.md) |
 | The layout of the locked bytes is `IKS1`. A change is a new layout (`IKS2`), and the view of a version unlocks each layout that it can write. | [The lock](/spec/14d-share-lock.md) |
 | The share service has the API version 1. A change is `/api/v2/`, and version 1 keeps working. The view of each released version is kept and never changed (D84). | [The share service](/spec/14b-share-service.md) |
-| The form of the link is `<service>/s/<id>#k=<key>&<position>` (D88, D90). | [The share service](/spec/14b-share-service.md) |
+| The form of the link is `<service>/s/<id>#k=<key>&<position>` (D88, D90). | [Sharing: the snapshot and the link](/spec/14a-sharing.md) |
 | The page ignores an unknown key of the position and shows the structure view for an unknown view. | [The position](/spec/12f-page-position-keys.md) |
 | A stable name contains no name of the product, and has a prefix for each kind. | [The stable names](/spec/02d-stable-names.md) |
 | The map data holds machine values; the words are only in the views. | [The parts](/spec/02a-parts.md) |
@@ -187,14 +188,14 @@ each one exactly.
 | D20 | Forms of the tool and agents |
 | D23, D80, D86, D90 | Sharing |
 | D24, D26 | Out of scope of ikarita |
-| D27, D57, D61 | Forms of the tool and agents; Out of scope of ikarita |
+| D27, D57 | Forms of the tool and agents; Out of scope of ikarita |
 | D29, D37, D38, D39 | Views |
 | D30, D62 | The rules that protect the doors |
 | D31, D33, D35 | Parts |
 | D34, D45, D46, D48 | Relations |
 | D68, D70, D107, D120, D121 | Freshness |
 | D84, D88, D113 | The rules that protect the doors |
-| D98, D107, D47 | The interactive page |
+| D98, D107 | The interactive page |
 | D106, D111 | Sources and readers |
 | D108 | Platforms and scale |
 
@@ -212,5 +213,7 @@ each one exactly.
 - [The repository of ikarita](/spec/16a-repository.md)
 - [The position](/spec/12f-page-position-keys.md)
 - [The share service](/spec/14b-share-service.md)
+- [The share service: safety and own hosting](/spec/14f-share-service-safety.md)
+- [Sharing: the snapshot and the link](/spec/14a-sharing.md)
 - [The lock](/spec/14d-share-lock.md)
 - [The skill](/spec/15-skill.md)

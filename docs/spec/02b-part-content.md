@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -137,6 +137,9 @@ steps:
    - the next character is a space or the end of the text (after any `)`,
      `"` or `'` that follows the sign);
    - the next character after the spaces is not a lowercase letter;
+   - "the word before the sign" is the text between the last space before
+     the sign (or the start of the text) and the sign, without a leading
+     `(`, `"` or `'`;
    - for `.`: the word before it is not one letter, and it is not one of
      the abbreviations `e.g`, `i.e`, `etc`, `vs`, `cf`, `approx`, `incl`,
      `no`, `fig`, `mr`, `mrs`, `dr`, `st` (compared in lowercase).
@@ -265,10 +268,12 @@ The core computes `files`. A reader gives only three facts for it (see
      [Freshness: the CI job](/spec/11c-freshness-ci.md));
    - the files in `notOwned`: the files of tests, examples, benchmarks
      and build scripts (D35), which each reader lists;
-   - each file in a skipped folder: a folder of the list of skipped
-     folders in [The reader boundary](/spec/03a-reader-boundary.md)
+   - each file in a skipped path: a path with a folder of the list of
+     skipped folders in [The reader boundary](/spec/03a-reader-boundary.md)
      (`testdata`, `node_modules`, `target`, `vendor`, or a name that
-     starts with `.`);
+     starts with `.`), except a file inside the module folder of a module
+     (for example `src/target/` of the module `target`): such a file is
+     not skipped;
    - each file whose name starts with `.`;
    - each markdown file (`.md`, `.mdx`);
    - the lock files `Cargo.lock` and `go.sum`.

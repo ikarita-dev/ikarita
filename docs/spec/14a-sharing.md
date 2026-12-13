@@ -4,19 +4,20 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:31:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:01:53+09:00" }
 ---
 
-This file is the first of five files on sharing. It specifies the two ways
+This file is the first of six files on sharing. It specifies the two ways
 to share a map, the snapshot (the one JSON document that the page draws),
 and the form of a shared link. The other files:
 
 | File | Subject |
 | --- | --- |
-| [The share service](/spec/14b-share-service.md) | the service: API, storage, expiry, limits, views, own hosting |
+| [The share service](/spec/14b-share-service.md) | the service: API, time, storage, expiry, limits, views |
 | [Sharing: the commands](/spec/14c-share-commands.md) | `ikarita share`, the local record, `ikarita unshare`, `share --list` |
 | [Sharing: the lock](/spec/14d-share-lock.md) | the lock of a snapshot, byte for byte, and its test vector |
 | [Sharing: the shared page](/spec/14e-shared-page.md) | what the browser does with a link, the messages, the safety of the pages |
+| [The share service: safety and own hosting](/spec/14f-share-service-safety.md) | the log, what an operator can see, abuse, a service of a company |
 
 This file does not specify the content of the pieces that a snapshot holds:
 the map data is in [The map data](/spec/02c-map-data.md), the places in
@@ -127,10 +128,14 @@ SnapshotLevel { open: string | null, places: LevelPlaces, data: Level }
   `shallow`, `no-commit` or `failed` (the cases of
   [The compared point](/spec/13a-compared-point.md); `failed` is "the map
   of the compared point failed"). `commit` is the full compared commit
-  (null for `first-commit`, `shallow` and `no-commit`); `time` is the time
-  of the look for `look`, else null; `since` is the text of `--since` for
-  `since`, else null; `message` is the one-line message for `failed`, else
-  null. The page makes the words of `13a` from these values.
+  (null for `first-commit`, `shallow` and `no-commit`). `time` is the time of the case, as
+  [The compared point](/spec/13a-compared-point.md) defines it for each
+  case (the time of the look, or the author date of the compared commit),
+  in the form of `made`; for `failed`, the author date of the compared
+  commit; null for `first-commit`, `shallow` and `no-commit`. `since` is the text of
+  `--since` for `since`, else null; `message` is the one-line message for
+  `failed`, else null. The page makes the words of `13a` from these
+  values, and shows `time` as "the full time" of `13a`.
 - With `--since <revision>`, the case is `since` (D80). Else it is the
   default rule of `13a`. The "last looked" marker of the person who opens
   the page is never used (D80).
@@ -147,6 +152,11 @@ byte order mark, two spaces of indent, keys in the order of the listings,
 each key always present, LF line ends, one LF at the end. A program that
 reads a snapshot (the view) refuses a value of `snapshot` that it does not
 know, and a value of `now.format` that it does not know.
+
+These bytes are the snapshot, also the plain text that `share` locks. The
+snapshot itself never escapes `<`. Only the embedding of the snapshot in
+the data block of an HTML page writes each `<` as `<`
+([The interactive page](/spec/12a-interactive-page.md) owns that rule).
 
 Each change of the shape or of the meaning of the snapshot adds 1 to
 `snapshot`. A change of the map data adds 1 to `now.format` and also to
@@ -223,7 +233,11 @@ A valid address:
 3. can be `http://` only when the host is `localhost`, `127.0.0.1` or
    `[::1]`, for a local test of the service.
 
-The host is written in lowercase. Each other address stops the command
+The tool normalises a valid address: the host is written in lowercase,
+and the default port is removed (`:443` with `https`, `:80` with `http`).
+So `https://IKARITA.dev:443/` is `https://ikarita.dev`. The tool uses the
+normalised address everywhere: in the request, in the check of `url`, in
+the local record and in the output. Each other address stops the command
 with the message
 `ikarita: the address of the share service is not valid: <address>. Use https://<host>, or http://localhost:<port> for a local test.`
 
@@ -247,7 +261,9 @@ with the message
    tracked file or a new file that is not ignored, and false after a
    change only under `docs/ikarita/`.
 5. Each form of address of "The address of the service": the valid ones
-   and the refused ones (`http://example.com`, a path, a user).
+   and the refused ones (`http://example.com`, a path, a user); the
+   normalised form of `https://IKARITA.dev:443/` and of
+   `http://localhost:80` (`https://ikarita.dev`, `http://localhost`).
 
 # Decisions covered
 

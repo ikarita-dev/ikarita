@@ -1,13 +1,13 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the share service"
-description: "Specifies the share service of ikarita v0: the Worker and its bucket, the API version 1, the stored object, expiry, limits, the view of each released version, safety, what an operator can see, hosting your own service, and the tests."
+description: "Specifies the share service of ikarita v0: the Worker and its bucket, the API version 1, the time of the service, the stored object, expiry, limits, the view of each released version, the licence notice, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:01:07+09:00" }
 ---
 
-This file is the second of five files on sharing. It specifies the share
+This file is the second of six files on sharing. It specifies the share
 service: the service that stores locked snapshots and gives the view for a
 shared link. It cannot read a snapshot (D83).
 
@@ -15,7 +15,9 @@ The link is in [Sharing: the snapshot and the link](/spec/14a-sharing.md). The l
 [Sharing: the lock](/spec/14d-share-lock.md). The commands are in
 [Sharing: the commands](/spec/14c-share-commands.md). The shared page, the safety rules of
 the view, the headers of each answer and the pages of the service are in
-[Sharing: the shared page](/spec/14e-shared-page.md).
+[Sharing: the shared page](/spec/14e-shared-page.md). The log, what an
+operator can see, abuse and own hosting are in
+[The share service: safety and own hosting](/spec/14f-share-service-safety.md).
 The crate of the service in the workspace is in
 [The repository of ikarita](/spec/16a-repository.md); the steps of a
 release are in [The tests and the release](/spec/16b-tests-release.md).
@@ -28,16 +30,38 @@ release are in [The tests and the release](/spec/16b-tests-release.md).
   (D83, D86).
 - The static files of the views and of the site, bound as `ASSETS`, with
   `run_worker_first = true`, so that each request goes through the Worker
-  and the Worker sets each header in one place.
+  and the Worker sets each header in one place, and with
+  `html_handling = "none"`, so that the assets never redirect or drop
+  `.html` from a path: `/v/<v>/view.html` is served as it is.
 - Three rate limiting bindings: `POST_LIMIT`, `READ_LIMIT`, `ALL_POSTS`
   ("Limits").
 - One cron trigger: `17 3 * * *` (each day at 03:17 UTC; cron triggers run
   in UTC).
-- One variable, `REPORT_ADDRESS` ("Abuse").
+- One variable, `REPORT_ADDRESS`
+  ([The share service: safety and own hosting](/spec/14f-share-service-safety.md)).
+  Only `[env.test]` sets a second variable, `TEST_NOW_OFFSET` ("The time
+  of the service").
 - The code is in the repository of ikarita, with its licence (D63, D87).
 
 The identifier needs random bytes in the Worker: `getrandom` with its
-`wasm_js` back end (the random source of the Workers runtime).
+`wasm_js` back end (the random source of the Workers runtime). The file
+`share-service/.cargo/config.toml` sets the `rustflags` that `getrandom`
+needs to select `wasm_js` for `wasm32-unknown-unknown`. The builder
+verifies the exact flag in the documentation of the version of
+`getrandom` that `Cargo.lock` holds.
+
+## The time of the service
+
+The Worker takes the time from one function only: the current time of the
+runtime, in whole seconds, UTC, plus `TEST_NOW_OFFSET` seconds. With no
+`TEST_NOW_OFFSET`, the offset is 0. `TEST_NOW_OFFSET` is a whole number,
+which can be negative; another value is an error of the configuration,
+and each request answers `500`, `server-error`. Only the `[env.test]`
+section of `wrangler.toml` sets it (`TEST_NOW_OFFSET = "0"`), so the
+deployed service never has it. A test that needs a different time starts
+the service with `wrangler dev --env test --var TEST_NOW_OFFSET:<seconds>`.
+Each rule of this file that says "the time of the service" uses this
+function.
 
 # The API, version 1
 
@@ -60,6 +84,11 @@ The routes, with no other route:
   the code `api-unknown`; another path elsewhere is the page `not-found`.
 - The pages `not-found`, `stopped` and `service-error` are HTML pages with
   the words of [Sharing: the shared page](/spec/14e-shared-page.md).
+  `cargo xtask view` writes each one to `assets/site/<name>.html`. The
+  file `stopped.html` holds the token `{{DATE}}` in place of `<date>`.
+  The Worker replaces it with the date of `expires` as `YYYY-MM-DD`
+  (UTC), escaped as text (`&`, `<`, `>`, `"` and `'` as entities). No
+  other page has a token.
 - Each error of the API is JSON with `Content-Type: application/json`:
 
 ```json
@@ -90,10 +119,10 @@ Then:
    `expires` = `created` + days × 86400 seconds. The time of the service
    decides, never the time of the computer of the developer.
 2. Make the identifier: 16 random bytes as base64url with no padding.
-3. `put("shares/<id>", body, { onlyIf: { etagDoesNotMatch: "*" },
-   httpMetadata: { contentType: "application/octet-stream" },
-   customMetadata })`. When the condition fails (the key exists), go to
-   step 2; after 3 failures, `500`, `server-error`.
+3. `put("shares/<id>", body, { httpMetadata: { contentType:
+   "application/octet-stream" }, customMetadata })`, a plain `put` with
+   no condition. The identifier has 128 random bits, so two shares never
+   get the same one. A failure of the bucket is `500`, `server-error`.
 4. Answer `201` with `Cache-Control: no-store`:
 
 ```json
@@ -242,67 +271,20 @@ share records its version (D84).
   share of that version. [The tests and the release](/spec/16b-tests-release.md)
   owns the release steps.
 
-# Safety
+# Safety and own hosting
 
-## The log
-
-The Worker writes no log line with the address of a sender, a header, an
-identifier or the size of a share. It writes one line only for a failure
-of its own (a failure of the bucket), with the route and the error. The
-Workers logs of Cloudflare (`observability`) are off in the configuration
-of the service. What Cloudflare itself records about a request is outside
-the tool, and the home page says so.
-
-## What an operator can and cannot see
-
-| An operator can see | An operator can never see |
-| --- | --- |
-| the identifier, the size, the time of creation and of expiry, the version of the tool, the hash of the delete token | the map, the name of the repository, the key, the position |
-| at request time: the address of the sender and the headers of the request | the delete token after the request |
-
-A person who opens a link trusts the service that gives the view: a
-changed view could read the key. This cost is accepted; own hosting is the
-answer for a company that does not accept it (D87, D90).
-
-## Abuse
-
-A locked item is opaque bytes. The tools against abuse are the size limit,
-the limits of requests, the expiry and `unshare`. The home page gives the
-address of `REPORT_ADDRESS` (for `ikarita.dev`: `report@ikarita.dev`) and
-asks for the complete link. The operator deletes a share with
-`wrangler r2 object delete <bucket>/shares/<id> --remote`. With an empty
-`REPORT_ADDRESS`, the home page shows no report line.
-
-# Hosting your own service
-
-A company can host its own share service (D87, D90):
-
-1. Deploy the Worker of the repository with its own bucket, its own
-   domain and its own `REPORT_ADDRESS`; add the lifecycle rule
-   (`wrangler r2 bucket lifecycle add <bucket> expire-shares shares/ --expire-days 91`).
-2. Put it behind its own sign-in, for the routes `/s/*` and
-   `GET /api/v1/shares/*`. The routes `POST /api/v1/shares` and
-   `DELETE /api/v1/shares/*` stay open to the network of the company,
-   because the tool sends no sign-in header; they carry only locked bytes.
-3. Set `IKARITA_SHARE_SERVICE=https://<its domain>` on the computers of
-   the developers.
-
-The spec keeps these stable for each service: the API version 1, the
-layout `IKS1` of the locked bytes, and the form of the link
-`<service>/s/<id>#k=<key>&<position>`. A change to one of them is a new
-version (`/api/v2/`, `IKS2`), and the old one keeps working.
-
-**The door for the private link (D90).** Each share is one item with its
-own identifier, and the form of the link does not change. A private link
-can later add a check of the reader at `GET /s/<id>` and
-`GET /api/v1/shares/<id>`, with no change of the link, the lock or the
-tool. v0 designs nothing more ([After v0](/spec/17-after-v0.md)).
+The log of the Worker, what an operator can see, abuse, and a share
+service of a company are in
+[The share service: safety and own hosting](/spec/14f-share-service-safety.md).
 
 # The licence and the notice
 
 - The first line of `view.js`, of `ground.js` and of `site.js`, and an
   HTML comment at the top of `view.html`, carry the licence comment line of the local page
-  (D64, [The interactive page](/spec/12a-interactive-page.md)).
+  (D64, [The interactive page](/spec/12a-interactive-page.md)). In
+  `ground.js` the text of
+  [The grounds](/spec/12g-page-grounds-tests.md) follows that first line;
+  `12g` gives both lines.
 - The map in a shared page belongs to the owner of its repository; the
   licence of ikarita does not apply to it (D64). The home page says so.
 
@@ -313,15 +295,23 @@ The tests run the Worker in the local Workers runtime with `wrangler dev`
 
 1. Each route and each error of the API, with the exact JSON, status and
    headers; a request of 2097153 bytes gives `413`.
-2. Expiry: a share of 1 day, with the time of the service set forward (the
-   time comes from one function that the test can replace), answers `410`
-   and is deleted; the scheduled handler, called with
-   `/cdn-cgi/local/scheduled`, deletes each expired object and no other.
-3. The limits: the sixth `POST` in one minute from one address gives `429`.
-4. `put` with `etagDoesNotMatch: "*"` on an existing key does not
-   overwrite it.
+2. Expiry: a share of 1 day, made at the offset 0, then read with the
+   service started again with the offset `86400`, answers `410` and is
+   deleted; the page `/s/<id>` of an expired share is `stopped.html` with
+   the date of `expires` as `YYYY-MM-DD`; the scheduled handler, called
+   with `/cdn-cgi/local/scheduled`, deletes each expired object and no
+   other.
+3. The limits, in two parts. A unit test of the Worker code, with a
+   stand-in of the rate limiting binding that counts exactly, checks that
+   the sixth `POST` in one minute from one sender gives `429` with
+   `Retry-After: 60`, and the key of each binding. Against the local
+   runtime, the binding is approximate, so the test checks only that at
+   least one of 20 quick `POST`s from one address gets `429`.
+4. Two shares of the same bytes get two different identifiers and two
+   objects.
 5. The views: a share of a version with no view gives `422`; a share of
-   each version in `assets/v/` opens.
+   each version in `assets/v/` opens; `GET /v/<v>/view.html` answers the
+   file with no redirect (`html_handling = "none"`).
 6. No answer has `Set-Cookie`.
 7. The headers of each route are those of
    [Sharing: the shared page](/spec/14e-shared-page.md) ("The headers").
@@ -331,12 +321,11 @@ The tests run the Worker in the local Workers runtime with `wrangler dev`
 | Decision | Where in this file |
 | --- | --- |
 | D63, D64 | The parts of the service; The licence and the notice |
-| D83 | The introduction; The stored object; What an operator can and cannot see |
-| D84 | The views; What an operator can and cannot see |
+| D83 | The introduction; The stored object |
+| D84 | The views |
 | D85 | Expiry |
 | D86 | The parts of the service; Limits |
-| D87 | The parts of the service; Hosting your own service |
-| D90 | Hosting your own service |
+| D87 | The parts of the service |
 
 # Related
 
@@ -344,6 +333,7 @@ The tests run the Worker in the local Workers runtime with `wrangler dev`
 - [Sharing: the commands](/spec/14c-share-commands.md)
 - [Sharing: the lock](/spec/14d-share-lock.md)
 - [Sharing: the shared page](/spec/14e-shared-page.md)
+- [The share service: safety and own hosting](/spec/14f-share-service-safety.md)
 - [The repository of ikarita](/spec/16a-repository.md)
 - [The tests and the release](/spec/16b-tests-release.md)
 - [The interactive page](/spec/12a-interactive-page.md)

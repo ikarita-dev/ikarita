@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -32,7 +32,9 @@ page. A part is under the part that contains it (D94). It has the role
   name.
 - A removed part (in the map of the compared point only) has a row only
   in the change view ([The core: the change](/spec/07c-core-change.md)
-  gives the removed parts and their parents).
+  gives the removed parts and their parents). A click on the row of a
+  removed part whose parent is also removed shows the level of now that
+  contains its highest removed ancestor, with that ancestor selected.
 - Each row: 24 px high, padding 0 8 px 0 (8 + 13 × depth) px, where the
   depth of the row of the repository is 0, the parts of level 1 have depth
   1, and so on. 12.5px, `--soft`. In one line, with a gap of 5 px: the
@@ -53,7 +55,7 @@ page. A part is under the part that contains it (D94). It has the role
 
 ## The looks of a row
 
-| State | Look |
+| Row | Look |
 | --- | --- |
 | the open part (or the repository at level 1) | background `color-mix(in srgb, --text 6%, transparent)`, text `--text`, name in 700, and a bar of 3 px in `--text` at the left, 2 px from the top and the bottom |
 | the selected part | background `color-mix(in srgb, --text 15%, transparent)`, text `--text` |

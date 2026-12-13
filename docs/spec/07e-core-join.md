@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the core: the join by a shared name"
-description: "Specifies how the core joins a binding name that a reader gives in the code to the data stores that carry that name: the candidates, the units that run the code, the Wrangler folders, the scope, the relations, and the examples."
+description: "Specifies how the core joins a binding name that a reader gives in the code to the data stores that carry that name: the candidates, the top parts that run the code, the Wrangler folders, the scope, the relations, and the examples."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file specifies the third step of the core of
@@ -24,9 +24,9 @@ binding names of each data store.
 
 - A **binding fact** is a `UsesFact` with `toName` (and `to: null`). Its
   `place` is in a file of the code.
-- The **unit** of a part is the part of level 1 that contains it, or the
+- The **top part** of a part is the part of level 1 that contains it, or the
   part itself when it is on level 1: a crate or a Go module.
-- The **folder of a unit** is its `folder` (the folder of its `Cargo.toml`
+- The **folder of a top part** is its `folder` (the folder of its `Cargo.toml`
   or `go.mod`; `.` for the root folder).
 - A **shared name** is an item of `sharedNames` of a part:
   `{ type, kind, name, place }`. Its **folder** is the folder of
@@ -47,18 +47,19 @@ For each binding fact X, with `from` = A and `toName` = N:
 2. **No candidate.** When there is no candidate, X gives no relation. The
    core adds one entry to `notLookedFor`: the text `binding names with no
    data store in a Wrangler file`, and the place of X. Stop.
-3. **The units that run the code.** Let U be the unit of A. The units that
-   run the code of A are U, and each crate that uses U in the Cargo graph,
-   directly or through other crates. Reason: the code of a library runs
+3. **The top parts that run the code.** Let U be the top part of A. The
+   top parts that run the code of A are U, and each crate that uses U in
+   the Cargo graph, directly or through other crates. Reason: the code of a library runs
    inside each program that includes it, with the bindings of that
    program.
-4. **The Wrangler folder of each unit.** For each unit V of step 3: take
-   the folders of the candidates that are at or above the folder of V. When
-   there is one or more, the Wrangler folder of V is the deepest of them
-   (the folder with the most names). Else V has no Wrangler folder.
-5. **The scope.** When at least one unit has a Wrangler folder, the scope
-   is the candidates whose folder is one of these Wrangler folders. Else
-   the scope is all candidates.
+4. **The Wrangler folder of each top part.** For each top part V of step
+   3: take the folders of the candidates that are at or above the folder
+   of V. When there is one or more, the Wrangler folder of V is the deepest
+   of them (the folder with the most names). Else V has no Wrangler
+   folder.
+5. **The scope.** When at least one top part has a Wrangler folder, the
+   scope is the candidates whose folder is one of these Wrangler folders.
+   Else the scope is all candidates.
 6. **The relations.** Each part that has a candidate in the scope gives
    one fact with `from` = A, `to` = that part, `fact` = `binding`, the
    `place` of X, and the binding name `name` of N. Several candidates of
@@ -79,7 +80,7 @@ of a data store.
 It binds `DB` to `d1:shop-production` (at the top level and in
 `env.staging`) and `FILES` to `r2:shop-files`.
 
-| Binding fact | Units that run the code | Wrangler folders | Relation to |
+| Binding fact | Top parts that run the code | Wrangler folders | Relation to |
 | --- | --- | --- | --- |
 | `module:shop-store::orders`, `d1` `DB` | `shop-store`, `shop-api`, `shop-admin`, `shop-cli` | `crates/shop-api` (of `shop-api`) | `d1:shop-production` (one fact, two candidates) |
 | `module:shop-api::routes::products`, `r2` `FILES` | `shop-api` | `crates/shop-api` | `r2:shop-files` |
@@ -87,7 +88,7 @@ It binds `DB` to `d1:shop-production` (at the top level and in
 `example-fleet`: three Wrangler files, in the folders of `fleet-api`,
 `fleet-dispatch` and `fleet-webhooks`, bind the same resources.
 
-| Binding fact | Units that run the code | Wrangler folders | Relation to |
+| Binding fact | Top parts that run the code | Wrangler folders | Relation to |
 | --- | --- | --- | --- |
 | `fleet-tracking`, `kv` `CACHE` | `tracking`, `api`, `dispatch`, `reports`, `simulator` | those of `api` and `dispatch` whose Wrangler file binds `CACHE` | `kv:CACHE` (one part; the same `id`) |
 | `fleet-storage`, `d1` `DB` | `storage` and each crate that uses it, also through other crates | those of `api`, `dispatch`, `webhooks` | `d1:fleet-production` |

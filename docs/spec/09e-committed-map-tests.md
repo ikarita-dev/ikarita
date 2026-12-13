@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: more examples and the tests"
 description: "Gives examples of the paths of the pages, the page of a module with no parts inside and the page of a data store of example-shop, written exactly by the rules of the committed map, and the tests of the committed map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file is the fifth of five files on the committed map. It gives
@@ -180,8 +180,36 @@ The test also checks, for each written file of each example:
 
 The cases that need their own example (`committed-map-names`,
 `committed-map-descriptions`, `committed-map-limit`,
-`committed-map-safety`) are in the list of
+`committed-map-safety`, `committed-map-safety-path`) are in the list of
 [The small examples](/spec/03d-small-examples.md), "The committed map".
+The first three use the procedure above.
+
+## The test of the safety rule
+
+`committed-map-safety` and `committed-map-safety-path` start from a
+folder `docs/ikarita/` that already exists in their `repo/`. So they have
+their own procedure:
+
+1. Copy `repo/`, with its `docs/ikarita/`, to a new temporary folder.
+   Make a git repository there and commit each file, with a fixed author
+   and `GIT_CONFIG_GLOBAL=/dev/null`, as the tests of the commands do
+   ([The commands: tests](/spec/10e-commands-tests.md)).
+2. Run `ikarita map` there, with the tool version `0.0.0` and
+   `CI=true`, so that no hook is installed.
+3. Compare the standard error, line by line, with
+   `expected/messages.txt`.
+4. Compare the folder `docs/ikarita/` of the temporary folder with
+   `expected/docs/ikarita/`: the same set of files, and the same bytes
+   in each. A foreign file stays, so it is in the expected folder too.
+
+For `committed-map-safety`, `map` exits 0: the old page and the left
+`.ikarita-*.tmp` file are deleted, the empty folder is removed, the
+foreign file is kept with one warning `foreign-file`, and a following
+`ikarita check` exits 1 with the file in the group `foreign`. For
+`committed-map-safety-path`, a foreign file is at the path of a page:
+`map` exits 2 with `map-folder-blocked`, `expected/messages.txt` holds
+that error line, and `expected/docs/ikarita/` is equal to
+`repo/docs/ikarita/`: nothing was written.
 
 # Decisions covered
 

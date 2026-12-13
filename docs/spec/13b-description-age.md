@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: the age of a description, and the s
 description: "Specifies how the tool finds when the description of a part last changed and how many commits changed the part after that, the words of the card, how the tool keeps this fast, and what a snapshot holds of the change view."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file specifies the age of a description: when the description of a
@@ -46,7 +46,14 @@ has the list of `git status` of the working folder (`13a`).
 1. The file is not in that list: the range at `HEAD` is the same range.
 2. The file is new (`A` in the index, or `??`): the description is
    "changed, not committed".
-3. Else run `git diff -U0 --no-color --no-ext-diff --no-textconv HEAD -- <path>`.
+3. The file is the new path of a rename (`R` in the index; the entry of
+   `git status -z` also gives the old path): run
+   `git diff -M -U0 --no-color --no-ext-diff --no-textconv HEAD -- <old path> <new path>`.
+   When git shows the pair as a rename, read its hunks as in step 4, and
+   the range at `HEAD` is in the old path. When git shows the old path as
+   deleted and the new path as new, the text of the description can
+   differ: the description is "changed, not committed".
+4. Else run `git diff -U0 --no-color --no-ext-diff --no-textconv HEAD -- <path>`.
    Read each hunk header `@@ -a[,b] +c[,d] @@` (a missing count is 1).
    For the range [f, l] of now:
    - A hunk with d > 0 whose lines c to c + d − 1 overlap [f, l], or a
@@ -68,7 +75,8 @@ git log -n 1 --no-patch --format=%H%x20%at -L <f>,<l>:<path> [-L <f>,<l>:<path>]
 ```
 
 - It prints one line: the full commit and the author time in seconds
-  since 1970, UTC. With several `-L`, `-n 1` gives the newest commit that
+  since 1970, UTC. The tool reads only the output lines that match
+  `^[0-9a-f]{40,64}( |$)`, and ignores each other line. With several `-L`, `-n 1` gives the newest commit that
   changed any of the ranges.
 - `git log -L` follows the lines through each earlier change and through
   a rename of the file (verified: a file renamed after the last change of
@@ -95,7 +103,8 @@ For a commit C of the step above:
   git log --no-patch --format=%H -L <first>,<last>:<path> C..HEAD --
   ```
 
-  The count is the number of lines printed. A commit that only moves the
+  The count is the number of output lines that match
+  `^[0-9a-f]{40,64}( |$)`; each other line is ignored. A commit that only moves the
   module (lines added above it) does not count (verified).
 - For each other code part: the files are its `files`, plus the file of
   each range of its description when it is not in `files` (so a Go module
@@ -156,11 +165,25 @@ The tool:
 
    ```text
    { "cache": 1, "tool": "<tool version>", "head": "<full commit>",
-     "ages": [ { "ranges": [<path, first, last>], "count": [<files> | <span>],
-                 "commit", "time", "oldest": bool, "after": n } ] }
+     "ages": [
+       { "ranges": [ { "path": "<path>", "first": <n>, "last": <n> } ],
+         "files": [ "<path>" ] | null,
+         "span": { "path": "<path>", "first": <n>, "last": <n> } | null,
+         "commit": "<full commit>", "time": <seconds since 1970, UTC>,
+         "oldest": <true | false>, "after": <n> } ] }
    ```
 
-   An entry is used when its ranges at `HEAD` and its files (or span) are
+   - `ranges`: the ranges of the description at `HEAD`, in the order of
+     the `-L` of the call. `files`: the files of the count, in byte order,
+     for each part that is not a module written inside a file; else null.
+     `span`: the span at `HEAD` of a module written inside a file; else
+     null. Exactly one of `files` and `span` is not null.
+   - `commit`, `time`, `oldest` and `after`: the result, with the meaning
+     of "The data of the ages". Only an age with `state` `committed` is
+     kept.
+   - The entries are sorted by `ranges` (path, then first, then last).
+
+   An entry is used when its `ranges`, and its `files` (or `span`), are
    equal to those of the part. So a second `open` at the same `HEAD` runs
    only `git diff` for the files with changes that are not committed. The
    tool keeps at most 5 files `ages-*.json`; it deletes the oldest by

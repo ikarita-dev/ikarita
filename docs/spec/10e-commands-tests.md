@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:31:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -43,7 +43,9 @@ folder, and deletes the folder at the end.
    wins over a wrong option.
 4. **JSON.** Each document parses, is the only text on standard output,
    has its keys in the order of `10d`, ends with one LF, and has
-   `warnings`. A usage error with `--json` gives the error object.
+   `warnings`, with one item for each line of a warning or a note on
+   standard error. A usage error with `--json` gives the error object.
+   A place with a null line (a Wrangler file) is `<path>`, with no `:`.
 5. **map.** A second run writes nothing (each modification time stays)
    and prints that the map is current. `--dry-run` changes no byte of the
    repository and of `.git` (a hash of each file before and after). The
@@ -56,7 +58,9 @@ folder, and deletes the folder at the end.
    no temporary file stays.
 7. **check.** Exit 0 on a fresh map; exit 1 for each group and for "no
    map yet"; exit 2 for a reader error and for `tool-older`; it changes no
-   byte of the working folder and of the index.
+   byte of the working folder and of the index. With no map yet,
+   `check --json` has `noMap` true, the 33 files of `example-shop` in the
+   group `missing`, `counts.missing` 33, and `version.map` null.
 8. **open.** A fake `open` (macOS) or `xdg-open` (Linux) on the `PATH`
    records its arguments: it gets the absolute path, with no `#`. A fake
    that exits 1 gives the path and exit 0; a fake that waits 30 seconds
@@ -78,8 +82,15 @@ folder, and deletes the folder at the end.
     `"hooks": "missing"` with the four events; `skill`, `unshare` and
     `hook` print nothing of it; with `CI=true` or `GITHUB_ACTIONS=true`,
     no command writes or checks a hook, and `hooks` is `"not-checked"`.
+    A `docs/ikarita/README.md` with no key `x-ikarita-format` is not a
+    repository that uses ikarita: no command touches the hooks.
 13. **The hook.** Each row of "The messages of the hook" is one test: the
-    one line on standard error, exit 0, and the commit passes.
+    one line on standard error, exit 0, and the commit passes. With
+    `--json`, the same cases give one `hook` document with the line as an
+    item of `warnings`, and exit 0.
+14. **The first map in CI.** The first `map` with `CI=true` writes the map
+    and the CI job file, installs no hook, sets no merge setting, and
+    prints the line `hooks-skipped-ci` of `11b`.
 
 # The tests of the skill
 
@@ -116,9 +127,10 @@ The tests of the repository of ikarita check the text of the skill of
    target); `~/.claude` present (two targets); a second run (`unchanged`);
    a file of an older version (`updated`); a foreign `SKILL.md`
    (`refused`, the file is not changed, exit 2); `SKILL.md` as a symbolic
-   link (`refused`); `--dir`; `HOME` not set; no write access (`failed`).
-8. **The notice.** `ikarita map` in an example with an installed skill of
-   a different version prints the line of the notice; with the same
+   link (`refused`); `--dir`; `HOME` not set (with `--json`, the error
+   object with the code `no-home`); no write access (`failed`).
+8. **The note.** `ikarita map` in an example with an installed skill of
+   a different version prints the note `skill-outdated`; with the same
    version, or with a foreign `SKILL.md`, it prints none.
 
 # Decisions covered
@@ -127,7 +139,8 @@ The tests of the repository of ikarita check the text of the skill of
 | --- | --- |
 | D59 | Tests (6) |
 | D68 | Tests (7) |
-| D73, D120 | Tests (13) |
+| D57, D73, D120 | Tests (13) |
+| D70 | Tests (5, 14) |
 | D121 | Tests (12); The tests of the skill |
 | D60, D63 | The tests of the skill |
 

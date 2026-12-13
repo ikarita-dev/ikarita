@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the lock"
 description: "Specifies the lock of a snapshot byte for byte: the compression, AES-256-GCM, the key, the nonce, the layout of the locked bytes, the limits of size, the libraries, the versions of the layout and a test vector."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:01:36+09:00" }
 ---
 
 This file specifies the lock of a snapshot: how the tool makes the locked
@@ -152,12 +152,17 @@ libraries can give different bytes for the same plain text.
 
 1. The tool: the lock of the compressed text of the test vector, with its
    key and its nonce, gives exactly its locked bytes.
-2. The view, in a browser: the unlock of the locked bytes of the test
-   vector with its key in the link gives the compressed text, and its
-   decompression gives the plain text.
+2. The view, in a browser. The script of the view has one unlock
+   function: the steps 1 to 4 of "The steps of the view". The view crate
+   has a test page, which exists only in the tests and never in a page of
+   the tool or of the service. The page calls the unlock function with
+   the locked bytes and the key of the test vector, stops after the
+   decompression, and reports the plain text. The test checks that the
+   plain text is the plain text of the test vector. The shared page
+   (`14e`) calls the same function.
 3. Across the two: the tool locks the snapshot of `example-fleet` with its
-   own compression, and the view in a browser unlocks it and gets the same
-   plain text.
+   own compression, and the test page unlocks it and gets the same plain
+   text.
 4. A changed byte at each offset (magic, nonce, ciphertext, tag) makes the
    unlock fail.
 5. Two runs of the lock on the same snapshot give two different keys and

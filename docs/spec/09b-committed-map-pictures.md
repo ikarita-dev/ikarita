@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: words, pictures, rows and bytes"
 description: "Specifies the words of a page, the Mermaid pictures of the committed map, the limit above which a picture is not drawn, the list of the parts of a level by row, and the byte rules of each file of docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file is the second of five files on the committed map. It specifies
@@ -249,7 +249,11 @@ diff small.
 - `<u>` and `<b>`: the number of items of `uses` and of `usedBy` of its
   neighbours on this level (outside boxes included).
 
-Example: ``- [crate `shop-api`](crate/shop-api.md) · Worker · The public API of the shop. · uses 4, used by 0``
+Example:
+
+```markdown
+- [crate `shop-api`](crate/shop-api.md) · Worker · The public API of the shop. · uses 4, used by 0
+```
 
 **The diff.** When a part moves to a different row, its line moves: one
 line removed and one line added. When a new row appears in the middle,
@@ -276,8 +280,8 @@ fixed order (D72).
   unless a rule says otherwise.
 - Nothing from the computer: no date, no time, no commit, no name of the
   repository or of a remote, no absolute path, no user name, no value of
-  an environment variable, no version except `x-ikarita-version` in the
-  README (D69).
+  an environment variable (D69).
+- No version of the tool, except `x-ikarita-version` in the README.
 - The text of the description of a part changes only as
   [The pages](/spec/09c-committed-map-pages.md) says.
 

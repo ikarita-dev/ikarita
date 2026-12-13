@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the example repository example-shop"
 description: "Specifies the content of the example repository example-shop and of its earlier form example-shop-before: the parts, the relations, the descriptions, the lines that the other spec files use, the Wrangler file, and the differences of the pair."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file specifies `example-shop`, the small and complete example
@@ -14,6 +14,13 @@ it are in [Example repositories](/spec/03b-example-repositories.md). Each
 text, line number and stable name that another spec file shows for
 `example-shop` is in this file. When a file needs one more fact of
 `example-shop`, it is added here.
+
+The facts of this file are binding: the builder writes the files of
+`repo/` from them, as
+[Example repositories](/spec/03b-example-repositories.md) ("How the
+builder writes an example") says. Each other content is free, but made
+up, and it must not add a part, a relation, an entry point, a page, a
+description, a tag or a binding name that this file does not give.
 
 # Purpose
 
@@ -68,6 +75,11 @@ have no description: `crate:shop-notify`, `module:shop-api::state`,
 `module:shop-core::money`, `module:shop-store::migrate`,
 `go-package:tools/sync/internal/shopapi`.
 
+The committed map of `example-shop` has 33 files: one page for each of
+the 31 parts, `README.md` and `.gitattributes`. Each count of files of
+the commands (for example `33 files` in the line of `check`) counts
+`.gitattributes` as a file.
+
 # The relations inside
 
 | From | Uses |
@@ -84,9 +96,42 @@ have no description: `crate:shop-notify`, `module:shop-api::state`,
 | `shop-store::migrate`, `shop-store::orders`, `shop-store::products` | `d1:shop-production` (`DB`); `orders` also `shop-core` |
 | `cmd/sync` | `.`, `internal/diff`, `internal/shopapi`, `internal/supplier` |
 
-The relations inside a crate are `use` lines and paths (approximate);
-those to a data store are bindings (exact); those of `tools/sync` are Go
-imports (exact).
+The relations inside a crate are `use` lines (approximate); those to a
+data store are bindings (exact); those of `tools/sync` are Go imports
+(exact).
+
+# The use items, the bindings and the imports
+
+These are all the `use` items, binding names and imports that give a
+relation. No file of `repo/` has another `use` item, path, binding name
+or import that names a crate, a module, a package or a data store of the
+repository, except a path from a crate root or a module to a module
+inside it (which gives no relation).
+
+| File | Line | Text |
+| --- | --- | --- |
+| `crates/shop-api/src/auth.rs` | 3; 4 | `use crate::error::ApiError;`; `use crate::state::AppState;` |
+| `crates/shop-api/src/mcp.rs` | 3; 4; 5; 6 | `use shop_core::Order;`; `use crate::auth::Caller;`; `use crate::error::ApiError;`; `use crate::state::AppState;` |
+| `crates/shop-api/src/routes/orders.rs` | 3; 4; 5 | `use shop_core::Order;`; `use super::products;`; `use shop_notify::Notice;` |
+| `crates/shop-api/src/routes/products.rs` | 3; 25 | `use shop_core::Order;`; `env.bucket("FILES")` |
+| `crates/shop-api/src/routes/refunds.rs` | 3; 4; 5; 6; 7; 8 | `use super::orders;`; `use shop_core::Order;`; `use shop_notify::Notice;`; `use crate::auth::Caller;`; `use crate::error::ApiError;`; `use crate::state::AppState;` |
+| `crates/shop-api/src/state.rs` | 1 | `use shop_store::Store;` |
+| `crates/shop-api/src/lib.rs` | 40 | `env.bucket("FILES")` |
+| `crates/shop-core/src/order.rs` | 3 | `use crate::pricing::Price;` |
+| `crates/shop-core/src/pricing.rs` | 3 | `use crate::order::Order;` |
+| `crates/shop-store/src/lib.rs` | 15 | `env.bucket("FILES")`, inside `mod files { … }` |
+| `crates/shop-store/src/migrate.rs` | 8 | `env.d1("DB")` |
+| `crates/shop-store/src/orders.rs` | 3; 14 | `use shop_core::Order;`; `env.d1("DB")` |
+| `crates/shop-store/src/products.rs` | 12 | `env.d1("DB")` |
+| `tools/sync/cmd/sync/main.go` | 4; 5; 6; 7 | `"example.com/shop/tools/sync"`; `"example.com/shop/tools/sync/internal/diff"`; `"example.com/shop/tools/sync/internal/shopapi"`; `"example.com/shop/tools/sync/internal/supplier"` |
+
+- `shop_core::Order` names an item of the crate root, so each of these
+  `use` items gives a relation to `crate:shop-core`, not to a module.
+  `use shop_store::Store;` gives `crate:shop-store`.
+- `tools/sync/go.mod` has `module example.com/shop/tools/sync`.
+- The crates `shop-admin`, `shop-cli` and `shop-notify` name no crate of
+  the repository in their code: their relations are their Cargo
+  dependencies only.
 
 # The texts and the lines
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -291,14 +291,15 @@ Examples:
 `ikarita hook <event>` is only for the hook scripts that ikarita installs,
 and for the lines that a repository with its own folder of hooks adds
 (D121). [Freshness: the hooks](/spec/11a-freshness-hooks.md) owns it: the events, the tree
-that it reads, its lines and its failures. It has no `--json`. It always
-exits 0, also for an unknown event or a wrong argument, so it never stops
-a commit (D73). Its help:
+that it reads, its lines and its failures. It takes `--json` (D57); the
+result is in [The commands: JSON and messages](/spec/10d-commands-output.md).
+It always exits 0, also for an unknown event or a wrong argument, so it
+never stops a commit (D73). Its help:
 
 ```text
 Only for the git hooks that ikarita installs. Do not run it yourself.
 
-Usage: ikarita hook <event> [arguments of git]
+Usage: ikarita hook <event> [arguments of git] [--json]
 
 Events: pre-commit, pre-merge-commit, post-commit, post-merge.
 It always exits 0, so it never stops a commit. To write the map yourself,
@@ -312,7 +313,7 @@ run "ikarita map".
 | D58, D60 | ikarita skill |
 | D61 | ikarita open |
 | D70, D121 | ikarita open (step 2); ikarita hook |
-| D73 | ikarita hook |
+| D57, D73 | ikarita hook |
 | D81 | ikarita open; ikarita share and ikarita unshare |
 | D82 | ikarita open (`--out`) |
 | D85, D87, D88 | ikarita share and ikarita unshare |

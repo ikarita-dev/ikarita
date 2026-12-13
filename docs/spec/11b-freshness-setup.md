@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -73,13 +73,18 @@ exit 0
 
 - A repository **uses ikarita** when `docs/ikarita/README.md` exists at
   the top of the worktree and has the key `x-ikarita-format`.
-- In such a repository, `map`, `check`, `open` and `share` do two steps
-  before their own work, in this order: "Installing the hooks" and "The
-  check of the hooks" (D70, D121). `map --dry-run` does only the check.
-- `hook`, `skill`, `unshare` and `share --list` do neither.
+- Each command that runs inside a repository that uses ikarita does two
+  steps before its own work, in this order: "Installing the hooks" and
+  "The check of the hooks" (D70, D121). In v0 these commands are `map`,
+  `check`, `open` and `share`. `map --dry-run` does only the check.
+- `hook` does neither: a hook never changes the hooks.
+- A command that runs with no repository (`skill`, `unshare`,
+  `share --list`) does nothing with the hooks.
 - When the environment variable `CI` or `GITHUB_ACTIONS` is `true`, no
   command does either step: the clone of a CI job is thrown away, and CI
   is the guard (D68, D121).
+- The warning `hooks-missing` is printed at each run until the hooks call
+  the tool (D121); it is never a note that is printed only one time.
 - A failure of a step is a warning; the command goes on.
 
 # Installing the hooks
@@ -136,7 +141,7 @@ checks, after the installation, that the hooks of the repository call
 | Hook manager | It is the manager of `F` when | Configuration file (from the root) |
 | --- | --- | --- |
 | husky | the value of `core.hooksPath` ends with `.husky/_` or `.husky` | `.husky/<event>` |
-| lefthook | `F` contains the text `lefthook` | `lefthook.yml` |
+| lefthook | `F` contains the text `lefthook` | `lefthook.yml`, `lefthook.yaml`, `.lefthook.yml`, `.lefthook.yaml`: the search reads each that exists; the warning names the first that exists in this order, or `lefthook.yml` when none exists |
 | the pre-commit framework | `F` contains the text `pre-commit.com` | `.pre-commit-config.yaml` |
 
 3. The search is a plain search of the bytes, with no parse. A file that
@@ -190,6 +195,14 @@ Each line is one action of the setup, with a code for the JSON result
 | set the merge driver | `merge-driver-set` | null |
 | wrote the CI job file | `ci-job-written` | `.github/workflows/ikarita.yml` |
 | did not write the CI job file | `ci-job-not-written` | `.github/workflows/ikarita.yml` |
+| installed no git hook (in CI) | `hooks-skipped-ci` | null |
+
+When `CI` or `GITHUB_ACTIONS` is `true`, the first `map` writes the map
+folder and the CI job file, but does not do step 2: it installs no hook,
+sets no merge setting and checks no hook. In place of lines 1 to 3 it
+prints the one line
+`ikarita: installed no git hook and no merge driver, because this runs in CI; run "ikarita map" in a clone on a computer to install them.`
+with the `action` `hooks-skipped-ci` (`path` null).
 
 The second line is there once for each kept hook. With `core.hooksPath`,
 lines 1 to 3 are not printed, and the warnings of the check of the hooks

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:19:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:08:19+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -29,7 +29,7 @@ is always current. The map answers four questions:
 1. What is the architecture now?
 2. What does each part do?
 3. What changed?
-4. What does each part impact?
+4. What does each part use, and what uses it?
 
 The map comes from the code, with no manual setup (D18). On the
 protected branches, when everything is committed, the map agrees with the
@@ -61,7 +61,8 @@ as product managers (D21).
   part, with small Mermaid pictures (D66, D71, D100, D110).
 - **Freshness**: git hooks that make the map at each commit and local
   merge (D67), the guard `ikarita check` in CI (D68), and a setup with no
-  step to remember (D70).
+  step to remember (D70). The CI job file and the versions of a map are
+  in [Freshness: the CI job](/spec/11c-freshness-ci.md).
 - **The interactive page**: one HTML file with the structure view, the
   change view and the impact view, the tree, the path and the card
   (D38, D61, D91, D94).
@@ -85,8 +86,8 @@ door.
 - Calls over the network, SQL tables and calls through a trait as
   relations (D45); the costly extraction layer (D25).
 - Text from a language model in the map (D54).
-- An MCP server, an editor extension, and an `open` that refreshes (D57).
-- The private link, comments, and a live link to a branch (D23, D90).
+- An MCP server (D57); an editor extension; an `open` that refreshes.
+- The private link (D90); comments (D23); a live link to a branch.
 - Windows and Homebrew (D108); a search in the tree, a layout for a
   narrow window, the font file inside the page, a hook after a rebase,
   and a CI job file for hosts other than GitHub (D107).
@@ -121,7 +122,7 @@ one of them.
   licence `MIT OR Apache-2.0` (D63). The map of a repository belongs to
   the owner of that repository (D64). A contributor gives their work
   under the same licence (D65).
-- **macOS and Linux**, each on x86-64 and arm64 (D108).
+- **macOS and Linux** (D108), each on x86-64 and arm64.
 - **The name in one place.** The code defines the name "ikarita" one time
   (D30, D62); [The repository of ikarita](/spec/16a-repository.md) lists
   each place that takes it from there.
@@ -140,6 +141,8 @@ one of them.
   not repeat it. The file that owns a rule wins.
 - The examples use only the made-up repositories `example-shop` and
   `example-fleet`, and the smaller examples of `03d`.
+- In each limit of the spec, 1 KB is 1000 bytes. 1 KiB is 1024 bytes and
+  1 MiB is 1048576 bytes.
 - [The build order](/spec/16c-build-order.md) says, for each step, which
   files a builder of that step needs.
 
@@ -153,11 +156,14 @@ one of them.
 | [02b](/spec/02b-part-content.md) | Model | Entry points and pages, descriptions, "uses", what the map did not look for, the files of a part |
 | [02c](/spec/02c-map-data.md) | Model | The JSON format of the map data, byte by byte |
 | [02d](/spec/02d-stable-names.md) | Model | The stable name of each part |
+| [02e](/spec/02e-map-data-example.md) | Model | One complete example of the map data, byte for byte |
 | [03a](/spec/03a-reader-boundary.md) | Readers | The reader boundary, its errors, the outside commands |
 | [03b](/spec/03b-example-repositories.md) | Readers | How to add a reader; the example repositories and their test |
 | [03c](/spec/03c-patterns.md) | Readers | The boundary of a pattern and the patterns of v0 |
 | [03d](/spec/03d-small-examples.md) | Readers | The smaller example repositories |
 | [03e](/spec/03e-command-runner.md) | Readers | How the core runs `cargo` and `go` |
+| [03f](/spec/03f-example-shop.md) | Readers | The example repository `example-shop` and `example-shop-before` |
+| [03g](/spec/03g-reader-rules.md) | Readers | The rules that each reader obeys |
 | [04a](/spec/04a-rust-reader.md) | Rust reader | Files, `cargo metadata`, crates, outputs, tags |
 | [04b](/spec/04b-rust-modules.md) | Rust reader | The module tree, descriptions, files |
 | [04c](/spec/04c-rust-relations.md) | Rust reader | Relations |
@@ -167,10 +173,12 @@ one of them.
 | [05c](/spec/05c-go-patterns.md) | Go reader | The three patterns; what it did not look for |
 | [06a](/spec/06a-wrangler-reader.md) | Wrangler reader | Files, the parse, the keys, errors |
 | [06b](/spec/06b-wrangler-stores.md) | Wrangler reader | Which entries are one data store, its name and facts |
-| [07a](/spec/07a-core-map.md) | Core | From the facts to the map data, the join |
+| [07a](/spec/07a-core-map.md) | Core | From the facts to the map data |
 | [07b](/spec/07b-core-levels.md) | Core | Levels, lines, home, neighbours |
 | [07c](/spec/07c-core-change.md) | Core | The change, "may be affected", "description not updated" |
 | [07d](/spec/07d-core-impact.md) | Core | The impact of a selected part |
+| [07e](/spec/07e-core-join.md) | Core | The join of a binding name to its data stores |
+| [07f](/spec/07f-core-change-tests.md) | Core | The tests of the change |
 | [08a](/spec/08a-places-rows.md) | Places | Boxes, rows, the frame |
 | [08b](/spec/08b-places-lines.md) | Places | The routes of the lines, the tests of the places |
 | [09a](/spec/09a-committed-map.md) | Committed map | The folder, the safety rule, file names, the header |
@@ -181,9 +189,12 @@ one of them.
 | [10a](/spec/10a-commands.md) | Commands | The rules of each command, exit codes, JSON, the position text |
 | [10b](/spec/10b-commands-map-check.md) | Commands | `map` and `check` |
 | [10c](/spec/10c-commands-open-skill.md) | Commands | `open` and `skill`; `share`, `unshare` and `hook` |
-| [10d](/spec/10d-commands-output.md) | Commands | The JSON results, all messages, the tests |
-| [11a](/spec/11a-freshness-hooks.md) | Freshness | The hooks, the git events, the merges |
-| [11b](/spec/11b-freshness-setup.md) | Freshness | Hook scripts, the setup, the CI job file, the versions |
+| [10d](/spec/10d-commands-output.md) | Commands | The JSON results and all messages |
+| [10e](/spec/10e-commands-tests.md) | Commands | The tests of the commands and of the skill |
+| [11a](/spec/11a-freshness-hooks.md) | Freshness | The hooks, the git events, the replacement of a commit |
+| [11b](/spec/11b-freshness-setup.md) | Freshness | Hook scripts, the check of the hooks, the setup |
+| [11c](/spec/11c-freshness-ci.md) | Freshness | The CI job file, the versions, the tests of freshness |
+| [11d](/spec/11d-freshness-merges.md) | Freshness | Merges, the one conflict, the repair |
 | [12a](/spec/12a-interactive-page.md) | Interactive page | The file, its data, its areas and controls |
 | [12b](/spec/12b-page-map.md) | Interactive page | The drawing of a level |
 | [12c](/spec/12c-page-views.md) | Interactive page | The three views and the marks |
@@ -198,20 +209,22 @@ one of them.
 | [14c](/spec/14c-share-commands.md) | Sharing | `share`, `unshare`, the local record |
 | [14d](/spec/14d-share-lock.md) | Sharing | The lock, byte for byte |
 | [14e](/spec/14e-shared-page.md) | Sharing | The shared page, its safety, the pages of the service |
+| [14f](/spec/14f-share-service-safety.md) | Sharing | The safety of the service, own hosting |
 | [15](/spec/15-skill.md) | Skill | The skill text and its installation |
 | [16a](/spec/16a-repository.md) | Repository | The crates, the folders, the name, the rules of the code |
 | [16b](/spec/16b-tests-release.md) | Repository | The tests, the CI, the release |
 | [16c](/spec/16c-build-order.md) | Repository | The build order |
+| [16d](/spec/16d-libraries.md) | Repository | The libraries, the allowed licences, `deny.toml` |
 | [17](/spec/17-after-v0.md) | After v0 | Each later thing and its door |
-| [18](/spec/18-coverage.md) | Coverage | D1–D122, each with the file that covers it |
+| [18](/spec/18-coverage.md) | Coverage | D1–D122, each with the file that covers it (`18-coverage.md`) |
 
 # Decisions covered
 
 | Decision | Where in this file |
 | --- | --- |
 | D2, D10, D13, D18, D19, D21 | What ikarita is |
-| D8, D33, D38, D45, D46, D48, D53, D55–D58, D60–D62, D66–D68, D70, D74, D82–D86, D91, D94, D100, D106, D110, D111 | What v0 contains |
-| D9, D23, D25, D29, D37, D39, D54, D57, D90, D107, D108 | What v0 does not contain |
+| D8, D33, D38, D45, D46, D48, D53, D55–D58, D60–D62, D66–D68, D70, D74, D82, D83, D85, D86, D91, D94, D100, D106, D110, D111 | What v0 contains |
+| D9, D23, D25, D29, D37, D39, D45, D54, D57, D90, D107, D108 | What v0 does not contain |
 | D18, D30, D54–D57, D59, D62–D65, D69, D71–D73, D76, D84, D108, D119 | The rules that apply everywhere |
 | D105 | How to read the spec; The files in reading order |
 

@@ -4,10 +4,10 @@ title: "ikarita v0 spec — sharing: the commands"
 description: "Specifies ikarita share as far as sharing goes, its request, output and errors, the local record of shares, ikarita unshare and share --list."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:01:23+09:00" }
 ---
 
-This file is the third of five files on sharing. It specifies the steps
+This file is the third of six files on sharing. It specifies the steps
 of `ikarita share`, its output and its errors, the local record of the
 shares that a computer made, `ikarita unshare` and `ikarita share --list`.
 
@@ -42,11 +42,15 @@ ikarita share --list [--json]
 2. Find the repository (`git rev-parse --show-toplevel`), and do the
    repair of the setup and the check of the hooks (D70, D121) of
    [The commands: the common rules](/spec/10a-commands.md). Check the
-   position with "The position text" of `10a`. When it is not valid, stop
-   with `bad-position`: `ikarita: the position '<text>' is not valid: <reason>.`
-3. Make the snapshot of the working folder, with the same code as `open`,
-   with `mode` = `shared`, `start` = the position and the compared point
-   of `--since` or the default (D80, D89).
+   position with the steps 1 to 3 of "The position text" of `10a`. When it
+   is not valid, stop with `bad-position`:
+   `ikarita: the position '<text>' is not valid: <reason>.`
+3. Make the map of now, the map of the compared point of `--since` or of
+   the default, the change and the ages, as `open` does (D80, D89). Then
+   check the position with step 4 of "The position text" (as `10c` does
+   for `open`); a failure stops with `bad-position`, before any network
+   request. Make the snapshot with the same code as `open`, with
+   `mode` = `shared` and `start` = the canonical text of the position.
 4. Lock it (the steps of the tool in
    [Sharing: the lock](/spec/14d-share-lock.md)).
    The limits of the plain text and of the locked bytes are checked here,
@@ -64,7 +68,8 @@ ikarita share --list [--json]
    cannot be written, print on standard error the warning
    `record-not-written`
    `ikarita: the share was made, but this computer could not record its delete key (<reason>). It cannot be deleted before it stops on <date>.`
-   and continue; the exit code stays 0.
+   and continue; the exit code stays 0. `<date>` is the date of
+   `expires`, `YYYY-MM-DD`.
 9. Make the link: `url` + `#k=` + the key + (`&` + the position, when the
    position is not empty).
 10. Print the result. Forget the key.
@@ -107,15 +112,21 @@ Ikarita-Delete-Hash: <64 hexadecimal characters>
 Shared the map of example-shop at commit 3f2a9c1, with changes that are not committed.
 https://ikarita.dev/s/3q2-7wAAAAC-ASNFZ4mrzQ#k=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8&view=impact&open=crate:shop-api
 Sent 49357 bytes of locked data to https://ikarita.dev.
-The link stops on 2027-01-12 08:15 UTC. To delete it before: ikarita unshare 3q2-7wAAAAC-ASNFZ4mrzQ
+The link stops on 2027-01-12 (UTC). To delete it before: ikarita unshare 3q2-7wAAAAC-ASNFZ4mrzQ
 Each person who has the complete link can open the map.
 ```
 
 - Line 1 ends with `.` and no clause when `uncommitted` is false. With no
-  commit, it says `with no commit yet`.
+  commit, line 1 is
+  `Shared the map of <name>, with no commit yet.`
 - Line 2 is the link alone, so that a person or a script can copy it.
-- The date of line 4 is the `expires` of the answer, in UTC, to the
-  minute (D84, D85).
+- The date of line 4 is the date of the `expires` of the answer, in UTC
+  (D84, D85).
+- When the warning `record-not-written` happened, line 4 is
+  `The link stops on <date> (UTC).`, with no offer of `unshare`, because
+  this computer has no delete key.
+- Each date that `share`, `share --list` and `unshare` print is
+  `YYYY-MM-DD`, in UTC. The JSON output keeps the full RFC 3339 time.
 
 With `--json`, standard output is (the form of `10a`):
 
@@ -197,7 +208,8 @@ link, so the record cannot give the link again.
 }
 ```
 
-`shares` is sorted by `created`, the newest first. The service stores only
+`commit` is the full commit of the snapshot, or null when the repository
+had no commit. `shares` is sorted by `created`, the newest first. The service stores only
 the hash of the delete token, never the token
 ([The share service](/spec/14b-share-service.md)).
 
@@ -211,8 +223,10 @@ Lists the shares of the record whose `expires` is in the future, newest
 first, one line each. It uses no network and does not write the record.
 
 ```text
-3q2-7wAAAAC-ASNFZ4mrzQ  example-shop  3f2a9c1  made 2026-12-13 08:15 UTC  stops 2027-01-12 08:15 UTC  https://ikarita.dev
+3q2-7wAAAAC-ASNFZ4mrzQ  example-shop  3f2a9c1  made 2026-12-13  stops 2027-01-12  https://ikarita.dev
 ```
+
+The commit column is the short commit, or `-` when `commit` is null.
 
 With no share: `This computer has no share that has not stopped yet.`
 With `--json`: `{ "shares": { "items": [ { "id", "service", "created",
@@ -238,7 +252,8 @@ ikarita unshare <link or identifier> [--json]
    When there is none, stop with `share-unknown`, exit 2:
    `ikarita: this computer did not make the share <id>, so it has no delete key for it. Only the computer that made a share can delete it. It stops by itself on its date.`
 3. When the record has `expires` in the past: remove the record and print
-   `The share <id> already stopped on <date>. Nothing to delete.` Exit 0.
+   `The share <id> already stopped on <date>. Nothing to delete.`
+   (`<date>` as `YYYY-MM-DD`). Exit 0.
 4. Send `DELETE <service>/api/v1/shares/<id>` with the header
    `Ikarita-Delete-Token: <token>`, the `User-Agent` of `share`, the same
    time limits and no body.
@@ -275,6 +290,11 @@ loaded again.
    token never appears in the output.
 5. `unshare` for each row of its table, and for an identifier that this
    computer did not make.
+6. The output in a repository with no commit (line 1, and `-` in the
+   commit column of `share --list`), and with a record that cannot be
+   written (the warning, no offer of `unshare`, exit 0).
+7. A position with an unknown part stops with `bad-position` and the
+   local service receives no request.
 
 # Decisions covered
 

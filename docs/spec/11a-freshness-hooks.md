@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -101,21 +101,35 @@ Each fact was seen in a real run. A builder must not design against them.
 
 # The command `ikarita hook <event>`
 
-Only the hook scripts and the lines of D121 call it (`11b`). `<event>` is
+Only two things call it (`11b`): the hook scripts of ikarita, and the
+line `ikarita hook <event> "$@" || true` that a repository with its own
+folder of hooks (`core.hooksPath`) adds to its hooks. `<event>` is
 `pre-commit`, `pre-merge-commit`, `post-commit` or `post-merge`; the
-arguments of git follow it. It reads no standard input, uses no network and builds nothing
-(D59). It always exits 0 (D73). On success it prints nothing, except the
-line of a replaced commit (below). It does not install or repair hooks.
+arguments of git follow it. It reads no standard input, uses no network
+and builds nothing (D59). It always exits 0 (D73). On success it prints
+nothing on standard error, except the line of a replaced commit (below).
+It does not install, repair or check hooks.
+
+With `--json` (D57), standard output holds one JSON document
+([The commands: JSON and messages](/spec/10d-commands-output.md)); the
+lines on standard error do not change. A hook script never gives
+`--json`; an agent or a test can.
 
 ## The start of each event
 
-1. Keep the environment of git as it is. Never set or remove `GIT_DIR`,
-   `GIT_WORK_TREE` or `GIT_INDEX_FILE` for a git call of the hook.
+1. Keep the environment of git as it is. Never set or remove `GIT_DIR`
+   or `GIT_WORK_TREE` for a git call of the hook. Never set or remove
+   `GIT_INDEX_FILE` for a git call on the index of git (the index that git
+   gave the hook, or the real index). A git call on a temporary index of
+   the tool (the export of
+   [The compared point](/spec/13a-compared-point.md)) sets
+   `GIT_INDEX_FILE` to the absolute path of that temporary index.
 2. Run every git call in the current folder of the hook (the top of the
    worktree). When `GIT_INDEX_FILE` is relative, make it absolute against
    that folder before any other step (fact 1, fact 8).
-3. Stop with no output when `docs/ikarita/README.md` does not exist in the
-   working folder: the repository does not use ikarita.
+3. Stop with no output when the repository does not use ikarita:
+   `docs/ikarita/README.md` does not exist in the working folder, or it
+   has no key `x-ikarita-format` (`11b`).
 4. Read `x-ikarita-version` of `docs/ikarita/README.md`. When the tool is
    older, stop with the failure line of `tool-older` (versions: `11c`).
 5. Each git call has the limit of 60 seconds of
@@ -129,7 +143,9 @@ line of a replaced commit (below). It does not install or repair hooks.
    the working folder is equal to the index: the readers read the working
    folder.
 2. Else export the index with the steps of "The export" in
-   [The compared point](/spec/13a-compared-point.md), with one change:
+   [The compared point](/spec/13a-compared-point.md) (one function of the
+   crate `ikarita-git`, which the hook and the change view both call),
+   with one change:
    skip `git read-tree`, and use the index that `GIT_INDEX_FILE` names in
    place of `<tmp>/index`. The readers read `<tmp>/tree`.
 3. Make the map ([The core: the map data](/spec/07a-core-map.md)). On an
@@ -202,9 +218,9 @@ The replacement after one cherry-pick or one revert (D120):
    `rebase-apply` and `sequencer` (fact 7; a rebase is after v0, D107).
 3. Make the map of `HEAD`: the export of
    [The compared point](/spec/13a-compared-point.md) for `HEAD`, the map,
-   the map files written into `docs/ikarita/`. Then, with the same
-   temporary index, "The paths that ikarita adds", and `T` =
-   `git write-tree`.
+   the map files written into `docs/ikarita/`. Then, on the temporary
+   index of that export (`GIT_INDEX_FILE` set to it), "The paths that
+   ikarita adds", and `T` = `git write-tree`.
 4. Replace `HEAD` with tree `T`, then "The paths that ikarita adds" on the
    real index.
 
@@ -297,13 +313,14 @@ the warning `foreign-file` of `10d`:
 | `git rebase`, `git rebase -i`, `git pull --rebase` | post-commit (skips: rebase, D120) | no (D107) | The guard; repair: `ikarita map` and a commit (D68) |
 | `git stash`, `git stash pop` | none | no commit on a branch | — |
 | A merge on GitHub | none | not known | The guard (D68) |
-| Any commit in a clone with `core.hooksPath` and no line of D121 | none of ikarita | no | The warning of D121 at each command; the guard (D121) |
+| Any commit in a clone with `core.hooksPath` whose hooks do not call `ikarita hook` | none of ikarita | no | The warning `hooks-missing` at each command; the guard (D121) |
 
 # Decisions covered
 
 | Decision | Where in this file |
 | --- | --- |
 | D10, D13 | The rule |
+| D57 | The command `ikarita hook <event>` (`--json`) |
 | D59 | The rule; The command `ikarita hook <event>` |
 | D66 | The rule; The tree that each command reads |
 | D67 | The rule; The command; Which git events give a right map |

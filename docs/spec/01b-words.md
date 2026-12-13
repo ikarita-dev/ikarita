@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the words"
 description: "Gives each word that the spec uses for the things on the map and for the things that a developer installs, with its exact meaning, the words to avoid, and the other words that one spec file defines."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:19:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:09+09:00" }
 ---
 
 This file gives the words of the spec. Each spec file uses these words
@@ -91,11 +91,16 @@ with that meaning:
 | Rank, band, row | The terms of the places of the boxes of a level. | [The places: boxes and rows](/spec/08a-places-rows.md) |
 | Machine value | The fixed text of a value in the map data (`desktop-app`); the word is only in a view. | [The parts](/spec/02a-parts.md) |
 | Code part | A part that is not a data store. | [The parts](/spec/02a-parts.md) |
-| Unit | One crate or one Go package, as a pattern gets it; in the join, the part of level 1 that contains a part. | [The patterns](/spec/03c-patterns.md), [The core](/spec/07a-core-map.md) |
-| Now, compared point | The two points in time that the change view compares. | [The compared point](/spec/13a-compared-point.md) |
+| Unit | One crate or one Go package, as a pattern gets it. The spec uses "unit" with no other meaning. | [The patterns](/spec/03c-patterns.md) |
+| Top part | The part of level 1 that contains a given part, or the part itself when it is on level 1. | [The core: the join](/spec/07e-core-join.md) |
+| Now | The map of the tree that the command reads; for `open` and `share`, the map of the working folder, with the changes that are not committed. | this file; [The compared point](/spec/13a-compared-point.md) gives how the tool reads it |
+| Level of now | For a part of now, the level of the map of now that its box is on. For a removed part, the level of the map of now that contains its box; when its parent is also removed, the level of the map of now that contains its highest removed ancestor. | [The position and the keys](/spec/12f-page-position-keys.md) |
+| Compared point | The commit that the change view compares with now. | [The compared point](/spec/13a-compared-point.md) |
+| Point | A length in the picture of a level (the SVG). Each size and each place of a box or a line is in points; the page scales the picture. | [The places: boxes and rows](/spec/08a-places-rows.md) |
 | Look | One record of an `open`, for the default compared point. | [The compared point](/spec/13a-compared-point.md) |
 | Map files, foreign file | The files that the tool writes in `docs/ikarita/`; each other file there. | [The committed map](/spec/09a-committed-map.md) |
 | The guard | The CI job that runs `ikarita check`. | [Freshness: the hooks](/spec/11a-freshness-hooks.md) |
+| KB, KiB, MiB | 1 KB is 1000 bytes; 1 KiB is 1024 bytes; 1 MiB is 1048576 bytes. | [The overview](/spec/01a-overview.md) |
 
 # Decisions covered
 
@@ -110,3 +115,6 @@ with that meaning:
 - [The parts](/spec/02a-parts.md)
 - [The places: boxes and rows](/spec/08a-places-rows.md)
 - [The committed map](/spec/09a-committed-map.md)
+- [The patterns](/spec/03c-patterns.md)
+- [The core: the join](/spec/07e-core-join.md)
+- [The compared point](/spec/13a-compared-point.md)

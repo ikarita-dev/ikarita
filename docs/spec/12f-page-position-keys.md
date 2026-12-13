@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the position and the keys"
 description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Copy position, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:31:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -86,7 +86,16 @@ the bar, until the next change of the position.
 | 6 | `sel` names a part that has no box in that level and that view, and is not the open part | no part selected | `The position names a part that is not on this level: <name>.` |
 
 - A removed part (only in the map of the compared point) is a part of the
-  map for these rules. Its box shows only in the change view (step 6).
+  map for these rules, with no level. Its box shows only in the change
+  view (step 6). Its **level of now** is the level that its box is on;
+  when its parent is also removed, it is the level of now that contains
+  its highest removed ancestor, and its box there is the box of that
+  ancestor.
+- `open` names a removed part: in the change view, the page shows its
+  level of now with its box selected; `sel` is not used; no notice. In
+  the structure view and the impact view, the page shows its level of now
+  with no part selected, and the notice
+  `The position names a part that was removed: <name>. The page shows the level that contained it.`
 - A local page can be opened with an old position, for example from an
   older link. A shared page never changes (D80), but its link can carry
   any position. Both use these steps.

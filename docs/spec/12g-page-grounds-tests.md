@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -38,8 +38,8 @@ other colour value is in the style or in the script. `color-mix` is
 | `--faint` | `#565f89` | `#8a92b2` | the border of a box; the chip `outside` |
 | `--line` | `#292e42` | `rgba(31, 47, 102, 0.15)` | the borders of the areas and of the sections |
 | `--line-bright` | `#3b4261` | `rgba(31, 47, 102, 0.30)` | the borders of controls, of outside boxes and of the frame |
-| `--accent` | `#22c55e` | `#2e7de9` | the lines (D93, D115), the mark of the name, the focus |
-| `--accent-strong` | `#4ade80` | `#1a59b4` | the lines under the pointer and of the selected part; the chosen ground |
+| `--accent` | `#22c55e` | `#2e7de9` | each line: at rest, under the pointer and of the selected part, at full strength 1 for the last two (D93, D115); the mark of the name; the focus |
+| `--accent-strong` | `#4ade80` | `#1a59b4` | the text of the chosen ground; the source of `--accent-fill` on paper; never a line |
 | `--accent-wash` | `rgba(34, 197, 94, 0.14)` | `rgba(46, 125, 233, 0.10)` | the fill of the chosen ground |
 | `--red` | `#f7768e` | `#b81d45` | (source of `--removed`) |
 | `--success` | `#9ece6a` | `#4e6832` | (source of `--new`) |
@@ -53,7 +53,6 @@ other colour value is in the style or in the script. `color-mix` is
 | `--box-line` | `var(--faint)` | `var(--faint)` | the border of a box at rest |
 | `--chrome` | `var(--panel-2)` | `color-mix(--bg, --text 3%)` | the bar, the note, the aside, the line of facts, the title |
 | `--raise` | `var(--panel)` | `var(--box)` | the card, the legend panel, the tip |
-| `--edge` | `var(--accent)` | `var(--accent)` | a line at rest |
 | `--rest` | `0.55` | `0.55` | the strength of a line at rest (D93, D115) |
 | `--code-bg` | `var(--panel-3)` | `var(--panel-3)` | the code style |
 | `--wash` | `16%` | `12%` | the part of the mark colour in the fill of a box with a mark |
@@ -86,8 +85,13 @@ other colour value is in the style or in the script. `color-mix` is
   local page, and in the view of the share service the separate file
   `/v/<v>/ground.js`, loaded first in `<head>` with no `defer` and no
   `async` ([The interactive page](/spec/12a-interactive-page.md)). Its
-  text:
+  script text is the one line
   `try { if (localStorage.getItem('ikarita.ground') === 'paper') document.documentElement.dataset.ground = 'paper'; } catch (e) {}`.
+  Inline in the local page, the `<script>` block holds only this line.
+  The file `ground.js` has two lines, each ending with LF: first the
+  licence line of [The interactive page](/spec/12a-interactive-page.md)
+  as a script comment, `/* ` + its text between `<!-- ` and ` -->` +
+  ` */`, then the script text.
   With no value, another value, or no `localStorage` (a private window),
   the page is ink.
 - The page does not follow the dark or light setting of the system: ink is
@@ -114,14 +118,18 @@ other colour value is in the style or in the script. `color-mix` is
 
 # The size and the speed
 
+- 1 KB is 1000 bytes in each limit of this spec.
 - The page of `example-fleet` (154 parts, 140 relations on level 1) must
-  be at most 400 KB. The accepted prototype was 293 KB.
+  be at most 400 KB (400000 bytes). The accepted prototype was 293 KB.
 - The style and the script together, without the data, must be at most
-  120 KB, with no minification. The script has no outside library (D91).
-- The page must draw its first picture in less than 300 ms after the file
-  is read, for `example-fleet`, on a computer of 2024. A change of the
-  view, of the level or of the selected part must draw again in less than
-  100 ms.
+  120 KB (120000 bytes), with no minification. The script has no outside
+  library (D91).
+- The first picture of `example-fleet` must show in less than 300 ms.
+  The measure: in CI on `ubuntu-latest`, with Playwright and Chromium,
+  from the event `DOMContentLoaded` to the first SVG of the level that the
+  page draws; the median of 5 runs. A change of the view, of the level or
+  of the selected part must draw again in less than 100 ms, measured in
+  the same way.
 - The page has no timer and does no work in the background, except the
   tip of the copy and the short entry of a new level.
 
@@ -157,15 +165,23 @@ and view. For each combination it checks:
    selected box is not under it, when the level fits beside the card.
 7. The address after the steps is the canonical text of the position, and
    a reload shows the same position.
-8. The impact marks of the script are the marks that the core gives on
-   the same level ([The core: the impact](/spec/07d-core-impact.md)).
+8. The impact marks of the script are the marks of the reference walk of
+   the core on the same level and the same selected part: the file
+   `expected/impact.json` of each example
+   ([The core: the impact](/spec/07d-core-impact.md)). The core crate has
+   this reference implementation of the walk only for the tests.
 
 ## Other tests of the page
 
 - The position: a table of texts and the position that each gives, with
   each case of [The position](/spec/12f-page-position-keys.md): the
   encoding, the defaults, `open=`, a part that does not exist, a part with
-  no level, a part that is not on the level, an unknown key.
+  no level, a part that is not on the level, an unknown key, `open` with
+  a removed part in each view, and a removed part with a removed parent.
+- The change view: the card of a removed part; the lists of the card
+  show no removed relation; a part of now whose level exists only in the
+  compared map (no button in the structure view and the impact view, the
+  button in the change view).
 - The keys: Escape in each of its steps; Enter and the arrow keys in the
   tree; the order of Tab.
 - The history: open a level, select two parts, change the view; then Back

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:32:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -58,12 +58,16 @@ markdown file.
 The reader finds the Cargo packages itself (D18). It runs these steps.
 
 1. A **candidate** is each file with the exact name `Cargo.toml` in the
-   list of files, except a file in a skipped folder (see "Skipped folders"
-   in [the reader boundary](/spec/03a-reader-boundary.md)) and a file with
-   a folder in its path named `tests`, `examples` or `benches`, which the
-   Rust reader also skips. Reason: a package in such a folder is a test,
-   an example, a benchmark, a build output or a copy of third-party code,
-   and these are not parts (D35).
+   list of files, except a file in a skipped path (`testdata`,
+   `node_modules`, `target`, `vendor` or a name that starts with `.`; see
+   "Skipped folders" in [the reader boundary](/spec/03a-reader-boundary.md))
+   and a file with a folder in its path named `tests`, `examples` or
+   `benches`, which the Rust reader also skips for its candidates. Reason:
+   a package in such a folder is a test, an example, a benchmark, a build
+   output or a copy of third-party code, and these are not parts (D35).
+   These names do not apply to a module folder (for example `src/tests/`
+   of a module `tests`): the rules are in
+   [the modules](/spec/04b-rust-modules.md).
 2. If there is no candidate, the reader gives no fact and does not run
    `cargo`. The repository has no Rust for ikarita.
 3. Sort the candidates by the number of `/` in the path, then by byte
@@ -155,8 +159,9 @@ root of the tree and in each path from `cargo`, so that `/tmp` and
 
 ## When cargo is missing
 
-If the runner gives `MissingCommand { command: "cargo", neededFor: <the
-candidate> }`, the reader fails with it, and the tool writes no partial
+If the runner gives `MissingCommand { command: "cargo" }`, the reader
+fails with `MissingCommand { command: "cargo", neededFor: <the
+candidate> }`, and the tool writes no partial
 map (D59). The tool prints the line of
 [The commands: output and messages](/spec/10d-commands-output.md) (code
 `missing-command`), for example:
@@ -170,10 +175,12 @@ ikarita: the command "cargo" is needed for crates/shop-api/Cargo.toml and was no
 If `cargo metadata` stops with a code that is not 0, the reader fails with
 `BrokenManifest { path: <the candidate>, line: null, message }`, except in
 step 5.2 above. If its output is not valid JSON, or the run passes the
-time limit, the reader fails with `CommandFailed`. `message` is the
-standard error of `cargo`. In it, the reader removes the absolute root of
-the tree, as "Errors that stop the tool" in
-[the reader boundary](/spec/03a-reader-boundary.md) says. The tool writes
+time limit, the reader fails with `CommandFailed` (`command`: `cargo
+metadata`; `folder`: the folder of the candidate, relative to the root).
+`message` is the standard error of `cargo`, as the runner returns it: the
+runner already removed the absolute root of the tree
+([the command runner](/spec/03e-command-runner.md)), so the reader does
+not do it again. The tool writes
 no partial map (D59). It prints the line of
 [The commands: output and messages](/spec/10d-commands-output.md) (code
 `broken-manifest` or `command-failed`), with the lines of `message` as

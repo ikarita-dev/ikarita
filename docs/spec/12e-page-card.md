@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:31:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -28,6 +28,20 @@ and its words come from [The age of a description](/spec/13b-description-age.md)
   selected part starts at the top of the body.
 - The card has the role `region` and the label `Card of <label>`.
 
+## The card of a removed part
+
+In the change view, a removed part can be selected. Its card shows the
+part of `removedParts` of the change data
+([The core: the change](/spec/07c-core-change.md)): the head (the kind
+word, the chips of its outputs, the label through a line), then "What it
+does" (its description, or its facts for a data store) with no age, then
+the line `Removed since <short>.`, where `<short>` is the first 7 digits
+of the commit of the compared point
+([The compared point](/spec/13a-compared-point.md)). "Uses" and "Used by"
+each show `None at this level.` The card has no "Open" button, no "Entry
+points and pages", and "Code" shows the place of `code` in the map of the
+compared point (the rule of `before`, below).
+
 # The sections, in order
 
 All parts of the card use the monospace font of the page, 13px, `--text`.
@@ -44,13 +58,15 @@ after it (600, background `--panel-3`, a 1 px border `--line`, padding 0
 2. The label: 700 18px, line height 1.3, letter spacing −0.02em, wrapped
    at any character. In the change view, the label of a removed part has a
    line through it.
-3. In the change view and in the impact view, the tag of the mark of the
-   part, and the tag `description not updated` when the part has that
+3. In the change view and in the impact view, the word of the mark of the
+   part, and the word `description not updated` when the part has that
    mark ([The views](/spec/12c-page-views.md)); 6 px apart, 10 px of space
    below.
 4. The buttons, 8 px apart:
    - `Open · <n> parts inside` (`Open · 1 part inside`), the main button,
-     for a part of the level that has parts inside. It opens the part.
+     for a part of the level that has parts inside. It opens the part. n
+     and the cases with no button are those of the button `<n> inside ›`
+     of [The map of a level](/spec/12b-page-map.md).
    - `Go to this part`, the main button, for an outside box. It shows the
      part: the level that it is on, with the part selected.
    - `Close`, always. It removes the selection; the card closes at each
@@ -138,23 +154,24 @@ of the open part shows the neighbours of its box on the level above. Each
 item is a row, padding 5 px 0 6 px, with a 1 px dashed border `--line`
 between two rows:
 
-1. A sample of the line, 26 px wide, 2 px, `--edge` at strength 0.55,
+1. A sample of the line, 26 px wide, 2 px, `--accent` at strength 0.55,
    solid when `exact`, dashed when not (D48). Its tooltip is `exact` or
    `approximate`.
 2. The other part as a link: its kind word (as on a box), a space, its
    label; 600 12.5px, `--text`, underline under the pointer. A click: when
    the part has a box in the view, it selects that box; else it shows the
    part (the level that it is on, with the part selected).
-3. In the change view, a chip `new` or `removed` for a new or a removed
-   line.
-4. How it was found (D48), 12px, `--quiet`: `exact` or `approximate`,
+3. How it was found (D48), 12px, `--quiet`: `exact` or `approximate`,
    then `: ` and the words of the items of `found` of `direct`, in their
    order, each word one time, joined with `, `. Then, when `insideCount` is
    not 0: `, and <n> relations of parts inside` (`, and 1 relation of a
    part inside`); without `direct`: `<n> relations of parts inside`.
    Example: `exact: Cargo dependency, and 4 relations of parts inside`.
-5. Under it, one place in the code for each item of `found` of `direct`
+4. Under it, one place in the code for each item of `found` of `direct`
    (D28).
+
+The lists show the neighbours of now only. A removed relation has no row:
+the change view shows it on the map, as a removed line.
 
 | `fact` | Words |
 | --- | --- |
@@ -178,8 +195,8 @@ The heading is `Code`. The place of `code` of the part (D28), then a line
 
 # A place in the code
 
-Each part, each relation and each entry point links to its place in the
-code (D28). A place shows as text: `<path>:<line>`, or `<path>` when the
+The card shows the place in the code of each part, each relation and
+each entry point. A place shows as text: `<path>:<line>`, or `<path>` when the
 line is null; 11px, wrapped at any character, selectable, so that the
 reader can copy it. The text is a link only when `codeLinks` gives a web
 address of the code at that exact place; this is the same in each mode
@@ -204,8 +221,9 @@ The tool fills `codeLinks` with these steps. It uses no network.
    address of the remote: it writes only the two names.
 3. `now` is `https://github.com/<owner>/<name>/blob/<commit>/`, where
    `<commit>` is the full commit of `HEAD` (40 hexadecimal digits), when a
-   branch of the remote (a reference under `refs/remotes/origin/`)
-   contains it: `git branch -r --contains <commit>`. Else null, because
+   branch of the remote contains it:
+   `git for-each-ref --contains <commit> --count=1 refs/remotes/origin/`
+   prints at least one line. Else null, because
    the web does not have that commit yet. A commit of 64 digits gives
    null: GitHub has no such commit.
 4. `before` is the same, with the commit of the compared point, for the
@@ -281,7 +299,7 @@ The card can become large (D102).
 
 | Decision | Where in this file |
 | --- | --- |
-| D28 | Uses, Used by; Code; A place in the code |
+| D28 | Uses, Used by; Code |
 | D33, D111 | Entry points and pages (also of the parts inside) |
 | D43 | When the card shows; The sections |
 | D48 | Uses, Used by |

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita v0: what it is, its complete text and header, where the command ikarita skill installs it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:02:02+09:00" }
 ---
 
 This file specifies the skill: the text that tells an agent how to use the
@@ -196,8 +196,10 @@ With no option, the targets are, in this order:
 - Each target is independent. The command tries each one, also after a
   failure of the one before.
 - When `HOME` is not set or is empty, and no `--dir` is given, the command
-  stops with exit code 2 and the line
-  `ikarita: HOME is not set. Give the folder with --dir <folder>.`
+  stops with exit code 2, installs nothing, and prints the error
+  `no-home`: `ikarita: HOME is not set. Give the folder with --dir <folder>.`
+  With `--json`, standard output is the error object of `10a` with the
+  code `no-home`, this message and `details` `[]`.
 - `--dir <folder>` replaces the targets with one target:
   `<folder>/ikarita/SKILL.md`. `<folder>` is the folder of skills of the
   agent tool (for example `~/.config/example-tool/skills`). A relative

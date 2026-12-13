@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -77,7 +77,7 @@ The calculation has three steps:
    row").
 2. The boxes of the change view only are added to the rows ("The boxes of
    the change view only"). A removed part of the level stays inside the
-   frame of an open part (D95).
+   frame of an open part.
 3. The places, the frame and the routes are calculated one time from all
    rows. They are the same in the three views of one page (D38).
 
@@ -94,7 +94,7 @@ the core calculates with no compared point, depend only on the code (D69).
 
 # Sizes and distances
 
-All values are in units of the picture. The page scales the picture. Each
+All values are in points of the picture. The page scales the picture. Each
 number is defined in one place in the code.
 
 | Name | Value | Meaning |
@@ -236,7 +236,7 @@ Then the boxes of the change view only are added, sorted by part:
    directly after the rows of the band `store` (or after the last row of
    the band `code` when there is no data store, else after the row of the
    open part), cut into rows of at most 6. These are the **removed rows**.
-   They are inside the frame of an open part (D95).
+   They are inside the frame of an open part.
 2. An outside box of the change view only goes after the boxes of now of
    its band: at the end of the last row of that band, until that row has 6
    boxes; then in new rows of that band, of at most 6, directly after it.
@@ -292,7 +292,7 @@ band `code` or `store`, and the removed rows) have the limits
   home (D42, D109).
 - The places do not depend on the card, on its size or on the size of the
   window. The parts do not move when the card opens or closes (D96).
-- The fit of the picture in the window, the zoom and the move are the work
+- The fit of the picture in the window, the size of the picture and the move are the work
   of the page (see [The interactive page: the map of a level](/spec/12b-page-map.md)).
 
 # The output
@@ -337,7 +337,7 @@ LinePlace { from, to, removed, path, arrow: { x, y, direction } }
 | D69 | The boxes of now and the boxes of the change view |
 | D91 | The introduction |
 | D92 | The boxes of now; The rows; The boxes of the change view only |
-| D95 | The boxes of the change view only; The frame and the box of the open part |
+| D95 | The frame and the box of the open part |
 | D96 | Each level and each view |
 
 # Related

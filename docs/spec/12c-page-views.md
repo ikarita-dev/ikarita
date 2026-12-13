@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -44,7 +44,7 @@ and some have a border pattern (D99). The colours are those of D115.
 | changed | `--changed` | `#e0af68` | `#7e590d` | `~` | `~ changed` | solid |
 | changed inside | `--changed` | `#e0af68` | `#7e590d` | `~` | `~ changed inside` | solid |
 | removed | `--removed` | `#f7768e` | `#b81d45` | `−` (U+2212) | `− removed` | dashed: `7 4` |
-| may be affected | `--affected` | `#bb9af7` | `#7a3fbf` | `!` | `! may be affected` | dotted: `1.6 3.4`, round ends, 2 units |
+| may be affected | `--affected` | `#bb9af7` | `#7a3fbf` | `!` | `! may be affected` | dotted: `1.6 3.4`, round ends, 2 points |
 | used by | `--usedby` | `#7dcfff` | `#016675` | `▲` | `▲ used by · direct`, `▲ used by · indirect` | solid |
 | uses | `--uses` | `#ff77c6` | `#b02a6b` | `▼` | `▼ uses · direct`, `▼ uses · indirect` | solid |
 
@@ -55,27 +55,27 @@ lines at rest (the accent) is `#22c55e` on ink and `#2e7de9` on paper
 
 ## A mark on a box
 
-- The border of the shape takes the colour of the mark, 1.6 units wide,
+- The border of the shape takes the colour of the mark, 1.6 points wide,
   with the pattern of the table. The extra line of the shape takes the
   same colour.
 - The fill is the **wash** of the mark: `color-mix(in srgb, <mark> 16%,
   --box)` on ink and 12 % on paper (the token `--wash`).
-- The word of the mark is a tag at the top left of the box: 12 units from
-  its left side, its middle on the top border (13 units above the text
-  area, 4 px from the top of the `foreignObject`). The tag: 700 10px, line
+- The word of the mark is at the top left of the box: 12 points from its
+  left side, its middle on the top border (13 points above the text area,
+  4 px from the top of the `foreignObject`). Its look: 700 10px, line
   height 14 px, padding 0 6 px, a 1 px border and a background in the
   colour of the mark, text `--bg`, one line.
 - The kind word on a box with a mark takes `--soft`.
 - The label of a removed part has a line through it, 1.5 px thick.
-- A box that is selected keeps its border `--text`, 2.4 units (the tag
-  still says the mark).
+- A box that is selected keeps its border `--text`, 2.4 points (the word
+  of the mark still says the mark).
 
 ## The mark "description not updated"
 
 In the change view, a part that changed and whose description did not
 change has the mark "description not updated" (D53; which parts:
-[The core: the change](/spec/07c-core-change.md)). It is a second tag, at
-the bottom left of the box, 12 units from its left side, with its middle
+[The core: the change](/spec/07c-core-change.md)). It is a second word, at
+the bottom left of the box, 12 points from its left side, with its middle
 on the bottom border: the words `description not updated`, 600 10px, line
 height 14 px, padding 0 6 px, a 1 px border `--earth`, background `--box`,
 text `--earth`. It is a word and a colour, so it is not a colour only.
@@ -86,15 +86,15 @@ text `--earth`. It is a word and a colour, so it is not a colour only.
 | --- | --- | --- | --- | --- | --- |
 | new | `--new` | 2 | 1 | solid, or `5 4` when approximate | `+` |
 | removed | `--removed` | 2 | 1 | `7 4` | `−` |
-| no change | `--edge` | 1 | 0.32 | solid, or `5 4` when approximate | none |
+| no change | `--accent` | 1 | 0.32 | solid, or `5 4` when approximate | none |
 
 - A new line and a removed line carry their sign (D99), because the mark
   "new" and the accent of ink are both green. The sign is a square of
-  14 × 14 units, filled `--box`, with a 1 unit border in the colour of the
+  14 × 14 points, filled `--box`, with a 1 point border in the colour of the
   line, and the sign in its middle: 700 12px, the colour of the line.
 - The place of the sign: the point at half of the length of the path. When
-  that point is less than 12 units from a border of the frame that the
-  view draws (its y is within 12 units of the top or of the bottom, and its
+  that point is less than 12 points from a border of the frame that the
+  view draws (its y is within 12 points of the top or of the bottom, and its
   x is between the x of the frame − 12 and its right side + 12), the page
   tries the points at 0.4, 0.6, 0.3 and 0.7 of the length, in this order,
   and takes the first that is not near a border; else the half.
@@ -107,16 +107,16 @@ text `--earth`. It is a word and a colour, so it is not a colour only.
 - The marks of each box and of each line of the level come from the change
   data ([The core: the change](/spec/07c-core-change.md)). The box of the
   open part has the mark of its box on the level above.
-- The note under the bar starts with the summary (D99): four tags, 6 px
+- The note under the bar starts with the summary (D99): four counts, 6 px
   apart, then 10 px of space, then the words of the compared point of
-  [The compared point](/spec/13a-compared-point.md). Each tag is
+  [The compared point](/spec/13a-compared-point.md). Each count is
   `<sign><n> <word>`: `+<n> new`, `~<n> changed`, `−<n> removed`,
   `!<n> may be affected`. n is the count of `counts` of the level in the
   change data ([The core: the change](/spec/07c-core-change.md)): the boxes
   that the change view shows, the outside boxes included and the box of
-  the open part not; "changed" counts "changed" and "changed inside". A tag: 700, padding 0 6 px, a
-  1 px border and the text in the colour of the mark, the wash as fill,
-  one line. A tag with n = 0: weight 500, text `--quiet`, border
+  the open part not; "changed" counts "changed" and "changed inside". A
+  count: 700, padding 0 6 px, a 1 px border and the text in the colour of
+  the mark, the wash as fill, one line. A count with n = 0: weight 500, text `--quiet`, border
   `--line-bright`, no fill. The summary has the tooltip
   `The parts at this level, by mark`.
 - With no compared point, or when the map of the compared point cannot be
@@ -141,19 +141,19 @@ that the script and the core give the same marks (see
 
 | Thing | Direct (strong) | Indirect (light) |
 | --- | --- | --- |
-| box border | the mark colour, 1.6 units | the mark colour, 1 unit |
+| box border | the mark colour, 1.6 points | the mark colour, 1 point |
 | box fill | the wash | `--box` (no wash) |
-| tag of the box | background in the mark colour, text `--bg` | background `--box`, text and border in the mark colour |
-| line | the mark colour, 2.4 units, strength 1 | the mark colour, 1.2 units, strength 0.8 |
+| word of the mark on the box | background in the mark colour, text `--bg` | background `--box`, text and border in the mark colour |
+| line | the mark colour, 2.4 points, strength 1 | the mark colour, 1.2 points, strength 0.8 |
 
 - Each line with no mark has the strength 0.2. Each box that is not a
   seed, not the box of the open part and has no mark has the opacity 0.4.
 - The selected box has the look "selected". When the box of the open part
   is selected, the boxes inside the frame are not dimmed.
-- The lines of the part under the pointer take `--accent-strong` at
-  strength 1, with their width of this view.
+- The lines of the part under the pointer take `--accent` at strength 1,
+  with their width of this view (D93, D115).
 - With no selected part, the impact view shows no mark, and the note says
-  `Select a part to see what it impacts.`
+  `Select a part to see what it uses and what uses it.`
 - A box that the change view only shows is never selected in the impact
   view (see [The position](/spec/12f-page-position-keys.md)).
 
@@ -215,7 +215,7 @@ the outside box.
 | change | a box, changed | `~ changed, or a part inside it changed` |
 | change | a box, removed | `− removed` |
 | change | a box, may be affected | `! may be affected: it directly uses a changed part, or it is a data store that a changed part uses` |
-| change | the tag `description not updated` | `The part changed, and its description did not.` |
+| change | the word `description not updated` | `The part changed, and its description did not.` |
 | change | a new line with `+` | `a new relation: a "+" sign on the line` |
 | change | a removed line with `−` | `a removed relation: a "−" sign, and the line is dashed` |
 | change | a quiet line | `a relation that did not change: quieter in this view` |
@@ -227,7 +227,7 @@ the outside box.
 The samples: a box is 26 × 16 px with a 2 px border in the mark colour and
 the wash (dashed for removed, dotted for may be affected; 1 px and
 `--box` for indirect; 1 px `--line-bright` and `--box-out` for an outside
-box). A line is 26 px wide, 2 px, `--edge` at strength 0.55 (dashed when
+box). A line is 26 px wide, 2 px, `--accent` at strength 0.55 (dashed when
 approximate; `--new` or `--removed` at strength 1 with the sign in a
 12 × 12 px square for a new or a removed line; strength 0.32 for a quiet
 line). The frame is 26 × 18 px with a 1 px border `--line-bright` and a
@@ -265,7 +265,7 @@ between backticks are in the code style.
 | D48 | A mark on a line (dash of an approximate line) |
 | D51 | The marks (may be affected) |
 | D53 | The mark "description not updated" |
-| D93, D115 | The marks; A mark on a line |
+| D93, D115 | The marks (the accent); The impact view (the lines under the pointer) |
 | D99 | The marks; A mark on a line; The change view (summary) |
 | D107 | The marks in the tree |
 

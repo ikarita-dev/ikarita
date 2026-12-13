@@ -4,10 +4,10 @@ title: "ikarita v0 spec — the build order"
 description: "Gives the order in which an agent builds ikarita v0, as steps that can become tickets: for each step the spec files that it implements, what it needs first, its acceptance criteria and the checks that a machine can run."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:19:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:09+09:00" }
 ---
 
-This file is the third of three files on the repository of ikarita. It
+This file is the third of four files on the repository of ikarita. It
 gives the order in which an agent builds v0: `map` and `check` first, the
 share service last (D105). Each step is small enough for one session of
 an agent, and has checks that a machine can run. The example repositories
@@ -29,6 +29,19 @@ and the suites of tests are in
 - When a step finds that two spec files do not agree, it stops and asks.
   It does not choose.
 - The words of the spec are in [The words](/spec/01b-words.md).
+- **The examples and their expected files.** A step writes the files of
+  each example repository that it is the first to need, from the facts
+  that [The example repository example-shop](/spec/03f-example-shop.md),
+  [The smaller examples](/spec/03d-small-examples.md) and
+  [The committed map: examples](/spec/09d-committed-map-examples.md)
+  give. These facts are binding; each other content is free, but made up.
+  The line "Expected files" of a step names the expected files that the
+  step adds. The step makes them one time with
+  `IKARITA_UPDATE_EXAMPLES=1`, reads each one against the spec, and
+  commits them. From then on they are fixed: a later step never changes
+  an expected file of an earlier step, except where the spec of that
+  later step says so. The test does not compare an expected file that
+  does not exist ([Example repositories](/spec/03b-example-repositories.md)).
 
 # The steps
 
@@ -37,13 +50,19 @@ and the suites of tests are in
 - **Spec files:** `16a`, `16b` (CI).
 - **Needs:** nothing.
 - **Acceptance:** the workspace with each crate of `16a` as an empty
-  library; `rust-toolchain.toml`, `deny.toml`, `.cargo/config.toml`,
-  `.go-version`, `.node-version`; the tasks `lines` and `name`; the name
-  in `crates/model/src/name.rs`; the job `lint` and the job `test` of
+  library; `rust-toolchain.toml` (`channel = "stable"`); `deny.toml` with
+  the licences of [the libraries](/spec/16d-libraries.md);
+  `.cargo/config.toml`; `.go-version` and `.node-version`, each with the
+  version that the step chooses (at least the minimum of `16a`) and
+  records there; the `clippy.toml` of each crate (`disallowed-types`,
+  `disallowed-methods`); the tasks `lines` and `name`; the name in
+  `crates/model/src/name.rs`; the job `lint` and the job `test` of
   `ci.yml`.
-- **Checks:** CI is green. A test file of 351 lines makes
+- **Checks:** CI is green. The tests of the tasks run each task on a
+  temporary git repository that the test makes: a file of 351 lines makes
   `cargo xtask lines` fail; the word `ikarita` in a Rust string makes
-  `cargo xtask name` fail.
+  `cargo xtask name` fail, and the same word in `README.md`, in
+  `.github/` or in the key `repository` of a `Cargo.toml` does not.
 
 ## 2. The model
 
@@ -51,7 +70,7 @@ and the suites of tests are in
 - **Needs:** 1.
 - **Acceptance:** the types of the map data, its JSON writer and reader,
   the grammar of the stable names, the types of the reader boundary.
-- **Checks:** unit tests: the example of `02c` is written byte for byte,
+- **Checks:** unit tests: the example of `02e` is written byte for byte,
   read back and written again with the same bytes; each case of the
   grammar of `02d`; each rule of escape of `02c`.
 
@@ -63,14 +82,15 @@ and the suites of tests are in
 - **Acceptance:** `ikarita-exec` with the `CommandRunner` for `cargo` and
   `go`, and the general runner with a time limit.
 - **Checks:** unit tests with fake programs on the `PATH`: the
-  environment of `03e`, an argument that is not permitted, a missing
-  command (`MissingCommand`), the time limit (`CommandFailed`), the
-  removal of the root folder from a message.
+  environment of `03e`, an argument that is not permitted (the
+  `internal` error), a missing command (`MissingCommand { command }`),
+  the time limit (`CommandFailed`), the removal of the root folder from
+  the standard error that the runner returns.
 
 ## 4. The core: from the facts to the map data
 
-- **Spec files:** `07a` (without the join), `02b` (the files of a part),
-  `03b` (how the test compares).
+- **Spec files:** `07a`, `02b` (the files of a part), `03b` (how the
+  test compares). The join (`07e`) waits for step 8.
 - **Needs:** 2.
 - **Acceptance:** the run of the readers, the check of the facts, the
   merge of the relations, the descriptions, the files and their hashes,
@@ -78,7 +98,8 @@ and the suites of tests are in
   `expected/map.json` and `expected/error.txt`.
 - **Checks:** unit tests with facts made in the test: each rule of the
   merge, the owner of a file, the hash of a span, each internal error of
-  the check of the facts, `NothingToMap`.
+  the check of the facts, `NothingToMap`; the harness does not compare an
+  expected file that does not exist.
 
 ## 5. The Rust reader: crates and modules
 
@@ -91,14 +112,19 @@ and the suites of tests are in
   `rust-cfg-modules`, `rust-tests-not-parts`, `rust-workspace`,
   `rust-same-package-name`, `rust-outputs`, `rust-descriptions`,
   `rust-syntax-error`, `rust-broken-manifest`; the test with no `cargo`.
+- **Expected files:** `expected/map.json` or `expected/error.txt` of
+  each example of this step.
 
 ## 6. The Rust reader: relations
 
 - **Spec files:** `04c`.
 - **Needs:** 5.
-- **Checks:** the example `rust-uses`; the relations of the crates of
-  `example-shop` (its `map.json` without the Go module, the data stores
-  and the entry points can wait for steps 7–9).
+- **Checks:** the example `rust-uses`. The step writes the files of
+  `example-shop` and `example-shop-before`; a test of this step checks
+  the relations between the crates of `example-shop` from the facts of
+  the Rust reader, with no expected file. Their `expected/map.json` waits
+  for step 9.
+- **Expected files:** `expected/map.json` of `rust-uses`.
 
 ## 7. The Go reader
 
@@ -109,38 +135,53 @@ and the suites of tests are in
   `go-build-constraints`, `go-skipped-folders`, `go-imports`,
   `go-syntax-error`, `go-two-package-names`, `go-module-no-packages`,
   `go-tags`; the test with no `go`.
+- **Expected files:** `expected/map.json` or `expected/error.txt` of
+  each example of this step.
 
 ## 8. The Wrangler reader and the join
 
-- **Spec files:** `06a`, `06b`, `07a` (the join by a shared name).
-- **Needs:** 6.
+- **Spec files:** `06a`, `06b`, `07e` (the join by a shared name).
+- **Needs:** 6, 7.
 - **Checks:** each example `wrangler-*`; `mixed-root-folder`,
   `mixed-binding-join`.
+- **Expected files:** `expected/map.json` or `expected/error.txt` of
+  each example of this step.
 
 ## 9. The patterns
 
 - **Spec files:** `03c`, `04d`, `05c`.
-- **Needs:** 6, 7.
+- **Needs:** 8.
 - **Checks:** each example `rust-pattern-*` and `go-pattern-*`; the
-  complete `map.json` of `example-shop`, `example-shop-before` and
-  `example-fleet`; the time of `example-fleet` (`16b`).
+  complete `map.json` of `example-shop`, `example-shop-before`,
+  `example-fleet` and `example-fleet-before`; the time of `example-fleet`
+  (`16b`). The step writes the files of `example-fleet` and
+  `example-fleet-before`.
+- **Expected files:** `expected/map.json` of each example of this step,
+  and of `example-shop`, `example-shop-before`, `example-fleet` and
+  `example-fleet-before`.
 
 ## 10. Levels, change and impact
 
-- **Spec files:** `07b`, `07c`, `07d`.
-- **Needs:** 8, 9.
+- **Spec files:** `07b`, `07c`, `07d`, `07f`.
+- **Needs:** 9.
+- **Acceptance:** also the reference walk of `07d` in the core crate,
+  used only by the tests.
 - **Checks:** `expected/change.json` of `example-shop` against
-  `example-shop-before`, and each case of the tests of `07c`; the impact
+  `example-shop-before`, and of `example-fleet` against
+  `example-fleet-before`; each case of the tests of `07f`; the impact
   table of `07d` and its other cases; the neighbours and the home of
   `07b` on `example-shop`.
+- **Expected files:** `expected/change.json` of each pair;
+  `expected/impact.json` of each example.
 
 ## 11. The places
 
 - **Spec files:** `08a`, `08b`.
 - **Needs:** 10.
 - **Checks:** `expected/places.json` of `example-shop` and
-  `example-fleet`, with and without a compared point, and of each
-  example `places-*`; the six checks of the tests of `08b`.
+  `example-fleet` (each with the compared map of its `-before` example),
+  and of each example `places-*`; the six checks of the tests of `08b`.
+- **Expected files:** `expected/places.json` of each example.
 
 ## 12. The pages of the committed map
 
@@ -152,6 +193,8 @@ and the suites of tests are in
   `09d` and `09e` byte for byte; the examples `committed-map-names`,
   `committed-map-descriptions`, `committed-map-limit`; the byte rules and
   the links of `09e`.
+- **Expected files:** `expected/docs/ikarita/` of each example, and
+  `expected/messages.txt` where `09e` asks for it.
 
 ## 13. git, map and check
 
@@ -161,33 +204,42 @@ and the suites of tests are in
 - **Acceptance:** `ikarita-git` for the calls that `map` and `check`
   need; the arguments, the help, the streams, the exit codes and the JSON
   of `map` and `check`. The setup of `map` waits for step 14.
-- **Checks:** the tests of the commands of `10d` for `map` and `check`;
-  the example `committed-map-safety`; the job `git-2.31`. After this step
+- **Checks:** the tests of the commands of `10e` for `map` and `check`;
+  the examples `committed-map-safety` and `committed-map-safety-path`,
+  with the test procedure of `09e`; the job `git-2.31`. After this step
   ikarita can map a repository and CI can check it (D105).
 
 ## 14. Freshness
 
-- **Spec files:** `11a`, `11b`, `10c` (`hook`).
+- **Spec files:** `11a`, `11b`, `11c`, `11d`, `10c` (`hook`), `13a`
+  ("The export").
 - **Needs:** 13.
 - **Acceptance:** the hook scripts, their installation, the repair in
-  each clone, the notice for `core.hooksPath` (D121), the merge setting,
-  the CI job file, the versions, `ikarita hook <event>`, the replacement
-  of a commit (D120), the repair of a conflict (D122).
-- **Checks:** the tests of `11b`: each git event, each merge case, each
+  each clone, the warning at each run for `core.hooksPath` (D121), the
+  merge setting, the CI job file, the versions, `ikarita hook <event>`,
+  `ikarita hook <event> --json` (the result `hook { event, files,
+  replaced, warnings }` of `10d`), the replacement of a commit (D120),
+  the repair of a conflict (D122);
+  the export of a tree, as a function of `ikarita-git`, which step 16
+  uses again.
+- **Checks:** the tests of `11c` and the tests of `hook` in `10e`: each
+  git event, each merge case, each
   git fact, the installation, the setup lines, the CI job file for a Rust,
-  a Go and a mixed repository, the versions.
+  a Go and a mixed repository, the versions; the tests of the export of
+  `13a`.
 
 ## 15. The skill
 
 - **Spec files:** `15`, `10c` (`skill`).
 - **Needs:** 13.
-- **Checks:** the eight tests of `15`.
+- **Checks:** "The tests of the skill" of `10e`.
 
 ## 16. The compared point and the age of a description
 
 - **Spec files:** `13a`, `13b`.
-- **Needs:** 13.
-- **Checks:** tests with real git repositories: the looks, the default
+- **Needs:** 14.
+- **Checks:** tests with real git repositories: the looks (through the
+  library function that `open` calls to record a look), the default
   rule after a commit, a merge and a rebase, `--since`, the export of a
   tree with a filter and with Git LFS, the cache, an old tree that cannot
   be read; the age of each description, a description that is not
@@ -197,27 +249,31 @@ and the suites of tests are in
 
 - **Spec files:** `12a`–`12g`, `10c` (`open`), `14a` (the snapshot of a
   local page), `16a` (the view).
-- **Needs:** 10, 11, 16.
+- **Needs:** 10, 11, 14, 15, 16.
 - **Acceptance:** `ikarita-view` and `ikarita open` with `--out` and
   `--since`.
 - **Checks:** the job `browser` in Chromium, Firefox and WebKit with the
-  automatic check of `12g` on `example-shop` and `example-fleet`; the
-  size and the speed of the page; the tests of the commands of `10d` for
-  `open`; the privacy tests 1, 2 and 4 of `14a`.
+  automatic check of `12g` on `example-shop` and on `example-fleet` with
+  `example-fleet-before` as the compared point; the marks of the impact
+  view against `expected/impact.json`; the size and the speed of the
+  page (`12g`, `16b`); the tests of the commands of `10e` for `open`; the
+  privacy tests 1, 2 and 4 of `14a`.
 
 ## 18. The lock
 
 - **Spec files:** `14d`, `14a` (the encoding).
 - **Needs:** 17.
-- **Checks:** the test vector in Rust (`ikarita-share` with `lock`) and in
-  the browser; the other tests of `14d`.
+- **Checks:** the test vector in Rust (`ikarita-share` with `lock`), and
+  in the browser through the test page of the lock of the view crate;
+  the other tests of `14d`.
 
 ## 19. The share service
 
-- **Spec files:** `14b`, `14e`, `16a` (the service, `cargo xtask view`).
+- **Spec files:** `14b`, `14e`, `14f`, `16a` (the service,
+  `cargo xtask view`).
 - **Needs:** 18.
-- **Checks:** the job `service` with the tests of `14b`; the tests of
-  `14e` in the job `browser`; the job `view`.
+- **Checks:** the job `service` with the tests of `14b` and `14f`; the
+  tests of `14e` in the job `browser`; the job `view`.
 
 ## 20. share and unshare
 
@@ -230,10 +286,14 @@ and the suites of tests are in
 
 - **Spec files:** `16b` (the release), `16a` (the README).
 - **Needs:** each step before.
-- **Acceptance:** `release.yml`; the sections of `README.md`.
+- **Acceptance:** `release.yml`, with the input `service`; the sections
+  of `README.md`.
 - **Checks:** `release.yml` runs to the end on a tag of a test version in
-  a fork, with a service of its own and with `cargo publish --dry-run` in
-  place of step 8; the four binaries run their smoke test.
+  a fork, with a service of its own (the input `service`) and with
+  `cargo publish --workspace --dry-run` in place of step 8; the four
+  binaries run their smoke test. `cargo publish --workspace` needs a
+  recent cargo: the builder verifies the minimum version of cargo for it
+  and uses that version or a newer one in this check.
 
 # Decisions covered
 
@@ -242,6 +302,7 @@ and the suites of tests are in
 | D77 | The introduction; the checks of each step |
 | D105 | The introduction; step 13 (`map` and `check` first); steps 19–20 (the share service last) |
 | D120, D121, D122 | Step 14 |
+| D84 | Step 19 (the job `view`) |
 
 # Related
 
@@ -251,4 +312,7 @@ and the suites of tests are in
 - [The words](/spec/01b-words.md)
 - [Example repositories](/spec/03b-example-repositories.md)
 - [The smaller examples](/spec/03d-small-examples.md)
+- [The example repository example-shop](/spec/03f-example-shop.md)
+- [The committed map: examples](/spec/09d-committed-map-examples.md)
+- [The repository of ikarita: the libraries](/spec/16d-libraries.md)
 - [After v0](/spec/17-after-v0.md)

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — adding a reader and the example repositories"
 description: "Specifies how a contributor adds a reader after v0, and the example repositories that test each reader, each pattern and the core."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file specifies how a contributor adds a reader after v0, and the
@@ -67,7 +67,17 @@ repository of ikarita:
 | `expected/error.txt` | Only for an example that must stop: the exact message, and no `map.json`. |
 | `expected/messages.txt` | Only for an example whose run prints a warning or a note: the exact lines of standard error, in order. |
 | `expected/change.json` | Only for the `now` example of a pair: the expected change data of [The core: the change](/spec/07c-core-change.md), with `<name>-before` as the compared map. |
-| `expected/places.json` | The expected `LevelPlaces` of each level ([The places: boxes and rows](/spec/08a-places-rows.md)), with no compared map, and, for the `now` example of a pair, with the compared map. |
+| `expected/places.json` | The expected places: `{ "now": [LevelPlaces…], "compared": [LevelPlaces…] \| null }`, each list in the order of the levels of [The core: levels](/spec/07b-core-levels.md). `now` has the `LevelPlaces` of each level with no compared map ([The places: boxes and rows](/spec/08a-places-rows.md)); `compared` has them with `<name>-before` as the compared map, only for the `now` example of a pair, else null. |
+| `expected/impact.json` | The impact marks of the reference walk of [The core: the impact](/spec/07d-core-impact.md), for each level and each part that the page can select. |
+
+Each JSON file has the form of [The map data](/spec/02c-map-data.md): the
+indent, the escapes and the line ends.
+
+An example has only the expected files of the subjects that it tests. An
+expected file that does not exist is not compared. The build step of a
+subject adds the expected files of that subject to the examples
+([The build order](/spec/16c-build-order.md) says which step adds
+which).
 
 The root `Cargo.toml` of ikarita excludes `testdata` from its workspace, so
 that `cargo metadata` reads an example as a repository of its own.
@@ -81,8 +91,9 @@ For each example, the test does these steps:
 2. Run the readers and the core, as `ikarita map` does.
 3. Compare the map data with `expected/map.json`, byte for byte. Compare
    the set of files and the bytes of each file with `expected/docs/ikarita/`.
-   Compare each other expected file of the example (`messages.txt`,
-   `change.json`, `places.json`) with the result, byte for byte.
+   Compare each other expected file of the example that exists
+   (`messages.txt`, `change.json`, `places.json`, `impact.json`) with the
+   result, byte for byte. A missing expected file is not compared.
    For an error example, compare the message with `expected/error.txt`,
    and check that no map was made.
 4. Run steps 2 and 3 a second time, and check the same bytes.
@@ -103,6 +114,30 @@ purpose. Then the contributor:
 3. Commits the expected files with the change of the code.
 
 Only the tests read `IKARITA_UPDATE_EXAMPLES`. The tool never reads it.
+With `IKARITA_UPDATE_EXAMPLES=1`, the tests also write an expected file
+that does not exist yet, for the subjects that the current build step
+tests.
+
+## How the builder writes an example
+
+The spec does not give each byte of each example. The builder writes the
+files of `repo/` of each example at the build step that first needs it:
+
+1. Write the files from the facts that
+   [The example repository example-shop](/spec/03f-example-shop.md),
+   [The smaller examples](/spec/03d-small-examples.md), this file and
+   [The committed map: examples](/spec/09d-committed-map-examples.md)
+   give. These facts are binding: each name, text, line number, relation,
+   count and file that they give must be exactly so.
+2. Each other content is free, but made up, and it must not add a fact
+   that changes a binding fact (for example a doc comment where the spec
+   says "no description", or one more relation).
+3. Make the expected files one time with `IKARITA_UPDATE_EXAMPLES=1`.
+4. Read each expected file, and check it against the facts of the spec
+   (for example the counts, the stable names and the lines of `09d`).
+5. Commit `repo/` and the expected files together. From then on they are
+   fixed: a later change follows "How a contributor changes an expected
+   map".
 
 ## example-shop
 
@@ -119,7 +154,9 @@ that the other spec files show, and the Wrangler file.
 **Purpose.** The hard case: a level 1 with many parts and many relations,
 to prove that the places and the views stay readable and that the tool
 stays fast. Level 1 has 31 parts and 140 relations; the repository has 154
-parts in all.
+parts in all. A second example, `example-fleet-before`, is the same
+repository at an earlier time (see "example-fleet-before" below), so that
+the change view of the large case has each mark.
 
 Level 1:
 
@@ -213,6 +250,36 @@ It must cover these cases:
 - each `use` line from a module to a different crate goes to a crate that
   is a Cargo dependency, so level 1 has exactly 140 relations;
 - Go modules with no root package, so with no description (D112).
+
+## example-fleet-before
+
+`example-fleet-before` differs from `example-fleet` in these ways, and in
+no other:
+
+1. **A new crate.** It has no `fleet-simulator` (the crate and its four
+   modules). So in the pair, `crate:fleet-simulator` and its modules are
+   new, and the lines from `fleet-simulator` on level 1 are new.
+2. **A removed crate.** It has the crate `fleet-legacy-import` in
+   `crates/fleet-legacy-import` (output `binary`; Cargo dependencies on
+   `fleet-orders` and `fleet-storage`; no modules; a doc comment). So in
+   the pair, `crate:fleet-legacy-import` is removed, and its two lines on
+   level 1 are removed.
+3. **Three changed crates.**
+   - `fleet-billing`: the root doc comment of `src/lib.rs` is different.
+   - `fleet-routing`: its `Cargo.toml` has no dependency on `fleet-geo`,
+     and no module of it names `fleet_geo`. So the line `fleet-routing` →
+     `fleet-geo` is new in the pair.
+   - `fleet-api`: one line of the body of its root file `src/lib.rs` is
+     different; its doc comment is the same.
+4. **A changed data store.** `crates/fleet-api/wrangler.toml` has no
+   environment `staging` for `SESSIONS`: in `example-fleet` that file has
+   `[[env.staging.kv_namespaces]]` with the binding `SESSIONS` and a
+   different `id`. So `kv:SESSIONS` has the new fact `environment` in the
+   pair.
+
+The other parts of level 1 that use a changed part get the mark "may be
+affected". The test writes `expected/change.json` and `compared` of
+`expected/places.json` of `example-fleet` from this pair.
 
 ## Smaller examples
 

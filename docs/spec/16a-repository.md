@@ -1,13 +1,13 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the repository of ikarita: layout and rules of the code"
-description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, git, systems and libraries."
+description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:32:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:03:09+09:00" }
 ---
 
-This file is the first of three files on the repository of ikarita itself:
+This file is the first of four files on the repository of ikarita itself:
 the repository `github.com/ikarita-dev/ikarita` that holds the code of the
 tool, the share service, the view and the skill. It specifies the layout
 of the repository, the crates, the one definition of the name, and the
@@ -16,8 +16,10 @@ rules of the code.
 [The tests and the release](/spec/16b-tests-release.md) specifies the
 tests, the CI of the repository and the release.
 [The build order](/spec/16c-build-order.md) gives the steps in which an
-agent builds v0. This file does not specify the repository that the tool
-maps; the other spec files do that.
+agent builds v0.
+[The repository of ikarita: the libraries](/spec/16d-libraries.md) gives
+the libraries, the allowed licences and `deny.toml`. This file does not
+specify the repository that the tool maps; the other spec files do that.
 
 # The workspace
 
@@ -43,7 +45,9 @@ licence (D65).
 - `default-members` holds each crate except `ikarita-share-service`, which
   builds only for WebAssembly. `cargo build` and `cargo test` with no
   option use the default members. A command of the CI never uses
-  `--workspace` for a native build.
+  `--workspace` for a native build, except with
+  `--exclude ikarita-share-service --exclude xtask`
+  ([The tests and the release](/spec/16b-tests-release.md)).
 
 # The crates
 
@@ -58,10 +62,10 @@ responsibility:
 | `ikarita-reader-rust` | `crates/reader-rust` | The Rust reader and its six patterns (`04a`–`04d`) | model |
 | `ikarita-reader-go` | `crates/reader-go` | The Go reader and its three patterns (`05a`–`05c`) | model |
 | `ikarita-reader-wrangler` | `crates/reader-wrangler` | The Wrangler reader (`06a`, `06b`) | model |
-| `ikarita-core` | `crates/core` | From the facts to the map data, the levels, the change and the impact (`07a`–`07d`); the places (`08a`, `08b`); the bytes of each page of the committed map (`09a`–`09c`). It reads the files of a tree. It writes no file and runs no program. | model |
+| `ikarita-core` | `crates/core` | From the facts to the map data, the join, the levels, the change and the impact (`07a`–`07f`); the reference walk of `07d`, only for the tests; the places (`08a`, `08b`); the bytes of each page of the committed map (`09a`–`09c`). It reads the files of a tree. It writes no file and runs no program. | model |
 | `ikarita-exec` | `crates/exec` | The only code that starts an outside program: the `CommandRunner` of `cargo` and `go` (`03e`), `git`, and the program that opens the browser; the time limits of `10a` | model |
-| `ikarita-git` | `crates/git` | Each call of `git`, as a typed function (list the files, export a tree, the hooks folder, `log`, `rev-list`, `add`, the replacement of a commit of D120). The tool reads git only with the `git` command. | exec |
-| `ikarita-view` | `crates/view` | The view: the HTML, the style and the script of the page, without data (`12a`–`12g`, `14e`); it gives the local page and the files of the service | model |
+| `ikarita-git` | `crates/git` | Each call of `git`, as a typed function (list the files, the export of a tree of `13a`, the hooks folder, `log`, `rev-list`, `add`, the replacement of a commit of D120). The tool reads git only with the `git` command. | exec |
+| `ikarita-view` | `crates/view` | The view: the HTML, the style and the script of the page, without data (`12a`–`12g`, `14e`); it gives the local page and the files of the service; the test page of the lock (`14d`), only in the tests | model |
 | `ikarita-share` | `crates/share` | The share format: the API version 1 (routes, headers, codes, limits, the form of an identifier) and the layout `IKS1` of the locked bytes (`14b`, `14d`). With its feature `lock`, also the lock itself. | model |
 | `ikarita-share-service` | `share-service` | The share service: one Cloudflare Worker (`14b`, `14e`). Not published. | share |
 | `xtask` | `xtask` | The tasks of the repository (below). Not published. | view |
@@ -71,8 +75,8 @@ The reasons:
 - **One crate for each reader.** The boundary of D76 holds by
   construction: a reader crate depends only on `ikarita-model`, so it
   cannot call the core, git or the pages. Its `clippy.toml` also refuses
-  `std::process::Command` and each function of `std::fs` that writes
-  (`disallowed-methods`); a reader runs a command only through the
+  the type `std::process::Command` (`disallowed-types`) and each function
+  of `std::fs` that writes (`disallowed-methods`); a reader runs a command only through the
   `CommandRunner` that it gets. A contributor who adds a reader adds one
   crate with its examples and one line in the fixed list
   ([Example repositories](/spec/03b-example-repositories.md)). A change in
@@ -83,7 +87,8 @@ The reasons:
   reader order (`rust`, `go`, `wrangler`). The core gets the list as an
   argument, so it does not depend on a reader.
 - **`ikarita-exec` is the only crate that starts a program.** The
-  `clippy.toml` of each other crate refuses `std::process::Command`. So
+  `clippy.toml` of each other crate refuses the type
+  `std::process::Command` (`disallowed-types`). So
   each outside program gets its time limit and its environment in one
   place, and a test can replace each of them.
 - **The service shares only `ikarita-share` with the tool**, not the
@@ -103,9 +108,9 @@ ikarita/
   Cargo.toml            the workspace, and the package ikarita
   Cargo.lock
   rust-toolchain.toml   the Rust of the developers and of CI
-  deny.toml             the rules of cargo deny
+  deny.toml             the rules of cargo deny (16d)
   .cargo/config.toml    the alias: xtask = "run --package xtask --"
-  .go-version           the Go of the tests
+  .go-version           the Go of the tests and of CI
   .node-version         the Node.js of the tests of the page and the service
   LICENSE-MIT  LICENSE-APACHE  README.md
   src/                  the binary ikarita
@@ -123,6 +128,7 @@ ikarita/
       files/js/         the script, in files of at most 350 lines
   share-service/
     Cargo.toml  wrangler.toml  package.json  package-lock.json
+    .cargo/config.toml  the rustflags of getrandom for wasm_js (14b)
     src/                the Worker
     site/               the sources of the home page and the error pages
     assets/v/<version>/ the view of each released version, never changed
@@ -183,9 +189,14 @@ which writes the four files to `share-service/assets/v/<version>/`, as
 - The crate `ikarita-share-service` is a `cdylib` for
   `wasm32-unknown-unknown`, built with `worker-build`, with the `worker`
   crate (D86). Its `wrangler.toml` binds the bucket `SHARES`, the assets
-  folder `assets/` as `ASSETS`, the three rate limiting bindings and the
-  cron trigger of [The share service](/spec/14b-share-service.md), and
+  folder `assets/` as `ASSETS` (with `[assets] run_worker_first = true`
+  and `html_handling = "none"`), the three rate limiting bindings and the
+  cron trigger of [The share service](/spec/14b-share-service.md), sets
+  `REPORT_ADDRESS`, sets `TEST_NOW_OFFSET` only in `[env.test]`, and
   turns `observability` off.
+- `share-service/.cargo/config.toml` sets, for the target
+  `wasm32-unknown-unknown`, the `rustflags` that `getrandom` needs to
+  select its `wasm_js` back end ([The share service](/spec/14b-share-service.md)).
 - `site/` holds the sources of the home page and the error pages, with the
   token `{{NAME}}`. `cargo xtask view` writes them to `assets/site/`.
 - `package.json` pins the version of `wrangler`, the only Node.js tool of
@@ -231,10 +242,14 @@ Rules:
   text replaces it with `NAME`, and `{{VERSION}}` with the version of the
   tool.
 - The task `cargo xtask name` fails when the word `ikarita`, in any case,
-  is in a file of the code outside `name.rs`. It does not look at: the
+  is in a file of the code outside `name.rs`. It scans the files that
+  `cargo xtask lines` scans (the same extensions and the same files left
+  out). It does not look at: `.github/`, `README.md`, `LICENSE-*`,
+  `docs/`, `testdata/`, `share-service/assets/`, `Cargo.lock`, the files
+  of `tests/` and each file named `tests.rs` (they compare outputs), the
   names of crates in a `Cargo.toml` and in Rust paths (`ikarita_model`),
-  `Cargo.lock`, `docs/`, `testdata/`, `share-service/assets/`, the files
-  of `tests/` and each file named `tests.rs`, which compare outputs.
+  and the values of the keys `repository` and `homepage` of a
+  `Cargo.toml`.
 - The names of the crates contain the name, because crates.io needs one
   name for each package and D62 names the crate `ikarita`. A new name of
   the product changes them in one mechanical step.
@@ -249,13 +264,19 @@ Rules:
   lines, and for a listed file that has 350 lines or less. It counts each
   file that git tracks with the extension `.rs`, `.js`, `.css`, `.html`,
   `.sh`, `.toml`, `.yml` or `.json`, except `Cargo.lock`, the lock files
-  of npm, `testdata/`, `docs/` and `share-service/assets/`.
+  of npm, `testdata/`, `docs/` and `share-service/assets/`. The tests of
+  `lines` and of `name` run each task on a temporary git repository that
+  the test makes, with files of known lengths and texts.
 - **Rust.** Edition 2024. `rust-version = "1.89"`, the first version with
   `std::fs::File::lock` ([Sharing: the commands](/spec/14c-share-commands.md)).
   The minimum applies to the published crates; the service builds with the
-  Rust of `rust-toolchain.toml`. `rust-toolchain.toml` pins one stable
-  version, with `rustfmt`, `clippy` and the target
-  `wasm32-unknown-unknown`.
+  Rust of `rust-toolchain.toml`. `rust-toolchain.toml` names
+  `channel = "stable"`, with `rustfmt`, `clippy` and the target
+  `wasm32-unknown-unknown`; the job `msrv` checks the minimum 1.89.
+- **Go and Node.js.** `.go-version` and `.node-version` each hold one
+  exact version: the version that the CI jobs use. The builder chooses
+  them at build step 1 and records them there. Go must be 1.22 or later;
+  Node.js must be an LTS version, 22 or later.
 - **Style.** `cargo fmt` with no `rustfmt.toml`. `cargo clippy
   --all-targets -- -D warnings`. No `unsafe` code in a crate of the tool
   (`#![forbid(unsafe_code)]`).
@@ -276,40 +297,9 @@ Rules:
 
 # The libraries
 
-The libraries of the tool and of the service. Each has a licence of the
-allowed list of [The reader boundary](/spec/03a-reader-boundary.md). The
-licence of the version in `Cargo.lock` counts.
-
-| Library | Crate of ikarita | Work | Licence |
-| --- | --- | --- | --- |
-| `serde`, `serde_json` | model, readers, ikarita, service | the JSON of `cargo`, `go`, the map data, the cache, the record | `MIT OR Apache-2.0` |
-| `syn`, `proc-macro2` | reader-rust | Rust files | `MIT OR Apache-2.0` |
-| `toml_edit` | reader-rust, reader-wrangler | TOML with the line of each key | `MIT OR Apache-2.0` |
-| `tree-sitter`, `tree-sitter-go` | reader-go | Go files | `MIT` |
-| `jsonc-parser` | reader-wrangler | JSON and JSONC with the line of each key | `MIT` |
-| `sha2` | core, share, service | the hash of a file, a page name, the delete token | `MIT OR Apache-2.0` |
-| `flate2` (back end `miniz_oxide`) | share (`lock`) | raw DEFLATE | `MIT OR Apache-2.0` |
-| `aes-gcm` | share (`lock`) | AES-256-GCM | `Apache-2.0 OR MIT` |
-| `getrandom` | share, ikarita, service (`wasm_js`) | the key, the nonce, the token, the identifier, temporary names | `MIT OR Apache-2.0` |
-| `base64` | share, service | base64url | `MIT OR Apache-2.0` |
-| `ureq`, `rustls` (provider `ring`), `rustls-platform-verifier` | ikarita | the HTTP client of `share` and `unshare` | see `14c` |
-| `signal-hook` | ikarita | the cleanup on `SIGINT`, `SIGTERM` and `SIGHUP` | `MIT OR Apache-2.0` |
-| `yaml-rust2` | ikarita | the header of a `SKILL.md` that is there (`15`) | `MIT OR Apache-2.0` |
-| `worker`, `worker-build` | service | the Worker | `Apache-2.0` |
-
-- The tool parses its arguments with its own code, because the help texts
-  and the usage errors of `10a` are exact. It formats a date with its own
-  code. It has no other library.
-- **A new library** needs a licence of the allowed list, a reason that the
-  code of ikarita cannot meet in a small file, and a line in this table.
-  `cargo deny check` in CI refuses each other licence, each source that is
-  not crates.io, and each library with a security advisory
-  ([The tests and the release](/spec/16b-tests-release.md)). A licence
-  that is not in the list needs a decision of the owner.
-- **No library inside the page** (D91). The view has no outside script,
-  no outside style and no package of npm. The Node.js packages of the
-  repository (`wrangler`, Playwright) are tools of the tests and of the
-  deployment; they are never in a page or in the binary.
+The libraries of the tool and of the service, the allowed licences and
+`deny.toml` are in
+[The repository of ikarita: the libraries](/spec/16d-libraries.md).
 
 # Decisions covered
 
@@ -322,7 +312,7 @@ licence of the version in `Cargo.lock` counts.
 | D77 | The tree of folders (`testdata/examples/`) |
 | D84 | The view |
 | D86, D87 | The share service |
-| D91 | The view; The libraries |
+| D91 | The view |
 | D105 | The introduction (the place of this file) |
 | D108 | The rules of the code (systems); The workspace (`cargo install`) |
 | D119 | The view; The rules of the code (size of a file) |
@@ -330,6 +320,7 @@ licence of the version in `Cargo.lock` counts.
 # Related
 
 - [The tests and the release](/spec/16b-tests-release.md)
+- [The repository of ikarita: the libraries](/spec/16d-libraries.md)
 - [The build order](/spec/16c-build-order.md)
 - [The reader boundary](/spec/03a-reader-boundary.md)
 - [Example repositories](/spec/03b-example-repositories.md)

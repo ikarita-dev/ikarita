@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: relations"
 description: "How the Rust reader of ikarita v0 makes the relations: Cargo dependencies, use lines and paths in Rust code with the resolution of a path by its text, and binding names."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
 ---
 
 This file is the third of four files on the Rust reader. It specifies the
@@ -17,7 +17,7 @@ are in [the first file](/spec/04a-rust-reader.md) and
 
 The reader gives facts, not relations: each `UsesFact` has `from`, `to`
 (or `toName`), `fact` and `place` (D28). `from` and `to` are the two
-deepest parts that the fact names (D50). For one `from`, one `to` (or one
+deepest parts that the fact names. For one `from`, one `to` (or one
 `toName`), one `fact` and one file, the reader gives one `UsesFact`: the
 one with the lowest line. The core merges the facts into one relation for
 each pair, with `exact` and `found` (D48), as
@@ -86,9 +86,23 @@ gives nothing new, so the reader skips it.
 
 **`use` items** expand into paths: `use a::{b, c::d, self};` gives `a::b`,
 `a::c::d` and `a`. `use a::b::*;` gives `a::b`. `use a::b as c;` gives
-`a::b`. The reader processes the `use` items of M in source order and keeps
-an **alias table** for M: for each `use` path that does not end in `*`, the
-last name (or the name after `as`, except `_`) points to the resolved path.
+`a::b`.
+
+The **alias table** of M is built first, before any path of M is
+resolved:
+
+1. Take all `use` items of M, also those inside function bodies and other
+   blocks of M, in source order.
+2. For each `use` path that does not end in `*`, the last name (or the
+   name after `as`, except `_`) is an alias for that path, as written.
+   When two items give the same alias, the first in source order counts.
+3. Then the reader resolves each path of M, also the paths of the `use`
+   items, with the steps below.
+
+An alias is resolved at most one time in the resolution of one path.
+When the path of an alias starts with that alias's own name (for example
+`use shop_core::{self as shop_core};` or `use log::log;`), that path is
+resolved without the alias table. So the resolution has no loop.
 
 **The resolution of one path** P = s1::s2::…::sn, found in module M of
 target T of crate A:
@@ -100,8 +114,9 @@ target T of crate A:
      the root: no relation.
    - A leading `::` in edition 2018 or later: s1 must be a crate name. In
      edition 2015: the root of T.
-   - s1 is in the alias table of M: replace s1 with the resolved path of
-     the alias, and start again at step 1.
+   - s1 is in the alias table of M, and this alias is not yet used in the
+     resolution of P: replace s1 with the path of the alias, and start
+     again at step 1.
    - s1 is the name of a module inside M: that module; the rest is s2…sn.
    - s1 is a crate name: the root of that crate B; the rest is s2…sn.
    - Edition 2015 and P is in a `use` item: the root of T; the rest is
@@ -122,7 +137,7 @@ The edition is the `edition` of the target in the result of `cargo`.
 
 **Containment gives no relation.** A part and a part inside it are never on
 the same level of the map, and the change view already marks a part when a
-part inside it changes (D44). A relation between them would only be a line
+part inside it changes. A relation between them would only be a line
 from a box to the frame around it. So the reader gives no fact from a
 part to itself, to a module or crate that contains it, or to a module
 inside it. The core also drops such a fact if it gets one.
@@ -188,10 +203,8 @@ the same names, except `queue`.
 | --- | --- |
 | D28 | Relations (`place`) |
 | D35 | Cargo dependencies (no dev or build dependencies) |
-| D44 | use lines and paths (containment) |
 | D45 | Relations |
 | D48 | Relations (the core makes `exact` and `found`) |
-| D50 | Relations (the deepest parts) |
 | D78 | Binding names |
 
 # Related

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:21:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -55,7 +55,10 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
    **first map** of the repository: do the setup of `11b` (the hooks, the
    merge setting, the check of the hooks, the CI job file) (D70, D121).
    The setup never changes another file of the repository. Its lines go
-   to standard error, in the order of `11b`.
+   to standard error, in the order of `11b`. With `CI` or
+   `GITHUB_ACTIONS` = `true`, the first map writes the map and the CI job
+   file, installs no hook, sets no merge setting, and prints the one line
+   `hooks-skipped-ci` of `11b` that says so.
 9. When `git ls-files -u -z -- docs/ikarita` prints at least one path,
    put the map into the index with "The paths that ikarita adds" of
    [Freshness: the hooks](/spec/11a-freshness-hooks.md) (only files of
@@ -76,7 +79,7 @@ new       docs/ikarita/crate/shop-api/routes/refunds.md
 changed   docs/ikarita/README.md
 changed   docs/ikarita/crate/shop-api.md
 deleted   docs/ikarita/crate/shop-api/routes/legacy.md
-Wrote the map in docs/ikarita/: 1 new, 2 changed, 1 deleted, 28 unchanged.
+Wrote the map in docs/ikarita/: 1 new, 2 changed, 1 deleted, 30 unchanged.
 5 of 29 parts have no description in the code.
 Commit docs/ikarita/ with the code.
 ```
@@ -84,7 +87,7 @@ Commit docs/ikarita/ with the code.
 1. One file line for each file that is `new`, `changed` or `deleted`,
    sorted by path in byte order. No line for an unchanged file.
 2. The summary. When nothing changed:
-   `The map in docs/ikarita/ is current: 32 files, nothing to write.`
+   `The map in docs/ikarita/ is current: 33 files, nothing to write.`
 3. `<n> of <m> parts have no description in the code.`, where n and m are
    the counts of [The core](/spec/07a-core-map.md), only when n is not 0.
    The skill tells an agent to write these doc comments (D58).
@@ -93,7 +96,7 @@ Commit docs/ikarita/ with the code.
    `Commit docs/ikarita/ and .github/workflows/ikarita.yml with the code.`
 
 With `--dry-run`, lines 1 and 3 are the same, line 2 is
-`Nothing was written (--dry-run): 1 new, 2 changed, 1 deleted, 28 unchanged.`,
+`Nothing was written (--dry-run): 1 new, 2 changed, 1 deleted, 30 unchanged.`,
 line 4 is not printed, and at a first map one more line comes last:
 `This repository has no map yet. Without --dry-run, the command also installs the git hooks and writes the CI job file.`
 No line of the setup is printed.
@@ -162,7 +165,7 @@ the map (D68).
 The map is current:
 
 ```text
-The map in docs/ikarita/ is current: 32 files.
+The map in docs/ikarita/ is current: 33 files.
 ```
 
 The map is not current:
@@ -185,6 +188,9 @@ When the tree has no `docs/ikarita/README.md` and no file of ikarita in
 the folder, the output is only two lines, and the exit code is 1:
 `This repository has no map yet (no docs/ikarita/README.md).` and
 `Run "ikarita map" and commit the result.`
+With `--json`, each map file that the code gives is in `files`, in the
+group `missing`; the counts agree with `files`; `version.map` is null
+([The commands: JSON and messages](/spec/10d-commands-output.md)).
 
 When the README is older than the tool, `check` prints the note
 `map-older` of `11c` to standard error, exits 1, and the README is in the
