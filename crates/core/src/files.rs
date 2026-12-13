@@ -25,40 +25,45 @@ fn folder_of(path: &str) -> &str {
     path.rsplit_once('/').map_or(".", |(folder, _)| folder)
 }
 
-/// True when the folder `outer` holds the path (at any depth).
-fn inside(path: &str, outer: &str) -> bool {
-    path.strip_prefix(outer)
-        .is_some_and(|rest| rest.starts_with('/'))
-}
-
 /// The files of the tree that no part owns (02b, step 1).
 struct NeverOwned<'a> {
     not_owned: &'a HashSet<&'a str>,
-    module_folders: Vec<&'a str>,
+    module_folders: HashSet<&'a str>,
     map_folder: String,
     ci_file: String,
 }
 
 impl NeverOwned<'_> {
     fn contains(&self, path: &str) -> bool {
-        let (folders, file) = path.rsplit_once('/').unwrap_or(("", path));
-        let skipped = !folders.is_empty()
-            && folders
-                .split('/')
-                .any(|folder| folder.starts_with('.') || SKIPPED.contains(&folder))
-            && !self
-                .module_folders
-                .iter()
-                .any(|module| inside(path, module));
+        let file = path.rsplit('/').next().unwrap_or(path);
+        let lower = file.to_ascii_lowercase();
         path.starts_with(&self.map_folder)
             || path == self.ci_file
             || self.not_owned.contains(path)
-            || skipped
+            || self.skipped(path)
             || file.starts_with('.')
-            || file.ends_with(".md")
-            || file.ends_with(".mdx")
+            || lower.ends_with(".md")
+            || lower.ends_with(".mdx")
             || file == "Cargo.lock"
             || file == "go.sum"
+    }
+
+    /// True when a folder of the path below the deepest module folder that
+    /// holds it (or below the root, when none does) has a skipped name
+    /// (03a). So a module folder with a skipped name is read normally.
+    fn skipped(&self, path: &str) -> bool {
+        let mut folder = folder_of(path);
+        while folder != "." {
+            if self.module_folders.contains(folder) {
+                return false;
+            }
+            let name = folder.rsplit('/').next().unwrap_or(folder);
+            if name.starts_with('.') || SKIPPED.contains(&name) {
+                return true;
+            }
+            folder = folder_of(folder);
+        }
+        false
     }
 }
 

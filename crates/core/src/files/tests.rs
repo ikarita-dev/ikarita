@@ -242,3 +242,60 @@ fn each_part_gets_a_list_also_when_it_is_empty() {
     assert_eq!(found.len(), 2);
     assert_eq!(found[&crate::tests::name("d1:db")], Vec::<String>::new());
 }
+
+#[test]
+fn a_skipped_folder_below_the_deepest_module_folder_is_skipped() {
+    let mut routes = with(
+        part("module:a::routes", Kind::Module, "src/routes.rs"),
+        Some("src/routes"),
+        &["src/routes.rs"],
+    );
+    routes.parent = Some(crate::tests::name("crate:a"));
+    let mut target = with(
+        part(
+            "module:a::routes::target",
+            Kind::Module,
+            "src/routes/target.rs",
+        ),
+        Some("src/routes/target"),
+        &["src/routes/target.rs"],
+    );
+    target.parent = Some(crate::tests::name("module:a::routes"));
+    let files = [
+        "Cargo.toml",
+        "src/lib.rs",
+        "src/routes.rs",
+        "src/routes/node_modules/x.js",
+        "src/routes/.cache/y",
+        "src/routes/target.rs",
+        "src/routes/target/z.rs",
+        "src/routes/target/vendor/w.rs",
+        "src/routes/x.rs",
+    ];
+    assert_eq!(
+        owners(&files, &[root_crate(), routes, target], &[]),
+        expect(&[
+            ("crate:a", &["Cargo.toml", "src/lib.rs"]),
+            ("module:a::routes", &["src/routes.rs", "src/routes/x.rs"]),
+            (
+                "module:a::routes::target",
+                &["src/routes/target.rs", "src/routes/target/z.rs"]
+            ),
+        ])
+    );
+}
+
+#[test]
+fn a_markdown_file_is_found_in_any_case() {
+    let files = [
+        "Cargo.toml",
+        "src/lib.rs",
+        "NOTES.MD",
+        "src/Guide.Mdx",
+        "src/a.mdy",
+    ];
+    assert_eq!(
+        owners(&files, &[root_crate()], &[]),
+        expect(&[("crate:a", &["Cargo.toml", "src/a.mdy", "src/lib.rs"])])
+    );
+}
