@@ -204,3 +204,58 @@ fn a_cycle_is_the_worked_example() {
         Direction::Up
     );
 }
+
+/// The rows of the boxes of now of the band `code` or `store` of the
+/// places, each sorted.
+fn rows_of_places(placed: &LevelPlaces) -> Vec<Vec<String>> {
+    let mut rows: std::collections::BTreeMap<usize, Vec<String>> =
+        std::collections::BTreeMap::new();
+    for item in &placed.boxes {
+        if !item.change_only
+            && !item.removed
+            && matches!(
+                item.band,
+                crate::levels::Band::Code | crate::levels::Band::Store
+            )
+        {
+            rows.entry(item.row)
+                .or_default()
+                .push(item.part.as_str().to_owned());
+        }
+    }
+    rows.into_values()
+        .map(|mut row| {
+            row.sort();
+            row
+        })
+        .collect()
+}
+
+#[test]
+fn the_rows_alone_are_the_rows_of_the_places() {
+    let now = shop().build();
+    let before = shop_before().build();
+    let mut wide = MapMaker::new().tops(&["crate:a"]);
+    let names: Vec<String> = (0..40).map(|n| format!("module:a::m{n:02}")).collect();
+    let refs: Vec<&str> = names.iter().map(String::as_str).collect();
+    wide = wide.inside("crate:a", &refs);
+    for n in 0..39 {
+        wide = wide.uses(&names[n], &names[(n * 7 + 3) % 40], FactKind::UseLine);
+    }
+    let wide = wide.build();
+    for (map, compared) in [(&now, None), (&now, Some(&before)), (&wide, None)] {
+        for level in levels(map, compared) {
+            let picture = level.picture();
+            let alone: Vec<Vec<String>> = super::code_rows(&picture)
+                .into_iter()
+                .map(|row| {
+                    let mut row: Vec<String> =
+                        row.iter().map(|name| name.as_str().to_owned()).collect();
+                    row.sort();
+                    row
+                })
+                .collect();
+            assert_eq!(alone, rows_of_places(&places(&picture)), "{:?}", level.open);
+        }
+    }
+}

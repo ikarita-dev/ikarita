@@ -180,6 +180,33 @@ pub fn places(picture: &LevelPicture) -> LevelPlaces {
     output::output(&level, &rows, &placement, frame.as_ref(), &routes)
 }
 
+/// The parts of the boxes of now of the band `code` or `store` of a
+/// level, by row from the top, as `places` puts them (09b, "The list of
+/// the parts by row"), each row in no fixed order. It computes no place
+/// and no route: the page of a large level needs only its rows.
+#[must_use]
+pub(crate) fn code_rows(picture: &LevelPicture) -> Vec<Vec<StableName>> {
+    let level = items::Level::new(picture);
+    let mut rows = rows::rows_of_now(&level);
+    rows::add_change_only(&level, &mut rows);
+    rows.iter()
+        .map(|row| {
+            row.boxes
+                .iter()
+                .map(|&at| &level.items[at])
+                .filter(|item| {
+                    item.now
+                        && !item.removed
+                        && !item.open
+                        && matches!(item.band, Band::Code | Band::Store)
+                })
+                .map(|item| item.part.clone())
+                .collect::<Vec<_>>()
+        })
+        .filter(|row| !row.is_empty())
+        .collect()
+}
+
 /// The rank of each code part of now of a level (08a, "The rank of a
 /// code part"), in no fixed order: the limit of a picture of the
 /// committed map counts the parts of each rank (09b).

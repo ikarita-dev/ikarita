@@ -147,19 +147,18 @@ fn the_paths_of_the_pages_are_by_part() {
     );
 }
 
-/// One crate with 10 000 modules on one level and 40 000 relations:
-/// module `i` uses the modules `i + 1` to `i + 4`, so module 0 reaches
-/// each module of the level.
-fn large() -> Map {
-    const MODULES: usize = 10_000;
-    let names: Vec<String> = (0..MODULES).map(|n| format!("module:a::m{n:05}")).collect();
+/// One crate with `modules` modules on one level: module `i` uses the
+/// modules `i + 1` to `i + uses`, so module 0 reaches each module of the
+/// level.
+fn large(modules: usize, uses: usize) -> Map {
+    let names: Vec<String> = (0..modules).map(|n| format!("module:a::m{n:05}")).collect();
     let refs: Vec<&str> = names.iter().map(String::as_str).collect();
     let mut map = MapMaker::new()
         .tops(&["crate:a"])
         .inside("crate:a", &refs)
         .map;
-    for from in 0..MODULES {
-        for to in from + 1..(from + 5).min(MODULES) {
+    for from in 0..modules {
+        for to in from + 1..(from + uses + 1).min(modules) {
             map.relations.push(ikarita_model::Relation {
                 from: StableName::from_text(&names[from]),
                 to: StableName::from_text(&names[to]),
@@ -188,7 +187,7 @@ const LARGE_LIMIT: Duration = if cfg!(debug_assertions) {
 
 #[test]
 fn the_pages_of_a_large_level_are_fast() {
-    let map = large();
+    let map = large(10_000, 4);
     assert_eq!(map.relations.len(), 39_990);
     let started = Instant::now();
     let files = map_files(&map, "0.0.0");
@@ -229,4 +228,20 @@ fn the_entry_point_of_a_deep_part_is_on_the_page_of_each_part_above() {
         let page = file(&files, path);
         assert!(page.contains("`GET /deep`"), "{path}");
     }
+}
+
+#[test]
+fn the_pages_of_a_level_with_many_relations_are_fast() {
+    // The size of the audit (finding 5): 4 000 modules on one level, each
+    // with 40 relations. The rows of the page need no route.
+    let map = large(4_000, 40);
+    let started = Instant::now();
+    let files = map_files(&map, "0.0.0");
+    let took = started.elapsed();
+    eprintln!(
+        "{} map files of 4 000 parts and 159 180 relations took {took:?}",
+        files.len()
+    );
+    assert_eq!(map.relations.len(), 159_180);
+    assert!(took < LARGE_LIMIT, "it took {took:?}");
 }
