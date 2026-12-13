@@ -37,6 +37,10 @@ open question of the wayfinder map.
 
 * [Build map — ikarita v0](/build/map.md) - The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory.
 
+## Audits
+
+* [Audit of milestone M1 — 2026-12-13](/audit/2026-12-13-m1-audit.md) - The findings of the audit of milestone M1 of ikarita (the commands map and check) at commit 8773adf, before the first publish: four critical, four major and ten minor findings, each with its proof and a proposal for the fix.
+
 ## History
 
 See [log.md](/log.md).

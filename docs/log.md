@@ -70,6 +70,10 @@
   beside it) out of the candidates, with the entry `copies of published
   crates`; `04c`, `04d`, `02b`, `03a` and `03d` (the example
   `rust-package-copies`) follow.
+- Added the report of the audit of milestone M1 at commit `8773adf`:
+  [Audit of milestone M1](/audit/2026-12-13-m1-audit.md). It has four
+  critical, four major and ten minor findings. No finding is repaired
+  yet.
 
 ## 2026-12-12
 
