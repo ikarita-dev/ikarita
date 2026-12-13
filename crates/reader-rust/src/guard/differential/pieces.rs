@@ -35,6 +35,22 @@ const EXPR: &[(&str, &str)] = &[
     ("x::<u8> | ", ""),
     ("x::<u8> || ", ""),
     ("if a {} else {} | ", ""),
+    // Joined operators whose characters have rules of their own.
+    ("if let | A::<u8>= ", " {}"),
+    ("if let | A::<V<u8>>= ", " {}"),
+    ("while let | A::<u8>= ", " {}"),
+    ("let | A::<u8>= ", "; a"),
+    ("x::<u8>== ", ""),
+    ("x::<u8>>= ", ""),
+    ("x::<V<u8>>>>= ", ""),
+    ("a <<= ", ""),
+    ("a >>= ", ""),
+    ("a += ", ""),
+    ("a != ", ""),
+    ("a <= ", ""),
+    ("a..=", ""),
+    ("|a|-> u8 { ", " }"),
+    ("match x { | A::<u8>=> ", ", _ => 1 }"),
     ("if a + ", " {}"),
     ("if ", " {}"),
     ("match ", " {}"),
@@ -173,7 +189,36 @@ const PAT: &[(&str, &str)] = &[
     ("&&x @ ", ""),
 ];
 
+/// Joined operators, with closures: each character of a joined operator
+/// must apply its own rule (`if let | A::<u8>= |a, b| …`).
+const JOINED: &[(&str, &str)] = &[
+    ("if let | A::<u8>= ", " {}"),
+    ("if let | A::<V<u8>>= ", " {}"),
+    ("while let | A::<u8>= ", " {}"),
+    ("if true && let | A::<u8>= ", " {}"),
+    ("match x { | A::<u8>=> ", ", _ => 1 }"),
+    ("x::<u8>== ", ""),
+    ("x::<u8>>= ", ""),
+    ("a <<= ", ""),
+    ("a >>= ", ""),
+    ("a |= ", ""),
+    ("a || ", ""),
+    ("a..=", ""),
+    ("|a, b| ", ""),
+    ("|a,b|", ""),
+    ("!", ""),
+    ("move |a, b| ", ""),
+    ("|a|-> u8 { ", " }"),
+    ("|a: V<u8>|", ""),
+];
+
 pub(super) const CONTEXTS: &[Context] = &[
+    Context {
+        before: "fn f() { ",
+        after: "0",
+        end: " }",
+        pieces: JOINED,
+    },
     Context {
         before: "fn f() { let _ = ",
         after: "a",

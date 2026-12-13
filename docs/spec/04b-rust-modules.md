@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T08:18:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T08:36:17+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -161,9 +161,11 @@ come from the first target, in the order of the targets, that gives one.
   each `|` adds 1 (a `>` that closes a `<` adds nothing), and the words
   `if`, `match`, `while`, `in`, `let`, `return`, `break`, `yield`, `box`,
   `become` and `as` add 1; a `!` of a macro, `:`, `::`, `=>` and `#` add
-  nothing. A joined operator that `syn` can split counts as its parts:
-  `||` (`|a||b|` ends one closure and starts the next), `|=`, `>=`, `>>=`,
-  `<<`. The count of a group ends with the group, because the recursion
+  nothing. A joined operator applies the rule of each of its characters,
+  in order (`|a||b|` ends one closure and starts the next; the `=` of
+  `A::<u8>=` ends a pattern), except the tokens that `syn` always reads
+  whole: `->` (`ReturnType::parse`), `=>` (`Arm::parse`), and `||` or
+  `|=` after an operand (`BinOp::parse`). The count of a group ends with the group, because the recursion
   of `syn` inside it ends there. In a group the count goes down only
   where `syn` is surely back: at `;` to 0, and at `,` to the count after
   the last mark that is still open, or to 0. Each `<` marks, and a `>`
@@ -171,7 +173,7 @@ come from the first target, in the order of the targets, that gives one.
   start of a group or after a token that an operand follows (an
   operator, `,`, `=`, `=>`, `return`, `move`, …), it opens the parameters
   of a closure, which mark up to the next `|` (`expr_closure`: a
-  parameter has no `|`), or it is the leading `|` of a pattern (its mark
+  parameter has no `|`; that `|` adds 1), or it is the leading `|` of a pattern (its mark
   goes at `=>`, `if`, `in` or `=`); after an operand (a word, a literal,
   `)`, `]`), it is a binary `|` or a `|` of a pattern, which `syn` reads in
   a loop (`parse_expr`, `multi_pat_impl`): no mark; after any other
@@ -193,8 +195,8 @@ come from the first target, in the order of the targets, that gives one.
   the limit is **20 000** in each build: the debug build (and the tests)
   optimizes `syn`, `proc-macro2` and the reader (`opt-level = 3` in the
   root `Cargo.toml`), so that a level of the tree takes the same stack as
-  in the release build. No file of 42 804 Rust files of public crates
-  passes it (the largest count is 1 400). Times 4, it is 2 times below
+  in the release build. No file of 43 750 Rust files of public crates
+  passes it (the largest count is 2 726). Times 4, it is 2 times below
   the depth that overflows the stack (measured with `syn` 3.0.10: nested
   generics from 165 000 in the release build and 162 000 in the debug
   build, `impl Fn() ->` from 192 000, nested modules from 205 000).

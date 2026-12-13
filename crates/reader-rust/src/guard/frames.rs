@@ -229,13 +229,16 @@ impl<'a> Guard<'a> {
     /// The `|` that ends the parameters (`expr_closure` of `syn`: they
     /// end at the next `|`, because a parameter is `Pat::parse_single`
     /// and a type, which have no `|` outside a group). The body stays
-    /// counted; a `,` after it ends the closure, so the mark goes.
+    /// counted; a `,` after it ends the closure, so the mark goes. It adds
+    /// one form: a state of parameters that is wrong can then never hide
+    /// the start of a closure for nothing.
     pub(super) fn close_params(&mut self) {
         if let Some(level) = self.level()
             && let Some(at) = level.params.take()
         {
             level.marks.truncate(at);
         }
+        self.add(1);
     }
 
     /// A token that cannot be in the parameters of a closure (`=>`, `if`,

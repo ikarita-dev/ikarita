@@ -12,7 +12,7 @@ fn form(before: &str, unit: &str, after: &str, close: &str, end: &str, n: usize)
 }
 
 /// Each hostile form, with n nestings: (before, unit, after, close, end).
-pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 58] = [
+pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 63] = [
     // The forms of the audit (finding 1).
     ("pub type T = ", "*const ", "u8;", "", ""),
     ("pub type T<'a> = ", "&'a ", "u8;", "", ""),
@@ -95,6 +95,30 @@ pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 58] = [
     ("pub fn f() { let _ = |a,b|", "|a,b|", " 0", "", "; }"),
     ("pub fn f() { let _ = |a| ", "|a,b|", "0", "", "; }"),
     ("pub fn f() { let _ = ", "|a: V<u8, u8>||b|", "0", "", "; }"),
+    // The `=` of a joined `>=` or `>>=` ends a pattern with a leading `|`.
+    ("fn f() { ", "if let | A::<u8>= |a, b| ", "0", " {}", " }"),
+    (
+        "fn f() { ",
+        "while let | A::<u8>= |a, b| ",
+        "0",
+        " {}",
+        " }",
+    ),
+    (
+        "fn f() { ",
+        "if let | A::<V<u8>>= |a, b| ",
+        "0",
+        " {}",
+        " }",
+    ),
+    (
+        "fn f() { ",
+        "if true && let | A::<u8>= |a, b| ",
+        "0",
+        " {}",
+        " }",
+    ),
+    ("fn f() { ", "if let | A::<u8>= !|a, b| ", "0", " {}", " }"),
 ];
 
 /// The text of a form with n nestings.

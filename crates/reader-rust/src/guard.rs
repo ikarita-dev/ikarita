@@ -15,9 +15,10 @@
 //! recursion of `syn` inside a group ends at its end. In a group the count
 //! goes down only where `syn` is surely back: at `;` to 0, and at `,` to
 //! the count after the last mark that is still open, or to 0. Each `<`
-//! marks, and a `>` takes off its mark. A `|` (each `|` of a joined `||`
-//! or `|=` too, see `punct`) marks as `syn` reads it: the first `|` of the
-//! parameters of a closure marks until the `|` that ends them; a `|` after
+//! marks, and a `>` takes off its mark. A joined operator applies the
+//! rule of each of its characters (see `punct`). A `|` marks as `syn`
+//! reads it: the first `|` of the parameters of a closure marks until the
+//! `|` that ends them, which adds 1; a `|` after
 //! an operand (a binary `|` or a `|` of a pattern) does not mark; a `|`
 //! that can be any of them marks until the `;`. The count can be too
 //! high, never too low. The differential test is the gate: the largest
