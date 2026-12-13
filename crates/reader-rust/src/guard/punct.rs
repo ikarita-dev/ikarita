@@ -31,13 +31,11 @@ fn operator(first: &Punct, tokens: &mut Tokens) -> String {
 }
 
 /// The rules of one punctuation token. Each operator adds to the count;
-/// only `;` and `,` lower it. A joined operator that `syn` can split
-/// counts as its parts: `||` (the end of the parameters of a closure and
-/// the start of the next, `|a||b|`), `>=` and `>>=` (`let x: V<u8>= v;`),
-/// `<<` (`<<A as B>::C as D>`). `<=`, `<<=`, `->`, `=>`, `::`, `..`,
-/// `..=`, `...` have no part that `syn` reads as a `<`, a `>` or a `|` of
-/// a list: a generic argument cannot start with `=`, and the `>` of `->`
-/// and `=>` is never their first character.
+/// only `;` and `,` lower it. A joined operator applies the rule of each
+/// of its characters, in order, because `syn` reads a single character of
+/// it where its grammar needs one (`|a||b|`, `let x: V<u8>= v;`). The only
+/// joined tokens with a rule of their own are those that `syn` always
+/// reads whole, cited below.
 pub(super) fn punct(guard: &mut Guard, first: &Punct) {
     let last = guard.last();
     let Some(level) = guard.level() else {
@@ -50,63 +48,66 @@ pub(super) fn punct(guard: &mut Guard, first: &Punct) {
         return;
     }
     let operator = operator(first, &mut level.tokens);
-    let mut next = Last::Prefix;
     match operator.as_str() {
-        "#" => {
+        // `->`: `syn` reads `Token![->]` (`ReturnType::parse`); no generic
+        // list ends with its `>`, which is never a first character.
+        "->" => {
+            guard.add(1);
+            guard.set_last(Last::Prefix);
+        }
+        // `=>`: `syn` reads `Token![=>]` (`Arm::parse`, after the pattern
+        // and its guard): the end of a pattern, no `=` and no `>`.
+        "=>" => {
+            guard.end_leading_vert(false);
+            guard.set_last(Last::Prefix);
+        }
+        // `a || b` and `a |= b` after an operand: `syn` reads `Token![||]`
+        // and `Token![|=]` before `Token![|]` (`BinOp::parse`), as one
+        // binary operator.
+        "||" | "|=" if binary(guard, last) => {
+            guard.add(2);
+            guard.set_last(Last::Prefix);
+        }
+        _ => operator
+            .chars()
+            .for_each(|character| single(guard, character)),
+    }
+}
+
+/// The rule of one character of punctuation.
+fn single(guard: &mut Guard, character: char) {
+    let last = guard.last();
+    let mut next = Last::Prefix;
+    match character {
+        '#' => {
             if let Some(level) = guard.level() {
                 level.hash = Some(last);
             }
-            guard.set_last(Last::Hash);
-            return;
+            next = Last::Hash;
         }
         // `#!` of an inner attribute.
-        "!" if last == Last::Hash => return,
+        '!' if last == Last::Hash => next = Last::Hash,
         // The `!` of a macro call.
-        "!" if last == Last::Ident => {}
-        ";" => guard.reset(),
-        "," => guard.comma(),
-        "=>" => guard.end_leading_vert(false),
-        "=" => {
+        '!' if last == Last::Ident => {}
+        ';' => guard.reset(),
+        ',' => guard.comma(),
+        // The end of a pattern: `let | A = x`.
+        '=' => {
             guard.end_leading_vert(true);
             guard.add(1);
         }
-        ":" | "::" | "$" => {}
-        "<" => open_angle(guard),
-        "<<" => {
-            open_angle(guard);
-            open_angle(guard);
-        }
-        ">" | ">=" => {
+        ':' | '$' => {}
+        '<' => open_angle(guard),
+        '>' => {
             close_angle(guard);
             next = Last::Other;
         }
-        ">>" | ">>=" => {
-            close_angle(guard);
-            close_angle(guard);
-            next = Last::Other;
-        }
-        "|" => pipe(guard, last),
-        // `a || b`: one operator of `syn` (`BinOp`), after an operand.
-        "||" if binary(guard, last) => guard.add(2),
-        // `|a||b|`, `= ||`: two `|`; after `>` or `}`, two `|` that can
-        // be anything.
-        "||" => {
-            let unknown = (last == Last::Other || guard.unsure()) && !guard.in_params();
-            pipe(guard, last);
-            pipe(guard, if unknown { Last::Other } else { Last::Prefix });
-        }
-        // `a |= b`, after an operand; else its parts.
-        "|=" if binary(guard, last) => guard.add(1),
-        "|=" => {
-            pipe(guard, last);
-            guard.end_leading_vert(true);
-            guard.add(1);
-        }
-        "?" | ".." | "..=" | "..." => {
+        '|' => pipe(guard, last),
+        // `?`, and the `.` of `..`: an operand can follow or not.
+        '?' | '.' => {
             guard.add(1);
             next = Last::Other;
         }
-        "&&" => guard.add(2),
         _ => guard.add(1),
     }
     guard.set_last(next);
