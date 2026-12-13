@@ -27,17 +27,21 @@ x-ikarita-format: "1"
 > is open from its token to the end of the expression, type or pattern
 > that holds it:
 >
-> - a **prefix** form (`!`, `-`, `*`, `&`, `if`, `match`, `let`, `dyn`,
->   …) closes at the next binary operator after an operand;
-> - a **tail** form (`return`, `break`, `yield`, `in`, a closure, a
->   prefix `..`, `=`, `+=`, `->`, `@`) holds the rest of its frame, and
->   takes in the prefix forms before it.
+> - a **prefix** form (`!`, `-`, `*`, `&`, `let`, `dyn`, `for`, …)
+>   closes at the next binary operator after an operand;
+> - a **tail** form (`return`, `break`, `yield`, `in`, `if`, `match`,
+>   `while`, a closure, a prefix `..`, `=`, `+=`, `->`, `@`) holds the
+>   rest of its frame, and takes in the prefix forms before it: `syn`
+>   parses a condition through each binary operator up to its block.
 >
-> `;`, `=>`, and a word after an operand that cannot go on with it (the
-> next item or statement) close each form and each bracket of the group;
-> `,` closes the forms of its frame. A count is never lowered while
-> `syn` can still be inside the form: the count can be too high, never
-> too low.
+> A `<…>` after `for`, `impl` or `unsafe` holds binders, and the type
+> goes on after it. A `>` that closes a `<…>` gives its open forms to
+> the frame around it, because the `<` can be a comparison and the `>` a
+> shift. `;`, `=>`, and a word after an operand that cannot go on with
+> it (the next item or statement; not after such a `>`) close each form
+> and each bracket of the group; `,` closes the forms of its frame. A
+> count is never lowered while `syn` can still be inside the form: the
+> count can be too high, never too low.
 >
 > Measured with `syn` 3.0.10 in a debug build on the stack of 1 GiB (the
 > parse, the walk and the visit of the reader): nested generics
