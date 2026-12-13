@@ -125,3 +125,24 @@ fn a_go_file_larger_than_8_mib_does_not_parse() {
         assert_eq!(readme.contains(entry), !parses, "{size}: {readme}");
     }
 }
+
+/// A Go file that parses, with `count` short tokens (`1,` is two).
+fn go_tokens(count: usize) -> String {
+    format!("package g\n\nvar x = []int{{{}}}\n", "1,".repeat(count / 2))
+}
+
+#[test]
+fn a_go_file_with_too_many_tokens_does_not_parse() {
+    // 2 100 000 short tokens are less than 8 MiB.
+    for (count, parses) in [(1_900_000, true), (2_100_000, false)] {
+        let repo = TestRepo::new();
+        repo.write("go.mod", "module example.com/g\n\ngo 1.22\n");
+        let text = go_tokens(count);
+        assert!(text.len() < 8 << 20);
+        repo.write("g.go", &text);
+        repo.commit_all();
+        let readme = mapped(&repo);
+        let entry = "- files with a syntax error\n  - [`g.go`](../../g.go)";
+        assert_eq!(readme.contains(entry), !parses, "{count}: {readme}");
+    }
+}

@@ -15,7 +15,8 @@ use crate::tags::tag_of;
 /// not parse, and is not read.
 pub(crate) const LIMIT: u64 = 8 << 20;
 
-/// The bytes of a Go file, or `None` when it is larger than `LIMIT`.
+/// The bytes of a Go file, or `None` when it is larger than `LIMIT` or
+/// has more than `tokens::TOKENS` tokens.
 ///
 /// # Errors
 ///
@@ -28,7 +29,8 @@ pub(crate) fn go_file_bytes(root: &Path, path: &str) -> Result<Option<Vec<u8>>, 
     if std::fs::metadata(&full).map_err(internal)?.len() > LIMIT {
         return Ok(None);
     }
-    std::fs::read(&full).map(Some).map_err(internal)
+    let bytes = std::fs::read(&full).map_err(internal)?;
+    Ok((crate::tokens::count(&bytes) <= crate::tokens::TOKENS).then_some(bytes))
 }
 
 /// A Go package that is a part, with the files that give facts from
