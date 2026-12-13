@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:14:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T00:25:20+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -56,10 +56,27 @@ enforces these rules (D59):
   `rustup` reads a toolchain file (`rust-toolchain.toml`,
   `rust-toolchain`) from the folder of the run and the folders above it,
   not from the manifest (measured with rustup 1.29.3), and a toolchain
-  file with an absolute `path` runs a program of that folder. So no
-  toolchain file and no `.cargo/config.toml` of the repository has an
-  effect. `/` is owned by the system, where a temporary folder can be
-  written by each person of the computer.
+  file with an absolute `path` runs a program of that folder. So `rustup`
+  reads no toolchain file and `cargo` no `.cargo/config.toml` of the
+  repository. Only the system can write a `.cargo` folder or a toolchain
+  file in `/`. A personal `rustup override` of the folder of the
+  repository has no effect either.
+- The runner reads the channel of the toolchain file of the repository
+  itself, so that a manifest that needs it (for example `cargo-features`
+  of `nightly`) still reads: the nearest file from the folder of the
+  manifest up to the root of the tree, in each folder `rust-toolchain`
+  (one line, or TOML) before `rust-toolchain.toml` (key
+  `toolchain.channel`), as `rustup` searches. When the nearest file has
+  a channel name and no `path` key, the run gets
+  `RUSTUP_TOOLCHAIN=<channel>`, with `RUSTUP_AUTO_INSTALL=0`. A channel
+  name is `stable`, `beta`, `nightly` or a version `1.2` or `1.2.3`, then
+  an optional date `-YYYY-MM-DD`, then an optional target of lowercase
+  letters, digits, `_` and `-`; at most 100 bytes, no `/`, no `\`. Each
+  other value, and each `path`, is ignored: the runner never gives a path
+  to `rustup`. When `rustup` says that the channel is not installed
+  (`error: toolchain '…' is not installed`), the runner gives
+  `CommandFailed` with the message `needs the Rust toolchain <channel>,
+  which is not installed: run rustup toolchain install <channel>`.
 - Each run has an empty standard input.
 - Each run is in a process group of its own. When the command stops, and
   at the time limit, the runner kills the whole group, so that no program

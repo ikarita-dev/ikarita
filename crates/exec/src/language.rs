@@ -11,6 +11,7 @@ use ikarita_model::{CommandRunner, Folder, Program, RunError, RunOutput};
 
 use crate::arguments;
 use crate::call::{Call, CallError, absolute_folders, find_program};
+use crate::channel::channel_of;
 use crate::strip::RootText;
 
 /// The time limit of each run of `cargo` or `go` (03e, 10a).
@@ -20,7 +21,8 @@ pub const LIMIT: Duration = Duration::from_secs(60);
 /// owned by the system, so that `rustup` reads no toolchain file of the
 /// repository (`rust-toolchain.toml` with a `path` can run a program),
 /// and `cargo` no `.cargo/config.toml` of it. Both search from the folder
-/// of the run, not from the manifest.
+/// of the run, not from the manifest. The runner reads the channel of the
+/// toolchain file itself (see `channel`).
 const CARGO_FOLDER: &str = "/";
 
 /// The variables of each run, over the values of the person (03e).
@@ -160,21 +162,43 @@ impl CommandRunner for LanguageRunner {
         let Some(found) = find_program(program.as_str(), self.path.as_deref()) else {
             return Err(RunError::MissingCommand { command: program });
         };
+        let mut channel = None;
         let (variables, args, directory) = match program {
-            Program::Cargo => (
-                CARGO,
-                cargo_args(args, &directory, checked.manifest_path),
-                PathBuf::from(CARGO_FOLDER),
-            ),
+            Program::Cargo => {
+                let manifest = directory.join(checked.manifest_path.unwrap_or("Cargo.toml"));
+                let folder = manifest.parent().unwrap_or(&directory);
+                channel = channel_of(folder, &self.root);
+                (
+                    CARGO,
+                    cargo_args(args, &directory, checked.manifest_path),
+                    PathBuf::from(CARGO_FOLDER),
+                )
+            }
             Program::Go => (GO, args.iter().map(OsString::from).collect(), directory),
         };
-        let call = BOTH.iter().chain(variables).fold(
+        let mut call = BOTH.iter().chain(variables).fold(
             Call::new(found, directory, self.limit)
                 .args(args)
                 .env("PATH", &self.child_path),
             |call, (key, value)| call.env(key, value),
         );
+        if let Some(channel) = &channel {
+            call = call.env("RUSTUP_TOOLCHAIN", channel);
+        }
         match call.run() {
+            Ok(finished)
+                if !finished.success() && channel.is_some() && not_installed(&finished.stderr) =>
+            {
+                let channel = channel.unwrap_or_default();
+                Err(self.failed(
+                    command,
+                    folder,
+                    &format!(
+                        "needs the Rust toolchain {channel}, which is not installed: run \
+                         rustup toolchain install {channel}"
+                    ),
+                ))
+            }
             Ok(finished) => Ok(RunOutput {
                 success: finished.success(),
                 stdout: finished.stdout,
@@ -217,6 +241,14 @@ fn cargo_args(args: &[&str], directory: &Path, manifest: Option<&str>) -> Vec<Os
         made.push(absolute.into_os_string());
     }
     made
+}
+
+/// True when `rustup` says that the toolchain of the run is not
+/// installed: `error: toolchain '<name>' is not installed`.
+fn not_installed(stderr: &[u8]) -> bool {
+    let text = String::from_utf8_lossy(stderr);
+    text.lines()
+        .any(|line| line.starts_with("error: toolchain '") && line.ends_with("' is not installed"))
 }
 
 fn internal(message: String) -> RunError {

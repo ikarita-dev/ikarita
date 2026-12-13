@@ -4,17 +4,17 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:17:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T00:25:20+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
-specifies the rules that each command obeys. The main users of the tool are
-coding agents and git hooks, so each command runs with no question, fails
-fast with a message that says what to do, and can print JSON.
+specifies the rules that each command obeys. The main users of the tool
+are coding agents and git hooks, so each command runs with no question,
+fails fast with a message that says what to do, and can print JSON.
 
-`10b` and `10c` specify each command, with its help text; `10d` gives the JSON
-results and all messages; `10e` gives the tests (links in "Related"). The
-hooks, the setup and the versions are in `11a`, `11b` and `11c`.
+`10b` and `10c` specify each command, with its help text; `10d` gives the
+JSON results and all messages; `10e` gives the tests (links in "Related").
+The hooks, the setup and the versions are in `11a`, `11b` and `11c`.
 
 # The commands
 
@@ -32,21 +32,20 @@ is made from that one value (D30, D62).
 | `ikarita unshare <link or identifier>` | Deletes a share now (D85) | no | yes |
 | `ikarita hook <event>` | Only for the hook scripts of ikarita | yes | no |
 
-`share` and `unshare` alone use the network (D59, D84). No MCP server in v0 (D57).
+`share` and `unshare` are the only commands that use the network (D59,
+D84). There is no MCP server in v0 (D57).
 
 # The repository
 
 1. A command that needs a repository runs from any folder inside the
    working folder of a git repository, and works on the whole repository.
-   The root is the output of `git rev-parse --show-toplevel` with only its
-   last line end removed. In a second worktree, the root is the root of
-   that worktree. Inside a submodule, the repository is the submodule.
+   The root is the output of `git rev-parse --show-toplevel` minus its last
+   LF: in a second worktree, that worktree; inside a submodule, the submodule.
 2. Each git call of a command runs as `git -C <root> …`, with the
    environment that the tool got, as git gave it (in a hook `GIT_DIR`,
    `GIT_INDEX_FILE` and the others stay; [Freshness: the hooks](/spec/11a-freshness-hooks.md)),
-   and `LC_ALL=C`. A relative path in a path variable of git (`GIT_DIR`,
-   `GIT_WORK_TREE`, `GIT_INDEX_FILE`, …) is made absolute from the current
-   folder first, as git reads it. The tool reads git only with `git`.
+   and `LC_ALL=C`, each relative path of `GIT_DIR`, `GIT_WORK_TREE`, … made
+   absolute from the current folder. The tool reads git only with `git`.
 3. Each path that a command prints, in text or in JSON, is relative to the
    root, with `/`, for example `docs/ikarita/README.md`. These paths are
    absolute: the page of `open`; the file of `open --out` in JSON; each
@@ -54,8 +53,9 @@ is made from that one value (D30, D62).
    `skill-write-failed`, `skill-outdated`); the record of shares
    (`shares-damaged`); a hook file outside the worktree (`hooks-missing`,
    `hooks-not-installed`).
-4. Outside a working folder of git (also in a bare repository and inside
-   `.git`), the command stops with the error `not-a-repository`, exit 2.
+4. Outside the working folder of a git repository (also in a bare
+   repository and inside the `.git` folder), the command stops with the
+   error `not-a-repository`, exit 2.
 5. A place with a line is written `<path>:<line>`. A place whose line is
    null is written `<path>`, with no `:<line>`.
 6. Each date in a line of text that a command prints is `YYYY-MM-DD`, in

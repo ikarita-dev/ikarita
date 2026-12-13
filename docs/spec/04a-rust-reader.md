@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:23:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T00:25:20+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -136,17 +136,17 @@ The reader runs exactly this command, one time for each workspace:
 cargo metadata --format-version 1 --no-deps --offline --manifest-path <absolute path of the candidate>
 ```
 
-- The reader runs it through the `CommandRunner` of the core, with the
-  folder of the candidate as the folder of the call. The runner runs
-  `cargo` in the root folder of the system, outside the repository, and
-  sets the environment variables, the empty standard input and the time
-  limit (see [the command runner](/spec/03e-command-runner.md)).
+- The reader runs it through the `CommandRunner` of the core, for the
+  folder of the candidate. The runner runs `cargo` in `/` with the channel
+  of the toolchain file of the repository (not a personal `rustup override`),
+  and sets the variables, the input and the time limit ([the command runner](/spec/03e-command-runner.md)).
 - The reader reads standard output as JSON, and keeps standard error for
   a message.
 
-Measured with cargo 1.99.1 on macOS, this call builds nothing, uses no network
-(a registry or git dependency that is not there gives no error), and writes no
-file: no `Cargo.lock`, no `target`, nothing in the Cargo home folder (D59).
+Measured with cargo 1.99.1 on macOS, this call builds nothing, uses no
+network (a registry or git dependency that is not there gives no error),
+and writes no file: no `Cargo.lock`, no `target`, nothing in the Cargo
+home folder (D59).
 
 The reader uses only these fields of the result:
 
@@ -159,12 +159,13 @@ The reader uses only these fields of the result:
 | `packages[].targets[].kind`, `.crate_types`, `.name`, `.src_path`, `.edition` | Targets, outputs, root files, names in the code, the edition. |
 | `packages[].dependencies[].name`, `.rename`, `.kind`, `.path` | Relations, tags, names in the code. |
 
-The reader does not use `id`, `resolve`, `target_directory`, `build_directory`,
-`version` or `metadata`. Some of them hold absolute paths of the computer.
+The reader does not use `id`, `resolve`, `target_directory`,
+`build_directory`, `version` or `metadata`. Some of them hold absolute
+paths of the computer.
 
-Before it makes a path relative, the reader resolves symbolic links in the root
-of the tree and in each path from `cargo`, so that `/tmp` and `/private/tmp` on
-macOS give the same relative path.
+Before it makes a path relative, the reader resolves symbolic links in the
+root of the tree and in each path from `cargo`, so that `/tmp` and
+`/private/tmp` on macOS give the same relative path.
 
 ## When cargo is missing
 
@@ -182,8 +183,8 @@ ikarita: the command "cargo" is needed for crates/shop-api/Cargo.toml and was no
 
 If `cargo metadata` stops with a code that is not 0, the reader fails with
 `BrokenManifest { path: <the candidate>, line: null, message }`, except in
-step 5.2 above. If its output is not valid JSON, or the run passes the
-time limit, the reader fails with `CommandFailed` (`command`: `cargo
+step 5.2 above. If its output is not valid JSON, the run passes the time limit,
+or its toolchain is not installed (03e), the reader fails with `CommandFailed` (`command`: `cargo
 metadata`; `folder`: the folder of the candidate, relative to the root).
 `message` is the standard error of `cargo`, as the runner returns it: the
 runner already removed the absolute root of the tree
@@ -217,11 +218,9 @@ Each crate is one part (D31, D33).
 - **Parent:** none (level 1).
 - **Targets that count:** the library target (kinds `lib`, `rlib`,
   `dylib`, `cdylib`, `staticlib`, `proc-macro`) and each `bin` target,
-  when its `src_path` is a file of the tree. Else (a file that git
-  ignores, a symbolic link, a file outside the root) it does not count,
-  with the entry of [the patterns](/spec/04d-rust-patterns.md). The kinds
-  `test`, `example`, `bench` and `custom-build` do not count: the reader
-  does not parse their files (D35).
+  when its `src_path` is a file of the tree (else an entry of 04d). The
+  kinds `test`, `example`, `bench` and `custom-build` do not count: the
+  reader does not parse their files (D35).
 - **Main target:** the library target. If there is no library target:
   the `bin` target whose `src_path` is `<crate folder>/src/main.rs`; else
   the `bin` target that is first in byte order of `name`

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T00:20:09+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -191,6 +191,7 @@ Paths are from the root, except the absolute paths of `10a`.
 | `git-too-old` | git older than 2.31 | `this is git <version>, and ikarita needs git 2.31 or later` | `Install a newer git, then run the command again.` |
 | `git-failed` | a git call fails or passes 60 seconds | `"git <sub-command>" failed: <first line of its standard error, or: it did not stop in 60 seconds>` | `Run the command again; if it fails again, run that git command to see why.` Detail: the other lines. |
 | `write-failed` | a file cannot be written | `<path> cannot be written (<message of the system>)`; the message of the system has no `(os error <n>)` | `Check the free space, the folder and its permissions, then run the command again.` |
+| `write-failed` | the path of a file is too long for the file system (`ENAMETOOLONG`; for example more than 1 024 bytes on macOS) | `<path> cannot be written: the path is too long for the file system` | `The path of a page comes from the module path of its part: the folders after the crate in this path. Make the names of those modules shorter, or the modules less deep, then run the command again.` |
 | `read-failed` | a file of the tree cannot be read (the core reads it for its hash) | `<path> cannot be read (<message of the system>)` | `Check the file and its permissions, then run the command again.` |
 | `internal` | a defect of the tool, or of a reader ([The reader boundary](/spec/03a-reader-boundary.md), "The core checks the facts") | `internal error: <message>` | `Report it at https://github.com/ikarita-dev/ikarita/issues with the output of "ikarita --version".` |
 

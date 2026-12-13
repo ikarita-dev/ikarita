@@ -136,8 +136,19 @@ pub fn without_number(text: &str) -> String {
 }
 
 /// `write-failed`: a file of the path (from the root) cannot be written.
+/// A path that is too long for the file system names its cause (10d).
 #[must_use]
 pub fn write_failed(path: &str, error: &io::Error) -> ErrorMessage {
+    if error.kind() == io::ErrorKind::InvalidFilename {
+        return ErrorMessage::new(
+            "write-failed",
+            &format!("{path} cannot be written: the path is too long for the file system"),
+            "The path of a page comes from the module path of its part: the folders after the \
+             crate in this path. Make the names of those modules shorter, or the modules less \
+             deep, then run the command again.",
+            Vec::new(),
+        );
+    }
     ErrorMessage::new(
         "write-failed",
         &format!("{path} cannot be written ({})", system_message(error)),

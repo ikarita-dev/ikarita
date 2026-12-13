@@ -146,3 +146,86 @@ fn a_go_file_with_too_many_tokens_does_not_parse() {
         assert_eq!(readme.contains(entry), !parses, "{count}: {readme}");
     }
 }
+
+/// Runs `map` on a crate with the nested inline modules of these names,
+/// and checks the error of a page path that is too long.
+fn assert_path_too_long(names: &[String]) {
+    let repo = TestRepo::new();
+    repo.write("Cargo.toml", PACKAGE);
+    let opens: String = names
+        .iter()
+        .map(|name| format!("pub mod {name} {{ "))
+        .collect();
+    repo.write(
+        "src/lib.rs",
+        &format!("{opens}{}\n", "}".repeat(names.len())),
+    );
+    repo.commit_all();
+    let text = repo.run(&["map"]);
+    let json = repo.run(&["map", "--json"]);
+    let first = text.stderr.lines().next().unwrap_or_default().to_owned();
+    let path = first
+        .strip_prefix("ikarita: ")
+        .and_then(|rest| rest.split_once(" cannot be written: the path is too long"))
+        .map(|(path, _)| path)
+        .unwrap_or_else(|| panic!("{}", text.stderr));
+    assert!(path.starts_with("docs/ikarita/crate/victim/"), "{path}");
+    assert!(path.contains(&names[0]), "{path}");
+    assert_error(
+        &text,
+        &json,
+        "write-failed",
+        &format!(
+            "{path} cannot be written: the path is too long for the file system. The path of \
+             a page comes from the module path of its part: the folders after the crate in \
+             this path. Make the names of those modules shorter, or the modules less deep, \
+             then run the command again."
+        ),
+    );
+}
+
+#[test]
+fn a_page_path_that_is_too_long_names_the_cause() {
+    // 50 nested modules of 90 characters: a path longer than the 4 096
+    // bytes of Linux and the 1 024 bytes of macOS.
+    let names: Vec<String> = (0..50)
+        .map(|at| format!("m{at:02}{}", "x".repeat(87)))
+        .collect();
+    assert_path_too_long(&names);
+}
+
+#[cfg(target_os = "macos")]
+#[test]
+fn a_page_path_longer_than_the_system_allows_names_the_cause() {
+    // 22 nested modules of 41 characters pass the 1 024 bytes of macOS.
+    let names: Vec<String> = (0..22)
+        .map(|at| format!("m{at:02}{}", "x".repeat(38)))
+        .collect();
+    assert_path_too_long(&names);
+}
+
+#[test]
+fn a_toolchain_that_is_not_installed_is_named() {
+    let repo = TestRepo::new();
+    repo.write(
+        "Cargo.toml",
+        &format!("cargo-features = [\"edition2024\"]\n\n{PACKAGE}"),
+    );
+    repo.write("src/lib.rs", "");
+    repo.write(
+        "rust-toolchain.toml",
+        "[toolchain]\nchannel = \"nightly-2001-01-01\"\n",
+    );
+    repo.commit_all();
+    let text = repo.run(&["map"]);
+    let json = repo.run(&["map", "--json"]);
+    assert_error(
+        &text,
+        &json,
+        "command-failed",
+        "\"cargo metadata\" failed in the root of the repository: needs the Rust toolchain \
+         nightly-2001-01-01, which is not installed: run rustup toolchain install \
+         nightly-2001-01-01. Run the command again; if it fails again, run \"cargo metadata\" \
+         in that folder to see why.",
+    );
+}

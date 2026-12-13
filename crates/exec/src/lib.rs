@@ -6,6 +6,7 @@
 
 mod arguments;
 mod call;
+mod channel;
 mod language;
 mod strip;
 
