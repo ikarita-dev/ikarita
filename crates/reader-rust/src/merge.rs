@@ -1,0 +1,182 @@
+//! The module parts of one crate from the occurrences of its targets
+//! (04b, "cfg conditions"; 02d, rules 4 to 7 of "Crates with a library
+//! and binaries"): one part for each module path inside a target; across
+//! targets, one part for a file in common, else the crate key with `~`.
+
+use std::collections::{BTreeSet, HashMap};
+
+use ikarita_model::{CrateKey, Folder, Kind, NameError, PartFact, Place, Span, StableName, Text};
+
+use crate::walk::Occurrence;
+
+/// The occurrences of one target that counts, in the order of the steps.
+pub(crate) struct TargetModules {
+    /// The name of the target, for the case with `~`.
+    pub name: String,
+    pub occurrences: Vec<Occurrence>,
+}
+
+/// One module part while it is made.
+struct Module {
+    path: Vec<String>,
+    /// The name of the target of `~`, or `None`.
+    suffix: Option<String>,
+    code: Place,
+    span: Option<Span>,
+    files: BTreeSet<String>,
+    /// The files that tell two modules of two targets apart: the own files,
+    /// and the file that holds a module written inside a file.
+    matching: BTreeSet<String>,
+    folder: Option<String>,
+    description: Option<Text>,
+    parent: Option<usize>,
+    /// The index of the target that made the part.
+    target: usize,
+}
+
+/// The module parts of the crate, with the crate key and the stable name
+/// of the crate.
+///
+/// # Errors
+///
+/// A `NameError` when a module path cannot be a stable name.
+pub(crate) fn module_parts(
+    key: &CrateKey,
+    crate_name: &StableName,
+    targets: &[TargetModules],
+) -> Result<Vec<PartFact>, NameError> {
+    let mut modules: Vec<Module> = Vec::new();
+    // The modules of the earlier targets, by module path.
+    let mut by_path: HashMap<Vec<String>, Vec<usize>> = HashMap::new();
+    for (index, target) in targets.iter().enumerate() {
+        let mut here: HashMap<Vec<String>, usize> = HashMap::new();
+        let mut made: Vec<usize> = Vec::new();
+        for group in groups(&target.occurrences, index) {
+            let parent = group
+                .path
+                .split_last()
+                .and_then(|(_, above)| here.get(above).copied());
+            let renamed_parent = parent
+                .is_some_and(|at| modules[at].target == index && modules[at].suffix.is_some());
+            let earlier = by_path.get(&group.path).map_or(&[][..], Vec::as_slice);
+            let common = (!renamed_parent)
+                .then(|| {
+                    earlier
+                        .iter()
+                        .copied()
+                        .find(|&at| !modules[at].matching.is_disjoint(&group.matching))
+                })
+                .flatten();
+            let path = group.path.clone();
+            let at = match common {
+                Some(at) => {
+                    join(&mut modules[at], group);
+                    at
+                }
+                None => {
+                    let renamed = renamed_parent || !earlier.is_empty();
+                    let mut module = group;
+                    module.suffix = renamed.then(|| target.name.clone());
+                    module.parent = parent;
+                    modules.push(module);
+                    made.push(modules.len() - 1);
+                    modules.len() - 1
+                }
+            };
+            here.insert(path, at);
+        }
+        for at in made {
+            by_path
+                .entry(modules[at].path.clone())
+                .or_default()
+                .push(at);
+        }
+    }
+    let names = modules
+        .iter()
+        .map(|module| {
+            let segments: Vec<&str> = module.path.iter().map(String::as_str).collect();
+            StableName::of_module(key, module.suffix.as_deref(), &segments)
+        })
+        .collect::<Result<Vec<StableName>, NameError>>()?;
+    modules
+        .into_iter()
+        .zip(names.iter())
+        .map(|(module, name)| {
+            let label = module.path.last().cloned().unwrap_or_default();
+            let mut part = PartFact::new(name.clone(), Kind::Module, &label, module.code);
+            part.parent = Some(match module.parent {
+                Some(at) => names[at].clone(),
+                None => crate_name.clone(),
+            });
+            part.doc_comment = module.description;
+            part.span = module.span;
+            part.own_files = module.files.into_iter().collect();
+            part.folder = module.folder.map(|folder| folder_of(&folder)).transpose()?;
+            Ok(part)
+        })
+        .collect()
+}
+
+/// A folder of the walk as a folder of the model: the root is `.`.
+pub(crate) fn folder_of(folder: &str) -> Result<Folder, NameError> {
+    if folder.is_empty() {
+        Ok(Folder::root())
+    } else {
+        Folder::new(folder)
+    }
+}
+
+fn matching_files(occurrence: &Occurrence) -> BTreeSet<String> {
+    match &occurrence.file {
+        Some(file) => BTreeSet::from([file.clone()]),
+        None => BTreeSet::from([occurrence.holder.clone()]),
+    }
+}
+
+/// The modules of one target: one for each module path, in the order of
+/// the first item of each path, with the files of all its items (rule 4),
+/// and the description of the first item that has one.
+fn groups(occurrences: &[Occurrence], target: usize) -> Vec<Module> {
+    let mut groups: Vec<Module> = Vec::new();
+    let mut at_path: HashMap<&[String], usize> = HashMap::new();
+    for occurrence in occurrences {
+        if let Some(&at) = at_path.get(occurrence.path.as_slice()) {
+            let group = &mut groups[at];
+            group.files.extend(occurrence.file.iter().cloned());
+            group.matching.extend(matching_files(occurrence));
+            if group.description.is_none() {
+                group.description.clone_from(&occurrence.description);
+            }
+            continue;
+        }
+        at_path.insert(&occurrence.path, groups.len());
+        groups.push(Module {
+            path: occurrence.path.clone(),
+            suffix: None,
+            code: occurrence.code.clone(),
+            span: occurrence.span.clone(),
+            files: occurrence.file.iter().cloned().collect(),
+            matching: matching_files(occurrence),
+            folder: occurrence.folder.clone(),
+            description: occurrence.description.clone(),
+            parent: None,
+            target,
+        });
+    }
+    groups
+}
+
+/// The module of a later target with a file in common is the same part
+/// (rule 5): the part gets its files, and its description when the part
+/// has none.
+fn join(module: &mut Module, group: Module) {
+    module.files.extend(group.files);
+    module.matching.extend(group.matching);
+    if module.description.is_none() {
+        module.description = group.description;
+    }
+}
+
+#[cfg(test)]
+mod tests;

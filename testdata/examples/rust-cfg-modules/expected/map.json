@@ -1,0 +1,150 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:shop-os",
+      "kind": "crate",
+      "label": "shop-os",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The parts of the shop that depend on the system.",
+        "docComment": {
+          "text": "The parts of the shop that depend on the system.",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "src/lib.rs"
+      ]
+    },
+    {
+      "name": "module:shop-os::imp",
+      "kind": "module",
+      "label": "imp",
+      "parent": "crate:shop-os",
+      "outputs": [],
+      "description": {
+        "summary": "The system calls of each system.",
+        "docComment": {
+          "text": "The system calls of each system.",
+          "place": {
+            "path": "src/imp_windows.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/imp_unix.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/imp_unix.rs",
+        "src/imp_windows.rs"
+      ]
+    },
+    {
+      "name": "module:shop-os::imp::sys",
+      "kind": "module",
+      "label": "sys",
+      "parent": "module:shop-os::imp",
+      "outputs": [],
+      "description": {
+        "summary": "The calls of a Unix system.",
+        "docComment": {
+          "text": "The calls of a Unix system.",
+          "place": {
+            "path": "src/sys_unix.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/sys_unix.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/sys_unix.rs",
+        "src/sys_windows.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

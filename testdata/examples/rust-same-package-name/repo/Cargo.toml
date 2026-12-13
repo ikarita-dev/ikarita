@@ -1,0 +1,3 @@
+[workspace]
+members = ["xtask", "crates/shop-core"]
+resolver = "2"

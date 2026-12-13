@@ -1,0 +1,21 @@
+[package]
+name = "shop-api"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+shop-core.workspace = true
+store = { package = "shop-store", path = "../shop-store" }
+shop-util = { path = "../../libs/shop-util" }
+reqwest = { version = "0.12", optional = true }
+db = { package = "sqlx", version = "0.8" }
+serde = "1"
+
+[target.'cfg(unix)'.dependencies]
+rusqlite = "0.31"
+
+[dev-dependencies]
+tonic = "0.12"
+
+[build-dependencies]
+diesel = "2"

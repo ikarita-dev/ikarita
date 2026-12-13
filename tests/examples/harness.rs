@@ -125,7 +125,10 @@ pub fn check_example(example: &Path, run: &Run) -> Result<(), String> {
         if other_path.exists() {
             fs::remove_file(&other_path).map_err(|error| fail(error.to_string()))?;
         }
-        return if current.as_deref() == Some(bytes.as_str()) {
+        return if current
+            .as_deref()
+            .is_some_and(|text| same_result(file, text, bytes))
+        {
             Ok(())
         } else {
             write(&path, bytes).map_err(fail)
@@ -140,7 +143,7 @@ pub fn check_example(example: &Path, run: &Run) -> Result<(), String> {
         }));
     }
     match current {
-        Some(text) if text == *bytes => Ok(()),
+        Some(text) if same_result(file, &text, bytes) => Ok(()),
         Some(text) => Err(fail(format!(
             "expected/{file} is different:\n{}",
             difference(&text, bytes)
@@ -154,6 +157,31 @@ pub fn check_example(example: &Path, run: &Run) -> Result<(), String> {
             ))),
         },
     }
+}
+
+/// True when the result is the same as the expected file. A map is the
+/// same byte for byte. A message of `error.txt` (03b) is the same when the
+/// lines that ikarita writes are the same, and when the result has a
+/// detail line if the expected file has one: the text of the detail lines
+/// (two spaces at the start) comes from `cargo` or `go`, so it is not
+/// compared.
+pub fn same_result(file: &str, expected: &str, actual: &str) -> bool {
+    if file != ERROR {
+        return expected == actual;
+    }
+    let own = |text: &str| -> (Vec<String>, bool) {
+        let lines: Vec<&str> = text.split_inclusive('\n').collect();
+        let details = lines.iter().any(|line| line.starts_with("  "));
+        let own = lines
+            .iter()
+            .filter(|line| !line.starts_with("  "))
+            .map(|line| (*line).to_owned())
+            .collect();
+        (own, details)
+    };
+    let (expected_lines, expected_details) = own(expected);
+    let (actual_lines, actual_details) = own(actual);
+    expected_lines == actual_lines && (actual_details || !expected_details)
 }
 
 fn write(path: &Path, bytes: &str) -> Result<(), String> {
@@ -170,6 +198,15 @@ fn outcome(tree: &Tree, readers: &[&dyn Reader], runner: &dyn CommandRunner) -> 
         Ok(made) => Outcome::Map(made.map.to_json()),
         Err(error) => Outcome::Error(ErrorMessage::of_core(&error).standard_error()),
     }
+}
+
+/// The tree of a folder, as the test makes it for `repo/` of an example.
+///
+/// # Errors
+///
+/// The error of a folder that cannot be read.
+pub fn tree_of_folder(repo: &Path) -> io::Result<Tree> {
+    Ok(tree_of(repo, &snapshot(repo)?))
 }
 
 /// The tree of an example: the root is `repo/`, and the files are all its

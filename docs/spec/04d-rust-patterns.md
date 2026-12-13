@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: entry-point patterns"
 description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:59:20+09:00" }
 ---
 
 This file is the fourth of four files on the Rust reader. It specifies the
@@ -268,6 +268,7 @@ case" is given one time for each place.
 | a crate uses `clap` | `clap commands made with the builder API` | null |
 | a crate uses `tauri` | `whether a Tauri command is registered` | null |
 | each case | `Rust modules with no file` | the `mod` item |
+| each case | `Rust files that more than one mod item declares` | the second `mod` item |
 | each case | `Cargo packages under a workspace that does not include them` | the `Cargo.toml` |
 | each case | `binding names that are not a string literal` | the call |
 | each case | `Axum routes or prefixes that are not a string literal` | the call |
@@ -279,8 +280,8 @@ case" is given one time for each place.
   its first token after the attributes: the word `mod`, the name of the
   method of the call (`route`, `nest`, `d1`), or the name of the field.
   The place of a `Cargo.toml` has a null line.
-- For each Rust file that `syn` cannot parse, the reader also gives the
-  entry `files with a syntax error` of
+- For each Rust file that `syn` cannot parse, except a test file, the
+  reader also gives the entry `files with a syntax error` of
   [the content of a part](/spec/02b-part-content.md), with the place of
   the file and a null line (see
   [the modules](/spec/04b-rust-modules.md)).

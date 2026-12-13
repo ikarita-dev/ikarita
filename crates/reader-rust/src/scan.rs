@@ -1,0 +1,115 @@
+//! The token scan of a file with a syntax error (04b, "A file with a
+//! syntax error"): the `mod` items at the top level and inside the braces
+//! of a top-level `mod name { … }`, with the attributes directly before
+//! them.
+
+use std::str::FromStr;
+
+use proc_macro2::{Delimiter, TokenStream, TokenTree};
+use syn::Attribute;
+use syn::parse::Parser;
+
+use crate::attrs::line;
+use crate::source::{Body, ItemAttrs, ModItem, unraw};
+
+/// The `mod` items of the text, or `None` when it is not a token stream
+/// (for example a bracket that is not closed).
+pub(crate) fn mod_items(text: &str) -> Option<Vec<ModItem>> {
+    let stream = TokenStream::from_str(text).ok()?;
+    Some(scan(stream, true))
+}
+
+/// The attributes and the visibility that are before a `mod` item.
+#[derive(Default)]
+struct Before {
+    attrs: Vec<TokenTree>,
+    first_line: Option<u32>,
+}
+
+fn scan(stream: TokenStream, top: bool) -> Vec<ModItem> {
+    let trees: Vec<TokenTree> = stream.into_iter().collect();
+    let mut items = Vec::new();
+    let mut before = Before::default();
+    let mut at = 0;
+    while let Some(tree) = trees.get(at) {
+        match tree {
+            TokenTree::Punct(punct) if punct.as_char() == '#' => {
+                if let Some(TokenTree::Group(group)) = trees.get(at + 1)
+                    && group.delimiter() == Delimiter::Bracket
+                {
+                    before
+                        .first_line
+                        .get_or_insert(line(punct.span().start().line));
+                    before
+                        .attrs
+                        .extend([tree.clone(), TokenTree::Group(group.clone())]);
+                    at += 2;
+                    continue;
+                }
+                before = Before::default();
+            }
+            TokenTree::Ident(ident) if ident == "pub" => {
+                before
+                    .first_line
+                    .get_or_insert(line(ident.span().start().line));
+                if let Some(TokenTree::Group(group)) = trees.get(at + 1)
+                    && group.delimiter() == Delimiter::Parenthesis
+                {
+                    at += 1;
+                }
+            }
+            TokenTree::Ident(ident) if ident == "mod" => {
+                if let Some((item, used)) = mod_item(&trees[at..], &before, top) {
+                    items.push(item);
+                    at += used;
+                    before = Before::default();
+                    continue;
+                }
+                before = Before::default();
+            }
+            _ => before = Before::default(),
+        }
+        at += 1;
+    }
+    items
+}
+
+/// The item that starts at the word `mod`, and the number of trees that
+/// it uses: `mod <identifier> ;` or `mod <identifier> { … }`.
+fn mod_item(trees: &[TokenTree], before: &Before, top: bool) -> Option<(ModItem, usize)> {
+    let [TokenTree::Ident(word), TokenTree::Ident(name), end, ..] = trees else {
+        return None;
+    };
+    let body = match end {
+        TokenTree::Punct(punct) if punct.as_char() == ';' => None,
+        TokenTree::Group(group) if group.delimiter() == Delimiter::Brace => Some(Body {
+            items: if top {
+                scan(group.stream(), false)
+            } else {
+                Vec::new()
+            },
+            last_line: line(group.span_close().end().line),
+        }),
+        _ => return None,
+    };
+    let mod_line = line(word.span().start().line);
+    let item = ModItem {
+        attrs: ItemAttrs::of(&attributes(&before.attrs)),
+        outer_docs: Vec::new(),
+        inner_docs: Vec::new(),
+        name: unraw(&name.to_string()),
+        mod_line,
+        first_line: before.first_line.unwrap_or(mod_line),
+        body,
+    };
+    Some((item, 3))
+}
+
+/// The attributes of the tokens `#[…]`, read by the normal rules.
+fn attributes(trees: &[TokenTree]) -> Vec<Attribute> {
+    let stream: TokenStream = trees.iter().cloned().collect();
+    Attribute::parse_outer.parse2(stream).unwrap_or_default()
+}
+
+#[cfg(test)]
+mod tests;

@@ -8,7 +8,7 @@ use std::sync::atomic::Ordering;
 
 use ikarita_model::Reader;
 
-use super::{Run, Update, check_folder, difference};
+use super::{Run, Update, check_folder, difference, same_result};
 use support::{OneCrate, Temporary, check, example, put};
 
 #[test]
@@ -209,4 +209,17 @@ fn the_update_mode_comes_from_the_variable() {
 fn the_difference_shows_the_different_lines_with_their_numbers() {
     assert_eq!(difference("a\nb\nc\n", "a\nx\nc\n"), "2 - b\n2 + x\n");
     assert_eq!(difference("a\n", "a\nb\n"), "2 - \n2 + b\n3 + \n");
+}
+
+#[test]
+fn error_txt_compares_the_lines_of_ikarita_and_not_the_text_of_cargo() {
+    let expected = "x: Cargo.toml: refused. Repair.\n  error: one text\n   --> Cargo.toml:5\n";
+    let other_details = "x: Cargo.toml: refused. Repair.\n  error: another text\n";
+    assert!(same_result("error.txt", expected, other_details));
+    let no_details = "x: Cargo.toml: refused. Repair.\n";
+    assert!(!same_result("error.txt", expected, no_details));
+    assert!(same_result("error.txt", no_details, no_details));
+    let other_line = "x: go.mod: refused. Repair.\n  error: one text\n";
+    assert!(!same_result("error.txt", expected, other_line));
+    assert!(!same_result("map.json", "{}\n", "{ }\n"));
 }

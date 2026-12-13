@@ -1,0 +1,7 @@
+[workspace]
+members = ["crates/*", "examples/shop-demo"]
+exclude = ["crates/shop-legacy"]
+resolver = "2"
+
+[workspace.dependencies]
+shop-core = { path = "crates/shop-core" }

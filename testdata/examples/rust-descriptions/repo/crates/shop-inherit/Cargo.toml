@@ -1,0 +1,5 @@
+[package]
+name = "shop-inherit"
+version = "0.1.0"
+edition = "2021"
+description.workspace = true
