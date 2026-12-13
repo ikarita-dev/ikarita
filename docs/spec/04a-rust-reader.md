@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:59:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:04:18+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -160,11 +160,10 @@ root of the tree and in each path from `cargo`, so that `/tmp` and
 ## When cargo is missing
 
 If the runner gives `MissingCommand { command: "cargo" }`, the reader
-fails with `MissingCommand { command: "cargo", neededFor: <the
-candidate> }`, and the tool writes no partial
-map (D59). The tool prints the line of
-[The commands: output and messages](/spec/10d-commands-output.md) (code
-`missing-command`), for example:
+fails with `MissingCommand { command: "cargo", neededFor: <the first
+candidate of step 3> }`, and the tool writes no partial map (D59).
+It prints the line of [The commands: output and messages](/spec/10d-commands-output.md)
+(code `missing-command`), for example (the path is only an example):
 
 ```text
 ikarita: the command "cargo" is needed for crates/shop-api/Cargo.toml and was not found. Install Rust from https://rustup.rs, then run the command again.
