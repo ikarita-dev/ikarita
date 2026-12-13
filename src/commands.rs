@@ -16,7 +16,7 @@ use serde::Serialize;
 
 use crate::errors::ErrorMessage;
 use crate::folder::{FolderFile, Kind, prefix};
-use crate::messages::internal;
+use crate::messages::{internal, map_folder_ignored};
 use crate::output::Output;
 use crate::repository::Repository;
 use crate::version::readme_version;
@@ -54,8 +54,9 @@ pub fn map_now(
     run: &Run,
 ) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
     let tree = repository.tree();
-    let runner = LanguageRunner::with_path(&tree.root, run.var("PATH").cloned()).map_err(
-        |error| match error {
+    let runner = LanguageRunner::with_path(&tree.root, run.var("PATH").cloned())
+        .map(|runner| runner.with_files(&tree.files))
+        .map_err(|error| match error {
             RunError::Internal { message } => internal(&message),
             RunError::MissingCommand { command } => {
                 internal(&format!("the command \"{command}\" was not found"))
@@ -63,13 +64,41 @@ pub fn map_now(
             RunError::CommandFailed {
                 command, message, ..
             } => internal(&format!("\"{command}\" failed: {message}")),
-        },
-    )?;
+        })?;
     let readers = crate::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
     let made = map_tree(&tree, &readers, &runner).map_err(|error| ErrorMessage::of_core(&error))?;
     let files = map_files(&made.map, run.version);
     Ok((made, files))
+}
+
+/// The warning `map-folder-ignored` (10d) when git ignores a map file:
+/// then the map cannot be committed, and `check` does not see it. It
+/// names the first such path. A path in the list of the working folder is
+/// not ignored, so git runs (one call) only for the map files that are
+/// not in the list.
+///
+/// # Errors
+///
+/// `git-failed`.
+pub fn warn_when_ignored(
+    repository: &Repository,
+    files: &[MapFile],
+    output: &mut Output,
+) -> Result<(), ErrorMessage> {
+    let mut absent: Vec<String> = files
+        .iter()
+        .map(|file| format!("{}{}", prefix(), file.path))
+        .filter(|path| repository.paths.binary_search(path).is_err())
+        .collect();
+    if absent.is_empty() {
+        return Ok(());
+    }
+    absent.sort();
+    if let Some(first) = repository.ignored(&absent)?.into_iter().min() {
+        output.warning(map_folder_ignored(&first));
+    }
+    Ok(())
 }
 
 /// The path of the README of the map, from the root.
@@ -120,8 +149,9 @@ pub struct SetupAction {
 pub const HOOKS_NOT_CHECKED: &str = "not-checked";
 
 /// One line of text output: the word in a field of 9 characters, one
-/// space, and the path (10b).
+/// space, and the path, with the escapes of the characters that cannot
+/// be printed (10a, 10b).
 #[must_use]
 pub fn file_line(word: &str, path: &str) -> String {
-    format!("{word} {path}\n")
+    format!("{word} {}\n", crate::shown::shown(path))
 }

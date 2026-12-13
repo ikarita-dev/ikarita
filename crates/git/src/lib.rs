@@ -11,11 +11,12 @@
 
 #![forbid(unsafe_code)]
 
+mod ignore;
 mod version;
 
 use std::ffi::{OsStr, OsString};
 use std::fmt;
-use std::os::unix::ffi::OsStringExt;
+use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -25,6 +26,20 @@ pub use version::{GitVersion, OLDEST};
 
 /// The time limit of each git call (10a).
 pub const LIMIT: Duration = Duration::from_secs(60);
+
+/// The variables of git that hold a path. Git reads a relative path from
+/// the current folder of the process that set it; each call runs in
+/// another folder (`-C`), so the tool makes them absolute first.
+const PATH_VARIABLES: [&str; 5] = [
+    "GIT_DIR",
+    "GIT_WORK_TREE",
+    "GIT_INDEX_FILE",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_COMMON_DIR",
+];
+
+/// The variable of git that holds a list of paths, with `:` between them.
+const PATH_LIST_VARIABLE: &str = "GIT_ALTERNATE_OBJECT_DIRECTORIES";
 
 /// Why a git call gave no result.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -64,13 +79,15 @@ pub struct Git {
 
 impl Git {
     /// Finds `git` on the `PATH` of the environment. The environment is the
-    /// one of the process (or of a test); the calls get it as it is, with
-    /// `LC_ALL=C`.
+    /// one of the process (or of a test), and `current` its current folder;
+    /// the calls get the environment as it is, with `LC_ALL=C`, and with
+    /// each relative path of a variable of git made absolute from
+    /// `current`.
     ///
     /// # Errors
     ///
     /// `Missing` when the `PATH` has no `git`.
-    pub fn find(env: &[(OsString, OsString)]) -> Result<Git, GitError> {
+    pub fn find(env: &[(OsString, OsString)], current: &Path) -> Result<Git, GitError> {
         let path = env
             .iter()
             .rev()
@@ -80,7 +97,7 @@ impl Git {
         let mut clean: Vec<(OsString, OsString)> = env
             .iter()
             .filter(|(key, _)| key != "LC_ALL")
-            .cloned()
+            .map(|(key, value)| (key.clone(), absolute_value(key, value, current)))
             .collect();
         clean.push(("LC_ALL".into(), "C".into()));
         Ok(Git {
@@ -126,8 +143,13 @@ impl Git {
             &["rev-parse", "--is-inside-work-tree", "--show-toplevel"],
             COMMAND,
         )?;
-        let mut lines = finished.stdout.split(|byte| *byte == b'\n');
-        let inside = lines.next().unwrap_or_default();
+        // The first line is `true` or `false`. The rest, without its last
+        // line end, is the root: a folder name can hold a line end.
+        let (inside, top) = match finished.stdout.iter().position(|byte| *byte == b'\n') {
+            Some(end) => (&finished.stdout[..end], Some(&finished.stdout[end + 1..])),
+            None => (finished.stdout.as_slice(), None),
+        };
+        let top = top.map(|top| top.strip_suffix(b"\n").unwrap_or(top));
         if inside == b"false" {
             return Ok(None);
         }
@@ -137,7 +159,7 @@ impl Git {
             }
             return Err(failed(COMMAND, &finished.stderr));
         }
-        match lines.next() {
+        match top {
             Some(top) if inside == b"true" && !top.is_empty() => {
                 Ok(Some(PathBuf::from(OsString::from_vec(top.to_vec()))))
             }
@@ -210,6 +232,30 @@ impl Git {
     }
 }
 
+/// The value of a variable, with a relative path of a variable of git made
+/// absolute from the current folder.
+fn absolute_value(key: &OsStr, value: &OsStr, current: &Path) -> OsString {
+    let absolute = |path: &[u8]| -> Vec<u8> {
+        if path.is_empty() || path.starts_with(b"/") {
+            path.to_vec()
+        } else {
+            current
+                .join(OsStr::from_bytes(path))
+                .into_os_string()
+                .into_vec()
+        }
+    };
+    let bytes = value.as_bytes();
+    if PATH_VARIABLES.iter().any(|name| key == *name) {
+        OsString::from_vec(absolute(bytes))
+    } else if key == PATH_LIST_VARIABLE {
+        let parts: Vec<Vec<u8>> = bytes.split(|byte| *byte == b':').map(absolute).collect();
+        OsString::from_vec(parts.join(&b':'))
+    } else {
+        value.to_owned()
+    }
+}
+
 /// The run when it exited with 0, else its error.
 fn succeeded(finished: Finished, command: &str) -> Result<Finished, GitError> {
     if finished.success() {
@@ -234,5 +280,7 @@ fn failed(command: &str, stderr: &[u8]) -> GitError {
     }
 }
 
+#[cfg(test)]
+mod paths_tests;
 #[cfg(test)]
 mod tests;

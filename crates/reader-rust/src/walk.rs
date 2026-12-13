@@ -8,13 +8,17 @@
 use std::collections::{BTreeSet, HashSet};
 use std::rc::Rc;
 
-use ikarita_model::{NotLookedFor, Place, Span, Text};
+use ikarita_model::{NotLookedFor, Place, Span};
 
 use crate::code::ScopeCode;
 use crate::docs::module_description;
 use crate::module_ids::{ModuleIds, ROOT};
 use crate::resolve::{FileContext, module_file};
 use crate::source::{ModItem, SourceFile, Sources};
+
+mod found;
+
+pub(crate) use found::{Occurrence, Scope};
 
 /// The entry for a `mod x;` item with no file (04b).
 pub(crate) const NO_FILE: &str = "Rust modules with no file";
@@ -23,40 +27,11 @@ pub(crate) const NO_FILE: &str = "Rust modules with no file";
 /// already walked (04b).
 pub(crate) const SECOND_ITEM: &str = "Rust files that more than one mod item declares";
 
-/// One `mod` item that is a module.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub(crate) struct Occurrence {
-    /// The number of the module path, from the root of the target.
-    pub module: usize,
-    pub code: Place,
-    /// The lines of a module written inside a file.
-    pub span: Option<Span>,
-    /// The file of a module in its own file.
-    pub file: Option<String>,
-    /// The file that holds the `mod` item.
-    pub holder: String,
-    /// The module folder of the file; `None` for a module written inside a
-    /// file, or a file that a `#[path]` attribute gave.
-    pub folder: Option<String>,
-    pub description: Option<Text>,
-}
+/// The deepest module that is a part, in levels below the crate (04b).
+pub(crate) const MODULE_DEPTH: usize = 64;
 
-/// One scope of code that the walk visits, with its module path in the
-/// target: the code of a file, or of the body of an inline module.
-pub(crate) struct Scope {
-    /// The number of the module path.
-    pub module: usize,
-    /// The file that holds the code.
-    pub file: String,
-    code: Rc<ScopeCode>,
-}
-
-impl Scope {
-    /// The code of the scope.
-    pub(crate) fn code(&self) -> &ScopeCode {
-        &self.code
-    }
-}
+/// The entry for a module below the deepest level (04b).
+pub(crate) const TOO_DEEP: &str = "Rust modules deeper than 64 levels";
 
 /// The folder names of the inline modules around the items of a frame,
 /// the innermost first, shared between the frames.
@@ -111,6 +86,11 @@ struct Frame {
     inline: Inline,
     /// The number of the module path of the items.
     module: usize,
+    /// The level of that module below the crate (0 for the crate).
+    depth: usize,
+    /// True below the deepest level: the modules are no parts, and their
+    /// code counts for the module at the deepest level.
+    deep: bool,
     /// True inside a test module: no occurrence, only test files.
     test: bool,
     /// True for the frame of a file: its end removes the file from the
@@ -168,6 +148,8 @@ impl<'a> Walker<'a> {
             context: Rc::new(FileContext::root(root)),
             inline: Inline::default(),
             module: ROOT,
+            depth: 0,
+            deep: false,
             test: false,
             file: true,
         }];
@@ -204,11 +186,22 @@ impl<'a> Walker<'a> {
             return None;
         }
         let test = frame.test || test_module;
-        let module = self.ids.child(frame.module, &item.name);
+        // A module below the deepest level is not a part: its code counts
+        // for the module at the deepest level.
+        let deep = frame.deep || frame.depth >= MODULE_DEPTH;
+        if deep && !frame.deep && !test {
+            self.entry(TOO_DEEP, &frame.context.path, item.mod_line);
+        }
+        let (module, depth) = if deep {
+            (frame.module, frame.depth)
+        } else {
+            (self.ids.child(frame.module, &item.name), frame.depth + 1)
+        };
+        let part = !test && !deep;
         let path_attribute = item.attrs.path.clone();
         let holder = frame.context.path.clone();
         if let Some(body) = &item.body {
-            if !test {
+            if part {
                 found.push(Occurrence {
                     module,
                     code: Place::line(&holder, item.mod_line),
@@ -241,6 +234,8 @@ impl<'a> Walker<'a> {
                 context: Rc::clone(&frame.context),
                 inline,
                 module,
+                depth,
+                deep,
                 test,
                 file: false,
             });
@@ -253,7 +248,7 @@ impl<'a> Walker<'a> {
             self.files,
         );
         let Some(file) = file else {
-            if !test {
+            if part {
                 self.entry(NO_FILE, &holder, item.mod_line);
             }
             return None;
@@ -262,7 +257,7 @@ impl<'a> Walker<'a> {
         let source = self.sources.get(&file);
         if test {
             self.test_files.insert(file.clone());
-        } else {
+        } else if part {
             let description = if source.syntax_error {
                 None
             } else {
@@ -286,7 +281,7 @@ impl<'a> Walker<'a> {
         }
         // A file that this target already walked is not walked again.
         if !walked.insert(file.clone()) {
-            if !test {
+            if part {
                 self.entry(SECOND_ITEM, &holder, item.mod_line);
             }
             return None;
@@ -305,6 +300,8 @@ impl<'a> Walker<'a> {
             context: Rc::new(context),
             inline: Inline::default(),
             module,
+            depth,
+            deep,
             test,
             file: true,
         })
@@ -318,5 +315,7 @@ impl<'a> Walker<'a> {
     }
 }
 
+#[cfg(test)]
+mod deep_tests;
 #[cfg(test)]
 mod tests;

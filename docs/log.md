@@ -1,5 +1,23 @@
 # Log
 
+## 2026-12-14
+
+- The audit of M1 (`docs/audit/2026-12-13-m1-audit.md`, four critical,
+  four major and ten minor findings) is fixed, each finding test first, with
+  five rounds of review. The main changes: the guard before the Rust parse
+  is a count that goes down only at `;`, at `,` and at the end of a group,
+  with one rule for each character of a joined punctuation, a limit of
+  20 000 in each build, and a differential test against the depth of `syn`
+  as its gate (`04b`); Rust modules deeper than 64 levels are not parts;
+  Rust and Go files have a limit of 2 000 000 tokens; `cargo metadata` runs
+  in `/`, with the channel of a toolchain file of the tree only (`03e`,
+  `04a`); a root path with a line break, relative `GIT_*` paths, a backslash
+  in a folder name, a map file under other letter case, CR LF in the README,
+  control characters in messages, a Wrangler or Go file that cannot be read,
+  and a map folder that git ignores each have their rule (`02a`, `02d`,
+  `03a`, `06a`, `10a`, `10b`, `10d`); the help lists only the commands that
+  the binary has; the crate README describes the alpha.
+
 ## 2026-12-13
 
 - Added the four research notes of the design to `research/`, from the
@@ -70,6 +88,10 @@
   beside it) out of the candidates, with the entry `copies of published
   crates`; `04c`, `04d`, `02b`, `03a` and `03d` (the example
   `rust-package-copies`) follow.
+- Added the report of the audit of milestone M1 at commit `8773adf`:
+  [Audit of milestone M1](/audit/2026-12-13-m1-audit.md). It has four
+  critical, four major and ten minor findings. No finding is repaired
+  yet.
 
 ## 2026-12-12
 

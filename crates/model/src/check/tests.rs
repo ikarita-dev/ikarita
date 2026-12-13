@@ -261,7 +261,7 @@ fn each_path_has_the_form_of_the_model_and_each_line_is_from_1() {
         "/crates/a.rs",
         "./crates/a.rs",
         "crates/../a.rs",
-        "crates\\a.rs",
+        "crates//a.rs",
         "",
     ] {
         problem(|map| map.parts[CORE].code.path = bad.to_owned());

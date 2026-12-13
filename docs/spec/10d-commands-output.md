@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T06:56:04+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -179,7 +179,7 @@ Paths are from the root, except the absolute paths of `10a`.
 
 | Code | When | Reason | Repair |
 | --- | --- | --- | --- |
-| `usage` | an unknown command | `unknown command '<word>'` | `The commands are map, check, open, share, unshare and skill. Run "ikarita --help".` |
+| `usage` | an unknown command | `unknown command '<word>'` | `The commands are map, check, open, share, unshare and skill. Run "ikarita --help".` — the commands that the binary has, except `hook`, joined with `, ` and a last ` and ` (`10a`, "Help and version"); with only `map` and `check`: `The commands are map and check.` |
 | `usage` | an unknown option | `unknown option '<option>' for "ikarita <command>"` | `Run "ikarita <command> --help".` |
 | `usage` | an option two times | `the option <option> is given two times` | `Give it one time.` |
 | `usage` | an option with no value | `the option <option> needs a value` | `For example: ikarita <command> <option> <example>.` — the examples: `--since HEAD~1`, `--out map.html`, `--days 7`, `--service https://ikarita.dev`, `--dir ~/.config/example-tool/skills` |
@@ -191,7 +191,8 @@ Paths are from the root, except the absolute paths of `10a`.
 | `git-too-old` | git older than 2.31 | `this is git <version>, and ikarita needs git 2.31 or later` | `Install a newer git, then run the command again.` |
 | `git-failed` | a git call fails or passes 60 seconds | `"git <sub-command>" failed: <first line of its standard error, or: it did not stop in 60 seconds>` | `Run the command again; if it fails again, run that git command to see why.` Detail: the other lines. |
 | `write-failed` | a file cannot be written | `<path> cannot be written (<message of the system>)`; the message of the system has no `(os error <n>)` | `Check the free space, the folder and its permissions, then run the command again.` |
-| `read-failed` | a file of the tree cannot be read (the core reads it for its hash) | `<path> cannot be read (<message of the system>)` | `Check the file and its permissions, then run the command again.` |
+| `write-failed` | the path of a file is too long for the file system (`ENAMETOOLONG`; for example more than 1 024 bytes on macOS) | `<path> cannot be written: the path is too long for the file system` | `The path of a page comes from the module path of its part: the folders after the crate in this path. Make the names of those modules shorter, or the modules less deep, then run the command again.` |
+| `read-failed` | a file of the tree cannot be read (the core reads it for its hash, or a reader reads it) | `<path> cannot be read (<message of the system>)` | `Check the file and its permissions, then run the command again.` |
 | `internal` | a defect of the tool, or of a reader ([The reader boundary](/spec/03a-reader-boundary.md), "The core checks the facts") | `internal error: <message>` | `Report it at https://github.com/ikarita-dev/ikarita/issues with the output of "ikarita --version".` |
 
 ## The errors of the readers
@@ -245,6 +246,8 @@ ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the fil
 | `map-folder-blocked` | error | `docs` or `docs/ikarita` is a file or a symbolic link (`09a`, step 1); `<path>` is `docs` or `docs/ikarita` | a file: `ikarita: <path> is not a folder. Move it away, then run "ikarita map" again.`; a symbolic link: `ikarita: <path> is a symbolic link. Move it away, then run "ikarita map" again.` |
 | `map-folder-blocked` | error | a foreign file, a folder, or a file where a folder must be, at a path of the map (`09a`, step 2) | `ikarita: <path> was not made by ikarita, and the map needs this path. Move it out of docs/ikarita/, then run "ikarita map" again.` (for a folder: `<path> is a folder, and the map needs this path for a page`; for a file: `<path> is a file, and the map needs a folder there`; for a symbolic link where a folder must be: `<path> is a symbolic link, and the map needs a folder there`) |
 | `foreign-file` | warning | a foreign file in the folder (`09a`, step 5); also in the hook | `ikarita: <path> was not made by ikarita. Move it out of docs/ikarita/: ikarita owns this folder.` |
+| `map-folder-ignored` | warning (`map`, `check`) | git ignores a map file that it does not track: one call of `git check-ignore` with the map files that are not in the list of the working folder; `<path>` is the first in byte order | `ikarita: git ignores <path>, so the map cannot be committed and "ikarita check" does not see it. Remove the rule that "git check-ignore -v <path>" shows.` |
+| `map-file-case` | warning (`map`, `check`) | a file of the tree is an alias of a map file (`10b`, step 5) | `ikarita: <alias> is the map file <path> with other letter case. Run "git mv -f <alias> <path>", then commit.` |
 | `conflicts-resolved` | note | `map` put the map of unmerged paths into the index (`11d`) | `ikarita: the conflicts in docs/ikarita/ are resolved with the new map.` |
 | `hooks-not-installed` | warning | a write of the setup fails (`11b`) | `ikarita: the git hooks were not installed: <path>: <system message>.` |
 | `hooks-missing` | warning, at each run | a hook does not call `ikarita hook` (`11b`, D121); one line for each such event | `ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add the line 'ikarita hook <event> "$@" \|\| true' to <file>.` |

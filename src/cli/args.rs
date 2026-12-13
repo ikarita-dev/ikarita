@@ -3,6 +3,7 @@
 //! errors are exact (16d). The tool checks the arguments before it runs
 //! git or reads a file.
 
+use super::listing::topic_of;
 use crate::errors::ErrorMessage;
 use crate::messages::{option_two_times, too_many, unknown_command, unknown_option};
 
@@ -43,14 +44,6 @@ fn options(topic: Topic) -> &'static [&'static str] {
         Topic::Map => &["--dry-run", "--json"],
         Topic::Check => &["--json"],
         Topic::Tool => &[],
-    }
-}
-
-fn topic_of(word: &str) -> Option<Topic> {
-    match word {
-        "map" => Some(Topic::Map),
-        "check" => Some(Topic::Check),
-        _ => None,
     }
 }
 

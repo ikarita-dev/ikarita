@@ -29,6 +29,7 @@ None.
 - [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:10`](../../../../crates/reader-go/src/package.rs#L10)
 - [module `ikarita-reader-go::patterns`](patterns.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/package.rs:11`](../../../../crates/reader-go/src/package.rs#L11)
 - [module `ikarita-reader-go::tags`](tags.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:12`](../../../../crates/reader-go/src/package.rs#L12)
+- [module `ikarita-reader-go::tokens`](tokens.md) · approximate · path in the code · [`crates/reader-go/src/package.rs:34`](../../../../crates/reader-go/src/package.rs#L34)
 
 Indirect: 4 more parts, through the parts above.
 
@@ -39,23 +40,4 @@ Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_reader_go__entries["module entries"]
-  crate__ikarita_reader_go__modules["module modules"]
-  crate__ikarita_reader_go__package["module package"]:::this
-  crate__ikarita_reader_go__parse["module parse"]
-  crate__ikarita_reader_go__patterns["module patterns"]
-  crate__ikarita_reader_go__relations["module relations"]
-  crate__ikarita_reader_go__tags["module tags"]
-  crate__ikarita_reader_go__entries -.-> crate__ikarita_reader_go__package
-  crate__ikarita_reader_go__package -.-> crate__ikarita_model
-  crate__ikarita_reader_go__package -.-> crate__ikarita_reader_go__modules
-  crate__ikarita_reader_go__package -.-> crate__ikarita_reader_go__parse
-  crate__ikarita_reader_go__package -.-> crate__ikarita_reader_go__patterns
-  crate__ikarita_reader_go__package -.-> crate__ikarita_reader_go__tags
-  crate__ikarita_reader_go__relations -.-> crate__ikarita_reader_go__package
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

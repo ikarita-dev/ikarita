@@ -8,7 +8,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use ikarita_model::{PartFact, StableName};
 
 use crate::error::CoreError;
-use crate::hash::{LineRange, Lines, file_hash, merge_ranges, span_hash};
+use crate::hash::{LineRange, Lines, file_hash, file_hash_streamed, merge_ranges, span_hash};
 use crate::source::FileBytes;
 
 /// The hashes of the content of one part (07a).
@@ -61,20 +61,29 @@ pub(crate) fn contents(
     let mut file_hashes: HashMap<&str, String> = HashMap::new();
     let mut span_hashes: HashMap<&StableName, String> = HashMap::new();
     for path in paths {
-        let bytes = files.bytes(path).map_err(|error| CoreError::ReadFailed {
+        let read_failed = |error: std::io::Error| CoreError::ReadFailed {
             path: path.to_owned(),
             message: error.to_string(),
-        })?;
+        };
         let modules = inline.get(path).map_or(&[][..], Vec::as_slice);
+        // A file with no module written inside it (each file that is not
+        // code, and most code) is hashed as a stream.
+        if modules.is_empty() {
+            let hash = files
+                .open(path)
+                .and_then(file_hash_streamed)
+                .map_err(read_failed)?;
+            file_hashes.insert(path, hash);
+            continue;
+        }
+        let bytes = files.bytes(path).map_err(read_failed)?;
         if owned_paths.contains(path) {
             let spans = modules.iter().map(|module| module.range).collect();
             file_hashes.insert(path, file_hash(&bytes, spans));
         }
-        if !modules.is_empty() {
-            let lines = Lines::new(&bytes);
-            for (module, inner) in modules.iter().zip(inner_ranges(modules)) {
-                span_hashes.insert(module.name, span_hash(&lines, module.range, &inner));
-            }
+        let lines = Lines::new(&bytes);
+        for (module, inner) in modules.iter().zip(inner_ranges(modules)) {
+            span_hashes.insert(module.name, span_hash(&lines, module.range, &inner));
         }
     }
     let mut sorted: Vec<&PartFact> = parts.to_vec();

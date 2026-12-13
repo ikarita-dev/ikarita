@@ -8,11 +8,12 @@ use serde::Serialize;
 
 use super::{
     HOOKS_NOT_CHECKED, Run, SetupAction, file_line, map_now, readme_path, readme_version_of_tree,
+    warn_when_ignored,
 };
-use crate::compare::{Group, groups};
+use crate::compare::{Group, case_aliases, groups};
 use crate::errors::ErrorMessage;
 use crate::folder::{Kind, listed};
-use crate::messages::{map_older, tool_older};
+use crate::messages::{map_file_case, map_older, tool_older};
 use crate::output::{Output, Warning, json_document};
 use crate::repository::Repository;
 use crate::version::{Rule, rule};
@@ -75,6 +76,14 @@ pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
         Rule::Same => {}
     }
     let (_, files) = map_now(&repository, run)?;
+    warn_when_ignored(&repository, &files, run.output)?;
+    let map_paths: Vec<String> = files
+        .iter()
+        .map(|file| format!("{}/{}", map_folder(), file.path))
+        .collect();
+    for (alias, path) in case_aliases(root, &map_paths, &listed) {
+        run.output.warning(map_file_case(&alias, &path));
+    }
     // A temporary file of the tool counts as a file of the tool: `map`
     // deletes it, so `check` reports it as `extra`.
     let no_map = !listed

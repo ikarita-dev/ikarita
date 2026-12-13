@@ -6,9 +6,130 @@ fn deep(text: &str) -> bool {
     too_deep(TokenStream::from_str(text).expect("the test text is a token stream"))
 }
 
+/// The text `before` + `unit` n times + `after` + `close` n times + `end`.
+fn form(before: &str, unit: &str, after: &str, close: &str, end: &str, n: usize) -> String {
+    format!("{before}{}{after}{}{end}", unit.repeat(n), close.repeat(n))
+}
+
+/// Each hostile form, with n nestings: (before, unit, after, close, end).
+pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 63] = [
+    // The forms of the audit (finding 1).
+    ("pub type T = ", "*const ", "u8;", "", ""),
+    ("pub type T<'a> = ", "&'a ", "u8;", "", ""),
+    ("pub type T = ", "fn()->", "u8;", "", ""),
+    ("fn f() { let ", "a @ ", "_ = 1; }", "", ""),
+    ("fn f() { let x = ", ".. ", "1; }", "", ""),
+    ("fn f() { 'a: loop { ", "break 'a ", "1; } }", "", ""),
+    // The forms that the first guard counted.
+    ("fn f() ", "{", "", "}", ""),
+    ("fn f() { let x = ", "(", "a", ")", "; }"),
+    ("", "mod a {", "", "}", ""),
+    ("pub type T = ", "Vec<", "u8", ">", ";"),
+    ("pub type T = ", "& ", "u8;", "", ""),
+    ("fn f() { let x = ", "!", "a; }", "", ""),
+    ("fn f() { ", "return ", "a; }", "", ""),
+    ("fn f() { let x = ", "|x| ", "a; }", "", ""),
+    ("fn f() { ", "a = ", "a; }", "", ""),
+    // Other forms.
+    (
+        "pub type T = Box<dyn Fn() -> ",
+        "impl Fn() -> ",
+        "u8>;",
+        "",
+        "",
+    ),
+    ("pub type T = ", "extern \"C\" fn()->", "u8;", "", ""),
+    ("fn f() { ", "for x in ", "a {}", " {}", "}"),
+    ("fn f() { ", "match ", "a {}", " {}", "}"),
+    ("fn f() { ", "match x { _ => ", "1", " }", "}"),
+    ("fn f() { ", "return a + ", "a; }", "", ""),
+    ("fn f() { let x = ", "..a + ", "a; }", "", ""),
+    ("fn f() { let x = ", "|x| a + ", "a; }", "", ""),
+    ("fn f() { let x = ", "&raw const ", "a; }", "", ""),
+    ("fn f() { let x = ", "#[a] - ", "1; }", "", ""),
+    ("fn f() { let x = ", "-!-!-!-!a(", "1", ")", "; }"),
+    ("pub type T = ", "A<<A as B>::C<", "u8", ">", ";"),
+    ("pub type T = ", "A<<", "u8", " as B>::C>", ";"),
+    ("fn f() { let x = ", "|a, b| ", "a; }", "", ""),
+    // The forms of the review: a binary operator in a condition, and a
+    // word after a generic bracket of `for<…>` or a prefix `?`.
+    ("fn f() { let _ = ", "if a + ", "b", " {}", "; }"),
+    ("fn f() { let _ = ", "match a + ", "b", " {}", "; }"),
+    ("fn f() { let _ = ", "while a + ", "b", " {}", "; }"),
+    ("fn f() { let _ = ", "if a* ", "b", " {}", "; }"),
+    ("fn f() { let _ = ", "if a .. ", "b", " {}", "; }"),
+    ("fn f() { let _ = ", "!if a + ", "b", " {}", "; }"),
+    ("pub type T = ", "V<for<'a> fn() -> ", "u8", ">", ";"),
+    ("pub type T = ", "V<for<> fn()->", "u8", ">", ";"),
+    ("pub type T = ", "B<dyn for<> Fn()->", "u8", ">", ";"),
+    ("pub type T = ", "V<impl for<'a> Fn() -> ", "u8", ">", ";"),
+    ("pub type T = ", "V<dyn ?A + ", "u8", ">", ";"),
+    // The forms of a search with a generator: a `<` that is a comparison,
+    // closed by the `>` of a shift, and the binders of `unsafe<…>`.
+    ("fn f() { ", "a < return a >> ", "a", "", " }"),
+    ("fn f() { ", "a >> a < yield ", "a", "", " }"),
+    ("fn f() { ", "while a >> a < ", "a", " {}", " }"),
+    ("pub type T = ", "unsafe<'a> &'a ", "u8", "", ";"),
+    // A `>>` that is a shift after a comparison: a prefix form follows.
+    ("fn f() { let _ = ", "..a < b >> ", "a", "", "; }"),
+    ("fn f() { let _ = ", "..=a < b >> ", "a", "", "; }"),
+    ("fn f() { let _ = ", "|x| a < b >> ", "a", "", "; }"),
+    ("fn f() { let _ = ", "|| a < b >> ", "a", "", "; }"),
+    ("fn f() { let _ = ", "\"s\" + ..a < b >> ", "a", "", "; }"),
+    // The proofs of the second review: a `|` that `syn` reads as an
+    // operator, and a prefix before `->` or `@`.
+    ("fn f() { x::<u8> | ", "return x::<u8> || ", "x", "", "; }"),
+    (
+        "fn f() { x as V<u8> | ",
+        "return x as V<u8> || ",
+        "x",
+        "",
+        "; }",
+    ),
+    ("fn f() { gen | ", "return gen || ", "x", "", "; }"),
+    ("pub type T = ", "&&fn() -> ", "u8", "", ";"),
+    ("fn f() { let ", "&&x @ ", "_", "", " = 1; }"),
+    ("pub type T = ", "*const fn() -> ", "u8", "", ";"),
+    // The proofs of the final review: closures with no space, whose `||`
+    // ends the parameters of one closure and starts the next.
+    ("pub fn f() { let _ = |a,b|", "|a,b|", " 0", "", "; }"),
+    ("pub fn f() { let _ = |a| ", "|a,b|", "0", "", "; }"),
+    ("pub fn f() { let _ = ", "|a: V<u8, u8>||b|", "0", "", "; }"),
+    // The `=` of a joined `>=` or `>>=` ends a pattern with a leading `|`.
+    ("fn f() { ", "if let | A::<u8>= |a, b| ", "0", " {}", " }"),
+    (
+        "fn f() { ",
+        "while let | A::<u8>= |a, b| ",
+        "0",
+        " {}",
+        " }",
+    ),
+    (
+        "fn f() { ",
+        "if let | A::<V<u8>>= |a, b| ",
+        "0",
+        " {}",
+        " }",
+    ),
+    (
+        "fn f() { ",
+        "if true && let | A::<u8>= |a, b| ",
+        "0",
+        " {}",
+        " }",
+    ),
+    ("fn f() { ", "if let | A::<u8>= !|a, b| ", "0", " {}", " }"),
+];
+
+/// The text of a form with n nestings.
+pub(crate) fn hostile(at: usize, n: usize) -> String {
+    let (before, unit, after, close, end) = FORMS[at];
+    form(before, unit, after, close, end, n)
+}
+
 #[test]
 fn real_code_passes() {
-    let code = "fn f<T: Into<Vec<u8>>>(a: &mut Vec<Vec<u8>>) -> Result<(), Box<dyn std::error::Error>> {\n    let b = a.len() < 3 && a.len() >= 1 || !!true;\n    let c = |x: u8| x << 2 >> 1;\n    if b { a.push(vec![1 << 3]); } else if c(1) <= 2 { return Ok(()); }\n    match b { true => {} false => {} }\n    let _: HashMap<u8, Vec<Option<u8>>> = HashMap::new();\n    Ok(())\n}\n";
+    let code = "fn f<T: Into<Vec<u8>>>(a: &mut Vec<Vec<u8>>) -> Result<(), Box<dyn std::error::Error>> {\n    let b = a.len() < 3 && a.len() >= 1 || !!true;\n    let c = |x: u8| x << 2 >> 1;\n    if b { a.push(vec![1 << 3]); } else if c(1) <= 2 { return Ok(()); }\n    match b { true => {} false => {} }\n    let _: HashMap<u8, Vec<Option<u8>>> = HashMap::new();\n    'outer: for x in 0..3 { break 'outer; }\n    let r = &raw const b;\n    Ok(())\n}\n";
     assert!(!deep(code));
     // Comparisons with `<` that stay open are counted only up to the end of
     // the statement.
@@ -16,39 +137,97 @@ fn real_code_passes() {
 }
 
 #[test]
-fn each_hostile_form_passes_a_limit() {
-    let forms = [
-        format!("fn f() {}{}", "{".repeat(DEPTH), "}".repeat(DEPTH)),
-        format!(
-            "fn f() {{ let x = {}a{}; }}",
-            "(".repeat(DEPTH),
-            ")".repeat(DEPTH)
-        ),
-        format!("{}{}", "mod a {".repeat(DEPTH), "}".repeat(DEPTH)),
-        format!("type T = {}u8{};", "Vec<".repeat(DEPTH), ">".repeat(DEPTH)),
-        format!("type T = {}u8;", "&".repeat(RUN + 1)),
-        format!("fn f() {{ let x = {}a; }}", "!".repeat(RUN + 1)),
-        format!("fn f() {{ let x = {}a; }}", "- ".repeat(RUN + 1)),
-        format!("fn f() {{ {}a; }}", "return ".repeat(RUN + 1)),
-        format!("fn f() {{ let x = {}a; }}", "|x| ".repeat(SEGMENT)),
-        format!("fn f() {{ {}a; }}", "a = ".repeat(SEGMENT + 1)),
-        format!("fn f() {{ {}a; }}", "a += ".repeat(SEGMENT + 1)),
-    ];
-    for form in &forms {
-        assert!(deep(form), "{}", &form[..40.min(form.len())]);
+fn long_flat_code_passes() {
+    // `;` and `,` end the forms: no limit of length.
+    let n = 2 * DEPTH;
+    let statements = format!(
+        "fn f() {{ {} }}",
+        "for x in y { x(); } if a < b { c } 'l: loop { break 'l; } let v = |a, b| a + b;\n"
+            .repeat(n)
+    );
+    let fields = format!("struct S {{ {} }}", "pub a: &'static [u8],\n".repeat(n));
+    let args = format!("fn f() {{ g({}); }}", "a + b, x.y(1), ".repeat(n));
+    // With no `;`, or with a `<` or a `|` that can stay open before `,`,
+    // the forms add up: far more than real code needs.
+    let n = DEPTH / 5;
+    let items = "pub fn m(a: &[u8]) -> Option<u8> { a.get(0).copied() }\n".repeat(n);
+    let arms = format!(
+        "fn f(c: char) -> u8 {{ match c {{ {}_ => 0 }} }}",
+        "'a'..='b' | 'c' => if a < b { 1 } else { 2 },\n".repeat(n / 2)
+    );
+    let calls = format!("fn f() {{ g({}); }}", "a < b, |x| x + 1, ".repeat(n / 2));
+    let methods = format!(
+        "impl S {{ {} }}",
+        "#[inline] pub fn m(&self) -> Option<u8> { None }\n".repeat(n)
+    );
+    let else_ifs = format!(
+        "fn f() {{ if a {{}}{} }}",
+        " else if b == 1 { x = 1; }".repeat(n)
+    );
+    let patterns = format!(
+        "fn f(c: char) -> bool {{ match c {{ {}'z' => true, _ => false }} }}",
+        "'a'..='b' | ".repeat(n)
+    );
+    let chain = format!(
+        "fn f() {{ let x = a{}; }}",
+        " || !b && -c + *d".repeat(DEPTH / 15)
+    );
+    for text in [
+        statements, fields, args, arms, calls, items, methods, else_ifs, patterns, chain,
+    ] {
+        assert!(!deep(&text), "{}", &text[..60]);
     }
 }
 
 #[test]
-fn just_under_each_limit_passes() {
-    let half = DEPTH / 2;
-    let forms = [
-        format!("fn f() {}{}", "{".repeat(half), "}".repeat(half)),
-        format!("type T = {}u8{};", "Vec<".repeat(half), ">".repeat(half)),
-        format!("fn f() {{ let x = {}a; }}", "!".repeat(RUN)),
-        format!("fn f() {{ {}a; }}", "a = ".repeat(SEGMENT - 1)),
+fn each_hostile_form_passes_the_limit() {
+    for at in 0..FORMS.len() {
+        let text = hostile(at, DEPTH);
+        assert!(deep(&text), "{}", &text[..60.min(text.len())]);
+    }
+}
+
+#[test]
+fn each_hostile_form_under_the_limit_passes() {
+    for at in 0..FORMS.len() {
+        // The costliest form has 9 nestings in each unit.
+        let text = hostile(at, DEPTH / 10);
+        assert!(!deep(&text), "{}", &text[..60.min(text.len())]);
+    }
+}
+
+#[test]
+fn a_file_with_too_many_tokens_passes_the_limit() {
+    assert!(!deep(&"x ".repeat(TOKENS)));
+    assert!(deep(&"x ".repeat(TOKENS + 1)));
+    // Each joined punctuation and each part of a lifetime counts.
+    assert!(!deep(&"x::".repeat(TOKENS / 3)));
+    assert!(deep(&"x::".repeat(TOKENS / 3 + 1)));
+    assert!(!deep(&"'a ".repeat(TOKENS / 2)));
+    assert!(deep(&"'a ".repeat(TOKENS / 2 + 1)));
+}
+
+#[test]
+fn long_lists_of_patterns_and_closures_pass() {
+    // A `|` after an operand and a closed closure leave no mark: the `,`
+    // ends them (final review, defect 4).
+    let n = 10_000;
+    let texts = [
+        format!("const X: [u8; {n}] = [{}];", "A | B, ".repeat(n)),
+        format!(
+            "fn f(x: u8) -> u8 {{ match x {{ {}_ => 0 }} }}",
+            "A | B => 1,\n".repeat(n)
+        ),
+        format!(
+            "fn f(x: u8) -> u8 {{ match x {{ {}_ => 0 }} }}",
+            "| A | B => 1,\n".repeat(n)
+        ),
+        format!("fn f() {{ g({}); }}", "|x| x, ".repeat(n)),
+        format!("fn f() {{ g({}); }}", "|a, b| a + b, ".repeat(n)),
+        format!("fn f() {{ g({}); }}", "move || a, ".repeat(n)),
+        format!("fn f() {{ let _ = [{}]; }}", "a || b, a |= b, ".repeat(n)),
     ];
-    for form in &forms {
-        assert!(!deep(form), "{}", &form[..40.min(form.len())]);
+    for text in texts {
+        assert!(!deep(&text), "{}", &text[..60]);
     }
 }

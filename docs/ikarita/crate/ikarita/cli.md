@@ -23,17 +23,17 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`src/cli.rs:11`](../../../../src/cli.rs#L11)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`src/cli.rs:13`](../../../../src/cli.rs#L13)
-- [module `ikarita::errors`](errors.md) · approximate · `use` line, and 1 relation of a part inside · [`src/cli.rs:14`](../../../../src/cli.rs#L14)
-- [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:7`](../../../../src/cli/args.rs#L7)
-- [module `ikarita::output`](output.md) · approximate · `use` line, path in the code · [`src/cli.rs:15`](../../../../src/cli.rs#L15)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 2 relations of parts inside · [`src/cli.rs:12`](../../../../src/cli.rs#L12)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`src/cli.rs:14`](../../../../src/cli.rs#L14)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line, and 1 relation of a part inside · [`src/cli.rs:15`](../../../../src/cli.rs#L15)
+- [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:8`](../../../../src/cli/args.rs#L8)
+- [module `ikarita::output`](output.md) · approximate · `use` line, path in the code · [`src/cli.rs:16`](../../../../src/cli.rs#L16)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Used by
 
-None at this level.
+- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:172`](../../../../src/commands/map.rs#L172)
 
 ## Neighbours
 
@@ -50,27 +50,35 @@ flowchart TB
   crate__ikarita__cli -.-> crate__ikarita__errors
   crate__ikarita__cli -.-> crate__ikarita__messages
   crate__ikarita__cli -.-> crate__ikarita__output
+  crate__ikarita__commands -.-> crate__ikarita__cli
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This level has 2 parts inside, 3 related parts outside and 4 relations.
+This level has 3 parts inside, 4 related parts outside and 9 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__commands["module commands"]:::outside
   crate__ikarita__errors["module errors"]:::outside
   crate__ikarita__messages["module messages"]:::outside
   subgraph crate__ikarita__cli ["module cli"]
     crate__ikarita__cli__args["module args"]
     crate__ikarita__cli__help["module help"]
+    crate__ikarita__cli__listing["module listing"]
   end
+  crate__ikarita__cli__args -.-> crate__ikarita__cli__listing
   crate__ikarita__cli__args -.-> crate__ikarita__errors
   crate__ikarita__cli__args -.-> crate__ikarita__messages
   crate__ikarita__cli__help -.-> crate__ikarita_model
   crate__ikarita__cli__help -.-> crate__ikarita__cli__args
+  crate__ikarita__cli__help -.-> crate__ikarita__cli__listing
+  crate__ikarita__cli__listing -.-> crate__ikarita_model
+  crate__ikarita__cli__listing -.-> crate__ikarita__cli__args
+  crate__ikarita__commands -.-> crate__ikarita__cli__listing
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -78,8 +86,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::cli::help`](cli/help.md) · The help texts (10a, 10b), exactly, with the name of the tool from its one definition and the version of the tool. · uses 2, used by 0
+- [module `ikarita::cli::help`](cli/help.md) · The help texts (10a, 10b), exactly, with the name of the tool from its one definition and the version of the tool. · uses 3, used by 0
 
 ### Row 2
 
-- [module `ikarita::cli::args`](cli/args.md) · The arguments of the tool (10a, "Options and usage errors", "Help and version"), with its own code, because the help texts and the usage errors are exact (16d). · uses 2, used by 1
+- [module `ikarita::cli::args`](cli/args.md) · The arguments of the tool (10a, "Options and usage errors", "Help and version"), with its own code, because the help texts and the usage errors are exact (16d). · uses 3, used by 2
+- [module `ikarita::cli::listing`](cli/listing.md) · The commands of this version of the tool, in one place (10a, "Help and version"): the help of the tool lists them, the message of an unknown command names them, and the parse of the arguments knows them. · uses 2, used by 3

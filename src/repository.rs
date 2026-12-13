@@ -13,6 +13,7 @@ use crate::messages::{git_too_old, not_a_repository, of_git};
 
 /// The working folder of a git repository.
 pub struct Repository {
+    git: Git,
     /// The root: `git rev-parse --show-toplevel`.
     pub root: PathBuf,
     /// Each path of the working folder that git gives (the tracked files
@@ -29,7 +30,7 @@ impl Repository {
     ///
     /// `git-missing`, `git-too-old`, `not-a-repository` or `git-failed`.
     pub fn open(folder: &Path, env: &[(OsString, OsString)]) -> Result<Repository, ErrorMessage> {
-        let git = Git::find(env).map_err(|error| of_git(&error))?;
+        let git = Git::find(env, folder).map_err(|error| of_git(&error))?;
         // A current folder that was deleted is in no working folder.
         if !folder.is_dir() {
             return Err(not_a_repository());
@@ -49,7 +50,18 @@ impl Repository {
             .into_iter()
             .filter_map(|path| String::from_utf8(path).ok())
             .collect();
-        Ok(Repository { root, paths })
+        Ok(Repository { git, root, paths })
+    }
+
+    /// The paths (from the root) that git ignores, of the list.
+    ///
+    /// # Errors
+    ///
+    /// `git-failed`.
+    pub fn ignored(&self, paths: &[String]) -> Result<Vec<String>, ErrorMessage> {
+        self.git
+            .ignored(&self.root, paths)
+            .map_err(|error| of_git(&error))
     }
 
     /// The tree of the working folder (03a): the paths that are regular

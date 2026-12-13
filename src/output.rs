@@ -11,6 +11,7 @@ use serde::Serialize;
 
 use crate::errors::ErrorMessage;
 use crate::messages::Notice;
+use crate::shown::shown;
 
 const RED: &str = "\x1b[31m";
 const YELLOW: &str = "\x1b[33m";
@@ -120,19 +121,22 @@ impl<'a> Output<'a> {
 
     /// A warning: one line, and one item of `warnings`.
     pub fn warning(&mut self, notice: Notice) {
-        self.line(Some(YELLOW), &notice.message);
-        self.warnings.push(Warning {
-            code: notice.code,
-            message: notice.message,
-        });
+        self.notice(Some(YELLOW), &notice);
     }
 
     /// A note: one line with no colour, and one item of `warnings`.
     pub fn note(&mut self, notice: Notice) {
-        self.line(None, &notice.message);
+        self.notice(None, &notice);
+    }
+
+    /// The line of a warning or a note and its item of `warnings`, with
+    /// the escapes of the characters that cannot be printed (10a).
+    fn notice(&mut self, colour: Option<&str>, notice: &Notice) {
+        let message = shown(&notice.message);
+        self.line(colour, &message);
         self.warnings.push(Warning {
             code: notice.code,
-            message: notice.message,
+            message,
         });
     }
 

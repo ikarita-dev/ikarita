@@ -15,6 +15,7 @@ pub mod output;
 pub mod places_json;
 pub mod readers;
 pub mod repository;
+pub mod shown;
 pub mod version;
 pub mod write;
 

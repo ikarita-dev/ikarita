@@ -21,11 +21,7 @@ pub struct Notice {
 /// An error whose whole line is fixed (the tables with the column
 /// "Text").
 fn whole(code: &'static str, message: String) -> ErrorMessage {
-    ErrorMessage {
-        code,
-        message,
-        details: Vec::new(),
-    }
+    ErrorMessage::whole(code, &message, Vec::new())
 }
 
 /// `usage`: an unknown command.
@@ -35,7 +31,8 @@ pub fn unknown_command(word: &str) -> ErrorMessage {
         "usage",
         &format!("unknown command '{word}'"),
         &format!(
-            "The commands are map, check, open, share, unshare and skill. Run \"{NAME} --help\"."
+            "The commands are {}. Run \"{NAME} --help\".",
+            crate::cli::listing::names_in_words()
         ),
         Vec::new(),
     )
@@ -136,8 +133,19 @@ pub fn without_number(text: &str) -> String {
 }
 
 /// `write-failed`: a file of the path (from the root) cannot be written.
+/// A path that is too long for the file system names its cause (10d).
 #[must_use]
 pub fn write_failed(path: &str, error: &io::Error) -> ErrorMessage {
+    if error.kind() == io::ErrorKind::InvalidFilename {
+        return ErrorMessage::new(
+            "write-failed",
+            &format!("{path} cannot be written: the path is too long for the file system"),
+            "The path of a page comes from the module path of its part: the folders after the \
+             crate in this path. Make the names of those modules shorter, or the modules less \
+             deep, then run the command again.",
+            Vec::new(),
+        );
+    }
     ErrorMessage::new(
         "write-failed",
         &format!("{path} cannot be written ({})", system_message(error)),
@@ -216,6 +224,29 @@ pub fn map_older(map: &str, tool: &str) -> Notice {
         code: "map-older",
         message: format!(
             "the map was made by {NAME} {map}, and this is {NAME} {tool}. Run \"{NAME} map\" and commit to update the map."
+        ),
+    }
+}
+
+/// The warning `map-folder-ignored`: git ignores a map file, the path.
+#[must_use]
+pub fn map_folder_ignored(path: &str) -> Notice {
+    Notice {
+        code: "map-folder-ignored",
+        message: format!(
+            "git ignores {path}, so the map cannot be committed and \"{NAME} check\" does not see it. Remove the rule that \"git check-ignore -v {path}\" shows."
+        ),
+    }
+}
+
+/// The warning `map-file-case`: a file of the tree is a map file with
+/// other letter case (10b, step 5).
+#[must_use]
+pub fn map_file_case(alias: &str, path: &str) -> Notice {
+    Notice {
+        code: "map-file-case",
+        message: format!(
+            "{alias} is the map file {path} with other letter case. Run \"git mv -f {alias} {path}\", then commit."
         ),
     }
 }

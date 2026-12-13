@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module xtask::name::manifest"
-description: "The parts of a `Cargo.toml` where the name can be (16a): the names of crates (the key `name` of a target, the key or the `package` of a dependency) and the values of `repository` and `homepage`."
+description: "The parts of a `Cargo.toml` where the name can be (16a): the names of crates (the key `name` of a target, the key or the `package` of a dependency, the crate of `[profile.<name>.package.<crate>]`) and the values of `repository` and `homepage`."
 x-ikarita-format: "1"
 ---
 
@@ -16,7 +16,8 @@ x-ikarita-format: "1"
 
 > The parts of a `Cargo.toml` where the name can be (16a): the names of
 > crates (the key `name` of a target, the key or the `package` of a
-> dependency) and the values of `repository` and `homepage`.
+> dependency, the crate of `[profile.<name>.package.<crate>]`) and the
+> values of `repository` and `homepage`.
 >
 > A `Cargo.toml` of the workspace writes each key on its own line, so the
 > task reads it line by line and remembers the table of each line. An

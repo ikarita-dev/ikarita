@@ -46,8 +46,9 @@ impl Reader for WranglerReader {
 
     fn read(&self, tree: &Tree, _run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
         read_files(&tree.files, &|path| {
-            read_at_most(&tree.root.join(path)).map_err(|error| ReaderError::Internal {
-                message: format!("{path} cannot be read: {error}"),
+            read_at_most(&tree.root.join(path)).map_err(|error| ReaderError::ReadFailed {
+                path: path.to_owned(),
+                message: error.to_string(),
             })
         })
     }

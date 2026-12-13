@@ -28,12 +28,13 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/output.rs:9`](../../../../src/output.rs#L9)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/output.rs:12`](../../../../src/output.rs#L12)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/output.rs:13`](../../../../src/output.rs#L13)
+- [module `ikarita::shown`](shown.md) · approximate · `use` line · [`src/output.rs:14`](../../../../src/output.rs#L14)
 
 Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::cli`](cli.md) · approximate · `use` line, path in the code · [`src/cli.rs:15`](../../../../src/cli.rs#L15)
+- [module `ikarita::cli`](cli.md) · approximate · `use` line, path in the code · [`src/cli.rs:16`](../../../../src/cli.rs#L16)
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands.rs:20`](../../../../src/commands.rs#L20)
 
 ## Neighbours
@@ -46,11 +47,13 @@ flowchart TB
   crate__ikarita__errors["module errors"]
   crate__ikarita__messages["module messages"]
   crate__ikarita__output["module output"]:::this
+  crate__ikarita__shown["module shown"]
   crate__ikarita__cli -.-> crate__ikarita__output
   crate__ikarita__commands -.-> crate__ikarita__output
   crate__ikarita__output -.-> crate__ikarita_model
   crate__ikarita__output -.-> crate__ikarita__errors
   crate__ikarita__output -.-> crate__ikarita__messages
+  crate__ikarita__output -.-> crate__ikarita__shown
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

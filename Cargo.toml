@@ -65,3 +65,16 @@ signal-hook = "0.4.6"
 ikarita-core = { path = "crates/core", version = "=0.1.0", features = ["reference"] }
 # The header of a page of the committed map parses as YAML (09e).
 yaml-rust2 = "0.10.4"
+
+# The Rust reader parses and walks by recursion: the debug build (and the
+# tests) optimize `syn`, `proc-macro2` and the reader, so that each level
+# of a syntax tree takes the same stack as in the release build, and one
+# limit of depth holds in each build (04b).
+[profile.dev.package.syn]
+opt-level = 3
+
+[profile.dev.package.proc-macro2]
+opt-level = 3
+
+[profile.dev.package.ikarita-reader-rust]
+opt-level = 3

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the build order"
 description: "Gives the order in which an agent builds ikarita v0, as steps that can become tickets: for each step the spec files that it implements, what it needs first, its acceptance criteria and the checks that a machine can run."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T22:57:22+09:00" }
 ---
 
 This file is the third of four files on the repository of ikarita. It
@@ -231,7 +231,9 @@ and the suites of tests are in
   replaced, warnings }` of `10d`), the replacement of a commit (D120),
   the repair of a conflict (D122);
   the export of a tree, as a function of `ikarita-git`, which step 16
-  uses again.
+  uses again. The command `hook` in the help, and the texts of the setup
+  in the help of `map` and in `map --dry-run` (`10a`, `10b`). Each later
+  step that adds a command adds its lines to the help in the same way.
 - **Checks:** the tests of `11c` and the tests of `hook` in `10e`: each
   git event, each merge case, each
   git fact, the installation, the setup lines, the CI job file for a Rust,

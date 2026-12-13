@@ -27,7 +27,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 22 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 23 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
 
 ## Used by
 
@@ -94,7 +94,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-reader-rust::attrs`](ikarita-reader-rust/attrs.md) · The attributes that the reader reads (04a, 04b): a `cfg` condition that needs `test`, a test item, the `path` of a module, and the doc attributes of a description. · uses 0, used by 5
 - [module `ikarita-reader-rust::candidates`](ikarita-reader-rust/candidates.md) · The candidates (04a, step 1 of "How the reader finds its files"): each `Cargo.toml` outside a skipped path and outside a folder `tests`, `examples` or `benches`, sorted by the number of `/`, then in byte order. · uses 0, used by 1
-- [module `ikarita-reader-rust::guard`](ikarita-reader-rust/guard.md) · The limits of a Rust file before the parse (04b, "A file that the reader does not parse"). · uses 0, used by 2
+- [module `ikarita-reader-rust::guard`](ikarita-reader-rust/guard.md) · The limit of depth of a Rust file before the parse (04b, "A file that the reader does not parse"). · uses 0, used by 2
 - [module `ikarita-reader-rust::manifest`](ikarita-reader-rust/manifest.md) · The place of the Cargo description of a crate (04b, "Descriptions"): the line of the key `description` in `[package]`, or in `[workspace.package]` of the root `Cargo.toml` when the crate takes it from its workspace. · uses 1, used by 2
 - [module `ikarita-reader-rust::module_ids`](ikarita-reader-rust/module_ids.md) · The module paths of one crate, each with one number: a path is its parent and one name, so a deeper path costs one step, not the length of the path. · uses 0, used by 5
 - [module `ikarita-reader-rust::resolve`](ikarita-reader-rust/resolve.md) · The file of a `mod x;` item (04b, "The module tree"): the module folder of a file, the inline modules around the item, `#[path]`, and `x.rs` before `x/mod.rs`. · uses 0, used by 4

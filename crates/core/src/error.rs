@@ -70,6 +70,10 @@ fn reader_error(
             formatter,
             "the reader {reader} cannot read {path}: {message}"
         ),
+        ReaderError::ReadFailed { path, message } => write!(
+            formatter,
+            "the reader {reader} cannot read {path} ({message})"
+        ),
         ReaderError::CommandFailed {
             command,
             folder,

@@ -29,7 +29,9 @@ impl Setup {
     }
 
     pub(super) fn runner(&self) -> LanguageRunner {
-        LanguageRunner::with_path(self.tree.path(), Some(self.path())).expect("a runner")
+        LanguageRunner::with_path(self.tree.path(), Some(self.path()))
+            .expect("a runner")
+            .with_files(&["rust-toolchain.toml".to_owned()])
     }
 
     /// The folder of the fake programs, and the folders of the system
@@ -268,4 +270,6 @@ fn the_time_limit_is_60_seconds_with_the_message_of_03e() {
     );
 }
 
+mod channel;
+mod toolchain;
 mod tree;

@@ -133,3 +133,47 @@ fn same_stable_name() {
         "two parts have the stable name durable-object:Cart@x: x/wrangler.toml:2 and y/wrangler.toml:2. Rename the folder or the file of one of them, then run the command again.",
     );
 }
+
+/// A Wrangler file that cannot be read gives `read-failed` (10d), as a
+/// Rust file or a Go file does, not `internal`.
+#[test]
+fn a_wrangler_file_that_cannot_be_read() {
+    let repo = TestRepo::with_example("wrangler-all-kinds");
+    let path = repo.root.join("wrangler.toml");
+    fs::set_permissions(&path, fs::Permissions::from_mode(0o000)).expect("a mode");
+    if fs::read(&path).is_ok() {
+        super::harness::note("the user can read a file with mode 000 (root)");
+        return;
+    }
+    both(
+        &repo,
+        &[],
+        "read-failed",
+        "wrangler.toml cannot be read (Permission denied). Check the file and its permissions, then run the command again.",
+    );
+    fs::set_permissions(&path, fs::Permissions::from_mode(0o644)).expect("a mode");
+}
+
+/// A Go file that cannot be read gives `read-failed` (10d), not
+/// `internal`.
+#[test]
+fn a_go_file_that_cannot_be_read() {
+    let repo = TestRepo::with_example("go-root-module");
+    let path = repo.root.join("inventory.go");
+    fs::set_permissions(&path, fs::Permissions::from_mode(0o000)).expect("a mode");
+    if fs::read(&path).is_ok() {
+        super::harness::note("the user can read a file with mode 000 (root)");
+        return;
+    }
+    for command in ["map", "check"] {
+        let ran = repo.run(&[command]);
+        assert_eq!(ran.code, Some(2), "{}", ran.stderr);
+        assert!(
+            ran.stderr
+                .starts_with("ikarita: inventory.go cannot be read (Permission denied)."),
+            "{}",
+            ran.stderr
+        );
+    }
+    fs::set_permissions(&path, fs::Permissions::from_mode(0o644)).expect("a mode");
+}

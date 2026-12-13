@@ -52,7 +52,7 @@ flowchart TB
 
 ## Inside
 
-This level has 4 parts inside, 1 related part outside and 5 relations.
+This level has 5 parts inside, 1 related part outside and 6 relations.
 
 ```mermaid
 flowchart TB
@@ -60,6 +60,7 @@ flowchart TB
   subgraph crate__ikarita_exec ["crate ikarita-exec · library"]
     crate__ikarita_exec__arguments["module arguments"]
     crate__ikarita_exec__call["module call"]
+    crate__ikarita_exec__channel["module channel"]
     crate__ikarita_exec__language["module language"]
     crate__ikarita_exec__strip["module strip"]
   end
@@ -67,6 +68,7 @@ flowchart TB
   crate__ikarita_exec__language -.-> crate__ikarita_model
   crate__ikarita_exec__language -.-> crate__ikarita_exec__arguments
   crate__ikarita_exec__language -.-> crate__ikarita_exec__call
+  crate__ikarita_exec__language -.-> crate__ikarita_exec__channel
   crate__ikarita_exec__language -.-> crate__ikarita_exec__strip
   classDef outside stroke-dasharray:4 3
 ```
@@ -75,10 +77,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-exec::language`](ikarita-exec/language.md) · The `CommandRunner` of `cargo` and `go` (03e): the permitted arguments, the search on the PATH, the folder of the tree, the environment, the time limit of 60 seconds, and the removal of the root from the standard error. · uses 4, used by 0
+- [module `ikarita-exec::language`](ikarita-exec/language.md) · The `CommandRunner` of `cargo` and `go` (03e): the permitted arguments, the search on the PATH, the folder of the tree, the environment, the time limit of 60 seconds, and the removal of the root from the standard error. · uses 5, used by 0
 
 ### Row 2
 
 - [module `ikarita-exec::arguments`](ikarita-exec/arguments.md) · The arguments that the runner permits (03e), and the name of a call. · uses 1, used by 1
 - [module `ikarita-exec::call`](ikarita-exec/call.md) · The general runner (16a, 10a): it starts one outside program, found on the PATH, in a folder, with an empty standard input, the environment of the person plus the variables of the call, and a time limit. · uses 0, used by 1
+- [module `ikarita-exec::channel`](ikarita-exec/channel.md) · The channel of a toolchain file of the repository (03e). · uses 0, used by 1
 - [module `ikarita-exec::strip`](ikarita-exec/strip.md) · The removal of the root of the tree from a text (03a, 03e): each occurrence of the root followed by `/`, and of the root after its symbolic links are resolved. · uses 0, used by 1

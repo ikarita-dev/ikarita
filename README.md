@@ -1,9 +1,9 @@
 ---
 type: Readme
 title: ikarita
-description: "ikarita: the map of your code. The design record for a tool that gives a developer a graphic, always-current view of the architecture of one Rust or Go repository."
+description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha: map and check work."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T14:17:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T22:57:05+09:00" }
 ---
 
 # ikarita
@@ -11,32 +11,48 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-12T14:17:39+09:00"
 **ikarita: the map of your code.** "Ikarita" is the Kinyarwanda word for
 "map".
 
-Agents write code faster than a person can read it. ikarita gives a
-developer a graphic, always-current view of one Rust or Go repository. It
-answers four questions:
-
-1. What is the architecture now?
-2. What does each part do?
-3. What changed?
-4. What does each part impact?
+Agents write code faster than a person can read it. ikarita reads one Rust
+or Go repository and writes a map of its architecture into the repository,
+in `docs/ikarita/`: one markdown page for each part, with its description,
+its files and its relations to the other parts. The map is made from the
+code, so it is always current. CI checks that the committed map is the map
+of the code.
 
 ## Status
 
-**Design only. Nothing is built yet.** This repository holds the design
-record. The record ends at a spec for ikarita v0.
+**Alpha.** The commands `map` and `check` work. The git hooks, the
+interactive page and sharing come later.
 
-## Where to start
+## Install
 
-- [The knowledge bundle](docs/index.md): the list of all documents.
-- [The brief](docs/brief.md): the problem and the constraints.
-- [The decisions](docs/decisions.md): each decision that is confirmed.
-- [The wayfinder map](docs/wayfinder/map.md): the route to the spec, and
-  what is not yet specified.
-- [The glossary](docs/glossary.md): the words of ikarita.
+After the first publish:
 
-The documents follow the
-[Open Knowledge Format (OKF)](https://github.com/open-knowledge-format/open-knowledge-format),
-version 0.3. The branch `development` holds the current work.
+```sh
+cargo install ikarita --version 0.1.0-alpha.1
+```
+
+ikarita needs git 2.31 or later. For a Rust repository it needs `cargo`;
+for a Go repository it needs `go`.
+
+## Use
+
+Run the commands inside a git repository:
+
+```sh
+ikarita map                     # write the map to docs/ikarita/
+ikarita map --dry-run           # see which pages would change; write nothing
+ikarita map --json --dry-run    # the map data as JSON, for an agent
+ikarita check                   # exit 1 when docs/ikarita/ is not current
+```
+
+Commit `docs/ikarita/` with the code. Do not edit it by hand. In CI, run
+`ikarita check`: it fails when the map is not the map of the code. Run
+`ikarita --help` and `ikarita <command> --help` for each option.
+
+## The spec
+
+The design record and the spec of ikarita v0 are in the repository:
+[docs/spec](https://github.com/ikarita-dev/ikarita/tree/main/docs/spec).
 
 ## Licence
 

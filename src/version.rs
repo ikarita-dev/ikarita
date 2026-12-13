@@ -30,10 +30,13 @@ impl Version {
 
 /// The value of `x-<name>-version` in the header of a README: the text
 /// between the double quotes. `None` when the text has no header or no
-/// such key.
+/// such key. One `\r` at the end of a line does not count, so a README
+/// with CR LF keeps its version (11c).
 #[must_use]
 pub fn readme_version(text: &str) -> Option<String> {
-    let mut lines = text.split('\n');
+    let mut lines = text
+        .split('\n')
+        .map(|line| line.strip_suffix('\r').unwrap_or(line));
     if lines.next() != Some("---") {
         return None;
     }

@@ -3,6 +3,7 @@
 //! a span. They need only the bytes of the files, not git.
 
 use std::fmt::Write as _;
+use std::io::{self, Read};
 
 use sha2::{Digest, Sha256};
 
@@ -21,7 +22,7 @@ fn hex(digest: &[u8]) -> String {
     text
 }
 
-/// The lines of a file: /// The lines of a file: the pieces of its bytes after each LF. Each line
+/// The lines of a file: the pieces of its bytes after each LF. Each line
 /// holds its LF; the last line can have none. A file that ends with LF
 /// has no empty line after it, and a CR is a normal byte. Line 1 is the
 /// first line. The offsets are computed one time for each file.
@@ -124,6 +125,33 @@ pub(crate) fn file_hash(bytes: &[u8], spans: Vec<LineRange>) -> String {
         return sha256_hex(bytes);
     }
     Lines::new(bytes).hash_except((1, u32::MAX), &merge_ranges(spans))
+}
+
+/// The hash of a file of `files` with no span in it (07a), from a reader
+/// of its bytes: the oid of a Git LFS pointer, or else the SHA-256 of all
+/// its bytes. It reads the bytes in pieces, so that a large file is never
+/// all in memory.
+pub(crate) fn file_hash_streamed(mut reader: impl Read) -> io::Result<String> {
+    // A pointer has at most 1024 bytes: one more byte says that it is not
+    // one.
+    let mut head = Vec::with_capacity(1025);
+    reader.by_ref().take(1025).read_to_end(&mut head)?;
+    if let Some(oid) = lfs_oid(&head) {
+        return Ok(oid.to_owned());
+    }
+    let mut hasher = Sha256::new();
+    hasher.update(&head);
+    let mut buffer = vec![0u8; 64 << 10];
+    loop {
+        let count = match reader.read(&mut buffer) {
+            Ok(0) => break,
+            Ok(count) => count,
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
+            Err(error) => return Err(error),
+        };
+        hasher.update(&buffer[..count]);
+    }
+    Ok(hex(&hasher.finalize()))
 }
 
 /// The hash of the span of a module M written inside a file (07a): the

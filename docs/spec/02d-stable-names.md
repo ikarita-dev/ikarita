@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the stable names"
 description: "Specifies the stable name of each part: the grammar, the crate key, the modules of a crate with several targets, the Go modules and packages, the data stores, and the error when two parts get the same stable name."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:23:00+09:00" }
 ---
 
 This file is the fourth of five files on the model of ikarita v0. It
@@ -44,7 +44,8 @@ folder        = "." / relative-path
   does not change the stable name.
 - `folder` is the path of a folder from the root of the repository, with
   `/` between the names. It has no `.` or `..` name, no `/` at the start or
-  at the end. The root folder of the repository is `.`.
+  at the end. A `\` is a byte of a name (02a). The root folder of the
+  repository is `.`.
 - `label`, `qualifier` and `script-name` of a data store are defined under
   "Data stores" below.
 - The characters are kept as in the code or in the file system. The map

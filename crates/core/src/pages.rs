@@ -12,7 +12,7 @@ mod relations;
 mod text;
 mod words;
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use ikarita_model::{Map, NAME, Part, Relation, StableName};
 
@@ -101,6 +101,10 @@ pub(crate) struct Pages<'a> {
     paths: PagePaths<'a>,
     /// The parts directly inside each part, by stable name.
     children: HashMap<&'a StableName, Vec<&'a Part>>,
+    /// The parts with an entry point or a page in them or in a part
+    /// inside them: the walk of "Entry points and pages" goes only into
+    /// these, so its work grows with what the pages show.
+    with_items: HashSet<&'a StableName>,
     relations: HashMap<(&'a StableName, &'a StableName), &'a Relation>,
     pub levels: &'a [Level],
     /// The index of each level, in the order of the levels.
@@ -121,6 +125,24 @@ impl<'a> Pages<'a> {
         for part in &map.parts {
             if let Some(parent) = &part.parent {
                 children.entry(parent).or_default().push(part);
+            }
+        }
+        let mut with_items = HashSet::new();
+        for part in &map.parts {
+            if part.entry_points.is_empty() && part.pages.is_empty() {
+                continue;
+            }
+            // Each part is marked one time: the walk up stops at a marked
+            // part.
+            let mut at = Some(part);
+            while let Some(item) = at {
+                if !with_items.insert(&item.name) {
+                    break;
+                }
+                at = item
+                    .parent
+                    .as_ref()
+                    .and_then(|name| parts.get(name).copied());
             }
         }
         let relations = map
@@ -148,6 +170,7 @@ impl<'a> Pages<'a> {
             parts,
             paths,
             children,
+            with_items,
             relations,
             levels,
             indexes,
@@ -170,6 +193,12 @@ impl<'a> Pages<'a> {
     /// The parts directly inside a part, by stable name.
     pub(crate) fn children(&self, name: &StableName) -> &[&'a Part] {
         self.children.get(name).map_or(&[], Vec::as_slice)
+    }
+
+    /// True when the part, or a part inside it, has an entry point or a
+    /// page.
+    pub(crate) fn has_items(&self, name: &StableName) -> bool {
+        self.with_items.contains(name)
     }
 
     /// The relation of the map data from `from` to `to`.
