@@ -111,3 +111,25 @@ fn nothing_to_map() {
         "found no Cargo.toml, go.mod or Wrangler file in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with \".\"). ikarita v0 maps Rust and Go code.",
     );
 }
+
+/// Two parts get the same stable name only in the cases of 02d: here a
+/// folder name equal to a `script_name` of a Durable Object.
+#[test]
+fn same_stable_name() {
+    let repo = TestRepo::new();
+    repo.write(
+        "x/wrangler.toml",
+        "[[durable_objects.bindings]]\nname = \"C\"\nclass_name = \"Cart\"\n",
+    );
+    repo.write(
+        "y/wrangler.toml",
+        "[[durable_objects.bindings]]\nname = \"C\"\nclass_name = \"Cart\"\nscript_name = \"x\"\n",
+    );
+    repo.commit_all();
+    both(
+        &repo,
+        &[],
+        "same-stable-name",
+        "two parts have the stable name durable-object:Cart@x: x/wrangler.toml:2 and y/wrangler.toml:2. Rename the folder or the file of one of them, then run the command again.",
+    );
+}

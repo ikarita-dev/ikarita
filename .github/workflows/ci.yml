@@ -102,6 +102,7 @@ jobs:
         run: echo "$HOME/git-2.31.8/bin" >> "$GITHUB_PATH"
       - run: git --version
       - run: cargo test --locked --test commands
+      - run: cargo test --locked -p ikarita-git
 
   # ikarita maps its own repository (D151): the committed map in
   # docs/ikarita/ must be the map of the code, checked with the tool built

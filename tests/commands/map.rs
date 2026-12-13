@@ -90,6 +90,10 @@ fn each_example_in_text_and_json(name: &str) {
     assert_eq!(ran.stdout, first_map_text(name, true));
     let ran = repo.run(&["map", "--json", "--dry-run"]);
     assert_eq!(ran.code, Some(0));
+    assert!(
+        ran.stdout.ends_with(&data_at_its_depth(name)),
+        "the bytes of data are not map.json at its depth"
+    );
     let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
     let result = &document["map"];
     assert_eq!(result["data"], expected_data(name));
@@ -125,6 +129,32 @@ fn each_example_in_text_and_json(name: &str) {
         result["counts"]["parts"],
         expected_data(name)["parts"].as_array().map_or(0, Vec::len)
     );
+    let files = expected_map(name).len();
+    let ran = repo.run(&["check"]);
+    assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), ""));
+    assert_eq!(
+        ran.stdout,
+        format!("The map in docs/ikarita/ is current: {files} files.\n")
+    );
+    let ran = repo.run(&["check", "--json"]);
+    assert_eq!(ran.code, Some(0));
+    let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+    assert_eq!(document["check"]["current"], true);
+    assert_eq!(document["check"]["counts"]["same"], files);
+}
+
+/// The last bytes of the JSON of `map`: the key `data` with the bytes of
+/// `expected/map.json` at the depth of the key (10a), then the ends of
+/// the two objects.
+fn data_at_its_depth(name: &str) -> String {
+    let text = fs::read_to_string(example(name).join("expected/map.json")).expect("map.json");
+    let mut lines = text.trim_end_matches('\n').split('\n');
+    let mut data = format!("    \"data\": {}", lines.next().unwrap_or_default());
+    for line in lines {
+        data.push_str(&format!("\n    {line}"));
+    }
+    data.push_str("\n  }\n}\n");
+    data
 }
 
 #[test]

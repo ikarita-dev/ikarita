@@ -9,12 +9,15 @@
 mod commands {
     pub mod check;
     pub mod fleet;
+    pub mod folder;
     pub mod harness;
     pub mod help;
     pub mod json;
     pub mod map;
     pub mod messages;
+    pub mod process;
     pub mod readers;
     pub mod safety;
+    pub mod signals;
     pub mod streams;
 }

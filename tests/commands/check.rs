@@ -174,3 +174,24 @@ fn a_file_that_git_ignores_is_not_seen() {
     assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), ""));
     assert!(repo.root.join("docs/ikarita/.DS_Store").exists());
 }
+
+#[test]
+fn a_version_of_the_map_that_does_not_parse_is_newer() {
+    for version in ["0.2.0-rc1", "99999999999999999999.0.0"] {
+        let repo = mapped();
+        let readme = repo.read("docs/ikarita/README.md").replace(
+            &format!("x-ikarita-version: \"{}\"", env!("CARGO_PKG_VERSION")),
+            &format!("x-ikarita-version: \"{version}\""),
+        );
+        repo.write("docs/ikarita/README.md", &readme);
+        repo.write("crates/shop-core/src/stock.rs", "//! Changed.\n");
+        let before = repo.all_files();
+        for command in ["map", "check"] {
+            let ran = repo.run(&[command, "--json"]);
+            assert_eq!(ran.code, Some(2), "{version} {command}");
+            let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+            assert_eq!(document["error"]["code"], "tool-older");
+        }
+        assert!(repo.all_files() == before, "a file changed");
+    }
+}
