@@ -12,7 +12,7 @@ fn form(before: &str, unit: &str, after: &str, close: &str, end: &str, n: usize)
 }
 
 /// Each hostile form, with n nestings: (before, unit, after, close, end).
-pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 29] = [
+pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 44] = [
     // The forms of the audit (finding 1).
     ("pub type T = ", "*const ", "u8;", "", ""),
     ("pub type T<'a> = ", "&'a ", "u8;", "", ""),
@@ -51,6 +51,25 @@ pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 29] = [
     ("pub type T = ", "A<<A as B>::C<", "u8", ">", ";"),
     ("pub type T = ", "A<<", "u8", " as B>::C>", ";"),
     ("fn f() { let x = ", "|a, b| ", "a; }", "", ""),
+    // The forms of the review: a binary operator in a condition, and a
+    // word after a generic bracket of `for<…>` or a prefix `?`.
+    ("fn f() { let _ = ", "if a + ", "b", " {}", "; }"),
+    ("fn f() { let _ = ", "match a + ", "b", " {}", "; }"),
+    ("fn f() { let _ = ", "while a + ", "b", " {}", "; }"),
+    ("fn f() { let _ = ", "if a* ", "b", " {}", "; }"),
+    ("fn f() { let _ = ", "if a .. ", "b", " {}", "; }"),
+    ("fn f() { let _ = ", "!if a + ", "b", " {}", "; }"),
+    ("pub type T = ", "V<for<'a> fn() -> ", "u8", ">", ";"),
+    ("pub type T = ", "V<for<> fn()->", "u8", ">", ";"),
+    ("pub type T = ", "B<dyn for<> Fn()->", "u8", ">", ";"),
+    ("pub type T = ", "V<impl for<'a> Fn() -> ", "u8", ">", ";"),
+    ("pub type T = ", "V<dyn ?A + ", "u8", ">", ";"),
+    // The forms of a search with a generator: a `<` that is a comparison,
+    // closed by the `>` of a shift, and the binders of `unsafe<…>`.
+    ("fn f() { ", "a < return a >> ", "a", "", " }"),
+    ("fn f() { ", "a >> a < yield ", "a", "", " }"),
+    ("fn f() { ", "while a >> a < ", "a", " {}", " }"),
+    ("pub type T = ", "unsafe<'a> &'a ", "u8", "", ";"),
 ];
 
 /// The text of a form with n nestings.
@@ -116,4 +135,9 @@ fn each_hostile_form_under_the_limit_passes() {
 fn a_file_with_too_many_tokens_passes_the_limit() {
     assert!(!deep(&"x?".repeat(TOKENS / 2)));
     assert!(deep(&"x?".repeat(TOKENS / 2 + 1)));
+    // Each joined punctuation and each part of a lifetime counts.
+    assert!(!deep(&format!("{}x", "x&&".repeat(TOKENS / 3 - 1))));
+    assert!(deep(&format!("{}x", "x&&".repeat(TOKENS / 3 + 1))));
+    assert!(!deep(&"'a ".repeat(TOKENS / 2)));
+    assert!(deep(&"'a ".repeat(TOKENS / 2 + 1)));
 }

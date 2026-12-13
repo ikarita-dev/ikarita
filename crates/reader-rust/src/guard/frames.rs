@@ -1,6 +1,8 @@
 //! The frames and the open forms of the guard (see the guard).
 
+use std::cell::Cell;
 use std::iter::Peekable;
+use std::rc::Rc;
 
 use proc_macro2::{Delimiter, Group, TokenTree};
 
@@ -9,6 +11,8 @@ use proc_macro2::{Delimiter, Group, TokenTree};
 pub(super) enum Kind {
     Group,
     Angle,
+    /// The `<…>` of binders after `for` or `impl`: its end is no operand.
+    Binder,
     Pipe,
 }
 
@@ -37,11 +41,16 @@ impl Frame {
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Last {
     Operand,
+    /// The `>` that closed a `<…>`: an operand, but a word after it does
+    /// not start a statement, because the `<` can be a comparison.
+    Closed,
     Literal,
     /// The word `else`.
     Else,
     /// A prefix `&` or `&&`.
     Amp,
+    /// The word `for` or `impl`.
+    Binder,
     Other,
 }
 
@@ -66,6 +75,8 @@ pub(super) struct Guard<'a> {
     pub levels: Vec<Level<'a>>,
     /// The sum of the weights of the open frames.
     pub depth: usize,
+    /// The count of the tokens read, at each level, groups included.
+    pub count: Rc<Cell<usize>>,
 }
 
 impl<'a> Guard<'a> {
@@ -74,6 +85,7 @@ impl<'a> Guard<'a> {
         let mut guard = Guard {
             levels: Vec::new(),
             depth: 0,
+            count: Rc::default(),
         };
         guard.push_level(tokens, None);
         guard
@@ -84,6 +96,11 @@ impl<'a> Guard<'a> {
         tokens: Box<dyn Iterator<Item = TokenTree> + 'a>,
         restore: Option<Last>,
     ) {
+        // Each token counts when it is read, also the joined punctuation
+        // and the parts of a lifetime that the rules read.
+        let count = Rc::clone(&self.count);
+        let counted = tokens.inspect(move |_| count.set(count.get() + 1));
+        let tokens: Box<dyn Iterator<Item = TokenTree> + 'a> = Box::new(counted);
         self.levels.push(Level {
             tokens: tokens.peekable(),
             frames: vec![Frame::new(Kind::Group)],
@@ -107,7 +124,7 @@ impl<'a> Guard<'a> {
     }
 
     pub(super) fn after_operand(&self) -> bool {
-        matches!(self.last(), Last::Operand | Last::Literal)
+        matches!(self.last(), Last::Operand | Last::Literal | Last::Closed)
     }
 
     pub(super) fn set_last(&mut self, last: Last) {
@@ -190,18 +207,23 @@ impl<'a> Guard<'a> {
         }
     }
 
-    /// Closes the generic bracket on top, if there is one.
-    pub(super) fn close_angle(&mut self) -> bool {
-        let Some(level) = self.levels.last_mut() else {
-            return false;
-        };
-        if level.frames.len() > 1 && level.frames.last().is_some_and(|f| f.kind == Kind::Angle) {
-            if let Some(frame) = level.frames.pop() {
-                self.depth -= frame.weight();
+    /// Closes the generic bracket on top, if there is one, and gives its
+    /// kind. Its open forms go to the frame around it: the `<` can be a
+    /// comparison, and the `>` a shift, so `syn` can still be inside them.
+    pub(super) fn close_angle(&mut self) -> Option<Kind> {
+        let level = self.levels.last_mut()?;
+        let kind = level.frames.last().map(|frame| frame.kind)?;
+        if level.frames.len() > 1 && matches!(kind, Kind::Angle | Kind::Binder) {
+            if let Some(frame) = level.frames.pop()
+                && let Some(around) = level.frames.last_mut()
+            {
+                around.prefix += frame.prefix;
+                around.tail += frame.tail;
+                self.depth -= 1;
             }
-            return true;
+            return Some(kind);
         }
-        false
+        None
     }
 
     pub(super) fn top_is_pipe(&self) -> bool {

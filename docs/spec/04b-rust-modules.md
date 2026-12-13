@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:37:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T00:28:30+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -157,20 +157,25 @@ come from the first target, in the order of the targets, that gives one.
   each token the nestings that can make `syn` recurse: 1 for each open
   frame (a group `()`, `[]`, `{}`, a generic bracket `<…>`, the
   parameters `|…|` of a closure) and 1 for each open form in it. A
-  **prefix** form (`!`, `-`, `*`, `&`, `if`, `match`, `let`, `dyn`, …)
-  closes at the next binary operator after an operand. A **tail** form
-  (`return`, `break`, `yield`, `in`, a closure, a prefix `..`, `=`,
-  `+=`, `->`, `@`) stays open to the end of its frame, with the prefix
-  forms before it. `;`, `=>` and a word after an operand that cannot go
-  on with it (the next item or statement) close the forms and the
-  brackets of the group; `,` closes the forms of its frame. The count
-  can be too high, never too low. A file whose count passes **4 000**,
+  **prefix** form (`!`, `-`, `*`, `&`, `let`, `dyn`, `for`, …) closes at
+  the next binary operator after an operand. A **tail** form (`return`,
+  `break`, `yield`, `in`, `if`, `match`, `while`, a closure, a prefix
+  `..`, `=`, `+=`, `->`, `@`) stays open to the end of its frame, with
+  the prefix forms before it; `else if` opens none. A `<…>` after `for`,
+  `impl` or `unsafe` holds binders: the type goes on after it. A `>`
+  that closes a `<…>` gives its open forms to the frame around it (the
+  `<` can be a comparison). `;`, `=>` and a word after an operand that
+  cannot go on with it (the next item or statement; not after such a
+  `>`) close the forms and the brackets of the group; `,` closes the
+  forms of its frame. The count can be too high, never too low. Each
+  token counts for the limit of tokens, also each character of a joined
+  operator and each part of a lifetime. A file whose count passes **4 000**,
   or that has more than **2 000 000** tokens (`syn` needs about 120 bytes
   for each token; the largest real file has 1 313 128), counts as a
   file with a syntax error (next section); the token scan of its modules
   still runs, on the same tokens, and does not read an attribute whose
   count passes the limit. The limit is far above real
-  code (no file of 51 000 Rust files of public crates passes it) and at
+  code (no file of 52 720 Rust files of public crates passes it) and at
   least 5 times below the depth that overflows the stack (measured with
   `syn` 3.0.10 in a debug build: nested generics from 21 000, `fn()->`
   from 29 000, `&'a` and `*const` types from 33 000).

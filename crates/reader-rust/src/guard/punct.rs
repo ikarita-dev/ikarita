@@ -76,7 +76,8 @@ pub(super) fn punct(guard: &mut Guard, first: &Punct) {
             guard.set_last(Last::Other);
         }
         "<" | "<<" => {
-            guard.push_frame(Kind::Angle);
+            let binder = guard.last() == Last::Binder;
+            guard.push_frame(if binder { Kind::Binder } else { Kind::Angle });
             if operator == "<<" {
                 guard.push_frame(Kind::Angle);
             }
@@ -85,12 +86,13 @@ pub(super) fn punct(guard: &mut Guard, first: &Punct) {
         ">" | ">>" => {
             let mut closed = guard.close_angle();
             if operator == ">>" {
-                closed |= guard.close_angle();
+                closed = guard.close_angle().or(closed);
             }
-            if closed {
-                guard.set_last(Last::Operand);
-            } else {
-                guard.binary();
+            match closed {
+                // `for<'a> fn()`: the type goes on after the binders.
+                Some(Kind::Binder) => guard.set_last(Last::Other),
+                Some(_) => guard.set_last(Last::Closed),
+                None => guard.binary(),
             }
         }
         "|" => guard.pipe(),
@@ -105,6 +107,8 @@ pub(super) fn punct(guard: &mut Guard, first: &Punct) {
         }
         // The `!` of a macro call: the call goes on.
         "!" | "." | "::" | "$" => guard.set_last(Last::Other),
+        // `?Sized` in a bound; after an operand, the `?` operator.
+        "?" if prefix => guard.set_last(Last::Other),
         "?" => guard.set_last(Last::Operand),
         ".." | "..=" | "..." if prefix => {
             guard.tail();

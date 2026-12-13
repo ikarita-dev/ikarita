@@ -11,17 +11,21 @@
 //! is open from its token to the end of the expression, type or pattern
 //! that holds it:
 //!
-//! - a **prefix** form (`!`, `-`, `*`, `&`, `if`, `match`, `let`, `dyn`,
-//!   …) closes at the next binary operator after an operand;
-//! - a **tail** form (`return`, `break`, `yield`, `in`, a closure, a
-//!   prefix `..`, `=`, `+=`, `->`, `@`) holds the rest of its frame, and
-//!   takes in the prefix forms before it.
+//! - a **prefix** form (`!`, `-`, `*`, `&`, `let`, `dyn`, `for`, …)
+//!   closes at the next binary operator after an operand;
+//! - a **tail** form (`return`, `break`, `yield`, `in`, `if`, `match`,
+//!   `while`, a closure, a prefix `..`, `=`, `+=`, `->`, `@`) holds the
+//!   rest of its frame, and takes in the prefix forms before it: `syn`
+//!   parses a condition through each binary operator up to its block.
 //!
-//! `;`, `=>`, and a word after an operand that cannot go on with it (the
-//! next item or statement) close each form and each bracket of the group;
-//! `,` closes the forms of its frame. A count is never lowered while
-//! `syn` can still be inside the form: the count can be too high, never
-//! too low.
+//! A `<…>` after `for`, `impl` or `unsafe` holds binders, and the type
+//! goes on after it. A `>` that closes a `<…>` gives its open forms to
+//! the frame around it, because the `<` can be a comparison and the `>` a
+//! shift. `;`, `=>`, and a word after an operand that cannot go on with
+//! it (the next item or statement; not after such a `>`) close each form
+//! and each bracket of the group; `,` closes the forms of its frame. A
+//! count is never lowered while `syn` can still be inside the form: the
+//! count can be too high, never too low.
 //!
 //! Measured with `syn` 3.0.10 in a debug build on the stack of 1 GiB (the
 //! parse, the walk and the visit of the reader): nested generics
@@ -56,16 +60,11 @@ pub(crate) fn too_deep(stream: TokenStream) -> bool {
 /// stops at the first limit, so that the caller can read the rest.
 pub(crate) fn too_deep_tokens<'a>(tokens: impl Iterator<Item = TokenTree> + 'a) -> bool {
     let mut guard = Guard::new(Box::new(tokens));
-    let mut count = 0usize;
     while let Some(level) = guard.levels.last_mut() {
         let Some(token) = level.tokens.next() else {
             guard.end_group();
             continue;
         };
-        count += 1;
-        if count > TOKENS {
-            return true;
-        }
         match token {
             TokenTree::Group(group) => guard.open_group(group),
             TokenTree::Ident(ident) => word(&mut guard, &ident.to_string()),
@@ -77,7 +76,7 @@ pub(crate) fn too_deep_tokens<'a>(tokens: impl Iterator<Item = TokenTree> + 'a) 
             }
             TokenTree::Punct(punct) => punct::punct(&mut guard, &punct),
         }
-        if guard.depth > DEPTH {
+        if guard.depth > DEPTH || guard.count.get() > TOKENS {
             return true;
         }
     }
@@ -88,13 +87,20 @@ pub(crate) fn too_deep_tokens<'a>(tokens: impl Iterator<Item = TokenTree> + 'a) 
 /// `for x in y`, `&raw const x`.
 const GO_ON: [&str; 5] = ["as", "else", "in", "const", "mut"];
 
-/// The words that open a tail form.
-const TAIL: [&str; 6] = ["return", "break", "yield", "box", "in", "become"];
+/// The words that open a tail form. `syn` parses the condition of `if`,
+/// `match` and `while` up to its block, through each binary operator.
+const TAIL: [&str; 9] = [
+    "return", "break", "yield", "box", "in", "become", "if", "match", "while",
+];
 
 /// The words that open a prefix form.
-const PREFIX: [&str; 12] = [
-    "if", "match", "while", "for", "loop", "unsafe", "async", "let", "ref", "dyn", "impl", "try",
+const PREFIX: [&str; 9] = [
+    "for", "loop", "unsafe", "async", "let", "ref", "dyn", "impl", "try",
 ];
+
+/// The words that a `<…>` of binders can follow: `for<'a>`, `impl<T>`,
+/// `unsafe<'a>`.
+const BINDER: [&str; 3] = ["for", "impl", "unsafe"];
 
 /// The words that are an operand.
 const OPERAND: [&str; 9] = [
@@ -117,18 +123,20 @@ fn word(guard: &mut Guard, word: &str) {
         guard.set_last(Last::Other);
         return;
     }
-    if guard.after_operand() && last != Last::Literal && !GO_ON.contains(&word) {
+    let next = !matches!(last, Last::Literal | Last::Closed) && !GO_ON.contains(&word);
+    if guard.after_operand() && next {
         guard.statement_end();
     }
-    if TAIL.contains(&word) {
+    if word == "if" && last == Last::Else {
+        // `else if` is a chain, not a nesting that grows the stack much.
+        guard.set_last(Last::Other);
+    } else if TAIL.contains(&word) {
         guard.tail();
         guard.set_last(Last::Other);
     } else if PREFIX.contains(&word) {
-        // `else if` is a chain, not a nesting that grows the stack much.
-        if !(word == "if" && last == Last::Else) {
-            guard.prefix(1);
-        }
-        guard.set_last(Last::Other);
+        guard.prefix(1);
+        let binder = BINDER.contains(&word);
+        guard.set_last(if binder { Last::Binder } else { Last::Other });
     } else if word == "else" {
         guard.set_last(Last::Else);
     } else if OPERAND.contains(&word) || !NEUTRAL.contains(&word) {
