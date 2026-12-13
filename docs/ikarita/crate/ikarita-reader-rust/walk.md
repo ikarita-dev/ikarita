@@ -27,8 +27,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/walk.rs:11`](../../../../crates/reader-rust/src/walk.rs#L11)
-- [module `ikarita-reader-rust::code`](code.md) · approximate · `use` line · [`crates/reader-rust/src/walk.rs:13`](../../../../crates/reader-rust/src/walk.rs#L13)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-rust/src/walk.rs:11`](../../../../crates/reader-rust/src/walk.rs#L11)
+- [module `ikarita-reader-rust::code`](code.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-rust/src/walk.rs:13`](../../../../crates/reader-rust/src/walk.rs#L13)
 - [module `ikarita-reader-rust::docs`](docs.md) · approximate · `use` line · [`crates/reader-rust/src/walk.rs:14`](../../../../crates/reader-rust/src/walk.rs#L14)
 - [module `ikarita-reader-rust::module_ids`](module_ids.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/walk.rs:15`](../../../../crates/reader-rust/src/walk.rs#L15)
 - [module `ikarita-reader-rust::resolve`](resolve.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/walk.rs:16`](../../../../crates/reader-rust/src/walk.rs#L16)
@@ -48,3 +48,25 @@ Indirect: 8 more parts, through the parts above.
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This level has 1 part inside, 2 related parts outside and 2 relations.
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_reader_rust__code["module code"]:::outside
+  subgraph crate__ikarita_reader_rust__walk ["module walk"]
+    crate__ikarita_reader_rust__walk__found["module found"]
+  end
+  crate__ikarita_reader_rust__walk__found -.-> crate__ikarita_model
+  crate__ikarita_reader_rust__walk__found -.-> crate__ikarita_reader_rust__code
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-reader-rust::walk::found`](walk/found.md) · What the walk of a module tree gives: the occurrences of the modules and the scopes of code (04b, "The module tree"). · uses 2, used by 0
