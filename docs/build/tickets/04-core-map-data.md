@@ -3,11 +3,11 @@ type: Ticket
 title: "The core: from the facts to the map data"
 description: "Builds the part of the core that turns the facts of the readers into the map data, and the harness of the example tests."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["02"]
 x-ikarita-milestone: "M1"
 tags: [ikarita, build, m1]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:07:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:11:54+09:00" }
 ---
 
 ## Question
@@ -53,7 +53,22 @@ None named in `16c`.
 
 ## Answer
 
-Not resolved yet.
+Resolved 2026-12-13, on the branch `feat/step-04-core`, merged into
+`feat/m1-map-and-check` after the review of the lead and of two review
+workers.
+
+- `ikarita-core`: the run of the readers (one thread each, a panic is an
+  internal error), the check of the facts, the merge of the relations,
+  the descriptions and the first sentence, the files of each part, the
+  hashes for the change, `notLookedFor` and the map data. Each file is
+  read one time. 85 tests.
+- The root package has a library target; the harness of the examples
+  with the update modes `=1` and `=new`.
+- The join of `07e` waits for step 8.
+- Spec corrections in `02b`, `03b`, `10d`, `16a`, `16b` and `16c`: the
+  first sentence of an empty text and of a list, the skip rule below a
+  module folder, the content of `error.txt`, the update modes, the
+  message `read-failed`, the library target.
 
 ## Related
 
