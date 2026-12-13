@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:54:26+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -88,7 +88,7 @@ reader sets no variable itself.
 
 ```text
 go list -m -json
-go list -e -json=ImportPath,Name,GoFiles,CgoFiles,IgnoredGoFiles,TestGoFiles,XTestGoFiles ./...
+go list -e -find -json=ImportPath,Name,GoFiles,CgoFiles,IgnoredGoFiles,TestGoFiles,XTestGoFiles ./...
 ```
 
 1. The first call gives one JSON object. The reader uses only `Path`, the
@@ -104,7 +104,10 @@ go list -e -json=ImportPath,Name,GoFiles,CgoFiles,IgnoredGoFiles,TestGoFiles,XTe
    `CommandFailed`.
 3. The reader uses only the seven fields of the call. A missing field is
    an empty value. The field list keeps each absolute path of the computer
-   (`Dir`, `Root`, `Target`, `Module.Dir`) out of the output.
+   (`Dir`, `Root`, `Target`, `Module.Dir`) out of the output. `-find`
+   stops `go` from reading the sources of the imports, for example of a
+   `replace` target outside the tree; measured with go 1.27.2, it gives
+   the same seven fields and `Error` for each example of this reader.
 4. The **short path** of a package is its `ImportPath` without the module
    path and the `/` after it, or `.` when `ImportPath` is the module path.
    An object whose `ImportPath` does not start with the module path is
@@ -138,6 +141,8 @@ environment, in a temporary module:
   the runner sets `CGO_ENABLED=1`, and `go list` runs no C compiler for
   it. A folder in which build constraints exclude each Go file is not in
   the output of `./...`.
+- A folder that `go` refuses as a package (a name with a space): in the
+  output with `ImportPath` and `Error`, and with no file list.
 - The output is sorted by `ImportPath`. The reader does not rely on this.
 
 ## When go is missing

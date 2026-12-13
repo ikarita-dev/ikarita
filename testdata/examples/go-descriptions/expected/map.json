@@ -1,0 +1,291 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "go-module:.",
+      "kind": "go-module",
+      "label": "example.com/catalog",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Package catalog keeps the list of products of the shop.",
+        "docComment": {
+          "text": "Package catalog keeps the list of products of the shop.\n\nEach product has a kind and a price.\n\nThe catalog also reads the list of suppliers.",
+          "place": {
+            "path": "catalog.go",
+            "line": 1
+          },
+          "lastLine": 4
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "go.mod"
+      ]
+    },
+    {
+      "name": "go-module:tools/export",
+      "kind": "go-module",
+      "label": "tools/export",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/export/go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/export/go.mod"
+      ]
+    },
+    {
+      "name": "go-package:.",
+      "kind": "go-package",
+      "label": ".",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package catalog keeps the list of products of the shop.",
+        "docComment": {
+          "text": "Package catalog keeps the list of products of the shop.\n\nEach product has a kind and a price.\n\nThe catalog also reads the list of suppliers.",
+          "place": {
+            "path": "catalog.go",
+            "line": 1
+          },
+          "lastLine": 4
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "catalog.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "catalog.go",
+        "zz_suppliers.go"
+      ]
+    },
+    {
+      "name": "go-package:empty",
+      "kind": "go-package",
+      "label": "empty",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "empty/empty.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "empty/empty.go"
+      ]
+    },
+    {
+      "name": "go-package:labels",
+      "kind": "go-package",
+      "label": "labels",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package labels prints the labels of the shelves.",
+        "docComment": {
+          "text": "   Package labels prints the labels of the shelves.\n\n   It prints one line for each shelf.",
+          "place": {
+            "path": "labels/labels.go",
+            "line": 2
+          },
+          "lastLine": 4
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "labels/labels.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "labels/labels.go"
+      ]
+    },
+    {
+      "name": "go-package:prices",
+      "kind": "go-package",
+      "label": "prices",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package prices computes the price of each product with its tax.",
+        "docComment": {
+          "text": "Package prices computes the price of each product with its tax.",
+          "place": {
+            "path": "prices/prices.go",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "prices/prices.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "prices/prices.go"
+      ]
+    },
+    {
+      "name": "go-package:stock",
+      "kind": "go-package",
+      "label": "stock",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package stock counts the products in the store room.",
+        "docComment": {
+          "text": "Package stock counts the products in the store room.",
+          "place": {
+            "path": "stock/stock.go",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "stock/stock.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "stock/stock.go"
+      ]
+    },
+    {
+      "name": "go-package:tools/export/cmd/export",
+      "kind": "go-package",
+      "label": "cmd/export",
+      "parent": "go-module:tools/export",
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Command export writes the catalog as a list of lines.",
+        "docComment": {
+          "text": "Command export writes the catalog as a list of lines.",
+          "place": {
+            "path": "tools/export/cmd/export/main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/export/cmd/export/main.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/export/cmd/export/main.go"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ]
+}

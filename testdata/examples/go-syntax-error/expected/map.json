@@ -1,0 +1,293 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "go-module:.",
+      "kind": "go-module",
+      "label": "example.com/scanner",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Package scanner reads the tokens of a text.",
+        "docComment": {
+          "text": "Package scanner reads the tokens of a text.",
+          "place": {
+            "path": "scanner.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "go.mod"
+      ]
+    },
+    {
+      "name": "go-package:.",
+      "kind": "go-package",
+      "label": ".",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package scanner reads the tokens of a text.",
+        "docComment": {
+          "text": "Package scanner reads the tokens of a text.",
+          "place": {
+            "path": "scanner.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "scanner.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "scanner.go"
+      ]
+    },
+    {
+      "name": "go-package:afterimports",
+      "kind": "go-package",
+      "label": "afterimports",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package afterimports reads the tokens after the imports.",
+        "docComment": {
+          "text": "Package afterimports reads the tokens after the imports.",
+          "place": {
+            "path": "afterimports/good.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "afterimports/good.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "afterimports/after.go",
+        "afterimports/good.go"
+      ]
+    },
+    {
+      "name": "go-package:inclause",
+      "kind": "go-package",
+      "label": "inclause",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "inclause/clause.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "inclause/clause.go"
+      ]
+    },
+    {
+      "name": "go-package:inimports",
+      "kind": "go-package",
+      "label": "inimports",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "inimports/in.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "inimports/in.go"
+      ]
+    },
+    {
+      "name": "go-package:notutf8",
+      "kind": "go-package",
+      "label": "notutf8",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "notutf8/bytes.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "notutf8/bytes.go"
+      ]
+    },
+    {
+      "name": "go-package:tokens",
+      "kind": "go-package",
+      "label": "tokens",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package tokens has the tokens.",
+        "docComment": {
+          "text": "Package tokens has the tokens.",
+          "place": {
+            "path": "tokens/tokens.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tokens/tokens.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tokens/tokens.go"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "go-package:.",
+      "to": "go-package:tokens",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "scanner.go",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "files with a syntax error",
+      "place": {
+        "path": "afterimports/after.go",
+        "line": null
+      }
+    },
+    {
+      "text": "files with a syntax error",
+      "place": {
+        "path": "inclause/clause.go",
+        "line": null
+      }
+    },
+    {
+      "text": "files with a syntax error",
+      "place": {
+        "path": "inimports/in.go",
+        "line": null
+      }
+    },
+    {
+      "text": "files with a syntax error",
+      "place": {
+        "path": "notutf8/bytes.go",
+        "line": null
+      }
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ]
+}

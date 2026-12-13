@@ -1,0 +1,165 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "go-module:.",
+      "kind": "go-module",
+      "label": "example.com/inventory",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Package inventory counts the items on each shelf of the store.",
+        "docComment": {
+          "text": "Package inventory counts the items on each shelf of the store.",
+          "place": {
+            "path": "inventory.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "go.mod"
+      ]
+    },
+    {
+      "name": "go-package:.",
+      "kind": "go-package",
+      "label": ".",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package inventory counts the items on each shelf of the store.",
+        "docComment": {
+          "text": "Package inventory counts the items on each shelf of the store.",
+          "place": {
+            "path": "inventory.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "inventory.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "inventory.go"
+      ]
+    },
+    {
+      "name": "go-package:cmd/count",
+      "kind": "go-package",
+      "label": "cmd/count",
+      "parent": "go-module:.",
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Command count prints the number of items that it gets as arguments.",
+        "docComment": {
+          "text": "Command count prints the number of items that it gets as arguments.",
+          "place": {
+            "path": "cmd/count/main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cmd/count/main.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cmd/count/main.go"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "go-package:cmd/count",
+      "to": "go-package:.",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/count/main.go",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ]
+}

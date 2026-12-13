@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: entry-point patterns and what it did 
 description: "The three entry-point patterns of the Go reader of ikarita v0 (net/http, chi, cobra), the entries of what the Go reader did not look for, and the example repositories that the Go reader needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:54:26+09:00" }
 ---
 
 This file is the third of three files on the Go reader. It specifies the
@@ -284,6 +284,7 @@ give them. The order is that of the model: by text, then by place.
 | a Go package imports cobra | `cobra command trees across Go packages` | null |
 | each case | `files with a syntax error` | the file, line null |
 | each folder of a Go module with a non-test Go file of the list and no Go package | `Go code that build constraints exclude for linux/amd64` | its first such file in byte order, line null |
+| each folder of a package that `go` gives with no file list (a folder that `go` refuses as a package, for example a name with a space) | `Go folders that go refuses as packages` | its first Go file in byte order, line null; this folder gets no entry `Go code that build constraints exclude for linux/amd64` |
 | each built file with a second package name | `Go files with a second package name in one folder` | the file, line null |
 | each import of an ambiguous path | `Go imports of a path that two Go modules of the repository give` | the `import_spec` |
 | each case | `net/http route patterns that the map cannot read` | the argument |

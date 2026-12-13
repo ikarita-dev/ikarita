@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:07:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:54:26+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -96,7 +96,8 @@ Text        { text, place, lastLine }
 - `summary` is the text on the box. It is the `cargoDescription` text when
   that is not null. Else it is the first sentence of the `docComment` text
   (D117). The card shows both texts (D117).
-- `place` is the first line of the doc comment, or the line of
+- `place` is the first line of the doc comment that gives text (not a
+  directive, an empty line or a line with only `/*`), or the line of
   `description` in `Cargo.toml`. `lastLine` is the last line of the doc
   comment, or the last line of the value of `description` (the same line
   for a value on one line). The age of a description needs the whole

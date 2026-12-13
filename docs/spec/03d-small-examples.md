@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:54:26+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -67,7 +67,7 @@ pattern of v0 has one (D106).
 | `go-test-only-package` | A folder with only `_test.go` files, and an external test package (`package x_test`): no parts, their files in `notOwned`, their imports no relation. |
 | `go-descriptions` | A package doc comment, a missing one, a Go module with and with no root package (D112); doc comments in two files, a `//go:build` line with and with no blank line after it, a `//go:generate` line inside the comment, a `/* */` comment, a `// Package x` line. |
 | `go-broken-manifest` | An invalid `go.mod`: the error, no map. |
-| `go-build-constraints` | `x_darwin.go` (an own file of its package, no relation from it), a folder with only `x_darwin.go` (no part, the entry `Go code that build constraints exclude for linux/amd64` with its place), a cgo file (a built file, in `CgoFiles`), a folder with only a cgo file (a part), a `//go:build ignore` file, `x_darwin_test.go` (not owned). |
+| `go-build-constraints` | `x_darwin.go` (an own file of its package, no relation from it), a folder with only `x_darwin.go` (no part, the entry `Go code that build constraints exclude for linux/amd64` with its place), a cgo file (a built file, in `CgoFiles`), a folder with only a cgo file (a part), a `//go:build ignore` file, `x_darwin_test.go` (not owned), a folder `sp ace/` that `go` refuses as a package (the entry `Go folders that go refuses as packages` with its place, and not the entry of build constraints). |
 | `go-skipped-folders` | `vendor/`, `testdata/`, `node_modules/`, `target/`, `.hidden/` and `_examples/`, each with a `go.mod` or a Go file: no parts; no part owns the files of the five first folders, and the files of `_examples/` belong to a part by the folder rule. |
 | `go-imports` | An import inside the Go module, an import of a second Go module of the repository with a `go.work` and no `require` (the runner sets `GOWORK=off`, so the tool ignores the `go.work`: `go` does not resolve the import, and the reader gives the relation by the module path, as [The Go reader: descriptions, relations and tags](/spec/05b-go-content.md) says), the standard library, a third-party module that is not in the module cache, blank, dot and alias imports, `import "C"`, test imports, an external test package, one file with two imports of one package (one fact), two `go.mod` with the same module path (ambiguous: the entry `Go imports of a path that two Go modules of the repository give`). |
 | `go-syntax-error` | A syntax error after the imports, in the imports, in the package clause, and a file that is not UTF-8: the entry `files with a syntax error`, the package stays a part. |

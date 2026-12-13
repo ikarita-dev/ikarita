@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:02:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:54:26+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -91,7 +91,8 @@ The tool stops with the error `internal`.
   they build code or run a program. It gets `-mod` only with the value
   `readonly`, in each form (`-mod=readonly`, `--mod=readonly`,
   `-mod readonly`), because the other modes can change `go.mod` or read a
-  `vendor` folder.
+  `vendor` folder. Each other flag, for example `-e`, `-find` and
+  `-json=…`, is permitted.
 
 ## A known limit
 
