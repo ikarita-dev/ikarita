@@ -239,3 +239,6 @@ impl FactKind {
         )
     }
 }
+
+#[cfg(test)]
+mod tests;

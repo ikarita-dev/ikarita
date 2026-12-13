@@ -3,14 +3,19 @@
 
 #![forbid(unsafe_code)]
 
+mod boundary;
 mod check;
 mod json;
 mod map;
 mod name;
 mod path;
+mod runner;
 mod stable_name;
 mod values;
 
+pub use boundary::{
+    Facts, PartFact, PartSharedName, Reader, SharedName, Tree, UsesFact, UsesTarget,
+};
 pub use check::MapProblem;
 pub use json::ReadError;
 pub use map::{
@@ -19,6 +24,7 @@ pub use map::{
 };
 pub use name::NAME;
 pub use path::is_relative_path;
+pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
 pub use stable_name::{CrateKey, Folder, NameError, StableName};
 pub use values::{
     FactKind, FactName, Interface, Kind, Output, Program, ReaderId, SharedNameType, StoreKind,
