@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:24:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:07:20+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -29,7 +29,9 @@ licence (D65).
 
 - The root `Cargo.toml` is the workspace and also the package `ikarita`,
   the binary (D62). So `cargo install ikarita` installs the command
-  `ikarita` (D108).
+  `ikarita` (D108). The package has a library target `src/lib.rs` (the
+  list of readers, the messages, the commands) and the binary
+  `src/main.rs`, which calls the library; the tests use the library.
 - `[workspace] exclude = ["testdata"]`, so that `cargo metadata` reads an
   example repository as a repository of its own
   ([Example repositories](/spec/03b-example-repositories.md)).
@@ -117,7 +119,7 @@ ikarita/
   .go-version           the Go of the tests and of CI
   .node-version         the Node.js of the tests of the page and the service
   LICENSE-MIT  LICENSE-APACHE  README.md
-  src/                  the binary ikarita
+  src/                  lib.rs (the library) and main.rs (the binary)
   skill/SKILL.md        the skill text, with the tokens of "The name"
   tests/                the tests of the binary (16b)
     browser/            the tests of the page and of the shared page

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:22:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:07:20+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -40,10 +40,11 @@ runs. The layout of the repository is in
   `0.1.0` in the help, the skill and the messages. So a new version
   changes no expected file.
 - `IKARITA_UPDATE_EXAMPLES=1` makes the tests write each result over its
-  expected file ([Example repositories](/spec/03b-example-repositories.md)).
+  expected file that exists, and `=new` also writes the expected files
+  that do not exist yet ([Example repositories](/spec/03b-example-repositories.md)).
   Only the tests read this variable. The builder writes the files of an
   example at the build step that first needs it, makes its expected files
-  one time with this variable, reads them and commits them; from then on
+  one time with `=new`, reads them and commits them; from then on
   they are fixed ([The build order](/spec/16c-build-order.md) says which
   step adds which expected files).
 

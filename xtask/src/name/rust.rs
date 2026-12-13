@@ -23,8 +23,9 @@ fn is_word(b: u8) -> bool {
     b.is_ascii_alphanumeric() || b == b'_'
 }
 
-/// The spans of the words `<needle>_<word>` that are a crate path or a
-/// crate name after `use` or `extern crate`.
+/// The spans of the crate names `<needle>` (the package of the binary,
+/// D62) and `<needle>_<word>` that are a crate path or a crate name after
+/// `use` or `extern crate`.
 fn crate_names(text: &str, needle: &str) -> Vec<Range<usize>> {
     let bytes = text.as_bytes();
     let mut spans = Vec::new();
@@ -33,15 +34,19 @@ fn crate_names(text: &str, needle: &str) -> Vec<Range<usize>> {
             continue;
         }
         let after = at + needle.len();
-        if bytes.get(after) != Some(&b'_') {
-            continue;
-        }
-        let tail = bytes[after + 1..]
-            .iter()
-            .take_while(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || **b == b'_')
-            .count();
-        let end = after + 1 + tail;
-        if tail == 0 || bytes.get(end).is_some_and(|b| is_word(*b)) {
+        let end = if bytes.get(after) == Some(&b'_') {
+            let tail = bytes[after + 1..]
+                .iter()
+                .take_while(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || **b == b'_')
+                .count();
+            if tail == 0 {
+                continue;
+            }
+            after + 1 + tail
+        } else {
+            after
+        };
+        if bytes.get(end).is_some_and(|b| is_word(*b)) {
             continue;
         }
         let rest = &text[end..];

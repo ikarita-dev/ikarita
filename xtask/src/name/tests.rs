@@ -95,6 +95,16 @@ fn a_rust_path_of_a_crate_passes() {
 }
 
 #[test]
+fn a_path_of_the_crate_of_the_binary_passes() {
+    assert_passes(
+        "src/main.rs",
+        "use ikarita::errors::ErrorMessage;\nfn main() {\n    ikarita::quiet_panics();\n}\n",
+    );
+    assert_fails("src/main.rs", "fn main() {\n    let ikarita = 1;\n}\n");
+    assert_fails("src/main.rs", "const P: &str = \"ikarita::x\";\n");
+}
+
+#[test]
 fn a_crate_name_with_no_path_in_rust_fails() {
     assert_fails("src/main.rs", "const C: &str = \"ikarita_model\";\n");
 }

@@ -7,7 +7,7 @@ x-wayfinder-status: open
 x-wayfinder-blocked-by: ["02"]
 x-ikarita-milestone: "M1"
 tags: [ikarita, build, m1]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:07:20+09:00" }
 ---
 
 ## Question
@@ -25,7 +25,9 @@ milestone M1 of [the build map](/build/map.md).
 - [The core: from the facts to the map data](/spec/07a-core-map.md) (`07a`)
 - [The content of a part](/spec/02b-part-content.md) (`02b`)
 - [Adding a reader and the example repositories](/spec/03b-example-repositories.md) (`03b`)
-- [The core: the join by a shared name](/spec/07e-core-join.md) (`07e`)
+- [The core: the join by a shared name](/spec/07e-core-join.md) (`07e`): not in this step. The join of
+  `07e` waits for step 8 ([the build order](/spec/16c-build-order.md),
+  step 4).
 
 ## Blocked by
 
