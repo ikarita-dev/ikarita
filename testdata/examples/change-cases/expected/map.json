@@ -97,6 +97,40 @@
       ]
     },
     {
+      "name": "crate:notes",
+      "kind": "crate",
+      "label": "notes",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The notes that the staff writes about a row.",
+        "docComment": {
+          "text": "The notes that the staff writes about a row.",
+          "place": {
+            "path": "crates/notes/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/notes/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/notes/Cargo.toml",
+        "crates/notes/src/lib.rs"
+      ]
+    },
+    {
       "name": "d1:app-db",
       "kind": "d1",
       "label": "app-db",
@@ -130,6 +164,79 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "go-module:tools",
+      "kind": "go-module",
+      "label": "tools",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/go.mod"
+      ]
+    },
+    {
+      "name": "go-module:tools/a/b",
+      "kind": "go-module",
+      "label": "tools/a/b",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/a/b/go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/a/b/go.mod"
+      ]
+    },
+    {
+      "name": "go-package:tools/a/b/c",
+      "kind": "go-package",
+      "label": "c",
+      "parent": "go-module:tools/a/b",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package c counts the rows of an export.",
+        "docComment": {
+          "text": "Package c counts the rows of an export.",
+          "place": {
+            "path": "tools/a/b/c/c.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/a/b/c/c.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/a/b/c/c.go"
+      ]
     },
     {
       "name": "module:app::jobs",
@@ -327,6 +434,37 @@
         "lastLine": 18
       },
       "files": []
+    },
+    {
+      "name": "module:notes::draft",
+      "kind": "module",
+      "label": "draft",
+      "parent": "crate:notes",
+      "outputs": [],
+      "description": {
+        "summary": "A note that is not sent yet.",
+        "docComment": {
+          "text": "A note that is not sent yet.",
+          "place": {
+            "path": "crates/notes/src/draft.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/notes/src/draft.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/notes/src/draft.rs"
+      ]
     }
   ],
   "relations": [
@@ -390,6 +528,14 @@
       "place": null
     },
     {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
       "text": "Rust code inside macro calls",
       "place": null
     },
@@ -426,6 +572,10 @@
     },
     {
       "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
       "place": null
     },
     {

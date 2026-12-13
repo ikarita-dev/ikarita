@@ -112,6 +112,11 @@
         ]
       },
       {
+        "part": "go-module:tools",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "kv:SESSIONS",
         "boxes": [
           {
@@ -273,6 +278,21 @@
       },
       {
         "part": "module:legacy::export",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:tools",
+    "selected": [
+      {
+        "part": "go-module:tools",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:tools/a/b/c",
         "boxes": [],
         "lines": []
       }

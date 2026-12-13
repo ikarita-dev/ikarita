@@ -44,6 +44,11 @@
         ]
       },
       {
+        "part": "crate:notes",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "d1:app-db",
         "boxes": [
           {
@@ -58,6 +63,16 @@
             "mark": "used-by-direct"
           }
         ]
+      },
+      {
+        "part": "go-module:tools",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:tools/a/b",
+        "boxes": [],
+        "lines": []
       }
     ]
   },
@@ -134,6 +149,36 @@
       },
       {
         "part": "module:data::store",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:notes",
+    "selected": [
+      {
+        "part": "crate:notes",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:notes::draft",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:tools/a/b",
+    "selected": [
+      {
+        "part": "go-module:tools/a/b",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:tools/a/b/c",
         "boxes": [],
         "lines": []
       }

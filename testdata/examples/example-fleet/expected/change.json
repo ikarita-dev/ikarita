@@ -35,7 +35,7 @@
     {
       "part": "crate:fleet-simulator",
       "change": "new",
-      "changedInside": true,
+      "changedInside": false,
       "descriptionNotUpdated": false,
       "entryPoints": [],
       "pages": []
