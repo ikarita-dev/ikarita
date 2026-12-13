@@ -21,6 +21,12 @@ impl Decimal {
         }
     }
 
+    /// The value of a number of tenths.
+    #[must_use]
+    pub const fn from_tenths(tenths: i64) -> Self {
+        Decimal { tenths }
+    }
+
     /// The number of tenths, r of 08b.
     #[must_use]
     pub const fn tenths(self) -> i64 {

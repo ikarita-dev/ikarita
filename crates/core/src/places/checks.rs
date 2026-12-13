@@ -172,10 +172,18 @@ fn line_problems(placed: &LevelPlaces, line: &LinePlace, all: &[(String, Rect)])
         .iter()
         .filter(|(part, _)| part != line.from.as_str() && part != line.to.as_str())
         .collect();
-    for point in samples(&line.path) {
-        if let Some((other, _)) = others.iter().find(|(_, rect)| rect.holds(point)) {
-            problems.push(format!("{name} goes through the box {other}"));
-            break;
+    'segments: for (hull, points) in samples(&line.path) {
+        // A segment stays inside the rectangle of its points and control
+        // points, so only the boxes that meet it are tried.
+        let near: Vec<&&(String, Rect)> = others
+            .iter()
+            .filter(|(_, rect)| rect.overlaps(hull))
+            .collect();
+        for &point in &points {
+            if let Some((other, _)) = near.iter().find(|(_, rect)| rect.holds(point)) {
+                problems.push(format!("{name} goes through the box {other}"));
+                break 'segments;
+            }
         }
     }
     // 5. A line that crosses a border of the frame has a gate there.
@@ -229,11 +237,25 @@ fn commands(path: &str) -> Option<Vec<(char, Vec<f64>)>> {
     Some(commands)
 }
 
-/// Points along the whole path: 24 on each segment.
-fn samples(path: &str) -> Vec<(f64, f64)> {
+/// Points along each segment of the path (24 on each), with the
+/// rectangle of the points and control points of the segment.
+fn samples(path: &str) -> Vec<(Rect, Vec<(f64, f64)>)> {
     let mut samples = Vec::new();
-    let mut at = (0.0, 0.0);
+    let mut at: (f64, f64) = (0.0, 0.0);
     for (letter, n) in commands(path).unwrap_or_default() {
+        let (mut x0, mut y0, mut x1, mut y1) = (at.0, at.1, at.0, at.1);
+        for pair in n.chunks(2) {
+            if let [x, y] = pair {
+                (x0, y0, x1, y1) = (x0.min(*x), y0.min(*y), x1.max(*x), y1.max(*y));
+            }
+        }
+        let hull = Rect {
+            x: x0 - 1.0,
+            y: y0 - 1.0,
+            width: x1 - x0 + 2.0,
+            height: y1 - y0 + 2.0,
+        };
+        let mut points = Vec::new();
         for step in 0..=24 {
             let t = f64::from(step) / 24.0;
             let point = match (letter, n.as_slice()) {
@@ -251,8 +273,9 @@ fn samples(path: &str) -> Vec<(f64, f64)> {
                 (_, [x, y]) => (*x, *y),
                 _ => at,
             };
-            samples.push(point);
+            points.push(point);
         }
+        samples.push((hull, points));
         if n.len() >= 2 {
             at = (n[n.len() - 2], n[n.len() - 1]);
         }

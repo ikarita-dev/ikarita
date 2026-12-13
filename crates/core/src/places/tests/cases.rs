@@ -245,6 +245,7 @@ fn a_level_with_500_parts_is_placed_fast() {
     let placed = places(&picture);
     let took = started.elapsed();
     assert_eq!(placed.boxes.len(), 500);
+    eprintln!("the places of 500 parts took {took:?}");
     assert!(took < Duration::from_secs(2), "500 parts took {took:?}");
     assert!(problems(&placed).is_empty());
 }
@@ -269,6 +270,14 @@ fn the_checks_find_a_box_over_a_box_a_line_off_its_box_and_a_missing_gate() {
         problems(&off)
             .iter()
             .any(|text| text.contains("does not start and end"))
+    );
+    let mut across = good.clone();
+    let first = &mut across.lines[0];
+    first.path = format!("M{} 0L{} 2000", first.arrow.x, first.arrow.x);
+    assert!(
+        problems(&across)
+            .iter()
+            .any(|text| text.contains("goes through"))
     );
     let mut through = good.clone();
     let state = through

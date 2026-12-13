@@ -1,7 +1,7 @@
 //! The expected files that the core gives besides the map data (03b,
 //! 16b): `impact.json` from the reference walk of 07d, for each example
 //! with a map, and `change.json` (07c) for the `now` example of a pair,
-//! with `<name>-before` as the compared map.
+//! with `<name>-before` as the compared map, and `places.json` (08b).
 
 use std::fs;
 use std::path::Path;
@@ -14,11 +14,14 @@ use ikarita_core::{CoreMap, change, levels};
 use ikarita_model::StableName;
 
 use super::harness::{Run, Update, difference, map_of, write};
+use super::places::check_places;
 
 /// The name of the expected file of the impact marks.
 const IMPACT: &str = "impact.json";
 /// The name of the expected file of the change data.
 const CHANGE: &str = "change.json";
+/// The name of the expected file of the places.
+use super::places::PLACES;
 
 /// Compares (or writes) `impact.json` and, for a pair, `change.json`.
 ///
@@ -32,18 +35,29 @@ pub fn check_extras(example: &Path, made: &CoreMap, run: &Run) -> Result<(), Str
         let text = impact_json(&impact(&levels(&made.map, None)));
         compare(&expected, IMPACT, &text, run.update)?;
     }
-    if let Some(before) = before_of(example)
+    let compared = match before_of(example) {
+        Some(before) if wanted(CHANGE) || wanted(PLACES) => Some(
+            map_of(&before.join("repo"), run.readers)
+                .map_err(|error| format!("the before example cannot be mapped: {error}"))?,
+        ),
+        _ => None,
+    };
+    if let Some(compared) = &compared
         && wanted(CHANGE)
     {
-        let compared = map_of(&before.join("repo"), run.readers)
-            .map_err(|error| format!("the before example cannot be mapped: {error}"))?;
         compare(
             &expected,
             CHANGE,
-            &change_json(&change(made, &compared)),
+            &change_json(&change(made, compared)),
             run.update,
         )?;
     }
+    check_places(
+        example,
+        made,
+        compared.as_ref().map(|compared| &compared.map),
+        run,
+    )?;
     Ok(())
 }
 
@@ -56,7 +70,7 @@ fn before_of(example: &Path) -> Option<std::path::PathBuf> {
 
 /// Compares the text with the expected file that exists, or writes it in
 /// an update mode.
-fn compare(expected: &Path, file: &str, text: &str, update: Update) -> Result<(), String> {
+pub fn compare(expected: &Path, file: &str, text: &str, update: Update) -> Result<(), String> {
     let path = expected.join(file);
     match fs::read_to_string(&path) {
         Ok(current) if current == text => Ok(()),

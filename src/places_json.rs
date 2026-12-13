@@ -1,0 +1,200 @@
+//! The JSON form of the places (08a, "The output"; 08b, "The text form"):
+//! the names of the keys of 08a, in the form of the map data (02c), and
+//! each number in the text form of 08b. The page data and a snapshot hold
+//! it; the tests compare it with `expected/places.json` (03b).
+
+use serde::{Serialize, Serializer};
+
+use ikarita_core::{BoxPlace, Decimal, FramePlace, LevelPlaces, LinePlace, OpenPlace};
+use ikarita_model::StableName;
+
+/// The text of `expected/places.json` (03b): `{ "now": [...], "compared":
+/// [...] | null }`, each list in the order of the levels, with one LF at
+/// the end.
+#[must_use]
+pub fn places_json(now: &[LevelPlaces], compared: Option<&[LevelPlaces]>) -> String {
+    let data = PlacesData {
+        now: now.iter().map(LevelData::of).collect(),
+        compared: compared.map(|all| all.iter().map(LevelData::of).collect()),
+    };
+    // Only strings, numbers, booleans, lists and objects with fixed keys:
+    // serde_json cannot fail on them, so an error is a defect.
+    let mut text = serde_json::to_string_pretty(&data).expect("the places always serialize");
+    text.push('\n');
+    text
+}
+
+#[derive(Serialize)]
+struct PlacesData<'a> {
+    now: Vec<LevelData<'a>>,
+    compared: Option<Vec<LevelData<'a>>>,
+}
+
+/// The JSON form of the places of one level.
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LevelData<'a> {
+    open: Option<&'a StableName>,
+    width: u64,
+    height: u64,
+    row_count: usize,
+    frame: Option<FrameData>,
+    open_part: Option<OpenData<'a>>,
+    boxes: Vec<BoxData<'a>>,
+    lines: Vec<LineData<'a>>,
+}
+
+impl<'a> LevelData<'a> {
+    /// The JSON form of the places of one level.
+    #[must_use]
+    pub fn of(placed: &'a LevelPlaces) -> Self {
+        LevelData {
+            open: placed.open.as_ref(),
+            width: placed.width,
+            height: placed.height,
+            row_count: placed.row_count,
+            frame: placed.frame.as_ref().map(FrameData::of),
+            open_part: placed.open_part.as_ref().map(OpenData::of),
+            boxes: placed.boxes.iter().map(BoxData::of).collect(),
+            lines: placed.lines.iter().map(LineData::of).collect(),
+        }
+    }
+}
+
+/// A number in the text form of 08b: an integer when it has no tenths,
+/// else a number with one decimal. serde_json writes the shortest text
+/// that gives the same floating-point number, which for r / 10 is the
+/// text of 08b; a test checks it.
+#[derive(Clone, Copy)]
+pub struct Number(pub Decimal);
+
+impl Serialize for Number {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        if self.0.is_whole() {
+            serializer.serialize_i64(self.0.tenths() / 10)
+        } else {
+            serializer.serialize_f64(self.0.value())
+        }
+    }
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct FrameData {
+    x: Number,
+    y: Number,
+    width: Number,
+    height: Number,
+    height_now: Number,
+}
+
+impl FrameData {
+    fn of(frame: &FramePlace) -> Self {
+        FrameData {
+            x: Number(frame.x),
+            y: Number(frame.y),
+            width: Number(frame.width),
+            height: Number(frame.height),
+            height_now: Number(frame.height_now),
+        }
+    }
+}
+
+#[derive(Serialize)]
+struct OpenData<'a> {
+    part: &'a StableName,
+    x: Number,
+    y: Number,
+    width: Number,
+    height: Number,
+}
+
+impl<'a> OpenData<'a> {
+    fn of(open: &'a OpenPlace) -> Self {
+        OpenData {
+            part: &open.part,
+            x: Number(open.x),
+            y: Number(open.y),
+            width: Number(open.width),
+            height: Number(open.height),
+        }
+    }
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct BoxData<'a> {
+    part: &'a StableName,
+    band: &'static str,
+    removed: bool,
+    change_only: bool,
+    row: usize,
+    x: Number,
+    y: Number,
+    width: Number,
+    height: Number,
+}
+
+impl<'a> BoxData<'a> {
+    fn of(item: &'a BoxPlace) -> Self {
+        BoxData {
+            part: &item.part,
+            band: item.band.as_str(),
+            removed: item.removed,
+            change_only: item.change_only,
+            row: item.row,
+            x: Number(item.x),
+            y: Number(item.y),
+            width: Number(item.width),
+            height: Number(item.height),
+        }
+    }
+}
+
+#[derive(Serialize)]
+struct LineData<'a> {
+    from: &'a StableName,
+    to: &'a StableName,
+    removed: bool,
+    path: &'a str,
+    arrow: ArrowData,
+}
+
+#[derive(Serialize)]
+struct ArrowData {
+    x: Number,
+    y: Number,
+    direction: &'static str,
+}
+
+impl<'a> LineData<'a> {
+    fn of(line: &'a LinePlace) -> Self {
+        LineData {
+            from: &line.from,
+            to: &line.to,
+            removed: line.removed,
+            path: &line.path,
+            arrow: ArrowData {
+                x: Number(line.arrow.x),
+                y: Number(line.arrow.y),
+                direction: line.arrow.direction.as_str(),
+            },
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use ikarita_core::Decimal;
+
+    use super::Number;
+
+    #[test]
+    fn each_number_has_the_text_form_of_08b_in_json() {
+        for tenths in -200_000..=200_000 {
+            let value = Decimal::from_tenths(tenths);
+            let json = serde_json::to_string(&Number(value)).expect("a number serializes");
+            assert_eq!(json, value.to_string());
+        }
+    }
+}
