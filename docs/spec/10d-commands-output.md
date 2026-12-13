@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:07:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:43:23+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -220,7 +220,9 @@ workspace outside the repository, with no detail line; each other
 `message` is the refusal of `cargo metadata`: the first row of
 `Cargo.toml`, with the lines of `message` as detail lines. A `go.mod`
 gives the row of `go list -m`, with `message` as detail lines. A Wrangler
-file gives the row of the Wrangler file, with `message` in the reason.
+file gives the row of the Wrangler file, with `message` in the reason,
+for example `<key> is not a Worker name` or `it is larger than 10000000
+bytes (10 MB)` (the messages of `06a`).
 
 Example, with the detail lines:
 

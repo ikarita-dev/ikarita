@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the libraries"
 description: "Specifies the libraries of the tool and of the share service, the licences that deny.toml allows, the content of deny.toml, and the rule for a new library."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:43:23+09:00" }
 ---
 
 This file is the fourth of four files on the repository of ikarita. It
@@ -57,7 +57,6 @@ licence of the version in `Cargo.lock` counts.
 | `syn`, `proc-macro2` | reader-rust | Rust files | `MIT OR Apache-2.0` |
 | `toml_edit` | reader-rust, reader-wrangler | TOML with the line of each key | `MIT OR Apache-2.0` |
 | `tree-sitter` 0.26 (with `tree-sitter-language` 0.1.7), `tree-sitter-go` 0.25 | reader-go | Go files; 0.27 of `tree-sitter` and 0.1.8 of `tree-sitter-language` need Rust 1.90, and the minimum is 1.89 (`16a`) | `MIT` |
-| `jsonc-parser` | reader-wrangler | JSON and JSONC with the line of each key | `MIT` |
 | `sha2` | core, share, service | the hash of a file, a page name, the delete token | `MIT OR Apache-2.0` |
 | `flate2` (back end `miniz_oxide`) | share (`lock`) | raw DEFLATE | `MIT OR Apache-2.0` |
 | `aes-gcm` | share (`lock`) | AES-256-GCM | `Apache-2.0 OR MIT` |
@@ -69,6 +68,10 @@ licence of the version in `Cargo.lock` counts.
 | `yaml-rust2` | ikarita | the header of a `SKILL.md` that is there (`15`) | `MIT OR Apache-2.0` |
 | `worker`, `worker-build` | service | the Worker | `Apache-2.0` |
 
+- The Wrangler reader parses JSON and JSONC with its own code (comments
+  and trailing commas only, the last of two equal keys wins, the line of
+  each key and value, no recursion, a depth limit of 1 000, files of at
+  most 10 MB; see `06a`), not with a library.
 - The tool parses its arguments with its own code, because the help texts
   and the usage errors of `10a` are exact. It formats a date with its own
   code. It has no other library.

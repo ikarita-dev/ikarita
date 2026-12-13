@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:43:23+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -92,7 +92,7 @@ pattern of v0 has one (D106).
 | `wrangler-environments` | A different database name in an environment; a resource declared only in environments; an environment with no entries of a kind (no inheritance). |
 | `wrangler-broken-file` | A TOML file that does not parse: the error, no map. |
 | `wrangler-file-preference` | `wrangler.json`, `wrangler.jsonc` and `wrangler.toml` in one folder: only `wrangler.json` is read, and one entry for each of the two others; a `wrangler.json` with comments and a trailing comma; a byte order mark; CR LF lines. |
-| `wrangler-skipped-folders` | Wrangler files in `examples/`, `node_modules/`, `.wrangler/` and `tests/`: no parts. |
+| `wrangler-skipped-folders` | Wrangler files in `examples/`, `node_modules/`, `.wrangler/` and `tests/`: no parts. `workers/main/wrangler.toml` is there so that a map exists (else `nothing-to-map`). |
 | `wrangler-wrong-type` | A `binding` that is a number: `BrokenManifest`, no map. |
 | `wrangler-duplicate-binding` | Two D1 entries with the binding `DB` in one scope: `BrokenManifest`, no map. |
 | `wrangler-env-cross` | The environment of Worker A uses the top-level database of Worker B; a queue consumer of the name of an environment. |
@@ -105,7 +105,7 @@ pattern of v0 has one (D106).
 
 | Example | What it proves |
 | --- | --- |
-| `mixed-root-folder` | `Cargo.toml` and `go.mod` in the same root folder: the order of ownership of the files. |
+| `mixed-root-folder` | `Cargo.toml` and `go.mod` in the same root folder: the order of ownership of the files. A file of the root folder that no part claims, and `src/notes.txt` (in no module folder), belong to `go-package:.`: a Go package comes before a crate in the same folder ([The content of a part](/spec/02b-part-content.md)). |
 | `mixed-binding-join` | The Workers `workers/a` and `workers/b` each bind `DB`, to `d1:db-a` and to `d1:db-b`; a library that only `workers/a` uses (`d1:db-a` only); a library that both use (both); a crate that no Worker uses (both: all candidates); a binding `NOT_BOUND` with no data store (no relation, and the entry `binding names with no data store in a Wrangler file`). It tests the join by folder of [The core](/spec/07a-core-map.md). |
 
 # The places

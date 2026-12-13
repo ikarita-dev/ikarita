@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: files, parse and fields"
 description: "How the Wrangler reader of ikarita v0 finds the Wrangler files, parses TOML, JSON and JSONC with lines, which keys it reads for each kind of data store, its errors, what it does not read, and its example repositories."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:43:23+09:00" }
 ---
 
 This file is the first of two files on the Wrangler reader. The Wrangler
@@ -68,9 +68,12 @@ The reader parses each Wrangler file into a tree of values in which each
 key and each value has a byte range. It changes the byte range of a key
 into a line.
 
-1. **Encoding.** The file must be UTF-8. The reader removes one byte order
-   mark (EF BB BF) at the start. A file that is not valid UTF-8 gives
-   `BrokenManifest`.
+1. **Size and encoding.** A file of more than 10000000 bytes (10 MB)
+   gives `BrokenManifest`; the reader never reads more of it. A real
+   Wrangler file has a few KB. The file must be UTF-8. The reader removes
+   one byte order mark (EF BB BF) at the start. A file that is not valid
+   UTF-8 gives `BrokenManifest`. A file that the system cannot read gives
+   the error `Internal` (03a): the file is in the list of the tree.
 2. **TOML** (`wrangler.toml`). The reader parses TOML 1.0 with the crate
    `toml_edit` (`MIT OR Apache-2.0`), in its form that keeps the span of
    each key and value. It is the same crate that the Rust reader uses for
@@ -80,10 +83,15 @@ into a line.
 3. **JSON and JSONC** (`wrangler.json`, `wrangler.jsonc`). The reader
    parses both names with the same rules: JSON with `//` and `/* */`
    comments and with a trailing comma after the last item of a list or an
-   object. It uses the crate `jsonc-parser` (`MIT`), which gives a syntax
-   tree with the range of each key and value, with comments and trailing
-   commas turned on and the other extensions turned off. Reason: one rule
-   for both names never refuses a file that Wrangler reads.
+   object, and no other extension. ikarita uses a parser of its own (no
+   library): it keeps the line of each key and value, it does not recurse
+   (the open lists and objects are on a stack of its own), and it refuses
+   a nesting deeper than 1 000 lists and objects. After a key and its `:`,
+   a value is required. An escape `\u` of a lone surrogate (for example
+   `"\ud800"`) gives the character U+FFFD (`JSON.parse` keeps it, but a
+   Rust text cannot hold it).
+   Reason: one rule for both names never refuses a file that Wrangler
+   reads, and a hostile file gives an error, never a crash.
 4. In an object with two equal keys, the last key wins, as in Wrangler.
    (TOML refuses two equal keys: that is a parse error.)
 5. The top of the file must be a table (TOML) or an object (JSON).
@@ -172,6 +180,8 @@ messages. `<key>` is the key path with list indexes from 0, for example
 | A read field or a `name` is not a string | `<key> must be a string` |
 | A required field is missing | `<key> is missing` |
 | A read field or a `name` is an empty string | `<key> must not be empty` |
+| A `script_name` has `/`, `:`, `@`, `~`, white space or a control character | `<key> is not a Worker name` |
+| The file has more than 10000000 bytes | `it is larger than 10000000 bytes (10 MB)`; line null |
 | Two entries of one kind in one scope have the same binding name | `the binding name <name> is two times in <list key>`, for example `env.staging.d1_databases`; the line of the second entry |
 
 The line of a parse error is the line that the parser reports. For a

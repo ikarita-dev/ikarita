@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: data stores"
 description: "How the Wrangler reader of ikarita v0 decides which entries are one data store, gives each data store its stable name, label, code, facts and shared names, and one complete example."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:43:23+09:00" }
 ---
 
 This file is the second of two files on the Wrangler reader. It specifies
@@ -173,9 +173,9 @@ string. Two equal facts are one fact.
 
 - "The Worker of the entry" is the top-level `name` of its file, or the
   path of the file when it has no `name`.
-- For a KV namespace and for a data store whose identity is a binding set, the
-  resource name in `environment` is never different, so the value is the
-  name of the environment only.
+- An entry with no resource name (each KV entry) gives the name of the
+  environment only. An unnamed data store (a binding set) with a named
+  variant gives `<environment>: <name>`: the name is not the label.
 - The reader does not give `database_id` or the KV `id`. They are not
   secret, but they are long numbers that tell a reader nothing; the
   stable name, the binding and the Wrangler file already tell two data
