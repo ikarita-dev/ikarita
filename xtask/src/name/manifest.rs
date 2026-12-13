@@ -1,6 +1,7 @@
 //! The parts of a `Cargo.toml` where the name can be (16a): the names of
 //! crates (the key `name` of a target, the key or the `package` of a
-//! dependency) and the values of `repository` and `homepage`.
+//! dependency, the crate of `[profile.<name>.package.<crate>]`) and the
+//! values of `repository` and `homepage`.
 //!
 //! A `Cargo.toml` of the workspace writes each key on its own line, so the
 //! task reads it line by line and remembers the table of each line. An
@@ -59,7 +60,8 @@ fn allowed_in_line(line: &str, table: &mut String) -> Vec<Range<usize>> {
 }
 
 /// A header `[table]` or `[[table]]`: remembers the table, and allows the
-/// name of a dependency in `[dependencies.<crate>]`.
+/// name of a crate in `[dependencies.<crate>]` and
+/// `[profile.<name>.package.<crate>]`.
 fn header(code: &str, table: &mut String) -> Vec<Range<usize>> {
     let inner = code
         .trim()
@@ -67,7 +69,7 @@ fn header(code: &str, table: &mut String) -> Vec<Range<usize>> {
         .trim_end_matches(']')
         .trim();
     *table = inner.to_owned();
-    let Some(name) = dependency_name(inner) else {
+    let Some(name) = dependency_name(inner).or_else(|| profile_crate(inner)) else {
         return Vec::new();
     };
     // `inner` is a part of `code`, and the name is at its end.
@@ -80,6 +82,13 @@ fn is_dependency_table(table: &str) -> bool {
     ["dependencies", "dev-dependencies", "build-dependencies"]
         .iter()
         .any(|kind| table == *kind || table.ends_with(&format!(".{kind}")))
+}
+
+/// The crate of a table `profile.<name>.package.<crate>`.
+fn profile_crate(table: &str) -> Option<&str> {
+    let (parent, name) = table.rsplit_once('.')?;
+    let profile = parent.strip_prefix("profile.")?.strip_suffix(".package")?;
+    (!profile.contains('.')).then(|| unquote(name))
 }
 
 /// The name of the crate of a table `<dependencies>.<crate>`.
