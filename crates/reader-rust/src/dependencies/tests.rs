@@ -78,3 +78,21 @@ fn a_key_that_the_reader_does_not_find_has_a_null_line() {
     assert_eq!(facts.len(), 1);
     assert_eq!(facts[0].place, Place::file("a/Cargo.toml"));
 }
+
+#[test]
+fn a_path_dependency_on_a_copy_of_a_published_crate_gives_no_fact() {
+    // A copy is not a crate (04a), so its folder is not the folder of a
+    // crate B, and the dependency gives no relation (04c, rule 2).
+    let crates = vec![a_crate(
+        "app",
+        &[("mail-kit", None, "reference/deps/mail-kit-0.3.1")],
+    )];
+    let names = vec![name("app")];
+    let read = |_: &str| {
+        Some(
+            "[dependencies]\nmail-kit = { path = \"../reference/deps/mail-kit-0.3.1\" }\n"
+                .to_owned(),
+        )
+    };
+    assert!(dependency_facts(&crates, &names, &read).is_empty());
+}

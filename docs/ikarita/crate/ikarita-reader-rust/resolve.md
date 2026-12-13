@@ -29,6 +29,7 @@ None at this level.
 
 ## Used by
 
+- [module `ikarita-reader-rust::copies`](copies.md) · approximate · `use` line · [`crates/reader-rust/src/copies.rs:10`](../../../../crates/reader-rust/src/copies.rs#L10)
 - [module `ikarita-reader-rust::crates`](crates.md) · approximate · `use` line · [`crates/reader-rust/src/crates.rs:9`](../../../../crates/reader-rust/src/crates.rs#L9)
 - [module `ikarita-reader-rust::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/walk.rs:16`](../../../../crates/reader-rust/src/walk.rs#L16)
 - [module `ikarita-reader-rust::workspaces`](workspaces.md) · approximate · `use` line · [`crates/reader-rust/src/workspaces.rs:16`](../../../../crates/reader-rust/src/workspaces.rs#L16)
@@ -39,10 +40,12 @@ Indirect: 10 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_rust__copies["module copies"]
   crate__ikarita_reader_rust__crates["module crates"]
   crate__ikarita_reader_rust__resolve["module resolve"]:::this
   crate__ikarita_reader_rust__walk["module walk"]
   crate__ikarita_reader_rust__workspaces["module workspaces"]
+  crate__ikarita_reader_rust__copies -.-> crate__ikarita_reader_rust__resolve
   crate__ikarita_reader_rust__crates -.-> crate__ikarita_reader_rust__resolve
   crate__ikarita_reader_rust__walk -.-> crate__ikarita_reader_rust__resolve
   crate__ikarita_reader_rust__workspaces -.-> crate__ikarita_reader_rust__resolve

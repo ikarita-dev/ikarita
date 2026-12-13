@@ -1,0 +1,4 @@
+[package]
+name = "token-kit-fuzz"
+version = "0.0.0"
+edition = "2021"

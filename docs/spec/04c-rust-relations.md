@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: relations"
 description: "How the Rust reader of ikarita v0 makes the relations: Cargo dependencies, use lines and paths in Rust code with the resolution of a path by its text, and binding names."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:04:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T20:47:02+09:00" }
 ---
 
 This file is the third of four files on the Rust reader. It specifies the
@@ -33,7 +33,11 @@ Exact, `fact: "cargo-dependency"` (D45).
    `kind: null` (a normal dependency):
 2. If the entry has a `path`, and the folder of a crate B is that path,
    then A uses B. An entry with no `path` (a registry or a git source) is
-   never a crate of this repository, also when its name is the same.
+   never a crate of this repository, also when its name is the same. A
+   copy of a published crate is not a crate
+   ([the first file](/spec/04a-rust-reader.md)), also when `cargo` gives
+   it as a member: a path dependency on a copy gives no `UsesFact`, and
+   its name is not a crate name in the code (next section).
 3. Optional dependencies and dependencies under
    `[target.'cfg(...)'.dependencies]` count. `cfg` and features are not
    evaluated.
