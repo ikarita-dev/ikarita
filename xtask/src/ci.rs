@@ -8,6 +8,7 @@ mod tests;
 use std::io;
 use std::path::Path;
 use std::process::Command;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use ikarita_model::NAME;
 
@@ -15,12 +16,23 @@ use crate::error::Error;
 use crate::git::GitEnv;
 use crate::{lines, name};
 
-/// The target folder of `cargo package`, from the root. The packaged
-/// crates have the version of the workspace, so cargo takes them for
-/// crates of a registry and reuses their old build in the target folder of
-/// the workspace after a crate changes: the step builds in its own folder,
-/// which `ci` removes before the step.
+/// The folder of the target folders of `cargo package`, from the root.
+/// The packaged crates have the version of the workspace, so cargo takes
+/// them for crates of a registry: after a crate changes, it reuses their
+/// old build in the target folder, and their old unpacked source in
+/// `$CARGO_HOME/registry/src/`, in a folder named after the path of the
+/// target folder. So `ci` removes this folder, and the step builds in a new
+/// subfolder at each run.
 const PACKAGE_TARGET: &str = "target/package-check";
+
+/// The target folder of `cargo package` of this run: a new subfolder of
+/// `PACKAGE_TARGET`, named by the nanoseconds since the Unix epoch.
+fn package_target() -> String {
+    let nanos = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |since| since.as_nanos());
+    format!("{PACKAGE_TARGET}/{nanos}")
+}
 
 /// One step of the job: a cargo command, the removal of a folder of the
 /// root, or a task of this program.
@@ -33,7 +45,8 @@ enum Step {
     ),
 }
 
-fn steps() -> Vec<Step> {
+/// The steps, with the target folder of `cargo package`.
+fn steps(package_target: &str) -> Vec<Step> {
     let cargo = |args: &[&str]| Step::Cargo(args.iter().map(|arg| (*arg).to_owned()).collect());
     let service = format!("{NAME}-share-service");
     vec![
@@ -60,7 +73,7 @@ fn steps() -> Vec<Step> {
             "xtask",
             "--locked",
             "--target-dir",
-            PACKAGE_TARGET,
+            package_target,
         ]),
         cargo(&["test", "--locked"]),
     ]
@@ -68,7 +81,7 @@ fn steps() -> Vec<Step> {
 
 /// Runs each step. Gives `false` when a step fails.
 pub fn run(root: &Path) -> Result<bool, Error> {
-    for step in steps() {
+    for step in steps(&package_target()) {
         let passed = match step {
             Step::Cargo(args) => {
                 eprintln!("xtask ci: cargo {}", args.join(" "));
