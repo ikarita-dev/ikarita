@@ -50,7 +50,9 @@ fn real_cargo(file: &str, text: &str) -> Result<ikarita_model::RunOutput, RunErr
     )
     .expect("a manifest");
     std::fs::write(root.join(file), text).expect("a toolchain file");
-    let runner = LanguageRunner::new(root).expect("a runner");
+    let runner = LanguageRunner::new(root)
+        .expect("a runner")
+        .with_files(&[file.to_owned()]);
     run(&runner, Program::Cargo, CARGO, ".")
 }
 

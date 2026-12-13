@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T00:25:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T07:23:47+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -66,7 +66,12 @@ enforces these rules (D59):
   of `nightly`) still reads: the nearest file from the folder of the
   manifest up to the root of the tree, in each folder `rust-toolchain`
   (one line, or TOML) before `rust-toolchain.toml` (key
-  `toolchain.channel`), as `rustup` searches. When the nearest file has
+  `toolchain.channel`), as `rustup` searches. Only a file of the file
+  list of the tree counts (03a: a regular file, no symbolic link). The
+  runner checks it again: it opens the file without following a link and
+  without blocking, reads it only when it is a regular file of at most
+  64 KiB (else: no channel), and ends the search at a folder that is
+  outside the root after its links are resolved. When the nearest file has
   a channel name and no `path` key, the run gets
   `RUSTUP_TOOLCHAIN=<channel>`, with `RUSTUP_AUTO_INSTALL=0`. A channel
   name is `stable`, `beta`, `nightly` or a version `1.2` or `1.2.3`, then

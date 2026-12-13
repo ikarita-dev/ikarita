@@ -80,7 +80,9 @@ fn a_toolchain_file_of_the_repository_has_no_effect_on_the_real_cargo() {
         let _ = std::fs::remove_file(root.join("rust-toolchain.toml"));
         let _ = std::fs::remove_file(root.join("rust-toolchain"));
         manifest(file, &text);
-        let runner = LanguageRunner::with_path(root, Some(path.clone())).expect("a runner");
+        let runner = LanguageRunner::with_path(root, Some(path.clone()))
+            .expect("a runner")
+            .with_files(&[file.to_owned()]);
         let args = [CARGO, &["--manifest-path", "Cargo.toml"]].concat();
         let output = run(&runner, Program::Cargo, &args, ".").expect("cargo runs");
         let stderr = String::from_utf8_lossy(&output.stderr).into_owned();

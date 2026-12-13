@@ -12,7 +12,7 @@ fn form(before: &str, unit: &str, after: &str, close: &str, end: &str, n: usize)
 }
 
 /// Each hostile form, with n nestings: (before, unit, after, close, end).
-pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 49] = [
+pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 55] = [
     // The forms of the audit (finding 1).
     ("pub type T = ", "*const ", "u8;", "", ""),
     ("pub type T<'a> = ", "&'a ", "u8;", "", ""),
@@ -76,6 +76,20 @@ pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 49] = [
     ("fn f() { let _ = ", "|x| a < b >> ", "a", "", "; }"),
     ("fn f() { let _ = ", "|| a < b >> ", "a", "", "; }"),
     ("fn f() { let _ = ", "\"s\" + ..a < b >> ", "a", "", "; }"),
+    // The proofs of the second review: a `|` that `syn` reads as an
+    // operator, and a prefix before `->` or `@`.
+    ("fn f() { x::<u8> | ", "return x::<u8> || ", "x", "", "; }"),
+    (
+        "fn f() { x as V<u8> | ",
+        "return x as V<u8> || ",
+        "x",
+        "",
+        "; }",
+    ),
+    ("fn f() { gen | ", "return gen || ", "x", "", "; }"),
+    ("pub type T = ", "&&fn() -> ", "u8", "", ";"),
+    ("fn f() { let ", "&&x @ ", "_", "", " = 1; }"),
+    ("pub type T = ", "*const fn() -> ", "u8", "", ";"),
 ];
 
 /// The text of a form with n nestings.
@@ -95,27 +109,43 @@ fn real_code_passes() {
 
 #[test]
 fn long_flat_code_passes() {
+    // `;` and `,` end the forms: no limit of length.
     let n = 2 * DEPTH;
-    let methods = format!(
-        "impl S {{ {} }}",
-        "#[inline] pub fn m(&self) -> Option<u8> { None }\n".repeat(n)
-    );
-    let chain = format!("fn f() {{ let x = a{}; }}", " || !b && -c + *d".repeat(n));
-    let arms = format!(
-        "fn f(c: char) -> bool {{ match c {{ {}'z' => true, _ => false }} }}",
-        "'a'..='b' | ".repeat(n)
-    );
-    let else_ifs = format!(
-        "fn f() {{ if a {{}}{} }}",
-        " else if b == 1 { x = 1; }".repeat(n)
-    );
     let statements = format!(
         "fn f() {{ {} }}",
         "for x in y { x(); } if a < b { c } 'l: loop { break 'l; } let v = |a, b| a + b;\n"
             .repeat(n)
     );
     let fields = format!("struct S {{ {} }}", "pub a: &'static [u8],\n".repeat(n));
-    for text in [methods, chain, arms, else_ifs, statements, fields] {
+    let args = format!("fn f() {{ g({}); }}", "a + b, x.y(1), ".repeat(n));
+    // With no `;`, or with a `<` or a `|` that can stay open before `,`,
+    // the forms add up: far more than real code needs.
+    let n = DEPTH / 5;
+    let items = "pub fn m(a: &[u8]) -> Option<u8> { a.get(0).copied() }\n".repeat(n);
+    let arms = format!(
+        "fn f(c: char) -> u8 {{ match c {{ {}_ => 0 }} }}",
+        "'a'..='b' | 'c' => if a < b { 1 } else { 2 },\n".repeat(n / 2)
+    );
+    let calls = format!("fn f() {{ g({}); }}", "a < b, |x| x + 1, ".repeat(n / 2));
+    let methods = format!(
+        "impl S {{ {} }}",
+        "#[inline] pub fn m(&self) -> Option<u8> { None }\n".repeat(n)
+    );
+    let else_ifs = format!(
+        "fn f() {{ if a {{}}{} }}",
+        " else if b == 1 { x = 1; }".repeat(n)
+    );
+    let patterns = format!(
+        "fn f(c: char) -> bool {{ match c {{ {}'z' => true, _ => false }} }}",
+        "'a'..='b' | ".repeat(n)
+    );
+    let chain = format!(
+        "fn f() {{ let x = a{}; }}",
+        " || !b && -c + *d".repeat(DEPTH / 15)
+    );
+    for text in [
+        statements, fields, args, arms, calls, items, methods, else_ifs, patterns, chain,
+    ] {
         assert!(!deep(&text), "{}", &text[..60]);
     }
 }
@@ -139,11 +169,11 @@ fn each_hostile_form_under_the_limit_passes() {
 
 #[test]
 fn a_file_with_too_many_tokens_passes_the_limit() {
-    assert!(!deep(&"x?".repeat(TOKENS / 2)));
-    assert!(deep(&"x?".repeat(TOKENS / 2 + 1)));
+    assert!(!deep(&"x ".repeat(TOKENS)));
+    assert!(deep(&"x ".repeat(TOKENS + 1)));
     // Each joined punctuation and each part of a lifetime counts.
-    assert!(!deep(&format!("{}x", "x&&".repeat(TOKENS / 3 - 1))));
-    assert!(deep(&format!("{}x", "x&&".repeat(TOKENS / 3 + 1))));
+    assert!(!deep(&"x::".repeat(TOKENS / 3)));
+    assert!(deep(&"x::".repeat(TOKENS / 3 + 1)));
     assert!(!deep(&"'a ".repeat(TOKENS / 2)));
     assert!(deep(&"'a ".repeat(TOKENS / 2 + 1)));
 }
