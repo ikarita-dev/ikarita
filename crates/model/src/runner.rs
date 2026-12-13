@@ -33,8 +33,9 @@ pub struct RunOutput {
 pub enum RunError {
     /// The command is not on the `PATH`.
     MissingCommand { command: Program },
-    /// The run did not stop in its time limit. `command` is the name of
-    /// the call (`cargo metadata`, `go list -m` or `go list`).
+    /// The run did not stop in its time limit, or the command could not
+    /// start or be waited for (03e). `command` is the name of the call
+    /// (`cargo metadata`, `go list -m` or `go list`).
     CommandFailed {
         command: String,
         folder: Folder,
