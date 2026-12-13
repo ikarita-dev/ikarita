@@ -63,12 +63,22 @@ fn run(
     fake: &Fake,
     candidates: &[&str],
 ) -> Result<(Vec<Workspace>, Vec<NotLookedFor>), ReaderError> {
+    run_with(fake, candidates, &|path: &str| {
+        (path == "Cargo.toml").then(|| "[workspace]\nmembers = [\"crates/*\"]\n".to_owned())
+    })
+}
+
+fn run_with(
+    fake: &Fake,
+    candidates: &[&str],
+    read: &dyn Fn(&str) -> Option<String>,
+) -> Result<(Vec<Workspace>, Vec<NotLookedFor>), ReaderError> {
     let tree = Tree {
         root: PathBuf::from("/repo"),
         files: Vec::new(),
     };
     let candidates: Vec<String> = candidates.iter().map(|path| (*path).to_owned()).collect();
-    workspaces(&tree, fake, &Paths::new(&tree.root), &candidates)
+    workspaces(&tree, fake, &Paths::new(&tree.root), &candidates, read)
 }
 
 fn fake(answers: Vec<(&'static str, Result<RunOutput, RunError>)>) -> Fake {
@@ -204,4 +214,37 @@ fn a_missing_cargo_names_the_candidate() {
             needed_for: "Cargo.toml".to_owned(),
         })
     );
+}
+
+#[test]
+fn a_broken_manifest_under_a_root_package_is_broken() {
+    let fake = fake(vec![
+        ("Cargo.toml", ok(&metadata("/repo", &["Cargo.toml"]))),
+        (
+            "sub/Cargo.toml",
+            refused("error: failed to parse manifest at `sub/Cargo.toml`\n"),
+        ),
+    ]);
+    let root_package =
+        |path: &str| (path == "Cargo.toml").then(|| "[package]\nname = \"p\"\n".to_owned());
+    let made = run_with(&fake, &["Cargo.toml", "sub/Cargo.toml"], &root_package);
+    assert!(matches!(
+        made,
+        Err(ReaderError::BrokenManifest { ref path, .. }) if path == "sub/Cargo.toml"
+    ));
+}
+
+#[test]
+fn the_error_of_cargo_about_a_workspace_is_a_package_outside_its_workspace() {
+    let fake = fake(vec![
+        ("Cargo.toml", ok(&metadata("/repo", &["Cargo.toml"]))),
+        (
+            "sub/Cargo.toml",
+            refused("error: current package believes it's in a workspace when it's not:\n"),
+        ),
+    ]);
+    let no_file = |_: &str| None;
+    let (_, entries) =
+        run_with(&fake, &["Cargo.toml", "sub/Cargo.toml"], &no_file).unwrap_or_default();
+    assert_eq!(entries.len(), 1);
 }

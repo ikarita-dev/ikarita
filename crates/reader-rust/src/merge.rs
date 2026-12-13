@@ -46,44 +46,50 @@ pub(crate) fn module_parts(
     targets: &[TargetModules],
 ) -> Result<Vec<PartFact>, NameError> {
     let mut modules: Vec<Module> = Vec::new();
+    // The modules of the earlier targets, by module path.
+    let mut by_path: HashMap<Vec<String>, Vec<usize>> = HashMap::new();
     for (index, target) in targets.iter().enumerate() {
         let mut here: HashMap<Vec<String>, usize> = HashMap::new();
-        for occurrence in &target.occurrences {
-            if let Some(&at) = here.get(&occurrence.path)
-                && modules[at].target == index
-            {
-                join(&mut modules[at], occurrence);
-                continue;
-            }
-            let parent = occurrence
+        let mut made: Vec<usize> = Vec::new();
+        for group in groups(&target.occurrences, index) {
+            let parent = group
                 .path
                 .split_last()
                 .and_then(|(_, above)| here.get(above).copied());
             let renamed_parent = parent
                 .is_some_and(|at| modules[at].target == index && modules[at].suffix.is_some());
-            let at = if renamed_parent {
-                new_module(&mut modules, occurrence, parent, index, Some(&target.name))
-            } else {
-                let matching = matching_files(occurrence);
-                let same_path: Vec<usize> = (0..modules.len())
-                    .filter(|&at| modules[at].target < index && modules[at].path == occurrence.path)
-                    .collect();
-                let common = same_path
-                    .iter()
-                    .copied()
-                    .find(|&at| !modules[at].matching.is_disjoint(&matching));
-                match common {
-                    Some(at) => {
-                        join(&mut modules[at], occurrence);
-                        at
-                    }
-                    None => {
-                        let suffix = (!same_path.is_empty()).then_some(target.name.as_str());
-                        new_module(&mut modules, occurrence, parent, index, suffix)
-                    }
+            let earlier = by_path.get(&group.path).map_or(&[][..], Vec::as_slice);
+            let common = (!renamed_parent)
+                .then(|| {
+                    earlier
+                        .iter()
+                        .copied()
+                        .find(|&at| !modules[at].matching.is_disjoint(&group.matching))
+                })
+                .flatten();
+            let path = group.path.clone();
+            let at = match common {
+                Some(at) => {
+                    join(&mut modules[at], group);
+                    at
+                }
+                None => {
+                    let renamed = renamed_parent || !earlier.is_empty();
+                    let mut module = group;
+                    module.suffix = renamed.then(|| target.name.clone());
+                    module.parent = parent;
+                    modules.push(module);
+                    made.push(modules.len() - 1);
+                    modules.len() - 1
                 }
             };
-            here.insert(occurrence.path.clone(), at);
+            here.insert(path, at);
+        }
+        for at in made {
+            by_path
+                .entry(modules[at].path.clone())
+                .or_default()
+                .push(at);
         }
     }
     let names = modules
@@ -128,36 +134,47 @@ fn matching_files(occurrence: &Occurrence) -> BTreeSet<String> {
     }
 }
 
-fn new_module(
-    modules: &mut Vec<Module>,
-    occurrence: &Occurrence,
-    parent: Option<usize>,
-    target: usize,
-    suffix: Option<&str>,
-) -> usize {
-    modules.push(Module {
-        path: occurrence.path.clone(),
-        suffix: suffix.map(str::to_owned),
-        code: occurrence.code.clone(),
-        span: occurrence.span.clone(),
-        files: occurrence.file.iter().cloned().collect(),
-        matching: matching_files(occurrence),
-        folder: occurrence.folder.clone(),
-        description: occurrence.description.clone(),
-        parent,
-        target,
-    });
-    modules.len() - 1
+/// The modules of one target: one for each module path, in the order of
+/// the first item of each path, with the files of all its items (rule 4),
+/// and the description of the first item that has one.
+fn groups(occurrences: &[Occurrence], target: usize) -> Vec<Module> {
+    let mut groups: Vec<Module> = Vec::new();
+    let mut at_path: HashMap<&[String], usize> = HashMap::new();
+    for occurrence in occurrences {
+        if let Some(&at) = at_path.get(occurrence.path.as_slice()) {
+            let group = &mut groups[at];
+            group.files.extend(occurrence.file.iter().cloned());
+            group.matching.extend(matching_files(occurrence));
+            if group.description.is_none() {
+                group.description.clone_from(&occurrence.description);
+            }
+            continue;
+        }
+        at_path.insert(&occurrence.path, groups.len());
+        groups.push(Module {
+            path: occurrence.path.clone(),
+            suffix: None,
+            code: occurrence.code.clone(),
+            span: occurrence.span.clone(),
+            files: occurrence.file.iter().cloned().collect(),
+            matching: matching_files(occurrence),
+            folder: occurrence.folder.clone(),
+            description: occurrence.description.clone(),
+            parent: None,
+            target,
+        });
+    }
+    groups
 }
 
-/// One more `mod` item of the same module path: inside one target, or of
-/// a later target with a file in common. The part gets its files, and the
-/// description of the first item that has one.
-fn join(module: &mut Module, occurrence: &Occurrence) {
-    module.files.extend(occurrence.file.iter().cloned());
-    module.matching.extend(matching_files(occurrence));
+/// The module of a later target with a file in common is the same part
+/// (rule 5): the part gets its files, and its description when the part
+/// has none.
+fn join(module: &mut Module, group: Module) {
+    module.files.extend(group.files);
+    module.matching.extend(group.matching);
     if module.description.is_none() {
-        module.description.clone_from(&occurrence.description);
+        module.description = group.description;
     }
 }
 

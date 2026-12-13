@@ -487,6 +487,14 @@
   "relations": [],
   "notLookedFor": [
     {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
       "text": "SQL tables",
       "place": null
     },
@@ -516,6 +524,10 @@
     },
     {
       "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
       "place": null
     }
   ]

@@ -104,27 +104,34 @@ impl Sources {
         if let Some(file) = self.files.get(path) {
             return Rc::clone(file);
         }
-        let bytes = std::fs::read(self.root.join(path)).unwrap_or_default();
-        let file = Rc::new(parse(&bytes));
+        let full = self.root.join(path);
+        let too_large = std::fs::metadata(&full).is_ok_and(|data| data.len() > LIMIT as u64);
+        let file = if too_large {
+            SourceFile {
+                syntax_error: true,
+                ..SourceFile::default()
+            }
+        } else {
+            parse(&std::fs::read(&full).unwrap_or_default())
+        };
+        let file = Rc::new(file);
         self.files.insert(path.to_owned(), Rc::clone(&file));
         file
     }
-
-    /// The paths of the files with a syntax error, in byte order.
-    pub(crate) fn syntax_errors(&self) -> Vec<String> {
-        let mut paths: Vec<String> = self
-            .files
-            .iter()
-            .filter(|(_, file)| file.syntax_error)
-            .map(|(path, _)| path.clone())
-            .collect();
-        paths.sort();
-        paths
-    }
 }
+
+/// The largest Rust file that the reader parses: a larger file counts as
+/// a file with a syntax error, with no token scan (04b).
+pub(crate) const LIMIT: usize = 8 << 20;
 
 /// Parses the bytes of one Rust file.
 pub(crate) fn parse(bytes: &[u8]) -> SourceFile {
+    if bytes.len() > LIMIT {
+        return SourceFile {
+            syntax_error: true,
+            ..SourceFile::default()
+        };
+    }
     let Ok(text) = std::str::from_utf8(bytes) else {
         return SourceFile {
             syntax_error: true,

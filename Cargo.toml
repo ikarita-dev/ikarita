@@ -43,7 +43,7 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-include = ["/src/", "/LICENSE-MIT", "/LICENSE-APACHE", "/README.md"]
+include = ["/src/", "/tests/", "/LICENSE-MIT", "/LICENSE-APACHE", "/README.md"]
 
 [dependencies]
 ikarita-model = { path = "crates/model", version = "=0.1.0" }

@@ -128,3 +128,123 @@ fn a_file_with_a_syntax_error_keeps_its_modules_and_has_no_description() {
     assert_eq!(found[0].description, None);
     assert!(found[1].description.is_some());
 }
+
+#[test]
+fn a_second_item_that_reaches_a_walked_file_is_a_part_but_the_file_is_not_walked_again() {
+    let (found, _, entries) = walk(
+        &[
+            ("src/lib.rs", "mod a;\n#[path = \"a.rs\"]\nmod b;\n"),
+            ("src/a.rs", "mod inner;\n"),
+            ("src/a/inner.rs", ""),
+        ],
+        "src/lib.rs",
+    );
+    assert_eq!(paths(&found), ["a", "a::inner", "b"]);
+    assert_eq!(
+        entries,
+        vec![NotLookedFor {
+            text: SECOND_ITEM.to_owned(),
+            place: Some(Place::line("src/lib.rs", 3)),
+        }]
+    );
+}
+
+#[test]
+fn a_doubling_chain_of_path_files_is_walked_in_linear_time() {
+    let texts: Vec<(String, String)> = (0..30)
+        .map(|at| {
+            let next = at + 1;
+            let text = if next < 30 {
+                format!("#[path = \"f{next}.rs\"]\nmod a;\n#[path = \"f{next}.rs\"]\nmod b;\n")
+            } else {
+                String::new()
+            };
+            (format!("src/f{at}.rs"), text)
+        })
+        .collect();
+    let texts: Vec<(&str, &str)> = texts
+        .iter()
+        .map(|(path, text)| (path.as_str(), text.as_str()))
+        .collect();
+    let start = std::time::Instant::now();
+    let (found, _, entries) = walk(&texts, "src/f0.rs");
+    assert!(start.elapsed() < std::time::Duration::from_secs(1));
+    assert_eq!(found.len(), 2 * 29);
+    assert_eq!(entries.len(), 29);
+}
+
+#[test]
+fn a_chain_of_a_thousand_path_files_does_not_recurse() {
+    let texts: Vec<(String, String)> = (0..1_000)
+        .map(|at| {
+            let text = format!("#[path = \"f{}.rs\"]\nmod a;\n", at + 1);
+            (format!("src/f{at}.rs"), text)
+        })
+        .collect();
+    // A small stack: the walk must not need one frame for each file.
+    let found = std::thread::Builder::new()
+        .stack_size(256 << 10)
+        .spawn(move || {
+            let texts: Vec<(&str, &str)> = texts
+                .iter()
+                .map(|(path, text)| (path.as_str(), text.as_str()))
+                .collect();
+            walk(&texts, "src/f0.rs").0.len()
+        })
+        .ok()
+        .and_then(|handle| handle.join().ok());
+    assert_eq!(found, Some(999));
+}
+
+#[test]
+fn an_absolute_path_gives_no_file_and_the_entry() {
+    let (found, _, entries) = walk(
+        &[
+            ("src/lib.rs", "#[path = \"/src/a.rs\"]\nmod a;\n"),
+            ("src/a.rs", ""),
+        ],
+        "src/lib.rs",
+    );
+    assert!(found.is_empty());
+    assert_eq!(
+        entries,
+        vec![NotLookedFor {
+            text: NO_FILE.to_owned(),
+            place: Some(Place::line("src/lib.rs", 2)),
+        }]
+    );
+}
+
+#[test]
+fn a_test_file_with_a_syntax_error_gives_no_entry() {
+    let files: BTreeSet<String> = ["src/lib.rs", "src/tests.rs", "src/broken.rs"]
+        .iter()
+        .map(|path| (*path).to_owned())
+        .collect();
+    let mut sources = Sources::from_texts(&[
+        ("src/lib.rs", "#[cfg(test)]\nmod tests;\nmod broken;\n"),
+        ("src/tests.rs", "fn f( {\n"),
+        ("src/broken.rs", "fn f() { let = ; }\n"),
+    ]);
+    let mut walker = Walker::new(&files, &mut sources);
+    walker.target("src/lib.rs");
+    let errors: Vec<&str> = walker.syntax_errors.iter().map(String::as_str).collect();
+    assert_eq!(errors, ["src/broken.rs"]);
+}
+
+#[test]
+fn hostile_files_finish_on_the_large_stack() {
+    let bangs = format!(
+        "fn f(){{ let x = {}a; }}\nmod after {{}}\n",
+        "!".repeat(50_000)
+    );
+    let nested = format!("{}{}", "mod a {\n".repeat(5_000), "}\n".repeat(5_000));
+    for (text, count) in [(bangs, 1), (nested, 5_000)] {
+        let found = crate::stack::on_large_stack(|| {
+            let files = BTreeSet::from(["src/lib.rs".to_owned()]);
+            let mut sources = Sources::from_texts(&[("src/lib.rs", text.as_str())]);
+            Walker::new(&files, &mut sources).target("src/lib.rs").len()
+        });
+        assert_eq!(found, Ok(count));
+    }
+}

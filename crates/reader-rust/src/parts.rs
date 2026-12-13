@@ -3,7 +3,7 @@
 
 use std::collections::BTreeSet;
 
-use ikarita_model::{CrateKey, Facts, Kind, NameError, PartFact, Place, StableName};
+use ikarita_model::{CrateKey, Facts, Kind, NameError, NotLookedFor, PartFact, Place, StableName};
 
 use crate::candidates::NOT_PARTS;
 use crate::crates::Crate;
@@ -13,14 +13,16 @@ use crate::merge::{TargetModules, folder_of, module_parts};
 use crate::source::Sources;
 use crate::walk::Walker;
 
+/// The entry for each Rust file that `syn` cannot parse (03a, 04b).
+const SYNTAX_ERROR: &str = "files with a syntax error";
+
 /// The folders directly in a crate folder whose files no part owns (04b).
 const NOT_OWNED_FOLDERS: [&str; 2] = ["target", "vendor"];
 
 /// The files of the tree, and the reader of their text.
 pub(crate) struct TreeFiles<'a> {
-    pub list: &'a [String],
     pub set: &'a BTreeSet<String>,
-    pub read: &'a dyn Fn(&str) -> Option<String>,
+    pub read: &'a (dyn Fn(&str) -> Option<String> + Sync),
 }
 
 /// Adds the parts of the crate, its files of `notOwned` and its entries
@@ -53,6 +55,7 @@ pub(crate) fn add_crate(
     }
     let test_files = std::mem::take(&mut walker.test_files);
     let entries = std::mem::take(&mut walker.not_looked_for);
+    let syntax_errors = std::mem::take(&mut walker.syntax_errors);
     let mut part = crate_part(item, name.clone(), files, sources)?;
     part.own_files.retain(|path| files.set.contains(path));
     facts.parts.push(part);
@@ -66,8 +69,14 @@ pub(crate) fn add_crate(
     );
     facts
         .not_owned
-        .extend(folder_files(&item.folder, files.list));
+        .extend(folder_files(&item.folder, files.set));
     facts.not_looked_for.extend(entries);
+    facts
+        .not_looked_for
+        .extend(syntax_errors.iter().map(|path| NotLookedFor {
+            text: SYNTAX_ERROR.to_owned(),
+            place: Some(Place::file(path)),
+        }));
     Ok(())
 }
 
@@ -97,33 +106,29 @@ fn crate_part(
     } else {
         format!("{}/Cargo.toml", item.workspace_root)
     };
-    part.cargo_description = item.description.as_deref().and_then(|description| {
+    part.cargo_description = item.description.as_deref().map(|description| {
         cargo_description(description, &item.manifest, &workspace_manifest, files.read)
     });
     Ok(part)
 }
 
 /// The files in the folders `tests`, `examples`, `benches`, `target` and
-/// `vendor` directly in the crate folder (04b).
-fn folder_files(folder: &str, files: &[String]) -> Vec<String> {
-    let prefixes: Vec<String> = NOT_PARTS
-        .iter()
-        .chain(NOT_OWNED_FOLDERS.iter())
-        .map(|name| {
-            if folder.is_empty() {
-                format!("{name}/")
-            } else {
-                format!("{folder}/{name}/")
-            }
-        })
-        .collect();
-    files
-        .iter()
-        .filter(|path| {
-            prefixes
-                .iter()
-                .any(|prefix| path.starts_with(prefix.as_str()))
-        })
-        .cloned()
-        .collect()
+/// `vendor` directly in the crate folder (04b): a range of the sorted set
+/// for each folder.
+fn folder_files(folder: &str, files: &BTreeSet<String>) -> Vec<String> {
+    let mut found = Vec::new();
+    for name in NOT_PARTS.iter().chain(NOT_OWNED_FOLDERS.iter()) {
+        let prefix = if folder.is_empty() {
+            format!("{name}/")
+        } else {
+            format!("{folder}/{name}/")
+        };
+        found.extend(
+            files
+                .range(prefix.clone()..)
+                .take_while(|path| path.starts_with(prefix.as_str()))
+                .cloned(),
+        );
+    }
+    found
 }

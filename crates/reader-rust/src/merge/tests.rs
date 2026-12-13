@@ -176,3 +176,42 @@ fn a_bin_only_crate_renames_the_module_of_its_later_target() {
         ]
     );
 }
+
+/// A library with `mod imp;` (`imp_unix.rs`), and a binary with the two
+/// `cfg` items of `imp`: one shares `imp_unix.rs` with the library.
+fn cfg_case(unix_first: bool) -> Vec<(String, Vec<String>)> {
+    let lib = target(
+        "c",
+        vec![file_module("imp", "src/imp_unix.rs", "src/lib.rs")],
+    );
+    let unix = file_module("imp", "src/imp_unix.rs", "src/main.rs");
+    let windows = file_module("imp", "src/imp_windows.rs", "src/main.rs");
+    let items = if unix_first {
+        vec![unix, windows]
+    } else {
+        vec![windows, unix]
+    };
+    let key = CrateKey::new("c");
+    let made = module_parts(
+        &key,
+        &StableName::of_crate(&key),
+        &[lib, target("c", items)],
+    )
+    .unwrap_or_default();
+    made.into_iter()
+        .map(|part| (part.name.to_string(), part.own_files))
+        .collect()
+}
+
+#[test]
+fn the_cfg_items_of_a_later_target_join_in_both_orders() {
+    let one = vec![(
+        "module:c::imp".to_owned(),
+        vec![
+            "src/imp_unix.rs".to_owned(),
+            "src/imp_windows.rs".to_owned(),
+        ],
+    )];
+    assert_eq!(cfg_case(true), one);
+    assert_eq!(cfg_case(false), one);
+}

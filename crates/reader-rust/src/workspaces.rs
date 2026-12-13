@@ -11,6 +11,7 @@ use ikarita_model::{
 };
 use serde::Deserialize;
 
+use crate::manifest::has_workspace_table;
 use crate::merge::folder_of;
 use crate::resolve::parent;
 
@@ -56,6 +57,8 @@ pub(crate) struct Dependency {
 pub(crate) struct Workspace {
     pub root: String,
     pub packages: Vec<Package>,
+    /// True when its root `Cargo.toml` has a table `[workspace]`.
+    pub table: bool,
 }
 
 /// The paths of the tree: a path from `cargo` becomes relative to the
@@ -92,6 +95,7 @@ pub(crate) fn workspaces(
     run: &dyn CommandRunner,
     paths: &Paths,
     candidates: &[String],
+    read: &dyn Fn(&str) -> Option<String>,
 ) -> Result<(Vec<Workspace>, Vec<NotLookedFor>), ReaderError> {
     let mut covered: BTreeSet<String> = BTreeSet::new();
     let mut kept: Vec<Workspace> = Vec::new();
@@ -102,7 +106,7 @@ pub(crate) fn workspaces(
         }
         let metadata = match metadata(tree, run, candidate)? {
             Called::Result(metadata) => metadata,
-            Called::Refused(_) if kept.iter().any(|kept| is_above(&kept.root, candidate)) => {
+            Called::Refused(message) if outside_its_workspace(&message, &kept, candidate) => {
                 entries.push(NotLookedFor {
                     text: NOT_INCLUDED.to_owned(),
                     place: Some(Place::file(candidate)),
@@ -131,9 +135,12 @@ pub(crate) fn workspaces(
             }
         }
         if !kept.iter().any(|workspace| workspace.root == root) {
+            let manifest = join(&root, "Cargo.toml");
+            let table = read(&manifest).is_some_and(|text| has_workspace_table(&text));
             kept.push(Workspace {
                 root,
                 packages: metadata.packages,
+                table,
             });
         }
     }
@@ -185,6 +192,18 @@ fn call(
     ];
     run.run(Program::Cargo, &args, folder)
         .map_err(|error| ReaderError::from_run(error, candidate))
+}
+
+/// True when `cargo` refused the candidate because it is a package under a
+/// workspace that does not include it (04a, step 5.2): the error of
+/// `cargo` says so, or a kept workspace with a table `[workspace]` is in a
+/// folder above it. A package under a root package that is not a
+/// workspace is not such a case: its error is a broken manifest.
+fn outside_its_workspace(message: &str, kept: &[Workspace], candidate: &str) -> bool {
+    message.contains("believes it's in a workspace")
+        || kept
+            .iter()
+            .any(|workspace| workspace.table && is_above(&workspace.root, candidate))
 }
 
 /// True when the folder is a folder above the file: the root of the tree

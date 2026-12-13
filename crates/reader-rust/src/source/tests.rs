@@ -33,3 +33,12 @@ fn a_file_with_a_syntax_error_has_no_inner_attributes() {
     assert!(file.syntax_error);
     assert!(file.inner_docs.is_empty());
 }
+
+#[test]
+fn a_file_over_the_limit_is_not_parsed_and_not_scanned() {
+    let mut text = "mod a;\n".repeat(10);
+    text.push_str(&" ".repeat(LIMIT));
+    let file = parse(text.as_bytes());
+    assert!(file.syntax_error);
+    assert!(file.items.is_empty());
+}

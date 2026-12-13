@@ -6,7 +6,7 @@
 use std::ops::Range;
 
 use ikarita_model::{Place, Text};
-use toml_edit::{Document, Item, Table};
+use toml_edit::{Document, Item, TableLike};
 
 /// The lines of the key `description` and of the end of its value.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -25,37 +25,54 @@ enum Found {
 }
 
 /// The Cargo description as a text with its place. `read` gives the text
-/// of a file of the tree. `None` when the place cannot be found.
+/// of a file of the tree. When the line of the key cannot be found, the
+/// place is the `Cargo.toml` with no line.
 pub(crate) fn cargo_description(
     description: &str,
     manifest: &str,
     workspace_manifest: &str,
     read: &dyn Fn(&str) -> Option<String>,
-) -> Option<Text> {
-    let text = read(manifest)?;
-    let (path, lines) = match find(&text, &["package"])? {
-        Found::Here(lines) => (manifest, lines),
-        Found::Workspace => {
-            let root = read(workspace_manifest)?;
-            match find(&root, &["workspace", "package"])? {
-                Found::Here(lines) => (workspace_manifest, lines),
-                Found::Workspace => return None,
+) -> Text {
+    let found = read(manifest).and_then(|text| find(&text, &["package"]));
+    let (path, lines) = match found {
+        Some(Found::Here(lines)) => (manifest, Some(lines)),
+        Some(Found::Workspace) => {
+            let lines = read(workspace_manifest)
+                .and_then(|root| find(&root, &["workspace", "package"]))
+                .and_then(|found| match found {
+                    Found::Here(lines) => Some(lines),
+                    Found::Workspace => None,
+                });
+            match lines {
+                Some(lines) => (workspace_manifest, Some(lines)),
+                None => (manifest, None),
             }
         }
+        None => (manifest, None),
     };
-    Some(Text {
+    // When the line cannot be found, the place is the whole file (04a).
+    let (place, last_line) = match lines {
+        Some(lines) => (Place::line(path, lines.key), lines.last),
+        None => (Place::file(path), 1),
+    };
+    Text {
         text: description.to_owned(),
-        place: Place::line(path, lines.key),
-        last_line: lines.last,
-    })
+        place,
+        last_line,
+    }
+}
+
+/// True when the text of a `Cargo.toml` has a table `[workspace]`.
+pub(crate) fn has_workspace_table(text: &str) -> bool {
+    Document::parse(text).is_ok_and(|document| document.as_table().contains_key("workspace"))
 }
 
 /// The key `description` in the table at the path of table names.
 fn find(text: &str, tables: &[&str]) -> Option<Found> {
     let document = Document::parse(text).ok()?;
-    let mut table: &Table = document.as_table();
+    let mut table: &dyn TableLike = document.as_table();
     for name in tables {
-        table = table.get(name)?.as_table()?;
+        table = table.get(name)?.as_table_like()?;
     }
     let (key, item) = table.get_key_value("description")?;
     let inherited = match item {
