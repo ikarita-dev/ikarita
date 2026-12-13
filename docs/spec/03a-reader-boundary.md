@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:02:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T20:47:02+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -165,8 +165,8 @@ Each fact that a reader gives has its field:
 Three more facts let the core compute `files`: `ownFiles` (the files that
 the part claims for itself), `folder` (the folder of the part, `.` for a
 crate or a Go module in the root folder, or null for a part with no
-folder) and `notOwned` (each file of a test, an example, a
-benchmark or a build script that the reader knows).
+folder) and `notOwned` (each file of a test, an example, a benchmark,
+a build script or a copy of a published crate that the reader knows).
 [The content of a part](/spec/02b-part-content.md) gives their rules, and
 the files that no part owns.
 

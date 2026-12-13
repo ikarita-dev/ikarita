@@ -27,7 +27,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 21 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 22 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
 
 ## Used by
 
@@ -47,7 +47,7 @@ flowchart TB
 
 ## Inside
 
-This level has 21 parts inside, 1 related part outside and 66 relations.
+This level has 22 parts inside, 1 related part outside and 69 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -55,7 +55,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-reader-rust::entries`](ikarita-reader-rust/entries.md) · The fixed entries of what the Rust reader did not look for (04d): the entries of "a crate exists" and of "a crate uses X". · uses 7, used by 0
+- [module `ikarita-reader-rust::entries`](ikarita-reader-rust/entries.md) · The fixed entries of what the Rust reader did not look for (04d): the entries of "a crate exists" and of "a crate uses X". · uses 8, used by 0
 - [module `ikarita-reader-rust::stack`](ikarita-reader-rust/stack.md) · The size of the stack on which the Rust reader parses and walks the Rust files (04b, "A file that the reader does not parse"). · uses 0, used by 0
 
 ### Row 2
@@ -85,6 +85,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 7
 
+- [module `ikarita-reader-rust::copies`](ikarita-reader-rust/copies.md) · The copies of published crates (04a, "Copies of published crates"): a `Cargo.toml` that `cargo package` wrote is not a candidate, no candidate inside its folder is searched, and no part owns the files of its folder. · uses 2, used by 1
 - [module `ikarita-reader-rust::docs`](ikarita-reader-rust/docs.md) · One text from a set of doc attributes (04b, "Descriptions"): the lines of the values, the stars of a block comment, the common indent, and the blank lines at the start and the end. · uses 2, used by 2
 - [module `ikarita-reader-rust::scan`](ikarita-reader-rust/scan.md) · The token scan of a file with a syntax error (04b, "A file with a syntax error"): the `mod` items at the top level and inside the braces of a top-level `mod name { … }`, with the attributes directly before them. · uses 3, used by 1
 - [module `ikarita-reader-rust::walk`](ikarita-reader-rust/walk.md) · The module tree of one target (04b, "The module tree" and "Test modules"): from its root file, by `mod` items, in source order. · uses 6, used by 4
@@ -96,4 +97,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-rust::guard`](ikarita-reader-rust/guard.md) · The limits of a Rust file before the parse (04b, "A file that the reader does not parse"). · uses 0, used by 2
 - [module `ikarita-reader-rust::manifest`](ikarita-reader-rust/manifest.md) · The place of the Cargo description of a crate (04b, "Descriptions"): the line of the key `description` in `[package]`, or in `[workspace.package]` of the root `Cargo.toml` when the crate takes it from its workspace. · uses 1, used by 2
 - [module `ikarita-reader-rust::module_ids`](ikarita-reader-rust/module_ids.md) · The module paths of one crate, each with one number: a path is its parent and one name, so a deeper path costs one step, not the length of the path. · uses 0, used by 5
-- [module `ikarita-reader-rust::resolve`](ikarita-reader-rust/resolve.md) · The file of a `mod x;` item (04b, "The module tree"): the module folder of a file, the inline modules around the item, `#[path]`, and `x.rs` before `x/mod.rs`. · uses 0, used by 3
+- [module `ikarita-reader-rust::resolve`](ikarita-reader-rust/resolve.md) · The file of a `mod x;` item (04b, "The module tree"): the module folder of a file, the inline modules around the item, `#[path]`, and `x.rs` before `x/mod.rs`. · uses 0, used by 4
