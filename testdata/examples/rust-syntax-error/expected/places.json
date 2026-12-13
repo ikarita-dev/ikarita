@@ -1,0 +1,162 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 264,
+      "height": 156,
+      "rowCount": 1,
+      "frame": null,
+      "openPart": null,
+      "boxes": [
+        {
+          "part": "crate:shop-parse",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 30,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "crate:shop-parse",
+      "width": 820,
+      "height": 306,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 760,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "crate:shop-parse",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "module:shop-parse::format",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 70,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:shop-parse::lexer",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 308,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:shop-parse::parser",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 546,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "module:shop-parse::parser",
+      "width": 582,
+      "height": 306,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 522,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "module:shop-parse::parser",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "module:shop-parse::parser::rules",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 70,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:shop-parse::parser::tokens",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 308,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "module:shop-parse::parser::rules",
+      "width": 398,
+      "height": 306,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "module:shop-parse::parser::rules",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "module:shop-parse::parser::rules::table",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 97,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

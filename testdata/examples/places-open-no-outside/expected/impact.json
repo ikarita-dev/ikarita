@@ -1,0 +1,107 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:garden",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:garden",
+    "selected": [
+      {
+        "part": "crate:garden",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:garden::beds",
+        "boxes": [
+          {
+            "part": "module:garden::seeds",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:garden::water",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:garden::beds",
+            "to": "module:garden::seeds",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:garden::beds",
+            "to": "module:garden::water",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:garden::water",
+            "to": "module:garden::seeds",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "module:garden::seeds",
+        "boxes": [
+          {
+            "part": "module:garden::beds",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:garden::water",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:garden::beds",
+            "to": "module:garden::seeds",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:garden::beds",
+            "to": "module:garden::water",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:garden::water",
+            "to": "module:garden::seeds",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:garden::water",
+        "boxes": [
+          {
+            "part": "module:garden::beds",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:garden::seeds",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:garden::beds",
+            "to": "module:garden::water",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:garden::water",
+            "to": "module:garden::seeds",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:sheet-a",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:sheet-b",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:sheet-c",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:sheet-d",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:sheet-e",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:sheet-f",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:sheet-g",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:sheet-h",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

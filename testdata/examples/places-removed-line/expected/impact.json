@@ -1,0 +1,64 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:catalog",
+        "boxes": [
+          {
+            "part": "crate:checkout",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:checkout",
+            "to": "crate:catalog",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:checkout",
+        "boxes": [
+          {
+            "part": "crate:catalog",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:pricing",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:checkout",
+            "to": "crate:catalog",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:checkout",
+            "to": "crate:pricing",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:pricing",
+        "boxes": [
+          {
+            "part": "crate:checkout",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:checkout",
+            "to": "crate:pricing",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

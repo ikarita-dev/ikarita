@@ -1,0 +1,225 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:garden",
+      "kind": "crate",
+      "label": "garden",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Plans the beds of a small garden.",
+        "docComment": {
+          "text": "Plans the beds of a small garden.",
+          "place": {
+            "path": "crates/garden/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/garden/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/garden/Cargo.toml",
+        "crates/garden/src/lib.rs"
+      ]
+    },
+    {
+      "name": "module:garden::beds",
+      "kind": "module",
+      "label": "beds",
+      "parent": "crate:garden",
+      "outputs": [],
+      "description": {
+        "summary": "The beds and what grows in them.",
+        "docComment": {
+          "text": "The beds and what grows in them.",
+          "place": {
+            "path": "crates/garden/src/beds.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/garden/src/beds.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/garden/src/beds.rs"
+      ]
+    },
+    {
+      "name": "module:garden::seeds",
+      "kind": "module",
+      "label": "seeds",
+      "parent": "crate:garden",
+      "outputs": [],
+      "description": {
+        "summary": "The seeds that the garden keeps.",
+        "docComment": {
+          "text": "The seeds that the garden keeps.",
+          "place": {
+            "path": "crates/garden/src/seeds.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/garden/src/seeds.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/garden/src/seeds.rs"
+      ]
+    },
+    {
+      "name": "module:garden::water",
+      "kind": "module",
+      "label": "water",
+      "parent": "crate:garden",
+      "outputs": [],
+      "description": {
+        "summary": "When each bed gets water.",
+        "docComment": {
+          "text": "When each bed gets water.",
+          "place": {
+            "path": "crates/garden/src/water.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/garden/src/water.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/garden/src/water.rs"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "module:garden::beds",
+      "to": "module:garden::seeds",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/garden/src/beds.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:garden::beds",
+      "to": "module:garden::water",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/garden/src/beds.rs",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:garden::water",
+      "to": "module:garden::seeds",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/garden/src/water.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}
