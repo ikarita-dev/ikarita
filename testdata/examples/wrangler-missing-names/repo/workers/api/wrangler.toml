@@ -1,0 +1,6 @@
+name = "api"
+
+# A database whose name is the binding name of the database of jobs.
+[[d1_databases]]
+binding = "MAIN"
+database_name = "DB"

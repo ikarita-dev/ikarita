@@ -15,11 +15,11 @@ use ikarita_reader_rust::RustReader;
 use super::harness;
 
 /// The folder `repo/` of `example-shop`.
-fn repo() -> PathBuf {
+pub fn repo() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples/example-shop/repo")
 }
 
-fn tree() -> Tree {
+pub fn tree() -> Tree {
     harness::tree_of_folder(&repo()).expect("example-shop can be read")
 }
 

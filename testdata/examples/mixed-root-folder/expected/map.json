@@ -1,0 +1,203 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:mixed-tools",
+      "kind": "crate",
+      "label": "mixed-tools",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The tools of the mixed repository, in Rust.",
+        "docComment": {
+          "text": "The Rust half of the tools.",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": {
+          "text": "The tools of the mixed repository, in Rust.",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "src/lib.rs"
+      ]
+    },
+    {
+      "name": "go-module:.",
+      "kind": "go-module",
+      "label": "example.com/mixed",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Package mixed is the Go half of the tools.",
+        "docComment": {
+          "text": "Package mixed is the Go half of the tools.",
+          "place": {
+            "path": "mixed.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "go.mod"
+      ]
+    },
+    {
+      "name": "go-package:.",
+      "kind": "go-package",
+      "label": ".",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package mixed is the Go half of the tools.",
+        "docComment": {
+          "text": "Package mixed is the Go half of the tools.",
+          "place": {
+            "path": "mixed.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "mixed.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Makefile",
+        "mixed.go",
+        "scripts/check.sh",
+        "src/notes.txt"
+      ]
+    },
+    {
+      "name": "module:mixed-tools::util",
+      "kind": "module",
+      "label": "util",
+      "parent": "crate:mixed-tools",
+      "outputs": [],
+      "description": {
+        "summary": "Small helpers.",
+        "docComment": {
+          "text": "Small helpers.",
+          "place": {
+            "path": "src/util.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/util.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/util.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

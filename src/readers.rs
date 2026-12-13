@@ -9,5 +9,6 @@ pub fn readers() -> Vec<Box<dyn Reader>> {
     vec![
         Box::new(ikarita_reader_rust::RustReader),
         Box::new(ikarita_reader_go::GoReader),
+        Box::new(ikarita_reader_wrangler::WranglerReader),
     ]
 }

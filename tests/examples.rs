@@ -9,6 +9,7 @@
 mod examples {
     pub mod harness;
     pub mod shop;
+    pub mod shop_join;
 }
 
 use examples::harness;

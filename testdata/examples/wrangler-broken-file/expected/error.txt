@@ -1,0 +1,1 @@
+ikarita: wrangler.toml:4: it is not valid TOML. Repair the file, then run the command again.

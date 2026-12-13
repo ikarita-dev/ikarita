@@ -1,0 +1,11 @@
+name = "b"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "MAIN_DB"
+database_name = "db-b"
+
+# Worker B takes the events of the staging environment of Worker A.
+[[queues.consumers]]
+queue = "events-staging"

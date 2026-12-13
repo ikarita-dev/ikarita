@@ -1,0 +1,13 @@
+// The Worker that runs the nightly jobs.
+{
+  "name": "jobs",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "d1_databases": [
+    {
+      "binding": "STORE_DB",
+      "database_name": "store-db",
+      "database_id": "00000000-0000-0000-0000-000000000020",
+    },
+  ],
+}

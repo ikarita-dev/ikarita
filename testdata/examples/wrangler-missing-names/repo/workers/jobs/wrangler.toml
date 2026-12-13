@@ -1,0 +1,8 @@
+name = "jobs"
+
+# No names: Wrangler makes the resources at the first deploy.
+[[d1_databases]]
+binding = "DB"
+
+[[r2_buckets]]
+binding = "UPLOADS"

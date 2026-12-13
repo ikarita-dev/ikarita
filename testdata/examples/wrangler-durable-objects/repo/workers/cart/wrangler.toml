@@ -1,0 +1,8 @@
+name = "cart"
+main = "src/index.js"
+
+[[durable_objects.bindings]]
+name = "CARTS"
+class_name = "Cart"
+
+[env.staging]

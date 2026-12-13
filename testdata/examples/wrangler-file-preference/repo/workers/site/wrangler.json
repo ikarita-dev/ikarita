@@ -1,0 +1,9 @@
+﻿// The Worker of the site.
+{
+  "name": "site",
+  "main": "src/index.js",
+  /* The pages of the site. */
+  "kv_namespaces": [
+    { "binding": "PAGES", "id": "7e3d9a" },
+  ],
+}

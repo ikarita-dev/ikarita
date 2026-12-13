@@ -1,0 +1,11 @@
+[package]
+name = "worker-a"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+worker = { version = "0.6", features = ["d1", "queue"] }

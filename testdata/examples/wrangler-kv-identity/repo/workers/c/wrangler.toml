@@ -1,0 +1,5 @@
+name = "c"
+
+# A namespace with no id, as with the automatic provisioning of Wrangler.
+[[kv_namespaces]]
+binding = "SESSIONS"

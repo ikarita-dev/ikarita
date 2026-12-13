@@ -1,0 +1,6 @@
+name = "b"
+
+# A different namespace with the binding name of Worker A.
+[[kv_namespaces]]
+binding = "CACHE"
+id = "2222bbbb"
