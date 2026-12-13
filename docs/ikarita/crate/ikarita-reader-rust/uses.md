@@ -1,0 +1,45 @@
+---
+type: Part
+title: "module ikarita-reader-rust::uses"
+description: "The relations of the code (04c, \"use lines and paths in Rust code\" and \"Binding names\"): the crate names of each target, the alias table of each module, the resolution of each path, the binding names, and one fact for each from, to, fact and file, with the lowest line."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) › module `ikarita-reader-rust::uses`
+
+# module `ikarita-reader-rust::uses`
+
+- Kind: module
+- Code: [`crates/reader-rust/src/uses.rs`](../../../../crates/reader-rust/src/uses.rs)
+
+## What it does
+
+> The relations of the code (04c, "use lines and paths in Rust code" and
+> "Binding names"): the crate names of each target, the alias table of
+> each module, the resolution of each path, the binding names, and one
+> fact for each from, to, fact and file, with the lowest line.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/uses.rs:9`](../../../../crates/reader-rust/src/uses.rs#L9)
+- [module `ikarita-reader-rust::code`](code.md) · approximate · `use` line · [`crates/reader-rust/src/uses.rs:13`](../../../../crates/reader-rust/src/uses.rs#L13)
+- [module `ikarita-reader-rust::crates`](crates.md) · approximate · `use` line · [`crates/reader-rust/src/uses.rs:14`](../../../../crates/reader-rust/src/uses.rs#L14)
+- [module `ikarita-reader-rust::dependencies`](dependencies.md) · approximate · `use` line · [`crates/reader-rust/src/uses.rs:15`](../../../../crates/reader-rust/src/uses.rs#L15)
+- [module `ikarita-reader-rust::lookup`](lookup.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/uses.rs:16`](../../../../crates/reader-rust/src/uses.rs#L16)
+- [module `ikarita-reader-rust::module_ids`](module_ids.md) · approximate · `use` line · [`crates/reader-rust/src/uses.rs:17`](../../../../crates/reader-rust/src/uses.rs#L17)
+- [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line · [`crates/reader-rust/src/uses.rs:18`](../../../../crates/reader-rust/src/uses.rs#L18)
+- [module `ikarita-reader-rust::walk`](walk.md) · approximate · `use` line · [`crates/reader-rust/src/uses.rs:19`](../../../../crates/reader-rust/src/uses.rs#L19)
+
+Indirect: 11 more parts, through the parts above.
+
+## Used by
+
+- [module `ikarita-reader-rust::entries`](entries.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:52`](../../../../crates/reader-rust/src/entries.rs#L52)
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

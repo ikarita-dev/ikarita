@@ -1,0 +1,43 @@
+---
+type: Part
+title: "module ikarita::commands::check"
+description: "`<name> check` (10b): compares the committed map with the map that the code gives, byte for byte, and writes nothing."
+x-ikarita-format: "1"
+---
+
+[Map](../../../README.md) › [crate `ikarita`](../../ikarita.md) › [module `ikarita::commands`](../commands.md) › module `ikarita::commands::check`
+
+# module `ikarita::commands::check`
+
+- Kind: module
+- Code: [`src/commands/check.rs`](../../../../../src/commands/check.rs)
+
+## What it does
+
+> `<name> check` (10b): compares the committed map with the map that the
+> code gives, byte for byte, and writes nothing. The check of the hooks
+> comes with build step 14.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/commands/check.rs:5`](../../../../../src/commands/check.rs#L5)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/commands/check.rs:6`](../../../../../src/commands/check.rs#L6)
+- [module `ikarita::compare`](../compare.md) · approximate · `use` line, path in the code · [`src/commands/check.rs:12`](../../../../../src/commands/check.rs#L12)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/commands/check.rs:13`](../../../../../src/commands/check.rs#L13)
+- [module `ikarita::folder`](../folder.md) · approximate · `use` line, path in the code · [`src/commands/check.rs:14`](../../../../../src/commands/check.rs#L14)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/commands/check.rs:15`](../../../../../src/commands/check.rs#L15)
+- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/commands/check.rs:16`](../../../../../src/commands/check.rs#L16)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line, path in the code · [`src/commands/check.rs:17`](../../../../../src/commands/check.rs#L17)
+- [module `ikarita::version`](../version.md) · approximate · `use` line, path in the code · [`src/commands/check.rs:18`](../../../../../src/commands/check.rs#L18)
+
+## Used by
+
+- [module `ikarita::cli`](../cli.md) · approximate · `use` line · [`src/cli.rs:13`](../../../../../src/cli.rs#L13)
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

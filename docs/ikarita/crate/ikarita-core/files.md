@@ -1,0 +1,46 @@
+---
+type: Part
+title: "module ikarita-core::files"
+description: "The files of each part (07a, \"The files\"; 02b, \"The files of a part\"; D126): the files that are never owned, the own files, the other files by the deepest folder, and the order."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita-core`](../ikarita-core.md) › module `ikarita-core::files`
+
+# module `ikarita-core::files`
+
+- Kind: module
+- Code: [`crates/core/src/files.rs`](../../../../crates/core/src/files.rs)
+
+## What it does
+
+> The files of each part (07a, "The files"; 02b, "The files of a part";
+> D126): the files that are never owned, the own files, the other files
+> by the deepest folder, and the order.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/files.rs:7`](../../../../crates/core/src/files.rs#L7)
+
+## Used by
+
+- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:13`](../../../../crates/core/src/build.rs#L13)
+
+Indirect: 1 more part, through the parts above.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__build["module build"]
+  crate__ikarita_core__files["module files"]:::this
+  crate__ikarita_core__build -.-> crate__ikarita_core__files
+  crate__ikarita_core__files -.-> crate__ikarita_model
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

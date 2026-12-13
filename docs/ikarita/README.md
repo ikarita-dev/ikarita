@@ -1,0 +1,66 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.1.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- Rust code inside macro calls
+- Rust relations through a re-export, a glob import or a method call
+- SQL tables
+- UTCP entry points
+- calls over the network
+- calls through a trait
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+- which Rust code a cfg condition or a feature turns off
+
+## Descriptions
+
+0 of 163 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+## Level 1
+
+Level 1 has 12 parts and 20 relations.
+
+This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [crate `ikarita`](crate/ikarita.md) · library, binary · The map of your code: an always-current graphic view of the architecture of a Rust or Go repository. · uses 9, used by 0
+- [crate `ikarita-share-service`](crate/ikarita-share-service.md) · library · The share service: one Cloudflare Worker that stores and serves locked snapshots. · uses 1, used by 0
+- [crate `xtask`](crate/xtask.md) · binary · The tasks of the repository. · uses 2, used by 0
+
+### Row 2
+
+- [crate `ikarita-git`](crate/ikarita-git.md) · library · Each call of git, as a typed function. · uses 1, used by 1
+
+### Row 3
+
+- [crate `ikarita-core`](crate/ikarita-core.md) · library · From the facts of the readers to the map data, the levels, the change, the impact, the places and the pages of the committed map. · uses 1, used by 1
+- [crate `ikarita-exec`](crate/ikarita-exec.md) · library · The only code that starts an outside program, with its time limit and its environment. · uses 1, used by 2
+- [crate `ikarita-reader-go`](crate/ikarita-reader-go.md) · library · The Go reader: modules, packages, imports and patterns of a Go repository. · uses 1, used by 1
+- [crate `ikarita-reader-rust`](crate/ikarita-reader-rust.md) · library · The Rust reader: crates, modules, relations and patterns of a Rust repository. · uses 1, used by 1
+- [crate `ikarita-reader-wrangler`](crate/ikarita-reader-wrangler.md) · library · The Wrangler reader: the data stores of a Wrangler file. · uses 1, used by 1
+- [crate `ikarita-share`](crate/ikarita-share.md) · library · The share format: the API version 1 and the layout of the locked bytes, with the lock as an option. · uses 1, used by 2
+
+### Row 4
+
+- [crate `ikarita-view`](crate/ikarita-view.md) · library · The view: the HTML, the style and the script of the interactive page, without data. · uses 1, used by 2
+
+### Row 5
+
+- [crate `ikarita-model`](crate/ikarita-model.md) · library · The map data, its JSON form, the stable names and the types of the reader boundary. · uses 0, used by 9

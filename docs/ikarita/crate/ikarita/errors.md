@@ -1,0 +1,43 @@
+---
+type: Part
+title: "module ikarita::errors"
+description: "The messages of the errors that stop the core (10d, \"The errors of the readers\" and `internal`; 10a, \"Standard output and standard error\"): the code, the line `<reason>. <repair>`, and the detail lines."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita`](../ikarita.md) › module `ikarita::errors`
+
+# module `ikarita::errors`
+
+- Kind: module
+- Code: [`src/errors.rs`](../../../../src/errors.rs)
+
+## What it does
+
+> The messages of the errors that stop the core (10d, "The errors of
+> the readers" and `internal`; 10a, "Standard output and standard
+> error"): the code, the line `<reason>. <repair>`, and the detail lines.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, path in the code · [`src/errors.rs:5`](../../../../src/errors.rs#L5)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`src/errors.rs:6`](../../../../src/errors.rs#L6)
+
+## Used by
+
+- [module `ikarita::cli`](cli.md) · approximate · `use` line, and 1 relation of a part inside · [`src/cli.rs:14`](../../../../src/cli.rs#L14)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:17`](../../../../src/commands.rs#L17)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
+- [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:12`](../../../../src/output.rs#L12)
+- [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/repository.rs:11`](../../../../src/repository.rs#L11)
+- [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:17`](../../../../src/write.rs#L17)
+
+Indirect: 1 more part, through the parts above.
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

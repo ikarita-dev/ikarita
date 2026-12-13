@@ -1,0 +1,73 @@
+---
+type: Part
+title: "module ikarita-reader-rust::patterns"
+description: "The entry-point patterns of the Rust reader (03c, 04d): each pattern is one small unit with its own example (D79)."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) › module `ikarita-reader-rust::patterns`
+
+# module `ikarita-reader-rust::patterns`
+
+- Kind: module
+- Code: [`crates/reader-rust/src/patterns.rs`](../../../../crates/reader-rust/src/patterns.rs)
+
+## What it does
+
+> The entry-point patterns of the Rust reader (03c, 04d): each pattern
+> is one small unit with its own example (D79). The reader runs a
+> pattern on each crate with a normal dependency on its library, adds
+> the pattern identifier, and gives each item to its owner: the deepest
+> part that contains its place.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 8 relations of parts inside · [`crates/reader-rust/src/patterns.rs:19`](../../../../crates/reader-rust/src/patterns.rs#L19)
+- [module `ikarita-reader-rust::attrs`](attrs.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/patterns/strip.rs:9`](../../../../crates/reader-rust/src/patterns/strip.rs#L9)
+- [module `ikarita-reader-rust::code`](code.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/patterns/strip.rs:10`](../../../../crates/reader-rust/src/patterns/strip.rs#L10)
+- [module `ikarita-reader-rust::crates`](crates.md) · approximate · `use` line · [`crates/reader-rust/src/patterns.rs:21`](../../../../crates/reader-rust/src/patterns.rs#L21)
+- [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line · [`crates/reader-rust/src/patterns.rs:22`](../../../../crates/reader-rust/src/patterns.rs#L22)
+- [module `ikarita-reader-rust::source`](source.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/reader-rust/src/patterns.rs:23`](../../../../crates/reader-rust/src/patterns.rs#L23)
+
+Indirect: 10 more parts, through the parts above.
+
+## Used by
+
+- [module `ikarita-reader-rust::entries`](entries.md) · approximate · path in the code, and 2 relations of parts inside · [`crates/reader-rust/src/entries.rs:68`](../../../../crates/reader-rust/src/entries.rs#L68)
+- [module `ikarita-reader-rust::source`](source.md) · approximate · `use` line · [`crates/reader-rust/src/source.rs:16`](../../../../crates/reader-rust/src/source.rs#L16)
+
+Indirect: 10 more parts, through the parts above.
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This level has 9 parts inside, 5 related parts outside and 22 relations.
+
+This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-reader-rust::patterns::askama`](patterns/askama.md) · The pattern `askama-template` (04d, "Askama templates as pages"): a struct or an enum with `Template` in its derive list and an attribute `#[template(...)]` with `path = "<literal>"`. · uses 2, used by 0
+- [module `ikarita-reader-rust::patterns::axum`](patterns/axum.md) · The pattern `axum-route` (04d, "Axum routes"): each method call `.route(<path>, <method router>)`, with the prefixes of the `.nest` calls around it in the same expression. · uses 2, used by 1
+- [module `ikarita-reader-rust::patterns::clap`](patterns/clap.md) · The pattern `clap-command` (04d, "clap derive commands"): the commands of the derive style of clap, from each root down its subcommand enums. · uses 3, used by 1
+- [module `ikarita-reader-rust::patterns::owner`](patterns/owner.md) · The owner of an entry point or a page (02b, 04d): the deepest part that contains the code at its place. · uses 1, used by 0
+- [module `ikarita-reader-rust::patterns::rmcp`](patterns/rmcp.md) · The pattern `rmcp-tool` (04d, "rmcp tools"): a function, free or in an `impl` block, with the attribute `#[tool]` or `#[rmcp::tool]`, with or with no arguments. · uses 3, used by 0
+- [module `ikarita-reader-rust::patterns::strip`](patterns/strip.md) · The syntax tree that the patterns read (04d, "A pattern does not look inside test items"): the tree of the file with each test item removed, at each level: the items of the file, of a module written inside it, of an `impl` block, of a trait, and of a block. · uses 2, used by 0
+
+### Row 2
+
+- [module `ikarita-reader-rust::patterns::tauri`](patterns/tauri.md) · The pattern `tauri-command` (04d, "Tauri commands"): a function with `#[tauri::command]`, or with `#[command]` when the same file has a `use` item that imports `tauri::command`. · uses 4, used by 0
+- [module `ikarita-reader-rust::patterns::worker`](patterns/worker.md) · The pattern `worker-event` (04d, "Worker handlers"): a function with the attribute `#[event(...)]` or `#[worker::event(...)]` whose arguments hold `fetch`, `scheduled` or `queue`. · uses 2, used by 0
+
+### Row 3
+
+- [module `ikarita-reader-rust::patterns::syntax`](patterns/syntax.md) · What the Rust patterns read in attributes (04d): the path of an attribute, a word or a `key = "literal"` at the top level of its arguments, the names of a derive list, and the line of a token. · uses 1, used by 6

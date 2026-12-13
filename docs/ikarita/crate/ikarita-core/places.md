@@ -1,0 +1,81 @@
+---
+type: Part
+title: "module ikarita-core::places"
+description: "The places of one level (08a, 08b, D91, D92): the rows of the boxes and the order in each row, the place of each box, the frame of the open part, and the route of each line, with the text form of each number."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita-core`](../ikarita-core.md) › module `ikarita-core::places`
+
+# module `ikarita-core::places`
+
+- Kind: module
+- Code: [`crates/core/src/places.rs`](../../../../crates/core/src/places.rs)
+
+## What it does
+
+> The places of one level (08a, 08b, D91, D92): the rows of the boxes and
+> the order in each row, the place of each box, the frame of the open
+> part, and the route of each line, with the text form of each number.
+>
+> The calculation uses only +, −, ×, ÷, min, max, the absolute value,
+> floor and the rounding of 08b, on 64-bit floating-point numbers, in the
+> order that the spec gives, so the same level gives the same bytes on
+> each computer (08b, "Numbers and sameness").
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/places.rs:21`](../../../../crates/core/src/places.rs#L21)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/places.rs:23`](../../../../crates/core/src/places.rs#L23)
+
+## Used by
+
+- [module `ikarita-core::pages`](pages.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/levels.rs:15`](../../../../crates/core/src/pages/levels.rs#L15)
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__levels["module levels"]
+  crate__ikarita_core__pages["module pages"]
+  crate__ikarita_core__places["module places"]:::this
+  crate__ikarita_core__pages -.-> crate__ikarita_core__places
+  crate__ikarita_core__places -.-> crate__ikarita_model
+  crate__ikarita_core__places -.-> crate__ikarita_core__levels
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
+
+## Inside
+
+This level has 9 parts inside, 2 related parts outside and 24 relations.
+
+This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-core::places::checks`](places/checks.md) · The rules that the tests check on the places of a level (08b, "Tests", checks 2 to 5). · uses 0, used by 0
+- [module `ikarita-core::places::output`](places/output.md) · The output of the places of one level (08a, "The output"): each number rounded to one decimal, the size of the picture rounded up. · uses 7, used by 0
+
+### Row 2
+
+- [module `ikarita-core::places::path`](places/path.md) · The ports of the lines on the boxes and the path of each line (08b, "The ports", "The path", "To the next box", "To a further box"). · uses 4, used by 1
+- [module `ikarita-core::places::routes`](places/routes.md) · The parts of the route of each line (08b): a line in one row, and for a line between rows its passes, its gates and the spread of the lines side by side in one space. · uses 4, used by 2
+
+### Row 3
+
+- [module `ikarita-core::places::frame`](places/frame.md) · The frame and the box of the open part (08a, "The frame and the box of the open part"). · uses 2, used by 2
+- [module `ikarita-core::places::layout`](places/layout.md) · Placing the rows (08a, "Placing the rows", "The extra space next to the frame") and the order in a row (08a, "The order in a row"). · uses 3, used by 4
+
+### Row 4
+
+- [module `ikarita-core::places::items`](places/items.md) · The input of the places (08a, "The input"): the boxes sorted by part, the lines sorted by `from`, then `to`, the boxes of now, and the rank of each code part. · uses 2, used by 6
+- [module `ikarita-core::places::number`](places/number.md) · The text form of the numbers of the places (08b, "The text form"): the rounding to one decimal, the rounding up of the size of the picture, and the text of a rounded value. · uses 0, used by 1
+- [module `ikarita-core::places::rows`](places/rows.md) · The rows of a level (08a, "The order of the rows") and the boxes of the change view only in them (08a, "The boxes of the change view only"). · uses 2, used by 4

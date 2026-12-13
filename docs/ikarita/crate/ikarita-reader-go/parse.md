@@ -1,0 +1,51 @@
+---
+type: Part
+title: "module ikarita-reader-go::parse"
+description: "The parse of one Go file with `tree-sitter-go` (05a, \"Rules for the whole reader\"): a parse only, with no type-check."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita-reader-go`](../ikarita-reader-go.md) › module `ikarita-reader-go::parse`
+
+# module `ikarita-reader-go::parse`
+
+- Kind: module
+- Code: [`crates/reader-go/src/parse.rs`](../../../../crates/reader-go/src/parse.rs)
+
+## What it does
+
+> The parse of one Go file with `tree-sitter-go` (05a, "Rules for the
+> whole reader"): a parse only, with no type-check. A file that is not
+> UTF-8, or whose tree has an error, does not parse.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [module `ikarita-reader-go::doc`](doc.md) · approximate · `use` line · [`crates/reader-go/src/parse.rs:7`](../../../../crates/reader-go/src/parse.rs#L7)
+- [module `ikarita-reader-go::literal`](literal.md) · approximate · `use` line · [`crates/reader-go/src/parse.rs:8`](../../../../crates/reader-go/src/parse.rs#L8)
+
+## Used by
+
+- [module `ikarita-reader-go::package`](package.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:10`](../../../../crates/reader-go/src/package.rs#L10)
+- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-go/src/patterns.rs:16`](../../../../crates/reader-go/src/patterns.rs#L16)
+
+Indirect: 2 more parts, through the parts above.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_reader_go__doc["module doc"]
+  crate__ikarita_reader_go__literal["module literal"]
+  crate__ikarita_reader_go__package["module package"]
+  crate__ikarita_reader_go__parse["module parse"]:::this
+  crate__ikarita_reader_go__patterns["module patterns"]
+  crate__ikarita_reader_go__package -.-> crate__ikarita_reader_go__parse
+  crate__ikarita_reader_go__parse -.-> crate__ikarita_reader_go__doc
+  crate__ikarita_reader_go__parse -.-> crate__ikarita_reader_go__literal
+  crate__ikarita_reader_go__patterns -.-> crate__ikarita_reader_go__parse
+  classDef this stroke-width:3px
+```

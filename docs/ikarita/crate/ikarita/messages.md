@@ -1,0 +1,44 @@
+---
+type: Part
+title: "module ikarita::messages"
+description: "The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita`](../ikarita.md) › module `ikarita::messages`
+
+# module `ikarita::messages`
+
+- Kind: module
+- Code: [`src/messages.rs`](../../../../src/messages.rs)
+
+## What it does
+
+> The messages of the commands `map` and `check` (10d): the common
+> errors, the messages of map and check, and the usage errors. Each text
+> is the one of the table of 10d, with the name of the tool from its one
+> definition.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · path in the code · [`src/messages.rs:152`](../../../../src/messages.rs#L152)
+- [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, path in the code · [`src/messages.rs:8`](../../../../src/messages.rs#L8)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/messages.rs:9`](../../../../src/messages.rs#L9)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
+
+## Used by
+
+- [module `ikarita::cli`](cli.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:7`](../../../../src/cli/args.rs#L7)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands.rs:19`](../../../../src/commands.rs#L19)
+- [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:12`](../../../../src/compare.rs#L12)
+- [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:13`](../../../../src/output.rs#L13)
+- [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/repository.rs:12`](../../../../src/repository.rs#L12)
+- [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
