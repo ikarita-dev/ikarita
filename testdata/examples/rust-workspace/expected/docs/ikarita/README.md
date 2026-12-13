@@ -1,0 +1,62 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- Cargo packages under a workspace that does not include them
+  - [`tools/shop-orphan/Cargo.toml`](../../tools/shop-orphan/Cargo.toml)
+- Rust code inside macro calls
+- Rust relations through a re-export, a glob import or a method call
+- SQL tables
+- UTCP entry points
+- calls over the network
+- calls through a trait
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+- which Rust code a cfg condition or a feature turns off
+
+## Descriptions
+
+0 of 5 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+## Level 1
+
+Level 1 has 5 parts and 3 relations.
+
+```mermaid
+flowchart TB
+  crate__shop_api("crate shop-api · library")
+  crate__shop_core("crate shop-core · library")
+  crate__shop_legacy("crate shop-legacy · library")
+  crate__shop_store("crate shop-store · library")
+  crate__shop_util("crate shop-util · library")
+  crate__shop_api --> crate__shop_core
+  crate__shop_api --> crate__shop_store
+  crate__shop_api --> crate__shop_util
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [crate `shop-api`](crate/shop-api.md) · library · The public API of the shop. · uses 3, used by 0
+- [crate `shop-legacy`](crate/shop-legacy.md) · library · The old import of the shop, outside the workspace. · uses 0, used by 0
+
+### Row 2
+
+- [crate `shop-core`](crate/shop-core.md) · library · The core types of the shop. · uses 0, used by 1
+- [crate `shop-store`](crate/shop-store.md) · library · Keeps the orders of the shop. · uses 0, used by 1
+- [crate `shop-util`](crate/shop-util.md) · library · Small helpers that the API needs. · uses 0, used by 1

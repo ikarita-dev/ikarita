@@ -1,0 +1,60 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- Go code that build constraints exclude for linux/amd64
+- Go imports of a path that two Go modules of the repository give
+  - [`market.go:9`](../../market.go#L9)
+- Go imports that a replace directive sends to a different module
+- SQL tables
+- UTCP entry points
+- calls over the network
+- calls through a trait
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- net/http routes on a mux that the map does not know by its type or its constructor
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+1 of 13 parts has no description in the code.
+
+The description of a part is its doc comment in the code.
+
+- [Go module `tools/feed`](go-module/tools-feed.md) · [`tools/feed/go.mod`](../../tools/feed/go.mod)
+
+## Level 1
+
+Level 1 has 4 parts and 1 relation.
+
+```mermaid
+flowchart TB
+  go_module___Aroot{{"Go module example.com/market"}}
+  go_module__dup_a{{"Go module dup/a"}}
+  go_module__dup_b{{"Go module dup/b"}}
+  go_module__tools_feed{{"Go module tools/feed"}}
+  go_module___Aroot --> go_module__tools_feed
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [Go module `example.com/market`](go-module/@root.md) · Package market matches the orders of buyers and sellers. · uses 1, used by 0
+- [Go module `dup/a`](go-module/dup-a.md) · Package shared is the first copy of a shared package. · uses 0, used by 0
+- [Go module `dup/b`](go-module/dup-b.md) · Package shared is the second copy of a shared package. · uses 0, used by 0
+
+### Row 2
+
+- [Go module `tools/feed`](go-module/tools-feed.md) · No description in the code. · uses 0, used by 1

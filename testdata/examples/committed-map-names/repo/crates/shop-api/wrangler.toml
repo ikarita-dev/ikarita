@@ -1,0 +1,10 @@
+name = "shop-api"
+main = "build/worker/shim.mjs"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "00000000000000000000000000000001"
+
+[[durable_objects.bindings]]
+name = "CARTS"
+class_name = "Cart"

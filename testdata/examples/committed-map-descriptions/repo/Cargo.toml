@@ -1,0 +1,5 @@
+[package]
+name = "notes"
+version = "0.1.0"
+edition = "2021"
+description = "Keeps the notes of a team: what each note says, who wrote it, and when."

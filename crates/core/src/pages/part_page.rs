@@ -1,0 +1,118 @@
+//! The page of a part (09c, "The page of a part", D110, D113): the
+//! header, the path, the heading and the facts, what it does, the entry
+//! points and pages, Uses, Used by, Neighbours and Inside.
+
+use ikarita_model::{FactName, Kind, Part};
+
+use super::levels::level_blocks;
+use super::readme::{README, count};
+use super::relations::{entry_points, neighbours, uses_and_used_by};
+use super::text::{code_link, code_span, one_line, page_link, quote};
+use super::words::{NO_DESCRIPTION, kind_word, outputs, summary, title, title_span};
+use super::{Blocks, Pages, header};
+
+/// The bytes of the page of a part.
+pub(crate) fn page(pages: &Pages, part: &Part) -> String {
+    let path = pages.path(&part.name);
+    let mut blocks = Blocks::new();
+    blocks.push(header("Part", &title(part), &summary(part), None));
+    blocks.push(trail(pages, part, &path));
+    blocks.push(format!("# {}", title_span(part)));
+    blocks.lines(&facts(part, &path));
+    blocks.push("## What it does");
+    what_it_does(part, &path, &mut blocks);
+    if !part.kind.is_data_store() {
+        blocks.push("## Entry points and pages");
+        blocks.lines(&entry_points(pages, part, &path));
+    }
+    uses_and_used_by(pages, part, &path, &mut blocks);
+    blocks.push("## Neighbours");
+    blocks.push(neighbours(pages, part));
+    if let Some(level) = pages.inside(&part.name) {
+        blocks.push("## Inside");
+        blocks.push(format!(
+            "This level has {} inside, {} outside and {}.",
+            count(level.facts.parts, "part", "parts"),
+            count(level.facts.outside, "related part", "related parts"),
+            count(level.facts.relations, "relation", "relations")
+        ));
+        level_blocks(pages, level, &path, &mut blocks);
+    }
+    blocks.finish()
+}
+
+/// The path (D41, D94): `Map`, each part that contains the part from
+/// level 1 down, then the title of the part.
+fn trail(pages: &Pages, part: &Part, path: &str) -> String {
+    let mut above = Vec::new();
+    let mut parent = part.parent.as_ref().and_then(|name| pages.part(name));
+    while let Some(item) = parent {
+        if above.len() > pages.map.parts.len() {
+            break;
+        }
+        above.push(item);
+        parent = item.parent.as_ref().and_then(|name| pages.part(name));
+    }
+    let mut pieces = vec![page_link("Map", path, README)];
+    pieces.extend(above.iter().rev().map(|item| pages.part_link(path, item)));
+    pieces.push(title_span(part));
+    pieces.join(" › ")
+}
+
+/// The facts: kind, output, code and tags.
+fn facts(part: &Part, path: &str) -> Vec<String> {
+    let mut lines = vec![format!("- Kind: {}", kind_word(part.kind))];
+    let outputs = outputs(part);
+    if !outputs.is_empty() {
+        lines.push(format!("- Output: {outputs}"));
+    }
+    lines.push(format!("- Code: {}", code_link(path, &part.code)));
+    if !part.tags.is_empty() {
+        let tags: Vec<String> = part.tags.iter().map(|tag| code_span(tag)).collect();
+        lines.push(format!("- Tags: {}", tags.join(", ")));
+    }
+    lines
+}
+
+/// The blocks of "What it does" (D43, D52, D117).
+fn what_it_does(part: &Part, path: &str, blocks: &mut Blocks) {
+    if part.kind.is_data_store() {
+        let lines: Vec<String> = part
+            .facts
+            .iter()
+            .map(|fact| {
+                let value = match fact.name {
+                    FactName::DefinedIn | FactName::WranglerFile => {
+                        code_link(path, &ikarita_model::Place::file(&fact.value))
+                    }
+                    _ => code_span(&fact.value),
+                };
+                format!("- {}: {value}", super::words::store_fact_word(fact.name))
+            })
+            .collect();
+        if lines.is_empty() {
+            blocks.push("None.");
+        } else {
+            blocks.lines(&lines);
+        }
+        return;
+    }
+    let description = part.description.as_ref();
+    let cargo = description.and_then(|d| d.cargo_description.as_ref());
+    let doc = description.and_then(|d| d.doc_comment.as_ref());
+    if let Some(cargo) = cargo.filter(|_| part.kind == Kind::Crate) {
+        blocks.push(format!(
+            "The `description` in `Cargo.toml`: {}",
+            one_line(&cargo.text)
+        ));
+        if let Some(doc) = doc {
+            blocks.push("The doc comment:");
+            blocks.lines(&quote(&doc.text));
+        }
+        return;
+    }
+    match doc {
+        Some(doc) => blocks.lines(&quote(&doc.text)),
+        None => blocks.push(NO_DESCRIPTION),
+    }
+}

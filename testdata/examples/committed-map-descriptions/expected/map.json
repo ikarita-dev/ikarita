@@ -1,0 +1,293 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:notes",
+      "kind": "crate",
+      "label": "notes",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Keeps the notes of a team: what each note says, who wrote it, and when.",
+        "docComment": {
+          "text": "The notes of a team, with a heading at each level.\n\n# One\n\n## Two\n\n### Three\n\n#### Four\n\n##### Five\n\n###### Six\n\nA setext heading\n================\n\nText after the headings.",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 18
+        },
+        "cargoDescription": {
+          "text": "Keeps the notes of a team: what each note says, who wrote it, and when.",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "src/lib.rs"
+      ]
+    },
+    {
+      "name": "go-module:tools/fmt",
+      "kind": "go-module",
+      "label": "tools/fmt",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Package fmtx formats the notes of a team.",
+        "docComment": {
+          "text": "Package fmtx formats the notes of a team.\n\nUse it so:\n\n\tnotes := fmtx.Format(list)\n\tfmt.Println(notes)",
+          "place": {
+            "path": "tools/fmt/fmtx.go",
+            "line": 1
+          },
+          "lastLine": 6
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/fmt/go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/fmt/go.mod"
+      ]
+    },
+    {
+      "name": "go-package:tools/fmt",
+      "kind": "go-package",
+      "label": ".",
+      "parent": "go-module:tools/fmt",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package fmtx formats the notes of a team.",
+        "docComment": {
+          "text": "Package fmtx formats the notes of a team.\n\nUse it so:\n\n\tnotes := fmtx.Format(list)\n\tfmt.Println(notes)",
+          "place": {
+            "path": "tools/fmt/fmtx.go",
+            "line": 1
+          },
+          "lastLine": 6
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/fmt/fmtx.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/fmt/fmtx.go"
+      ]
+    },
+    {
+      "name": "module:notes::fence",
+      "kind": "module",
+      "label": "fence",
+      "parent": "crate:notes",
+      "outputs": [],
+      "description": {
+        "summary": "Shows a note in a code block.",
+        "docComment": {
+          "text": "Shows a note in a code block.\n\n```rust\n# use notes::Note;\n# fn main() {\nlet note = Note::new(\"a\");\n# }\n```\n\n~~~text\n# Not a heading\n~~~\n\n# Usage\n\nCall it with a note.",
+          "place": {
+            "path": "src/fence.rs",
+            "line": 1
+          },
+          "lastLine": 16
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/fence.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/fence.rs"
+      ]
+    },
+    {
+      "name": "module:notes::html",
+      "kind": "module",
+      "label": "html",
+      "parent": "crate:notes",
+      "outputs": [],
+      "description": {
+        "summary": "Writes a note as HTML.",
+        "docComment": {
+          "text": "Writes a note as HTML.\n\n<pre>\na note\n</pre>\n\nText above a line\n---\n\n<!-- a comment that is not closed\n\n# After the comment",
+          "place": {
+            "path": "src/html.rs",
+            "line": 1
+          },
+          "lastLine": 12
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/html.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/html.rs"
+      ]
+    },
+    {
+      "name": "module:notes::open_fence",
+      "kind": "module",
+      "label": "open_fence",
+      "parent": "crate:notes",
+      "outputs": [],
+      "description": {
+        "summary": "Reads a note from a block that the comment does not close.",
+        "docComment": {
+          "text": "Reads a note from a block that the comment does not close.\n\n````text\n# Inside the block\n```\nstill inside",
+          "place": {
+            "path": "src/open_fence.rs",
+            "line": 1
+          },
+          "lastLine": 6
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/open_fence.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/open_fence.rs"
+      ]
+    },
+    {
+      "name": "module:notes::yaml",
+      "kind": "module",
+      "label": "yaml",
+      "parent": "crate:notes",
+      "outputs": [],
+      "description": {
+        "summary": "Reads `a:b` and \"#x\" \\ y.",
+        "docComment": {
+          "text": "Reads `a:b` and \"#x\" \\ y.\n\nThe first sentence has a code span, quotes, a back slash and a colon.",
+          "place": {
+            "path": "src/yaml.rs",
+            "line": 1
+          },
+          "lastLine": 3
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/yaml.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/yaml.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

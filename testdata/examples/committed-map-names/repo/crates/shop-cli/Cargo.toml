@@ -1,0 +1,9 @@
+[package]
+name = "shop-cli"
+version = "0.1.0"
+edition = "2021"
+autobins = false
+
+[[bin]]
+name = "shop-migrate"
+path = "src/bin/shop-migrate.rs"

@@ -1,0 +1,146 @@
+//! The tests of the pages on map data made in the test. The four pages of
+//! `example-shop` that the spec gives are compared in the example tests.
+
+use ikarita_model::{FactKind, Map};
+
+use super::{MapFile, map_files, page_paths};
+use crate::tests::maps::MapMaker;
+
+/// The text of the map file at the path.
+fn file(files: &[MapFile], path: &str) -> String {
+    let file = files
+        .iter()
+        .find(|file| file.path == path)
+        .unwrap_or_else(|| panic!("no map file {path}"));
+    String::from_utf8(file.bytes.clone()).expect("UTF-8")
+}
+
+/// Two crates; `a` has the modules `a::x` and `a::y`, and `x` uses
+/// `crate:b` by a `use` line, so the line `a` → `b` of level 1 has no
+/// direct relation.
+fn small() -> Map {
+    MapMaker::new()
+        .tops(&["crate:a", "crate:b"])
+        .inside("crate:a", &["module:a::x", "module:a::y"])
+        .uses("module:a::x", "crate:b", FactKind::UseLine)
+        .uses("module:a::y", "module:a::x", FactKind::UseLine)
+        .with("module:a::y", |part| part.description = None)
+        .build()
+}
+
+#[test]
+fn the_map_files_are_sorted_by_path_with_the_gitattributes() {
+    let files = map_files(&small(), "1.2.3");
+    let paths: Vec<&str> = files.iter().map(|file| file.path.as_str()).collect();
+    assert_eq!(
+        paths,
+        [
+            ".gitattributes",
+            "README.md",
+            "crate/a.md",
+            "crate/a/x.md",
+            "crate/a/y.md",
+            "crate/b.md",
+        ]
+    );
+    let name = ikarita_model::NAME;
+    assert_eq!(
+        file(&files, ".gitattributes"),
+        format!(
+            "# x-{name}-format: \"1\"\n# {name} writes each file of this folder. Do not edit them by hand.\n* text eol=lf merge={name}\n"
+        )
+    );
+    assert!(file(&files, "README.md").contains(&format!("\nx-{name}-version: \"1.2.3\"\n")));
+    assert!(!file(&files, "crate/a.md").contains("version"));
+}
+
+#[test]
+fn a_line_with_no_direct_relation_links_the_first_relation_behind_it() {
+    let files = map_files(&small(), "0.0.0");
+    let a = file(&files, "crate/a.md");
+    assert!(
+        a.contains(
+            "## Uses\n\n- [crate `b`](b.md) · approximate · 1 relation of a part inside · [`module:a::x.rs:1`](../../../module%3Aa%3A%3Ax.rs#L1)\n\n## Used by\n\nNone at this level.\n"
+        ),
+        "{a}"
+    );
+    let b = file(&files, "crate/b.md");
+    assert!(
+        b.contains("## Used by\n\n- [crate `a`](a.md) · approximate · 1 relation of a part inside"),
+        "{b}"
+    );
+}
+
+#[test]
+fn one_part_with_no_description_has_the_singular() {
+    let files = map_files(&small(), "0.0.0");
+    let readme = file(&files, "README.md");
+    assert!(
+        readme.contains("\n1 of 4 parts has no description in the code.\n"),
+        "{readme}"
+    );
+    assert!(
+        readme.contains(
+            "\n- [module `a::y`](crate/a/y.md) · [`y.rs`](../../y.rs)\n\n## Level 1\n\nLevel 1 has 2 parts and 1 relation.\n"
+        ),
+        "{readme}"
+    );
+    let a = file(&files, "crate/a.md");
+    assert!(
+        a.contains("This level has 2 parts inside, 1 related part outside and 2 relations."),
+        "{a}"
+    );
+    let y = file(&files, "crate/a/y.md");
+    assert!(
+        y.contains("## What it does\n\nNo description in the code.\n"),
+        "{y}"
+    );
+    assert!(y.contains("description: \"No description in the code.\""));
+}
+
+#[test]
+fn an_indirect_part_has_the_singular() {
+    let files = map_files(&small(), "0.0.0");
+    let y = file(&files, "crate/a/y.md");
+    assert!(
+        y.contains("\n\nIndirect: 1 more part, through the parts above.\n"),
+        "{y}"
+    );
+}
+
+#[test]
+fn the_neighbours_of_6_parts_are_not_drawn() {
+    let users: Vec<String> = (1..=6).map(|n| format!("crate:u{n}")).collect();
+    let mut maker = MapMaker::new().tops(&["crate:z"]);
+    for user in &users {
+        maker = maker
+            .part(user, None)
+            .uses(user, "crate:z", FactKind::CargoDependency);
+    }
+    let files = map_files(&maker.build(), "0.0.0");
+    let z = file(&files, "crate/z.md");
+    assert!(z.contains("This part has too many neighbours"), "{z}");
+    let five = file(&files, "crate/u1.md");
+    assert!(five.contains("```mermaid"), "{five}");
+    // 7 boxes, 6 of them in one rank: level 1 is not drawn.
+    let readme = file(&files, "README.md");
+    assert!(readme.contains("This level is too large"), "{readme}");
+}
+
+#[test]
+fn the_paths_of_the_pages_are_by_part() {
+    let paths = page_paths(&small());
+    let texts: Vec<(&str, &str)> = paths
+        .iter()
+        .map(|(name, path)| (name.as_str(), path.as_str()))
+        .collect();
+    assert_eq!(
+        texts,
+        [
+            ("crate:a", "crate/a.md"),
+            ("crate:b", "crate/b.md"),
+            ("module:a::x", "crate/a/x.md"),
+            ("module:a::y", "crate/a/y.md"),
+        ]
+    );
+}

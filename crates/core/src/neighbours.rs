@@ -111,7 +111,7 @@ impl<'a> Graph<'a> {
 
 /// The neighbours of each part of one level (the parts whose parent is
 /// its open part).
-fn of_level(level: &Level) -> Vec<Neighbours> {
+pub(crate) fn of_level(level: &Level) -> Vec<Neighbours> {
     let graph = Graph::new(level);
     let neighbour = |(other, line): &(usize, &LevelLine)| Neighbour {
         part: graph.names[*other].clone(),

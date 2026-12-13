@@ -1,0 +1,2268 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:limit-boxes",
+      "kind": "crate",
+      "label": "limit-boxes",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "A level with 11 boxes.",
+        "docComment": {
+          "text": "A level with 11 boxes.",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/limit-boxes/Cargo.toml",
+        "crates/limit-boxes/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:limit-drawn",
+      "kind": "crate",
+      "label": "limit-drawn",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "A level with exactly 10 boxes, 20 lines and 5 boxes in one rank.",
+        "docComment": {
+          "text": "A level with exactly 10 boxes, 20 lines and 5 boxes in one rank.",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/limit-drawn/Cargo.toml",
+        "crates/limit-drawn/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:limit-lines",
+      "kind": "crate",
+      "label": "limit-lines",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "A level with 10 boxes and 21 lines.",
+        "docComment": {
+          "text": "A level with 10 boxes and 21 lines.",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/limit-lines/Cargo.toml",
+        "crates/limit-lines/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:limit-rank",
+      "kind": "crate",
+      "label": "limit-rank",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "A level with 6 boxes in one rank.",
+        "docComment": {
+          "text": "A level with 6 boxes in one rank.",
+          "place": {
+            "path": "crates/limit-rank/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/limit-rank/Cargo.toml",
+        "crates/limit-rank/src/lib.rs"
+      ]
+    },
+    {
+      "name": "module:limit-boxes::a1",
+      "kind": "module",
+      "label": "a1",
+      "parent": "crate:limit-boxes",
+      "outputs": [],
+      "description": {
+        "summary": "The part a1.",
+        "docComment": {
+          "text": "The part a1.",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "line": 4
+      },
+      "span": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "firstLine": 3,
+        "lastLine": 6
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-boxes::a2",
+      "kind": "module",
+      "label": "a2",
+      "parent": "crate:limit-boxes",
+      "outputs": [],
+      "description": {
+        "summary": "The part a2.",
+        "docComment": {
+          "text": "The part a2.",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "line": 9
+      },
+      "span": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "firstLine": 8,
+        "lastLine": 11
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-boxes::a3",
+      "kind": "module",
+      "label": "a3",
+      "parent": "crate:limit-boxes",
+      "outputs": [],
+      "description": {
+        "summary": "The part a3.",
+        "docComment": {
+          "text": "The part a3.",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 13
+          },
+          "lastLine": 13
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "line": 14
+      },
+      "span": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "firstLine": 13,
+        "lastLine": 16
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-boxes::a4",
+      "kind": "module",
+      "label": "a4",
+      "parent": "crate:limit-boxes",
+      "outputs": [],
+      "description": {
+        "summary": "The part a4.",
+        "docComment": {
+          "text": "The part a4.",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 18
+          },
+          "lastLine": 18
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "line": 19
+      },
+      "span": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "firstLine": 18,
+        "lastLine": 21
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-boxes::m1",
+      "kind": "module",
+      "label": "m1",
+      "parent": "crate:limit-boxes",
+      "outputs": [],
+      "description": {
+        "summary": "The part m1.",
+        "docComment": {
+          "text": "The part m1.",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 23
+          },
+          "lastLine": 23
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "line": 24
+      },
+      "span": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "firstLine": 23,
+        "lastLine": 26
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-boxes::m2",
+      "kind": "module",
+      "label": "m2",
+      "parent": "crate:limit-boxes",
+      "outputs": [],
+      "description": {
+        "summary": "The part m2.",
+        "docComment": {
+          "text": "The part m2.",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 28
+          },
+          "lastLine": 28
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "line": 29
+      },
+      "span": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "firstLine": 28,
+        "lastLine": 31
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-boxes::m3",
+      "kind": "module",
+      "label": "m3",
+      "parent": "crate:limit-boxes",
+      "outputs": [],
+      "description": {
+        "summary": "The part m3.",
+        "docComment": {
+          "text": "The part m3.",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 33
+          },
+          "lastLine": 33
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "line": 34
+      },
+      "span": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "firstLine": 33,
+        "lastLine": 36
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-boxes::m4",
+      "kind": "module",
+      "label": "m4",
+      "parent": "crate:limit-boxes",
+      "outputs": [],
+      "description": {
+        "summary": "The part m4.",
+        "docComment": {
+          "text": "The part m4.",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 38
+          },
+          "lastLine": 38
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "line": 39
+      },
+      "span": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "firstLine": 38,
+        "lastLine": 41
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-boxes::z1",
+      "kind": "module",
+      "label": "z1",
+      "parent": "crate:limit-boxes",
+      "outputs": [],
+      "description": {
+        "summary": "The part z1.",
+        "docComment": {
+          "text": "The part z1.",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 43
+          },
+          "lastLine": 43
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "line": 44
+      },
+      "span": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "firstLine": 43,
+        "lastLine": 44
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-boxes::z2",
+      "kind": "module",
+      "label": "z2",
+      "parent": "crate:limit-boxes",
+      "outputs": [],
+      "description": {
+        "summary": "The part z2.",
+        "docComment": {
+          "text": "The part z2.",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 46
+          },
+          "lastLine": 46
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "line": 47
+      },
+      "span": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "firstLine": 46,
+        "lastLine": 47
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-boxes::z3",
+      "kind": "module",
+      "label": "z3",
+      "parent": "crate:limit-boxes",
+      "outputs": [],
+      "description": {
+        "summary": "The part z3.",
+        "docComment": {
+          "text": "The part z3.",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 49
+          },
+          "lastLine": 49
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "line": 50
+      },
+      "span": {
+        "path": "crates/limit-boxes/src/lib.rs",
+        "firstLine": 49,
+        "lastLine": 50
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-drawn::b1",
+      "kind": "module",
+      "label": "b1",
+      "parent": "crate:limit-drawn",
+      "outputs": [],
+      "description": {
+        "summary": "The part b1.",
+        "docComment": {
+          "text": "The part b1.",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 43
+          },
+          "lastLine": 43
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "line": 44
+      },
+      "span": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "firstLine": 43,
+        "lastLine": 44
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-drawn::b2",
+      "kind": "module",
+      "label": "b2",
+      "parent": "crate:limit-drawn",
+      "outputs": [],
+      "description": {
+        "summary": "The part b2.",
+        "docComment": {
+          "text": "The part b2.",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 46
+          },
+          "lastLine": 46
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "line": 47
+      },
+      "span": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "firstLine": 46,
+        "lastLine": 47
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-drawn::b3",
+      "kind": "module",
+      "label": "b3",
+      "parent": "crate:limit-drawn",
+      "outputs": [],
+      "description": {
+        "summary": "The part b3.",
+        "docComment": {
+          "text": "The part b3.",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 49
+          },
+          "lastLine": 49
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "line": 50
+      },
+      "span": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "firstLine": 49,
+        "lastLine": 50
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-drawn::b4",
+      "kind": "module",
+      "label": "b4",
+      "parent": "crate:limit-drawn",
+      "outputs": [],
+      "description": {
+        "summary": "The part b4.",
+        "docComment": {
+          "text": "The part b4.",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 52
+          },
+          "lastLine": 52
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "line": 53
+      },
+      "span": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "firstLine": 52,
+        "lastLine": 53
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-drawn::b5",
+      "kind": "module",
+      "label": "b5",
+      "parent": "crate:limit-drawn",
+      "outputs": [],
+      "description": {
+        "summary": "The part b5.",
+        "docComment": {
+          "text": "The part b5.",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 55
+          },
+          "lastLine": 55
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "line": 56
+      },
+      "span": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "firstLine": 55,
+        "lastLine": 56
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-drawn::t1",
+      "kind": "module",
+      "label": "t1",
+      "parent": "crate:limit-drawn",
+      "outputs": [],
+      "description": {
+        "summary": "The part t1.",
+        "docComment": {
+          "text": "The part t1.",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "line": 4
+      },
+      "span": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "firstLine": 3,
+        "lastLine": 9
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-drawn::t2",
+      "kind": "module",
+      "label": "t2",
+      "parent": "crate:limit-drawn",
+      "outputs": [],
+      "description": {
+        "summary": "The part t2.",
+        "docComment": {
+          "text": "The part t2.",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 11
+          },
+          "lastLine": 11
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "line": 12
+      },
+      "span": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "firstLine": 11,
+        "lastLine": 17
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-drawn::t3",
+      "kind": "module",
+      "label": "t3",
+      "parent": "crate:limit-drawn",
+      "outputs": [],
+      "description": {
+        "summary": "The part t3.",
+        "docComment": {
+          "text": "The part t3.",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 19
+          },
+          "lastLine": 19
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "line": 20
+      },
+      "span": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "firstLine": 19,
+        "lastLine": 25
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-drawn::t4",
+      "kind": "module",
+      "label": "t4",
+      "parent": "crate:limit-drawn",
+      "outputs": [],
+      "description": {
+        "summary": "The part t4.",
+        "docComment": {
+          "text": "The part t4.",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 27
+          },
+          "lastLine": 27
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "line": 28
+      },
+      "span": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "firstLine": 27,
+        "lastLine": 33
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-drawn::t5",
+      "kind": "module",
+      "label": "t5",
+      "parent": "crate:limit-drawn",
+      "outputs": [],
+      "description": {
+        "summary": "The part t5.",
+        "docComment": {
+          "text": "The part t5.",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 35
+          },
+          "lastLine": 35
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "line": 36
+      },
+      "span": {
+        "path": "crates/limit-drawn/src/lib.rs",
+        "firstLine": 35,
+        "lastLine": 41
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-lines::b1",
+      "kind": "module",
+      "label": "b1",
+      "parent": "crate:limit-lines",
+      "outputs": [],
+      "description": {
+        "summary": "The part b1.",
+        "docComment": {
+          "text": "The part b1.",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 44
+          },
+          "lastLine": 44
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "line": 45
+      },
+      "span": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "firstLine": 44,
+        "lastLine": 45
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-lines::b2",
+      "kind": "module",
+      "label": "b2",
+      "parent": "crate:limit-lines",
+      "outputs": [],
+      "description": {
+        "summary": "The part b2.",
+        "docComment": {
+          "text": "The part b2.",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 47
+          },
+          "lastLine": 47
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "line": 48
+      },
+      "span": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "firstLine": 47,
+        "lastLine": 48
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-lines::b3",
+      "kind": "module",
+      "label": "b3",
+      "parent": "crate:limit-lines",
+      "outputs": [],
+      "description": {
+        "summary": "The part b3.",
+        "docComment": {
+          "text": "The part b3.",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 50
+          },
+          "lastLine": 50
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "line": 51
+      },
+      "span": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "firstLine": 50,
+        "lastLine": 51
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-lines::b4",
+      "kind": "module",
+      "label": "b4",
+      "parent": "crate:limit-lines",
+      "outputs": [],
+      "description": {
+        "summary": "The part b4.",
+        "docComment": {
+          "text": "The part b4.",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 53
+          },
+          "lastLine": 53
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "line": 54
+      },
+      "span": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "firstLine": 53,
+        "lastLine": 54
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-lines::b5",
+      "kind": "module",
+      "label": "b5",
+      "parent": "crate:limit-lines",
+      "outputs": [],
+      "description": {
+        "summary": "The part b5.",
+        "docComment": {
+          "text": "The part b5.",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 56
+          },
+          "lastLine": 56
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "line": 57
+      },
+      "span": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "firstLine": 56,
+        "lastLine": 57
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-lines::t1",
+      "kind": "module",
+      "label": "t1",
+      "parent": "crate:limit-lines",
+      "outputs": [],
+      "description": {
+        "summary": "The part t1.",
+        "docComment": {
+          "text": "The part t1.",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "line": 4
+      },
+      "span": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "firstLine": 3,
+        "lastLine": 9
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-lines::t2",
+      "kind": "module",
+      "label": "t2",
+      "parent": "crate:limit-lines",
+      "outputs": [],
+      "description": {
+        "summary": "The part t2.",
+        "docComment": {
+          "text": "The part t2.",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 11
+          },
+          "lastLine": 11
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "line": 12
+      },
+      "span": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "firstLine": 11,
+        "lastLine": 17
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-lines::t3",
+      "kind": "module",
+      "label": "t3",
+      "parent": "crate:limit-lines",
+      "outputs": [],
+      "description": {
+        "summary": "The part t3.",
+        "docComment": {
+          "text": "The part t3.",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 19
+          },
+          "lastLine": 19
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "line": 20
+      },
+      "span": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "firstLine": 19,
+        "lastLine": 25
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-lines::t4",
+      "kind": "module",
+      "label": "t4",
+      "parent": "crate:limit-lines",
+      "outputs": [],
+      "description": {
+        "summary": "The part t4.",
+        "docComment": {
+          "text": "The part t4.",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 27
+          },
+          "lastLine": 27
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "line": 28
+      },
+      "span": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "firstLine": 27,
+        "lastLine": 33
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-lines::t5",
+      "kind": "module",
+      "label": "t5",
+      "parent": "crate:limit-lines",
+      "outputs": [],
+      "description": {
+        "summary": "The part t5.",
+        "docComment": {
+          "text": "The part t5.",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 35
+          },
+          "lastLine": 35
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "line": 36
+      },
+      "span": {
+        "path": "crates/limit-lines/src/lib.rs",
+        "firstLine": 35,
+        "lastLine": 42
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-rank::u1",
+      "kind": "module",
+      "label": "u1",
+      "parent": "crate:limit-rank",
+      "outputs": [],
+      "description": {
+        "summary": "The part u1.",
+        "docComment": {
+          "text": "The part u1.",
+          "place": {
+            "path": "crates/limit-rank/src/lib.rs",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "line": 4
+      },
+      "span": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "firstLine": 3,
+        "lastLine": 6
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-rank::u2",
+      "kind": "module",
+      "label": "u2",
+      "parent": "crate:limit-rank",
+      "outputs": [],
+      "description": {
+        "summary": "The part u2.",
+        "docComment": {
+          "text": "The part u2.",
+          "place": {
+            "path": "crates/limit-rank/src/lib.rs",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "line": 9
+      },
+      "span": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "firstLine": 8,
+        "lastLine": 11
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-rank::u3",
+      "kind": "module",
+      "label": "u3",
+      "parent": "crate:limit-rank",
+      "outputs": [],
+      "description": {
+        "summary": "The part u3.",
+        "docComment": {
+          "text": "The part u3.",
+          "place": {
+            "path": "crates/limit-rank/src/lib.rs",
+            "line": 13
+          },
+          "lastLine": 13
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "line": 14
+      },
+      "span": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "firstLine": 13,
+        "lastLine": 16
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-rank::u4",
+      "kind": "module",
+      "label": "u4",
+      "parent": "crate:limit-rank",
+      "outputs": [],
+      "description": {
+        "summary": "The part u4.",
+        "docComment": {
+          "text": "The part u4.",
+          "place": {
+            "path": "crates/limit-rank/src/lib.rs",
+            "line": 18
+          },
+          "lastLine": 18
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "line": 19
+      },
+      "span": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "firstLine": 18,
+        "lastLine": 21
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-rank::u5",
+      "kind": "module",
+      "label": "u5",
+      "parent": "crate:limit-rank",
+      "outputs": [],
+      "description": {
+        "summary": "The part u5.",
+        "docComment": {
+          "text": "The part u5.",
+          "place": {
+            "path": "crates/limit-rank/src/lib.rs",
+            "line": 23
+          },
+          "lastLine": 23
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "line": 24
+      },
+      "span": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "firstLine": 23,
+        "lastLine": 26
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-rank::u6",
+      "kind": "module",
+      "label": "u6",
+      "parent": "crate:limit-rank",
+      "outputs": [],
+      "description": {
+        "summary": "The part u6.",
+        "docComment": {
+          "text": "The part u6.",
+          "place": {
+            "path": "crates/limit-rank/src/lib.rs",
+            "line": 28
+          },
+          "lastLine": 28
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "line": 29
+      },
+      "span": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "firstLine": 28,
+        "lastLine": 31
+      },
+      "files": []
+    },
+    {
+      "name": "module:limit-rank::z",
+      "kind": "module",
+      "label": "z",
+      "parent": "crate:limit-rank",
+      "outputs": [],
+      "description": {
+        "summary": "The part z.",
+        "docComment": {
+          "text": "The part z.",
+          "place": {
+            "path": "crates/limit-rank/src/lib.rs",
+            "line": 33
+          },
+          "lastLine": 33
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "line": 34
+      },
+      "span": {
+        "path": "crates/limit-rank/src/lib.rs",
+        "firstLine": 33,
+        "lastLine": 34
+      },
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "module:limit-boxes::a1",
+      "to": "module:limit-boxes::m1",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-boxes::a2",
+      "to": "module:limit-boxes::m2",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-boxes::a3",
+      "to": "module:limit-boxes::m3",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-boxes::a4",
+      "to": "module:limit-boxes::m4",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 20
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-boxes::m1",
+      "to": "module:limit-boxes::z1",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 25
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-boxes::m2",
+      "to": "module:limit-boxes::z2",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 30
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-boxes::m3",
+      "to": "module:limit-boxes::z3",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 35
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-boxes::m4",
+      "to": "module:limit-boxes::z1",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-boxes/src/lib.rs",
+            "line": 40
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t1",
+      "to": "module:limit-drawn::b1",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t1",
+      "to": "module:limit-drawn::b3",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t1",
+      "to": "module:limit-drawn::b4",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t1",
+      "to": "module:limit-drawn::b5",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t2",
+      "to": "module:limit-drawn::b1",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 13
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t2",
+      "to": "module:limit-drawn::b2",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 14
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t2",
+      "to": "module:limit-drawn::b4",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t2",
+      "to": "module:limit-drawn::b5",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t3",
+      "to": "module:limit-drawn::b1",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 21
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t3",
+      "to": "module:limit-drawn::b2",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 22
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t3",
+      "to": "module:limit-drawn::b3",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 23
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t3",
+      "to": "module:limit-drawn::b5",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 24
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t4",
+      "to": "module:limit-drawn::b1",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 29
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t4",
+      "to": "module:limit-drawn::b2",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 30
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t4",
+      "to": "module:limit-drawn::b3",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 31
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t4",
+      "to": "module:limit-drawn::b4",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 32
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t5",
+      "to": "module:limit-drawn::b1",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 37
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t5",
+      "to": "module:limit-drawn::b3",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 38
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t5",
+      "to": "module:limit-drawn::b4",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 39
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-drawn::t5",
+      "to": "module:limit-drawn::b5",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-drawn/src/lib.rs",
+            "line": 40
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t1",
+      "to": "module:limit-lines::b1",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t1",
+      "to": "module:limit-lines::b3",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t1",
+      "to": "module:limit-lines::b4",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t1",
+      "to": "module:limit-lines::b5",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t2",
+      "to": "module:limit-lines::b1",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 13
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t2",
+      "to": "module:limit-lines::b2",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 14
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t2",
+      "to": "module:limit-lines::b4",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t2",
+      "to": "module:limit-lines::b5",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t3",
+      "to": "module:limit-lines::b1",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 21
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t3",
+      "to": "module:limit-lines::b2",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 22
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t3",
+      "to": "module:limit-lines::b3",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 23
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t3",
+      "to": "module:limit-lines::b5",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 24
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t4",
+      "to": "module:limit-lines::b1",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 29
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t4",
+      "to": "module:limit-lines::b2",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 30
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t4",
+      "to": "module:limit-lines::b3",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 31
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t4",
+      "to": "module:limit-lines::b4",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 32
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t5",
+      "to": "module:limit-lines::b1",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 37
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t5",
+      "to": "module:limit-lines::b2",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 38
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t5",
+      "to": "module:limit-lines::b3",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 39
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t5",
+      "to": "module:limit-lines::b4",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 40
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-lines::t5",
+      "to": "module:limit-lines::b5",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-lines/src/lib.rs",
+            "line": 41
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-rank::u1",
+      "to": "module:limit-rank::z",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-rank/src/lib.rs",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-rank::u2",
+      "to": "module:limit-rank::z",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-rank/src/lib.rs",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-rank::u3",
+      "to": "module:limit-rank::z",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-rank/src/lib.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-rank::u4",
+      "to": "module:limit-rank::z",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-rank/src/lib.rs",
+            "line": 20
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-rank::u5",
+      "to": "module:limit-rank::z",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-rank/src/lib.rs",
+            "line": 25
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:limit-rank::u6",
+      "to": "module:limit-rank::z",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/limit-rank/src/lib.rs",
+            "line": 30
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

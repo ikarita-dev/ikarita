@@ -1,0 +1,8 @@
+name = "front"
+main = "src/index.js"
+
+# The class Cart of a Worker that is not in this repository.
+[[durable_objects.bindings]]
+name = "CARTS"
+class_name = "Cart"
+script_name = "shop-billing"

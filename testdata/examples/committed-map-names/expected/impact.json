@@ -1,0 +1,351 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:shop-cli",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:xtask@.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:xtask@tools/my tools",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:xtask@tools/release",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "durable-object:Cart@crates/shop-api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "durable-object:Cart@shop-billing",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:tools-sync",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:tools/sync",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "kv:CACHE",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-api",
+    "selected": [
+      {
+        "part": "crate:shop-api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::Cart",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::aux",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::café",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::cart",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::com0",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::com1",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::com2",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::com3",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::com4",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::com5",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::com6",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::com7",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::com8",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::com9",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::con",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::lpt0",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::lpt1",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::lpt2",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::lpt3",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::lpt4",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::lpt5",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::lpt6",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::lpt7",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::lpt8",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::lpt9",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::nul",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::prn",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-api::xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-cli",
+    "selected": [
+      {
+        "part": "crate:shop-cli",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-cli::plan",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-cli~shop-migrate::plan",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:xtask@tools/release",
+    "selected": [
+      {
+        "part": "crate:xtask@tools/release",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:xtask@tools/release::cli",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:.",
+        "boxes": [
+          {
+            "part": "go-package:api.v2",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:api.v2",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:api.v2",
+        "boxes": [
+          {
+            "part": "go-package:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:api.v2",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-module:tools-sync",
+    "selected": [
+      {
+        "part": "go-module:tools-sync",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:tools-sync",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:tools/sync",
+    "selected": [
+      {
+        "part": "go-module:tools/sync",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:tools/sync",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:tools/sync/cmd/shop-sync",
+        "boxes": [
+          {
+            "part": "go-package:tools/sync/internal/supplier",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:tools/sync/cmd/shop-sync",
+            "to": "go-package:tools/sync/internal/supplier",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:tools/sync/internal/supplier",
+        "boxes": [
+          {
+            "part": "go-package:tools/sync/cmd/shop-sync",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:tools/sync/cmd/shop-sync",
+            "to": "go-package:tools/sync/internal/supplier",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

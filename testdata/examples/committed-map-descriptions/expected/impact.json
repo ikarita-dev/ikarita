@@ -1,0 +1,62 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:notes",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:tools/fmt",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:notes",
+    "selected": [
+      {
+        "part": "crate:notes",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:notes::fence",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:notes::html",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:notes::open_fence",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:notes::yaml",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:tools/fmt",
+    "selected": [
+      {
+        "part": "go-module:tools/fmt",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:tools/fmt",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

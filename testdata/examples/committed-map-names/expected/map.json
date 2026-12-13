@@ -1,0 +1,1378 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:shop-api",
+      "kind": "crate",
+      "label": "shop-api",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The API of the names example: modules whose names need an escape in a path.",
+        "docComment": {
+          "text": "The API of the names example: modules whose names need an escape in a path.",
+          "place": {
+            "path": "crates/shop-api/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-api/Cargo.toml",
+        "crates/shop-api/src/lib.rs",
+        "crates/shop-api/wrangler.toml"
+      ]
+    },
+    {
+      "name": "crate:shop-cli",
+      "kind": "crate",
+      "label": "shop-cli",
+      "parent": null,
+      "outputs": [
+        "library",
+        "binary"
+      ],
+      "description": {
+        "summary": "The library of the command-line tool.",
+        "docComment": {
+          "text": "The library of the command-line tool.",
+          "place": {
+            "path": "crates/shop-cli/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-cli/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-cli/Cargo.toml",
+        "crates/shop-cli/src/bin/shop-migrate.rs",
+        "crates/shop-cli/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:xtask@.",
+      "kind": "crate",
+      "label": "xtask",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The tasks of the names example.",
+        "docComment": {
+          "text": "The tasks of the names example.",
+          "place": {
+            "path": "src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "src/main.rs"
+      ]
+    },
+    {
+      "name": "crate:xtask@tools/my tools",
+      "kind": "crate",
+      "label": "xtask",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The tasks in a folder whose name has a space.",
+        "docComment": {
+          "text": "The tasks in a folder whose name has a space.",
+          "place": {
+            "path": "tools/my tools/src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/my tools/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/my tools/Cargo.toml",
+        "tools/my tools/src/main.rs"
+      ]
+    },
+    {
+      "name": "crate:xtask@tools/release",
+      "kind": "crate",
+      "label": "xtask",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The tasks of a release.",
+        "docComment": {
+          "text": "The tasks of a release.",
+          "place": {
+            "path": "tools/release/src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/release/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/release/Cargo.toml",
+        "tools/release/src/main.rs"
+      ]
+    },
+    {
+      "name": "durable-object:Cart@crates/shop-api",
+      "kind": "durable-object",
+      "label": "Cart",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "CARTS"
+        },
+        {
+          "name": "class-name",
+          "value": "Cart"
+        },
+        {
+          "name": "defined-in",
+          "value": "crates/shop-api/wrangler.toml"
+        },
+        {
+          "name": "worker",
+          "value": "shop-api"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "crates/shop-api/wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/wrangler.toml",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "durable-object:Cart@shop-billing",
+      "kind": "durable-object",
+      "label": "Cart",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "CARTS"
+        },
+        {
+          "name": "class-name",
+          "value": "Cart"
+        },
+        {
+          "name": "script-name",
+          "value": "shop-billing"
+        },
+        {
+          "name": "worker",
+          "value": "front"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "workers/front/wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/front/wrangler.toml",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "go-module:.",
+      "kind": "go-module",
+      "label": "example.com/names",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Package names gives the names of the example.",
+        "docComment": {
+          "text": "Package names gives the names of the example.",
+          "place": {
+            "path": "names.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "go.mod"
+      ]
+    },
+    {
+      "name": "go-module:tools-sync",
+      "kind": "go-module",
+      "label": "tools-sync",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Package toolssync is a module whose folder has a dash.",
+        "docComment": {
+          "text": "Package toolssync is a module whose folder has a dash.",
+          "place": {
+            "path": "tools-sync/sync.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools-sync/go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools-sync/go.mod"
+      ]
+    },
+    {
+      "name": "go-module:tools/sync",
+      "kind": "go-module",
+      "label": "tools/sync",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Package sync copies the names.",
+        "docComment": {
+          "text": "Package sync copies the names.",
+          "place": {
+            "path": "tools/sync/sync.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/sync/go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/sync/go.mod"
+      ]
+    },
+    {
+      "name": "go-package:.",
+      "kind": "go-package",
+      "label": ".",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package names gives the names of the example.",
+        "docComment": {
+          "text": "Package names gives the names of the example.",
+          "place": {
+            "path": "names.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "names.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "names.go",
+        "workers/front/wrangler.toml"
+      ]
+    },
+    {
+      "name": "go-package:api.v2",
+      "kind": "go-package",
+      "label": "api.v2",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package api is the second version of the API.",
+        "docComment": {
+          "text": "Package api is the second version of the API.",
+          "place": {
+            "path": "api.v2/api.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "api.v2/api.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api.v2/api.go"
+      ]
+    },
+    {
+      "name": "go-package:tools-sync",
+      "kind": "go-package",
+      "label": ".",
+      "parent": "go-module:tools-sync",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package toolssync is a module whose folder has a dash.",
+        "docComment": {
+          "text": "Package toolssync is a module whose folder has a dash.",
+          "place": {
+            "path": "tools-sync/sync.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools-sync/sync.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools-sync/sync.go"
+      ]
+    },
+    {
+      "name": "go-package:tools/sync",
+      "kind": "go-package",
+      "label": ".",
+      "parent": "go-module:tools/sync",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package sync copies the names.",
+        "docComment": {
+          "text": "Package sync copies the names.",
+          "place": {
+            "path": "tools/sync/sync.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/sync/sync.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/sync/sync.go"
+      ]
+    },
+    {
+      "name": "go-package:tools/sync/cmd/shop-sync",
+      "kind": "go-package",
+      "label": "cmd/shop-sync",
+      "parent": "go-module:tools/sync",
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Command shop-sync runs the copy.",
+        "docComment": {
+          "text": "Command shop-sync runs the copy.",
+          "place": {
+            "path": "tools/sync/cmd/shop-sync/main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/sync/cmd/shop-sync/main.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/sync/cmd/shop-sync/main.go"
+      ]
+    },
+    {
+      "name": "go-package:tools/sync/internal/supplier",
+      "kind": "go-package",
+      "label": "internal/supplier",
+      "parent": "go-module:tools/sync",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package supplier reads the names of the supplier.",
+        "docComment": {
+          "text": "Package supplier reads the names of the supplier.",
+          "place": {
+            "path": "tools/sync/internal/supplier/supplier.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/sync/internal/supplier/supplier.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/sync/internal/supplier/supplier.go"
+      ]
+    },
+    {
+      "name": "kv:CACHE",
+      "kind": "kv",
+      "label": "CACHE",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "CACHE"
+        },
+        {
+          "name": "worker",
+          "value": "shop-api"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "crates/shop-api/wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/wrangler.toml",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "module:shop-api::Cart",
+      "kind": "module",
+      "label": "Cart",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 3
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 3,
+        "lastLine": 3
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::aux",
+      "kind": "module",
+      "label": "aux",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 7
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 7,
+        "lastLine": 7
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::café",
+      "kind": "module",
+      "label": "café",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 29
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 29,
+        "lastLine": 29
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::cart",
+      "kind": "module",
+      "label": "cart",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 4
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 4,
+        "lastLine": 4
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::com0",
+      "kind": "module",
+      "label": "com0",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 9
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 9,
+        "lastLine": 9
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::com1",
+      "kind": "module",
+      "label": "com1",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 10
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 10,
+        "lastLine": 10
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::com2",
+      "kind": "module",
+      "label": "com2",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 11
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 11,
+        "lastLine": 11
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::com3",
+      "kind": "module",
+      "label": "com3",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 12
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 12,
+        "lastLine": 12
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::com4",
+      "kind": "module",
+      "label": "com4",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 13
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 13,
+        "lastLine": 13
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::com5",
+      "kind": "module",
+      "label": "com5",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 14
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 14,
+        "lastLine": 14
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::com6",
+      "kind": "module",
+      "label": "com6",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 15
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 15,
+        "lastLine": 15
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::com7",
+      "kind": "module",
+      "label": "com7",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 16
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 16,
+        "lastLine": 16
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::com8",
+      "kind": "module",
+      "label": "com8",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 17
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 17,
+        "lastLine": 17
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::com9",
+      "kind": "module",
+      "label": "com9",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 18
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 18,
+        "lastLine": 18
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::con",
+      "kind": "module",
+      "label": "con",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 5
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 5,
+        "lastLine": 5
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::lpt0",
+      "kind": "module",
+      "label": "lpt0",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 19
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 19,
+        "lastLine": 19
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::lpt1",
+      "kind": "module",
+      "label": "lpt1",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 20
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 20,
+        "lastLine": 20
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::lpt2",
+      "kind": "module",
+      "label": "lpt2",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 21
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 21,
+        "lastLine": 21
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::lpt3",
+      "kind": "module",
+      "label": "lpt3",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 22
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 22,
+        "lastLine": 22
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::lpt4",
+      "kind": "module",
+      "label": "lpt4",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 23
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 23,
+        "lastLine": 23
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::lpt5",
+      "kind": "module",
+      "label": "lpt5",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 24
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 24,
+        "lastLine": 24
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::lpt6",
+      "kind": "module",
+      "label": "lpt6",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 25
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 25,
+        "lastLine": 25
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::lpt7",
+      "kind": "module",
+      "label": "lpt7",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 26
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 26,
+        "lastLine": 26
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::lpt8",
+      "kind": "module",
+      "label": "lpt8",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 27
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 27,
+        "lastLine": 27
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::lpt9",
+      "kind": "module",
+      "label": "lpt9",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 28
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 28,
+        "lastLine": 28
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::nul",
+      "kind": "module",
+      "label": "nul",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 8
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 8,
+        "lastLine": 8
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::prn",
+      "kind": "module",
+      "label": "prn",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 6
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 6,
+        "lastLine": 6
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "kind": "module",
+      "label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 30
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 30,
+        "lastLine": 30
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-cli::plan",
+      "kind": "module",
+      "label": "plan",
+      "parent": "crate:shop-cli",
+      "outputs": [],
+      "description": {
+        "summary": "The plan of the library.",
+        "docComment": {
+          "text": "The plan of the library.",
+          "place": {
+            "path": "crates/shop-cli/src/plan.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-cli/src/plan.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-cli/src/plan.rs"
+      ]
+    },
+    {
+      "name": "module:shop-cli~shop-migrate::plan",
+      "kind": "module",
+      "label": "plan",
+      "parent": "crate:shop-cli",
+      "outputs": [],
+      "description": {
+        "summary": "The plan of a migration.",
+        "docComment": {
+          "text": "The plan of a migration.",
+          "place": {
+            "path": "crates/shop-cli/src/bin/plan.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-cli/src/bin/plan.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-cli/src/bin/plan.rs"
+      ]
+    },
+    {
+      "name": "module:xtask@tools/release::cli",
+      "kind": "module",
+      "label": "cli",
+      "parent": "crate:xtask@tools/release",
+      "outputs": [],
+      "description": {
+        "summary": "The arguments of a release.",
+        "docComment": {
+          "text": "The arguments of a release.",
+          "place": {
+            "path": "tools/release/src/cli.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/release/src/cli.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/release/src/cli.rs"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "go-package:.",
+      "to": "go-package:api.v2",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "names.go",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:tools/sync/cmd/shop-sync",
+      "to": "go-package:tools/sync/internal/supplier",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "tools/sync/cmd/shop-sync/main.go",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

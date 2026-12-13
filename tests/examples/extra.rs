@@ -13,6 +13,7 @@ use ikarita_core::impact::{LevelImpact, impact};
 use ikarita_core::{CoreMap, change, levels};
 use ikarita_model::StableName;
 
+use super::committed::check_committed;
 use super::harness::{Run, Update, difference, map_of, write};
 use super::places::check_places;
 
@@ -58,7 +59,7 @@ pub fn check_extras(example: &Path, made: &CoreMap, run: &Run) -> Result<(), Str
         compared.as_ref().map(|compared| &compared.map),
         run,
     )?;
-    Ok(())
+    check_committed(example, made, run)
 }
 
 /// The folder `<name>-before` next to the example, when it exists.
