@@ -9,6 +9,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use ikarita_core::map_tree;
+use ikarita_exec::LanguageRunner;
 use ikarita_model::{CommandRunner, Reader, Tree};
 
 use ikarita::errors::ErrorMessage;
@@ -50,10 +51,11 @@ impl Update {
     }
 }
 
-/// The readers and the runner of the runs, and the update mode.
+/// The readers of the runs, and the update mode. The command runner is
+/// the one of the tool: `LanguageRunner` of `ikarita-exec`, for the tree
+/// of each example.
 pub struct Run<'a> {
     pub readers: &'a [&'a dyn Reader],
-    pub runner: &'a dyn CommandRunner,
     pub update: Update,
 }
 
@@ -94,11 +96,14 @@ pub fn check_example(example: &Path, run: &Run) -> Result<(), String> {
         .file_name()
         .map_or_else(String::new, |name| name.to_string_lossy().into_owned());
     let fail = |text: String| format!("example {name}: {text}");
-    let repo = example.join("repo");
+    let repo = std::path::absolute(example.join("repo"))
+        .map_err(|error| fail(format!("repo/ has no absolute path: {error}")))?;
     let before = snapshot(&repo).map_err(|error| fail(format!("repo/ cannot be read: {error}")))?;
     let tree = tree_of(&repo, &before);
-    let first = outcome(&tree, run);
-    let second = outcome(&tree, run);
+    let runner = LanguageRunner::new(&tree.root)
+        .map_err(|error| fail(format!("no command runner for repo/: {error:?}")))?;
+    let first = outcome(&tree, run.readers, &runner);
+    let second = outcome(&tree, run.readers, &runner);
     let after = snapshot(&repo).map_err(|error| fail(format!("repo/ cannot be read: {error}")))?;
     if before != after {
         return Err(fail("a file in repo/ changed during the runs".to_owned()));
@@ -160,8 +165,8 @@ fn write(path: &Path, bytes: &str) -> Result<(), String> {
 }
 
 /// The result of one run of the readers and the core, as `map` gives it.
-fn outcome(tree: &Tree, run: &Run) -> Outcome {
-    match map_tree(tree, run.readers, run.runner) {
+fn outcome(tree: &Tree, readers: &[&dyn Reader], runner: &dyn CommandRunner) -> Outcome {
+    match map_tree(tree, readers, runner) {
         Ok(made) => Outcome::Map(made.map.to_json()),
         Err(error) => Outcome::Error(ErrorMessage::of_core(&error).standard_error()),
     }

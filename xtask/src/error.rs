@@ -13,6 +13,11 @@ pub enum Error {
         path: PathBuf,
         source: std::io::Error,
     },
+    /// A folder could not be removed.
+    Remove {
+        path: PathBuf,
+        source: std::io::Error,
+    },
     /// `xtask/line-exceptions.toml` is not in its form.
     Exceptions { line: usize, detail: String },
 }
@@ -22,6 +27,9 @@ impl fmt::Display for Error {
         match self {
             Error::Program { program, detail } => write!(f, "{program}: {detail}"),
             Error::Read { path, source } => write!(f, "cannot read {}: {source}", path.display()),
+            Error::Remove { path, source } => {
+                write!(f, "cannot remove {}: {source}", path.display())
+            }
             Error::Exceptions { line, detail } => {
                 write!(f, "{}, line {line}: {detail}", crate::exceptions::PATH)
             }
