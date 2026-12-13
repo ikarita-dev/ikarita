@@ -1,12 +1,14 @@
 //! The comparison of an example repository with its expected files (03b,
 //! "How the test compares"; 16b): the tree with no git, two runs with the
 //! same bytes, the expected files that exist, and no change in `repo/`.
+//! The runs use a copy of `repo/` outside the repository of ikarita.
 //! With the update, it writes each result over its expected file.
 
 use std::collections::BTreeMap;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use ikarita_core::{CoreMap, map_tree};
 use ikarita_exec::LanguageRunner;
@@ -99,13 +101,18 @@ pub fn check_example(example: &Path, run: &Run) -> Result<(), String> {
     let repo = std::path::absolute(example.join("repo"))
         .map_err(|error| fail(format!("repo/ has no absolute path: {error}")))?;
     let before = snapshot(&repo).map_err(|error| fail(format!("repo/ cannot be read: {error}")))?;
-    let tree = tree_of(&repo, &before);
+    let copy =
+        RepoCopy::of(&before).map_err(|error| fail(format!("repo/ cannot be copied: {error}")))?;
+    let tree = &copy.tree;
     let runner = LanguageRunner::new(&tree.root)
         .map_err(|error| fail(format!("no command runner for repo/: {error:?}")))?;
-    let (first, made) = outcome(&tree, run.readers, &runner);
-    let (second, made_again) = outcome(&tree, run.readers, &runner);
-    let after = snapshot(&repo).map_err(|error| fail(format!("repo/ cannot be read: {error}")))?;
-    if before != after {
+    let (first, made) = outcome(tree, run.readers, &runner);
+    let (second, made_again) = outcome(tree, run.readers, &runner);
+    let after = snapshot(&tree.root)
+        .map_err(|error| fail(format!("the copy of repo/ cannot be read: {error}")))?;
+    let original =
+        snapshot(&repo).map_err(|error| fail(format!("repo/ cannot be read: {error}")))?;
+    if before != after || before != original {
         return Err(fail("a file in repo/ changed during the runs".to_owned()));
     }
     if first != second || made != made_again {
@@ -217,32 +224,74 @@ fn outcome(
     }
 }
 
-/// The map of the folder `repo/` of an example.
+/// The map of the folder `repo/` of an example, made in a copy of it.
 ///
 /// # Errors
 ///
 /// A text when the folder cannot be read or the map cannot be made.
 pub fn map_of(repo: &Path, readers: &[&dyn Reader]) -> Result<CoreMap, String> {
-    let tree = tree_of_folder(repo).map_err(|error| error.to_string())?;
-    let runner = LanguageRunner::new(&tree.root).map_err(|error| format!("{error:?}"))?;
-    map_tree(&tree, readers, &runner).map_err(|error| error.to_string())
+    let copy = tree_of_folder(repo).map_err(|error| error.to_string())?;
+    let runner = LanguageRunner::new(&copy.tree.root).map_err(|error| format!("{error:?}"))?;
+    map_tree(&copy.tree, readers, &runner).map_err(|error| error.to_string())
 }
 
-/// The tree of a folder, as the test makes it for `repo/` of an example.
+/// The tree of a copy of a folder, as the test makes it for `repo/` of
+/// an example.
 ///
 /// # Errors
 ///
-/// The error of a folder that cannot be read.
-pub fn tree_of_folder(repo: &Path) -> io::Result<Tree> {
-    Ok(tree_of(repo, &snapshot(repo)?))
+/// The error of a folder that cannot be read or copied.
+pub fn tree_of_folder(repo: &Path) -> io::Result<RepoCopy> {
+    RepoCopy::of(&snapshot(repo)?)
 }
 
-/// The tree of an example: the root is `repo/`, and the files are all its
-/// regular files, in byte order (03b).
-fn tree_of(repo: &Path, files: &BTreeMap<String, Vec<u8>>) -> Tree {
-    Tree {
-        root: repo.to_path_buf(),
-        files: files.keys().cloned().collect(),
+/// A copy of the files of `repo/` of an example in a new folder of the
+/// temporary folder of the system, outside any Cargo or Go project, so
+/// that an outer `Cargo.toml` or `go.work` never changes the result
+/// (03b). The tree of the copy: its root, and all its regular files in
+/// byte order. The copy is removed at the end.
+pub struct RepoCopy {
+    pub tree: Tree,
+}
+
+impl RepoCopy {
+    /// Writes the files in a new folder.
+    ///
+    /// # Errors
+    ///
+    /// The error of a file that cannot be written.
+    pub fn of(files: &BTreeMap<String, Vec<u8>>) -> io::Result<Self> {
+        static COUNT: AtomicUsize = AtomicUsize::new(0);
+        let folder = std::env::temp_dir().join(format!(
+            "example-copy-{}-{}",
+            std::process::id(),
+            COUNT.fetch_add(1, Ordering::SeqCst)
+        ));
+        let root = folder.join("repo");
+        // The copy owns the folder from here, so it goes also on an error.
+        let copy = RepoCopy {
+            tree: Tree {
+                root: root.clone(),
+                files: files.keys().cloned().collect(),
+            },
+        };
+        fs::create_dir_all(&root)?;
+        for (path, bytes) in files {
+            let target = root.join(path);
+            if let Some(parent) = target.parent() {
+                fs::create_dir_all(parent)?;
+            }
+            fs::write(target, bytes)?;
+        }
+        Ok(copy)
+    }
+}
+
+impl Drop for RepoCopy {
+    fn drop(&mut self) {
+        if let Some(folder) = self.tree.root.parent() {
+            let _ = fs::remove_dir_all(folder);
+        }
     }
 }
 

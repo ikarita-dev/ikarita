@@ -198,6 +198,32 @@ fn the_runs_use_the_command_runner_of_ikarita_exec_in_repo() {
 }
 
 #[test]
+fn the_runs_use_a_copy_of_repo_outside_each_cargo_project() {
+    let (temporary, example) = example("src/lib.rs");
+    // An outer workspace that does not include the example: cargo refuses
+    // the package of repo/ in place, but not its copy (03b).
+    put(
+        &temporary.0.join("Cargo.toml"),
+        "[workspace]\nmembers = []\n",
+    );
+    put(
+        &example.join("repo/Cargo.toml"),
+        "[package]\nname = \"one\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+    );
+    let reader = OneCrate {
+        asks_cargo: true,
+        ..OneCrate::default()
+    };
+    assert_eq!(check(&example, &reader, Update::No), Ok(()));
+    let roots = reader.roots.lock().expect("the roots").clone();
+    assert_eq!(roots.len(), 2);
+    for root in &roots {
+        assert!(!root.starts_with(&temporary.0), "{}", root.display());
+        assert!(!root.exists(), "the copy {} is removed", root.display());
+    }
+}
+
+#[test]
 fn the_update_mode_comes_from_the_variable() {
     assert_eq!(Update::from_variable(None), Update::No);
     assert_eq!(Update::from_variable(Some("1")), Update::Existing);
