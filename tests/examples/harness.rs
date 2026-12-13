@@ -172,6 +172,15 @@ fn outcome(tree: &Tree, readers: &[&dyn Reader], runner: &dyn CommandRunner) -> 
     }
 }
 
+/// The tree of a folder, as the test makes it for `repo/` of an example.
+///
+/// # Errors
+///
+/// The error of a folder that cannot be read.
+pub fn tree_of_folder(repo: &Path) -> io::Result<Tree> {
+    Ok(tree_of(repo, &snapshot(repo)?))
+}
+
 /// The tree of an example: the root is `repo/`, and the files are all its
 /// regular files, in byte order (03b).
 fn tree_of(repo: &Path, files: &BTreeMap<String, Vec<u8>>) -> Tree {

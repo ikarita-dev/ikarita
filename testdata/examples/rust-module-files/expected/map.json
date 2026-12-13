@@ -1,0 +1,267 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:shop-files",
+      "kind": "crate",
+      "label": "shop-files",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The files of the shop.",
+        "docComment": {
+          "text": "The files of the shop.",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "src/lib.rs"
+      ]
+    },
+    {
+      "name": "module:shop-files::billing",
+      "kind": "module",
+      "label": "billing",
+      "parent": "crate:shop-files",
+      "outputs": [],
+      "description": {
+        "summary": "The bills, in a folder with mod.rs.",
+        "docComment": {
+          "text": "The bills, in a folder with mod.rs.",
+          "place": {
+            "path": "src/billing/mod.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/billing/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/billing/mod.rs"
+      ]
+    },
+    {
+      "name": "module:shop-files::billing::lines",
+      "kind": "module",
+      "label": "lines",
+      "parent": "module:shop-files::billing",
+      "outputs": [],
+      "description": {
+        "summary": "The lines of one bill.",
+        "docComment": {
+          "text": "The lines of one bill.",
+          "place": {
+            "path": "src/billing/lines.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/billing/lines.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/billing/lines.rs"
+      ]
+    },
+    {
+      "name": "module:shop-files::cycle",
+      "kind": "module",
+      "label": "cycle",
+      "parent": "crate:shop-files",
+      "outputs": [],
+      "description": {
+        "summary": "A module that names its own file again.",
+        "docComment": {
+          "text": "A module that names its own file again.",
+          "place": {
+            "path": "src/cycle.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/cycle.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/cycle.rs"
+      ]
+    },
+    {
+      "name": "module:shop-files::cycle::back",
+      "kind": "module",
+      "label": "back",
+      "parent": "module:shop-files::cycle",
+      "outputs": [],
+      "description": {
+        "summary": "A module that names its own file again.",
+        "docComment": {
+          "text": "A module that names its own file again.",
+          "place": {
+            "path": "src/cycle.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/cycle.rs",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "module:shop-files::orders",
+      "kind": "module",
+      "label": "orders",
+      "parent": "crate:shop-files",
+      "outputs": [],
+      "description": {
+        "summary": "The orders, in their own file.",
+        "docComment": {
+          "text": "The orders, in their own file.",
+          "place": {
+            "path": "src/orders.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/orders.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/orders.rs",
+        "src/orders/leftover.rs"
+      ]
+    },
+    {
+      "name": "module:shop-files::stock",
+      "kind": "module",
+      "label": "stock",
+      "parent": "crate:shop-files",
+      "outputs": [],
+      "description": {
+        "summary": "The stock: this file wins over stock/mod.rs.",
+        "docComment": {
+          "text": "The stock: this file wins over stock/mod.rs.",
+          "place": {
+            "path": "src/stock.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/stock.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/stock.rs",
+        "src/stock/mod.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Rust modules with no file",
+      "place": {
+        "path": "src/lib.rs",
+        "line": 6
+      }
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ]
+}

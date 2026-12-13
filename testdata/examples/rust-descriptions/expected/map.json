@@ -1,0 +1,522 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:shop-docs",
+      "kind": "crate",
+      "label": "shop-docs",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Writes the documents of the shop.\nEach document has one owner.",
+        "docComment": {
+          "text": "The root doc comment, which the card shows next to the Cargo description.",
+          "place": {
+            "path": "crates/shop-docs/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": {
+          "text": "Writes the documents of the shop.\nEach document has one owner.",
+          "place": {
+            "path": "crates/shop-docs/Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 8
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-docs/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-docs/Cargo.toml",
+        "crates/shop-docs/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:shop-inherit",
+      "kind": "crate",
+      "label": "shop-inherit",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The words of the whole shop.",
+        "docComment": null,
+        "cargoDescription": {
+          "text": "The words of the whole shop.",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 6
+          },
+          "lastLine": 6
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-inherit/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-inherit/Cargo.toml",
+        "crates/shop-inherit/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:shop-silent",
+      "kind": "crate",
+      "label": "shop-silent",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-silent/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-silent/Cargo.toml",
+        "crates/shop-silent/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:shop-text",
+      "kind": "crate",
+      "label": "shop-text",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Formats the texts of the shop.",
+        "docComment": {
+          "text": "# Shop text\n\nFormats the texts of the shop. It knows each language.",
+          "place": {
+            "path": "crates/shop-text/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 3
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-text/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-text/Cargo.toml",
+        "crates/shop-text/src/lib.rs"
+      ]
+    },
+    {
+      "name": "module:shop-text::block_inner",
+      "kind": "module",
+      "label": "block_inner",
+      "parent": "crate:shop-text",
+      "outputs": [],
+      "description": {
+        "summary": "Keeps the templates.",
+        "docComment": {
+          "text": "Keeps the templates.\n\nEach template has a name.",
+          "place": {
+            "path": "crates/shop-text/src/block_inner.rs",
+            "line": 1
+          },
+          "lastLine": 5
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-text/src/block_inner.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-text/src/block_inner.rs"
+      ]
+    },
+    {
+      "name": "module:shop-text::block_outer",
+      "kind": "module",
+      "label": "block_outer",
+      "parent": "crate:shop-text",
+      "outputs": [],
+      "description": {
+        "summary": "Sends the texts by mail.",
+        "docComment": {
+          "text": "Sends the texts by mail. Then waits.",
+          "place": {
+            "path": "crates/shop-text/src/lib.rs",
+            "line": 12
+          },
+          "lastLine": 14
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-text/src/block_outer.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-text/src/block_outer.rs"
+      ]
+    },
+    {
+      "name": "module:shop-text::both",
+      "kind": "module",
+      "label": "both",
+      "parent": "crate:shop-text",
+      "outputs": [],
+      "description": {
+        "summary": "The inner text wins.",
+        "docComment": {
+          "text": "The inner text wins.",
+          "place": {
+            "path": "crates/shop-text/src/both.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-text/src/both.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-text/src/both.rs"
+      ]
+    },
+    {
+      "name": "module:shop-text::codes",
+      "kind": "module",
+      "label": "codes",
+      "parent": "crate:shop-text",
+      "outputs": [],
+      "description": {
+        "summary": "Wraps `fmt::write`.",
+        "docComment": {
+          "text": "Wraps `fmt::write`. Then stops.",
+          "place": {
+            "path": "crates/shop-text/src/codes.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-text/src/codes.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-text/src/codes.rs"
+      ]
+    },
+    {
+      "name": "module:shop-text::empty_first",
+      "kind": "module",
+      "label": "empty_first",
+      "parent": "crate:shop-text",
+      "outputs": [],
+      "description": {
+        "summary": "Starts after an empty line.",
+        "docComment": {
+          "text": "Starts after an empty line. Then goes on.",
+          "place": {
+            "path": "crates/shop-text/src/empty_first.rs",
+            "line": 1
+          },
+          "lastLine": 2
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-text/src/empty_first.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-text/src/empty_first.rs"
+      ]
+    },
+    {
+      "name": "module:shop-text::explicit",
+      "kind": "module",
+      "label": "explicit",
+      "parent": "crate:shop-text",
+      "outputs": [],
+      "description": {
+        "summary": "Gives the explicit text.",
+        "docComment": {
+          "text": "Gives the explicit text. Then more.",
+          "place": {
+            "path": "crates/shop-text/src/explicit.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-text/src/explicit.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-text/src/explicit.rs"
+      ]
+    },
+    {
+      "name": "module:shop-text::included",
+      "kind": "module",
+      "label": "included",
+      "parent": "crate:shop-text",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-text/src/included.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-text/src/included.rs"
+      ]
+    },
+    {
+      "name": "module:shop-text::links",
+      "kind": "module",
+      "label": "links",
+      "parent": "crate:shop-text",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the list of `Code`s.",
+        "docComment": {
+          "text": "Reads the [list](https://shop.example/a.b) of [`Code`]s. Then more.",
+          "place": {
+            "path": "crates/shop-text/src/links.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-text/src/links.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-text/src/links.rs"
+      ]
+    },
+    {
+      "name": "module:shop-text::list",
+      "kind": "module",
+      "label": "list",
+      "parent": "crate:shop-text",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the file.",
+        "docComment": {
+          "text": "- Reads the file. Then.\n- Writes.",
+          "place": {
+            "path": "crates/shop-text/src/list.rs",
+            "line": 1
+          },
+          "lastLine": 2
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-text/src/list.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-text/src/list.rs"
+      ]
+    },
+    {
+      "name": "module:shop-text::missing",
+      "kind": "module",
+      "label": "missing",
+      "parent": "crate:shop-text",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-text/src/missing.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-text/src/missing.rs"
+      ]
+    },
+    {
+      "name": "module:shop-text::no_end",
+      "kind": "module",
+      "label": "no_end",
+      "parent": "crate:shop-text",
+      "outputs": [],
+      "description": {
+        "summary": "Version 1.5 of the format",
+        "docComment": {
+          "text": "Version 1.5 of the format",
+          "place": {
+            "path": "crates/shop-text/src/no_end.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-text/src/no_end.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-text/src/no_end.rs"
+      ]
+    },
+    {
+      "name": "module:shop-text::prices",
+      "kind": "module",
+      "label": "prices",
+      "parent": "crate:shop-text",
+      "outputs": [],
+      "description": {
+        "summary": "The prices, e.g. in euros.",
+        "docComment": {
+          "text": "The prices, e.g. in euros. Then the taxes.",
+          "place": {
+            "path": "crates/shop-text/src/lib.rs",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-text/src/prices.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-text/src/prices.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ]
+}

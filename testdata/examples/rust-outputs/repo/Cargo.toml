@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/out-library", "crates/out-binary", "crates/out-lib-and-bin", "crates/out-worker", "crates/out-worker-and-bin", "crates/out-desktop", "crates/out-worker-and-desktop", "crates/out-tauri-plugin", "crates/out-cdylib-only", "crates/out-worker-no-cdylib"]
+resolver = "2"

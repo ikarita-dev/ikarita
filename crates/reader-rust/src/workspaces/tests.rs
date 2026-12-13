@@ -1,0 +1,207 @@
+use std::sync::Mutex;
+
+use ikarita_model::{RunError, RunOutput};
+
+use super::*;
+
+/// A runner that gives one fixed answer for each manifest and records the
+/// calls.
+struct Fake {
+    answers: Vec<(&'static str, Result<RunOutput, RunError>)>,
+    calls: Mutex<Vec<(Vec<String>, String)>>,
+}
+
+impl CommandRunner for Fake {
+    fn run(&self, _: Program, args: &[&str], folder: &Folder) -> Result<RunOutput, RunError> {
+        let args: Vec<String> = args.iter().map(|arg| (*arg).to_owned()).collect();
+        if let Ok(mut calls) = self.calls.lock() {
+            calls.push((args.clone(), folder.to_string()));
+        }
+        let manifest = args.last().cloned().unwrap_or_default();
+        self.answers
+            .iter()
+            .find(|(path, _)| manifest == format!("/repo/{path}"))
+            .map_or_else(
+                || Err(RunError::Internal { message: manifest }),
+                |(_, answer)| answer.clone(),
+            )
+    }
+}
+
+fn ok(json: &str) -> Result<RunOutput, RunError> {
+    Ok(RunOutput {
+        stdout: json.as_bytes().to_vec(),
+        stderr: Vec::new(),
+        success: true,
+    })
+}
+
+fn refused(stderr: &str) -> Result<RunOutput, RunError> {
+    Ok(RunOutput {
+        stdout: Vec::new(),
+        stderr: stderr.as_bytes().to_vec(),
+        success: false,
+    })
+}
+
+fn metadata(root: &str, manifests: &[&str]) -> String {
+    let packages: Vec<String> = manifests
+        .iter()
+        .map(|manifest| {
+            format!(
+                r#"{{"name":"p","manifest_path":"/repo/{manifest}","description":null,"targets":[],"dependencies":[],"id":"x","version":"1.0.0"}}"#
+            )
+        })
+        .collect();
+    format!(
+        r#"{{"workspace_root":"{root}","packages":[{}],"target_directory":"/repo/target"}}"#,
+        packages.join(",")
+    )
+}
+
+fn run(
+    fake: &Fake,
+    candidates: &[&str],
+) -> Result<(Vec<Workspace>, Vec<NotLookedFor>), ReaderError> {
+    let tree = Tree {
+        root: PathBuf::from("/repo"),
+        files: Vec::new(),
+    };
+    let candidates: Vec<String> = candidates.iter().map(|path| (*path).to_owned()).collect();
+    workspaces(&tree, fake, &Paths::new(&tree.root), &candidates)
+}
+
+fn fake(answers: Vec<(&'static str, Result<RunOutput, RunError>)>) -> Fake {
+    Fake {
+        answers,
+        calls: Mutex::new(Vec::new()),
+    }
+}
+
+#[test]
+fn one_call_for_a_workspace_and_one_for_an_excluded_package() {
+    let fake = fake(vec![
+        (
+            "Cargo.toml",
+            ok(&metadata(
+                "/repo",
+                &["crates/a/Cargo.toml", "crates/b/Cargo.toml"],
+            )),
+        ),
+        (
+            "crates/old/Cargo.toml",
+            ok(&metadata("/repo/crates/old", &["crates/old/Cargo.toml"])),
+        ),
+        (
+            "tools/orphan/Cargo.toml",
+            refused("error: current package believes it's in a workspace"),
+        ),
+    ]);
+    let (kept, entries) = run(
+        &fake,
+        &[
+            "Cargo.toml",
+            "crates/a/Cargo.toml",
+            "crates/b/Cargo.toml",
+            "crates/old/Cargo.toml",
+            "tools/orphan/Cargo.toml",
+        ],
+    )
+    .unwrap_or_default();
+    let roots: Vec<&str> = kept
+        .iter()
+        .map(|workspace| workspace.root.as_str())
+        .collect();
+    assert_eq!(roots, ["", "crates/old"]);
+    assert_eq!(
+        entries,
+        vec![NotLookedFor {
+            text: NOT_INCLUDED.to_owned(),
+            place: Some(Place::file("tools/orphan/Cargo.toml")),
+        }]
+    );
+    let calls = fake
+        .calls
+        .lock()
+        .map(|calls| calls.clone())
+        .unwrap_or_default();
+    assert_eq!(calls.len(), 3);
+    assert_eq!(
+        calls[1],
+        (
+            [
+                "metadata",
+                "--format-version",
+                "1",
+                "--no-deps",
+                "--offline",
+                "--manifest-path",
+                "/repo/crates/old/Cargo.toml"
+            ]
+            .iter()
+            .map(|arg| (*arg).to_owned())
+            .collect(),
+            "crates/old".to_owned()
+        )
+    );
+}
+
+#[test]
+fn a_refused_manifest_with_no_workspace_above_is_broken() {
+    let fake = fake(vec![(
+        "a/Cargo.toml",
+        refused("error: failed to parse manifest at `a/Cargo.toml`\n"),
+    )]);
+    assert_eq!(
+        run(&fake, &["a/Cargo.toml"]).err(),
+        Some(ReaderError::BrokenManifest {
+            path: "a/Cargo.toml".to_owned(),
+            line: None,
+            message: "error: failed to parse manifest at `a/Cargo.toml`\n".to_owned(),
+        })
+    );
+}
+
+#[test]
+fn a_workspace_outside_the_tree_is_broken() {
+    let fake = fake(vec![(
+        "Cargo.toml",
+        ok(&metadata("/elsewhere", &["Cargo.toml"])),
+    )]);
+    assert_eq!(
+        run(&fake, &["Cargo.toml"]).err(),
+        Some(ReaderError::BrokenManifest {
+            path: "Cargo.toml".to_owned(),
+            line: None,
+            message: OUTSIDE.to_owned(),
+        })
+    );
+}
+
+#[test]
+fn output_that_is_not_json_is_a_failed_command() {
+    let fake = fake(vec![("x/Cargo.toml", ok("not json"))]);
+    let error = run(&fake, &["x/Cargo.toml"]).err();
+    assert!(matches!(
+        error,
+        Some(ReaderError::CommandFailed { ref command, ref folder, .. })
+            if command == "cargo metadata" && folder.as_str() == "x"
+    ));
+}
+
+#[test]
+fn a_missing_cargo_names_the_candidate() {
+    let fake = fake(vec![(
+        "Cargo.toml",
+        Err(RunError::MissingCommand {
+            command: Program::Cargo,
+        }),
+    )]);
+    assert_eq!(
+        run(&fake, &["Cargo.toml"]).err(),
+        Some(ReaderError::MissingCommand {
+            command: Program::Cargo,
+            needed_for: "Cargo.toml".to_owned(),
+        })
+    );
+}

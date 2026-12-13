@@ -1,0 +1,5 @@
+[package]
+name = "shop-broken"
+version = "0.1.0"
+edition = "2021"
+description = "A value that is not closed

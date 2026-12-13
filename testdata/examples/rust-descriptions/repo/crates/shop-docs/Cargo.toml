@@ -1,0 +1,8 @@
+[package]
+name = "shop-docs"
+version = "0.1.0"
+edition = "2021"
+description = """
+Writes the documents of the shop.
+Each document has one owner.
+"""
