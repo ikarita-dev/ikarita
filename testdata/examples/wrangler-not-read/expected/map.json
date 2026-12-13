@@ -1,0 +1,481 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "queue:letters",
+      "kind": "queue",
+      "label": "letters",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "queue-name",
+          "value": "letters"
+        },
+        {
+          "name": "consumer",
+          "value": "not-read"
+        },
+        {
+          "name": "worker",
+          "value": "not-read"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 34
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Analytics Engine datasets",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 11
+      }
+    },
+    {
+      "text": "Analytics Engine datasets",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 45
+      }
+    },
+    {
+      "text": "Browser Rendering bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 12
+      }
+    },
+    {
+      "text": "Browser Rendering bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 46
+      }
+    },
+    {
+      "text": "Hyperdrive configurations",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 8
+      }
+    },
+    {
+      "text": "Hyperdrive configurations",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 42
+      }
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "Vectorize indexes",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 9
+      }
+    },
+    {
+      "text": "Vectorize indexes",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 43
+      }
+    },
+    {
+      "text": "Worker routes and custom domains",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 6
+      }
+    },
+    {
+      "text": "Worker routes and custom domains",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 7
+      }
+    },
+    {
+      "text": "Worker routes and custom domains",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 40
+      }
+    },
+    {
+      "text": "Worker routes and custom domains",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 41
+      }
+    },
+    {
+      "text": "Workers AI bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 10
+      }
+    },
+    {
+      "text": "Workers AI bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 44
+      }
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "cron triggers",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 5
+      }
+    },
+    {
+      "text": "cron triggers",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 39
+      }
+    },
+    {
+      "text": "dead-letter queues",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 35
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "migrations of Durable Objects",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 16
+      }
+    },
+    {
+      "text": "migrations of Durable Objects",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 50
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 17
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 18
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 19
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 20
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 21
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 22
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 23
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 24
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 25
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 26
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 27
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 28
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 29
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 30
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 31
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 51
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 52
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 53
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 54
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 55
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 56
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 57
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 58
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 59
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 60
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 61
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 62
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 63
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 64
+      }
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 65
+      }
+    },
+    {
+      "text": "relations between a Worker and the queue that it consumes",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 34
+      }
+    },
+    {
+      "text": "service bindings between Workers",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 4
+      }
+    },
+    {
+      "text": "service bindings between Workers",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 38
+      }
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "variables and secrets of a Worker",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 13
+      }
+    },
+    {
+      "text": "variables and secrets of a Worker",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 14
+      }
+    },
+    {
+      "text": "variables and secrets of a Worker",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 15
+      }
+    },
+    {
+      "text": "variables and secrets of a Worker",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 47
+      }
+    },
+    {
+      "text": "variables and secrets of a Worker",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 48
+      }
+    },
+    {
+      "text": "variables and secrets of a Worker",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 49
+      }
+    }
+  ]
+}

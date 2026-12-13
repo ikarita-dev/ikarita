@@ -1,0 +1,6 @@
+name = "broken"
+main = "src/index.js"
+
+[[d1_databases]
+binding = "DB"
+database_name = "broken-db"

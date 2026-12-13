@@ -1,0 +1,5 @@
+name = "site-older"
+
+[[d1_databases]]
+binding = "OLD_DB"
+database_name = "never-read-toml"

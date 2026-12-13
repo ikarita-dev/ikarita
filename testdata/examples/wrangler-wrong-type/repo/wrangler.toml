@@ -1,0 +1,6 @@
+name = "wrong-type"
+main = "src/index.js"
+
+[[d1_databases]]
+binding = 42
+database_name = "wrong-db"

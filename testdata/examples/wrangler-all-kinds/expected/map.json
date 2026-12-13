@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "d1:kinds-db",
+      "kind": "d1",
+      "label": "kinds-db",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "DB"
+        },
+        {
+          "name": "database-name",
+          "value": "kinds-db"
+        },
+        {
+          "name": "worker",
+          "value": "all-kinds"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "durable-object:Counter",
+      "kind": "durable-object",
+      "label": "Counter",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "COUNTER"
+        },
+        {
+          "name": "class-name",
+          "value": "Counter"
+        },
+        {
+          "name": "defined-in",
+          "value": "wrangler.toml"
+        },
+        {
+          "name": "worker",
+          "value": "all-kinds"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 27
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "kv:CACHE",
+      "kind": "kv",
+      "label": "CACHE",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "CACHE"
+        },
+        {
+          "name": "worker",
+          "value": "all-kinds"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 15
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "queue:kinds-jobs",
+      "kind": "queue",
+      "label": "kinds-jobs",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "JOBS"
+        },
+        {
+          "name": "queue-name",
+          "value": "kinds-jobs"
+        },
+        {
+          "name": "producer",
+          "value": "all-kinds"
+        },
+        {
+          "name": "consumer",
+          "value": "all-kinds"
+        },
+        {
+          "name": "worker",
+          "value": "all-kinds"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 19
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "r2:kinds-files",
+      "kind": "r2",
+      "label": "kinds-files",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "FILES"
+        },
+        {
+          "name": "bucket-name",
+          "value": "kinds-files"
+        },
+        {
+          "name": "worker",
+          "value": "all-kinds"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 11
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "relations between a Worker and the queue that it consumes",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 23
+      }
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ]
+}

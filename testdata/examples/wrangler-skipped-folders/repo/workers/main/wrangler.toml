@@ -1,0 +1,5 @@
+name = "main"
+
+[[kv_namespaces]]
+binding = "MAIN"
+id = "9a8b7c"

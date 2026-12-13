@@ -1,0 +1,20 @@
+name = "a"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "db-a"
+
+[[queues.producers]]
+binding = "EVENTS"
+queue = "events"
+
+# In staging, Worker A uses the database of Worker B.
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "db-b"
+
+[[env.staging.queues.producers]]
+binding = "EVENTS"
+queue = "events-staging"

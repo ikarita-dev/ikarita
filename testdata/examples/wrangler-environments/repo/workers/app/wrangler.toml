@@ -1,0 +1,26 @@
+name = "app"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "app-production"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "app-files"
+
+# The staging environment has its own database, and no bucket: an
+# environment does not inherit the bindings of the top level.
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "app-staging"
+
+# The reports database is declared only in environments.
+[[env.staging.d1_databases]]
+binding = "REPORTS"
+database_name = "reports-staging"
+
+[[env.preview.d1_databases]]
+binding = "REPORTS"
+database_name = "reports-preview"

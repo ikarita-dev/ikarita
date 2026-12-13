@@ -1,0 +1,10 @@
+name = "duplicate"
+main = "src/index.js"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "first-db"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "second-db"
