@@ -1,0 +1,12 @@
+{
+  "productName": "Shop admin",
+  "version": "0.1.0",
+  "identifier": "com.example.shop-admin",
+  "app": {
+    "windows": [
+      {
+        "title": "Shop admin"
+      }
+    ]
+  }
+}

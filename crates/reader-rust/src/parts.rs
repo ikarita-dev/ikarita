@@ -1,7 +1,7 @@
 //! The parts of one crate (04a, "Crates"; 04b): the crate part, its
 //! module parts, and the files that no part of it owns.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 
 use ikarita_model::{CrateKey, Facts, Kind, NameError, NotLookedFor, PartFact, Place, StableName};
 
@@ -10,8 +10,9 @@ use crate::crates::Crate;
 use crate::docs::inner_description;
 use crate::manifest::cargo_description;
 use crate::merge::{TargetModules, folder_of, module_parts};
+use crate::module_ids::ModuleIds;
 use crate::source::Sources;
-use crate::walk::Walker;
+use crate::walk::{Scope, Walker};
 
 /// The entry for each Rust file that `syn` cannot parse (03a, 04b).
 const SYNTAX_ERROR: &str = "files with a syntax error";
@@ -25,8 +26,25 @@ pub(crate) struct TreeFiles<'a> {
     pub read: &'a (dyn Fn(&str) -> Option<String> + Sync),
 }
 
+/// The code of one crate that the relations need (04c): its stable name,
+/// and for each target that counts, in the order of the crate, its scopes
+/// and the stable name of each of its module paths.
+pub(crate) struct CrateCode {
+    pub name: StableName,
+    /// The module paths of the crate.
+    pub ids: ModuleIds,
+    pub targets: Vec<TargetCode>,
+}
+
+/// The scopes and the modules of one target.
+pub(crate) struct TargetCode {
+    pub scopes: Vec<Scope>,
+    /// The stable name of each number of a module path of the target.
+    pub modules: HashMap<usize, StableName>,
+}
+
 /// Adds the parts of the crate, its files of `notOwned` and its entries
-/// to the facts.
+/// to the facts, and gives its code for the relations.
 ///
 /// # Errors
 ///
@@ -38,16 +56,18 @@ pub(crate) fn add_crate(
     files: &TreeFiles,
     sources: &mut Sources,
     facts: &mut Facts,
-) -> Result<(), NameError> {
+) -> Result<CrateCode, NameError> {
     let name = StableName::of_crate(key);
     let mut walker = Walker::new(files.set, sources);
     let mut targets = Vec::new();
+    let mut scopes = Vec::new();
     for target in &item.targets {
         let occurrences = if files.set.contains(&target.root) {
             walker.target(&target.root)
         } else {
             Vec::new()
         };
+        scopes.push(std::mem::take(&mut walker.scopes));
         targets.push(TargetModules {
             name: target.name.clone(),
             occurrences,
@@ -56,10 +76,12 @@ pub(crate) fn add_crate(
     let test_files = std::mem::take(&mut walker.test_files);
     let entries = std::mem::take(&mut walker.not_looked_for);
     let syntax_errors = std::mem::take(&mut walker.syntax_errors);
+    let ids = std::mem::take(&mut walker.ids);
     let mut part = crate_part(item, name.clone(), files, sources)?;
     part.own_files.retain(|path| files.set.contains(path));
     facts.parts.push(part);
-    facts.parts.extend(module_parts(key, &name, &targets)?);
+    let modules = module_parts(key, &name, &ids, &targets)?;
+    facts.parts.extend(modules.parts);
     facts.not_owned.extend(test_files);
     facts.not_owned.extend(
         item.other_files
@@ -77,7 +99,12 @@ pub(crate) fn add_crate(
             text: SYNTAX_ERROR.to_owned(),
             place: Some(Place::file(path)),
         }));
-    Ok(())
+    let targets = scopes
+        .into_iter()
+        .zip(modules.names)
+        .map(|(scopes, modules)| TargetCode { scopes, modules })
+        .collect();
+    Ok(CrateCode { name, ids, targets })
 }
 
 fn crate_part(

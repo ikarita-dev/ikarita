@@ -10,7 +10,9 @@ use std::rc::Rc;
 
 use ikarita_model::{NotLookedFor, Place, Span, Text};
 
+use crate::code::ScopeCode;
 use crate::docs::module_description;
+use crate::module_ids::{ModuleIds, ROOT};
 use crate::resolve::{FileContext, module_file};
 use crate::source::{ModItem, SourceFile, Sources};
 
@@ -24,8 +26,8 @@ pub(crate) const SECOND_ITEM: &str = "Rust files that more than one mod item dec
 /// One `mod` item that is a module.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct Occurrence {
-    /// The module path, from the root of the target.
-    pub path: Vec<String>,
+    /// The number of the module path, from the root of the target.
+    pub module: usize,
     pub code: Place,
     /// The lines of a module written inside a file.
     pub span: Option<Span>,
@@ -39,6 +41,46 @@ pub(crate) struct Occurrence {
     pub description: Option<Text>,
 }
 
+/// One scope of code that the walk visits, with its module path in the
+/// target: the code of a file, or of the body of an inline module.
+pub(crate) struct Scope {
+    /// The number of the module path.
+    pub module: usize,
+    /// The file that holds the code.
+    pub file: String,
+    code: Rc<ScopeCode>,
+}
+
+impl Scope {
+    /// The code of the scope.
+    pub(crate) fn code(&self) -> &ScopeCode {
+        &self.code
+    }
+}
+
+/// The folder names of the inline modules around the items of a frame,
+/// the innermost first, shared between the frames.
+#[derive(Clone, Default)]
+struct Inline(Option<Rc<(String, Inline)>>);
+
+impl Inline {
+    fn with(&self, name: String) -> Inline {
+        Inline(Some(Rc::new((name, self.clone()))))
+    }
+
+    /// The names from the outside in.
+    fn names(&self) -> Vec<String> {
+        let mut names = Vec::new();
+        let mut at = self;
+        while let Some(link) = &at.0 {
+            names.push(link.0.clone());
+            at = &link.1;
+        }
+        names.reverse();
+        names
+    }
+}
+
 /// What the walk of the targets of one crate finds.
 pub(crate) struct Walker<'a> {
     files: &'a BTreeSet<String>,
@@ -48,6 +90,11 @@ pub(crate) struct Walker<'a> {
     /// The walked files that are not test files and have a syntax error.
     pub syntax_errors: BTreeSet<String>,
     pub not_looked_for: Vec<NotLookedFor>,
+    /// The scopes of the last target, in the order of the walk; the
+    /// caller takes them after each target.
+    pub scopes: Vec<Scope>,
+    /// The module paths of the crate.
+    pub ids: ModuleIds,
 }
 
 /// One list of `mod` items to walk: the items of a file, or of the body
@@ -61,9 +108,9 @@ struct Frame {
     next: usize,
     context: Rc<FileContext>,
     /// The folder names of the inline modules around the items.
-    inline: Vec<String>,
-    /// The module path of the items.
-    path: Vec<String>,
+    inline: Inline,
+    /// The number of the module path of the items.
+    module: usize,
     /// True inside a test module: no occurrence, only test files.
     test: bool,
     /// True for the frame of a file: its end removes the file from the
@@ -91,7 +138,17 @@ impl<'a> Walker<'a> {
             test_files: BTreeSet::new(),
             syntax_errors: BTreeSet::new(),
             not_looked_for: Vec::new(),
+            scopes: Vec::new(),
+            ids: ModuleIds::default(),
         }
+    }
+
+    fn scope(&mut self, module: usize, file: &str, code: &Rc<ScopeCode>) {
+        self.scopes.push(Scope {
+            module,
+            file: file.to_owned(),
+            code: Rc::clone(code),
+        });
     }
 
     /// The occurrences of the target with this root file, in the order of
@@ -101,6 +158,7 @@ impl<'a> Walker<'a> {
         if source.syntax_error {
             self.syntax_errors.insert(root.to_owned());
         }
+        self.scope(ROOT, root, &source.code);
         let mut walked: HashSet<String> = HashSet::from([root.to_owned()]);
         let mut chain: Vec<String> = vec![root.to_owned()];
         let mut stack = vec![Frame {
@@ -108,8 +166,8 @@ impl<'a> Walker<'a> {
             body: Vec::new(),
             next: 0,
             context: Rc::new(FileContext::root(root)),
-            inline: Vec::new(),
-            path: Vec::new(),
+            inline: Inline::default(),
+            module: ROOT,
             test: false,
             file: true,
         }];
@@ -146,14 +204,13 @@ impl<'a> Walker<'a> {
             return None;
         }
         let test = frame.test || test_module;
-        let mut path = frame.path.clone();
-        path.push(item.name.clone());
+        let module = self.ids.child(frame.module, &item.name);
         let path_attribute = item.attrs.path.clone();
         let holder = frame.context.path.clone();
         if let Some(body) = &item.body {
             if !test {
                 found.push(Occurrence {
-                    path: path.clone(),
+                    module,
                     code: Place::line(&holder, item.mod_line),
                     span: Some(Span {
                         path: holder.clone(),
@@ -171,22 +228,26 @@ impl<'a> Walker<'a> {
             }
             let mut inside = frame.body.clone();
             inside.push(at);
-            let mut inline = frame.inline.clone();
-            inline.push(path_attribute.unwrap_or_else(|| item.name.clone()));
+            if !test {
+                self.scope(module, &frame.context.path, &body.code);
+            }
+            let inline = frame
+                .inline
+                .with(path_attribute.unwrap_or_else(|| item.name.clone()));
             return Some(Frame {
                 source: Rc::clone(&frame.source),
                 body: inside,
                 next: 0,
                 context: Rc::clone(&frame.context),
                 inline,
-                path,
+                module,
                 test,
                 file: false,
             });
         }
         let file = module_file(
             &frame.context,
-            &frame.inline,
+            &frame.inline.names(),
             &item.name,
             path_attribute.as_deref(),
             self.files,
@@ -208,7 +269,7 @@ impl<'a> Walker<'a> {
                 module_description((&file, &source.inner_docs), (&holder, &item.outer_docs))
             };
             found.push(Occurrence {
-                path: path.clone(),
+                module,
                 code: Place::file(&file),
                 span: None,
                 file: Some(file.clone()),
@@ -233,14 +294,17 @@ impl<'a> Walker<'a> {
         if source.syntax_error && !test {
             self.syntax_errors.insert(file.clone());
         }
+        if !test {
+            self.scope(module, &file, &source.code);
+        }
         chain.push(file);
         Some(Frame {
             source,
             body: Vec::new(),
             next: 0,
             context: Rc::new(context),
-            inline: Vec::new(),
-            path,
+            inline: Inline::default(),
+            module,
             test,
             file: true,
         })

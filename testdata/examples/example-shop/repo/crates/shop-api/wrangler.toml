@@ -1,0 +1,23 @@
+name = "shop-api"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-11-01"
+
+[build]
+command = "worker-build --release"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shop-production"
+database_id = "00000000-0000-0000-0000-000000000001"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "shop-files"
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "shop-staging"
+
+[[env.staging.r2_buckets]]
+binding = "FILES"
+bucket_name = "shop-files"

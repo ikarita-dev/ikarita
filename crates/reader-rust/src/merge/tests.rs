@@ -1,8 +1,31 @@
+use std::cell::RefCell;
+
 use super::*;
+use crate::module_ids::ROOT;
+
+thread_local! {
+    /// The module paths of the crate of each test: a test runs on its own
+    /// thread.
+    static IDS: RefCell<ModuleIds> = RefCell::new(ModuleIds::default());
+}
+
+/// The number of a module path written with `::`.
+fn id(path: &str) -> usize {
+    IDS.with(|ids| {
+        let mut ids = ids.borrow_mut();
+        path.split("::")
+            .fold(ROOT, |parent, name| ids.child(parent, name))
+    })
+}
+
+fn parts_of(key: &CrateKey, targets: &[TargetModules]) -> ModuleParts {
+    IDS.with(|ids| module_parts(key, &StableName::of_crate(key), &ids.borrow(), targets))
+        .unwrap_or_default()
+}
 
 fn file_module(path: &str, file: &str, holder: &str) -> Occurrence {
     Occurrence {
-        path: path.split("::").map(str::to_owned).collect(),
+        module: id(path),
         code: Place::file(file),
         span: None,
         file: Some(file.to_owned()),
@@ -14,7 +37,7 @@ fn file_module(path: &str, file: &str, holder: &str) -> Occurrence {
 
 fn inline_module(path: &str, holder: &str, line: u32) -> Occurrence {
     Occurrence {
-        path: path.split("::").map(str::to_owned).collect(),
+        module: id(path),
         code: Place::line(holder, line),
         span: Some(Span {
             path: holder.to_owned(),
@@ -37,8 +60,7 @@ fn target(name: &str, occurrences: Vec<Occurrence>) -> TargetModules {
 
 fn parts(targets: &[TargetModules]) -> Vec<(String, String, Vec<String>)> {
     let key = CrateKey::new("shop-cli");
-    let crate_name = StableName::of_crate(&key);
-    let made = module_parts(&key, &crate_name, targets).unwrap_or_default();
+    let made = parts_of(&key, targets).parts;
     made.into_iter()
         .map(|part| {
             let parent = part.parent.map(|name| name.to_string()).unwrap_or_default();
@@ -110,7 +132,7 @@ fn two_items_with_one_path_in_one_target_are_one_part_with_both_files() {
         ],
     );
     let key = CrateKey::new("shop-os");
-    let made = module_parts(&key, &StableName::of_crate(&key), &[lib]).unwrap_or_default();
+    let made = parts_of(&key, &[lib]).parts;
     assert_eq!(made.len(), 2);
     assert_eq!(made[0].own_files, ["src/imp_unix.rs", "src/imp_windows.rs"]);
     assert_eq!(made[0].code, Place::file("src/imp_unix.rs"));
@@ -192,13 +214,9 @@ fn cfg_case(unix_first: bool) -> Vec<(String, Vec<String>)> {
         vec![windows, unix]
     };
     let key = CrateKey::new("c");
-    let made = module_parts(
-        &key,
-        &StableName::of_crate(&key),
-        &[lib, target("c", items)],
-    )
-    .unwrap_or_default();
-    made.into_iter()
+    let made = parts_of(&key, &[lib, target("c", items)]);
+    made.parts
+        .into_iter()
         .map(|part| (part.name.to_string(), part.own_files))
         .collect()
 }

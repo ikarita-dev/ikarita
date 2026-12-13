@@ -6,6 +6,7 @@ fn target(name: &str, root: &str, library: bool, cdylib: bool) -> CrateTarget {
         root: root.to_owned(),
         library,
         cdylib,
+        edition_2015: false,
     }
 }
 
@@ -19,6 +20,7 @@ fn a_crate(targets: Vec<CrateTarget>, normal: &[&str]) -> Crate {
         targets,
         other_files: Vec::new(),
         normal: normal.iter().map(|name| (*name).to_owned()).collect(),
+        path_dependencies: Vec::new(),
     }
 }
 

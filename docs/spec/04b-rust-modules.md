@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:59:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:04:18+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -54,7 +54,8 @@ the library target first, then the `bin` targets in byte order of `name`.
 The reader walks the tree with a stack of its own, not with recursion,
 and it parses and walks the files on a thread with a large stack (1 GiB
 of virtual memory), because `syn` parses by recursion: a deep expression
-or 5 000 nested modules must not stop the tool.
+or deeply nested modules must not stop the tool. Before the parse, the
+limits of depth below keep each parse far inside that stack.
 
 The file of `mod x;`. Let F be the file that holds the item, D the folder of
 F, and i1…ik the inline modules around the item inside F, from the outside
@@ -144,6 +145,21 @@ come from the first target, in the order of the targets, that gives one.
 - **A file larger than 8 MiB:** the reader does not parse it and does not
   scan its tokens. It counts as a file with a syntax error (next
   section), with no module from it.
+- **A file over a limit of depth:** before the parse, the reader reads
+  the tokens with `proc-macro2`, with a stack of its own, and measures:
+  the groups `()`, `[]`, `{}` and generic brackets around a token (at
+  most 4 000); the longest run of the prefix operators `!`, `-`, `*`,
+  `&` and the words `mut`, `return`, `break`, `yield`, `move`, `box` (at
+  most 1 000); the number of `|`, and of `=` of an assignment (also
+  `+=`, not `==`, `!=`, `<=`, `>=`, `=>`), in one group between two `;`
+  or `,` (at most 5 000 each). A `<` is a generic bracket until its `>`
+  or the next `;` of its group; `<<`, `<=`, `->` and `=>` are not. A
+  file over a limit counts as a file with a syntax error (next section);
+  the token scan of its modules still runs, and does not read an
+  attribute whose tokens are over a limit. The limits are far above real
+  code and at least 5 times below the depth that overflows the stack
+  (measured with `syn` 3.0.10: nested generics from 20 000, nested
+  `mod a {` from 28 000, a run of `&` from 32 000).
 
 ## A file with a syntax error
 

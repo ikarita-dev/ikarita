@@ -5,11 +5,15 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::rc::Rc;
+use std::str::FromStr;
+
+use proc_macro2::TokenStream;
 
 use syn::{Attribute, Item, ItemMod, Visibility};
 
 use crate::attrs::{DocValue, doc_values, is_cfg_test, is_test_item, line, path_value};
-use crate::scan;
+use crate::code::{ScopeCode, scope_code};
+use crate::{guard, scan};
 
 /// One Rust file.
 #[derive(Debug, Default)]
@@ -21,6 +25,9 @@ pub(crate) struct SourceFile {
     pub inner_docs: Vec<DocValue>,
     /// The `mod` items of the file, in source order.
     pub items: Vec<ModItem>,
+    /// The code of the file without its inline modules (04c); empty for
+    /// a file with a syntax error, so that it gives no relation.
+    pub code: Rc<ScopeCode>,
 }
 
 /// One `mod` item.
@@ -69,6 +76,8 @@ pub(crate) struct Body {
     pub items: Vec<ModItem>,
     /// The line of the closing brace.
     pub last_line: u32,
+    /// The code of the body without the inline modules in it (04c).
+    pub code: Rc<ScopeCode>,
 }
 
 /// The files of one tree, each parsed one time.
@@ -138,16 +147,31 @@ pub(crate) fn parse(bytes: &[u8]) -> SourceFile {
             ..SourceFile::default()
         };
     };
-    match syn::parse_file(text) {
-        Ok(file) => SourceFile {
+    // A file that is not a token stream, or that passes a limit of the
+    // guard, does not go to `syn` (04b).
+    let Ok(tokens) = TokenStream::from_str(text) else {
+        return SourceFile {
+            syntax_error: true,
+            ..SourceFile::default()
+        };
+    };
+    let parsed = if guard::too_deep(tokens) {
+        None
+    } else {
+        syn::parse_file(text).ok()
+    };
+    match parsed {
+        Some(file) => SourceFile {
             syntax_error: false,
             inner_docs: doc_values(&file.attrs, true),
             items: items_of(&file.items),
+            code: Rc::new(scope_code(&file.items, true)),
         },
-        Err(_) => SourceFile {
+        None => SourceFile {
             syntax_error: true,
             inner_docs: Vec::new(),
             items: scan::mod_items(text).unwrap_or_default(),
+            code: Rc::default(),
         },
     }
 }
@@ -179,6 +203,7 @@ fn mod_item(item: &ItemMod) -> ModItem {
     let body = item.content.as_ref().map(|(brace, items)| Body {
         items: items_of(items),
         last_line: line(brace.span.close().end().line),
+        code: Rc::new(scope_code(items, false)),
     });
     ModItem {
         attrs: ItemAttrs::of(&item.attrs),

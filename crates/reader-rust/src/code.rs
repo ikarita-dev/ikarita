@@ -1,0 +1,293 @@
+//! What the relations need from the code of one scope (04c): the code of
+//! a file without the inline modules in it, or the body of one inline
+//! module. A scope holds its `use` paths, the other paths with two names
+//! or more, the binding calls and, at the top of a file, the items
+//! `extern crate x as y;`. The paths inside attributes, in a visibility
+//! and inside a macro call are not visited, and no test item is visited.
+
+use syn::visit::{self, Visit};
+use syn::{
+    Attribute, Expr, ExprMethodCall, ImplItem, Item, ItemMod, ItemUse, Lit, Path, TraitItem,
+    UseTree, VisRestricted,
+};
+
+use ikarita_model::StoreKind;
+
+use crate::attrs::{is_test_item, line};
+use crate::source::unraw;
+
+/// A path as the text writes it, with the line of its place.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct CodePath {
+    /// True for a path that starts with `::`.
+    pub leading_colon: bool,
+    /// The names, without a `r#` prefix.
+    pub segments: Vec<String>,
+    pub line: u32,
+}
+
+/// One path of a `use` item, with the alias that it gives (04c).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct UsePath {
+    pub path: CodePath,
+    /// The last name, or the name after `as`; `None` for a glob and for
+    /// `as _`.
+    pub alias: Option<String>,
+}
+
+/// One call `<receiver>.<method>(<one argument>)` of a binding method.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct BindingCall {
+    pub kind: StoreKind,
+    /// The text of the literal; `None` when the argument is not a string
+    /// literal.
+    pub name: Option<String>,
+    /// The line of the literal, or of the name of the method when the
+    /// argument is not a string literal.
+    pub line: u32,
+}
+
+/// The code of one scope, in source order.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub(crate) struct ScopeCode {
+    pub uses: Vec<UsePath>,
+    pub paths: Vec<CodePath>,
+    pub bindings: Vec<BindingCall>,
+    /// `extern crate x as y;` at the top level of a file: (x, y).
+    pub externs: Vec<(String, String)>,
+    /// Each `mod x { … }` inside a function body or a block: its code is
+    /// code of the module, but its `use` items form an alias table of
+    /// their own (04c).
+    pub inner: Vec<ScopeCode>,
+}
+
+/// The binding methods of `worker::Env` and their kinds (04c).
+const BINDING_METHODS: [(&str, StoreKind); 5] = [
+    ("d1", StoreKind::D1),
+    ("bucket", StoreKind::R2),
+    ("kv", StoreKind::Kv),
+    ("queue", StoreKind::Queue),
+    ("durable_object", StoreKind::DurableObject),
+];
+
+/// The code of a list of items of one scope. A `mod` item at this level
+/// is not visited: it is a module of the tree with a scope of its own, or
+/// a module with no part. `top` is true for the items of a file.
+pub(crate) fn scope_code(items: &[Item], top: bool) -> ScopeCode {
+    let mut collector = Collector::default();
+    for item in items {
+        match item {
+            Item::Mod(_) => {}
+            Item::ExternCrate(extern_crate) if top && !is_test_item(&extern_crate.attrs) => {
+                if let Some((_, alias)) = &extern_crate.rename {
+                    collector.code.externs.push((
+                        unraw(&extern_crate.ident.to_string()),
+                        unraw(&alias.to_string()),
+                    ));
+                }
+            }
+            other => collector.visit_item(other),
+        }
+    }
+    collector.code
+}
+
+#[derive(Default)]
+struct Collector {
+    code: ScopeCode,
+}
+
+/// The attributes of an item, for the test of a test item.
+fn item_attrs(item: &Item) -> &[Attribute] {
+    match item {
+        Item::Const(item) => &item.attrs,
+        Item::Enum(item) => &item.attrs,
+        Item::ExternCrate(item) => &item.attrs,
+        Item::Fn(item) => &item.attrs,
+        Item::ForeignMod(item) => &item.attrs,
+        Item::Impl(item) => &item.attrs,
+        Item::Macro(item) => &item.attrs,
+        Item::Mod(item) => &item.attrs,
+        Item::Static(item) => &item.attrs,
+        Item::Struct(item) => &item.attrs,
+        Item::Trait(item) => &item.attrs,
+        Item::TraitAlias(item) => &item.attrs,
+        Item::Type(item) => &item.attrs,
+        Item::Union(item) => &item.attrs,
+        Item::Use(item) => &item.attrs,
+        _ => &[],
+    }
+}
+
+fn impl_item_attrs(item: &ImplItem) -> &[Attribute] {
+    match item {
+        ImplItem::Const(item) => &item.attrs,
+        ImplItem::Fn(item) => &item.attrs,
+        ImplItem::Type(item) => &item.attrs,
+        ImplItem::Macro(item) => &item.attrs,
+        _ => &[],
+    }
+}
+
+fn trait_item_attrs(item: &TraitItem) -> &[Attribute] {
+    match item {
+        TraitItem::Const(item) => &item.attrs,
+        TraitItem::Fn(item) => &item.attrs,
+        TraitItem::Type(item) => &item.attrs,
+        TraitItem::Macro(item) => &item.attrs,
+        _ => &[],
+    }
+}
+
+impl<'ast> Visit<'ast> for Collector {
+    // The paths inside attributes and derive lists are not visited (04c).
+    fn visit_attribute(&mut self, _: &'ast Attribute) {}
+
+    fn visit_vis_restricted(&mut self, _: &'ast VisRestricted) {}
+
+    fn visit_item(&mut self, item: &'ast Item) {
+        if !is_test_item(item_attrs(item)) {
+            visit::visit_item(self, item);
+        }
+    }
+
+    fn visit_impl_item(&mut self, item: &'ast ImplItem) {
+        if !is_test_item(impl_item_attrs(item)) {
+            visit::visit_impl_item(self, item);
+        }
+    }
+
+    fn visit_trait_item(&mut self, item: &'ast TraitItem) {
+        if !is_test_item(trait_item_attrs(item)) {
+            visit::visit_trait_item(self, item);
+        }
+    }
+
+    fn visit_item_mod(&mut self, item: &'ast ItemMod) {
+        // Only a `mod` item inside a body comes here: the `mod` items of
+        // the scope itself are not visited.
+        if let Some((_, items)) = &item.content {
+            let mut inner = Collector::default();
+            for inside in items {
+                inner.visit_item(inside);
+            }
+            self.code.inner.push(inner.code);
+        }
+    }
+
+    fn visit_item_use(&mut self, item: &'ast ItemUse) {
+        let mut prefix = Vec::new();
+        expand(
+            &item.tree,
+            item.leading_colon.is_some(),
+            &mut prefix,
+            &mut self.code.uses,
+        );
+    }
+
+    fn visit_path(&mut self, path: &'ast Path) {
+        let leading_colon = path.leading_colon.is_some();
+        if leading_colon || path.segments.len() >= 2 {
+            let first = match (&path.leading_colon, path.segments.first()) {
+                (Some(colon), _) => line(colon.spans[0].start().line),
+                (None, Some(segment)) => line(segment.ident.span().start().line),
+                (None, None) => 0,
+            };
+            self.code.paths.push(CodePath {
+                leading_colon,
+                segments: path
+                    .segments
+                    .iter()
+                    .map(|segment| unraw(&segment.ident.to_string()))
+                    .collect(),
+                line: first,
+            });
+        }
+        visit::visit_path(self, path);
+    }
+
+    fn visit_expr_method_call(&mut self, call: &'ast ExprMethodCall) {
+        let method = call.method.to_string();
+        let kind = BINDING_METHODS
+            .iter()
+            .find(|(name, _)| *name == method)
+            .map(|(_, kind)| *kind);
+        if let (Some(kind), 1) = (kind, call.args.len()) {
+            let literal = call.args.first().and_then(|argument| match argument {
+                Expr::Lit(literal) => match &literal.lit {
+                    Lit::Str(text) => Some((text.value(), line(text.span().start().line))),
+                    _ => None,
+                },
+                _ => None,
+            });
+            self.code.bindings.push(match literal {
+                Some((name, at)) => BindingCall {
+                    kind,
+                    name: Some(name),
+                    line: at,
+                },
+                None => BindingCall {
+                    kind,
+                    name: None,
+                    line: line(call.method.span().start().line),
+                },
+            });
+        }
+        visit::visit_expr_method_call(self, call);
+    }
+}
+
+/// The paths of a `use` tree (04c): `use a::{b, c::d, self};` gives
+/// `a::b`, `a::c::d` and `a`; `use a::b::*;` gives `a::b`; `use a::b as
+/// c;` gives `a::b`. The line of a path is the line of its last name.
+fn expand(tree: &UseTree, leading_colon: bool, prefix: &mut Vec<String>, out: &mut Vec<UsePath>) {
+    let mut push = |segments: Vec<String>, alias: Option<String>, at: usize| {
+        if !segments.is_empty() {
+            out.push(UsePath {
+                path: CodePath {
+                    leading_colon,
+                    segments,
+                    line: line(at),
+                },
+                alias: alias.filter(|alias| alias != "_"),
+            });
+        }
+    };
+    match tree {
+        UseTree::Path(inner) => {
+            prefix.push(unraw(&inner.ident.to_string()));
+            expand(&inner.tree, leading_colon, prefix, out);
+            prefix.pop();
+        }
+        UseTree::Name(name) => {
+            let text = unraw(&name.ident.to_string());
+            let at = name.ident.span().start().line;
+            if text == "self" {
+                push(prefix.clone(), prefix.last().cloned(), at);
+            } else {
+                let mut segments = prefix.clone();
+                segments.push(text.clone());
+                push(segments, Some(text), at);
+            }
+        }
+        UseTree::Rename(rename) => {
+            let text = unraw(&rename.ident.to_string());
+            let alias = unraw(&rename.rename.to_string());
+            let at = rename.ident.span().start().line;
+            let mut segments = prefix.clone();
+            if text != "self" {
+                segments.push(text);
+            }
+            push(segments, Some(alias), at);
+        }
+        UseTree::Glob(glob) => push(prefix.clone(), None, glob.star_token.spans[0].start().line),
+        UseTree::Group(group) => {
+            for item in &group.items {
+                expand(item, leading_colon, prefix, out);
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;

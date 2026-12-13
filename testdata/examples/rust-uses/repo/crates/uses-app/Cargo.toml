@@ -1,0 +1,9 @@
+[package]
+name = "uses-app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+uses-core = { path = "../uses-core" }
+uses_util = { path = "../uses_util" }
+store = { package = "uses-store", path = "../uses-store" }

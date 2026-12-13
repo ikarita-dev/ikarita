@@ -176,7 +176,53 @@
       ]
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "crate:shop-api",
+      "to": "crate:shop-core",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-api/Cargo.toml",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:shop-api",
+      "to": "crate:shop-store",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-api/Cargo.toml",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:shop-api",
+      "to": "crate:shop-util",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-api/Cargo.toml",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
   "notLookedFor": [
     {
       "text": "Cargo packages under a workspace that does not include them",
