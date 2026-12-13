@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T22:57:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:14:24+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -113,12 +113,12 @@ Before its first other git call, a command that needs a repository runs
   lines, each with two spaces at the start: the standard error of `cargo`,
   `go` or `git`, at most 20 lines, then `  … <n> more lines` when there
   are more. A warning is one line, and the command goes on.
-- **Characters that cannot be printed.** In each line on standard error,
-  each `message` and detail of JSON and each path of a line of the text
-  output, each control character and each other character that cannot be
-  printed is its escape of Rust's `str::escape_debug` for a character that
-  is not the first (`\n`, `\t`, `\u{1b}`, `\u{202e}`); a detail line keeps
-  its tabs; `\`, `"` and `'` stay. A path in another JSON value is exact.
+- **Escapes.** In each line on standard error, each `message` and detail
+  of JSON and each path of a line of the text output, the C0 and C1
+  controls, DEL, U+2028, U+2029, U+061C, U+200E, U+200F, U+202A–U+202E and
+  U+2066–U+2069 are their escape of Rust's `char::escape_debug` (`\n`,
+  `\t`, `\u{1b}`, `\u{202e}`). Each other character stays; a detail line
+  keeps its tabs. A path in another JSON value is exact.
 - The exact text of each message is in
   [The commands: JSON and messages](/spec/10d-commands-output.md). The
   messages are in English. A number has no separator of thousands.

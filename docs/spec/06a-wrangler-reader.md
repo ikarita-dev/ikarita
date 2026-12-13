@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: files, parse and fields"
 description: "How the Wrangler reader of ikarita v0 finds the Wrangler files, parses TOML, JSON and JSONC with lines, which keys it reads for each kind of data store, its errors, what it does not read, and its example repositories."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:43:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:14:24+09:00" }
 ---
 
 This file is the first of two files on the Wrangler reader. The Wrangler
@@ -73,7 +73,7 @@ into a line.
    Wrangler file has a few KB. The file must be UTF-8. The reader removes
    one byte order mark (EF BB BF) at the start. A file that is not valid
    UTF-8 gives `BrokenManifest`. A file that the system cannot read gives
-   the error `Internal` (03a): the file is in the list of the tree.
+   the error `ReadFailed` (03a): the file is in the list of the tree.
 2. **TOML** (`wrangler.toml`). The reader parses TOML 1.0 with the crate
    `toml_edit` (`MIT OR Apache-2.0`), in its form that keeps the span of
    each key and value. It is the same crate that the Rust reader uses for
@@ -152,8 +152,8 @@ its environments set.
 
 # Errors
 
-A Wrangler file that the reader cannot read gives `BrokenManifest`, and
-the tool stops with no map (D59; see
+A Wrangler file that the reader cannot parse or use gives
+`BrokenManifest`, and the tool stops with no map (D59; see
 [The reader boundary](/spec/03a-reader-boundary.md)). The same is true for
 a file that parses but has a key that the reader reads with a value of the
 wrong type, or with a required field missing (D134).

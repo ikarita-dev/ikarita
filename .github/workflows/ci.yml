@@ -67,7 +67,10 @@ jobs:
       # test of the commands with no network needs one (16b).
       - name: Allow the namespaces of a user
         if: runner.os == 'Linux'
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+        run: |
+          if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
       - run: cargo test --locked
 
   # The tests of the commands with the oldest git that the tool supports
@@ -110,7 +113,10 @@ jobs:
       # test of the commands with no network needs one (16b).
       - name: Allow the namespaces of a user
         if: runner.os == 'Linux'
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+        run: |
+          if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
       - run: cargo test --locked --test commands
       - run: cargo test --locked -p ikarita-git
 

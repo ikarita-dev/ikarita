@@ -53,15 +53,14 @@ impl Repository {
         Ok(Repository { git, root, paths })
     }
 
-    /// True when git ignores the path (from the root), which is not in
-    /// the list of the working folder.
+    /// The paths (from the root) that git ignores, of the list.
     ///
     /// # Errors
     ///
     /// `git-failed`.
-    pub fn ignores(&self, path: &str) -> Result<bool, ErrorMessage> {
+    pub fn ignored(&self, paths: &[String]) -> Result<Vec<String>, ErrorMessage> {
         self.git
-            .ignores(&self.root, path)
+            .ignored(&self.root, paths)
             .map_err(|error| of_git(&error))
     }
 

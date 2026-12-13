@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T22:57:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:14:24+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -243,7 +243,7 @@ prints one line and lets the commit pass with the old map (D73).
 | Error | When |
 | --- | --- |
 | `MissingCommand` | A reader needs `cargo` or `go`, and the command is not found (D59). `neededFor` names the `Cargo.toml` or `go.mod` that needs it. |
-| `BrokenManifest` | A `Cargo.toml`, a `go.mod` or a Wrangler file cannot be read: it is not valid, `cargo metadata` or `go list -m` refuses it, or a Wrangler file has a value that the reader cannot use (see [The Wrangler reader](/spec/06a-wrangler-reader.md)). The list of parts would be wrong. |
+| `BrokenManifest` | A `Cargo.toml`, a `go.mod` or a Wrangler file cannot be parsed or used: it is not valid, `cargo metadata` or `go list -m` refuses it, or a Wrangler file has a value that the reader cannot use (see [The Wrangler reader](/spec/06a-wrangler-reader.md)). The list of parts would be wrong. |
 | `ReadFailed` | A file of the tree that the reader reads itself cannot be read (for example its permissions). `message` is the message of the system. The tool gives the error `read-failed` of [The commands: output and messages](/spec/10d-commands-output.md). |
 | `CommandFailed` | `cargo` or `go` fails for a different reason: its output is not valid JSON, it does not stop in 60 seconds, it cannot start or be waited for, or a call after the first fails. `command` is exactly `cargo metadata`, `go list -m` or `go list`. `folder` is the folder of the run, relative to the root (`.` for the root). |
 | `SameStableName` | Two parts get the same stable name (see [The stable names](/spec/02d-stable-names.md)). `places` holds the `code` place of each of these parts, sorted. |

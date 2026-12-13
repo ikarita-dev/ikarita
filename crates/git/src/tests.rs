@@ -258,3 +258,11 @@ fn a_failed_call_gives_its_first_line_and_a_slow_call_its_limit() {
         })
     );
 }
+
+#[test]
+fn a_quoted_path_of_git() {
+    use super::unquoted;
+    assert_eq!(unquoted(b"docs/a.md"), b"docs/a.md");
+    assert_eq!(unquoted(b"\"a\\nb\\t\\\"c\\\\\""), b"a\nb\t\"c\\");
+    assert_eq!(unquoted(b"\"\\303\\251\\033\""), "é\x1b".as_bytes());
+}

@@ -72,18 +72,31 @@ pub fn map_now(
     Ok((made, files))
 }
 
-/// The warning `map-folder-ignored` (10d) when git ignores the README
-/// of the map: then the map cannot be committed, and `check` does not see
-/// it. A README in the list of the working folder is not ignored, so git
-/// runs only when it is not in the list.
+/// The warning `map-folder-ignored` (10d) when git ignores a map file:
+/// then the map cannot be committed, and `check` does not see it. It
+/// names the first such path. A path in the list of the working folder is
+/// not ignored, so git runs (one call) only for the map files that are
+/// not in the list.
 ///
 /// # Errors
 ///
 /// `git-failed`.
-pub fn warn_when_ignored(repository: &Repository, output: &mut Output) -> Result<(), ErrorMessage> {
-    let readme = readme_path();
-    if !repository.paths.contains(&readme) && repository.ignores(&readme)? {
-        output.warning(map_folder_ignored());
+pub fn warn_when_ignored(
+    repository: &Repository,
+    files: &[MapFile],
+    output: &mut Output,
+) -> Result<(), ErrorMessage> {
+    let mut absent: Vec<String> = files
+        .iter()
+        .map(|file| format!("{}{}", prefix(), file.path))
+        .filter(|path| repository.paths.binary_search(path).is_err())
+        .collect();
+    if absent.is_empty() {
+        return Ok(());
+    }
+    absent.sort();
+    if let Some(first) = repository.ignored(&absent)?.into_iter().min() {
+        output.warning(map_folder_ignored(&first));
     }
     Ok(())
 }

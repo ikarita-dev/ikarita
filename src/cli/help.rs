@@ -82,8 +82,8 @@ Fail when docs/{NAME}/ is not the map of the code.
 Usage: {NAME} check [--json]
 
 Makes the map of the working folder in memory and compares it with the
-files in docs/{NAME}/, byte for byte. Writes nothing. CI runs it at each
-push and each pull request.
+files in docs/{NAME}/, byte for byte. Writes nothing. Run it in CI at
+each push and each pull request.
 
 Options:
   --json      Print the result as one JSON document

@@ -34,7 +34,7 @@ pub(crate) struct ReadPackage {
 ///
 /// # Errors
 ///
-/// `Internal` when a file of the list cannot be read.
+/// `ReadFailed` when a file of the list cannot be read.
 pub(crate) fn read_package(
     parser: &mut GoParser,
     root: &Path,
@@ -46,8 +46,9 @@ pub(crate) fn read_package(
     let mut broken = Vec::new();
     let mut second = Vec::new();
     for path in &package.built {
-        let bytes = std::fs::read(root.join(path)).map_err(|error| ReaderError::Internal {
-            message: format!("{path} cannot be read: {error}"),
+        let bytes = std::fs::read(root.join(path)).map_err(|error| ReaderError::ReadFailed {
+            path: path.clone(),
+            message: error.to_string(),
         })?;
         match parser.parse_with_tree(&bytes) {
             None => broken.push(path.clone()),

@@ -46,6 +46,56 @@ pub struct Plan {
     pub deletes: Vec<String>,
     /// Each foreign file of the folder, sorted by path.
     pub foreign: Vec<String>,
+    /// Each file of the tree that is a map file with other letter case,
+    /// and that map file (`case_aliases`), sorted.
+    pub aliases: Vec<(String, String)>,
+}
+
+/// The files of the tree (`listed`) that are a map file (`map_paths`,
+/// from the root) with other letter case on a disk that ignores the
+/// letter case (10b, step 5), with that map file. A path is such an alias
+/// when it differs from the map file only in the case of its name, and
+/// the listing of their folder does not have the exact name of one of
+/// them: on such a disk the two names are one entry. On a disk that
+/// keeps the case, both names are in the listing, and they are two files.
+#[must_use]
+pub fn case_aliases(
+    root: &Path,
+    map_paths: &[String],
+    listed: &[FolderFile],
+) -> Vec<(String, String)> {
+    let by_case: BTreeMap<String, &String> = map_paths
+        .iter()
+        .map(|path| (path.to_lowercase(), path))
+        .collect();
+    let mut listings: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    let mut exact = |path: &str| {
+        let (folder, name) = path.rsplit_once('/').unwrap_or(("", path));
+        listings
+            .entry(folder.to_owned())
+            .or_insert_with(|| {
+                fs::read_dir(root.join(folder))
+                    .map(|entries| {
+                        entries
+                            .flatten()
+                            .filter_map(|entry| entry.file_name().into_string().ok())
+                            .collect()
+                    })
+                    .unwrap_or_default()
+            })
+            .contains(name)
+    };
+    let mut aliases = Vec::new();
+    for file in listed {
+        let Some(map_path) = by_case.get(&file.path.to_lowercase()) else {
+            continue;
+        };
+        if **map_path != file.path && (!exact(&file.path) || !exact(map_path)) {
+            aliases.push((file.path.clone(), (*map_path).clone()));
+        }
+    }
+    aliases.sort();
+    aliases
 }
 
 /// The path from the root of a map file.
@@ -93,17 +143,14 @@ pub fn plan(
         }
         actions.insert(path, action);
     }
-    // The device and the inode of each map file that is on the disk: on a
-    // disk that ignores the letter case, `Readme.md` of the index is the
-    // file `README.md`, and a delete of it would delete the map file.
-    let kept: BTreeSet<(u64, u64)> = actions
-        .keys()
-        .filter_map(|path| identity(root, path))
-        .collect();
+    // On a disk that ignores the letter case, `Readme.md` of the index is
+    // the file `README.md`: a delete of it would delete the map file.
+    let map_paths: Vec<String> = actions.keys().cloned().collect();
+    plan.aliases = case_aliases(root, &map_paths, listed);
     let mut deletes = BTreeSet::new();
     for file in listed {
         if actions.contains_key(&file.path)
-            || identity(root, &file.path).is_some_and(|id| kept.contains(&id))
+            || plan.aliases.iter().any(|(alias, _)| *alias == file.path)
         {
             continue;
         }
@@ -122,15 +169,6 @@ pub fn plan(
     plan.foreign.sort();
     plan.actions = actions.into_iter().collect();
     Ok(plan)
-}
-
-/// The device and the inode of the file at the path (from the root), with
-/// no link followed; `None` when nothing is there.
-fn identity(root: &Path, path: &str) -> Option<(u64, u64)> {
-    use std::os::unix::fs::MetadataExt;
-    fs::symlink_metadata(root.join(path))
-        .ok()
-        .map(|meta| (meta.dev(), meta.ino()))
 }
 
 /// The check 2 of the safety rule for the path of one map file: each

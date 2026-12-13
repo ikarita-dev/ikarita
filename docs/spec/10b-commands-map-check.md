@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T22:57:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:14:24+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -44,10 +44,13 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
 5. Make the map files and compare each with the folder
    ([The committed map](/spec/09a-committed-map.md)): each map file is
    `new` (no file at its path), `changed` (other bytes) or `unchanged`;
-   each file of ikarita that is not a map file is `deleted`, except a
-   file that is one of the map files under another name (the same device
-   and inode; on a disk that ignores the letter case, `Readme.md` is
-   `README.md`): it is never deleted. The checks 1
+   each file of ikarita that is not a map file is `deleted` (also a hard
+   link to a map file), except an **alias**: a path that differs from a
+   map file only in the letter case of its name, when the listing of
+   their folder lacks the exact name of one of them (on a disk that
+   ignores the case, `Readme.md` is `README.md`). An alias is never
+   deleted; `map` and `check` give the warning `map-file-case` for it,
+   with the `git mv -f` that repairs the index. The checks 1
    and 2 of the safety rule of `09a` stop the command with
    `map-folder-blocked`, exit 2, before any write.
 6. With `--dry-run`, stop here and print. The command writes nothing: no
@@ -112,9 +115,10 @@ paragraph `The first map of a repository …`. The test of the help leaves
 this paragraph out when `ikarita help hook` is a usage error.
 
 Standard error has the warning `foreign-file` of each foreign file of
-`09a`, the warning `map-folder-ignored` when git ignores the README of
-the map ([The commands: JSON and messages](/spec/10d-commands-output.md);
-`check` gives it too), the lines of the setup and of the repair of `11b`, the warnings
+`09a`, the warnings `map-file-case` (step 5) and `map-folder-ignored`
+(git ignores a map file) of
+[The commands: JSON and messages](/spec/10d-commands-output.md), which
+`check` gives too, the lines of the setup and of the repair of `11b`, the warnings
 `hooks-missing` of the check of the hooks (D121), and the notes of steps
 9 and 10.
 
@@ -218,8 +222,8 @@ Fail when docs/ikarita/ is not the map of the code.
 Usage: ikarita check [--json]
 
 Makes the map of the working folder in memory and compares it with the
-files in docs/ikarita/, byte for byte. Writes nothing. CI runs it at each
-push and each pull request.
+files in docs/ikarita/, byte for byte. Writes nothing. Run it in CI at
+each push and each pull request.
 
 Options:
   --json      Print the result as one JSON document

@@ -14,7 +14,7 @@ use super::{
 use crate::compare::{Action, plan};
 use crate::errors::ErrorMessage;
 use crate::folder::{listed, temporary_on_disk};
-use crate::messages::{foreign_file, map_folder_blocked, tool_older, write_failed};
+use crate::messages::{foreign_file, map_file_case, map_folder_blocked, tool_older, write_failed};
 use crate::output::{Warning, json_document};
 use crate::repository::Repository;
 use crate::version::{Rule, rule};
@@ -77,7 +77,10 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
     for path in &plan.foreign {
         run.output.warning(foreign_file(path));
     }
-    warn_when_ignored(&repository, run.output)?;
+    for (alias, path) in &plan.aliases {
+        run.output.warning(map_file_case(alias, path));
+    }
+    warn_when_ignored(&repository, &files, run.output)?;
     if !dry_run {
         write(root, &plan)?;
     }

@@ -217,13 +217,25 @@ pub fn map_older(map: &str, tool: &str) -> Notice {
     }
 }
 
-/// The warning `map-folder-ignored`: git ignores the README of the map.
+/// The warning `map-folder-ignored`: git ignores a map file, the path.
 #[must_use]
-pub fn map_folder_ignored() -> Notice {
+pub fn map_folder_ignored(path: &str) -> Notice {
     Notice {
         code: "map-folder-ignored",
         message: format!(
-            "git ignores docs/{NAME}/, so the map cannot be committed and \"{NAME} check\" does not see it. Remove the rule that \"git check-ignore -v docs/{NAME}/README.md\" shows."
+            "git ignores {path}, so the map cannot be committed and \"{NAME} check\" does not see it. Remove the rule that \"git check-ignore -v {path}\" shows."
+        ),
+    }
+}
+
+/// The warning `map-file-case`: a file of the tree is a map file with
+/// other letter case (10b, step 5).
+#[must_use]
+pub fn map_file_case(alias: &str, path: &str) -> Notice {
+    Notice {
+        code: "map-file-case",
+        message: format!(
+            "{alias} is the map file {path} with other letter case. Run \"git mv -f {alias} {path}\", then commit."
         ),
     }
 }
