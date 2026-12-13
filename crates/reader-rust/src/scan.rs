@@ -20,6 +20,11 @@ pub(crate) fn mod_items(text: &str) -> Option<Vec<ModItem>> {
     Some(scan(stream, true))
 }
 
+/// The `mod` items of a token stream.
+pub(crate) fn mod_items_of(stream: TokenStream) -> Vec<ModItem> {
+    scan(stream, true)
+}
+
 /// The attributes and the visibility that are before a `mod` item.
 #[derive(Default)]
 struct Before {

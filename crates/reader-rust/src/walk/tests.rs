@@ -220,7 +220,8 @@ fn a_chain_of_a_thousand_path_files_does_not_recurse() {
         })
         .ok()
         .and_then(|handle| handle.join().ok());
-    assert_eq!(found, Some(999));
+    // The walk goes on below the deepest level, with no more parts.
+    assert_eq!(found, Some(MODULE_DEPTH));
 }
 
 #[test]
@@ -259,57 +260,78 @@ fn a_test_file_with_a_syntax_error_gives_no_entry() {
     assert_eq!(errors, ["src/broken.rs"]);
 }
 
-/// Walks one root file on the large stack: the number of occurrences, and
-/// true when the file counts as a file with a syntax error.
-fn walk_on_large_stack(text: String) -> (usize, bool) {
+#[test]
+fn a_module_below_the_deepest_level_is_no_part_and_its_code_counts_for_the_level_above() {
+    // 70 nested inline modules, and a module with its own file at the
+    // bottom.
+    let text = format!(
+        "{}mod tail;\nfn bottom() {{}}\n{}",
+        "pub mod a {\n".repeat(70),
+        "}\n".repeat(70)
+    );
+    // The parse of 70 nested modules needs the large stack in a debug
+    // build.
     ikarita_model::on_large_stack("test", crate::stack::STACK, move || {
-        let files = BTreeSet::from(["src/lib.rs".to_owned()]);
-        let mut sources = Sources::from_texts(&[("src/lib.rs", text.as_str())]);
+        let tail = format!("src/{}tail.rs", "a/".repeat(70));
+        let files = BTreeSet::from(["src/lib.rs".to_owned(), tail.clone()]);
+        let mut sources = Sources::from_texts(&[
+            ("src/lib.rs", text.as_str()),
+            (tail.as_str(), "fn tail() {}\n"),
+        ]);
         let mut walker = Walker::new(&files, &mut sources);
-        let found = walker.target("src/lib.rs").len();
-        (found, !walker.syntax_errors.is_empty())
+        let found = walker.target("src/lib.rs");
+        assert_eq!(found.len(), MODULE_DEPTH);
+        let deepest = found.last().expect("a module").module;
+        assert_eq!(walker.ids.segments(deepest).len(), MODULE_DEPTH);
+        // One entry, at the `mod` item of level 65.
+        assert_eq!(
+            walker.not_looked_for,
+            [NotLookedFor {
+                text: TOO_DEEP.to_owned(),
+                place: Some(Place::line("src/lib.rs", 65)),
+            }]
+        );
+        // The code of the 6 inline modules below, and of the file, counts
+        // for the deepest module.
+        let below: Vec<&str> = walker
+            .scopes
+            .iter()
+            .filter(|scope| scope.module == deepest)
+            .map(|scope| scope.file.as_str())
+            .collect();
+        assert_eq!(below.len(), 1 + 6 + 1);
+        assert_eq!(below.last(), Some(&tail.as_str()));
     })
-    .expect("the thread starts")
+    .expect("the thread starts");
 }
 
 #[test]
-fn deep_files_under_the_limits_finish_on_the_large_stack() {
-    let bangs = format!(
-        "fn f(){{ let x = {}a; }}\nmod after {{}}\n",
-        "!".repeat(1_000)
+fn a_chain_of_path_files_stops_making_parts_at_the_deepest_level() {
+    let mut texts: Vec<(String, String)> = (0..100)
+        .map(|at| {
+            (
+                format!("src/m{at}.rs"),
+                format!("#[path = \"m{}.rs\"]\npub mod m;\n", at + 1),
+            )
+        })
+        .collect();
+    texts.push((
+        "src/lib.rs".to_owned(),
+        "#[path = \"m0.rs\"]\npub mod m;\n".to_owned(),
+    ));
+    let texts: Vec<(&str, &str)> = texts
+        .iter()
+        .map(|(a, b)| (a.as_str(), b.as_str()))
+        .collect();
+    let (found, _, entries) = walk(&texts, "src/lib.rs");
+    assert_eq!(found.len(), MODULE_DEPTH);
+    // One entry: the last file names a file that does not exist, but
+    // below the deepest level the walk gives no other entry.
+    assert_eq!(
+        entries,
+        [NotLookedFor {
+            text: TOO_DEEP.to_owned(),
+            place: Some(Place::line("src/m63.rs", 2)),
+        }]
     );
-    let nested = format!("{}{}", "mod a {\n".repeat(3_000), "}\n".repeat(3_000));
-    let generics = format!(
-        "type T = {}u8{};\nmod after {{}}\n",
-        "Vec<".repeat(3_900),
-        ">".repeat(3_900)
-    );
-    for (text, count) in [(bangs, 1), (nested, 3_000), (generics, 1)] {
-        assert_eq!(walk_on_large_stack(text), (count, false));
-    }
-}
-
-#[test]
-fn each_hostile_form_is_a_file_with_a_syntax_error_and_never_aborts() {
-    // Each size is above the measured overflow of its form (see the guard).
-    let n = 120_000;
-    let forms = [
-        format!("fn f() {}{}", "{".repeat(n), "}".repeat(n)),
-        format!("fn f() {{ let x = {}a{}; }}", "(".repeat(n), ")".repeat(n)),
-        format!("fn f() {{ let x = {}a{}; }}", "[".repeat(n), "]".repeat(n)),
-        format!("{}{}", "mod a {".repeat(n), "}".repeat(n)),
-        format!("type T = {}u8{};", "Vec<".repeat(n), ">".repeat(n)),
-        format!("type T = {}u8;", "&".repeat(n)),
-        format!("fn f() {{ let x = {}a; }}", "!".repeat(n * 3)),
-        format!("fn f() {{ let x = {}a; }}", "- ".repeat(n * 3)),
-        format!("fn f() {{ {}a; }}", "return ".repeat(n)),
-        format!("fn f() {{ let x = {}a; }}", "|x| ".repeat(n)),
-        format!("fn f() {{ {}a; }}", "a = ".repeat(n * 2)),
-        format!("#[doc = {}1{}]\nmod a;\n", "(".repeat(n), ")".repeat(n)),
-    ];
-    for form in forms {
-        let start: String = form.chars().take(30).collect();
-        let (_, error) = walk_on_large_stack(form);
-        assert!(error, "{start}");
-    }
 }

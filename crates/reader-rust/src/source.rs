@@ -207,12 +207,19 @@ pub(crate) fn parse_full(bytes: &[u8]) -> (SourceFile, Option<syn::File>) {
     let Ok(tokens) = TokenStream::from_str(text) else {
         return broken();
     };
-    let parsed = if guard::too_deep(tokens) {
-        None
-    } else {
-        syn::parse_file(text).ok()
-    };
-    match parsed {
+    if guard::too_deep(tokens.clone()) {
+        // The token scan reads the same tokens: no second token stream.
+        let made = SourceFile {
+            syntax_error: true,
+            inner_docs: Vec::new(),
+            items: scan::mod_items_of(tokens),
+            code: Rc::default(),
+        };
+        return (made, None);
+    }
+    // `syn` makes its own tokens: these are not kept during the parse.
+    drop(tokens);
+    match syn::parse_file(text).ok() {
         Some(file) => {
             let made = SourceFile {
                 syntax_error: false,
