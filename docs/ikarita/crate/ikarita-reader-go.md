@@ -52,7 +52,7 @@ flowchart TB
 
 ## Inside
 
-This level has 12 parts inside, 1 related part outside and 24 relations.
+This level has 13 parts inside, 1 related part outside and 25 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -65,7 +65,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-reader-go::package`](ikarita-reader-go/package.md) · The parts of the Go reader (05a, "Go modules", "Go packages", "The files of each part", "A file that does not parse"; 05b, "Descriptions" and "Tags"). · uses 5, used by 2
+- [module `ikarita-reader-go::package`](ikarita-reader-go/package.md) · The parts of the Go reader (05a, "Go modules", "Go packages", "The files of each part", "A file that does not parse"; 05b, "Descriptions" and "Tags"). · uses 6, used by 2
 - [module `ikarita-reader-go::relations`](ikarita-reader-go/relations.md) · The relations of the Go reader (05b, "Relations"): the import table, one fact `go-import` for each pair and file with the lowest line, and the imports of an ambiguous path. · uses 2, used by 1
 
 ### Row 3
@@ -81,3 +81,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-go::literal`](ikarita-reader-go/literal.md) · The value of a Go string literal (05a, "Rules for the whole reader"): an `interpreted_string_literal` or a `raw_string_literal`, decoded by the rules of Go. · uses 0, used by 2
 - [module `ikarita-reader-go::paths`](ikarita-reader-go/paths.md) · The paths of the Go reader (05a, "How the reader finds its files"): the skipped paths, the candidates and the joins of folders. · uses 0, used by 2
 - [module `ikarita-reader-go::tags`](ikarita-reader-go/tags.md) · The tags of a Go package (05b, "Tags"): the one fixed list of module path families of important third-party Go modules, and their tags. · uses 0, used by 3
+- [module `ikarita-reader-go::tokens`](ikarita-reader-go/tokens.md) · The count of the tokens of a Go file before its parse (05a, "Rules for the whole reader"): a linear scan that never counts fewer tokens than Go has, so that tree-sitter never gets a file of too many tokens. · uses 0, used by 1
