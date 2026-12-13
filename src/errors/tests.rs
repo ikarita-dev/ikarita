@@ -1,10 +1,10 @@
 //! The messages of the errors that stop the core (10d), which
-//! `expected/error.txt` holds.
+//! `expected/error.txt` of an example holds.
 
 use ikarita_core::CoreError;
 use ikarita_model::{Folder, NAME, Place, Program, ReaderError, ReaderId, StableName};
 
-use crate::errors::ErrorMessage;
+use super::ErrorMessage;
 
 fn reader(error: ReaderError) -> ErrorMessage {
     ErrorMessage::of_core(&CoreError::Reader {

@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 use ikarita_core::map_tree;
 use ikarita_model::{CommandRunner, Reader, Tree};
 
-use crate::errors::ErrorMessage;
+use ikarita::errors::ErrorMessage;
 
 /// The expected file of the map data.
 const MAP: &str = "map.json";
@@ -26,19 +26,46 @@ pub enum Outcome {
     Error(String),
 }
 
-/// The readers and the runner of the runs, and whether the test writes
-/// each result over its expected file.
+/// Which expected files the test writes (03b).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Update {
+    /// Compare only.
+    No,
+    /// `=1`: write each result over its expected file that exists, also
+    /// when the result changes from a map to an error or back.
+    Existing,
+    /// `=new`: as `Existing`, and also write the expected files that do
+    /// not exist yet.
+    New,
+}
+
+impl Update {
+    /// The mode of the value of `IKARITA_UPDATE_EXAMPLES`.
+    pub fn from_variable(value: Option<&str>) -> Self {
+        match value {
+            Some("1") => Update::Existing,
+            Some("new") => Update::New,
+            _ => Update::No,
+        }
+    }
+}
+
+/// The readers and the runner of the runs, and the update mode.
 pub struct Run<'a> {
     pub readers: &'a [&'a dyn Reader],
     pub runner: &'a dyn CommandRunner,
-    pub update: bool,
+    pub update: Update,
 }
 
 /// Compares each example of the folder, in byte order of name. Gives one
 /// text for each example that fails. A folder that does not exist has no
-/// example.
+/// example yet (a note); a folder that exists must hold an example.
 pub fn check_folder(folder: &Path, run: &Run) -> Vec<String> {
     let Ok(entries) = fs::read_dir(folder) else {
+        eprintln!(
+            "note: {} does not exist, so no example ran",
+            folder.display()
+        );
         return Vec::new();
     };
     let mut examples: Vec<PathBuf> = entries
@@ -47,6 +74,9 @@ pub fn check_folder(folder: &Path, run: &Run) -> Vec<String> {
         .filter(|path| path.is_dir())
         .collect();
     examples.sort();
+    if examples.is_empty() {
+        return vec![format!("{} exists and has no example", folder.display())];
+    }
     examples
         .iter()
         .filter_map(|example| check_example(example, run).err())
@@ -81,7 +111,22 @@ pub fn check_example(example: &Path, run: &Run) -> Result<(), String> {
         Outcome::Map(json) => (MAP, ERROR, json),
         Outcome::Error(message) => (ERROR, MAP, message),
     };
-    if expected.join(other).exists() {
+    let path = expected.join(file);
+    let other_path = expected.join(other);
+    let current = fs::read_to_string(&path).ok();
+    if run.update != Update::No && (current.is_some() || other_path.exists()) {
+        // The result changed from a map to an error or back: the other
+        // expected file goes, and the new one is written.
+        if other_path.exists() {
+            fs::remove_file(&other_path).map_err(|error| fail(error.to_string()))?;
+        }
+        return if current.as_deref() == Some(bytes.as_str()) {
+            Ok(())
+        } else {
+            write(&path, bytes).map_err(fail)
+        };
+    }
+    if other_path.exists() {
         return Err(fail(match &first {
             Outcome::Map(_) => format!("expected/{ERROR} exists, but the run made a map"),
             Outcome::Error(message) => {
@@ -89,15 +134,14 @@ pub fn check_example(example: &Path, run: &Run) -> Result<(), String> {
             }
         }));
     }
-    let path = expected.join(file);
-    match fs::read_to_string(&path) {
-        Ok(text) if text == *bytes => Ok(()),
-        Ok(_) | Err(_) if run.update => write(&path, bytes).map_err(fail),
-        Ok(text) => Err(fail(format!(
+    match current {
+        Some(text) if text == *bytes => Ok(()),
+        Some(text) => Err(fail(format!(
             "expected/{file} is different:\n{}",
             difference(&text, bytes)
         ))),
-        Err(_) => match &first {
+        None if run.update == Update::New => write(&path, bytes).map_err(fail),
+        None => match &first {
             // A missing expected file is not compared (03b).
             Outcome::Map(_) => Ok(()),
             Outcome::Error(message) => Err(fail(format!(
@@ -185,7 +229,5 @@ pub fn difference(expected: &str, actual: &str) -> String {
     text
 }
 
-// This file is loaded with a path, so its module folder is its own folder.
 #[cfg(test)]
-#[path = "harness/tests.rs"]
 mod tests;

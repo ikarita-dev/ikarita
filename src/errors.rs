@@ -196,3 +196,6 @@ fn joined(places: &[Place]) -> String {
         Some((last, rest)) => format!("{} and {last}", rest.join(", ")),
     }
 }
+
+#[cfg(test)]
+mod tests;
