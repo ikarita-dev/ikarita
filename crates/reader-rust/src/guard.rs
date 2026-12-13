@@ -8,26 +8,25 @@
 //! The count is **monotone**: it never goes down on a guess about the
 //! grammar. The count at a token is the sum, over the open groups `()`
 //! `[]` `{}`, of 1 and the count of the group. In a group, each token that
-//! can make `syn` recurse adds to the count: each operator (`&&` and `||`
-//! add 2), each `<` and `|` (a `>` that closes a `<` adds nothing), and the
-//! words `if`, `match`, `while`, `in`, `let`, `return`, `break`, `yield`,
-//! `box`, `become` and `as`. The count of a group ends with it, because
-//! the recursion of `syn` inside a group ends at its end. In a group the count goes down only where `syn`
-//! is surely back: at `;` to 0, and at `,` to the count after the last `<`
-//! or `|` that can still be open (each `<` and each `|` marks; a `>` takes
-//! off the mark of a `<`; a `|` keeps its mark, because the guard cannot
-//! know which `|` ends the parameters of a closure), or to 0. The count
-//! can be too high, never too low. The differential test is the gate: the
-//! largest count times 4 is at least the depth of the tree of `syn`.
+//! can make `syn` recurse adds to the count: each operator (`&&` adds 2),
+//! each `<` (a `>` that closes a `<` adds nothing), each `|`, and the words
+//! `if`, `match`, `while`, `in`, `let`, `return`, `break`, `yield`, `box`,
+//! `become` and `as`. The count of a group ends with it, because the
+//! recursion of `syn` inside a group ends at its end. In a group the count
+//! goes down only where `syn` is surely back: at `;` to 0, and at `,` to
+//! the count after the last mark that is still open, or to 0. Each `<`
+//! marks, and a `>` takes off its mark. A `|` (each `|` of a joined `||`
+//! or `|=` too, see `punct`) marks as `syn` reads it: the first `|` of the
+//! parameters of a closure marks until the `|` that ends them; a `|` after
+//! an operand (a binary `|` or a `|` of a pattern) does not mark; a `|`
+//! that can be any of them marks until the `;`. The count can be too
+//! high, never too low. The differential test is the gate: the largest
+//! count times 4 is at least the depth of the tree of `syn`.
 //!
-//! Measured with `syn` 3.0.10 in a debug build on the stack of 1 GiB (the
-//! parse, the walk and the visit of the reader): nested generics
-//! `Vec<Vec<…>>` overflow from 21 000 levels, `fn()->fn()->…` from
-//! 29 000, `impl Fn() -> impl Fn() -> …` from 27 000, `&'a &'a …`,
-//! `*const *const …` and `&&…` types from 33 000, nested `{` from 54 000,
-//! `match x { _ => match …` from 68 000, `|x| a + |x| a + …` from 48 000;
-//! each other measured form later. The limit times 4 is 1.3 times below
-//! the lowest of them; the largest count of 42 097 real files is 1 400.
+//! The limit and the margin of the stack: see `DEPTH`. A chain of calls
+//! or indexes (`f()()`, `a[0][0]`) is outside the count (its `.` and `?`
+//! count): `syn` parses it in a loop (`trailer_helper`), and the release
+//! build holds a chain of 8 MiB.
 
 mod frames;
 mod punct;
@@ -36,8 +35,18 @@ use proc_macro2::{TokenStream, TokenTree};
 
 use frames::{Guard, Last};
 
-/// The most nestings that a token can be inside.
-pub(crate) const DEPTH: usize = 4_000;
+/// The most nestings that a token can be inside. The differential test
+/// shows that the tree of `syn` has at most 4 times the count. Measured
+/// with `syn` 3.0.10 on the stack of 1 GiB (the parse, the walk of the
+/// reader and a visit of the whole tree), the lowest overflow is 165 000
+/// levels of nested generics in the release build, and 21 000 in a debug
+/// build. The release limit gives at most 80 000 levels (2 times below
+/// it); a debug build (tests, development) keeps 4 000 (1.3 times).
+pub(crate) const DEPTH: usize = if cfg!(debug_assertions) {
+    4_000
+} else {
+    20_000
+};
 
 /// The most tokens of a file, groups included. The largest of 51 000 Rust
 /// files of public crates has 1 313 128 (a table of 7 MiB). `syn` needs
@@ -72,7 +81,7 @@ pub(crate) fn measure<'a>(
         match token {
             TokenTree::Group(group) => guard.open_group(group),
             TokenTree::Ident(ident) => word(&mut guard, &ident.to_string()),
-            TokenTree::Literal(_) => guard.set_last(Last::Other),
+            TokenTree::Literal(_) => guard.set_last(Last::Operand),
             TokenTree::Punct(punct) => punct::punct(&mut guard, &punct),
         }
         most = most.max(guard.depth);
@@ -97,19 +106,36 @@ const KEYWORDS: [&str; 52] = [
     "override", "priv", "typeof", "unsized", "virtual", "yield", "try", "gen",
 ];
 
+/// The keywords that are an operand.
+const OPERANDS: [&str; 7] = ["self", "Self", "super", "crate", "true", "false", "await"];
+
+/// The words after which an operand starts, with the words of `ADDS`:
+/// `move |x| x`, `async |x| x`.
+const PREFIXES: [&str; 2] = ["move", "async"];
+
 fn word(guard: &mut Guard, word: &str) {
     if ADDS.contains(&word) {
         guard.add(1);
     }
-    let last = if KEYWORDS.contains(&word) {
-        if word == "fn" { Last::Fn } else { Last::Other }
-    } else {
+    if word == "if" || word == "in" {
+        // A match guard or the `in` of `for`: no closure parameter.
+        guard.end_leading_vert(false);
+    }
+    let last = if !KEYWORDS.contains(&word) {
         Last::Ident
+    } else if OPERANDS.contains(&word) {
+        Last::Operand
+    } else if ADDS.contains(&word) || PREFIXES.contains(&word) {
+        Last::Prefix
+    } else {
+        Last::Other
     };
     guard.set_last(last);
 }
 
 #[cfg(test)]
 mod differential;
+#[cfg(test)]
+mod probes;
 #[cfg(test)]
 pub(crate) mod tests;

@@ -12,7 +12,7 @@ fn form(before: &str, unit: &str, after: &str, close: &str, end: &str, n: usize)
 }
 
 /// Each hostile form, with n nestings: (before, unit, after, close, end).
-pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 55] = [
+pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 58] = [
     // The forms of the audit (finding 1).
     ("pub type T = ", "*const ", "u8;", "", ""),
     ("pub type T<'a> = ", "&'a ", "u8;", "", ""),
@@ -90,6 +90,11 @@ pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 55] = [
     ("pub type T = ", "&&fn() -> ", "u8", "", ";"),
     ("fn f() { let ", "&&x @ ", "_", "", " = 1; }"),
     ("pub type T = ", "*const fn() -> ", "u8", "", ";"),
+    // The proofs of the final review: closures with no space, whose `||`
+    // ends the parameters of one closure and starts the next.
+    ("pub fn f() { let _ = |a,b|", "|a,b|", " 0", "", "; }"),
+    ("pub fn f() { let _ = |a| ", "|a,b|", "0", "", "; }"),
+    ("pub fn f() { let _ = ", "|a: V<u8, u8>||b|", "0", "", "; }"),
 ];
 
 /// The text of a form with n nestings.
@@ -176,4 +181,29 @@ fn a_file_with_too_many_tokens_passes_the_limit() {
     assert!(deep(&"x::".repeat(TOKENS / 3 + 1)));
     assert!(!deep(&"'a ".repeat(TOKENS / 2)));
     assert!(deep(&"'a ".repeat(TOKENS / 2 + 1)));
+}
+
+#[test]
+fn long_lists_of_patterns_and_closures_pass() {
+    // A `|` after an operand and a closed closure leave no mark: the `,`
+    // ends them (final review, defect 4).
+    let n = 10_000;
+    let texts = [
+        format!("const X: [u8; {n}] = [{}];", "A | B, ".repeat(n)),
+        format!(
+            "fn f(x: u8) -> u8 {{ match x {{ {}_ => 0 }} }}",
+            "A | B => 1,\n".repeat(n)
+        ),
+        format!(
+            "fn f(x: u8) -> u8 {{ match x {{ {}_ => 0 }} }}",
+            "| A | B => 1,\n".repeat(n)
+        ),
+        format!("fn f() {{ g({}); }}", "|x| x, ".repeat(n)),
+        format!("fn f() {{ g({}); }}", "|a, b| a + b, ".repeat(n)),
+        format!("fn f() {{ g({}); }}", "move || a, ".repeat(n)),
+        format!("fn f() {{ let _ = [{}]; }}", "a || b, a |= b, ".repeat(n)),
+    ];
+    for text in texts {
+        assert!(!deep(&text), "{}", &text[..60]);
+    }
 }

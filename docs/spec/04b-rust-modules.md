@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T07:20:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T08:11:17+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -157,29 +157,44 @@ come from the first target, in the order of the targets, that gives one.
   each token the nestings that can make `syn` recurse. The count is
   **monotone**: it never goes down on a guess about the grammar. It is
   the sum, over the open groups `()`, `[]`, `{}`, of 1 and the count of
-  the group. In a group, each operator adds 1 (`&&` and `||` add 2), each
-  `<` and each `|` adds 1 (a `>` that closes a `<` adds nothing), and the
-  words `if`, `match`, `while`, `in`, `let`, `return`, `break`, `yield`,
-  `box`, `become` and `as` add 1; a `!` of a macro, `:`, `::`, `=>` and
-  `#` add nothing. The count of a group ends with the group, because the
-  recursion of `syn` inside it ends there. In a group the count goes down
-  only where `syn` is surely back: at `;` to 0, and at `,` to the count
-  after the last `<` or `|` that can still be open (each `<` and each
-  `|` marks; a `>` takes off the mark of a `<`; a `|` keeps its mark), or
-  to 0. The count can be too high, never too low. A test is the gate: on
-  random texts with fixed seeds, the largest count times 4 is at least
-  the depth of the tree of `syn`. Each token counts for the limit of
+  the group. In a group, each operator adds 1 (`&&` adds 2), each `<` and
+  each `|` adds 1 (a `>` that closes a `<` adds nothing), and the words
+  `if`, `match`, `while`, `in`, `let`, `return`, `break`, `yield`, `box`,
+  `become` and `as` add 1; a `!` of a macro, `:`, `::`, `=>` and `#` add
+  nothing. A joined operator that `syn` can split counts as its parts:
+  `||` (`|a||b|` ends one closure and starts the next), `|=`, `>=`, `>>=`,
+  `<<`. The count of a group ends with the group, because the recursion
+  of `syn` inside it ends there. In a group the count goes down only
+  where `syn` is surely back: at `;` to 0, and at `,` to the count after
+  the last mark that is still open, or to 0. Each `<` marks, and a `>`
+  takes off the mark of a `<`. A `|` marks as `syn` reads it: at the
+  start of a group or after a token that an operand follows (an
+  operator, `,`, `=`, `=>`, `return`, `move`, …), it opens the parameters
+  of a closure, which mark up to the next `|` (`expr_closure`: a
+  parameter has no `|`), or it is the leading `|` of a pattern (its mark
+  goes at `=>`, `if`, `in` or `=`); after an operand (a word, a literal,
+  `)`, `]`), it is a binary `|` or a `|` of a pattern, which `syn` reads in
+  a loop (`parse_expr`, `multi_pat_impl`): no mark; after any other
+  token (`>`, `}`, `?`, `..`, a label), it can be any of them: it marks,
+  and up to the `;` each `|` marks. The count can be too high, never too
+  low. A test is the gate: on random texts with fixed seeds (pieces with
+  and with no space between them), the largest count times 4 is at least
+  the depth of the tree of `syn`. A chain of calls or of indexes
+  (`f()()`, `a[0][0]`) is outside this claim: `syn` parses it in a loop
+  (`trailer_helper`), and the release build walks a chain of 8 MiB (a
+  test walks 1 900 000 calls). Each token counts for the limit of
   tokens, also each character of a joined operator and each part of a
-  lifetime. A file whose count passes **4 000**, or that has more than
+  lifetime. A file whose count passes the limit, or that has more than
   **2 000 000** tokens (`syn` needs about 120 bytes for each token; the
   largest real file has 1 313 128), counts as a file with a syntax error
   (next section); the token scan of its modules still runs, on the same
   tokens, and does not read an attribute whose count passes the limit.
-  The limit is far above real code (no file of 42 097 Rust files of
-  public crates passes it; the largest count is 1 400) and, times 4, at
-  least 1.3 times below the depth that overflows the stack (measured with
-  `syn` 3.0.10 in a debug build: nested generics from 21 000, `fn()->`
-  from 29 000, `&'a` and `*const` types from 33 000).
+  The limit is **20 000** in the release build and 4 000 in a debug
+  build. No file of 42 804 Rust files of public crates passes it (the
+  largest count is 1 400). Times 4, it is 2 times below the depth that
+  overflows the stack in the release build (measured with `syn` 3.0.10:
+  nested generics from 165 000, `impl Fn() ->` from 192 000, nested
+  modules from 205 000), and 1.3 times in a debug build (from 21 000).
 - **A module deeper than 64 levels:** see "The module tree".
 
 ## A file with a syntax error
