@@ -28,7 +28,7 @@ None at this level.
 
 ## Used by
 
-- [module `ikarita-reader-go::package`](package.md) · approximate · path in the code · [`crates/reader-go/src/package.rs:33`](../../../../crates/reader-go/src/package.rs#L33)
+- [module `ikarita-reader-go::package`](package.md) · approximate · path in the code · [`crates/reader-go/src/package.rs:34`](../../../../crates/reader-go/src/package.rs#L34)
 
 Indirect: 2 more parts, through the parts above.
 
