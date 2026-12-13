@@ -25,6 +25,9 @@ allow = [
     "Unicode-DFS-2016",
 ]
 confidence-threshold = 0.8
+# The list is fixed by 16d, so a licence that no library uses yet is not a
+# problem.
+unused-allowed-license = "allow"
 exceptions = []
 
 [licenses.private]
