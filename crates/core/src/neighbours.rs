@@ -36,10 +36,7 @@ pub struct Neighbour {
 /// levels of the map with no compared map.
 #[must_use]
 pub fn neighbours(map: &Map) -> Vec<Neighbours> {
-    let mut all: Vec<Neighbours> = levels(map, None)
-        .iter()
-        .flat_map(of_level)
-        .collect();
+    let mut all: Vec<Neighbours> = levels(map, None).iter().flat_map(of_level).collect();
     all.sort_by(|a, b| a.part.cmp(&b.part));
     all
 }

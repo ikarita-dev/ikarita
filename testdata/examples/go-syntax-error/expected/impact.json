@@ -1,0 +1,74 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:.",
+        "boxes": [
+          {
+            "part": "go-package:tokens",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:tokens",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:afterimports",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:inclause",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:inimports",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:notutf8",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:tokens",
+        "boxes": [
+          {
+            "part": "go-package:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:tokens",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

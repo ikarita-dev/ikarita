@@ -1,0 +1,89 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:.",
+        "boxes": [
+          {
+            "part": "go-package:internal/units",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:internal/units",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:clib",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:internal/mac",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:internal/units",
+        "boxes": [
+          {
+            "part": "go-package:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "go-package:probe",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:internal/units",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "go-package:probe",
+            "to": "go-package:internal/units",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:probe",
+        "boxes": [
+          {
+            "part": "go-package:internal/units",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:probe",
+            "to": "go-package:internal/units",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

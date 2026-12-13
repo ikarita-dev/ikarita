@@ -1,0 +1,347 @@
+{
+  "parts": [
+    {
+      "part": "crate:app",
+      "change": "changed",
+      "changedInside": true,
+      "descriptionNotUpdated": true,
+      "entryPoints": [
+        {
+          "item": {
+            "interface": "rest",
+            "label": "GET /health",
+            "pattern": "axum-route",
+            "place": {
+              "path": "crates/app/src/lib.rs",
+              "line": 12
+            }
+          },
+          "change": "new"
+        },
+        {
+          "item": {
+            "interface": "rest",
+            "label": "GET /status",
+            "pattern": "axum-route",
+            "place": {
+              "path": "crates/app/src/lib.rs",
+              "line": 12
+            }
+          },
+          "change": "removed"
+        }
+      ],
+      "pages": []
+    },
+    {
+      "part": "crate:data",
+      "change": null,
+      "changedInside": true,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "crate:legacy",
+      "change": "removed",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "kv:SESSIONS",
+      "change": "removed",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:app::jobs",
+      "change": "changed",
+      "changedInside": true,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:app::jobs::sweep",
+      "change": "new",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:app::pages",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": [
+        {
+          "item": {
+            "label": "home.html",
+            "pattern": "askama-template",
+            "place": {
+              "path": "crates/app/src/pages.rs",
+              "line": 10
+            }
+          },
+          "change": "new"
+        }
+      ]
+    },
+    {
+      "part": "module:data::store",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:legacy::export",
+      "change": "removed",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    }
+  ],
+  "removedParts": [
+    {
+      "name": "crate:legacy",
+      "kind": "crate",
+      "label": "legacy",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The old export of the rows.",
+        "docComment": {
+          "text": "The old export of the rows.",
+          "place": {
+            "path": "crates/legacy/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/legacy/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/legacy/Cargo.toml",
+        "crates/legacy/src/lib.rs"
+      ]
+    },
+    {
+      "name": "kv:SESSIONS",
+      "kind": "kv",
+      "label": "SESSIONS",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "SESSIONS"
+        },
+        {
+          "name": "worker",
+          "value": "app"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "crates/app/wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/app/wrangler.toml",
+        "line": 11
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "module:legacy::export",
+      "kind": "module",
+      "label": "export",
+      "parent": "crate:legacy",
+      "outputs": [],
+      "description": {
+        "summary": "Writes the rows to a file.",
+        "docComment": {
+          "text": "Writes the rows to a file.",
+          "place": {
+            "path": "crates/legacy/src/export.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/legacy/src/export.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/legacy/src/export.rs"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "open": null,
+      "boxes": [
+        {
+          "part": "crate:app",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:data",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:legacy",
+          "mark": "removed"
+        },
+        {
+          "part": "d1:app-db",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "kv:SESSIONS",
+          "mark": "removed"
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:data",
+          "to": "kv:SESSIONS",
+          "change": "removed"
+        },
+        {
+          "from": "crate:legacy",
+          "to": "crate:data",
+          "change": "removed"
+        }
+      ],
+      "counts": {
+        "new": 0,
+        "changed": 2,
+        "removed": 2,
+        "mayBeAffected": 1
+      }
+    },
+    {
+      "open": "crate:app",
+      "boxes": [
+        {
+          "part": "crate:data",
+          "mark": "changed"
+        },
+        {
+          "part": "module:app::jobs",
+          "mark": "changed"
+        },
+        {
+          "part": "module:app::pages",
+          "mark": "changed"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 3,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:data",
+      "boxes": [
+        {
+          "part": "kv:SESSIONS",
+          "mark": "removed"
+        },
+        {
+          "part": "module:data::cache",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "module:data::store",
+          "mark": "changed"
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:data::cache",
+          "to": "kv:SESSIONS",
+          "change": "removed"
+        }
+      ],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 1,
+        "mayBeAffected": 1
+      }
+    },
+    {
+      "open": "module:app::jobs",
+      "boxes": [
+        {
+          "part": "crate:data",
+          "mark": "changed"
+        },
+        {
+          "part": "module:app::jobs::sweep",
+          "mark": "new"
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:app::jobs::sweep",
+          "to": "crate:data",
+          "change": "new"
+        }
+      ],
+      "counts": {
+        "new": 1,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "module:data::store",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    }
+  ]
+}

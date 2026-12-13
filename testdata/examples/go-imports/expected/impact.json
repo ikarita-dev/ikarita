@@ -1,0 +1,344 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [
+          {
+            "part": "go-module:tools/feed",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "go-module:tools/feed",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-module:dup/a",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:dup/b",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:tools/feed",
+        "boxes": [
+          {
+            "part": "go-module:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "go-module:tools/feed",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [
+          {
+            "part": "go-module:tools/feed",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-module:tools/feed",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-module:tools/feed",
+        "boxes": [
+          {
+            "part": "go-package:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-module:tools/feed",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:.",
+        "boxes": [
+          {
+            "part": "go-module:tools/feed",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "go-package:ledger",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "go-package:orders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "go-package:queue",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "go-package:units",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-module:tools/feed",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:.",
+            "to": "go-package:orders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:orders",
+            "to": "go-package:ledger",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "go-package:orders",
+            "to": "go-package:queue",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "go-package:orders",
+            "to": "go-package:units",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "go-package:audit",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:ledger",
+        "boxes": [
+          {
+            "part": "go-package:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "go-package:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "go-package:orders",
+            "to": "go-package:ledger",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:orders",
+        "boxes": [
+          {
+            "part": "go-package:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "go-package:ledger",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "go-package:queue",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "go-package:units",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "go-package:orders",
+            "to": "go-package:ledger",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:orders",
+            "to": "go-package:queue",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:orders",
+            "to": "go-package:units",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:queue",
+        "boxes": [
+          {
+            "part": "go-package:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "go-package:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "go-package:orders",
+            "to": "go-package:queue",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:units",
+        "boxes": [
+          {
+            "part": "go-package:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "go-package:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "go-package:orders",
+            "to": "go-package:units",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-module:dup/a",
+    "selected": [
+      {
+        "part": "go-module:dup/a",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:dup/a",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:dup/b",
+    "selected": [
+      {
+        "part": "go-module:dup/b",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:dup/b",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:tools/feed",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [
+          {
+            "part": "go-package:tools/feed/prices",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "go-package:tools/feed/prices",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-module:tools/feed",
+        "boxes": [
+          {
+            "part": "go-module:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "go-package:tools/feed/prices",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:tools/feed/prices",
+        "boxes": [
+          {
+            "part": "go-module:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "go-package:tools/feed/prices",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

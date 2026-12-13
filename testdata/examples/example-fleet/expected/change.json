@@ -1,0 +1,638 @@
+{
+  "parts": [
+    {
+      "part": "crate:fleet-api",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "crate:fleet-billing",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "crate:fleet-legacy-import",
+      "change": "removed",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "crate:fleet-routing",
+      "change": "changed",
+      "changedInside": true,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "crate:fleet-simulator",
+      "change": "new",
+      "changedInside": true,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "kv:SESSIONS",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:fleet-routing::service",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:fleet-simulator::auth",
+      "change": "new",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:fleet-simulator::handlers",
+      "change": "new",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:fleet-simulator::routes",
+      "change": "new",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:fleet-simulator::state",
+      "change": "new",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    }
+  ],
+  "removedParts": [
+    {
+      "name": "crate:fleet-legacy-import",
+      "kind": "crate",
+      "label": "fleet-legacy-import",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Imports the trips of the old fleet system into the orders.",
+        "docComment": {
+          "text": "Imports the trips of the old fleet system into the orders.",
+          "place": {
+            "path": "crates/fleet-legacy-import/src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/fleet-legacy-import/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/fleet-legacy-import/Cargo.toml",
+        "crates/fleet-legacy-import/src/main.rs"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "open": null,
+      "boxes": [
+        {
+          "part": "crate:fleet-admin",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:fleet-api",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:fleet-auth",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:fleet-billing",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:fleet-dispatch",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:fleet-legacy-import",
+          "mark": "removed"
+        },
+        {
+          "part": "crate:fleet-reports",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:fleet-routing",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:fleet-simulator",
+          "mark": "new"
+        },
+        {
+          "part": "crate:fleet-webhooks",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "d1:fleet-audit",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "kv:SESSIONS",
+          "mark": "changed"
+        },
+        {
+          "part": "r2:fleet-files",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:fleet-legacy-import",
+          "to": "crate:fleet-orders",
+          "change": "removed"
+        },
+        {
+          "from": "crate:fleet-legacy-import",
+          "to": "crate:fleet-storage",
+          "change": "removed"
+        },
+        {
+          "from": "crate:fleet-routing",
+          "to": "crate:fleet-geo",
+          "change": "new"
+        },
+        {
+          "from": "crate:fleet-simulator",
+          "to": "crate:fleet-config",
+          "change": "new"
+        },
+        {
+          "from": "crate:fleet-simulator",
+          "to": "crate:fleet-domain",
+          "change": "new"
+        },
+        {
+          "from": "crate:fleet-simulator",
+          "to": "crate:fleet-events",
+          "change": "new"
+        },
+        {
+          "from": "crate:fleet-simulator",
+          "to": "crate:fleet-geo",
+          "change": "new"
+        },
+        {
+          "from": "crate:fleet-simulator",
+          "to": "crate:fleet-routing",
+          "change": "new"
+        },
+        {
+          "from": "crate:fleet-simulator",
+          "to": "crate:fleet-tracking",
+          "change": "new"
+        }
+      ],
+      "counts": {
+        "new": 1,
+        "changed": 4,
+        "removed": 1,
+        "mayBeAffected": 7
+      }
+    },
+    {
+      "open": "crate:fleet-admin",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-api",
+      "boxes": [
+        {
+          "part": "crate:fleet-routing",
+          "mark": "changed"
+        },
+        {
+          "part": "kv:SESSIONS",
+          "mark": "changed"
+        },
+        {
+          "part": "module:fleet-api::handlers",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 2,
+        "removed": 0,
+        "mayBeAffected": 1
+      }
+    },
+    {
+      "open": "crate:fleet-auth",
+      "boxes": [
+        {
+          "part": "kv:SESSIONS",
+          "mark": "changed"
+        },
+        {
+          "part": "module:fleet-auth::store",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 1
+      }
+    },
+    {
+      "open": "crate:fleet-billing",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-cli",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-config",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-dispatch",
+      "boxes": [
+        {
+          "part": "crate:fleet-routing",
+          "mark": "changed"
+        },
+        {
+          "part": "module:fleet-dispatch::handlers",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 1
+      }
+    },
+    {
+      "open": "crate:fleet-domain",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-drivers",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-errors",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-events",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-geo",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-http-kit",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-notifications",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-orders",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-reports",
+      "boxes": [
+        {
+          "part": "crate:fleet-billing",
+          "mark": "changed"
+        },
+        {
+          "part": "module:fleet-reports::handlers",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 1
+      }
+    },
+    {
+      "open": "crate:fleet-routing",
+      "boxes": [
+        {
+          "part": "module:fleet-routing::service",
+          "mark": "changed"
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:fleet-routing::service",
+          "to": "crate:fleet-geo",
+          "change": "new"
+        }
+      ],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-simulator",
+      "boxes": [
+        {
+          "part": "crate:fleet-routing",
+          "mark": "changed"
+        },
+        {
+          "part": "module:fleet-simulator::auth",
+          "mark": "new"
+        },
+        {
+          "part": "module:fleet-simulator::handlers",
+          "mark": "new"
+        },
+        {
+          "part": "module:fleet-simulator::routes",
+          "mark": "new"
+        },
+        {
+          "part": "module:fleet-simulator::state",
+          "mark": "new"
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:fleet-simulator::auth",
+          "to": "module:fleet-simulator::state",
+          "change": "new"
+        },
+        {
+          "from": "module:fleet-simulator::handlers",
+          "to": "crate:fleet-routing",
+          "change": "new"
+        },
+        {
+          "from": "module:fleet-simulator::handlers",
+          "to": "crate:fleet-tracking",
+          "change": "new"
+        },
+        {
+          "from": "module:fleet-simulator::handlers",
+          "to": "module:fleet-simulator::auth",
+          "change": "new"
+        },
+        {
+          "from": "module:fleet-simulator::handlers",
+          "to": "module:fleet-simulator::state",
+          "change": "new"
+        },
+        {
+          "from": "module:fleet-simulator::routes",
+          "to": "module:fleet-simulator::handlers",
+          "change": "new"
+        }
+      ],
+      "counts": {
+        "new": 4,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-storage",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-telemetry",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-tracking",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-types",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-vehicles",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:fleet-webhooks",
+      "boxes": [
+        {
+          "part": "crate:fleet-billing",
+          "mark": "changed"
+        },
+        {
+          "part": "module:fleet-webhooks::handlers",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 1
+      }
+    },
+    {
+      "open": "go-module:tools/importer",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "go-module:tools/loadgen",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    }
+  ]
+}

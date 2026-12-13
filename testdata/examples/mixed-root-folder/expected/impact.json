@@ -1,0 +1,47 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:mixed-tools",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:mixed-tools",
+    "selected": [
+      {
+        "part": "crate:mixed-tools",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:mixed-tools::util",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

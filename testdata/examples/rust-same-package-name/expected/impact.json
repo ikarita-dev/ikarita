@@ -1,0 +1,52 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-core",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:xtask@tools/release",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:xtask@xtask",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:xtask@tools/release",
+    "selected": [
+      {
+        "part": "crate:xtask@tools/release",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:xtask@tools/release::cli",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:xtask@xtask",
+    "selected": [
+      {
+        "part": "crate:xtask@xtask",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:xtask@xtask::lint",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:worker-a",
+        "boxes": [
+          {
+            "part": "d1:db-a",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:db-b",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "queue:events",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:worker-a",
+            "to": "d1:db-a",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:worker-a",
+            "to": "d1:db-b",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:worker-a",
+            "to": "queue:events",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:db-a",
+        "boxes": [
+          {
+            "part": "crate:worker-a",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:worker-a",
+            "to": "d1:db-a",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:db-b",
+        "boxes": [
+          {
+            "part": "crate:worker-a",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:worker-a",
+            "to": "d1:db-b",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "queue:events",
+        "boxes": [
+          {
+            "part": "crate:worker-a",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:worker-a",
+            "to": "queue:events",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

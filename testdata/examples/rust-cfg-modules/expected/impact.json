@@ -1,0 +1,42 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-os",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-os",
+    "selected": [
+      {
+        "part": "crate:shop-os",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-os::imp",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "module:shop-os::imp",
+    "selected": [
+      {
+        "part": "module:shop-os::imp",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-os::imp::sys",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

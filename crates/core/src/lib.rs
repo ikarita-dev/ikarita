@@ -10,6 +10,8 @@ mod describe;
 mod error;
 mod files;
 mod hash;
+#[cfg(any(test, feature = "reference"))]
+pub mod impact;
 mod join;
 mod levels;
 mod merge;

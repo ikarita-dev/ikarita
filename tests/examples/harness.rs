@@ -8,7 +8,7 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use ikarita_core::map_tree;
+use ikarita_core::{CoreMap, map_tree};
 use ikarita_exec::LanguageRunner;
 use ikarita_model::{CommandRunner, Reader, Tree};
 
@@ -102,28 +102,37 @@ pub fn check_example(example: &Path, run: &Run) -> Result<(), String> {
     let tree = tree_of(&repo, &before);
     let runner = LanguageRunner::new(&tree.root)
         .map_err(|error| fail(format!("no command runner for repo/: {error:?}")))?;
-    let first = outcome(&tree, run.readers, &runner);
-    let second = outcome(&tree, run.readers, &runner);
+    let (first, made) = outcome(&tree, run.readers, &runner);
+    let (second, made_again) = outcome(&tree, run.readers, &runner);
     let after = snapshot(&repo).map_err(|error| fail(format!("repo/ cannot be read: {error}")))?;
     if before != after {
         return Err(fail("a file in repo/ changed during the runs".to_owned()));
     }
-    if first != second {
+    if first != second || made != made_again {
         return Err(fail("the second run gave different bytes".to_owned()));
     }
     let expected = example.join("expected");
-    let (file, other, bytes) = match &first {
+    check_map(&expected, &first, run.update).map_err(fail)?;
+    match made {
+        Some(made) => super::extra::check_extras(example, &made, run).map_err(fail),
+        None => Ok(()),
+    }
+}
+
+/// Compares the map data or the error with `map.json` or `error.txt`.
+fn check_map(expected: &Path, first: &Outcome, update: Update) -> Result<(), String> {
+    let (file, other, bytes) = match first {
         Outcome::Map(json) => (MAP, ERROR, json),
         Outcome::Error(message) => (ERROR, MAP, message),
     };
     let path = expected.join(file);
     let other_path = expected.join(other);
     let current = fs::read_to_string(&path).ok();
-    if run.update != Update::No && (current.is_some() || other_path.exists()) {
+    if update != Update::No && (current.is_some() || other_path.exists()) {
         // The result changed from a map to an error or back: the other
         // expected file goes, and the new one is written.
         if other_path.exists() {
-            fs::remove_file(&other_path).map_err(|error| fail(error.to_string()))?;
+            fs::remove_file(&other_path).map_err(|error| error.to_string())?;
         }
         return if current
             .as_deref()
@@ -131,30 +140,30 @@ pub fn check_example(example: &Path, run: &Run) -> Result<(), String> {
         {
             Ok(())
         } else {
-            write(&path, bytes).map_err(fail)
+            write(&path, bytes)
         };
     }
     if other_path.exists() {
-        return Err(fail(match &first {
+        return Err(match first {
             Outcome::Map(_) => format!("expected/{ERROR} exists, but the run made a map"),
             Outcome::Error(message) => {
                 format!("expected/{MAP} exists, but the run stopped with:\n{message}")
             }
-        }));
+        });
     }
     match current {
         Some(text) if same_result(file, &text, bytes) => Ok(()),
-        Some(text) => Err(fail(format!(
+        Some(text) => Err(format!(
             "expected/{file} is different:\n{}",
             difference(&text, bytes)
-        ))),
-        None if run.update == Update::New => write(&path, bytes).map_err(fail),
-        None => match &first {
+        )),
+        None if update == Update::New => write(&path, bytes),
+        None => match first {
             // A missing expected file is not compared (03b).
             Outcome::Map(_) => Ok(()),
-            Outcome::Error(message) => Err(fail(format!(
+            Outcome::Error(message) => Err(format!(
                 "the run stopped, and expected/{ERROR} does not exist:\n{message}"
-            ))),
+            )),
         },
     }
 }
@@ -184,7 +193,7 @@ pub fn same_result(file: &str, expected: &str, actual: &str) -> bool {
     expected_lines == actual_lines && (actual_details || !expected_details)
 }
 
-fn write(path: &Path, bytes: &str) -> Result<(), String> {
+pub fn write(path: &Path, bytes: &str) -> Result<(), String> {
     let written = path
         .parent()
         .map_or(Ok(()), fs::create_dir_all)
@@ -192,12 +201,31 @@ fn write(path: &Path, bytes: &str) -> Result<(), String> {
     written.map_err(|error| format!("{} cannot be written: {error}", path.display()))
 }
 
-/// The result of one run of the readers and the core, as `map` gives it.
-fn outcome(tree: &Tree, readers: &[&dyn Reader], runner: &dyn CommandRunner) -> Outcome {
+/// The result of one run of the readers and the core, as `map` gives it,
+/// and the map that it made.
+fn outcome(
+    tree: &Tree,
+    readers: &[&dyn Reader],
+    runner: &dyn CommandRunner,
+) -> (Outcome, Option<CoreMap>) {
     match map_tree(tree, readers, runner) {
-        Ok(made) => Outcome::Map(made.map.to_json()),
-        Err(error) => Outcome::Error(ErrorMessage::of_core(&error).standard_error()),
+        Ok(made) => (Outcome::Map(made.map.to_json()), Some(made)),
+        Err(error) => (
+            Outcome::Error(ErrorMessage::of_core(&error).standard_error()),
+            None,
+        ),
     }
+}
+
+/// The map of the folder `repo/` of an example.
+///
+/// # Errors
+///
+/// A text when the folder cannot be read or the map cannot be made.
+pub fn map_of(repo: &Path, readers: &[&dyn Reader]) -> Result<CoreMap, String> {
+    let tree = tree_of_folder(repo).map_err(|error| error.to_string())?;
+    let runner = LanguageRunner::new(&tree.root).map_err(|error| format!("{error:?}"))?;
+    map_tree(&tree, readers, &runner).map_err(|error| error.to_string())
 }
 
 /// The tree of a folder, as the test makes it for `repo/` of an example.

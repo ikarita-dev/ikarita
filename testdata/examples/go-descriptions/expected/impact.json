@@ -1,0 +1,67 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:tools/export",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:empty",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:labels",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:prices",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:stock",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:tools/export",
+    "selected": [
+      {
+        "part": "go-module:tools/export",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:tools/export/cmd/export",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

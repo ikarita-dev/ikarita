@@ -1,0 +1,296 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:app",
+        "boxes": [
+          {
+            "part": "crate:data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:app-db",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:app",
+            "to": "crate:data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:app",
+            "to": "d1:app-db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:data",
+            "to": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:data",
+        "boxes": [
+          {
+            "part": "crate:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:legacy",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "kv:SESSIONS",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:app",
+            "to": "crate:data",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:data",
+            "to": "kv:SESSIONS",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:legacy",
+            "to": "crate:data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:legacy",
+        "boxes": [
+          {
+            "part": "crate:data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:data",
+            "to": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:legacy",
+            "to": "crate:data",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:app-db",
+        "boxes": [
+          {
+            "part": "crate:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:app",
+            "to": "d1:app-db",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "kv:SESSIONS",
+        "boxes": [
+          {
+            "part": "crate:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:data",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:legacy",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:app",
+            "to": "crate:data",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:data",
+            "to": "kv:SESSIONS",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:legacy",
+            "to": "crate:data",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:app",
+    "selected": [
+      {
+        "part": "crate:app",
+        "boxes": [
+          {
+            "part": "crate:data",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:app::jobs",
+            "to": "crate:data",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:data",
+        "boxes": [
+          {
+            "part": "module:app::jobs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:app::jobs",
+            "to": "crate:data",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:app::jobs",
+        "boxes": [
+          {
+            "part": "crate:data",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:app::jobs",
+            "to": "crate:data",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:app::pages",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:data",
+    "selected": [
+      {
+        "part": "crate:data",
+        "boxes": [
+          {
+            "part": "kv:SESSIONS",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:data::cache",
+            "to": "kv:SESSIONS",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "kv:SESSIONS",
+        "boxes": [
+          {
+            "part": "module:data::cache",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:data::cache",
+            "to": "kv:SESSIONS",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:data::cache",
+        "boxes": [
+          {
+            "part": "kv:SESSIONS",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:data::cache",
+            "to": "kv:SESSIONS",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:data::store",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:legacy",
+    "selected": [
+      {
+        "part": "crate:legacy",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:legacy::export",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "module:data::store",
+    "selected": [
+      {
+        "part": "module:data::store",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:data::store::memory",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

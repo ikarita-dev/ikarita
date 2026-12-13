@@ -4,6 +4,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod change_json;
 pub mod errors;
 pub mod readers;
 

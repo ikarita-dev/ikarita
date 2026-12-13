@@ -1,0 +1,32 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "d1:kinds-db",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "durable-object:Counter",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "kv:CACHE",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "queue:kinds-jobs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "r2:kinds-files",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

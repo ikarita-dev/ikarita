@@ -1,0 +1,27 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-mcp",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-mcp",
+    "selected": [
+      {
+        "part": "crate:shop-mcp",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-mcp::tools",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

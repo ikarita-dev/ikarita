@@ -1,0 +1,758 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:uses-app",
+        "boxes": [
+          {
+            "part": "crate:uses-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:uses-store",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:uses_util",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-app",
+            "to": "crate:uses-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:uses-app",
+            "to": "crate:uses-store",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:uses-app",
+            "to": "crate:uses_util",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:uses-core",
+        "boxes": [
+          {
+            "part": "crate:uses-app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:uses-old",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-app",
+            "to": "crate:uses-core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:uses-old",
+            "to": "crate:uses-core",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:uses-old",
+        "boxes": [
+          {
+            "part": "crate:uses-core",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-old",
+            "to": "crate:uses-core",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:uses-store",
+        "boxes": [
+          {
+            "part": "crate:uses-app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-app",
+            "to": "crate:uses-store",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:uses_util",
+        "boxes": [
+          {
+            "part": "crate:uses-app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-app",
+            "to": "crate:uses_util",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:uses-app",
+    "selected": [
+      {
+        "part": "crate:uses-app",
+        "boxes": [
+          {
+            "part": "crate:uses-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:uses-store",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:uses_util",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-app::api",
+            "to": "crate:uses-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:uses-app::api",
+            "to": "crate:uses-store",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:uses-app::api",
+            "to": "crate:uses_util",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:uses-app::jobs",
+            "to": "crate:uses-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:uses-app::jobs",
+            "to": "crate:uses_util",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:uses-core",
+        "boxes": [
+          {
+            "part": "module:uses-app::api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:uses-app::jobs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-app::api",
+            "to": "crate:uses-core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:uses-app::api",
+            "to": "module:uses-app::jobs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:uses-app::jobs",
+            "to": "crate:uses-core",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:uses-store",
+        "boxes": [
+          {
+            "part": "module:uses-app::api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-app::api",
+            "to": "crate:uses-store",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:uses_util",
+        "boxes": [
+          {
+            "part": "module:uses-app::api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:uses-app::jobs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-app::api",
+            "to": "crate:uses_util",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:uses-app::api",
+            "to": "module:uses-app::jobs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:uses-app::jobs",
+            "to": "crate:uses_util",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:uses-app::api",
+        "boxes": [
+          {
+            "part": "crate:uses-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:uses-store",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:uses_util",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:uses-app::jobs",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:uses-app::model",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-app::api",
+            "to": "crate:uses-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:uses-app::api",
+            "to": "crate:uses-store",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:uses-app::api",
+            "to": "crate:uses_util",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:uses-app::api",
+            "to": "module:uses-app::jobs",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:uses-app::api",
+            "to": "module:uses-app::model",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:uses-app::jobs",
+            "to": "crate:uses-core",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:uses-app::jobs",
+            "to": "crate:uses_util",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:uses-app::jobs",
+            "to": "module:uses-app::model",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "module:uses-app::cli",
+        "boxes": [
+          {
+            "part": "module:uses-app::model",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-app::cli",
+            "to": "module:uses-app::model",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:uses-app::jobs",
+        "boxes": [
+          {
+            "part": "crate:uses-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:uses_util",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:uses-app::api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:uses-app::model",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-app::api",
+            "to": "module:uses-app::jobs",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:uses-app::jobs",
+            "to": "crate:uses-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:uses-app::jobs",
+            "to": "crate:uses_util",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:uses-app::jobs",
+            "to": "module:uses-app::model",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:uses-app::model",
+        "boxes": [
+          {
+            "part": "module:uses-app::api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:uses-app::cli",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:uses-app::jobs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-app::api",
+            "to": "module:uses-app::jobs",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:uses-app::api",
+            "to": "module:uses-app::model",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:uses-app::cli",
+            "to": "module:uses-app::model",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:uses-app::jobs",
+            "to": "module:uses-app::model",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:uses-core",
+    "selected": [
+      {
+        "part": "crate:uses-app",
+        "boxes": [
+          {
+            "part": "module:uses-core::money",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:uses-core::order",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-app",
+            "to": "module:uses-core::money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:uses-app",
+            "to": "module:uses-core::order",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:uses-core",
+        "boxes": [
+          {
+            "part": "crate:uses-app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:uses-old",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-app",
+            "to": "module:uses-core::money",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:uses-app",
+            "to": "module:uses-core::order",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:uses-old",
+            "to": "module:uses-core::order",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:uses-old",
+        "boxes": [
+          {
+            "part": "module:uses-core::order",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-old",
+            "to": "module:uses-core::order",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:uses-core::money",
+        "boxes": [
+          {
+            "part": "crate:uses-app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-app",
+            "to": "module:uses-core::money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:uses-core::order",
+        "boxes": [
+          {
+            "part": "crate:uses-app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:uses-old",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-app",
+            "to": "module:uses-core::order",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:uses-old",
+            "to": "module:uses-core::order",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:uses-old",
+    "selected": [
+      {
+        "part": "crate:uses-core",
+        "boxes": [
+          {
+            "part": "module:uses-old::report",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-old::report",
+            "to": "crate:uses-core",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:uses-old",
+        "boxes": [
+          {
+            "part": "crate:uses-core",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-old::report",
+            "to": "crate:uses-core",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:uses-old::report",
+        "boxes": [
+          {
+            "part": "crate:uses-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:uses-old::summary",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-old::report",
+            "to": "crate:uses-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:uses-old::report",
+            "to": "module:uses-old::summary",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:uses-old::summary",
+        "boxes": [
+          {
+            "part": "module:uses-old::report",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-old::report",
+            "to": "module:uses-old::summary",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:uses_util",
+    "selected": [
+      {
+        "part": "crate:uses-app",
+        "boxes": [
+          {
+            "part": "module:uses_util::text",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-app",
+            "to": "module:uses_util::text",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:uses_util",
+        "boxes": [
+          {
+            "part": "crate:uses-app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-app",
+            "to": "module:uses_util::text",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:uses_util::text",
+        "boxes": [
+          {
+            "part": "crate:uses-app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-app",
+            "to": "module:uses_util::text",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "module:uses-app::api",
+    "selected": [
+      {
+        "part": "module:uses-app::api",
+        "boxes": [
+          {
+            "part": "module:uses-app::jobs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-app::api::handlers",
+            "to": "module:uses-app::jobs",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:uses-app::api::handlers",
+        "boxes": [
+          {
+            "part": "module:uses-app::jobs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-app::api::handlers",
+            "to": "module:uses-app::jobs",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:uses-app::jobs",
+        "boxes": [
+          {
+            "part": "module:uses-app::api::handlers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:uses-app::api::handlers",
+            "to": "module:uses-app::jobs",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "module:uses-core::money",
+    "selected": [
+      {
+        "part": "crate:uses-app",
+        "boxes": [
+          {
+            "part": "module:uses-core::money::rates",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-app",
+            "to": "module:uses-core::money::rates",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:uses-core::money",
+        "boxes": [
+          {
+            "part": "crate:uses-app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-app",
+            "to": "module:uses-core::money::rates",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:uses-core::money::rates",
+        "boxes": [
+          {
+            "part": "crate:uses-app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:uses-app",
+            "to": "module:uses-core::money::rates",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

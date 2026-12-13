@@ -1,0 +1,443 @@
+{
+  "parts": [
+    {
+      "part": "crate:shop-api",
+      "change": "changed",
+      "changedInside": true,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "crate:shop-core",
+      "change": "changed",
+      "changedInside": true,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "crate:shop-legacy-export",
+      "change": "removed",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "crate:shop-notify",
+      "change": "new",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "crate:shop-store",
+      "change": null,
+      "changedInside": true,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "d1:shop-production",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:shop-api::mcp",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": true,
+      "entryPoints": [
+        {
+          "item": {
+            "interface": "mcp",
+            "label": "tool place_order",
+            "pattern": "rmcp-tool",
+            "place": {
+              "path": "crates/shop-api/src/mcp.rs",
+              "line": 58
+            }
+          },
+          "change": "new"
+        }
+      ],
+      "pages": []
+    },
+    {
+      "part": "module:shop-api::routes",
+      "change": "changed",
+      "changedInside": true,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:shop-api::routes::orders",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:shop-api::routes::refunds",
+      "change": "new",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:shop-core::order",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:shop-core::pricing",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:shop-store::files",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:shop-store::orders",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": []
+    }
+  ],
+  "removedParts": [
+    {
+      "name": "crate:shop-legacy-export",
+      "kind": "crate",
+      "label": "shop-legacy-export",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Writes the orders in the format of the old shop.",
+        "docComment": {
+          "text": "Writes the orders in the format of the old shop.",
+          "place": {
+            "path": "crates/shop-legacy-export/src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "clap"
+      ],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "legacy-export",
+          "pattern": "clap-command",
+          "place": {
+            "path": "crates/shop-legacy-export/src/main.rs",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-legacy-export/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-legacy-export/Cargo.toml",
+        "crates/shop-legacy-export/src/main.rs"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "open": null,
+      "boxes": [
+        {
+          "part": "crate:shop-admin",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:shop-api",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:shop-cli",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:shop-core",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:shop-legacy-export",
+          "mark": "removed"
+        },
+        {
+          "part": "crate:shop-notify",
+          "mark": "new"
+        },
+        {
+          "part": "crate:shop-store",
+          "mark": "changed"
+        },
+        {
+          "part": "d1:shop-production",
+          "mark": "changed"
+        },
+        {
+          "part": "r2:shop-files",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:shop-api",
+          "to": "crate:shop-notify",
+          "change": "new"
+        },
+        {
+          "from": "crate:shop-legacy-export",
+          "to": "crate:shop-store",
+          "change": "removed"
+        },
+        {
+          "from": "crate:shop-notify",
+          "to": "crate:shop-core",
+          "change": "new"
+        }
+      ],
+      "counts": {
+        "new": 1,
+        "changed": 4,
+        "removed": 1,
+        "mayBeAffected": 3
+      }
+    },
+    {
+      "open": "crate:shop-api",
+      "boxes": [
+        {
+          "part": "crate:shop-core",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:shop-notify",
+          "mark": "new"
+        },
+        {
+          "part": "crate:shop-store",
+          "mark": "changed"
+        },
+        {
+          "part": "module:shop-api::mcp",
+          "mark": "changed"
+        },
+        {
+          "part": "module:shop-api::routes",
+          "mark": "changed"
+        },
+        {
+          "part": "module:shop-api::state",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "r2:shop-files",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:shop-api::routes",
+          "to": "crate:shop-notify",
+          "change": "new"
+        },
+        {
+          "from": "module:shop-api::routes",
+          "to": "module:shop-api::auth",
+          "change": "new"
+        },
+        {
+          "from": "module:shop-api::routes",
+          "to": "module:shop-api::error",
+          "change": "new"
+        },
+        {
+          "from": "module:shop-api::routes",
+          "to": "module:shop-api::state",
+          "change": "new"
+        }
+      ],
+      "counts": {
+        "new": 1,
+        "changed": 4,
+        "removed": 0,
+        "mayBeAffected": 2
+      }
+    },
+    {
+      "open": "crate:shop-core",
+      "boxes": [
+        {
+          "part": "module:shop-core::order",
+          "mark": "changed"
+        },
+        {
+          "part": "module:shop-core::pricing",
+          "mark": "changed"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 2,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "crate:shop-store",
+      "boxes": [
+        {
+          "part": "crate:shop-core",
+          "mark": "changed"
+        },
+        {
+          "part": "d1:shop-production",
+          "mark": "changed"
+        },
+        {
+          "part": "module:shop-store::files",
+          "mark": "changed"
+        },
+        {
+          "part": "module:shop-store::migrate",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "module:shop-store::orders",
+          "mark": "changed"
+        },
+        {
+          "part": "module:shop-store::products",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "r2:shop-files",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 4,
+        "removed": 0,
+        "mayBeAffected": 3
+      }
+    },
+    {
+      "open": "go-module:tools/sync",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "module:shop-api::routes",
+      "boxes": [
+        {
+          "part": "crate:shop-core",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:shop-notify",
+          "mark": "new"
+        },
+        {
+          "part": "module:shop-api::routes::orders",
+          "mark": "changed"
+        },
+        {
+          "part": "module:shop-api::routes::products",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "module:shop-api::routes::refunds",
+          "mark": "new"
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:shop-api::routes::orders",
+          "to": "crate:shop-notify",
+          "change": "new"
+        },
+        {
+          "from": "module:shop-api::routes::refunds",
+          "to": "crate:shop-core",
+          "change": "new"
+        },
+        {
+          "from": "module:shop-api::routes::refunds",
+          "to": "crate:shop-notify",
+          "change": "new"
+        },
+        {
+          "from": "module:shop-api::routes::refunds",
+          "to": "module:shop-api::auth",
+          "change": "new"
+        },
+        {
+          "from": "module:shop-api::routes::refunds",
+          "to": "module:shop-api::error",
+          "change": "new"
+        },
+        {
+          "from": "module:shop-api::routes::refunds",
+          "to": "module:shop-api::routes::orders",
+          "change": "new"
+        },
+        {
+          "from": "module:shop-api::routes::refunds",
+          "to": "module:shop-api::state",
+          "change": "new"
+        }
+      ],
+      "counts": {
+        "new": 2,
+        "changed": 2,
+        "removed": 0,
+        "mayBeAffected": 1
+      }
+    }
+  ]
+}

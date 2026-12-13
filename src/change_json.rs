@@ -1,0 +1,142 @@
+//! The JSON form of the change data (07c, "The data of the change"): the
+//! names of the JSON keys of 07c, in the form of the map data (02c). The
+//! page data and a snapshot hold it; the tests compare it with
+//! `expected/change.json`.
+
+use serde::Serialize;
+
+use ikarita_core::{BoxMark, Change, Counts, ItemChange, LevelChange, LineChange, PartChange};
+use ikarita_model::{EntryPoint, Page, Part, StableName};
+
+/// The change data as JSON, in the form of 02c, with one LF at the end.
+#[must_use]
+pub fn change_json(change: &Change) -> String {
+    let data = ChangeData {
+        parts: change.parts.iter().map(PartData::of).collect(),
+        removed_parts: &change.removed_parts,
+        levels: change.levels.iter().map(LevelData::of).collect(),
+    };
+    // Only strings, integers, booleans, lists and objects with fixed keys:
+    // serde_json cannot fail on them, so an error is a defect.
+    let mut text = serde_json::to_string_pretty(&data).expect("the change data always serializes");
+    text.push('\n');
+    text
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct ChangeData<'a> {
+    parts: Vec<PartData<'a>>,
+    removed_parts: &'a [Part],
+    levels: Vec<LevelData<'a>>,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct PartData<'a> {
+    part: &'a StableName,
+    change: Option<&'static str>,
+    changed_inside: bool,
+    description_not_updated: bool,
+    entry_points: Vec<ItemData<'a, EntryPoint>>,
+    pages: Vec<ItemData<'a, Page>>,
+}
+
+impl<'a> PartData<'a> {
+    fn of(part: &'a PartChange) -> Self {
+        PartData {
+            part: &part.part,
+            change: part.change.map(|change| change.as_str()),
+            changed_inside: part.changed_inside,
+            description_not_updated: part.description_not_updated,
+            entry_points: part.entry_points.iter().map(ItemData::of).collect(),
+            pages: part.pages.iter().map(ItemData::of).collect(),
+        }
+    }
+}
+
+#[derive(Serialize)]
+struct ItemData<'a, T> {
+    item: &'a T,
+    change: &'static str,
+}
+
+impl<'a, T> ItemData<'a, T> {
+    fn of(item: &'a ItemChange<T>) -> Self {
+        ItemData {
+            item: &item.item,
+            change: item.change.as_str(),
+        }
+    }
+}
+
+#[derive(Serialize)]
+struct LevelData<'a> {
+    open: Option<&'a StableName>,
+    boxes: Vec<BoxData<'a>>,
+    lines: Vec<LineData<'a>>,
+    counts: CountsData,
+}
+
+impl<'a> LevelData<'a> {
+    fn of(level: &'a LevelChange) -> Self {
+        LevelData {
+            open: level.open.as_ref(),
+            boxes: level.boxes.iter().map(BoxData::of).collect(),
+            lines: level.lines.iter().map(LineData::of).collect(),
+            counts: CountsData::of(level.counts),
+        }
+    }
+}
+
+#[derive(Serialize)]
+struct BoxData<'a> {
+    part: &'a StableName,
+    mark: &'static str,
+}
+
+impl<'a> BoxData<'a> {
+    fn of(item: &'a BoxMark) -> Self {
+        BoxData {
+            part: &item.part,
+            mark: item.mark.as_str(),
+        }
+    }
+}
+
+#[derive(Serialize)]
+struct LineData<'a> {
+    from: &'a StableName,
+    to: &'a StableName,
+    change: &'static str,
+}
+
+impl<'a> LineData<'a> {
+    fn of(line: &'a LineChange) -> Self {
+        LineData {
+            from: &line.from,
+            to: &line.to,
+            change: line.change.as_str(),
+        }
+    }
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct CountsData {
+    new: usize,
+    changed: usize,
+    removed: usize,
+    may_be_affected: usize,
+}
+
+impl CountsData {
+    fn of(counts: Counts) -> Self {
+        CountsData {
+            new: counts.new,
+            changed: counts.changed,
+            removed: counts.removed,
+            may_be_affected: counts.may_be_affected,
+        }
+    }
+}

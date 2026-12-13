@@ -1,0 +1,27 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "durable-object:Cart@workers/admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "durable-object:Cart@workers/cart",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "durable-object:Invoice",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "durable-object:Session",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-files",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-files",
+    "selected": [
+      {
+        "part": "crate:shop-files",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-files::billing",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-files::cycle",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-files::orders",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-files::stock",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "module:shop-files::billing",
+    "selected": [
+      {
+        "part": "module:shop-files::billing",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-files::billing::lines",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "module:shop-files::cycle",
+    "selected": [
+      {
+        "part": "module:shop-files::cycle",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-files::cycle::back",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]
