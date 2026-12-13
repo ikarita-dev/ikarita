@@ -28,3 +28,9 @@ mod lpt8 {}
 mod lpt9 {}
 mod café {}
 mod xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx {}
+mod index {
+    mod log {}
+}
+mod log {}
+mod Index {}
+mod LOG {}

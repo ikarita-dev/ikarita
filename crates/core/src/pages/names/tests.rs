@@ -295,3 +295,48 @@ fn the_modules_inside_a_long_module_are_in_its_folder() {
     let folder = all[1].1.trim_end_matches(".md");
     assert_eq!(all[2].1, format!("{folder}/b.md"));
 }
+
+/// OKF reserves `index.md` and `log.md` at each level (09a, "Reserved
+/// names"), for the page and for the folder of a part.
+#[test]
+fn index_and_log_are_escaped() {
+    let parts = vec![
+        part("crate:a", Kind::Crate, "a", None),
+        part("module:a::index", Kind::Module, "index", Some("crate:a")),
+        part("module:a::log", Kind::Module, "log", Some("crate:a")),
+        part("module:a::Index", Kind::Module, "Index", Some("crate:a")),
+        part("module:a::LOG", Kind::Module, "LOG", Some("crate:a")),
+        part(
+            "module:a::index::log",
+            Kind::Module,
+            "log",
+            Some("module:a::index"),
+        ),
+        part(
+            "module:a::indexes",
+            Kind::Module,
+            "indexes",
+            Some("crate:a"),
+        ),
+        part("crate:index", Kind::Crate, "index", None),
+        part("go-package:log", Kind::GoPackage, "log", None),
+    ];
+    let expected = [
+        ("crate:a", "crate/a.md"),
+        ("module:a::index", "crate/a/~69ndex.md"),
+        ("module:a::log", "crate/a/~6cog.md"),
+        // E writes upper case as `+`: the segment is not `index` or `log`.
+        ("module:a::Index", "crate/a/+i+ndex.md"),
+        ("module:a::LOG", "crate/a/+log.md"),
+        ("module:a::index::log", "crate/a/~69ndex/~6cog.md"),
+        ("module:a::indexes", "crate/a/indexes.md"),
+        ("crate:index", "crate/~69ndex.md"),
+        // With no parent: the folder of its Go module, then its label (F).
+        ("go-package:log", "go-module/~6cog/~6cog.md"),
+    ];
+    let expected: Vec<(String, String)> = expected
+        .iter()
+        .map(|(name, path)| ((*name).to_owned(), (*path).to_owned()))
+        .collect();
+    assert_eq!(paths(&parts), expected);
+}

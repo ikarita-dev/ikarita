@@ -598,6 +598,50 @@
       "files": []
     },
     {
+      "name": "module:shop-api::Index",
+      "kind": "module",
+      "label": "Index",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 35
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 35,
+        "lastLine": 35
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::LOG",
+      "kind": "module",
+      "label": "LOG",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 36
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 36,
+        "lastLine": 36
+      },
+      "files": []
+    },
+    {
       "name": "module:shop-api::aux",
       "kind": "module",
       "label": "aux",
@@ -902,6 +946,72 @@
         "path": "crates/shop-api/src/lib.rs",
         "firstLine": 5,
         "lastLine": 5
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::index",
+      "kind": "module",
+      "label": "index",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 31
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 31,
+        "lastLine": 33
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::index::log",
+      "kind": "module",
+      "label": "log",
+      "parent": "module:shop-api::index",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 32
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 32,
+        "lastLine": 32
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-api::log",
+      "kind": "module",
+      "label": "log",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": 34
+      },
+      "span": {
+        "path": "crates/shop-api/src/lib.rs",
+        "firstLine": 34,
+        "lastLine": 34
       },
       "files": []
     },
