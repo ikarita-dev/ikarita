@@ -1,0 +1,197 @@
+//! `ikarita check` (10b, 10e "check"): exit 0 on a fresh map, exit 1 for
+//! each group and with no map yet, exit 2 when it cannot run, and no
+//! change of the working folder or of the index.
+
+use std::fs;
+
+use serde_json::Value;
+
+use super::harness::TestRepo;
+use super::map::expected_map;
+
+fn mapped() -> TestRepo {
+    let repo = TestRepo::with_example("example-shop");
+    assert_eq!(repo.run(&["map"]).code, Some(0));
+    repo
+}
+
+#[test]
+fn a_fresh_map_is_current() {
+    let repo = mapped();
+    let ran = repo.run(&["check"]);
+    assert_eq!(ran.code, Some(0));
+    assert_eq!(
+        ran.stdout,
+        "The map in docs/ikarita/ is current: 33 files.\n"
+    );
+    assert_eq!(ran.stderr, "");
+    let ran = repo.run(&["check", "--json"]);
+    assert_eq!(ran.code, Some(0));
+    let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+    let result = &document["check"];
+    assert_eq!(result["current"], true);
+    assert_eq!(result["noMap"], false);
+    assert_eq!(result["counts"]["same"], 33);
+    assert_eq!(result["files"], Value::Array(Vec::new()));
+    assert_eq!(result["version"]["map"], env!("CARGO_PKG_VERSION"));
+    assert_eq!(result["version"]["tool"], env!("CARGO_PKG_VERSION"));
+}
+
+#[test]
+fn each_group_fails() {
+    let repo = mapped();
+    let readme = repo.read("docs/ikarita/README.md");
+    repo.write("docs/ikarita/README.md", &format!("{readme}edited\n"));
+    fs::remove_file(repo.root.join("docs/ikarita/crate/shop-core/stock.md")).expect("a removal");
+    repo.write(
+        "docs/ikarita/crate/old.md",
+        "---\ntype: Part\nx-ikarita-format: \"1\"\n---\n",
+    );
+    repo.write("docs/ikarita/notes.txt", "a person wrote it\n");
+    let ran = repo.run(&["check"]);
+    assert_eq!(ran.code, Some(1));
+    assert_eq!(
+        ran.stdout,
+        "different docs/ikarita/README.md\n\
+         extra     docs/ikarita/crate/old.md\n\
+         missing   docs/ikarita/crate/shop-core/stock.md\n\
+         foreign   docs/ikarita/notes.txt\n\
+         The map in docs/ikarita/ is not the map of the code: 1 different, 1 missing, 1 extra, 1 foreign.\n\
+         Move each foreign file out of docs/ikarita/: ikarita owns this folder.\n\
+         Run \"ikarita map\" and commit the result.\n"
+    );
+    let ran = repo.run(&["check", "--json"]);
+    let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+    let counts = &document["check"]["counts"];
+    assert_eq!(
+        (
+            &counts["different"],
+            &counts["missing"],
+            &counts["extra"],
+            &counts["foreign"]
+        ),
+        (
+            &Value::from(1),
+            &Value::from(1),
+            &Value::from(1),
+            &Value::from(1)
+        )
+    );
+    assert_eq!(counts["same"], 31);
+    assert_eq!(document["check"]["current"], false);
+}
+
+#[test]
+fn a_repository_with_no_map_yet() {
+    let repo = TestRepo::with_example("example-shop");
+    let ran = repo.run(&["check"]);
+    assert_eq!(ran.code, Some(1));
+    assert_eq!(
+        ran.stdout,
+        "This repository has no map yet (no docs/ikarita/README.md).\nRun \"ikarita map\" and commit the result.\n"
+    );
+    let ran = repo.run(&["check", "--json"]);
+    assert_eq!(ran.code, Some(1));
+    let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+    let result = &document["check"];
+    assert_eq!(result["noMap"], true);
+    assert_eq!(result["current"], false);
+    assert_eq!(result["counts"]["missing"], 33);
+    assert_eq!(result["counts"]["same"], 0);
+    assert_eq!(result["version"]["map"], Value::Null);
+    let files = result["files"].as_array().expect("files");
+    let expected: Vec<String> = expected_map("example-shop")
+        .into_keys()
+        .map(|path| format!("docs/ikarita/{path}"))
+        .collect();
+    let paths: Vec<&str> = files
+        .iter()
+        .filter_map(|file| file["path"].as_str())
+        .collect();
+    assert_eq!(paths, expected);
+    assert!(files.iter().all(|file| file["group"] == "missing"));
+}
+
+#[test]
+fn a_reader_error_and_a_newer_map_stop_the_check() {
+    let repo = mapped();
+    repo.write("crates/shop-notify/Cargo.toml", "[package\n");
+    assert_eq!(repo.run(&["check"]).code, Some(2));
+    let repo = mapped();
+    let readme = repo.read("docs/ikarita/README.md").replace(
+        &format!("x-ikarita-version: \"{}\"", env!("CARGO_PKG_VERSION")),
+        "x-ikarita-version: \"999.0.0\"",
+    );
+    repo.write("docs/ikarita/README.md", &readme);
+    let ran = repo.run(&["check", "--json"]);
+    assert_eq!(ran.code, Some(2));
+    let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+    assert_eq!(document["error"]["code"], "tool-older");
+}
+
+#[test]
+fn an_older_map_fails_with_a_note() {
+    let repo = mapped();
+    let readme = repo.read("docs/ikarita/README.md").replace(
+        &format!("x-ikarita-version: \"{}\"", env!("CARGO_PKG_VERSION")),
+        "x-ikarita-version: \"0.0.1\"",
+    );
+    repo.write("docs/ikarita/README.md", &readme);
+    let ran = repo.run(&["check", "--json"]);
+    assert_eq!(ran.code, Some(1));
+    let note = format!(
+        "the map was made by ikarita 0.0.1, and this is ikarita {}. Run \"ikarita map\" and commit to update the map.",
+        env!("CARGO_PKG_VERSION")
+    );
+    assert_eq!(ran.stderr, format!("ikarita: {note}\n"));
+    let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+    let result = &document["check"];
+    assert_eq!(result["files"][0]["path"], "docs/ikarita/README.md");
+    assert_eq!(result["files"][0]["group"], "different");
+    assert_eq!(result["warnings"][0]["code"], "map-older");
+    assert_eq!(result["warnings"][0]["message"], note.as_str());
+    assert_eq!(result["version"]["map"], "0.0.1");
+}
+
+#[test]
+fn check_changes_no_byte_of_the_working_folder_and_of_the_index() {
+    let repo = mapped();
+    repo.write("docs/ikarita/notes.txt", "a person wrote it\n");
+    repo.write("crates/shop-core/src/stock.rs", "//! Changed.\n");
+    let before = repo.all_files();
+    assert_eq!(repo.run(&["check"]).code, Some(1));
+    assert_eq!(repo.run(&["check", "--json"]).code, Some(1));
+    assert!(repo.all_files() == before, "check changed a file");
+}
+
+#[test]
+fn a_file_that_git_ignores_is_not_seen() {
+    let repo = mapped();
+    repo.write(".gitignore", "docs/ikarita/.DS_Store\n");
+    repo.write("docs/ikarita/.DS_Store", "x");
+    assert_eq!(repo.run(&["check"]).code, Some(0));
+    let ran = repo.run(&["map"]);
+    assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), ""));
+    assert!(repo.root.join("docs/ikarita/.DS_Store").exists());
+}
+
+#[test]
+fn a_version_of_the_map_that_does_not_parse_is_newer() {
+    for version in ["0.2.0-rc1", "99999999999999999999.0.0"] {
+        let repo = mapped();
+        let readme = repo.read("docs/ikarita/README.md").replace(
+            &format!("x-ikarita-version: \"{}\"", env!("CARGO_PKG_VERSION")),
+            &format!("x-ikarita-version: \"{version}\""),
+        );
+        repo.write("docs/ikarita/README.md", &readme);
+        repo.write("crates/shop-core/src/stock.rs", "//! Changed.\n");
+        let before = repo.all_files();
+        for command in ["map", "check"] {
+            let ran = repo.run(&[command, "--json"]);
+            assert_eq!(ran.code, Some(2), "{version} {command}");
+            let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+            assert_eq!(document["error"]["code"], "tool-older");
+        }
+        assert!(repo.all_files() == before, "a file changed");
+    }
+}

@@ -1,0 +1,53 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- Go code that build constraints exclude for linux/amd64
+- Go imports that a replace directive sends to a different module
+- SQL tables
+- UTCP entry points
+- calls over the network
+- calls through a trait
+- chi route patterns that the map cannot read
+  - [`admin/admin.go:34`](../../admin/admin.go#L34)
+  - [`admin/admin.go:35`](../../admin/admin.go#L35)
+  - [`admin/admin.go:36`](../../admin/admin.go#L36)
+- chi routes in a router that Mount or Route gets from a variable or a function
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- net/http routes on a mux that the map does not know by its type or its constructor
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+1 of 3 parts has no description in the code.
+
+The description of a part is its doc comment in the code.
+
+- [Go module `example.com/chiroutes`](go-module/@root.md) · [`go.mod`](../../go.mod)
+
+## Level 1
+
+Level 1 has 1 part and 0 relations.
+
+```mermaid
+flowchart TB
+  go_module___Aroot{{"Go module example.com/chiroutes"}}
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [Go module `example.com/chiroutes`](go-module/@root.md) · No description in the code. · uses 0, used by 0

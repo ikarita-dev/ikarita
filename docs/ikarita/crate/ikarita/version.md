@@ -1,0 +1,46 @@
+---
+type: Part
+title: "module ikarita::version"
+description: "The versions of a map (11c, \"The versions\"): `x-<name>-version` of the README, compared with the version of the tool as `MAJOR.MINOR.PATCH`, number by number."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita`](../ikarita.md) › module `ikarita::version`
+
+# module `ikarita::version`
+
+- Kind: module
+- Code: [`src/version.rs`](../../../../src/version.rs)
+
+## What it does
+
+> The versions of a map (11c, "The versions"): `x-<name>-version` of the
+> README, compared with the version of the tool as `MAJOR.MINOR.PATCH`,
+> number by number.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/version.rs:7`](../../../../src/version.rs#L7)
+
+## Used by
+
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands.rs:22`](../../../../src/commands.rs#L22)
+
+Indirect: 1 more part, through the parts above.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__commands["module commands"]
+  crate__ikarita__version["module version"]:::this
+  crate__ikarita__commands -.-> crate__ikarita__version
+  crate__ikarita__version -.-> crate__ikarita_model
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

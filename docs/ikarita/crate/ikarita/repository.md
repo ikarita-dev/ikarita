@@ -1,0 +1,56 @@
+---
+type: Part
+title: "module ikarita::repository"
+description: "The repository of a command (10a, \"The repository\"; 03a): git and its version, the root of the working folder, and the list of its files."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita`](../ikarita.md) › module `ikarita::repository`
+
+# module `ikarita::repository`
+
+- Kind: module
+- Code: [`src/repository.rs`](../../../../src/repository.rs)
+
+## What it does
+
+> The repository of a command (10a, "The repository"; 03a): git and its
+> version, the root of the working folder, and the list of its files.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, path in the code · [`src/repository.rs:8`](../../../../src/repository.rs#L8)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/repository.rs:9`](../../../../src/repository.rs#L9)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/repository.rs:11`](../../../../src/repository.rs#L11)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/repository.rs:12`](../../../../src/repository.rs#L12)
+
+Indirect: 1 more part, through the parts above.
+
+## Used by
+
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands.rs:21`](../../../../src/commands.rs#L21)
+
+Indirect: 1 more part, through the parts above.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_git("crate ikarita-git · library"):::outside
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__commands["module commands"]
+  crate__ikarita__errors["module errors"]
+  crate__ikarita__messages["module messages"]
+  crate__ikarita__repository["module repository"]:::this
+  crate__ikarita__commands -.-> crate__ikarita__repository
+  crate__ikarita__repository -.-> crate__ikarita_git
+  crate__ikarita__repository -.-> crate__ikarita_model
+  crate__ikarita__repository -.-> crate__ikarita__errors
+  crate__ikarita__repository -.-> crate__ikarita__messages
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

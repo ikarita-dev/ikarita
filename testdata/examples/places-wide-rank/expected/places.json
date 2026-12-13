@@ -1,0 +1,104 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 1454,
+      "height": 306,
+      "rowCount": 2,
+      "frame": null,
+      "openPart": null,
+      "boxes": [
+        {
+          "part": "crate:sheet-a",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 30,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:sheet-b",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 268,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:sheet-c",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 506,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:sheet-d",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 744,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:sheet-e",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 982,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:sheet-f",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1220,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:sheet-g",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 506,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:sheet-h",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 744,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

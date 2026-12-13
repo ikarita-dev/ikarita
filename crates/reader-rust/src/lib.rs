@@ -5,6 +5,7 @@
 mod attrs;
 mod candidates;
 mod code;
+mod copies;
 mod crates;
 mod dependencies;
 mod docs;
@@ -23,6 +24,8 @@ mod stack;
 mod uses;
 mod walk;
 mod workspaces;
+
+pub use entries::not_looked_for_texts;
 
 use std::collections::BTreeSet;
 
@@ -63,6 +66,18 @@ impl ikarita_model::Reader for RustReader {
                 .then(|| std::fs::read_to_string(tree.root.join(path)).ok())
                 .flatten()
         };
+        // The copies of published crates are not candidates (04a).
+        let mut split = copies::split(candidates, &set, &read);
+        let candidates = std::mem::take(&mut split.candidates);
+        if candidates.is_empty() {
+            let mut facts = Facts {
+                not_looked_for: split.entries(),
+                not_owned: split.not_owned,
+                ..Facts::default()
+            };
+            facts.sort();
+            return Ok(facts);
+        }
         let paths = Paths::new(&tree.root);
         let (kept, entries) = workspaces(tree, run, &paths, &candidates, &read)?;
         let found = crates::crates(&kept, &candidates, &paths);
@@ -75,6 +90,7 @@ impl ikarita_model::Reader for RustReader {
             not_looked_for: entries,
             ..Facts::default()
         };
+        facts.not_looked_for.extend(split.entries());
         facts.not_looked_for.extend(fixed_entries(&found));
         // The parse, the walk and the visit of the Rust files run on a
         // large stack.
@@ -110,6 +126,7 @@ impl ikarita_model::Reader for RustReader {
         facts.parts = parts.parts;
         facts.uses = parts.uses;
         facts.not_owned = parts.not_owned;
+        facts.not_owned.extend(split.not_owned);
         facts.not_looked_for.extend(parts.not_looked_for);
         facts.sort();
         facts.check_unique_names()?;

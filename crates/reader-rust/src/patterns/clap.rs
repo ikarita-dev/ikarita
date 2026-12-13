@@ -5,7 +5,7 @@
 mod case;
 mod collect;
 mod fields;
-mod walk;
+pub(crate) mod walk;
 
 use ikarita_model::{Budget, Gives, Interface, PatternFound};
 

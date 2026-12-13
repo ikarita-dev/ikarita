@@ -1,0 +1,59 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- Rust code inside macro calls
+- Rust relations through a re-export, a glob import or a method call
+- SQL tables
+- UTCP entry points
+- binding names that are not a string literal
+  - [`src/lib.rs:30`](../../src/lib.rs#L30)
+- calls over the network
+- calls through a trait
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- relations between a Worker and the queue that it consumes
+  - [`wrangler.toml:10`](../../wrangler.toml#L10)
+- routes of worker::Router
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+- which Rust code a cfg condition or a feature turns off
+
+## Descriptions
+
+0 of 1 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+## Level 1
+
+Level 1 has 3 parts and 1 relation.
+
+```mermaid
+flowchart TB
+  crate__stock_worker("crate stock-worker · Worker")
+  data_store__kv__Pstock[("KV namespace STOCK")]
+  data_store__queue_stock_updates[("queue stock-updates")]
+  crate__stock_worker --> data_store__kv__Pstock
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [crate `stock-worker`](crate/stock-worker.md) · Worker · The Worker that keeps the stock of the shop. · uses 1, used by 0
+
+### Row 2
+
+- [KV namespace `STOCK`](data-store/kv-+stock.md) · KV namespace: binding `STOCK`. · uses 0, used by 1
+- [queue `stock-updates`](data-store/queue-stock-updates.md) · Queue: queue name `stock-updates`. · uses 0, used by 0

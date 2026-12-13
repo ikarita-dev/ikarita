@@ -1,0 +1,1179 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 978,
+      "height": 156,
+      "rowCount": 1,
+      "frame": null,
+      "openPart": null,
+      "boxes": [
+        {
+          "part": "crate:limit-boxes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 30,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:limit-drawn",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 268,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:limit-lines",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 506,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:limit-rank",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 744,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "crate:limit-boxes",
+      "width": 1058,
+      "height": 606,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 998,
+        "height": 588,
+        "heightNow": 588
+      },
+      "openPart": {
+        "part": "crate:limit-boxes",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "module:limit-boxes::a1",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 70,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-boxes::a2",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 308,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-boxes::a4",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 546,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-boxes::a3",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 784,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-boxes::m1",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-boxes::m2",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-boxes::m4",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-boxes::m3",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 784,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-boxes::z1",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 480,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-boxes::z2",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 480,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-boxes::z3",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 665,
+          "y": 480,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:limit-boxes::a1",
+          "to": "module:limit-boxes::m1",
+          "removed": false,
+          "path": "M172 276L172 323",
+          "arrow": {
+            "x": 172,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-boxes::a2",
+          "to": "module:limit-boxes::m2",
+          "removed": false,
+          "path": "M410 276L410 323",
+          "arrow": {
+            "x": 410,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-boxes::a3",
+          "to": "module:limit-boxes::m3",
+          "removed": false,
+          "path": "M886 276L886 323",
+          "arrow": {
+            "x": 886,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-boxes::a4",
+          "to": "module:limit-boxes::m4",
+          "removed": false,
+          "path": "M648 276L648 323",
+          "arrow": {
+            "x": 648,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-boxes::m1",
+          "to": "module:limit-boxes::z1",
+          "removed": false,
+          "path": "M172 426C172 449.5 252.2 449.5 252.2 473",
+          "arrow": {
+            "x": 252.2,
+            "y": 480,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-boxes::m2",
+          "to": "module:limit-boxes::z2",
+          "removed": false,
+          "path": "M410 426C410 449.5 529 449.5 529 473",
+          "arrow": {
+            "x": 529,
+            "y": 480,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-boxes::m3",
+          "to": "module:limit-boxes::z3",
+          "removed": false,
+          "path": "M886 426C886 449.5 767 449.5 767 473",
+          "arrow": {
+            "x": 767,
+            "y": 480,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-boxes::m4",
+          "to": "module:limit-boxes::z1",
+          "removed": false,
+          "path": "M648 426C648 449.5 329.8 449.5 329.8 473",
+          "arrow": {
+            "x": 329.8,
+            "y": 480,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "crate:limit-drawn",
+      "width": 1296,
+      "height": 456,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 1236,
+        "height": 438,
+        "heightNow": 438
+      },
+      "openPart": {
+        "part": "crate:limit-drawn",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "module:limit-drawn::t4",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 70,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-drawn::t3",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 308,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-drawn::t2",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 546,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-drawn::t1",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 784,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-drawn::t5",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 1022,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-drawn::b2",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-drawn::b1",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-drawn::b3",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-drawn::b4",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 784,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-drawn::b5",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 1022,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:limit-drawn::t1",
+          "to": "module:limit-drawn::b1",
+          "removed": false,
+          "path": "M827.9 276C827.9 299.5 441 299.5 441 323",
+          "arrow": {
+            "x": 441,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t1",
+          "to": "module:limit-drawn::b3",
+          "removed": false,
+          "path": "M866.6 276C866.6 299.5 667.4 299.5 667.4 323",
+          "arrow": {
+            "x": 667.4,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t1",
+          "to": "module:limit-drawn::b4",
+          "removed": false,
+          "path": "M905.4 276L905.4 323",
+          "arrow": {
+            "x": 905.4,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t1",
+          "to": "module:limit-drawn::b5",
+          "removed": false,
+          "path": "M944.1 276C944.1 299.5 1143.4 299.5 1143.4 323",
+          "arrow": {
+            "x": 1143.4,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t2",
+          "to": "module:limit-drawn::b1",
+          "removed": false,
+          "path": "M628.6 276C628.6 299.5 410 299.5 410 323",
+          "arrow": {
+            "x": 410,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t2",
+          "to": "module:limit-drawn::b2",
+          "removed": false,
+          "path": "M589.9 276C589.9 299.5 223.7 299.5 223.7 323",
+          "arrow": {
+            "x": 223.7,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t2",
+          "to": "module:limit-drawn::b4",
+          "removed": false,
+          "path": "M667.4 276C667.4 299.5 866.6 299.5 866.6 323",
+          "arrow": {
+            "x": 866.6,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t2",
+          "to": "module:limit-drawn::b5",
+          "removed": false,
+          "path": "M706.1 276C706.1 299.5 1104.6 299.5 1104.6 323",
+          "arrow": {
+            "x": 1104.6,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t3",
+          "to": "module:limit-drawn::b1",
+          "removed": false,
+          "path": "M390.6 276C390.6 299.5 379 299.5 379 323",
+          "arrow": {
+            "x": 379,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t3",
+          "to": "module:limit-drawn::b2",
+          "removed": false,
+          "path": "M351.9 276C351.9 299.5 172 299.5 172 323",
+          "arrow": {
+            "x": 172,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t3",
+          "to": "module:limit-drawn::b3",
+          "removed": false,
+          "path": "M429.4 276C429.4 299.5 628.6 299.5 628.6 323",
+          "arrow": {
+            "x": 628.6,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t3",
+          "to": "module:limit-drawn::b5",
+          "removed": false,
+          "path": "M468.1 276C468.1 299.5 1065.9 299.5 1065.9 323",
+          "arrow": {
+            "x": 1065.9,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t4",
+          "to": "module:limit-drawn::b1",
+          "removed": false,
+          "path": "M152.6 276C152.6 299.5 348 299.5 348 323",
+          "arrow": {
+            "x": 348,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t4",
+          "to": "module:limit-drawn::b2",
+          "removed": false,
+          "path": "M113.9 276C113.9 299.5 120.3 299.5 120.3 323",
+          "arrow": {
+            "x": 120.3,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t4",
+          "to": "module:limit-drawn::b3",
+          "removed": false,
+          "path": "M191.4 276C191.4 299.5 589.9 299.5 589.9 323",
+          "arrow": {
+            "x": 589.9,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t4",
+          "to": "module:limit-drawn::b4",
+          "removed": false,
+          "path": "M230.1 276C230.1 299.5 827.9 299.5 827.9 323",
+          "arrow": {
+            "x": 827.9,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t5",
+          "to": "module:limit-drawn::b1",
+          "removed": false,
+          "path": "M1065.9 276C1065.9 299.5 472 299.5 472 323",
+          "arrow": {
+            "x": 472,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t5",
+          "to": "module:limit-drawn::b3",
+          "removed": false,
+          "path": "M1104.6 276C1104.6 299.5 706.1 299.5 706.1 323",
+          "arrow": {
+            "x": 706.1,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t5",
+          "to": "module:limit-drawn::b4",
+          "removed": false,
+          "path": "M1143.4 276C1143.4 299.5 944.1 299.5 944.1 323",
+          "arrow": {
+            "x": 944.1,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-drawn::t5",
+          "to": "module:limit-drawn::b5",
+          "removed": false,
+          "path": "M1182.1 276L1182.1 323",
+          "arrow": {
+            "x": 1182.1,
+            "y": 330,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "crate:limit-lines",
+      "width": 1296,
+      "height": 456,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 1236,
+        "height": 438,
+        "heightNow": 438
+      },
+      "openPart": {
+        "part": "crate:limit-lines",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "module:limit-lines::t4",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 70,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-lines::t3",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 308,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-lines::t2",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 546,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-lines::t5",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 784,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-lines::t1",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 1022,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-lines::b2",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-lines::b1",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-lines::b3",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-lines::b4",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 784,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-lines::b5",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 1022,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:limit-lines::t1",
+          "to": "module:limit-lines::b1",
+          "removed": false,
+          "path": "M1065.9 276C1065.9 299.5 472 299.5 472 323",
+          "arrow": {
+            "x": 472,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t1",
+          "to": "module:limit-lines::b3",
+          "removed": false,
+          "path": "M1104.6 276C1104.6 299.5 706.1 299.5 706.1 323",
+          "arrow": {
+            "x": 706.1,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t1",
+          "to": "module:limit-lines::b4",
+          "removed": false,
+          "path": "M1143.4 276C1143.4 299.5 944.1 299.5 944.1 323",
+          "arrow": {
+            "x": 944.1,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t1",
+          "to": "module:limit-lines::b5",
+          "removed": false,
+          "path": "M1182.1 276L1182.1 323",
+          "arrow": {
+            "x": 1182.1,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t2",
+          "to": "module:limit-lines::b1",
+          "removed": false,
+          "path": "M628.6 276C628.6 299.5 410 299.5 410 323",
+          "arrow": {
+            "x": 410,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t2",
+          "to": "module:limit-lines::b2",
+          "removed": false,
+          "path": "M589.9 276C589.9 299.5 191.4 299.5 191.4 323",
+          "arrow": {
+            "x": 191.4,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t2",
+          "to": "module:limit-lines::b4",
+          "removed": false,
+          "path": "M667.4 276C667.4 299.5 866.6 299.5 866.6 323",
+          "arrow": {
+            "x": 866.6,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t2",
+          "to": "module:limit-lines::b5",
+          "removed": false,
+          "path": "M706.1 276C706.1 299.5 1104.6 299.5 1104.6 323",
+          "arrow": {
+            "x": 1104.6,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t3",
+          "to": "module:limit-lines::b1",
+          "removed": false,
+          "path": "M390.6 276C390.6 299.5 379 299.5 379 323",
+          "arrow": {
+            "x": 379,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t3",
+          "to": "module:limit-lines::b2",
+          "removed": false,
+          "path": "M351.9 276C351.9 299.5 152.6 299.5 152.6 323",
+          "arrow": {
+            "x": 152.6,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t3",
+          "to": "module:limit-lines::b3",
+          "removed": false,
+          "path": "M429.4 276C429.4 299.5 628.6 299.5 628.6 323",
+          "arrow": {
+            "x": 628.6,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t3",
+          "to": "module:limit-lines::b5",
+          "removed": false,
+          "path": "M468.1 276C468.1 299.5 1065.9 299.5 1065.9 323",
+          "arrow": {
+            "x": 1065.9,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t4",
+          "to": "module:limit-lines::b1",
+          "removed": false,
+          "path": "M152.6 276C152.6 299.5 348 299.5 348 323",
+          "arrow": {
+            "x": 348,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t4",
+          "to": "module:limit-lines::b2",
+          "removed": false,
+          "path": "M113.9 276L113.9 323",
+          "arrow": {
+            "x": 113.9,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t4",
+          "to": "module:limit-lines::b3",
+          "removed": false,
+          "path": "M191.4 276C191.4 299.5 589.9 299.5 589.9 323",
+          "arrow": {
+            "x": 589.9,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t4",
+          "to": "module:limit-lines::b4",
+          "removed": false,
+          "path": "M230.1 276C230.1 299.5 827.9 299.5 827.9 323",
+          "arrow": {
+            "x": 827.9,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t5",
+          "to": "module:limit-lines::b1",
+          "removed": false,
+          "path": "M855 276C855 299.5 441 299.5 441 323",
+          "arrow": {
+            "x": 441,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t5",
+          "to": "module:limit-lines::b2",
+          "removed": false,
+          "path": "M824 276C824 299.5 230.1 299.5 230.1 323",
+          "arrow": {
+            "x": 230.1,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t5",
+          "to": "module:limit-lines::b3",
+          "removed": false,
+          "path": "M886 276C886 299.5 667.4 299.5 667.4 323",
+          "arrow": {
+            "x": 667.4,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t5",
+          "to": "module:limit-lines::b4",
+          "removed": false,
+          "path": "M917 276C917 299.5 905.4 299.5 905.4 323",
+          "arrow": {
+            "x": 905.4,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-lines::t5",
+          "to": "module:limit-lines::b5",
+          "removed": false,
+          "path": "M948 276C948 299.5 1143.4 299.5 1143.4 323",
+          "arrow": {
+            "x": 1143.4,
+            "y": 330,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "crate:limit-rank",
+      "width": 1534,
+      "height": 456,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 1474,
+        "height": 438,
+        "heightNow": 438
+      },
+      "openPart": {
+        "part": "crate:limit-rank",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "module:limit-rank::u1",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 70,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-rank::u2",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 308,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-rank::u3",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 546,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-rank::u4",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 784,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-rank::u5",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 1022,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-rank::u6",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 1260,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:limit-rank::z",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 665,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:limit-rank::u1",
+          "to": "module:limit-rank::z",
+          "removed": false,
+          "path": "M172 276C172 299.5 702.4 299.5 702.4 323",
+          "arrow": {
+            "x": 702.4,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-rank::u2",
+          "to": "module:limit-rank::z",
+          "removed": false,
+          "path": "M410 276C410 299.5 728.2 299.5 728.2 323",
+          "arrow": {
+            "x": 728.2,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-rank::u3",
+          "to": "module:limit-rank::z",
+          "removed": false,
+          "path": "M648 276C648 299.5 754.1 299.5 754.1 323",
+          "arrow": {
+            "x": 754.1,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-rank::u4",
+          "to": "module:limit-rank::z",
+          "removed": false,
+          "path": "M886 276C886 299.5 779.9 299.5 779.9 323",
+          "arrow": {
+            "x": 779.9,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-rank::u5",
+          "to": "module:limit-rank::z",
+          "removed": false,
+          "path": "M1124 276C1124 299.5 805.8 299.5 805.8 323",
+          "arrow": {
+            "x": 805.8,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:limit-rank::u6",
+          "to": "module:limit-rank::z",
+          "removed": false,
+          "path": "M1362 276C1362 299.5 831.6 299.5 831.6 323",
+          "arrow": {
+            "x": 831.6,
+            "y": 330,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

@@ -1,0 +1,72 @@
+{
+  "parts": [
+    {
+      "part": "crate:old-reports",
+      "change": "removed",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    }
+  ],
+  "removedParts": [
+    {
+      "name": "crate:old-reports",
+      "kind": "crate",
+      "label": "old-reports",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Writes the reports of the old year.",
+        "docComment": {
+          "text": "Writes the reports of the old year.",
+          "place": {
+            "path": "crates/old-reports/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/old-reports/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/old-reports/Cargo.toml",
+        "crates/old-reports/src/lib.rs"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "open": null,
+      "boxes": [
+        {
+          "part": "crate:old-reports",
+          "mark": "removed"
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:old-reports",
+          "to": "crate:orders",
+          "change": "removed"
+        }
+      ],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 1,
+        "mayBeAffected": 0
+      }
+    }
+  ]
+}

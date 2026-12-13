@@ -1,0 +1,49 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- Go code that build constraints exclude for linux/amd64
+  - [`macos/probe_darwin.go`](../../macos/probe_darwin.go)
+- Go folders that go refuses as packages
+  - [`sp ace/space.go`](../../sp%20ace/space.go)
+- Go imports that a replace directive sends to a different module
+- SQL tables
+- UTCP entry points
+- calls over the network
+- calls through a trait
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- net/http routes on a mux that the map does not know by its type or its constructor
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+0 of 6 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+## Level 1
+
+Level 1 has 1 part and 0 relations.
+
+```mermaid
+flowchart TB
+  go_module___Aroot{{"Go module example.com/sensors"}}
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [Go module `example.com/sensors`](go-module/@root.md) · Package sensors reads the sensors of the house. · uses 0, used by 0

@@ -20,6 +20,8 @@ mod relations;
 mod stack;
 mod tags;
 
+pub use entries::not_looked_for_texts;
+
 #[cfg(test)]
 mod support;
 

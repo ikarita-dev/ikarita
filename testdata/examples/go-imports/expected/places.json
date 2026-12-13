@@ -1,0 +1,353 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 740,
+      "height": 306,
+      "rowCount": 2,
+      "frame": null,
+      "openPart": null,
+      "boxes": [
+        {
+          "part": "go-module:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 30,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-module:dup/a",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 268,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-module:dup/b",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 506,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-module:tools/feed",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 268,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "go-module:.",
+          "to": "go-module:tools/feed",
+          "removed": false,
+          "path": "M132 126C132 149.5 370 149.5 370 173",
+          "arrow": {
+            "x": 370,
+            "y": 180,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "go-module:.",
+      "width": 1058,
+      "height": 608,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 998,
+        "height": 438,
+        "heightNow": 438
+      },
+      "openPart": {
+        "part": "go-module:.",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "go-package:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 308,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:audit",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 546,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:orders",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:ledger",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:queue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:units",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 784,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-module:tools/feed",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 443,
+          "y": 524,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "go-package:.",
+          "to": "go-module:tools/feed",
+          "removed": false,
+          "path": "M448.8 276C448.8 299 529 299 529 322L529 434L529 446L529 462L529 517",
+          "arrow": {
+            "x": 529,
+            "y": 524,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:.",
+          "to": "go-package:orders",
+          "removed": false,
+          "path": "M371.2 276C371.2 299.5 120.3 299.5 120.3 323",
+          "arrow": {
+            "x": 120.3,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:orders",
+          "to": "go-package:ledger",
+          "removed": false,
+          "path": "M274 378L301 378",
+          "arrow": {
+            "x": 308,
+            "y": 378,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "go-package:orders",
+          "to": "go-package:queue",
+          "removed": false,
+          "path": "M172 330C172 304 648 297 648 323",
+          "arrow": {
+            "x": 648,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:orders",
+          "to": "go-package:units",
+          "removed": false,
+          "path": "M223.7 330C223.7 298 886 291 886 323",
+          "arrow": {
+            "x": 886,
+            "y": 330,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "go-module:dup/a",
+      "width": 398,
+      "height": 306,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "go-module:dup/a",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "go-package:dup/a",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 97,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "go-module:dup/b",
+      "width": 398,
+      "height": 306,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "go-module:dup/b",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "go-package:dup/b",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 97,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "go-module:tools/feed",
+      "width": 398,
+      "height": 444,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 154,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "go-module:tools/feed",
+        "x": 44,
+        "y": 168,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "go-module:.",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 113,
+          "y": 30,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "go-package:tools/feed/prices",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 97,
+          "y": 318,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "go-module:.",
+          "to": "go-package:tools/feed/prices",
+          "removed": false,
+          "path": "M199 84C199 115 265 115 265 146L265 162L265 160L265 272C265 291.5 199 291.5 199 311",
+          "arrow": {
+            "x": 199,
+            "y": 318,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

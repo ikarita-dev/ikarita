@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:02:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:41:06+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -50,7 +50,7 @@ Band = "code" | "store" | "uses-level" | "used-by-level"
 - Each part has at most one box. Each pair (`from`, `to`) has at most one
   line. A line never has the same part at both ends. No line goes to or
   from the open part itself.
-- A line to or from a removed box is removed.
+- A level has at least one box. A line to or from a removed box is removed.
 - The places do not use the order of the input. Before step 1, the core
   sorts the boxes by `part` and the lines by `from`, then by `to`. Each
   sort in this file uses byte order of the stable name.

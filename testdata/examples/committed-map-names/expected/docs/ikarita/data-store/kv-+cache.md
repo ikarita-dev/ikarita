@@ -1,0 +1,31 @@
+---
+type: Part
+title: "KV namespace CACHE"
+description: "KV namespace: binding `CACHE`."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › KV namespace `CACHE`
+
+# KV namespace `CACHE`
+
+- Kind: KV namespace
+- Code: [`crates/shop-api/wrangler.toml:5`](../../../crates/shop-api/wrangler.toml#L5)
+
+## What it does
+
+- Binding: `CACHE`
+- Worker: `shop-api`
+- Wrangler file: [`crates/shop-api/wrangler.toml`](../../../crates/shop-api/wrangler.toml)
+
+## Uses
+
+None at this level.
+
+## Used by
+
+None at this level.
+
+## Neighbours
+
+None at this level.

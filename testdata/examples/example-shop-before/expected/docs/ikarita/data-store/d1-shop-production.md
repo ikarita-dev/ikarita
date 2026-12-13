@@ -1,0 +1,40 @@
+---
+type: Part
+title: "D1 database shop-production"
+description: "D1 database: binding `DB`, database name `shop-production`."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › D1 database `shop-production`
+
+# D1 database `shop-production`
+
+- Kind: D1 database
+- Code: [`crates/shop-api/wrangler.toml:9`](../../../crates/shop-api/wrangler.toml#L9)
+
+## What it does
+
+- Binding: `DB`
+- Database name: `shop-production`
+- Worker: `shop-api`
+- Wrangler file: [`crates/shop-api/wrangler.toml`](../../../crates/shop-api/wrangler.toml)
+
+## Uses
+
+None at this level.
+
+## Used by
+
+- [crate `shop-store`](../crate/shop-store.md) · exact · 3 relations of parts inside · [`crates/shop-store/src/migrate.rs:8`](../../../crates/shop-store/src/migrate.rs#L8)
+
+Indirect: 4 more parts, through the parts above.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__shop_store("crate shop-store · library")
+  data_store__d1_shop_production[("D1 database shop-production")]:::this
+  crate__shop_store --> data_store__d1_shop_production
+  classDef this stroke-width:3px
+```

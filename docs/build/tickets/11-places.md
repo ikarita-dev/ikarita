@@ -3,11 +3,11 @@ type: Ticket
 title: "The places"
 description: "Builds the calculation of the places of the boxes, the rows and the lines."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["10"]
 x-ikarita-milestone: "M1"
 tags: [ikarita, build, m1]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:43:30+09:00" }
 ---
 
 ## Question
@@ -44,7 +44,20 @@ No separate line in `16c`. The checks below are the acceptance.
 
 ## Answer
 
-Not resolved yet.
+Resolved 2026-12-13, on the branch `feat/step-11-places`, merged into
+`feat/m1-map-and-check` after the review of the lead and of a review
+worker.
+
+- In `ikarita-core`: the ranks, the rows, the sweeps, the places, the
+  frame with its two heights, the boxes of the change view only, the
+  routes with the gates, the rounding and the text form of each number,
+  and `LevelPlaces`. The worked examples of `08b` match byte for byte.
+- The review recomputed all 230 levels of the examples and 399 random
+  levels from the spec alone, with the same text. A level with 1 000
+  boxes takes 0.2 s.
+- The harness of the examples copies each example to a temporary folder
+  outside any project.
+- Spec corrections in `03b`, `08a`, `08b` and `16b`.
 
 ## Related
 

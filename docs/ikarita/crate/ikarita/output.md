@@ -1,0 +1,56 @@
+---
+type: Part
+title: "module ikarita::output"
+description: "Standard output and standard error (10a): the result on standard output, each error, warning and note on standard error with the prefix `<name>: `, colour only where it is allowed, and the items of `warnings` of the JSON result."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita`](../ikarita.md) › module `ikarita::output`
+
+# module `ikarita::output`
+
+- Kind: module
+- Code: [`src/output.rs`](../../../../src/output.rs)
+
+## What it does
+
+> Standard output and standard error (10a): the result on standard
+> output, each error, warning and note on standard error with the prefix
+> `<name>: `, colour only where it is allowed, and the items of
+> `warnings` of the JSON result.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/output.rs:9`](../../../../src/output.rs#L9)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/output.rs:12`](../../../../src/output.rs#L12)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/output.rs:13`](../../../../src/output.rs#L13)
+
+Indirect: 2 more parts, through the parts above.
+
+## Used by
+
+- [module `ikarita::cli`](cli.md) · approximate · `use` line, path in the code · [`src/cli.rs:15`](../../../../src/cli.rs#L15)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands.rs:20`](../../../../src/commands.rs#L20)
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__cli["module cli"]
+  crate__ikarita__commands["module commands"]
+  crate__ikarita__errors["module errors"]
+  crate__ikarita__messages["module messages"]
+  crate__ikarita__output["module output"]:::this
+  crate__ikarita__cli -.-> crate__ikarita__output
+  crate__ikarita__commands -.-> crate__ikarita__output
+  crate__ikarita__output -.-> crate__ikarita_model
+  crate__ikarita__output -.-> crate__ikarita__errors
+  crate__ikarita__output -.-> crate__ikarita__messages
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

@@ -1,0 +1,84 @@
+---
+type: Part
+title: "crate ikarita-exec"
+description: "The only code that starts an outside program, with its time limit and its environment."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › crate `ikarita-exec`
+
+# crate `ikarita-exec`
+
+- Kind: crate
+- Output: library
+- Code: [`crates/exec/src/lib.rs`](../../../crates/exec/src/lib.rs)
+
+## What it does
+
+The `description` in `Cargo.toml`: The only code that starts an outside program, with its time limit and its environment.
+
+The doc comment:
+
+> The only code that starts an outside program, with its time limit and
+> its environment (16a): the `CommandRunner` of `cargo` and `go` (03e),
+> and the general runner with a time limit for the other programs (10a).
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 2 relations of parts inside · [`crates/exec/Cargo.toml:11`](../../../crates/exec/Cargo.toml#L11)
+
+## Used by
+
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, path in the code, and 1 relation of a part inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
+- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, `use` line, path in the code · [`crates/git/Cargo.toml:11`](../../../crates/git/Cargo.toml#L11)
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita("crate ikarita · library, binary")
+  crate__ikarita_exec("crate ikarita-exec · library"):::this
+  crate__ikarita_git("crate ikarita-git · library")
+  crate__ikarita_model("crate ikarita-model · library")
+  crate__ikarita --> crate__ikarita_exec
+  crate__ikarita_exec --> crate__ikarita_model
+  crate__ikarita_git --> crate__ikarita_exec
+  classDef this stroke-width:3px
+```
+
+## Inside
+
+This level has 4 parts inside, 1 related part outside and 5 relations.
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  subgraph crate__ikarita_exec ["crate ikarita-exec · library"]
+    crate__ikarita_exec__arguments["module arguments"]
+    crate__ikarita_exec__call["module call"]
+    crate__ikarita_exec__language["module language"]
+    crate__ikarita_exec__strip["module strip"]
+  end
+  crate__ikarita_exec__arguments -.-> crate__ikarita_model
+  crate__ikarita_exec__language -.-> crate__ikarita_model
+  crate__ikarita_exec__language -.-> crate__ikarita_exec__arguments
+  crate__ikarita_exec__language -.-> crate__ikarita_exec__call
+  crate__ikarita_exec__language -.-> crate__ikarita_exec__strip
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-exec::language`](ikarita-exec/language.md) · The `CommandRunner` of `cargo` and `go` (03e): the permitted arguments, the search on the PATH, the folder of the tree, the environment, the time limit of 60 seconds, and the removal of the root from the standard error. · uses 4, used by 0
+
+### Row 2
+
+- [module `ikarita-exec::arguments`](ikarita-exec/arguments.md) · The arguments that the runner permits (03e), and the name of a call. · uses 1, used by 1
+- [module `ikarita-exec::call`](ikarita-exec/call.md) · The general runner (16a, 10a): it starts one outside program, found on the PATH, in a folder, with an empty standard input, the environment of the person plus the variables of the call, and a time limit. · uses 0, used by 1
+- [module `ikarita-exec::strip`](ikarita-exec/strip.md) · The removal of the root of the tree from a text (03a, 03e): each occurrence of the root followed by `/`, and of the root after its symbolic links are resolved. · uses 0, used by 1

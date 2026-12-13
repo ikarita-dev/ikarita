@@ -1,0 +1,5 @@
+[package]
+name = "shop-stamps"
+version = "0.1.0"
+edition = "2021"
+description = "Counts the stamps of the shop parcels."

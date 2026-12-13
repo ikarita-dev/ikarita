@@ -9,7 +9,7 @@ mod call;
 mod language;
 mod strip;
 
-pub use call::{Call, CallError, Finished, find_program};
+pub use call::{Call, CallError, Finished, find_program, kill_children_and};
 pub use language::{LIMIT, LanguageRunner};
 
 #[cfg(test)]

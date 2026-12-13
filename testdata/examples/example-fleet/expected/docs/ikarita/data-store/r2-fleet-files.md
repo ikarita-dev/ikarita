@@ -1,0 +1,50 @@
+---
+type: Part
+title: "R2 bucket fleet-files"
+description: "R2 bucket: binding `FILES`, bucket name `fleet-files`."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › R2 bucket `fleet-files`
+
+# R2 bucket `fleet-files`
+
+- Kind: R2 bucket
+- Code: [`crates/fleet-api/wrangler.toml:19`](../../../crates/fleet-api/wrangler.toml#L19)
+
+## What it does
+
+- Binding: `FILES`
+- Bucket name: `fleet-files`
+- Worker: `fleet-api`
+- Worker: `fleet-dispatch`
+- Worker: `fleet-webhooks`
+- Wrangler file: [`crates/fleet-api/wrangler.toml`](../../../crates/fleet-api/wrangler.toml)
+- Wrangler file: [`crates/fleet-dispatch/wrangler.toml`](../../../crates/fleet-dispatch/wrangler.toml)
+- Wrangler file: [`crates/fleet-webhooks/wrangler.toml`](../../../crates/fleet-webhooks/wrangler.toml)
+
+## Uses
+
+None at this level.
+
+## Used by
+
+- [crate `fleet-api`](../crate/fleet-api.md) · exact · 1 relation of a part inside · [`crates/fleet-api/src/handlers.rs:14`](../../../crates/fleet-api/src/handlers.rs#L14)
+- [crate `fleet-reports`](../crate/fleet-reports.md) · exact · 1 relation of a part inside · [`crates/fleet-reports/src/handlers.rs:13`](../../../crates/fleet-reports/src/handlers.rs#L13)
+- [crate `fleet-storage`](../crate/fleet-storage.md) · exact · 1 relation of a part inside · [`crates/fleet-storage/src/store.rs:12`](../../../crates/fleet-storage/src/store.rs#L12)
+
+Indirect: 12 more parts, through the parts above.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__fleet_api("crate fleet-api · Worker")
+  crate__fleet_reports("crate fleet-reports · binary")
+  crate__fleet_storage("crate fleet-storage · library")
+  data_store__r2_fleet_files[("R2 bucket fleet-files")]:::this
+  crate__fleet_api --> data_store__r2_fleet_files
+  crate__fleet_reports --> data_store__r2_fleet_files
+  crate__fleet_storage --> data_store__r2_fleet_files
+  classDef this stroke-width:3px
+```

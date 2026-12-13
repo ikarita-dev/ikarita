@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:02:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T20:47:02+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -40,6 +40,7 @@ pattern of v0 has one (D106).
 | `rust-cfg-modules` | Two `mod imp;` with `cfg` and `#[path]`: one part with two files. |
 | `rust-tests-not-parts` | `#[cfg(test)] mod tests`, `#[cfg(all(test, unix))]`, a module `tests` with no `cfg` (a normal module), `tests/`, `examples/`, `benches/`, `build.rs`: no parts, files in `notOwned`. |
 | `rust-workspace` | A virtual manifest with a glob in `members`, an excluded package (a second workspace), a package that its workspace does not include (the entry `Cargo packages under a workspace that does not include them`), a package in `examples/`, a test-only package, a `Cargo.toml` in `target/` and in `vendor/` (skipped); path, workspace, renamed, optional, target-specific, dev and build dependencies. |
+| `rust-package-copies` | Copies of published crates in `reference/deps/`, members of the workspace through the path dependencies of the crate `shop-app`: one copy with the comment line of `cargo package` and its own member in `examples/`, one with only `Cargo.toml.orig` and its own member `fuzz/`. No part from a copy or inside it, no relation to a copy, no part owns their files, one entry `copies of published crates` for each copy. The first comment block of `shop-app` has no such line (the line in a later comment and in a string value does not count): it stays a crate. |
 | `rust-same-package-name` | Two workspaces with a crate `xtask` each: the `@<folder>` keys. |
 | `rust-outputs` | One crate for each output and for each pair of outputs of the Rust reader. |
 | `rust-uses` | `use` lines and paths: `crate`, `self`, `super`, crate names with `-` and `_` and a rename, groups, globs, `as`, `pub use`, paths in types and expressions, a path in a macro call, edition 2015 with `extern crate`; the deepest part, an item that stops at its module, several facts for one pair, no relation to a containing part. |
@@ -161,7 +162,7 @@ other part:
 | `crate:xtask@.` | The root `Cargo.toml`: the package `xtask` (`src/main.rs`), with `[workspace]`, `members = ["crates/*"]` and `exclude = ["tools/release", "tools/my tools"]`. |
 | `crate:xtask@tools/release`, `module:xtask@tools/release::cli` | `tools/release/Cargo.toml`: the package `xtask` with an empty `[workspace]` table; `src/main.rs` has `mod cli;` (`src/cli.rs`). |
 | `crate:xtask@tools/my tools` | `tools/my tools/Cargo.toml`: the package `xtask` with an empty `[workspace]` table; `src/main.rs` only. A folder name with a space. |
-| `crate:shop-api` and its modules | `crates/shop-api/src/lib.rs` has only modules written inside the file, each `mod <name> {}`: `Cart`, `cart`, `con`, `prn`, `aux`, `nul`, `com0` to `com9`, `lpt0` to `lpt9`, `café`, and one name of 120 times `x`. So the stable names are `module:shop-api::Cart`, `module:shop-api::cart`, `module:shop-api::con`, and so on: 28 modules. Modules written inside a file need no file with a name that a system refuses or that differs only in case. |
+| `crate:shop-api` and its modules | `crates/shop-api/src/lib.rs` has only modules written inside the file, each `mod <name> {}`: `Cart`, `cart`, `con`, `prn`, `aux`, `nul`, `com0` to `com9`, `lpt0` to `lpt9`, `café`, one name of 120 times `x`, `index` (with `mod log {}` inside it), `log`, `Index` and `LOG`. So the stable names are `module:shop-api::Cart`, `module:shop-api::cart`, `module:shop-api::con`, and so on: 33 modules. Modules written inside a file need no file with a name that a system refuses or that differs only in case. |
 | `crate:shop-cli`, `module:shop-cli::plan`, `module:shop-cli~shop-migrate::plan` | `crates/shop-cli/Cargo.toml` has `autobins = false` and one `[[bin]]` with `name = "shop-migrate"` and `path = "src/bin/shop-migrate.rs"`. `src/lib.rs` has `mod plan;` (`src/plan.rs`); `src/bin/shop-migrate.rs` has `mod plan;` (`src/bin/plan.rs`). |
 | `go-module:.`, `go-package:.`, `go-package:api.v2` | The root `go.mod` (`module example.com/names`), a root package (`names.go`, with a package doc comment) and the package in the folder `api.v2`. |
 | `go-module:tools/sync`, `go-package:tools/sync`, `go-package:tools/sync/internal/supplier`, `go-package:tools/sync/cmd/shop-sync` | `tools/sync/go.mod`, a root package and the two packages. |

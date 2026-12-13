@@ -4,7 +4,7 @@ title: "ikarita v0 spec — adding a reader and the example repositories"
 description: "Specifies how a contributor adds a reader after v0, and the example repositories that test each reader, each pattern and the core."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T15:58:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:43:30+09:00" }
 ---
 
 This file specifies how a contributor adds a reader after v0, and the
@@ -90,8 +90,10 @@ the first examples). When it exists and holds no example, the test fails.
 
 For each example, the test does these steps:
 
-1. Make the `Tree`: the root is `repo/`, and the files are all regular
-   files in it. The test uses no git.
+1. Copy `repo/` to a new temporary folder outside any Cargo or Go
+   project, so that an outer `Cargo.toml` never changes the result. Make
+   the `Tree`: the root is that copy, and the files are all regular files
+   in it. The test uses no git.
 2. Run the readers and the core, as `ikarita map` does.
 3. Compare the map data with `expected/map.json`, byte for byte. Compare
    the set of files and the bytes of each file with `expected/docs/ikarita/`.

@@ -1,0 +1,179 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:loops",
+      "kind": "crate",
+      "label": "loops",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Turns a list of steps into a round trip.",
+        "docComment": {
+          "text": "Turns a list of steps into a round trip.",
+          "place": {
+            "path": "crates/loops/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/loops/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/loops/Cargo.toml",
+        "crates/loops/src/lib.rs"
+      ]
+    },
+    {
+      "name": "module:loops::alpha",
+      "kind": "module",
+      "label": "alpha",
+      "parent": "crate:loops",
+      "outputs": [],
+      "description": {
+        "summary": "The first half of the round trip.",
+        "docComment": {
+          "text": "The first half of the round trip.",
+          "place": {
+            "path": "crates/loops/src/alpha.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/loops/src/alpha.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/loops/src/alpha.rs"
+      ]
+    },
+    {
+      "name": "module:loops::beta",
+      "kind": "module",
+      "label": "beta",
+      "parent": "crate:loops",
+      "outputs": [],
+      "description": {
+        "summary": "The second half of the round trip.",
+        "docComment": {
+          "text": "The second half of the round trip.",
+          "place": {
+            "path": "crates/loops/src/beta.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/loops/src/beta.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/loops/src/beta.rs"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "module:loops::alpha",
+      "to": "module:loops::beta",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/loops/src/alpha.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:loops::beta",
+      "to": "module:loops::alpha",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/loops/src/beta.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+---
+type: Part
+title: "module ikarita::write"
+description: "The writing of the map folder (09a, the steps 3, 4 and 6 of the safety rule; 10a, \"No partial map\"): the new bytes of each map file go to a temporary file in the same folder first; when each of them is written, the tool renames them, deletes the old files, and removes the empty folders."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita`](../ikarita.md) › module `ikarita::write`
+
+# module `ikarita::write`
+
+- Kind: module
+- Code: [`src/write.rs`](../../../../src/write.rs)
+
+## What it does
+
+> The writing of the map folder (09a, the steps 3, 4 and 6 of the safety
+> rule; 10a, "No partial map"): the new bytes of each map file go to a
+> temporary file in the same folder first; when each of them is written,
+> the tool renames them, deletes the old files, and removes the empty
+> folders. A signal during the writing deletes the temporary files
+> (`stop`).
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/write.rs:13`](../../../../src/write.rs#L13)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/write.rs:14`](../../../../src/write.rs#L14)
+- [module `ikarita::compare`](compare.md) · approximate · `use` line · [`src/write.rs:16`](../../../../src/write.rs#L16)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/write.rs:17`](../../../../src/write.rs#L17)
+- [module `ikarita::folder`](folder.md) · approximate · `use` line · [`src/write.rs:18`](../../../../src/write.rs#L18)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
+
+Indirect: 1 more part, through the parts above.
+
+## Used by
+
+- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:21`](../../../../src/commands/map.rs#L21)
+
+Indirect: 1 more part, through the parts above.
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

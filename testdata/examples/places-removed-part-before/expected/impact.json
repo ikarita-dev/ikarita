@@ -1,0 +1,82 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:old-reports",
+        "boxes": [
+          {
+            "part": "crate:orders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:stock",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:old-reports",
+            "to": "crate:orders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:orders",
+            "to": "crate:stock",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:orders",
+        "boxes": [
+          {
+            "part": "crate:old-reports",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:stock",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:old-reports",
+            "to": "crate:orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:orders",
+            "to": "crate:stock",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:stock",
+        "boxes": [
+          {
+            "part": "crate:old-reports",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:old-reports",
+            "to": "crate:orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:orders",
+            "to": "crate:stock",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

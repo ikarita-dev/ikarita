@@ -1,0 +1,394 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:core",
+        "boxes": [
+          {
+            "part": "crate:tool-1",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:tool-2",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:tool-3",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:tool-4",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:tool-5",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:tool-6",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-1",
+            "to": "crate:core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:tool-2",
+            "to": "crate:core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:tool-3",
+            "to": "crate:core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:tool-4",
+            "to": "crate:core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:tool-5",
+            "to": "crate:core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:tool-6",
+            "to": "crate:core",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:tool-1",
+        "boxes": [
+          {
+            "part": "crate:core",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-1",
+            "to": "crate:core",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:tool-2",
+        "boxes": [
+          {
+            "part": "crate:core",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-2",
+            "to": "crate:core",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:tool-3",
+        "boxes": [
+          {
+            "part": "crate:core",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-3",
+            "to": "crate:core",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:tool-4",
+        "boxes": [
+          {
+            "part": "crate:core",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-4",
+            "to": "crate:core",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:tool-5",
+        "boxes": [
+          {
+            "part": "crate:core",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-5",
+            "to": "crate:core",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:tool-6",
+        "boxes": [
+          {
+            "part": "crate:core",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-6",
+            "to": "crate:core",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:core",
+    "selected": [
+      {
+        "part": "crate:core",
+        "boxes": [
+          {
+            "part": "crate:tool-1",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:tool-2",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:tool-3",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:tool-4",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:tool-5",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:tool-6",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-1",
+            "to": "module:core::alpha",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:tool-2",
+            "to": "module:core::beta",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:tool-3",
+            "to": "module:core::alpha",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:tool-4",
+            "to": "module:core::beta",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:tool-5",
+            "to": "module:core::alpha",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:tool-6",
+            "to": "module:core::beta",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:tool-1",
+        "boxes": [
+          {
+            "part": "module:core::alpha",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-1",
+            "to": "module:core::alpha",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:tool-2",
+        "boxes": [
+          {
+            "part": "module:core::beta",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-2",
+            "to": "module:core::beta",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:tool-3",
+        "boxes": [
+          {
+            "part": "module:core::alpha",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-3",
+            "to": "module:core::alpha",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:tool-4",
+        "boxes": [
+          {
+            "part": "module:core::beta",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-4",
+            "to": "module:core::beta",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:tool-5",
+        "boxes": [
+          {
+            "part": "module:core::alpha",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-5",
+            "to": "module:core::alpha",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:tool-6",
+        "boxes": [
+          {
+            "part": "module:core::beta",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-6",
+            "to": "module:core::beta",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:core::alpha",
+        "boxes": [
+          {
+            "part": "crate:tool-1",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:tool-3",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:tool-5",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-1",
+            "to": "module:core::alpha",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:tool-3",
+            "to": "module:core::alpha",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:tool-5",
+            "to": "module:core::alpha",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:core::beta",
+        "boxes": [
+          {
+            "part": "crate:tool-2",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:tool-4",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:tool-6",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:tool-2",
+            "to": "module:core::beta",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:tool-4",
+            "to": "module:core::beta",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:tool-6",
+            "to": "module:core::beta",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

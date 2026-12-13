@@ -11,10 +11,10 @@ use super::syntax::{line_of, string_of};
 use super::{RustPattern, RustUnit};
 
 /// The entry of a path or a prefix that is not a string literal.
-const NOT_LITERAL: &str = "Axum routes or prefixes that are not a string literal";
+pub(crate) const NOT_LITERAL: &str = "Axum routes or prefixes that are not a string literal";
 
 /// The entry of a method router that is not written in the call.
-const UNREADABLE: &str = "Axum routes with a method router that the map cannot read";
+pub(crate) const UNREADABLE: &str = "Axum routes with a method router that the map cannot read";
 
 /// The method names of a method router and their words.
 const METHODS: [(&str, &str); 10] = [

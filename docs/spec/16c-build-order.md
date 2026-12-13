@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the build order"
 description: "Gives the order in which an agent builds ikarita v0, as steps that can become tickets: for each step the spec files that it implements, what it needs first, its acceptance criteria and the checks that a machine can run."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:59:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
 ---
 
 This file is the third of four files on the repository of ikarita. It
@@ -196,8 +196,7 @@ and the suites of tests are in
   `09d` and `09e` byte for byte; the examples `committed-map-names`,
   `committed-map-descriptions`, `committed-map-limit`; the byte rules and
   the links of `09e`.
-- **Expected files:** `expected/docs/ikarita/` of each example, and
-  `expected/messages.txt` where `09e` asks for it.
+- **Expected files:** `expected/docs/ikarita/` of each example.
 
 ## 13. git, map and check
 
@@ -211,6 +210,8 @@ and the suites of tests are in
   the examples `committed-map-safety` and `committed-map-safety-path`,
   with the test procedure of `09e`; the job `git-2.31`. After this step
   ikarita can map a repository and CI can check it (D105).
+- **Expected files:** `expected/messages.txt` and `expected/docs/ikarita/`
+  of `committed-map-safety` and `committed-map-safety-path`.
 - **ikarita maps its own repository** from this step on: the step commits
   `docs/ikarita/` of the repository of ikarita, and the CI of the
   repository runs `ikarita check` with the tool built from the same
@@ -223,7 +224,9 @@ and the suites of tests are in
 - **Needs:** 13.
 - **Acceptance:** the hook scripts, their installation, the repair in
   each clone, the warning at each run for `core.hooksPath` (D121), the
-  merge setting, the CI job file, the versions, `ikarita hook <event>`,
+  merge setting, the CI job file, the versions (the rows `tool-older` and
+  `map-older` are in step 13; this step adds the note `version-raised`,
+  which changes the CI job file), `ikarita hook <event>`,
   `ikarita hook <event> --json` (the result `hook { event, files,
   replaced, warnings }` of `10d`), the replacement of a commit (D120),
   the repair of a conflict (D122);

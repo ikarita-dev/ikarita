@@ -1,0 +1,87 @@
+---
+type: Part
+title: "module ikarita-core::levels"
+description: "The levels of the map (07b, D31, D41, D50): the parts of each level, its boxes and lines, the picture that the places need (08a), its counts, and where the page starts."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita-core`](../ikarita-core.md) › module `ikarita-core::levels`
+
+# module `ikarita-core::levels`
+
+- Kind: module
+- Code: [`crates/core/src/levels.rs`](../../../../crates/core/src/levels.rs)
+
+## What it does
+
+> The levels of the map (07b, D31, D41, D50): the parts of each level,
+> its boxes and lines, the picture that the places need (08a), its
+> counts, and where the page starts.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/levels.rs:11`](../../../../crates/core/src/levels.rs#L11)
+
+## Used by
+
+- [module `ikarita-core::change`](change.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/change.rs:14`](../../../../crates/core/src/change.rs#L14)
+- [module `ikarita-core::impact`](impact.md) · approximate · `use` line · [`crates/core/src/impact.rs:10`](../../../../crates/core/src/impact.rs#L10)
+- [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)
+- [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:19`](../../../../crates/core/src/pages.rs#L19)
+- [module `ikarita-core::places`](places.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/places.rs:23`](../../../../crates/core/src/places.rs#L23)
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__change["module change"]
+  crate__ikarita_core__impact["module impact"]
+  crate__ikarita_core__levels["module levels"]:::this
+  crate__ikarita_core__neighbours["module neighbours"]
+  crate__ikarita_core__pages["module pages"]
+  crate__ikarita_core__places["module places"]
+  crate__ikarita_core__change -.-> crate__ikarita_core__levels
+  crate__ikarita_core__impact -.-> crate__ikarita_core__levels
+  crate__ikarita_core__levels -.-> crate__ikarita_model
+  crate__ikarita_core__neighbours -.-> crate__ikarita_core__levels
+  crate__ikarita_core__pages -.-> crate__ikarita_core__levels
+  crate__ikarita_core__places -.-> crate__ikarita_core__levels
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
+
+## Inside
+
+This level has 3 parts inside, 1 related part outside and 5 relations.
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  subgraph crate__ikarita_core__levels ["module levels"]
+    crate__ikarita_core__levels___T69ndex["module index"]
+    crate__ikarita_core__levels__lines["module lines"]
+    crate__ikarita_core__levels__one_Umap["module one_map"]
+  end
+  crate__ikarita_core__levels___T69ndex -.-> crate__ikarita_model
+  crate__ikarita_core__levels__lines -.-> crate__ikarita_core__levels___T69ndex
+  crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_model
+  crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels___T69ndex
+  crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels__lines
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-core::levels::one_map`](levels/one_map.md) · The levels of one map, and one level of now with the compared map (07b, "With a compared map"). · uses 3, used by 0
+
+### Row 2
+
+- [module `ikarita-core::levels::index`](levels/~69ndex.md) · The tree of the parts of one map, by number: the parent, the children and the chain of each part. · uses 1, used by 2
+- [module `ikarita-core::levels::lines`](levels/lines.md) · The lines of each level of one map (07b, "How a relation shows on a level", D50), and the boxes that they need. · uses 1, used by 1

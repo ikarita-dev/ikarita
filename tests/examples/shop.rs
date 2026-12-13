@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use ikarita::errors::ErrorMessage;
 use ikarita_core::map_tree;
 use ikarita_exec::LanguageRunner;
-use ikarita_model::{NAME, Reader, StableName, Tree, UsesFact, UsesTarget};
+use ikarita_model::{NAME, Reader, StableName, UsesFact, UsesTarget};
 use ikarita_reader_rust::RustReader;
 
 use super::harness;
@@ -19,7 +19,7 @@ pub fn repo() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples/example-shop/repo")
 }
 
-pub fn tree() -> Tree {
+pub fn tree() -> harness::RepoCopy {
     harness::tree_of_folder(&repo()).expect("example-shop can be read")
 }
 
@@ -91,7 +91,8 @@ fn top(name: &StableName) -> String {
 
 #[test]
 fn the_rust_reader_gives_the_relations_of_example_shop() {
-    let tree = tree();
+    let copy = tree();
+    let tree = copy.tree.clone();
     let runner = LanguageRunner::new(&tree.root).expect("a runner for example-shop");
     let facts = RustReader
         .read(&tree, &runner)
@@ -143,7 +144,8 @@ fn the_rust_reader_gives_the_relations_of_example_shop() {
 /// the message of `missing-command`, and no map is made.
 #[test]
 fn a_path_with_no_cargo_stops_with_no_map() {
-    let tree = tree();
+    let copy = tree();
+    let tree = copy.tree.clone();
     let runner = LanguageRunner::with_path(&tree.root, Some(OsString::new()))
         .expect("a runner for the example");
     let readers = ikarita::readers::readers();
@@ -189,7 +191,8 @@ impl Drop for CargoOnly {
 /// reads the crates, and the Go reader stops the run.
 #[test]
 fn a_path_with_no_go_stops_with_the_message_of_a_missing_command() {
-    let tree = tree();
+    let copy = tree();
+    let tree = copy.tree.clone();
     let folder = CargoOnly::new();
     let runner = LanguageRunner::with_path(&tree.root, Some(folder.0.clone().into_os_string()))
         .expect("a runner for the example");
@@ -215,7 +218,8 @@ fn a_path_with_no_go_stops_with_the_message_of_a_missing_command() {
 fn the_rust_reader_gives_the_relations_of_example_shop_before() {
     let repo =
         Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples/example-shop-before/repo");
-    let tree = harness::tree_of_folder(&repo).expect("example-shop-before can be read");
+    let copy = harness::tree_of_folder(&repo).expect("example-shop-before can be read");
+    let tree = copy.tree.clone();
     let runner = LanguageRunner::new(&tree.root).expect("a runner for the example");
     let facts = RustReader
         .read(&tree, &runner)

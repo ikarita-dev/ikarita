@@ -1,0 +1,159 @@
+//! The words of a page (09b, "The words of a page"), the name and the
+//! title of a part, and its summary (09a, "The description in the
+//! header").
+
+use ikarita_model::{FactKind, FactName, Interface, Kind, Output, Part};
+
+use super::text::{code_span, one_line};
+
+/// The text of a code part with no description (D52).
+pub(crate) const NO_DESCRIPTION: &str = "No description in the code.";
+
+/// The word of a kind (D32).
+pub(crate) const fn kind_word(kind: Kind) -> &'static str {
+    match kind {
+        Kind::Crate => "crate",
+        Kind::Module => "module",
+        Kind::GoModule => "Go module",
+        Kind::GoPackage => "Go package",
+        Kind::D1 => "D1 database",
+        Kind::R2 => "R2 bucket",
+        Kind::Kv => "KV namespace",
+        Kind::Queue => "queue",
+        Kind::DurableObject => "Durable Object",
+    }
+}
+
+/// The word of an output (D36).
+const fn output_word(output: Output) -> &'static str {
+    match output {
+        Output::Library => "library",
+        Output::Binary => "binary",
+        Output::Worker => "Worker",
+        Output::DesktopApp => "desktop app",
+    }
+}
+
+/// The words of the outputs of a part, joined with `, `, in the order of
+/// the model; empty with no output.
+pub(crate) fn outputs(part: &Part) -> String {
+    let words: Vec<&str> = part.outputs.iter().map(|o| output_word(*o)).collect();
+    words.join(", ")
+}
+
+/// The word of an interface type (D111).
+pub(crate) const fn interface_word(interface: Interface) -> &'static str {
+    match interface {
+        Interface::Rest => "REST",
+        Interface::Mcp => "MCP",
+        Interface::Utcp => "UTCP",
+        Interface::Cli => "CLI",
+        Interface::Worker => "Worker",
+        Interface::Desktop => "Desktop",
+    }
+}
+
+/// The word of the fact of a relation; for `binding`, with the name of
+/// the item of `found` as a code span.
+pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
+    match fact {
+        FactKind::CargoDependency => "Cargo dependency".to_owned(),
+        FactKind::GoImport => "Go import".to_owned(),
+        FactKind::UseLine => "`use` line".to_owned(),
+        FactKind::Path => "path in the code".to_owned(),
+        FactKind::Binding => match name {
+            Some(name) => format!("binding {}", code_span(name)),
+            None => "binding".to_owned(),
+        },
+    }
+}
+
+/// The word of a fact of a data store.
+pub(crate) const fn store_fact_word(name: FactName) -> &'static str {
+    match name {
+        FactName::Binding => "Binding",
+        FactName::DatabaseName => "Database name",
+        FactName::BucketName => "Bucket name",
+        FactName::QueueName => "Queue name",
+        FactName::ClassName => "Class name",
+        FactName::DefinedIn => "Defined in",
+        FactName::ScriptName => "Script name",
+        FactName::Environment => "Environment",
+        FactName::Producer => "Producer",
+        FactName::Consumer => "Consumer",
+        FactName::Worker => "Worker",
+        FactName::WranglerFile => "Wrangler file",
+    }
+}
+
+/// The name of a part: the text after the kind in its title (09b).
+pub(crate) fn name(part: &Part) -> &str {
+    if part.kind == Kind::GoModule {
+        return &part.label;
+    }
+    let text = part.name.as_str();
+    text.split_once(':').map_or(text, |(_, rest)| rest)
+}
+
+/// The title of a part as plain text: `crate shop-api`.
+pub(crate) fn title(part: &Part) -> String {
+    format!("{} {}", kind_word(part.kind), name(part))
+}
+
+/// The title of a part in a page, with its name as a code span:
+/// ``crate `shop-api` ``.
+pub(crate) fn title_span(part: &Part) -> String {
+    format!("{} {}", kind_word(part.kind), code_span(name(part)))
+}
+
+/// The summary of a part (09a, "The description in the header"): the
+/// summary of its description on one line, the fixed text of no
+/// description, or the sentence of a data store.
+pub(crate) fn summary(part: &Part) -> String {
+    if part.kind.is_data_store() {
+        return store_summary(part);
+    }
+    match &part.description {
+        Some(description) => one_line(&description.summary),
+        None => NO_DESCRIPTION.to_owned(),
+    }
+}
+
+/// The sentence of a data store: its kind word with an upper case first
+/// letter, then its facts `binding` and of its resource name.
+fn store_summary(part: &Part) -> String {
+    let kind = kind_word(part.kind);
+    let mut text = String::with_capacity(64);
+    let mut chars = kind.chars();
+    if let Some(first) = chars.next() {
+        text.extend(first.to_uppercase());
+        text.push_str(chars.as_str());
+    }
+    let facts: Vec<String> = part
+        .facts
+        .iter()
+        .filter(|fact| {
+            matches!(
+                fact.name,
+                FactName::Binding
+                    | FactName::DatabaseName
+                    | FactName::BucketName
+                    | FactName::QueueName
+                    | FactName::ClassName
+            )
+        })
+        .map(|fact| {
+            format!(
+                "{} {}",
+                store_fact_word(fact.name).to_lowercase(),
+                code_span(&fact.value)
+            )
+        })
+        .collect();
+    if !facts.is_empty() {
+        text.push_str(": ");
+        text.push_str(&facts.join(", "));
+    }
+    text.push('.');
+    text
+}

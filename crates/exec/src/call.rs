@@ -19,8 +19,11 @@ use rustix::event::{PollFd, PollFlags, Timespec, poll};
 use rustix::process::{Pid, Signal, kill_process_group};
 
 mod pipe;
+mod running;
 
 use pipe::Pipe;
+pub use running::kill_children_and;
+use running::running_groups;
 
 /// The longest wait between two looks at a running program.
 const LONGEST_WAIT: Duration = Duration::from_millis(20);
@@ -32,6 +35,9 @@ pub struct Call {
     args: Vec<OsString>,
     folder: PathBuf,
     env: Vec<(OsString, OsString)>,
+    /// True when the run starts from an empty environment, not from the
+    /// environment of the person.
+    clear: bool,
     limit: Duration,
 }
 
@@ -96,6 +102,7 @@ impl Call {
             args: Vec::new(),
             folder: folder.into(),
             env: Vec::new(),
+            clear: false,
             limit,
         }
     }
@@ -121,6 +128,15 @@ impl Call {
         self
     }
 
+    /// Starts the run from an empty environment: the program gets only the
+    /// variables that `env` sets. A caller that must control each variable
+    /// (git, 10a) gives them all.
+    #[must_use]
+    pub fn env_clear(mut self) -> Self {
+        self.clear = true;
+        self
+    }
+
     /// Runs the program, and gives its output when it stops and its group
     /// closes the output in the time limit. Else it kills the group and
     /// gives `TimedOut`. An exit code that is not 0 is not an error.
@@ -130,7 +146,14 @@ impl Call {
     /// See `CallError`.
     pub fn run(&self) -> Result<Finished, CallError> {
         let deadline = Instant::now() + self.limit;
-        let mut child = Command::new(&self.program)
+        let mut command = Command::new(&self.program);
+        if self.clear {
+            command.env_clear();
+        }
+        // The child and its record come under one hold of the lock, so that
+        // `kill_children_and` sees each child that runs.
+        let mut running = running_groups();
+        let mut child = command
             .args(&self.args)
             .current_dir(&self.folder)
             .envs(self.env.iter().map(|(key, value)| (key, value)))
@@ -140,12 +163,16 @@ impl Call {
             .process_group(0)
             .spawn()
             .map_err(CallError::Start)?;
+        let group = child.id();
+        running.push(group);
+        drop(running);
         let mut stdout = Pipe::new(child.stdout.take());
         let mut stderr = Pipe::new(child.stderr.take());
         let result = watch(&mut child, &mut stdout, &mut stderr, deadline);
         if result.is_err() {
             stop(&mut child);
         }
+        running_groups().retain(|running| *running != group);
         let status = result?;
         Ok(Finished {
             stdout: stdout.into_bytes(),

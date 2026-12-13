@@ -1,0 +1,365 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 740,
+      "height": 456,
+      "rowCount": 3,
+      "frame": null,
+      "openPart": null,
+      "boxes": [
+        {
+          "part": "crate:app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 30,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:legacy",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 268,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-module:tools",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 506,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:data",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 268,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "d1:app-db",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 149,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "kv:SESSIONS",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 387,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:app",
+          "to": "crate:data",
+          "removed": false,
+          "path": "M170.8 126C170.8 149.5 331.2 149.5 331.2 173",
+          "arrow": {
+            "x": 331.2,
+            "y": 180,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:app",
+          "to": "d1:app-db",
+          "removed": false,
+          "path": "M93.2 126C93.2 149 191.5 149 191.5 172L191.5 284C191.5 303.5 251 303.5 251 323",
+          "arrow": {
+            "x": 251,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:data",
+          "to": "kv:SESSIONS",
+          "removed": false,
+          "path": "M370 276C370 299.5 489 299.5 489 323",
+          "arrow": {
+            "x": 489,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:legacy",
+          "to": "crate:data",
+          "removed": false,
+          "path": "M370 126C370 149.5 408.8 149.5 408.8 173",
+          "arrow": {
+            "x": 408.8,
+            "y": 180,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "crate:app",
+      "width": 582,
+      "height": 458,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 522,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "crate:app",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "module:app::jobs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 70,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:app::pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 308,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:data",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 205,
+          "y": 374,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:app::jobs",
+          "to": "crate:data",
+          "removed": false,
+          "path": "M172 276L172 296L172 312C172 339.5 291 339.5 291 367",
+          "arrow": {
+            "x": 291,
+            "y": 374,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "crate:data",
+      "width": 582,
+      "height": 458,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 522,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "crate:data",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "module:data::cache",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 70,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:data::store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 308,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "kv:SESSIONS",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 205,
+          "y": 374,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:data::cache",
+          "to": "kv:SESSIONS",
+          "removed": false,
+          "path": "M172 276L172 296L172 312C172 339.5 291 339.5 291 367",
+          "arrow": {
+            "x": 291,
+            "y": 374,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "crate:legacy",
+      "width": 398,
+      "height": 306,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "crate:legacy",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "module:legacy::export",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 97,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "go-module:tools",
+      "width": 398,
+      "height": 306,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "go-module:tools",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "go-package:tools/a/b/c",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 97,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "module:data::store",
+      "width": 398,
+      "height": 306,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "module:data::store",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "module:data::store::memory",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 97,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

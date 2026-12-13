@@ -1,0 +1,52 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- Rust code inside macro calls
+- Rust relations through a re-export, a glob import or a method call
+- SQL tables
+- UTCP entry points
+- calls over the network
+- calls through a trait
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+- which Rust code a cfg condition or a feature turns off
+
+## Descriptions
+
+0 of 9 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+## Level 1
+
+Level 1 has 7 parts and 6 relations.
+
+This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [crate `tool-1`](crate/tool-1.md) · library · Tool number 1 of the set. · uses 1, used by 0
+- [crate `tool-2`](crate/tool-2.md) · library · Tool number 2 of the set. · uses 1, used by 0
+- [crate `tool-3`](crate/tool-3.md) · library · Tool number 3 of the set. · uses 1, used by 0
+- [crate `tool-4`](crate/tool-4.md) · library · Tool number 4 of the set. · uses 1, used by 0
+- [crate `tool-5`](crate/tool-5.md) · library · Tool number 5 of the set. · uses 1, used by 0
+- [crate `tool-6`](crate/tool-6.md) · library · Tool number 6 of the set. · uses 1, used by 0
+
+### Row 2
+
+- [crate `core`](crate/core.md) · library · Holds the shared words of the six tools. · uses 0, used by 6

@@ -1,0 +1,1395 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:limit-boxes",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:limit-drawn",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:limit-lines",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:limit-rank",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:limit-boxes",
+    "selected": [
+      {
+        "part": "crate:limit-boxes",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:limit-boxes::a1",
+        "boxes": [
+          {
+            "part": "module:limit-boxes::m1",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-boxes::z1",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-boxes::a1",
+            "to": "module:limit-boxes::m1",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-boxes::m1",
+            "to": "module:limit-boxes::z1",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-boxes::a2",
+        "boxes": [
+          {
+            "part": "module:limit-boxes::m2",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-boxes::z2",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-boxes::a2",
+            "to": "module:limit-boxes::m2",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-boxes::m2",
+            "to": "module:limit-boxes::z2",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-boxes::a3",
+        "boxes": [
+          {
+            "part": "module:limit-boxes::m3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-boxes::z3",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-boxes::a3",
+            "to": "module:limit-boxes::m3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-boxes::m3",
+            "to": "module:limit-boxes::z3",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-boxes::a4",
+        "boxes": [
+          {
+            "part": "module:limit-boxes::m4",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-boxes::z1",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-boxes::a4",
+            "to": "module:limit-boxes::m4",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-boxes::m4",
+            "to": "module:limit-boxes::z1",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-boxes::m1",
+        "boxes": [
+          {
+            "part": "module:limit-boxes::a1",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-boxes::z1",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-boxes::a1",
+            "to": "module:limit-boxes::m1",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-boxes::m1",
+            "to": "module:limit-boxes::z1",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-boxes::m2",
+        "boxes": [
+          {
+            "part": "module:limit-boxes::a2",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-boxes::z2",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-boxes::a2",
+            "to": "module:limit-boxes::m2",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-boxes::m2",
+            "to": "module:limit-boxes::z2",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-boxes::m3",
+        "boxes": [
+          {
+            "part": "module:limit-boxes::a3",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-boxes::z3",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-boxes::a3",
+            "to": "module:limit-boxes::m3",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-boxes::m3",
+            "to": "module:limit-boxes::z3",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-boxes::m4",
+        "boxes": [
+          {
+            "part": "module:limit-boxes::a4",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-boxes::z1",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-boxes::a4",
+            "to": "module:limit-boxes::m4",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-boxes::m4",
+            "to": "module:limit-boxes::z1",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-boxes::z1",
+        "boxes": [
+          {
+            "part": "module:limit-boxes::a1",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "module:limit-boxes::a4",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "module:limit-boxes::m1",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-boxes::m4",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-boxes::a1",
+            "to": "module:limit-boxes::m1",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:limit-boxes::a4",
+            "to": "module:limit-boxes::m4",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:limit-boxes::m1",
+            "to": "module:limit-boxes::z1",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-boxes::m4",
+            "to": "module:limit-boxes::z1",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-boxes::z2",
+        "boxes": [
+          {
+            "part": "module:limit-boxes::a2",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "module:limit-boxes::m2",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-boxes::a2",
+            "to": "module:limit-boxes::m2",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:limit-boxes::m2",
+            "to": "module:limit-boxes::z2",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-boxes::z3",
+        "boxes": [
+          {
+            "part": "module:limit-boxes::a3",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "module:limit-boxes::m3",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-boxes::a3",
+            "to": "module:limit-boxes::m3",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:limit-boxes::m3",
+            "to": "module:limit-boxes::z3",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:limit-drawn",
+    "selected": [
+      {
+        "part": "crate:limit-drawn",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:limit-drawn::b1",
+        "boxes": [
+          {
+            "part": "module:limit-drawn::t1",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t2",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t3",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t4",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t5",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-drawn::t1",
+            "to": "module:limit-drawn::b1",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t2",
+            "to": "module:limit-drawn::b1",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t3",
+            "to": "module:limit-drawn::b1",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t4",
+            "to": "module:limit-drawn::b1",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t5",
+            "to": "module:limit-drawn::b1",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-drawn::b2",
+        "boxes": [
+          {
+            "part": "module:limit-drawn::t2",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t3",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t4",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-drawn::t2",
+            "to": "module:limit-drawn::b2",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t3",
+            "to": "module:limit-drawn::b2",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t4",
+            "to": "module:limit-drawn::b2",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-drawn::b3",
+        "boxes": [
+          {
+            "part": "module:limit-drawn::t1",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t3",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t4",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t5",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-drawn::t1",
+            "to": "module:limit-drawn::b3",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t3",
+            "to": "module:limit-drawn::b3",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t4",
+            "to": "module:limit-drawn::b3",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t5",
+            "to": "module:limit-drawn::b3",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-drawn::b4",
+        "boxes": [
+          {
+            "part": "module:limit-drawn::t1",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t2",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t4",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t5",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-drawn::t1",
+            "to": "module:limit-drawn::b4",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t2",
+            "to": "module:limit-drawn::b4",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t4",
+            "to": "module:limit-drawn::b4",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t5",
+            "to": "module:limit-drawn::b4",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-drawn::b5",
+        "boxes": [
+          {
+            "part": "module:limit-drawn::t1",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t2",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t3",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-drawn::t5",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-drawn::t1",
+            "to": "module:limit-drawn::b5",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t2",
+            "to": "module:limit-drawn::b5",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t3",
+            "to": "module:limit-drawn::b5",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-drawn::t5",
+            "to": "module:limit-drawn::b5",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-drawn::t1",
+        "boxes": [
+          {
+            "part": "module:limit-drawn::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b4",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b5",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-drawn::t1",
+            "to": "module:limit-drawn::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t1",
+            "to": "module:limit-drawn::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t1",
+            "to": "module:limit-drawn::b4",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t1",
+            "to": "module:limit-drawn::b5",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-drawn::t2",
+        "boxes": [
+          {
+            "part": "module:limit-drawn::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b2",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b4",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b5",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-drawn::t2",
+            "to": "module:limit-drawn::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t2",
+            "to": "module:limit-drawn::b2",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t2",
+            "to": "module:limit-drawn::b4",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t2",
+            "to": "module:limit-drawn::b5",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-drawn::t3",
+        "boxes": [
+          {
+            "part": "module:limit-drawn::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b2",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b5",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-drawn::t3",
+            "to": "module:limit-drawn::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t3",
+            "to": "module:limit-drawn::b2",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t3",
+            "to": "module:limit-drawn::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t3",
+            "to": "module:limit-drawn::b5",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-drawn::t4",
+        "boxes": [
+          {
+            "part": "module:limit-drawn::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b2",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b4",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-drawn::t4",
+            "to": "module:limit-drawn::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t4",
+            "to": "module:limit-drawn::b2",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t4",
+            "to": "module:limit-drawn::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t4",
+            "to": "module:limit-drawn::b4",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-drawn::t5",
+        "boxes": [
+          {
+            "part": "module:limit-drawn::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b4",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-drawn::b5",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-drawn::t5",
+            "to": "module:limit-drawn::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t5",
+            "to": "module:limit-drawn::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t5",
+            "to": "module:limit-drawn::b4",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-drawn::t5",
+            "to": "module:limit-drawn::b5",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:limit-lines",
+    "selected": [
+      {
+        "part": "crate:limit-lines",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:limit-lines::b1",
+        "boxes": [
+          {
+            "part": "module:limit-lines::t1",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t2",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t3",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t4",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t5",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-lines::t1",
+            "to": "module:limit-lines::b1",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t2",
+            "to": "module:limit-lines::b1",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t3",
+            "to": "module:limit-lines::b1",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t4",
+            "to": "module:limit-lines::b1",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t5",
+            "to": "module:limit-lines::b1",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-lines::b2",
+        "boxes": [
+          {
+            "part": "module:limit-lines::t2",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t3",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t4",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t5",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-lines::t2",
+            "to": "module:limit-lines::b2",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t3",
+            "to": "module:limit-lines::b2",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t4",
+            "to": "module:limit-lines::b2",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t5",
+            "to": "module:limit-lines::b2",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-lines::b3",
+        "boxes": [
+          {
+            "part": "module:limit-lines::t1",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t3",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t4",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t5",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-lines::t1",
+            "to": "module:limit-lines::b3",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t3",
+            "to": "module:limit-lines::b3",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t4",
+            "to": "module:limit-lines::b3",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t5",
+            "to": "module:limit-lines::b3",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-lines::b4",
+        "boxes": [
+          {
+            "part": "module:limit-lines::t1",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t2",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t4",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t5",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-lines::t1",
+            "to": "module:limit-lines::b4",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t2",
+            "to": "module:limit-lines::b4",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t4",
+            "to": "module:limit-lines::b4",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t5",
+            "to": "module:limit-lines::b4",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-lines::b5",
+        "boxes": [
+          {
+            "part": "module:limit-lines::t1",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t2",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t3",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-lines::t5",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-lines::t1",
+            "to": "module:limit-lines::b5",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t2",
+            "to": "module:limit-lines::b5",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t3",
+            "to": "module:limit-lines::b5",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-lines::t5",
+            "to": "module:limit-lines::b5",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-lines::t1",
+        "boxes": [
+          {
+            "part": "module:limit-lines::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b4",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b5",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-lines::t1",
+            "to": "module:limit-lines::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t1",
+            "to": "module:limit-lines::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t1",
+            "to": "module:limit-lines::b4",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t1",
+            "to": "module:limit-lines::b5",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-lines::t2",
+        "boxes": [
+          {
+            "part": "module:limit-lines::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b2",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b4",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b5",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-lines::t2",
+            "to": "module:limit-lines::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t2",
+            "to": "module:limit-lines::b2",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t2",
+            "to": "module:limit-lines::b4",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t2",
+            "to": "module:limit-lines::b5",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-lines::t3",
+        "boxes": [
+          {
+            "part": "module:limit-lines::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b2",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b5",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-lines::t3",
+            "to": "module:limit-lines::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t3",
+            "to": "module:limit-lines::b2",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t3",
+            "to": "module:limit-lines::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t3",
+            "to": "module:limit-lines::b5",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-lines::t4",
+        "boxes": [
+          {
+            "part": "module:limit-lines::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b2",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b4",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-lines::t4",
+            "to": "module:limit-lines::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t4",
+            "to": "module:limit-lines::b2",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t4",
+            "to": "module:limit-lines::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t4",
+            "to": "module:limit-lines::b4",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-lines::t5",
+        "boxes": [
+          {
+            "part": "module:limit-lines::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b2",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b4",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:limit-lines::b5",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-lines::t5",
+            "to": "module:limit-lines::b1",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t5",
+            "to": "module:limit-lines::b2",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t5",
+            "to": "module:limit-lines::b3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t5",
+            "to": "module:limit-lines::b4",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:limit-lines::t5",
+            "to": "module:limit-lines::b5",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:limit-rank",
+    "selected": [
+      {
+        "part": "crate:limit-rank",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:limit-rank::u1",
+        "boxes": [
+          {
+            "part": "module:limit-rank::z",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-rank::u1",
+            "to": "module:limit-rank::z",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-rank::u2",
+        "boxes": [
+          {
+            "part": "module:limit-rank::z",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-rank::u2",
+            "to": "module:limit-rank::z",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-rank::u3",
+        "boxes": [
+          {
+            "part": "module:limit-rank::z",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-rank::u3",
+            "to": "module:limit-rank::z",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-rank::u4",
+        "boxes": [
+          {
+            "part": "module:limit-rank::z",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-rank::u4",
+            "to": "module:limit-rank::z",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-rank::u5",
+        "boxes": [
+          {
+            "part": "module:limit-rank::z",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-rank::u5",
+            "to": "module:limit-rank::z",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-rank::u6",
+        "boxes": [
+          {
+            "part": "module:limit-rank::z",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-rank::u6",
+            "to": "module:limit-rank::z",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:limit-rank::z",
+        "boxes": [
+          {
+            "part": "module:limit-rank::u1",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-rank::u2",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-rank::u3",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-rank::u4",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-rank::u5",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:limit-rank::u6",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:limit-rank::u1",
+            "to": "module:limit-rank::z",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-rank::u2",
+            "to": "module:limit-rank::z",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-rank::u3",
+            "to": "module:limit-rank::z",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-rank::u4",
+            "to": "module:limit-rank::z",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-rank::u5",
+            "to": "module:limit-rank::z",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:limit-rank::u6",
+            "to": "module:limit-rank::z",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

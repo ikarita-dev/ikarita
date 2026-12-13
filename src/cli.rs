@@ -1,0 +1,91 @@
+//! The run of the tool (10a): the arguments, the help and the version,
+//! the command, its exit code, and the error on both streams.
+
+pub mod args;
+pub mod help;
+
+use std::ffi::OsString;
+use std::io::Write;
+use std::path::PathBuf;
+
+use ikarita_model::NAME;
+
+use crate::commands::{Run, check::check, map::map};
+use crate::errors::ErrorMessage;
+use crate::output::{ErrorObject, Output, colour, json_document};
+use args::{Command, Parsed, parse};
+
+/// Everything that one run of the tool gets: `src/main.rs` gives the
+/// values of the process; a test can give its own.
+pub struct Context<'a> {
+    /// The arguments after the name of the program.
+    pub args: Vec<OsString>,
+    /// The current folder.
+    pub folder: PathBuf,
+    /// The environment.
+    pub env: Vec<(OsString, OsString)>,
+    /// The version of the tool (the tests of the examples give `0.0.0`,
+    /// 09e).
+    pub version: String,
+    pub out: &'a mut dyn Write,
+    pub err: &'a mut dyn Write,
+    /// True when standard output is a terminal.
+    pub out_terminal: bool,
+    /// True when standard error is a terminal.
+    pub err_terminal: bool,
+}
+
+/// The exit code of a command that could not do its work (10a).
+const FAILED: i32 = 2;
+
+/// Runs the tool. Gives the exit code.
+pub fn run(context: Context) -> i32 {
+    let args: Vec<String> = context
+        .args
+        .iter()
+        .map(|arg| arg.to_string_lossy().into_owned())
+        .collect();
+    let out_colour = colour(context.out_terminal, &context.env);
+    let err_colour = colour(context.err_terminal, &context.env);
+    let mut output = Output::new(context.out, context.err, out_colour, err_colour);
+    let (code, json) = match parse(&args) {
+        Parsed::Help(topic) => {
+            output.result(&help::help(topic, &context.version));
+            (Ok(0), false)
+        }
+        Parsed::Version => {
+            output.result(&format!("{NAME} {}\n", context.version));
+            (Ok(0), false)
+        }
+        Parsed::Usage { error, json } => (Err(error), json),
+        Parsed::Run(command) => {
+            let mut run = Run {
+                folder: &context.folder,
+                env: &context.env,
+                version: &context.version,
+                output: &mut output,
+            };
+            match command {
+                Command::Map { dry_run, json } => (map(&mut run, dry_run, json), json),
+                Command::Check { json } => (check(&mut run, json), json),
+            }
+        }
+    };
+    let code = match code {
+        Ok(code) => code,
+        Err(error) => {
+            fail(&mut output, &error, json);
+            FAILED
+        }
+    };
+    if output.out_failed() { FAILED } else { code }
+}
+
+/// Prints an error on standard error, and with `--json` the error object
+/// on standard output.
+fn fail(output: &mut Output, error: &ErrorMessage, json: bool) {
+    output.error(error);
+    if json {
+        output.result(&json_document("error", &ErrorObject::of(error)));
+    }
+}

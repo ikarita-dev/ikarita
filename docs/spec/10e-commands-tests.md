@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -30,13 +30,19 @@ folder, and deletes the folder at the end.
 1. **Each command.** `map`, `check`, `open`, `skill`, `share`, `unshare`
    and `hook` each run on `example-shop` and `example-fleet`, in text and
    with `--json`. The text output, the JSON and the exit code are compared
-   with expected files.
+   with the expected files of the example (`expected/map.json`, byte for
+   byte at the depth of `data`; `expected/docs/ikarita/` with the version
+   of the tool in the README) and with text made from them. `check` runs
+   on both after `map`.
 2. **Each message.** Each row of each table of messages of `10d` has one test that makes
    the case and checks the line on standard error, the exit code, and
    `code` and `message` of the JSON. Examples of the cases: a `PATH` with
    no `cargo`, `go` or `git`; a fake `git` that prints `git version
    2.30.0`; a temporary folder with no git; a broken `Cargo.toml`; a
-   foreign file in `docs/ikarita/`; a read-only folder; `HOME` not set.
+   foreign file in `docs/ikarita/`; a read-only folder; `HOME` not set; a
+   current folder that was deleted (`not-a-repository`). `same-stable-name`
+   comes from a folder name equal to a `script_name` (`02d`). `internal`
+   has only a unit test: no repository can make it.
 3. **Help.** Each `--help` text is equal, byte for byte, to the text of
    this spec; each line has at most 78 characters; `ikarita`,
    `ikarita help` and `ikarita -h` print the help of the tool; `--help`
@@ -54,8 +60,12 @@ folder, and deletes the folder at the end.
    `docs/ikarita/`, `map` marks it resolved, and a foreign file there stays
    out of the index.
 6. **No partial map.** With a reader error, and with a write that fails
-   in the middle (a read-only page), `docs/ikarita/` keeps its bytes and
-   no temporary file stays.
+   in the middle (a read-only folder: a temporary file and a rename
+   replace a read-only page), `docs/ikarita/` keeps its bytes and no
+   temporary file stays. `SIGTERM` at 100 random moments of `map` on
+   `example-fleet`: the folder is the old map or the new map, and no
+   temporary file stays. `SIGTERM` while a fake `cargo` sleeps: the tool
+   exits 143, and the fake `cargo` stops.
 7. **check.** Exit 0 on a fresh map; exit 1 for each group and for "no
    map yet"; exit 2 for a reader error and for `tool-older`; it changes no
    byte of the working folder and of the index. With no map yet,
@@ -72,7 +82,7 @@ folder, and deletes the folder at the end.
    the other target is still installed, with exit 2.
 10. **Streams.** Colour only on a pseudo-terminal, never with `NO_COLOR=1`
     or `TERM=dumb`. Each command ends with a standard input that never
-    closes. `map`, `check`, `open` and `skill` give the same results with
+    closes. A standard output closed at the start (`>&-`) gives exit 2. `map`, `check`, `open` and `skill` give the same results with
     the network turned off (a network namespace on Linux).
 11. **Signals.** `SIGINT` during `open` removes the temporary folder and
     exits 130.

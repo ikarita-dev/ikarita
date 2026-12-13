@@ -1,0 +1,151 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 502,
+      "height": 306,
+      "rowCount": 2,
+      "frame": null,
+      "openPart": null,
+      "boxes": [
+        {
+          "part": "crate:checkout",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 149,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:catalog",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 30,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:pricing",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 268,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:checkout",
+          "to": "crate:catalog",
+          "removed": false,
+          "path": "M212.2 126C212.2 149.5 132 149.5 132 173",
+          "arrow": {
+            "x": 132,
+            "y": 180,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:checkout",
+          "to": "crate:pricing",
+          "removed": false,
+          "path": "M289.8 126C289.8 149.5 370 149.5 370 173",
+          "arrow": {
+            "x": 370,
+            "y": 180,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": [
+    {
+      "open": null,
+      "width": 502,
+      "height": 306,
+      "rowCount": 2,
+      "frame": null,
+      "openPart": null,
+      "boxes": [
+        {
+          "part": "crate:checkout",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 149,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:catalog",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 30,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:pricing",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 268,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:catalog",
+          "to": "crate:pricing",
+          "removed": true,
+          "path": "M234 228L261 228",
+          "arrow": {
+            "x": 268,
+            "y": 228,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "crate:checkout",
+          "to": "crate:catalog",
+          "removed": false,
+          "path": "M212.2 126C212.2 149.5 132 149.5 132 173",
+          "arrow": {
+            "x": 132,
+            "y": 180,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:checkout",
+          "to": "crate:pricing",
+          "removed": false,
+          "path": "M289.8 126C289.8 149.5 370 149.5 370 173",
+          "arrow": {
+            "x": 370,
+            "y": 180,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -3,11 +3,11 @@ type: Ticket
 title: "The pages of the committed map"
 description: "Builds the bytes of each file of the committed map in memory."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["11"]
 x-ikarita-milestone: "M1"
 tags: [ikarita, build, m1]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T18:20:11+09:00" }
 ---
 
 ## Question
@@ -46,12 +46,26 @@ milestone M1 of [the build map](/build/map.md).
 
 ## Expected files
 
-- `expected/docs/ikarita/` of each example, and `expected/messages.txt`
-  where [`09e`](/spec/09e-committed-map-tests.md) asks for it.
+- `expected/docs/ikarita/` of each example. The two safety examples and
+  their `expected/messages.txt` belong to step 13 (`16c`).
 
 ## Answer
 
-Not resolved yet.
+Resolved 2026-12-13, on the branch `feat/step-12-pages`, merged into
+`feat/m1-map-and-check` after the review of the lead and of a review
+worker.
+
+- The core makes the bytes of each page of `docs/ikarita/` in memory:
+  the file names with the escape rule, the header, the README and the
+  page of each part, the quoted doc comments, the links, the Mermaid
+  pictures with the limit of D123, and the list by row.
+- The four example pages of `09d` and `09e` come out byte for byte; the
+  test reads them from the spec. 63 examples have `expected/docs/ikarita/`.
+- The review proved with random names that no two parts get the same
+  file name, also on a file system that ignores case, and that each
+  header parses back to the same text. The pages are linear in the size
+  of a level.
+- Spec corrections in `09a`, `09c` and `16c`.
 
 ## Related
 

@@ -1,0 +1,54 @@
+---
+type: Part
+title: "Go package admin"
+description: "Package admin is the router of the staff."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [Go module `example.com/chiroutes`](../@root.md) › Go package `admin`
+
+# Go package `admin`
+
+- Kind: Go package
+- Output: library
+- Code: [`admin/admin.go`](../../../../admin/admin.go)
+- Tags: `chi`
+
+## What it does
+
+> Package admin is the router of the staff.
+
+## Entry points and pages
+
+- REST `CONNECT /tunnel` · [`admin/admin.go:23`](../../../../admin/admin.go#L23)
+- REST `DELETE /stock/{id}` · [`admin/admin.go:25`](../../../../admin/admin.go#L25)
+- REST `GET /day` · [`admin/admin.go:36`](../../../../admin/admin.go#L36)
+- REST `GET /health` · [`admin/admin.go:27`](../../../../admin/admin.go#L27)
+- REST `GET /reports/month` · [`admin/admin.go:41`](../../../../admin/admin.go#L41)
+- REST `GET /reports/week` · [`admin/admin.go:40`](../../../../admin/admin.go#L40)
+- REST `GET /v1/users` · [`admin/admin.go:30`](../../../../admin/admin.go#L30)
+- REST `GET /v1/users/{id}/*` · [`admin/admin.go:31`](../../../../admin/admin.go#L31)
+- REST `HEAD /stock` · [`admin/admin.go:21`](../../../../admin/admin.go#L21)
+- REST `OPTIONS /stock` · [`admin/admin.go:22`](../../../../admin/admin.go#L22)
+- REST `PATCH /stock/{id}` · [`admin/admin.go:20`](../../../../admin/admin.go#L20)
+- REST `PURGE /cache` · [`admin/admin.go:26`](../../../../admin/admin.go#L26)
+- REST `PUT /stock` · [`admin/admin.go:19`](../../../../admin/admin.go#L19)
+- REST `TRACE /trace` · [`admin/admin.go:24`](../../../../admin/admin.go#L24)
+
+## Uses
+
+None at this level.
+
+## Used by
+
+- [Go package `api`](api.md) · exact · Go import · [`api/router.go:9`](../../../../api/router.go#L9)
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  go_module___Aroot__admin[["Go package admin · library"]]:::this
+  go_module___Aroot__api[["Go package api · library"]]
+  go_module___Aroot__api --> go_module___Aroot__admin
+  classDef this stroke-width:3px
+```

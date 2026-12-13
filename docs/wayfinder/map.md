@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the ikarita spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [ikarita, wayfinder, map]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T10:29:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T20:00:42+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -54,9 +54,9 @@ readers who know software but do not write code daily.
   goes first. To resolve a ticket, append the answer under `## Answer`, set
   `x-wayfinder-status: resolved`, and add one line to "Decisions so far"
   below.
-- **Research findings.** Each research ticket's findings are a file on a
-  throwaway branch `research/<name>`, never merged. The ticket's answer carries
-  the gist and points at the branch and file.
+- **Research findings.** Each research ticket's findings were a file on a
+  branch `research/<name>`. On 2026-12-13 the owner put the four notes in
+  `/research/`; the ticket's answer carries the gist.
 - **Record.** Add a line to [log.md](/log.md) for each resolved ticket.
 - **Branches.** Each session starts a new branch from `development`, named
   `docs/<ticket-slug>`. It commits locally when the ticket is resolved, then

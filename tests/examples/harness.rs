@@ -1,14 +1,14 @@
 //! The comparison of an example repository with its expected files (03b,
 //! "How the test compares"; 16b): the tree with no git, two runs with the
 //! same bytes, the expected files that exist, and no change in `repo/`.
+//! The runs use a copy of `repo/` outside the repository of ikarita.
 //! With the update, it writes each result over its expected file.
 
-use std::collections::BTreeMap;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use ikarita_core::{CoreMap, map_tree};
+use ikarita_core::{CoreMap, map_folder, map_tree};
 use ikarita_exec::LanguageRunner;
 use ikarita_model::{CommandRunner, Reader, Tree};
 
@@ -79,6 +79,10 @@ pub fn check_folder(folder: &Path, run: &Run) -> Vec<String> {
     if examples.is_empty() {
         return vec![format!("{} exists and has no example", folder.display())];
     }
+    // An example whose `repo/` already has the map folder tests the
+    // safety rule of `map`, with its own procedure in a git repository
+    // (09e, "The test of the safety rule"; `tests/commands/safety.rs`).
+    examples.retain(|example| !example.join("repo").join(map_folder()).exists());
     examples
         .iter()
         .filter_map(|example| check_example(example, run).err())
@@ -99,13 +103,18 @@ pub fn check_example(example: &Path, run: &Run) -> Result<(), String> {
     let repo = std::path::absolute(example.join("repo"))
         .map_err(|error| fail(format!("repo/ has no absolute path: {error}")))?;
     let before = snapshot(&repo).map_err(|error| fail(format!("repo/ cannot be read: {error}")))?;
-    let tree = tree_of(&repo, &before);
+    let copy =
+        RepoCopy::of(&before).map_err(|error| fail(format!("repo/ cannot be copied: {error}")))?;
+    let tree = &copy.tree;
     let runner = LanguageRunner::new(&tree.root)
         .map_err(|error| fail(format!("no command runner for repo/: {error:?}")))?;
-    let (first, made) = outcome(&tree, run.readers, &runner);
-    let (second, made_again) = outcome(&tree, run.readers, &runner);
-    let after = snapshot(&repo).map_err(|error| fail(format!("repo/ cannot be read: {error}")))?;
-    if before != after {
+    let (first, made) = outcome(tree, run.readers, &runner);
+    let (second, made_again) = outcome(tree, run.readers, &runner);
+    let after = snapshot(&tree.root)
+        .map_err(|error| fail(format!("the copy of repo/ cannot be read: {error}")))?;
+    let original =
+        snapshot(&repo).map_err(|error| fail(format!("repo/ cannot be read: {error}")))?;
+    if before != after || before != original {
         return Err(fail("a file in repo/ changed during the runs".to_owned()));
     }
     if first != second || made != made_again {
@@ -217,58 +226,25 @@ fn outcome(
     }
 }
 
-/// The map of the folder `repo/` of an example.
+/// The map of the folder `repo/` of an example, made in a copy of it.
 ///
 /// # Errors
 ///
 /// A text when the folder cannot be read or the map cannot be made.
 pub fn map_of(repo: &Path, readers: &[&dyn Reader]) -> Result<CoreMap, String> {
-    let tree = tree_of_folder(repo).map_err(|error| error.to_string())?;
-    let runner = LanguageRunner::new(&tree.root).map_err(|error| format!("{error:?}"))?;
-    map_tree(&tree, readers, &runner).map_err(|error| error.to_string())
+    let copy = tree_of_folder(repo).map_err(|error| error.to_string())?;
+    let runner = LanguageRunner::new(&copy.tree.root).map_err(|error| format!("{error:?}"))?;
+    map_tree(&copy.tree, readers, &runner).map_err(|error| error.to_string())
 }
 
-/// The tree of a folder, as the test makes it for `repo/` of an example.
+/// The tree of a copy of a folder, as the test makes it for `repo/` of
+/// an example.
 ///
 /// # Errors
 ///
-/// The error of a folder that cannot be read.
-pub fn tree_of_folder(repo: &Path) -> io::Result<Tree> {
-    Ok(tree_of(repo, &snapshot(repo)?))
-}
-
-/// The tree of an example: the root is `repo/`, and the files are all its
-/// regular files, in byte order (03b).
-fn tree_of(repo: &Path, files: &BTreeMap<String, Vec<u8>>) -> Tree {
-    Tree {
-        root: repo.to_path_buf(),
-        files: files.keys().cloned().collect(),
-    }
-}
-
-/// Each regular file under the folder, by its path from the folder with
-/// `/`, with its bytes. A symbolic link is not a regular file.
-fn snapshot(folder: &Path) -> io::Result<BTreeMap<String, Vec<u8>>> {
-    let mut files = BTreeMap::new();
-    let mut folders = vec![(folder.to_path_buf(), String::new())];
-    while let Some((path, prefix)) = folders.pop() {
-        for entry in fs::read_dir(&path)? {
-            let entry = entry?;
-            let name = entry.file_name().to_string_lossy().into_owned();
-            let relative = if prefix.is_empty() {
-                name
-            } else {
-                format!("{prefix}/{name}")
-            };
-            let kind = entry.file_type()?;
-            if kind.is_dir() {
-                folders.push((entry.path(), relative));
-            } else if kind.is_file() {
-                files.insert(relative, fs::read(entry.path())?);
-            }
-        }
-    }
-    Ok(files)
+/// The error of a folder that cannot be read or copied.
+pub fn tree_of_folder(repo: &Path) -> io::Result<RepoCopy> {
+    RepoCopy::of(&snapshot(repo)?)
 }
 
 /// The lines that are different, with their numbers: `-` for the
@@ -299,5 +275,9 @@ pub fn difference(expected: &str, actual: &str) -> String {
     text
 }
 
+mod repo_copy;
 #[cfg(test)]
 mod tests;
+
+pub use repo_copy::RepoCopy;
+pub use repo_copy::snapshot;

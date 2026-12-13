@@ -13,7 +13,7 @@ use super::{GoPattern, GoUnit};
 use crate::tags::is_in_family;
 
 /// The entry of a pattern, a prefix or a method that cannot be read.
-const UNREADABLE: &str = "chi route patterns that the map cannot read";
+pub(crate) const UNREADABLE: &str = "chi route patterns that the map cannot read";
 
 fn is_chi(path: &str) -> bool {
     is_library(path, "github.com/go-chi/chi")

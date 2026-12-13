@@ -1,0 +1,91 @@
+---
+type: Part
+title: "crate ikarita-core"
+description: "From the facts of the readers to the map data, the levels, the change, the impact, the places and the pages of the committed map."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › crate `ikarita-core`
+
+# crate `ikarita-core`
+
+- Kind: crate
+- Output: library
+- Code: [`crates/core/src/lib.rs`](../../../crates/core/src/lib.rs)
+
+## What it does
+
+The `description` in `Cargo.toml`: From the facts of the readers to the map data, the levels, the change, the impact, the places and the pages of the committed map.
+
+The doc comment:
+
+> From the facts of the readers to the map data, the levels, the change, the impact, the places and the pages of the committed map.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 30 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+
+## Used by
+
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 10 relations of parts inside · [`Cargo.toml:53`](../../../Cargo.toml#L53)
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita("crate ikarita · library, binary")
+  crate__ikarita_core("crate ikarita-core · library"):::this
+  crate__ikarita_model("crate ikarita-model · library")
+  crate__ikarita --> crate__ikarita_core
+  crate__ikarita_core --> crate__ikarita_model
+  classDef this stroke-width:3px
+```
+
+## Inside
+
+This level has 19 parts inside, 1 related part outside and 48 relations.
+
+This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-core::change`](ikarita-core/change.md) · The change between the compared map and now (07c, D44, D50, D51, D53, D99): the change of each part, of its entry points and pages, the marks and lines of each level, and the counts. · uses 4, used by 0
+- [module `ikarita-core::impact`](ikarita-core/impact.md) · The reference walk of the impact view (07d, D47, D49, D140). · uses 3, used by 0
+- [module `ikarita-core::pages`](ikarita-core/pages.md) · The committed map (09a–09e, D71, D101, D110, D113): the bytes of each file of the folder `docs/<name>/`, made in memory from the map data. · uses 5, used by 0
+
+### Row 2
+
+- [module `ikarita-core::build`](ikarita-core/build.md) · The map data of one tree from the facts of the readers (07a): the check, the join (07e), the merge, the descriptions, the files and their hashes, what the map did not look for, and the final sort. · uses 11, used by 1
+
+### Row 3
+
+- [module `ikarita-core::check`](ikarita-core/check.md) · The check of the facts of each reader (03a, "The core checks the facts"; 07a). · uses 3, used by 1
+- [module `ikarita-core::join`](ikarita-core/join.md) · The join by a shared name (07e, D78): each binding fact of the code becomes zero, one or more facts with `to`, by the candidates of its name, the top parts that run its code (D136) and their Wrangler folders. · uses 3, used by 2
+- [module `ikarita-core::not_looked_for`](ikarita-core/not_looked_for.md) · What the map did not look for (07a; 02b, D46): the general entries, the entries of each reader that ran and the entries of the core. · uses 3, used by 1
+
+### Row 4
+
+- [module `ikarita-core::content`](ikarita-core/content.md) · The content of each part (07a, "The content of a part"): the hash of each of its files and of its span. · uses 4, used by 2
+- [module `ikarita-core::describe`](ikarita-core/describe.md) · The descriptions (07a, "The descriptions"; 02b, D52, D117): the uniform text, and the description of a part from its `docComment` and its `cargoDescription`. · uses 2, used by 1
+- [module `ikarita-core::neighbours`](ikarita-core/neighbours.md) · The neighbours of each part, for the card and the committed map (07b, "The neighbours of a part", D40, D43, D48, D49): the direct parts that it uses and that use it, on the level that it is on, and the number of indirect parts. · uses 2, used by 2
+- [module `ikarita-core::places`](ikarita-core/places.md) · The places of one level (08a, 08b, D91, D92): the rows of the boxes and the order in each row, the place of each box, the frame of the open part, and the route of each line, with the text form of each number. · uses 2, used by 1
+- [module `ikarita-core::run`](ikarita-core/run.md) · The run of the readers (07a, "The run"): which readers recognise the files, their run at the same time, and their errors. · uses 2, used by 4
+
+### Row 5
+
+- [module `ikarita-core::error`](ikarita-core/error.md) · The errors that stop the core (03a, 07a). · uses 1, used by 4
+- [module `ikarita-core::files`](ikarita-core/files.md) · The files of each part (07a, "The files"; 02b, "The files of a part"; D126): the files that are never owned, the own files, the other files by the deepest folder, and the order. · uses 1, used by 1
+- [module `ikarita-core::hash`](ikarita-core/hash.md) · The hashes of the content of a part (07a, D34, D44): the lines of a file, the hash of a file, the oid of a Git LFS pointer and the hash of a span. · uses 0, used by 2
+- [module `ikarita-core::levels`](ikarita-core/levels.md) · The levels of the map (07b, D31, D41, D50): the parts of each level, its boxes and lines, the picture that the places need (08a), its counts, and where the page starts. · uses 1, used by 5
+- [module `ikarita-core::merge`](ikarita-core/merge.md) · The merge of the relations (07a, "The merge of the relations"; 02b, D48): drop, group, `found`, `exact` and the order. · uses 1, used by 2
+- [module `ikarita-core::sentence`](ikarita-core/sentence.md) · The first sentence of the text of a doc comment (02b, "The first sentence"). · uses 0, used by 1
+
+### Row 6
+
+- [module `ikarita-core::source`](ikarita-core/source.md) · The bytes of the files of a tree. · uses 0, used by 2

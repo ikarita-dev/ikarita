@@ -1,0 +1,46 @@
+---
+type: Part
+title: "KV namespace SESSIONS"
+description: "KV namespace: binding `SESSIONS`."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › KV namespace `SESSIONS`
+
+# KV namespace `SESSIONS`
+
+- Kind: KV namespace
+- Code: [`crates/fleet-api/wrangler.toml:27`](../../../crates/fleet-api/wrangler.toml#L27)
+
+## What it does
+
+- Binding: `SESSIONS`
+- Worker: `fleet-api`
+- Worker: `fleet-dispatch`
+- Worker: `fleet-webhooks`
+- Wrangler file: [`crates/fleet-api/wrangler.toml`](../../../crates/fleet-api/wrangler.toml)
+- Wrangler file: [`crates/fleet-dispatch/wrangler.toml`](../../../crates/fleet-dispatch/wrangler.toml)
+- Wrangler file: [`crates/fleet-webhooks/wrangler.toml`](../../../crates/fleet-webhooks/wrangler.toml)
+
+## Uses
+
+None at this level.
+
+## Used by
+
+- [crate `fleet-api`](../crate/fleet-api.md) · exact · 1 relation of a part inside · [`crates/fleet-api/src/handlers.rs:13`](../../../crates/fleet-api/src/handlers.rs#L13)
+- [crate `fleet-auth`](../crate/fleet-auth.md) · exact · 1 relation of a part inside · [`crates/fleet-auth/src/store.rs:10`](../../../crates/fleet-auth/src/store.rs#L10)
+
+Indirect: 5 more parts, through the parts above.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__fleet_api("crate fleet-api · Worker")
+  crate__fleet_auth("crate fleet-auth · library")
+  data_store__kv__Psessions[("KV namespace SESSIONS")]:::this
+  crate__fleet_api --> data_store__kv__Psessions
+  crate__fleet_auth --> data_store__kv__Psessions
+  classDef this stroke-width:3px
+```

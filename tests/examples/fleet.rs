@@ -1,9 +1,10 @@
-//! The tests of `example-fleet` that need no expected file (16b, 03b):
-//! the time of a map, and the counts of level 1 and of the parts.
+//! The tests of `example-fleet` that need no expected file (03b): the
+//! counts of level 1 and of the parts. The time of `ikarita map
+//! --dry-run` on it is a test of the commands (16b,
+//! `tests/commands/fleet.rs`).
 
 use std::collections::{BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
-use std::time::{Duration, Instant};
 
 use ikarita_core::map_tree;
 use ikarita_exec::LanguageRunner;
@@ -19,20 +20,14 @@ fn repo(name: &str) -> PathBuf {
         .join("repo")
 }
 
-/// The longest time of a map of `example-fleet`, the time of `cargo
-/// metadata` included (16b).
-const LIMIT: Duration = Duration::from_secs(5);
-
 #[test]
-fn example_fleet_is_mapped_in_less_than_five_seconds() {
-    let tree = harness::tree_of_folder(&repo("example-fleet")).expect("example-fleet can be read");
+fn example_fleet_has_31_top_parts_and_140_relations_of_level_1() {
+    let copy = harness::tree_of_folder(&repo("example-fleet")).expect("example-fleet can be read");
+    let tree = copy.tree.clone();
     let readers = ikarita::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
-    let started = Instant::now();
     let runner = LanguageRunner::new(&tree.root).expect("a runner for example-fleet");
     let made = map_tree(&tree, &readers, &runner).expect("example-fleet is mapped");
-    let took = started.elapsed();
-    assert!(took < LIMIT, "the map of example-fleet took {took:?}");
     let map = made.map;
     assert_eq!(map.parts.len(), 154);
     let parents: HashMap<String, Option<String>> = map

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -12,10 +12,9 @@ specifies the rules that each command obeys. The main users of the tool
 are coding agents and git hooks, so each command runs with no question,
 fails fast with a message that says what to do, and can print JSON.
 
-`10b` and `10c` specify each command, with its help text; `10d` gives
-the JSON results and the table of all messages; `10e` gives the tests
-(links in "Related"). The hooks, the setup and the versions are in `11a`,
-`11b` and `11c`.
+`10b` and `10c` specify each command, with its help text; `10d` gives the
+JSON results and all messages; `10e` gives the tests (links in "Related").
+The hooks, the setup and the versions are in `11a`, `11b` and `11c`.
 
 # The commands
 
@@ -43,8 +42,10 @@ D84). There is no MCP server in v0 (D57).
    The root is the output of `git rev-parse --show-toplevel`. In a second
    worktree, the root is the root of that worktree. Inside a submodule,
    the repository is the submodule.
-2. Each git call of a command runs as `git -C <root> …`. The tool reads git
-   only with the `git` command.
+2. Each git call of a command runs as `git -C <root> …`, with the
+   environment that the tool got, as git gave it (in a hook `GIT_DIR`,
+   `GIT_INDEX_FILE` and the others stay; [Freshness: the hooks](/spec/11a-freshness-hooks.md)),
+   and `LC_ALL=C`. The tool reads git only with the `git` command.
 3. Each path that a command prints, in text or in JSON, is relative to the
    root, with `/`, for example `docs/ikarita/README.md`. These paths are
    absolute: the page of `open`; the file of `open --out` in JSON; each
@@ -81,11 +82,9 @@ Before its first other git call, a command that needs a repository runs
 - Only these environment variables change what a command does: `PATH`,
   `HOME`, `TMPDIR`, `XDG_CACHE_HOME` and `XDG_DATA_HOME` (Linux),
   `NO_COLOR` and `TERM` (colour), `CI` and `GITHUB_ACTIONS` (the hooks,
-  below), `IKARITA_SHARE_SERVICE` (D87), and the
-  proxy variables of `share` and `unshare`
-  ([Sharing: the commands](/spec/14c-share-commands.md)). The git
-  variables of a hook are kept as git gives them
-  ([Freshness: the hooks](/spec/11a-freshness-hooks.md)).
+  below), `IKARITA_SHARE_SERVICE` (D87), the proxy variables of `share`
+  and `unshare` ([Sharing: the commands](/spec/14c-share-commands.md)),
+  and the variables of git, which git reads (item 2 above).
 - A command never asks a question and never reads standard input. It
   never waits for a person. So a command that is given all its arguments
   always runs to its end, in a terminal, in a hook, in CI and for an agent.
@@ -123,6 +122,7 @@ Before its first other git call, a command that needs a repository runs
   messages are in English. A number has no separator of thousands.
 - When standard output is closed (for example by `| head`), the command
   stops with no message and exit 2, after the work that it already did.
+  A standard output that is closed at the start (`>&-`) stops it at once.
 
 ## Colour
 
@@ -178,10 +178,9 @@ Each command takes `--json` (D57), also `hook`.
 - `message` is the first line of the error on standard error, without
   `ikarita: `. `details` is the list of the detail lines, without their
   two spaces; `[]` when there are none.
-- Each result object has the key `warnings`: a list of
-  `{ "code", "message" }`, one for each line of a warning or a note on
+- Each result object has the key `warnings`: a list of `{ "code",
+  "message" }`, one for each line of a warning or a note (a note too) on
   standard error, in the order of the lines; `[]` when there are none.
-  A note is an item of `warnings` too.
 - The form of the bytes is the form of
   [The map data](/spec/02c-map-data.md) ("Order and form"): UTF-8, two
   spaces of indent for each level, the keys in the fixed order of their
@@ -283,8 +282,7 @@ A position that fails a step stops the command with the error
 request. The `<reason>` of the message is one of: `the item '<item>' has
 no '='`, `'<key>' is not a key of a position (view, open, sel)`, `the key
 '<key>' is two times`, `the value of <key> is not valid UTF-8`, `'<value>'
-is not a view (structure, change, impact)`, `<name> is not a part of this
-map`.
+is not a view (structure, change, impact)`, `<name> is not a part of this map`.
 
 # Time limits
 
@@ -313,15 +311,17 @@ No command leaves a partial map (D59):
   old pages. A failure of a rename stops the command; the next `map`
   repairs the folder, and `check` reports it until then.
 - `check` and `open` never write in `docs/ikarita/`.
-- On `SIGINT`, `SIGTERM` and `SIGHUP`, the tool deletes its temporary
-  files and folders before it stops.
+- On `SIGINT`, `SIGTERM` and `SIGHUP`, the tool kills the process group
+  of each child that runs ([The command runner](/spec/03e-command-runner.md)),
+  deletes its temporary files and folders, and exits 128 + n. A signal
+  during the renames and the deletes waits until they end: the folder is
+  the old map or the new map, never a mix.
 
 # Decisions covered
 
 | Decision | Where in this file |
 | --- | --- |
-| D30, D62 | The commands (the name in one place) |
-| D55, D59 | The commands |
+| D30, D55, D59, D62 | The commands (D30, D62: the name in one place) |
 | D57 | The commands; Configuration and input; JSON output |
 | D59, D84 | The commands (network); No partial map |
 | D60, D61, D82, D85 | The commands |
