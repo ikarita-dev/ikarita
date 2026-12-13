@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T18:16:29+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -290,7 +290,8 @@ x-ikarita-format: "1"
   its word in lower case, one space and its value as a code span, joined
   with `, `, then `.`. Example:
   ``D1 database: binding `DB`, database name `shop-production`.``
-  With no such fact: the kind word and `.`.
+  With no such fact: the kind word with an upper case first letter and
+  `.` (`Queue.`).
 
 This text is also the **summary** of the part in the lists of the pages.
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: links, text from the code and the
 description: "Specifies the links, the text from the code in a page, and, line by line, the README page of docs/ikarita/ (level 1) and the page of each part: the path, the facts, what it does, the entry points and pages, Uses, Used by, Neighbours and Inside."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T18:16:29+09:00" }
 ---
 
 This file is the third of five files on the committed map. It specifies
@@ -62,13 +62,17 @@ written in one of three ways:
    1. Change each character U+0000 to U+001F and U+007F to U+FFFD.
    2. Let n be the length of the longest run of backticks in t. The fence
       is n + 1 backticks.
-   3. When t starts or ends with a backtick or a space, write one space
-      after the opening fence and one before the closing fence.
+   3. When t starts or ends with a backtick or a space, and t is not only
+      spaces, write one space after the opening fence and one before the
+      closing fence (CommonMark removes them only then).
+   4. An empty t is not a code span (CommonMark has none): write the word
+      `(empty)`.
 2. **A description** (a doc comment) is markdown, written as a quote (see
    "The quote of a doc comment" below).
 3. **A summary** (the first sentence, or the `description` of
-   `Cargo.toml`) is written as it is, on one line: each line break becomes
-   one space. It is markdown inline text.
+   `Cargo.toml`) is written as it is, on one line: each line break and
+   each tab becomes one space, so that no page has a tab. It is markdown
+   inline text.
 
 A name in a Mermaid picture follows the rules of
 [The pictures](/spec/09b-committed-map-pictures.md).
@@ -104,9 +108,12 @@ The text is written as it is, as plain markdown. This is safe because
 the readers and the core give only fixed texts, and each fixed text of
 `notLookedFor` has none of these: `*`, a backtick, `[`, `]`, `<`, `>`,
 `\`, `~`, `#`, `|`, a `_` at the start or at the end of a word, and a
-text of the form `:word:` (a GitHub emoji). A test of the repository
-checks each fixed text of each reader and of the core. A reader that adds
-a text that breaks this rule fails that test. When
+text of the form `:word:` (a GitHub emoji). Each reader and the core give
+their fixed texts as one list (with `entries of <pattern> over the limit
+of the map` for each pattern identifier). A test checks each text of each
+list, and that each text of the map of each example is in a list. A
+reader that adds a text that breaks this rule fails that test. With no
+entry in `notLookedFor`, the section has the line `None.`. When
 entries with that text have places, one sub-item for each place follows
 the item, in the order of the model:
 
@@ -193,7 +200,8 @@ a link. The separator is ` › ` (U+203A with a space at each side).
   `No description in the code.` (D52).
 - **A data store**: one line for each fact, in the order of its facts
   (D52): `- <fact word>: <value>`. The value is a code span; the value of
-  `defined-in` and of `wrangler-file` is a code link to that file.
+  `defined-in` and of `wrangler-file` is a code link to that file. With
+  no fact: the line `None.`.
 
 ### The quote of a doc comment
 
@@ -204,7 +212,8 @@ it as a block quote, with only these changes, in this order:
 1. Each tab becomes spaces, up to the next column that is a multiple of 4
    (the tab stop of CommonMark).
 2. Find the fenced code blocks: a line that starts, after at most 3
-   spaces, with at least three `` ` `` or three `~` opens a block; the
+   spaces, with at least three `~`, or at least three `` ` `` and no
+   `` ` `` after them in the line (CommonMark), opens a block; the
    next line that starts, after at most 3 spaces, with at least as many of
    the same character, and has nothing else but spaces, closes it. When a
    block is still open at the end, add a line that closes it: the same
@@ -213,7 +222,9 @@ it as a block quote, with only these changes, in this order:
    one to six `#`, then a space or the end of the line) gets two more `#`,
    to at most six. So `# Examples` becomes `### Examples`, under
    `## What it does`.
-4. Each line gets `> ` at the start; an empty line becomes `>`.
+4. Each space at the end of a line is removed (09b: no space at the end
+   of a line).
+5. Each line gets `> ` at the start; an empty line becomes `>`.
 
 Reason: the quote holds all of the text. A code block that the comment
 does not close, an HTML comment `<!--` that it does not close, a `<pre>`,
