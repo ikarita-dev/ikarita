@@ -138,7 +138,7 @@ impl<'a> PagePaths<'a> {
         paths
     }
 
-    /// The path of the page of the part, from `docs/ikarita/`.
+    /// The path of the page of the part, from the folder of the map.
     pub(crate) fn page(&self, name: &StableName) -> String {
         let mut path = self.folder(name).join("/");
         path.push_str(".md");

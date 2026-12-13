@@ -77,7 +77,7 @@ fn escape_target(path: &str) -> String {
     out
 }
 
-/// The folders of a path from `docs/ikarita/`: each piece before the
+/// The folders of a path from the folder of the map: each piece before the
 /// last `/`.
 fn folders(path: &str) -> Vec<&str> {
     let mut pieces: Vec<&str> = path.split('/').collect();
@@ -86,7 +86,7 @@ fn folders(path: &str) -> Vec<&str> {
 }
 
 /// The relative link from the page `from` to the page `to`, both from
-/// `docs/ikarita/` (09c, "Links": to a page).
+/// the folder of the map (09c, "Links": to a page).
 pub(crate) fn page_target(from: &str, to: &str) -> String {
     let source = folders(from);
     let target = folders(to);
