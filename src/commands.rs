@@ -54,8 +54,9 @@ pub fn map_now(
     run: &Run,
 ) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
     let tree = repository.tree();
-    let runner = LanguageRunner::with_path(&tree.root, run.var("PATH").cloned()).map_err(
-        |error| match error {
+    let runner = LanguageRunner::with_path(&tree.root, run.var("PATH").cloned())
+        .map(|runner| runner.with_files(&tree.files))
+        .map_err(|error| match error {
             RunError::Internal { message } => internal(&message),
             RunError::MissingCommand { command } => {
                 internal(&format!("the command \"{command}\" was not found"))
@@ -63,8 +64,7 @@ pub fn map_now(
             RunError::CommandFailed {
                 command, message, ..
             } => internal(&format!("\"{command}\" failed: {message}")),
-        },
-    )?;
+        })?;
     let readers = crate::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
     let made = map_tree(&tree, &readers, &runner).map_err(|error| ErrorMessage::of_core(&error))?;

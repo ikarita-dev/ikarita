@@ -3,15 +3,17 @@
 //! environment, the time limit of 60 seconds, and the removal of the root
 //! from the standard error.
 
+use std::collections::BTreeSet;
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use std::time::Duration;
 
 use ikarita_model::{CommandRunner, Folder, Program, RunError, RunOutput};
 
 use crate::arguments;
 use crate::call::{Call, CallError, absolute_folders, find_program};
-use crate::channel::channel_of;
+use crate::channel::{self, channel_of};
 use crate::strip::RootText;
 
 /// The time limit of each run of `cargo` or `go` (03e, 10a).
@@ -59,6 +61,8 @@ pub struct LanguageRunner {
     child_path: OsString,
     root_text: RootText,
     limit: Duration,
+    /// The files of the tree: only a toolchain file in it counts (03e).
+    files: Arc<BTreeSet<String>>,
 }
 
 impl LanguageRunner {
@@ -100,7 +104,16 @@ impl LanguageRunner {
             path,
             child_path,
             limit: LIMIT,
+            files: Arc::default(),
         })
+    }
+
+    /// The runner with the files of the tree (03a). With no file, the
+    /// runner reads no toolchain file.
+    #[must_use]
+    pub fn with_files(mut self, files: &[String]) -> Self {
+        self.files = Arc::new(files.iter().cloned().collect());
+        self
     }
 
     /// The folder of a run, when it is in the tree.
@@ -167,7 +180,12 @@ impl CommandRunner for LanguageRunner {
             Program::Cargo => {
                 let manifest = directory.join(checked.manifest_path.unwrap_or("Cargo.toml"));
                 let folder = manifest.parent().unwrap_or(&directory);
-                channel = channel_of(folder, &self.root);
+                let tree = channel::Tree {
+                    root: &self.root,
+                    resolved: &self.resolved,
+                    files: &self.files,
+                };
+                channel = channel_of(folder, &tree);
                 (
                     CARGO,
                     cargo_args(args, &directory, checked.manifest_path),
