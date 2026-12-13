@@ -1,5 +1,5 @@
-//! The files of the map folder `docs/<name>/` (09a, "Which files are
-//! files of ikarita"): each file of the tree in the folder is a file of
+//! The files of the map folder `docs/<name>/` (09a, which files are files
+//! of the tool): each file of the tree in the folder is a file of
 //! the tool, a foreign file, or a temporary file that a run left.
 
 use std::fs;

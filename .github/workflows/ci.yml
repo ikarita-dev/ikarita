@@ -64,3 +64,56 @@ jobs:
           go-version-file: .go-version
           cache: false
       - run: cargo test --locked
+
+  # The tests of the commands with the oldest git that the tool supports
+  # (10a: git 2.31, the first with --path-format=absolute). The build of
+  # git is kept in the cache of the job.
+  git-2-31:
+    name: git-2.31
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust of rust-toolchain.toml
+        run: rustup toolchain install
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: .go-version
+          cache: false
+      - id: git-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/git-2.31.8
+          key: git-2.31.8-${{ runner.os }}-${{ runner.arch }}
+      - name: Build git 2.31.8 from source
+        if: steps.git-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zlib1g-dev
+          curl -fsSL https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.31.8.tar.gz -o git.tar.gz
+          echo "d2443e368b1394858a1040bd74dacfba46bce2cf3410ef3bc5089a703fc91e9a  git.tar.gz" | sha256sum -c
+          tar xzf git.tar.gz
+          make -C git-2.31.8 -j"$(nproc)" prefix="$HOME/git-2.31.8" \
+            NO_OPENSSL=1 NO_CURL=1 NO_EXPAT=1 NO_GETTEXT=1 NO_TCLTK=1 NO_PERL=1 NO_PYTHON=1 \
+            all install
+      - name: Put git 2.31.8 first on the PATH
+        run: echo "$HOME/git-2.31.8/bin" >> "$GITHUB_PATH"
+      - run: git --version
+      - run: cargo test --locked --test commands
+
+  # ikarita maps its own repository (D151): the committed map in
+  # docs/ikarita/ must be the map of the code, checked with the tool built
+  # from the same commit.
+  map:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust of rust-toolchain.toml
+        run: rustup toolchain install
+      - run: cargo build --locked --package ikarita
+      - run: target/debug/ikarita check
