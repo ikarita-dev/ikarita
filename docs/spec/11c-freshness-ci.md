@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the CI job, the versions and the tests"
 description: "Specifies the CI job file for GitHub Actions, the versions of a map and the rule that a map never goes back to an older tool, the local files of the tool in a clone, and the tests of freshness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file specifies the CI job file that the first map writes (D68, D70),
@@ -81,7 +81,7 @@ The reasons:
 - **A checkout of the last commit only** (the default depth 1) is
   sufficient, because the map depends only on the code of the commit
   (D69). `persist-credentials: false` keeps the token out of the clone.
-- **`cargo install --locked` from crates.io**, not a downloaded binary. A
+- **`cargo install --locked` from crates.io**, not a downloaded binary (D155). A
   version on crates.io never changes, and cargo checks the hash of each
   crate. A pinned SHA-256 of a release binary is not possible: the tool
   cannot know the hash of its own release without the network, and a
@@ -108,7 +108,7 @@ file for other hosts is after v0 (D107).
 # The versions
 
 - Each page has the key `x-ikarita-format: "1"` (D113). `README.md` also
-  has `x-ikarita-version: "<version of the tool>"`, for example `"0.1.0"`.
+  has `x-ikarita-version: "<version of the tool>"`, for example `"0.1.0"` (D154).
   Versions compare as `MAJOR.MINOR.PATCH`, number by number.
 - The version of a map only goes up:
 
@@ -194,6 +194,8 @@ repositories that the tests make in a temporary folder:
 | D107 | The CI job file (other hosts) |
 | D113 | The versions |
 | D120, D121, D122 | Tests |
+| D154 | The versions |
+| D155 | The CI job file |
 
 # Related
 

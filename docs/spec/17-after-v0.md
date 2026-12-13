@@ -4,7 +4,7 @@ title: "ikarita v0 spec — after v0, and the doors that stay open"
 description: "Names each thing that comes after v0, so that a builder does not build it, and the door that the design of v0 keeps open for each; lists what is out of scope of ikarita and the rules that protect the doors."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:05:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file names each thing that is after v0. A builder of v0 must not
@@ -90,7 +90,7 @@ Each new kind is format + 1, and is added by a reader
 | A reader as an outside program | A reader that is not inside the binary | D75 | The boundary is data: `Facts` has a JSON form with the field names of the boundary ([The reader boundary](/spec/03a-reader-boundary.md)). It needs an answer for safety first, because the hook runs the tool at each commit (D75). |
 | Other languages | Readers for other languages, also the HTML, JavaScript and CSS pages of the brief, and Rails, Next.js and Python | D17, D74–D79 | A reader is the boundary. A contributor adds a reader with the steps of [Adding a reader](/spec/03b-example-repositories.md): it goes after the readers of v0 in the fixed list, and all old examples must still pass. |
 | Patterns for other frameworks | The entry points of a framework that v0 does not read | D79, D106 | A pattern is a small unit inside a reader, with its own example ([The patterns](/spec/03c-patterns.md)). The general entry `entry points of frameworks with no pattern` says so. |
-| Routes of `worker::Router` | The routes that a Worker declares with `worker::Router` | named as later during the design | v0 reads the `#[event]` handlers of a Worker only, a rule of the spec; the map says `routes of worker::Router` ([The Rust patterns](/spec/04d-rust-patterns.md)). A new pattern adds them, with the interface type `rest`. |
+| Routes of `worker::Router` | The routes that a Worker declares with `worker::Router` | D129 | v0 reads the `#[event]` handlers of a Worker only (D129); the map says `routes of worker::Router` ([The Rust patterns](/spec/04d-rust-patterns.md)). A new pattern adds them, with the interface type `rest`. |
 | UTCP patterns | The entry points of UTCP | D106 | UTCP has no fixed pattern, so v0 has none, and the map says `UTCP entry points` (D106). The interface type `utcp` is already in the closed list (D111), so a pattern adds no new value. |
 | MCP and UTCP in Go | The MCP tools and UTCP entry points of a Go package | D106 | v0 has no such Go pattern ([The Go patterns](/spec/05c-go-patterns.md)). The interface types exist. |
 | A pattern as data | A pattern written as data, not as code | D79 | Each pattern gets the parsed files of one unit and gives items with a label and a place ([The patterns](/spec/03c-patterns.md)). That interface does not depend on how the pattern is written. |
@@ -198,6 +198,7 @@ each one exactly.
 | D98, D107 | The interactive page |
 | D106, D111 | Sources and readers |
 | D108 | Platforms and scale |
+| D129 | Sources and readers (`worker::Router`) |
 
 # Related
 

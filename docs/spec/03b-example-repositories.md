@@ -4,7 +4,7 @@ title: "ikarita v0 spec — adding a reader and the example repositories"
 description: "Specifies how a contributor adds a reader after v0, and the example repositories that test each reader, each pattern and the core."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file specifies how a contributor adds a reader after v0, and the
@@ -254,7 +254,7 @@ It must cover these cases:
 ## example-fleet-before
 
 `example-fleet-before` differs from `example-fleet` in these ways, and in
-no other:
+no other (D153):
 
 1. **A new crate.** It has no `fleet-simulator` (the crate and its four
    modules). So in the pair, `crate:fleet-simulator` and its modules are
@@ -298,6 +298,7 @@ what it proves.
 | D107 | example-shop (the content is in the example-shop file) |
 | D112 | example-fleet |
 | D116 | example-fleet (KV names) |
+| D153 | example-fleet-before |
 
 # Related
 

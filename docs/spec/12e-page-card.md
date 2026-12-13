@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -86,7 +86,7 @@ The heading is `What it does`. Its content:
   `--soft` (D52).
 - A crate: both texts (D117), each as a block with a small label (12px,
   `--quiet`): `From Cargo.toml`, then the `description` of `Cargo.toml`;
-  `From the doc comment`, then the doc comment. A block whose text is null
+  `From the doc comment`, then the doc comment (D147). A block whose text is null
   is not shown.
 - A part with a null description: in italic, `--earth`:
   `No description in the code. The description of a part is its doc comment.`
@@ -244,7 +244,7 @@ The page makes a link from a place with these rules:
   of that commit.
 - A place of the map of the compared point (a removed part, line or entry
   point): the same with `before`, and no test of `notCommitted`.
-- Else the place is text only.
+- Else the place is text only (D146).
 - The page accepts `now` and `before` only when they match
   `^https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/blob/[0-9a-f]{40}/$`;
   else it takes them as null. So a false snapshot cannot make a link to a
@@ -258,7 +258,7 @@ The page makes a link from a place with these rules:
   `codeLinks` is a key of the snapshot
   ([Sharing](/spec/14a-sharing.md)), and its one exception to "no remote
   address": it holds only the two checked names, in the fixed form of
-  step 3, never the address of the remote.
+  step 3, never the address of the remote (D146).
 
 # The large card
 
@@ -312,6 +312,8 @@ The card can become large (D102).
 | D98 | When the card shows |
 | D102 | The large card |
 | D117 | What it does |
+| D146 | A place in the code |
+| D147 | What it does (the labels of the two texts of a crate) |
 
 # Related
 

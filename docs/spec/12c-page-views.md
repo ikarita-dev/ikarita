@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -86,7 +86,7 @@ text `--earth`. It is a word and a colour, so it is not a colour only.
 | --- | --- | --- | --- | --- | --- |
 | new | `--new` | 2 | 1 | solid, or `5 4` when approximate | `+` |
 | removed | `--removed` | 2 | 1 | `7 4` | `−` |
-| no change | `--accent` | 1 | 0.32 | solid, or `5 4` when approximate | none |
+| no change | `--accent` | 1 | 0.32 (D145) | solid, or `5 4` when approximate | none |
 
 - A new line and a removed line carry their sign (D99), because the mark
   "new" and the accent of ink are both green. The sign is a square of
@@ -146,7 +146,7 @@ that the script and the core give the same marks (see
 | word of the mark on the box | background in the mark colour, text `--bg` | background `--box`, text and border in the mark colour |
 | line | the mark colour, 2.4 points, strength 1 | the mark colour, 1.2 points, strength 0.8 |
 
-- Each line with no mark has the strength 0.2. Each box that is not a
+- Each line with no mark has the strength 0.2 (D145). Each box that is not a
   seed, not the box of the open part and has no mark has the opacity 0.4.
 - The selected box has the look "selected". When the box of the open part
   is selected, the boxes inside the frame are not dimmed.
@@ -268,6 +268,7 @@ between backticks are in the code style.
 | D93, D115 | The marks (the accent); The impact view (the lines under the pointer) |
 | D99 | The marks; A mark on a line; The change view (summary) |
 | D107 | The marks in the tree |
+| D145 | A mark on a line in the change view; The impact view |
 
 # Related
 

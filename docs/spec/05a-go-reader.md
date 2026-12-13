@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -269,7 +269,7 @@ The same tree gives the same facts on each computer (D69, D72).
 - `GOOS=linux`, `GOARCH=amd64` and `CGO_ENABLED=1` are fixed by the
   runner. So the set of built files is the same on macOS and on Linux. A
   file of other systems belongs to its package, but its imports and its
-  entry points are not on the map, and one entry says so.
+  entry points are not on the map, and one entry says so (D137).
 - No fact holds an absolute path, `Dir`, `Root`, `Target`, the version of
   `go`, a value of the environment or of `go env`.
 - The reader gives each list in the order of "The facts" in
@@ -296,6 +296,7 @@ The same tree gives the same facts on each computer (D69, D72).
 | D69, D72 | Sameness |
 | D75, D76 | Rules for the whole reader |
 | D112 | Go modules |
+| D137 | Sameness |
 
 # Related
 

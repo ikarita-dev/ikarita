@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -27,7 +27,7 @@ folder (the hook, the merge, `check`) is in
 The committed map depends only on the code (D69). It has no date, no
 commit, no name of the repository, no value of the computer and no
 change view (D40). The only version in it is `x-ikarita-version` in the
-README.
+README (D154).
 
 # The folder
 
@@ -78,7 +78,7 @@ A file in `docs/ikarita/` is a **file of ikarita** when:
   `# x-ikarita-format:`.
 
 Each other file in the folder is a **foreign file**: the tool did not
-write it. A symbolic link is always a foreign file; the tool never follows
+write it (D150). A symbolic link is always a foreign file; the tool never follows
 it.
 
 The tool looks only at the files of the tree that the command reads: in
@@ -142,7 +142,7 @@ form.
 Each part has one page (D110). Its path inside `docs/ikarita/` comes from
 its stable name, its kind, its label and its parent. The usual case stays
 readable: `crate/shop-api/routes/orders.md`. Only what is needed is
-escaped.
+escaped (D150).
 
 ## The encoding of a name
 
@@ -326,6 +326,8 @@ and each text gives valid YAML and one form of bytes. Example: the summary
 | D110 | The folder; The file of each part |
 | D113 | The header |
 | D117 | The description in the header |
+| D150 | Which files are files of ikarita; The file of each part |
+| D154 | The introduction |
 
 # Related
 

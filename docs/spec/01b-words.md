@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the words"
 description: "Gives each word that the spec uses for the things on the map and for the things that a developer installs, with its exact meaning, the words to avoid, and the other words that one spec file defines."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file gives the words of the spec. Each spec file uses these words
@@ -66,6 +66,9 @@ a "Mermaid node", a CSS property, a field name of the map data.
 | Bar | The area at the top of each page. The name "ikarita" is at its left end and the switch of the ground is at its right end. | toolbar, navbar, top menu |
 | Aside | The area at the left of each page, for the navigation of that page. On the interactive page it holds the tree. | sidebar, menu, drawer |
 | Stage | The area of a page that shows the content. On the interactive page it shows the map. | canvas, viewport, main area |
+| Top part | The part of level 1 that contains a given part, or the part itself when it is on level 1. | root part, owner, unit |
+| Point | The unit of a length in the picture of a level. The page scales the picture, so a point is not always one pixel of the screen. | pixel, unit |
+| Level of now | The level that a part of now is on. For a part that exists only in the compared map, the level of now that contains its box. | current level, live level |
 | Home | Where the interactive page starts: level 1 of the map, in the structure view, with no part selected. When level 1 has only one code part, that part is open. A click on the name "ikarita" goes there. | start page, landing page, dashboard |
 
 # Words with a second meaning
@@ -92,11 +95,8 @@ with that meaning:
 | Machine value | The fixed text of a value in the map data (`desktop-app`); the word is only in a view. | [The parts](/spec/02a-parts.md) |
 | Code part | A part that is not a data store. | [The parts](/spec/02a-parts.md) |
 | Unit | One crate or one Go package, as a pattern gets it. The spec uses "unit" with no other meaning. | [The patterns](/spec/03c-patterns.md) |
-| Top part | The part of level 1 that contains a given part, or the part itself when it is on level 1. | [The core: the join](/spec/07e-core-join.md) |
 | Now | The map of the tree that the command reads; for `open` and `share`, the map of the working folder, with the changes that are not committed. | this file; [The compared point](/spec/13a-compared-point.md) gives how the tool reads it |
-| Level of now | For a part of now, the level of the map of now that its box is on. For a removed part, the level of the map of now that contains its box; when its parent is also removed, the level of the map of now that contains its highest removed ancestor. | [The position and the keys](/spec/12f-page-position-keys.md) |
 | Compared point | The commit that the change view compares with now. | [The compared point](/spec/13a-compared-point.md) |
-| Point | A length in the picture of a level (the SVG). Each size and each place of a box or a line is in points; the page scales the picture. | [The places: boxes and rows](/spec/08a-places-rows.md) |
 | Look | One record of an `open`, for the default compared point. | [The compared point](/spec/13a-compared-point.md) |
 | Map files, foreign file | The files that the tool writes in `docs/ikarita/`; each other file there. | [The committed map](/spec/09a-committed-map.md) |
 | The guard | The CI job that runs `ikarita check`. | [Freshness: the hooks](/spec/11a-freshness-hooks.md) |

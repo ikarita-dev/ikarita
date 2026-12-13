@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -198,7 +198,7 @@ From the left to the right (D103):
 - The name "ikarita" is always at the left end and the switch of the
   ground at the right end (D103). The name is one link to home, with the
   label `ikarita, home` and the tooltip `Home: level 1 of the map` (D104,
-  D109). Its `href` is `#`, and the script handles the click.
+  D109, D147). Its `href` is `#`, and the script handles the click.
 - The tooltips (`title`) of the controls: `Parts`: `Show or hide the
   tree of parts`; `Structure`: `What the architecture is now`; `Change`:
   `What changed`; `Impact`: `What a part uses and what uses it`; `Copy
@@ -287,7 +287,7 @@ current size as a percentage, a button `+`, a button `Fit`. Each button is
 a tool button with padding 1 px 8 px and 12px; the percentage is 500 11px,
 at least 40 px wide, centred, `--quiet`. The group has the label
 `Size of the picture`. The tooltips: `−`: `Smaller`; `+`: `Larger`;
-`Fit`: `Show the complete level`. The percentage is
+`Fit`: `Show the complete level` (D147). The percentage is
 round(scale × 100) and `%`. The rules of the size and of the move are in
 [The map of a level](/spec/12b-page-map.md).
 
@@ -325,6 +325,7 @@ speed of the page are in [The tests](/spec/12g-page-grounds-tests.md).
 | D104, D109 | The bar (the name "ikarita") |
 | D107 | A narrow window |
 | D108 | What the page is |
+| D147 | The bar (the tooltip of the name); The size of the picture |
 
 # Related
 

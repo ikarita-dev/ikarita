@@ -4,13 +4,13 @@ title: "ikarita v0 spec — the build order"
 description: "Gives the order in which an agent builds ikarita v0, as steps that can become tickets: for each step the spec files that it implements, what it needs first, its acceptance criteria and the checks that a machine can run."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:55:22+09:00" }
 ---
 
 This file is the third of four files on the repository of ikarita. It
 gives the order in which an agent builds v0: `map` and `check` first, the
 share service last (D105). Each step is small enough for one session of
-an agent, and has checks that a machine can run. The example repositories
+an agent, and has checks that a machine can run (D152). The example repositories
 are the main checks (D77).
 
 The layout is in [The repository of ikarita](/spec/16a-repository.md),
@@ -208,6 +208,10 @@ and the suites of tests are in
   the examples `committed-map-safety` and `committed-map-safety-path`,
   with the test procedure of `09e`; the job `git-2.31`. After this step
   ikarita can map a repository and CI can check it (D105).
+- **ikarita maps its own repository** from this step on: the step commits
+  `docs/ikarita/` of the repository of ikarita, and the CI of the
+  repository runs `ikarita check` with the tool built from the same
+  commit. Step 14 adds the hook and the CI job file (D151).
 
 ## 14. Freshness
 
@@ -302,7 +306,9 @@ and the suites of tests are in
 | D77 | The introduction; the checks of each step |
 | D105 | The introduction; step 13 (`map` and `check` first); steps 19–20 (the share service last) |
 | D120, D121, D122 | Step 14 |
+| D151 | Step 13 (ikarita maps its own repository) |
 | D84 | Step 19 (the job `view`) |
+| D152 | The introduction; The steps |
 
 # Related
 

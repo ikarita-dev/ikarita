@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -262,7 +262,7 @@ The core computes `files`. A reader gives only three facts for it (see
 `folder` of each part, and `notOwned`. The core uses them in four steps:
 
 1. **Never owned.** No part owns these files, so they never make a part
-   "changed":
+   "changed" (D126):
    - the files in `docs/ikarita/`;
    - the CI job file that the tool writes (see
      [Freshness: the CI job](/spec/11c-freshness-ci.md));
@@ -294,7 +294,7 @@ The core computes `files`. A reader gives only three facts for it (see
    folder where the files of its child modules are (`src/routes/` for the
    module `routes`). A module written inside a file and a data store have
    no folder. When two parts have the same folder, the order is: Go
-   package, module, crate, Go module.
+   package, module, crate, Go module (D126).
 4. A file in no folder of a part belongs to no part.
 
 The list is sorted in byte order. A data store has an empty list; it
@@ -321,6 +321,7 @@ that it changed (D118).
 | D112 | Descriptions |
 | D117 | Descriptions |
 | D118 | The files of a part |
+| D126 | The files of a part |
 
 # Related
 

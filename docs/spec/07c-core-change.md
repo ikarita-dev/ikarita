@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the change"
 description: "Specifies what the core calculates for the change view: the change of each part, of each relation and of each line, the mark \"may be affected\", the mark \"description not updated\", the counts of a level, the data that the page gets, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file specifies what the core calculates for the change view: the
@@ -78,7 +78,7 @@ between its item in before and its item in now:
 
 These fields come from the files of the part, so a change of one of them
 normally comes with a change of a file. Rule 2 still applies alone: a box
-or a card that shows a different text is never shown as unchanged. Rule 2
+or a card that shows a different text is never shown as unchanged (D139). Rule 2
 does not compare places (`code`, the `place` and the `lastLine` of a
 text, the `place` of an entry point or a page) and does not compare `span`
 line numbers: lines added above a
@@ -303,6 +303,7 @@ must cover.
 | D7, D99 | The change of an entry point and of a page |
 | D99 | The change of a relation and of a line; The counts of a level |
 | D107 | The mark of a part (the tree) |
+| D139 | What "changed" compares |
 
 # Related
 

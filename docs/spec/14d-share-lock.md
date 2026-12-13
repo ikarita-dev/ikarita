@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the lock"
 description: "Specifies the lock of a snapshot byte for byte: the compression, AES-256-GCM, the key, the nonce, the layout of the locked bytes, the limits of size, the libraries, the versions of the layout and a test vector."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:01:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file specifies the lock of a snapshot: how the tool makes the locked
@@ -83,7 +83,7 @@ The messages of each failure are in
 
 The view needs these features of the browser. Each is in Chrome and Edge
 103, Firefox 113 and Safari 16.4 and in each newer version (the browser
-compatibility data of MDN, December 2026):
+compatibility data of MDN, December 2026; D142):
 
 | Feature | Chrome, Edge | Firefox | Safari |
 | --- | --- | --- | --- |
@@ -178,6 +178,7 @@ libraries can give different bytes for the same plain text.
 | D84 | The steps of the view |
 | D85 | The steps of the tool (step 7) |
 | D86 | The steps of the tool (step 6) |
+| D142 | What the browser needs |
 
 # Related
 

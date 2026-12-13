@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -79,7 +79,7 @@ The calculation has three steps:
    the change view only"). A removed part of the level stays inside the
    frame of an open part.
 3. The places, the frame and the routes are calculated one time from all
-   rows. They are the same in the three views of one page (D38).
+   rows. They are the same in the three views of one page (D38, D135).
 
 A different compared point can change: the height of the frame; the y of
 the rows below a row that it adds, and below a border of the frame that
@@ -89,7 +89,7 @@ the widest row; the width of the frame, and so the x of the box of the
 open part, when a row of removed parts is the widest row inside the frame;
 the routes of the lines. It never changes the order of the rows of now,
 the row of a part of now among them, or the order of the parts of now in a
-row. So the rows of the [committed map](/spec/09b-committed-map-pictures.md), which
+row (D135). So the rows of the [committed map](/spec/09b-committed-map-pictures.md), which
 the core calculates with no compared point, depend only on the code (D69).
 
 # Sizes and distances
@@ -236,7 +236,7 @@ Then the boxes of the change view only are added, sorted by part:
    directly after the rows of the band `store` (or after the last row of
    the band `code` when there is no data store, else after the row of the
    open part), cut into rows of at most 6. These are the **removed rows**.
-   They are inside the frame of an open part.
+   They are inside the frame of an open part (D135).
 2. An outside box of the change view only goes after the boxes of now of
    its band: at the end of the last row of that band, until that row has 6
    boxes; then in new rows of that band, of at most 6, directly after it.
@@ -339,6 +339,7 @@ LinePlace { from, to, removed, path, arrow: { x, y, direction } }
 | D92 | The boxes of now; The rows; The boxes of the change view only |
 | D95 | The frame and the box of the open part |
 | D96 | Each level and each view |
+| D135 | The boxes of now and the boxes of the change view; The boxes of the change view only |
 
 # Related
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the share service"
 description: "Specifies the share service of ikarita v0: the Worker and its bucket, the API version 1, the time of the service, the stored object, expiry, limits, the view of each released version, the licence notice, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:01:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the second of six files on sharing. It specifies the share
@@ -216,7 +216,7 @@ requests for each sender (D86).
 
 The locked bytes are at most 2097152 bytes (2 MiB); the plain text before
 the lock is at most 33554432 bytes (32 MiB), checked by the tool and by
-the view. Reason: in the prototype, the data of the page of
+the view (D142). Reason: in the prototype, the data of the page of
 `example-fleet` (154 parts) is 219489 bytes of JSON, and 25215 bytes after
 raw DEFLATE (11.5 %). A snapshot of the product holds more (the map data
 with all fields, the change data, two spaces of indent), so about 100 KB
@@ -229,7 +229,7 @@ shared as a file.
 The rate limiting binding of Workers counts for each key in each
 Cloudflare location, for a period of 10 or 60 seconds only, and it is
 approximate. It needs no database. The service uses it with these
-bindings:
+bindings (D142):
 
 | Binding | Key | Limit | Period | Routes |
 | --- | --- | --- | --- | --- |
@@ -326,6 +326,7 @@ The tests run the Worker in the local Workers runtime with `wrangler dev`
 | D85 | Expiry |
 | D86 | The parts of the service; Limits |
 | D87 | The parts of the service |
+| D142 | Limits |
 
 # Related
 

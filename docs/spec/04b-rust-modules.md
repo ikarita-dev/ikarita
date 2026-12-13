@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -72,7 +72,7 @@ uses `x.rs`. The attribute `#[cfg_attr(..., path = "...")]` is not read.
 A `mod` item is a **test module** when it has a `#[cfg(...)]` attribute
 whose condition needs `test`. The name of the module does not matter: a
 module with the name `tests` and no such attribute is in the real program,
-so it is a normal module. A condition needs `test` by these rules: `test`
+so it is a normal module (D124). A condition needs `test` by these rules: `test`
 needs `test`; `all(a, b, …)` needs `test` when one of its parts needs it; `any(a, b, …)` needs `test` when
 each of its parts needs it; `not(…)` and each other form do not.
 
@@ -249,6 +249,7 @@ in byte order.
 | D52 | Descriptions |
 | D117 | Descriptions (a crate) |
 | D118 | The module tree; Test modules; Module parts (`span`) |
+| D124 | Test modules |
 
 # Related
 

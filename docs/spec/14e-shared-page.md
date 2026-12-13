@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Copy position in a shared page, the safety rules of the view and the headers, and the home page and error pages of the share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:01:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -166,7 +166,7 @@ links to `/`. In the view of a share, "ikarita" goes home in the map
   paragraph), how to install it (`cargo install ikarita`), that the
   service cannot read a shared map, what Cloudflare records, how long a
   link lives, and the report address. It links to
-  `https://github.com/ikarita-dev/ikarita`. The aside lists the headings
+  `https://github.com/ikarita-dev/ikarita` (D144). The aside lists the headings
   of the stage.
 - **The error pages** `not-found`, `stopped` and `service-error` have the
   heading `The map cannot be opened` and the message of "The messages".
@@ -198,6 +198,7 @@ links to `/`. In the view of a share, "ikarita" goes home in the map
 | D83 | What the browser does |
 | D84 | What the browser does; Safety |
 | D103, D104 | The messages; The pages of the service |
+| D144 | The pages of the service |
 
 # Related
 

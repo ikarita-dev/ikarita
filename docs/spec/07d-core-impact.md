@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the impact"
 description: "Specifies the impact of a selected part: the graph, the seeds, the walk, the marks of the boxes and the lines, the open part as the selected part, where the walk runs, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file specifies the impact view: which boxes and lines get the marks
@@ -88,7 +88,7 @@ card never disagree.
 
 The script in the page runs the walk when the reader selects a part. It is
 an answer to the reader, and the page already holds the lines of each
-level. The tool does not calculate the impact ahead of time.
+level. The tool does not calculate the impact ahead of time (D140).
 
 Reason: the result, with its line marks, for each box of each level of
 `example-fleet` is about 330 KB of JSON (measured on the data of the
@@ -148,6 +148,7 @@ and a selected outside box.
 | D47 | The introduction; The mark of a box |
 | D49 | The walk |
 | D50 | The graph (the lines of a level) |
+| D140 | Where the walk runs |
 
 # Related
 

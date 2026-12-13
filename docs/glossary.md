@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T01:28:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:45:45+09:00" }
 ---
 
 # ikarita
@@ -250,6 +250,21 @@ _Avoid_: Sidebar, menu, drawer
 The area of a page that shows the content. On the interactive page it
 shows the map.
 _Avoid_: Canvas, viewport, main area
+
+**Top part**:
+The part of level 1 that contains a given part, or the part itself when it
+is on level 1.
+_Avoid_: Root part, owner, unit
+
+**Point**:
+The unit of a length in the picture of a level. The page scales the
+picture, so a point is not always one pixel of the screen.
+_Avoid_: Pixel, unit
+
+**Level of now**:
+The level that a part of now is on. For a part that exists only in the
+compared map, the level of now that contains its box.
+_Avoid_: Current level, live level
 
 **Home**:
 Where the interactive page starts: level 1 of the map, in the structure

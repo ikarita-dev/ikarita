@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: words, pictures, rows and bytes"
 description: "Specifies the words of a page, the Mermaid pictures of the committed map, the limit above which a picture is not drawn, the list of the parts of a level by row, and the byte rules of each file of docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the second of five files on the committed map. It specifies
@@ -196,7 +196,7 @@ above the part and the second below it, so each rank has at most 5 boxes.
 
 The numbers 10, 20, 5 and 5 are each defined in one place in the code.
 They were measured with Mermaid 11 at a page width of 830 points: with
-more, a box gets narrow and its text is smaller than 10 points.
+more, a box gets narrow and its text is smaller than 10 points (D123).
 
 When a picture is not drawn, its place has one fixed sentence:
 
@@ -281,7 +281,7 @@ fixed order (D72).
 - Nothing from the computer: no date, no time, no commit, no name of the
   repository or of a remote, no absolute path, no user name, no value of
   an environment variable (D69).
-- No version of the tool, except `x-ikarita-version` in the README.
+- No version of the tool, except `x-ikarita-version` in the README (D154).
 - The text of the description of a part changes only as
   [The pages](/spec/09c-committed-map-pages.md) says.
 
@@ -301,6 +301,8 @@ fixed order (D72).
 | D95 | The three pictures (the open part is the `subgraph`) |
 | D100 | The limit of a picture; The list of the parts by row |
 | D114 | The limit of a picture |
+| D123 | The limit of a picture |
+| D154 | The byte rules |
 
 # Related
 

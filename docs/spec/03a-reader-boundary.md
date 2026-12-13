@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -260,7 +260,7 @@ first reader in reader order that gave one.
 
 ## A file that cannot be parsed
 
-A Rust or Go file with a syntax error does not stop the tool:
+A Rust or Go file with a syntax error does not stop the tool (D127):
 
 1. The reader gives no fact from the content of that file, except the
    modules that it declares, when the reader can still find them: no
@@ -276,7 +276,7 @@ A Rust or Go file with a syntax error does not stop the tool:
 The map then is the map of all code that the tool can read, and it says
 what it could not read (D46). The result is the same on each computer, so
 `check` stays exact (D69). A broken manifest is different: it stops the
-tool, because the list of parts would be wrong.
+tool, because the list of parts would be wrong (D127).
 
 ## The core checks the facts
 
@@ -330,6 +330,7 @@ the rules of each run.
 | D75 | Readers and the core; Outside commands |
 | D78 | A relation to a part of a different reader |
 | D79, D106 | Readers and the core (the patterns; the rules are in the patterns file) |
+| D127 | A file that cannot be parsed |
 
 # Related
 

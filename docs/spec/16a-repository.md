@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:03:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -53,7 +53,7 @@ licence (D65).
 
 A crate boundary is used where it makes a rule of the spec true by
 construction, or where a crate has a second user. Each crate has one
-responsibility:
+responsibility (D152):
 
 | Crate | Folder | Responsibility | Uses these crates of the workspace |
 | --- | --- | --- | --- |
@@ -216,7 +216,7 @@ pub const NAME: &str = product_name!();
 ```
 
 The macro lets a constant text include the name with `concat!`. Each
-place below takes the name from this definition:
+place below takes the name from this definition (D148):
 
 | Place | Form | File that owns it |
 | --- | --- | --- |
@@ -316,6 +316,8 @@ The libraries of the tool and of the service, the allowed licences and
 | D105 | The introduction (the place of this file) |
 | D108 | The rules of the code (systems); The workspace (`cargo install`) |
 | D119 | The view; The rules of the code (size of a file) |
+| D148 | The name in one place |
+| D152 | The crates (one crate for each reader; the names `ikarita-…`) |
 
 # Related
 

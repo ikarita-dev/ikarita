@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: files, parse and fields"
 description: "How the Wrangler reader of ikarita v0 finds the Wrangler files, parses TOML, JSON and JSONC with lines, which keys it reads for each kind of data store, its errors, what it does not read, and its example repositories."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the first of two files on the Wrangler reader. The Wrangler
@@ -50,7 +50,7 @@ The reader finds the Wrangler files itself, with no configuration (D18).
 3. Take the candidates of each folder. In each folder, the reader reads one
    file only, in this order of preference: `wrangler.json`, then
    `wrangler.jsonc`, then `wrangler.toml`. This is the order in which
-   Wrangler itself looks for its file.
+   Wrangler itself looks for its file (D134).
 4. For each other candidate of that folder, the reader does not open the
    file. It adds the entry `Wrangler files that a different Wrangler file
    in the same folder replaces`, with the place `{ path: <that file>,
@@ -148,7 +148,7 @@ A Wrangler file that the reader cannot read gives `BrokenManifest`, and
 the tool stops with no map (D59; see
 [The reader boundary](/spec/03a-reader-boundary.md)). The same is true for
 a file that parses but has a key that the reader reads with a value of the
-wrong type, or with a required field missing.
+wrong type, or with a required field missing (D134).
 
 Reason for the second rule: Wrangler itself refuses such a file, so it is
 a mistake that the developer must correct. A map that skips the entry is a
@@ -284,6 +284,7 @@ needs these examples of that list:
 | D73 | Errors |
 | D74, D75 | The introduction |
 | D77 | The example repositories of this reader |
+| D134 | How the reader finds its files; Errors |
 
 # Related
 

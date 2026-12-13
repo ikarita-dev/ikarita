@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: relations"
 description: "How the Rust reader of ikarita v0 makes the relations: Cargo dependencies, use lines and paths in Rust code with the resolution of a path by its text, and binding names."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the third of four files on the Rust reader. It specifies the
@@ -126,7 +126,7 @@ target T of crate A:
 2. From the start, take each next name of the rest while it is the name of
    a module inside the current one. Stop at the first name that is not.
    The result is the **deepest module that the text names and that
-   exists**. A test module is not a module for this walk.
+   exists** (D132). A test module is not a module for this walk.
 3. `to` is the part of that module, or the crate when the walk stays at a
    root.
 4. `from` is the part of M (the crate when M is a root).
@@ -140,7 +140,7 @@ the same level of the map, and the change view already marks a part when a
 part inside it changes. A relation between them would only be a line
 from a box to the frame around it. So the reader gives no fact from a
 part to itself, to a module or crate that contains it, or to a module
-inside it. The core also drops such a fact if it gets one.
+inside it (D132). The core also drops such a fact if it gets one.
 
 **One fact for each file.** For one `from`, one `to` and one `fact`, the
 reader gives one `UsesFact` for each file: the one with the lowest line.
@@ -158,7 +158,7 @@ call`, `which Rust code a cfg condition or a feature turns off` and
 `Rust code inside macro calls` say so (see
 [the patterns](/spec/04d-rust-patterns.md)):
 
-- A re-export is not followed. `shop_core::Money`, which `shop_core`
+- A re-export is not followed (D132). `shop_core::Money`, which `shop_core`
   re-exports from its module `money` with `pub use money::Money;`, gives
   a relation to `crate:shop-core`, not to `module:shop-core::money`.
 - A name that comes from a glob (`use a::*;`) is not in the alias table.
@@ -206,6 +206,7 @@ the same names, except `queue`.
 | D45 | Relations |
 | D48 | Relations (the core makes `exact` and `found`) |
 | D78 | Binding names |
+| D132 | use lines and paths in Rust code |
 
 # Related
 

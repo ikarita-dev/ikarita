@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -242,9 +242,9 @@ The outputs are machine values (see "Outputs" in
 2. The crate has `desktop-app` when it has at least one `bin` target and
    a normal dependency on `tauri`.
 3. The crate has `library` when it has a library target and it has
-   neither `worker` nor `desktop-app`.
+   neither `worker` nor `desktop-app` (D128).
 4. The crate has `binary` when it has at least one `bin` target and it
-   does not have `desktop-app`.
+   does not have `desktop-app` (D128).
 5. `outputs` lists each output that applies, in this fixed order:
    `library`, `binary`, `worker`, `desktop-app`.
 
@@ -257,7 +257,7 @@ gives `["worker"]`. A Tauri app with a library and `src/main.rs` gives
 # Tags
 
 A tag names an important third-party crate (D35). The reader has one fixed
-list of crates that say what a part is, in one place in its code:
+list of crates that say what a part is, in one place in its code (D125):
 
 ```text
 actix-web askama axum clap diesel reqwest rmcp rocket rusqlite sea-orm sqlx tauri tonic worker
@@ -275,7 +275,7 @@ The rule for a new entry in the list: the crate is a web, interface,
 storage or desktop framework, or a network client, and its presence tells a
 reader what the part does or offers. A general helper (for example
 `serde`, `tokio`, `anyhow`, `tracing`) is not an entry, because almost each
-crate has it. A new entry comes with a change of the example repository of
+crate has it (D125). A new entry comes with a change of the example repository of
 the reader (D77).
 
 # Sameness
@@ -330,6 +330,8 @@ the complete list. The Rust reader needs these examples of that list:
 | D77 | Tags; The example repositories of this reader |
 | D78 | The output |
 | D79 | The example repositories of this reader |
+| D125 | Tags |
+| D128 | The output |
 
 # Related
 

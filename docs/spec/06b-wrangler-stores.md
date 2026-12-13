@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: data stores"
 description: "How the Wrangler reader of ikarita v0 decides which entries are one data store, gives each data store its stable name, label, code, facts and shared names, and one complete example."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the second of two files on the Wrangler reader. It specifies
@@ -102,7 +102,7 @@ These cases follow:
 Reason for step 3.1: a resource that a Worker declares at its top level is
 a data store of its own. When an environment of a different Worker uses
 it, that environment uses that data store, not a variant of a different
-one. The rule also never joins two top-level resources into one part.
+one. The rule also never joins two top-level resources into one part (D133).
 
 # Stable names and labels
 
@@ -117,7 +117,7 @@ The **label** of a data store is its resource name:
 The stable name is `<kind>:<label>`, for example `d1:shop-production`
 (D34, D116). When two or more data stores of one kind have the same label,
 each of them except a named D1 database, R2 bucket or queue takes a
-**qualifier**: `<kind>:<label>@<qualifier>`. (Two named data stores of
+**qualifier**: `<kind>:<label>@<qualifier>` (D133). (Two named data stores of
 one of these kinds never have the same label.)
 
 | Data store | Qualifier |
@@ -179,7 +179,7 @@ string. Two equal facts are one fact.
 - The reader does not give `database_id` or the KV `id`. They are not
   secret, but they are long numbers that tell a reader nothing; the
   stable name, the binding and the Wrangler file already tell two data
-  stores apart.
+  stores apart (D133).
 
 Order: by name in the order of the table, then by value in byte order.
 
@@ -339,7 +339,7 @@ queue and no Durable Object, so it has none (no inheritance).
 | D35 | Words (representative); Which entries are one data store |
 | D52 | The part of each data store; Facts |
 | D78 | Shared names |
-| D116 | The identity of an entry; Which entries are one data store; Stable names and labels |
+| D116, D133 | The identity of an entry; Which entries are one data store; Stable names and labels; Facts (D133: no identifiers) |
 
 # Related
 

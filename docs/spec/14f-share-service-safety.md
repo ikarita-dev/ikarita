@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the share service: safety and own hosting"
 description: "Specifies the log of the share service, what an operator can and cannot see, the tools against abuse, how a company hosts its own share service, what stays stable for each service, and the door for the private link."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:00:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the sixth of six files on sharing. It specifies the safety
@@ -58,7 +58,7 @@ A company can host its own share service (D87, D90):
 2. Put it behind its own sign-in, for the routes `/s/*` and
    `GET /api/v1/shares/*`. The routes `POST /api/v1/shares` and
    `DELETE /api/v1/shares/*` stay open to the network of the company,
-   because the tool sends no sign-in header; they carry only locked bytes.
+   because the tool sends no sign-in header; they carry only locked bytes (D143).
 3. Set `IKARITA_SHARE_SERVICE=https://<its domain>` on the computers of
    the developers.
 
@@ -88,6 +88,7 @@ tool. v0 designs nothing more ([After v0](/spec/17-after-v0.md)).
 | D86 | Abuse |
 | D87 | What an operator can and cannot see; Hosting your own service |
 | D90 | Hosting your own service (the door for the private link) |
+| D143 | Hosting your own service |
 
 # Related
 

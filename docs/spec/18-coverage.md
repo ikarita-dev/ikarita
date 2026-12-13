@@ -1,14 +1,14 @@
 ---
 type: Spec
 title: "ikarita v0 spec — coverage of the decisions"
-description: "Gives, for each decision D1 to D122, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
+description: "Gives, for each decision D1 to D155, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:08:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:55:22+09:00" }
 ---
 
 This file is the last file of the spec (D105). It gives one row for each
-decision of the owner, D1 to D122. A row names the spec file and the
+decision of the owner, D1 to D155. A row names the spec file and the
 section that state the decision as a rule. When a later decision changes
 an earlier one, the row of the earlier one names the later one, and the
 spec follows the later one.
@@ -150,6 +150,39 @@ reviewer see that no decision is missing.
 | D120 | The hook replaces a merge commit | [11a](/spec/11a-freshness-hooks.md): The rule, The command `ikarita hook <event>`, Which git events give a right map |
 | D121 | `core.hooksPath`: no hook, a warning | [11b](/spec/11b-freshness-setup.md): Installing the hooks, The check of the hooks; [10d](/spec/10d-commands-output.md): The messages; [15](/spec/15-skill.md): The text of the skill |
 | D122 | The one conflict in `docs/ikarita/` | [11d](/spec/11d-freshness-merges.md): The cases, The repair after a conflict in the map folder; [09a](/spec/09a-committed-map.md): The folder |
+| D123 | The Mermaid limit | [09b](/spec/09b-committed-map-pictures.md): The limit of a picture |
+| D124 | A test module only by `#[cfg(test)]` | [04b](/spec/04b-rust-modules.md): Test modules |
+| D125 | The fixed list of the tags of the Rust reader | [04a](/spec/04a-rust-reader.md): Tags |
+| D126 | What makes a part "changed" (its files) | [02b](/spec/02b-part-content.md): The files of a part |
+| D127 | A file with a syntax error does not stop the tool | [03a](/spec/03a-reader-boundary.md): A file that cannot be parsed |
+| D128 | The outputs of a Worker and of a desktop app | [04a](/spec/04a-rust-reader.md): The output |
+| D129 | `worker::Router` routes are not in v0 | [04d](/spec/04d-rust-patterns.md): Worker handlers; after v0: [17](/spec/17-after-v0.md): Sources and readers |
+| D130 | One name space for the modules of a crate | [02d](/spec/02d-stable-names.md): Crates with a library and binaries |
+| D131 | The label `.` of the root package of a Go module | [02a](/spec/02a-parts.md): Labels |
+| D132 | A Rust relation goes to the deepest module | [04c](/spec/04c-rust-relations.md): use lines and paths in Rust code |
+| D133 | Data stores with the same binding name; no identifiers | Completes D116. [06b](/spec/06b-wrangler-stores.md): Which entries are one data store, Stable names and labels, Facts |
+| D134 | A Wrangler field of a wrong type; two Wrangler files in a folder | [06a](/spec/06a-wrangler-reader.md): How the reader finds its files, Errors |
+| D135 | No part moves between the three views | [08a](/spec/08a-places-rows.md): The boxes of now and the boxes of the change view, The boxes of the change view only |
+| D136 | A binding name goes to the Wrangler file of its Worker | [07e](/spec/07e-core-join.md): The rule |
+| D137 | The Go reader uses one fixed system | [05a](/spec/05a-go-reader.md): Sameness |
+| D138 | A second `open` at the same commit | [13a](/spec/13a-compared-point.md): When a look is recorded, The default rule |
+| D139 | "Changed" also when a field of the box is different | [07c](/spec/07c-core-change.md): What "changed" compares |
+| D140 | The script calculates the impact view | [07d](/spec/07d-core-impact.md): Where the walk runs |
+| D141 | Dates on the page | [13b](/spec/13b-description-age.md): When the description last changed, The words of the card |
+| D142 | The limits of the share service | [14b](/spec/14b-share-service.md): Limits; [14d](/spec/14d-share-lock.md): What the browser needs |
+| D143 | Own hosting behind a sign-in | [14f](/spec/14f-share-service-safety.md): Hosting your own service |
+| D144 | The home page of the share service | [14e](/spec/14e-shared-page.md): The pages of the service |
+| D145 | The quiet lines of the change view and the impact view | [12c](/spec/12c-page-views.md): A mark on a line in the change view, The impact view |
+| D146 | Links to the code go to GitHub only | [12e](/spec/12e-page-card.md): A place in the code |
+| D147 | Words of the interface | [12a](/spec/12a-interactive-page.md): The bar, The size of the picture; [12e](/spec/12e-page-card.md): What it does |
+| D148 | The name in more places, from one definition | [16a](/spec/16a-repository.md): The name in one place |
+| D149 | Where the skill is installed; `doc.go` | [15](/spec/15-skill.md): Where ikarita skill installs it, The text of the skill |
+| D150 | Readable file names of the committed map; foreign files | [09a](/spec/09a-committed-map.md): Which files are files of ikarita, The file of each part |
+| D151 | ikarita maps its own repository | [The build order](/spec/16c-build-order.md), step 13 |
+| D152 | The build order has 21 steps; one crate for each reader | [16c](/spec/16c-build-order.md): the introduction, The steps; [16a](/spec/16a-repository.md): The crates |
+| D153 | The made-up changes of `example-fleet-before` | [03b](/spec/03b-example-repositories.md): example-fleet-before |
+| D154 | The README records the version of the tool | [11c](/spec/11c-freshness-ci.md): The versions; [09a](/spec/09a-committed-map.md): the introduction; [09b](/spec/09b-committed-map-pictures.md): The byte rules |
+| D155 | The CI job installs with `cargo install --locked` | [11c](/spec/11c-freshness-ci.md): The CI job file |
 
 # Decisions covered
 

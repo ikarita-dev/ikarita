@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: the age of a description, and the s
 description: "Specifies how the tool finds when the description of a part last changed and how many commits changed the part after that, the words of the card, how the tool keeps this fast, and what a snapshot holds of the change view."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file specifies the age of a description: when the description of a
@@ -85,7 +85,7 @@ git log -n 1 --no-patch --format=%H%x20%at -L <f>,<l>:<path> [-L <f>,<l>:<path>]
   the commit that added the file.
 - **The date** is the author date of that commit, in UTC, `YYYY-MM-DD`.
   The author date is the day when the text was written; a rebase changes
-  the committer date and keeps the author date.
+  the committer date and keeps the author date (D141).
 - **A shallow clone.** When the commit is one of the commits listed in the
   file `git rev-parse --git-path shallow` (the oldest commits of the
   clone), the true change can be older. The card then says "on or before"
@@ -140,7 +140,7 @@ Description last changed on 2026-11-02 (commit abc1234). 4 commits changed this 
 ```
 
 All dates of the page and of a snapshot are calendar dates in UTC,
-`YYYY-MM-DD`, so each person who opens a snapshot sees the same text.
+`YYYY-MM-DD`, so each person who opens a snapshot sees the same text (D141).
 
 # Keeping `open` fast
 
@@ -232,6 +232,7 @@ compared (D80). The format is owned by
 | D53 | The whole file |
 | D69 | The introduction |
 | D80, D89 | What a snapshot holds of the change view |
+| D141 | When the description last changed; The words of the card |
 
 # Related
 

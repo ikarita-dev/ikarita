@@ -39,6 +39,12 @@
   repository with the build order, and after v0. Workers verified the
   behaviour of `cargo`, `go`, git, Mermaid, Cloudflare and the browsers by
   real runs or current documents. A check of the whole spec follows.
+- Three workers checked the whole spec: each decision is covered
+  (`18-coverage.md`), the words agree with the glossary, and an agent can
+  build from the spec alone. Three more workers applied the 80 findings.
+- The owner confirmed all rules that the lead proposed while the spec was
+  drafted (D123–D155), and three new words of the glossary: top part,
+  point and level of now.
 
 ## 2026-12-12
 

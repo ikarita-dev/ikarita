@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the join by a shared name"
 description: "Specifies how the core joins a binding name that a reader gives in the code to the data stores that carry that name: the candidates, the top parts that run the code, the Wrangler folders, the scope, the relations, and the examples."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file specifies the third step of the core of
@@ -51,7 +51,7 @@ For each binding fact X, with `from` = A and `toName` = N:
    top parts that run the code of A are U, and each crate that uses U in
    the Cargo graph, directly or through other crates. Reason: the code of a library runs
    inside each program that includes it, with the bindings of that
-   program.
+   program (D136).
 4. **The Wrangler folder of each top part.** For each top part V of step
    3: take the folders of the candidates that are at or above the folder
    of V. When there is one or more, the Wrangler folder of V is the deepest
@@ -59,7 +59,7 @@ For each binding fact X, with `from` = A and `toName` = N:
    folder.
 5. **The scope.** When at least one top part has a Wrangler folder, the
    scope is the candidates whose folder is one of these Wrangler folders.
-   Else the scope is all candidates.
+   Else the scope is all candidates (D136).
 6. **The relations.** Each part that has a candidate in the scope gives
    one fact with `from` = A, `to` = that part, `fact` = `binding`, the
    `place` of X, and the binding name `name` of N. Several candidates of
@@ -117,6 +117,7 @@ of A that writes `DB` gives two relations: to `d1:db-a` and to `d1:db-b`.
 | --- | --- |
 | D78 | The whole file |
 | D116 | Examples (one part for one resource) |
+| D136 | The rule |
 
 # Related
 

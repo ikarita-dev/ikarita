@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -85,7 +85,7 @@ ikarita looks 1
 | --- | --- | --- |
 | `open` (with or without a position, `--since` or `--json`) | yes | The page goes to the browser of the developer. |
 | `open --out <file>` | no | The page goes to a file for other people (D82). The developer did not look. |
-| `share` | no | A share is for a team member. To share must not change what the developer's next `open` compares with. |
+| `share` | no | A share is for a team member. To share must not change what the developer's next `open` compares with (D138). |
 | `map`, `check`, `skill`, `unshare`, the hook | no | No page. |
 
 - The tool records the look after it wrote the page, and after it chose
@@ -149,7 +149,7 @@ These cases follow from the rule:
   compares with the look at C1, and records the look C2. The second `open`
   skips the look C2, because it is `HEAD`, and again compares with C1. The
   change view does not become empty when the developer opens the page
-  again.
+  again (D138).
 - **The last look was at `HEAD`, and the working folder changed since.**
   The rule is the same: the compared point is the newest look at an older
   commit. The page shows what changed since that commit, with all the
@@ -157,7 +157,7 @@ These cases follow from the rule:
   because the developer often runs `open` again to see the new work of an
   agent, and the work committed since the earlier look must stay marked.
   To see only the changes that are not committed, the developer runs
-  `ikarita open --since HEAD`.
+  `ikarita open --since HEAD` (D138).
 - **A new commit after a look.** The look at the old `HEAD` is now an
   ancestor of `HEAD`, so it is the compared point.
 
@@ -336,6 +336,7 @@ compare (the case "shallow").
 | D80 | The compared point (a snapshot keeps it, see the age file) |
 | D82 | When a look is recorded |
 | D89 | Now |
+| D138 | When a look is recorded; The default rule |
 
 # Related
 

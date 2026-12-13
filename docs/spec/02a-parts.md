@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the parts"
 description: "Specifies the tree of parts, the kinds, the labels, the outputs, the tags, the link to the code, the span of a module written inside a file, the facts of a data store, and the rules of sameness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the first of five files on the model of ikarita v0. It
@@ -102,7 +102,7 @@ The label is the name on the box.
 | crate | the package name | `shop-api` |
 | module | the last segment of the module path | `orders` |
 | Go module | the folder; for the root folder, the module path in `go.mod` | `tools/sync`, `example.com/fleet` |
-| Go package | the short path inside the Go module; `.` for its root package | `internal/supplier`, `.` |
+| Go package | the short path inside the Go module; `.` for its root package (D131) | `internal/supplier`, `.` |
 | data store | the resource name, or the binding name when the data store has no resource name (D116; see [The Wrangler reader: data stores](/spec/06b-wrangler-stores.md)) | `shop-production`, `CACHE` |
 
 # Outputs
@@ -238,6 +238,7 @@ names.
 | D69, D72 | Sameness; the introduction |
 | D116 | Labels (the resource name) |
 | D118 | What is not a part; The span of a module written inside a file |
+| D131 | Labels |
 
 # Related
 

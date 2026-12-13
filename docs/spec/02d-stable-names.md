@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the stable names"
 description: "Specifies the stable name of each part: the grammar, the crate key, the modules of a crate with several targets, the Go modules and packages, the data stores, and the error when two parts get the same stable name."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file is the fourth of five files on the model of ikarita v0. It
@@ -80,7 +80,7 @@ names. [The Rust reader: modules](/spec/04b-rust-modules.md) applies it.
 3. A module path is counted from the root file of its target. The root
    file of a target is not a module; it belongs to the crate. The name of
    a target is normally not in a stable name:
-   `module:<crate key>::<module path>`.
+   `module:<crate key>::<module path>` (D130).
 4. Inside one target, all `mod` items that give the same module path are
    one part (for example two `cfg` versions of one module). The part has
    the files of all of them.
@@ -91,7 +91,7 @@ names. [The Rust reader: modules](/spec/04b-rust-modules.md) applies it.
    in common, the module of the later target (in the order of rule 1)
    takes the crate key `<crate key>~<target name>`, and so does each
    module inside it: `module:shop-cli~shop-migrate::plan`. This is the
-   only use of `~`.
+   only use of `~` (D130).
 7. The parent of a module is the module that contains it, or the crate for
    a top module of a target.
 
@@ -175,6 +175,7 @@ data store, it is possible only with a folder name that is equal to a
 | D34 | Stable names; Grammar; Data stores |
 | D35 | Crates with a library and binaries |
 | D116 | Data stores |
+| D130 | Crates with a library and binaries |
 
 # Related
 

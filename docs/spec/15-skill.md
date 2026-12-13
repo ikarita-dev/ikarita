@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita v0: what it is, its complete text and header, where the command ikarita skill installs it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:02:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
 ---
 
 This file specifies the skill: the text that tells an agent how to use the
@@ -186,7 +186,7 @@ never asks a question.
 
 ## The targets
 
-With no option, the targets are, in this order:
+With no option, the targets are, in this order (D149):
 
 | Target | When | Read by |
 | --- | --- | --- |
@@ -332,6 +332,7 @@ tests of the skill".
 | D67, D68 | The text (The map folder) |
 | D71, D72 | What the skill is; The text (The map folder) |
 | D121 | What the skill is; The text (The map folder); The header |
+| D149 | Where ikarita skill installs it; The text (Write a missing description: `doc.go` and `go build .`) |
 
 # Related
 
