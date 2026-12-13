@@ -25,7 +25,7 @@ pub fn router() -> Router {
         )
 }
 
-/// Places an order.
+/// Places an order, and sends a notice to the customer.
 async fn place(Json(new): Json<NewOrder>) -> Json<String> {
     let order: Order = (new.product.as_str(), new.quantity).into();
     Json(order.number())

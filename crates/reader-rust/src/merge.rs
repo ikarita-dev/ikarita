@@ -7,6 +7,7 @@ use std::collections::{BTreeSet, HashMap};
 
 use ikarita_model::{CrateKey, Folder, Kind, NameError, PartFact, Place, Span, StableName, Text};
 
+use crate::module_ids::ModuleIds;
 use crate::walk::Occurrence;
 
 /// The occurrences of one target that counts, in the order of the steps.
@@ -18,7 +19,8 @@ pub(crate) struct TargetModules {
 
 /// One module part while it is made.
 struct Module {
-    path: Vec<String>,
+    /// The number of the module path.
+    module: usize,
     /// The name of the target of `~`, or `None`.
     suffix: Option<String>,
     code: Place,
@@ -39,7 +41,8 @@ struct Module {
 #[derive(Debug, Default)]
 pub(crate) struct ModuleParts {
     pub parts: Vec<PartFact>,
-    pub names: Vec<HashMap<Vec<String>, StableName>>,
+    /// For each target, the stable name of each number of a module path.
+    pub names: Vec<HashMap<usize, StableName>>,
 }
 
 /// The module parts of the crate, with the crate key and the stable name
@@ -51,24 +54,24 @@ pub(crate) struct ModuleParts {
 pub(crate) fn module_parts(
     key: &CrateKey,
     crate_name: &StableName,
+    ids: &ModuleIds,
     targets: &[TargetModules],
 ) -> Result<ModuleParts, NameError> {
     let mut modules: Vec<Module> = Vec::new();
     // The module of each module path of each target.
-    let mut at_paths: Vec<HashMap<Vec<String>, usize>> = Vec::new();
+    let mut at_paths: Vec<HashMap<usize, usize>> = Vec::new();
     // The modules of the earlier targets, by module path.
-    let mut by_path: HashMap<Vec<String>, Vec<usize>> = HashMap::new();
+    let mut by_path: HashMap<usize, Vec<usize>> = HashMap::new();
     for (index, target) in targets.iter().enumerate() {
-        let mut here: HashMap<Vec<String>, usize> = HashMap::new();
+        let mut here: HashMap<usize, usize> = HashMap::new();
         let mut made: Vec<usize> = Vec::new();
         for group in groups(&target.occurrences, index) {
-            let parent = group
-                .path
-                .split_last()
-                .and_then(|(_, above)| here.get(above).copied());
+            let parent = ids
+                .parent(group.module)
+                .and_then(|above| here.get(&above).copied());
             let renamed_parent = parent
                 .is_some_and(|at| modules[at].target == index && modules[at].suffix.is_some());
-            let earlier = by_path.get(&group.path).map_or(&[][..], Vec::as_slice);
+            let earlier = by_path.get(&group.module).map_or(&[][..], Vec::as_slice);
             let common = (!renamed_parent)
                 .then(|| {
                     earlier
@@ -77,7 +80,7 @@ pub(crate) fn module_parts(
                         .find(|&at| !modules[at].matching.is_disjoint(&group.matching))
                 })
                 .flatten();
-            let path = group.path.clone();
+            let path = group.module;
             let at = match common {
                 Some(at) => {
                     join(&mut modules[at], group);
@@ -96,17 +99,14 @@ pub(crate) fn module_parts(
             here.insert(path, at);
         }
         for at in made {
-            by_path
-                .entry(modules[at].path.clone())
-                .or_default()
-                .push(at);
+            by_path.entry(modules[at].module).or_default().push(at);
         }
         at_paths.push(here);
     }
     let names = modules
         .iter()
         .map(|module| {
-            let segments: Vec<&str> = module.path.iter().map(String::as_str).collect();
+            let segments = ids.segments(module.module);
             StableName::of_module(key, module.suffix.as_deref(), &segments)
         })
         .collect::<Result<Vec<StableName>, NameError>>()?;
@@ -122,7 +122,7 @@ pub(crate) fn module_parts(
         .into_iter()
         .zip(names.iter())
         .map(|(module, name)| {
-            let label = module.path.last().cloned().unwrap_or_default();
+            let label = ids.name(module.module).to_owned();
             let mut part = PartFact::new(name.clone(), Kind::Module, &label, module.code);
             part.parent = Some(match module.parent {
                 Some(at) => names[at].clone(),
@@ -162,9 +162,9 @@ fn matching_files(occurrence: &Occurrence) -> BTreeSet<String> {
 /// and the description of the first item that has one.
 fn groups(occurrences: &[Occurrence], target: usize) -> Vec<Module> {
     let mut groups: Vec<Module> = Vec::new();
-    let mut at_path: HashMap<&[String], usize> = HashMap::new();
+    let mut at_path: HashMap<usize, usize> = HashMap::new();
     for occurrence in occurrences {
-        if let Some(&at) = at_path.get(occurrence.path.as_slice()) {
+        if let Some(&at) = at_path.get(&occurrence.module) {
             let group = &mut groups[at];
             group.files.extend(occurrence.file.iter().cloned());
             group.matching.extend(matching_files(occurrence));
@@ -173,9 +173,9 @@ fn groups(occurrences: &[Occurrence], target: usize) -> Vec<Module> {
             }
             continue;
         }
-        at_path.insert(&occurrence.path, groups.len());
+        at_path.insert(occurrence.module, groups.len());
         groups.push(Module {
-            path: occurrence.path.clone(),
+            module: occurrence.module,
             suffix: None,
             code: occurrence.code.clone(),
             span: occurrence.span.clone(),

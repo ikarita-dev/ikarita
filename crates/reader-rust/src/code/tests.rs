@@ -85,7 +85,10 @@ fn no_path_inside_attributes_a_visibility_a_test_item_or_an_inline_module() {
         "#[derive(serde::Serialize)]\n#[a::attribute]\npub(in crate::x) struct S;\n#[cfg(test)]\nmod tests { use a::b; }\n#[test]\nfn check() { a::b(); }\n#[cfg(all(test, unix))]\nuse c::d;\nmod inline { use e::f; }\nmod file;\nimpl S {\n    #[test]\n    fn inside() { g::h(); }\n}\nfn body() { mod local { use i::j; } }\n",
     );
     assert!(found.paths.is_empty(), "{:?}", paths(&found));
-    assert_eq!(uses(&found), vec![item("i::j", Some("j"), 16)]);
+    assert!(found.uses.is_empty());
+    // A module inside a function body is an inner scope with its own uses.
+    assert_eq!(found.inner.len(), 1);
+    assert_eq!(uses(&found.inner[0]), vec![item("i::j", Some("j"), 16)]);
 }
 
 #[test]

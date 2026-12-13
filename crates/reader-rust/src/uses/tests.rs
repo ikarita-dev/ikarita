@@ -213,3 +213,59 @@ fn a_test_module_and_a_file_with_a_syntax_error_give_no_relation() {
     let (facts, _) = facts_of(&crates, &texts);
     assert!(facts.is_empty(), "{facts:?}");
 }
+
+#[test]
+fn a_module_inside_a_body_has_its_own_alias_table() {
+    let crates = vec![a_crate(
+        "app",
+        vec![target("app", "app/src/lib.rs", true)],
+        &[],
+        &[],
+    )];
+    let texts = [
+        ("app/src/lib.rs", "mod api;\nmod jobs;\nmod model;\n"),
+        (
+            "app/src/api.rs",
+            "use crate::jobs as j;\nfn f() {\n    mod local {\n        use crate::model as m;\n        fn g() { j::run(); }\n    }\n    j::start();\n    m::x();\n}\n",
+        ),
+        ("app/src/jobs.rs", "\n"),
+        ("app/src/model.rs", "\n"),
+    ];
+    let (facts, _) = facts_of(&crates, &texts);
+    assert_eq!(
+        facts,
+        vec![
+            "module:app::api module:app::jobs use-line app/src/api.rs:1",
+            "module:app::api module:app::jobs path app/src/api.rs:7",
+            "module:app::api module:app::model use-line app/src/api.rs:4",
+        ]
+    );
+}
+
+#[test]
+fn deep_modules_with_many_paths_finish_fast() {
+    let depth = 3_000;
+    let mut text = String::from("pub mod z {}\n");
+    text.push_str(&"pub mod a {\n".repeat(depth));
+    text.push_str("fn f() {\n");
+    text.push_str(&"crate::z::f();\n".repeat(10_000));
+    text.push_str("}\n");
+    text.push_str(&"}\n".repeat(depth));
+    let crates = vec![a_crate(
+        "app",
+        vec![target("app", "app/src/lib.rs", true)],
+        &[],
+        &[],
+    )];
+    let started = std::time::Instant::now();
+    let found = crate::stack::on_large_stack(move || {
+        facts_of(&crates, &[("app/src/lib.rs", text.as_str())]).0
+    })
+    .expect("the thread starts");
+    let took = started.elapsed();
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert!(found[0].ends_with("module:app::z path app/src/lib.rs:3003"));
+    // Measured: 0.6 s in a debug build, with the parse. The limit is
+    // generous, so that a slow computer never fails it.
+    assert!(took < std::time::Duration::from_secs(10), "{took:?}");
+}

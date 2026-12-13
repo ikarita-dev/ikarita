@@ -10,10 +10,11 @@ use ikarita_model::{
     UsesTarget,
 };
 
-use crate::code::CodePath;
+use crate::code::{CodePath, ScopeCode};
 use crate::crates::Crate;
 use crate::dependencies::crate_folders;
-use crate::lookup::{At, CrateLookup, Lookup, TargetLookup};
+use crate::lookup::{AliasTable, At, CrateLookup, Lookup, TargetLookup};
+use crate::module_ids::ROOT;
 use crate::parts::CrateCode;
 use crate::walk::Scope;
 
@@ -31,20 +32,23 @@ pub(crate) fn code_facts(
     parts: &[PartFact],
 ) -> (Vec<UsesFact>, Vec<NotLookedFor>) {
     let lookup = lookup(crates, codes);
-    let parents: HashMap<&StableName, Option<&StableName>> = parts
-        .iter()
-        .map(|part| (&part.name, part.parent.as_ref()))
-        .collect();
+    let (found, entries) = collect(&lookup, crates, codes);
+    (found.facts(parts), entries)
+}
+
+/// The facts of each module of each target, before the rule of
+/// containment.
+fn collect(lookup: &Lookup, crates: &[Crate], codes: &[CrateCode]) -> (Found, Vec<NotLookedFor>) {
     let mut found = Found::default();
     let mut entries = Vec::new();
     for (krate, (item, code)) in crates.iter().zip(codes).enumerate() {
         let bindings = item.normal.contains("worker");
         for (target, target_code) in code.targets.iter().enumerate() {
             for (module, scopes) in modules_of(&target_code.scopes) {
-                let from = if module.is_empty() {
+                let from = if module == ROOT {
                     Some(&code.name)
                 } else {
-                    target_code.modules.get(module)
+                    target_code.modules.get(&module)
                 };
                 let Some(from) = from else {
                     continue;
@@ -52,64 +56,109 @@ pub(crate) fn code_facts(
                 let at = At {
                     krate,
                     target,
-                    module,
+                    node: module,
                 };
-                let aliases = alias_table(&scopes);
+                let table =
+                    lookup.alias_table(at, aliases(scopes.iter().map(|scope| scope.code())));
+                let mut module_facts = ModuleFacts {
+                    lookup,
+                    at,
+                    from,
+                    bindings,
+                    found: &mut found,
+                    entries: &mut entries,
+                };
                 for scope in &scopes {
-                    let code = scope.code();
-                    let paths = code
-                        .uses
-                        .iter()
-                        .map(|used| (&used.path, true))
-                        .chain(code.paths.iter().map(|path| (path, false)));
-                    for (path, in_use) in paths {
-                        let Some(to) = lookup.resolve(at, path, in_use, &aliases) else {
-                            continue;
-                        };
-                        if to == from
-                            || contains(to, from, &parents)
-                            || contains(from, to, &parents)
-                        {
-                            continue;
-                        }
-                        let fact = if in_use {
-                            FactKind::UseLine
-                        } else {
-                            FactKind::Path
-                        };
-                        found.add(
-                            from,
-                            UsesTarget::Part(to.clone()),
-                            fact,
-                            &scope.file,
-                            path.line,
-                        );
-                    }
-                    if !bindings {
-                        continue;
-                    }
-                    for call in &code.bindings {
-                        match &call.name {
-                            Some(name) => {
-                                let shared = SharedName {
-                                    name_type: SharedNameType::Binding,
-                                    kind: call.kind,
-                                    name: name.clone(),
-                                };
-                                let target = UsesTarget::Shared(shared);
-                                found.add(from, target, FactKind::Binding, &scope.file, call.line);
-                            }
-                            None => entries.push(NotLookedFor {
-                                text: NOT_LITERAL.to_owned(),
-                                place: Some(Place::line(&scope.file, call.line)),
-                            }),
-                        }
-                    }
+                    module_facts.scope(scope.code(), &table, &scope.file);
                 }
             }
         }
     }
-    (found.facts(), entries)
+    (found, entries)
+}
+
+/// The aliases of the `use` paths of some code, in source order.
+fn aliases<'c>(
+    codes: impl Iterator<Item = &'c ScopeCode>,
+) -> impl Iterator<Item = (&'c str, &'c CodePath)> {
+    codes.flat_map(|code| {
+        code.uses
+            .iter()
+            .filter_map(|used| used.alias.as_deref().map(|alias| (alias, &used.path)))
+    })
+}
+
+/// The facts of the code of one module M.
+struct ModuleFacts<'l, 'a> {
+    lookup: &'l Lookup<'a>,
+    at: At,
+    from: &'l StableName,
+    bindings: bool,
+    found: &'l mut Found,
+    entries: &'l mut Vec<NotLookedFor>,
+}
+
+impl ModuleFacts<'_, '_> {
+    /// The facts of one scope of M, and of the modules inside its bodies:
+    /// their code is code of M, with the alias table of their own `use`
+    /// items.
+    fn scope(&mut self, code: &ScopeCode, table: &AliasTable, file: &str) {
+        let mut tables: Vec<AliasTable> = Vec::new();
+        let mut stack: Vec<(&ScopeCode, Option<usize>)> = vec![(code, None)];
+        while let Some((code, own)) = stack.pop() {
+            let table = own.and_then(|at| tables.get(at)).unwrap_or(table);
+            self.code(code, table, file);
+            for inner in &code.inner {
+                let aliases = aliases(std::iter::once(inner));
+                tables.push(self.lookup.alias_table(self.at, aliases));
+                stack.push((inner, Some(tables.len() - 1)));
+            }
+        }
+    }
+
+    fn code(&mut self, code: &ScopeCode, table: &AliasTable, file: &str) {
+        let paths = code
+            .uses
+            .iter()
+            .map(|used| (&used.path, true))
+            .chain(code.paths.iter().map(|path| (path, false)));
+        for (path, in_use) in paths {
+            let Some(to) = self.lookup.resolve(self.at, path, in_use, table) else {
+                continue;
+            };
+            if to == self.from {
+                continue;
+            }
+            let fact = if in_use {
+                FactKind::UseLine
+            } else {
+                FactKind::Path
+            };
+            let to = UsesTarget::Part(to.clone());
+            self.found.add(self.from, to, fact, file, path.line);
+        }
+        if !self.bindings {
+            return;
+        }
+        for call in &code.bindings {
+            match &call.name {
+                Some(name) => {
+                    let shared = SharedName {
+                        name_type: SharedNameType::Binding,
+                        kind: call.kind,
+                        name: name.clone(),
+                    };
+                    let to = UsesTarget::Shared(shared);
+                    self.found
+                        .add(self.from, to, FactKind::Binding, file, call.line);
+                }
+                None => self.entries.push(NotLookedFor {
+                    text: NOT_LITERAL.to_owned(),
+                    place: Some(Place::line(file, call.line)),
+                }),
+            }
+        }
+    }
 }
 
 /// The lowest line of each from, to, fact and file.
@@ -126,9 +175,24 @@ impl Found {
             .or_insert(line);
     }
 
-    fn facts(self) -> Vec<UsesFact> {
+    /// The facts, without a fact between a part and a part that contains
+    /// it. Each pair is checked one time, after the duplicates are gone.
+    fn facts(self, parts: &[PartFact]) -> Vec<UsesFact> {
+        let parents: HashMap<&StableName, Option<&StableName>> = parts
+            .iter()
+            .map(|part| (&part.name, part.parent.as_ref()))
+            .collect();
+        let mut kept: HashMap<(StableName, StableName), bool> = HashMap::new();
         self.lowest
             .into_iter()
+            .filter(|((from, target, _, _), _)| match target {
+                UsesTarget::Part(to) => {
+                    *kept.entry((from.clone(), to.clone())).or_insert_with(|| {
+                        !contains(to, from, &parents) && !contains(from, to, &parents)
+                    })
+                }
+                UsesTarget::Shared(_) => true,
+            })
             .map(|((from, target, fact, path), line)| UsesFact {
                 from,
                 target,
@@ -141,36 +205,19 @@ impl Found {
 
 /// The scopes of each module path, in the order of the first scope of
 /// each path, each list in the order of the walk.
-fn modules_of(scopes: &[Scope]) -> Vec<(&[String], Vec<&Scope>)> {
-    let mut modules: Vec<(&[String], Vec<&Scope>)> = Vec::new();
-    let mut at: HashMap<&[String], usize> = HashMap::new();
+fn modules_of(scopes: &[Scope]) -> Vec<(usize, Vec<&Scope>)> {
+    let mut modules: Vec<(usize, Vec<&Scope>)> = Vec::new();
+    let mut at: HashMap<usize, usize> = HashMap::new();
     for scope in scopes {
-        match at.get(scope.path.as_slice()) {
+        match at.get(&scope.module) {
             Some(&index) => modules[index].1.push(scope),
             None => {
-                at.insert(&scope.path, modules.len());
-                modules.push((&scope.path, vec![scope]));
+                at.insert(scope.module, modules.len());
+                modules.push((scope.module, vec![scope]));
             }
         }
     }
     modules
-}
-
-/// The alias table of a module (04c): each `use` path that is not a glob
-/// gives its last name, or the name after `as`, as an alias for the path
-/// as written; the first in source order counts.
-fn alias_table(scopes: &[&Scope]) -> HashMap<String, CodePath> {
-    let mut aliases = HashMap::new();
-    for scope in scopes {
-        for used in &scope.code().uses {
-            if let Some(alias) = &used.alias {
-                aliases
-                    .entry(alias.clone())
-                    .or_insert_with(|| used.path.clone());
-            }
-        }
-    }
-    aliases
 }
 
 /// True when `outer` contains `inner`. Stops after as many steps as there
@@ -226,7 +273,7 @@ fn lookup<'a>(crates: &[Crate], codes: &'a [CrateCode]) -> Lookup<'a> {
             let root = target_code
                 .scopes
                 .iter()
-                .find(|scope| scope.path.is_empty() && scope.file == target.root);
+                .find(|scope| scope.module == ROOT && scope.file == target.root);
             for (crate_name, alias) in root
                 .map(|scope| &scope.code().externs)
                 .into_iter()
@@ -244,11 +291,12 @@ fn lookup<'a>(crates: &[Crate], codes: &'a [CrateCode]) -> Lookup<'a> {
         }
         lookups.push(CrateLookup {
             name: &code.name,
+            ids: &code.ids,
             library: library(item),
             targets,
         });
     }
-    Lookup { crates: lookups }
+    Lookup::new(lookups)
 }
 
 #[cfg(test)]

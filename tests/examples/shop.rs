@@ -207,3 +207,39 @@ fn a_path_with_no_go_stops_with_the_message_of_a_missing_command() {
         )
     );
 }
+
+/// The relations of `example-shop-before` (03f, "example-shop-before"):
+/// the Cargo dependency of `shop-legacy-export`, and nothing of
+/// `shop-notify`.
+#[test]
+fn the_rust_reader_gives_the_relations_of_example_shop_before() {
+    let repo =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples/example-shop-before/repo");
+    let tree = harness::tree_of_folder(&repo).expect("example-shop-before can be read");
+    let runner = LanguageRunner::new(&tree.root).expect("a runner for the example");
+    let facts = RustReader
+        .read(&tree, &runner)
+        .expect("the Rust reader reads example-shop-before");
+    let lines: Vec<String> = facts.uses.iter().map(line).collect();
+    assert!(lines.contains(
+        &"crate:shop-legacy-export crate:shop-store cargo-dependency crates/shop-legacy-export/Cargo.toml:9"
+            .to_owned()
+    ));
+    assert!(
+        lines
+            .iter()
+            .all(|line| !line.contains("notify") && !line.contains("refunds"))
+    );
+    // The same facts as example-shop for the parts that did not change.
+    assert!(lines.contains(
+        &"module:shop-api::routes::orders crate:shop-core use-line crates/shop-api/src/routes/orders.rs:3"
+            .to_owned()
+    ));
+    assert!(lines.contains(
+        &"module:shop-api::routes::orders module:shop-api::routes::products use-line crates/shop-api/src/routes/orders.rs:4"
+            .to_owned()
+    ));
+    // The 35 facts of example-shop, without the 9 of shop-notify and of
+    // routes::refunds, and with the one of shop-legacy-export.
+    assert_eq!(lines.len(), FACTS.len() - 9 + 1);
+}

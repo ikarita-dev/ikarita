@@ -3,19 +3,19 @@ use super::*;
 use ikarita_model::CrateKey;
 
 /// The module paths of a target, with their stable names, in the crate.
-fn modules(krate: &str, paths: &[&str]) -> HashMap<Vec<String>, StableName> {
+fn modules(krate: &str, paths: &[&str]) -> (ModuleIds, HashMap<usize, StableName>) {
     let key = CrateKey::new(krate);
-    paths
-        .iter()
-        .map(|path| {
-            let segments: Vec<&str> = path.split("::").collect();
-            let name = StableName::of_module(&key, None, &segments).expect("a valid name");
-            (
-                segments.iter().map(|name| (*name).to_owned()).collect(),
-                name,
-            )
-        })
-        .collect()
+    let mut ids = ModuleIds::default();
+    let mut names = HashMap::new();
+    for path in paths {
+        let segments: Vec<&str> = path.split("::").collect();
+        let name = StableName::of_module(&key, None, &segments).expect("a valid name");
+        let id = segments
+            .iter()
+            .fold(ROOT, |parent, segment| ids.child(parent, segment));
+        names.insert(id, name);
+    }
+    (ids, names)
 }
 
 fn path(text: &str) -> CodePath {
@@ -38,8 +38,8 @@ fn names(list: &[(&str, usize)]) -> HashMap<String, usize> {
 }
 
 struct Fixture {
-    app: HashMap<Vec<String>, StableName>,
-    core: HashMap<Vec<String>, StableName>,
+    app: (ModuleIds, HashMap<usize, StableName>),
+    core: (ModuleIds, HashMap<usize, StableName>),
     app_name: StableName,
     core_name: StableName,
 }
@@ -54,27 +54,39 @@ fn fixture() -> Fixture {
 }
 
 fn lookup(fixture: &Fixture, edition_2015: bool) -> Lookup<'_> {
-    Lookup {
-        crates: vec![
-            CrateLookup {
-                name: &fixture.app_name,
-                library: Some(0),
-                targets: vec![TargetLookup {
-                    modules: &fixture.app,
-                    edition_2015,
-                    crate_names: names(&[("app_core", 1), ("core_old", 1)]),
-                }],
-            },
-            CrateLookup {
-                name: &fixture.core_name,
-                library: Some(0),
-                targets: vec![TargetLookup {
-                    modules: &fixture.core,
-                    edition_2015: false,
-                    crate_names: HashMap::new(),
-                }],
-            },
-        ],
+    Lookup::new(vec![
+        CrateLookup {
+            name: &fixture.app_name,
+            ids: &fixture.app.0,
+            library: Some(0),
+            targets: vec![TargetLookup {
+                modules: &fixture.app.1,
+                edition_2015,
+                crate_names: names(&[("app_core", 1), ("core_old", 1)]),
+            }],
+        },
+        CrateLookup {
+            name: &fixture.core_name,
+            ids: &fixture.core.0,
+            library: Some(0),
+            targets: vec![TargetLookup {
+                modules: &fixture.core.1,
+                edition_2015: false,
+                crate_names: HashMap::new(),
+            }],
+        },
+    ])
+}
+
+fn at(lookup: &Lookup, module: &[&str]) -> At {
+    let node = lookup.crates[0]
+        .ids
+        .path(module)
+        .expect("the module is in the tree");
+    At {
+        krate: 0,
+        target: 0,
+        node,
     }
 }
 
@@ -85,18 +97,14 @@ fn resolve(
     in_use: bool,
     aliases: &[(&str, &str)],
 ) -> Option<String> {
-    let module: Vec<String> = module.iter().map(|name| (*name).to_owned()).collect();
-    let aliases: HashMap<String, CodePath> = aliases
+    let at = at(lookup, module);
+    let paths: Vec<(&str, CodePath)> = aliases
         .iter()
-        .map(|(alias, text)| ((*alias).to_owned(), path(text)))
+        .map(|(alias, text)| (*alias, path(text)))
         .collect();
-    let at = At {
-        krate: 0,
-        target: 0,
-        module: &module,
-    };
+    let table = lookup.alias_table(at, paths.iter().map(|(alias, path)| (*alias, path)));
     lookup
-        .resolve(at, &path(text), in_use, &aliases)
+        .resolve(at, &path(text), in_use, &table)
         .map(ToString::to_string)
 }
 
@@ -189,9 +197,21 @@ fn an_alias_replaces_the_first_name_one_time() {
         some("module:app-core::order")
     );
     assert_eq!(resolve(&lookup, &[], "log::log", true, &own), None);
-    // Two aliases that name each other: each is used at most one time.
-    let cycle = [("a", "b::x"), ("b", "a::y")];
-    assert_eq!(resolve(&lookup, &[], "a::z", false, &cycle), None);
+    // Two aliases that name each other: no relation, in each order.
+    for cycle in [
+        [("a", "b::x"), ("b", "a::y")],
+        [("b", "a::y"), ("a", "b::x")],
+    ] {
+        assert_eq!(resolve(&lookup, &[], "a::z", false, &cycle), None);
+        assert_eq!(resolve(&lookup, &[], "b::z", false, &cycle), None);
+    }
+    // A path that starts with an alias that leads into a cycle.
+    let into = [("c", "a::w"), ("a", "b::x"), ("b", "a::y"), ("d", "jobs")];
+    assert_eq!(resolve(&lookup, &[], "c::z", false, &into), None);
+    assert_eq!(
+        resolve(&lookup, &[], "d::z", false, &into),
+        some("module:app::jobs")
+    );
     // A keyword and a leading `::` are never an alias.
     let keyword = [("crate", "app_core"), ("jobs", "app_core::order")];
     assert_eq!(
@@ -228,20 +248,40 @@ fn edition_2015_a_use_path_and_a_leading_colon_start_at_the_root() {
 }
 
 #[test]
-fn a_long_chain_of_aliases_ends_in_linear_time() {
+fn self_then_an_alias_of_the_module() {
     let fixture = fixture();
     let lookup = lookup(&fixture, false);
-    let count = 20_000;
-    let aliases: HashMap<String, CodePath> = (0..count)
+    let aliases = [("a0", "self::a1"), ("a1", "app_core::money")];
+    assert_eq!(
+        resolve(&lookup, &["api"], "self::a0::rates::f", false, &aliases),
+        some("module:app-core::money::rates")
+    );
+    assert_eq!(
+        resolve(&lookup, &["api"], "self::handlers::f", false, &aliases),
+        some("module:app::api::handlers")
+    );
+}
+
+#[test]
+fn a_chain_of_10_000_aliases_and_10_000_paths_takes_linear_steps() {
+    let fixture = fixture();
+    let lookup = lookup(&fixture, false);
+    let count = 10_000;
+    let mut paths: Vec<(String, CodePath)> = (0..count)
         .map(|at| (format!("a{at}"), path(&format!("a{}::x", at + 1))))
         .collect();
-    let module: Vec<String> = Vec::new();
-    let at = At {
-        krate: 0,
-        target: 0,
-        module: &module,
-    };
-    let started = std::time::Instant::now();
-    assert_eq!(lookup.resolve(at, &path("a0::y"), false, &aliases), None);
-    assert!(started.elapsed() < std::time::Duration::from_secs(2));
+    paths.push((format!("a{count}"), path("app_core::money")));
+    let at = at(&lookup, &[]);
+    let table = lookup.alias_table(at, paths.iter().map(|(alias, path)| (alias.as_str(), path)));
+    for index in 0..count {
+        let found = lookup.resolve(at, &path(&format!("a{index}::y")), false, &table);
+        // Each name after `money` is not a module: the walk stays there.
+        assert_eq!(
+            found.map(ToString::to_string).as_deref(),
+            Some("module:app-core::money")
+        );
+    }
+    // A few steps for each alias and for each path, not one for each
+    // alias of the chain for each path.
+    assert!(lookup.steps() < 10 * 2 * 10_001, "{} steps", lookup.steps());
 }

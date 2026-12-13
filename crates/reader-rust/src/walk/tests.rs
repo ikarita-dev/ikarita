@@ -1,15 +1,42 @@
 use super::*;
 
-fn walk(texts: &[(&str, &str)], root: &str) -> (Vec<Occurrence>, Vec<String>, Vec<NotLookedFor>) {
+/// One occurrence with its module path written out, for the tests.
+#[derive(Debug)]
+struct Shown {
+    path: Vec<String>,
+    code: Place,
+    span: Option<Span>,
+    file: Option<String>,
+    folder: Option<String>,
+    description: Option<Text>,
+}
+
+fn walk(texts: &[(&str, &str)], root: &str) -> (Vec<Shown>, Vec<String>, Vec<NotLookedFor>) {
     let files: BTreeSet<String> = texts.iter().map(|(path, _)| (*path).to_owned()).collect();
     let mut sources = Sources::from_texts(texts);
     let mut walker = Walker::new(&files, &mut sources);
     let found = walker.target(root);
     let tests = walker.test_files.iter().cloned().collect();
-    (found, tests, walker.not_looked_for)
+    let shown = found
+        .into_iter()
+        .map(|occurrence| Shown {
+            path: walker
+                .ids
+                .segments(occurrence.module)
+                .into_iter()
+                .map(str::to_owned)
+                .collect(),
+            code: occurrence.code,
+            span: occurrence.span,
+            file: occurrence.file,
+            folder: occurrence.folder,
+            description: occurrence.description,
+        })
+        .collect();
+    (shown, tests, walker.not_looked_for)
 }
 
-fn paths(found: &[Occurrence]) -> Vec<String> {
+fn paths(found: &[Shown]) -> Vec<String> {
     found
         .iter()
         .map(|occurrence| occurrence.path.join("::"))
@@ -232,19 +259,57 @@ fn a_test_file_with_a_syntax_error_gives_no_entry() {
     assert_eq!(errors, ["src/broken.rs"]);
 }
 
+/// Walks one root file on the large stack: the number of occurrences, and
+/// true when the file counts as a file with a syntax error.
+fn walk_on_large_stack(text: String) -> (usize, bool) {
+    crate::stack::on_large_stack(move || {
+        let files = BTreeSet::from(["src/lib.rs".to_owned()]);
+        let mut sources = Sources::from_texts(&[("src/lib.rs", text.as_str())]);
+        let mut walker = Walker::new(&files, &mut sources);
+        let found = walker.target("src/lib.rs").len();
+        (found, !walker.syntax_errors.is_empty())
+    })
+    .expect("the thread starts")
+}
+
 #[test]
-fn hostile_files_finish_on_the_large_stack() {
+fn deep_files_under_the_limits_finish_on_the_large_stack() {
     let bangs = format!(
         "fn f(){{ let x = {}a; }}\nmod after {{}}\n",
-        "!".repeat(50_000)
+        "!".repeat(1_000)
     );
-    let nested = format!("{}{}", "mod a {\n".repeat(5_000), "}\n".repeat(5_000));
-    for (text, count) in [(bangs, 1), (nested, 5_000)] {
-        let found = crate::stack::on_large_stack(|| {
-            let files = BTreeSet::from(["src/lib.rs".to_owned()]);
-            let mut sources = Sources::from_texts(&[("src/lib.rs", text.as_str())]);
-            Walker::new(&files, &mut sources).target("src/lib.rs").len()
-        });
-        assert_eq!(found, Ok(count));
+    let nested = format!("{}{}", "mod a {\n".repeat(3_000), "}\n".repeat(3_000));
+    let generics = format!(
+        "type T = {}u8{};\nmod after {{}}\n",
+        "Vec<".repeat(3_900),
+        ">".repeat(3_900)
+    );
+    for (text, count) in [(bangs, 1), (nested, 3_000), (generics, 1)] {
+        assert_eq!(walk_on_large_stack(text), (count, false));
+    }
+}
+
+#[test]
+fn each_hostile_form_is_a_file_with_a_syntax_error_and_never_aborts() {
+    // Each size is above the measured overflow of its form (see the guard).
+    let n = 120_000;
+    let forms = [
+        format!("fn f() {}{}", "{".repeat(n), "}".repeat(n)),
+        format!("fn f() {{ let x = {}a{}; }}", "(".repeat(n), ")".repeat(n)),
+        format!("fn f() {{ let x = {}a{}; }}", "[".repeat(n), "]".repeat(n)),
+        format!("{}{}", "mod a {".repeat(n), "}".repeat(n)),
+        format!("type T = {}u8{};", "Vec<".repeat(n), ">".repeat(n)),
+        format!("type T = {}u8;", "&".repeat(n)),
+        format!("fn f() {{ let x = {}a; }}", "!".repeat(n * 3)),
+        format!("fn f() {{ let x = {}a; }}", "- ".repeat(n * 3)),
+        format!("fn f() {{ {}a; }}", "return ".repeat(n)),
+        format!("fn f() {{ let x = {}a; }}", "|x| ".repeat(n)),
+        format!("fn f() {{ {}a; }}", "a = ".repeat(n * 2)),
+        format!("#[doc = {}1{}]\nmod a;\n", "(".repeat(n), ")".repeat(n)),
+    ];
+    for form in forms {
+        let start: String = form.chars().take(30).collect();
+        let (_, error) = walk_on_large_stack(form);
+        assert!(error, "{start}");
     }
 }

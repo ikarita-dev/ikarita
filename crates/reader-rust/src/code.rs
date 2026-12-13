@@ -7,8 +7,8 @@
 
 use syn::visit::{self, Visit};
 use syn::{
-    Attribute, Expr, ExprMethodCall, ImplItem, Item, ItemUse, Lit, Path, TraitItem, UseTree,
-    VisRestricted,
+    Attribute, Expr, ExprMethodCall, ImplItem, Item, ItemMod, ItemUse, Lit, Path, TraitItem,
+    UseTree, VisRestricted,
 };
 
 use ikarita_model::StoreKind;
@@ -55,6 +55,10 @@ pub(crate) struct ScopeCode {
     pub bindings: Vec<BindingCall>,
     /// `extern crate x as y;` at the top level of a file: (x, y).
     pub externs: Vec<(String, String)>,
+    /// Each `mod x { … }` inside a function body or a block: its code is
+    /// code of the module, but its `use` items form an alias table of
+    /// their own (04c).
+    pub inner: Vec<ScopeCode>,
 }
 
 /// The binding methods of `worker::Env` and their kinds (04c).
@@ -156,6 +160,18 @@ impl<'ast> Visit<'ast> for Collector {
     fn visit_trait_item(&mut self, item: &'ast TraitItem) {
         if !is_test_item(trait_item_attrs(item)) {
             visit::visit_trait_item(self, item);
+        }
+    }
+
+    fn visit_item_mod(&mut self, item: &'ast ItemMod) {
+        // Only a `mod` item inside a body comes here: the `mod` items of
+        // the scope itself are not visited.
+        if let Some((_, items)) = &item.content {
+            let mut inner = Collector::default();
+            for inside in items {
+                inner.visit_item(inside);
+            }
+            self.code.inner.push(inner.code);
         }
     }
 

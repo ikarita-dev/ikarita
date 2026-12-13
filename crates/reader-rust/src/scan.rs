@@ -10,7 +10,7 @@ use syn::Attribute;
 use syn::parse::Parser;
 
 use crate::attrs::line;
-use crate::code::ScopeCode;
+use crate::guard;
 use crate::source::{Body, ItemAttrs, ModItem, unraw};
 
 /// The `mod` items of the text, or `None` when it is not a token stream
@@ -90,7 +90,7 @@ fn mod_item(trees: &[TokenTree], before: &Before, top: bool) -> Option<(ModItem,
                 Vec::new()
             },
             last_line: line(group.span_close().end().line),
-            code: ScopeCode::default(),
+            code: std::rc::Rc::default(),
         }),
         _ => return None,
     };
@@ -107,9 +107,14 @@ fn mod_item(trees: &[TokenTree], before: &Before, top: bool) -> Option<(ModItem,
     Some((item, 3))
 }
 
-/// The attributes of the tokens `#[…]`, read by the normal rules.
+/// The attributes of the tokens `#[…]`, read by the normal rules. Tokens
+/// that pass a limit of the guard give no attribute, so that `syn` never
+/// parses them.
 fn attributes(trees: &[TokenTree]) -> Vec<Attribute> {
     let stream: TokenStream = trees.iter().cloned().collect();
+    if guard::too_deep(stream.clone()) {
+        return Vec::new();
+    }
     Attribute::parse_outer.parse2(stream).unwrap_or_default()
 }
 

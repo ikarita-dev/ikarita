@@ -10,6 +10,7 @@ use crate::crates::Crate;
 use crate::docs::inner_description;
 use crate::manifest::cargo_description;
 use crate::merge::{TargetModules, folder_of, module_parts};
+use crate::module_ids::ModuleIds;
 use crate::source::Sources;
 use crate::walk::{Scope, Walker};
 
@@ -30,13 +31,16 @@ pub(crate) struct TreeFiles<'a> {
 /// and the stable name of each of its module paths.
 pub(crate) struct CrateCode {
     pub name: StableName,
+    /// The module paths of the crate.
+    pub ids: ModuleIds,
     pub targets: Vec<TargetCode>,
 }
 
 /// The scopes and the modules of one target.
 pub(crate) struct TargetCode {
     pub scopes: Vec<Scope>,
-    pub modules: HashMap<Vec<String>, StableName>,
+    /// The stable name of each number of a module path of the target.
+    pub modules: HashMap<usize, StableName>,
 }
 
 /// Adds the parts of the crate, its files of `notOwned` and its entries
@@ -72,10 +76,11 @@ pub(crate) fn add_crate(
     let test_files = std::mem::take(&mut walker.test_files);
     let entries = std::mem::take(&mut walker.not_looked_for);
     let syntax_errors = std::mem::take(&mut walker.syntax_errors);
+    let ids = std::mem::take(&mut walker.ids);
     let mut part = crate_part(item, name.clone(), files, sources)?;
     part.own_files.retain(|path| files.set.contains(path));
     facts.parts.push(part);
-    let modules = module_parts(key, &name, &targets)?;
+    let modules = module_parts(key, &name, &ids, &targets)?;
     facts.parts.extend(modules.parts);
     facts.not_owned.extend(test_files);
     facts.not_owned.extend(
@@ -99,7 +104,7 @@ pub(crate) fn add_crate(
         .zip(modules.names)
         .map(|(scopes, modules)| TargetCode { scopes, modules })
         .collect();
-    Ok(CrateCode { name, targets })
+    Ok(CrateCode { name, ids, targets })
 }
 
 fn crate_part(
