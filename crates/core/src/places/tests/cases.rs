@@ -292,3 +292,30 @@ fn the_checks_find_a_box_over_a_box_a_line_off_its_box_and_a_missing_gate() {
             .any(|text| text.contains("no gate"))
     );
 }
+
+#[test]
+fn a_duplicate_box_or_line_gives_the_same_places_in_each_order() {
+    let item = |part: &str, band: Band, removed: bool| PictureBox {
+        part: stable(part),
+        band,
+        removed,
+    };
+    let line = |removed: bool| PictureLine {
+        from: stable("crate:a"),
+        to: stable("crate:b"),
+        removed,
+    };
+    let mut picture = crate::levels::LevelPicture {
+        open: None,
+        boxes: vec![
+            item("crate:a", Band::Code, false),
+            item("crate:b", Band::Code, true),
+            item("crate:b", Band::Code, false),
+        ],
+        lines: vec![line(true), line(false)],
+    };
+    let first = places(&picture);
+    picture.boxes.reverse();
+    picture.lines.reverse();
+    assert_eq!(places(&picture), first);
+}

@@ -198,16 +198,16 @@ fn pass(level: &Level, row: &Row, placement: &Placement, ideal: f64) -> (f64, Op
 
 /// The first x of each gate (08b, "The gates", step 3): at the top, the x
 /// of the pass or gate after it, else the centre of L; at a bottom, the x
-/// of the pass or gate before it, else the centre of U. A gate at the top
-/// is above each pass and each gate at a bottom, so the gates at the top
-/// are taken first, from the last.
-fn first_x_of_gates(steps: &mut [Step], centre_u: f64, centre_l: f64) {
+/// of the pass or gate before it, else the centre of U. The same order as
+/// the path: the gates at the top from the last, then the gates at a
+/// bottom from the first. The row of the open part is always between a
+/// gate at the top and a gate at a bottom, so a gate never takes the x of
+/// a gate that is not done yet.
+pub(super) fn first_x_of_gates(steps: &mut [Step], centre_u: f64, centre_l: f64) {
     let mut after = centre_l;
     for step in steps.iter_mut().rev() {
-        match step.kind {
-            StepKind::Gate { top: true } => step.x = after,
-            StepKind::Gate { top: false } => continue,
-            StepKind::Pass { .. } => {}
+        if step.kind == (StepKind::Gate { top: true }) {
+            step.x = after;
         }
         after = step.x;
     }
@@ -262,4 +262,44 @@ fn spread(shapes: &mut [Shape]) {
 #[allow(clippy::cast_precision_loss)]
 pub(super) fn count(n: usize) -> f64 {
     n as f64
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Step, StepKind, first_x_of_gates};
+
+    fn step(kind: StepKind, x: f64) -> Step {
+        Step {
+            y: 0.0,
+            height: 0.0,
+            kind,
+            x,
+        }
+    }
+
+    #[test]
+    fn a_gate_takes_the_x_of_the_pass_or_gate_next_to_it() {
+        let pass = StepKind::Pass {
+            row: 1,
+            ideal: 0.0,
+            space: None,
+        };
+        let (top, bottom) = (StepKind::Gate { top: true }, StepKind::Gate { top: false });
+        let mut steps = [
+            step(top, 0.0),
+            step(pass, 100.0),
+            step(pass, 140.0),
+            step(bottom, 0.0),
+            step(bottom, 0.0),
+        ];
+        first_x_of_gates(&mut steps, 10.0, 20.0);
+        let xs: Vec<f64> = steps.iter().map(|step| step.x).collect();
+        assert_eq!(xs, [100.0, 100.0, 140.0, 140.0, 140.0]);
+        let mut alone = [step(top, 0.0)];
+        first_x_of_gates(&mut alone, 10.0, 20.0);
+        assert_eq!(alone[0].x, 20.0);
+        let mut alone = [step(bottom, 0.0)];
+        first_x_of_gates(&mut alone, 10.0, 20.0);
+        assert_eq!(alone[0].x, 10.0);
+    }
 }

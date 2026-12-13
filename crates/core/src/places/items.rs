@@ -57,7 +57,9 @@ impl Level {
             .iter()
             .filter(|item| picture.open.as_ref() != Some(&item.part))
             .collect();
-        boxes.sort_by(|a, b| a.part.cmp(&b.part));
+        // A duplicate keeps the first by (part, band, removed), so the
+        // result does not depend on the order of the input.
+        boxes.sort_by(|a, b| (&a.part, a.band, a.removed).cmp(&(&b.part, b.band, b.removed)));
         boxes.dedup_by(|a, b| a.part == b.part);
         let mut items: Vec<Item> = boxes
             .iter()
@@ -90,9 +92,8 @@ impl Level {
                 (from != to).then_some(Edge { from, to, removed })
             })
             .collect();
-        edges.sort_by(|a, b| {
-            (&items[a.from].part, &items[a.to].part).cmp(&(&items[b.from].part, &items[b.to].part))
-        });
+        // The numbers of the boxes are in the order of their parts.
+        edges.sort_by_key(|edge| (edge.from, edge.to, edge.removed));
         edges.dedup_by(|a, b| a.from == b.from && a.to == b.to);
         let mut has_line = vec![false; items.len()];
         for edge in edges.iter().filter(|edge| !edge.removed) {
