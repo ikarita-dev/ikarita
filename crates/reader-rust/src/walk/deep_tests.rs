@@ -88,3 +88,22 @@ fn each_hostile_form_is_a_file_with_a_syntax_error_and_never_aborts() {
     let attribute = format!("#[doc = {}1{}]\nmod a;\n", "(".repeat(n), ")".repeat(n));
     assert!(walk_on_large_stack(attribute).1);
 }
+
+/// A chain of calls or of indexes is outside the count of the guard:
+/// `syn` parses it in a loop, and the reader walks a chain of 1.9 million
+/// levels on its stack.
+#[test]
+fn a_long_chain_of_calls_or_indexes_parses_on_the_stack_of_the_reader() {
+    // A unit of two tokens fits 990 000 times in the limit of tokens.
+    // (`?` and `.` add to the count.)
+    for (unit, n) in [("()", 1_900_000), ("[0]", 990_000)] {
+        let text = format!(
+            "fn f() {{ let _ = f{}; }}\nmod after {{}}\n",
+            unit.repeat(n)
+        );
+        assert!(passes(&text), "{unit}");
+        let (found, error) = walk_on_large_stack(text);
+        assert!(!error, "{unit}");
+        assert_eq!(found, 1, "{unit}");
+    }
+}

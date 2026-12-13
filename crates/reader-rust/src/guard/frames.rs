@@ -14,18 +14,23 @@ pub(super) enum Mark {
     Pipe,
 }
 
-/// What the last token of a level was.
+/// What the last token of a level was: it tells what a `|` after it is.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Last {
-    /// The start of the group, or a `;`, or a `{…}` group: an item can
-    /// start here.
-    Boundary,
-    /// An identifier that is not a keyword: a `!` after it is a macro.
+    /// The start of the group: a `|` here opens a closure or a pattern.
+    Start,
+    /// An identifier that is not a keyword: it ends an operand, and a `!`
+    /// after it is a macro.
     Ident,
-    /// The word `fn`: an identifier after it names an item.
-    Fn,
+    /// The end of an operand: a literal, `self`, `true`, …, a `(…)` or a
+    /// `[…]` group.
+    Operand,
+    /// A token after which an operand starts: an operator, `,`, `;`, `=`,
+    /// `=>`, or a word such as `return` or `move`.
+    Prefix,
     /// A `#`, or `#!`, of an attribute.
     Hash,
+    /// Each other token: a `|` after it can be anything.
     Other,
 }
 
@@ -44,6 +49,12 @@ pub(super) struct Level<'a> {
     pub last: Last,
     /// After `#`: the last token before it, for the end of the attribute.
     pub hash: Option<Last>,
+    /// While the parameters of a closure are open: the place of the mark
+    /// of their first `|`.
+    params: Option<usize>,
+    /// After a `|` that can be anything: up to the `;`, a `|` after an
+    /// operand can end the parameters of a closure too.
+    unsure: bool,
     /// For the group of an attribute: the last token of the level around it.
     restore: Option<Last>,
 }
@@ -85,8 +96,10 @@ impl<'a> Guard<'a> {
             delimiter,
             count: 0,
             marks: Vec::new(),
-            last: Last::Boundary,
+            last: Last::Start,
             hash: None,
+            params: None,
+            unsure: false,
             restore,
         });
         self.depth += 1;
@@ -124,7 +137,8 @@ impl<'a> Guard<'a> {
             self.depth -= 1 + level.count;
             let last = match (level.restore, level.delimiter) {
                 (Some(last), _) => last,
-                (None, Delimiter::Brace) => Last::Boundary,
+                (None, Delimiter::Parenthesis | Delimiter::Bracket) => Last::Operand,
+                // After `{…}` a statement can start: `if a {} |x, y| x;`.
                 (None, _) => Last::Other,
             };
             self.set_last(last);
@@ -170,13 +184,71 @@ impl<'a> Guard<'a> {
         }
     }
 
-    /// `;`, or the start of an item: `syn` is back at the base of the
-    /// group.
+    /// `;`: `syn` is back at the base of the group.
     pub(super) fn reset(&mut self) {
         if let Some(level) = self.levels.last_mut() {
             self.depth -= level.count;
             level.count = 0;
             level.marks.clear();
+            level.params = None;
+            level.unsure = false;
+        }
+    }
+
+    /// True after a `|` that can be anything, up to the `;`.
+    pub(super) fn unsure(&self) -> bool {
+        self.levels.last().is_some_and(|level| level.unsure)
+    }
+
+    /// A `|` that can be anything: one form, and a mark that stays.
+    pub(super) fn unsure_pipe(&mut self) {
+        self.add(1);
+        self.mark(Mark::Pipe);
+        if let Some(level) = self.level() {
+            level.unsure = true;
+        }
+    }
+
+    /// True while the parameters of a closure are open.
+    pub(super) fn in_params(&self) -> bool {
+        self.levels
+            .last()
+            .is_some_and(|level| level.params.is_some())
+    }
+
+    /// The first `|` of the parameters of a closure: one form for the
+    /// body, and a mark for the `,` of the parameters.
+    pub(super) fn open_params(&mut self) {
+        self.add(1);
+        self.mark(Mark::Pipe);
+        if let Some(level) = self.level() {
+            level.params = Some(level.marks.len() - 1);
+        }
+    }
+
+    /// The `|` that ends the parameters (`expr_closure` of `syn`: they
+    /// end at the next `|`, because a parameter is `Pat::parse_single`
+    /// and a type, which have no `|` outside a group). The body stays
+    /// counted; a `,` after it ends the closure, so the mark goes.
+    pub(super) fn close_params(&mut self) {
+        if let Some(level) = self.level()
+            && let Some(at) = level.params.take()
+        {
+            level.marks.truncate(at);
+        }
+    }
+
+    /// A token that cannot be in the parameters of a closure (`=>`, `if`,
+    /// `in`, a `=` outside a `<…>`): the first `|` was the leading `|` of
+    /// a pattern (`Pat::parse_multi_with_leading_vert` of `syn`), which
+    /// opens no form that the `,` must keep.
+    pub(super) fn end_leading_vert(&mut self, only_on_top: bool) {
+        if let Some(level) = self.level()
+            && let Some(at) = level.params
+            && (!only_on_top || level.marks.len() == at + 1)
+        {
+            level.marks.truncate(at);
+            level.params = None;
         }
     }
 }

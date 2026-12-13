@@ -73,5 +73,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `xtask::name::manifest`](name/manifest.md) · The parts of a `Cargo.toml` where the name can be (16a): the names of crates (the key `name` of a target, the key or the `package` of a dependency) and the values of `repository` and `homepage`. · uses 0, used by 0
+- [module `xtask::name::manifest`](name/manifest.md) · The parts of a `Cargo.toml` where the name can be (16a): the names of crates (the key `name` of a target, the key or the `package` of a dependency, the crate of `[profile.<name>.package.<crate>]`) and the values of `repository` and `homepage`. · uses 0, used by 0
 - [module `xtask::name::rust`](name/rust.md) · The parts of a Rust file where the name can be (16a): a path of a crate of the workspace (`<name>_model::NAME`), or a crate name after `use` or `extern crate` (`use <name>_model;`, `use <name>_core as core;`). · uses 0, used by 0

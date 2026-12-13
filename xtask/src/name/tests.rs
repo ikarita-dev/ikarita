@@ -136,6 +136,18 @@ fn the_repository_and_homepage_of_a_cargo_toml_pass() {
 }
 
 #[test]
+fn the_crate_of_a_profile_override_passes() {
+    assert_passes(
+        "Cargo.toml",
+        "[profile.dev.package.ikarita-reader-rust]\nopt-level = 3\n",
+    );
+    assert_fails(
+        "Cargo.toml",
+        "[profile.dev.package.x]\ndebug = \"ikarita\"\n",
+    );
+}
+
+#[test]
 fn the_name_elsewhere_in_a_cargo_toml_fails() {
     assert_fails(
         "Cargo.toml",

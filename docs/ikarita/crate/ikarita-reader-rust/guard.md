@@ -24,26 +24,25 @@ x-ikarita-format: "1"
 > The count is **monotone**: it never goes down on a guess about the
 > grammar. The count at a token is the sum, over the open groups `()`
 > `[]` `{}`, of 1 and the count of the group. In a group, each token that
-> can make `syn` recurse adds to the count: each operator (`&&` and `||`
-> add 2), each `<` and `|` (a `>` that closes a `<` adds nothing), and the
-> words `if`, `match`, `while`, `in`, `let`, `return`, `break`, `yield`,
-> `box`, `become` and `as`. The count of a group ends with it, because
-> the recursion of `syn` inside a group ends at its end. In a group the count goes down only where `syn`
-> is surely back: at `;` to 0, and at `,` to the count after the last `<`
-> or `|` that can still be open (each `<` and each `|` marks; a `>` takes
-> off the mark of a `<`; a `|` keeps its mark, because the guard cannot
-> know which `|` ends the parameters of a closure), or to 0. The count
-> can be too high, never too low. The differential test is the gate: the
-> largest count times 4 is at least the depth of the tree of `syn`.
+> can make `syn` recurse adds to the count: each operator (`&&` adds 2),
+> each `<` (a `>` that closes a `<` adds nothing), each `|`, and the words
+> `if`, `match`, `while`, `in`, `let`, `return`, `break`, `yield`, `box`,
+> `become` and `as`. The count of a group ends with it, because the
+> recursion of `syn` inside a group ends at its end. In a group the count
+> goes down only where `syn` is surely back: at `;` to 0, and at `,` to
+> the count after the last mark that is still open, or to 0. Each `<`
+> marks, and a `>` takes off its mark. A `|` (each `|` of a joined `||`
+> or `|=` too, see `punct`) marks as `syn` reads it: the first `|` of the
+> parameters of a closure marks until the `|` that ends them; a `|` after
+> an operand (a binary `|` or a `|` of a pattern) does not mark; a `|`
+> that can be any of them marks until the `;`. The count can be too
+> high, never too low. The differential test is the gate: the largest
+> count times 4 is at least the depth of the tree of `syn`.
 >
-> Measured with `syn` 3.0.10 in a debug build on the stack of 1 GiB (the
-> parse, the walk and the visit of the reader): nested generics
-> `Vec<Vec<…>>` overflow from 21 000 levels, `fn()->fn()->…` from
-> 29 000, `impl Fn() -> impl Fn() -> …` from 27 000, `&'a &'a …`,
-> `*const *const …` and `&&…` types from 33 000, nested `{` from 54 000,
-> `match x { _ => match …` from 68 000, `|x| a + |x| a + …` from 48 000;
-> each other measured form later. The limit times 4 is 1.3 times below
-> the lowest of them; the largest count of 42 097 real files is 1 400.
+> The limit and the margin of the stack: see `DEPTH`. A chain of calls
+> or indexes (`f()()`, `a[0][0]`) is outside the count (its `.` and `?`
+> count): `syn` parses it in a loop (`trailer_helper`), and the release
+> build holds a chain of 8 MiB.
 
 ## Entry points and pages
 
