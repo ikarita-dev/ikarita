@@ -46,3 +46,16 @@ fn the_name_of_a_temporary_file() {
     assert!(!is_temporary_name("ikarita-x.tmp"));
     assert!(!is_temporary_name(".ikarita-x.tmp.md"));
 }
+
+#[test]
+fn a_file_of_the_tool_with_cr_lf_stays_one() {
+    assert!(is_own(
+        "a.md",
+        b"---\r\ntype: Part\r\nx-ikarita-format: \"1\"\r\n---\r\n"
+    ));
+    assert!(!is_own(
+        "a.md",
+        b"---\r\ntype: Part\r\n---\r\nx-ikarita-format: \"1\"\r\n"
+    ));
+    assert!(is_own(".gitattributes", b"# x-ikarita-format: \"1\"\r\n"));
+}

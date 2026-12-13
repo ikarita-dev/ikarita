@@ -37,8 +37,8 @@ pub fn stop_on_signals() {
     };
     std::thread::spawn(move || {
         if let Some(signal) = signals.forever().next() {
-            write::cleanup();
-            std::process::exit(128 + signal);
+            // No child runs on (03e), and no temporary file stays.
+            ikarita_exec::kill_children_and(|| write::stop(128 + signal));
         }
     });
 }

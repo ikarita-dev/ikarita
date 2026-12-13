@@ -19,8 +19,11 @@ use rustix::event::{PollFd, PollFlags, Timespec, poll};
 use rustix::process::{Pid, Signal, kill_process_group};
 
 mod pipe;
+mod running;
 
 use pipe::Pipe;
+pub use running::kill_children_and;
+use running::running_groups;
 
 /// The longest wait between two looks at a running program.
 const LONGEST_WAIT: Duration = Duration::from_millis(20);
@@ -147,6 +150,9 @@ impl Call {
         if self.clear {
             command.env_clear();
         }
+        // The child and its record come under one hold of the lock, so that
+        // `kill_children_and` sees each child that runs.
+        let mut running = running_groups();
         let mut child = command
             .args(&self.args)
             .current_dir(&self.folder)
@@ -157,12 +163,16 @@ impl Call {
             .process_group(0)
             .spawn()
             .map_err(CallError::Start)?;
+        let group = child.id();
+        running.push(group);
+        drop(running);
         let mut stdout = Pipe::new(child.stdout.take());
         let mut stderr = Pipe::new(child.stderr.take());
         let result = watch(&mut child, &mut stdout, &mut stderr, deadline);
         if result.is_err() {
             stop(&mut child);
         }
+        running_groups().retain(|running| *running != group);
         let status = result?;
         Ok(Finished {
             stdout: stdout.into_bytes(),

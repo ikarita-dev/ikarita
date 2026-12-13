@@ -6,14 +6,16 @@ use ikarita_core::map_folder;
 use ikarita_model::NAME;
 use serde::Serialize;
 
-use super::{HOOKS_NOT_CHECKED, Run, SetupAction, file_line, map_now, readme_path};
+use super::{
+    HOOKS_NOT_CHECKED, Run, SetupAction, file_line, map_now, readme_path, readme_version_of_tree,
+};
 use crate::compare::{Group, groups};
 use crate::errors::ErrorMessage;
 use crate::folder::{Kind, listed};
 use crate::messages::{map_older, tool_older};
 use crate::output::{Output, Warning, json_document};
 use crate::repository::Repository;
-use crate::version::{Rule, readme_version, rule};
+use crate::version::{Rule, rule};
 
 #[derive(Serialize)]
 struct VersionPair<'a> {
@@ -62,11 +64,7 @@ pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
     let root = &repository.root;
     let listed = listed(root, &repository.paths);
     let readme = readme_path();
-    let map_version = listed
-        .iter()
-        .find(|file| file.path == readme && file.kind == Kind::Own)
-        .and_then(|_| std::fs::read(root.join(&readme)).ok())
-        .and_then(|bytes| readme_version(&String::from_utf8_lossy(&bytes)));
+    let map_version = readme_version_of_tree(root, &listed);
     let mut different = Vec::new();
     match rule(map_version.as_deref(), run.version) {
         Rule::ToolOlder { map } => return Err(tool_older(&map, run.version)),
@@ -77,9 +75,11 @@ pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
         Rule::Same => {}
     }
     let (_, files) = map_now(&repository, run)?;
+    // A temporary file of the tool counts as a file of the tool: `map`
+    // deletes it, so `check` reports it as `extra`.
     let no_map = !listed
         .iter()
-        .any(|file| file.path == readme || file.kind == Kind::Own);
+        .any(|file| file.path == readme || file.kind != Kind::Foreign);
     let (found, same) = if no_map {
         let all = files
             .iter()

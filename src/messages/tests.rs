@@ -12,7 +12,7 @@ fn the_message_of_the_system_has_no_number() {
     assert_eq!(system_message(&other), "a text (os error) here");
     assert_eq!(
         write_failed("docs/ikarita/README.md", &error).message,
-        "docs/ikarita/README.md cannot be written (Permission denied). Check the folder and its permissions, then run the command again."
+        "docs/ikarita/README.md cannot be written (Permission denied). Check the free space, the folder and its permissions, then run the command again."
     );
 }
 
@@ -20,8 +20,16 @@ fn the_message_of_the_system_has_no_number() {
 fn each_text_of_a_blocked_folder() {
     let text = |blocked: Blocked| map_folder_blocked(&blocked).message;
     assert_eq!(
-        text(Blocked::NotAFolder),
+        text(Blocked::NotAFolder("docs/ikarita".to_owned())),
         "docs/ikarita is not a folder. Move it away, then run \"ikarita map\" again."
+    );
+    assert_eq!(
+        text(Blocked::Link("docs".to_owned())),
+        "docs is a symbolic link. Move it away, then run \"ikarita map\" again."
+    );
+    assert_eq!(
+        text(Blocked::LinkFolder("docs/ikarita/crate".to_owned())),
+        "docs/ikarita/crate is a symbolic link, and the map needs a folder there. Move it out of docs/ikarita/, then run \"ikarita map\" again."
     );
     assert_eq!(
         text(Blocked::Foreign("docs/ikarita/README.md".to_owned())),

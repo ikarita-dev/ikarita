@@ -23,7 +23,14 @@ fn versions_compare_number_by_number() {
 fn the_rule_of_the_map_and_the_tool() {
     assert_eq!(rule(None, "0.1.0"), Rule::Same);
     assert_eq!(rule(Some("0.1.0"), "0.1.0"), Rule::Same);
-    assert_eq!(rule(Some("not a version"), "0.1.0"), Rule::Same);
+    for text in ["not a version", "0.2.0-rc1", "99999999999999999999.0.0"] {
+        assert_eq!(
+            rule(Some(text), "0.1.0"),
+            Rule::ToolOlder {
+                map: text.to_owned()
+            }
+        );
+    }
     assert_eq!(
         rule(Some("0.3.0"), "0.2.1"),
         Rule::ToolOlder {

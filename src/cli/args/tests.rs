@@ -118,17 +118,17 @@ fn each_usage_error() {
         ),
         (
             &["map", "view=change"],
-            "\"ikarita map\" takes no argument and got 'view=change'. Put a position in single quotes. Run \"ikarita map --help\".",
+            "\"ikarita map\" takes no argument and got 'view=change'. Run \"ikarita map --help\".",
             false,
         ),
         (
             &["check", "--", "--help"],
-            "\"ikarita check\" takes no argument and got '--help'. Put a position in single quotes. Run \"ikarita check --help\".",
+            "\"ikarita check\" takes no argument and got '--help'. Run \"ikarita check --help\".",
             false,
         ),
         (
             &["map", "-"],
-            "\"ikarita map\" takes no argument and got '-'. Put a position in single quotes. Run \"ikarita map --help\".",
+            "\"ikarita map\" takes no argument and got '-'. Run \"ikarita map --help\".",
             false,
         ),
     ];

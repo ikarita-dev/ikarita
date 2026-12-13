@@ -72,8 +72,10 @@ pub fn plan(
     // would be written outside the folder.
     let folder = map_folder();
     for path in ["docs", folder.as_str()] {
-        if fs::symlink_metadata(root.join(path)).is_ok_and(|meta| !meta.is_dir()) {
-            return Err(Blocked::NotAFolder);
+        match fs::symlink_metadata(root.join(path)) {
+            Ok(meta) if meta.is_symlink() => return Err(Blocked::Link(path.to_owned())),
+            Ok(meta) if !meta.is_dir() => return Err(Blocked::NotAFolder(path.to_owned())),
+            _ => {}
         }
     }
     let mut plan = Plan::default();
@@ -126,6 +128,7 @@ fn check_place(root: &Path, path: &str) -> Result<(), Blocked> {
     for piece in pieces {
         at = format!("{at}/{piece}");
         match fs::symlink_metadata(root.join(&at)) {
+            Ok(meta) if meta.is_symlink() => return Err(Blocked::LinkFolder(at)),
             Ok(meta) if !meta.is_dir() => return Err(Blocked::File(at)),
             Ok(_) => {}
             Err(_) => return Ok(()),
@@ -133,9 +136,7 @@ fn check_place(root: &Path, path: &str) -> Result<(), Blocked> {
     }
     match fs::symlink_metadata(root.join(path)) {
         Ok(meta) if meta.is_dir() => Err(Blocked::Folder(path.to_owned())),
-        Ok(_) if kind(&root.join(path)) != Some(Kind::Own) => {
-            Err(Blocked::Foreign(path.to_owned()))
-        }
+        Ok(_) if kind(root, path) != Some(Kind::Own) => Err(Blocked::Foreign(path.to_owned())),
         _ => Ok(()),
     }
 }

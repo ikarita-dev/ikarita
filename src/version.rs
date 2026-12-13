@@ -55,21 +55,22 @@ pub enum Rule {
     MapOlder { map: String },
 }
 
-/// The rule of the version of the map against the tool. A version that
-/// is not `MAJOR.MINOR.PATCH` is not compared.
+/// The rule of the version of the map against the tool. A version of the
+/// map that does not parse (a number that is too large, a pre-release) is
+/// newer than the tool: the tool cannot know that it may write it.
 #[must_use]
 pub fn rule(map: Option<&str>, tool: &str) -> Rule {
     let (Some(text), Some(tool)) = (map, Version::parse(tool)) else {
         return Rule::Same;
     };
-    match Version::parse(text).map(|map| map.cmp(&tool)) {
-        Some(Ordering::Greater) => Rule::ToolOlder {
+    match Version::parse(text).map_or(Ordering::Greater, |map| map.cmp(&tool)) {
+        Ordering::Greater => Rule::ToolOlder {
             map: text.to_owned(),
         },
-        Some(Ordering::Less) => Rule::MapOlder {
+        Ordering::Less => Rule::MapOlder {
             map: text.to_owned(),
         },
-        _ => Rule::Same,
+        Ordering::Equal => Rule::Same,
     }
 }
 

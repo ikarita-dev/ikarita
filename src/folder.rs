@@ -49,7 +49,7 @@ pub fn listed(root: &Path, paths: &[String]) -> Vec<FolderFile> {
         .iter()
         .filter(|path| path.starts_with(&prefix))
         .filter_map(|path| {
-            kind(&root.join(path)).map(|kind| FolderFile {
+            kind(root, path).map(|kind| FolderFile {
                 path: path.clone(),
                 kind,
             })
@@ -57,13 +57,37 @@ pub fn listed(root: &Path, paths: &[String]) -> Vec<FolderFile> {
         .collect()
 }
 
-/// The kind of the thing at the path on the disk, or `None` when nothing
-/// is there. A folder (for example a submodule) is foreign. A file that
-/// cannot be read is foreign: the tool never touches it.
+/// True when `docs`, the map folder and each folder between the map
+/// folder and the path (from the root) are real folders, not symbolic
+/// links: then the path names a place inside the map folder, and the tool
+/// can write or delete there.
 #[must_use]
-pub fn kind(path: &Path) -> Option<Kind> {
-    let meta = fs::symlink_metadata(path).ok()?;
-    if !meta.is_file() {
+pub fn real_folders(root: &Path, path: &str) -> bool {
+    let mut at = String::new();
+    let mut pieces: Vec<&str> = path.split('/').collect();
+    pieces.pop();
+    for piece in pieces {
+        if !at.is_empty() {
+            at.push('/');
+        }
+        at.push_str(piece);
+        if !fs::symlink_metadata(root.join(&at)).is_ok_and(|meta| meta.is_dir()) {
+            return false;
+        }
+    }
+    true
+}
+
+/// The kind of the thing at the path (from the root) on the disk, or
+/// `None` when nothing is there. A folder (for example a submodule) is
+/// foreign. A file under a symbolic link to a folder is foreign: it is
+/// not inside the map folder. A file that cannot be read is foreign: the
+/// tool never touches it.
+#[must_use]
+pub fn kind(root: &Path, relative: &str) -> Option<Kind> {
+    let path = root.join(relative);
+    let meta = fs::symlink_metadata(&path).ok()?;
+    if !meta.is_file() || !real_folders(root, relative) {
         return Some(Kind::Foreign);
     }
     let name = path
@@ -73,7 +97,7 @@ pub fn kind(path: &Path) -> Option<Kind> {
     if is_temporary_name(&name) {
         return Some(Kind::Temporary);
     }
-    let own = match fs::read(path) {
+    let own = match fs::read(&path) {
         Ok(bytes) => is_own(&name, &bytes),
         Err(_) => false,
     };
@@ -83,10 +107,14 @@ pub fn kind(path: &Path) -> Option<Kind> {
 /// True when the bytes of the file of the name are a file of the tool: a
 /// `.md` whose first line is `---` and that has a line that starts with
 /// `x-<name>-format:` before the next line `---`; or `.gitattributes`
-/// whose first line starts with `# x-<name>-format:`.
+/// whose first line starts with `# x-<name>-format:`. One `\r` at the end
+/// of a line does not count, so a file of the tool with CR LF stays one
+/// (`check` reports it as `different`).
 #[must_use]
 pub fn is_own(name: &str, bytes: &[u8]) -> bool {
-    let mut lines = bytes.split(|byte| *byte == b'\n');
+    let mut lines = bytes
+        .split(|byte| *byte == b'\n')
+        .map(|line| line.strip_suffix(b"\r").unwrap_or(line));
     let key = format!("x-{NAME}-format:");
     if name == ".gitattributes" {
         let comment = format!("# {key}");

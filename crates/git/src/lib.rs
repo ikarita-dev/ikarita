@@ -2,14 +2,12 @@
 //! with the `git` command (10a).
 //!
 //! Each call runs as `git -C <folder> …`, with the time limit of 60
-//! seconds (10a), from a clean environment: the environment that the
-//! caller gives, without each variable whose name starts with `GIT_`, and
-//! with `LC_ALL=C`. A git hook sets variables such as `GIT_DIR`,
-//! `GIT_INDEX_FILE` and `GIT_WORK_TREE`; a command that a person runs
-//! inside a hook must not give them to its own git calls, or git would
-//! read another repository or another index. Only the variables of 10a
-//! change what a command does. `LC_ALL=C` keeps the messages of git in
-//! English, so that the tool can read them.
+//! seconds (10a), with the environment that the caller gives, as git gave
+//! it (11a, "The start of each event"): in a hook, `GIT_DIR`,
+//! `GIT_INDEX_FILE`, `GIT_WORK_TREE` and the other variables of git stay,
+//! so that the tool reads the repository and the index of that hook. The
+//! only change is `LC_ALL=C`, which keeps the messages of git in English,
+//! so that the tool can read them.
 
 #![forbid(unsafe_code)]
 
@@ -17,7 +15,7 @@ mod version;
 
 use std::ffi::{OsStr, OsString};
 use std::fmt;
-use std::os::unix::ffi::{OsStrExt, OsStringExt};
+use std::os::unix::ffi::OsStringExt;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -66,8 +64,8 @@ pub struct Git {
 
 impl Git {
     /// Finds `git` on the `PATH` of the environment. The environment is the
-    /// one of the process (or of a test); the calls get it without the
-    /// variables `GIT_*`.
+    /// one of the process (or of a test); the calls get it as it is, with
+    /// `LC_ALL=C`.
     ///
     /// # Errors
     ///
@@ -81,7 +79,7 @@ impl Git {
         let program = find_program("git", path).ok_or(GitError::Missing)?;
         let mut clean: Vec<(OsString, OsString)> = env
             .iter()
-            .filter(|(key, _)| !key.as_bytes().starts_with(b"GIT_") && key != "LC_ALL")
+            .filter(|(key, _)| key != "LC_ALL")
             .cloned()
             .collect();
         clean.push(("LC_ALL".into(), "C".into()));

@@ -66,7 +66,7 @@ fn each_usage_error_of_map_and_check() {
         ),
         (
             &["check", "view=change"],
-            "\"ikarita check\" takes no argument and got 'view=change'. Put a position in single quotes. Run \"ikarita check --help\".",
+            "\"ikarita check\" takes no argument and got 'view=change'. Run \"ikarita check --help\".",
         ),
     ];
     for (args, message) in cases {

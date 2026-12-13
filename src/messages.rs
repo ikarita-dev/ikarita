@@ -69,7 +69,7 @@ pub fn too_many(command: &str, word: &str) -> ErrorMessage {
     ErrorMessage::new(
         "usage",
         &format!("\"{NAME} {command}\" takes no argument and got '{word}'"),
-        &format!("Put a position in single quotes. Run \"{NAME} {command} --help\"."),
+        &format!("Run \"{NAME} {command} --help\"."),
         Vec::new(),
     )
 }
@@ -141,7 +141,7 @@ pub fn write_failed(path: &str, error: &io::Error) -> ErrorMessage {
     ErrorMessage::new(
         "write-failed",
         &format!("{path} cannot be written ({})", system_message(error)),
-        "Check the folder and its permissions, then run the command again.",
+        "Check the free space, the folder and its permissions, then run the command again.",
         Vec::new(),
     )
 }
@@ -154,29 +154,34 @@ pub fn internal(message: &str) -> ErrorMessage {
     })
 }
 
-/// Why the map folder blocks the map (09a, steps 1 and 2).
+/// Why the map folder blocks the map (09a, steps 1 and 2). Each names
+/// the path from the root.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Blocked {
-    /// The map folder exists and is not a folder.
-    NotAFolder,
+    /// `docs` or the map folder is a file.
+    NotAFolder(String),
+    /// `docs` or the map folder is a symbolic link.
+    Link(String),
     /// A foreign file at the path of a map file.
     Foreign(String),
     /// A folder at the path of a page.
     Folder(String),
     /// A file where the path of a page needs a folder.
     File(String),
+    /// A symbolic link where the path of a page needs a folder.
+    LinkFolder(String),
 }
 
 /// `map-folder-blocked`.
 #[must_use]
 pub fn map_folder_blocked(blocked: &Blocked) -> ErrorMessage {
+    let away = format!("Move it away, then run \"{NAME} map\" again.");
     let again = format!("Move it out of docs/{NAME}/, then run \"{NAME} map\" again.");
     whole(
         "map-folder-blocked",
         match blocked {
-            Blocked::NotAFolder => {
-                format!("docs/{NAME} is not a folder. Move it away, then run \"{NAME} map\" again.")
-            }
+            Blocked::NotAFolder(path) => format!("{path} is not a folder. {away}"),
+            Blocked::Link(path) => format!("{path} is a symbolic link. {away}"),
             Blocked::Foreign(path) => {
                 format!("{path} was not made by {NAME}, and the map needs this path. {again}")
             }
@@ -185,6 +190,9 @@ pub fn map_folder_blocked(blocked: &Blocked) -> ErrorMessage {
             }
             Blocked::File(path) => {
                 format!("{path} is a file, and the map needs a folder there. {again}")
+            }
+            Blocked::LinkFolder(path) => {
+                format!("{path} is a symbolic link, and the map needs a folder there. {again}")
             }
         },
     )

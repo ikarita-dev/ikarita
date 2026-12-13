@@ -9,7 +9,7 @@ use serde::Serialize;
 
 use super::{
     HOOKS_NOT_CHECKED, Run, SetupAction, file_line, map_now, part_counts, readme_path,
-    readme_version_on_disk,
+    readme_version_of_tree,
 };
 use crate::compare::{Action, plan};
 use crate::errors::ErrorMessage;
@@ -63,12 +63,13 @@ struct MapResult<'a> {
 pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage> {
     let repository = Repository::open(run.folder, run.env)?;
     let root = &repository.root;
-    if let Rule::ToolOlder { map } = rule(readme_version_on_disk(root).as_deref(), run.version) {
+    let listed = listed(root, &repository.paths);
+    let map_version = readme_version_of_tree(root, &listed);
+    if let Rule::ToolOlder { map } = rule(map_version.as_deref(), run.version) {
         return Err(tool_older(&map, run.version));
     }
     let (made, files) = map_now(&repository, run)?;
     let first = std::fs::symlink_metadata(root.join(readme_path())).is_err();
-    let listed = listed(root, &repository.paths);
     let folder = map_folder();
     let temporary = temporary_on_disk(root).map_err(|error| write_failed(&folder, &error))?;
     let plan =

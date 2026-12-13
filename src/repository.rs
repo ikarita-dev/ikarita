@@ -30,6 +30,10 @@ impl Repository {
     /// `git-missing`, `git-too-old`, `not-a-repository` or `git-failed`.
     pub fn open(folder: &Path, env: &[(OsString, OsString)]) -> Result<Repository, ErrorMessage> {
         let git = Git::find(env).map_err(|error| of_git(&error))?;
+        // A current folder that was deleted is in no working folder.
+        if !folder.is_dir() {
+            return Err(not_a_repository());
+        }
         if let Some(version) = git.version(folder).map_err(|error| of_git(&error))?
             && version < OLDEST
         {

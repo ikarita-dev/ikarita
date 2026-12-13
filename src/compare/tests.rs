@@ -140,12 +140,39 @@ fn the_safety_rule_blocks_before_any_write() {
     );
     let root = Root::new();
     root.write("docs/ikarita", "a file");
-    assert_eq!(plan_of(&root, &files), Err(Blocked::NotAFolder));
+    assert_eq!(
+        plan_of(&root, &files),
+        Err(Blocked::NotAFolder("docs/ikarita".to_owned()))
+    );
     let root = Root::new();
     fs::create_dir_all(root.0.join("elsewhere")).expect("a folder");
     fs::create_dir_all(root.0.join("docs")).expect("a folder");
     symlink("../elsewhere", root.0.join("docs/ikarita")).expect("a link");
-    assert_eq!(plan_of(&root, &files), Err(Blocked::NotAFolder));
+    assert_eq!(
+        plan_of(&root, &files),
+        Err(Blocked::Link("docs/ikarita".to_owned()))
+    );
+    let root = Root::new();
+    fs::create_dir_all(root.0.join("elsewhere")).expect("a folder");
+    symlink("elsewhere", root.0.join("docs")).expect("a link");
+    assert_eq!(
+        plan_of(&root, &files),
+        Err(Blocked::Link("docs".to_owned()))
+    );
+    let root = Root::new();
+    root.write("docs", "a file");
+    assert_eq!(
+        plan_of(&root, &files),
+        Err(Blocked::NotAFolder("docs".to_owned()))
+    );
+    let root = Root::new();
+    root.write("elsewhere/a.md", PAGE);
+    fs::create_dir_all(root.0.join("docs/ikarita")).expect("a folder");
+    symlink("../../elsewhere", root.0.join("docs/ikarita/crate")).expect("a link");
+    assert_eq!(
+        plan_of(&root, &files),
+        Err(Blocked::LinkFolder("docs/ikarita/crate".to_owned()))
+    );
 }
 
 #[test]

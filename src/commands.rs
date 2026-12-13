@@ -15,7 +15,7 @@ use ikarita_model::{Map, Reader, RunError};
 use serde::Serialize;
 
 use crate::errors::ErrorMessage;
-use crate::folder::{Kind, kind, prefix};
+use crate::folder::{FolderFile, Kind, prefix};
 use crate::messages::internal;
 use crate::output::Output;
 use crate::repository::Repository;
@@ -57,7 +57,12 @@ pub fn map_now(
     let runner = LanguageRunner::with_path(&tree.root, run.var("PATH").cloned()).map_err(
         |error| match error {
             RunError::Internal { message } => internal(&message),
-            other => internal(&format!("{other:?}")),
+            RunError::MissingCommand { command } => {
+                internal(&format!("the command \"{command}\" was not found"))
+            }
+            RunError::CommandFailed {
+                command, message, ..
+            } => internal(&format!("\"{command}\" failed: {message}")),
         },
     )?;
     let readers = crate::readers::readers();
@@ -73,15 +78,16 @@ pub fn readme_path() -> String {
     format!("{}README.md", prefix())
 }
 
-/// The version of the README on the disk, when it is a file of the tool
-/// and has `x-<name>-version`.
+/// The version of the README of the tree (09a: the tool looks only at
+/// the files of the tree), when the README is a file of the tool and has
+/// `x-<name>-version`. `listed` are the files of the tree in the folder.
 #[must_use]
-pub fn readme_version_on_disk(root: &Path) -> Option<String> {
-    let path = root.join(readme_path());
-    if kind(&path) != Some(Kind::Own) {
-        return None;
-    }
-    readme_version(&String::from_utf8_lossy(&fs::read(path).ok()?))
+pub fn readme_version_of_tree(root: &Path, listed: &[FolderFile]) -> Option<String> {
+    let readme = readme_path();
+    listed
+        .iter()
+        .find(|file| file.path == readme && file.kind == Kind::Own)?;
+    readme_version(&String::from_utf8_lossy(&fs::read(root.join(readme)).ok()?))
 }
 
 /// The counts of the parts: all parts, the code parts, and the code parts

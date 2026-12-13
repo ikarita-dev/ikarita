@@ -127,19 +127,43 @@ fn the_toplevel_of_a_working_folder_and_of_no_working_folder() {
 }
 
 #[test]
-fn the_variables_of_a_hook_do_not_reach_git() {
+fn the_index_that_git_gives_is_used() {
     let folder = Folder::new();
     let repo = folder.0.join("repo");
-    let other = folder.0.join("other");
     fs::create_dir_all(&repo).expect("a folder");
-    fs::create_dir_all(&other).expect("a folder");
     setup(&repo, &["init", "-q"]);
-    setup(&other, &["init", "-q"]);
-    let mut env = env(&folder.0);
-    env.push(("GIT_DIR".into(), other.join(".git").into_os_string()));
-    env.push(("GIT_WORK_TREE".into(), other.clone().into_os_string()));
-    let git = Git::find(&env).expect("git on the PATH");
-    assert_eq!(git.toplevel(&repo).expect("a call"), Some(repo));
+    fs::write(repo.join(".gitignore"), "only-in-the-other-index.txt\n").expect("a file");
+    fs::write(repo.join("only-in-the-other-index.txt"), "x").expect("a file");
+    let other = folder.0.join("other-index");
+    let path = std::env::var_os("PATH").unwrap_or_default();
+    let program = ikarita_exec::find_program("git", Some(&path)).expect("git");
+    let finished = ikarita_exec::Call::new(program, &repo, Duration::from_secs(60))
+        .env_clear()
+        .env("PATH", &path)
+        .env("HOME", &folder.0)
+        .env("GIT_CONFIG_GLOBAL", "/dev/null")
+        .env("GIT_CONFIG_NOSYSTEM", "1")
+        .env("GIT_INDEX_FILE", &other)
+        .args(["add", "-f", "only-in-the-other-index.txt"])
+        .run()
+        .expect("git runs");
+    assert!(finished.success());
+    let listed = |env: Vec<(OsString, OsString)>| -> Vec<Vec<u8>> {
+        Git::find(&env)
+            .expect("git on the PATH")
+            .working_paths(&repo)
+            .expect("the paths")
+    };
+    assert_eq!(listed(env(&folder.0)), [b".gitignore".to_vec()]);
+    let mut hook = env(&folder.0);
+    hook.push(("GIT_INDEX_FILE".into(), other.into_os_string()));
+    assert_eq!(
+        listed(hook),
+        [
+            b".gitignore".to_vec(),
+            b"only-in-the-other-index.txt".to_vec()
+        ]
+    );
 }
 
 #[test]
@@ -213,9 +237,9 @@ fn a_failed_call_gives_its_first_line_and_a_slow_call_its_limit() {
         .expect("cp runs");
     fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).expect("a mode");
     let env = vec![("PATH".into(), bin.into_os_string())];
-    let git = Git::find(&env)
-        .expect("the fake git")
-        .with_limit(Duration::from_millis(300));
+    let git = Git::find(&env).expect("the fake git");
+    // The first start of a new program is slow on macOS: the call that
+    // must finish has a long limit.
     assert_eq!(
         git.working_paths(&folder.0).err(),
         Some(GitError::Failed {
@@ -224,6 +248,7 @@ fn a_failed_call_gives_its_first_line_and_a_slow_call_its_limit() {
             details: vec!["two".to_owned()],
         })
     );
+    let git = git.with_limit(Duration::from_millis(300));
     assert_eq!(
         git.version(&folder.0).err(),
         Some(GitError::Failed {
