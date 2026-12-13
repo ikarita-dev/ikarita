@@ -54,7 +54,7 @@ mod tests {
     #[test]
     fn printable_characters_stay() {
         for text in [
-            "docs/ikarita/README.md",
+            "docs/map/README.md",
             "back\\slash \"quoted\" it's",
             "cafe\u{301} café 地図 …",
         ] {
