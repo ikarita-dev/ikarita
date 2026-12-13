@@ -9,7 +9,13 @@ targets = []
 all-features = true
 
 [advisories]
-# Each library with a security advisory of the RustSec database fails.
+# Each library with an advisory of the RustSec database fails: a security
+# advisory, an unmaintained crate or an unsound crate. A yanked version is
+# a warning (16d). These are the defaults of cargo-deny, written here so
+# that they are visible.
+unmaintained = "all"
+unsound = "all"
+yanked = "warn"
 ignore = []
 
 [licenses]

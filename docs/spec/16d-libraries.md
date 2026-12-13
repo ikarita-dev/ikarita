@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the libraries"
 description: "Specifies the libraries of the tool and of the share service, the licences that deny.toml allows, the content of deny.toml, and the rule for a new library."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:03:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:22:00+09:00" }
 ---
 
 This file is the fourth of four files on the repository of ikarita. It
@@ -37,10 +37,13 @@ each of its licences is in the list.
   Each other licence fails.
 - `[sources]`: only the registry crates.io; no git source and no other
   registry (`unknown-registry = "deny"`, `unknown-git = "deny"`).
-- `[advisories]`: each library with a security advisory of the RustSec
-  database fails.
+- `[advisories]`: each library with an advisory of the RustSec database
+  fails: a security advisory, an unmaintained crate or an unsound crate
+  (the defaults of `cargo deny`). A yanked version is a warning.
 - The check covers each crate of the workspace, also the service and
-  `xtask`.
+  `xtask`. Because the root `Cargo.toml` is also a package, CI runs
+  `cargo deny --workspace check`; without `--workspace`, the check covers
+  only the package `ikarita` and its libraries.
 
 # The libraries
 
@@ -70,8 +73,8 @@ licence of the version in `Cargo.lock` counts.
   code. It has no other library.
 - **A new library** needs a licence of the allowed list, a reason that the
   code of ikarita cannot meet in a small file, and a line in this table.
-  `cargo deny check` in CI refuses each other licence, each source that is
-  not crates.io, and each library with a security advisory
+  `cargo deny --workspace check` in CI refuses each other licence, each
+  source that is not crates.io, and each library with an advisory
   ([The tests and the release](/spec/16b-tests-release.md)). A licence
   that is not in the list needs a decision of the owner.
 - **No library inside the page** (D91). The view has no outside script,
