@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: lines"
 description: "Specifies the route of each line in the picture of one level, the text form of the numbers, the rules that make the places the same on each computer, the examples and the tests of the places."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:41:06+09:00" }
 ---
 
 This file specifies the route of each line in the picture of one level, the
@@ -116,7 +116,8 @@ Free passes and gates do not move.
 1. For each line between rows, add a port on the bottom side of U, with
    the next x = the x of the first pass or gate, else the centre of L; and
    add a port on the top side of L, with the next x = the x of the last
-   pass or gate, else the centre of U. An arc adds its two ports on top
+   pass or gate, else the centre of U. The x of a pass is its x after the
+   spread; the x of a gate is its first x. An arc adds its two ports on top
    sides. A line to the next box adds no port. Add the ports in the order
    of the lines; for one line, the first port first.
 2. For each side of each box, sort its ports by the next x, the lowest
@@ -144,6 +145,12 @@ Free passes and gates do not move.
 
 A line goes up in a cycle, from a part to an outside part of the band
 `uses-level`, and from a box of the change view only to a part above it.
+
+A known detail: a line from a box of the band `uses-level` goes 2 points
+back up between its gate at the top of the frame and its pass of the row
+of the open part, because the frame inset of 14 is less than the two
+halves of a gate (16). The points have the same x, so it has no visible
+effect.
 
 The page draws the arrow head with its tip at the arrow point: 7.5 long
 and 8.4 wide (see [The interactive page: the map of a level](/spec/12b-page-map.md)).
