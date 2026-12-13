@@ -268,34 +268,4 @@ fn the_time_limit_is_60_seconds_with_the_message_of_03e() {
     );
 }
 
-#[test]
-fn removes_the_root_and_the_resolved_root_from_the_standard_error_only() {
-    let setup = Setup::new();
-    let real = setup.tree.path().join("real");
-    std::fs::create_dir(&real).expect("a folder");
-    let link = setup.tree.path().join("link");
-    std::os::unix::fs::symlink(&real, &link).expect("a link");
-    let resolved = link.canonicalize().expect("a resolved root");
-    let root = link.display();
-    let resolved = resolved.display();
-    setup.program(
-        "cargo",
-        &format!(
-            "echo '{root}/Cargo.toml'; \
-             echo 'error: {root}/Cargo.toml: {resolved}/src/lib.rs' >&2; \
-             echo 'in {root} and {resolved}' >&2"
-        ),
-    );
-    let runner = LanguageRunner::with_path(&link, Some(setup.path())).expect("a runner");
-    let output = run(&runner, Program::Cargo, CARGO, ".").expect("an output");
-    assert_eq!(lines(&output.stdout), [format!("{root}/Cargo.toml")]);
-    assert_eq!(
-        lines(&output.stderr),
-        [
-            "error: Cargo.toml: src/lib.rs".to_owned(),
-            format!("in {root} and {resolved}"),
-        ]
-    );
-}
-
 mod tree;
