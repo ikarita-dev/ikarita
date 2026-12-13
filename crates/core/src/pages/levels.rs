@@ -2,7 +2,7 @@
 //! (09b, "The limit of a picture", "The list of the parts by row"): level
 //! 1 in the README, and the inside of a part.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::HashMap;
 
 use ikarita_model::{Part, StableName};
 
@@ -12,7 +12,7 @@ use super::mermaid::{
 use super::words::{outputs, summary};
 use super::{Blocks, Pages};
 use crate::levels::{Band, Level, LevelLine};
-use crate::places::{places, ranks};
+use crate::places::{code_rows, ranks};
 
 /// The paragraph above the rows of level 1.
 const ROWS_LEVEL_ONE: &str = "The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.";
@@ -105,19 +105,11 @@ fn level_picture<'a>(pages: &Pages<'a>, level: &Level) -> String {
 /// The rows of the level: the rows of the boxes of now of the band `code`
 /// or `store` of its places, from the top, each sorted by stable name.
 fn rows(level: &Level) -> Vec<Vec<StableName>> {
-    let placed = places(&level.picture());
-    let mut rows: BTreeMap<usize, Vec<StableName>> = BTreeMap::new();
-    for item in placed.boxes {
-        if !item.change_only && !item.removed && matches!(item.band, Band::Code | Band::Store) {
-            rows.entry(item.row).or_default().push(item.part);
-        }
+    let mut rows = code_rows(&level.picture());
+    for row in &mut rows {
+        row.sort();
     }
-    rows.into_values()
-        .map(|mut row| {
-            row.sort();
-            row
-        })
-        .collect()
+    rows
 }
 
 /// The line of one part in the list by row:

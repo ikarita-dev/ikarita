@@ -11,6 +11,29 @@ use crate::parse::{GoFile, GoParser};
 use crate::patterns::{self, GoSource, GoUnit};
 use crate::tags::tag_of;
 
+/// The largest Go file that the reader parses (05a): a larger file does
+/// not parse, and is not read.
+pub(crate) const LIMIT: u64 = 8 << 20;
+
+/// The bytes of a Go file, or `None` when it is larger than `LIMIT` or
+/// has more than `tokens::TOKENS` tokens.
+///
+/// # Errors
+///
+/// `ReadFailed` when the file cannot be read.
+pub(crate) fn go_file_bytes(root: &Path, path: &str) -> Result<Option<Vec<u8>>, ReaderError> {
+    let full = root.join(path);
+    let failed = |error: std::io::Error| ReaderError::ReadFailed {
+        path: path.to_owned(),
+        message: error.to_string(),
+    };
+    if std::fs::metadata(&full).map_err(failed)?.len() > LIMIT {
+        return Ok(None);
+    }
+    let bytes = std::fs::read(&full).map_err(failed)?;
+    Ok((crate::tokens::count(&bytes) <= crate::tokens::TOKENS).then_some(bytes))
+}
+
 /// A Go package that is a part, with the files that give facts from
 /// their content.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -46,10 +69,10 @@ pub(crate) fn read_package(
     let mut broken = Vec::new();
     let mut second = Vec::new();
     for path in &package.built {
-        let bytes = std::fs::read(root.join(path)).map_err(|error| ReaderError::ReadFailed {
-            path: path.clone(),
-            message: error.to_string(),
-        })?;
+        let Some(bytes) = go_file_bytes(root, path)? else {
+            broken.push(path.clone());
+            continue;
+        };
         match parser.parse_with_tree(&bytes) {
             None => broken.push(path.clone()),
             // A name that differs from `Name` of `go` is a second package

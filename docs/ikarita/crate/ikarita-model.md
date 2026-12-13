@@ -36,7 +36,7 @@ None at this level.
 - [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, `use` line, and 30 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, and 2 relations of parts inside · [`crates/exec/Cargo.toml:11`](../../../crates/exec/Cargo.toml#L11)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, `use` line, path in the code, and 9 relations of parts inside · [`crates/reader-go/Cargo.toml:11`](../../../crates/reader-go/Cargo.toml#L11)
-- [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency, `use` line, path in the code, and 22 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
+- [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency, `use` line, path in the code, and 23 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
 - [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency, `use` line, path in the code, and 4 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:11`](../../../crates/reader-wrangler/Cargo.toml#L11)
 - [crate `ikarita-share`](ikarita-share.md) · exact · Cargo dependency · [`crates/share/Cargo.toml:11`](../../../crates/share/Cargo.toml#L11)
 - [crate `ikarita-view`](ikarita-view.md) · exact · Cargo dependency · [`crates/view/Cargo.toml:11`](../../../crates/view/Cargo.toml#L11)
@@ -72,6 +72,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `ikarita-model::path`](ikarita-model/path.md) · The form of a path in the model (02a, 02d, 03a): relative to the root of the repository, with `/` between the names, and never `\`, `.` or `..` as a name. · uses 0, used by 2
+- [module `ikarita-model::path`](ikarita-model/path.md) · The form of a path in the model (02a, 02d, 03a): relative to the root of the repository, with `/` between the names, and never `.` or `..` as a name. · uses 0, used by 2
 - [module `ikarita-model::stable_name`](ikarita-model/stable_name.md) · The stable names of the parts (02d, D34): the grammar, the crate key, the folders. · uses 2, used by 4
 - [module `ikarita-model::values`](ikarita-model/values.md) · The closed lists of machine values of the model: kinds, outputs, interface types, the names of the facts of a data store, the facts of the relation "uses" (02a, 02b), and the values of the reader boundary (03a). · uses 0, used by 6

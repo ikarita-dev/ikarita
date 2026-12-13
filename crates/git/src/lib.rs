@@ -11,11 +11,12 @@
 
 #![forbid(unsafe_code)]
 
+mod ignore;
 mod version;
 
 use std::ffi::{OsStr, OsString};
 use std::fmt;
-use std::os::unix::ffi::OsStringExt;
+use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -25,6 +26,20 @@ pub use version::{GitVersion, OLDEST};
 
 /// The time limit of each git call (10a).
 pub const LIMIT: Duration = Duration::from_secs(60);
+
+/// The variables of git that hold a path. Git reads a relative path from
+/// the current folder of the process that set it; each call runs in
+/// another folder (`-C`), so the tool makes them absolute first.
+const PATH_VARIABLES: [&str; 5] = [
+    "GIT_DIR",
+    "GIT_WORK_TREE",
+    "GIT_INDEX_FILE",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_COMMON_DIR",
+];
+
+/// The variable of git that holds a list of paths, with `:` between them.
+const PATH_LIST_VARIABLE: &str = "GIT_ALTERNATE_OBJECT_DIRECTORIES";
 
 /// Why a git call gave no result.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -64,13 +79,15 @@ pub struct Git {
 
 impl Git {
     /// Finds `git` on the `PATH` of the environment. The environment is the
-    /// one of the process (or of a test); the calls get it as it is, with
-    /// `LC_ALL=C`.
+    /// one of the process (or of a test), and `current` its current folder;
+    /// the calls get the environment as it is, with `LC_ALL=C`, and with
+    /// each relative path of a variable of git made absolute from
+    /// `current`.
     ///
     /// # Errors
     ///
     /// `Missing` when the `PATH` has no `git`.
-    pub fn find(env: &[(OsString, OsString)]) -> Result<Git, GitError> {
+    pub fn find(env: &[(OsString, OsString)], current: &Path) -> Result<Git, GitError> {
         let path = env
             .iter()
             .rev()
@@ -80,7 +97,7 @@ impl Git {
         let mut clean: Vec<(OsString, OsString)> = env
             .iter()
             .filter(|(key, _)| key != "LC_ALL")
-            .cloned()
+            .map(|(key, value)| (key.clone(), absolute_value(key, value, current)))
             .collect();
         clean.push(("LC_ALL".into(), "C".into()));
         Ok(Git {
@@ -126,8 +143,13 @@ impl Git {
             &["rev-parse", "--is-inside-work-tree", "--show-toplevel"],
             COMMAND,
         )?;
-        let mut lines = finished.stdout.split(|byte| *byte == b'\n');
-        let inside = lines.next().unwrap_or_default();
+        // The first line is `true` or `false`. The rest, without its last
+        // line end, is the root: a folder name can hold a line end.
+        let (inside, top) = match finished.stdout.iter().position(|byte| *byte == b'\n') {
+            Some(end) => (&finished.stdout[..end], Some(&finished.stdout[end + 1..])),
+            None => (finished.stdout.as_slice(), None),
+        };
+        let top = top.map(|top| top.strip_suffix(b"\n").unwrap_or(top));
         if inside == b"false" {
             return Ok(None);
         }
@@ -137,7 +159,7 @@ impl Git {
             }
             return Err(failed(COMMAND, &finished.stderr));
         }
-        match lines.next() {
+        match top {
             Some(top) if inside == b"true" && !top.is_empty() => {
                 Ok(Some(PathBuf::from(OsString::from_vec(top.to_vec()))))
             }
@@ -184,38 +206,6 @@ impl Git {
         Ok(paths)
     }
 
-    /// The paths (from the root) that git ignores and does not track,
-    /// in the order of the list: `git check-ignore -- <paths>`, which
-    /// exits 0 when it prints a path and 1 when git ignores none. It
-    /// prints one path on each line, in double quotes with C escapes when
-    /// the path has a control character, `"` or `\` (`-z` needs
-    /// `--stdin`). A long list goes in calls of at most 1000 paths, so
-    /// that no call passes the limit of the arguments of the system.
-    ///
-    /// # Errors
-    ///
-    /// `Failed` when a call fails.
-    pub fn ignored(&self, root: &Path, paths: &[String]) -> Result<Vec<String>, GitError> {
-        const COMMAND: &str = "git check-ignore";
-        let mut found = Vec::new();
-        for chunk in paths.chunks(1000) {
-            let mut args = vec!["-c", "core.quotePath=false", "check-ignore", "--"];
-            args.extend(chunk.iter().map(String::as_str));
-            let finished = self.call(root, &args, COMMAND)?;
-            match finished.code {
-                Some(0 | 1) => found.extend(
-                    finished
-                        .stdout
-                        .split(|byte| *byte == b'\n')
-                        .filter(|line| !line.is_empty())
-                        .map(|line| String::from_utf8_lossy(&unquoted(line)).into_owned()),
-                ),
-                _ => return Err(failed(COMMAND, &finished.stderr)),
-            }
-        }
-        Ok(found)
-    }
-
     /// One call: `git -C <folder> <args>`, in the folder, with the clean
     /// environment and the time limit.
     fn call(&self, folder: &Path, args: &[&str], command: &str) -> Result<Finished, GitError> {
@@ -242,45 +232,28 @@ impl Git {
     }
 }
 
-/// A path as git prints it: in double quotes with C escapes (`\n`, `\t`,
-/// `\"`, `\\`, `\ooo` for a byte), or as it is.
-fn unquoted(line: &[u8]) -> Vec<u8> {
-    let Some(inner) = line
-        .strip_prefix(b"\"")
-        .and_then(|rest| rest.strip_suffix(b"\""))
-    else {
-        return line.to_vec();
-    };
-    let mut out = Vec::with_capacity(inner.len());
-    let mut bytes = inner.iter().copied();
-    while let Some(byte) = bytes.next() {
-        if byte != b'\\' {
-            out.push(byte);
-            continue;
+/// The value of a variable, with a relative path of a variable of git made
+/// absolute from the current folder.
+fn absolute_value(key: &OsStr, value: &OsStr, current: &Path) -> OsString {
+    let absolute = |path: &[u8]| -> Vec<u8> {
+        if path.is_empty() || path.starts_with(b"/") {
+            path.to_vec()
+        } else {
+            current
+                .join(OsStr::from_bytes(path))
+                .into_os_string()
+                .into_vec()
         }
-        let Some(code) = bytes.next() else { break };
-        out.push(match code {
-            b'a' => 7,
-            b'b' => 8,
-            b't' => b'\t',
-            b'n' => b'\n',
-            b'v' => 11,
-            b'f' => 12,
-            b'r' => b'\r',
-            b'0'..=b'7' => {
-                let digits = [
-                    code,
-                    bytes.next().unwrap_or(b'0'),
-                    bytes.next().unwrap_or(b'0'),
-                ];
-                digits.iter().fold(0u8, |value, digit| {
-                    value.wrapping_mul(8).wrapping_add(digit.wrapping_sub(b'0'))
-                })
-            }
-            other => other,
-        });
+    };
+    let bytes = value.as_bytes();
+    if PATH_VARIABLES.iter().any(|name| key == *name) {
+        OsString::from_vec(absolute(bytes))
+    } else if key == PATH_LIST_VARIABLE {
+        let parts: Vec<Vec<u8>> = bytes.split(|byte| *byte == b':').map(absolute).collect();
+        OsString::from_vec(parts.join(&b':'))
+    } else {
+        value.to_owned()
     }
-    out
 }
 
 /// The run when it exited with 0, else its error.
@@ -307,5 +280,7 @@ fn failed(command: &str, stderr: &[u8]) -> GitError {
     }
 }
 
+#[cfg(test)]
+mod paths_tests;
 #[cfg(test)]
 mod tests;

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-model::path"
-description: "The form of a path in the model (02a, 02d, 03a): relative to the root of the repository, with `/` between the names, and never `\\`, `.` or `..` as a name."
+description: "The form of a path in the model (02a, 02d, 03a): relative to the root of the repository, with `/` between the names, and never `.` or `..` as a name."
 x-ikarita-format: "1"
 ---
 
@@ -15,8 +15,9 @@ x-ikarita-format: "1"
 ## What it does
 
 > The form of a path in the model (02a, 02d, 03a): relative to the root
-> of the repository, with `/` between the names, and never `\`, `.` or
-> `..` as a name.
+> of the repository, with `/` between the names, and never `.` or `..`
+> as a name. A `\` is a byte of a name, as on the file systems of Linux
+> and macOS, never a separator.
 
 ## Entry points and pages
 

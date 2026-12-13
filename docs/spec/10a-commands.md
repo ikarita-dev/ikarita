@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:14:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T06:56:04+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -38,13 +38,13 @@ D84). There is no MCP server in v0 (D57).
 
 1. A command that needs a repository runs from any folder inside the
    working folder of a git repository, and works on the whole repository.
-   The root is the output of `git rev-parse --show-toplevel`. In a second
-   worktree, the root is the root of that worktree. Inside a submodule,
-   the repository is the submodule.
+   The root is the output of `git rev-parse --show-toplevel` minus its last
+   LF: in a second worktree, that worktree; inside a submodule, the submodule.
 2. Each git call of a command runs as `git -C <root> …`, with the
    environment that the tool got, as git gave it (in a hook `GIT_DIR`,
    `GIT_INDEX_FILE` and the others stay; [Freshness: the hooks](/spec/11a-freshness-hooks.md)),
-   and `LC_ALL=C`. The tool reads git only with the `git` command.
+   and `LC_ALL=C`, each relative path of `GIT_DIR`, `GIT_WORK_TREE`, … made
+   absolute from the current folder. The tool reads git only with `git`.
 3. Each path that a command prints, in text or in JSON, is relative to the
    root, with `/`, for example `docs/ikarita/README.md`. These paths are
    absolute: the page of `open`; the file of `open --out` in JSON; each

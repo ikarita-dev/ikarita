@@ -80,7 +80,7 @@ impl ikarita_model::Reader for RustReader {
         }
         let paths = Paths::new(&tree.root);
         let (kept, entries) = workspaces(tree, run, &paths, &candidates, &read)?;
-        let found = crates::crates(&kept, &candidates, &paths);
+        let (found, skipped) = crates::crates(&kept, &candidates, &paths, &set);
         let keys = crates::keys(&found).map_err(internal)?;
         let files = TreeFiles {
             set: &set,
@@ -92,6 +92,7 @@ impl ikarita_model::Reader for RustReader {
         };
         facts.not_looked_for.extend(split.entries());
         facts.not_looked_for.extend(fixed_entries(&found));
+        facts.not_looked_for.extend(skipped);
         // The parse, the walk and the visit of the Rust files run on a
         // large stack.
         let parts = on_large_stack("rust-reader", STACK, || {

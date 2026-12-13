@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:04:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T01:07:29+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -50,6 +50,13 @@ the library target first, then the `bin` targets in byte order of `name`.
    item declares`, with the place of the second `mod` item. So the work
    grows with the number of files, also for a chain of `#[path]` items
    that doubles at each file.
+8. A module more than **64 levels** below the crate (a module path of
+   more than 64 names) is not a part. The reader adds the entry `Rust
+   modules deeper than 64 levels`, with the place of each `mod` item of
+   level 65. The walk goes on below it with no other part and no other
+   entry: the code of these modules counts for the module of level 64.
+   Real code is far from this limit; it keeps the pages small, because a
+   page links each part above it.
 
 The reader walks the tree with a stack of its own, not with recursion,
 and it parses and walks the files on a thread with a large stack (1 GiB
@@ -146,20 +153,34 @@ come from the first target, in the order of the targets, that gives one.
   scan its tokens. It counts as a file with a syntax error (next
   section), with no module from it.
 - **A file over a limit of depth:** before the parse, the reader reads
-  the tokens with `proc-macro2`, with a stack of its own, and measures:
-  the groups `()`, `[]`, `{}` and generic brackets around a token (at
-  most 4 000); the longest run of the prefix operators `!`, `-`, `*`,
-  `&` and the words `mut`, `return`, `break`, `yield`, `move`, `box` (at
-  most 1 000); the number of `|`, and of `=` of an assignment (also
-  `+=`, not `==`, `!=`, `<=`, `>=`, `=>`), in one group between two `;`
-  or `,` (at most 5 000 each). A `<` is a generic bracket until its `>`
-  or the next `;` of its group; `<<`, `<=`, `->` and `=>` are not. A
-  file over a limit counts as a file with a syntax error (next section);
-  the token scan of its modules still runs, and does not read an
-  attribute whose tokens are over a limit. The limits are far above real
-  code and at least 5 times below the depth that overflows the stack
-  (measured with `syn` 3.0.10: nested generics from 20 000, nested
-  `mod a {` from 28 000, a run of `&` from 32 000).
+  the tokens with `proc-macro2`, with a stack of its own, and counts at
+  each token the nestings that can make `syn` recurse: 1 for each open
+  frame (a group `()`, `[]`, `{}`, a generic bracket `<…>`, the
+  parameters `|…|` of a closure) and 1 for each open form in it. A
+  **prefix** form (`!`, `-`, `*`, `&`, `let`, `dyn`, `for`, …) closes at
+  the next binary operator after an operand. A **tail** form (`return`,
+  `break`, `yield`, `in`, `if`, `match`, `while`, a closure, a prefix
+  `..`, `=`, `+=`, `->`, `@`) stays open to the end of its frame, with
+  the prefix forms before it; `else if` opens none. A `<…>` after `for`,
+  `impl` or `unsafe` holds binders: the type goes on after it. A `>`
+  that closes a `<…>` gives its open forms to the frame around it, and
+  the punctuation after it counts as a prefix too (the `<` can be a
+  comparison, the `>` a shift). `;`, `=>` and a word or a literal after
+  an operand that cannot go on with it (the next item or statement; not
+  after such a `>`) close the forms and the brackets of the group; `,` closes the
+  forms of its frame. The count can be too high, never too low. Each
+  token counts for the limit of tokens, also each character of a joined
+  operator and each part of a lifetime. A file whose count passes **4 000**,
+  or that has more than **2 000 000** tokens (`syn` needs about 120 bytes
+  for each token; the largest real file has 1 313 128), counts as a
+  file with a syntax error (next section); the token scan of its modules
+  still runs, on the same tokens, and does not read an attribute whose
+  count passes the limit. The limit is far above real
+  code (no file of 52 720 Rust files of public crates passes it) and at
+  least 5 times below the depth that overflows the stack (measured with
+  `syn` 3.0.10 in a debug build: nested generics from 21 000, `fn()->`
+  from 29 000, `&'a` and `*const` types from 33 000).
+- **A module deeper than 64 levels:** see "The module tree".
 
 ## A file with a syntax error
 

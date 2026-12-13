@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the parts"
 description: "Specifies the tree of parts, the kinds, the labels, the outputs, the tags, the link to the code, the span of a module written inside a file, the facts of a data store, and the rules of sameness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:23:00+09:00" }
 ---
 
 This file is the first of five files on the model of ikarita v0. It
@@ -220,8 +220,10 @@ The same code gives the same map data, byte for byte, on each computer
   on a random number;
 - a number with a fraction.
 
-A path in the map data always uses `/`, never `\`, and never `.` or `..`
-names.
+A path in the map data always uses `/` between the names, and never `.`
+or `..` names. A `\` is a byte of a name (Linux and macOS allow it in a
+file name), never a separator: a folder `back\slash` is mapped as each
+other folder. The pages encode it as each other byte (09a, 09c).
 
 # Decisions covered
 

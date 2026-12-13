@@ -243,8 +243,39 @@ fn the_error_of_cargo_about_a_workspace_is_a_package_outside_its_workspace() {
             refused("error: current package believes it's in a workspace when it's not:\n"),
         ),
     ]);
-    let no_file = |_: &str| None;
+    let workspace = |path: &str| {
+        (path == "Cargo.toml").then(|| "[package]\nname = \"p\"\n[workspace]\n".to_owned())
+    };
     let (_, entries) =
-        run_with(&fake, &["Cargo.toml", "sub/Cargo.toml"], &no_file).unwrap_or_default();
+        run_with(&fake, &["Cargo.toml", "sub/Cargo.toml"], &workspace).unwrap_or_default();
     assert_eq!(entries.len(), 1);
+    // The same error with no workspace above: a broken manifest.
+    let no_file = |_: &str| None;
+    let made = run_with(&fake, &["Cargo.toml", "sub/Cargo.toml"], &no_file);
+    assert!(matches!(
+        made,
+        Err(ReaderError::BrokenManifest { ref path, .. }) if path == "sub/Cargo.toml"
+    ));
+}
+
+#[test]
+fn a_broken_manifest_under_a_workspace_is_a_broken_manifest() {
+    // The audit (finding 7): a workspace that excludes `b`, and a file
+    // `b/Cargo.toml` with a syntax error.
+    let fake = fake(vec![
+        ("Cargo.toml", ok(&metadata("/repo", &["Cargo.toml"]))),
+        (
+            "b/Cargo.toml",
+            refused("error: failed to parse manifest at `b/Cargo.toml`\n"),
+        ),
+    ]);
+    let workspace = |path: &str| {
+        (path == "Cargo.toml")
+            .then(|| "[package]\nname = \"p\"\n[workspace]\nexclude = [\"b\"]\n".to_owned())
+    };
+    let made = run_with(&fake, &["Cargo.toml", "b/Cargo.toml"], &workspace);
+    assert!(matches!(
+        made,
+        Err(ReaderError::BrokenManifest { ref path, .. }) if path == "b/Cargo.toml"
+    ));
 }

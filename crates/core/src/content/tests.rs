@@ -182,3 +182,28 @@ fn many_modules_written_inside_one_file_are_fast() {
     assert_eq!(hashes.len(), 2 * COUNT as usize);
     assert_eq!(hashes["module:a::n0"], sha256_hex(b"mod n0 {\n}\n"));
 }
+
+/// Files that give their bytes only as a stream: `bytes` fails.
+struct StreamOnly(MemoryFiles);
+
+impl FileBytes for StreamOnly {
+    fn bytes(&self, _: &str) -> io::Result<Vec<u8>> {
+        Err(io::Error::other("the whole file must not be read"))
+    }
+
+    fn open(&self, path: &str) -> io::Result<Box<dyn io::Read + '_>> {
+        self.0.open(path)
+    }
+}
+
+#[test]
+fn a_file_with_no_span_is_hashed_as_a_stream() {
+    // 5 MiB that is not code, in a part with no span.
+    let large: Vec<u8> = (0..5u32 << 20).map(|n| (n % 251) as u8).collect();
+    let files = StreamOnly(MemoryFiles::default().with("data/blob.bin", &large));
+    let parts = [part("crate:a", Kind::Crate, "Cargo.toml")];
+    let refs: Vec<&PartFact> = parts.iter().collect();
+    let made =
+        contents(&refs, &owned(&[("crate:a", &["data/blob.bin"])]), &files).expect("the contents");
+    assert_eq!(made[0].files[0].sha256, sha256_hex(&large));
+}
