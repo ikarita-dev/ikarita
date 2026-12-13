@@ -13,6 +13,7 @@ use syn::{Attribute, Item, ItemMod, Visibility};
 
 use crate::attrs::{DocValue, doc_values, is_cfg_test, is_test_item, line, path_value};
 use crate::code::{ScopeCode, scope_code};
+use crate::patterns::without_tests;
 use crate::{guard, scan};
 
 /// One Rust file.
@@ -80,10 +81,16 @@ pub(crate) struct Body {
     pub code: Rc<ScopeCode>,
 }
 
-/// The files of one tree, each parsed one time.
+/// The files of one tree, each parsed one time. The syntax trees of the
+/// patterns (04d) are kept only while the reader reads a crate that uses
+/// a pattern library, and dropped after its patterns ran.
 pub(crate) struct Sources {
     root: PathBuf,
     files: HashMap<String, Rc<SourceFile>>,
+    /// True while the syntax trees of the parsed files are kept.
+    keep: bool,
+    /// The kept syntax trees, without their test items.
+    syntaxes: HashMap<String, syn::File>,
 }
 
 impl Sources {
@@ -91,7 +98,39 @@ impl Sources {
         Sources {
             root,
             files: HashMap::new(),
+            keep: false,
+            syntaxes: HashMap::new(),
         }
+    }
+
+    /// Keeps the syntax trees of the files parsed from now on, or not; and
+    /// drops each kept tree.
+    pub(crate) fn keep_syntax(&mut self, keep: bool) {
+        self.keep = keep;
+        self.syntaxes = HashMap::new();
+    }
+
+    /// How many syntax trees are kept, for the tests.
+    #[cfg(test)]
+    pub(crate) fn kept(&self) -> usize {
+        self.syntaxes.len()
+    }
+
+    /// The syntax tree of a file without its test items, for the patterns.
+    /// A file parsed while no tree was kept is parsed again. `None` for a
+    /// file with a syntax error.
+    pub(crate) fn take_syntax(&mut self, path: &str) -> Option<syn::File> {
+        if let Some(syntax) = self.syntaxes.remove(path) {
+            return Some(syntax);
+        }
+        if self.get(path).syntax_error {
+            return None;
+        }
+        let (_, mut syntax) = parse_full(&std::fs::read(self.root.join(path)).ok()?);
+        if let Some(syntax) = &mut syntax {
+            without_tests(syntax);
+        }
+        syntax
     }
 
     /// Sources made from texts, for the tests: each other file is empty.
@@ -104,6 +143,8 @@ impl Sources {
         Sources {
             root: PathBuf::from("/nonexistent"),
             files,
+            keep: false,
+            syntaxes: HashMap::new(),
         }
     }
 
@@ -121,7 +162,12 @@ impl Sources {
                 ..SourceFile::default()
             }
         } else {
-            parse(&std::fs::read(&full).unwrap_or_default())
+            let (file, syntax) = parse_full(&std::fs::read(&full).unwrap_or_default());
+            if let (true, Some(mut syntax)) = (self.keep, syntax) {
+                without_tests(&mut syntax);
+                self.syntaxes.insert(path.to_owned(), syntax);
+            }
+            file
         };
         let file = Rc::new(file);
         self.files.insert(path.to_owned(), Rc::clone(&file));
@@ -134,26 +180,32 @@ impl Sources {
 pub(crate) const LIMIT: usize = 8 << 20;
 
 /// Parses the bytes of one Rust file.
+#[cfg(test)]
 pub(crate) fn parse(bytes: &[u8]) -> SourceFile {
+    parse_full(bytes).0
+}
+
+/// A file with a syntax error and no module.
+fn broken() -> (SourceFile, Option<syn::File>) {
+    let file = SourceFile {
+        syntax_error: true,
+        ..SourceFile::default()
+    };
+    (file, None)
+}
+
+/// Parses the bytes of one Rust file, and gives its syntax tree too.
+pub(crate) fn parse_full(bytes: &[u8]) -> (SourceFile, Option<syn::File>) {
     if bytes.len() > LIMIT {
-        return SourceFile {
-            syntax_error: true,
-            ..SourceFile::default()
-        };
+        return broken();
     }
     let Ok(text) = std::str::from_utf8(bytes) else {
-        return SourceFile {
-            syntax_error: true,
-            ..SourceFile::default()
-        };
+        return broken();
     };
     // A file that is not a token stream, or that passes a limit of the
     // guard, does not go to `syn` (04b).
     let Ok(tokens) = TokenStream::from_str(text) else {
-        return SourceFile {
-            syntax_error: true,
-            ..SourceFile::default()
-        };
+        return broken();
     };
     let parsed = if guard::too_deep(tokens) {
         None
@@ -161,18 +213,24 @@ pub(crate) fn parse(bytes: &[u8]) -> SourceFile {
         syn::parse_file(text).ok()
     };
     match parsed {
-        Some(file) => SourceFile {
-            syntax_error: false,
-            inner_docs: doc_values(&file.attrs, true),
-            items: items_of(&file.items),
-            code: Rc::new(scope_code(&file.items, true)),
-        },
-        None => SourceFile {
-            syntax_error: true,
-            inner_docs: Vec::new(),
-            items: scan::mod_items(text).unwrap_or_default(),
-            code: Rc::default(),
-        },
+        Some(file) => {
+            let made = SourceFile {
+                syntax_error: false,
+                inner_docs: doc_values(&file.attrs, true),
+                items: items_of(&file.items),
+                code: Rc::new(scope_code(&file.items, true)),
+            };
+            (made, Some(file))
+        }
+        None => {
+            let made = SourceFile {
+                syntax_error: true,
+                inner_docs: Vec::new(),
+                items: scan::mod_items(text).unwrap_or_default(),
+                code: Rc::default(),
+            };
+            (made, None)
+        }
     }
 }
 

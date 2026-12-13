@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: entry-point patterns"
 description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:59:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T15:58:30+09:00" }
 ---
 
 This file is the fourth of four files on the Rust reader. It specifies the
@@ -63,7 +63,8 @@ arguments, in any expression and in any function.
 each `.nest(<prefix>, <router>)` call whose second argument contains the
 `.route` call in the same expression, from the outside in. Remove one `/`
 at the end of each prefix, join the prefixes, and add the path. A path `/`
-under a prefix gives only the prefix. A prefix that is not a string
+under a prefix gives only the prefix, or `/` when the joined prefix is
+empty. A prefix that is not a string
 literal is left out, and the reader adds the entry `Axum routes or
 prefixes that are not a string literal`, with the place of the call.
 
@@ -151,7 +152,8 @@ Gives `MCP tool find_product` and `MCP tool place_order`.
 `#[command(...)]` and the older `#[clap(...)]` in the same way.
 
 1. A **root** is a struct or an enum with `Parser` in its derive list (the
-   last name of the path).
+   last name of the path). A root enum takes its variants as its
+   subcommands, and is never an entry point itself.
 2. The **name of a root** is the string literal of `name = "..."` in its
    `#[command]` attribute, or else the name of the crate (clap uses the
    package name).
@@ -162,10 +164,14 @@ Gives `MCP tool find_product` and `MCP tool place_order`.
    file first, then in the other files of the crate in the order of the
    stable names of their parts. If there is no such enum, add the entry
    `clap subcommands that the map does not find`, with the place of the
-   field.
+   field; the command gives no entry point, unless its field is an
+   `Option<…>` (step 7).
 4. Each variant of a subcommand enum is a command, except a variant with
    `#[command(skip)]` or `#[command(external_subcommand)]`. A variant with
-   `#[command(flatten)]` puts the commands of its enum at this level.
+   `#[command(flatten)]` puts the commands of its enum at this level; each
+   flattened enum is on the path (step 8) before the commands of the level
+   are walked. A flattened enum that the map does not find gives the same
+   entry, at the field.
 5. The **name of a variant** is the literal of `name = "..."` in its
    `#[command]` attribute. Else it is the name of the variant in the case of
    `rename_all = "..."` of the enum, or kebab-case when there is none. The
@@ -178,12 +184,14 @@ Gives `MCP tool find_product` and `MCP tool place_order`.
 7. An entry point is each command with no subcommands, and each command
    whose subcommand field is an `Option<…>`. A root with no subcommands is
    one entry point.
-8. Stop at a command whose enum is already on the path from the root.
+8. An enum that is already on the path from the root is not walked
+   again; step 7 decides if its command is an entry point.
 
 **Label:** the names from the root to the command, with one space between
 them. **Interface type:** `cli`. **Place:** the line of the variant, or of
-the struct for a root. **Owner:** the deepest part that contains that
-place.
+the struct for a root. The place of a field is the line of its name (of
+the first name of its type for a field with no name). **Owner:** the
+deepest part that contains that place.
 
 **Does not match:** the builder style (`Command::new(...)`): the entry
 `clap commands made with the builder API` says so. A `name` that is not a
@@ -207,7 +215,8 @@ Gives `CLI jobs-cli orders export`, `CLI jobs-cli orders list-open`,
 
 **Matches:** a function with the attribute `#[tauri::command]` or
 `#[tauri::command(...)]`; or with `#[command]` / `#[command(...)]` when the
-same file has a `use` item that imports `tauri::command`.
+same file has a `use` item that imports `tauri::command` with no other
+name (`use tauri::command as cmd;` does not count).
 
 **Label:** `command <name of the function without r#>`. **Interface
 type:** `desktop`. **Place:** the line of the attribute.

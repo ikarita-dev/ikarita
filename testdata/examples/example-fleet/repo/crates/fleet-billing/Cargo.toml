@@ -1,0 +1,14 @@
+[package]
+name = "fleet-billing"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+fleet-orders = { path = "../fleet-orders" }
+fleet-domain = { path = "../fleet-domain" }
+fleet-storage = { path = "../fleet-storage" }
+fleet-events = { path = "../fleet-events" }
+fleet-errors = { path = "../fleet-errors" }
+fleet-types = { path = "../fleet-types" }
+worker = "0.6"

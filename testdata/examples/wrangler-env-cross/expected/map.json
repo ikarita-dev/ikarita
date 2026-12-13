@@ -25,7 +25,17 @@
       "tags": [
         "worker"
       ],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "worker",
+          "label": "fetch",
+          "pattern": "worker-event",
+          "place": {
+            "path": "workers/a/src/lib.rs",
+            "line": 5
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "workers/a/src/lib.rs",

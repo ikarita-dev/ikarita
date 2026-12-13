@@ -43,6 +43,7 @@ fn package(folder: &str, imports: &[&str], broken: &[&str], second: &[&str]) -> 
         content: vec![("x.go".to_owned(), file)],
         broken: texts(broken),
         second: texts(second),
+        pattern_entries: Vec::new(),
     }
 }
 

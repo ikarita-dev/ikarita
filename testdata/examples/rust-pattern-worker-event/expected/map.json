@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:stock-worker",
+      "kind": "crate",
+      "label": "stock-worker",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "The Worker that keeps the stock of the shop.",
+        "docComment": {
+          "text": "The Worker that keeps the stock of the shop.",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [
+        {
+          "interface": "worker",
+          "label": "fetch",
+          "pattern": "worker-event",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 12
+          }
+        },
+        {
+          "interface": "worker",
+          "label": "queue",
+          "pattern": "worker-event",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 34
+          }
+        },
+        {
+          "interface": "worker",
+          "label": "scheduled",
+          "pattern": "worker-event",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 28
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "src/lib.rs",
+        "wrangler.toml"
+      ]
+    },
+    {
+      "name": "kv:STOCK",
+      "kind": "kv",
+      "label": "STOCK",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "STOCK"
+        },
+        {
+          "name": "worker",
+          "value": "stock-worker"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "queue:stock-updates",
+      "kind": "queue",
+      "label": "stock-updates",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "queue-name",
+          "value": "stock-updates"
+        },
+        {
+          "name": "consumer",
+          "value": "stock-worker"
+        },
+        {
+          "name": "worker",
+          "value": "stock-worker"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:stock-worker",
+      "to": "kv:STOCK",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 22
+          },
+          "name": "STOCK"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "binding names that are not a string literal",
+      "place": {
+        "path": "src/lib.rs",
+        "line": 30
+      }
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "relations between a Worker and the queue that it consumes",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 10
+      }
+    },
+    {
+      "text": "routes of worker::Router",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[package]
+name = "fleet-admin"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+fleet-drivers = { path = "../fleet-drivers" }
+fleet-vehicles = { path = "../fleet-vehicles" }
+fleet-orders = { path = "../fleet-orders" }
+fleet-billing = { path = "../fleet-billing" }
+fleet-auth = { path = "../fleet-auth" }
+fleet-domain = { path = "../fleet-domain" }
+fleet-http-kit = { path = "../fleet-http-kit" }
+fleet-config = { path = "../fleet-config" }
+fleet-types = { path = "../fleet-types" }
+fleet-errors = { path = "../fleet-errors" }
+tauri = { version = "2", features = [] }

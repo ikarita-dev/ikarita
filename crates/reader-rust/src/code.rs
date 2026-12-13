@@ -98,7 +98,7 @@ struct Collector {
 }
 
 /// The attributes of an item, for the test of a test item.
-fn item_attrs(item: &Item) -> &[Attribute] {
+pub(crate) fn item_attrs(item: &Item) -> &[Attribute] {
     match item {
         Item::Const(item) => &item.attrs,
         Item::Enum(item) => &item.attrs,
@@ -119,7 +119,7 @@ fn item_attrs(item: &Item) -> &[Attribute] {
     }
 }
 
-fn impl_item_attrs(item: &ImplItem) -> &[Attribute] {
+pub(crate) fn impl_item_attrs(item: &ImplItem) -> &[Attribute] {
     match item {
         ImplItem::Const(item) => &item.attrs,
         ImplItem::Fn(item) => &item.attrs,
@@ -129,7 +129,7 @@ fn impl_item_attrs(item: &ImplItem) -> &[Attribute] {
     }
 }
 
-fn trait_item_attrs(item: &TraitItem) -> &[Attribute] {
+pub(crate) fn trait_item_attrs(item: &TraitItem) -> &[Attribute] {
     match item {
         TraitItem::Const(item) => &item.attrs,
         TraitItem::Fn(item) => &item.attrs,
@@ -240,7 +240,12 @@ impl<'ast> Visit<'ast> for Collector {
 /// The paths of a `use` tree (04c): `use a::{b, c::d, self};` gives
 /// `a::b`, `a::c::d` and `a`; `use a::b::*;` gives `a::b`; `use a::b as
 /// c;` gives `a::b`. The line of a path is the line of its last name.
-fn expand(tree: &UseTree, leading_colon: bool, prefix: &mut Vec<String>, out: &mut Vec<UsePath>) {
+pub(crate) fn expand(
+    tree: &UseTree,
+    leading_colon: bool,
+    prefix: &mut Vec<String>,
+    out: &mut Vec<UsePath>,
+) {
     let mut push = |segments: Vec<String>, alias: Option<String>, at: usize| {
         if !segments.is_empty() {
             out.push(UsePath {

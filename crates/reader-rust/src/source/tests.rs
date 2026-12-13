@@ -42,3 +42,24 @@ fn a_file_over_the_limit_is_not_parsed_and_not_scanned() {
     assert!(file.syntax_error);
     assert!(file.items.is_empty());
 }
+
+#[test]
+fn a_syntax_tree_is_kept_only_while_the_reader_asks_for_it() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../testdata/examples/rust-pattern-axum-route/repo/crates/api");
+    let mut sources = Sources::new(root);
+    sources.get("src/lib.rs");
+    assert_eq!(sources.kept(), 0);
+    sources.keep_syntax(true);
+    sources.get("src/routes/mod.rs");
+    sources.get("src/routes/admin.rs");
+    assert_eq!(sources.kept(), 2);
+    // A kept tree is taken; a file parsed before is parsed again.
+    assert!(sources.take_syntax("src/routes/mod.rs").is_some());
+    assert!(sources.take_syntax("src/lib.rs").is_some());
+    assert_eq!(sources.kept(), 1);
+    sources.keep_syntax(false);
+    assert_eq!(sources.kept(), 0);
+    sources.get("src/routes/orders.rs");
+    assert_eq!(sources.kept(), 0);
+}

@@ -1,0 +1,13 @@
+[package]
+name = "fleet-notifications"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+fleet-events = { path = "../fleet-events" }
+fleet-domain = { path = "../fleet-domain" }
+fleet-http-kit = { path = "../fleet-http-kit" }
+fleet-config = { path = "../fleet-config" }
+fleet-errors = { path = "../fleet-errors" }
+fleet-types = { path = "../fleet-types" }

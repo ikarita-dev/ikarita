@@ -258,7 +258,7 @@ fn deep_modules_with_many_paths_finish_fast() {
         &[],
     )];
     let started = std::time::Instant::now();
-    let found = crate::stack::on_large_stack(move || {
+    let found = ikarita_model::on_large_stack("test", crate::stack::STACK, move || {
         facts_of(&crates, &[("app/src/lib.rs", text.as_str())]).0
     })
     .expect("the thread starts");

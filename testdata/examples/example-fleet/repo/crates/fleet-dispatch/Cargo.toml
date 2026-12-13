@@ -1,0 +1,22 @@
+[package]
+name = "fleet-dispatch"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+fleet-routing = { path = "../fleet-routing" }
+fleet-tracking = { path = "../fleet-tracking" }
+fleet-drivers = { path = "../fleet-drivers" }
+fleet-vehicles = { path = "../fleet-vehicles" }
+fleet-orders = { path = "../fleet-orders" }
+fleet-events = { path = "../fleet-events" }
+fleet-geo = { path = "../fleet-geo" }
+fleet-telemetry = { path = "../fleet-telemetry" }
+fleet-config = { path = "../fleet-config" }
+fleet-errors = { path = "../fleet-errors" }
+fleet-types = { path = "../fleet-types" }
+worker = "0.6"

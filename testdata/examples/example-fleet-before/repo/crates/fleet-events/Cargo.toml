@@ -1,0 +1,12 @@
+[package]
+name = "fleet-events"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+fleet-domain = { path = "../fleet-domain" }
+fleet-types = { path = "../fleet-types" }
+fleet-errors = { path = "../fleet-errors" }
+fleet-telemetry = { path = "../fleet-telemetry" }
+worker = "0.6"

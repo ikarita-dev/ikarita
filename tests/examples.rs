@@ -7,6 +7,7 @@
 
 /// The modules of this test, in the folder `tests/examples/`.
 mod examples {
+    pub mod fleet;
     pub mod harness;
     pub mod shop;
     pub mod shop_join;

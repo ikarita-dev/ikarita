@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T15:58:30+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -40,6 +40,10 @@ core joins, sorts and draws (D76).
   of that grammar (`import_spec`, `call_expression`, `composite_literal`,
   …).
 - A parse is a parse only: no type-check (D25).
+- The reader parses the files and runs the patterns on a thread with a
+  stack of 256 MiB of virtual memory. tree-sitter parses with a stack of
+  its own, and the reader walks a tree with a cursor, not by recursion, so
+  the large stack is only a margin for the code of the libraries.
 - A file **does not parse** when it is not valid UTF-8, or when the root
   node of its tree has an error (`has_error()`). Such a file gives no fact
   from its content (see "A file that does not parse").

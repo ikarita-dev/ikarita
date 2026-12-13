@@ -1,0 +1,1780 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:shop-admin",
+      "kind": "crate",
+      "label": "shop-admin",
+      "parent": null,
+      "outputs": [
+        "desktop-app"
+      ],
+      "description": {
+        "summary": "The desktop app for the staff of the shop.",
+        "docComment": {
+          "text": "The desktop app for the staff of the shop.\n\nThe window shows the orders and the stock, and lets the staff change\nthe price of a product.",
+          "place": {
+            "path": "crates/shop-admin/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 4
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "askama",
+        "tauri"
+      ],
+      "entryPoints": [
+        {
+          "interface": "desktop",
+          "label": "command list_orders",
+          "pattern": "tauri-command",
+          "place": {
+            "path": "crates/shop-admin/src/main.rs",
+            "line": 4
+          }
+        },
+        {
+          "interface": "desktop",
+          "label": "command set_price",
+          "pattern": "tauri-command",
+          "place": {
+            "path": "crates/shop-admin/src/main.rs",
+            "line": 10
+          }
+        }
+      ],
+      "pages": [
+        {
+          "label": "pages/orders.html",
+          "pattern": "askama-template",
+          "place": {
+            "path": "crates/shop-admin/src/lib.rs",
+            "line": 10
+          }
+        },
+        {
+          "label": "pages/stock.html",
+          "pattern": "askama-template",
+          "place": {
+            "path": "crates/shop-admin/src/lib.rs",
+            "line": 17
+          }
+        }
+      ],
+      "code": {
+        "path": "crates/shop-admin/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-admin/Cargo.toml",
+        "crates/shop-admin/src/lib.rs",
+        "crates/shop-admin/src/main.rs",
+        "crates/shop-admin/tauri.conf.json",
+        "crates/shop-admin/templates/pages/orders.html",
+        "crates/shop-admin/templates/pages/stock.html"
+      ]
+    },
+    {
+      "name": "crate:shop-api",
+      "kind": "crate",
+      "label": "shop-api",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "The public API of the shop.",
+        "docComment": {
+          "text": "The public API of the shop. It answers each request from the web shop\nand from agents, checks who the caller is, and gives the work to\n`shop-core`.\n\n# Bindings\n\nThe Worker reads the bucket `FILES`.",
+          "place": {
+            "path": "crates/shop-api/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 7
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "axum",
+        "rmcp",
+        "worker"
+      ],
+      "entryPoints": [
+        {
+          "interface": "worker",
+          "label": "fetch",
+          "pattern": "worker-event",
+          "place": {
+            "path": "crates/shop-api/src/lib.rs",
+            "line": 31
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-api/Cargo.toml",
+        "crates/shop-api/src/lib.rs",
+        "crates/shop-api/wrangler.toml"
+      ]
+    },
+    {
+      "name": "crate:shop-cli",
+      "kind": "crate",
+      "label": "shop-cli",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The command-line tool of the shop.",
+        "docComment": {
+          "text": "The command-line tool of the shop.",
+          "place": {
+            "path": "crates/shop-cli/src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "clap"
+      ],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "shop export",
+          "pattern": "clap-command",
+          "place": {
+            "path": "crates/shop-cli/src/main.rs",
+            "line": 17
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "shop import",
+          "pattern": "clap-command",
+          "place": {
+            "path": "crates/shop-cli/src/main.rs",
+            "line": 22
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-cli/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-cli/Cargo.toml",
+        "crates/shop-cli/src/main.rs"
+      ]
+    },
+    {
+      "name": "crate:shop-core",
+      "kind": "crate",
+      "label": "shop-core",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The rules of the shop: what an order is, how a price is calculated, and when a product is in stock.",
+        "docComment": {
+          "text": "The rules of the shop: what an order is, how a price is calculated, and\nwhen a product is in stock. It has no knowledge of HTTP or of the database.",
+          "place": {
+            "path": "crates/shop-core/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 2
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-core/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-core/Cargo.toml",
+        "crates/shop-core/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:shop-notify",
+      "kind": "crate",
+      "label": "shop-notify",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-notify/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-notify/Cargo.toml",
+        "crates/shop-notify/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:shop-store",
+      "kind": "crate",
+      "label": "shop-store",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Reads and writes orders, products and files.",
+        "docComment": {
+          "text": "Reads and writes orders, products and files. It is the only crate that\nknows the tables of the database.",
+          "place": {
+            "path": "crates/shop-store/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 2
+        },
+        "cargoDescription": {
+          "text": "Reads and writes orders, products and files.",
+          "place": {
+            "path": "crates/shop-store/Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-store/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-store/Cargo.toml",
+        "crates/shop-store/src/lib.rs"
+      ]
+    },
+    {
+      "name": "d1:shop-production",
+      "kind": "d1",
+      "label": "shop-production",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "DB"
+        },
+        {
+          "name": "database-name",
+          "value": "shop-production"
+        },
+        {
+          "name": "environment",
+          "value": "staging: shop-staging"
+        },
+        {
+          "name": "worker",
+          "value": "shop-api"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "crates/shop-api/wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/wrangler.toml",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "go-module:tools/sync",
+      "kind": "go-module",
+      "label": "tools/sync",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Package sync copies the product list of the supplier into the shop each night.",
+        "docComment": {
+          "text": "Package sync copies the product list of the supplier into the shop each night.",
+          "place": {
+            "path": "tools/sync/sync.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/sync/go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/sync/go.mod"
+      ]
+    },
+    {
+      "name": "go-package:tools/sync",
+      "kind": "go-package",
+      "label": ".",
+      "parent": "go-module:tools/sync",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package sync copies the product list of the supplier into the shop each night.",
+        "docComment": {
+          "text": "Package sync copies the product list of the supplier into the shop each night.",
+          "place": {
+            "path": "tools/sync/sync.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/sync/sync.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/sync/sync.go"
+      ]
+    },
+    {
+      "name": "go-package:tools/sync/cmd/sync",
+      "kind": "go-package",
+      "label": "cmd/sync",
+      "parent": "go-module:tools/sync",
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Command sync runs the copy of the product list of the supplier, each night.",
+        "docComment": {
+          "text": "Command sync runs the copy of the product list of the supplier, each night.",
+          "place": {
+            "path": "tools/sync/cmd/sync/main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "cobra"
+      ],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "sync",
+          "pattern": "cobra-command",
+          "place": {
+            "path": "tools/sync/cmd/sync/main.go",
+            "line": 14
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "tools/sync/cmd/sync/main.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/sync/cmd/sync/main.go"
+      ]
+    },
+    {
+      "name": "go-package:tools/sync/internal/diff",
+      "kind": "go-package",
+      "label": "internal/diff",
+      "parent": "go-module:tools/sync",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package diff compares the product list of the shop with the list of the supplier.",
+        "docComment": {
+          "text": "Package diff compares the product list of the shop with the list of the supplier.",
+          "place": {
+            "path": "tools/sync/internal/diff/diff.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/sync/internal/diff/diff.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/sync/internal/diff/diff.go"
+      ]
+    },
+    {
+      "name": "go-package:tools/sync/internal/shopapi",
+      "kind": "go-package",
+      "label": "internal/shopapi",
+      "parent": "go-module:tools/sync",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/sync/internal/shopapi/client.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/sync/internal/shopapi/client.go"
+      ]
+    },
+    {
+      "name": "go-package:tools/sync/internal/supplier",
+      "kind": "go-package",
+      "label": "internal/supplier",
+      "parent": "go-module:tools/sync",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package supplier reads the product list of the supplier.",
+        "docComment": {
+          "text": "Package supplier reads the product list of the supplier.",
+          "place": {
+            "path": "tools/sync/internal/supplier/supplier.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/sync/internal/supplier/supplier.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/sync/internal/supplier/supplier.go"
+      ]
+    },
+    {
+      "name": "module:shop-api::auth",
+      "kind": "module",
+      "label": "auth",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": {
+        "summary": "Checks the token of a caller and says if the caller is a customer, a staff member or an agent.",
+        "docComment": {
+          "text": "Checks the token of a caller and says if the caller is a customer, a staff member or an agent.",
+          "place": {
+            "path": "crates/shop-api/src/auth.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/auth.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-api/src/auth.rs"
+      ]
+    },
+    {
+      "name": "module:shop-api::error",
+      "kind": "module",
+      "label": "error",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": {
+        "summary": "The one error type of the API, and how each error becomes an HTTP answer.",
+        "docComment": {
+          "text": "The one error type of the API, and how each error becomes an HTTP answer.",
+          "place": {
+            "path": "crates/shop-api/src/error.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/error.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-api/src/error.rs"
+      ]
+    },
+    {
+      "name": "module:shop-api::mcp",
+      "kind": "module",
+      "label": "mcp",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": {
+        "summary": "The MCP server.",
+        "docComment": {
+          "text": "The MCP server.",
+          "place": {
+            "path": "crates/shop-api/src/mcp.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "mcp",
+          "label": "tool find_product",
+          "pattern": "rmcp-tool",
+          "place": {
+            "path": "crates/shop-api/src/mcp.rs",
+            "line": 31
+          }
+        },
+        {
+          "interface": "mcp",
+          "label": "tool place_order",
+          "pattern": "rmcp-tool",
+          "place": {
+            "path": "crates/shop-api/src/mcp.rs",
+            "line": 58
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/mcp.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-api/src/mcp.rs"
+      ]
+    },
+    {
+      "name": "module:shop-api::routes",
+      "kind": "module",
+      "label": "routes",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": {
+        "summary": "The HTTP routes.",
+        "docComment": {
+          "text": "The HTTP routes.",
+          "place": {
+            "path": "crates/shop-api/src/routes/mod.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/routes/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-api/src/routes/mod.rs"
+      ]
+    },
+    {
+      "name": "module:shop-api::routes::orders",
+      "kind": "module",
+      "label": "orders",
+      "parent": "module:shop-api::routes",
+      "outputs": [],
+      "description": {
+        "summary": "The routes to place an order and to read an order.",
+        "docComment": {
+          "text": "The routes to place an order and to read an order.",
+          "place": {
+            "path": "crates/shop-api/src/routes/orders.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /orders/{id}",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/shop-api/src/routes/orders.rs",
+            "line": 52
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /orders",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/shop-api/src/routes/orders.rs",
+            "line": 24
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/routes/orders.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-api/src/routes/orders.rs"
+      ]
+    },
+    {
+      "name": "module:shop-api::routes::products",
+      "kind": "module",
+      "label": "products",
+      "parent": "module:shop-api::routes",
+      "outputs": [],
+      "description": {
+        "summary": "The routes of the product list, with the pictures of the bucket.",
+        "docComment": {
+          "text": "The routes of the product list, with the pictures of the bucket.",
+          "place": {
+            "path": "crates/shop-api/src/routes/products.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /products",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/shop-api/src/routes/products.rs",
+            "line": 18
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/routes/products.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-api/src/routes/products.rs"
+      ]
+    },
+    {
+      "name": "module:shop-api::routes::refunds",
+      "kind": "module",
+      "label": "refunds",
+      "parent": "module:shop-api::routes",
+      "outputs": [],
+      "description": {
+        "summary": "The route to refund an order, for the staff of the shop.",
+        "docComment": {
+          "text": "The route to refund an order, for the staff of the shop.",
+          "place": {
+            "path": "crates/shop-api/src/routes/refunds.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "POST /orders/{id}/refund",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/shop-api/src/routes/refunds.rs",
+            "line": 12
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/routes/refunds.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-api/src/routes/refunds.rs"
+      ]
+    },
+    {
+      "name": "module:shop-api::state",
+      "kind": "module",
+      "label": "state",
+      "parent": "crate:shop-api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/state.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-api/src/state.rs"
+      ]
+    },
+    {
+      "name": "module:shop-core::money",
+      "kind": "module",
+      "label": "money",
+      "parent": "crate:shop-core",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-core/src/money.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-core/src/money.rs"
+      ]
+    },
+    {
+      "name": "module:shop-core::order",
+      "kind": "module",
+      "label": "order",
+      "parent": "crate:shop-core",
+      "outputs": [],
+      "description": {
+        "summary": "What an order is: the lines of products that a customer buys, and the state of the order.",
+        "docComment": {
+          "text": "What an order is: the lines of products that a customer buys, and the state of the order.",
+          "place": {
+            "path": "crates/shop-core/src/order.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-core/src/order.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-core/src/order.rs"
+      ]
+    },
+    {
+      "name": "module:shop-core::pricing",
+      "kind": "module",
+      "label": "pricing",
+      "parent": "crate:shop-core",
+      "outputs": [],
+      "description": {
+        "summary": "How a price is calculated: the price of each line of an order, with the discount for a large quantity.",
+        "docComment": {
+          "text": "How a price is calculated: the price of each line of an order, with the discount for a large quantity.",
+          "place": {
+            "path": "crates/shop-core/src/pricing.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-core/src/pricing.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-core/src/pricing.rs"
+      ]
+    },
+    {
+      "name": "module:shop-core::product",
+      "kind": "module",
+      "label": "product",
+      "parent": "crate:shop-core",
+      "outputs": [],
+      "description": {
+        "summary": "What a product is: its name, its unit price and its picture.",
+        "docComment": {
+          "text": "What a product is: its name, its unit price and its picture.",
+          "place": {
+            "path": "crates/shop-core/src/product.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-core/src/product.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-core/src/product.rs"
+      ]
+    },
+    {
+      "name": "module:shop-core::stock",
+      "kind": "module",
+      "label": "stock",
+      "parent": "crate:shop-core",
+      "outputs": [],
+      "description": {
+        "summary": "When a product is in stock: the count of each product, and the rule for an order.",
+        "docComment": {
+          "text": "When a product is in stock: the count of each product, and the rule for an order.",
+          "place": {
+            "path": "crates/shop-core/src/stock.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-core/src/stock.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-core/src/stock.rs"
+      ]
+    },
+    {
+      "name": "module:shop-store::files",
+      "kind": "module",
+      "label": "files",
+      "parent": "crate:shop-store",
+      "outputs": [],
+      "description": {
+        "summary": "Reads and writes the files of the bucket.",
+        "docComment": {
+          "text": "Reads and writes the files of the bucket.",
+          "place": {
+            "path": "crates/shop-store/src/lib.rs",
+            "line": 11
+          },
+          "lastLine": 11
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-store/src/lib.rs",
+        "line": 10
+      },
+      "span": {
+        "path": "crates/shop-store/src/lib.rs",
+        "firstLine": 10,
+        "lastLine": 24
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-store::migrate",
+      "kind": "module",
+      "label": "migrate",
+      "parent": "crate:shop-store",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-store/src/migrate.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-store/src/migrate.rs"
+      ]
+    },
+    {
+      "name": "module:shop-store::orders",
+      "kind": "module",
+      "label": "orders",
+      "parent": "crate:shop-store",
+      "outputs": [],
+      "description": {
+        "summary": "Reads and writes the orders.",
+        "docComment": {
+          "text": "Reads and writes the orders.",
+          "place": {
+            "path": "crates/shop-store/src/orders.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-store/src/orders.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-store/src/orders.rs"
+      ]
+    },
+    {
+      "name": "module:shop-store::products",
+      "kind": "module",
+      "label": "products",
+      "parent": "crate:shop-store",
+      "outputs": [],
+      "description": {
+        "summary": "Reads and writes the products.",
+        "docComment": {
+          "text": "Reads and writes the products.",
+          "place": {
+            "path": "crates/shop-store/src/products.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-store/src/products.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-store/src/products.rs"
+      ]
+    },
+    {
+      "name": "r2:shop-files",
+      "kind": "r2",
+      "label": "shop-files",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "FILES"
+        },
+        {
+          "name": "bucket-name",
+          "value": "shop-files"
+        },
+        {
+          "name": "environment",
+          "value": "staging"
+        },
+        {
+          "name": "worker",
+          "value": "shop-api"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "crates/shop-api/wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/wrangler.toml",
+        "line": 14
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:shop-admin",
+      "to": "crate:shop-core",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-admin/Cargo.toml",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:shop-admin",
+      "to": "crate:shop-store",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-admin/Cargo.toml",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:shop-api",
+      "to": "crate:shop-core",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-api/Cargo.toml",
+            "line": 12
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:shop-api",
+      "to": "crate:shop-notify",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-api/Cargo.toml",
+            "line": 13
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:shop-api",
+      "to": "crate:shop-store",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-api/Cargo.toml",
+            "line": 14
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:shop-api",
+      "to": "r2:shop-files",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/shop-api/src/lib.rs",
+            "line": 40
+          },
+          "name": "FILES"
+        }
+      ]
+    },
+    {
+      "from": "crate:shop-cli",
+      "to": "crate:shop-core",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-cli/Cargo.toml",
+            "line": 14
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:shop-cli",
+      "to": "crate:shop-store",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-cli/Cargo.toml",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:shop-notify",
+      "to": "crate:shop-core",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-notify/Cargo.toml",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:shop-store",
+      "to": "crate:shop-core",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-store/Cargo.toml",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:tools/sync/cmd/sync",
+      "to": "go-package:tools/sync",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "tools/sync/cmd/sync/main.go",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:tools/sync/cmd/sync",
+      "to": "go-package:tools/sync/internal/diff",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "tools/sync/cmd/sync/main.go",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:tools/sync/cmd/sync",
+      "to": "go-package:tools/sync/internal/shopapi",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "tools/sync/cmd/sync/main.go",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:tools/sync/cmd/sync",
+      "to": "go-package:tools/sync/internal/supplier",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "tools/sync/cmd/sync/main.go",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::auth",
+      "to": "module:shop-api::error",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/auth.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::auth",
+      "to": "module:shop-api::state",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/auth.rs",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::mcp",
+      "to": "crate:shop-core",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/mcp.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::mcp",
+      "to": "module:shop-api::auth",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/mcp.rs",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::mcp",
+      "to": "module:shop-api::error",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/mcp.rs",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::mcp",
+      "to": "module:shop-api::state",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/mcp.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::routes::orders",
+      "to": "crate:shop-core",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/routes/orders.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::routes::orders",
+      "to": "crate:shop-notify",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/routes/orders.rs",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::routes::orders",
+      "to": "module:shop-api::routes::products",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/routes/orders.rs",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::routes::products",
+      "to": "crate:shop-core",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/routes/products.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::routes::products",
+      "to": "r2:shop-files",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/shop-api/src/routes/products.rs",
+            "line": 25
+          },
+          "name": "FILES"
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::routes::refunds",
+      "to": "crate:shop-core",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/routes/refunds.rs",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::routes::refunds",
+      "to": "crate:shop-notify",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/routes/refunds.rs",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::routes::refunds",
+      "to": "module:shop-api::auth",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/routes/refunds.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::routes::refunds",
+      "to": "module:shop-api::error",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/routes/refunds.rs",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::routes::refunds",
+      "to": "module:shop-api::routes::orders",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/routes/refunds.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::routes::refunds",
+      "to": "module:shop-api::state",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/routes/refunds.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-api::state",
+      "to": "crate:shop-store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-api/src/state.rs",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-core::order",
+      "to": "module:shop-core::pricing",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-core/src/order.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-core::pricing",
+      "to": "module:shop-core::order",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-core/src/pricing.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-store::files",
+      "to": "r2:shop-files",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/shop-store/src/lib.rs",
+            "line": 15
+          },
+          "name": "FILES"
+        }
+      ]
+    },
+    {
+      "from": "module:shop-store::migrate",
+      "to": "d1:shop-production",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/shop-store/src/migrate.rs",
+            "line": 8
+          },
+          "name": "DB"
+        }
+      ]
+    },
+    {
+      "from": "module:shop-store::orders",
+      "to": "crate:shop-core",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/shop-store/src/orders.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:shop-store::orders",
+      "to": "d1:shop-production",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/shop-store/src/orders.rs",
+            "line": 14
+          },
+          "name": "DB"
+        }
+      ]
+    },
+    {
+      "from": "module:shop-store::products",
+      "to": "d1:shop-production",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/shop-store/src/products.rs",
+            "line": 12
+          },
+          "name": "DB"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Axum routes from .merge, .route_service, .nest_service and .fallback, and .nest prefixes across functions",
+      "place": null
+    },
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "clap commands made with the builder API",
+      "place": null
+    },
+    {
+      "text": "cobra command trees across Go packages",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "routes of worker::Router",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "whether a Tauri command is registered",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

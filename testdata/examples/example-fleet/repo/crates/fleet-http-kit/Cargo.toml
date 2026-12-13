@@ -1,0 +1,10 @@
+[package]
+name = "fleet-http-kit"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+fleet-errors = { path = "../fleet-errors" }
+fleet-telemetry = { path = "../fleet-telemetry" }
+fleet-config = { path = "../fleet-config" }

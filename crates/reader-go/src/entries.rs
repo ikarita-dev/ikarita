@@ -10,6 +10,7 @@ use ikarita_model::{NotLookedFor, Place};
 use crate::modules::Module;
 use crate::package::ReadPackage;
 use crate::paths::{file_name, folder_of, is_inside, is_skipped};
+use crate::patterns::is_library;
 use crate::tags::{CHI, COBRA, is_in_family};
 
 /// The entry of Go code that `GOOS=linux` and `GOARCH=amd64` exclude.
@@ -48,24 +49,20 @@ pub(crate) fn entries(
         return Vec::new();
     }
     let mut entries: Vec<NotLookedFor> = ALWAYS.iter().map(|text| entry(text, None)).collect();
-    let imports = |family: &str| {
+    let imports = |accept: &dyn Fn(&str) -> bool| {
         packages.iter().any(|package| {
             package
                 .content
                 .iter()
                 .flat_map(|(_, file)| &file.imports)
-                .any(|import| {
-                    import
-                        .path
-                        .as_deref()
-                        .is_some_and(|path| is_in_family(path, family))
-                })
+                .any(|import| import.path.as_deref().is_some_and(accept))
         })
     };
-    if imports(CHI) {
+    if imports(&|path| is_in_family(path, CHI)) {
         entries.push(entry(CHI_ROUTERS, None));
     }
-    if imports(COBRA) {
+    // cobra turns on only for its path, as its pattern (05c).
+    if imports(&|path| is_library(path, COBRA)) {
         entries.push(entry(COBRA_TREES, None));
     }
     for package in packages {

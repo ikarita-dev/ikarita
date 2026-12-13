@@ -1,0 +1,253 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:jobs-admin",
+      "kind": "crate",
+      "label": "jobs-admin",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The tool of the staff for the jobs.",
+        "docComment": {
+          "text": "The tool of the staff for the jobs.",
+          "place": {
+            "path": "jobs-admin/src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "clap"
+      ],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "admin",
+          "pattern": "clap-command",
+          "place": {
+            "path": "jobs-admin/src/main.rs",
+            "line": 12
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "jobs-admin",
+          "pattern": "clap-command",
+          "place": {
+            "path": "jobs-admin/src/bin/jobs-check.rs",
+            "line": 7
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "jobs-admin/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "jobs-admin/Cargo.toml",
+        "jobs-admin/src/bin/jobs-check.rs",
+        "jobs-admin/src/main.rs"
+      ]
+    },
+    {
+      "name": "crate:jobs-cli",
+      "kind": "crate",
+      "label": "jobs-cli",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The tool that runs the jobs of the shop.",
+        "docComment": {
+          "text": "The tool that runs the jobs of the shop.",
+          "place": {
+            "path": "jobs-cli/src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "clap"
+      ],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "jobs-cli orders export",
+          "pattern": "clap-command",
+          "place": {
+            "path": "jobs-cli/src/main.rs",
+            "line": 10
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "jobs-cli orders list-open",
+          "pattern": "clap-command",
+          "place": {
+            "path": "jobs-cli/src/main.rs",
+            "line": 10
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "jobs-cli sync",
+          "pattern": "clap-command",
+          "place": {
+            "path": "jobs-cli/src/main.rs",
+            "line": 8
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "jobs-cli/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "jobs-cli/Cargo.toml",
+        "jobs-cli/src/main.rs"
+      ]
+    },
+    {
+      "name": "module:jobs-admin::commands",
+      "kind": "module",
+      "label": "commands",
+      "parent": "crate:jobs-admin",
+      "outputs": [],
+      "description": {
+        "summary": "The commands of the tool of the staff.",
+        "docComment": {
+          "text": "The commands of the tool of the staff.",
+          "place": {
+            "path": "jobs-admin/src/commands.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "admin purge",
+          "pattern": "clap-command",
+          "place": {
+            "path": "jobs-admin/src/commands.rs",
+            "line": 13
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "admin queue pause",
+          "pattern": "clap-command",
+          "place": {
+            "path": "jobs-admin/src/commands.rs",
+            "line": 41
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "admin queue resume",
+          "pattern": "clap-command",
+          "place": {
+            "path": "jobs-admin/src/commands.rs",
+            "line": 42
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "admin run_now",
+          "pattern": "clap-command",
+          "place": {
+            "path": "jobs-admin/src/commands.rs",
+            "line": 10
+          }
+        },
+        {
+          "interface": "cli",
+          "label": "admin show-status",
+          "pattern": "clap-command",
+          "place": {
+            "path": "jobs-admin/src/commands.rs",
+            "line": 28
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "jobs-admin/src/commands.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "jobs-admin/src/commands.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "clap commands made with the builder API",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}
