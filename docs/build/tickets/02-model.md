@@ -3,11 +3,11 @@ type: Ticket
 title: "The model"
 description: "Builds the types of the map data, their JSON writer and reader, the stable names and the types of the reader boundary."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["01"]
 x-ikarita-milestone: "M1"
 tags: [ikarita, build, m1]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:41:40+09:00" }
 ---
 
 ## Question
@@ -49,7 +49,19 @@ None named in `16c`.
 
 ## Answer
 
-Not resolved yet.
+Resolved 2026-12-13, on the branch `feat/step-02-model`, merged into
+`feat/m1-map-and-check` after the review of the lead and of two review
+workers.
+
+- The types of the map data in `ikarita-model`, their JSON form, their
+  order and their checks (`Map::sort`, `Map::check`), the stable names
+  with a typed qualifier, and the types of the reader boundary and of the
+  command runner. 90 tests.
+- The JSON example of `02e` is written byte for byte, read back and
+  written again; the test reads the expected bytes from the spec file.
+- Spec correction in `03a`: a text sorts in byte order, and a machine
+  value in the order of its table; `SameStableName.places` holds the
+  `code` place of each part.
 
 ## Related
 

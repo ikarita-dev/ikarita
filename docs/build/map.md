@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:23:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:41:40+09:00" }
 ---
 
 ## Destination
@@ -81,6 +81,7 @@ steps, each one a ticket in `/build/tickets/`.
 <!-- one line per resolved ticket: the ticket title as a link, then a one-line gist -->
 
 - [The workspace](/build/tickets/01-workspace.md): the Cargo workspace, the rules of the code as tasks of `xtask`, `deny.toml` and the CI jobs `lint` and `test`; small corrections of `16a`, `16b` and `16d`.
+- [The model](/build/tickets/02-model.md): the types of the map data, their JSON form, order and checks, the stable names and the types of the reader boundary; one sort rule in `03a`.
 
 ## Not yet specified
 
