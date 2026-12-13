@@ -90,15 +90,10 @@ fn each_hostile_form_is_a_file_with_a_syntax_error_and_never_aborts() {
 }
 
 /// A chain of calls or of indexes is outside the count of the guard:
-/// `syn` parses it in a loop, and the release build walks a chain of 1.9
-/// million levels on the stack of the reader. A debug build has larger
-/// frames.
+/// `syn` parses it in a loop, and the reader walks a chain of 1.9 million
+/// levels on its stack.
 #[test]
-#[cfg_attr(
-    debug_assertions,
-    ignore = "the release build only: cargo test --release"
-)]
-fn a_long_postfix_chain_parses_in_the_release_build() {
+fn a_long_chain_of_calls_or_indexes_parses_on_the_stack_of_the_reader() {
     // A unit of two tokens fits 990 000 times in the limit of tokens.
     // (`?` and `.` add to the count.)
     for (unit, n) in [("()", 1_900_000), ("[0]", 990_000)] {

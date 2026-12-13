@@ -8,7 +8,7 @@
 //! A postfix chain (`f()()`, `a[0][0]`, `a.f().g()`, `a?`, `a.b`,
 //! `a.await`) is outside the claim: its receiver does not count as a
 //! level, because `syn` parses the chain in a loop (`trailer_helper`) and
-//! the release build holds a chain of 8 MiB (04b). Its arguments count.
+//! the reader holds a chain of 8 MiB (04b). Its arguments count.
 //!
 //! `FACTOR` is 4. See `guard::DEPTH` for the margin of the stack.
 

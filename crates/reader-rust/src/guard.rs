@@ -35,18 +35,15 @@ use proc_macro2::{TokenStream, TokenTree};
 
 use frames::{Guard, Last};
 
-/// The most nestings that a token can be inside. The differential test
-/// shows that the tree of `syn` has at most 4 times the count. Measured
-/// with `syn` 3.0.10 on the stack of 1 GiB (the parse, the walk of the
-/// reader and a visit of the whole tree), the lowest overflow is 165 000
-/// levels of nested generics in the release build, and 21 000 in a debug
-/// build. The release limit gives at most 80 000 levels (2 times below
-/// it); a debug build (tests, development) keeps 4 000 (1.3 times).
-pub(crate) const DEPTH: usize = if cfg!(debug_assertions) {
-    4_000
-} else {
-    20_000
-};
+/// The most nestings that a token can be inside, in each build. The
+/// differential test shows that the tree of `syn` has at most 4 times the
+/// count. Measured with `syn` 3.0.10 on the stack of 1 GiB (the parse, the
+/// walk of the reader and a visit of the whole tree), the lowest overflow
+/// is nested generics: 165 000 levels in the release build, 162 000 in
+/// the debug build (the root `Cargo.toml` optimizes `syn`, `proc-macro2`
+/// and the reader in it). The limit gives at most 80 000 levels: 2 times
+/// below both.
+pub(crate) const DEPTH: usize = 20_000;
 
 /// The most tokens of a file, groups included. The largest of 51 000 Rust
 /// files of public crates has 1 313 128 (a table of 7 MiB). `syn` needs

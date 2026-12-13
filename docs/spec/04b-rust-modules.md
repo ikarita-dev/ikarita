@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T08:11:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T08:18:04+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -181,20 +181,23 @@ come from the first target, in the order of the targets, that gives one.
   and with no space between them), the largest count times 4 is at least
   the depth of the tree of `syn`. A chain of calls or of indexes
   (`f()()`, `a[0][0]`) is outside this claim: `syn` parses it in a loop
-  (`trailer_helper`), and the release build walks a chain of 8 MiB (a
-  test walks 1 900 000 calls). Each token counts for the limit of
+  (`trailer_helper`), and the reader walks a chain of 8 MiB (a test
+  walks 1 900 000 calls). Each token counts for the limit of
   tokens, also each character of a joined operator and each part of a
   lifetime. A file whose count passes the limit, or that has more than
   **2 000 000** tokens (`syn` needs about 120 bytes for each token; the
   largest real file has 1 313 128), counts as a file with a syntax error
   (next section); the token scan of its modules still runs, on the same
   tokens, and does not read an attribute whose count passes the limit.
-  The limit is **20 000** in the release build and 4 000 in a debug
-  build. No file of 42 804 Rust files of public crates passes it (the
-  largest count is 1 400). Times 4, it is 2 times below the depth that
-  overflows the stack in the release build (measured with `syn` 3.0.10:
-  nested generics from 165 000, `impl Fn() ->` from 192 000, nested
-  modules from 205 000), and 1.3 times in a debug build (from 21 000).
+  The reader parses and walks on a thread with a stack of **1 GiB**, and
+  the limit is **20 000** in each build: the debug build (and the tests)
+  optimizes `syn`, `proc-macro2` and the reader (`opt-level = 3` in the
+  root `Cargo.toml`), so that a level of the tree takes the same stack as
+  in the release build. No file of 42 804 Rust files of public crates
+  passes it (the largest count is 1 400). Times 4, it is 2 times below
+  the depth that overflows the stack (measured with `syn` 3.0.10: nested
+  generics from 165 000 in the release build and 162 000 in the debug
+  build, `impl Fn() ->` from 192 000, nested modules from 205 000).
 - **A module deeper than 64 levels:** see "The module tree".
 
 ## A file with a syntax error
