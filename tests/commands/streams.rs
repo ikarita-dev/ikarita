@@ -145,19 +145,27 @@ fn a_closed_standard_output_stops_with_exit_2_and_no_message() {
 }
 
 /// On Linux, `map` and `check` give the same results in a network
-/// namespace with no network. A system that does not allow a namespace
-/// for the user skips the test with a note.
+/// namespace with no network (16b). In CI (`CI=true`) the test fails when
+/// the system gives no namespace to the user; elsewhere it writes a note
+/// that the log shows, and does not run.
 #[test]
 fn the_same_results_with_no_network() {
     if !cfg!(target_os = "linux") {
+        super::harness::note("the test with no network runs only on Linux");
         return;
     }
     let allowed = Command::new("unshare")
         .args(["--net", "--map-root-user", "true"])
+        .stderr(Stdio::null())
         .status()
         .is_ok_and(|status| status.success());
     if !allowed {
-        eprintln!("note: no network namespace for this user; the test did not run");
+        assert!(
+            std::env::var_os("CI").is_none_or(|value| value != "true"),
+            "CI gives no network namespace to the user: run \
+             \"sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0\" first (16b)"
+        );
+        super::harness::note("this system gives no network namespace to the user");
         return;
     }
     let repo = TestRepo::with_example("example-shop");

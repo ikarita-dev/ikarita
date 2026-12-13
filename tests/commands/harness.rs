@@ -261,3 +261,14 @@ pub fn make_writable(folder: &Path) {
 pub fn with_spec_version(text: &str) -> String {
     text.replace(env!("CARGO_PKG_VERSION"), "0.1.0")
 }
+
+/// A note on the standard error of the test process, which the test
+/// runner does not capture, so that a log of CI shows it: for a test
+/// that does not run on this system.
+pub fn note(text: &str) {
+    use std::io::Write;
+    let _ = writeln!(
+        std::io::stderr().lock(),
+        "note: {text}; the test did not run"
+    );
+}

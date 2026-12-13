@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T22:57:22+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -26,7 +26,14 @@ runs. The layout of the repository is in
   `--offline` and `go` with `GOPROXY=off`
   ([The command runner](/spec/03e-command-runner.md)). On Linux, the tests
   of the commands also run in a network namespace with no network
-  ([The commands: tests](/spec/10e-commands-tests.md)).
+  ([The commands: tests](/spec/10e-commands-tests.md)), made by
+  `unshare --net --map-root-user`. Ubuntu 24.04 does not allow such a
+  namespace for a user (AppArmor), so each Linux job of CI that runs the
+  tests of the commands first runs
+  `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`. With
+  `CI=true`, the test fails when it cannot make the namespace. Elsewhere
+  (macOS, or a Linux that does not allow it) it does not run, and it
+  writes a note to standard error that the log of the test shows.
 - A test that needs git makes a repository in a new temporary folder
   outside the repository of ikarita, with `GIT_CONFIG_GLOBAL=/dev/null`,
   `GIT_CONFIG_NOSYSTEM=1`, a fixed author and committer and fixed dates,
