@@ -8,13 +8,17 @@
 use std::collections::{BTreeSet, HashSet};
 use std::rc::Rc;
 
-use ikarita_model::{NotLookedFor, Place, Span, Text};
+use ikarita_model::{NotLookedFor, Place, Span};
 
 use crate::code::ScopeCode;
 use crate::docs::module_description;
 use crate::module_ids::{ModuleIds, ROOT};
 use crate::resolve::{FileContext, module_file};
 use crate::source::{ModItem, SourceFile, Sources};
+
+mod found;
+
+pub(crate) use found::{Occurrence, Scope};
 
 /// The entry for a `mod x;` item with no file (04b).
 pub(crate) const NO_FILE: &str = "Rust modules with no file";
@@ -28,41 +32,6 @@ pub(crate) const MODULE_DEPTH: usize = 64;
 
 /// The entry for a module below the deepest level (04b).
 pub(crate) const TOO_DEEP: &str = "Rust modules deeper than 64 levels";
-
-/// One `mod` item that is a module.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub(crate) struct Occurrence {
-    /// The number of the module path, from the root of the target.
-    pub module: usize,
-    pub code: Place,
-    /// The lines of a module written inside a file.
-    pub span: Option<Span>,
-    /// The file of a module in its own file.
-    pub file: Option<String>,
-    /// The file that holds the `mod` item.
-    pub holder: String,
-    /// The module folder of the file; `None` for a module written inside a
-    /// file, or a file that a `#[path]` attribute gave.
-    pub folder: Option<String>,
-    pub description: Option<Text>,
-}
-
-/// One scope of code that the walk visits, with its module path in the
-/// target: the code of a file, or of the body of an inline module.
-pub(crate) struct Scope {
-    /// The number of the module path.
-    pub module: usize,
-    /// The file that holds the code.
-    pub file: String,
-    code: Rc<ScopeCode>,
-}
-
-impl Scope {
-    /// The code of the scope.
-    pub(crate) fn code(&self) -> &ScopeCode {
-        &self.code
-    }
-}
 
 /// The folder names of the inline modules around the items of a frame,
 /// the innermost first, shared between the frames.

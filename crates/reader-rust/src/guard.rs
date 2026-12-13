@@ -33,6 +33,7 @@
 //! of them, and far above real code.
 
 mod frames;
+mod punct;
 
 use proc_macro2::{TokenStream, TokenTree};
 
@@ -74,7 +75,7 @@ pub(crate) fn too_deep_tokens<'a>(tokens: impl Iterator<Item = TokenTree> + 'a) 
                 }
                 guard.set_last(Last::Literal);
             }
-            TokenTree::Punct(punct) => frames::punct(&mut guard, &punct),
+            TokenTree::Punct(punct) => punct::punct(&mut guard, &punct),
         }
         if guard.depth > DEPTH {
             return true;

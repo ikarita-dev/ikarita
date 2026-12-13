@@ -1,3 +1,5 @@
+use ikarita_model::Text;
+
 use super::*;
 
 /// One occurrence with its module path written out, for the tests.
