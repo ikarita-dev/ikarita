@@ -111,3 +111,9 @@ fn each_hostile_form_under_the_limit_passes() {
         assert!(!deep(&text), "{}", &text[..60.min(text.len())]);
     }
 }
+
+#[test]
+fn a_file_with_too_many_tokens_passes_the_limit() {
+    assert!(!deep(&"x?".repeat(TOKENS / 2)));
+    assert!(deep(&"x?".repeat(TOKENS / 2 + 1)));
+}

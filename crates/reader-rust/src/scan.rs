@@ -3,6 +3,7 @@
 //! of a top-level `mod name { … }`, with the attributes directly before
 //! them.
 
+use std::collections::VecDeque;
 use std::str::FromStr;
 
 use proc_macro2::{Delimiter, TokenStream, TokenTree};
@@ -17,12 +18,12 @@ use crate::source::{Body, ItemAttrs, ModItem, unraw};
 /// (for example a bracket that is not closed).
 pub(crate) fn mod_items(text: &str) -> Option<Vec<ModItem>> {
     let stream = TokenStream::from_str(text).ok()?;
-    Some(scan(stream, true))
+    Some(scan(stream.into_iter(), true))
 }
 
-/// The `mod` items of a token stream.
-pub(crate) fn mod_items_of(stream: TokenStream) -> Vec<ModItem> {
-    scan(stream, true)
+/// The `mod` items of the tokens of a file.
+pub(crate) fn mod_items_of(tokens: impl Iterator<Item = TokenTree>) -> Vec<ModItem> {
+    scan(tokens, true)
 }
 
 /// The attributes and the visibility that are before a `mod` item.
@@ -32,15 +33,46 @@ struct Before {
     first_line: Option<u32>,
 }
 
-fn scan(stream: TokenStream, top: bool) -> Vec<ModItem> {
-    let trees: Vec<TokenTree> = stream.into_iter().collect();
+/// The tokens of a stream with a window of the next three: the scan
+/// never holds a copy of all the tokens of a large file.
+struct Window<I> {
+    tokens: I,
+    ahead: VecDeque<TokenTree>,
+}
+
+impl<I: Iterator<Item = TokenTree>> Window<I> {
+    /// The next tokens, at most three.
+    fn next_three(&mut self) -> &[TokenTree] {
+        while self.ahead.len() < 3 {
+            let Some(token) = self.tokens.next() else {
+                break;
+            };
+            self.ahead.push_back(token);
+        }
+        self.ahead.make_contiguous()
+    }
+
+    fn advance(&mut self, count: usize) {
+        self.ahead.drain(..count.min(self.ahead.len()));
+    }
+}
+
+fn scan(tokens: impl Iterator<Item = TokenTree>, top: bool) -> Vec<ModItem> {
+    let mut window = Window {
+        tokens,
+        ahead: VecDeque::new(),
+    };
     let mut items = Vec::new();
     let mut before = Before::default();
-    let mut at = 0;
-    while let Some(tree) = trees.get(at) {
+    loop {
+        let trees = window.next_three();
+        let Some(tree) = trees.first() else {
+            break;
+        };
+        let mut used = 1;
         match tree {
             TokenTree::Punct(punct) if punct.as_char() == '#' => {
-                if let Some(TokenTree::Group(group)) = trees.get(at + 1)
+                if let Some(TokenTree::Group(group)) = trees.get(1)
                     && group.delimiter() == Delimiter::Bracket
                 {
                     before
@@ -49,7 +81,7 @@ fn scan(stream: TokenStream, top: bool) -> Vec<ModItem> {
                     before
                         .attrs
                         .extend([tree.clone(), TokenTree::Group(group.clone())]);
-                    at += 2;
+                    window.advance(2);
                     continue;
                 }
                 before = Before::default();
@@ -58,16 +90,16 @@ fn scan(stream: TokenStream, top: bool) -> Vec<ModItem> {
                 before
                     .first_line
                     .get_or_insert(line(ident.span().start().line));
-                if let Some(TokenTree::Group(group)) = trees.get(at + 1)
+                if let Some(TokenTree::Group(group)) = trees.get(1)
                     && group.delimiter() == Delimiter::Parenthesis
                 {
-                    at += 1;
+                    used = 2;
                 }
             }
             TokenTree::Ident(ident) if ident == "mod" => {
-                if let Some((item, used)) = mod_item(&trees[at..], &before, top) {
+                if let Some((item, count)) = mod_item(trees, &before, top) {
                     items.push(item);
-                    at += used;
+                    window.advance(count);
                     before = Before::default();
                     continue;
                 }
@@ -75,7 +107,7 @@ fn scan(stream: TokenStream, top: bool) -> Vec<ModItem> {
             }
             _ => before = Before::default(),
         }
-        at += 1;
+        window.advance(used);
     }
     items
 }
@@ -90,7 +122,7 @@ fn mod_item(trees: &[TokenTree], before: &Before, top: bool) -> Option<(ModItem,
         TokenTree::Punct(punct) if punct.as_char() == ';' => None,
         TokenTree::Group(group) if group.delimiter() == Delimiter::Brace => Some(Body {
             items: if top {
-                scan(group.stream(), false)
+                scan(group.stream().into_iter(), false)
             } else {
                 Vec::new()
             },

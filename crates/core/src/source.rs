@@ -12,6 +12,17 @@ pub trait FileBytes: Sync {
     ///
     /// The error of the system when the file cannot be read.
     fn bytes(&self, path: &str) -> io::Result<Vec<u8>>;
+
+    /// A reader of the bytes of the file, for a hash that streams them, so
+    /// that a large file is never all in memory. The default reads all the
+    /// bytes with `bytes`.
+    ///
+    /// # Errors
+    ///
+    /// The error of the system when the file cannot be opened.
+    fn open(&self, path: &str) -> io::Result<Box<dyn io::Read + '_>> {
+        Ok(Box::new(io::Cursor::new(self.bytes(path)?)))
+    }
 }
 
 /// The files of a tree on the disk, under its absolute root folder.
@@ -31,5 +42,9 @@ impl DiskFiles {
 impl FileBytes for DiskFiles {
     fn bytes(&self, path: &str) -> io::Result<Vec<u8>> {
         std::fs::read(self.root.join(path))
+    }
+
+    fn open(&self, path: &str) -> io::Result<Box<dyn io::Read + '_>> {
+        Ok(Box::new(std::fs::File::open(self.root.join(path))?))
     }
 }

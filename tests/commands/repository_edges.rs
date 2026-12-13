@@ -1,6 +1,7 @@
-//! Repositories at the edges of the readers (audit M1, findings 6, 7 and
-//! 10): a root file that the map cannot read, a broken `Cargo.toml` under
-//! a workspace, and a `\` in a folder name.
+//! Repositories at the edges of the readers (audit M1, findings 6, 7, 10
+//! and 13): a root file that the map cannot read, a broken `Cargo.toml`
+//! under a workspace, a `\` in a folder name, and a Go file larger than
+//! 8 MiB.
 
 use std::fs;
 
@@ -102,4 +103,25 @@ fn a_backslash_in_a_folder_name_is_a_byte_of_the_name() {
     repo.commit_all();
     let ran = repo.run(&["check"]);
     assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+}
+
+/// A Go file that parses, padded with a comment to `size` bytes.
+fn go_file(size: usize) -> Vec<u8> {
+    let mut bytes = b"package g\n\nfunc F() {}\n// ".to_vec();
+    bytes.resize(size - 1, b'x');
+    bytes.push(b'\n');
+    bytes
+}
+
+#[test]
+fn a_go_file_larger_than_8_mib_does_not_parse() {
+    for (size, parses) in [(8 << 20, true), ((8 << 20) + 1, false)] {
+        let repo = TestRepo::new();
+        repo.write("go.mod", "module example.com/g\n\ngo 1.22\n");
+        repo.write_bytes("g.go", &go_file(size));
+        repo.commit_all();
+        let readme = mapped(&repo);
+        let entry = "- files with a syntax error\n  - [`g.go`](../../g.go)";
+        assert_eq!(readme.contains(entry), !parses, "{size}: {readme}");
+    }
 }

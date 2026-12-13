@@ -7,7 +7,7 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::str::FromStr;
 
-use proc_macro2::TokenStream;
+use proc_macro2::{TokenStream, TokenTree};
 
 use syn::{Attribute, Item, ItemMod, Visibility};
 
@@ -207,18 +207,23 @@ pub(crate) fn parse_full(bytes: &[u8]) -> (SourceFile, Option<syn::File>) {
     let Ok(tokens) = TokenStream::from_str(text) else {
         return broken();
     };
-    if guard::too_deep(tokens.clone()) {
-        // The token scan reads the same tokens: no second token stream.
+    // The guard reads the tokens one time. The top-level tokens that it
+    // read (at most `guard::TOKENS`) are kept for the token scan, with the
+    // tokens after them: no copy of the whole token list.
+    let mut rest = tokens.into_iter();
+    let mut read: Vec<TokenTree> = Vec::new();
+    let deep = guard::too_deep_tokens(rest.by_ref().inspect(|token| read.push(token.clone())));
+    if deep {
         let made = SourceFile {
             syntax_error: true,
             inner_docs: Vec::new(),
-            items: scan::mod_items_of(tokens),
+            items: scan::mod_items_of(read.into_iter().chain(rest)),
             code: Rc::default(),
         };
         return (made, None);
     }
     // `syn` makes its own tokens: these are not kept during the parse.
-    drop(tokens);
+    drop((read, rest));
     match syn::parse_file(text).ok() {
         Some(file) => {
             let made = SourceFile {

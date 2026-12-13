@@ -3,8 +3,7 @@
 
 use std::iter::Peekable;
 
-use proc_macro2::token_stream::IntoIter;
-use proc_macro2::{Delimiter, Group, Punct, Spacing, TokenStream, TokenTree};
+use proc_macro2::{Delimiter, Group, Punct, Spacing, TokenTree};
 
 /// The kind of a frame.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -47,10 +46,13 @@ pub(super) enum Last {
     Other,
 }
 
+/// The tokens of one level.
+pub(super) type Tokens<'a> = Peekable<Box<dyn Iterator<Item = TokenTree> + 'a>>;
+
 /// The tokens of one group, its frames (the first is the group) and its
 /// last token.
-pub(super) struct Level {
-    pub tokens: Peekable<IntoIter>,
+pub(super) struct Level<'a> {
+    pub tokens: Tokens<'a>,
     frames: Vec<Frame>,
     last: Last,
     /// After `#` or `#!`: the last token before it. The bracket group of
@@ -61,8 +63,8 @@ pub(super) struct Level {
 }
 
 /// The state of the guard.
-pub(super) struct Guard {
-    pub levels: Vec<Level>,
+pub(super) struct Guard<'a> {
+    pub levels: Vec<Level<'a>>,
     /// The sum of the weights of the open frames.
     pub depth: usize,
 }
@@ -78,19 +80,24 @@ const TAIL: [&str; 13] = [
     "=", "+=", "-=", "*=", "/=", "%=", "^=", "&=", "|=", "<<=", ">>=", "->", "@",
 ];
 
-impl Guard {
-    pub(super) fn new(stream: TokenStream) -> Self {
+impl<'a> Guard<'a> {
+    /// The guard of the tokens of a file.
+    pub(super) fn new(tokens: Box<dyn Iterator<Item = TokenTree> + 'a>) -> Self {
         let mut guard = Guard {
             levels: Vec::new(),
             depth: 0,
         };
-        guard.push_level(stream, None);
+        guard.push_level(tokens, None);
         guard
     }
 
-    fn push_level(&mut self, stream: TokenStream, restore: Option<Last>) {
+    fn push_level(
+        &mut self,
+        tokens: Box<dyn Iterator<Item = TokenTree> + 'a>,
+        restore: Option<Last>,
+    ) {
         self.levels.push(Level {
-            tokens: stream.into_iter().peekable(),
+            tokens: tokens.peekable(),
             frames: vec![Frame::new(Kind::Group)],
             last: Last::Other,
             attribute: None,
@@ -99,7 +106,7 @@ impl Guard {
         self.depth += 1;
     }
 
-    fn level(&mut self) -> Option<&mut Level> {
+    fn level(&mut self) -> Option<&mut Level<'a>> {
         self.levels.last_mut()
     }
 
@@ -128,7 +135,7 @@ impl Guard {
             let attribute = level.attribute.take();
             attribute.filter(|_| group.delimiter() == Delimiter::Bracket)
         });
-        self.push_level(group.stream(), restore);
+        self.push_level(Box::new(group.stream().into_iter()), restore);
     }
 
     /// The end of the tokens of a group: the group is an operand, except
@@ -246,7 +253,7 @@ impl Guard {
 
 /// The operator that starts with this punctuation, with the joined
 /// punctuation after it.
-fn operator(first: &Punct, tokens: &mut Peekable<IntoIter>) -> String {
+fn operator(first: &Punct, tokens: &mut Tokens) -> String {
     let mut operator = first.as_char().to_string();
     let mut spacing = first.spacing();
     while spacing == Spacing::Joint {

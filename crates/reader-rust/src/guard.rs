@@ -41,14 +41,30 @@ use frames::{Guard, Last};
 /// The most nestings that a token can be inside.
 pub(crate) const DEPTH: usize = 4_000;
 
-/// True when the tokens pass the limit: the file must not go to `syn`.
+/// The most tokens of a file, groups included. The largest of 51 000 Rust
+/// files of public crates has 1 313 128 (a table of 7 MiB). `syn` needs
+/// about 120 bytes for each token; 8 MiB of `?` are 8 million tokens.
+pub(crate) const TOKENS: usize = 2_000_000;
+
+/// True when the tokens pass a limit: the file must not go to `syn`.
 pub(crate) fn too_deep(stream: TokenStream) -> bool {
-    let mut guard = Guard::new(stream);
+    too_deep_tokens(stream.into_iter())
+}
+
+/// True when the top-level tokens of a file pass a limit. The guard
+/// stops at the first limit, so that the caller can read the rest.
+pub(crate) fn too_deep_tokens<'a>(tokens: impl Iterator<Item = TokenTree> + 'a) -> bool {
+    let mut guard = Guard::new(Box::new(tokens));
+    let mut count = 0usize;
     while let Some(level) = guard.levels.last_mut() {
         let Some(token) = level.tokens.next() else {
             guard.end_group();
             continue;
         };
+        count += 1;
+        if count > TOKENS {
+            return true;
+        }
         match token {
             TokenTree::Group(group) => guard.open_group(group),
             TokenTree::Ident(ident) => word(&mut guard, &ident.to_string()),

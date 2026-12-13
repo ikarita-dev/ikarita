@@ -1,7 +1,9 @@
 //! The hashes of 07a: the lines, the hash of a file, the Git LFS pointer
 //! and the hash of a span.
 
-use super::{Lines, file_hash, lfs_oid, lines, merge_ranges, sha256_hex, span_hash};
+use super::{
+    Lines, file_hash, file_hash_streamed, lfs_oid, lines, merge_ranges, sha256_hex, span_hash,
+};
 
 const FILE: &[u8] = b"line 1\nmod a {\n    fn f() {}\n    mod b {\n    }\n}\nline 7\n";
 
@@ -161,4 +163,24 @@ fn a_span_on_one_line_marks_that_line() {
         span_hash(&Lines::new(bytes), (2, 2), &[(2, 2)]),
         sha256_hex(b"")
     );
+}
+
+#[test]
+fn the_streamed_hash_is_the_hash_of_the_file() {
+    let mut cases: Vec<Vec<u8>> = vec![
+        Vec::new(),
+        FILE.to_vec(),
+        pointer(&format!("oid sha256:{OID}")),
+        vec![b'a'; 1024],
+        vec![b'a'; 1025],
+    ];
+    // A pointer with more than 1024 bytes is not a pointer.
+    let mut long = pointer(&format!("oid sha256:{OID}"));
+    long.extend(vec![b'\n'; 1100]);
+    cases.push(long);
+    cases.push((0..3u32 << 20).map(|n| (n % 253) as u8).collect());
+    for bytes in cases {
+        let streamed = file_hash_streamed(bytes.as_slice()).expect("a hash");
+        assert_eq!(streamed, file_hash(&bytes, vec![]), "{} bytes", bytes.len());
+    }
 }

@@ -45,3 +45,20 @@ fn a_mod_inside_a_function_is_not_at_the_top_level() {
     let items = mod_items("fn f() { mod hidden; }\nmod seen;").unwrap_or_default();
     assert_eq!(names(&items), ["seen"]);
 }
+
+#[test]
+fn a_file_with_too_many_tokens_is_scanned_with_all_its_tokens() {
+    // The guard stops at its limit of tokens; the scan reads the tokens
+    // that the guard read and the tokens after them, in their order.
+    let many = "x?".repeat(guard::TOKENS / 2 + 10);
+    let text = format!("mod a;\n{many}\nmod b {{ mod c; }}\n#[path = \"d.rs\"]\nmod d;\n");
+    let (file, tree) = crate::source::parse_full(text.as_bytes());
+    assert!(tree.is_none());
+    assert!(file.syntax_error);
+    assert_eq!(names(&file.items), ["a", "b", "d"]);
+    assert_eq!(
+        names(&file.items[1].body.as_ref().expect("a body").items),
+        ["c"]
+    );
+    assert_eq!(file.items[2].attrs.path.as_deref(), Some("d.rs"));
+}
