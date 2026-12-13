@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:45:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T16:01:08+09:00" }
 ---
 
 ## Destination
@@ -88,6 +88,7 @@ steps, each one a ticket in `/build/tickets/`.
 - [The Rust reader: crates and modules](/build/tickets/05-rust-reader-crates-modules.md): crates, outputs, tags, the module tree, descriptions and files; safe on hostile input; 13 examples.
 - [The Rust reader: relations](/build/tickets/06-rust-reader-relations.md): Cargo dependencies, `use` lines and paths, binding names; `example-shop`; linear on hostile input, with limits of depth before the parse.
 - [The Wrangler reader and the join](/build/tickets/08-wrangler-reader-and-join.md): data stores from TOML and JSONC with an own safe parser, and the join of binding names to data stores; 15 examples.
+- [The patterns](/build/tickets/09-patterns.md): nine entry-point patterns with a budget each; the complete expected maps of `example-shop` and `example-fleet`.
 
 ## Not yet specified
 
