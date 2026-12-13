@@ -1,0 +1,118 @@
+//! The marks of the boxes and the lines of one level, "may be affected"
+//! and the counts (07c, D50, D51, D99).
+
+use std::collections::{HashMap, HashSet};
+
+use ikarita_model::{Map, StableName};
+
+use super::{BoxMark, Counts, LevelChange, LineChange, Mark, NewOrRemoved};
+use crate::levels::Level;
+
+/// The pairs (from, to) of the lines of each level of one map, by the
+/// open part.
+pub(crate) type LinesByOpen = HashMap<Option<StableName>, HashSet<(StableName, StableName)>>;
+
+/// The lines of each level of the compared map, by open part.
+pub(crate) fn lines_by_open(levels: &[Level]) -> LinesByOpen {
+    levels
+        .iter()
+        .map(|level| {
+            let pairs = level
+                .lines
+                .iter()
+                .map(|line| (line.from.clone(), line.to.clone()))
+                .collect();
+            (level.open.clone(), pairs)
+        })
+        .collect()
+}
+
+/// The data stores of the two maps, by stable name.
+pub(crate) struct Stores<'a>(HashSet<&'a StableName>);
+
+impl<'a> Stores<'a> {
+    pub(crate) fn new(now: &'a Map, before: &'a Map) -> Self {
+        Stores(
+            now.parts
+                .iter()
+                .chain(&before.parts)
+                .filter(|part| part.kind.is_data_store())
+                .map(|part| &part.name)
+                .collect(),
+        )
+    }
+
+    fn contains(&self, part: &StableName) -> bool {
+        self.0.contains(part)
+    }
+}
+
+/// The marks, the line changes and the counts of one level of the page.
+pub(crate) fn level_change(
+    level: &Level,
+    marks: &HashMap<&StableName, Mark>,
+    stores: &Stores,
+    before_lines: &LinesByOpen,
+) -> LevelChange {
+    // M: the boxes of the level whose part has a change mark.
+    let changed = |part: &StableName| marks.contains_key(part);
+    let mut affected: HashSet<&StableName> = HashSet::new();
+    for line in &level.lines {
+        if changed(&line.to) && !changed(&line.from) {
+            affected.insert(&line.from);
+        }
+        if changed(&line.from) && !changed(&line.to) && stores.contains(&line.to) {
+            affected.insert(&line.to);
+        }
+    }
+    let boxes: Vec<BoxMark> = level
+        .boxes
+        .iter()
+        .filter_map(|item| {
+            let mark = marks
+                .get(&item.part)
+                .copied()
+                .or_else(|| affected.contains(&item.part).then_some(Mark::MayBeAffected))?;
+            Some(BoxMark {
+                part: item.part.clone(),
+                mark,
+            })
+        })
+        .collect();
+    let before = before_lines.get(&level.open);
+    let lines = level
+        .lines
+        .iter()
+        .filter_map(|line| {
+            let change = if line.removed {
+                NewOrRemoved::Removed
+            } else if before
+                .is_some_and(|pairs| pairs.contains(&(line.from.clone(), line.to.clone())))
+            {
+                return None;
+            } else {
+                NewOrRemoved::New
+            };
+            Some(LineChange {
+                from: line.from.clone(),
+                to: line.to.clone(),
+                change,
+            })
+        })
+        .collect();
+    let mut counts = Counts::default();
+    for item in &boxes {
+        match item.mark {
+            Mark::New => counts.new += 1,
+            Mark::Changed => counts.changed += 1,
+            Mark::Removed => counts.removed += 1,
+            Mark::MayBeAffected => counts.may_be_affected += 1,
+        }
+    }
+    LevelChange {
+        open: level.open.clone(),
+        boxes,
+        lines,
+        counts,
+    }
+}

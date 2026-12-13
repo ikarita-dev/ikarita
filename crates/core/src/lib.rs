@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 
 mod build;
+mod change;
 mod check;
 mod content;
 mod describe;
@@ -10,7 +11,9 @@ mod error;
 mod files;
 mod hash;
 mod join;
+mod levels;
 mod merge;
+mod neighbours;
 mod not_looked_for;
 mod run;
 mod sentence;
@@ -19,8 +22,17 @@ mod source;
 use ikarita_model::{CommandRunner, Reader, Tree};
 
 pub use build::{CoreMap, build_map};
+pub use change::{
+    BoxMark, Change, Counts, ItemChange, LevelChange, LineChange, Mark, NewOrRemoved, PartChange,
+    PartChangeKind, change,
+};
 pub use content::{FileHash, PartContent};
 pub use error::CoreError;
+pub use levels::{
+    Band, Level, LevelFacts, LevelLine, LevelPicture, PictureBox, PictureLine, RelationKey,
+    home_open, levels,
+};
+pub use neighbours::{Neighbour, Neighbours, neighbours};
 pub use run::{ReaderFacts, run_readers};
 pub use source::{DiskFiles, FileBytes};
 
