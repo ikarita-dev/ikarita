@@ -4,7 +4,7 @@ title: "ikarita v0 spec — adding a reader and the example repositories"
 description: "Specifies how a contributor adds a reader after v0, and the example repositories that test each reader, each pattern and the core."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:07:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:59:20+09:00" }
 ---
 
 This file specifies how a contributor adds a reader after v0, and the
@@ -98,8 +98,12 @@ For each example, the test does these steps:
    Compare each other expected file of the example that exists
    (`messages.txt`, `change.json`, `places.json`, `impact.json`) with the
    result, byte for byte. A missing expected file is not compared.
-   For an error example, compare the message with `expected/error.txt`,
-   and check that no map was made. A run that stops with an error fails
+   For an error example, compare the message with `expected/error.txt`:
+   the lines that ikarita writes (with no two spaces at the start) must be
+   the same; the detail lines, the text of `cargo` or `go`, are not
+   compared, but the result must have at least one when the expected file
+   has one. So a new version of `cargo` or `go` does not break the test.
+   Check that no map was made. A run that stops with an error fails
    when the example has no `expected/error.txt`, or has a `map.json`.
 4. Run steps 2 and 3 a second time, and check the same bytes.
 5. Check that no file in `repo/` changed.

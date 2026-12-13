@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:59:20+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -75,14 +75,15 @@ The reader finds the Cargo packages itself (D18). It runs these steps.
 4. Start with an empty set "covered".
 5. For each candidate C in this order, if C is not in "covered":
    1. Run `cargo metadata` for C (next section).
-   2. If the call fails, and a folder above C, inside the tree, is the
-      `workspace_root` of a workspace that the reader already keeps, then C
-      is a package that this workspace does not include, and `cargo`
-      refuses it. Skip C and add the entry `Cargo packages under a
-      workspace that does not include them`, with the place of C (line
-      null) (see "What the Rust reader did not look for" in
-      [the patterns](/spec/04d-rust-patterns.md)). Go to the next
-      candidate.
+   2. If the call fails, and the standard error of `cargo` says that C
+      "believes it's in a workspace", or a folder above C, inside the
+      tree, is the `workspace_root` of a kept workspace whose root
+      `Cargo.toml` has a table `[workspace]`, then C is a package that
+      this workspace does not include. Skip C and add the entry `Cargo
+      packages under a workspace that does not include them`, with the
+      place of C (line null) (see [the patterns](/spec/04d-rust-patterns.md)).
+      Go to the next candidate. A root package with no `[workspace]` is
+      not such a case: a broken `Cargo.toml` under it is step 5.3.
    3. If the call fails for any other reason, the reader fails (see "When
       `cargo metadata` fails").
    4. If `workspace_root` of the result is outside the root of the tree,
@@ -132,11 +133,10 @@ cargo metadata --format-version 1 --no-deps --offline --manifest-path <absolute 
 - The reader reads standard output as JSON, and keeps standard error for
   a message.
 
-What this call does, as measured with cargo 1.99.1 on macOS: it builds
-nothing, it does not use the network (a registry dependency that is not in
-the local cache, and a git dependency with an address that does not exist,
-give no error), and it writes no file: no `Cargo.lock`, no `target`
-folder, and no file in the Cargo home folder (D59).
+Measured with cargo 1.99.1 on macOS, this call builds nothing, uses no
+network (a registry or git dependency that is not there gives no error),
+and writes no file: no `Cargo.lock`, no `target`, nothing in the Cargo
+home folder (D59).
 
 The reader uses only these fields of the result:
 
