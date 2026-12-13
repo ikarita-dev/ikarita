@@ -62,11 +62,23 @@ impl TestRepo {
     }
 
     /// The isolated environment of 16b for each git call of a test and of
-    /// the task under test.
+    /// the task under test. Git also does no work in the background: a
+    /// `git commit` starts `git maintenance run --auto --detach`, which
+    /// holds `.git/objects/maintenance.lock` for a short time after the
+    /// commit, and a test that reads the `.git` folder could see it.
     pub fn env(&self) -> GitEnv {
         let home = self.folder.join("home");
         let parent = self.folder.parent().unwrap_or(&self.folder);
         let set: Vec<(OsString, OsString)> = [
+            ("GIT_CONFIG_COUNT", OsString::from("4")),
+            ("GIT_CONFIG_KEY_0", OsString::from("maintenance.auto")),
+            ("GIT_CONFIG_VALUE_0", OsString::from("false")),
+            ("GIT_CONFIG_KEY_1", OsString::from("maintenance.autoDetach")),
+            ("GIT_CONFIG_VALUE_1", OsString::from("false")),
+            ("GIT_CONFIG_KEY_2", OsString::from("gc.auto")),
+            ("GIT_CONFIG_VALUE_2", OsString::from("0")),
+            ("GIT_CONFIG_KEY_3", OsString::from("core.fsmonitor")),
+            ("GIT_CONFIG_VALUE_3", OsString::from("false")),
             ("GIT_CONFIG_GLOBAL", OsString::from("/dev/null")),
             ("GIT_CONFIG_NOSYSTEM", OsString::from("1")),
             ("GIT_CEILING_DIRECTORIES", parent.as_os_str().to_owned()),
@@ -109,6 +121,18 @@ impl TestRepo {
     /// Makes a commit of the index.
     pub fn commit(&self) {
         self.git(&["commit", "-q", "--allow-empty", "-m", "test"]);
+    }
+
+    /// Runs git in this repository and gives what it writes.
+    pub fn git_output(&self, args: &[&str]) -> Vec<u8> {
+        let output = self
+            .env()
+            .command(&self.root)
+            .args(args)
+            .output()
+            .expect("run git");
+        assert!(output.status.success(), "git {args:?} failed");
+        output.stdout
     }
 
     fn git(&self, args: &[&str]) {

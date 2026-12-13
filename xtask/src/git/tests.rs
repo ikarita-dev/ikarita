@@ -7,13 +7,17 @@ use std::path::{Path, PathBuf};
 use crate::test_repo::TestRepo;
 use crate::{lines, name};
 
-/// Each file under `folder`, with its bytes, in a fixed order.
-fn snapshot(folder: &Path) -> Vec<(PathBuf, Vec<u8>)> {
+/// Each working file under `folder` (not the `.git` folder), with its
+/// bytes, in a fixed order.
+fn working_files(folder: &Path) -> Vec<(PathBuf, Vec<u8>)> {
     let mut found = Vec::new();
     let mut stack = vec![folder.to_path_buf()];
     while let Some(dir) = stack.pop() {
         for entry in std::fs::read_dir(&dir).expect("read a folder") {
             let path = entry.expect("read an entry").path();
+            if path.file_name().is_some_and(|name| name == ".git") {
+                continue;
+            }
             if path.is_dir() {
                 stack.push(path);
             } else {
@@ -24,6 +28,27 @@ fn snapshot(folder: &Path) -> Vec<(PathBuf, Vec<u8>)> {
     }
     found.sort();
     found
+}
+
+/// What a change by the tasks would show in `repo`: its commits and refs
+/// (with their content), its index entries and its working files. Not the
+/// other bytes of `.git`, which git itself can change (lock files, the
+/// stat data of the index).
+#[derive(Debug, PartialEq)]
+struct State {
+    refs: Vec<u8>,
+    head: Vec<u8>,
+    index: Vec<u8>,
+    files: Vec<(PathBuf, Vec<u8>)>,
+}
+
+fn state(repo: &TestRepo) -> State {
+    State {
+        refs: repo.git_output(&["for-each-ref", "--format=%(refname) %(objectname)"]),
+        head: repo.git_output(&["symbolic-ref", "HEAD"]),
+        index: repo.git_output(&["ls-files", "-s"]),
+        files: working_files(repo.root()),
+    }
 }
 
 /// The variables that a git hook of `other` sets.
@@ -46,7 +71,7 @@ fn the_variables_of_a_git_hook_do_not_reach_another_repository() {
     other.write("src/main.rs", "fn main() {}\n");
     other.track_all();
     other.commit();
-    let before = snapshot(other.root());
+    let before = state(&other);
 
     // The helper makes its repository where it is told, not in `other`.
     let repo = TestRepo::with_inherited(hook_variables(&other));
@@ -65,9 +90,5 @@ fn the_variables_of_a_git_hook_do_not_reach_another_repository() {
     assert_eq!(named.len(), 1, "{named:?}");
     assert!(named[0].starts_with("src/name.rs:1:"), "{named:?}");
 
-    assert_eq!(
-        snapshot(other.root()),
-        before,
-        "the other repository changed"
-    );
+    assert_eq!(state(&other), before, "the other repository changed");
 }
