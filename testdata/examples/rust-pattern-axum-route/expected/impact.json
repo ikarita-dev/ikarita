@@ -1,0 +1,52 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:api",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:api",
+    "selected": [
+      {
+        "part": "crate:api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:api::routes",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "module:api::routes",
+    "selected": [
+      {
+        "part": "module:api::routes",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:api::routes::admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:api::routes::orders",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:api::routes::products",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

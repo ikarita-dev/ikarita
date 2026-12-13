@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:02:36+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -43,8 +43,8 @@ Band = "code" | "store" | "uses-level" | "used-by-level"
 | `used-by-level` | a related outside part that a part of the level uses |
 
 - `removed` is true for a box when its part exists only at the compared
-  point, and for a line when its relation exists only at the compared
-  point. With no comparison, each `removed` is false.
+  point or is now on a different level (`07b`), and for a line when its
+  relation exists only at the compared point; with no comparison, never.
 - An outside part that uses a part of the level and is also used by a part
   of the level has the band `uses-level`.
 - Each part has at most one box. Each pair (`from`, `to`) has at most one
@@ -65,7 +65,7 @@ now must not depend on the compared point.
 
 - A **line of now** is a line that is not removed.
 - A **box of now** is a box that is not removed and that has the band
-  `code` or `store`, or that has at least one line of now.
+  `code` or `store`, or at least one line of now (a moved part: none).
 - Each other box is a **box of the change view only**: a removed box, or an
   outside box whose lines are all removed. The interactive page shows it
   only in the change view.

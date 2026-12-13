@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: entry-point patterns and what it did 
 description: "The three entry-point patterns of the Go reader of ikarita v0 (net/http, chi, cobra), the entries of what the Go reader did not look for, and the example repositories that the Go reader needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T15:58:30+09:00" }
 ---
 
 This file is the third of three files on the Go reader. It specifies the
@@ -25,7 +25,7 @@ Each pattern is a separate small unit in the reader, with its own example
 | --- | --- | --- | --- |
 | `net-http-route` | none: runs on each Go package | `rest` | `GET /products/{id}` |
 | `chi-route` | `github.com/go-chi/chi`, or a path that starts with it and `/` | `rest` | `POST /orders` |
-| `cobra-command` | `github.com/spf13/cobra` | `cli` | `shop import` |
+| `cobra-command` | `github.com/spf13/cobra` exactly (or with a major version) | `cli` | `shop import` |
 
 - The unit of a pattern is one Go package: its built files that parse
   (see [The patterns](/spec/03c-patterns.md)). Test files, files of other
@@ -144,7 +144,7 @@ where the receiver is a known value (the receiver rule, with the types of
    <x>)` whose second argument `<x>` contains the route call in its syntax
    tree, from the outside in. Remove one `/` at the end of each prefix,
    join the prefixes, and add the pattern. A pattern `/` under a prefix
-   gives only the prefix.
+   gives only the prefix, or `/` when the joined prefix is empty.
 3. `Group(func(r chi.Router) { … })` adds no prefix. The routes inside it
    are found as each other route.
 4. `Mount` and `Route` give no entry point themselves.
@@ -159,7 +159,9 @@ prefix), and the entry `chi route patterns that the map cannot read` with
 the place of that argument. A router that comes to `Mount` or `Route` from
 a variable or a function call is not joined: its routes are found where
 they are written, with no prefix, as for the Axum `.nest`. The fixed entry
-for chi says so.
+for chi says so. A known limit: a receiver that is a call of a constructor
+(`chi.NewRouter().Route(…)`) is not a known value, so neither its routes
+nor its prefix are read.
 
 ```go
 func Router(svc *Service) chi.Router {
@@ -284,6 +286,7 @@ give them. The order is that of the model: by text, then by place.
 | a Go package imports cobra | `cobra command trees across Go packages` | null |
 | each case | `files with a syntax error` | the file, line null |
 | each folder of a Go module with a non-test Go file of the list and no Go package | `Go code that build constraints exclude for linux/amd64` | its first such file in byte order, line null |
+| each folder of a package that `go` gives with no file list (a folder that `go` refuses as a package, for example a name with a space) | `Go folders that go refuses as packages` | its first Go file in byte order, line null; this folder gets no entry `Go code that build constraints exclude for linux/amd64` |
 | each built file with a second package name | `Go files with a second package name in one folder` | the file, line null |
 | each import of an ambiguous path | `Go imports of a path that two Go modules of the repository give` | the `import_spec` |
 | each case | `net/http route patterns that the map cannot read` | the argument |

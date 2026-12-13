@@ -1,0 +1,89 @@
+//! The Go reader: modules, packages, imports and patterns of a Go repository.
+//!
+//! It finds the Go modules (05a), runs `go list -m` and `go list` for each
+//! through the command runner, parses the built files with tree-sitter,
+//! and gives the parts, their descriptions and tags, the relations of the
+//! imports and what it did not look for (05b, 05c).
+
+#![forbid(unsafe_code)]
+
+mod doc;
+mod entries;
+mod golist;
+mod literal;
+mod modules;
+mod package;
+mod parse;
+mod paths;
+mod patterns;
+mod relations;
+mod stack;
+mod tags;
+
+#[cfg(test)]
+mod support;
+
+use ikarita_model::{CommandRunner, Facts, Reader, ReaderError, ReaderId, Tree};
+
+use crate::package::{module_part, read_package};
+use crate::parse::GoParser;
+use crate::stack::STACK;
+use ikarita_model::on_large_stack;
+
+/// The Go reader (05a). Its identifier is `go`.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct GoReader;
+
+impl Reader for GoReader {
+    fn id(&self) -> ReaderId {
+        ReaderId::Go
+    }
+
+    fn recognises(&self, files: &[String]) -> bool {
+        !paths::candidates(files).is_empty()
+    }
+
+    fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
+        let modules = modules::modules(tree, run)?;
+        if modules.is_empty() {
+            return Ok(Facts::default());
+        }
+        let mut not_owned = Vec::new();
+        for module in &modules {
+            for package in &module.packages {
+                not_owned.extend(package.tests.iter().cloned());
+            }
+        }
+        // The parse and the patterns run on a large stack.
+        let mut packages = on_large_stack("go-reader", STACK, || {
+            let mut parser =
+                GoParser::new().map_err(|message| ReaderError::Internal { message })?;
+            let mut packages = Vec::new();
+            for module in &modules {
+                for package in module.packages.iter().filter(|p| !p.built.is_empty()) {
+                    packages.push(read_package(&mut parser, &tree.root, module, package)?);
+                }
+            }
+            Ok::<_, ReaderError>(packages)
+        })??;
+        let (uses, ambiguous) = relations::relations(&packages);
+        let mut not_looked_for = entries::entries(&tree.files, &modules, &packages);
+        not_looked_for.extend(ambiguous);
+        for package in &mut packages {
+            not_looked_for.append(&mut package.pattern_entries);
+        }
+        let mut parts: Vec<_> = modules
+            .iter()
+            .map(|module| module_part(module, &packages))
+            .collect();
+        parts.extend(packages.into_iter().map(|package| package.part));
+        let mut facts = Facts {
+            parts,
+            uses,
+            not_owned,
+            not_looked_for,
+        };
+        facts.sort();
+        Ok(facts)
+    }
+}

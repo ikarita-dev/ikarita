@@ -1,0 +1,96 @@
+//! The map data of one tree from the facts of the readers (07a): the
+//! check, the join (07e), the merge, the descriptions, the files and their hashes, what
+//! the map did not look for, and the final sort.
+
+use std::collections::{BTreeMap, HashMap, HashSet};
+
+use ikarita_model::{FORMAT, Map, Part, PartFact, StableName, Tree};
+
+use crate::check::check_facts;
+use crate::content::{PartContent, contents};
+use crate::describe::description;
+use crate::error::CoreError;
+use crate::files::owned_files;
+use crate::join::joined_uses;
+use crate::merge::merge;
+use crate::not_looked_for::not_looked_for;
+use crate::run::ReaderFacts;
+use crate::source::FileBytes;
+
+/// The map data of a tree, and the content of each part, which the core
+/// keeps beside it (07a). The content is never in the map data.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CoreMap {
+    pub map: Map,
+    /// One item for each part, sorted by `part`.
+    pub contents: Vec<PartContent>,
+}
+
+/// Makes the map data from the facts of the readers that ran. `files`
+/// gives the bytes of the files of the tree.
+///
+/// # Errors
+///
+/// `Internal` for a failed check of the facts or map data that breaks a
+/// rule of the model; `ReadFailed` for a file that cannot be read.
+pub fn build_map(
+    tree: &Tree,
+    mut all: Vec<ReaderFacts>,
+    files: &dyn FileBytes,
+) -> Result<CoreMap, CoreError> {
+    // Each step sorts what it uses, so the order in which the readers
+    // finish does not count.
+    all.sort_by_key(|facts| facts.reader);
+    for facts in &mut all {
+        facts.facts.sort();
+    }
+    check_facts(tree, &all)?;
+    let parts: Vec<&PartFact> = all.iter().flat_map(|facts| &facts.facts.parts).collect();
+    let parents: HashMap<StableName, Option<StableName>> = parts
+        .iter()
+        .map(|part| (part.name.clone(), part.parent.clone()))
+        .collect();
+    let (uses, joined) = joined_uses(&all);
+    let relations = merge(uses, &parents);
+    let not_owned: HashSet<&str> = all
+        .iter()
+        .flat_map(|facts| &facts.facts.not_owned)
+        .map(String::as_str)
+        .collect();
+    let owned = owned_files(&tree.files, &parts, &not_owned);
+    let contents = contents(&parts, &owned, files)?;
+    let mut map = Map {
+        format: FORMAT,
+        parts: parts.iter().map(|part| map_part(part, &owned)).collect(),
+        relations,
+        not_looked_for: not_looked_for(&all, joined),
+    };
+    map.sort();
+    map.check().map_err(|problem| CoreError::Internal {
+        message: format!("the map data breaks a rule of the model: {problem}"),
+    })?;
+    Ok(CoreMap { map, contents })
+}
+
+/// The `Part` of a `PartFact`: its fields, without `ownFiles`, `folder`
+/// and `sharedNames`, with its description and its files.
+fn map_part(part: &PartFact, owned: &BTreeMap<StableName, Vec<String>>) -> Part {
+    Part {
+        name: part.name.clone(),
+        kind: part.kind,
+        label: part.label.clone(),
+        parent: part.parent.clone(),
+        outputs: part.outputs.clone(),
+        description: description(part),
+        facts: part.facts.clone(),
+        tags: part.tags.clone(),
+        entry_points: part.entry_points.clone(),
+        pages: part.pages.clone(),
+        code: part.code.clone(),
+        span: part.span.clone(),
+        files: owned.get(&part.name).cloned().unwrap_or_default(),
+    }
+}
+
+#[cfg(test)]
+mod tests;

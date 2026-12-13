@@ -1,0 +1,42 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-checks",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-checks",
+    "selected": [
+      {
+        "part": "crate:shop-checks",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-checks::live",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-checks::probe",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-checks::rules",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-checks::tests",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

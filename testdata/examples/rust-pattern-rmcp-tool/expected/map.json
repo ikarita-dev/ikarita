@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:shop-mcp",
+      "kind": "crate",
+      "label": "shop-mcp",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The MCP server of the shop: the tools that an agent can call.",
+        "docComment": {
+          "text": "The MCP server of the shop: the tools that an agent can call.",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "rmcp"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "src/lib.rs"
+      ]
+    },
+    {
+      "name": "module:shop-mcp::tools",
+      "kind": "module",
+      "label": "tools",
+      "parent": "crate:shop-mcp",
+      "outputs": [],
+      "description": {
+        "summary": "The tools of the MCP server.",
+        "docComment": {
+          "text": "The tools of the MCP server.",
+          "place": {
+            "path": "src/tools.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "mcp",
+          "label": "tool cancel",
+          "pattern": "rmcp-tool",
+          "place": {
+            "path": "src/tools.rs",
+            "line": 33
+          }
+        },
+        {
+          "interface": "mcp",
+          "label": "tool find_product",
+          "pattern": "rmcp-tool",
+          "place": {
+            "path": "src/tools.rs",
+            "line": 20
+          }
+        },
+        {
+          "interface": "mcp",
+          "label": "tool place_order",
+          "pattern": "rmcp-tool",
+          "place": {
+            "path": "src/tools.rs",
+            "line": 27
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/tools.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/tools.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

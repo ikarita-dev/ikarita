@@ -1,0 +1,11 @@
+[package]
+name = "ikarita-git"
+description = "Each call of git, as a typed function."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ikarita-exec = { path = "../exec", version = "=0.1.0" }

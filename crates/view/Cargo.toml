@@ -1,0 +1,11 @@
+[package]
+name = "ikarita-view"
+description = "The view: the HTML, the style and the script of the interactive page, without data."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ikarita-model = { path = "../model", version = "=0.1.0" }

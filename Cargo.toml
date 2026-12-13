@@ -1,0 +1,63 @@
+[workspace]
+members = [
+    "crates/model",
+    "crates/reader-rust",
+    "crates/reader-go",
+    "crates/reader-wrangler",
+    "crates/core",
+    "crates/exec",
+    "crates/git",
+    "crates/view",
+    "crates/share",
+    "share-service",
+    "xtask",
+]
+default-members = [
+    ".",
+    "crates/model",
+    "crates/reader-rust",
+    "crates/reader-go",
+    "crates/reader-wrangler",
+    "crates/core",
+    "crates/exec",
+    "crates/git",
+    "crates/view",
+    "crates/share",
+    "xtask",
+]
+exclude = ["testdata"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ikarita-dev/ikarita"
+
+[package]
+name = "ikarita"
+description = "The map of your code: an always-current graphic view of the architecture of a Rust or Go repository."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+include = ["/src/", "/tests/", "/LICENSE-MIT", "/LICENSE-APACHE", "/README.md"]
+
+[dependencies]
+ikarita-model = { path = "crates/model", version = "=0.1.0" }
+ikarita-reader-rust = { path = "crates/reader-rust", version = "=0.1.0" }
+ikarita-reader-go = { path = "crates/reader-go", version = "=0.1.0" }
+ikarita-reader-wrangler = { path = "crates/reader-wrangler", version = "=0.1.0" }
+ikarita-core = { path = "crates/core", version = "=0.1.0" }
+ikarita-exec = { path = "crates/exec", version = "=0.1.0" }
+ikarita-git = { path = "crates/git", version = "=0.1.0" }
+ikarita-view = { path = "crates/view", version = "=0.1.0" }
+ikarita-share = { path = "crates/share", version = "=0.1.0" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[dev-dependencies]
+# The reference walk of the impact view (07d), only for the tests.
+ikarita-core = { path = "crates/core", version = "=0.1.0", features = ["reference"] }

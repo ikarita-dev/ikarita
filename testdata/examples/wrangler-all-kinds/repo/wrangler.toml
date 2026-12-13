@@ -1,0 +1,28 @@
+name = "all-kinds"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kinds-db"
+database_id = "00000000-0000-0000-0000-000000000010"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "kinds-files"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "4c1e2f0a9b7d"
+
+[[queues.producers]]
+binding = "JOBS"
+queue = "kinds-jobs"
+
+[[queues.consumers]]
+queue = "kinds-jobs"
+max_batch_size = 10
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"

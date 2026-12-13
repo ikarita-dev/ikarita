@@ -1,0 +1,279 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:shop-api",
+      "kind": "crate",
+      "label": "shop-api",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The public API of the shop.",
+        "docComment": {
+          "text": "The public API of the shop.",
+          "place": {
+            "path": "crates/shop-api/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "reqwest",
+        "rusqlite",
+        "sqlx"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-api/Cargo.toml",
+        "crates/shop-api/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:shop-core",
+      "kind": "crate",
+      "label": "shop-core",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The core types of the shop.",
+        "docComment": {
+          "text": "The core types of the shop.",
+          "place": {
+            "path": "crates/shop-core/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-core/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-core/Cargo.toml",
+        "crates/shop-core/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:shop-legacy",
+      "kind": "crate",
+      "label": "shop-legacy",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The old import of the shop, outside the workspace.",
+        "docComment": {
+          "text": "The old import of the shop, outside the workspace.",
+          "place": {
+            "path": "crates/shop-legacy/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-legacy/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-legacy/Cargo.toml",
+        "crates/shop-legacy/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:shop-store",
+      "kind": "crate",
+      "label": "shop-store",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Keeps the orders of the shop.",
+        "docComment": {
+          "text": "Keeps the orders of the shop.",
+          "place": {
+            "path": "crates/shop-store/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-store/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-store/Cargo.toml",
+        "crates/shop-store/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:shop-util",
+      "kind": "crate",
+      "label": "shop-util",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Small helpers that the API needs.",
+        "docComment": {
+          "text": "Small helpers that the API needs.",
+          "place": {
+            "path": "libs/shop-util/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "libs/shop-util/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "libs/shop-util/Cargo.toml",
+        "libs/shop-util/src/lib.rs"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:shop-api",
+      "to": "crate:shop-core",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-api/Cargo.toml",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:shop-api",
+      "to": "crate:shop-store",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-api/Cargo.toml",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:shop-api",
+      "to": "crate:shop-util",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/shop-api/Cargo.toml",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Cargo packages under a workspace that does not include them",
+      "place": {
+        "path": "tools/shop-orphan/Cargo.toml",
+        "line": null
+      }
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

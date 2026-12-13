@@ -1,0 +1,94 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-api",
+        "boxes": [
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:shop-util",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-util",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:shop-core",
+        "boxes": [
+          {
+            "part": "crate:shop-api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:shop-legacy",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:shop-store",
+        "boxes": [
+          {
+            "part": "crate:shop-api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-store",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:shop-util",
+        "boxes": [
+          {
+            "part": "crate:shop-api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-util",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

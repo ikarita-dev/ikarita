@@ -3,11 +3,11 @@ type: Ticket
 title: "The Go reader"
 description: "Builds the Go reader for Go modules, Go packages, descriptions, imports and tags."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["04"]
 x-ikarita-milestone: "M1"
 tags: [ikarita, build, m1]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:56:29+09:00" }
 ---
 
 ## Question
@@ -46,7 +46,21 @@ No separate line in `16c`. The checks below are the acceptance.
 
 ## Answer
 
-Not resolved yet.
+Resolved 2026-12-13, on the branch `feat/step-07-go-reader`, merged into
+`feat/m1-map-and-check` after the review of the lead and of a review
+worker.
+
+- `ikarita-reader-go`: the Go modules, the packages with their short
+  path, the descriptions, the `go-import` relations, the tags and the
+  entries of `notLookedFor`, with the real `go list` and a parse with
+  `tree-sitter` 0.26 and `tree-sitter-go` 0.25.
+- 12 examples `go-*` with their expected files, and the test with no
+  `go`. A module with 2 000 packages and 20 000 files maps in about 6 s.
+- The second call is `go list -e -find`, so `go` never reads the sources
+  of a `replace` target outside the tree.
+- Spec corrections in `05a`, `05b`, `05c`, `02b`, `03d`, `03e` and
+  `16d`: the place of a doc comment, a folder that `go` refuses, the
+  flag `-find`, the pinned versions of `tree-sitter`.
 
 ## Related
 

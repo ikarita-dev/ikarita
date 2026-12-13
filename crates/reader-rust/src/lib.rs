@@ -1,0 +1,124 @@
+//! The Rust reader: crates, modules, relations and patterns of a Rust repository.
+
+#![forbid(unsafe_code)]
+
+mod attrs;
+mod candidates;
+mod code;
+mod crates;
+mod dependencies;
+mod docs;
+mod entries;
+mod guard;
+mod lookup;
+mod manifest;
+mod merge;
+mod module_ids;
+mod parts;
+mod patterns;
+mod resolve;
+mod scan;
+mod source;
+mod stack;
+mod uses;
+mod walk;
+mod workspaces;
+
+use std::collections::BTreeSet;
+
+use ikarita_model::{CommandRunner, Facts, NameError, ReaderError, ReaderId, Tree};
+
+use crate::dependencies::dependency_facts;
+use crate::entries::fixed_entries;
+use crate::parts::{TreeFiles, add_crate};
+use crate::source::Sources;
+use crate::stack::STACK;
+use crate::uses::code_facts;
+use crate::workspaces::{Paths, workspaces};
+use ikarita_model::on_large_stack;
+
+/// The Rust reader (04a–04d): the crates of the Cargo packages of the
+/// tree, and their modules.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct RustReader;
+
+impl ikarita_model::Reader for RustReader {
+    fn id(&self) -> ReaderId {
+        ReaderId::Rust
+    }
+
+    fn recognises(&self, files: &[String]) -> bool {
+        !candidates::candidates(files).is_empty()
+    }
+
+    fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
+        let candidates = candidates::candidates(&tree.files);
+        if candidates.is_empty() {
+            return Ok(Facts::default());
+        }
+        let set: BTreeSet<String> = tree.files.iter().cloned().collect();
+        // The reader reads only the files of the list (03a).
+        let read = |path: &str| {
+            set.contains(path)
+                .then(|| std::fs::read_to_string(tree.root.join(path)).ok())
+                .flatten()
+        };
+        let paths = Paths::new(&tree.root);
+        let (kept, entries) = workspaces(tree, run, &paths, &candidates, &read)?;
+        let found = crates::crates(&kept, &candidates, &paths);
+        let keys = crates::keys(&found).map_err(internal)?;
+        let files = TreeFiles {
+            set: &set,
+            read: &read,
+        };
+        let mut facts = Facts {
+            not_looked_for: entries,
+            ..Facts::default()
+        };
+        facts.not_looked_for.extend(fixed_entries(&found));
+        // The parse, the walk and the visit of the Rust files run on a
+        // large stack.
+        let parts = on_large_stack("rust-reader", STACK, || {
+            let mut sources = Sources::new(tree.root.clone());
+            let mut facts = Facts::default();
+            let mut codes = Vec::new();
+            for item in &found {
+                let key = keys
+                    .get(&item.manifest)
+                    .ok_or_else(|| ReaderError::Internal {
+                        message: format!("the Rust reader has no crate key for {}", item.manifest),
+                    })?;
+                let first = facts.parts.len();
+                // The syntax trees are kept only for the patterns of this
+                // crate, and dropped after them.
+                sources.keep_syntax(patterns::uses_a_pattern(item));
+                let code =
+                    add_crate(item, key, &files, &mut sources, &mut facts).map_err(internal)?;
+                let parts = facts.parts.get_mut(first..).unwrap_or_default();
+                let entries = patterns::apply(item, &code, &mut sources, parts);
+                sources.keep_syntax(false);
+                facts.not_looked_for.extend(entries);
+                codes.push(code);
+            }
+            let names: Vec<_> = codes.iter().map(|code| code.name.clone()).collect();
+            facts.uses = dependency_facts(&found, &names, &read);
+            let (uses, entries) = code_facts(&found, &codes, &facts.parts);
+            facts.uses.extend(uses);
+            facts.not_looked_for.extend(entries);
+            Ok::<Facts, ReaderError>(facts)
+        })??;
+        facts.parts = parts.parts;
+        facts.uses = parts.uses;
+        facts.not_owned = parts.not_owned;
+        facts.not_looked_for.extend(parts.not_looked_for);
+        facts.sort();
+        facts.check_unique_names()?;
+        Ok(facts)
+    }
+}
+
+fn internal(error: NameError) -> ReaderError {
+    ReaderError::Internal {
+        message: format!("the Rust reader made a stable name that is not valid: {error}"),
+    }
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-admin",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-admin",
+    "selected": [
+      {
+        "part": "crate:shop-admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-admin::admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-admin::panel",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-admin::store",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-admin::tools",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-admin::type",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "module:shop-admin::admin",
+    "selected": [
+      {
+        "part": "module:shop-admin::admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-admin::admin::users",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "module:shop-admin::panel",
+    "selected": [
+      {
+        "part": "module:shop-admin::panel",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-admin::panel::widgets",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "module:shop-admin::store",
+    "selected": [
+      {
+        "part": "module:shop-admin::store",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-admin::store::cache",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "module:shop-admin::tools",
+    "selected": [
+      {
+        "part": "module:shop-admin::tools",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-admin::tools::helper",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

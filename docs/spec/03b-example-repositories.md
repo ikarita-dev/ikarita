@@ -4,7 +4,7 @@ title: "ikarita v0 spec — adding a reader and the example repositories"
 description: "Specifies how a contributor adds a reader after v0, and the example repositories that test each reader, each pattern and the core."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T15:58:30+09:00" }
 ---
 
 This file specifies how a contributor adds a reader after v0, and the
@@ -64,7 +64,7 @@ repository of ikarita:
 | `repo/` | The made-up repository, as plain files. |
 | `expected/map.json` | The expected map data. |
 | `expected/docs/ikarita/` | The expected committed map. |
-| `expected/error.txt` | Only for an example that must stop: the exact message, and no `map.json`. |
+| `expected/error.txt` | Only for an example that must stop: the exact lines that `map` writes on standard error, with no colour: the line with the prefix `ikarita: `, then the detail lines with two spaces at the start (at most 20, then `  … <n> more lines`), each line with LF at its end. Such an example has no `map.json`. |
 | `expected/messages.txt` | Only for an example whose run prints a warning or a note: the exact lines of standard error, in order. |
 | `expected/change.json` | Only for the `now` example of a pair: the expected change data of [The core: the change](/spec/07c-core-change.md), with `<name>-before` as the compared map. |
 | `expected/places.json` | The expected places: `{ "now": [LevelPlaces…], "compared": [LevelPlaces…] \| null }`, each list in the order of the levels of [The core: levels](/spec/07b-core-levels.md). `now` has the `LevelPlaces` of each level with no compared map ([The places: boxes and rows](/spec/08a-places-rows.md)); `compared` has them with `<name>-before` as the compared map, only for the `now` example of a pair, else null. |
@@ -84,6 +84,10 @@ that `cargo metadata` reads an example as a repository of its own.
 
 ## How the test compares
 
+The folder `testdata/examples/` holds the examples. When it does not
+exist, the test passes with a note (the build steps of the readers add
+the first examples). When it exists and holds no example, the test fails.
+
 For each example, the test does these steps:
 
 1. Make the `Tree`: the root is `repo/`, and the files are all regular
@@ -94,8 +98,13 @@ For each example, the test does these steps:
    Compare each other expected file of the example that exists
    (`messages.txt`, `change.json`, `places.json`, `impact.json`) with the
    result, byte for byte. A missing expected file is not compared.
-   For an error example, compare the message with `expected/error.txt`,
-   and check that no map was made.
+   For an error example, compare the message with `expected/error.txt`:
+   the lines that ikarita writes (with no two spaces at the start) must be
+   the same; the detail lines, the text of `cargo` or `go`, are not
+   compared, but the result must have at least one when the expected file
+   has one. So a new version of `cargo` or `go` does not break the test.
+   Check that no map was made. A run that stops with an error fails
+   when the example has no `expected/error.txt`, or has a `map.json`.
 4. Run steps 2 and 3 a second time, and check the same bytes.
 5. Check that no file in `repo/` changed.
 
@@ -108,15 +117,17 @@ A change of a reader or of the core can change an expected map on
 purpose. Then the contributor:
 
 1. Runs the tests with `IKARITA_UPDATE_EXAMPLES=1`. The tests write each
-   result over its expected file, and pass.
+   result over its expected file that exists, and pass. When the result
+   changes from a map to an error or back, they remove `map.json` or
+   `error.txt` and write the other one.
 2. Reads the change of each expected file with `git diff`, and checks that
    each change is intended.
 3. Commits the expected files with the change of the code.
 
 Only the tests read `IKARITA_UPDATE_EXAMPLES`. The tool never reads it.
-With `IKARITA_UPDATE_EXAMPLES=1`, the tests also write an expected file
-that does not exist yet, for the subjects that the current build step
-tests.
+With `IKARITA_UPDATE_EXAMPLES=new`, the tests do the same, and also write
+each expected file that does not exist yet; a build step uses it for the
+expected files that it adds.
 
 ## How the builder writes an example
 
@@ -132,7 +143,7 @@ files of `repo/` of each example at the build step that first needs it:
 2. Each other content is free, but made up, and it must not add a fact
    that changes a binding fact (for example a doc comment where the spec
    says "no description", or one more relation).
-3. Make the expected files one time with `IKARITA_UPDATE_EXAMPLES=1`.
+3. Make the expected files one time with `IKARITA_UPDATE_EXAMPLES=new`.
 4. Read each expected file, and check it against the facts of the spec
    (for example the counts, the stable names and the lines of `09d`).
 5. Commit `repo/` and the expected files together. From then on they are
@@ -251,6 +262,12 @@ It must cover these cases:
   is a Cargo dependency, so level 1 has exactly 140 relations;
 - Go modules with no root package, so with no description (D112).
 
+Its entry points are these, and no other: `Worker fetch` of `fleet-api`,
+`fleet-dispatch` and `fleet-webhooks` (in each root file); `Desktop
+command list_trips` and `Desktop command move_trip` (module
+`fleet-admin::handlers`); `CLI fleet assign` and `CLI fleet status` (module
+`fleet-cli::routes`, with the clap root `#[command(name = "fleet")]`).
+
 ## example-fleet-before
 
 `example-fleet-before` differs from `example-fleet` in these ways, and in
@@ -267,7 +284,9 @@ no other (D153):
 3. **Three changed crates.**
    - `fleet-billing`: the root doc comment of `src/lib.rs` is different.
    - `fleet-routing`: its `Cargo.toml` has no dependency on `fleet-geo`,
-     and no module of it names `fleet_geo`. So the line `fleet-routing` →
+     and no module of it names `fleet_geo`: in `example-fleet`, the line
+     `use fleet_geo::Unit as GeoUnit;` comes after the last `use` line of
+     `src/service.rs`, and each other line of the crate is the same. So the line `fleet-routing` →
      `fleet-geo` is new in the pair.
    - `fleet-api`: one line of the body of its root file `src/lib.rs` is
      different; its doc comment is the same.

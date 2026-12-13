@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:43:23+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -191,6 +191,7 @@ Paths are from the root, except the absolute paths of `10a`.
 | `git-too-old` | git older than 2.31 | `this is git <version>, and ikarita needs git 2.31 or later` | `Install a newer git, then run the command again.` |
 | `git-failed` | a git call fails or passes 60 seconds | `"git <sub-command>" failed: <first line of its standard error, or: it did not stop in 60 seconds>` | `Run the command again; if it fails again, run that git command to see why.` Detail: the other lines. |
 | `write-failed` | a file cannot be written | `<path> cannot be written (<message of the system>)` | `Check the folder and its permissions, then run the command again.` |
+| `read-failed` | a file of the tree cannot be read (the core reads it for its hash) | `<path> cannot be read (<message of the system>)` | `Check the file and its permissions, then run the command again.` |
 | `internal` | a defect of the tool, or of a reader ([The reader boundary](/spec/03a-reader-boundary.md), "The core checks the facts") | `internal error: <message>` | `Report it at https://github.com/ikarita-dev/ikarita/issues with the output of "ikarita --version".` |
 
 ## The errors of the readers
@@ -219,7 +220,9 @@ workspace outside the repository, with no detail line; each other
 `message` is the refusal of `cargo metadata`: the first row of
 `Cargo.toml`, with the lines of `message` as detail lines. A `go.mod`
 gives the row of `go list -m`, with `message` as detail lines. A Wrangler
-file gives the row of the Wrangler file, with `message` in the reason.
+file gives the row of the Wrangler file, with `message` in the reason,
+for example `<key> is not a Worker name` or `it is larger than 10000000
+bytes (10 MB)` (the messages of `06a`).
 
 Example, with the detail lines:
 

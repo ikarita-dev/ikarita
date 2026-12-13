@@ -1,0 +1,32 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:internal/audit",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

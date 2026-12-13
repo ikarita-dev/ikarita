@@ -1,0 +1,101 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:tools/planner",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:.",
+        "boxes": [
+          {
+            "part": "go-package:internal/soil",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:internal/soil",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:internal/soil",
+        "boxes": [
+          {
+            "part": "go-package:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:internal/soil",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-module:tools/planner",
+    "selected": [
+      {
+        "part": "go-module:tools/planner",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:tools/planner",
+        "boxes": [
+          {
+            "part": "go-package:tools/planner/layout",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:tools/planner",
+            "to": "go-package:tools/planner/layout",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:tools/planner/layout",
+        "boxes": [
+          {
+            "part": "go-package:tools/planner",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:tools/planner",
+            "to": "go-package:tools/planner/layout",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

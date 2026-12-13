@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:shop-core",
+      "kind": "crate",
+      "label": "shop-core",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The core types of the shop.",
+        "docComment": {
+          "text": "The core types of the shop.",
+          "place": {
+            "path": "crates/shop-core/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-core/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-core/Cargo.toml",
+        "crates/shop-core/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:xtask@tools/release",
+      "kind": "crate",
+      "label": "xtask",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The tasks of a release.",
+        "docComment": {
+          "text": "The tasks of a release.",
+          "place": {
+            "path": "tools/release/src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/release/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/release/Cargo.toml",
+        "tools/release/src/main.rs"
+      ]
+    },
+    {
+      "name": "crate:xtask@xtask",
+      "kind": "crate",
+      "label": "xtask",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The tasks of the shop repository.",
+        "docComment": {
+          "text": "The tasks of the shop repository.",
+          "place": {
+            "path": "xtask/src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "xtask/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "xtask/Cargo.toml",
+        "xtask/src/main.rs"
+      ]
+    },
+    {
+      "name": "module:xtask@tools/release::cli",
+      "kind": "module",
+      "label": "cli",
+      "parent": "crate:xtask@tools/release",
+      "outputs": [],
+      "description": {
+        "summary": "The arguments of a release.",
+        "docComment": {
+          "text": "The arguments of a release.",
+          "place": {
+            "path": "tools/release/src/cli.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/release/src/cli.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/release/src/cli.rs"
+      ]
+    },
+    {
+      "name": "module:xtask@xtask::lint",
+      "kind": "module",
+      "label": "lint",
+      "parent": "crate:xtask@xtask",
+      "outputs": [],
+      "description": {
+        "summary": "Checks the style of the code.",
+        "docComment": {
+          "text": "Checks the style of the code.",
+          "place": {
+            "path": "xtask/src/lint.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "xtask/src/lint.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "xtask/src/lint.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

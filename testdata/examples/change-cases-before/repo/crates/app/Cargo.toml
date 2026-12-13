@@ -1,0 +1,14 @@
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+askama = "0.14"
+axum = { version = "0.8", default-features = false }
+data = { path = "../data" }
+worker = { version = "0.6", features = ["http", "axum", "d1"] }

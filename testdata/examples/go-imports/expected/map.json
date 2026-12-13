@@ -1,0 +1,546 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "go-module:.",
+      "kind": "go-module",
+      "label": "example.com/market",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Package market matches the orders of buyers and sellers.",
+        "docComment": {
+          "text": "Package market matches the orders of buyers and sellers.",
+          "place": {
+            "path": "market.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "go.mod"
+      ]
+    },
+    {
+      "name": "go-module:dup/a",
+      "kind": "go-module",
+      "label": "dup/a",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Package shared is the first copy of a shared package.",
+        "docComment": {
+          "text": "Package shared is the first copy of a shared package.",
+          "place": {
+            "path": "dup/a/shared.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "dup/a/go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "dup/a/go.mod"
+      ]
+    },
+    {
+      "name": "go-module:dup/b",
+      "kind": "go-module",
+      "label": "dup/b",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Package shared is the second copy of a shared package.",
+        "docComment": {
+          "text": "Package shared is the second copy of a shared package.",
+          "place": {
+            "path": "dup/b/shared.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "dup/b/go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "dup/b/go.mod"
+      ]
+    },
+    {
+      "name": "go-module:tools/feed",
+      "kind": "go-module",
+      "label": "tools/feed",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/feed/go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/feed/go.mod"
+      ]
+    },
+    {
+      "name": "go-package:.",
+      "kind": "go-package",
+      "label": ".",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package market matches the orders of buyers and sellers.",
+        "docComment": {
+          "text": "Package market matches the orders of buyers and sellers.",
+          "place": {
+            "path": "market.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "market.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "go.work",
+        "market.go"
+      ]
+    },
+    {
+      "name": "go-package:audit",
+      "kind": "go-package",
+      "label": "audit",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package audit checks the orders.",
+        "docComment": {
+          "text": "Package audit checks the orders.",
+          "place": {
+            "path": "audit/audit.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "audit/audit.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "audit/audit.go"
+      ]
+    },
+    {
+      "name": "go-package:dup/a",
+      "kind": "go-package",
+      "label": ".",
+      "parent": "go-module:dup/a",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package shared is the first copy of a shared package.",
+        "docComment": {
+          "text": "Package shared is the first copy of a shared package.",
+          "place": {
+            "path": "dup/a/shared.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "dup/a/shared.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "dup/a/shared.go"
+      ]
+    },
+    {
+      "name": "go-package:dup/b",
+      "kind": "go-package",
+      "label": ".",
+      "parent": "go-module:dup/b",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package shared is the second copy of a shared package.",
+        "docComment": {
+          "text": "Package shared is the second copy of a shared package.",
+          "place": {
+            "path": "dup/b/shared.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "dup/b/shared.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "dup/b/shared.go"
+      ]
+    },
+    {
+      "name": "go-package:ledger",
+      "kind": "go-package",
+      "label": "ledger",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package ledger writes each order in the ledger.",
+        "docComment": {
+          "text": "Package ledger writes each order in the ledger.",
+          "place": {
+            "path": "ledger/ledger.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "ledger/ledger.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "ledger/ledger.go"
+      ]
+    },
+    {
+      "name": "go-package:orders",
+      "kind": "go-package",
+      "label": "orders",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package orders keeps the open orders.",
+        "docComment": {
+          "text": "Package orders keeps the open orders.",
+          "place": {
+            "path": "orders/orders.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "orders/orders.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "orders/orders.go"
+      ]
+    },
+    {
+      "name": "go-package:queue",
+      "kind": "go-package",
+      "label": "queue",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package queue holds the orders in a queue.",
+        "docComment": {
+          "text": "Package queue holds the orders in a queue.",
+          "place": {
+            "path": "queue/queue.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "queue/queue.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "queue/queue.go"
+      ]
+    },
+    {
+      "name": "go-package:tools/feed/prices",
+      "kind": "go-package",
+      "label": "prices",
+      "parent": "go-module:tools/feed",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package prices gives the last prices of the feed.",
+        "docComment": {
+          "text": "Package prices gives the last prices of the feed.",
+          "place": {
+            "path": "tools/feed/prices/prices.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/feed/prices/prices.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/feed/prices/prices.go"
+      ]
+    },
+    {
+      "name": "go-package:units",
+      "kind": "go-package",
+      "label": "units",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package units has the size of a lot.",
+        "docComment": {
+          "text": "Package units has the size of a lot.",
+          "place": {
+            "path": "units/units.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "units/units.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "units/units.go"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "go-package:.",
+      "to": "go-package:orders",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "market.go",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:.",
+      "to": "go-package:tools/feed/prices",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "market.go",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:orders",
+      "to": "go-package:ledger",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "orders/orders.go",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:orders",
+      "to": "go-package:queue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "orders/orders.go",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:orders",
+      "to": "go-package:units",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "orders/orders.go",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports of a path that two Go modules of the repository give",
+      "place": {
+        "path": "market.go",
+        "line": 9
+      }
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ]
+}

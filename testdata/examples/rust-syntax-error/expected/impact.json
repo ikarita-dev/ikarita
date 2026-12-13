@@ -1,0 +1,72 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-parse",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-parse",
+    "selected": [
+      {
+        "part": "crate:shop-parse",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-parse::format",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-parse::lexer",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-parse::parser",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "module:shop-parse::parser",
+    "selected": [
+      {
+        "part": "module:shop-parse::parser",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-parse::parser::rules",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-parse::parser::tokens",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "module:shop-parse::parser::rules",
+    "selected": [
+      {
+        "part": "module:shop-parse::parser::rules",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-parse::parser::rules::table",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

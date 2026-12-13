@@ -1,0 +1,325 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "go-module:.",
+      "kind": "go-module",
+      "label": "example.com/tagged",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "go.mod"
+      ]
+    },
+    {
+      "name": "go-package:agents",
+      "kind": "go-package",
+      "label": "agents",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package agents offers tools to agents.",
+        "docComment": {
+          "text": "Package agents offers tools to agents.",
+          "place": {
+            "path": "agents/agents.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "go-utcp",
+        "grpc",
+        "mcp-go",
+        "modelcontextprotocol/go-sdk"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "agents/agents.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "agents/agents.go"
+      ]
+    },
+    {
+      "name": "go-package:cli",
+      "kind": "go-package",
+      "label": "cli",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package cli has the commands of the terminal.",
+        "docComment": {
+          "text": "Package cli has the commands of the terminal.",
+          "place": {
+            "path": "cli/cli.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "bubbletea",
+        "cobra",
+        "kong",
+        "urfave/cli"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cli/cli.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cli/cli.go"
+      ]
+    },
+    {
+      "name": "go-package:helpers",
+      "kind": "go-package",
+      "label": "helpers",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package helpers has small helpers and no tag.",
+        "docComment": {
+          "text": "Package helpers has small helpers and no tag.",
+          "place": {
+            "path": "helpers/helpers.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "helpers/helpers.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "helpers/helpers.go"
+      ]
+    },
+    {
+      "name": "go-package:router",
+      "kind": "go-package",
+      "label": "router",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package router routes the requests with chi.",
+        "docComment": {
+          "text": "Package router routes the requests with chi.",
+          "place": {
+            "path": "router/router.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "chi"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "router/router.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "router/router.go"
+      ]
+    },
+    {
+      "name": "go-package:store",
+      "kind": "go-package",
+      "label": "store",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package store keeps the data in databases.",
+        "docComment": {
+          "text": "Package store keeps the data in databases.",
+          "place": {
+            "path": "store/store.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "bun",
+        "ent",
+        "go-redis",
+        "go-sqlite3",
+        "gorm",
+        "mongo-driver",
+        "mysql",
+        "pgx",
+        "pq",
+        "sqlite",
+        "sqlx"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "store/store.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "store/store.go"
+      ]
+    },
+    {
+      "name": "go-package:web",
+      "kind": "go-package",
+      "label": "web",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package web answers the requests of the browser.",
+        "docComment": {
+          "text": "Package web answers the requests of the browser.",
+          "place": {
+            "path": "web/web.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "chi",
+        "echo",
+        "fiber",
+        "gin",
+        "gorilla/mux",
+        "httprouter"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/web.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/web.go"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "go-package:web",
+      "to": "go-package:helpers",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "web/web.go",
+            "line": 12
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "chi routes in a router that Mount or Route gets from a variable or a function",
+      "place": null
+    },
+    {
+      "text": "cobra command trees across Go packages",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ]
+}

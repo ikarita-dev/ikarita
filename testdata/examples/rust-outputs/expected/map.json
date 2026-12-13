@@ -1,0 +1,409 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:out-binary",
+      "kind": "crate",
+      "label": "out-binary",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/out-binary/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/out-binary/Cargo.toml",
+        "crates/out-binary/src/main.rs"
+      ]
+    },
+    {
+      "name": "crate:out-cdylib-only",
+      "kind": "crate",
+      "label": "out-cdylib-only",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "A cdylib with no Worker.",
+        "docComment": {
+          "text": "A cdylib with no Worker.",
+          "place": {
+            "path": "crates/out-cdylib-only/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/out-cdylib-only/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/out-cdylib-only/Cargo.toml",
+        "crates/out-cdylib-only/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:out-desktop",
+      "kind": "crate",
+      "label": "out-desktop",
+      "parent": null,
+      "outputs": [
+        "desktop-app"
+      ],
+      "description": {
+        "summary": "A desktop app.",
+        "docComment": {
+          "text": "A desktop app.",
+          "place": {
+            "path": "crates/out-desktop/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "tauri"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/out-desktop/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/out-desktop/Cargo.toml",
+        "crates/out-desktop/src/lib.rs",
+        "crates/out-desktop/src/main.rs"
+      ]
+    },
+    {
+      "name": "crate:out-lib-and-bin",
+      "kind": "crate",
+      "label": "out-lib-and-bin",
+      "parent": null,
+      "outputs": [
+        "library",
+        "binary"
+      ],
+      "description": {
+        "summary": "A library and a binary.",
+        "docComment": {
+          "text": "A library and a binary.",
+          "place": {
+            "path": "crates/out-lib-and-bin/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/out-lib-and-bin/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/out-lib-and-bin/Cargo.toml",
+        "crates/out-lib-and-bin/src/lib.rs",
+        "crates/out-lib-and-bin/src/main.rs"
+      ]
+    },
+    {
+      "name": "crate:out-library",
+      "kind": "crate",
+      "label": "out-library",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "A library only.",
+        "docComment": {
+          "text": "A library only.",
+          "place": {
+            "path": "crates/out-library/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/out-library/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/out-library/Cargo.toml",
+        "crates/out-library/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:out-tauri-plugin",
+      "kind": "crate",
+      "label": "out-tauri-plugin",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "A Tauri plugin with no binary.",
+        "docComment": {
+          "text": "A Tauri plugin with no binary.",
+          "place": {
+            "path": "crates/out-tauri-plugin/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "tauri"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/out-tauri-plugin/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/out-tauri-plugin/Cargo.toml",
+        "crates/out-tauri-plugin/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:out-worker",
+      "kind": "crate",
+      "label": "out-worker",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "A Worker.",
+        "docComment": {
+          "text": "A Worker.",
+          "place": {
+            "path": "crates/out-worker/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/out-worker/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/out-worker/Cargo.toml",
+        "crates/out-worker/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:out-worker-and-bin",
+      "kind": "crate",
+      "label": "out-worker-and-bin",
+      "parent": null,
+      "outputs": [
+        "binary",
+        "worker"
+      ],
+      "description": {
+        "summary": "A Worker with a binary.",
+        "docComment": {
+          "text": "A Worker with a binary.",
+          "place": {
+            "path": "crates/out-worker-and-bin/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/out-worker-and-bin/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/out-worker-and-bin/Cargo.toml",
+        "crates/out-worker-and-bin/src/lib.rs",
+        "crates/out-worker-and-bin/src/main.rs"
+      ]
+    },
+    {
+      "name": "crate:out-worker-and-desktop",
+      "kind": "crate",
+      "label": "out-worker-and-desktop",
+      "parent": null,
+      "outputs": [
+        "worker",
+        "desktop-app"
+      ],
+      "description": {
+        "summary": "A Worker and a desktop app.",
+        "docComment": {
+          "text": "A Worker and a desktop app.",
+          "place": {
+            "path": "crates/out-worker-and-desktop/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "tauri",
+        "worker"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/out-worker-and-desktop/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/out-worker-and-desktop/Cargo.toml",
+        "crates/out-worker-and-desktop/src/lib.rs",
+        "crates/out-worker-and-desktop/src/main.rs"
+      ]
+    },
+    {
+      "name": "crate:out-worker-no-cdylib",
+      "kind": "crate",
+      "label": "out-worker-no-cdylib",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "A Worker dependency with no cdylib.",
+        "docComment": {
+          "text": "A Worker dependency with no cdylib.",
+          "place": {
+            "path": "crates/out-worker-no-cdylib/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/out-worker-no-cdylib/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/out-worker-no-cdylib/Cargo.toml",
+        "crates/out-worker-no-cdylib/src/lib.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "routes of worker::Router",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "whether a Tauri command is registered",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

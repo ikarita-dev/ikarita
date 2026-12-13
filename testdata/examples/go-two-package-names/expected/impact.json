@@ -1,0 +1,59 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:animals",
+        "boxes": [
+          {
+            "part": "go-package:food",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:animals",
+            "to": "go-package:food",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:food",
+        "boxes": [
+          {
+            "part": "go-package:animals",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:animals",
+            "to": "go-package:food",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:keepers",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

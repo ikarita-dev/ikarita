@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:04:18+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -41,7 +41,21 @@ the library target first, then the `bin` targets in byte order of `name`.
 5. For a `mod x { ... }` item, continue at step 2 with its items, in the
    same file.
 6. Do not follow a file that is already on the chain of files from the root
-   to this point (a loop by `#[path]`).
+   to this point (a loop by `#[path]`). The module is still a part.
+7. Walk each file at most one time in each target. A second `mod` item of
+   the target that reaches a file that the target already walked still
+   makes its module a part, with that file, but the reader does not walk
+   the file again: the modules inside it are not parts of this second
+   path. The reader adds the entry `Rust files that more than one mod
+   item declares`, with the place of the second `mod` item. So the work
+   grows with the number of files, also for a chain of `#[path]` items
+   that doubles at each file.
+
+The reader walks the tree with a stack of its own, not with recursion,
+and it parses and walks the files on a thread with a large stack (1 GiB
+of virtual memory), because `syn` parses by recursion: a deep expression
+or deeply nested modules must not stop the tool. Before the parse, the
+limits of depth below keep each parse far inside that stack.
 
 The file of `mod x;`. Let F be the file that holds the item, D the folder of
 F, and i1…ik the inline modules around the item inside F, from the outside
@@ -64,7 +78,8 @@ gives `src/routes/admin/users.rs`. In `src/a/b.rs`,
 `#[path = "c.rs"] mod c;` gives `src/a/c.rs`.
 
 The reader removes `.` and `..` from a path. A path that leaves the root of
-the tree gives no file. When both `x.rs` and `x/mod.rs` exist, the reader
+the tree, or an absolute path, gives no file (the entry `Rust modules with
+no file`). When both `x.rs` and `x/mod.rs` exist, the reader
 uses `x.rs`. The attribute `#[cfg_attr(..., path = "...")]` is not read.
 
 ## Test modules
@@ -104,12 +119,16 @@ them are joined by the same rule. The example above gives one part
 `module:<crate key>::imp` with the files `src/imp_unix.rs` and
 `src/imp_windows.rs`.
 
-Across targets, the rules 5 and 6 of "Crates with a library and binaries"
+Across targets, the reader first joins the items of each target by
+module path (the rule above), with all their files; then it compares each
+module with the modules of the earlier targets with the same path. The
+rules 5 and 6 of "Crates with a library and binaries"
 in [the stable names](/spec/02d-stable-names.md) apply: two modules with
 the same module path and a file in common are one part (a module `cli`
 that the library and a binary both declare with the file `src/cli.rs`);
 with no file in common, the module of the later target takes the crate
-key `<crate key>~<target name>`, and so does each module inside it. When
+key `<crate key>~<target name>`, and so does each module inside it. For
+this rule, a module written inside a file has that file as its file. When
 modules of several targets are one part, its `code` and its description
 come from the first target, in the order of the targets, that gives one.
 
@@ -123,6 +142,24 @@ come from the first target, in the order of the targets, that gives one.
   part with the deepest folder that contains it (see "The files of each
   part" below).
 - **A file that does not parse:** see the next section.
+- **A file larger than 8 MiB:** the reader does not parse it and does not
+  scan its tokens. It counts as a file with a syntax error (next
+  section), with no module from it.
+- **A file over a limit of depth:** before the parse, the reader reads
+  the tokens with `proc-macro2`, with a stack of its own, and measures:
+  the groups `()`, `[]`, `{}` and generic brackets around a token (at
+  most 4 000); the longest run of the prefix operators `!`, `-`, `*`,
+  `&` and the words `mut`, `return`, `break`, `yield`, `move`, `box` (at
+  most 1 000); the number of `|`, and of `=` of an assignment (also
+  `+=`, not `==`, `!=`, `<=`, `>=`, `=>`), in one group between two `;`
+  or `,` (at most 5 000 each). A `<` is a generic bracket until its `>`
+  or the next `;` of its group; `<<`, `<=`, `->` and `=>` are not. A
+  file over a limit counts as a file with a syntax error (next section);
+  the token scan of its modules still runs, and does not read an
+  attribute whose tokens are over a limit. The limits are far above real
+  code and at least 5 times below the depth that overflows the stack
+  (measured with `syn` 3.0.10: nested generics from 20 000, nested
+  `mod a {` from 28 000, a run of `&` from 32 000).
 
 ## A file with a syntax error
 
@@ -146,7 +183,11 @@ When `syn` cannot parse a file (a syntax error), the reader does not stop
    file is not UTF-8, the reader finds no module in that file. If it is a
    root file, the crate has no modules from that target.
 4. In both cases the reader adds the entry `files with a syntax error`,
-   with the place of the file and a null line.
+   with the place of the file and a null line. A test file (see "Test
+   modules") gives no entry: the reader gives no fact from it.
+
+A `mod x;` that the token scan finds has no doc comment from its item: its
+description comes only from the inner doc attributes of its file.
 
 ## Module parts
 
@@ -185,9 +226,14 @@ on its `mod` item. Else no description.
 - the **Cargo description**: `packages[].description`, with the place
   `{ path: <Cargo.toml>, line: <line of the key description> }`. When the
   crate has `description.workspace = true` (or `description = { workspace
-  = true }`), `place` and `lastLine` are the line of the key `description`
+  = true }`), `place` is the line of the key `description`
   in the table `[workspace.package]` of the root `Cargo.toml` of the
-  workspace (`workspace_root`), and its path is that file;
+  workspace (`workspace_root`), its path is that file, and `lastLine` is
+  the last line of the value there (as in
+  [the content of a part](/spec/02b-part-content.md)).
+  When the reader cannot find the line of the key, the Cargo description
+  stays, with the place `{ path: <Cargo.toml of the crate>, line: null }`
+  and `lastLine` 1;
 - the **root doc comment**: the inner doc attributes at the top of the
   root file of its main target.
 

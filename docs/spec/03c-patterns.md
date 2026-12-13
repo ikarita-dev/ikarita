@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the patterns"
 description: "Specifies what a pattern is, what it receives and gives back, when a reader runs it, the identifiers of the patterns of v0, and how a contributor adds a pattern."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T15:58:30+09:00" }
 ---
 
 This file specifies the boundary of a pattern: what a pattern receives,
@@ -27,9 +27,10 @@ Pattern
   id() -> string                  // for example "axum-route"
   gives() -> InterfaceType | "page"
   library() -> string | null      // the library that turns the pattern on
-  find(unit: ParsedUnit) -> [{ label, place: Place }]
+  find(unit: ParsedUnit, budget) -> { items: [{ label, place: Place }],
+                                      entries: [NotLookedFor] }
 
-ParsedUnit { files: [ParsedFile] }
+ParsedUnit { files: [ParsedFile] }   // the Rust unit also holds the package name
 ParsedFile { path: Path, syntax: the syntax tree of the file }
 ```
 
@@ -39,7 +40,9 @@ ParsedFile { path: Path, syntax: the syntax tree of the file }
   pattern and the `cobra-command` pattern).
 - A pattern reads no other file and keeps no state between units.
 - Each item that a pattern gives has a label and a place: the path of the
-  file and the line.
+  file and the line. A pattern also gives the entries of `notLookedFor` of
+  each case that it cannot read (the reader files list them). The Rust
+  unit also holds the package name, the default name of a clap root.
 - The reader adds the pattern identifier, and finds the owner: the deepest
   part that contains the code at that place (see
   [The content of a part](/spec/02b-part-content.md)).
@@ -48,6 +51,17 @@ ParsedFile { path: Path, syntax: the syntax tree of the file }
 - A reader runs a pattern only on a unit that uses its library: a crate
   with a normal Cargo dependency on it, or a Go package that imports it.
   The pattern `net-http-route` has no library and runs on each Go package.
+- **The budget.** A pattern does at most this work on one unit: 20 000
+  items, 2 MiB of label bytes (the labels that it makes, also the prefixes
+  and the labels of parent commands), and 1 000 000 steps of its walks.
+  This keeps the work linear on hostile code (a label can repeat a prefix,
+  and a tree of commands can reach a command by many paths). When a
+  pattern stops at its budget on a unit, the reader gives one entry of
+  `notLookedFor`: `entries of <pattern> over the limit of the map`, with
+  the identifier of the pattern, and the place of the unit (the root file
+  of the main target of the crate, or the first file of the Go package in
+  byte order; line null). So a reader of the map sees that the map is not
+  complete there. Real code stays far below the budget.
 - Each pattern has its own example repository (D79), with the name
   `<reader>-pattern-<identifier>`, for example `rust-pattern-axum-route`.
   [The smaller examples](/spec/03d-small-examples.md) lists them.

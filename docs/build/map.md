@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:05:04+09:00" }
 ---
 
 ## Destination
@@ -79,6 +79,17 @@ steps, each one a ticket in `/build/tickets/`.
 ## Decisions so far
 
 <!-- one line per resolved ticket: the ticket title as a link, then a one-line gist -->
+
+- [The workspace](/build/tickets/01-workspace.md): the Cargo workspace, the rules of the code as tasks of `xtask`, `deny.toml` and the CI jobs `lint` and `test`; small corrections of `16a`, `16b` and `16d`.
+- [The model](/build/tickets/02-model.md): the types of the map data, their JSON form, order and checks, the stable names and the types of the reader boundary; one sort rule in `03a`.
+- [The command runner](/build/tickets/03-command-runner.md): `cargo metadata` and `go list` only, with fixed arguments and environment, in their own process group with a time limit; corrections of `03e`, `03a` and `16d`.
+- [The core: from the facts to the map data](/build/tickets/04-core-map-data.md): the run of the readers, the check, the merge, the descriptions, the files and hashes of each part and the map data; the root package has a library target.
+- [The Go reader](/build/tickets/07-go-reader.md): Go modules, packages, descriptions, imports and tags from `go list -e -find` and `tree-sitter`; 12 examples.
+- [The Rust reader: crates and modules](/build/tickets/05-rust-reader-crates-modules.md): crates, outputs, tags, the module tree, descriptions and files; safe on hostile input; 13 examples.
+- [The Rust reader: relations](/build/tickets/06-rust-reader-relations.md): Cargo dependencies, `use` lines and paths, binding names; `example-shop`; linear on hostile input, with limits of depth before the parse.
+- [The Wrangler reader and the join](/build/tickets/08-wrangler-reader-and-join.md): data stores from TOML and JSONC with an own safe parser, and the join of binding names to data stores; 15 examples.
+- [The patterns](/build/tickets/09-patterns.md): nine entry-point patterns with a budget each; the complete expected maps of `example-shop` and `example-fleet`.
+- [Levels, change and impact](/build/tickets/10-levels-change-impact.md): the levels and lines, the neighbours, the change between two maps and the reference impact walk; the change of `example-shop` matches `07f`.
 
 ## Not yet specified
 

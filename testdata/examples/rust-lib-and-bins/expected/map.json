@@ -1,0 +1,251 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:shop-cli",
+      "kind": "crate",
+      "label": "shop-cli",
+      "parent": null,
+      "outputs": [
+        "library",
+        "binary"
+      ],
+      "description": {
+        "summary": "The command line of the shop.",
+        "docComment": {
+          "text": "The library of the shop command line.",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": {
+          "text": "The command line of the shop.",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "src/bin/shop-migrate.rs",
+        "src/lib.rs",
+        "src/main.rs"
+      ]
+    },
+    {
+      "name": "module:shop-cli::args",
+      "kind": "module",
+      "label": "args",
+      "parent": "crate:shop-cli",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the arguments of the command line.",
+        "docComment": {
+          "text": "Reads the arguments of the command line.",
+          "place": {
+            "path": "src/args.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/args.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/args.rs"
+      ]
+    },
+    {
+      "name": "module:shop-cli::cli",
+      "kind": "module",
+      "label": "cli",
+      "parent": "crate:shop-cli",
+      "outputs": [],
+      "description": {
+        "summary": "The parts that the library and the command share.",
+        "docComment": {
+          "text": "The parts that the library and the command share.",
+          "place": {
+            "path": "src/cli.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/cli.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/cli.rs"
+      ]
+    },
+    {
+      "name": "module:shop-cli::commands",
+      "kind": "module",
+      "label": "commands",
+      "parent": "crate:shop-cli",
+      "outputs": [],
+      "description": {
+        "summary": "The commands that a person can run.",
+        "docComment": {
+          "text": "The commands that a person can run.",
+          "place": {
+            "path": "src/commands.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/commands.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/commands.rs"
+      ]
+    },
+    {
+      "name": "module:shop-cli::plan",
+      "kind": "module",
+      "label": "plan",
+      "parent": "crate:shop-cli",
+      "outputs": [],
+      "description": {
+        "summary": "Plans the work of one run.",
+        "docComment": {
+          "text": "Plans the work of one run.",
+          "place": {
+            "path": "src/plan.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/plan.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/plan.rs"
+      ]
+    },
+    {
+      "name": "module:shop-cli~shop-migrate::plan",
+      "kind": "module",
+      "label": "plan",
+      "parent": "crate:shop-cli",
+      "outputs": [],
+      "description": {
+        "summary": "Plans the steps of one migration.",
+        "docComment": {
+          "text": "Plans the steps of one migration.",
+          "place": {
+            "path": "src/bin/plan.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/bin/plan.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/bin/plan.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

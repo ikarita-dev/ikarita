@@ -1,0 +1,9 @@
+[package]
+name = "fleet-telemetry"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+fleet-config = { path = "../fleet-config" }
+fleet-types = { path = "../fleet-types" }

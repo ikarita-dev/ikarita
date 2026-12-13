@@ -7,7 +7,7 @@ x-wayfinder-status: open
 x-wayfinder-blocked-by: ["12"]
 x-ikarita-milestone: "M1"
 tags: [ikarita, build, m1]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T15:58:30+09:00" }
 ---
 
 ## Question
@@ -48,6 +48,11 @@ milestone M1 of [the build map](/build/map.md).
   `committed-map-safety-path`, with the test procedure of
   [`09e`](/spec/09e-committed-map-tests.md); the job `git-2.31`. After
   this step ikarita can map a repository and CI can check it (D105).
+- the time of `example-fleet` ([`16b`](/spec/16b-tests-release.md), line
+  90): from this step, the test times `ikarita map --dry-run` on
+  `example-fleet` (less than 5 seconds, the time of `cargo metadata`
+  included). Until this step, `tests/examples/fleet.rs` times the readers
+  and the core.
 
 ## Expected files
 

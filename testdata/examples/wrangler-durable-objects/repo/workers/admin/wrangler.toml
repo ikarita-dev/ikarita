@@ -1,0 +1,7 @@
+name = "admin"
+main = "src/index.js"
+
+# A class Cart of admin itself: a different class.
+[[durable_objects.bindings]]
+name = "CARTS"
+class_name = "Cart"

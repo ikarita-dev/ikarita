@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: relations"
 description: "How the Rust reader of ikarita v0 makes the relations: Cargo dependencies, use lines and paths in Rust code with the resolution of a path by its text, and binding names."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:04:47+09:00" }
 ---
 
 This file is the third of four files on the Rust reader. It specifies the
@@ -80,9 +80,24 @@ items, as in step 2 of "The module tree" in
   macro call (`shop_core::price!(...)`), when the path has two names or
   more, or starts with `::`.
 
-It does not visit: the paths inside attributes and derive lists, and the
-tokens inside a macro call. A path with one name outside a `use` item
-gives nothing new, so the reader skips it.
+It does not visit: the paths inside attributes and derive lists, the
+path of a visibility (`pub(in a::b)`), and the tokens inside a macro
+call. A path with one name outside a `use` item gives nothing new, so
+the reader skips it.
+
+**The code of a module.** A file with a syntax error gives no relation
+and no binding ([the modules](/spec/04b-rust-modules.md)). A module that
+a second `mod` item reaches, or that a `#[path]` loop reaches, has its
+file, but the reader does not walk the file again: the code of that
+file counts only for the module that walked it. A `mod x { … }` inside a
+function body or a block is not a part; its code is code of M, but its
+`use` items make an alias table of their own, which applies only to the
+paths inside it, and they are not in the table of M.
+
+**The place of a fact.** The `place` of a `use-line` fact is the line of
+the last name of the `use` path (`d` of `a::{b, c::d}`), or of its `*`
+or `self`. The `place` of a `path` fact is the line of the first token of
+the path (its first name, or the leading `::`).
 
 **`use` items** expand into paths: `use a::{b, c::d, self};` gives `a::b`,
 `a::c::d` and `a`. `use a::b::*;` gives `a::b`. `use a::b as c;` gives
@@ -92,31 +107,41 @@ The **alias table** of M is built first, before any path of M is
 resolved:
 
 1. Take all `use` items of M, also those inside function bodies and other
-   blocks of M, in source order.
+   blocks of M (not those of a `mod x { … }` there), in source order.
+   For a module with several files (the rule for one module path), the
+   `use` items of all its files in one target, in the order of the walk.
 2. For each `use` path that does not end in `*`, the last name (or the
    name after `as`, except `_`) is an alias for that path, as written.
    When two items give the same alias, the first in source order counts.
 3. Then the reader resolves each path of M, also the paths of the `use`
    items, with the steps below.
 
-An alias is resolved at most one time in the resolution of one path.
-When the path of an alias starts with that alias's own name (for example
-`use shop_core::{self as shop_core};` or `use log::log;`), that path is
-resolved without the alias table. So the resolution has no loop.
+Each alias of the table is resolved one time: its path, resolved with
+the steps below as the path of a `use` item (so the rule of edition 2015
+applies to it), where an alias at the start of that path is replaced by
+the result of that alias. When the path of an alias starts with that
+alias's own name (for example `use shop_core::{self as shop_core};` or
+`use log::log;`), that path is resolved without the alias table. An
+alias on a cycle of aliases (`use b::x as a;` and `use a::y as b;`), and
+an alias whose path starts with such an alias, gives no relation, in
+each order of the items. So each path of M needs at most one
+replacement, and the work grows with the number of aliases and of
+paths, not with their product.
 
 **The resolution of one path** P = s1::s2::…::sn, found in module M of
 target T of crate A:
 
 1. Find the start:
    - `crate`: the root of T in A; the rest is s2…sn.
-   - `self`: M; the rest is s2…sn.
+   - `self`: M; the rest is s2…sn. When s2 is in the alias table of M
+     (Rust gives `self::x` the item `x` of M, also one of a `use` item),
+     resolve s2…sn as the path with the alias s2.
    - `super`: the module that contains M, one step for each `super`. Past
      the root: no relation.
    - A leading `::` in edition 2018 or later: s1 must be a crate name. In
      edition 2015: the root of T.
-   - s1 is in the alias table of M, and this alias is not yet used in the
-     resolution of P: replace s1 with the path of the alias, and start
-     again at step 1.
+   - s1 is in the alias table of M: the result of that alias (resolved
+     one time, above); the rest s2…sn continues at step 2 from it.
    - s1 is the name of a module inside M: that module; the rest is s2…sn.
    - s1 is a crate name: the root of that crate B; the rest is s2…sn.
    - Edition 2015 and P is in a `use` item: the root of T; the rest is
@@ -133,7 +158,8 @@ target T of crate A:
 5. Give no fact when `to` is `from` (a path to an item of the same
    module), or when one of them contains the other (see below).
 
-The edition is the `edition` of the target in the result of `cargo`.
+The edition is the `edition` of the target in the result of `cargo`. A
+target with no `edition` counts as edition 2018 or later.
 
 **Containment gives no relation.** A part and a part inside it are never on
 the same level of the map, and the change view already marks a part when a
@@ -170,7 +196,8 @@ call`, `which Rust code a cfg condition or a feature turns off` and
 ## Binding names
 
 Exact, `fact: "binding"` (D45, D48). This rule applies only in a crate
-with a normal dependency on `worker`.
+with a normal dependency on `worker`. The calls are visited in the same
+code as the paths (above); a file with a syntax error gives no binding.
 
 1. Visit each method call `<receiver>.<method>(<one argument>)` in the code
    of each module and root file (without test items), where `<method>` is

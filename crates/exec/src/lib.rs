@@ -1,0 +1,16 @@
+//! The only code that starts an outside program, with its time limit and
+//! its environment (16a): the `CommandRunner` of `cargo` and `go` (03e),
+//! and the general runner with a time limit for the other programs (10a).
+
+#![forbid(unsafe_code)]
+
+mod arguments;
+mod call;
+mod language;
+mod strip;
+
+pub use call::{Call, CallError, Finished, find_program};
+pub use language::{LIMIT, LanguageRunner};
+
+#[cfg(test)]
+mod support;

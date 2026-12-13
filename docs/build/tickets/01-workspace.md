@@ -3,11 +3,11 @@ type: Ticket
 title: "The workspace"
 description: "Sets up the Cargo workspace of ikarita with its empty crates, its toolchain files, its code rules and its first CI jobs."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: []
 x-ikarita-milestone: "M1"
 tags: [ikarita, build, m1]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:23:16+09:00" }
 ---
 
 ## Question
@@ -55,7 +55,22 @@ None named in `16c`.
 
 ## Answer
 
-Not resolved yet.
+Resolved 2026-12-13, on the branch `feat/step-01-workspace`, merged into
+`feat/m1-map-and-check` after the review of the lead and of two review
+workers.
+
+- The Cargo workspace with each crate of `16a`, the toolchain files, the
+  clippy rules of each crate, `deny.toml`, and the CI jobs `lint` and
+  `test`. `cargo xtask ci` runs the same steps as CI.
+- The tasks `lines`, `name` and `ci` of `xtask`, with 43 tests. Each git
+  call of `xtask` removes the variables `GIT_*`, so a test or a task never
+  changes a different repository.
+- Spec corrections in `16a`, `16b` and `16d`: `cargo deny --workspace
+  check` and `cargo clippy --workspace`; `xtask` depends on `model` and is
+  a developer tool; the name rule does not scan the Wrangler file and the
+  pages of the share service; the minimum Rust version is for the
+  published crates only; the advisories that fail.
+- Not verified yet: the CI on GitHub. It runs after the merge of M1.
 
 ## Related
 

@@ -1,0 +1,24 @@
+[package]
+name = "fleet-api"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+fleet-routing = { path = "../fleet-routing" }
+fleet-tracking = { path = "../fleet-tracking" }
+fleet-billing = { path = "../fleet-billing" }
+fleet-drivers = { path = "../fleet-drivers" }
+fleet-vehicles = { path = "../fleet-vehicles" }
+fleet-orders = { path = "../fleet-orders" }
+fleet-notifications = { path = "../fleet-notifications" }
+fleet-auth = { path = "../fleet-auth" }
+fleet-http-kit = { path = "../fleet-http-kit" }
+fleet-telemetry = { path = "../fleet-telemetry" }
+fleet-config = { path = "../fleet-config" }
+fleet-errors = { path = "../fleet-errors" }
+fleet-types = { path = "../fleet-types" }
+worker = "0.6"

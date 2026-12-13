@@ -1,0 +1,466 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:lonely",
+      "kind": "crate",
+      "label": "lonely",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The code that no Worker uses.",
+        "docComment": {
+          "text": "The code that no Worker uses.",
+          "place": {
+            "path": "crates/lonely/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/lonely/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/lonely/Cargo.toml",
+        "crates/lonely/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:shared-a",
+      "kind": "crate",
+      "label": "shared-a",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The code that only Worker A uses.",
+        "docComment": {
+          "text": "The code that only Worker A uses.",
+          "place": {
+            "path": "crates/shared-a/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shared-a/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shared-a/Cargo.toml",
+        "crates/shared-a/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:shared-both",
+      "kind": "crate",
+      "label": "shared-both",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The code that both Workers use.",
+        "docComment": {
+          "text": "The code that both Workers use.",
+          "place": {
+            "path": "crates/shared-both/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shared-both/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shared-both/Cargo.toml",
+        "crates/shared-both/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:worker-a",
+      "kind": "crate",
+      "label": "worker-a",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "The Worker A.",
+        "docComment": {
+          "text": "The Worker A.",
+          "place": {
+            "path": "workers/a/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/a/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "workers/a/Cargo.toml",
+        "workers/a/src/lib.rs",
+        "workers/a/wrangler.toml"
+      ]
+    },
+    {
+      "name": "crate:worker-b",
+      "kind": "crate",
+      "label": "worker-b",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "The Worker B.",
+        "docComment": {
+          "text": "The Worker B.",
+          "place": {
+            "path": "workers/b/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/b/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "workers/b/Cargo.toml",
+        "workers/b/src/lib.rs",
+        "workers/b/wrangler.toml"
+      ]
+    },
+    {
+      "name": "d1:db-a",
+      "kind": "d1",
+      "label": "db-a",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "DB"
+        },
+        {
+          "name": "database-name",
+          "value": "db-a"
+        },
+        {
+          "name": "worker",
+          "value": "a"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "workers/a/wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/a/wrangler.toml",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "d1:db-b",
+      "kind": "d1",
+      "label": "db-b",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "DB"
+        },
+        {
+          "name": "database-name",
+          "value": "db-b"
+        },
+        {
+          "name": "worker",
+          "value": "b"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "workers/b/wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/b/wrangler.toml",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:lonely",
+      "to": "d1:db-a",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/lonely/src/lib.rs",
+            "line": 7
+          },
+          "name": "DB"
+        }
+      ]
+    },
+    {
+      "from": "crate:lonely",
+      "to": "d1:db-b",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/lonely/src/lib.rs",
+            "line": 7
+          },
+          "name": "DB"
+        }
+      ]
+    },
+    {
+      "from": "crate:shared-a",
+      "to": "d1:db-a",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/shared-a/src/lib.rs",
+            "line": 7
+          },
+          "name": "DB"
+        }
+      ]
+    },
+    {
+      "from": "crate:shared-both",
+      "to": "d1:db-a",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/shared-both/src/lib.rs",
+            "line": 7
+          },
+          "name": "DB"
+        }
+      ]
+    },
+    {
+      "from": "crate:shared-both",
+      "to": "d1:db-b",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/shared-both/src/lib.rs",
+            "line": 7
+          },
+          "name": "DB"
+        }
+      ]
+    },
+    {
+      "from": "crate:worker-a",
+      "to": "crate:shared-a",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "workers/a/Cargo.toml",
+            "line": 11
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:worker-a",
+      "to": "crate:shared-both",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "workers/a/Cargo.toml",
+            "line": 12
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:worker-a",
+      "to": "d1:db-a",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "workers/a/src/lib.rs",
+            "line": 7
+          },
+          "name": "DB"
+        }
+      ]
+    },
+    {
+      "from": "crate:worker-b",
+      "to": "crate:shared-both",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "workers/b/Cargo.toml",
+            "line": 11
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:worker-b",
+      "to": "d1:db-b",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "workers/b/src/lib.rs",
+            "line": 7
+          },
+          "name": "DB"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "binding names with no data store in a Wrangler file",
+      "place": {
+        "path": "workers/a/src/lib.rs",
+        "line": 8
+      }
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "routes of worker::Router",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

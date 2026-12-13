@@ -1,0 +1,12 @@
+[package]
+name = "worker-b"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+shared-both = { path = "../../crates/shared-both" }
+worker = { version = "0.6", features = ["d1"] }

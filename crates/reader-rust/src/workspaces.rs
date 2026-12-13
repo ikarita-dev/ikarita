@@ -1,0 +1,233 @@
+//! The workspaces of the tree (04a, steps 4 and 5 of "How the reader
+//! finds its files", "The call of cargo", "When cargo metadata fails"):
+//! one call of `cargo metadata` for each candidate that no earlier result
+//! covers.
+
+use std::collections::BTreeSet;
+use std::path::{Path, PathBuf};
+
+use ikarita_model::{
+    CommandRunner, Folder, NotLookedFor, Place, Program, ReaderError, RunOutput, Tree,
+};
+use serde::Deserialize;
+
+use crate::manifest::has_workspace_table;
+use crate::merge::folder_of;
+use crate::resolve::parent;
+
+/// The entry for a package that its workspace does not include (04a).
+pub(crate) const NOT_INCLUDED: &str = "Cargo packages under a workspace that does not include them";
+
+/// The message of a workspace outside the tree (04a, 10d).
+pub(crate) const OUTSIDE: &str = "belongs to a Cargo workspace outside the repository";
+
+/// The fields of the result of `cargo metadata` that the reader uses.
+#[derive(Debug, Deserialize)]
+pub(crate) struct Metadata {
+    pub workspace_root: PathBuf,
+    pub packages: Vec<Package>,
+}
+
+#[derive(Debug, Deserialize)]
+pub(crate) struct Package {
+    pub name: String,
+    pub manifest_path: PathBuf,
+    pub description: Option<String>,
+    pub targets: Vec<Target>,
+    pub dependencies: Vec<Dependency>,
+}
+
+#[derive(Debug, Deserialize)]
+pub(crate) struct Target {
+    pub kind: Vec<String>,
+    pub crate_types: Vec<String>,
+    pub name: String,
+    pub src_path: PathBuf,
+    /// The edition of the target, for the resolution of paths (04c).
+    #[serde(default)]
+    pub edition: String,
+}
+
+#[derive(Debug, Deserialize)]
+pub(crate) struct Dependency {
+    pub name: String,
+    pub kind: Option<String>,
+    /// The key in `Cargo.toml` when it is not the package name.
+    #[serde(default)]
+    pub rename: Option<String>,
+    /// The folder of a path dependency.
+    #[serde(default)]
+    pub path: Option<PathBuf>,
+}
+
+/// One kept workspace: its root folder, relative to the root of the tree,
+/// and its packages.
+#[derive(Debug)]
+pub(crate) struct Workspace {
+    pub root: String,
+    pub packages: Vec<Package>,
+    /// True when its root `Cargo.toml` has a table `[workspace]`.
+    pub table: bool,
+}
+
+/// The paths of the tree: a path from `cargo` becomes relative to the
+/// root, after the symbolic links of both are resolved (04a).
+pub(crate) struct Paths {
+    resolved: PathBuf,
+}
+
+impl Paths {
+    pub(crate) fn new(root: &Path) -> Self {
+        Paths {
+            resolved: root.canonicalize().unwrap_or_else(|_| root.to_path_buf()),
+        }
+    }
+
+    /// The path relative to the root, with `/`, the empty text for the
+    /// root itself, or `None` for a path outside the tree.
+    pub(crate) fn relative(&self, path: &Path) -> Option<String> {
+        let resolved = path.canonicalize().unwrap_or_else(|_| path.to_path_buf());
+        let rest = resolved.strip_prefix(&self.resolved).ok()?;
+        let names: Option<Vec<&str>> = rest.iter().map(|name| name.to_str()).collect();
+        Some(names?.join("/"))
+    }
+}
+
+/// The kept workspaces, in the order of the candidates, and the entries
+/// of the packages that their workspace does not include.
+///
+/// # Errors
+///
+/// `MissingCommand`, `BrokenManifest` or `CommandFailed` (04a).
+pub(crate) fn workspaces(
+    tree: &Tree,
+    run: &dyn CommandRunner,
+    paths: &Paths,
+    candidates: &[String],
+    read: &dyn Fn(&str) -> Option<String>,
+) -> Result<(Vec<Workspace>, Vec<NotLookedFor>), ReaderError> {
+    let mut covered: BTreeSet<String> = BTreeSet::new();
+    let mut kept: Vec<Workspace> = Vec::new();
+    let mut entries = Vec::new();
+    for candidate in candidates {
+        if covered.contains(candidate) {
+            continue;
+        }
+        let metadata = match metadata(tree, run, candidate)? {
+            Called::Result(metadata) => metadata,
+            Called::Refused(message) if outside_its_workspace(&message, &kept, candidate) => {
+                entries.push(NotLookedFor {
+                    text: NOT_INCLUDED.to_owned(),
+                    place: Some(Place::file(candidate)),
+                });
+                continue;
+            }
+            Called::Refused(message) => {
+                return Err(ReaderError::BrokenManifest {
+                    path: candidate.clone(),
+                    line: None,
+                    message,
+                });
+            }
+        };
+        let Some(root) = paths.relative(&metadata.workspace_root) else {
+            return Err(ReaderError::BrokenManifest {
+                path: candidate.clone(),
+                line: None,
+                message: OUTSIDE.to_owned(),
+            });
+        };
+        covered.insert(join(&root, "Cargo.toml"));
+        for package in &metadata.packages {
+            if let Some(manifest) = paths.relative(&package.manifest_path) {
+                covered.insert(manifest);
+            }
+        }
+        if !kept.iter().any(|workspace| workspace.root == root) {
+            let manifest = join(&root, "Cargo.toml");
+            let table = read(&manifest).is_some_and(|text| has_workspace_table(&text));
+            kept.push(Workspace {
+                root,
+                packages: metadata.packages,
+                table,
+            });
+        }
+    }
+    Ok((kept, entries))
+}
+
+/// The end of one call of `cargo metadata`.
+enum Called {
+    Result(Metadata),
+    /// `cargo` stopped with a code that is not 0, with its standard error.
+    Refused(String),
+}
+
+fn metadata(tree: &Tree, run: &dyn CommandRunner, candidate: &str) -> Result<Called, ReaderError> {
+    let folder = folder_of(&parent(candidate)).map_err(|error| ReaderError::Internal {
+        message: error.to_string(),
+    })?;
+    let output = call(tree, run, candidate, &folder)?;
+    if !output.success {
+        return Ok(Called::Refused(
+            String::from_utf8_lossy(&output.stderr).into_owned(),
+        ));
+    }
+    serde_json::from_slice(&output.stdout)
+        .map(Called::Result)
+        .map_err(|error| ReaderError::CommandFailed {
+            command: "cargo metadata".to_owned(),
+            folder,
+            message: format!("its output is not valid JSON: {error}"),
+        })
+}
+
+fn call(
+    tree: &Tree,
+    run: &dyn CommandRunner,
+    candidate: &str,
+    folder: &Folder,
+) -> Result<RunOutput, ReaderError> {
+    let manifest = tree.root.join(candidate);
+    let manifest = manifest.to_string_lossy();
+    let args = [
+        "metadata",
+        "--format-version",
+        "1",
+        "--no-deps",
+        "--offline",
+        "--manifest-path",
+        manifest.as_ref(),
+    ];
+    run.run(Program::Cargo, &args, folder)
+        .map_err(|error| ReaderError::from_run(error, candidate))
+}
+
+/// True when `cargo` refused the candidate because it is a package under a
+/// workspace that does not include it (04a, step 5.2): the error of
+/// `cargo` says so, or a kept workspace with a table `[workspace]` is in a
+/// folder above it. A package under a root package that is not a
+/// workspace is not such a case: its error is a broken manifest.
+fn outside_its_workspace(message: &str, kept: &[Workspace], candidate: &str) -> bool {
+    message.contains("believes it's in a workspace")
+        || kept
+            .iter()
+            .any(|workspace| workspace.table && is_above(&workspace.root, candidate))
+}
+
+/// True when the folder is a folder above the file: the root of the tree
+/// (the empty text) is above each file.
+fn is_above(folder: &str, file: &str) -> bool {
+    folder.is_empty() || file.starts_with(&format!("{folder}/"))
+}
+
+fn join(folder: &str, name: &str) -> String {
+    if folder.is_empty() {
+        name.to_owned()
+    } else {
+        format!("{folder}/{name}")
+    }
+}
+
+#[cfg(test)]
+mod tests;

@@ -1,0 +1,38 @@
+//! The map data, its JSON form, the stable names and the types of the
+//! reader boundary.
+
+#![forbid(unsafe_code)]
+
+mod boundary;
+mod check;
+mod json;
+mod map;
+mod name;
+mod path;
+mod pattern;
+mod runner;
+mod stable_name;
+mod stack;
+mod values;
+
+pub use boundary::{
+    Facts, PartFact, PartSharedName, Reader, SharedName, Tree, UsesFact, UsesTarget,
+};
+pub use check::MapProblem;
+pub use json::ReadError;
+pub use map::{
+    Description, EntryPoint, FORMAT, Fact, Found, Map, NotLookedFor, Page, Part, Place, Relation,
+    Span, Text,
+};
+pub use name::NAME;
+pub use path::is_relative_path;
+pub use pattern::{Budget, Gives, Listed, PatternFound, PatternItem};
+pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
+pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};
+pub use stack::on_large_stack;
+pub use values::{
+    FactKind, FactName, Interface, Kind, Output, Program, ReaderId, SharedNameType, StoreKind,
+};
+
+#[cfg(test)]
+mod tests;

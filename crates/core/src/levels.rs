@@ -1,0 +1,188 @@
+//! The levels of the map (07b, D31, D41, D50): the parts of each level,
+//! its boxes and lines, the picture that the places need (08a), its
+//! counts, and where the page starts.
+
+mod index;
+mod lines;
+mod one_map;
+
+use std::collections::HashSet;
+
+use ikarita_model::{Map, Relation, StableName};
+
+pub(crate) use index::Index;
+pub(crate) use one_map::MapLevels;
+
+/// The band of a box (07b, 08a).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum Band {
+    Code,
+    Store,
+    UsesLevel,
+    UsedByLevel,
+}
+
+impl Band {
+    /// The machine value of the band.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Band::Code => "code",
+            Band::Store => "store",
+            Band::UsesLevel => "uses-level",
+            Band::UsedByLevel => "used-by-level",
+        }
+    }
+
+    /// True for a box outside the level.
+    #[must_use]
+    pub const fn is_outside(self) -> bool {
+        matches!(self, Band::UsesLevel | Band::UsedByLevel)
+    }
+}
+
+/// The picture of one level, as the places get it (07b, 08a).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct LevelPicture {
+    pub open: Option<StableName>,
+    pub boxes: Vec<PictureBox>,
+    pub lines: Vec<PictureLine>,
+}
+
+/// One box of a picture: `Box` of 07b and 08a.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PictureBox {
+    pub part: StableName,
+    pub band: Band,
+    pub removed: bool,
+}
+
+/// One line of a picture: `Line` of 07b and 08a. "from uses to".
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PictureLine {
+    pub from: StableName,
+    pub to: StableName,
+    pub removed: bool,
+}
+
+/// The key of a relation: its pair (from, to).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct RelationKey {
+    pub from: StableName,
+    pub to: StableName,
+}
+
+/// One line of a level, with the relations behind it (07b, D48, D50).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct LevelLine {
+    pub from: StableName,
+    pub to: StableName,
+    pub removed: bool,
+    /// True when at least one relation behind the line is exact.
+    pub exact: bool,
+    /// The relation (from, to) of the map data itself, when it exists.
+    pub direct: Option<Relation>,
+    /// The keys of all relations behind the line, by `from`, then `to`.
+    pub behind: Vec<RelationKey>,
+    /// The relations behind the line, minus the direct one.
+    pub inside_count: usize,
+}
+
+/// The counts of a level for the line at the bottom of the page (07b,
+/// D46). Removed boxes and lines are not counted.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct LevelFacts {
+    pub parts: usize,
+    pub relations: usize,
+    pub outside: usize,
+    pub no_description: usize,
+}
+
+/// One level: its parts of now, the boxes and the lines of its picture,
+/// and its counts (07b, "The data of a level for the views").
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Level {
+    /// The open part; `None` for level 1.
+    pub open: Option<StableName>,
+    /// The parts of the level (now), by stable name.
+    pub parts: Vec<StableName>,
+    /// The boxes of the picture, by part.
+    pub boxes: Vec<PictureBox>,
+    /// The lines of the picture, by `from`, then `to`.
+    pub lines: Vec<LevelLine>,
+    pub facts: LevelFacts,
+}
+
+impl Level {
+    /// The picture of the level that the places get (08a).
+    #[must_use]
+    pub fn picture(&self) -> LevelPicture {
+        LevelPicture {
+            open: self.open.clone(),
+            boxes: self.boxes.clone(),
+            lines: self
+                .lines
+                .iter()
+                .map(|line| PictureLine {
+                    from: line.from.clone(),
+                    to: line.to.clone(),
+                    removed: line.removed,
+                })
+                .collect(),
+        }
+    }
+
+    /// The lines of now: the lines that are not removed.
+    pub fn lines_of_now(&self) -> impl Iterator<Item = &LevelLine> {
+        self.lines.iter().filter(|line| !line.removed)
+    }
+
+    /// The boxes of now (08a): the boxes that are not removed and that
+    /// have the band `code` or `store`, or at least one line of now. Each
+    /// other box is a box of the change view only.
+    pub fn boxes_of_now(&self) -> impl Iterator<Item = &PictureBox> {
+        let ends: HashSet<&StableName> = self
+            .lines_of_now()
+            .flat_map(|line| [&line.from, &line.to])
+            .collect();
+        self.boxes.iter().filter(move |item| {
+            !item.removed && (!item.band.is_outside() || ends.contains(&item.part))
+        })
+    }
+}
+
+/// The levels of now (07b), in their order: level 1, then by `open`.
+/// With a compared map, the boxes and lines that only the compared map has
+/// are in the pictures with `removed`, and a part of now also has a level
+/// when only the compared map has parts inside it.
+#[must_use]
+pub fn levels(now: &Map, compared: Option<&Map>) -> Vec<Level> {
+    let now = MapLevels::new(now);
+    let before = compared.map(MapLevels::new);
+    now.opens(before.as_ref())
+        .into_iter()
+        .map(|open| one_map::level(&now, before.as_ref(), open))
+        .collect()
+}
+
+/// The part that home has open (07b, D42, D109): the one code part of
+/// level 1 when it has a level, else `None`. Data stores do not count.
+#[must_use]
+pub fn home_open(map: &Map) -> Option<StableName> {
+    let mut code = map
+        .parts
+        .iter()
+        .filter(|part| part.parent.is_none() && !part.kind.is_data_store());
+    let only = code.next()?;
+    if code.next().is_some() {
+        return None;
+    }
+    let has_level = map
+        .parts
+        .iter()
+        .any(|part| part.parent.as_ref() == Some(&only.name));
+    has_level.then(|| only.name.clone())
+}
+
+#[cfg(test)]
+mod tests;

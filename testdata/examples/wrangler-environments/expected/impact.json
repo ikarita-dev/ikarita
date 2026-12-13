@@ -1,0 +1,22 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "d1:app-production",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "d1:reports-preview",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "r2:app-files",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

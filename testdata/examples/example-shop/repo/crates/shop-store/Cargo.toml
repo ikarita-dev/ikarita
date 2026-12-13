@@ -1,0 +1,12 @@
+[package]
+name = "shop-store"
+version = "0.1.0"
+edition = "2021"
+description = "Reads and writes orders, products and files."
+publish = false
+
+[dependencies]
+shop-core = { path = "../shop-core" }
+serde = { version = "1", features = ["derive"] }
+worker = { version = "0.6", features = ["d1"] }
+serde_json = "1"

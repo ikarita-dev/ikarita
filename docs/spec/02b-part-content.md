@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:54:26+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -91,12 +91,13 @@ Text        { text, place, lastLine }
 
 - The reader gives the text without the comment markers. The core then
   makes the text the same way for each reader: it changes each CR LF and
-  each CR to LF, removes the spaces at the end of each line, and removes
-  the empty lines at the start and at the end. An empty result is null.
+  each CR to LF, removes the spaces and tabs at the end of each line, and
+  removes the empty lines at the start and at the end. An empty result is null.
 - `summary` is the text on the box. It is the `cargoDescription` text when
   that is not null. Else it is the first sentence of the `docComment` text
   (D117). The card shows both texts (D117).
-- `place` is the first line of the doc comment, or the line of
+- `place` is the first line of the doc comment that gives text (not a
+  directive, an empty line or a line with only `/*`), or the line of
   `description` in `Cargo.toml`. `lastLine` is the last line of the doc
   comment, or the last line of the value of `description` (the same line
   for a value on one line). The age of a description needs the whole
@@ -115,7 +116,8 @@ Text        { text, place, lastLine }
 The core cuts the first sentence from the text of a doc comment with these
 steps:
 
-1. Split the text into lines.
+1. Split the text into lines. A heading, a line that starts a code block
+   and a list item can have spaces before their sign.
 2. Skip the empty lines at the start. Skip each heading line (a line that
    starts with `#`) and the empty lines after it. If only headings remain,
    take the text of the first heading without its `#` signs and spaces, and
@@ -125,11 +127,15 @@ steps:
    heading line, or the first list item (a line that starts with `- `,
    `* `, `+ ` or a number and `. `), whichever comes first. If the first
    line starts a code block, skip the block and continue from step 2.
+   If the first line is a list item, the paragraph is the text of that
+   item without its marker, with the lines after it up to the same ends.
    If no paragraph text remains, the docComment counts as null.
 4. Trim each line and join the lines with one space.
 5. Remove the targets of links: `[text](target)` becomes `text`,
    `[text][ref]` becomes `text`, `![alt](target)` becomes `alt`, `<url>`
-   becomes `url`. A link written as `` [`Name`] `` becomes `` `Name` ``.
+   becomes `url` (only with no space and with a `:` or an `@` in it).
+   Brackets and parentheses match by their depth, so `[![b](i.svg)](l)`
+   becomes `b`. A link written as `` [`Name`] `` becomes `` `Name` ``.
    Other text, also code spans and emphasis signs, stays as it is.
 6. Find the first end of a sentence. Read the characters from the start.
    Ignore each character inside a code span (between two backticks). A
@@ -146,6 +152,8 @@ steps:
 7. The first sentence is the text up to and including that sign (and the
    closing `)`, `"` or `'`). When no end is found, it is the whole
    paragraph.
+8. Trim the result. An empty first sentence (for example of `#` or
+   `![](logo.svg)`) counts as no sentence: the docComment counts as null.
 
 Examples:
 
@@ -157,6 +165,8 @@ Examples:
 | `# Shop API` / (empty) / `Answers each request.` | `Answers each request.` |
 | (empty) / `Reads the [list](https://x.example/a.b). Then...` | `Reads the list.` |
 | `Version 1.5 of the format` | `Version 1.5 of the format` |
+| `#` | none: the docComment counts as null |
+| `- Reads the file. Then.` / `- Writes.` | `Reads the file.` |
 
 # The relation "uses"
 
@@ -271,11 +281,12 @@ The core computes `files`. A reader gives only three facts for it (see
    - each file in a skipped path: a path with a folder of the list of
      skipped folders in [The reader boundary](/spec/03a-reader-boundary.md)
      (`testdata`, `node_modules`, `target`, `vendor`, or a name that
-     starts with `.`), except a file inside the module folder of a module
-     (for example `src/target/` of the module `target`): such a file is
-     not skipped;
+     starts with `.`) below the deepest module folder that holds the
+     file (below the root when none holds it). So a module folder with
+     such a name is read normally (`src/target/` of the module `target`),
+     and `src/routes/node_modules/x.js` is skipped;
    - each file whose name starts with `.`;
-   - each markdown file (`.md`, `.mdx`);
+   - each markdown file (`.md`, `.mdx`, in any case);
    - the lock files `Cargo.lock` and `go.sum`.
 2. **Own files.** Each part claims its `ownFiles`:
    - a module in its own file: its files;

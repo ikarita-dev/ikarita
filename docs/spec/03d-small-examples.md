@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:02:36+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -67,7 +67,7 @@ pattern of v0 has one (D106).
 | `go-test-only-package` | A folder with only `_test.go` files, and an external test package (`package x_test`): no parts, their files in `notOwned`, their imports no relation. |
 | `go-descriptions` | A package doc comment, a missing one, a Go module with and with no root package (D112); doc comments in two files, a `//go:build` line with and with no blank line after it, a `//go:generate` line inside the comment, a `/* */` comment, a `// Package x` line. |
 | `go-broken-manifest` | An invalid `go.mod`: the error, no map. |
-| `go-build-constraints` | `x_darwin.go` (an own file of its package, no relation from it), a folder with only `x_darwin.go` (no part, the entry `Go code that build constraints exclude for linux/amd64` with its place), a cgo file (a built file, in `CgoFiles`), a folder with only a cgo file (a part), a `//go:build ignore` file, `x_darwin_test.go` (not owned). |
+| `go-build-constraints` | `x_darwin.go` (an own file of its package, no relation from it), a folder with only `x_darwin.go` (no part, the entry `Go code that build constraints exclude for linux/amd64` with its place), a cgo file (a built file, in `CgoFiles`), a folder with only a cgo file (a part), a `//go:build ignore` file, `x_darwin_test.go` (not owned), a folder `sp ace/` that `go` refuses as a package (the entry `Go folders that go refuses as packages` with its place, and not the entry of build constraints). |
 | `go-skipped-folders` | `vendor/`, `testdata/`, `node_modules/`, `target/`, `.hidden/` and `_examples/`, each with a `go.mod` or a Go file: no parts; no part owns the files of the five first folders, and the files of `_examples/` belong to a part by the folder rule. |
 | `go-imports` | An import inside the Go module, an import of a second Go module of the repository with a `go.work` and no `require` (the runner sets `GOWORK=off`, so the tool ignores the `go.work`: `go` does not resolve the import, and the reader gives the relation by the module path, as [The Go reader: descriptions, relations and tags](/spec/05b-go-content.md) says), the standard library, a third-party module that is not in the module cache, blank, dot and alias imports, `import "C"`, test imports, an external test package, one file with two imports of one package (one fact), two `go.mod` with the same module path (ambiguous: the entry `Go imports of a path that two Go modules of the repository give`). |
 | `go-syntax-error` | A syntax error after the imports, in the imports, in the package clause, and a file that is not UTF-8: the entry `files with a syntax error`, the package stays a part. |
@@ -92,7 +92,7 @@ pattern of v0 has one (D106).
 | `wrangler-environments` | A different database name in an environment; a resource declared only in environments; an environment with no entries of a kind (no inheritance). |
 | `wrangler-broken-file` | A TOML file that does not parse: the error, no map. |
 | `wrangler-file-preference` | `wrangler.json`, `wrangler.jsonc` and `wrangler.toml` in one folder: only `wrangler.json` is read, and one entry for each of the two others; a `wrangler.json` with comments and a trailing comma; a byte order mark; CR LF lines. |
-| `wrangler-skipped-folders` | Wrangler files in `examples/`, `node_modules/`, `.wrangler/` and `tests/`: no parts. |
+| `wrangler-skipped-folders` | Wrangler files in `examples/`, `node_modules/`, `.wrangler/` and `tests/`: no parts. `workers/main/wrangler.toml` is there so that a map exists (else `nothing-to-map`). |
 | `wrangler-wrong-type` | A `binding` that is a number: `BrokenManifest`, no map. |
 | `wrangler-duplicate-binding` | Two D1 entries with the binding `DB` in one scope: `BrokenManifest`, no map. |
 | `wrangler-env-cross` | The environment of Worker A uses the top-level database of Worker B; a queue consumer of the name of an environment. |
@@ -105,7 +105,7 @@ pattern of v0 has one (D106).
 
 | Example | What it proves |
 | --- | --- |
-| `mixed-root-folder` | `Cargo.toml` and `go.mod` in the same root folder: the order of ownership of the files. |
+| `mixed-root-folder` | `Cargo.toml` and `go.mod` in the same root folder: the order of ownership of the files. A file of the root folder that no part claims, and `src/notes.txt` (in no module folder), belong to `go-package:.`: a Go package comes before a crate in the same folder ([The content of a part](/spec/02b-part-content.md)). |
 | `mixed-binding-join` | The Workers `workers/a` and `workers/b` each bind `DB`, to `d1:db-a` and to `d1:db-b`; a library that only `workers/a` uses (`d1:db-a` only); a library that both use (both); a crate that no Worker uses (both: all candidates); a binding `NOT_BOUND` with no data store (no relation, and the entry `binding names with no data store in a Wrangler file`). It tests the join by folder of [The core](/spec/07a-core-map.md). |
 
 # The places
@@ -136,7 +136,7 @@ change of `example-shop` would change the expected places of its level 1.
 
 | Example | What it proves |
 | --- | --- |
-| `change-cases`, `change-cases-before` | A Cargo workspace with a Worker crate `app` (its Wrangler file binds `DB` and, only before, the KV namespace `SESSIONS`), a library `data` whose module `cache` writes `SESSIONS` in both (now: a removed data store whose binding is still written: the line is removed, `cache` gets "may be affected", and now has the entry `binding names with no data store in a Wrangler file`); a module `jobs` with no parts inside before and one module inside now (a new level: each line of it is new); three blank lines added above a module written inside a file (the module is not changed; the module that holds the file is changed); a route that `app` has before and not now, and one that it has now and not before (an entry point removed and one new, on a part of both); a page added to a part of both. |
+| `change-cases`, `change-cases-before` | A Cargo workspace with a Worker crate `app` (its Wrangler file binds `DB` and, only before, the KV namespace `SESSIONS`), a library `data` whose module `cache` writes `SESSIONS` in both (now: a removed data store whose binding is still written: the line is removed, `cache` gets "may be affected", and now has the entry `binding names with no data store in a Wrangler file`); a module `jobs` with no parts inside before and one module inside now (a new level: each line of it is new); three blank lines added above a module written inside a file (the module is not changed; the module that holds the file is changed); a route that `app` has before and not now, and one that it has now and not before (an entry point removed and one new, on a part of both); a page added to a part of both; the crate `legacy` with the module `export`, only before (each part inside a removed part is removed); the crate `notes` with the module `draft`, only now (each part inside a new part is new, and a new part has no `changedInside`); the Go module `tools` with the package `tools/a/b/c` in both, and only now a `go.mod` in `tools/a/b` (a part that moved to a different level: it is changed, and its box on its old level is removed). |
 
 # The committed map
 

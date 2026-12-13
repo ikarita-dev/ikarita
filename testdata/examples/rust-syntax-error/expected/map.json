@@ -1,0 +1,272 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:shop-parse",
+      "kind": "crate",
+      "label": "shop-parse",
+      "parent": null,
+      "outputs": [
+        "library",
+        "binary"
+      ],
+      "description": {
+        "summary": "Parses the orders of the shop.",
+        "docComment": {
+          "text": "The parser of the orders.",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": {
+          "text": "Parses the orders of the shop.",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "src/bin/repair.rs",
+        "src/lib.rs"
+      ]
+    },
+    {
+      "name": "module:shop-parse::format",
+      "kind": "module",
+      "label": "format",
+      "parent": "crate:shop-parse",
+      "outputs": [],
+      "description": {
+        "summary": "Writes an order back as text.",
+        "docComment": {
+          "text": "Writes an order back as text.",
+          "place": {
+            "path": "src/format.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/format.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/format.rs"
+      ]
+    },
+    {
+      "name": "module:shop-parse::lexer",
+      "kind": "module",
+      "label": "lexer",
+      "parent": "crate:shop-parse",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/lexer.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/lexer.rs",
+        "src/lexer/hidden.rs"
+      ]
+    },
+    {
+      "name": "module:shop-parse::parser",
+      "kind": "module",
+      "label": "parser",
+      "parent": "crate:shop-parse",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/parser.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/parser.rs"
+      ]
+    },
+    {
+      "name": "module:shop-parse::parser::rules",
+      "kind": "module",
+      "label": "rules",
+      "parent": "module:shop-parse::parser",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/parser.rs",
+        "line": 6
+      },
+      "span": {
+        "path": "src/parser.rs",
+        "firstLine": 5,
+        "lastLine": 9
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-parse::parser::rules::table",
+      "kind": "module",
+      "label": "table",
+      "parent": "module:shop-parse::parser::rules",
+      "outputs": [],
+      "description": {
+        "summary": "The table of the rules.",
+        "docComment": {
+          "text": "The table of the rules.",
+          "place": {
+            "path": "src/parser/rules/table.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/parser/rules/table.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/parser/rules/table.rs"
+      ]
+    },
+    {
+      "name": "module:shop-parse::parser::tokens",
+      "kind": "module",
+      "label": "tokens",
+      "parent": "module:shop-parse::parser",
+      "outputs": [],
+      "description": {
+        "summary": "The tokens of an order.",
+        "docComment": {
+          "text": "The tokens of an order.",
+          "place": {
+            "path": "src/parser/tokens.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/parser/tokens.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/parser/tokens.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "files with a syntax error",
+      "place": {
+        "path": "src/bin/repair.rs",
+        "line": null
+      }
+    },
+    {
+      "text": "files with a syntax error",
+      "place": {
+        "path": "src/lexer.rs",
+        "line": null
+      }
+    },
+    {
+      "text": "files with a syntax error",
+      "place": {
+        "path": "src/parser.rs",
+        "line": null
+      }
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

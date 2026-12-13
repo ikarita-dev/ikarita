@@ -1,0 +1,16 @@
+[package]
+name = "fleet-cli"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+fleet-orders = { path = "../fleet-orders" }
+fleet-drivers = { path = "../fleet-drivers" }
+fleet-vehicles = { path = "../fleet-vehicles" }
+fleet-storage = { path = "../fleet-storage" }
+fleet-config = { path = "../fleet-config" }
+fleet-errors = { path = "../fleet-errors" }
+fleet-types = { path = "../fleet-types" }
+fleet-telemetry = { path = "../fleet-telemetry" }
+clap = { version = "4", features = ["derive"] }

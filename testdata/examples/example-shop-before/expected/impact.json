@@ -1,0 +1,1308 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-admin",
+        "boxes": [
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:shop-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "r2:shop-files",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-admin",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shop-admin",
+            "to": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "crate:shop-core",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "d1:shop-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "r2:shop-files",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:shop-api",
+        "boxes": [
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:shop-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "r2:shop-files",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "crate:shop-core",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "d1:shop-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "r2:shop-files",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:shop-cli",
+        "boxes": [
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:shop-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "r2:shop-files",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-cli",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shop-cli",
+            "to": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "crate:shop-core",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "d1:shop-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "r2:shop-files",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:shop-core",
+        "boxes": [
+          {
+            "part": "crate:shop-admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:shop-api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:shop-cli",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:shop-legacy-export",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:shop-store",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-admin",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:shop-admin",
+            "to": "crate:shop-store",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-store",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:shop-cli",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:shop-cli",
+            "to": "crate:shop-store",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:shop-legacy-export",
+            "to": "crate:shop-store",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:shop-legacy-export",
+        "boxes": [
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:shop-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "r2:shop-files",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-legacy-export",
+            "to": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "crate:shop-core",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "d1:shop-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "r2:shop-files",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:shop-store",
+        "boxes": [
+          {
+            "part": "crate:shop-admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:shop-api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:shop-cli",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:shop-legacy-export",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "d1:shop-production",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-admin",
+            "to": "crate:shop-store",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-store",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:shop-cli",
+            "to": "crate:shop-store",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:shop-legacy-export",
+            "to": "crate:shop-store",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "d1:shop-production",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:shop-production",
+        "boxes": [
+          {
+            "part": "crate:shop-admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:shop-api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:shop-cli",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:shop-legacy-export",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:shop-store",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-admin",
+            "to": "crate:shop-store",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-store",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:shop-cli",
+            "to": "crate:shop-store",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:shop-legacy-export",
+            "to": "crate:shop-store",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "d1:shop-production",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-module:tools/sync",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "r2:shop-files",
+        "boxes": [
+          {
+            "part": "crate:shop-admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:shop-api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:shop-cli",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:shop-legacy-export",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:shop-store",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-admin",
+            "to": "crate:shop-store",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-store",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "r2:shop-files",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:shop-cli",
+            "to": "crate:shop-store",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:shop-legacy-export",
+            "to": "crate:shop-store",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "r2:shop-files",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-api",
+    "selected": [
+      {
+        "part": "crate:shop-api",
+        "boxes": [
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-api::mcp",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::routes",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::routes",
+            "to": "r2:shop-files",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::state",
+            "to": "crate:shop-store",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:shop-core",
+        "boxes": [
+          {
+            "part": "module:shop-api::mcp",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:shop-api::routes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-api::mcp",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:shop-api::routes",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:shop-store",
+        "boxes": [
+          {
+            "part": "module:shop-api::auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "module:shop-api::mcp",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "module:shop-api::state",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-api::auth",
+            "to": "module:shop-api::state",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:shop-api::mcp",
+            "to": "module:shop-api::auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:shop-api::mcp",
+            "to": "module:shop-api::state",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:shop-api::state",
+            "to": "crate:shop-store",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:shop-api::auth",
+        "boxes": [
+          {
+            "part": "crate:shop-store",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "module:shop-api::error",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:shop-api::mcp",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:shop-api::state",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-api::auth",
+            "to": "module:shop-api::error",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::auth",
+            "to": "module:shop-api::state",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::mcp",
+            "to": "module:shop-api::auth",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:shop-api::state",
+            "to": "crate:shop-store",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "module:shop-api::error",
+        "boxes": [
+          {
+            "part": "module:shop-api::auth",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:shop-api::mcp",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-api::auth",
+            "to": "module:shop-api::error",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:shop-api::mcp",
+            "to": "module:shop-api::auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:shop-api::mcp",
+            "to": "module:shop-api::error",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:shop-api::mcp",
+        "boxes": [
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:shop-store",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "module:shop-api::auth",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:shop-api::error",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:shop-api::state",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-api::auth",
+            "to": "module:shop-api::error",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:shop-api::auth",
+            "to": "module:shop-api::state",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:shop-api::mcp",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::mcp",
+            "to": "module:shop-api::auth",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::mcp",
+            "to": "module:shop-api::error",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::mcp",
+            "to": "module:shop-api::state",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::state",
+            "to": "crate:shop-store",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "module:shop-api::routes",
+        "boxes": [
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-api::routes",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::routes",
+            "to": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:shop-api::state",
+        "boxes": [
+          {
+            "part": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:shop-api::auth",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:shop-api::mcp",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-api::auth",
+            "to": "module:shop-api::state",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:shop-api::mcp",
+            "to": "module:shop-api::auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:shop-api::mcp",
+            "to": "module:shop-api::state",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:shop-api::state",
+            "to": "crate:shop-store",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "r2:shop-files",
+        "boxes": [
+          {
+            "part": "module:shop-api::routes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-api::routes",
+            "to": "r2:shop-files",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-core",
+    "selected": [
+      {
+        "part": "crate:shop-core",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-core::money",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-core::order",
+        "boxes": [
+          {
+            "part": "module:shop-core::pricing",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-core::order",
+            "to": "module:shop-core::pricing",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-core::pricing",
+            "to": "module:shop-core::order",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:shop-core::pricing",
+        "boxes": [
+          {
+            "part": "module:shop-core::order",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-core::order",
+            "to": "module:shop-core::pricing",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:shop-core::pricing",
+            "to": "module:shop-core::order",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:shop-core::product",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-core::stock",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-store",
+    "selected": [
+      {
+        "part": "crate:shop-core",
+        "boxes": [
+          {
+            "part": "module:shop-store::orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-store::orders",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:shop-store",
+        "boxes": [
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:shop-production",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-store::files",
+            "to": "r2:shop-files",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-store::migrate",
+            "to": "d1:shop-production",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-store::orders",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-store::orders",
+            "to": "d1:shop-production",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-store::products",
+            "to": "d1:shop-production",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:shop-production",
+        "boxes": [
+          {
+            "part": "module:shop-store::migrate",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:shop-store::orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:shop-store::products",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-store::migrate",
+            "to": "d1:shop-production",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:shop-store::orders",
+            "to": "d1:shop-production",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:shop-store::products",
+            "to": "d1:shop-production",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:shop-store::files",
+        "boxes": [
+          {
+            "part": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-store::files",
+            "to": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:shop-store::migrate",
+        "boxes": [
+          {
+            "part": "d1:shop-production",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-store::migrate",
+            "to": "d1:shop-production",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:shop-store::orders",
+        "boxes": [
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:shop-production",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-store::orders",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-store::orders",
+            "to": "d1:shop-production",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:shop-store::products",
+        "boxes": [
+          {
+            "part": "d1:shop-production",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-store::products",
+            "to": "d1:shop-production",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "r2:shop-files",
+        "boxes": [
+          {
+            "part": "module:shop-store::files",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-store::files",
+            "to": "r2:shop-files",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-module:tools/sync",
+    "selected": [
+      {
+        "part": "go-module:tools/sync",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:tools/sync",
+        "boxes": [
+          {
+            "part": "go-package:tools/sync/cmd/sync",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:tools/sync/cmd/sync",
+            "to": "go-package:tools/sync",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:tools/sync/cmd/sync",
+        "boxes": [
+          {
+            "part": "go-package:tools/sync",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "go-package:tools/sync/internal/diff",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "go-package:tools/sync/internal/shopapi",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "go-package:tools/sync/internal/supplier",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:tools/sync/cmd/sync",
+            "to": "go-package:tools/sync",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:tools/sync/cmd/sync",
+            "to": "go-package:tools/sync/internal/diff",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:tools/sync/cmd/sync",
+            "to": "go-package:tools/sync/internal/shopapi",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:tools/sync/cmd/sync",
+            "to": "go-package:tools/sync/internal/supplier",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:tools/sync/internal/diff",
+        "boxes": [
+          {
+            "part": "go-package:tools/sync/cmd/sync",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:tools/sync/cmd/sync",
+            "to": "go-package:tools/sync/internal/diff",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:tools/sync/internal/shopapi",
+        "boxes": [
+          {
+            "part": "go-package:tools/sync/cmd/sync",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:tools/sync/cmd/sync",
+            "to": "go-package:tools/sync/internal/shopapi",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:tools/sync/internal/supplier",
+        "boxes": [
+          {
+            "part": "go-package:tools/sync/cmd/sync",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:tools/sync/cmd/sync",
+            "to": "go-package:tools/sync/internal/supplier",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "module:shop-api::routes",
+    "selected": [
+      {
+        "part": "crate:shop-core",
+        "boxes": [
+          {
+            "part": "module:shop-api::routes::orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:shop-api::routes::products",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-api::routes::orders",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:shop-api::routes::orders",
+            "to": "module:shop-api::routes::products",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:shop-api::routes::products",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:shop-api::routes",
+        "boxes": [
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-api::routes::orders",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::routes::products",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::routes::products",
+            "to": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:shop-api::routes::orders",
+        "boxes": [
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:shop-api::routes::products",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "r2:shop-files",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-api::routes::orders",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::routes::orders",
+            "to": "module:shop-api::routes::products",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::routes::products",
+            "to": "crate:shop-core",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:shop-api::routes::products",
+            "to": "r2:shop-files",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "module:shop-api::routes::products",
+        "boxes": [
+          {
+            "part": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:shop-api::routes::orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-api::routes::orders",
+            "to": "module:shop-api::routes::products",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:shop-api::routes::products",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:shop-api::routes::products",
+            "to": "r2:shop-files",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "r2:shop-files",
+        "boxes": [
+          {
+            "part": "module:shop-api::routes::orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "module:shop-api::routes::products",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:shop-api::routes::orders",
+            "to": "module:shop-api::routes::products",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:shop-api::routes::products",
+            "to": "r2:shop-files",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

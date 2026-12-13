@@ -1,0 +1,340 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:shop-admin",
+      "kind": "crate",
+      "label": "shop-admin",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The admin pages of the shop.",
+        "docComment": {
+          "text": "The admin pages of the shop.",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "src/lib.rs"
+      ]
+    },
+    {
+      "name": "module:shop-admin::admin",
+      "kind": "module",
+      "label": "admin",
+      "parent": "crate:shop-admin",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": 13
+      },
+      "span": {
+        "path": "src/lib.rs",
+        "firstLine": 13,
+        "lastLine": 15
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-admin::admin::users",
+      "kind": "module",
+      "label": "users",
+      "parent": "module:shop-admin::admin",
+      "outputs": [],
+      "description": {
+        "summary": "The users of the admin pages.",
+        "docComment": {
+          "text": "The users of the admin pages.",
+          "place": {
+            "path": "src/admin/users.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/admin/users.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/admin/users.rs"
+      ]
+    },
+    {
+      "name": "module:shop-admin::panel",
+      "kind": "module",
+      "label": "panel",
+      "parent": "crate:shop-admin",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the state of the shop.",
+        "docComment": {
+          "text": "Shows the state of the shop.",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": 5
+      },
+      "span": {
+        "path": "src/lib.rs",
+        "firstLine": 3,
+        "lastLine": 11
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-admin::panel::widgets",
+      "kind": "module",
+      "label": "widgets",
+      "parent": "module:shop-admin::panel",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": 8
+      },
+      "span": {
+        "path": "src/lib.rs",
+        "firstLine": 8,
+        "lastLine": 10
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-admin::store",
+      "kind": "module",
+      "label": "store",
+      "parent": "crate:shop-admin",
+      "outputs": [],
+      "description": {
+        "summary": "The store, in a file that #[path] names.",
+        "docComment": {
+          "text": "The store, in a file that #[path] names.",
+          "place": {
+            "path": "src/store_impl.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/store_impl.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/store_impl.rs"
+      ]
+    },
+    {
+      "name": "module:shop-admin::store::cache",
+      "kind": "module",
+      "label": "cache",
+      "parent": "module:shop-admin::store",
+      "outputs": [],
+      "description": {
+        "summary": "The cache of the store.",
+        "docComment": {
+          "text": "The cache of the store.",
+          "place": {
+            "path": "src/cache.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/cache.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/cache.rs"
+      ]
+    },
+    {
+      "name": "module:shop-admin::tools",
+      "kind": "module",
+      "label": "tools",
+      "parent": "crate:shop-admin",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": 21
+      },
+      "span": {
+        "path": "src/lib.rs",
+        "firstLine": 20,
+        "lastLine": 23
+      },
+      "files": []
+    },
+    {
+      "name": "module:shop-admin::tools::helper",
+      "kind": "module",
+      "label": "helper",
+      "parent": "module:shop-admin::tools",
+      "outputs": [],
+      "description": {
+        "summary": "Helps the tools.",
+        "docComment": {
+          "text": "Helps the tools.",
+          "place": {
+            "path": "src/extra/helper.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/extra/helper.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/extra/helper.rs"
+      ]
+    },
+    {
+      "name": "module:shop-admin::type",
+      "kind": "module",
+      "label": "type",
+      "parent": "crate:shop-admin",
+      "outputs": [],
+      "description": {
+        "summary": "The types of the admin pages.",
+        "docComment": {
+          "text": "The types of the admin pages.",
+          "place": {
+            "path": "src/type.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/type.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/type.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

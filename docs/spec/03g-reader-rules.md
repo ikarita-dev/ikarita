@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the rules of a reader"
 description: "Specifies the rules that each reader of ikarita obeys: no configuration, no build and no network, facts only, the same facts for the same code, and the licence of a reader and of its libraries."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:43:23+09:00" }
 ---
 
 This file specifies the rules that each reader obeys, in v0 and after.
@@ -41,7 +41,10 @@ that a reader can run are in
 | `syn`, `proc-macro2` | `rust` | Rust files | `MIT OR Apache-2.0` |
 | `toml_edit` | `rust`, `wrangler` | `Cargo.toml`, `wrangler.toml`, with the line of each key | `MIT OR Apache-2.0` |
 | `tree-sitter`, `tree-sitter-go` | `go` | Go files | MIT |
-| `jsonc-parser` | `wrangler` | `wrangler.json`, `wrangler.jsonc`, with the line of each key | MIT |
+
+The Wrangler reader parses `wrangler.json` and `wrangler.jsonc` with a
+parser of its own, with the line of each key (see
+[The Wrangler reader](/spec/06a-wrangler-reader.md), "The parse").
 
 # Decisions covered
 

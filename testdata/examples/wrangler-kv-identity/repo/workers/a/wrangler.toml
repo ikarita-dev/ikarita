@@ -1,0 +1,10 @@
+name = "a"
+
+# One namespace with two binding names.
+[[kv_namespaces]]
+binding = "PAGES"
+id = "1111aaaa"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "1111aaaa"

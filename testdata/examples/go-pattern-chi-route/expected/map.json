@@ -1,0 +1,356 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "go-module:.",
+      "kind": "go-module",
+      "label": "example.com/chiroutes",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "go.mod"
+      ]
+    },
+    {
+      "name": "go-package:admin",
+      "kind": "go-package",
+      "label": "admin",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package admin is the router of the staff.",
+        "docComment": {
+          "text": "Package admin is the router of the staff.",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "chi"
+      ],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "CONNECT /tunnel",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 23
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "DELETE /stock/{id}",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 25
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /day",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 36
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /health",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 27
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /reports/month",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 41
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /reports/week",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 40
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /v1/users",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 30
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /v1/users/{id}/*",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 31
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "HEAD /stock",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 21
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "OPTIONS /stock",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 22
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /stock/{id}",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 20
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PURGE /cache",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 26
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /stock",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 19
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "TRACE /trace",
+          "pattern": "chi-route",
+          "place": {
+            "path": "admin/admin.go",
+            "line": 24
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "admin/admin.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "admin/admin.go"
+      ]
+    },
+    {
+      "name": "go-package:api",
+      "kind": "go-package",
+      "label": "api",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package api is the router of the web shop.",
+        "docComment": {
+          "text": "Package api is the router of the web shop.",
+          "place": {
+            "path": "api/router.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "chi"
+      ],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /metrics",
+          "pattern": "chi-route",
+          "place": {
+            "path": "api/router.go",
+            "line": 34
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "DELETE /orders/{id}",
+          "pattern": "chi-route",
+          "place": {
+            "path": "api/router.go",
+            "line": 32
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /orders/{id}",
+          "pattern": "chi-route",
+          "place": {
+            "path": "api/router.go",
+            "line": 31
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /products",
+          "pattern": "chi-route",
+          "place": {
+            "path": "api/router.go",
+            "line": 28
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /orders",
+          "pattern": "chi-route",
+          "place": {
+            "path": "api/router.go",
+            "line": 30
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "api/router.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "api/router.go"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "go-package:api",
+      "to": "go-package:admin",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "api/router.go",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "chi route patterns that the map cannot read",
+      "place": {
+        "path": "admin/admin.go",
+        "line": 34
+      }
+    },
+    {
+      "text": "chi route patterns that the map cannot read",
+      "place": {
+        "path": "admin/admin.go",
+        "line": 35
+      }
+    },
+    {
+      "text": "chi route patterns that the map cannot read",
+      "place": {
+        "path": "admin/admin.go",
+        "line": 36
+      }
+    },
+    {
+      "text": "chi routes in a router that Mount or Route gets from a variable or a function",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ]
+}

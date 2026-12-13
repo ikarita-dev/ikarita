@@ -1,0 +1,177 @@
+//! The change between the compared map and now (07c, D44, D50, D51, D53,
+//! D99): the change of each part, of its entry points and pages, the
+//! marks and lines of each level, and the counts. The tool calculates all
+//! of it; the page only shows it (D91).
+
+mod level;
+mod parts;
+
+use std::collections::HashMap;
+
+use ikarita_model::{EntryPoint, Page, Part, StableName};
+
+use crate::build::CoreMap;
+use crate::levels::levels;
+
+/// The change of a part.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum PartChangeKind {
+    New,
+    Changed,
+    Removed,
+}
+
+impl PartChangeKind {
+    /// The machine value.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            PartChangeKind::New => "new",
+            PartChangeKind::Changed => "changed",
+            PartChangeKind::Removed => "removed",
+        }
+    }
+}
+
+/// The change of an entry point, a page or a line: new or removed.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum NewOrRemoved {
+    New,
+    Removed,
+}
+
+impl NewOrRemoved {
+    /// The machine value.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            NewOrRemoved::New => "new",
+            NewOrRemoved::Removed => "removed",
+        }
+    }
+}
+
+/// The mark of a box in the change view (07c, D44, D51, D99).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum Mark {
+    New,
+    Changed,
+    Removed,
+    MayBeAffected,
+}
+
+impl Mark {
+    /// The machine value.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Mark::New => "new",
+            Mark::Changed => "changed",
+            Mark::Removed => "removed",
+            Mark::MayBeAffected => "may-be-affected",
+        }
+    }
+}
+
+/// The change data that the page and a snapshot get (07c).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Change {
+    /// Each part of now or of before with a change, a `changedInside` or
+    /// a `descriptionNotUpdated`, by part.
+    pub parts: Vec<PartChange>,
+    /// The `Part` of before of each removed part, by name.
+    pub removed_parts: Vec<Part>,
+    /// One item for each level of the page, in the order of the levels.
+    pub levels: Vec<LevelChange>,
+}
+
+/// The change of one part.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PartChange {
+    pub part: StableName,
+    pub change: Option<PartChangeKind>,
+    pub changed_inside: bool,
+    pub description_not_updated: bool,
+    pub entry_points: Vec<ItemChange<EntryPoint>>,
+    pub pages: Vec<ItemChange<Page>>,
+}
+
+impl PartChange {
+    /// The change mark of the part (07c, "The mark of a part").
+    #[must_use]
+    pub fn mark(&self) -> Option<Mark> {
+        match (self.change, self.changed_inside) {
+            (Some(PartChangeKind::New), _) => Some(Mark::New),
+            (Some(PartChangeKind::Removed), _) => Some(Mark::Removed),
+            (Some(PartChangeKind::Changed), _) | (None, true) => Some(Mark::Changed),
+            (None, false) => None,
+        }
+    }
+}
+
+/// One new or removed entry point or page, with its fields of now (new)
+/// or of before (removed).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ItemChange<T> {
+    pub item: T,
+    pub change: NewOrRemoved,
+}
+
+/// The marks of one level.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct LevelChange {
+    pub open: Option<StableName>,
+    /// Each box of the level with a mark, by part.
+    pub boxes: Vec<BoxMark>,
+    /// Each line with a change, by `from`, then `to`.
+    pub lines: Vec<LineChange>,
+    pub counts: Counts,
+}
+
+/// The mark of one box.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct BoxMark {
+    pub part: StableName,
+    pub mark: Mark,
+}
+
+/// The change of one line.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct LineChange {
+    pub from: StableName,
+    pub to: StableName,
+    pub change: NewOrRemoved,
+}
+
+/// The number of boxes of a level for each mark (07c, D99).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Counts {
+    pub new: usize,
+    pub changed: usize,
+    pub removed: usize,
+    pub may_be_affected: usize,
+}
+
+/// The change data of now against before (07c).
+#[must_use]
+pub fn change(now: &CoreMap, before: &CoreMap) -> Change {
+    let (parts, removed_parts) = parts::part_changes(now, before);
+    let marks: HashMap<&StableName, Mark> = parts
+        .iter()
+        .filter_map(|part| Some((&part.part, part.mark()?)))
+        .collect();
+    let stores = level::Stores::new(&now.map, &before.map);
+    let before_lines = level::lines_by_open(&levels(&before.map, None));
+    let levels = levels(&now.map, Some(&before.map))
+        .iter()
+        .map(|item| level::level_change(item, &marks, &stores, &before_lines))
+        .collect();
+    Change {
+        parts,
+        removed_parts,
+        levels,
+    }
+}
+
+#[cfg(test)]
+mod tests;

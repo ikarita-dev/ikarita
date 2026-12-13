@@ -1,0 +1,139 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:shop-pages",
+      "kind": "crate",
+      "label": "shop-pages",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The pages of the shop, made from templates.",
+        "docComment": {
+          "text": "The pages of the shop, made from templates.",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "askama"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "orders/list.html",
+          "pattern": "askama-template",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 14
+          }
+        }
+      ],
+      "code": {
+        "path": "src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "src/lib.rs",
+        "templates/mail/ready.txt",
+        "templates/orders/list.html"
+      ]
+    },
+    {
+      "name": "module:shop-pages::mail",
+      "kind": "module",
+      "label": "mail",
+      "parent": "crate:shop-pages",
+      "outputs": [],
+      "description": {
+        "summary": "The mails of the shop.",
+        "docComment": {
+          "text": "The mails of the shop.",
+          "place": {
+            "path": "src/mail.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "mail/ready.txt",
+          "pattern": "askama-template",
+          "place": {
+            "path": "src/mail.rs",
+            "line": 5
+          }
+        }
+      ],
+      "code": {
+        "path": "src/mail.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/mail.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

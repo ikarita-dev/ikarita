@@ -1,0 +1,65 @@
+name = "not-read"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+services = [{ binding = "AUTH", service = "auth" }]
+triggers = { crons = ["0 3 * * *"] }
+routes = ["example.com/*"]
+route = "example.com/api/*"
+hyperdrive = [{ binding = "PG", id = "h1" }]
+vectorize = [{ binding = "INDEX", index_name = "docs" }]
+ai = { binding = "AI" }
+analytics_engine_datasets = [{ binding = "EVENTS" }]
+browser = { binding = "BROWSER" }
+vars = { MODE = "live" }
+secrets = { required = ["TOKEN"] }
+secrets_store_secrets = [{ binding = "KEY", store_id = "s1", secret_name = "key" }]
+migrations = [{ tag = "v1", new_sqlite_classes = ["Room"] }]
+workflows = [{ name = "flow", binding = "FLOW", class_name = "Flow" }]
+dispatch_namespaces = [{ binding = "DISPATCH", namespace = "tenants" }]
+mtls_certificates = [{ binding = "CERT", certificate_id = "c1" }]
+send_email = [{ name = "MAIL" }]
+pipelines = [{ binding = "PIPE", pipeline = "p1" }]
+tail_consumers = [{ service = "tail" }]
+containers = [{ class_name = "Box", image = "./Dockerfile" }]
+ratelimits = [{ name = "LIMIT", namespace_id = "1001" }]
+images = { binding = "IMAGES" }
+assets = { directory = "public" }
+version_metadata = { binding = "VERSION" }
+ai_search = [{ binding = "SEARCH" }]
+ai_search_namespaces = [{ binding = "SEARCHES" }]
+flagship = [{ binding = "FLAGS" }]
+unsafe = { bindings = [] }
+
+[[queues.consumers]]
+queue = "letters"
+dead_letter_queue = "letters-dead"
+
+[env.staging]
+services = [{ binding = "AUTH", service = "auth" }]
+triggers = { crons = ["0 3 * * *"] }
+routes = ["example.com/*"]
+route = "example.com/api/*"
+hyperdrive = [{ binding = "PG", id = "h1" }]
+vectorize = [{ binding = "INDEX", index_name = "docs" }]
+ai = { binding = "AI" }
+analytics_engine_datasets = [{ binding = "EVENTS" }]
+browser = { binding = "BROWSER" }
+vars = { MODE = "live" }
+secrets = { required = ["TOKEN"] }
+secrets_store_secrets = [{ binding = "KEY", store_id = "s1", secret_name = "key" }]
+migrations = [{ tag = "v1", new_sqlite_classes = ["Room"] }]
+workflows = [{ name = "flow", binding = "FLOW", class_name = "Flow" }]
+dispatch_namespaces = [{ binding = "DISPATCH", namespace = "tenants" }]
+mtls_certificates = [{ binding = "CERT", certificate_id = "c1" }]
+send_email = [{ name = "MAIL" }]
+pipelines = [{ binding = "PIPE", pipeline = "p1" }]
+tail_consumers = [{ service = "tail" }]
+containers = [{ class_name = "Box", image = "./Dockerfile" }]
+ratelimits = [{ name = "LIMIT", namespace_id = "1001" }]
+images = { binding = "IMAGES" }
+assets = { directory = "public" }
+version_metadata = { binding = "VERSION" }
+ai_search = [{ binding = "SEARCH" }]
+ai_search_namespaces = [{ binding = "SEARCHES" }]
+flagship = [{ binding = "FLAGS" }]
+unsafe = { bindings = [] }

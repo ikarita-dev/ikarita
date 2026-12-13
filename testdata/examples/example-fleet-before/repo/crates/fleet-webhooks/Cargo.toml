@@ -1,0 +1,20 @@
+[package]
+name = "fleet-webhooks"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+fleet-billing = { path = "../fleet-billing" }
+fleet-orders = { path = "../fleet-orders" }
+fleet-notifications = { path = "../fleet-notifications" }
+fleet-auth = { path = "../fleet-auth" }
+fleet-http-kit = { path = "../fleet-http-kit" }
+fleet-events = { path = "../fleet-events" }
+fleet-telemetry = { path = "../fleet-telemetry" }
+fleet-config = { path = "../fleet-config" }
+fleet-errors = { path = "../fleet-errors" }
+worker = "0.6"

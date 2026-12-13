@@ -1,0 +1,13 @@
+[package]
+name = "fleet-auth"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+fleet-domain = { path = "../fleet-domain" }
+fleet-storage = { path = "../fleet-storage" }
+fleet-config = { path = "../fleet-config" }
+fleet-errors = { path = "../fleet-errors" }
+fleet-types = { path = "../fleet-types" }
+worker = "0.6"

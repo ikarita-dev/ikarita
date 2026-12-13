@@ -1,0 +1,3 @@
+ikarita: go.mod: "go list -m" refused it. Repair the file, then run the command again.
+  go: errors parsing go.mod:
+  go.mod:5: unknown directive: requirez

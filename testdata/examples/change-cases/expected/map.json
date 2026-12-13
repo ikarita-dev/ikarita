@@ -1,0 +1,598 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:app",
+      "kind": "crate",
+      "label": "app",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "The Worker of the app.",
+        "docComment": {
+          "text": "The Worker of the app. It answers the requests and runs the jobs.",
+          "place": {
+            "path": "crates/app/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "askama",
+        "axum",
+        "worker"
+      ],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /health",
+          "pattern": "axum-route",
+          "place": {
+            "path": "crates/app/src/lib.rs",
+            "line": 12
+          }
+        },
+        {
+          "interface": "worker",
+          "label": "fetch",
+          "pattern": "worker-event",
+          "place": {
+            "path": "crates/app/src/lib.rs",
+            "line": 21
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/app/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/app/Cargo.toml",
+        "crates/app/src/lib.rs",
+        "crates/app/templates/home.html",
+        "crates/app/wrangler.toml"
+      ]
+    },
+    {
+      "name": "crate:data",
+      "kind": "crate",
+      "label": "data",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The data of the app: the cache of the sessions and the store of the rows.",
+        "docComment": {
+          "text": "The data of the app: the cache of the sessions and the store of the\nrows.",
+          "place": {
+            "path": "crates/data/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 2
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/data/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/data/Cargo.toml",
+        "crates/data/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:notes",
+      "kind": "crate",
+      "label": "notes",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The notes that the staff writes about a row.",
+        "docComment": {
+          "text": "The notes that the staff writes about a row.",
+          "place": {
+            "path": "crates/notes/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/notes/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/notes/Cargo.toml",
+        "crates/notes/src/lib.rs"
+      ]
+    },
+    {
+      "name": "d1:app-db",
+      "kind": "d1",
+      "label": "app-db",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "DB"
+        },
+        {
+          "name": "database-name",
+          "value": "app-db"
+        },
+        {
+          "name": "worker",
+          "value": "app"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "crates/app/wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/app/wrangler.toml",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "go-module:tools",
+      "kind": "go-module",
+      "label": "tools",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/go.mod"
+      ]
+    },
+    {
+      "name": "go-module:tools/a/b",
+      "kind": "go-module",
+      "label": "tools/a/b",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/a/b/go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/a/b/go.mod"
+      ]
+    },
+    {
+      "name": "go-package:tools/a/b/c",
+      "kind": "go-package",
+      "label": "c",
+      "parent": "go-module:tools/a/b",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package c counts the rows of an export.",
+        "docComment": {
+          "text": "Package c counts the rows of an export.",
+          "place": {
+            "path": "tools/a/b/c/c.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/a/b/c/c.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/a/b/c/c.go"
+      ]
+    },
+    {
+      "name": "module:app::jobs",
+      "kind": "module",
+      "label": "jobs",
+      "parent": "crate:app",
+      "outputs": [],
+      "description": {
+        "summary": "The jobs that the app runs each night.",
+        "docComment": {
+          "text": "The jobs that the app runs each night.",
+          "place": {
+            "path": "crates/app/src/jobs.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/app/src/jobs.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/app/src/jobs.rs"
+      ]
+    },
+    {
+      "name": "module:app::jobs::sweep",
+      "kind": "module",
+      "label": "sweep",
+      "parent": "module:app::jobs",
+      "outputs": [],
+      "description": {
+        "summary": "Removes the sessions that are too old.",
+        "docComment": {
+          "text": "Removes the sessions that are too old.",
+          "place": {
+            "path": "crates/app/src/jobs/sweep.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/app/src/jobs/sweep.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/app/src/jobs/sweep.rs"
+      ]
+    },
+    {
+      "name": "module:app::pages",
+      "kind": "module",
+      "label": "pages",
+      "parent": "crate:app",
+      "outputs": [],
+      "description": {
+        "summary": "The pages that the app shows.",
+        "docComment": {
+          "text": "The pages that the app shows.",
+          "place": {
+            "path": "crates/app/src/pages.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "home.html",
+          "pattern": "askama-template",
+          "place": {
+            "path": "crates/app/src/pages.rs",
+            "line": 10
+          }
+        }
+      ],
+      "code": {
+        "path": "crates/app/src/pages.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/app/src/pages.rs"
+      ]
+    },
+    {
+      "name": "module:data::cache",
+      "kind": "module",
+      "label": "cache",
+      "parent": "crate:data",
+      "outputs": [],
+      "description": {
+        "summary": "Keeps the sessions of the users in the cache.",
+        "docComment": {
+          "text": "Keeps the sessions of the users in the cache.",
+          "place": {
+            "path": "crates/data/src/cache.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/data/src/cache.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/data/src/cache.rs"
+      ]
+    },
+    {
+      "name": "module:data::store",
+      "kind": "module",
+      "label": "store",
+      "parent": "crate:data",
+      "outputs": [],
+      "description": {
+        "summary": "Stores the rows of the app.",
+        "docComment": {
+          "text": "Stores the rows of the app.",
+          "place": {
+            "path": "crates/data/src/store.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/data/src/store.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/data/src/store.rs"
+      ]
+    },
+    {
+      "name": "module:data::store::memory",
+      "kind": "module",
+      "label": "memory",
+      "parent": "module:data::store",
+      "outputs": [],
+      "description": {
+        "summary": "Keeps the rows in memory.",
+        "docComment": {
+          "text": "Keeps the rows in memory.",
+          "place": {
+            "path": "crates/data/src/store.rs",
+            "line": 12
+          },
+          "lastLine": 12
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/data/src/store.rs",
+        "line": 11
+      },
+      "span": {
+        "path": "crates/data/src/store.rs",
+        "firstLine": 11,
+        "lastLine": 18
+      },
+      "files": []
+    },
+    {
+      "name": "module:notes::draft",
+      "kind": "module",
+      "label": "draft",
+      "parent": "crate:notes",
+      "outputs": [],
+      "description": {
+        "summary": "A note that is not sent yet.",
+        "docComment": {
+          "text": "A note that is not sent yet.",
+          "place": {
+            "path": "crates/notes/src/draft.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/notes/src/draft.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/notes/src/draft.rs"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:app",
+      "to": "crate:data",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/app/Cargo.toml",
+            "line": 13
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:app",
+      "to": "d1:app-db",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "crates/app/src/lib.rs",
+            "line": 23
+          },
+          "name": "DB"
+        }
+      ]
+    },
+    {
+      "from": "module:app::jobs::sweep",
+      "to": "crate:data",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/app/src/jobs/sweep.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "crates/app/src/jobs/sweep.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Axum routes from .merge, .route_service, .nest_service and .fallback, and .nest prefixes across functions",
+      "place": null
+    },
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "binding names with no data store in a Wrangler file",
+      "place": {
+        "path": "crates/data/src/cache.rs",
+        "line": 16
+      }
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "routes of worker::Router",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

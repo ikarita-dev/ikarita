@@ -1,0 +1,37 @@
+# A reader runs a command only through the CommandRunner that it gets,
+# and never writes a file (16a, D76).
+disallowed-types = [
+    { path = "std::process::Command", reason = "only the exec crate starts an outside program (16a)" },
+]
+
+# Each function of std that writes, from the docs of std::fs and
+# std::os::unix::fs.
+disallowed-methods = [
+    { path = "std::fs::write", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::create_dir", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::create_dir_all", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::remove_file", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::remove_dir", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::remove_dir_all", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::rename", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::copy", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::hard_link", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::soft_link", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::set_permissions", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::File::create", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::File::create_new", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::File::create_buffered", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::File::set_len", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::File::set_permissions", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::File::set_times", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::File::set_modified", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::OpenOptions::open", reason = "this crate writes no file (16a)" },
+    { path = "std::fs::DirBuilder::create", reason = "this crate writes no file (16a)" },
+    { path = "std::os::unix::fs::symlink", reason = "this crate writes no file (16a)" },
+    { path = "std::os::unix::fs::chown", reason = "this crate writes no file (16a)" },
+    { path = "std::os::unix::fs::lchown", reason = "this crate writes no file (16a)" },
+    { path = "std::os::unix::fs::fchown", reason = "this crate writes no file (16a)" },
+    { path = "std::os::unix::fs::mkfifo", reason = "this crate writes no file (16a)" },
+    { path = "std::os::unix::fs::FileExt::write_at", reason = "this crate writes no file (16a)" },
+    { path = "std::os::unix::fs::FileExt::write_all_at", reason = "this crate writes no file (16a)" },
+]

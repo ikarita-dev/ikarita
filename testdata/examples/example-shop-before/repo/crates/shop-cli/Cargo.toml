@@ -1,0 +1,15 @@
+[package]
+name = "shop-cli"
+version = "0.1.0"
+edition = "2021"
+publish = false
+autobins = false
+
+[[bin]]
+name = "shop"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+shop-core = { path = "../shop-core" }
+shop-store = { path = "../shop-store" }

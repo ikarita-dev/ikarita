@@ -1,0 +1,11 @@
+[package]
+name = "ikarita-share"
+description = "The share format: the API version 1 and the layout of the locked bytes, with the lock as an option."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ikarita-model = { path = "../model", version = "=0.1.0" }

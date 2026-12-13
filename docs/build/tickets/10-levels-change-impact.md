@@ -3,11 +3,11 @@ type: Ticket
 title: "Levels, change and impact"
 description: "Builds the levels, the change and the impact in the core."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["09"]
 x-ikarita-milestone: "M1"
 tags: [ikarita, build, m1]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:05:04+09:00" }
 ---
 
 ## Question
@@ -49,7 +49,22 @@ milestone M1 of [the build map](/build/map.md).
 
 ## Answer
 
-Not resolved yet.
+Resolved 2026-12-13, on the branch `feat/step-10-levels`, merged into
+`feat/m1-map-and-check` after the review of the lead and of a review
+worker.
+
+- In `ikarita-core`: the levels and their lines (D50), `LevelPicture`
+  with its bands, `LevelFacts`, home, the neighbours with the indirect
+  counts, the change between two maps (new, removed, changed, changed
+  inside, may be affected, description not updated, the items, the
+  lines, the counts), and the reference walk of the impact view, only
+  for the tests.
+- The change data of `example-shop` matches the table of `07f` exactly.
+  The example `change-cases` covers each case of `07f`, also a part that
+  moved to a new parent.
+- Spec corrections in `07b`, `07c`, `08a`, `03d` and `16a`: a new part is
+  never changed inside; a moved part is a removed box on its old level,
+  so the boxes of now never move; the definition of a box of now.
 
 ## Related
 
