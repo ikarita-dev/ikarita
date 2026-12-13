@@ -1,0 +1,149 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "go-module:.",
+      "kind": "go-module",
+      "label": "example.com/ledger",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Package ledger keeps the entries of the books.",
+        "docComment": {
+          "text": "Package ledger keeps the entries of the books.",
+          "place": {
+            "path": "ledger.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "go.mod"
+      ]
+    },
+    {
+      "name": "go-package:.",
+      "kind": "go-package",
+      "label": ".",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package ledger keeps the entries of the books.",
+        "docComment": {
+          "text": "Package ledger keeps the entries of the books.",
+          "place": {
+            "path": "ledger.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "ledger.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "ledger.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/audit",
+      "kind": "go-package",
+      "label": "internal/audit",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package audit checks the books.",
+        "docComment": {
+          "text": "Package audit checks the books.",
+          "place": {
+            "path": "internal/audit/audit.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/audit/audit.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/audit/audit.go"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ]
+}

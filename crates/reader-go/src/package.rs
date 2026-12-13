@@ -1,0 +1,151 @@
+//! The parts of the Go reader (05a, "Go modules", "Go packages", "The
+//! files of each part", "A file that does not parse"; 05b,
+//! "Descriptions" and "Tags").
+
+use std::path::Path;
+
+use ikarita_model::{Kind, Output, PartFact, Place, ReaderError, StableName, Text};
+
+use crate::modules::{Module, Package};
+use crate::parse::{GoFile, GoParser};
+use crate::tags::tag_of;
+
+/// A Go package that is a part, with the files that give facts from
+/// their content.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct ReadPackage {
+    pub part: PartFact,
+    /// `<module path>/<short path>`, or the module path for `.`.
+    pub import_path: String,
+    /// The built files that parse and have the name of the package, with
+    /// their facts, in byte order.
+    pub content: Vec<(String, GoFile)>,
+    /// The built files that do not parse.
+    pub broken: Vec<String>,
+    /// The built files whose package clause has a different name.
+    pub second: Vec<String>,
+}
+
+/// Reads the built files of a package with at least one built file, and
+/// makes its part.
+///
+/// # Errors
+///
+/// `Internal` when a file of the list cannot be read.
+pub(crate) fn read_package(
+    parser: &mut GoParser,
+    root: &Path,
+    module: &Module,
+    package: &Package,
+) -> Result<ReadPackage, ReaderError> {
+    let mut content = Vec::new();
+    let mut broken = Vec::new();
+    let mut second = Vec::new();
+    for path in &package.built {
+        let bytes = std::fs::read(root.join(path)).map_err(|error| ReaderError::Internal {
+            message: format!("{path} cannot be read: {error}"),
+        })?;
+        match parser.parse(&bytes) {
+            None => broken.push(path.clone()),
+            // A name that differs from `Name` of `go` is a second package
+            // name; with no `Name`, no file is.
+            Some(file) if !package.name.is_empty() && file.package != package.name => {
+                second.push(path.clone());
+            }
+            Some(file) => content.push((path.clone(), file)),
+        }
+    }
+    let doc = package_doc(&content);
+    let code = doc
+        .as_ref()
+        .map(|doc| doc.place.path.clone())
+        .or_else(|| package.built.first().cloned())
+        .unwrap_or_default();
+    let mut part = PartFact::new(
+        StableName::of_go_package(&package.folder),
+        Kind::GoPackage,
+        &package.short,
+        Place::file(&code),
+    );
+    part.parent = Some(module.name.clone());
+    part.outputs = vec![if package.name == "main" {
+        Output::Binary
+    } else {
+        Output::Library
+    }];
+    part.doc_comment = doc;
+    part.tags = content
+        .iter()
+        .flat_map(|(_, file)| &file.imports)
+        .filter_map(|import| import.path.as_deref().and_then(tag_of))
+        .map(str::to_owned)
+        .collect();
+    part.own_files = package
+        .built
+        .iter()
+        .chain(&package.other)
+        .cloned()
+        .collect();
+    part.folder = Some(package.folder.clone());
+    part.sort();
+    let import_path = if package.short == "." {
+        module.path.clone()
+    } else {
+        format!("{}/{}", module.path, package.short)
+    };
+    Ok(ReadPackage {
+        part,
+        import_path,
+        content,
+        broken,
+        second,
+    })
+}
+
+/// The package doc comment (05b, steps 1, 5 and 6): the text of each file
+/// that has one, in byte order, joined with one empty line; the place and
+/// the last line of the first such file.
+fn package_doc(content: &[(String, GoFile)]) -> Option<Text> {
+    let mut docs = content
+        .iter()
+        .filter_map(|(path, file)| file.doc.as_ref().map(|doc| (path, doc)));
+    let (path, first) = docs.next()?;
+    let mut text = first.text.clone();
+    for (_, doc) in docs {
+        text.push_str("\n\n");
+        text.push_str(&doc.text);
+    }
+    Some(Text {
+        text,
+        place: Place::line(path, first.first_line),
+        last_line: first.last_line,
+    })
+}
+
+/// The part of a Go module (05a, "Go modules"): its label, its `go.mod`,
+/// and the doc comment of its root package.
+pub(crate) fn module_part(module: &Module, packages: &[ReadPackage]) -> PartFact {
+    let label = if module.folder.as_str() == "." {
+        module.path.as_str()
+    } else {
+        module.folder.as_str()
+    };
+    let mut part = PartFact::new(
+        module.name.clone(),
+        Kind::GoModule,
+        label,
+        Place::file(&module.go_mod),
+    );
+    part.doc_comment = packages
+        .iter()
+        .find(|package| {
+            package.part.parent.as_ref() == Some(&module.name) && package.part.label == "."
+        })
+        .and_then(|package| package.part.doc_comment.clone());
+    part.own_files = vec![module.go_mod.clone()];
+    part.folder = Some(module.folder.clone());
+    part
+}
+
+#[cfg(test)]
+mod tests;

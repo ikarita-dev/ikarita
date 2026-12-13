@@ -6,5 +6,5 @@ use ikarita_model::Reader;
 
 /// Each reader of the tool, in reader order: `rust`, `go`, `wrangler`.
 pub fn readers() -> Vec<Box<dyn Reader>> {
-    Vec::new()
+    vec![Box::new(ikarita_reader_go::GoReader)]
 }
