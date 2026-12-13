@@ -34,7 +34,7 @@ None.
 - [module `ikarita::folder`](folder.md) · approximate · `use` line · [`src/write.rs:18`](../../../../src/write.rs#L18)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

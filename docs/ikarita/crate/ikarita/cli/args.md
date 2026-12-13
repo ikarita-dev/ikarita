@@ -25,12 +25,18 @@ None.
 
 ## Uses
 
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/cli/args.rs:6`](../../../../../src/cli/args.rs#L6)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/cli/args.rs:7`](../../../../../src/cli/args.rs#L7)
+- [module `ikarita::cli::listing`](listing.md) · approximate · `use` line · [`src/cli/args.rs:6`](../../../../../src/cli/args.rs#L6)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/cli/args.rs:7`](../../../../../src/cli/args.rs#L7)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/cli/args.rs:8`](../../../../../src/cli/args.rs#L8)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [module `ikarita::cli::help`](help.md) · approximate · `use` line, path in the code · [`src/cli/help.rs:6`](../../../../../src/cli/help.rs#L6)
+- [module `ikarita::cli::help`](help.md) · approximate · `use` line, path in the code · [`src/cli/help.rs:7`](../../../../../src/cli/help.rs#L7)
+- [module `ikarita::cli::listing`](listing.md) · approximate · `use` line, path in the code · [`src/cli/listing.rs:9`](../../../../../src/cli/listing.rs#L9)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -38,11 +44,14 @@ None.
 flowchart TB
   crate__ikarita__cli__args["module args"]:::this
   crate__ikarita__cli__help["module help"]
+  crate__ikarita__cli__listing["module listing"]
   crate__ikarita__errors["module errors"]:::outside
   crate__ikarita__messages["module messages"]:::outside
+  crate__ikarita__cli__args -.-> crate__ikarita__cli__listing
   crate__ikarita__cli__args -.-> crate__ikarita__errors
   crate__ikarita__cli__args -.-> crate__ikarita__messages
   crate__ikarita__cli__help -.-> crate__ikarita__cli__args
+  crate__ikarita__cli__listing -.-> crate__ikarita__cli__args
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
