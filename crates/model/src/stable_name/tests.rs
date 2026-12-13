@@ -193,9 +193,9 @@ fn a_folder_has_the_form_of_02d() {
     assert_eq!(folder(".").as_str(), ".");
     assert_eq!(folder("a").as_str(), "a");
     assert_eq!(folder("a/b.c/d").as_str(), "a/b.c/d");
-    for bad in [
-        "", "/", "/a", "a/", "a//b", "./a", "a/.", "a/../b", "..", "a\\b",
-    ] {
+    // A `\` is a byte of a name, not a separator (02a).
+    assert_eq!(folder("back\\slash/a").as_str(), "back\\slash/a");
+    for bad in ["", "/", "/a", "a/", "a//b", "./a", "a/.", "a/../b", ".."] {
         assert_eq!(
             Folder::new(bad),
             Err(NameError::BadFolder(bad.to_owned())),

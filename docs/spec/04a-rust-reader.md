@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:14:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:23:53+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -85,15 +85,15 @@ The reader finds the Cargo packages itself (D18). It runs these steps.
 4. Start with an empty set "covered".
 5. For each candidate C in this order, if C is not in "covered":
    1. Run `cargo metadata` for C (next section).
-   2. If the call fails, and the standard error of `cargo` says that C
-      "believes it's in a workspace", or a folder above C, inside the
+   2. If the call fails, the standard error of `cargo` says that C
+      "believes it's in a workspace", and a folder above C, inside the
       tree, is the `workspace_root` of a kept workspace whose root
       `Cargo.toml` has a table `[workspace]`, then C is a package that
       this workspace does not include. Skip C and add the entry `Cargo
       packages under a workspace that does not include them`, with the
       place of C (line null) (see [the patterns](/spec/04d-rust-patterns.md)).
-      Go to the next candidate. A root package with no `[workspace]` is
-      not such a case: a broken `Cargo.toml` under it is step 5.3.
+      Go to the next candidate. Each other refusal is step 5.3, also a
+      broken `Cargo.toml` under a workspace (a syntax error).
    3. If the call fails for any other reason, the reader fails (see "When
       `cargo metadata` fails").
    4. If `workspace_root` of the result is outside the root of the tree,
@@ -144,10 +144,9 @@ cargo metadata --format-version 1 --no-deps --offline --manifest-path <absolute 
 - The reader reads standard output as JSON, and keeps standard error for
   a message.
 
-Measured with cargo 1.99.1 on macOS, this call builds nothing, uses no
-network (a registry or git dependency that is not there gives no error),
-and writes no file: no `Cargo.lock`, no `target`, nothing in the Cargo
-home folder (D59).
+Measured with cargo 1.99.1 on macOS, this call builds nothing, uses no network
+(a registry or git dependency that is not there gives no error), and writes no
+file: no `Cargo.lock`, no `target`, nothing in the Cargo home folder (D59).
 
 The reader uses only these fields of the result:
 
@@ -160,13 +159,12 @@ The reader uses only these fields of the result:
 | `packages[].targets[].kind`, `.crate_types`, `.name`, `.src_path`, `.edition` | Targets, outputs, root files, names in the code, the edition. |
 | `packages[].dependencies[].name`, `.rename`, `.kind`, `.path` | Relations, tags, names in the code. |
 
-The reader does not use `id`, `resolve`, `target_directory`,
-`build_directory`, `version` or `metadata`. Some of them hold absolute
-paths of the computer.
+The reader does not use `id`, `resolve`, `target_directory`, `build_directory`,
+`version` or `metadata`. Some of them hold absolute paths of the computer.
 
-Before it makes a path relative, the reader resolves symbolic links in the
-root of the tree and in each path from `cargo`, so that `/tmp` and
-`/private/tmp` on macOS give the same relative path.
+Before it makes a path relative, the reader resolves symbolic links in the root
+of the tree and in each path from `cargo`, so that `/tmp` and `/private/tmp` on
+macOS give the same relative path.
 
 ## When cargo is missing
 
@@ -218,9 +216,12 @@ Each crate is one part (D31, D33).
 - **Label:** the package name.
 - **Parent:** none (level 1).
 - **Targets that count:** the library target (kinds `lib`, `rlib`,
-  `dylib`, `cdylib`, `staticlib`, `proc-macro`) and each `bin` target.
-  The kinds `test`, `example`, `bench` and `custom-build` do not count: the
-  reader does not parse their files (D35).
+  `dylib`, `cdylib`, `staticlib`, `proc-macro`) and each `bin` target,
+  when its `src_path` is a file of the tree. Else (a file that git
+  ignores, a symbolic link, a file outside the root) it does not count,
+  with the entry of [the patterns](/spec/04d-rust-patterns.md). The kinds
+  `test`, `example`, `bench` and `custom-build` do not count: the reader
+  does not parse their files (D35).
 - **Main target:** the library target. If there is no library target:
   the `bin` target whose `src_path` is `<crate folder>/src/main.rs`; else
   the `bin` target that is first in byte order of `name`

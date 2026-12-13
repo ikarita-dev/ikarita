@@ -207,12 +207,12 @@ fn call(
 
 /// True when `cargo` refused the candidate because it is a package under a
 /// workspace that does not include it (04a, step 5.2): the error of
-/// `cargo` says so, or a kept workspace with a table `[workspace]` is in a
-/// folder above it. A package under a root package that is not a
-/// workspace is not such a case: its error is a broken manifest.
+/// `cargo` says so, and a kept workspace with a table `[workspace]` is in
+/// a folder above it. Each other refusal, also of a package under a
+/// workspace (a syntax error), is a broken manifest.
 fn outside_its_workspace(message: &str, kept: &[Workspace], candidate: &str) -> bool {
     message.contains("believes it's in a workspace")
-        || kept
+        && kept
             .iter()
             .any(|workspace| workspace.table && is_above(&workspace.root, candidate))
 }

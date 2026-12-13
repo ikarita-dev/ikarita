@@ -17,6 +17,7 @@ mod commands {
     pub mod messages;
     pub mod process;
     pub mod readers;
+    pub mod repository_edges;
     pub mod safety;
     pub mod signals;
     pub mod streams;

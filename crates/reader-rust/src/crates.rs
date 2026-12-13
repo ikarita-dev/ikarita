@@ -4,7 +4,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::{CrateKey, Output};
+use ikarita_model::{CrateKey, NotLookedFor, Output, Place};
 
 use crate::resolve::parent;
 use crate::workspaces::{Package, Paths, Workspace};
@@ -77,10 +77,23 @@ pub(crate) struct CrateTarget {
     pub edition_2015: bool,
 }
 
-/// The crates of the kept workspaces.
-pub(crate) fn crates(workspaces: &[Workspace], candidates: &[String], paths: &Paths) -> Vec<Crate> {
+/// The entry for a library or `bin` target whose root file is not a file
+/// of the tree (04a).
+pub(crate) const ROOT_NOT_IN_TREE: &str = "Cargo targets whose root file is not in the tree";
+
+/// The crates of the kept workspaces, and an entry for each package with
+/// a library or `bin` target whose root file is not a file of the tree:
+/// a file that git ignores, a symbolic link, or a file outside the root.
+/// Such a target does not count.
+pub(crate) fn crates(
+    workspaces: &[Workspace],
+    candidates: &[String],
+    paths: &Paths,
+    files: &BTreeSet<String>,
+) -> (Vec<Crate>, Vec<NotLookedFor>) {
     let candidates: BTreeSet<&str> = candidates.iter().map(String::as_str).collect();
     let mut found = Vec::new();
+    let mut entries = Vec::new();
     for workspace in workspaces {
         for package in &workspace.packages {
             let Some(manifest) = paths.relative(&package.manifest_path) else {
@@ -89,12 +102,18 @@ pub(crate) fn crates(workspaces: &[Workspace], candidates: &[String], paths: &Pa
             if !candidates.contains(manifest.as_str()) {
                 continue;
             }
-            if let Some(made) = crate_of(package, manifest, &workspace.root, paths) {
-                found.push(made);
+            let place = Place::file(&manifest);
+            let (made, skipped) = crate_of(package, manifest, &workspace.root, paths, files);
+            if skipped {
+                entries.push(NotLookedFor {
+                    text: ROOT_NOT_IN_TREE.to_owned(),
+                    place: Some(place),
+                });
             }
+            found.extend(made);
         }
     }
-    found
+    (found, entries)
 }
 
 fn crate_of(
@@ -102,19 +121,26 @@ fn crate_of(
     manifest: String,
     workspace_root: &str,
     paths: &Paths,
-) -> Option<Crate> {
+    files: &BTreeSet<String>,
+) -> (Option<Crate>, bool) {
     let mut library = None;
     let mut bins = Vec::new();
     let mut other_files = Vec::new();
+    let mut skipped = false;
     for target in &package.targets {
-        let Some(root) = paths.relative(&target.src_path) else {
-            continue;
-        };
         let has = |kinds: &[&str]| {
             target
                 .kind
                 .iter()
                 .any(|kind| kinds.contains(&kind.as_str()))
+        };
+        let counts = has(&LIBRARY_KINDS) || has(&["bin"]);
+        let root = paths
+            .relative(&target.src_path)
+            .filter(|root| !counts || files.contains(root));
+        let Some(root) = root else {
+            skipped |= counts;
+            continue;
         };
         if has(&LIBRARY_KINDS) {
             library.get_or_insert(CrateTarget {
@@ -137,7 +163,7 @@ fn crate_of(
         }
     }
     if library.is_none() && bins.is_empty() {
-        return None;
+        return (None, skipped);
     }
     bins.sort_by(|a, b| a.name.cmp(&b.name));
     let normal = package
@@ -159,7 +185,7 @@ fn crate_of(
             })
         })
         .collect();
-    Some(Crate {
+    let made = Crate {
         package: package.name.clone(),
         folder: parent(&manifest),
         manifest,
@@ -169,7 +195,8 @@ fn crate_of(
         other_files,
         normal,
         path_dependencies,
-    })
+    };
+    (Some(made), skipped)
 }
 
 impl Crate {
