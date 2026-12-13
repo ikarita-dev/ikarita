@@ -19,6 +19,16 @@ design progresses. Nothing is built yet.
 * [Wayfinder map](/wayfinder/map.md) - The route to the spec: the open decisions as tickets, what is not yet specified, and what is out of scope.
 * [Prior art](/prior-art.md) - The first list of existing tools. Superseded by the answer of ticket 01.
 
+## Research
+
+The research notes of the design, made before the spec. Each one answers an
+open question of the wayfinder map.
+
+* [Existing tools against the four questions](/research/existing-tools.md) - No existing tool answers all four questions for Rust and Go with no setup.
+* [What can be extracted from a Rust repository](/research/rust-extraction.md) - What cargo metadata, parsing, rust-analyzer and rustdoc JSON each give.
+* [What can be extracted from a Go repository](/research/go-extraction.md) - What the go command, parsing and a type-check each give.
+* [Tools that can draw an interactive architecture view](/research/interactive-view-tools.md) - What GitHub markdown can show, and what one offline HTML file can do.
+
 ## Spec
 
 * [ikarita v0 spec — overview](/spec/01a-overview.md) - The spec of ikarita v0, the destination of the wayfinder map. It starts with the overview, which lists each file of the spec in reading order. Status: draft.

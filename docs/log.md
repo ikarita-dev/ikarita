@@ -2,6 +2,10 @@
 
 ## 2026-12-13
 
+- Added the four research notes of the design to `research/`, from the
+  branches `research/existing-tools`, `research/rust-extraction`,
+  `research/go-extraction` and `research/interactive-view-tools`, with no
+  change to their text, and linked them from the index.
 - Added three decisions to [What does the map look like?](/wayfinder/tickets/14-what-does-the-map-look-like.md)
   after one more round of the prototype: the card can become large; each
   page has the same bar, aside and stage; a click on "ikarita" goes home
