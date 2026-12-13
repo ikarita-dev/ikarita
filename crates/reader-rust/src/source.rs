@@ -13,10 +13,11 @@ use syn::{Attribute, Item, ItemMod, Visibility};
 
 use crate::attrs::{DocValue, doc_values, is_cfg_test, is_test_item, line, path_value};
 use crate::code::{ScopeCode, scope_code};
+use crate::patterns::without_tests;
 use crate::{guard, scan};
 
 /// One Rust file.
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub(crate) struct SourceFile {
     /// True when `syn` cannot parse the file, or it is not UTF-8 (04b).
     pub syntax_error: bool,
@@ -28,6 +29,21 @@ pub(crate) struct SourceFile {
     /// The code of the file without its inline modules (04c); empty for
     /// a file with a syntax error, so that it gives no relation.
     pub code: Rc<ScopeCode>,
+    /// The syntax tree without its test items, for the patterns (04d);
+    /// `None` for a file with a syntax error, so that it gives no entry
+    /// point and no page.
+    pub syntax: Option<Rc<syn::File>>,
+}
+
+impl std::fmt::Debug for SourceFile {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SourceFile")
+            .field("syntax_error", &self.syntax_error)
+            .field("inner_docs", &self.inner_docs)
+            .field("items", &self.items)
+            .field("code", &self.code)
+            .finish_non_exhaustive()
+    }
 }
 
 /// One `mod` item.
@@ -161,17 +177,26 @@ pub(crate) fn parse(bytes: &[u8]) -> SourceFile {
         syn::parse_file(text).ok()
     };
     match parsed {
-        Some(file) => SourceFile {
-            syntax_error: false,
-            inner_docs: doc_values(&file.attrs, true),
-            items: items_of(&file.items),
-            code: Rc::new(scope_code(&file.items, true)),
-        },
+        Some(mut file) => {
+            let made = SourceFile {
+                syntax_error: false,
+                inner_docs: doc_values(&file.attrs, true),
+                items: items_of(&file.items),
+                code: Rc::new(scope_code(&file.items, true)),
+                syntax: None,
+            };
+            without_tests(&mut file);
+            SourceFile {
+                syntax: Some(Rc::new(file)),
+                ..made
+            }
+        }
         None => SourceFile {
             syntax_error: true,
             inner_docs: Vec::new(),
             items: scan::mod_items(text).unwrap_or_default(),
             code: Rc::default(),
+            syntax: None,
         },
     }
 }

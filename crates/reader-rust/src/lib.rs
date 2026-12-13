@@ -15,6 +15,7 @@ mod manifest;
 mod merge;
 mod module_ids;
 mod parts;
+mod patterns;
 mod resolve;
 mod scan;
 mod source;
@@ -86,9 +87,13 @@ impl ikarita_model::Reader for RustReader {
                     .ok_or_else(|| ReaderError::Internal {
                         message: format!("the Rust reader has no crate key for {}", item.manifest),
                     })?;
-                codes.push(
-                    add_crate(item, key, &files, &mut sources, &mut facts).map_err(internal)?,
-                );
+                let first = facts.parts.len();
+                let code =
+                    add_crate(item, key, &files, &mut sources, &mut facts).map_err(internal)?;
+                let parts = facts.parts.get_mut(first..).unwrap_or_default();
+                let entries = patterns::apply(item, &code, &mut sources, parts);
+                facts.not_looked_for.extend(entries);
+                codes.push(code);
             }
             let names: Vec<_> = codes.iter().map(|code| code.name.clone()).collect();
             facts.uses = dependency_facts(&found, &names, &read);

@@ -1,0 +1,110 @@
+//! The pattern `askama-template` (04d, "Askama templates as pages"): a
+//! struct or an enum with `Template` in its derive list and an attribute
+//! `#[template(...)]` with `path = "<literal>"`. It gives pages (D33).
+
+use syn::visit::{self, Visit};
+use syn::{Attribute, ItemEnum, ItemStruct};
+
+use ikarita_model::{Budget, Gives, PatternFound, PatternItem, Place};
+
+use super::syntax::{KeyValue, arguments, attr_is, attr_line, derives, key_value};
+use super::{RustPattern, RustUnit};
+
+pub(crate) struct AskamaTemplate;
+
+impl RustPattern for AskamaTemplate {
+    fn id(&self) -> &'static str {
+        "askama-template"
+    }
+
+    fn gives(&self) -> Gives {
+        Gives::Page
+    }
+
+    fn library(&self) -> &'static str {
+        "askama"
+    }
+
+    fn find(&self, unit: &RustUnit, budget: &mut Budget) -> PatternFound {
+        let mut templates = Templates {
+            path: "",
+            found: PatternFound::default(),
+            budget,
+        };
+        for file in &unit.files {
+            templates.path = &file.path;
+            templates.visit_file(&file.syntax);
+        }
+        templates.found
+    }
+}
+
+struct Templates<'a> {
+    path: &'a str,
+    found: PatternFound,
+    budget: &'a mut Budget,
+}
+
+impl Templates<'_> {
+    fn item(&mut self, attrs: &[Attribute]) {
+        if !derives(attrs, "Template") {
+            return;
+        }
+        let page = attrs
+            .iter()
+            .filter(|attr| attr_is(attr, &[&["template"]]))
+            .find_map(|attr| match key_value(&arguments(attr), "path") {
+                KeyValue::Text(path) => Some((path, attr_line(attr))),
+                KeyValue::Missing | KeyValue::Other => None,
+            });
+        if let Some((label, line)) = page
+            && self.budget.take(label.len())
+        {
+            self.found.items.push(PatternItem {
+                label,
+                place: Place::line(self.path, line),
+            });
+        }
+    }
+}
+
+impl<'ast> Visit<'ast> for Templates<'_> {
+    fn visit_item_struct(&mut self, item: &'ast ItemStruct) {
+        self.item(&item.attrs);
+        visit::visit_item_struct(self, item);
+    }
+
+    fn visit_item_enum(&mut self, item: &'ast ItemEnum) {
+        self.item(&item.attrs);
+        visit::visit_item_enum(self, item);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::patterns::{lines, unit_of};
+
+    use super::*;
+
+    #[test]
+    fn templates_with_a_path_and_not_with_a_source() {
+        let text = r#"
+#[derive(Template)]
+#[template(path = "orders/list.html")]
+struct OrderList { orders: Vec<Order> }
+#[derive(askama::Template, Debug)]
+#[template(escape = "none", path = "mail.txt")]
+enum Mail { A }
+#[derive(Template)]
+#[template(source = "<p>{{ x }}</p>", ext = "html")]
+struct Inline { x: u32 }
+#[template(path = "no-derive.html")]
+struct NoDerive;
+"#;
+        let unit = unit_of("site", &[("src/lib.rs", text)]);
+        assert_eq!(
+            lines(&AskamaTemplate.find(&unit, &mut Budget::default())),
+            ["mail.txt src/lib.rs:6", "orders/list.html src/lib.rs:3"]
+        );
+    }
+}
