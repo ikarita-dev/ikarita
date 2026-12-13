@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:56:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T13:01:56+09:00" }
 ---
 
 ## Destination
@@ -85,6 +85,7 @@ steps, each one a ticket in `/build/tickets/`.
 - [The command runner](/build/tickets/03-command-runner.md): `cargo metadata` and `go list` only, with fixed arguments and environment, in their own process group with a time limit; corrections of `03e`, `03a` and `16d`.
 - [The core: from the facts to the map data](/build/tickets/04-core-map-data.md): the run of the readers, the check, the merge, the descriptions, the files and hashes of each part and the map data; the root package has a library target.
 - [The Go reader](/build/tickets/07-go-reader.md): Go modules, packages, descriptions, imports and tags from `go list -e -find` and `tree-sitter`; 12 examples.
+- [The Rust reader: crates and modules](/build/tickets/05-rust-reader-crates-modules.md): crates, outputs, tags, the module tree, descriptions and files; safe on hostile input; 13 examples.
 
 ## Not yet specified
 

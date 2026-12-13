@@ -3,11 +3,11 @@ type: Ticket
 title: "The Rust reader: crates and modules"
 description: "Builds the Rust reader for crates, outputs, tags, the module tree, descriptions and files."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["03", "04"]
 x-ikarita-milestone: "M1"
 tags: [ikarita, build, m1]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T13:01:56+09:00" }
 ---
 
 ## Question
@@ -49,7 +49,23 @@ milestone M1 of [the build map](/build/map.md).
 
 ## Answer
 
-Not resolved yet.
+Resolved 2026-12-13, on the branch `feat/step-05-rust-crates-modules`,
+merged into `feat/m1-map-and-check` after the review of the lead and of
+two review workers.
+
+- `ikarita-reader-rust`: the candidates and the calls of `cargo
+  metadata`, the crates with their outputs and tags, the module tree with
+  `#[path]`, `cfg` and several targets, the descriptions, the files of
+  each part, and the token scan of a file with a syntax error. 13
+  examples with their expected files.
+- Hostile input never crashes the tool: the parse runs on a thread with
+  a large stack, the walk has no recursion, a file over 8 MiB counts as a
+  file with a syntax error, and each file is walked one time in each
+  target.
+- Spec corrections in `04a`, `04b`, `04d`, `03b` and `16c`: the stack and
+  the limit of size, a file that more than one `mod` item declares, a
+  broken manifest under a root package, the comparison of `error.txt`,
+  and the update of an earlier expected file by a later step.
 
 ## Related
 
