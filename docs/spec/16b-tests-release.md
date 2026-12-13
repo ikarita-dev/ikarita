@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:07:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:13:36+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -161,7 +161,7 @@ jobs:
 
 | Job | Runner | Steps |
 | --- | --- | --- |
-| `lint` | Linux x86-64 | `cargo fmt --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo xtask lines`; `cargo xtask name`; `cargo deny --workspace check`; `cargo package --workspace --exclude ikarita-share-service --exclude xtask --locked` (each published package builds from its published form, so each `include_str!` path is inside its package) |
+| `lint` | Linux x86-64 | `cargo fmt --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo xtask lines`; `cargo xtask name`; `cargo deny --workspace check`; `cargo package --workspace --exclude ikarita-share-service --exclude xtask --locked --target-dir target/package-check` (each published package builds from its published form, so each `include_str!` path is inside its package; the step has its own target folder, which `cargo xtask ci` removes before the step, because cargo takes the packaged crates for registry crates of the same version and would reuse their old build in the target folder of the workspace) |
 | `test` | Linux x86-64, Linux arm64, macOS arm64, macOS x86-64 | `cargo test --locked`, with the Rust of `rust-toolchain.toml`, the Go of `.go-version` and the git of the runner |
 | `git-2.31` | Linux x86-64 | builds git 2.31.8 from source (kept in the cache of the job), puts it first on the `PATH`, and runs the tests of the commands, freshness and history |
 | `msrv` | Linux x86-64 | `cargo +1.89 build --locked --package ikarita` |

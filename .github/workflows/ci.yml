@@ -35,7 +35,10 @@ jobs:
       # --workspace: the check covers each crate of the workspace, also the
       # share service and xtask (16d).
       - run: cargo deny --workspace check
-      - run: cargo package --workspace --exclude ikarita-share-service --exclude xtask --locked
+      # Its own target folder, as in `cargo xtask ci`, which removes it
+      # first: cargo takes the packaged crates for crates of a registry with
+      # the same version, and would reuse an old build of them.
+      - run: cargo package --workspace --exclude ikarita-share-service --exclude xtask --locked --target-dir target/package-check
 
   test:
     strategy:

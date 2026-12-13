@@ -14,20 +14,7 @@ use examples::harness;
 
 use std::path::Path;
 
-use ikarita_model::{CommandRunner, Folder, Program, Reader, RunError, RunOutput};
-
-/// A stand-in for the command runner of `ikarita-exec` (build step 3),
-/// which this branch does not have yet: the merge of the two steps puts
-/// that runner here. No reader of this step runs a command.
-struct NoRunner;
-
-impl CommandRunner for NoRunner {
-    fn run(&self, program: Program, _: &[&str], _: &Folder) -> Result<RunOutput, RunError> {
-        Err(RunError::Internal {
-            message: format!("no command runner in this test yet ({program})"),
-        })
-    }
-}
+use ikarita_model::Reader;
 
 #[test]
 fn each_example_gives_its_expected_files() {
@@ -38,7 +25,6 @@ fn each_example_gives_its_expected_files() {
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
     let run = harness::Run {
         readers: &readers,
-        runner: &NoRunner,
         update,
     };
     let failures = harness::check_folder(&folder, &run);

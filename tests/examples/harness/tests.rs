@@ -6,12 +6,11 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use ikarita_model::{
-    CommandRunner, Facts, Folder, Kind, Output, PartFact, Place, Reader, ReaderError, ReaderId,
-    StableName, Tree,
+    CommandRunner, Facts, Folder, Kind, Output, PartFact, Place, Program, Reader, ReaderError,
+    ReaderId, StableName, Tree,
 };
 
 use super::{Run, Update, check_example, check_folder, difference};
-use crate::NoRunner;
 
 /// A temporary folder, deleted at the end of the test.
 struct Temporary(PathBuf);
@@ -42,12 +41,13 @@ fn put(path: &Path, text: &str) {
 }
 
 /// A stand-in Rust reader: one crate for the `Cargo.toml` at the root.
-/// It can also change a file of the tree, or give different facts at
-/// each run.
+/// It can also change a file of the tree, give different facts at each
+/// run, or ask the runner for `cargo metadata` of the root.
 #[derive(Default)]
 struct OneCrate {
     writes: bool,
     changes: bool,
+    asks_cargo: bool,
     runs: AtomicUsize,
 }
 
@@ -60,8 +60,27 @@ impl Reader for OneCrate {
         files.iter().any(|file| file == "Cargo.toml")
     }
 
-    fn read(&self, tree: &Tree, _: &dyn CommandRunner) -> Result<Facts, ReaderError> {
+    fn read(&self, tree: &Tree, runner: &dyn CommandRunner) -> Result<Facts, ReaderError> {
         let run = self.runs.fetch_add(1, Ordering::SeqCst);
+        if self.asks_cargo {
+            let args = [
+                "metadata",
+                "--format-version",
+                "1",
+                "--no-deps",
+                "--offline",
+            ];
+            let output = runner
+                .run(Program::Cargo, &args, &Folder::root())
+                .map_err(|error| ReaderError::Internal {
+                    message: format!("{error:?}"),
+                })?;
+            if !output.success || !String::from_utf8_lossy(&output.stdout).contains("\"one\"") {
+                return Err(ReaderError::Internal {
+                    message: String::from_utf8_lossy(&output.stderr).into_owned(),
+                });
+            }
+        }
         if self.writes {
             put(&tree.root.join("Cargo.toml"), &format!("run {run}\n"));
         }
@@ -100,7 +119,6 @@ fn check(example: &Path, reader: &OneCrate, update: Update) -> Result<(), String
         example,
         &Run {
             readers: &readers,
-            runner: &NoRunner,
             update,
         },
     )
@@ -207,7 +225,6 @@ fn each_example_of_a_folder_is_checked_in_order() {
     let readers: [&dyn Reader; 1] = [&reader];
     let run = Run {
         readers: &readers,
-        runner: &NoRunner,
         update: Update::No,
     };
     let failures = check_folder(&temporary.0, &run);
@@ -223,7 +240,6 @@ fn a_folder_of_examples_that_exists_must_hold_an_example() {
     let readers: [&dyn Reader; 1] = [&reader];
     let run = Run {
         readers: &readers,
-        runner: &NoRunner,
         update: Update::No,
     };
     assert!(check_folder(&temporary.0.join("none"), &run).is_empty());
@@ -277,6 +293,21 @@ fn update_1_follows_a_change_from_a_map_to_an_error_and_back() {
     assert!(!example.join("expected/map.json").exists());
     assert!(example.join("expected/error.txt").exists());
     assert_eq!(check(&example, &OneCrate::default(), Update::No), Ok(()));
+}
+
+#[test]
+fn the_runs_use_the_command_runner_of_ikarita_exec_in_repo() {
+    let (_temporary, example) = example("src/lib.rs");
+    put(
+        &example.join("repo/Cargo.toml"),
+        "[package]\nname = \"one\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+    );
+    let reader = OneCrate {
+        asks_cargo: true,
+        ..OneCrate::default()
+    };
+    assert_eq!(check(&example, &reader, Update::No), Ok(()));
+    assert_eq!(reader.runs.load(Ordering::SeqCst), 2, "two runs");
 }
 
 #[test]
