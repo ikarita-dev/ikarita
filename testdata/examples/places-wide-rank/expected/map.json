@@ -1,0 +1,324 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:sheet-a",
+      "kind": "crate",
+      "label": "sheet-a",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Reads the first sheet.",
+        "docComment": {
+          "text": "Reads the first sheet.",
+          "place": {
+            "path": "crates/sheet-a/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/sheet-a/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/sheet-a/Cargo.toml",
+        "crates/sheet-a/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:sheet-b",
+      "kind": "crate",
+      "label": "sheet-b",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Reads the second sheet.",
+        "docComment": {
+          "text": "Reads the second sheet.",
+          "place": {
+            "path": "crates/sheet-b/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/sheet-b/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/sheet-b/Cargo.toml",
+        "crates/sheet-b/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:sheet-c",
+      "kind": "crate",
+      "label": "sheet-c",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Reads the third sheet.",
+        "docComment": {
+          "text": "Reads the third sheet.",
+          "place": {
+            "path": "crates/sheet-c/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/sheet-c/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/sheet-c/Cargo.toml",
+        "crates/sheet-c/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:sheet-d",
+      "kind": "crate",
+      "label": "sheet-d",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Reads the fourth sheet.",
+        "docComment": {
+          "text": "Reads the fourth sheet.",
+          "place": {
+            "path": "crates/sheet-d/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/sheet-d/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/sheet-d/Cargo.toml",
+        "crates/sheet-d/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:sheet-e",
+      "kind": "crate",
+      "label": "sheet-e",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Reads the fifth sheet.",
+        "docComment": {
+          "text": "Reads the fifth sheet.",
+          "place": {
+            "path": "crates/sheet-e/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/sheet-e/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/sheet-e/Cargo.toml",
+        "crates/sheet-e/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:sheet-f",
+      "kind": "crate",
+      "label": "sheet-f",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Reads the sixth sheet.",
+        "docComment": {
+          "text": "Reads the sixth sheet.",
+          "place": {
+            "path": "crates/sheet-f/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/sheet-f/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/sheet-f/Cargo.toml",
+        "crates/sheet-f/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:sheet-g",
+      "kind": "crate",
+      "label": "sheet-g",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Reads the seventh sheet.",
+        "docComment": {
+          "text": "Reads the seventh sheet.",
+          "place": {
+            "path": "crates/sheet-g/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/sheet-g/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/sheet-g/Cargo.toml",
+        "crates/sheet-g/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:sheet-h",
+      "kind": "crate",
+      "label": "sheet-h",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Reads the eighth sheet.",
+        "docComment": {
+          "text": "Reads the eighth sheet.",
+          "place": {
+            "path": "crates/sheet-h/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/sheet-h/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/sheet-h/Cargo.toml",
+        "crates/sheet-h/src/lib.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

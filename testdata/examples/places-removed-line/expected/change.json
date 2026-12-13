@@ -1,0 +1,41 @@
+{
+  "parts": [
+    {
+      "part": "crate:catalog",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": []
+    }
+  ],
+  "removedParts": [],
+  "levels": [
+    {
+      "open": null,
+      "boxes": [
+        {
+          "part": "crate:catalog",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:checkout",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:catalog",
+          "to": "crate:pricing",
+          "change": "removed"
+        }
+      ],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 1
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:17:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:41:06+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -31,8 +31,10 @@ runs. The layout of the repository is in
   outside the repository of ikarita, with `GIT_CONFIG_GLOBAL=/dev/null`,
   `GIT_CONFIG_NOSYSTEM=1`, a fixed author and committer and fixed dates,
   and `HOME`, `XDG_CACHE_HOME`, `XDG_DATA_HOME` and `TMPDIR` inside that
-  folder. It deletes the folder at the end. So the setting of the
-  developer has no effect, and tests can run at the same time.
+  folder. git runs in it with no background work (`maintenance.auto=false`,
+  `gc.auto=0`), so no git process changes the repository after a command.
+  It deletes the folder at the end. So the setting of the developer has
+  no effect, and tests can run at the same time.
 - A test that compares a text with the spec puts the fixed version text
   of that spec in place of the version of the build: `0.0.0` in the
   committed map of an example

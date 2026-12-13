@@ -49,6 +49,8 @@ pub struct OneCrate {
     pub changes: bool,
     pub asks_cargo: bool,
     pub runs: AtomicUsize,
+    /// The root of the tree of each run.
+    pub roots: std::sync::Mutex<Vec<PathBuf>>,
 }
 
 impl Reader for OneCrate {
@@ -62,6 +64,9 @@ impl Reader for OneCrate {
 
     fn read(&self, tree: &Tree, runner: &dyn CommandRunner) -> Result<Facts, ReaderError> {
         let run = self.runs.fetch_add(1, Ordering::SeqCst);
+        if let Ok(mut roots) = self.roots.lock() {
+            roots.push(tree.root.clone());
+        }
         if self.asks_cargo {
             let args = [
                 "metadata",

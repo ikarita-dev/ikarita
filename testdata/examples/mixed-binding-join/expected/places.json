@@ -1,0 +1,204 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 740,
+      "height": 456,
+      "rowCount": 3,
+      "frame": null,
+      "openPart": null,
+      "boxes": [
+        {
+          "part": "crate:worker-a",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 30,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:lonely",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 268,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:worker-b",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 506,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:shared-a",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 149,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:shared-both",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 387,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "d1:db-a",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 149,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "d1:db-b",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 387,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:lonely",
+          "to": "d1:db-a",
+          "removed": false,
+          "path": "M331.2 126C331.2 149 368.4 149 368.4 172L368.4 284C368.4 303.5 270.4 303.5 270.4 323",
+          "arrow": {
+            "x": 270.4,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:lonely",
+          "to": "d1:db-b",
+          "removed": false,
+          "path": "M408.8 126C408.8 149 371.6 149 371.6 172L371.6 284C371.6 303.5 437.3 303.5 437.3 323",
+          "arrow": {
+            "x": 437.3,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:shared-a",
+          "to": "d1:db-a",
+          "removed": false,
+          "path": "M251 276C251 299.5 231.6 299.5 231.6 323",
+          "arrow": {
+            "x": 231.6,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:shared-both",
+          "to": "d1:db-a",
+          "removed": false,
+          "path": "M450.2 276C450.2 299.5 309.1 299.5 309.1 323",
+          "arrow": {
+            "x": 309.1,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:shared-both",
+          "to": "d1:db-b",
+          "removed": false,
+          "path": "M527.8 276C527.8 299.5 489 299.5 489 323",
+          "arrow": {
+            "x": 489,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:worker-a",
+          "to": "crate:shared-a",
+          "removed": false,
+          "path": "M132 126C132 149.5 251 149.5 251 173",
+          "arrow": {
+            "x": 251,
+            "y": 180,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:worker-a",
+          "to": "crate:shared-both",
+          "removed": false,
+          "path": "M183.7 126C183.7 149.5 450.2 149.5 450.2 173",
+          "arrow": {
+            "x": 450.2,
+            "y": 180,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:worker-a",
+          "to": "d1:db-a",
+          "removed": false,
+          "path": "M80.3 126C80.3 149 132 149 132 172L132 284C132 303.5 192.9 303.5 192.9 323",
+          "arrow": {
+            "x": 192.9,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:worker-b",
+          "to": "crate:shared-both",
+          "removed": false,
+          "path": "M569.2 126C569.2 149.5 527.8 149.5 527.8 173",
+          "arrow": {
+            "x": 527.8,
+            "y": 180,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:worker-b",
+          "to": "d1:db-b",
+          "removed": false,
+          "path": "M646.8 126C646.8 149 608 149 608 172L608 284C608 303.5 540.7 303.5 540.7 323",
+          "arrow": {
+            "x": 540.7,
+            "y": 330,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

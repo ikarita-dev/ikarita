@@ -1,0 +1,118 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 264,
+      "height": 306,
+      "rowCount": 2,
+      "frame": null,
+      "openPart": null,
+      "boxes": [
+        {
+          "part": "crate:orders",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 30,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:stock",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 30,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:orders",
+          "to": "crate:stock",
+          "removed": false,
+          "path": "M132 126L132 173",
+          "arrow": {
+            "x": 132,
+            "y": 180,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": [
+    {
+      "open": null,
+      "width": 264,
+      "height": 456,
+      "rowCount": 3,
+      "frame": null,
+      "openPart": null,
+      "boxes": [
+        {
+          "part": "crate:orders",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 30,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:stock",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 30,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:old-reports",
+          "band": "code",
+          "removed": true,
+          "changeOnly": true,
+          "row": 2,
+          "x": 30,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:old-reports",
+          "to": "crate:orders",
+          "removed": true,
+          "path": "M93.2 133C93.2 152.5 13 152.5 13 172L13 284C13 307 132 307 132 330",
+          "arrow": {
+            "x": 93.2,
+            "y": 126,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "crate:orders",
+          "to": "crate:stock",
+          "removed": false,
+          "path": "M170.8 126C170.8 149.5 132 149.5 132 173",
+          "arrow": {
+            "x": 132,
+            "y": 180,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ]
+}

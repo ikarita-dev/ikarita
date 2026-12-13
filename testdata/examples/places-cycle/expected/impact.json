@@ -1,0 +1,64 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:loops",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:loops",
+    "selected": [
+      {
+        "part": "crate:loops",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:loops::alpha",
+        "boxes": [
+          {
+            "part": "module:loops::beta",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:loops::alpha",
+            "to": "module:loops::beta",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:loops::beta",
+            "to": "module:loops::alpha",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:loops::beta",
+        "boxes": [
+          {
+            "part": "module:loops::alpha",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:loops::alpha",
+            "to": "module:loops::beta",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:loops::beta",
+            "to": "module:loops::alpha",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

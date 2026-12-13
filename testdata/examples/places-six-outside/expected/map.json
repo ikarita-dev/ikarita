@@ -1,0 +1,533 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:core",
+      "kind": "crate",
+      "label": "core",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Holds the shared words of the six tools.",
+        "docComment": {
+          "text": "Holds the shared words of the six tools.",
+          "place": {
+            "path": "crates/core/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/core/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/core/Cargo.toml",
+        "crates/core/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:tool-1",
+      "kind": "crate",
+      "label": "tool-1",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Tool number 1 of the set.",
+        "docComment": {
+          "text": "Tool number 1 of the set.",
+          "place": {
+            "path": "crates/tool-1/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/tool-1/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/tool-1/Cargo.toml",
+        "crates/tool-1/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:tool-2",
+      "kind": "crate",
+      "label": "tool-2",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Tool number 2 of the set.",
+        "docComment": {
+          "text": "Tool number 2 of the set.",
+          "place": {
+            "path": "crates/tool-2/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/tool-2/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/tool-2/Cargo.toml",
+        "crates/tool-2/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:tool-3",
+      "kind": "crate",
+      "label": "tool-3",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Tool number 3 of the set.",
+        "docComment": {
+          "text": "Tool number 3 of the set.",
+          "place": {
+            "path": "crates/tool-3/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/tool-3/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/tool-3/Cargo.toml",
+        "crates/tool-3/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:tool-4",
+      "kind": "crate",
+      "label": "tool-4",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Tool number 4 of the set.",
+        "docComment": {
+          "text": "Tool number 4 of the set.",
+          "place": {
+            "path": "crates/tool-4/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/tool-4/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/tool-4/Cargo.toml",
+        "crates/tool-4/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:tool-5",
+      "kind": "crate",
+      "label": "tool-5",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Tool number 5 of the set.",
+        "docComment": {
+          "text": "Tool number 5 of the set.",
+          "place": {
+            "path": "crates/tool-5/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/tool-5/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/tool-5/Cargo.toml",
+        "crates/tool-5/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:tool-6",
+      "kind": "crate",
+      "label": "tool-6",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Tool number 6 of the set.",
+        "docComment": {
+          "text": "Tool number 6 of the set.",
+          "place": {
+            "path": "crates/tool-6/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/tool-6/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/tool-6/Cargo.toml",
+        "crates/tool-6/src/lib.rs"
+      ]
+    },
+    {
+      "name": "module:core::alpha",
+      "kind": "module",
+      "label": "alpha",
+      "parent": "crate:core",
+      "outputs": [],
+      "description": {
+        "summary": "The first set of shared words.",
+        "docComment": {
+          "text": "The first set of shared words.",
+          "place": {
+            "path": "crates/core/src/alpha.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/core/src/alpha.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/core/src/alpha.rs"
+      ]
+    },
+    {
+      "name": "module:core::beta",
+      "kind": "module",
+      "label": "beta",
+      "parent": "crate:core",
+      "outputs": [],
+      "description": {
+        "summary": "The second set of shared words.",
+        "docComment": {
+          "text": "The second set of shared words.",
+          "place": {
+            "path": "crates/core/src/beta.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/core/src/beta.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/core/src/beta.rs"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:tool-1",
+      "to": "crate:core",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/tool-1/Cargo.toml",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:tool-1",
+      "to": "module:core::alpha",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/tool-1/src/lib.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:tool-2",
+      "to": "crate:core",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/tool-2/Cargo.toml",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:tool-2",
+      "to": "module:core::beta",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/tool-2/src/lib.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:tool-3",
+      "to": "crate:core",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/tool-3/Cargo.toml",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:tool-3",
+      "to": "module:core::alpha",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/tool-3/src/lib.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:tool-4",
+      "to": "crate:core",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/tool-4/Cargo.toml",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:tool-4",
+      "to": "module:core::beta",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/tool-4/src/lib.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:tool-5",
+      "to": "crate:core",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/tool-5/Cargo.toml",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:tool-5",
+      "to": "module:core::alpha",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/tool-5/src/lib.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:tool-6",
+      "to": "crate:core",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/tool-6/Cargo.toml",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:tool-6",
+      "to": "module:core::beta",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/tool-6/src/lib.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

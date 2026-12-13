@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "name": "crate:old-reports",
+      "kind": "crate",
+      "label": "old-reports",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Writes the reports of the old year.",
+        "docComment": {
+          "text": "Writes the reports of the old year.",
+          "place": {
+            "path": "crates/old-reports/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/old-reports/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/old-reports/Cargo.toml",
+        "crates/old-reports/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:orders",
+      "kind": "crate",
+      "label": "orders",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Takes the orders of the customers.",
+        "docComment": {
+          "text": "Takes the orders of the customers.",
+          "place": {
+            "path": "crates/orders/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/orders/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/orders/Cargo.toml",
+        "crates/orders/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:stock",
+      "kind": "crate",
+      "label": "stock",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Keeps the count of each item.",
+        "docComment": {
+          "text": "Keeps the count of each item.",
+          "place": {
+            "path": "crates/stock/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "cargoDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/stock/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/stock/Cargo.toml",
+        "crates/stock/src/lib.rs"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:old-reports",
+      "to": "crate:orders",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/old-reports/Cargo.toml",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:orders",
+      "to": "crate:stock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/orders/Cargo.toml",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ]
+}

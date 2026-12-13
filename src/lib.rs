@@ -6,6 +6,7 @@
 
 pub mod change_json;
 pub mod errors;
+pub mod places_json;
 pub mod readers;
 
 /// Installs a panic hook that prints nothing. A panic is a defect: the

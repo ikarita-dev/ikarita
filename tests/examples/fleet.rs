@@ -25,7 +25,8 @@ const LIMIT: Duration = Duration::from_secs(5);
 
 #[test]
 fn example_fleet_is_mapped_in_less_than_five_seconds() {
-    let tree = harness::tree_of_folder(&repo("example-fleet")).expect("example-fleet can be read");
+    let copy = harness::tree_of_folder(&repo("example-fleet")).expect("example-fleet can be read");
+    let tree = copy.tree.clone();
     let readers = ikarita::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
     let started = Instant::now();

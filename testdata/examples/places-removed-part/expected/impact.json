@@ -1,0 +1,39 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:orders",
+        "boxes": [
+          {
+            "part": "crate:stock",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:orders",
+            "to": "crate:stock",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:stock",
+        "boxes": [
+          {
+            "part": "crate:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:orders",
+            "to": "crate:stock",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]
