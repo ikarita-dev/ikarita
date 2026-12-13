@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the build order"
 description: "Gives the order in which an agent builds ikarita v0, as steps that can become tickets: for each step the spec files that it implements, what it needs first, its acceptance criteria and the checks that a machine can run."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:55:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:07:20+09:00" }
 ---
 
 This file is the third of four files on the repository of ikarita. It
@@ -37,7 +37,7 @@ and the suites of tests are in
   give. These facts are binding; each other content is free, but made up.
   The line "Expected files" of a step names the expected files that the
   step adds. The step makes them one time with
-  `IKARITA_UPDATE_EXAMPLES=1`, reads each one against the spec, and
+  `IKARITA_UPDATE_EXAMPLES=new`, reads each one against the spec, and
   commits them. From then on they are fixed: a later step never changes
   an expected file of an earlier step, except where the spec of that
   later step says so. The test does not compare an expected file that
