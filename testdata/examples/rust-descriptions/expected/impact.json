@@ -1,0 +1,97 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-docs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:shop-inherit",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:shop-silent",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:shop-text",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-text",
+    "selected": [
+      {
+        "part": "crate:shop-text",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-text::block_inner",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-text::block_outer",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-text::both",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-text::codes",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-text::empty_first",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-text::explicit",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-text::included",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-text::links",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-text::list",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-text::missing",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-text::no_end",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-text::prices",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

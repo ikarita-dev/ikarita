@@ -1,0 +1,27 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-pages",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-pages",
+    "selected": [
+      {
+        "part": "crate:shop-pages",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-pages::mail",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

@@ -7,10 +7,12 @@
 
 /// The modules of this test, in the folder `tests/examples/`.
 mod examples {
+    pub mod extra;
     pub mod fleet;
     pub mod harness;
     pub mod shop;
     pub mod shop_join;
+    pub mod shop_levels;
 }
 
 use examples::harness;

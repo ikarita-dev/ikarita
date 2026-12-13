@@ -1,0 +1,22 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "d1:DB",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "d1:DB@workers/jobs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "r2:UPLOADS",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

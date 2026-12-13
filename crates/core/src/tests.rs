@@ -114,3 +114,5 @@ impl CommandRunner for NoCommands {
         })
     }
 }
+
+pub(crate) mod maps;

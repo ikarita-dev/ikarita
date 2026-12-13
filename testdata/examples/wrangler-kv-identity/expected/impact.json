@@ -1,0 +1,22 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "kv:CACHE@workers/a",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "kv:CACHE@workers/b",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "kv:SESSIONS",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

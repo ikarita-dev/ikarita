@@ -1,0 +1,32 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:jobs-admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:jobs-cli",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:jobs-admin",
+    "selected": [
+      {
+        "part": "crate:jobs-admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:jobs-admin::commands",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

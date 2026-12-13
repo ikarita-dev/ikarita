@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:43:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:02:36+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -136,7 +136,7 @@ change of `example-shop` would change the expected places of its level 1.
 
 | Example | What it proves |
 | --- | --- |
-| `change-cases`, `change-cases-before` | A Cargo workspace with a Worker crate `app` (its Wrangler file binds `DB` and, only before, the KV namespace `SESSIONS`), a library `data` whose module `cache` writes `SESSIONS` in both (now: a removed data store whose binding is still written: the line is removed, `cache` gets "may be affected", and now has the entry `binding names with no data store in a Wrangler file`); a module `jobs` with no parts inside before and one module inside now (a new level: each line of it is new); three blank lines added above a module written inside a file (the module is not changed; the module that holds the file is changed); a route that `app` has before and not now, and one that it has now and not before (an entry point removed and one new, on a part of both); a page added to a part of both. |
+| `change-cases`, `change-cases-before` | A Cargo workspace with a Worker crate `app` (its Wrangler file binds `DB` and, only before, the KV namespace `SESSIONS`), a library `data` whose module `cache` writes `SESSIONS` in both (now: a removed data store whose binding is still written: the line is removed, `cache` gets "may be affected", and now has the entry `binding names with no data store in a Wrangler file`); a module `jobs` with no parts inside before and one module inside now (a new level: each line of it is new); three blank lines added above a module written inside a file (the module is not changed; the module that holds the file is changed); a route that `app` has before and not now, and one that it has now and not before (an entry point removed and one new, on a part of both); a page added to a part of both; the crate `legacy` with the module `export`, only before (each part inside a removed part is removed); the crate `notes` with the module `draft`, only now (each part inside a new part is new, and a new part has no `changedInside`); the Go module `tools` with the package `tools/a/b/c` in both, and only now a `go.mod` in `tools/a/b` (a part that moved to a different level: it is changed, and its box on its old level is removed). |
 
 # The committed map
 

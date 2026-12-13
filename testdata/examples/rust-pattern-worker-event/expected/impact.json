@@ -1,0 +1,44 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:stock-worker",
+        "boxes": [
+          {
+            "part": "kv:STOCK",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:stock-worker",
+            "to": "kv:STOCK",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "kv:STOCK",
+        "boxes": [
+          {
+            "part": "crate:stock-worker",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:stock-worker",
+            "to": "kv:STOCK",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "queue:stock-updates",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

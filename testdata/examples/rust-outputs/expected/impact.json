@@ -1,0 +1,57 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:out-binary",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:out-cdylib-only",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:out-desktop",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:out-lib-and-bin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:out-library",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:out-tauri-plugin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:out-worker",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:out-worker-and-bin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:out-worker-and-desktop",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:out-worker-no-cdylib",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

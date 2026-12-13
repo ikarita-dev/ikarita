@@ -133,6 +133,8 @@ dependencies = [
  "ikarita-reader-wrangler",
  "ikarita-share",
  "ikarita-view",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

@@ -1,0 +1,74 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:agents",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:cli",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:helpers",
+        "boxes": [
+          {
+            "part": "go-package:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:web",
+            "to": "go-package:helpers",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:router",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:store",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:web",
+        "boxes": [
+          {
+            "part": "go-package:helpers",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:web",
+            "to": "go-package:helpers",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

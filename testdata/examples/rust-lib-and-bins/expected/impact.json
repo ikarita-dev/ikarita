@@ -1,0 +1,47 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-cli",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-cli",
+    "selected": [
+      {
+        "part": "crate:shop-cli",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-cli::args",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-cli::cli",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-cli::commands",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-cli::plan",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-cli~shop-migrate::plan",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

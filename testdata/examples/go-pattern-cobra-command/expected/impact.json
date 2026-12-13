@@ -1,0 +1,59 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:cmd/shop",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:cmd/tools",
+        "boxes": [
+          {
+            "part": "go-package:internal/report",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:cmd/tools",
+            "to": "go-package:internal/report",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:internal/report",
+        "boxes": [
+          {
+            "part": "go-package:cmd/tools",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:cmd/tools",
+            "to": "go-package:internal/report",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

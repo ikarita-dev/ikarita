@@ -1,0 +1,32 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:api",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

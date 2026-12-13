@@ -1,0 +1,47 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-tasks",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:shop-worker",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-tasks",
+    "selected": [
+      {
+        "part": "crate:shop-tasks",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-tasks::schedule",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:shop-worker",
+    "selected": [
+      {
+        "part": "crate:shop-worker",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:shop-worker::queue",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]
