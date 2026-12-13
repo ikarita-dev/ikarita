@@ -13,10 +13,10 @@ use super::{Git, GitError, GitVersion, OLDEST};
 static COUNTER: AtomicU64 = AtomicU64::new(0);
 
 /// A new temporary folder, deleted at the end of the test.
-struct Folder(PathBuf);
+pub(super) struct Folder(pub(super) PathBuf);
 
 impl Folder {
-    fn new() -> Folder {
+    pub(super) fn new() -> Folder {
         let number = COUNTER.fetch_add(1, Ordering::Relaxed);
         let path = std::env::temp_dir().join(format!("git-test-{}-{number}", std::process::id()));
         let _ = fs::remove_dir_all(&path);
@@ -33,7 +33,7 @@ impl Drop for Folder {
 
 /// The environment of the tests: the PATH of the process, and git with no
 /// global or system setting.
-fn env(folder: &Path) -> Vec<(OsString, OsString)> {
+pub(super) fn env(folder: &Path) -> Vec<(OsString, OsString)> {
     vec![
         ("PATH".into(), std::env::var_os("PATH").unwrap_or_default()),
         ("HOME".into(), folder.as_os_str().to_owned()),
@@ -41,7 +41,7 @@ fn env(folder: &Path) -> Vec<(OsString, OsString)> {
 }
 
 /// Runs git for the setup of a test, with the isolated setting of 16b.
-fn setup(folder: &Path, args: &[&str]) {
+pub(super) fn setup(folder: &Path, args: &[&str]) {
     let path = std::env::var_os("PATH").unwrap_or_default();
     let program = ikarita_exec::find_program("git", Some(&path)).expect("git on the PATH");
     let call = ikarita_exec::Call::new(program, folder, Duration::from_secs(60))
@@ -64,7 +64,7 @@ fn setup(folder: &Path, args: &[&str]) {
 }
 
 fn git(folder: &Path) -> Git {
-    Git::find(&env(folder)).expect("git on the PATH")
+    Git::find(&env(folder), folder).expect("git on the PATH")
 }
 
 #[test]
@@ -97,8 +97,8 @@ fn the_version_is_the_first_three_numbers() {
 fn git_is_missing_with_no_git_on_the_path() {
     let folder = Folder::new();
     let env = vec![("PATH".into(), folder.0.as_os_str().to_owned())];
-    assert_eq!(Git::find(&env).err(), Some(GitError::Missing));
-    assert_eq!(Git::find(&[]).err(), Some(GitError::Missing));
+    assert_eq!(Git::find(&env, &folder.0).err(), Some(GitError::Missing));
+    assert_eq!(Git::find(&[], &folder.0).err(), Some(GitError::Missing));
 }
 
 #[test]
@@ -149,7 +149,7 @@ fn the_index_that_git_gives_is_used() {
         .expect("git runs");
     assert!(finished.success());
     let listed = |env: Vec<(OsString, OsString)>| -> Vec<Vec<u8>> {
-        Git::find(&env)
+        Git::find(&env, &repo)
             .expect("git on the PATH")
             .working_paths(&repo)
             .expect("the paths")
@@ -237,7 +237,7 @@ fn a_failed_call_gives_its_first_line_and_a_slow_call_its_limit() {
         .expect("cp runs");
     fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).expect("a mode");
     let env = vec![("PATH".into(), bin.into_os_string())];
-    let git = Git::find(&env).expect("the fake git");
+    let git = Git::find(&env, &folder.0).expect("the fake git");
     // The first start of a new program is slow on macOS: the call that
     // must finish has a long limit.
     assert_eq!(
