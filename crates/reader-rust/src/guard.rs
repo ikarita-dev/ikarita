@@ -22,7 +22,7 @@
 //! goes on after it. A `>` that closes a `<…>` gives its open forms to
 //! the frame around it, and the punctuation after it counts as a prefix
 //! too, because the `<` can be a comparison and the `>` a shift. `;`,
-//! `=>`, and a word after an operand that cannot go on with
+//! `=>`, and a word or a literal after an operand that cannot go on with
 //! it (the next item or statement; not after such a `>`) close each form
 //! and each bracket of the group; `,` closes the forms of its frame. A
 //! count is never lowered while `syn` can still be inside the form: the
@@ -70,7 +70,8 @@ pub(crate) fn too_deep_tokens<'a>(tokens: impl Iterator<Item = TokenTree> + 'a) 
             TokenTree::Group(group) => guard.open_group(group),
             TokenTree::Ident(ident) => word(&mut guard, &ident.to_string()),
             TokenTree::Literal(_) => {
-                if guard.after_operand() {
+                // After a `>` that closed a `<…>`, the `>` can be a shift.
+                if guard.after_operand() && guard.last() != Last::Closed {
                     guard.statement_end();
                 }
                 guard.set_last(Last::Literal);

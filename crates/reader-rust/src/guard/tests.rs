@@ -12,7 +12,7 @@ fn form(before: &str, unit: &str, after: &str, close: &str, end: &str, n: usize)
 }
 
 /// Each hostile form, with n nestings: (before, unit, after, close, end).
-pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 48] = [
+pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 49] = [
     // The forms of the audit (finding 1).
     ("pub type T = ", "*const ", "u8;", "", ""),
     ("pub type T<'a> = ", "&'a ", "u8;", "", ""),
@@ -75,6 +75,7 @@ pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 48] = [
     ("fn f() { let _ = ", "..=a < b >> ", "a", "", "; }"),
     ("fn f() { let _ = ", "|x| a < b >> ", "a", "", "; }"),
     ("fn f() { let _ = ", "|| a < b >> ", "a", "", "; }"),
+    ("fn f() { let _ = ", "\"s\" + ..a < b >> ", "a", "", "; }"),
 ];
 
 /// The text of a form with n nestings.
