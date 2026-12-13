@@ -1,4 +1,4 @@
-//! Shows a note in a code block.
+//! Shows a note	in a code block.
 //!
 //! ```rust
 //! # use notes::Note;

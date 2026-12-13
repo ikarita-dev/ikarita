@@ -30,6 +30,7 @@ fn a_yaml_string() {
 #[test]
 fn a_summary_on_one_line() {
     assert_eq!(one_line("a\nb\r\nc\rd"), "a b c d");
+    assert_eq!(one_line("a\tb\t\tc"), "a b  c");
 }
 
 #[test]

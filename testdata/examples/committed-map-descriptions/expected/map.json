@@ -10,7 +10,7 @@
         "library"
       ],
       "description": {
-        "summary": "Keeps the notes of a team: what each note says, who wrote it, and when.",
+        "summary": "Keeps the notes of a team:\twhat each note says, who wrote it, and when.",
         "docComment": {
           "text": "The notes of a team, with a heading at each level.\n\n# One\n\n## Two\n\n### Three\n\n#### Four\n\n##### Five\n\n###### Six\n\nA setext heading\n================\n\nText after the headings.",
           "place": {
@@ -20,7 +20,7 @@
           "lastLine": 18
         },
         "cargoDescription": {
-          "text": "Keeps the notes of a team: what each note says, who wrote it, and when.",
+          "text": "Keeps the notes of a team:\twhat each note says, who wrote it, and when.",
           "place": {
             "path": "Cargo.toml",
             "line": 5
@@ -113,9 +113,9 @@
       "parent": "crate:notes",
       "outputs": [],
       "description": {
-        "summary": "Shows a note in a code block.",
+        "summary": "Shows a note\tin a code block.",
         "docComment": {
-          "text": "Shows a note in a code block.\n\n```rust\n# use notes::Note;\n# fn main() {\nlet note = Note::new(\"a\");\n# }\n```\n\n~~~text\n# Not a heading\n~~~\n\n# Usage\n\nCall it with a note.",
+          "text": "Shows a note\tin a code block.\n\n```rust\n# use notes::Note;\n# fn main() {\nlet note = Note::new(\"a\");\n# }\n```\n\n~~~text\n# Not a heading\n~~~\n\n# Usage\n\nCall it with a note.",
           "place": {
             "path": "src/fence.rs",
             "line": 1

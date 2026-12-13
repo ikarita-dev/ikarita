@@ -56,9 +56,9 @@ pub(crate) fn yaml_string(text: &str) -> String {
 }
 
 /// A summary on one line (09c, "Text from the code", 3): each line break
-/// becomes one space.
+/// and each tab becomes one space, so that no page has a tab (09b).
 pub(crate) fn one_line(text: &str) -> String {
-    text.replace("\r\n", " ").replace(['\r', '\n'], " ")
+    text.replace("\r\n", " ").replace(['\r', '\n', '\t'], " ")
 }
 
 /// The escape of the target of a link (09c, "Links"): each byte that is
