@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:43:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -184,13 +184,13 @@ Paths are from the root, except the absolute paths of `10a`.
 | `usage` | an option two times | `the option <option> is given two times` | `Give it one time.` |
 | `usage` | an option with no value | `the option <option> needs a value` | `For example: ikarita <command> <option> <example>.` — the examples: `--since HEAD~1`, `--out map.html`, `--days 7`, `--service https://ikarita.dev`, `--dir ~/.config/example-tool/skills` |
 | `usage` | `unshare` with no argument | `"ikarita unshare" needs a link or an identifier` | `For example: ikarita unshare 3q2-7wAAAAC-ASNFZ4mrzQ.` |
-| `usage` | one argument too many | `"ikarita <command>" takes <no argument / one position> and got '<word>'` | `Put a position in single quotes. Run "ikarita <command> --help".` |
+| `usage` | one argument too many | `"ikarita <command>" takes <no argument / one position> and got '<word>'` | for a command with a position (`open`, `share`): `Put a position in single quotes. Run "ikarita <command> --help".`; for a command with no argument (`map`, `check`): `Run "ikarita <command> --help".` |
 | `usage` | two options that cannot go together | `<option> cannot go with <option>` | `Run "ikarita <command> --help".` |
 | `not-a-repository` | no working folder of git | `the current folder is not inside the working folder of a git repository` | `Run the command inside the repository to map.` |
 | `git-missing` | no `git` on the `PATH` | `the command "git" was not found` | `Install git 2.31 or later, then run the command again.` |
 | `git-too-old` | git older than 2.31 | `this is git <version>, and ikarita needs git 2.31 or later` | `Install a newer git, then run the command again.` |
 | `git-failed` | a git call fails or passes 60 seconds | `"git <sub-command>" failed: <first line of its standard error, or: it did not stop in 60 seconds>` | `Run the command again; if it fails again, run that git command to see why.` Detail: the other lines. |
-| `write-failed` | a file cannot be written | `<path> cannot be written (<message of the system>)` | `Check the folder and its permissions, then run the command again.` |
+| `write-failed` | a file cannot be written | `<path> cannot be written (<message of the system>)`; the message of the system has no `(os error <n>)` | `Check the free space, the folder and its permissions, then run the command again.` |
 | `read-failed` | a file of the tree cannot be read (the core reads it for its hash) | `<path> cannot be read (<message of the system>)` | `Check the file and its permissions, then run the command again.` |
 | `internal` | a defect of the tool, or of a reader ([The reader boundary](/spec/03a-reader-boundary.md), "The core checks the facts") | `internal error: <message>` | `Report it at https://github.com/ikarita-dev/ikarita/issues with the output of "ikarita --version".` |
 
@@ -242,8 +242,8 @@ ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the fil
 | `tool-older` | error | the README is newer than the tool (`11c`) | `ikarita: the map was made by ikarita <map version>, and this is ikarita <tool version>. Install ikarita <map version> or later: cargo install ikarita --locked` |
 | `map-older` | note (`check`, exit 1) | the README is older than the tool (`11c`) | `ikarita: the map was made by ikarita <map version>, and this is ikarita <tool version>. Run "ikarita map" and commit to update the map.` |
 | `version-raised` | note (`map`) | the map gets the newer version (`11c`) | `ikarita: the map now has the version <tool version> (it had <map version>). The CI job file installs <tool version>.` |
-| `map-folder-blocked` | error | `docs/ikarita` is not a folder (`09a`, step 1) | `ikarita: docs/ikarita is not a folder. Move it away, then run "ikarita map" again.` |
-| `map-folder-blocked` | error | a foreign file, a folder, or a file where a folder must be, at a path of the map (`09a`, step 2) | `ikarita: <path> was not made by ikarita, and the map needs this path. Move it out of docs/ikarita/, then run "ikarita map" again.` (for a folder: `<path> is a folder, and the map needs this path for a page`; for a file: `<path> is a file, and the map needs a folder there`) |
+| `map-folder-blocked` | error | `docs` or `docs/ikarita` is a file or a symbolic link (`09a`, step 1); `<path>` is `docs` or `docs/ikarita` | a file: `ikarita: <path> is not a folder. Move it away, then run "ikarita map" again.`; a symbolic link: `ikarita: <path> is a symbolic link. Move it away, then run "ikarita map" again.` |
+| `map-folder-blocked` | error | a foreign file, a folder, or a file where a folder must be, at a path of the map (`09a`, step 2) | `ikarita: <path> was not made by ikarita, and the map needs this path. Move it out of docs/ikarita/, then run "ikarita map" again.` (for a folder: `<path> is a folder, and the map needs this path for a page`; for a file: `<path> is a file, and the map needs a folder there`; for a symbolic link where a folder must be: `<path> is a symbolic link, and the map needs a folder there`) |
 | `foreign-file` | warning | a foreign file in the folder (`09a`, step 5); also in the hook | `ikarita: <path> was not made by ikarita. Move it out of docs/ikarita/: ikarita owns this folder.` |
 | `conflicts-resolved` | note | `map` put the map of unmerged paths into the index (`11d`) | `ikarita: the conflicts in docs/ikarita/ are resolved with the new map.` |
 | `hooks-not-installed` | warning | a write of the setup fails (`11b`) | `ikarita: the git hooks were not installed: <path>: <system message>.` |

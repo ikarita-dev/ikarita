@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T18:16:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:06:33+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -70,47 +70,52 @@ The bytes of `docs/ikarita/.gitattributes` are these three lines:
 
 ## Which files are files of ikarita
 
-A file in `docs/ikarita/` is a **file of ikarita** when:
+A file in `docs/ikarita/` is a **file of ikarita** when each folder from
+`docs/ikarita` down to it is a real folder (not a symbolic link), and:
 
 - its name ends in `.md`, its first line is `---`, and one line before the
   next line `---` starts with `x-ikarita-format:`; or
 - its name is `.gitattributes` and its first line starts with
   `# x-ikarita-format:`.
 
-Each other file in the folder is a **foreign file**: the tool did not
-write it (D150). A symbolic link is always a foreign file; the tool never follows
-it.
+One `\r` at the end of a line does not count, so a file of ikarita with
+CR LF stays one (`check`: `different`). A regular file named
+`.ikarita-*.tmp` (a run stopped) is a **temporary file**: `check` puts it
+in `extra`, and `map` deletes it, also when git ignores it. Each other
+file is a **foreign file**: the tool did not write it (D150). A symbolic
+link is always a foreign file; the tool never follows it.
 
-The tool looks only at the files of the tree that the command reads: in
-the working folder, the tracked files and the untracked files that git
-does not ignore; in the hook, the files of the index (see
-[Freshness: the hooks](/spec/11a-freshness-hooks.md)). In a test with no git, each regular
-file. So a file that git ignores (for example `.DS_Store`) is never seen.
+The tool looks only at the files of the tree that the command reads (also
+for the version of the README): in the working folder, the tracked files
+and the untracked files that git does not ignore; in the hook, the files
+of the index (see [Freshness: the hooks](/spec/11a-freshness-hooks.md)).
+In a test with no git, each regular file. So a file that git ignores (for
+example `.DS_Store`) is never seen, except by the check 2 below.
 
 ## The safety rule
 
-The tool never deletes or changes a file that a person wrote (D71). `map`
-does these steps after it computed the map files:
+The tool never deletes or changes a file that a person wrote (D71). After
+it computed the map files, `map` does these steps:
 
-1. When `docs/ikarita` exists and is not a folder (a file, or a symbolic
-   link), stop with an error. Write nothing.
-2. For each map file: when a file already exists at its path and it is a
-   foreign file, or when a folder exists at its path, or when a file
-   exists where its path needs a folder, stop with an error that names
-   that path. Write nothing.
-3. Write each map file whose bytes are new or different. Do not touch a
-   map file whose bytes are equal. Write a file to a temporary file in the
-   same folder, named `.ikarita-<16 random hexadecimal digits>.tmp`, then
-   rename it to its path.
-4. Delete each file of ikarita that is not a map file: the page of a part
-   that no longer exists, and a page whose file name changed (D71). Also
-   delete each file whose name starts with `.ikarita-` and ends with
-   `.tmp` (left by a run that stopped).
-5. Leave each foreign file as it is. Print one warning for each, with its
-   path from the root of the repository.
-6. Remove each empty folder inside `docs/ikarita/`, the deepest first.
-   Never remove `docs/ikarita/` itself, and never touch a file or a folder
-   outside it.
+1. When `docs` or `docs/ikarita` exists and is a file or a symbolic link,
+   stop with `map-folder-blocked` and its text for that path and kind
+   (10d). Write nothing.
+2. For each map file, on the disk: when a foreign file, a symbolic link
+   or a folder is at its path, or a file or a symbolic link where its path
+   needs a folder, stop with an error that names that path. Write nothing.
+3. Write each map file whose bytes are new or different; do not touch a
+   map file whose bytes are equal. Write it to a temporary file in the
+   same folder, `.ikarita-<16 random hexadecimal digits>.tmp`, then rename
+   it to its path. It is not synced: a sync makes `map` on `example-fleet`
+   about six times slower, and after a crash a new `map` repairs the map.
+4. Delete each file of ikarita that is not a map file (the page of a part
+   that no longer exists, or whose file name changed, D71), and each
+   temporary file. Just before each rename and each delete, check again
+   that each folder on the way is a real folder.
+5. Leave each foreign file as it is; print one warning for each, with its
+   path from the root.
+6. Remove each empty folder inside `docs/ikarita/`, the deepest first; not
+   `docs/ikarita/` itself. Never touch a file or a folder outside it.
 
 When the hook runs `map`, it adds to the index only the paths of the map
 files that step 3 wrote and of the files of ikarita that step 4 deleted:
@@ -125,17 +130,15 @@ reports each file in one of four groups. Each group makes `check` fail:
 | --- | --- |
 | `different` | a map file whose bytes in the folder are different |
 | `missing` | a map file that is not in the folder |
-| `extra` | a file of ikarita that is not a map file |
+| `extra` | a file of ikarita that is not a map file, or a temporary file |
 | `foreign` | a foreign file |
 
 A foreign file makes `check` fail because the tool owns the folder
-completely (D71): the folder must be exactly the map of the code. Only a
-person or an agent can put a foreign file there, and the repair is to
-move that file out of the folder. The message of `check` says so.
+completely (D71): the folder must be exactly the map of the code. The
+repair is to move that file out of the folder; the message says so.
 [The commands: map and check](/spec/10b-commands-map-check.md) and
 [The commands: output and messages](/spec/10d-commands-output.md) give
-the exact messages and the JSON
-form.
+the exact messages and the JSON form.
 
 # The file of each part
 
