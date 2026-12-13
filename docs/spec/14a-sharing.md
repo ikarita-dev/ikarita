@@ -1,0 +1,301 @@
+---
+type: Spec
+title: "ikarita v0 spec — sharing: the snapshot and the link"
+description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:01:53+09:00" }
+---
+
+This file is the first of six files on sharing. It specifies the two ways
+to share a map, the snapshot (the one JSON document that the page draws),
+and the form of a shared link. The other files:
+
+| File | Subject |
+| --- | --- |
+| [The share service](/spec/14b-share-service.md) | the service: API, time, storage, expiry, limits, views |
+| [Sharing: the commands](/spec/14c-share-commands.md) | `ikarita share`, the local record, `ikarita unshare`, `share --list` |
+| [Sharing: the lock](/spec/14d-share-lock.md) | the lock of a snapshot, byte for byte, and its test vector |
+| [Sharing: the shared page](/spec/14e-shared-page.md) | what the browser does with a link, the messages, the safety of the pages |
+| [The share service: safety and own hosting](/spec/14f-share-service-safety.md) | the log, what an operator can see, abuse, a service of a company |
+
+This file does not specify the content of the pieces that a snapshot holds:
+the map data is in [The map data](/spec/02c-map-data.md), the places in
+[The places: boxes and rows](/spec/08a-places-rows.md), the levels and the
+neighbours in [The core: levels](/spec/07b-core-levels.md), the change
+data in [The core: the change](/spec/07c-core-change.md), the compared
+point in [The compared point](/spec/13a-compared-point.md), the ages of
+the descriptions in
+[The age of a description](/spec/13b-description-age.md), the links to
+the code in [The card](/spec/12e-page-card.md), and the position text in
+[The position](/spec/12f-page-position-keys.md).
+
+# The two ways to share
+
+v0 has two ways to share a map with a team (D82). Both share a fixed
+snapshot: exactly what the developer saw at that moment (D80).
+
+| Way | Command | What it needs | Who can read the map |
+| --- | --- | --- | --- |
+| The file | `ikarita open --out <file>` | nothing: no network, no service | each person who has the file |
+| The link | `ikarita share [position]` | the network and a share service | each person who has the complete link, until it stops (D83, D85) |
+
+- **The file.** `ikarita open --out <file>` writes the normal interactive
+  page to `<file>` and opens no browser (D82). The page is not locked. The
+  developer puts the file on a host or sends it. A company that permits no
+  outside service puts the file on an internal host (D90). After it writes
+  the file, the command prints one more line:
+  `The page is not locked: each person who has this file can read the map.`
+- **The link.** `ikarita share` locks the snapshot on the computer of the
+  developer, sends the locked bytes to the share service, and prints a
+  short link (D82, D83). The key is only in the link.
+
+[The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md)
+has the full reference of `open` and `share`.
+
+A page holds the snapshot and nothing else of the repository. So the
+rules of "What a snapshot must never hold" apply to each page: the local
+page, the file and the shared page.
+
+# The snapshot
+
+A snapshot is one JSON document. It is the data of the interactive page at
+one moment. The local page and the shared page draw the same document with
+the same view code (D84, D89):
+
+- `ikarita open` makes the snapshot and puts it into the page
+  ([The interactive page](/spec/12a-interactive-page.md) says how).
+- `ikarita open --out <file>` does the same, in a file.
+- `ikarita share` makes the snapshot with the same code, locks it and sends
+  it. So `share` sends what `open` shows at that moment (D89).
+
+A snapshot never changes after it is made (D80). The tool never edits a
+snapshot; a new run makes a new one.
+
+## The top level
+
+```text
+Snapshot {
+  snapshot:    integer          // the version of this document: 1 in v0
+  tool:        string           // the version of the tool, for example "0.1.0"
+  made:        string           // the date and time of the snapshot, UTC
+  mode:        string           // "local", "file" or "shared"
+  repository:  string           // the name of the repository
+  commit:      Commit | null    // HEAD; null when the repository has no commit yet
+  uncommitted: boolean          // the map includes changes that are not committed
+  start:       string           // the start position; "" is home
+  homeOpen:    string | null    // the open part of home
+  now:         Map              // the map data of the working folder
+  compared:    Compared         // the compared point, or why there is none
+  change:      Change | null    // the change data
+  levels:      [SnapshotLevel]  // the places and the data of each level
+  neighbours:  [Neighbours]     // the neighbours of each part of now
+  ages:        [DescriptionAge] // the age of each description, as it was
+  codeLinks:   CodeLinks        // the base addresses of the links to the code
+}
+Commit        { id: string, date: string }
+Compared      { case: string, commit: string | null, time: string | null,
+                since: string | null, message: string | null }
+SnapshotLevel { open: string | null, places: LevelPlaces, data: Level }
+```
+
+| Key | Content | Owner of the format |
+| --- | --- | --- |
+| `snapshot` | `1` in v0 | this file |
+| `tool` | the version of the tool that made the snapshot, as `ikarita --version` prints it | this file |
+| `made` | RFC 3339 in UTC with seconds and `Z`: `2026-12-13T08:15:42Z` | this file |
+| `mode` | `local` for `open`, `file` for `open --out`, `shared` for `share`; what it changes | [The interactive page](/spec/12a-interactive-page.md) |
+| `repository` | the name of the repository: the name of the folder of the main worktree, for example `example-shop` | [The core: the map data](/spec/07a-core-map.md) |
+| `commit.id` | the full object name of `HEAD`, lowercase hexadecimal (40 or 64 characters) | this file |
+| `commit.date` | the committer date of `HEAD` (`git show -s --format=%cI HEAD`), converted to UTC, in the form of `made` | this file |
+| `uncommitted` | see below | this file |
+| `start` | the position text given to `open` or `share`, in its canonical text; `""` when none was given | [The position](/spec/12f-page-position-keys.md) |
+| `homeOpen` | the part that home has open, or null | [The core: levels](/spec/07b-core-levels.md) |
+| `now` | the complete map data of the working folder | [The map data](/spec/02c-map-data.md) |
+| `compared` | the compared point (D8, D80): below | this file; the cases and the words: [The compared point](/spec/13a-compared-point.md) |
+| `change` | what is new, changed, changed inside, removed and may be affected, with the content of each removed part, and the new and removed entry points and pages of each part (`PartChange.entryPoints`, `pages`: `ItemChange`); null when `compared.case` is not `look`, `parent` or `since` | [The core: the change](/spec/07c-core-change.md) |
+| `levels` | one item for level 1 and for each part that has parts inside, sorted by `open` (null first, then byte order): `places` is its `LevelPlaces`, `data` its `Level` (the lines with `exact`, `direct`, `insideCount`, and the facts) | [The places: boxes and rows](/spec/08a-places-rows.md); [The core: levels](/spec/07b-core-levels.md) |
+| `neighbours` | one `Neighbours` for each part of now, sorted by `part` | [The core: levels](/spec/07b-core-levels.md) |
+| `ages` | the age of each description, as it was at the moment of the snapshot (D53, D89) | [The age of a description](/spec/13b-description-age.md) |
+| `codeLinks` | `{ now, before, notCommitted }` | [The card](/spec/12e-page-card.md) |
+
+- `uncommitted` is true when the `git status` call of "Now" in
+  [The compared point](/spec/13a-compared-point.md) prints at least one
+  entry (D89).
+- The short commit that a page shows is the first 7 characters of
+  `commit.id`.
+- `compared.case` is `look`, `parent`, `since`, `first-commit`,
+  `shallow`, `no-commit` or `failed` (the cases of
+  [The compared point](/spec/13a-compared-point.md); `failed` is "the map
+  of the compared point failed"). `commit` is the full compared commit
+  (null for `first-commit`, `shallow` and `no-commit`). `time` is the time of the case, as
+  [The compared point](/spec/13a-compared-point.md) defines it for each
+  case (the time of the look, or the author date of the compared commit),
+  in the form of `made`; for `failed`, the author date of the compared
+  commit; null for `first-commit`, `shallow` and `no-commit`. `since` is the text of
+  `--since` for `since`, else null; `message` is the one-line message for
+  `failed`, else null. The page makes the words of `13a` from these
+  values, and shows `time` as "the full time" of `13a`.
+- With `--since <revision>`, the case is `since` (D80). Else it is the
+  default rule of `13a`. The "last looked" marker of the person who opens
+  the page is never used (D80).
+- The snapshot holds no date when the link stops. The share service gives
+  that date ([The share service](/spec/14b-share-service.md)), because the
+  time of the service decides it. So `open` and `share` make the same
+  document.
+
+## The encoding
+
+The snapshot uses the encoding of the map data
+([The map data](/spec/02c-map-data.md), "Order and form"): UTF-8 with no
+byte order mark, two spaces of indent, keys in the order of the listings,
+each key always present, LF line ends, one LF at the end. A program that
+reads a snapshot (the view) refuses a value of `snapshot` that it does not
+know, and a value of `now.format` that it does not know.
+
+These bytes are the snapshot, also the plain text that `share` locks. The
+snapshot itself never escapes `<`. Only the embedding of the snapshot in
+the data block of an HTML page writes each `<` as `<`
+([The interactive page](/spec/12a-interactive-page.md) owns that rule).
+
+Each change of the shape or of the meaning of the snapshot adds 1 to
+`snapshot`. A change of the map data adds 1 to `now.format` and also to
+`snapshot`.
+
+## What a snapshot must never hold
+
+The snapshot holds the values above and nothing else. It must never hold:
+
+1. The content of a source file, other than the values that the map data
+   itself holds (labels, descriptions, the facts of a data store, the
+   labels of entry points and pages).
+2. An absolute path. Each path is relative to the root of the repository
+   and uses `/`.
+3. The name of the user, the name of the computer, the home folder, or an
+   environment variable.
+4. The name or the e-mail address of an author or a committer of a commit.
+5. A remote address of the repository (`git remote`), in any form, because
+   such an address can hold a user name or a token. The one exception is
+   `codeLinks`: at most two base addresses of the one form
+   `https://github.com/<owner>/<name>/blob/<commit>/`, built from two
+   checked names, with no user, no token and no other host, only when a
+   branch of `origin` contains the commit
+   ([The card](/spec/12e-page-card.md) owns the rule).
+6. The key of a link, a delete token, or the address of a share service.
+
+A test checks these rules on the snapshot of each example repository
+("Tests").
+
+# The link
+
+A shared link has this form (D88):
+
+```text
+https://ikarita.dev/s/<identifier>#k=<key>&<position>
+```
+
+| Part | Rule | Who sees it |
+| --- | --- | --- |
+| `https://ikarita.dev` | the address of the share service | the service |
+| `/s/` | "share" (D88) | the service |
+| `<identifier>` | the identifier of the share: the service makes it: 128 random bits as base64url with no padding, 22 characters of `A`–`Z`, `a`–`z`, `0`–`9`, `-`, `_` | the service |
+| `k=<key>` | the 32 bytes of the key as base64url with no padding: 43 characters of the same alphabet | only the browser |
+| `<position>` | the position text, for example `view=impact&open=crate:shop-api&sel=module:shop-api::auth` | only the browser |
+
+- After `#`, `k` is always the first key. The keys of the position follow,
+  in the order and the form that
+  [The position](/spec/12f-page-position-keys.md) gives. With no
+  position (home), the part after `#` is only `k=<key>`.
+- A browser never sends the part after `#` to a server (D83). So the key
+  and the position never arrive at the service.
+- The identifier is the only name of the share. Each share is one item
+  with its own identifier (D90).
+- Example, with the key of the test vector of
+  [Sharing: the lock](/spec/14d-share-lock.md):
+  `https://ikarita.dev/s/3q2-7wAAAAC-ASNFZ4mrzQ#k=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8&view=impact&open=crate:shop-api`
+
+## The address of the service
+
+- The default address is `https://ikarita.dev`. The code defines it in one
+  place (D62, D88).
+- `ikarita share --service <address>` or the environment variable
+  `IKARITA_SHARE_SERVICE` gives a different service (D87). The option wins
+  over the variable. An empty variable counts as not set.
+- The link has the address of the service that stored the share. The tool
+  takes the link from the answer of the service and checks that it starts
+  with `<address>/s/` ([Sharing: the commands](/spec/14c-share-commands.md)).
+
+A valid address:
+
+1. is `https://<host>` or `https://<host>:<port>`, with one optional `/` at
+   the end, which the tool removes;
+2. has no user, no password, no path, no query and no fragment;
+3. can be `http://` only when the host is `localhost`, `127.0.0.1` or
+   `[::1]`, for a local test of the service.
+
+The tool normalises a valid address: the host is written in lowercase,
+and the default port is removed (`:443` with `https`, `:80` with `http`).
+So `https://IKARITA.dev:443/` is `https://ikarita.dev`. The tool uses the
+normalised address everywhere: in the request, in the check of `url`, in
+the local record and in the output. Each other address stops the command
+with the message
+`ikarita: the address of the share service is not valid: <address>. Use https://<host>, or http://localhost:<port> for a local test.`
+
+# Tests
+
+1. The snapshot of each example repository of
+   [The example repositories](/spec/03b-example-repositories.md) holds no
+   absolute path (no string that starts with `/` or with a drive letter),
+   none of the values of the user and the computer of the test (the user
+   name, the host name, the home folder, set to known values for the
+   test), no remote address (the test repository has a remote
+   `https://user:secret@example.invalid/x.git`; the strings `example.invalid`
+   and `secret` must not appear; with a remote
+   `git@github.com:example-org/example-shop.git` and a branch of `origin`
+   that contains `HEAD`, only the form of `codeLinks` appears), and no
+   author name or e-mail.
+2. The same test on the whole page that `open --out` writes.
+3. `open --out <file>` and `share` on the same repository at the same
+   moment make the same snapshot, except `made` and `mode`.
+4. `uncommitted` is false in a clean clone, true after a change to a
+   tracked file or a new file that is not ignored, and false after a
+   change only under `docs/ikarita/`.
+5. Each form of address of "The address of the service": the valid ones
+   and the refused ones (`http://example.com`, a path, a user); the
+   normalised form of `https://IKARITA.dev:443/` and of
+   `http://localhost:80` (`https://ikarita.dev`, `http://localhost`).
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D22, D23 | The two ways to share; The link |
+| D53, D89 | The top level (`ages`, `uncommitted`) |
+| D62 | The address of the service |
+| D8, D80 | The two ways to share; The snapshot; The top level (`compared`) |
+| D82 | The two ways to share |
+| D83 | The link |
+| D84 | The snapshot |
+| D87 | The address of the service |
+| D88 | The link |
+| D89 | The snapshot; The top level |
+| D90 | The two ways to share; The link |
+
+# Related
+
+- [The share service](/spec/14b-share-service.md)
+- [Sharing: the commands](/spec/14c-share-commands.md)
+- [Sharing: the lock](/spec/14d-share-lock.md)
+- [Sharing: the shared page](/spec/14e-shared-page.md)
+- [The map data](/spec/02c-map-data.md)
+- [The places: boxes and rows](/spec/08a-places-rows.md)
+- [The core: the change](/spec/07c-core-change.md)
+- [The core: levels](/spec/07b-core-levels.md)
+- [The core: the map data](/spec/07a-core-map.md)
+- [The compared point](/spec/13a-compared-point.md)
+- [The age of a description](/spec/13b-description-age.md)
+- [The interactive page](/spec/12a-interactive-page.md)
+- [The card](/spec/12e-page-card.md)
+- [The position](/spec/12f-page-position-keys.md)
+- [The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md)
+- [The example repositories](/spec/03b-example-repositories.md)

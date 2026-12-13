@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T00:13:14+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:45:45+09:00" }
 ---
 
 # Confirmed decisions
@@ -114,9 +114,86 @@ generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T00:13:14+09:00"
 | D102 | 2026-12-13 | **The card can become large.** A button in the top-right corner of the card makes the card cover the stage, which is the area of the map. The tree stays. The content is in the centre, at most 1440 points wide, in two columns. The same button, or the Escape key, makes the card small again. While the card is large, a click on a related part or on a row of the tree shows that part in the large card. The size of the card is not part of the position (D81). |
 | D103 | 2026-12-13 | **Each page has the same three areas:** the bar at the top, the aside at the left for the navigation of that page, and the stage for the content. The name "ikarita" is always at the left end of the bar, and the switch of the ground is always at the right end. Only the middle of the bar and the content of the aside and of the stage change from page to page. |
 | D104 | 2026-12-13 | **A click on "ikarita" goes home.** Home is level 1 of the map, in the structure view, with no part selected. |
+| D105 | 2026-12-13 | **The spec is several files in `docs/spec/`**, with numbers for the reading order, each of type `Spec`. The spec contains each value itself, because a builder has no other document. The order is: the overview; the model; the reader boundary and the example repositories; the Rust reader; the Go reader; the Wrangler reader; the core; the places; the committed map; the commands; freshness; the interactive page; the change view; sharing; the skill; the repository of ikarita; after v0; coverage. The build order puts `map` and `check` first and the share service last. |
+| D106 | 2026-12-13 | **The entry-point patterns of v0.** Rust: Axum routes, Worker handlers, rmcp tools, clap derive commands, Tauri commands, and Askama templates as pages. Go: `net/http` and chi routes, and cobra commands. UTCP has no fixed pattern, so v0 has no pattern for it, and the map says so (D46). A pattern for each other framework is a later contribution (D79). |
+| D107 | 2026-12-13 | **Named as after v0:** a search in the tree, the mark "may be affected" in the tree, a layout for a narrow window, the font file inside the page, a hook after a rebase, and a CI job file for hosts other than GitHub. The interactive page of v0 is the page that the owner accepted in the prototype. |
+| D108 | 2026-12-13 | **v0 supports macOS and Linux.** Windows is after v0. A developer installs the tool with `cargo install ikarita`, or takes a binary from GitHub Releases. Homebrew is after v0. |
+| D109 | 2026-12-13 | **The automatic open applies only at the start and at home.** Home is where the page starts: level 1 in the structure view with no part selected, and, when level 1 has only one code part, with that part open. The path, the tree and the Escape key can still show level 1. This sharpens D42 and D104. |
+| D110 | 2026-12-13 | **The committed map has one page for each part**, also for a part with no parts inside. This sharpens D41 and D43. |
+| D111 | 2026-12-13 | **Two more interface types: Worker and Desktop.** "Worker" is for the handlers `fetch`, `scheduled` and `queue` of a Cloudflare Worker. "Desktop" is for a command that the window of a desktop app calls, for example a Tauri command. The interface types are then REST, MCP, UTCP, CLI, Worker and Desktop. |
+| D112 | 2026-12-13 | **The description of a Go module is the doc comment of the package in its root folder.** If no package is there, the part says "no description in the code", as each other part does (D52). The skill tells an agent to add a `doc.go` file there (D58). |
+| D113 | 2026-12-13 | **The order of the items in the page of a part** in `docs/ikarita/`: the header (`type`, `title`, `description`, and one key that says that ikarita made the page and gives the version of the format); the path, as links; the facts (kind, output, code, tags); what it does; the entry points and pages; "Uses", then "Used by", each with the number of indirect parts; the picture of the neighbours; the inside, with the picture when it is small and then the list of the parts by row. |
+| D114 | 2026-12-13 | **One limit applies to each Mermaid picture of the committed map**: the picture of a level, of the inside of a part, and of the neighbours of a part. A picture above the limit is not drawn; the lists always carry the facts. The first value is at most 12 boxes and at most 24 lines; the spec fixes the number after a test. This changes D100, which kept the picture of the neighbours in each case. |
+| D115 | 2026-12-13 | **The colours of the marks and the strength of a line are the values of the accepted prototype.** A line at rest has the strength 0.55 on both grounds. On ink and on paper: new `#9ece6a` and `#4e6832`; changed `#e0af68` and `#7e590d`; removed `#f7768e` and `#b81d45`; may be affected `#bb9af7` and `#7a3fbf`; used by `#7dcfff` and `#016675`; uses `#ff77c6` and `#b02a6b`; the line (the accent) `#22c55e` and `#2e7de9`. |
+| D116 | 2026-12-13 | **The name of a data store is the name of the resource in the Wrangler configuration**: the database name, the bucket name, the queue name, or the class name of a Durable Object. A KV namespace has no name there, so it takes the name of its binding. Two Workers that bind the same resource show one part. |
+| D117 | 2026-12-13 | **The description of a crate on the box is the `description` of `Cargo.toml`.** If there is none, the box shows the first sentence of the doc comment of the root file. The card shows both. |
+| D118 | 2026-12-13 | **A Rust module written inside a file is a part**, the same as a module in its own file. A module only for tests is not a part (D35). |
+| D119 | 2026-12-13 | **No file of the code of ikarita has more than 350 lines.** An exception, up to 600 lines, is permitted only when it is clearly the best for the code. |
+| D120 | 2026-12-13 | **At a local merge, and at one `git cherry-pick` or one `git revert`, the hook replaces the commit that git just made** with the same commit plus the new map: the same parents, the same message, and a signature again when the first commit had one. It prints one line with the old and the new commit. It never does this during a rebase or a sequence of commits. Reason: git writes the tree of a merge commit before a hook can add the map, and a cherry-pick or a revert runs no `pre-commit` hook. This completes D67. |
+| D121 | 2026-12-13 | **When a repository sends git to its own folder of hooks (`core.hooksPath`, for example a hook manager), the tool writes no hook there.** Each command in that repository checks that the hooks of the repository call `ikarita hook`. When they do not, it prints a warning with the exact line to add, at each run, until they do. The skill tells an agent to add that line through a normal commit that a person reviews. CI still guards `development` and `main`. This sharpens D70: the hook must be used, because it is the normal path that keeps the map current. |
+| D122 | 2026-12-13 | **One case still gives a conflict in `docs/ikarita/`**: one branch removed a part and the other branch changed the same part. The repair is `ikarita map` and then `git commit`. Nobody edits the map by hand. This sharpens D72. |
+| D123 | 2026-12-13 | **The Mermaid limit** (the number of D114): a picture of a level or of the inside of a part is drawn only when it has at most 10 boxes, at most 20 lines and at most 5 boxes in one rank; the picture of the neighbours only when at most 5 parts use the part and it uses at most 5 parts. Measured with Mermaid 11 at a page width of 830 and 1012 points; text of 10 points or more reads well. |
+| D124 | 2026-12-13 | **A Rust module is a test module only by `#[cfg(test)]`** (a `cfg` that needs `test`). A module named `tests` without it is a normal part. |
+| D125 | 2026-12-13 | **The tags of the Rust reader come from a fixed list**: `actix-web`, `askama`, `axum`, `clap`, `diesel`, `reqwest`, `rmcp`, `rocket`, `rusqlite`, `sea-orm`, `sqlx`, `tauri`, `tonic`, `worker`. A general helper such as `serde` or `tokio` is not a tag. A tag is on a crate or on a Go package only. |
+| D126 | 2026-12-13 | **What makes a part "changed"**: a change in a file of the part: its source files, its manifest and the other files in its folder. Markdown files, lock files, hidden files and folders, tests, examples, benchmarks, build scripts, `docs/ikarita/` and the CI job file never count. |
+| D127 | 2026-12-13 | **A file with a syntax error does not stop the tool.** The map shows what the tool can read and names the file under "files with a syntax error". The tool still finds the modules that a broken Rust file declares. A broken `Cargo.toml`, `go.mod` or Wrangler file stops the tool. |
+| D128 | 2026-12-13 | **The output of a crate**: a Worker is a `cdylib` library with a dependency on `worker`; a desktop app is a binary with a dependency on `tauri`. A Worker does not also say "library", and a desktop app does not also say "binary". |
+| D129 | 2026-12-13 | **`worker::Router` routes are not in v0.** The Worker handlers of D106 are the `#[event]` handlers `fetch`, `scheduled` and `queue`. |
+| D130 | 2026-12-13 | **The modules of a crate have one name space**, `module:<crate>::<path>`. The name of a target is in a stable name only when two different modules would get the same name. |
+| D131 | 2026-12-13 | **The label of the root package of a Go module is `.`.** |
+| D132 | 2026-12-13 | **A Rust relation goes to the deepest module that the text names.** A re-export is not followed. A part and a part inside it or around it have no relation. |
+| D133 | 2026-12-13 | **Data stores, completing D116**: two different resources with the same binding name (two KV namespaces, or one Durable Object class name in two Workers) are two parts, each with the folder of its Wrangler file in its stable name, for example `kv:CACHE@workers/a`. A database that only an environment names is a fact of the main data store, unless a different Worker declares it at its top level. Database ids are not shown. |
+| D134 | 2026-12-13 | **A Wrangler file with a field of a wrong type stops the tool**, as a broken manifest. When a folder has two Wrangler files, the tool reads one (`wrangler.json`, then `wrangler.jsonc`, then `wrangler.toml`) and names the other. |
+| D135 | 2026-12-13 | **No part moves between the three views of one page.** The rows and the order of the parts of now come only from what exists now. A removed part of an open part stays inside its frame, in rows after the data stores. A different compared point can change the height of the frame, never the row or the order of a part. |
+| D136 | 2026-12-13 | **A binding name in the code goes to the Wrangler file of the Worker that runs that code**: the crate itself, or each Worker crate that uses it through Cargo dependencies. When no Worker uses the code, it goes to each data store with that binding name. The relation is exact (D45). |
+| D137 | 2026-12-13 | **The Go reader uses one fixed system** (`GOOS=linux`, `GOARCH=amd64`), so that the map is the same on each computer. Files for other systems belong to the package, but their imports are not relations, and the map says so. |
+| D138 | 2026-12-13 | **A second `open` at the same commit compares with the look before**, so the marks of new work stay. `--since HEAD` shows only the changes that are not committed. `open --out` and `share` record no look. |
+| D139 | 2026-12-13 | **A part is also "changed" when a field that its box shows is different**: the label, the outputs, the tags, the facts, the description, the entry points or the pages. |
+| D140 | 2026-12-13 | **The script in the page calculates the impact view** with one walk on the lines of the level. This is the one calculation of the script besides drawing (D91: it answers the reader). Ahead of time, the page of a large repository would be twice as large. |
+| D141 | 2026-12-13 | **Dates on the page are the author date of the commit, in UTC, as `YYYY-MM-DD`.** |
+| D142 | 2026-12-13 | **The limits of the share service**: at most 2 MiB of locked data for one share; at most 5 new shares and deletes per minute for one sender, 120 reads per minute, and 300 new shares per minute in one location. A shared page needs Chrome or Edge 103, Firefox 113 or Safari 16.4, or later. |
+| D143 | 2026-12-13 | **A company that hosts its own share service behind its own sign-in leaves the upload and the delete open to its own network**, because the tool sends no sign-in. The pages and the reads can be behind the sign-in. |
+| D144 | 2026-12-13 | **The home page `https://ikarita.dev/` in v0 is one plain page**: what ikarita is, how to install it, the privacy points, how long a link lives, an address to report abuse, and a link to the repository. |
+| D145 | 2026-12-13 | **The quiet lines of the change view and the impact view**: in the change view, a line that did not change has the strength 0.32; in the impact view, a line that is not related to the selected part has 0.2, as in the accepted prototype. The lines of the selected part and of the part under the pointer have the accent colour at full strength. |
+| D146 | 2026-12-13 | **Links to the code go to GitHub only in v0**, when the commit is on a branch of `origin` and the file has no change that is not committed. Else the card shows the path and the line as text. A shared snapshot holds the GitHub address of the repository (owner and name), and nothing else of the remote. |
+| D147 | 2026-12-13 | **Words of the interface**: "Size of the picture" (not "zoom"), "Smaller", "Larger", "Show the complete level"; the tooltip of "ikarita" is "Home: level 1 of the map"; the card of a crate says "From Cargo.toml" and "From the doc comment". |
+| D148 | 2026-12-13 | **The name "ikarita" is also in the header keys of the pages, the merge setting, the HTTP headers of the share service, the variable `IKARITA_SHARE_SERVICE`, the folder `<git dir>/ikarita/` and the mark of the skill.** Each comes from the one definition of the name in the code (D30, D62). |
+| D149 | 2026-12-13 | **The skill is installed in `~/.claude/skills/ikarita/`** (when `~/.claude` exists) **and in `~/.agents/skills/ikarita/`**, which other agent tools read. The skill adds a `doc.go` to a Go module only when its root folder has no Go file, and the agent then runs `go build .`. |
+| D150 | 2026-12-13 | **The file names of the committed map stay readable**, for example `crate/shop-api/routes/orders.md`; only special characters are escaped. A file that ikarita did not make in `docs/ikarita/` makes `check` fail, and the tool never deletes it. |
+| D151 | 2026-12-13 | **ikarita maps its own repository**, from the first build step where `map` works, with the hook and the check in CI. |
+| D152 | 2026-12-13 | **The build order has 21 steps**, each with its checks, and **one crate for each reader**. The published crates have names that start with `ikarita-`. |
+| D153 | 2026-12-13 | **The made-up changes of `example-fleet-before`**: a new crate `fleet-simulator`, a removed crate `fleet-legacy-import`, the changed crates `fleet-billing`, `fleet-routing` and `fleet-api`, and the changed data store `kv:SESSIONS` (a staging environment). |
+| D154 | 2026-12-13 | **The README of the map records the version of the tool** (`x-ikarita-version`), so that an older tool does not write over a map of a newer tool. A newer tool raises the version. |
+| D155 | 2026-12-13 | **The CI job installs ikarita with `cargo install --locked`** and a cache, in exactly the version of the map. |
 
 # Notes
 
+- D123–D155 are the rules that the lead proposed while the spec was
+  drafted, during the night of 2026-12-13, each marked "proposed" in the
+  drafts. The owner confirmed all of them on the same day ("yes to all").
+  D123 gives the number that D114 left to the spec. D133 completes D116.
+  D135 keeps D38 exact when the compared point changes. D154 adds the version of the tool to the
+  committed map, as the one value besides the code (D69).
+- D120–D122 are decisions of the owner on 2026-12-13, after real runs of
+  git that a worker made for the spec. D120 and D121 follow the lead's
+  recommendation. For D121 the owner added that the hook of ikarita must
+  be used, because it is the one way that keeps the architecture current;
+  so the warning repeats until the hooks call the tool. D122 states the one
+  case where D72 is not true as written.
+- D119 is a rule of the owner on 2026-12-13 for the code of ikarita. The
+  lead agent applies the same limit to the files of the spec.
+- D111–D118 are decisions of the owner in the second round of the spec
+  session on 2026-12-13, on the advice of the lead agent as CTO. They are
+  rules that the tickets left for the spec, or that no ticket gave. D114
+  changes D100: a part that many parts use gives a picture of the
+  neighbours that is too wide, for the same reason as a large level.
+- D105–D110 are decisions of the owner at the start of the spec session on
+  2026-12-13, on the advice of the lead agent as CTO. They are the two
+  open items of the [Wayfinder map](/wayfinder/map.md): the cut for v0
+  (D106–D108) and the shape of the spec (D105). D109 solves a disagreement
+  between D42 and D104: if the automatic open always applied, a reader of
+  a repository with one crate could never see level 1. D110 records the
+  form that ticket 10 and the accepted prototype already have.
 - D12 first named PR Lens for the interactive view. D15 removed that
   commitment: the tool behind the interactive view is open.
 - D16 replaces an earlier proposal ("personal tool first") that the owner did

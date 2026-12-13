@@ -1,0 +1,102 @@
+---
+type: Spec
+title: "ikarita v0 spec — the patterns"
+description: "Specifies what a pattern is, what it receives and gives back, when a reader runs it, the identifiers of the patterns of v0, and how a contributor adds a pattern."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T07:45:56+09:00" }
+---
+
+This file specifies the boundary of a pattern: what a pattern receives,
+what it gives back, and when a reader runs it. It also gives the
+identifiers of the patterns of v0 and the steps to add a pattern.
+
+This file does not specify the rules of each pattern (see the reader
+files) or the boundary of a reader (see
+[The reader boundary](/spec/03a-reader-boundary.md)). The shapes
+`EntryPoint` and `Page` are in
+[The content of a part](/spec/02b-part-content.md).
+
+# Patterns
+
+A pattern is a small unit inside a reader that finds the entry points or
+the pages of one framework (D79).
+
+```text
+Pattern
+  id() -> string                  // for example "axum-route"
+  gives() -> InterfaceType | "page"
+  library() -> string | null      // the library that turns the pattern on
+  find(unit: ParsedUnit) -> [{ label, place: Place }]
+
+ParsedUnit { files: [ParsedFile] }
+ParsedFile { path: Path, syntax: the syntax tree of the file }
+```
+
+- A pattern does not get one file. It gets the parsed files of one
+  **unit**: one crate for the Rust reader, one Go package for the Go
+  reader. Some patterns need more than one file (the `clap-command`
+  pattern and the `cobra-command` pattern).
+- A pattern reads no other file and keeps no state between units.
+- Each item that a pattern gives has a label and a place: the path of the
+  file and the line.
+- The reader adds the pattern identifier, and finds the owner: the deepest
+  part that contains the code at that place (see
+  [The content of a part](/spec/02b-part-content.md)).
+- The label of each item has the form of its interface type (see
+  [The content of a part](/spec/02b-part-content.md)).
+- A reader runs a pattern only on a unit that uses its library: a crate
+  with a normal Cargo dependency on it, or a Go package that imports it.
+  The pattern `net-http-route` has no library and runs on each Go package.
+- Each pattern has its own example repository (D79), with the name
+  `<reader>-pattern-<identifier>`, for example `rust-pattern-axum-route`.
+  [The smaller examples](/spec/03d-small-examples.md) lists them.
+
+## The patterns of v0
+
+The patterns of v0 (D106). The column "Gives" holds the machine value of
+the interface type, or `page`:
+
+| Identifier | Reader | Gives | Library |
+| --- | --- | --- | --- |
+| `axum-route` | `rust` | `rest` | `axum` |
+| `worker-event` | `rust` | `worker` | `worker` |
+| `rmcp-tool` | `rust` | `mcp` | `rmcp` |
+| `clap-command` | `rust` | `cli` | `clap` |
+| `tauri-command` | `rust` | `desktop` | `tauri` |
+| `askama-template` | `rust` | `page` | `askama` |
+| `net-http-route` | `go` | `rest` | none (standard library) |
+| `chi-route` | `go` | `rest` | `github.com/go-chi/chi`, or a path that starts with it and `/` |
+| `cobra-command` | `go` | `cli` | `github.com/spf13/cobra` |
+
+UTCP has no pattern in v0, and the map says so (D106). The reader files
+give the exact rules of each pattern:
+[The Rust reader: patterns](/spec/04d-rust-patterns.md) for the Rust
+patterns, and [The Go reader: patterns](/spec/05c-go-patterns.md) for the
+Go patterns.
+
+## How a contributor adds a pattern
+
+1. Write the pattern as one new unit inside the reader. Do not change the
+   other code of the reader.
+2. Add one line to the list of patterns of the reader.
+3. Add an example repository `<reader>-pattern-<identifier>` with its
+   expected result.
+4. Add the pattern to the table of patterns in the reader file of the spec.
+5. Run the tests. All examples must pass, the new one included.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D79 | Patterns; How a contributor adds a pattern |
+| D106 | The patterns of v0 |
+
+# Related
+
+- [The reader boundary](/spec/03a-reader-boundary.md)
+- [Example repositories](/spec/03b-example-repositories.md)
+- [The content of a part](/spec/02b-part-content.md)
+- [The smaller examples](/spec/03d-small-examples.md)
+- [The Rust reader: patterns](/spec/04d-rust-patterns.md)
+- [The Go reader: patterns](/spec/05c-go-patterns.md)

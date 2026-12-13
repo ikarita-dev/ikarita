@@ -1,0 +1,307 @@
+---
+type: Spec
+title: "ikarita v0 spec — the Rust reader: entry-point patterns"
+description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+---
+
+This file is the fourth of four files on the Rust reader. It specifies the
+entry-point patterns of Rust in v0, one section each, and the entries that
+the Rust reader gives for "what the map did not look for". The crates and
+the words "normal dependency" and "test item" are in
+[the first file](/spec/04a-rust-reader.md). The boundary of a pattern is
+in [the patterns](/spec/03c-patterns.md).
+
+# Entry points and pages
+
+Each pattern is a separate small unit in the reader, with its own example
+(D79, D106). These rules apply to all patterns:
+
+- A pattern gets the parsed files of one crate: the root files and the
+  module files of the targets that count. It keeps no state between
+  crates. Each item that it gives has a label and a place.
+- A pattern runs only on a crate that has a normal dependency on its
+  library (the column "Needs" below). Reason: the match is on the text,
+  and the dependency removes most false matches.
+- A pattern does not look inside test items.
+- The reader adds the pattern identifier, and finds the **owner** of an
+  entry point or a page: the deepest part that contains the code at its
+  place. That is a module (also a module written inside a file), or the
+  crate for the code in a root file.
+- The `pattern` of an entry point is the identifier in the table.
+- The interface types are machine values (D111): `rest`, `mcp`, `cli`,
+  `worker` (the handlers `fetch`, `scheduled`, `queue`) and `desktop` (a
+  Tauri command). The examples below show the word of the view in front
+  of the label, for example `REST GET /products`.
+
+| Pattern | Needs | Gives | Interface type | Example label |
+| --- | --- | --- | --- | --- |
+| `axum-route` | `axum` | entry points | `rest` | `GET /products` |
+| `worker-event` | `worker` | entry points | `worker` | `fetch` |
+| `rmcp-tool` | `rmcp` | entry points | `mcp` | `tool find_product` |
+| `clap-command` | `clap` | entry points | `cli` | `shop export` |
+| `tauri-command` | `tauri` | entry points | `desktop` | `command load_orders` |
+| `askama-template` | `askama` | pages | none | `orders/list.html` |
+
+## Axum routes
+
+**Matches:** each method call `.route(<path>, <method router>)` with two
+arguments, in any expression and in any function.
+
+- `<path>` is a string literal.
+- `<method router>` is a chain: a call `f(...)` whose function path ends
+  with a method name, then zero or more method calls. Each call in the
+  chain whose name is a method name gives one entry point. A call with a
+  different name in the chain (for example `.layer(...)`) is skipped.
+- The method names and their words: `get` GET, `post` POST, `put` PUT,
+  `delete` DELETE, `patch` PATCH, `head` HEAD, `options` OPTIONS, `trace`
+  TRACE, `connect` CONNECT, `any` ANY.
+
+**Prefixes of `.nest`:** the prefix of a route is the first argument of
+each `.nest(<prefix>, <router>)` call whose second argument contains the
+`.route` call in the same expression, from the outside in. Remove one `/`
+at the end of each prefix, join the prefixes, and add the path. A path `/`
+under a prefix gives only the prefix. A prefix that is not a string
+literal is left out, and the reader adds the entry `Axum routes or
+prefixes that are not a string literal`, with the place of the call.
+
+**Label:** `<METHOD> <full path>`, with the path exactly as written (also
+`{id}` or `:id`). **Place:** the line of the path literal.
+
+**Does not match:**
+
+- a path that is not a string literal: the entry `Axum routes or prefixes
+  that are not a string literal`, with the place of the call;
+- a method router that is not written in the call (a variable, `on(...)`,
+  `get_service(...)`): the entry `Axum routes with a method router that
+  the map cannot read`, with the place of the call;
+- `.merge`, `.route_service`, `.nest_service` and `.fallback`, and a
+  prefix of a `.nest` whose router comes from a function call or a
+  variable (the routes of that function have no prefix): the entry
+  `Axum routes from .merge, .route_service, .nest_service and .fallback,
+  and .nest prefixes across functions` says so.
+
+```rust
+// the example rust-pattern-axum-route: crates/api/src/routes/mod.rs
+pub fn router() -> Router<AppState> {
+    Router::new()
+        .route("/products", get(products::list).post(products::create))
+        .nest("/orders", Router::new().route("/{id}", get(orders::show)))
+        .nest("/admin", admin::router())
+}
+```
+
+Gives, owned by `module:api::routes`: `REST GET /products`,
+`REST POST /products`, `REST GET /orders/{id}`. The routes inside
+`admin::router()` are found in their own module, with no prefix `/admin`.
+
+## Worker handlers
+
+**Matches:** a function with the attribute `#[event(...)]` or
+`#[worker::event(...)]` whose arguments contain `fetch`, `scheduled` or
+`queue`.
+
+**Label:** that word: `fetch`, `scheduled` or `queue`. **Interface type:**
+`worker`. **Place:** the line of the attribute.
+
+**Does not match:** `#[event(start)]`, `#[event(email)]`,
+`#[event(connect)]`, and the routes of `worker::Router` (`.get("/path",
+…)`, `.post_async(…)`). These routes are not a pattern of v0 (D129). The entry `routes of worker::Router` says so.
+
+```rust
+#[event(fetch)]
+async fn fetch(req: HttpRequest, env: Env, _ctx: Context) -> Result<Response<Body>> { ... }
+#[event(scheduled)]
+async fn nightly(event: ScheduledEvent, env: Env, _ctx: ScheduleContext) { ... }
+```
+
+Gives, owned by the part that contains them: `Worker fetch`,
+`Worker scheduled`.
+
+## rmcp tools
+
+**Matches:** a function, free or in an `impl` block, with the attribute
+`#[tool]`, `#[tool(...)]`, `#[rmcp::tool]` or `#[rmcp::tool(...)]`. The
+attribute on an `impl` block is not a tool.
+
+**Label:** `tool <name>`. The name is the string literal of
+`name = "..."` in the attribute, or else the name of the function without
+`r#`. **Interface type:** `mcp`. **Place:** the line of the attribute.
+
+**Does not match:** a name that is not a string literal (the reader then
+uses the name of the function); prompts and resources.
+
+```rust
+#[tool_router]
+impl ShopTools {
+    #[tool(description = "Find a product by its name")]
+    async fn find_product(&self, ...) -> ... { ... }
+    #[tool(name = "place_order")]
+    async fn order(&self, ...) -> ... { ... }
+}
+```
+
+Gives `MCP tool find_product` and `MCP tool place_order`.
+
+## clap derive commands
+
+**Matches:** the derive style of clap. The reader uses the attributes
+`#[command(...)]` and the older `#[clap(...)]` in the same way.
+
+1. A **root** is a struct or an enum with `Parser` in its derive list (the
+   last name of the path).
+2. The **name of a root** is the string literal of `name = "..."` in its
+   `#[command]` attribute, or else the name of the crate (clap uses the
+   package name).
+3. The **subcommands** of a struct are given by its field with
+   `#[command(subcommand)]`: the last name of the type of the field, after
+   `Option<…>` and `Box<…>` are removed, names an enum with `Subcommand` in
+   its derive list. The reader looks for that enum by its name in the same
+   file first, then in the other files of the crate in the order of the
+   stable names of their parts. If there is no such enum, add the entry
+   `clap subcommands that the map does not find`, with the place of the
+   field.
+4. Each variant of a subcommand enum is a command, except a variant with
+   `#[command(skip)]` or `#[command(external_subcommand)]`. A variant with
+   `#[command(flatten)]` puts the commands of its enum at this level.
+5. The **name of a variant** is the literal of `name = "..."` in its
+   `#[command]` attribute. Else it is the name of the variant in the case of
+   `rename_all = "..."` of the enum, or kebab-case when there is none. The
+   case is exactly the result of the `heck` crate, as clap uses it:
+   `ExportCsv` gives `export-csv`.
+6. A variant has subcommands when it has `#[command(subcommand)]` (a tuple
+   variant with one enum), or when its one field is a struct with a field
+   `#[command(subcommand)]`, or when it is a struct variant with such a
+   field.
+7. An entry point is each command with no subcommands, and each command
+   whose subcommand field is an `Option<…>`. A root with no subcommands is
+   one entry point.
+8. Stop at a command whose enum is already on the path from the root.
+
+**Label:** the names from the root to the command, with one space between
+them. **Interface type:** `cli`. **Place:** the line of the variant, or of
+the struct for a root. **Owner:** the deepest part that contains that
+place.
+
+**Does not match:** the builder style (`Command::new(...)`): the entry
+`clap commands made with the builder API` says so. A `name` that is not a
+string literal is not read: the reader uses the name of the crate or of
+the variant.
+
+```rust
+// the example rust-pattern-clap-command: package jobs-cli, src/main.rs
+#[derive(Parser)]
+struct Cli { #[command(subcommand)] command: Commands }
+#[derive(Subcommand)]
+enum Commands { #[command(subcommand)] Orders(OrdersCommand), Sync }
+#[derive(Subcommand)]
+enum OrdersCommand { Export, ListOpen }
+```
+
+Gives `CLI jobs-cli orders export`, `CLI jobs-cli orders list-open`,
+`CLI jobs-cli sync`, owned by `crate:jobs-cli`.
+
+## Tauri commands
+
+**Matches:** a function with the attribute `#[tauri::command]` or
+`#[tauri::command(...)]`; or with `#[command]` / `#[command(...)]` when the
+same file has a `use` item that imports `tauri::command`.
+
+**Label:** `command <name of the function without r#>`. **Interface
+type:** `desktop`. **Place:** the line of the attribute.
+
+**Does not match:** the reader does not check the list in
+`tauri::generate_handler![...]`, because it is a macro call. A command
+that the app does not register is still listed. The entry `whether a
+Tauri command is registered` says so.
+
+```rust
+#[tauri::command]
+async fn load_orders(state: State<'_, AppState>) -> Result<Vec<Order>, String> { ... }
+```
+
+Gives `Desktop command load_orders`.
+
+## Askama templates as pages
+
+**Matches:** a struct or an enum with `Template` in its derive list and an
+attribute `#[template(...)]` with `path = "<literal>"`. This gives a
+`Page`, not an entry point (D33).
+
+**Label:** the path literal as written, for example `orders/list.html`.
+**Place:** the line of the `#[template` attribute.
+
+**Does not match:** a template with `source = "..."` and no `path`.
+
+```rust
+#[derive(Template)]
+#[template(path = "orders/list.html")]
+struct OrderList { orders: Vec<Order> }
+```
+
+Gives the page `orders/list.html`.
+
+## UTCP
+
+v0 has no pattern for UTCP (D106). The entry `UTCP entry points` is a
+general entry of
+[the content of a part](/spec/02b-part-content.md), so the Rust reader
+does not give it.
+
+# What the Rust reader did not look for
+
+The reader gives these entries of `notLookedFor` (D46). The shape, the
+order and the general entries are in
+[the content of a part](/spec/02b-part-content.md). A "crate exists" entry
+is given only when the reader found at least one crate. An entry "for each
+case" is given one time for each place.
+
+| When | `text` | `place` |
+| --- | --- | --- |
+| a crate exists | `Rust relations through a re-export, a glob import or a method call` | null |
+| a crate exists | `which Rust code a cfg condition or a feature turns off` | null |
+| a crate exists | `Rust code inside macro calls` | null |
+| a crate uses `axum` | `Axum routes from .merge, .route_service, .nest_service and .fallback, and .nest prefixes across functions` | null |
+| a crate uses `worker` | `routes of worker::Router` | null |
+| a crate uses `clap` | `clap commands made with the builder API` | null |
+| a crate uses `tauri` | `whether a Tauri command is registered` | null |
+| each case | `Rust modules with no file` | the `mod` item |
+| each case | `Cargo packages under a workspace that does not include them` | the `Cargo.toml` |
+| each case | `binding names that are not a string literal` | the call |
+| each case | `Axum routes or prefixes that are not a string literal` | the call |
+| each case | `Axum routes with a method router that the map cannot read` | the call |
+| each case | `clap subcommands that the map does not find` | the field |
+
+- "A crate uses X" means that a crate has a normal dependency on X.
+- The place of a `mod` item, a call or a field is its file and the line of
+  its first token after the attributes: the word `mod`, the name of the
+  method of the call (`route`, `nest`, `d1`), or the name of the field.
+  The place of a `Cargo.toml` has a null line.
+- For each Rust file that `syn` cannot parse, the reader also gives the
+  entry `files with a syntax error` of
+  [the content of a part](/spec/02b-part-content.md), with the place of
+  the file and a null line (see
+  [the modules](/spec/04b-rust-modules.md)).
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D33 | Entry points and pages (pages are lists, not boxes) |
+| D46 | What the Rust reader did not look for |
+| D79 | Entry points and pages |
+| D106 | Entry points and pages; UTCP |
+| D111 | Entry points and pages (the interface types `worker` and `desktop`) |
+| D129 | Worker handlers |
+
+# Related
+
+- [The content of a part](/spec/02b-part-content.md)
+- [The reader boundary](/spec/03a-reader-boundary.md)
+- [The patterns](/spec/03c-patterns.md)
+- [The Rust reader: files, cargo, crates](/spec/04a-rust-reader.md)
+- [The Rust reader: modules](/spec/04b-rust-modules.md)
+- [The Rust reader: relations](/spec/04c-rust-relations.md)
+- [The core](/spec/07a-core-map.md)

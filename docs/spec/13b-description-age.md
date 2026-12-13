@@ -1,0 +1,244 @@
+---
+type: Spec
+title: "ikarita v0 spec — the change view: the age of a description, and the snapshot"
+description: "Specifies how the tool finds when the description of a part last changed and how many commits changed the part after that, the words of the card, how the tool keeps this fast, and what a snapshot holds of the change view."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+---
+
+This file specifies the age of a description: when the description of a
+part last changed, and how many commits changed the part after that (D53).
+It gives the git calls, the special cases, the words of the card, and how
+the tool keeps `open` fast. It also lists what a snapshot holds of the
+change view.
+
+The age is only in the interactive page and in a snapshot, never in the
+committed map (D69). The mark "description not updated" is in
+[The core: the change](/spec/07c-core-change.md). The compared point is in
+[The change view: the compared point](/spec/13a-compared-point.md), which
+also gives the form `git -C <top> …` of each git call.
+
+# Which parts have an age
+
+- A code part with a description has an age.
+- A code part with no description has no age. The card says "no
+  description in the code" (D52).
+- A data store has no age: its facts describe it (D52).
+- In a repository with no commit, each description is "changed, not
+  committed".
+
+# The lines of a description
+
+The description of a part has one or two texts: `docComment` and
+`cargoDescription` ([The content of a part](/spec/02b-part-content.md)).
+Each text that is not null has a range: its file (`place.path`), its first
+line (`place.line`) and its last line (`lastLine`), in the working folder.
+The reader gives `lastLine` (`Text.lastLine` of
+[The content of a part](/spec/02b-part-content.md)): the last line of the
+doc comment, or of the value of `description` in `Cargo.toml`.
+
+# Changes that are not committed
+
+For each range, the tool first checks its file against `HEAD`. The tool
+has the list of `git status` of the working folder (`13a`).
+
+1. The file is not in that list: the range at `HEAD` is the same range.
+2. The file is new (`A` in the index, or `??`): the description is
+   "changed, not committed".
+3. The file is the new path of a rename (`R` in the index; the entry of
+   `git status -z` also gives the old path): run
+   `git diff -M -U0 --no-color --no-ext-diff --no-textconv HEAD -- <old path> <new path>`.
+   When git shows the pair as a rename, read its hunks as in step 4, and
+   the range at `HEAD` is in the old path. When git shows the old path as
+   deleted and the new path as new, the text of the description can
+   differ: the description is "changed, not committed".
+4. Else run `git diff -U0 --no-color --no-ext-diff --no-textconv HEAD -- <path>`.
+   Read each hunk header `@@ -a[,b] +c[,d] @@` (a missing count is 1).
+   For the range [f, l] of now:
+   - A hunk with d > 0 whose lines c to c + d − 1 overlap [f, l], or a
+     hunk with d = 0 and f ≤ c < l (lines removed between two lines of the
+     range): the description is "changed, not committed".
+   - Else the range at `HEAD` is [f + s, l + s], where s is the sum of
+     b − d of the hunks that end before f (c + d − 1 < f when d > 0;
+     c < f when d = 0).
+
+When one range of a part is "changed, not committed", the whole
+description is. Else the tool uses the ranges at `HEAD` below.
+
+# When the description last changed
+
+One call for each part, with one `-L` for each range at `HEAD`:
+
+```text
+git log -n 1 --no-patch --format=%H%x20%at -L <f>,<l>:<path> [-L <f>,<l>:<path>] HEAD --
+```
+
+- It prints one line: the full commit and the author time in seconds
+  since 1970, UTC. The tool reads only the output lines that match
+  `^[0-9a-f]{40,64}( |$)`, and ignores each other line. With several `-L`, `-n 1` gives the newest commit that
+  changed any of the ranges.
+- `git log -L` follows the lines through each earlier change and through
+  a rename of the file (verified: a file renamed after the last change of
+  its doc comment gives the commit of that change, not the rename).
+- For a description that never changed since its file was added, it gives
+  the commit that added the file.
+- **The date** is the author date of that commit, in UTC, `YYYY-MM-DD`.
+  The author date is the day when the text was written; a rebase changes
+  the committer date and keeps the author date (D141).
+- **A shallow clone.** When the commit is one of the commits listed in the
+  file `git rev-parse --git-path shallow` (the oldest commits of the
+  clone), the true change can be older. The card then says "on or before"
+  (verified: in a clone with `--depth 5`, a doc comment that never changed
+  since the first commit gives the oldest commit of the clone).
+
+# How many commits changed the part after that
+
+For a commit C of the step above:
+
+- For a module written inside a file: the lines of its `span`, mapped to
+  `HEAD` as the ranges above (each end by the hunks before it):
+
+  ```text
+  git log --no-patch --format=%H -L <first>,<last>:<path> C..HEAD --
+  ```
+
+  The count is the number of output lines that match
+  `^[0-9a-f]{40,64}( |$)`; each other line is ignored. A commit that only moves the
+  module (lines added above it) does not count (verified).
+- For each other code part: the files are its `files`, plus the file of
+  each range of its description when it is not in `files` (so a Go module
+  also counts the file of the doc comment of its root package):
+
+  ```text
+  git rev-list --count C..HEAD -- <file> [<file> …]
+  ```
+
+  The count is the printed number. A file of the part that is not in
+  `HEAD` does not count. A merge counts as `git rev-list` counts it with
+  its default history simplification.
+
+The commit C itself never counts. A change inside a part inside it does
+not count: the card of that part has its own age.
+
+# The words of the card
+
+| Case | Words |
+| --- | --- |
+| an age | `Description last changed on <date> (commit <short>). <count words>` |
+| an age, shallow clone | `Description last changed on or before <date> (commit <short>, the oldest commit in this clone). <count words>` |
+| changed, not committed | `Description changed, not committed.` |
+| the git calls failed | `The age of the description is not known.` |
+
+`<count words>`: `No commit changed this part after that.`, `1 commit
+changed this part after that.`, or `<n> commits changed this part after
+that.` `<short>` is the first 7 digits of the commit. The card shows the
+full commit on the pointer. Example:
+
+```text
+Description last changed on 2026-11-02 (commit abc1234). 4 commits changed this part after that.
+```
+
+All dates of the page and of a snapshot are calendar dates in UTC,
+`YYYY-MM-DD`, so each person who opens a snapshot sees the same text (D141).
+
+# Keeping `open` fast
+
+Measured on a temporary repository with 402 commits and 150 Rust files,
+each with a doc comment, on a computer with 10 cores:
+
+| Calls for 150 parts | One at a time | 10 at the same time |
+| --- | --- | --- |
+| `git log -n 1 -L` | 1.26 s | 0.23 s |
+| `git log -n 1 -L` and `git rev-list --count` | 2.58 s | about 0.5 s (estimated from the first row) |
+
+The tool:
+
+1. Runs the calls of the ages at the same time as the export and the
+   reading of the compared map.
+2. Runs at most as many git calls at the same time as the computer has
+   cores, and at most 8.
+3. Stops a git call after 10 seconds. The age of that part is then "not
+   known". A failure of a call never stops `open` or `share`.
+4. Keeps the results for one `HEAD` in
+   `<common>/ikarita/cache/<tool version>/ages-<HEAD>.json`:
+
+   ```text
+   { "cache": 1, "tool": "<tool version>", "head": "<full commit>",
+     "ages": [
+       { "ranges": [ { "path": "<path>", "first": <n>, "last": <n> } ],
+         "files": [ "<path>" ] | null,
+         "span": { "path": "<path>", "first": <n>, "last": <n> } | null,
+         "commit": "<full commit>", "time": <seconds since 1970, UTC>,
+         "oldest": <true | false>, "after": <n> } ] }
+   ```
+
+   - `ranges`: the ranges of the description at `HEAD`, in the order of
+     the `-L` of the call. `files`: the files of the count, in byte order,
+     for each part that is not a module written inside a file; else null.
+     `span`: the span at `HEAD` of a module written inside a file; else
+     null. Exactly one of `files` and `span` is not null.
+   - `commit`, `time`, `oldest` and `after`: the result, with the meaning
+     of "The data of the ages". Only an age with `state` `committed` is
+     kept.
+   - The entries are sorted by `ranges` (path, then first, then last).
+
+   An entry is used when its `ranges`, and its `files` (or `span`), are
+   equal to those of the part. So a second `open` at the same `HEAD` runs
+   only `git diff` for the files with changes that are not committed. The
+   tool keeps at most 5 files `ages-*.json`; it deletes the oldest by
+   modification time. The rules of a cache file of `13a` apply: an invalid
+   file is ignored and made again, a write is a rename.
+
+# The data of the ages
+
+For the page and a snapshot, one item for each code part with a
+description:
+
+```text
+DescriptionAge { part, state, commit, time, oldest, after }
+```
+
+- `state`: `committed`, `not-committed` or `unknown`.
+- `commit` (full), `time` (UTC, `YYYY-MM-DDTHH:MM:SSZ`), `oldest` (true in
+  the case of a shallow clone) and `after` (the count): null unless
+  `state` is `committed`.
+- The list is sorted by `part`.
+
+# What a snapshot holds of the change view
+
+A snapshot is what the page of the developer showed at that moment
+(D80, D89). Of this subject it holds, as data:
+
+- the commit of `HEAD`, and whether the working folder had changes that
+  are not committed;
+- the compared point: its case (look, parent, since, or a case with
+  nothing to compare), its commit, the time of the look (case look), the
+  text of `--since` (case since), and the message when its map failed;
+- the change data of [The core: the change](/spec/07c-core-change.md),
+  with the parts of the compared map that are removed;
+- the ages of the descriptions, as they were at that moment (D89).
+
+It does not hold the looks of the developer, and the page of a team member
+never reads looks: the snapshot shows the two commits that the developer
+compared (D80). The format is owned by
+[Sharing: the snapshot and the link](/spec/14a-sharing.md).
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D52 | Which parts have an age |
+| D53 | The whole file |
+| D69 | The introduction |
+| D80, D89 | What a snapshot holds of the change view |
+| D141 | When the description last changed; The words of the card |
+
+# Related
+
+- [The content of a part](/spec/02b-part-content.md)
+- [The core: the map data](/spec/07a-core-map.md)
+- [The core: the change](/spec/07c-core-change.md)
+- [The interactive page: the card](/spec/12e-page-card.md)
+- [The change view: the compared point](/spec/13a-compared-point.md)
+- [Sharing: the snapshot and the link](/spec/14a-sharing.md)

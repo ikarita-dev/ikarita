@@ -6,6 +6,45 @@
   after one more round of the prototype: the card can become large; each
   page has the same bar, aside and stage; a click on "ikarita" goes home
   (D102–D104).
+- Started the spec on the branch `docs/spec`. The owner decided the two
+  open items of the map: the shape of the spec (several files in
+  `docs/spec/`, D105) and the cut for v0 (the entry-point patterns, the
+  things after v0, the platforms and the installation, D106–D108). The
+  automatic open applies only at the start and at home, which solves a
+  disagreement between D42 and D104 (D109). The committed map has one page
+  for each part (D110). The glossary has the new meaning of "home".
+- Second round of the spec session. The owner decided the rules that the
+  tickets left for the spec: the interface types Worker and Desktop
+  (D111), the description of a Go module (D112), the order of the items in
+  the page of a part (D113), one limit for each Mermaid picture, which
+  changes D100 (D114), the colours of the marks and the strength of a line
+  (D115), the name of a data store (D116), the description of a crate
+  (D117) and a module written inside a file (D118). The glossary has the
+  two new interface types.
+- The owner gave a rule for the code of ikarita: no file has more than
+  350 lines, with an exception up to 600 lines only when it is clearly the
+  best for the code (D119).
+- A worker tested the hooks with real runs of git. The owner decided three
+  points: at a local merge, a cherry-pick or a revert the hook replaces the
+  commit that git just made with the same commit plus the map (D120); when
+  a repository uses its own folder of hooks, the tool writes no hook there
+  and warns at each run until the hooks call it (D121); one case still
+  gives a conflict in the map folder, and the repair is `ikarita map` and a
+  commit (D122).
+- Drafted the spec of ikarita v0 in `docs/spec/` (63 files, status
+  draft): the overview and the words, the model, the reader boundary and
+  the example repositories, the readers of Rust, Go and Wrangler, the core,
+  the places, the committed map, the commands, freshness, the interactive
+  page, the change view, sharing and the share service, the skill, the
+  repository with the build order, and after v0. Workers verified the
+  behaviour of `cargo`, `go`, git, Mermaid, Cloudflare and the browsers by
+  real runs or current documents. A check of the whole spec follows.
+- Three workers checked the whole spec: each decision is covered
+  (`18-coverage.md`), the words agree with the glossary, and an agent can
+  build from the spec alone. Three more workers applied the 80 findings.
+- The owner confirmed all rules that the lead proposed while the spec was
+  drafted (D123–D155), and three new words of the glossary: top part,
+  point and level of now.
 
 ## 2026-12-12
 

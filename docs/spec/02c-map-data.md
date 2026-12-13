@@ -1,0 +1,116 @@
+---
+type: Spec
+title: "ikarita v0 spec — the map data"
+description: "Specifies the exact JSON format of the map data: each object and field, the order of keys and lists, the encoding, the version field, and one complete example."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+---
+
+This file is the third of five files on the model of ikarita v0. It
+specifies the map data: the one JSON document that holds the model, byte
+by byte. The meaning of each value and the rules of sameness are in
+[The parts](/spec/02a-parts.md) and
+[The content of a part](/spec/02b-part-content.md). The map data is what
+`--json` prints and what a snapshot holds. The committed map is markdown
+([The committed map](/spec/09a-committed-map.md)).
+
+# The map data
+
+The map data is one JSON document.
+
+```text
+Map  { format, parts: [Part], relations: [Relation], notLookedFor: [NotLookedFor] }
+Part { name, kind, label, parent, outputs, description, facts, tags,
+       entryPoints, pages, code, span, files }
+```
+
+| Object | Field | Type | Null or empty |
+| --- | --- | --- | --- |
+| Map | `format` | integer, `1` in v0 | never |
+| Map | `parts` | list of Part | can be empty |
+| Map | `relations` | list of Relation | can be empty |
+| Map | `notLookedFor` | list of NotLookedFor | never empty |
+| Part | `name` | string, the stable name | never |
+| Part | `kind` | string, a machine value of a kind | never |
+| Part | `label` | string | never |
+| Part | `parent` | string, a stable name | null on level 1 |
+| Part | `outputs` | list of strings | empty when no output |
+| Part | `description` | Description | null when none |
+| Part | `facts` | list of Fact | empty for a code part |
+| Part | `tags` | list of strings | can be empty |
+| Part | `entryPoints` | list of EntryPoint | can be empty |
+| Part | `pages` | list of Page | can be empty |
+| Part | `code` | Place | never |
+| Part | `span` | Span | null, except for a module written inside a file (D118) |
+| Part | `files` | list of strings (paths) | can be empty |
+| Description | `summary` | string | never |
+| Description | `docComment`, `cargoDescription` | Text | null when none; not both null |
+| Text | `text` | string | never empty |
+| Text | `place` | Place | never |
+| Text | `lastLine` | integer from 1, not less than `place.line` | never |
+| Fact | `name`, `value` | string | never |
+| EntryPoint | `interface`, `label`, `pattern` | string | never |
+| EntryPoint, Page | `place` | Place | never |
+| Page | `label`, `pattern` | string | never |
+| Relation | `from`, `to` | string, a stable name | never |
+| Relation | `exact` | boolean | never |
+| Relation | `found` | list of Found | never empty |
+| Found | `fact` | string | never |
+| Found | `place` | Place | never |
+| Found | `name` | string, a binding name | null, except for the fact `binding` |
+| Place | `path`; `line` | string; integer from 1 | never; `line` is null for a whole file |
+| Span | `path`; `firstLine`, `lastLine` | string; integers from 1 | never |
+| NotLookedFor | `text`; `place` | string; Place | never; `place` is null when not about one place |
+
+## Order and form
+
+- The keys of each object are in the order of its listing: `Map` and
+  `Part` above; `Place`, `Span` and `Fact` in
+  [The parts](/spec/02a-parts.md); `EntryPoint`, `Page`, `Description`,
+  `Text`, `Relation`, `Found` and `NotLookedFor` in
+  [The content of a part](/spec/02b-part-content.md). Each key is always
+  present, also when its value is null or an empty list.
+- `parts` is sorted by `name`, `relations` by `from` then `to`. The other
+  lists have the order that their section gives. "Byte order" is the order
+  of the UTF-8 bytes. Each name in `parent`, `from` and `to` is the name of
+  a part in `parts`.
+- The encoding is UTF-8 with no byte order mark. The text is indented with
+  two spaces for each level, with one key or one item on each line. An
+  empty list is `[]`. After `:` there is one space. Each line ends with LF
+  (never CR LF), and the document ends with one LF (D69, D72).
+- In a string, only `"`, `\` and the control characters U+0000 to U+001F
+  are escaped: `\"`, `\\`, `\n`, `\t`, `\r`, `\b`, `\f`, and `\u00XX`
+  with lowercase hexadecimal digits for the others. `/` and each other
+  character are written as they are.
+- Numbers are integers, with no sign, no fraction and no exponent.
+
+## The version field
+
+`format` is `1` in v0. Each change of the shape or of the meaning of the
+map data (a new, removed or renamed field, a new value of a closed list, a
+new rule of order) adds 1 to `format`. A program that reads map data (for
+example the view of the share service, D84) refuses a value of `format`
+that it does not know, with a clear message. The committed map is markdown,
+so a new `format` does not by itself change the committed map.
+
+## Example
+
+[The map data: an example](/spec/02e-map-data-example.md) gives valid map
+data of a part of `example-shop`, byte for byte.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D69, D72 | Order and form |
+| D84 | The version field |
+| D118 | The map data (`span`) |
+
+# Related
+
+- [The parts](/spec/02a-parts.md)
+- [The content of a part](/spec/02b-part-content.md)
+- [The map data: an example](/spec/02e-map-data-example.md)
+- [The commands: the common rules](/spec/10a-commands.md)
+- [Sharing: the snapshot and the link](/spec/14a-sharing.md)

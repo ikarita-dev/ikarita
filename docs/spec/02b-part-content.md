@@ -1,0 +1,336 @@
+---
+type: Spec
+title: "ikarita v0 spec — the content of a part"
+description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+---
+
+This file is the second of five files on the model of ikarita v0. It
+specifies what a part holds besides its name and kind: the entry points
+and pages, the description, the relation "uses", what the map did not look
+for, and the files of each part. The words "part", "kind", "stable name"
+and "place" have the meaning of [The parts](/spec/02a-parts.md).
+
+This file does not specify how a reader finds each fact (see the reader
+files), how the core shows a relation on the containing parts (see
+[The core: the levels](/spec/07b-core-levels.md)) or decides that a part
+changed (see [The core: the change](/spec/07c-core-change.md)), or the
+JSON form (see [The map data](/spec/02c-map-data.md)).
+
+# Entry points and pages
+
+An entry point is one place where a request from outside enters a part
+(D33). A page is a template that a part shows. Neither is a part: each is an
+item in a list on the part that owns it. The owner is the deepest part
+that contains the code of the item. So a module written inside a file can
+own an item, and the crate owns an item in the root file of a target.
+
+## Interface types
+
+| Machine value | Word in the views | Label | Example |
+| --- | --- | --- | --- |
+| `rest` | REST | `<METHOD> <path>` | `GET /products`, `POST /orders/{id}/refund` |
+| `mcp` | MCP | `tool <name>` | `tool find_product` |
+| `utcp` | UTCP | (no pattern in v0) | none |
+| `cli` | CLI | `<program>` and each subcommand, with one space | `shop import` |
+| `worker` | Worker (D111) | the name of the handler: `fetch`, `scheduled` or `queue` | `fetch` |
+| `desktop` | Desktop (D111) | `command <name>`, for a command that the window of a desktop app calls | `command set_price` |
+
+- REST: `METHOD` is the HTTP method in capitals when the pattern knows
+  the method as a word (for example the Axum method `get`, the chi method
+  `Post`). In a pattern string of `net/http` (Go 1.22, for example
+  `"GET /products"`), the method is as written, because `net/http`
+  compares the method with its case. A route that answers each method has
+  `ANY`. The path is as the code writes it, with the prefix of each
+  literal nesting joined in front. A route with two methods is two entry
+  points.
+- CLI: one entry point for each command that a person can run. The label
+  has the name of the program and the path of subcommands. It has no
+  arguments and no options.
+- UTCP has no pattern in v0, so no entry point has the type `utcp` (D106).
+  The value is kept for later. The label form is set with the first
+  pattern.
+
+## The fields
+
+```text
+EntryPoint { interface, label, pattern, place }
+Page       { label, pattern, place }
+```
+
+- `interface` is the machine value of the interface type. The word is
+  only in the views.
+- `pattern` is the identifier of the pattern that found the item (D79).
+  The identifiers of v0 are in [The patterns](/spec/03c-patterns.md).
+- The label of a page is the path of the template as the code writes it,
+  for example `pages/orders.html`.
+- `place` is the line of the item in the code (D28).
+- Order of entry points: by interface type in the order of the table above,
+  then by label in byte order, then by place. Order of pages: by label,
+  then by place. Two items with the same fields are one item.
+
+# Descriptions
+
+The description of a part is its doc comment in the code (D52). No text
+from a language model goes into the map data (D54).
+
+```text
+Description { summary, docComment: Text | null, cargoDescription: Text | null }
+Text        { text, place, lastLine }
+```
+
+| Kind | `docComment` | `cargoDescription` |
+| --- | --- | --- |
+| module | the inner doc comment (`//!`) at the top of its file, or inside its braces for a module written inside a file; when it has none, the outer doc comment (`///`) on its `mod` item | null |
+| crate | the doc comment at the top of the root file of its main target | the `description` in `Cargo.toml` |
+| Go package | the package doc comment | null |
+| Go module | the package doc comment of its root package; null when it has no root package (D112) | null |
+| data store | null | null |
+
+- The reader gives the text without the comment markers. The core then
+  makes the text the same way for each reader: it changes each CR LF and
+  each CR to LF, removes the spaces at the end of each line, and removes
+  the empty lines at the start and at the end. An empty result is null.
+- `summary` is the text on the box. It is the `cargoDescription` text when
+  that is not null. Else it is the first sentence of the `docComment` text
+  (D117). The card shows both texts (D117).
+- `place` is the first line of the doc comment, or the line of
+  `description` in `Cargo.toml`. `lastLine` is the last line of the doc
+  comment, or the last line of the value of `description` (the same line
+  for a value on one line). The age of a description needs the whole
+  range (see
+  [The change view: the age of a description](/spec/13b-description-age.md)).
+- The description is null when both texts are null. A null description
+  shows as "no description in the code" (D52).
+- A data store always has a null description. Its facts describe it (D52).
+- The number of parts without a description counts the code parts with a
+  null description. Data stores are not in the count. The core shows the
+  number as "N of M parts have no description in the code", where M is the
+  number of code parts (D52).
+
+## The first sentence
+
+The core cuts the first sentence from the text of a doc comment with these
+steps:
+
+1. Split the text into lines.
+2. Skip the empty lines at the start. Skip each heading line (a line that
+   starts with `#`) and the empty lines after it. If only headings remain,
+   take the text of the first heading without its `#` signs and spaces, and
+   stop.
+3. Take the first paragraph: the lines up to the first empty line, the
+   first line that starts a code block (```` ``` ```` or `~~~`), the first
+   heading line, or the first list item (a line that starts with `- `,
+   `* `, `+ ` or a number and `. `), whichever comes first. If the first
+   line starts a code block, skip the block and continue from step 2.
+   If no paragraph text remains, the docComment counts as null.
+4. Trim each line and join the lines with one space.
+5. Remove the targets of links: `[text](target)` becomes `text`,
+   `[text][ref]` becomes `text`, `![alt](target)` becomes `alt`, `<url>`
+   becomes `url`. A link written as `` [`Name`] `` becomes `` `Name` ``.
+   Other text, also code spans and emphasis signs, stays as it is.
+6. Find the first end of a sentence. Read the characters from the start.
+   Ignore each character inside a code span (between two backticks). A
+   sentence ends at `.`, `!` or `?` when all of these are true:
+   - the next character is a space or the end of the text (after any `)`,
+     `"` or `'` that follows the sign);
+   - the next character after the spaces is not a lowercase letter;
+   - "the word before the sign" is the text between the last space before
+     the sign (or the start of the text) and the sign, without a leading
+     `(`, `"` or `'`;
+   - for `.`: the word before it is not one letter, and it is not one of
+     the abbreviations `e.g`, `i.e`, `etc`, `vs`, `cf`, `approx`, `incl`,
+     `no`, `fig`, `mr`, `mrs`, `dr`, `st` (compared in lowercase).
+7. The first sentence is the text up to and including that sign (and the
+   closing `)`, `"` or `'`). When no end is found, it is the whole
+   paragraph.
+
+Examples:
+
+| Doc comment | First sentence |
+| --- | --- |
+| `The public API. It checks the caller.` | `The public API.` |
+| `Calls e.g. the supplier. Then stops.` | `Calls e.g. the supplier.` |
+| ``Wraps `fs.read`. Then stops.`` | ``Wraps `fs.read`.`` |
+| `# Shop API` / (empty) / `Answers each request.` | `Answers each request.` |
+| (empty) / `Reads the [list](https://x.example/a.b). Then...` | `Reads the list.` |
+| `Version 1.5 of the format` | `Version 1.5 of the format` |
+
+# The relation "uses"
+
+v0 has one relation: A uses B (D45). It comes only from these facts:
+
+| Fact (machine value) | In the code | From → to | Exact |
+| --- | --- | --- | --- |
+| `cargo-dependency` | a normal Cargo dependency on a crate of the repository | crate → crate | yes |
+| `go-import` | a Go import of a package of the repository | Go package → Go package | yes |
+| `binding` | a binding name written as text in the code | code part → data store | yes |
+| `use-line` | a `use` line in Rust code | module or crate → module or crate | no |
+| `path` | a path in Rust code, outside a `use` line | module or crate → module or crate | no |
+
+- Cargo dependencies for tests and for build scripts do not count (D35).
+- Not relations in v0: a call over the network, the SQL tables that a part
+  reads or writes, a call through a trait (D45), and each fact that is not
+  in the table.
+- No relation in v0 comes from a language model (D48).
+
+```text
+Relation { from, to, exact, found: [Found] }
+Found    { fact, place, name }
+```
+
+- The map data holds a relation between the two deepest parts that the fact
+  names. For a Rust path, the deepest part is the last module of the path
+  that is a part; a path that names an item stops at the module or crate
+  that holds the item. The core shows the relation on the parts that
+  contain them (D50); that rule is in
+[The core: the levels](/spec/07b-core-levels.md).
+- A reader gives facts, not relations: a `UsesFact` (see
+  [The reader boundary](/spec/03a-reader-boundary.md)). For one `from`,
+  one `to` (or one `toName`), one `fact` and one file, a reader gives one
+  `UsesFact`: the one with the lowest line (a null line is lower than each
+  number). The reader does not choose between an exact and an approximate
+  fact.
+- The core merges the facts into one relation for each pair (from, to).
+  `found` lists each fact that gives the pair. `exact` is true when at
+  least one fact in `found` is exact (D48).
+- `name` is the binding name that the code writes, for the fact
+  `binding` (for example `DB`); it is null for each other fact. The views
+  write it: "binding `DB`".
+- `found` has at most one item for each triple (fact, file, name): the
+  place with the lowest line. The items are in this order: by fact in the
+  order of the table above, then by path, then by line (null first), then
+  by name (null first).
+- The map data has no relation from a part to itself, to a part that
+  contains it, or to a part inside it. A reader does not give such a fact,
+  and the core drops one if it gets it.
+
+# What the map did not look for
+
+The map says what it did not look for (D46).
+
+```text
+NotLookedFor { text, place: Place | null }
+```
+
+- `text` is a short noun phrase that a view writes after the words "The
+  map did not look for". It starts with a lowercase letter, except when
+  it starts with a name, such as `SQL`, `UTCP`, `Rust` or `Axum`. It has
+  no prefix for a language: the phrase names the language or the
+  framework itself.
+- `place` names the place in the code when the entry is about one place,
+  else it is null. It can have a line.
+- Entries with the same text and different places are separate entries. A
+  view shows the text one time and lists the places.
+
+The general entries of v0 are always present. No reader gives them:
+
+| Text | Reason |
+| --- | --- |
+| `calls over the network` | D45 |
+| `calls through a trait` | D45 |
+| `SQL tables` | D45 |
+| `the difference between a read and a write` | D45 |
+| `UTCP entry points` | D106 |
+| `entry points of frameworks with no pattern` | D106 |
+| `external services and databases outside Cloudflare` | D33 |
+| `tests, examples, benchmarks and build scripts` | D35 |
+
+Each reader adds its own entries (see the reader files). The core adds
+the entry `binding names with no data store in a Wrangler file`, with the
+place of the binding name in the code, for each binding name that no data
+store carries (see [The core](/spec/07a-core-map.md)). The entry for a
+file that a reader cannot parse is the same for each reader: the text
+`files with a syntax error`, and the place of the file, with a null line
+(see [The reader boundary](/spec/03a-reader-boundary.md)).
+
+Order: by text in byte order, then by place: a null place first, then by
+path, then by line, with a null line first. Two equal entries are one
+entry.
+
+# The files of a part
+
+`files` lists the files that belong to the part itself, not to the parts
+inside it. The core uses them to see that a part changed between two
+points in time (see [The core: the change](/spec/07c-core-change.md)).
+Each file belongs to at most one part.
+
+The core computes `files`. A reader gives only three facts for it (see
+[The reader boundary](/spec/03a-reader-boundary.md)): `ownFiles` and
+`folder` of each part, and `notOwned`. The core uses them in four steps:
+
+1. **Never owned.** No part owns these files, so they never make a part
+   "changed" (D126):
+   - the files in `docs/ikarita/`;
+   - the CI job file that the tool writes (see
+     [Freshness: the CI job](/spec/11c-freshness-ci.md));
+   - the files in `notOwned`: the files of tests, examples, benchmarks
+     and build scripts (D35), which each reader lists;
+   - each file in a skipped path: a path with a folder of the list of
+     skipped folders in [The reader boundary](/spec/03a-reader-boundary.md)
+     (`testdata`, `node_modules`, `target`, `vendor`, or a name that
+     starts with `.`), except a file inside the module folder of a module
+     (for example `src/target/` of the module `target`): such a file is
+     not skipped;
+   - each file whose name starts with `.`;
+   - each markdown file (`.md`, `.mdx`);
+   - the lock files `Cargo.lock` and `go.sum`.
+2. **Own files.** Each part claims its `ownFiles`:
+   - a module in its own file: its files;
+   - a crate: its `Cargo.toml` and the root file of each library and `bin`
+     target;
+   - a Go package: its built files and its files of other systems, not
+     its test files (the words of [The Go reader](/spec/05a-go-reader.md));
+   - a Go module: its `go.mod` only;
+   - a module written inside a file, and a data store: no file.
+   When two parts claim the same file, the part whose stable name is first
+   in byte order owns it.
+3. **Other files.** Each other file of the tree belongs to the part with the
+   deepest `folder` that contains it. The folder of a crate, a Go module
+   and a Go package is the folder of its `Cargo.toml`, `go.mod` or Go
+   files. The folder of a module in its own file is its module folder: the
+   folder where the files of its child modules are (`src/routes/` for the
+   module `routes`). A module written inside a file and a data store have
+   no folder. When two parts have the same folder, the order is: Go
+   package, module, crate, Go module (D126).
+4. A file in no folder of a part belongs to no part.
+
+The list is sorted in byte order. A data store has an empty list; it
+changes when its facts change. A module written inside a file has an empty
+list; the core uses its `span` (see [The parts](/spec/02a-parts.md)) to see
+that it changed (D118).
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D28 | Entry points and pages |
+| D33 | Entry points and pages; What the map did not look for |
+| D35 | The relation "uses"; What the map did not look for; The files of a part |
+| D45 | The relation "uses"; What the map did not look for |
+| D46 | What the map did not look for |
+| D48 | The relation "uses" (the core merges the facts) |
+| D50 | The relation "uses" (named; the rule is in the core) |
+| D52 | Descriptions |
+| D54 | Descriptions |
+| D79 | Entry points and pages (`pattern`) |
+| D106 | Entry points and pages; What the map did not look for |
+| D111 | Interface types |
+| D112 | Descriptions |
+| D117 | Descriptions |
+| D118 | The files of a part |
+| D126 | The files of a part |
+
+# Related
+
+- [The parts](/spec/02a-parts.md)
+- [The map data](/spec/02c-map-data.md)
+- [The reader boundary](/spec/03a-reader-boundary.md)
+- [The patterns](/spec/03c-patterns.md)
+- [The Go reader](/spec/05a-go-reader.md)
+- [The core: the levels](/spec/07b-core-levels.md)
+- [The core: the change](/spec/07c-core-change.md)
+- [Freshness: the CI job](/spec/11c-freshness-ci.md)
+- [The change view: the age of a description](/spec/13b-description-age.md)

@@ -1,0 +1,212 @@
+---
+type: Spec
+title: "ikarita v0 spec — sharing: the shared page"
+description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Copy position in a shared page, the safety rules of the view and the headers, and the home page and error pages of the share service."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+---
+
+This file specifies the shared page: what the browser does from a shared
+link to the map, each message when it cannot open the map, the line that
+says what the page is (D89), "Copy position" in a shared page, the safety
+rules of the view and the headers of each page, and the home page and the
+error pages of the share service (D103).
+
+The view is the view code of the local page (D84). Its areas, its views
+and the position are in
+[The interactive page](/spec/12a-interactive-page.md). The unlock is in
+[Sharing: the lock](/spec/14d-share-lock.md). The routes of the service
+are in [The share service](/spec/14b-share-service.md).
+
+# What the browser does
+
+1. `GET /s/<identifier>`. The service answers with the view of the version
+   of that share, or with its own page for a share that does not exist or
+   that stopped ([The share service](/spec/14b-share-service.md)). The
+   view loads `/v/<v>/ground.js` first in its head (no `defer`), which
+   sets the ground before the first paint, then `/v/<v>/view.css` and
+   `/v/<v>/view.js`. It has no inline script and no inline style.
+2. The script of the view checks the features it needs: `crypto.subtle`
+   (`importKey`, `decrypt`), `DecompressionStream` with `deflate-raw` (it
+   makes one in a `try`), `TextDecoder` and `fetch`. When one is missing,
+   it shows the message `no-feature`.
+3. It reads `k` from the part after `#`. When `k` is missing, it shows
+   `no-key`. When `k` is not 43 characters of base64url, it shows
+   `wrong-key`.
+4. It reads the identifier from the path, and sends
+   `fetch("/api/v1/shares/<identifier>", { cache: "no-store", credentials: "omit" })`.
+   `404` gives `not-found`, `410` gives `stopped` (with the date of
+   `expires` of the JSON error, as `YYYY-MM-DD` in UTC, the same form as
+   the page `stopped` of the service), a failure of the network gives `no-network`, each other
+   answer gives `service-error`.
+5. It unlocks the bytes (the steps of the view in
+   [Sharing: the lock](/spec/14d-share-lock.md)).
+   A failure gives `wrong-key`. An unknown `snapshot` or `now.format`
+   gives `unknown-format`.
+6. It draws the snapshot with the view code of the local page (D84), in
+   the mode `shared`, whatever the value `mode` of the snapshot. It starts
+   at the position of the address only: an address with only `#k=<key>`
+   is home, and `start` is not used
+   ([The position](/spec/12f-page-position-keys.md)). The address keeps
+   the key while the reader moves (D81), so the key is also
+   in the history of the browser of each reader. This follows from D83:
+   the complete link is the secret.
+
+The view draws each value of the snapshot as text and shapes only, never
+as HTML (D84, "Safety").
+
+# The messages
+
+A message fills the stage, under the heading `The map cannot be opened`.
+The bar and the aside stay (D103). The heading and the message are
+centred in the stage, in a column at most 560 px wide.
+[The interactive page](/spec/12a-interactive-page.md) draws a message in
+the same way.
+
+| Name | Message |
+| --- | --- |
+| `no-key` | `This link is not complete: the key after # is missing, so the map cannot be opened. Ask the person who shared it for the complete link.` |
+| `wrong-key` | `This link is not correct: its key does not open this map, or the data is damaged. Ask the person who shared it for the complete link.` |
+| `not-found` | `This shared map does not exist. Its link may have stopped, or the person who shared it deleted it.` |
+| `stopped` | `This shared link stopped on <date> UTC. The person who shared it can share the map again.` (`<date>` as `YYYY-MM-DD`, for example `2027-01-12`) |
+| `no-feature` | `This browser cannot open a shared map. It needs the Web Crypto API and DecompressionStream with deflate-raw: Chrome or Edge 103, Firefox 113, Safari 16.4, or a newer version.` |
+| `no-network` | `The map could not be loaded. Check the network, then load the page again.` |
+| `service-error` | `The share service had an error. Load the page again later.` |
+| `unknown-format` | `This map has a format that this page does not know. Load the page again; if the message stays, report it.` |
+
+The service writes `not-found` and `stopped` with the same words on its
+own pages.
+
+# The line of a shared page
+
+A shared page shows one line under the bar (D89):
+
+```text
+Shared snapshot · commit 3f2a9c1 · made 2026-12-13 08:15 UTC · this link stops on 2027-01-12 08:15 UTC
+Shared snapshot · commit 3f2a9c1, with changes that are not committed · made 2026-12-13 08:15 UTC · this link stops on 2027-01-12 08:15 UTC
+```
+
+- The commit is the short commit. With no commit, the part is
+  `no commit yet` in place of `commit 3f2a9c1`.
+- `made` is the `made` of the snapshot. The stop date is the header
+  `Ikarita-Expires` of the answer of step 4. Both are in UTC, to the
+  minute.
+- The ages of the descriptions are the `ages` of the snapshot, as they
+  were (D89), never calculated again.
+- A page that `open --out` wrote (the mode `file`) shows the line without
+  the stop date:
+  `Snapshot · commit 3f2a9c1 · made 2026-12-13 08:15 UTC`.
+
+# Copy position
+
+In a shared page, "Copy position" copies the full link: the address of
+the page with `#k=<key>&<position>`. The tip says
+`Link copied. Each person who has this link can open the map.` In the
+other modes, see [The position](/spec/12f-page-position-keys.md).
+
+# Safety
+
+## The view draws no HTML
+
+The view draws each value of the snapshot as text and shapes only: it uses
+`textContent`, `createElement`, `createElementNS` and `setAttribute` with
+values that are not `on…` names, and never `innerHTML`, `outerHTML`,
+`insertAdjacentHTML`, `document.write`, `eval` or a link with a
+`javascript:` address (D84). The reason: the service cannot read what it
+stores, so a false page (for example a false sign-in page) must not be
+possible under the domain of the service.
+
+## The headers
+
+Each answer has:
+
+```text
+Referrer-Policy: no-referrer
+X-Content-Type-Options: nosniff
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+```
+
+The view, the home page and the error pages also have:
+
+```text
+Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'
+```
+
+So the page runs only its own scripts and style from the same origin, and
+fetches only from the same origin. The view has no inline script and no
+inline style, so the policy needs no hash: the script of the ground is
+the file `ground.js` ([The grounds](/spec/12g-page-grounds-tests.md)),
+and the script sets sizes only through the CSSOM
+([The interactive page](/spec/12a-interactive-page.md)). `require-trusted-types-for` makes each
+HTML sink fail in a browser that supports it. No answer has `Set-Cookie`
+or an `Access-Control-Allow-Origin` header. No page loads anything from a
+third party.
+
+| Route | `Cache-Control` |
+| --- | --- |
+| `/s/<id>`, each page of an error, each answer of `/api/` | `no-store` |
+| `/v/<v>/<file>` | `public, max-age=31536000, immutable` |
+| `/`, `/site/<file>` | `public, max-age=3600` |
+
+# The pages of the service
+
+Each page of the service has the bar, the aside and the stage (D103):
+"ikarita" at the left end of the bar, the switch of the ground at the
+right end. The page `/` and the error pages use `/site/site.css` and
+`/site/site.js` (only the switch of the ground, and the ground before the
+first paint). `site.js` loads in `<head>`, with no `defer`, before
+`site.css`, so the ground is set before the first paint. On these pages "ikarita"
+links to `/`. In the view of a share, "ikarita" goes home in the map
+(D104).
+
+- **`/`** is one plain page: its stage says what ikarita is (one
+  paragraph), how to install it (`cargo install ikarita`), that the
+  service cannot read a shared map, what Cloudflare records, how long a
+  link lives, and the report address. It links to
+  `https://github.com/ikarita-dev/ikarita` (D144). The aside lists the headings
+  of the stage.
+- **The error pages** `not-found`, `stopped` and `service-error` have the
+  heading `The map cannot be opened` and the message of "The messages".
+  The aside has one link: `What is ikarita?` to `/`.
+
+# Tests
+
+1. The shared page with Playwright in Chromium, Firefox and WebKit, on
+   each push, against the local service (`wrangler dev`); Safari by hand
+   before each release ([The tests and the release](/spec/16b-tests-release.md)): a link opens at its position; the line
+   shows the dates of the answer; each message of "The messages"; a page
+   with no `DecompressionStream` (the test removes it) shows `no-feature`.
+2. The page draws a snapshot whose labels, descriptions and facts hold
+   `<img src=x onerror=alert(1)>` and `<script>` as text, and no element
+   other than those of the view is made.
+3. The Content-Security-Policy reports no violation on each page, and
+   `require-trusted-types-for` reports none in Chrome.
+4. The headers of each route, and no `Set-Cookie` and no request to a
+   third party (the test records each request of the browser).
+5. "Copy position" in a shared page copies the full link, with the key.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D64 | The pages of the service |
+| D80, D89 | The line of a shared page |
+| D81 | What the browser does (6); Copy position |
+| D83 | What the browser does |
+| D84 | What the browser does; Safety |
+| D103, D104 | The messages; The pages of the service |
+| D144 | The pages of the service |
+
+# Related
+
+- [Sharing: the snapshot and the link](/spec/14a-sharing.md)
+- [Sharing: the lock](/spec/14d-share-lock.md)
+- [The share service](/spec/14b-share-service.md)
+- [Sharing: the commands](/spec/14c-share-commands.md)
+- [The interactive page](/spec/12a-interactive-page.md)
+- [The position and the keys](/spec/12f-page-position-keys.md)
+- [The grounds and the tests](/spec/12g-page-grounds-tests.md)
+- [The tests and the release](/spec/16b-tests-release.md)

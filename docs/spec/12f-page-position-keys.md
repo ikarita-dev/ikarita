@@ -1,0 +1,247 @@
+---
+type: Spec
+title: "ikarita v0 spec — the interactive page: the position and the keys"
+description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Copy position, and the keys and the rules of accessibility."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+---
+
+This file specifies the position of the interactive page (D81): its text,
+how the page reads it and writes it, home, and the history of the browser.
+It also specifies the keys and the rules of accessibility of the whole
+page. The commands `ikarita open <position>` and `ikarita share
+<position>` take the same text and check it strictly (see
+[The commands: the common rules](/spec/10a-commands.md), "The position
+text", and [Sharing](/spec/14a-sharing.md)).
+
+# The position
+
+The position is the view, the open part and the selected part (D81). It is
+text in the address of the page, after `#`. It has the same text in the
+local page and in a shared page (D81). The size of the card, the size and
+the move of the picture, the expanded rows of the tree, the tree hidden or
+shown and the ground are not part of the position.
+
+## The text
+
+```text
+position = [ item *( "&" item ) ]
+item     = key "=" value
+key      = "view" / "open" / "sel"
+```
+
+| Key | Value | When the key is not there |
+| --- | --- | --- |
+| `view` | `structure`, `change` or `impact` | `structure` |
+| `open` | the stable name of the open part; the empty value means level 1 with no automatic open | the open part of home: `homeOpen` ([The core: levels](/spec/07b-core-levels.md)) |
+| `sel` | the stable name of the selected part | no part is selected |
+
+- The encoding of a value: its UTF-8 bytes; each byte that is not
+  `A`–`Z`, `a`–`z`, `0`–`9`, `-`, `.`, `_`, `~`, `:`, `/` or `@` is written
+  as `%` and two hexadecimal digits in capitals. So a stable name is
+  readable: `module:shop-api::routes`, `kv:CACHE@workers/a`. A `+` is
+  `%2B`, a space `%20`, `&` `%26`, `=` `%3D`, `#` `%23`.
+- To read a value, the page decodes each `%XX`. It never changes `+` to a
+  space. A value that is not valid UTF-8 after the decode counts as a part
+  that does not exist.
+- The page writes the keys in the order `view`, `open`, `sel`, and leaves
+  out each key that has its default. This is the **canonical text** of a
+  position. The page reads the keys in any order. It ignores an item with
+  an unknown key, an item with no `=`, and each repeat of a key after the
+  first. The key `k` is the key of a shared page
+  ([Sharing](/spec/14a-sharing.md)); it is not part of the position.
+- `open=` (empty) is written only when the reader looks at level 1 and
+  `homeOpen` is not null. With `homeOpen` null, level 1 is the default and
+  `open` is left out. The open part is left out when it is `homeOpen`.
+
+Examples in `example-shop`
+([The example repository example-shop](/spec/03f-example-shop.md);
+`homeOpen` is null):
+
+| What the reader sees | Canonical text |
+| --- | --- |
+| home: level 1, the structure view, nothing selected | (empty) |
+| level 1 in the change view | `view=change` |
+| the inside of `crate:shop-api` | `open=crate:shop-api` |
+| the impact of `module:shop-api::auth`, inside `crate:shop-api` | `view=impact&open=crate:shop-api&sel=module:shop-api::auth` |
+| the card of the open part `crate:shop-api` | `open=crate:shop-api&sel=crate:shop-api` |
+
+In `rust-one-crate`, where `homeOpen` is `crate:one`: home is the empty
+text, and shows `crate:one` open; level 1 is `open=`.
+
+## From a position to what the page shows
+
+The page reads a position in these steps. When a step changes the
+position, the page shows the notice of the last column in the note under
+the bar, until the next change of the position.
+
+| # | Case | What the page does | Notice |
+| --- | --- | --- | --- |
+| 1 | `view` is not one of the three values | the structure view | `The position names a view that does not exist: <value>.` |
+| 2 | `open` names no part of the map | home, and no part selected | `The position names a part that is not on this map: <name>. The page shows home.` |
+| 3 | `open` names a part that has no level (no parts inside) | the level that the part is on, with the part selected; `sel` is not used | none |
+| 4 | `open` is not there, and `sel` names a part that is not on the level of `homeOpen` | the level that the part `sel` is on | none |
+| 5 | `sel` names no part of the map | no part selected | `The position names a part that is not on this map: <name>.` |
+| 6 | `sel` names a part that has no box in that level and that view, and is not the open part | no part selected | `The position names a part that is not on this level: <name>.` |
+
+- A removed part (only in the map of the compared point) is a part of the
+  map for these rules, with no level. Its box shows only in the change
+  view (step 6). Its **level of now** is the level that its box is on;
+  when its parent is also removed, it is the level of now that contains
+  its highest removed ancestor, and its box there is the box of that
+  ancestor.
+- `open` names a removed part: in the change view, the page shows its
+  level of now with its box selected; `sel` is not used; no notice. In
+  the structure view and the impact view, the page shows its level of now
+  with no part selected, and the notice
+  `The position names a part that was removed: <name>. The page shows the level that contained it.`
+- A local page can be opened with an old position, for example from an
+  older link. A shared page never changes (D80), but its link can carry
+  any position. Both use these steps.
+- After these steps the page writes the canonical text into the address
+  (see "The address and the history").
+
+# Home and the start
+
+- **Home** is level 1, in the structure view, with no part selected; when
+  `homeOpen` is not null, that part is open (D104, D109). Its position is
+  the empty text.
+- A click on the name "ikarita" goes home (D104). It closes the card.
+- The automatic open applies only at the start and at home (D109): a
+  position with no `open` key has `homeOpen` open. The path, the tree and
+  the Escape key show level 1 itself (`open=`) (D109).
+- **The start of a page of the mode `local` or `file`**
+  ([The interactive page](/spec/12a-interactive-page.md)). When the
+  address of the page has a `#`
+  (also with nothing after it), the page reads the position of the
+  address. When it has no `#`, the page reads `start` of the data
+  ([The interactive page](/spec/12a-interactive-page.md)). The start
+  position is in the page because the command `open` of macOS drops the
+  part after `#` of a file address. The page tests `#` in
+  `location.href`, not `location.hash`, which is empty in both cases.
+- **The start of a shared page** (the mode `shared`). The page reads the
+  position of the address only (after `k=<key>&`); an address with only
+  `#k=<key>` is home.
+  `start` of the snapshot is not used, because `ikarita share` already
+  writes the start position into the link
+  ([Sharing](/spec/14a-sharing.md)), and an address of home (only
+  `k=<key>`) must stay home after a reload.
+
+# The address and the history
+
+The page always writes the address as the address of the page, `#`, then,
+in a shared page, `k=<key>`, then `&` when the position is not empty, then
+the canonical text. So the address of home in a local page ends with `#`,
+and a reload shows home and not the start position.
+
+| Action | History of the browser |
+| --- | --- |
+| an action that changes `view` or `open` (a view tab, Open, a level of the path, the tree, Escape up one level, home, a link of the card to a part on a different level) | a new entry (`history.pushState`) |
+| an action that changes only `sel` (a click on a box, Close, Escape that closes the card, a link of the card to a box of the same level) | the same entry (`history.replaceState`) |
+| the start, and the canonical text after the steps of a position | the same entry (`history.replaceState`) |
+| the reader goes back or forward, or changes the text after `#` | the page reads the address and draws it (`popstate` and `hashchange`); no new entry |
+
+So the Back key of the browser goes back one level or one view, and a
+series of selected parts does not fill the history. An action that does
+not change the position writes nothing.
+
+# Copy position
+
+The button `Copy position` (D81) is in the bar of each page. In the mode
+`local`:
+
+- It copies the canonical text of the position with
+  `navigator.clipboard.writeText`. At home, where the text is empty, it
+  copies `view=structure`, which is the same position.
+- Then it shows the tip under the bar: `Position copied.` (bold), then
+  `To share this place:` and `ikarita share '<text>'`, then
+  `To open this place again:` and `ikarita open '<text>'`, each command
+  in the code style on its own line. The single quotes keep the `&` from
+  the shell.
+- When the browser does not copy (no clipboard, or a refusal), the tip
+  says `The browser did not copy the position. Copy it from here.`, then
+  the same lines.
+
+In the mode `shared`, the same button copies the complete link: the
+address of the page, with the key and the position, and the tip has the
+words of [Sharing: the shared page](/spec/14e-shared-page.md). In the
+mode `file`, it copies the complete address of the page: the address
+without its part after `#`, then `#` and the canonical text; the tip is
+`Link copied. Each person who can open this page opens it at this
+position.` In both modes, when the browser does not copy, the tip says
+`The browser did not copy the link. Copy it from here.` and the address.
+
+# The keys
+
+| Key | Where | Result |
+| --- | --- | --- |
+| Escape | anywhere | one step, the first that applies: the legend panel shows: close it; the card is large: make it small (D102); a part is selected: remove the selection (D94); a part is open: go up one level, to its parent, or to level 1 with `open=` (D94, D109) |
+| Tab, Shift+Tab | anywhere | the next or the previous control, in the order below |
+| Enter, Space | a box | select it, or remove its selection |
+| Enter, Space | a button or a link | its action |
+| Enter, arrow keys, Home, End | the tree | see [The tree](/spec/12d-page-tree-path.md) |
+
+- Escape does nothing when no step applies, and when an element of the
+  page already handled the key.
+- The order of Tab: the bar (the name, `Parts`, the items of the path, the
+  three view tabs, `Copy position`, `ink`, `paper`); the tree (one stop);
+  the boxes of the map, row by row from the left; `Legend`; `−`, `+`,
+  `Fit`; the legend panel when it shows; the card when it shows.
+- When an action of the keyboard opens a level, the focus goes to the box
+  of the open part. When Escape goes up one level, the focus goes to the
+  box of the part that was open. When the card opens from the keyboard,
+  the focus stays on the box; Tab reaches the card.
+- The page has no other key. It never takes a key that the browser uses
+  (Ctrl, Cmd or Alt with a key).
+
+# Accessibility
+
+- The page can be used completely with the keyboard: each action of the
+  pointer has a key or a button, except the move of the picture with the
+  pointer (Fit and the move to the box with the focus replace it).
+- Each control has a visible focus: a 2 px outline `--accent`, 1 px out
+  (`:focus-visible`); a row of the tree, a 2 px line `--text` inside; a
+  box, the look "under the pointer".
+- No information is given by colour only (D99): each mark has a sign and
+  a word; an approximate line is dashed; a removed box has a dashed border
+  and a label with a line through it; the selected tab, the open part in
+  the path and the open part in the tree have a fill and a state for
+  assistive technology.
+- Roles and labels: the bar is a `header`; the path is `navigation`
+  (`Path`); the view tabs are a `tablist` (`View`) of `tab` buttons with
+  `aria-selected`; the switch of the ground is a `group` (`Ground`) of
+  buttons with `aria-pressed`; the aside is `complementary` (`Parts`) with
+  the `tree`; the map is a `group` (`Map`) of boxes with the role
+  `button`; the card is a `region`; the legend panel is a `dialog`
+  (`Legend`).
+- A live region (`aria-live="polite"`, not visible) says the new level
+  after each change of the open part: `Level 1 of <repository>, <n>
+  parts`, or `<kind word> <label>, <n> parts inside`.
+- The page follows the request of the browser for reduced motion: no
+  fade, no flash, no turn of the chevron.
+- `lang="en"`. The sizes of the interface are in CSS pixels, so the
+  browser can scale the whole page; the layout does not break when the
+  browser shows the page at 200 % in a window of 1280 px.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D80 | From a position to what the page shows |
+| D81 | The position; Home and the start; Copy position |
+| D94 | The keys (Escape) |
+| D99 | Accessibility |
+| D102 | The keys (Escape) |
+| D104, D109 | Home and the start; The text |
+
+# Related
+
+- [The interactive page](/spec/12a-interactive-page.md)
+- [The tree and the path](/spec/12d-page-tree-path.md)
+- [The card](/spec/12e-page-card.md)
+- [The core: levels](/spec/07b-core-levels.md)
+- [The example repository example-shop](/spec/03f-example-shop.md)
+- [The commands: the common rules](/spec/10a-commands.md)
+- [Sharing: the snapshot and the link](/spec/14a-sharing.md)
+- [Sharing: the shared page](/spec/14e-shared-page.md)

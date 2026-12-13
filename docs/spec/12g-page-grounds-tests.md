@@ -1,0 +1,228 @@
+---
+type: Spec
+title: "ikarita v0 spec — the interactive page: the grounds, the look and the tests"
+description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+---
+
+This file specifies the colours of the two grounds of the interactive
+page, the fonts and the look, the limits of size and speed, and the
+automatic check of the page. The use of each mark colour is in
+[The views and the marks](/spec/12c-page-views.md).
+
+# The two grounds
+
+The page has two grounds: **ink**, dark, with the Tokyo Night colours,
+which is the default, and **paper**, light (D97). The colours come from
+the palette of the owner (D97). A ground changes the colours only: never
+a size, a place, a font or the layout (D97).
+
+## The colour tokens
+
+The style defines each colour once, as a CSS custom property. The ink
+values are on `:root`; the paper values are on `[data-ground="paper"]`. No
+other colour value is in the style or in the script. `color-mix` is
+`color-mix(in srgb, …)`.
+
+| Token | Ink | Paper | Use |
+| --- | --- | --- | --- |
+| `--bg` | `#1a1b26` | `#e1e2e7` | the ground of the page and of the stage; text on a fill |
+| `--panel` | `#1f2335` | `rgba(31, 47, 102, 0.03)` | buttons, path items |
+| `--panel-2` | `#16161e` | `rgba(31, 47, 102, 0.03)` | (source of `--chrome` and `--box-out` on ink) |
+| `--panel-3` | `#1e2030` | `rgba(31, 47, 102, 0.06)` | buttons under the pointer, chips |
+| `--text` | `#c0caf5` | `#1f2f66` | the main text; the border of the card and of the legend; selected |
+| `--soft` | `#a9b1d6` | `#4a5687` | secondary text |
+| `--muted` | `#7982a9` | `#565f8a` | the border of the icons of the tree; text only on `--bg` |
+| `--faint` | `#565f89` | `#8a92b2` | the border of a box; the chip `outside` |
+| `--line` | `#292e42` | `rgba(31, 47, 102, 0.15)` | the borders of the areas and of the sections |
+| `--line-bright` | `#3b4261` | `rgba(31, 47, 102, 0.30)` | the borders of controls, of outside boxes and of the frame |
+| `--accent` | `#22c55e` | `#2e7de9` | each line: at rest, under the pointer and of the selected part, at full strength 1 for the last two (D93, D115); the mark of the name; the focus |
+| `--accent-strong` | `#4ade80` | `#1a59b4` | the text of the chosen ground; the source of `--accent-fill` on paper; never a line |
+| `--accent-wash` | `rgba(34, 197, 94, 0.14)` | `rgba(46, 125, 233, 0.10)` | the fill of the chosen ground |
+| `--red` | `#f7768e` | `#b81d45` | (source of `--removed`) |
+| `--success` | `#9ece6a` | `#4e6832` | (source of `--new`) |
+| `--amber` | `#e0af68` | `#7e590d` | (source of `--changed`) |
+| `--teal` | `#7dcfff` | `#016675` | (source of `--usedby`); the links to the code |
+| `--earth` | `#ff9e64` | `#934a16` | "no description in the code", "description not updated" |
+| `--section-2` | `#bb9af7` | `#7a3fbf` | (source of `--affected`) |
+| `--section-4` | `#ff77c6` | `#b02a6b` | (source of `--uses`) |
+| `--box` | `var(--panel)` | `color-mix(--bg, #fff 55%)` | the fill of a box |
+| `--box-out` | `var(--panel-2)` | `color-mix(--bg, --text 5%)` | the fill of an outside box |
+| `--box-line` | `var(--faint)` | `var(--faint)` | the border of a box at rest |
+| `--chrome` | `var(--panel-2)` | `color-mix(--bg, --text 3%)` | the bar, the note, the aside, the line of facts, the title |
+| `--raise` | `var(--panel)` | `var(--box)` | the card, the legend panel, the tip |
+| `--rest` | `0.55` | `0.55` | the strength of a line at rest (D93, D115) |
+| `--code-bg` | `var(--panel-3)` | `var(--panel-3)` | the code style |
+| `--wash` | `16%` | `12%` | the part of the mark colour in the fill of a box with a mark |
+| `--accent-fill` | `var(--accent)` | `var(--accent-strong)` | the fill of the chosen view tab and of the main button |
+| `--quiet` | `color-mix(--soft 35%, --muted)` | `var(--soft)` | quiet text on any surface |
+| `--new` | `var(--success)` | `var(--success)` | the mark new |
+| `--changed` | `var(--amber)` | `var(--amber)` | the mark changed |
+| `--removed` | `var(--red)` | `var(--red)` | the mark removed |
+| `--affected` | `var(--section-2)` | `var(--section-2)` | the mark may be affected |
+| `--usedby` | `var(--teal)` | `var(--teal)` | the mark used by |
+| `--uses` | `var(--section-4)` | `var(--section-4)` | the mark uses |
+
+- `color-scheme` is `dark` on ink and `light` on paper, so that the scroll
+  bars follow the ground.
+- The values of the six marks and of the accent are those of D115.
+- The wash of a mark is `color-mix(in srgb, <mark> var(--wash), var(--box))`.
+
+## The switch and the start on the kept ground
+
+- The switch `ink` / `paper` is at the right end of the bar (D103,
+  [The interactive page](/spec/12a-interactive-page.md)). A click sets
+  `data-ground` on the `<html>` element and keeps the choice.
+- The browser keeps the choice in `localStorage`, under the key
+  `ikarita.ground`, with the value `ink` or `paper` (D97). The ground is
+  not part of the position, so a link never changes the ground of the
+  reader (D81).
+- No flash of the wrong ground: the `<html>` element starts with
+  `data-ground="ink"`, and a small script in `<head>`, before the style,
+  runs before the first paint. It is the file `ground.js`: inline in the
+  local page, and in the view of the share service the separate file
+  `/v/<v>/ground.js`, loaded first in `<head>` with no `defer` and no
+  `async` ([The interactive page](/spec/12a-interactive-page.md)). Its
+  script text is the one line
+  `try { if (localStorage.getItem('ikarita.ground') === 'paper') document.documentElement.dataset.ground = 'paper'; } catch (e) {}`.
+  Inline in the local page, the `<script>` block holds only this line.
+  The file `ground.js` has two lines, each ending with LF: first the
+  licence line of [The interactive page](/spec/12a-interactive-page.md)
+  as a script comment, `/* ` + its text between `<!-- ` and ` -->` +
+  ` */`, then the script text.
+  With no value, another value, or no `localStorage` (a private window),
+  the page is ink.
+- The page does not follow the dark or light setting of the system: ink is
+  the default (D97).
+- The view of the share service has no inline script and no inline
+  style, so its content policy (`script-src 'self'`, `style-src 'self'`)
+  needs no hash ([Sharing: the shared page](/spec/14e-shared-page.md)).
+
+# The look
+
+- The interface uses one monospace font (D98). The font list is:
+  `"Inconsolata", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace`.
+  The page names Inconsolata and uses the monospace font of the computer
+  when Inconsolata is not installed (D98). No font file is inside the page
+  (D98); a font file is after v0 (D107).
+- The base text is 13px, line height 1.45, `--text` on `--bg`.
+- The bar, the buttons, the tree, the card, the legend and each other
+  control have square corners (`border-radius: 0`), borders of 1 px, no
+  shadow and no gradient (D98). The shapes of the boxes are symbols of the
+  kinds and keep their forms ([The map of a level](/spec/12b-page-map.md)).
+- The code style: 0.92em, background `--code-bg`, padding 0 3 px.
+- Each size and each colour of this section is the same on both grounds,
+  except the colour tokens.
+
+# The size and the speed
+
+- 1 KB is 1000 bytes in each limit of this spec.
+- The page of `example-fleet` (154 parts, 140 relations on level 1) must
+  be at most 400 KB (400000 bytes). The accepted prototype was 293 KB.
+- The style and the script together, without the data, must be at most
+  120 KB (120000 bytes), with no minification. The script has no outside
+  library (D91).
+- The first picture of `example-fleet` must show in less than 300 ms.
+  The measure: in CI on `ubuntu-latest`, with Playwright and Chromium,
+  from the event `DOMContentLoaded` to the first SVG of the level that the
+  page draws; the median of 5 runs. A change of the view, of the level or
+  of the selected part must draw again in less than 100 ms, measured in
+  the same way.
+- The page has no timer and does no work in the background, except the
+  tip of the copy and the short entry of a new level.
+
+# The tests
+
+## The automatic check of the page
+
+A test opens the pages of the example repositories with Playwright, in
+Chromium, Firefox and WebKit, and checks them. It runs in the CI of the
+repository of ikarita, for each push and each pull request. Its pages are made by `ikarita open --out` on
+`example-shop` and `example-fleet`
+([The example repositories](/spec/03b-example-repositories.md)), each with
+a compared point, so that the change view has each mark.
+
+For each page, for each level, for each view, the test opens the position
+of that level and view; in the impact view, also with each box of the level
+selected in turn on `example-shop`, and with the first box of each row on
+`example-fleet`. It does this on ink and on paper, in windows of 1440 × 900
+and 1280 × 800 px. The accepted prototype ran 130 combinations of level
+and view. For each combination it checks:
+
+1. No error of the script and no message of the console.
+2. No request to the network.
+3. No box overlaps another box or the box of the open part, in the
+   drawing of the page (the boxes of the view, with their marks).
+4. No text is cut without its `…`: for each line of a box, the height of
+   its text fits in the box, and a line that is cut ends with `…`; no text
+   of the bar, the path, the tree or the card goes out of its control.
+5. Each text that the page shows has the contrast of
+   [The views](/spec/12c-page-views.md) on its real background (4.5 to 1
+   or more).
+6. The card opens on the selected part, lies inside the stage, and the
+   selected box is not under it, when the level fits beside the card.
+7. The address after the steps is the canonical text of the position, and
+   a reload shows the same position.
+8. The impact marks of the script are the marks of the reference walk of
+   the core on the same level and the same selected part: the file
+   `expected/impact.json` of each example
+   ([The core: the impact](/spec/07d-core-impact.md)). The core crate has
+   this reference implementation of the walk only for the tests.
+
+## Other tests of the page
+
+- The position: a table of texts and the position that each gives, with
+  each case of [The position](/spec/12f-page-position-keys.md): the
+  encoding, the defaults, `open=`, a part that does not exist, a part with
+  no level, a part that is not on the level, an unknown key, `open` with
+  a removed part in each view, and a removed part with a removed parent.
+- The change view: the card of a removed part; the lists of the card
+  show no removed relation; a part of now whose level exists only in the
+  compared map (no button in the structure view and the impact view, the
+  button in the change view).
+- The keys: Escape in each of its steps; Enter and the arrow keys in the
+  tree; the order of Tab.
+- The history: open a level, select two parts, change the view; then Back
+  goes to the view before, then to the level before.
+- The links to the code: each form of `origin` and the result (accepted,
+  refused), a commit that no branch of `origin` contains, a changed file,
+  a removed part.
+- The page of a local file: the page opens from a `file:` address with no
+  network, and `localStorage` that throws an error does not stop it.
+- The size of the page of `example-fleet` and the speed of the first
+  drawing (above).
+
+## What the test needs in the repository of ikarita
+
+- Playwright with its three engines, Chromium, Firefox and WebKit, which
+  the CI installs in a step before the tests, so that no test downloads
+  a browser. Safari itself is tested by hand before each release.
+- The pages of the examples, made by the tool of the same build.
+- [The tests and the release](/spec/16b-tests-release.md) owns the
+  tooling: where the test lives (`tests/browser/`), how it gets the
+  browsers, and the command that runs it.
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D81 | The switch and the start on the kept ground |
+| D91 | The size and the speed |
+| D93, D115 | The colour tokens |
+| D97 | The two grounds; The switch and the start on the kept ground |
+| D98 | The look |
+| D103 | The switch and the start on the kept ground |
+| D107 | The look (the font file) |
+
+# Related
+
+- [The interactive page](/spec/12a-interactive-page.md)
+- [The map of a level](/spec/12b-page-map.md)
+- [The views and the marks](/spec/12c-page-views.md)
+- [The position and the keys](/spec/12f-page-position-keys.md)
+- [The example repositories](/spec/03b-example-repositories.md)
+- [The core: the impact](/spec/07d-core-impact.md)
+- [Sharing: the shared page](/spec/14e-shared-page.md)
+- [The tests and the release](/spec/16b-tests-release.md)

@@ -1,0 +1,182 @@
+---
+type: Spec
+title: "ikarita v0 spec — the interactive page: the tree and the path"
+description: "Specifies the tree of parts in the aside and the path in the bar: the rows, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
+tags: [ikarita, spec]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+---
+
+This file specifies the two controls that show the reader where they are
+(D94): the tree of all parts at the left, in the aside, and the path at the
+top, in the bar. The marks in the tree are in
+[The views and the marks](/spec/12c-page-views.md). The actions "show",
+"open" and "go to level 1" change the position as
+[The position](/spec/12f-page-position-keys.md) says.
+
+# The tree
+
+The tree is a list of all parts of the repository, at the left of the
+page. A part is under the part that contains it (D94). It has the role
+`tree` and the label `Parts of the repository`.
+
+## The rows
+
+- The first row is the repository: its name, 600, with an icon of 14 ×
+  14 px with a 2 px border `--text`. It has no chevron. It is the row of
+  level 1.
+- Under a row, the parts whose parent is that part. Under the row of the
+  repository, the parts of level 1.
+- The order of the parts under one row: the code parts first, then the
+  data stores; in each group, by label in byte order, then by stable
+  name.
+- A removed part (in the map of the compared point only) has a row only
+  in the change view ([The core: the change](/spec/07c-core-change.md)
+  gives the removed parts and their parents). A click on the row of a
+  removed part whose parent is also removed shows the level of now that
+  contains its highest removed ancestor, with that ancestor selected.
+- Each row: 24 px high, padding 0 8 px 0 (8 + 13 × depth) px, where the
+  depth of the row of the repository is 0, the parts of level 1 have depth
+  1, and so on. 12.5px, `--soft`. In one line, with a gap of 5 px: the
+  chevron, the icon of the kind, the name, the mark.
+- The chevron: 12 px wide, `›`, 14px, `--quiet`, turned 90° when the row is
+  expanded (0.12 s; no motion when the browser asks for reduced motion).
+  Under the pointer: background `--panel-3`, text `--text`. A row with no
+  part under it has an empty space in place of the chevron.
+- The icon of the kind: a small shape of 14 × 11 px, filled `--box`, with
+  a 1.1 px border `--muted`: a crate has round corners of 3.2; a module
+  of 0.6; a Go module has its corners cut by 3; a Go package has a
+  folded corner of 4; a data store is a cylinder with a rim of 2.4. These
+  are the shapes of [The map of a level](/spec/12b-page-map.md), small.
+- The name: the label of the part, one line, cut with `…`. Its tooltip is
+  the kind word and the label, for example `module routes`.
+- The mark, at the right end (see [The views](/spec/12c-page-views.md)).
+- The tree has no search: a search in the tree is after v0 (D107).
+
+## The looks of a row
+
+| Row | Look |
+| --- | --- |
+| the open part (or the repository at level 1) | background `color-mix(in srgb, --text 6%, transparent)`, text `--text`, name in 700, and a bar of 3 px in `--text` at the left, 2 px from the top and the bottom |
+| the selected part | background `color-mix(in srgb, --text 15%, transparent)`, text `--text` |
+| under the pointer, or marked from the map | a 1 px line `--soft` inside the row, text `--text` |
+| a part whose row is hidden (a row above it is not expanded): its nearest row that shows | a 1 px dashed line `--line-bright` inside the row |
+| the focus of the keyboard | a 2 px line `--text` inside the row |
+
+## Expanded rows
+
+- At the start, the row of the repository is expanded and each other row
+  is not.
+- When the open part or the selected part changes (by any action), each
+  row above the open part and above the selected part is expanded, and the
+  row of the selected part (else of the open part, else the repository)
+  scrolls into the aside when it is not visible.
+- A click on the chevron expands or closes that row in the tree only. It
+  changes no position.
+- The expanded rows are not part of the position and the browser does not
+  keep them.
+
+## A click, a double click and the keys
+
+| Action on a row | Result |
+| --- | --- |
+| a click on the row of a part | shows the part: the page shows the level that the part is on, with the part selected; when the part is the open part, it selects it |
+| a click on the row of the repository | goes to level 1, with no part selected and no automatic open (D109) |
+| a double click on the row of a part with parts inside | opens the part |
+| Enter | the row of a part with parts inside: opens it; else the same as a click |
+| Down, Up | the focus goes to the next or the previous row that shows |
+| Home, End | the focus goes to the first or the last row that shows |
+| Right | expands the row; on an expanded row, the focus goes to its first row below |
+| Left | closes an expanded row; else the focus goes to the row of its parent |
+
+- While the card is large, a click on a row shows the part in the large
+  card (D102; see [The card](/spec/12e-page-card.md)).
+- The tree has one Tab stop: the row with the focus has `tabindex="0"`,
+  each other row `-1`. The focus starts on the row of the selected part,
+  else of the open part, else the repository.
+- Each row has the role `treeitem`, `aria-level` (its depth + 1),
+  `aria-expanded` when it has rows below it, `aria-selected` (true for the
+  selected part), and `aria-current="location"` for the open part.
+
+## The mark between the tree and the map
+
+The map and the tree mark each other (D94). These marks change no
+position.
+
+- The pointer on a box, or the focus of the keyboard on a box: the row of
+  that part takes the look "under the pointer". When the row is hidden, its
+  nearest row that shows takes the dashed look. No row expands and the
+  tree does not scroll.
+- The pointer on a row, or the focus of the keyboard on a row: when the
+  part has a box on the level, that box and its lines take their look
+  "under the pointer" ([The map of a level](/spec/12b-page-map.md)).
+  Else nothing changes on the map.
+- When the page draws again, the part under the pointer keeps these looks.
+
+## The button "Parts"
+
+The button `Parts` in the bar hides or shows the aside with the tree. The
+stage then takes the free width, and the picture fits again
+([The map of a level](/spec/12b-page-map.md)). The browser keeps the
+choice in `localStorage`, under the key `ikarita.tree`, with the value
+`shown` or `hidden`. With no value, or with another value, the tree shows.
+When `localStorage` cannot be used, the tree shows and the choice is not
+kept. The choice is not part of the position (D81). The button has
+`aria-controls` = the aside and `aria-pressed` = true when the tree shows.
+
+# The path
+
+The path is in the bar, after the button `Parts` (D94). It names the open
+part and the parts that contain it, and each name is a link to its level.
+There is no "Back" button: the Escape key goes up one level (D94; see
+[The keys](/spec/12f-page-position-keys.md)). It has the role
+`navigation` and the label `Path`. It takes the free width of the bar.
+
+- At level 1, the path is one text, not a link: the name of the
+  repository, 500 13px, `--quiet`, padding 4 px 2 px. Its tooltip is
+  `Level 1 of the repository`.
+- When a part is open, the items are: the name of the repository, then
+  for each part of the chain from level 1 down to the open part, the sign
+  `›` and the part. The last item is the open part.
+- An item of the path is a button: a 1 px border `--line-bright`,
+  background `--panel`, padding 3 px 8 px, 600 12.5px, `--soft`, one line.
+  A part item has the kind word first (600 9.5px, capitals, letter spacing
+  0.03em, `--quiet`), a space, then its label. Under the pointer:
+  background `--panel-3`, border `--quiet`, text `--text`, underline.
+- The item of the open part: background `--text`, border `--text`, text
+  `--bg` (its kind word `color-mix(in srgb, --bg 72%, --text)`),
+  `aria-current="location"`, no underline, the normal pointer. When a new
+  level comes in, it flashes once: an outline of 2 px `--soft` at 2 px
+  that moves out to 6 px and fades in 450 ms (none with reduced motion).
+- The sign `›` between two items: 15px, `--quiet`, hidden from assistive
+  technology.
+- When the path is too long, each item except the item of the open part
+  becomes narrower and is cut with `…`. The item of the open part is never
+  cut.
+
+| Click on | Result | Tooltip |
+| --- | --- | --- |
+| the name of the repository | goes to level 1, with no part selected and no automatic open (D109) | `Go to level 1` |
+| a part above the open part | opens that part, with no part selected | `Go to this level` |
+| the open part | keeps the level and removes the selection | none |
+
+# Decisions covered
+
+| Decision | Where in this file |
+| --- | --- |
+| D41 | The path |
+| D81 | Expanded rows; The mark between the tree and the map; The button "Parts" |
+| D94 | The tree; The mark between the tree and the map; The path |
+| D102 | A click, a double click and the keys |
+| D107 | The rows (no search) |
+| D109 | A click, a double click and the keys; The path |
+
+# Related
+
+- [The interactive page](/spec/12a-interactive-page.md)
+- [The map of a level](/spec/12b-page-map.md)
+- [The views and the marks](/spec/12c-page-views.md)
+- [The card](/spec/12e-page-card.md)
+- [The position and the keys](/spec/12f-page-position-keys.md)
+- [The core: levels](/spec/07b-core-levels.md)
+- [The core: the change](/spec/07c-core-change.md)

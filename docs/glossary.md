@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-13T00:13:14+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:45:45+09:00" }
 ---
 
 # ikarita
@@ -111,7 +111,8 @@ _Avoid_: Area, cluster, layer, domain
 
 **Description**:
 The text that says what a part does. In v0 it is the doc comment of the part
-in the code.
+in the code. For a Go module it is the doc comment of the package in its
+root folder.
 _Avoid_: Summary, explanation, docstring, documentation
 
 **Data store**:
@@ -121,12 +122,15 @@ _Avoid_: Database (a database is one kind of data store), resource
 
 **Entry point**:
 One place where a request from outside enters a part: a REST route, an MCP
-tool, a CLI command or a Worker handler. An entry point is not a part. It is
+tool, a CLI command, a Worker handler or a desktop command. An entry point
+is not a part. It is
 listed on the part that owns it.
 _Avoid_: Endpoint, handler, door
 
 **Interface type**:
-The family of an entry point: REST, MCP, UTCP or CLI.
+The family of an entry point: REST, MCP, UTCP, CLI, Worker or Desktop.
+"Worker" is for the handlers of a Cloudflare Worker. "Desktop" is for a
+command that the window of a desktop app calls.
 _Avoid_: Protocol, channel
 
 **Tool**:
@@ -247,9 +251,25 @@ The area of a page that shows the content. On the interactive page it
 shows the map.
 _Avoid_: Canvas, viewport, main area
 
+**Top part**:
+The part of level 1 that contains a given part, or the part itself when it
+is on level 1.
+_Avoid_: Root part, owner, unit
+
+**Point**:
+The unit of a length in the picture of a level. The page scales the
+picture, so a point is not always one pixel of the screen.
+_Avoid_: Pixel, unit
+
+**Level of now**:
+The level that a part of now is on. For a part that exists only in the
+compared map, the level of now that contains its box.
+_Avoid_: Current level, live level
+
 **Home**:
-Level 1 of the map, in the structure view, with no part selected. A click
-on the name "ikarita" goes there.
+Where the interactive page starts: level 1 of the map, in the structure
+view, with no part selected. When level 1 has only one code part, that part
+is open. A click on the name "ikarita" goes there.
 _Avoid_: Start page, landing page, dashboard
 
 ## Related
