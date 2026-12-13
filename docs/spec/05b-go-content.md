@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: descriptions, relations and tags"
 description: "How the Go reader of ikarita v0 reads the package doc comments, gives the relations from Go imports, and gives the tags of a Go package."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:54:26+09:00" }
 ---
 
 This file is the second of three files on the Go reader. It specifies the
@@ -45,10 +45,12 @@ itself, with these steps:
    in the order of step 1, joined with one empty line. This is the rule of
    the Go library `go/doc`, so the text is what `go doc` shows. `doc.go`
    has no special place; a package has normally one such file.
-6. The `place` is the file and the first line of the first group that
-   gives text. `lastLine` is in the same file: the line of the last
-   comment line whose text the result keeps (a directive line or an empty
-   line at the end does not count). So when two files give text, `place`
+6. The `place` is the file and the line of the first comment line whose
+   text the result keeps, in the first group that gives text (a directive
+   line, an empty line and a line with only `/*` do not count).
+   `lastLine` is in the same file: the line of the last comment line
+   whose text the result keeps (a directive line or an empty line at the
+   end does not count). So when two files give text, `place`
    and `lastLine` are both those of the first file, in byte order of the
    file name; the text of the second file has no line of its own.
 

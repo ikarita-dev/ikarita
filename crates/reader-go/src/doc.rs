@@ -11,8 +11,9 @@ pub(crate) struct Comment<'a> {
     pub text: &'a str,
 }
 
-/// The doc comment of one file: its text, the first line of its group and
-/// the line of the last comment line whose text it keeps.
+/// The doc comment of one file: its text, the line of the first comment
+/// line whose text it keeps and the line of the last one (not a directive,
+/// not an empty line, not a line with only `/*`).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct FileDoc {
     pub text: String,
@@ -50,7 +51,7 @@ pub(crate) fn file_doc(comments: &[Comment<'_>], package_line: u32) -> Option<Fi
     let text: Vec<&str> = lines.iter().map(|(_, line)| line.as_str()).collect();
     Some(FileDoc {
         text: text.join("\n"),
-        first_line: group.first()?.first_line,
+        first_line: lines.first()?.0,
         last_line,
     })
 }

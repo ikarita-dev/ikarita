@@ -50,6 +50,18 @@ fn the_name_of_each_permitted_call() {
 }
 
 #[test]
+fn go_list_permits_the_call_of_the_go_reader_with_find() {
+    let args = [
+        "list",
+        "-e",
+        "-find",
+        "-json=ImportPath,Name,GoFiles,CgoFiles,IgnoredGoFiles,TestGoFiles,XTestGoFiles",
+        "./...",
+    ];
+    assert_eq!(check(Program::Go, &args), named("go list"));
+}
+
+#[test]
 fn the_manifest_path_of_cargo_metadata_is_given_to_the_runner() {
     for args in [
         &[

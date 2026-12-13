@@ -39,6 +39,9 @@ pub(crate) struct Package {
     pub other: Vec<String>,
     /// The test files.
     pub tests: Vec<String>,
+    /// True when `go` gives none of the five file lists: a folder that
+    /// `go` refuses as a package, for example a name with a space.
+    pub refused: bool,
 }
 
 /// Each Go module of the tree, with its packages. No candidate gives no
@@ -103,6 +106,11 @@ fn keep(
         paths.dedup();
         paths
     };
+    let refused = package.go_files.is_empty()
+        && package.cgo_files.is_empty()
+        && package.ignored_go_files.is_empty()
+        && package.test_go_files.is_empty()
+        && package.x_test_go_files.is_empty();
     let is_test = |name: &&String| name.ends_with("_test.go");
     let built = in_list(&mut package.go_files.iter().chain(&package.cgo_files));
     let other = in_list(
@@ -126,6 +134,7 @@ fn keep(
         built,
         other,
         tests,
+        refused,
     })
 }
 

@@ -76,6 +76,7 @@ fn the_packages_are_a_stream_of_objects_with_seven_fields() {
         [
             "list",
             "-e",
+            "-find",
             "-json=ImportPath,Name,GoFiles,CgoFiles,IgnoredGoFiles,TestGoFiles,XTestGoFiles",
             "./..."
         ]

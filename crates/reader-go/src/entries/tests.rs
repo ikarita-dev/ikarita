@@ -119,3 +119,35 @@ fn each_case_gives_its_entry() {
         ]
     );
 }
+
+#[test]
+fn a_folder_that_go_refuses_gives_its_own_entry_and_not_the_entry_of_build_constraints() {
+    let files: Vec<String> = ["go.mod", "sp ace/a.go", "sp ace/a_test.go", "x.go"]
+        .iter()
+        .map(|path| (*path).to_owned())
+        .collect();
+    let mut root = module(".");
+    root.packages.push(crate::modules::Package {
+        folder: Folder::new("sp ace").expect("folder"),
+        short: "sp ace".to_owned(),
+        import_path: "example.com/m/sp ace".to_owned(),
+        name: String::new(),
+        built: Vec::new(),
+        other: Vec::new(),
+        tests: Vec::new(),
+        refused: true,
+    });
+    let packages = [package(".", &[], &[], &[])];
+    let found = entries(&files, &[root], &packages);
+    let placed: Vec<(String, Option<String>)> = texts(&found)
+        .into_iter()
+        .filter(|(_, place)| place.is_some())
+        .collect();
+    assert_eq!(
+        placed,
+        [(
+            "Go folders that go refuses as packages".to_owned(),
+            Some("sp ace/a.go".to_owned())
+        )]
+    );
+}

@@ -39,9 +39,11 @@ fn a_build_line_then_a_blank_line_is_not_part_of_it() {
 }
 
 #[test]
-fn a_directive_in_the_group_is_dropped_and_the_group_keeps_its_first_line() {
+fn a_directive_in_the_group_is_dropped_and_the_place_is_the_first_line_with_text() {
     let comments = [line(1, "//go:build linux"), line(2, "// Package a b.")];
-    assert_eq!(file_doc(&comments, 3), doc("Package a b.", 1, 2));
+    assert_eq!(file_doc(&comments, 3), doc("Package a b.", 2, 2));
+    let comments = [line(1, "//"), line(2, "// Package a b.")];
+    assert_eq!(file_doc(&comments, 3), doc("Package a b.", 2, 2));
 }
 
 #[test]
@@ -80,7 +82,7 @@ fn a_block_comment_is_split_at_each_line_end() {
     }];
     assert_eq!(
         file_doc(&comments, 8),
-        doc("   Package labels prints.\n\n   One line.", 2, 6)
+        doc("   Package labels prints.\n\n   One line.", 3, 6)
     );
 }
 

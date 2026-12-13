@@ -8,10 +8,13 @@ use serde_json::Value;
 const MODULE: &[&str] = &["list", "-m", "-json"];
 
 /// The arguments of the call for the packages: only the seven fields, so
-/// that no absolute path of the computer is in the output.
+/// that no absolute path of the computer is in the output; `-find`, so that
+/// `go` does not read the sources of the imports, for example of a
+/// `replace` target outside the tree.
 const PACKAGES: &[&str] = &[
     "list",
     "-e",
+    "-find",
     "-json=ImportPath,Name,GoFiles,CgoFiles,IgnoredGoFiles,TestGoFiles,XTestGoFiles",
     "./...",
 ];

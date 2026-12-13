@@ -65,7 +65,8 @@
         "gen.go",
         "macos/probe_darwin.go",
         "sensors.go",
-        "sensors_darwin.go"
+        "sensors_darwin.go",
+        "sp ace/space.go"
       ]
     },
     {
@@ -243,6 +244,13 @@
       "text": "Go code that build constraints exclude for linux/amd64",
       "place": {
         "path": "macos/probe_darwin.go",
+        "line": null
+      }
+    },
+    {
+      "text": "Go folders that go refuses as packages",
+      "place": {
+        "path": "sp ace/space.go",
         "line": null
       }
     },

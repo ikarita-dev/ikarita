@@ -35,6 +35,9 @@ const SYNTAX_ERROR: &str = "files with a syntax error";
 /// The entry of a built file with a second package name.
 const SECOND_NAME: &str = "Go files with a second package name in one folder";
 
+/// The entry of a folder that `go` refuses as a package.
+const REFUSED: &str = "Go folders that go refuses as packages";
+
 /// The entries of the Go reader, when it found at least one Go module.
 pub(crate) fn entries(
     files: &[String],
@@ -73,22 +76,38 @@ pub(crate) fn entries(
             entries.push(entry(SECOND_NAME, Some(Place::file(path))));
         }
     }
-    entries.extend(excluded_folders(files, modules, packages));
+    let refused: HashSet<&str> = modules
+        .iter()
+        .flat_map(|module| &module.packages)
+        .filter(|package| package.refused)
+        .map(|package| package.folder.as_str())
+        .collect();
+    // The first Go file of each refused folder, in byte order.
+    let mut seen: HashSet<&str> = HashSet::new();
+    for path in files {
+        let folder = folder_of(path);
+        if file_name(path).ends_with(".go") && refused.contains(folder) && seen.insert(folder) {
+            entries.push(entry(REFUSED, Some(Place::file(path))));
+        }
+    }
+    entries.extend(excluded_folders(files, modules, packages, &refused));
     entries
 }
 
 /// One entry for each folder of a Go module with a non-test Go file of
-/// the list and no Go package, with its first such file in byte order.
+/// the list and no Go package, with its first such file in byte order. A
+/// folder that `go` refuses has its own entry instead.
 fn excluded_folders(
     files: &[String],
     modules: &[Module],
     packages: &[ReadPackage],
+    refused: &HashSet<&str>,
 ) -> Vec<NotLookedFor> {
     let package_folders: HashSet<&str> = packages
         .iter()
         .filter_map(|package| package.part.folder.as_ref().map(|folder| folder.as_str()))
         .collect();
-    let mut seen: HashSet<&str> = HashSet::new();
+    let mut seen: HashSet<&str> = refused.clone();
     let mut entries = Vec::new();
     for path in files {
         let name = file_name(path);

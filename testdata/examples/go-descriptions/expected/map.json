@@ -122,7 +122,7 @@
           "text": "   Package labels prints the labels of the shelves.\n\n   It prints one line for each shelf.",
           "place": {
             "path": "labels/labels.go",
-            "line": 1
+            "line": 2
           },
           "lastLine": 4
         },
@@ -188,7 +188,7 @@
           "text": "Package stock counts the products in the store room.",
           "place": {
             "path": "stock/stock.go",
-            "line": 1
+            "line": 2
           },
           "lastLine": 2
         },
