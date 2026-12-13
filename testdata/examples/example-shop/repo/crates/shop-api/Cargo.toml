@@ -1,0 +1,18 @@
+[package]
+name = "shop-api"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["json"] }
+shop-core = { path = "../shop-core" }
+shop-notify = { path = "../shop-notify" }
+shop-store = { path = "../shop-store" }
+rmcp = { version = "0.8", features = ["server"] }
+serde = { version = "1", features = ["derive"] }
+worker = { version = "0.6", features = ["http", "axum"] }
+tower-service = "0.3"

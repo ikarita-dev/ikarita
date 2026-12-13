@@ -1,0 +1,9 @@
+[package]
+name = "shop-legacy-export"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+shop-store = { path = "../shop-store" }

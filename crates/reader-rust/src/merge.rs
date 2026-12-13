@@ -34,6 +34,14 @@ struct Module {
     target: usize,
 }
 
+/// The module parts of a crate, and the stable name of each module path
+/// of each target, in the order of the targets.
+#[derive(Debug, Default)]
+pub(crate) struct ModuleParts {
+    pub parts: Vec<PartFact>,
+    pub names: Vec<HashMap<Vec<String>, StableName>>,
+}
+
 /// The module parts of the crate, with the crate key and the stable name
 /// of the crate.
 ///
@@ -44,8 +52,10 @@ pub(crate) fn module_parts(
     key: &CrateKey,
     crate_name: &StableName,
     targets: &[TargetModules],
-) -> Result<Vec<PartFact>, NameError> {
+) -> Result<ModuleParts, NameError> {
     let mut modules: Vec<Module> = Vec::new();
+    // The module of each module path of each target.
+    let mut at_paths: Vec<HashMap<Vec<String>, usize>> = Vec::new();
     // The modules of the earlier targets, by module path.
     let mut by_path: HashMap<Vec<String>, Vec<usize>> = HashMap::new();
     for (index, target) in targets.iter().enumerate() {
@@ -91,6 +101,7 @@ pub(crate) fn module_parts(
                 .or_default()
                 .push(at);
         }
+        at_paths.push(here);
     }
     let names = modules
         .iter()
@@ -99,7 +110,15 @@ pub(crate) fn module_parts(
             StableName::of_module(key, module.suffix.as_deref(), &segments)
         })
         .collect::<Result<Vec<StableName>, NameError>>()?;
-    modules
+    let paths = at_paths
+        .into_iter()
+        .map(|here| {
+            here.into_iter()
+                .filter_map(|(path, at)| names.get(at).map(|name| (path, name.clone())))
+                .collect()
+        })
+        .collect();
+    let parts = modules
         .into_iter()
         .zip(names.iter())
         .map(|(module, name)| {
@@ -115,7 +134,11 @@ pub(crate) fn module_parts(
             part.folder = module.folder.map(|folder| folder_of(&folder)).transpose()?;
             Ok(part)
         })
-        .collect()
+        .collect::<Result<Vec<PartFact>, NameError>>()?;
+    Ok(ModuleParts {
+        parts,
+        names: paths,
+    })
 }
 
 /// A folder of the walk as a folder of the model: the root is `.`.

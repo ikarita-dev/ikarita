@@ -43,12 +43,21 @@ pub(crate) struct Target {
     pub crate_types: Vec<String>,
     pub name: String,
     pub src_path: PathBuf,
+    /// The edition of the target, for the resolution of paths (04c).
+    #[serde(default)]
+    pub edition: String,
 }
 
 #[derive(Debug, Deserialize)]
 pub(crate) struct Dependency {
     pub name: String,
     pub kind: Option<String>,
+    /// The key in `Cargo.toml` when it is not the package name.
+    #[serde(default)]
+    pub rename: Option<String>,
+    /// The folder of a path dependency.
+    #[serde(default)]
+    pub path: Option<PathBuf>,
 }
 
 /// One kept workspace: its root folder, relative to the root of the tree,

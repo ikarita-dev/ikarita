@@ -15,6 +15,7 @@ fn a_crate(normal: &[&str]) -> Crate {
             .iter()
             .map(|name| (*name).to_owned())
             .collect::<BTreeSet<_>>(),
+        path_dependencies: Vec::new(),
     }
 }
 

@@ -52,6 +52,18 @@ pub(crate) struct Crate {
     pub other_files: Vec<String>,
     /// The package names of its normal dependencies.
     pub normal: BTreeSet<String>,
+    /// Its normal dependencies with a path inside the tree, in the order
+    /// of `cargo` (04c).
+    pub path_dependencies: Vec<PathDependency>,
+}
+
+/// A normal dependency with a `path` (04c).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct PathDependency {
+    pub name: String,
+    pub rename: Option<String>,
+    /// The folder of the dependency, relative to the root of the tree.
+    pub folder: String,
 }
 
 /// One target that counts.
@@ -61,6 +73,8 @@ pub(crate) struct CrateTarget {
     pub root: String,
     pub library: bool,
     pub cdylib: bool,
+    /// True for the edition 2015 (04c).
+    pub edition_2015: bool,
 }
 
 /// The crates of the kept workspaces.
@@ -108,6 +122,7 @@ fn crate_of(
                 root,
                 library: true,
                 cdylib: target.crate_types.iter().any(|kind| kind == "cdylib"),
+                edition_2015: target.edition == "2015",
             });
         } else if has(&["bin"]) {
             bins.push(CrateTarget {
@@ -115,6 +130,7 @@ fn crate_of(
                 root,
                 library: false,
                 cdylib: false,
+                edition_2015: target.edition == "2015",
             });
         } else if has(&OTHER_KINDS) {
             other_files.push(root);
@@ -130,6 +146,19 @@ fn crate_of(
         .filter(|dependency| dependency.kind.is_none())
         .map(|dependency| dependency.name.clone())
         .collect();
+    let path_dependencies = package
+        .dependencies
+        .iter()
+        .filter(|dependency| dependency.kind.is_none())
+        .filter_map(|dependency| {
+            let folder = paths.relative(dependency.path.as_deref()?)?;
+            Some(PathDependency {
+                name: dependency.name.clone(),
+                rename: dependency.rename.clone(),
+                folder,
+            })
+        })
+        .collect();
     Some(Crate {
         package: package.name.clone(),
         folder: parent(&manifest),
@@ -139,6 +168,7 @@ fn crate_of(
         targets: library.into_iter().chain(bins).collect(),
         other_files,
         normal,
+        path_dependencies,
     })
 }
 

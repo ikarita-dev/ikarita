@@ -10,6 +10,7 @@ use std::rc::Rc;
 
 use ikarita_model::{NotLookedFor, Place, Span, Text};
 
+use crate::code::ScopeCode;
 use crate::docs::module_description;
 use crate::resolve::{FileContext, module_file};
 use crate::source::{ModItem, SourceFile, Sources};
@@ -39,6 +40,31 @@ pub(crate) struct Occurrence {
     pub description: Option<Text>,
 }
 
+/// One scope of code that the walk visits, with its module path in the
+/// target: the code of a file, or of the body of an inline module.
+pub(crate) struct Scope {
+    pub path: Vec<String>,
+    /// The file that holds the code.
+    pub file: String,
+    source: Rc<SourceFile>,
+    /// The indexes of the inline modules down to the body, as in `Frame`.
+    body: Vec<usize>,
+}
+
+impl Scope {
+    /// The code of the scope.
+    pub(crate) fn code(&self) -> &ScopeCode {
+        let Some((last, above)) = self.body.split_last() else {
+            return &self.source.code;
+        };
+        static EMPTY: std::sync::OnceLock<ScopeCode> = std::sync::OnceLock::new();
+        list(&self.source, above)
+            .get(*last)
+            .and_then(|item| item.body.as_ref())
+            .map_or_else(|| EMPTY.get_or_init(ScopeCode::default), |body| &body.code)
+    }
+}
+
 /// What the walk of the targets of one crate finds.
 pub(crate) struct Walker<'a> {
     files: &'a BTreeSet<String>,
@@ -48,6 +74,9 @@ pub(crate) struct Walker<'a> {
     /// The walked files that are not test files and have a syntax error.
     pub syntax_errors: BTreeSet<String>,
     pub not_looked_for: Vec<NotLookedFor>,
+    /// The scopes of the last target, in the order of the walk; the
+    /// caller takes them after each target.
+    pub scopes: Vec<Scope>,
 }
 
 /// One list of `mod` items to walk: the items of a file, or of the body
@@ -91,7 +120,17 @@ impl<'a> Walker<'a> {
             test_files: BTreeSet::new(),
             syntax_errors: BTreeSet::new(),
             not_looked_for: Vec::new(),
+            scopes: Vec::new(),
         }
+    }
+
+    fn scope(&mut self, path: &[String], file: &str, source: &Rc<SourceFile>, body: &[usize]) {
+        self.scopes.push(Scope {
+            path: path.to_vec(),
+            file: file.to_owned(),
+            source: Rc::clone(source),
+            body: body.to_vec(),
+        });
     }
 
     /// The occurrences of the target with this root file, in the order of
@@ -101,6 +140,7 @@ impl<'a> Walker<'a> {
         if source.syntax_error {
             self.syntax_errors.insert(root.to_owned());
         }
+        self.scope(&[], root, &source, &[]);
         let mut walked: HashSet<String> = HashSet::from([root.to_owned()]);
         let mut chain: Vec<String> = vec![root.to_owned()];
         let mut stack = vec![Frame {
@@ -171,6 +211,9 @@ impl<'a> Walker<'a> {
             }
             let mut inside = frame.body.clone();
             inside.push(at);
+            if !test {
+                self.scope(&path, &frame.context.path, &frame.source, &inside);
+            }
             let mut inline = frame.inline.clone();
             inline.push(path_attribute.unwrap_or_else(|| item.name.clone()));
             return Some(Frame {
@@ -232,6 +275,9 @@ impl<'a> Walker<'a> {
         }
         if source.syntax_error && !test {
             self.syntax_errors.insert(file.clone());
+        }
+        if !test {
+            self.scope(&path, &file, &source, &[]);
         }
         chain.push(file);
         Some(Frame {

@@ -10,6 +10,7 @@ use syn::Attribute;
 use syn::parse::Parser;
 
 use crate::attrs::line;
+use crate::code::ScopeCode;
 use crate::source::{Body, ItemAttrs, ModItem, unraw};
 
 /// The `mod` items of the text, or `None` when it is not a token stream
@@ -89,6 +90,7 @@ fn mod_item(trees: &[TokenTree], before: &Before, top: bool) -> Option<(ModItem,
                 Vec::new()
             },
             last_line: line(group.span_close().end().line),
+            code: ScopeCode::default(),
         }),
         _ => return None,
     };

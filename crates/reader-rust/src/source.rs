@@ -9,6 +9,7 @@ use std::rc::Rc;
 use syn::{Attribute, Item, ItemMod, Visibility};
 
 use crate::attrs::{DocValue, doc_values, is_cfg_test, is_test_item, line, path_value};
+use crate::code::{ScopeCode, scope_code};
 use crate::scan;
 
 /// One Rust file.
@@ -21,6 +22,9 @@ pub(crate) struct SourceFile {
     pub inner_docs: Vec<DocValue>,
     /// The `mod` items of the file, in source order.
     pub items: Vec<ModItem>,
+    /// The code of the file without its inline modules (04c); empty for
+    /// a file with a syntax error, so that it gives no relation.
+    pub code: ScopeCode,
 }
 
 /// One `mod` item.
@@ -69,6 +73,8 @@ pub(crate) struct Body {
     pub items: Vec<ModItem>,
     /// The line of the closing brace.
     pub last_line: u32,
+    /// The code of the body without the inline modules in it (04c).
+    pub code: ScopeCode,
 }
 
 /// The files of one tree, each parsed one time.
@@ -143,11 +149,13 @@ pub(crate) fn parse(bytes: &[u8]) -> SourceFile {
             syntax_error: false,
             inner_docs: doc_values(&file.attrs, true),
             items: items_of(&file.items),
+            code: scope_code(&file.items, true),
         },
         Err(_) => SourceFile {
             syntax_error: true,
             inner_docs: Vec::new(),
             items: scan::mod_items(text).unwrap_or_default(),
+            code: ScopeCode::default(),
         },
     }
 }
@@ -179,6 +187,7 @@ fn mod_item(item: &ItemMod) -> ModItem {
     let body = item.content.as_ref().map(|(brace, items)| Body {
         items: items_of(items),
         last_line: line(brace.span.close().end().line),
+        code: scope_code(items, false),
     });
     ModItem {
         attrs: ItemAttrs::of(&item.attrs),

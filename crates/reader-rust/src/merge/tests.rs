@@ -38,7 +38,9 @@ fn target(name: &str, occurrences: Vec<Occurrence>) -> TargetModules {
 fn parts(targets: &[TargetModules]) -> Vec<(String, String, Vec<String>)> {
     let key = CrateKey::new("shop-cli");
     let crate_name = StableName::of_crate(&key);
-    let made = module_parts(&key, &crate_name, targets).unwrap_or_default();
+    let made = module_parts(&key, &crate_name, targets)
+        .unwrap_or_default()
+        .parts;
     made.into_iter()
         .map(|part| {
             let parent = part.parent.map(|name| name.to_string()).unwrap_or_default();
@@ -110,7 +112,9 @@ fn two_items_with_one_path_in_one_target_are_one_part_with_both_files() {
         ],
     );
     let key = CrateKey::new("shop-os");
-    let made = module_parts(&key, &StableName::of_crate(&key), &[lib]).unwrap_or_default();
+    let made = module_parts(&key, &StableName::of_crate(&key), &[lib])
+        .unwrap_or_default()
+        .parts;
     assert_eq!(made.len(), 2);
     assert_eq!(made[0].own_files, ["src/imp_unix.rs", "src/imp_windows.rs"]);
     assert_eq!(made[0].code, Place::file("src/imp_unix.rs"));
@@ -198,7 +202,8 @@ fn cfg_case(unix_first: bool) -> Vec<(String, Vec<String>)> {
         &[lib, target("c", items)],
     )
     .unwrap_or_default();
-    made.into_iter()
+    made.parts
+        .into_iter()
         .map(|part| (part.name.to_string(), part.own_files))
         .collect()
 }
