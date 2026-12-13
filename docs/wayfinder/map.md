@@ -3,7 +3,8 @@ type: Map
 title: Wayfinder map — the route to the ikarita spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [ikarita, wayfinder, map]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:45:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T10:29:16+09:00" }
+verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
 ## Destination
@@ -68,6 +69,11 @@ readers who know software but do not write code daily.
   Set it in the same edit when the meaning of a file changes.
 - **Log.** In [log.md](/log.md) the newest date is first. A new entry goes
   at the end of the section of its date.
+- **Who made a file.** `generated.by` names the one actor that wrote the
+  current text. The owner's part is `verified` with `human:adusingi`: on
+  each file whose content the owner confirmed (the brief, the decisions,
+  the glossary, this map and the answers of the tickets), and on the spec
+  when the owner accepts it.
 - **Public repository.** Since 2026-12-12 the repository is public at
   `github.com/ikarita-dev/ikarita`, with the branches `main` and
   `development`. The research branches stay local. Do not write private

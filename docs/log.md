@@ -45,6 +45,11 @@
 - The owner confirmed all rules that the lead proposed while the spec was
   drafted (D123–D155), and three new words of the glossary: top part,
   point and level of now.
+- The owner confirmed the content of the brief, the decisions, the
+  glossary, the map and the answers of the tickets. Each of these files
+  now has `verified` with `human:adusingi`. The map notes how the record
+  shows who made a file. The spec gets the same record when the owner
+  accepts it.
 
 ## 2026-12-12
 

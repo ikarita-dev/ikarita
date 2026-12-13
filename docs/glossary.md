@@ -4,6 +4,7 @@ title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
 generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:45:45+09:00" }
+verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
 # ikarita
