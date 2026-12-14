@@ -29,6 +29,13 @@
   macro in the header of a function (`fn f() -> m!{} where impl A: B {
   … }`) cannot make its body an item level; the differential test has
   type macros in each type position of a header (`04b`).
+- The memory of the readers, reworked after measurement on macOS: the
+  Rust patterns take a small summary of each file while the walk holds
+  its tree, so they keep no syntax tree and each file is parsed one time;
+  the Go patterns share at most two sweeps, the first while the reader
+  reads the files, and keep trees up to 1 000 000 tokens; the texts that
+  `proc_macro2` keeps of each parsed file are forgotten; the code of a
+  scope keeps each path one time (`04b`, `04d`, `05a`, `05c`).
 
 ## 2026-12-13
 

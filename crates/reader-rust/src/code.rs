@@ -5,6 +5,9 @@
 //! `extern crate x as y;`. The paths inside attributes, in a visibility
 //! and inside a macro call are not visited, and no test item is visited.
 
+use std::collections::HashMap;
+use std::collections::hash_map::Entry;
+
 use syn::visit::{self, Visit};
 use syn::{
     Attribute, Expr, ExprMethodCall, ImplItem, Item, ItemMod, ItemUse, Lit, Path, TraitItem,
@@ -13,7 +16,7 @@ use syn::{
 
 use ikarita_model::StoreKind;
 
-use crate::attrs::{is_test_item, line};
+use crate::attrs::{impl_item_attrs, is_test_item, item_attrs, line, trait_item_attrs};
 use crate::source::unraw;
 
 /// A path as the text writes it, with the line of its place.
@@ -92,50 +95,60 @@ pub(crate) fn scope_code(items: &[Item], top: bool) -> ScopeCode {
     collector.code
 }
 
+/// The code of one scope as it is collected. The same path, and the same
+/// `use` path with the same alias, is kept one time, with its lowest line:
+/// each copy resolves in the same way, and the facts keep the lowest line
+/// (04b, "The memory of the reader").
 #[derive(Default)]
 struct Collector {
     code: ScopeCode,
+    /// The index of each path in `code.paths`.
+    paths: HashMap<(bool, Vec<String>), usize>,
+    /// The index of each `use` path and alias in `code.uses`.
+    uses: HashMap<(bool, Vec<String>, Option<String>), usize>,
 }
 
-/// The attributes of an item, for the test of a test item.
-pub(crate) fn item_attrs(item: &Item) -> &[Attribute] {
-    match item {
-        Item::Const(item) => &item.attrs,
-        Item::Enum(item) => &item.attrs,
-        Item::ExternCrate(item) => &item.attrs,
-        Item::Fn(item) => &item.attrs,
-        Item::ForeignMod(item) => &item.attrs,
-        Item::Impl(item) => &item.attrs,
-        Item::Macro(item) => &item.attrs,
-        Item::Mod(item) => &item.attrs,
-        Item::Static(item) => &item.attrs,
-        Item::Struct(item) => &item.attrs,
-        Item::Trait(item) => &item.attrs,
-        Item::TraitAlias(item) => &item.attrs,
-        Item::Type(item) => &item.attrs,
-        Item::Union(item) => &item.attrs,
-        Item::Use(item) => &item.attrs,
-        _ => &[],
+impl Collector {
+    fn path(&mut self, path: CodePath) {
+        match self.paths.entry((path.leading_colon, path.segments)) {
+            Entry::Occupied(at) => {
+                if let Some(kept) = self.code.paths.get_mut(*at.get()) {
+                    kept.line = kept.line.min(path.line);
+                }
+            }
+            Entry::Vacant(at) => {
+                let (leading_colon, segments) = at.key().clone();
+                at.insert(self.code.paths.len());
+                self.code.paths.push(CodePath {
+                    leading_colon,
+                    segments,
+                    line: path.line,
+                });
+            }
+        }
     }
-}
 
-pub(crate) fn impl_item_attrs(item: &ImplItem) -> &[Attribute] {
-    match item {
-        ImplItem::Const(item) => &item.attrs,
-        ImplItem::Fn(item) => &item.attrs,
-        ImplItem::Type(item) => &item.attrs,
-        ImplItem::Macro(item) => &item.attrs,
-        _ => &[],
-    }
-}
-
-pub(crate) fn trait_item_attrs(item: &TraitItem) -> &[Attribute] {
-    match item {
-        TraitItem::Const(item) => &item.attrs,
-        TraitItem::Fn(item) => &item.attrs,
-        TraitItem::Type(item) => &item.attrs,
-        TraitItem::Macro(item) => &item.attrs,
-        _ => &[],
+    fn used(&mut self, used: UsePath) {
+        let key = (used.path.leading_colon, used.path.segments, used.alias);
+        match self.uses.entry(key) {
+            Entry::Occupied(at) => {
+                if let Some(kept) = self.code.uses.get_mut(*at.get()) {
+                    kept.path.line = kept.path.line.min(used.path.line);
+                }
+            }
+            Entry::Vacant(at) => {
+                let (leading_colon, segments, alias) = at.key().clone();
+                at.insert(self.code.uses.len());
+                self.code.uses.push(UsePath {
+                    path: CodePath {
+                        leading_colon,
+                        segments,
+                        line: used.path.line,
+                    },
+                    alias,
+                });
+            }
+        }
     }
 }
 
@@ -176,13 +189,16 @@ impl<'ast> Visit<'ast> for Collector {
     }
 
     fn visit_item_use(&mut self, item: &'ast ItemUse) {
-        let mut prefix = Vec::new();
+        let mut paths = Vec::new();
         expand(
             &item.tree,
             item.leading_colon.is_some(),
-            &mut prefix,
-            &mut self.code.uses,
+            &mut Vec::new(),
+            &mut paths,
         );
+        for used in paths {
+            self.used(used);
+        }
     }
 
     fn visit_path(&mut self, path: &'ast Path) {
@@ -193,7 +209,7 @@ impl<'ast> Visit<'ast> for Collector {
                 (None, Some(segment)) => line(segment.ident.span().start().line),
                 (None, None) => 0,
             };
-            self.code.paths.push(CodePath {
+            self.path(CodePath {
                 leading_colon,
                 segments: path
                     .segments

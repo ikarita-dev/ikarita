@@ -6,8 +6,7 @@
 use syn::visit_mut::{self, VisitMut};
 use syn::{Block, File, ItemImpl, ItemMod, ItemTrait, Stmt};
 
-use crate::attrs::is_test_item;
-use crate::code::{impl_item_attrs, item_attrs, trait_item_attrs};
+use crate::attrs::{impl_item_attrs, is_test_item, item_attrs, trait_item_attrs};
 
 /// Removes each test item from the tree.
 pub(crate) fn without_tests(file: &mut File) {

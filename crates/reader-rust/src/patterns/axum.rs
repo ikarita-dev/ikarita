@@ -5,10 +5,10 @@
 use syn::visit::{self, Visit};
 use syn::{Expr, ExprMethodCall};
 
-use ikarita_model::{Budget, Gives, Interface, PatternFound, PatternItem, Place};
+use ikarita_model::{Budget, Gives, Interface, NotLookedFor, PatternItem, Place};
 
 use super::syntax::{line_of, string_of};
-use super::{RustPattern, RustUnit};
+use super::{RustPattern, Step, Summary};
 
 /// The entry of a path or a prefix that is not a string literal.
 pub(crate) const NOT_LITERAL: &str = "Axum routes or prefixes that are not a string literal";
@@ -45,23 +45,26 @@ impl RustPattern for AxumRoute {
         "axum"
     }
 
-    fn find(&self, unit: &RustUnit, budget: &mut Budget) -> PatternFound {
+    fn summary(&self, path: &str, syntax: &syn::File) -> Summary {
+        let mut budget = Budget::default();
         let mut routes = Routes {
-            path: "",
+            path,
             prefix: String::new(),
             literal_prefixes: 0,
-            found: PatternFound::default(),
-            budget,
+            steps: Vec::new(),
+            budget: &mut budget,
             stopped: false,
         };
-        for file in unit.files() {
-            routes.path = file.path;
-            routes.visit_file(&file.syntax);
+        routes.visit_file(syntax);
+        let mut steps = routes.steps;
+        if routes.stopped {
+            steps.push(Step::End);
         }
-        routes.found
+        Summary::Steps(steps)
     }
 }
 
+/// The routes of one file, as the steps of the budget (see `summary`).
 struct Routes<'a> {
     path: &'a str,
     /// The joined prefixes of the `.nest` calls around the code, each
@@ -69,7 +72,7 @@ struct Routes<'a> {
     prefix: String,
     /// How many string literal prefixes are around the code.
     literal_prefixes: usize,
-    found: PatternFound,
+    steps: Vec<Step>,
     budget: &'a mut Budget,
     stopped: bool,
 }
@@ -113,7 +116,10 @@ fn word_of(method: &str) -> Option<&'static str> {
 
 impl Routes<'_> {
     fn entry(&mut self, text: &str, line: u32) {
-        self.found.entry(text, Place::line(self.path, line));
+        self.steps.push(Step::Entry(NotLookedFor {
+            text: text.to_owned(),
+            place: Some(Place::line(self.path, line)),
+        }));
     }
 
     fn route(&mut self, call: &ExprMethodCall) {
@@ -139,10 +145,10 @@ impl Routes<'_> {
                 self.stopped = true;
                 return;
             }
-            self.found.items.push(PatternItem {
+            self.steps.push(Step::Item(PatternItem {
                 label: format!("{word} {full_path}"),
                 place: Place::line(self.path, path_line),
-            });
+            }));
         }
     }
 
@@ -160,6 +166,7 @@ impl Routes<'_> {
                     self.stopped = true;
                     return;
                 }
+                self.steps.push(Step::Bytes(text.len()));
                 self.prefix.push_str(text.strip_suffix('/').unwrap_or(text));
                 self.literal_prefixes += 1;
             }

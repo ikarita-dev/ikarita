@@ -26,7 +26,7 @@ None.
 
 - [module `ikarita-reader-go::patterns::cobra::collect`](collect.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/patterns/cobra/resolve.rs:5`](../../../../../../crates/reader-go/src/patterns/cobra/resolve.rs#L5)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

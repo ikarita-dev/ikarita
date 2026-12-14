@@ -95,8 +95,11 @@ fn a_unit_over_the_limit_gives_the_entry_at_its_first_file() {
         .map(|at| format!("\thttp.HandleFunc(\"/r{at}\", nil)\n"))
         .collect();
     let text = format!("package a\n\nimport \"net/http\"\n\nfunc init() {{\n{routes}}}\n");
-    let unit = unit_of(&[("a/a.go", &text), ("a/b.go", "package a\n")]);
-    let (entry_points, entries) = crate::patterns::apply(&unit);
+    let mut unit = unit_of(&[("a/a.go", &text), ("a/b.go", "package a\n")]);
+    let (entry_points, entries) = {
+        let searches = crate::patterns::Searches::of(&unit);
+        crate::patterns::apply(&mut unit, searches)
+    };
     assert_eq!(entry_points.len(), Budget::ITEMS);
     let texts: Vec<String> = entries
         .iter()

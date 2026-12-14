@@ -10,7 +10,6 @@ use syn::{Attribute, ItemEnum, ItemStruct};
 
 use super::fields::{subcommand_field, variant_kind, vis_line};
 
-use crate::patterns::RustUnit;
 use crate::patterns::syntax::{
     KeyValue, arguments, attr_is, derives, has_word, key_value, line_of,
 };
@@ -87,19 +86,31 @@ pub(crate) struct Items {
     structs: HashMap<String, Vec<usize>>,
 }
 
+/// Adds the structs and the enums of one file, the file at this index of
+/// the unit.
+pub(crate) fn collect_file(items: &mut Vec<Item>, file: usize, syntax: &syn::File) {
+    let mut collector = Collector {
+        file,
+        items: std::mem::take(items),
+    };
+    collector.visit_file(syntax);
+    *items = collector.items;
+}
+
 impl Items {
-    pub(crate) fn of(unit: &RustUnit) -> Self {
-        let mut collector = Collector {
-            file: 0,
-            items: Vec::new(),
-        };
-        for file in unit.files() {
-            collector.file = file.at;
-            collector.visit_file(&file.syntax);
-        }
+    /// The items of each file of the unit, for the tests.
+    #[cfg(test)]
+    pub(crate) fn of(unit: &crate::patterns::RustUnit) -> Self {
+        let mut items = Vec::new();
+        unit.each(|file| collect_file(&mut items, file.at, file.syntax));
+        Items::new(items)
+    }
+
+    /// The items of the crate, in the order of the unit, with their index.
+    pub(crate) fn new(items: Vec<Item>) -> Self {
         let mut enums: HashMap<String, Vec<usize>> = HashMap::new();
         let mut structs: HashMap<String, Vec<usize>> = HashMap::new();
-        for (at, item) in collector.items.iter().enumerate() {
+        for (at, item) in items.iter().enumerate() {
             match item.body {
                 Body::Enum {
                     subcommand: true, ..
@@ -109,7 +120,7 @@ impl Items {
             }
         }
         Items {
-            items: collector.items,
+            items,
             enums,
             structs,
         }

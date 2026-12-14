@@ -33,7 +33,7 @@ None.
 - [module `ikarita-reader-go::patterns::chi`](chi.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/patterns/chi.rs:10`](../../../../../crates/reader-go/src/patterns/chi.rs#L10)
 - [module `ikarita-reader-go::patterns::cobra`](cobra.md) · approximate · 2 relations of parts inside · [`crates/reader-go/src/patterns/cobra/collect.rs:12`](../../../../../crates/reader-go/src/patterns/cobra/collect.rs#L12)
 - [module `ikarita-reader-go::patterns::net_http`](net_http.md) · approximate · `use` line · [`crates/reader-go/src/patterns/net_http.rs:7`](../../../../../crates/reader-go/src/patterns/net_http.rs#L7)
-- [module `ikarita-reader-go::patterns::receiver`](receiver.md) · approximate · `use` line · [`crates/reader-go/src/patterns/receiver.rs:11`](../../../../../crates/reader-go/src/patterns/receiver.rs#L11)
+- [module `ikarita-reader-go::patterns::receiver`](receiver.md) · approximate · `use` line · [`crates/reader-go/src/patterns/receiver.rs:12`](../../../../../crates/reader-go/src/patterns/receiver.rs#L12)
 
 Indirect: 1 more part, through the parts above.
 

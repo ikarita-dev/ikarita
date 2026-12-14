@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:05:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:51:59+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -274,26 +274,48 @@ description comes only from the inner doc attributes of its file.
 ## The memory of the reader
 
 The syntax tree of a file needs much more memory than its text: `syn`
-needs about 120 bytes for each token, so a hostile file of 2.7 MB with
-2 000 000 tokens needs about 800 MB. The peak memory of the reader
-depends on the largest file, not on the sum of the files of a crate:
+needs about 280 bytes for each token, and about 360 while it parses, so a
+hostile file of 3 MB with 2 000 000 tokens needs about 700 MB. The peak
+memory of the reader depends on the largest file, not on the sum of the
+files of a crate:
 
 - The walk of the modules parses one file at a time, takes its facts as
   plain data (its `mod` items, its doc attributes, the code of 04c) and
-  drops its syntax tree.
-- The patterns of a crate (04d) need the syntax trees of all its files.
-  While the reader walks a crate that uses a pattern library, it keeps
-  the trees of the files that it parses, at most **250 000** tokens of
-  them in all (an eighth of the limit of tokens of one file). Each other
-  file is parsed again when a pattern visits it, and its tree is dropped
-  after the visit. A pattern visits the files one at a time; where it
-  needs facts of several files (the subcommand enums of `clap`), it takes
-  a small summary of each file first and then resolves.
+  drops its syntax tree. The code of a scope keeps each path one time,
+  and each `use` path with the same alias one time, with its lowest line:
+  each copy resolves in the same way, and a fact keeps the lowest line
+  (04c). So the facts of a file of many copies of one path stay small.
+- The patterns of a crate (04d) keep no syntax tree. While the reader
+  walks a crate that uses a pattern library, it gives the tree of each
+  file that it parses (without its test items) to each pattern of the
+  crate, and keeps only what the pattern takes from the file: a small
+  **summary**. For most patterns the summary is the list of the steps of
+  the budget of 03c in the order of the file: each item, each entry, and
+  each text that costs bytes (a prefix of `axum`). A summary holds at
+  most what one budget allows, and then an end: the budget of the crate
+  is never larger, so it ends there too, or before. For `clap` the
+  summary is the list of the structs and the enums of the file. After
+  the walk, each pattern finds its items from the summaries of the files
+  in the order of the unit, with the budget of the crate, so the result
+  is the same as from the trees.
+- A file that the walk of another crate parsed before has no summaries
+  for this crate: it is parsed one more time, for all the patterns of
+  the crate together, and its tree is dropped at once. So a file is
+  parsed at most two times, whatever the number of patterns, and in most
+  trees one time.
+- With the feature `span-locations`, `proc_macro2` keeps the text and the
+  line offsets of each file that it parses, for the life of the thread,
+  so they would add up over the files of a tree (and its byte offsets,
+  32-bit numbers, would overflow after 4 GiB of text). The facts of a
+  file and the summaries hold their lines as numbers, so the reader
+  forgets these texts after each parse, when the tree is dropped.
 
-So a crate of 8 hostile files needs about as much memory as one of them
-(a test checks the budget of the kept trees). The cost is time: a file
-past the budget is parsed one more time for each pattern of the crate.
-Real crates are mostly inside the budget.
+So the peak memory is about that of the largest file, for any number of
+files. Tests check that the summaries are taken only for the patterns of
+the crate, that a summary stays within one budget, that the patterns
+give the same result from the summaries, that a file is parsed one time
+for all the patterns, and that the texts of the parsed files do not add
+up.
 
 ## Module parts
 

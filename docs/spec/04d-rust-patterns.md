@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: entry-point patterns"
 description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:51:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:51:59+09:00" }
 ---
 
 This file is the fourth of four files on the Rust reader. It specifies the
@@ -22,6 +22,11 @@ Each pattern is a separate small unit in the reader, with its own example
 - A pattern gets the parsed files of one crate: the root files and the
   module files of the targets that count. It keeps no state between
   crates. Each item that it gives has a label and a place.
+- A pattern takes a small summary of each file while the reader holds
+  its syntax tree for the walk, and then finds its items from the
+  summaries of the files in the order of the unit (04b, "The memory of
+  the reader"). The result is the same as if the pattern read the trees
+  of the files, in the same order.
 - A pattern runs only on a crate that has a normal dependency on its
   library (the column "Needs" below). Reason: the match is on the text,
   and the dependency removes most false matches.
