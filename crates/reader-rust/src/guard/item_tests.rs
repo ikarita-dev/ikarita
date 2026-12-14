@@ -76,7 +76,10 @@ const HEADERS: [(&str, &str); 12] = [
     ("fn f() where m!{}: A, impl B: C { ", " }"),
     ("impl X { fn f() where m!{}: A, impl B: C { ", " } }"),
     ("trait T { fn f() -> m!{} where impl A: B { ", " } }"),
-    ("pub(crate) extern \"C\" fn f() -> m!{} where impl A: B { ", " }"),
+    (
+        "pub(crate) extern \"C\" fn f() -> m!{} where impl A: B { ",
+        " }",
+    ),
     ("fn f() -> a::m!{} where impl A: B { ", " }"),
     ("fn f() -> self::m!{} where impl A: B { ", " }"),
     ("fn f() -> Self!{} where impl A: B { ", " }"),
