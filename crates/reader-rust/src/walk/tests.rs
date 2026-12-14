@@ -195,9 +195,12 @@ fn a_doubling_chain_of_path_files_is_walked_in_linear_time() {
         .iter()
         .map(|(path, text)| (path.as_str(), text.as_str()))
         .collect();
-    let start = std::time::Instant::now();
+    READS.with(|reads| reads.set(0));
     let (found, _, entries) = walk(&texts, "src/f0.rs");
-    assert!(start.elapsed() < std::time::Duration::from_secs(1));
+    // Each file is walked one time: three reads of its list (two items
+    // and its end), not 2^29 walks of the last file.
+    let reads = READS.with(std::cell::Cell::get);
+    assert!(reads <= 3 * 30, "{reads} reads");
     assert_eq!(found.len(), 2 * 29);
     assert_eq!(entries.len(), 29);
 }
