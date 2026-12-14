@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T07:23:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:35:07+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -105,7 +105,14 @@ enforces these rules (D59):
 - It removes the absolute root of the tree from the standard error that it
   returns and from its own messages: each occurrence of the root followed
   by `/`, and of the same root after its symbolic links are resolved (on
-  macOS, `/private/var/…` for `/var/…`). The readers do not do it again.
+  macOS, `/private/var/…` for `/var/…`). It also removes both roots
+  without their first `/`, followed by `/`, at the start of a path (at
+  the start of the text, or after a space, a line end, a quote, a
+  backquote, `(`, `[`, `<` or `=`): `cargo` runs in `/` and prints the
+  path of a manifest from there (` --> tmp/x/Cargo.toml:1:9`). So each
+  path is the path from the root of the repository (`Cargo.toml`,
+  `sub/Cargo.toml`), the same on each computer. The readers do not do it
+  again.
 
 A reader sets no environment variable itself. `cargo` and `go` are tools
 of the language, not readers (D75).

@@ -93,3 +93,33 @@ fn an_excluded_member_with_a_syntax_error_is_a_broken_manifest() {
         "b/Cargo.toml: \"cargo metadata\" refused it. Repair the file, then run the command again.",
     );
 }
+
+#[test]
+fn the_detail_lines_of_cargo_name_the_path_from_the_root() {
+    for path in ["Cargo.toml", "sub/Cargo.toml"] {
+        let repo = TestRepo::new();
+        repo.write(path, "[package");
+        repo.commit_all();
+        let text = repo.run(&["map", "--dry-run"]);
+        let json = repo.run(&["map", "--dry-run", "--json"]);
+        assert_error(
+            &text,
+            &json,
+            "broken-manifest",
+            &format!(
+                "{path}: \"cargo metadata\" refused it. Repair the file, then run the command again."
+            ),
+        );
+        let arrow = text
+            .stderr
+            .lines()
+            .find(|line| line.trim_start().starts_with("-->"))
+            .unwrap_or_else(|| panic!("{}", text.stderr));
+        assert_eq!(
+            arrow.trim_start(),
+            format!("--> {path}:1:9"),
+            "{}",
+            text.stderr
+        );
+    }
+}
