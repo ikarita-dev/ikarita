@@ -33,7 +33,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, path in the code, and 2 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, path in the code, and 3 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, `use` line, path in the code · [`crates/git/Cargo.toml:11`](../../../crates/git/Cargo.toml#L11)
 
 ## Neighbours
@@ -52,7 +52,7 @@ flowchart TB
 
 ## Inside
 
-This level has 5 parts inside, 1 related part outside and 6 relations.
+This level has 6 parts inside, 1 related part outside and 6 relations.
 
 ```mermaid
 flowchart TB
@@ -62,6 +62,7 @@ flowchart TB
     crate__ikarita_exec__call["module call"]
     crate__ikarita_exec__channel["module channel"]
     crate__ikarita_exec__language["module language"]
+    crate__ikarita_exec__regular["module regular"]
     crate__ikarita_exec__strip["module strip"]
   end
   crate__ikarita_exec__arguments -.-> crate__ikarita_model
@@ -78,6 +79,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-exec::language`](ikarita-exec/language.md) · The `CommandRunner` of `cargo` and `go` (03e): the permitted arguments, the search on the PATH, the folder of the tree, the environment, the time limit of 60 seconds, and the removal of the root from the standard error. · uses 5, used by 0
+- [module `ikarita-exec::regular`](ikarita-exec/regular.md) · The read of a small regular file that can be hostile: a symbolic link, a FIFO, a socket or a device at its path is not read, the read never waits, and it stops after the limit. · uses 0, used by 0
 
 ### Row 2
 

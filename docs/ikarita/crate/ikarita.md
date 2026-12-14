@@ -31,7 +31,7 @@ None.
 ## Uses
 
 - [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 10 relations of parts inside · [`Cargo.toml:53`](../../../Cargo.toml#L53)
-- [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 2 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
+- [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 3 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 2 relations of parts inside · [`Cargo.toml:55`](../../../Cargo.toml#L55)
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 20 relations of parts inside · [`Cargo.toml:49`](../../../Cargo.toml#L49)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency · [`Cargo.toml:51`](../../../Cargo.toml#L51)
@@ -50,7 +50,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 15 parts inside, 4 related parts outside and 57 relations.
+This level has 15 parts inside, 4 related parts outside and 58 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -68,7 +68,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `ikarita::skill`](ikarita/skill.md) · The skill (15): the text that tells an agent how to use the tool. · uses 3, used by 1
+- [module `ikarita::skill`](ikarita/skill.md) · The skill (15): the text that tells an agent how to use the tool. · uses 4, used by 1
 - [module `ikarita::write`](ikarita/write.md) · The writing of the map folder (09a, the steps 3, 4 and 6 of the safety rule; 10a, "No partial map"): the new bytes of each map file go to a temporary file in the same folder first; when each of them is written, the tool renames them, deletes the old files, and removes the empty folders. · uses 6, used by 2
 
 ### Row 4

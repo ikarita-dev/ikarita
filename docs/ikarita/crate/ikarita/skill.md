@@ -25,11 +25,12 @@ None.
 
 ## Uses
 
+- [crate `ikarita-exec`](../ikarita-exec.md) · approximate · 1 relation of a part inside · [`src/skill/mark.rs:39`](../../../../src/skill/mark.rs#L39)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`src/skill.rs:13`](../../../../src/skill.rs#L13)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code · [`src/skill.rs:15`](../../../../src/skill.rs#L15)
 - [module `ikarita::write`](write.md) · approximate · 1 relation of a part inside · [`src/skill/install.rs:12`](../../../../src/skill/install.rs#L12)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
@@ -41,12 +42,14 @@ Indirect: 1 more part, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_exec("crate ikarita-exec · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__commands["module commands"]
   crate__ikarita__messages["module messages"]
   crate__ikarita__skill["module skill"]:::this
   crate__ikarita__write["module write"]
   crate__ikarita__commands -.-> crate__ikarita__skill
+  crate__ikarita__skill -.-> crate__ikarita_exec
   crate__ikarita__skill -.-> crate__ikarita_model
   crate__ikarita__skill -.-> crate__ikarita__messages
   crate__ikarita__skill -.-> crate__ikarita__write
@@ -56,10 +59,11 @@ flowchart TB
 
 ## Inside
 
-This level has 2 parts inside, 3 related parts outside and 4 relations.
+This level has 2 parts inside, 4 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_exec("crate ikarita-exec · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__commands["module commands"]:::outside
   crate__ikarita__write["module write"]:::outside
@@ -70,6 +74,7 @@ flowchart TB
   crate__ikarita__commands -.-> crate__ikarita__skill__install
   crate__ikarita__skill__install -.-> crate__ikarita__skill__mark
   crate__ikarita__skill__install -.-> crate__ikarita__write
+  crate__ikarita__skill__mark -.-> crate__ikarita_exec
   crate__ikarita__skill__mark -.-> crate__ikarita_model
   classDef outside stroke-dasharray:4 3
 ```
@@ -82,4 +87,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita::skill::mark`](skill/mark.md) · The mark of the tool in a `SKILL.md` (15, "The header"): the key `<name>-version` inside `metadata`. · uses 1, used by 1
+- [module `ikarita::skill::mark`](skill/mark.md) · The mark of the tool in a `SKILL.md` (15, "The header"): the key `<name>-version` inside `metadata`. · uses 2, used by 1

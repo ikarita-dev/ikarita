@@ -25,7 +25,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/skill/mark.rs:11`](../../../../../src/skill/mark.rs#L11)
+- [crate `ikarita-exec`](../../ikarita-exec.md) · approximate · path in the code · [`src/skill/mark.rs:39`](../../../../../src/skill/mark.rs#L39)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/skill/mark.rs:9`](../../../../../src/skill/mark.rs#L9)
 
 ## Used by
 
@@ -37,10 +38,12 @@ Indirect: 1 more part, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_exec("crate ikarita-exec · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__skill__install["module install"]
   crate__ikarita__skill__mark["module mark"]:::this
   crate__ikarita__skill__install -.-> crate__ikarita__skill__mark
+  crate__ikarita__skill__mark -.-> crate__ikarita_exec
   crate__ikarita__skill__mark -.-> crate__ikarita_model
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
