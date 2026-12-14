@@ -3,7 +3,7 @@
 
 use super::*;
 use crate::guard::tests::{FORMS, hostile};
-use crate::guard::too_deep;
+use crate::guard::{DEPTH, too_deep};
 use crate::source::LIMIT;
 
 /// Walks one root file on the large stack: the number of occurrences, and
@@ -139,4 +139,28 @@ fn the_walk_of_nested_inline_modules_is_linear() {
         large < small * 10,
         "{small:?} for 4 997 levels, {large:?} for 19 990 levels"
     );
+}
+
+#[test]
+fn a_file_that_a_limit_refuses_is_not_a_file_with_a_syntax_error() {
+    // Second audit, item 3: the entry of a file that a limit refuses says
+    // so; a file with a syntax error keeps its own entry.
+    let files: BTreeSet<String> = ["src/lib.rs", "src/deep.rs", "src/large.rs", "src/broken.rs"]
+        .iter()
+        .map(|path| (*path).to_owned())
+        .collect();
+    let deep = format!("fn f() {{ let x = {}a; }}\n", "!".repeat(DEPTH + 1));
+    let large = format!("fn f() {{}}\n{}", " ".repeat(crate::source::LIMIT));
+    let mut sources = Sources::from_texts(&[
+        ("src/lib.rs", "mod deep;\nmod large;\nmod broken;\n"),
+        ("src/deep.rs", &deep),
+        ("src/large.rs", &large),
+        ("src/broken.rs", "fn f() { let = ; }\n"),
+    ]);
+    let mut walker = Walker::new(&files, &mut sources);
+    walker.target("src/lib.rs");
+    let errors: Vec<&str> = walker.syntax_errors.iter().map(String::as_str).collect();
+    assert_eq!(errors, ["src/broken.rs"]);
+    let refused: Vec<&str> = walker.refused.iter().map(String::as_str).collect();
+    assert_eq!(refused, ["src/deep.rs", "src/large.rs"]);
 }

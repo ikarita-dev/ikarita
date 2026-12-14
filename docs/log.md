@@ -17,6 +17,13 @@
   and a map folder that git ignores each have their rule (`02a`, `02d`,
   `03a`, `06a`, `10a`, `10b`, `10d`); the help lists only the commands that
   the binary has; the crate README describes the alpha.
+- The second round of the audit of M1, the readers: the patterns of a Rust
+  crate and of a Go package get one syntax tree at a time, and the kept
+  trees stay within 250 000 tokens (`04b`, `05a`); each `::` of a `use`
+  item counts in the guard; a file that a limit refuses has the entry
+  `files too large or too deeply nested to read` (`02b`, `03a`, `04b`,
+  `04d`, `05a`, `05c`); at an item level the guard count goes back to 0 at
+  the end of an item; the walk of nested inline modules is linear.
 
 ## 2026-12-13
 
