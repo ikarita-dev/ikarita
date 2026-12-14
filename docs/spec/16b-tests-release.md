@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:33:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:24:33+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -67,7 +67,7 @@ runs. The layout of the repository is in
 | Freshness and history | `tests/freshness/`, `tests/history/` | `cargo test` | `cargo`, `git` | `11a`–`11d`, `13a`, `13b` |
 | The share service | `share-service/tests/`, and `tests/share.rs` (`test = false`) | `cargo test --test share` | the above, Node.js, `wrangler`, `worker-build` | `14b`, `14c`, `14e` |
 | The page | `tests/browser/` | `npm test` there | Node.js, Playwright and its browsers, a release build of `ikarita`, `wrangler` | `12a`–`12g`, `14d`, `14e` |
-| The repository | `xtask` | `cargo xtask lines`, `cargo xtask name` | `cargo`, `git` | `16a` |
+| The repository | `xtask` | `cargo xtask lines`, `cargo xtask name`, `cargo xtask readme` | `cargo`, `git` | `16a` |
 
 `cargo test` with no option runs the first four suites. It needs only
 `cargo`, `go` and `git`, which each developer of ikarita has.
@@ -170,7 +170,7 @@ jobs:
 
 | Job | Runner | Steps |
 | --- | --- | --- |
-| `lint` | Linux x86-64 | `cargo fmt --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo xtask lines`; `cargo xtask name`; `cargo deny --workspace check`; `cargo package --workspace --exclude ikarita-share-service --exclude xtask --locked --target-dir target/package-check` (each published package builds from its published form, so each `include_str!` path is inside its package; cargo takes the packaged crates for registry crates of the same version, so after a crate changes it reuses their old build in the target folder and their old unpacked source in `$CARGO_HOME/registry/src/`, in a folder named after the path of the target folder; the CI job uses `target/package-check`, because a fresh runner has neither; `cargo xtask ci` removes `target/package-check` before the step and uses a new subfolder `target/package-check/<unix-nanos>` at each run, so that cargo never reuses an old unpacked source, and it does not touch the cargo cache of the person) |
+| `lint` | Linux x86-64 | `cargo fmt --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo xtask lines`; `cargo xtask name`; `cargo xtask readme`; `cargo deny --workspace check`; `cargo package --workspace --exclude ikarita-share-service --exclude xtask --locked --target-dir target/package-check` (each published package builds from its published form, so each `include_str!` path is inside its package; cargo takes the packaged crates for registry crates of the same version, so after a crate changes it reuses their old build in the target folder and their old unpacked source in `$CARGO_HOME/registry/src/`, in a folder named after the path of the target folder; the CI job uses `target/package-check`, because a fresh runner has neither; `cargo xtask ci` removes `target/package-check` before the step and uses a new subfolder `target/package-check/<unix-nanos>` at each run, so that cargo never reuses an old unpacked source, and it does not touch the cargo cache of the person) |
 | `test` | Linux x86-64, Linux arm64, macOS arm64, macOS x86-64 | `cargo test --locked`, with the Rust of `rust-toolchain.toml`, the Go of `.go-version` and the git of the runner |
 | `git-2.31` | Linux x86-64 | builds git 2.31.8 from source (kept in the cache of the job), puts it first on the `PATH`, and runs the tests of the commands, freshness and history, and the tests of `ikarita-git` (`-p ikarita-git`) |
 | `map` | Linux x86-64 | `cargo build --locked --package ikarita`, then `target/debug/ikarita check`: the committed map of the repository of ikarita is the map of its code, checked with the tool of the same commit (D151) |
@@ -209,7 +209,8 @@ succeeded:
 4. **Tag.** The owner pushes the tag `v<version>` on that commit. The
    workflow `.github/workflows/release.yml` starts. Its steps 5 to 9 run
    in a GitHub environment `release` that the owner approves; it holds the
-   secrets `CLOUDFLARE_API_TOKEN` and `CARGO_REGISTRY_TOKEN`. The workflow
+   one secret `CLOUDFLARE_API_TOKEN`. No token of crates.io is stored
+   (step 8, D158). The workflow
    starts on a tag `v*`, or by hand (`workflow_dispatch`) on a tag. It has
    one input, `service`: the address of the share service that step 7
    checks, default `https://ikarita.dev`. On a push of a tag, the input
@@ -236,8 +237,16 @@ succeeded:
    crates.io is skipped, so the step can run again after a failure. A
    version is "already on crates.io" when the sparse index
    `https://index.crates.io/` lists that version in the file of that
-   crate. After
-   it, `cargo install ikarita --locked --version <version>` works (D108).
+   crate. The step publishes with Trusted Publishing (D158): its job has
+   `permissions: id-token: write`, and the action
+   `rust-lang/crates-io-auth-action`, pinned by its full commit hash,
+   changes the OIDC token of GitHub into a short-lived token of
+   crates.io, which `cargo publish` gets as `CARGO_REGISTRY_TOKEN`. On
+   crates.io, each crate trusts the owner `ikarita-dev`, the repository
+   `ikarita`, the workflow `release.yml` and the environment `release`.
+   The page of `ikarita` on crates.io is `crates-io.md` (D159,
+   [The repository of ikarita](/spec/16a-repository.md)). After it,
+   `cargo install ikarita --locked --version <version>` works (D108).
 9. **Publish the binaries.** The GitHub Release `v<version>` with the four
    archives, `SHA256SUMS` and the attestations (D108).
 
@@ -259,6 +268,8 @@ itself.
 | D108 | The release (crates.io, GitHub Releases, four targets); The CI (`test`) |
 | D119 | The CI (`lint`) |
 | D157 | The release (the form of a version) |
+| D158 | The release (steps 4 and 8: Trusted Publishing) |
+| D159 | The release (step 8); The CI (`lint`: `cargo xtask readme`) |
 
 # Related
 

@@ -1,14 +1,14 @@
 ---
 type: Spec
 title: "ikarita v0 spec — coverage of the decisions"
-description: "Gives, for each decision D1 to D157, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
+description: "Gives, for each decision D1 to D159, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:39:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:25:55+09:00" }
 ---
 
 This file is the last file of the spec (D105). It gives one row for each
-decision of the owner, D1 to D157. A row names the spec file and the
+decision of the owner, D1 to D159. A row names the spec file and the
 section that state the decision as a rule. When a later decision changes
 an earlier one, the row of the earlier one names the later one, and the
 spec follows the later one.
@@ -185,6 +185,8 @@ reviewer see that no decision is missing.
 | D155 | The CI job installs with `cargo install --locked` | [11c](/spec/11c-freshness-ci.md): The CI job file |
 | D156 | The memory on macOS with a hostile repository is a known limit; the readers parse in a child process before M4 | Not specified yet: it needs a change of [03e](/spec/03e-command-runner.md). The work is the issue [The parse in a child process](/issues/01-parse-in-a-child-process.md), milestone M4. |
 | D157 | A version can have a pre-release part; the order of SemVer 2.0 §11 | [11c](/spec/11c-freshness-ci.md): The versions; [16b](/spec/16b-tests-release.md): The release; [10d](/spec/10d-commands-output.md): `tool-older` |
+| D158 | The release publishes to crates.io with Trusted Publishing | [16b](/spec/16b-tests-release.md): The release (steps 4 and 8) |
+| D159 | The page of the crate on crates.io is `crates-io.md` | [16a](/spec/16a-repository.md): The tree of folders; [16b](/spec/16b-tests-release.md): The CI (`lint`), The release (step 8) |
 
 # Decisions covered
 
