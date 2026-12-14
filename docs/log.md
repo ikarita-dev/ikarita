@@ -44,6 +44,7 @@
   `proc_macro2` keeps of each parsed file are forgotten; the code of a
   scope keeps each path one time (`04b`, `04d`, `05a`, `05c`).
 - The owner decided D157 when the first publish on crates.io was prepared: a version of the tool can have a pre-release part and a build part (SemVer 2.0), and the tool orders versions by SemVer 2.0 §11. The first publish is `0.1.0-alpha.1`.
+- When the map version has a pre-release part, the repair of `tool-older` gives `cargo install ikarita --locked --version <map version>`, because `cargo install` with no `--version` never installs a pre-release (`10d`). The coverage of the decisions has D156 and D157 (`18`).
 
 ## 2026-12-13
 

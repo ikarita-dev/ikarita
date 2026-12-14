@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T18:17:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:39:06+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -242,7 +242,7 @@ ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the fil
 
 | Code | Kind | When | Text |
 | --- | --- | --- | --- |
-| `tool-older` | error | the README is newer than the tool (`11c`) | `ikarita: the map was made by ikarita <map version>, and this is ikarita <tool version>. Install ikarita <map version> or later: cargo install ikarita --locked` |
+| `tool-older` | error | the README is newer than the tool (`11c`); `<install>` is `cargo install ikarita --locked`, and when the map version has a pre-release part (D157) `cargo install ikarita --locked --version <map version>`, because `cargo install` with no `--version` never installs a pre-release | `ikarita: the map was made by ikarita <map version>, and this is ikarita <tool version>. Install ikarita <map version> or later: <install>` |
 | `version-unreadable` | error | a header line of the README has the key `x-ikarita-version` (the text anywhere in the line, ASCII letters compared without case), and the key is not one line `x-ikarita-version: "<version>"` (`10b`, `map`, step 2); `<places>` is `line <n> is <line as written>` for each line that has the key, joined with `, ` and, before the last, ` and ` | `ikarita: the version in docs/ikarita/README.md cannot be read exactly: <places>. Write it as one line x-ikarita-version: "<version>", with double quotes and nothing else on the line, then run the command again.` |
 | `map-older` | note (`check`, exit 1) | the README is older than the tool (`11c`) | `ikarita: the map was made by ikarita <map version>, and this is ikarita <tool version>. Run "ikarita map" and commit to update the map.` |
 | `version-raised` | note (`map`) | the map gets the newer version (`11c`) | `ikarita: the map now has the version <tool version> (it had <map version>). The CI job file installs <tool version>.` |

@@ -63,6 +63,12 @@ impl Version {
         };
         Some(Version { numbers, pre })
     }
+
+    /// True when the version has a pre-release part.
+    #[must_use]
+    pub fn is_pre_release(&self) -> bool {
+        !self.pre.is_empty()
+    }
 }
 
 impl Ord for Version {
