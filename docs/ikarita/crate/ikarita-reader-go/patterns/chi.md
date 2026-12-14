@@ -33,7 +33,7 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-go::entries`](../entries.md) · approximate · path in the code · [`crates/reader-go/src/entries.rs:143`](../../../../../crates/reader-go/src/entries.rs#L143)
+- [module `ikarita-reader-go::entries`](../entries.md) · approximate · path in the code · [`crates/reader-go/src/entries.rs:151`](../../../../../crates/reader-go/src/entries.rs#L151)
 
 ## Neighbours
 

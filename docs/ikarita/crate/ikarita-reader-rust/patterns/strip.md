@@ -30,7 +30,7 @@ None.
 
 ## Used by
 
-None at this level.
+- [module `ikarita-reader-rust::patterns::unit`](unit.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/unit.rs:10`](../../../../../crates/reader-rust/src/patterns/unit.rs#L10)
 
 ## Neighbours
 
@@ -39,8 +39,10 @@ flowchart TB
   crate__ikarita_reader_rust__attrs["module attrs"]:::outside
   crate__ikarita_reader_rust__code["module code"]:::outside
   crate__ikarita_reader_rust__patterns__strip["module strip"]:::this
+  crate__ikarita_reader_rust__patterns__unit["module unit"]
   crate__ikarita_reader_rust__patterns__strip -.-> crate__ikarita_reader_rust__attrs
   crate__ikarita_reader_rust__patterns__strip -.-> crate__ikarita_reader_rust__code
+  crate__ikarita_reader_rust__patterns__unit -.-> crate__ikarita_reader_rust__patterns__strip
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
