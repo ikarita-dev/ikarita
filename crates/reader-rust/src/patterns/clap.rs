@@ -9,10 +9,11 @@ pub(crate) mod walk;
 
 use ikarita_model::{Budget, Gives, Interface, PatternFound};
 
+use self::collect::{Item, Items, collect_file};
+use self::walk::walk_items;
 #[cfg(test)]
-use self::walk::Command;
-use self::walk::find_with;
-use super::{RustPattern, RustUnit};
+use self::walk::{Command, find_with};
+use super::{RustFile, RustPattern, RustUnit, Search};
 
 pub(crate) struct ClapCommand;
 
@@ -29,8 +30,30 @@ impl RustPattern for ClapCommand {
         "clap"
     }
 
-    fn find(&self, unit: &RustUnit, budget: &mut Budget) -> PatternFound {
-        find_with(unit, budget).found
+    fn search(&self, budget: Budget) -> Box<dyn Search> {
+        Box::new(ClapSearch {
+            items: Vec::new(),
+            budget,
+        })
+    }
+}
+
+/// The search of the commands of a crate: the structs and the enums of
+/// each file first, then the walk from each root, with no syntax tree.
+struct ClapSearch {
+    items: Vec<Item>,
+    budget: Budget,
+}
+
+impl Search for ClapSearch {
+    fn file(&mut self, file: &RustFile<'_>) {
+        collect_file(&mut self.items, file.at, file.syntax);
+    }
+
+    fn end(self: Box<Self>, unit: &RustUnit) -> (PatternFound, Budget) {
+        let ClapSearch { items, mut budget } = *self;
+        let found = walk_items(unit, Items::new(items), &mut budget).found;
+        (found, budget)
     }
 }
 

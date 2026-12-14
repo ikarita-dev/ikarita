@@ -8,7 +8,7 @@ use syn::{Expr, ExprMethodCall};
 use ikarita_model::{Budget, Gives, Interface, PatternFound, PatternItem, Place};
 
 use super::syntax::{line_of, string_of};
-use super::{RustPattern, RustUnit};
+use super::{RustFile, RustPattern, RustUnit, Search};
 
 /// The entry of a path or a prefix that is not a string literal.
 pub(crate) const NOT_LITERAL: &str = "Axum routes or prefixes that are not a string literal";
@@ -45,20 +45,42 @@ impl RustPattern for AxumRoute {
         "axum"
     }
 
-    fn find(&self, unit: &RustUnit, budget: &mut Budget) -> PatternFound {
-        let mut routes = Routes {
-            path: "",
-            prefix: String::new(),
-            literal_prefixes: 0,
+    fn search(&self, budget: Budget) -> Box<dyn Search> {
+        Box::new(AxumSearch {
             found: PatternFound::default(),
             budget,
             stopped: false,
+        })
+    }
+}
+
+/// The search of the routes of a crate: what it found, its budget, and
+/// whether it stopped at the end of the budget.
+struct AxumSearch {
+    found: PatternFound,
+    budget: Budget,
+    stopped: bool,
+}
+
+impl Search for AxumSearch {
+    fn file(&mut self, file: &RustFile<'_>) {
+        // The prefixes of one file end in it: each `.nest` call is one
+        // expression.
+        let mut routes = Routes {
+            path: file.path,
+            prefix: String::new(),
+            literal_prefixes: 0,
+            found: std::mem::take(&mut self.found),
+            budget: &mut self.budget,
+            stopped: self.stopped,
         };
-        for file in unit.files() {
-            routes.path = file.path;
-            routes.visit_file(&file.syntax);
-        }
-        routes.found
+        routes.visit_file(file.syntax);
+        self.found = routes.found;
+        self.stopped = routes.stopped;
+    }
+
+    fn end(self: Box<Self>, _: &RustUnit) -> (PatternFound, Budget) {
+        (self.found, self.budget)
     }
 }
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:10:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:25:54+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -261,26 +261,31 @@ description comes only from the inner doc attributes of its file.
 ## The memory of the reader
 
 The syntax tree of a file needs much more memory than its text: `syn`
-needs about 120 bytes for each token, so a hostile file of 2.7 MB with
-2 000 000 tokens needs about 800 MB. The peak memory of the reader
-depends on the largest file, not on the sum of the files of a crate:
+needs about 280 bytes for each token, and about 360 while it parses, so a
+hostile file of 3 MB with 2 000 000 tokens needs about 700 MB. The peak
+memory of the reader depends on the largest file, not on the sum of the
+files of a crate:
 
 - The walk of the modules parses one file at a time, takes its facts as
   plain data (its `mod` items, its doc attributes, the code of 04c) and
   drops its syntax tree.
-- The patterns of a crate (04d) need the syntax trees of all its files.
-  While the reader walks a crate that uses a pattern library, it keeps
-  the trees of the files that it parses, at most **250 000** tokens of
-  them in all (an eighth of the limit of tokens of one file). Each other
-  file is parsed again when a pattern visits it, and its tree is dropped
-  after the visit. A pattern visits the files one at a time; where it
-  needs facts of several files (the subcommand enums of `clap`), it takes
-  a small summary of each file first and then resolves.
+- The patterns of a crate (04d) run in **one sweep** over the files of the
+  crate, in the order of the unit: the reader gives each syntax tree to
+  each pattern of the crate while the tree is alive, and then drops it.
+  Where a pattern needs facts of several files (the subcommand enums of
+  `clap`), it takes a small summary of each file in the sweep, and
+  resolves after the sweep, with no syntax tree.
+- While the reader walks a crate that uses a pattern library, it keeps
+  the trees of the files that it parses, at most **1 000 000** tokens of
+  them in all (half of the limit of tokens of one file). A file past the
+  budget is parsed one more time, in the sweep. So a file is parsed at
+  most two times, whatever the number of patterns.
 
-So a crate of 8 hostile files needs about as much memory as one of them
-(a test checks the budget of the kept trees). The cost is time: a file
-past the budget is parsed one more time for each pattern of the crate.
-Real crates are mostly inside the budget.
+So the peak memory is about the kept trees plus one file: at most about
+1.5 times the memory of the largest file, for any number of files. Tests
+check the budget of the kept trees, and that the sweep parses a file one
+time for all the patterns. Real crates stay inside the budget (1 000 000
+tokens are about 4 MB of Rust), so each of their files is parsed one time.
 
 ## Module parts
 

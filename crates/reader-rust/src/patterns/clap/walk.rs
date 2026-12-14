@@ -14,9 +14,14 @@ use crate::patterns::RustUnit;
 pub(crate) const NOT_FOUND: &str = "clap subcommands that the map does not find";
 
 /// The walk of the commands of a unit, with what it found and what it
-/// made.
+/// made, for the tests.
+#[cfg(test)]
 pub(crate) fn find_with<'a>(unit: &'a RustUnit, budget: &'a mut Budget) -> Walk<'a> {
-    let items = Items::of(unit);
+    walk_items(unit, Items::of(unit), budget)
+}
+
+/// The walk of the commands from the items of a unit.
+pub(crate) fn walk_items<'a>(unit: &'a RustUnit, items: Items, budget: &'a mut Budget) -> Walk<'a> {
     let roots: Vec<usize> = items
         .items
         .iter()

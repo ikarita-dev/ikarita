@@ -89,9 +89,11 @@ pub(crate) struct Body {
 }
 
 /// The most tokens of the syntax trees that the reader keeps for the
-/// patterns of one crate (04b, "The memory of the reader"): an eighth of
-/// the largest file. A file past it is parsed again for the patterns.
-pub(crate) const KEEP: usize = guard::TOKENS / 8;
+/// patterns of one crate (04b, "The memory of the reader"): half of the
+/// largest file. Real crates stay inside it, so their files are parsed
+/// one time; a file past it is parsed one more time, in the sweep of the
+/// patterns.
+pub(crate) const KEEP: usize = guard::TOKENS / 2;
 
 /// The files of one tree, each parsed one time for the walk. The syntax
 /// trees of the patterns (04d) are kept only while the reader reads a

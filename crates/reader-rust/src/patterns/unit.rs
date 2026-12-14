@@ -1,10 +1,12 @@
 //! The unit of a Rust pattern (03c, 04d): one crate. Its files give their
 //! syntax trees one at a time: a tree that the reader kept from the walk
-//! of the modules, or else a tree parsed again from the file and dropped
-//! after its visit. So the memory of the patterns depends on the largest
-//! file, not on the sum of the files (04b, "The memory of the reader").
+//! of the modules, or else a tree parsed again from the file. The sweep
+//! of the patterns (`visit`) goes over the files one time and drops each
+//! tree after its visit, so the memory of the patterns depends on the
+//! kept trees and the largest file, not on the sum of the files (04b,
+//! "The memory of the reader").
 
-use std::ops::Deref;
+use std::cell::Cell;
 use std::path::PathBuf;
 
 use super::strip::without_tests;
@@ -18,6 +20,8 @@ pub(crate) struct RustUnit {
     /// in the order of the stable names of their parts, then of their
     /// paths.
     files: Vec<UnitFile>,
+    /// How many times a file of the unit was parsed again.
+    parses: Cell<usize>,
 }
 
 /// One file of a unit, and where its syntax tree comes from.
@@ -30,11 +34,13 @@ pub(crate) struct UnitFile {
 pub(crate) enum Origin {
     /// The tree that the reader kept, without its test items.
     Kept(syn::File),
-    /// The file on the disk: it is parsed again for each visit.
+    /// The file on the disk: it is parsed again for its visit.
     Disk(PathBuf),
     /// A text, for the tests.
     #[cfg(test)]
     Text(String),
+    /// A file that the sweep visited: its tree is gone.
+    Visited,
 }
 
 /// One file of a unit with its syntax tree, without its test items.
@@ -42,61 +48,87 @@ pub(crate) struct RustFile<'a> {
     /// The index of the file in the unit.
     pub at: usize,
     pub path: &'a str,
-    pub syntax: Syntax<'a>,
-}
-
-/// A syntax tree that the unit kept, or one parsed for this visit.
-pub(crate) enum Syntax<'a> {
-    Kept(&'a syn::File),
-    Parsed(syn::File),
-}
-
-impl Deref for Syntax<'_> {
-    type Target = syn::File;
-
-    fn deref(&self) -> &syn::File {
-        match self {
-            Syntax::Kept(syntax) => syntax,
-            Syntax::Parsed(syntax) => syntax,
-        }
-    }
+    pub syntax: &'a syn::File,
 }
 
 impl RustUnit {
     pub(crate) fn new(package: String, files: Vec<UnitFile>) -> Self {
-        RustUnit { package, files }
+        RustUnit {
+            package,
+            files,
+            parses: Cell::new(0),
+        }
     }
 
-    /// The files with their syntax trees, one at a time. A file that does
-    /// not parse again (it changed on the disk) is left out.
-    pub(crate) fn files(&self) -> impl Iterator<Item = RustFile<'_>> {
-        self.files.iter().enumerate().filter_map(|(at, file)| {
-            Some(RustFile {
-                at,
-                path: &file.path,
-                syntax: file.origin.syntax()?,
-            })
-        })
+    /// Each file with its syntax tree, one at a time, in the order of the
+    /// unit; the unit keeps its trees, for the tests of one pattern.
+    #[cfg(test)]
+    pub(crate) fn each(&self, mut each: impl FnMut(&RustFile<'_>)) {
+        for (at, file) in self.files.iter().enumerate() {
+            let parsed;
+            let syntax = match &file.origin {
+                Origin::Kept(syntax) => syntax,
+                other => match self.parse(other) {
+                    Some(syntax) => {
+                        parsed = syntax;
+                        &parsed
+                    }
+                    None => continue,
+                },
+            };
+            let path = file.path.as_str();
+            each(&RustFile { at, path, syntax });
+        }
+    }
+
+    /// The sweep of the patterns: each file with its syntax tree, one at a
+    /// time, in the order of the unit. Each tree is dropped after its
+    /// visit, a kept tree too, so a file is visited one time only.
+    pub(crate) fn visit(&mut self, mut each: impl FnMut(&RustFile<'_>)) {
+        for at in 0..self.files.len() {
+            let Some(file) = self.files.get_mut(at) else {
+                continue;
+            };
+            let origin = std::mem::replace(&mut file.origin, Origin::Visited);
+            let syntax = match origin {
+                Origin::Kept(syntax) => Some(syntax),
+                other => self.parse(&other),
+            };
+            if let Some(syntax) = syntax {
+                let path = self.path(at);
+                each(&RustFile {
+                    at,
+                    path,
+                    syntax: &syntax,
+                });
+            }
+        }
     }
 
     /// The path of the file at the index.
     pub(crate) fn path(&self, at: usize) -> &str {
         self.files.get(at).map_or("", |file| file.path.as_str())
     }
-}
 
-impl Origin {
-    fn syntax(&self) -> Option<Syntax<'_>> {
-        let bytes = match self {
-            Origin::Kept(syntax) => return Some(Syntax::Kept(syntax)),
+    /// How many times a file of the unit was parsed again, for the tests.
+    #[cfg(test)]
+    pub(crate) fn parses(&self) -> usize {
+        self.parses.get()
+    }
+
+    /// The tree of a file that the unit did not keep, parsed again.
+    fn parse(&self, origin: &Origin) -> Option<syn::File> {
+        let bytes = match origin {
             Origin::Disk(full) => std::fs::read(full).ok()?,
             #[cfg(test)]
             Origin::Text(text) => text.clone().into_bytes(),
+            Origin::Kept(_) | Origin::Visited => return None,
         };
+        self.parses.set(self.parses.get() + 1);
         let (_, mut syntax) = parse_full(&bytes);
         if let Some(syntax) = &mut syntax {
             without_tests(syntax);
         }
-        syntax.map(Syntax::Parsed)
+        syntax
     }
 }

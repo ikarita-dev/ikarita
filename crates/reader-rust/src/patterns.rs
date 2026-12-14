@@ -24,7 +24,7 @@ use crate::parts::CrateCode;
 use crate::source::Sources;
 
 pub(crate) use strip::without_tests;
-pub(crate) use unit::{Origin, RustUnit, UnitFile};
+pub(crate) use unit::{Origin, RustFile, RustUnit, UnitFile};
 
 /// One pattern of the Rust reader (03c).
 pub(crate) trait RustPattern: Sync {
@@ -34,9 +34,57 @@ pub(crate) trait RustPattern: Sync {
     fn gives(&self) -> Gives;
     /// The library that turns it on.
     fn library(&self) -> &'static str;
-    /// The items and the entries of one crate. It stops when the budget
-    /// is at its end.
-    fn find(&self, unit: &RustUnit, budget: &mut Budget) -> PatternFound;
+    /// A new search of the pattern in one crate, with its budget.
+    fn search(&self, budget: Budget) -> Box<dyn Search>;
+    /// The items and the entries of one crate, with this pattern alone,
+    /// for the tests. It stops when the budget is at its end.
+    #[cfg(test)]
+    fn find(&self, unit: &RustUnit, budget: &mut Budget) -> PatternFound {
+        let mut search = self.search(std::mem::take(budget));
+        unit.each(|file| search.file(file));
+        let (found, left) = search.end(unit);
+        *budget = left;
+        found
+    }
+}
+
+/// The search of one pattern in one crate. It sees the files of the unit
+/// one at a time, in the order of the unit, while their syntax trees are
+/// alive; then it ends with what it found and what is left of its budget.
+pub(crate) trait Search {
+    fn file(&mut self, file: &RustFile<'_>);
+    fn end(self: Box<Self>, unit: &RustUnit) -> (PatternFound, Budget);
+}
+
+/// What a pattern does with one file on its own: the path, the tree,
+/// what the pattern found so far, and its budget.
+pub(crate) type FileVisit = fn(&str, &syn::File, &mut PatternFound, &mut Budget);
+
+/// The search of a pattern that reads each file on its own.
+pub(crate) struct EachFile {
+    found: PatternFound,
+    budget: Budget,
+    visit: FileVisit,
+}
+
+impl EachFile {
+    pub(crate) fn boxed(budget: Budget, visit: FileVisit) -> Box<dyn Search> {
+        Box::new(EachFile {
+            found: PatternFound::default(),
+            budget,
+            visit,
+        })
+    }
+}
+
+impl Search for EachFile {
+    fn file(&mut self, file: &RustFile<'_>) {
+        (self.visit)(file.path, file.syntax, &mut self.found, &mut self.budget);
+    }
+
+    fn end(self: Box<Self>, _: &RustUnit) -> (PatternFound, Budget) {
+        (self.found, self.budget)
+    }
 }
 
 /// The patterns of the Rust reader, in the order of 04d. A new pattern
@@ -76,13 +124,11 @@ pub(crate) fn apply(
         return Vec::new();
     }
     let owners = owner::Owners::new(parts);
-    let unit = unit(item, code, sources, &owners, parts);
+    let mut unit = unit(item, code, sources, &owners, parts);
     let mut entries = Vec::new();
     let mut listed: Vec<(Place, Listed)> = Vec::new();
     let unit_place = Place::file(parts.first().map_or("", |part| part.code.path.as_str()));
-    for pattern in used {
-        let mut budget = Budget::default();
-        let found = pattern.find(&unit, &mut budget);
+    for (pattern, (found, budget)) in used.iter().zip(search_all(&mut unit, &used)) {
         entries.extend(found.entries);
         entries.extend(budget.entry(pattern.id(), unit_place.clone()));
         listed.extend(found.items.into_iter().map(|item| {
@@ -102,6 +148,29 @@ pub(crate) fn apply(
         }
     }
     entries
+}
+
+/// Runs the patterns on the unit in one sweep over its files: each syntax
+/// tree goes to each pattern while it is alive, then it is dropped (04b,
+/// "The memory of the reader"). So a file is parsed at most one more time
+/// for the patterns, whatever the number of patterns.
+pub(crate) fn search_all(
+    unit: &mut RustUnit,
+    used: &[&dyn RustPattern],
+) -> Vec<(PatternFound, Budget)> {
+    let mut searches: Vec<Box<dyn Search>> = used
+        .iter()
+        .map(|pattern| pattern.search(Budget::default()))
+        .collect();
+    unit.visit(|file| {
+        for search in &mut searches {
+            search.file(file);
+        }
+    });
+    searches
+        .into_iter()
+        .map(|search| search.end(unit))
+        .collect()
 }
 
 /// The unit of the crate: each file of its scopes once, with the origin
@@ -191,3 +260,6 @@ pub(crate) fn lines(found: &PatternFound) -> Vec<String> {
     lines.extend(entries);
     lines
 }
+
+#[cfg(test)]
+mod tests;
