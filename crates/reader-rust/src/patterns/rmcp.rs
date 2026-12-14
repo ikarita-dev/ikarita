@@ -8,7 +8,7 @@ use syn::{Attribute, Ident, ImplItemFn, ItemFn};
 use ikarita_model::{Budget, Gives, Interface, PatternFound, PatternItem, Place};
 
 use super::syntax::{KeyValue, arguments, attr_is, attr_line, key_value};
-use super::{EachFile, RustPattern, Search};
+use super::{RustPattern, Summary};
 use crate::source::unraw;
 
 pub(crate) struct RmcpTool;
@@ -26,16 +26,16 @@ impl RustPattern for RmcpTool {
         "rmcp"
     }
 
-    fn search(&self, budget: Budget) -> Box<dyn Search> {
-        EachFile::boxed(budget, |path, syntax, found, budget| {
-            let mut tools = Tools {
-                path,
-                found: std::mem::take(found),
-                budget,
-            };
-            tools.visit_file(syntax);
-            *found = tools.found;
-        })
+    fn summary(&self, path: &str, syntax: &syn::File) -> Summary {
+        let mut budget = Budget::default();
+        let mut tools = Tools {
+            path,
+            found: PatternFound::default(),
+            budget: &mut budget,
+        };
+        tools.visit_file(syntax);
+        let found = tools.found;
+        Summary::of_items(found, &budget)
     }
 }
 

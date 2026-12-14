@@ -1,6 +1,8 @@
 use ikarita_model::Budget;
 
-use super::{Origin, PATTERNS, RustUnit, UnitFile, lines, search_all, unit_of};
+use super::{
+    Origin, PATTERNS, RustPattern, RustUnit, Step, Summary, UnitFile, lines, search_all, unit_of,
+};
 
 const MAIN: &str = r#"
 use clap::{Parser, Subcommand};
@@ -48,16 +50,22 @@ fn each_file_is_parsed_one_time_for_all_the_patterns() {
 }
 
 #[test]
-fn a_kept_tree_is_not_parsed_again() {
+fn the_summaries_of_the_walk_are_not_parsed_again() {
+    // The reader takes the summaries while it holds the tree of a file for
+    // the walk; then the unit needs no parse at all.
     let files = FILES
         .iter()
         .map(|(path, text)| {
             let (_, syntax) = crate::source::parse_full(text.as_bytes());
             let mut syntax = syntax.expect("the test file parses");
             super::without_tests(&mut syntax);
+            let summaries = PATTERNS
+                .iter()
+                .map(|pattern| pattern.summary(path, &syntax))
+                .collect();
             UnitFile {
                 path: (*path).to_owned(),
-                origin: Origin::Kept(syntax),
+                origin: Origin::Summed(summaries),
             }
         })
         .collect();
@@ -66,4 +74,25 @@ fn a_kept_tree_is_not_parsed_again() {
     assert_eq!(unit.parses(), 0);
     let found: Vec<Vec<String>> = found.iter().map(|(found, _)| lines(found)).collect();
     assert_eq!(found, alone());
+}
+
+#[test]
+fn the_summary_of_a_file_stays_within_one_budget() {
+    // A file with more items than a budget allows: its summary holds at
+    // most the items of one budget and the end, so the summaries of many
+    // such files stay small, and the crate ends at the same item.
+    let text = "#[tool]\nfn f() {}\n".repeat(Budget::ITEMS + 10);
+    let (_, syntax) = crate::source::parse_full(text.as_bytes());
+    let syntax = syntax.expect("the test file parses");
+    let Summary::Steps(steps) = super::rmcp::RmcpTool.summary("src/lib.rs", &syntax) else {
+        panic!("steps");
+    };
+    assert_eq!(steps.len(), Budget::ITEMS + 1);
+    assert!(matches!(steps.last(), Some(Step::End)));
+    let unit = unit_of("x", &[("src/a.rs", &text), ("src/b.rs", &text)]);
+    let mut budget = Budget::default();
+    let found = super::rmcp::RmcpTool.find(&unit, &mut budget);
+    assert_eq!(found.items.len(), Budget::ITEMS);
+    assert!(found.items.iter().all(|item| item.place.path == "src/a.rs"));
+    assert!(budget.is_spent());
 }

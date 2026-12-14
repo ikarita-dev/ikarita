@@ -10,6 +10,7 @@ pub(crate) mod clap;
 mod owner;
 mod rmcp;
 mod strip;
+mod summary;
 mod syntax;
 mod tauri;
 mod unit;
@@ -24,7 +25,8 @@ use crate::parts::CrateCode;
 use crate::source::Sources;
 
 pub(crate) use strip::without_tests;
-pub(crate) use unit::{Origin, RustFile, RustUnit, UnitFile};
+pub(crate) use summary::{Step, Summary, replay};
+pub(crate) use unit::{Origin, RustUnit, UnitFile};
 
 /// One pattern of the Rust reader (03c).
 pub(crate) trait RustPattern: Sync {
@@ -34,56 +36,27 @@ pub(crate) trait RustPattern: Sync {
     fn gives(&self) -> Gives;
     /// The library that turns it on.
     fn library(&self) -> &'static str;
-    /// A new search of the pattern in one crate, with its budget.
-    fn search(&self, budget: Budget) -> Box<dyn Search>;
+    /// What the pattern takes from one file, without its test items: at
+    /// most what one budget allows, so that it stays small.
+    fn summary(&self, path: &str, syntax: &syn::File) -> Summary;
+    /// The items and the entries of one crate, from the summary of each
+    /// file in the order of the unit. It stops when the budget is at its
+    /// end.
+    fn found(
+        &self,
+        _unit: &RustUnit,
+        summaries: Vec<Summary>,
+        budget: &mut Budget,
+    ) -> PatternFound {
+        replay(summaries, budget)
+    }
     /// The items and the entries of one crate, with this pattern alone,
-    /// for the tests. It stops when the budget is at its end.
+    /// for the tests.
     #[cfg(test)]
     fn find(&self, unit: &RustUnit, budget: &mut Budget) -> PatternFound {
-        let mut search = self.search(std::mem::take(budget));
-        unit.each(|file| search.file(file));
-        let (found, left) = search.end(unit);
-        *budget = left;
-        found
-    }
-}
-
-/// The search of one pattern in one crate. It sees the files of the unit
-/// one at a time, in the order of the unit, while their syntax trees are
-/// alive; then it ends with what it found and what is left of its budget.
-pub(crate) trait Search {
-    fn file(&mut self, file: &RustFile<'_>);
-    fn end(self: Box<Self>, unit: &RustUnit) -> (PatternFound, Budget);
-}
-
-/// What a pattern does with one file on its own: the path, the tree,
-/// what the pattern found so far, and its budget.
-pub(crate) type FileVisit = fn(&str, &syn::File, &mut PatternFound, &mut Budget);
-
-/// The search of a pattern that reads each file on its own.
-pub(crate) struct EachFile {
-    found: PatternFound,
-    budget: Budget,
-    visit: FileVisit,
-}
-
-impl EachFile {
-    pub(crate) fn boxed(budget: Budget, visit: FileVisit) -> Box<dyn Search> {
-        Box::new(EachFile {
-            found: PatternFound::default(),
-            budget,
-            visit,
-        })
-    }
-}
-
-impl Search for EachFile {
-    fn file(&mut self, file: &RustFile<'_>) {
-        (self.visit)(file.path, file.syntax, &mut self.found, &mut self.budget);
-    }
-
-    fn end(self: Box<Self>, _: &RustUnit) -> (PatternFound, Budget) {
-        (self.found, self.budget)
+        let mut summaries = Vec::new();
+        unit.each(|file| summaries.push(self.summary(file.path, file.syntax)));
+        self.found(unit, summaries, budget)
     }
 }
 
@@ -98,12 +71,15 @@ pub(crate) const PATTERNS: [&dyn RustPattern; 6] = [
     &askama::AskamaTemplate,
 ];
 
-/// True when the crate has a normal dependency on the library of a
-/// pattern: only then the reader keeps the syntax trees of its files.
-pub(crate) fn uses_a_pattern(item: &Crate) -> bool {
+/// The patterns of the crate: each pattern whose library is a normal
+/// dependency of the crate, in the order of `PATTERNS`. Only for them the
+/// reader takes the summaries of the files of the crate.
+pub(crate) fn used(item: &Crate) -> Vec<&'static dyn RustPattern> {
     PATTERNS
         .iter()
-        .any(|pattern| item.normal.contains(pattern.library()))
+        .copied()
+        .filter(|pattern| item.normal.contains(pattern.library()))
+        .collect()
 }
 
 /// Runs each pattern of the crate's libraries on the crate, and adds each
@@ -115,11 +91,7 @@ pub(crate) fn apply(
     sources: &mut Sources,
     parts: &mut [PartFact],
 ) -> Vec<NotLookedFor> {
-    let used: Vec<&dyn RustPattern> = PATTERNS
-        .iter()
-        .copied()
-        .filter(|pattern| item.normal.contains(pattern.library()))
-        .collect();
+    let used = used(item);
     if used.is_empty() {
         return Vec::new();
     }
@@ -150,31 +122,26 @@ pub(crate) fn apply(
     entries
 }
 
-/// Runs the patterns on the unit in one sweep over its files: each syntax
-/// tree goes to each pattern while it is alive, then it is dropped (04b,
-/// "The memory of the reader"). So a file is parsed at most one more time
-/// for the patterns, whatever the number of patterns.
+/// Runs the patterns on the unit: each pattern finds its items from the
+/// summaries of the files (04b, "The memory of the reader"). A file
+/// without summaries is parsed one more time, for all the patterns.
 pub(crate) fn search_all(
     unit: &mut RustUnit,
     used: &[&dyn RustPattern],
 ) -> Vec<(PatternFound, Budget)> {
-    let mut searches: Vec<Box<dyn Search>> = used
-        .iter()
-        .map(|pattern| pattern.search(Budget::default()))
-        .collect();
-    unit.visit(|file| {
-        for search in &mut searches {
-            search.file(file);
-        }
-    });
-    searches
-        .into_iter()
-        .map(|search| search.end(unit))
+    let lists = unit.summaries(used);
+    used.iter()
+        .zip(lists)
+        .map(|(pattern, summaries)| {
+            let mut budget = Budget::default();
+            let found = pattern.found(unit, summaries, &mut budget);
+            (found, budget)
+        })
         .collect()
 }
 
 /// The unit of the crate: each file of its scopes once, with the origin
-/// of its syntax tree, in the order of the stable names of their parts.
+/// of its summaries, in the order of the stable names of their parts.
 fn unit(
     item: &Crate,
     code: &CrateCode,
@@ -194,7 +161,7 @@ fn unit(
     let owned = owners.owners(&places);
     let mut files: Vec<(&str, UnitFile)> = Vec::new();
     for (path, at) in paths.into_iter().zip(owned) {
-        let Some(origin) = sources.take_syntax(&path) else {
+        let Some(origin) = sources.take_summaries(&path) else {
             continue;
         };
         let name = parts.get(at).map_or("", |part| part.name.as_str());

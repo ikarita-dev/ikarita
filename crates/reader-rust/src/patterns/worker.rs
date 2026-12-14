@@ -8,7 +8,7 @@ use syn::{Attribute, ImplItemFn, ItemFn};
 use ikarita_model::{Budget, Gives, Interface, PatternFound, PatternItem, Place};
 
 use super::syntax::{arguments, attr_is, attr_line, has_word};
-use super::{EachFile, RustPattern, Search};
+use super::{RustPattern, Summary};
 
 /// The handlers that give an entry point.
 const HANDLERS: [&str; 3] = ["fetch", "scheduled", "queue"];
@@ -28,16 +28,16 @@ impl RustPattern for WorkerEvent {
         "worker"
     }
 
-    fn search(&self, budget: Budget) -> Box<dyn Search> {
-        EachFile::boxed(budget, |path, syntax, found, budget| {
-            let mut events = Events {
-                path,
-                found: std::mem::take(found),
-                budget,
-            };
-            events.visit_file(syntax);
-            *found = events.found;
-        })
+    fn summary(&self, path: &str, syntax: &syn::File) -> Summary {
+        let mut budget = Budget::default();
+        let mut events = Events {
+            path,
+            found: PatternFound::default(),
+            budget: &mut budget,
+        };
+        events.visit_file(syntax);
+        let found = events.found;
+        Summary::of_items(found, &budget)
     }
 }
 

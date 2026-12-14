@@ -44,62 +44,35 @@ fn a_file_over_the_limit_is_not_parsed_and_not_scanned() {
 }
 
 #[test]
-fn a_syntax_tree_is_kept_only_while_the_reader_asks_for_it() {
+fn the_summaries_are_taken_only_for_the_patterns_of_the_crate() {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../testdata/examples/rust-pattern-axum-route/repo/crates/api");
     let mut sources = Sources::new(root);
     sources.get("src/lib.rs");
-    assert_eq!(sources.kept(), 0);
-    sources.keep_syntax(true);
+    assert_eq!(sources.summed(), 0);
+    sources.summarize(vec![&crate::patterns::axum::AxumRoute]);
     sources.get("src/routes/mod.rs");
     sources.get("src/routes/admin.rs");
-    assert_eq!(sources.kept(), 2);
-    // A kept tree is taken; a file parsed before is parsed again.
-    assert!(sources.take_syntax("src/routes/mod.rs").is_some());
-    assert!(sources.take_syntax("src/lib.rs").is_some());
-    assert_eq!(sources.kept(), 1);
-    sources.keep_syntax(false);
-    assert_eq!(sources.kept(), 0);
+    assert_eq!(sources.summed(), 2);
+    // The summaries are taken; a file parsed before is parsed again.
+    assert!(matches!(
+        sources.take_summaries("src/routes/mod.rs"),
+        Some(Origin::Summed(summaries)) if summaries.len() == 1
+    ));
+    assert!(matches!(
+        sources.take_summaries("src/lib.rs"),
+        Some(Origin::Disk(_))
+    ));
+    assert_eq!(sources.summed(), 1);
+    sources.summarize(Vec::new());
+    assert_eq!(sources.summed(), 0);
     sources.get("src/routes/orders.rs");
-    assert_eq!(sources.kept(), 0);
+    assert_eq!(sources.summed(), 0);
 }
 
 /// A function with `statements` statements `a;`: two tokens each.
 fn statements(statements: usize) -> String {
     format!("pub fn f() {{ {}}}\n", "a; ".repeat(statements))
-}
-
-#[test]
-fn the_kept_syntax_trees_of_a_crate_stay_within_the_budget() {
-    // Three files of more than half the budget each: the reader keeps the
-    // tree of the first one only, so that the memory of the patterns
-    // depends on the largest file and not on the sum of the files (04b).
-    let text = statements(KEEP / 4 + 100);
-    let mut sources = Sources::new(std::path::PathBuf::from("/nonexistent"));
-    sources.keep_syntax(true);
-    for path in ["src/a.rs", "src/b.rs", "src/c.rs"] {
-        let file = sources.insert_text(path, &text);
-        assert!(!file.syntax_error);
-        assert!(file.tokens > KEEP / 2);
-    }
-    assert_eq!(sources.kept(), 1);
-    assert!(sources.kept_tokens <= KEEP);
-    assert!(matches!(
-        sources.take_syntax("src/a.rs"),
-        Some(Origin::Kept(_))
-    ));
-    // A file past the budget is parsed again from its file.
-    assert!(matches!(
-        sources.take_syntax("src/b.rs"),
-        Some(Origin::Disk(_))
-    ));
-    // Small files are all kept.
-    sources.keep_syntax(true);
-    let small = statements(10);
-    for path in ["src/d.rs", "src/e.rs", "src/f.rs"] {
-        sources.insert_text(path, &small);
-    }
-    assert_eq!(sources.kept(), 3);
 }
 
 /// Where the first span of a fresh parse starts in the texts that
@@ -120,19 +93,18 @@ fn first_span_start() -> usize {
 #[test]
 fn the_texts_of_the_parsed_files_do_not_add_up() {
     // Each parse adds the text of the file to the source map of
-    // `proc_macro2`; the reader forgets them when no syntax tree is alive
-    // (04b, "The memory of the reader").
+    // `proc_macro2`; the reader forgets them after each file, as no
+    // syntax tree stays alive (04b, "The memory of the reader").
     let text = statements(10_000);
     let mut sources = Sources::new(std::path::PathBuf::from("/nonexistent"));
     for path in ["src/a.rs", "src/b.rs", "src/c.rs"] {
         assert!(!sources.insert_text(path, &text).syntax_error);
     }
     assert!(first_span_start() < 100);
-    // While a tree is kept, the texts stay; they go with the kept trees.
-    sources.keep_syntax(true);
+    // The patterns keep summaries, not trees: the texts go after each
+    // file too.
+    sources.summarize(crate::patterns::PATTERNS.to_vec());
     sources.insert_text("src/d.rs", &text);
-    assert_eq!(sources.kept(), 1);
-    assert!(first_span_start() > text.len());
-    sources.keep_syntax(false);
+    assert_eq!(sources.summed(), 1);
     assert!(first_span_start() < 100);
 }

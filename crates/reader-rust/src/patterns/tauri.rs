@@ -8,7 +8,7 @@ use syn::{Attribute, Ident, ImplItemFn, ItemFn, ItemUse};
 use ikarita_model::{Budget, Gives, Interface, PatternFound, PatternItem, Place};
 
 use super::syntax::{attr_is, attr_line};
-use super::{EachFile, RustPattern, Search};
+use super::{RustPattern, Summary};
 use crate::code::expand;
 use crate::source::unraw;
 
@@ -27,18 +27,19 @@ impl RustPattern for TauriCommand {
         "tauri"
     }
 
-    fn search(&self, budget: Budget) -> Box<dyn Search> {
-        EachFile::boxed(budget, |path, syntax, found, budget| {
-            let mut imports = Imports::default();
-            imports.visit_file(syntax);
-            let mut commands = Commands {
-                path,
-                short: imports.command,
-                found,
-                budget,
-            };
-            commands.visit_file(syntax);
-        })
+    fn summary(&self, path: &str, syntax: &syn::File) -> Summary {
+        let mut budget = Budget::default();
+        let mut found = PatternFound::default();
+        let mut imports = Imports::default();
+        imports.visit_file(syntax);
+        let mut commands = Commands {
+            path,
+            short: imports.command,
+            found: &mut found,
+            budget: &mut budget,
+        };
+        commands.visit_file(syntax);
+        Summary::of_items(found, &budget)
     }
 }
 

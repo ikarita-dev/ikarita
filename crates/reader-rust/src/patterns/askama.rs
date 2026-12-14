@@ -8,7 +8,7 @@ use syn::{Attribute, ItemEnum, ItemStruct};
 use ikarita_model::{Budget, Gives, PatternFound, PatternItem, Place};
 
 use super::syntax::{KeyValue, arguments, attr_is, attr_line, derives, key_value};
-use super::{EachFile, RustPattern, Search};
+use super::{RustPattern, Summary};
 
 pub(crate) struct AskamaTemplate;
 
@@ -25,16 +25,16 @@ impl RustPattern for AskamaTemplate {
         "askama"
     }
 
-    fn search(&self, budget: Budget) -> Box<dyn Search> {
-        EachFile::boxed(budget, |path, syntax, found, budget| {
-            let mut templates = Templates {
-                path,
-                found: std::mem::take(found),
-                budget,
-            };
-            templates.visit_file(syntax);
-            *found = templates.found;
-        })
+    fn summary(&self, path: &str, syntax: &syn::File) -> Summary {
+        let mut budget = Budget::default();
+        let mut templates = Templates {
+            path,
+            found: PatternFound::default(),
+            budget: &mut budget,
+        };
+        templates.visit_file(syntax);
+        let found = templates.found;
+        Summary::of_items(found, &budget)
     }
 }
 

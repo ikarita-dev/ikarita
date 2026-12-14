@@ -13,7 +13,7 @@ use syn::{Attribute, Item, ItemMod, Visibility};
 
 use crate::attrs::{DocValue, doc_values, is_cfg_test, is_test_item, line, path_value};
 use crate::code::{ScopeCode, scope_code};
-use crate::patterns::{Origin, without_tests};
+use crate::patterns::{Origin, RustPattern, Summary, without_tests};
 use crate::{guard, scan};
 
 /// One Rust file.
@@ -33,8 +33,6 @@ pub(crate) struct SourceFile {
     /// The code of the file without its inline modules (04c); empty for
     /// a file with a syntax error, so that it gives no relation.
     pub code: Rc<ScopeCode>,
-    /// The tokens of a file that `syn` parsed; 0 for each other file.
-    pub tokens: usize,
 }
 
 /// One `mod` item.
@@ -88,26 +86,18 @@ pub(crate) struct Body {
     pub code: Rc<ScopeCode>,
 }
 
-/// The most tokens of the syntax trees that the reader keeps for the
-/// patterns of one crate (04b, "The memory of the reader"): half of the
-/// largest file. Real crates stay inside it, so their files are parsed
-/// one time; a file past it is parsed one more time, in the sweep of the
-/// patterns.
-pub(crate) const KEEP: usize = guard::TOKENS / 2;
-
-/// The files of one tree, each parsed one time for the walk. The syntax
-/// trees of the patterns (04d) are kept only while the reader reads a
-/// crate that uses a pattern library, at most `KEEP` tokens of them, and
-/// dropped after its patterns ran.
+/// The files of one tree, each parsed one time for the walk. While the
+/// reader walks a crate that uses a pattern library, it gives the syntax
+/// tree of each file that it parses to the patterns of the crate (04d),
+/// and keeps their small summaries, not the tree, until its patterns ran
+/// (04b, "The memory of the reader").
 pub(crate) struct Sources {
     root: PathBuf,
     files: HashMap<String, Rc<SourceFile>>,
-    /// True while the syntax trees of the parsed files are kept.
-    keep: bool,
-    /// The kept syntax trees, without their test items.
-    syntaxes: HashMap<String, syn::File>,
-    /// The tokens of the kept syntax trees.
-    kept_tokens: usize,
+    /// The patterns of the crate that the reader walks.
+    used: Vec<&'static dyn RustPattern>,
+    /// The summaries of the files of the crate, one for each pattern.
+    summaries: HashMap<String, Vec<Summary>>,
 }
 
 impl Sources {
@@ -115,33 +105,30 @@ impl Sources {
         Sources {
             root,
             files: HashMap::new(),
-            keep: false,
-            syntaxes: HashMap::new(),
-            kept_tokens: 0,
+            used: Vec::new(),
+            summaries: HashMap::new(),
         }
     }
 
-    /// Keeps the syntax trees of the files parsed from now on, or not; and
-    /// drops each kept tree.
-    pub(crate) fn keep_syntax(&mut self, keep: bool) {
-        self.keep = keep;
-        self.syntaxes = HashMap::new();
-        self.kept_tokens = 0;
-        forget_spans();
+    /// Takes the summaries of these patterns from the files parsed from
+    /// now on, and drops the summaries taken before.
+    pub(crate) fn summarize(&mut self, used: Vec<&'static dyn RustPattern>) {
+        self.used = used;
+        self.summaries = HashMap::new();
     }
 
-    /// How many syntax trees are kept, for the tests.
+    /// How many files have summaries, for the tests.
     #[cfg(test)]
-    pub(crate) fn kept(&self) -> usize {
-        self.syntaxes.len()
+    pub(crate) fn summed(&self) -> usize {
+        self.summaries.len()
     }
 
-    /// Where the patterns get the syntax tree of a file, without its test
-    /// items: the kept tree, or else the file, which is parsed again at
-    /// each visit. `None` for a file with a syntax error.
-    pub(crate) fn take_syntax(&mut self, path: &str) -> Option<Origin> {
-        if let Some(syntax) = self.syntaxes.remove(path) {
-            return Some(Origin::Kept(syntax));
+    /// Where the patterns get the summaries of a file: the summaries of
+    /// the walk, or else the file, which is parsed one more time. `None`
+    /// for a file with a syntax error.
+    pub(crate) fn take_summaries(&mut self, path: &str) -> Option<Origin> {
+        if let Some(summaries) = self.summaries.remove(path) {
+            return Some(Origin::Summed(summaries));
         }
         if self.get(path).syntax_error {
             return None;
@@ -152,17 +139,12 @@ impl Sources {
     /// Sources made from texts, for the tests: each other file is empty.
     #[cfg(test)]
     pub(crate) fn from_texts(texts: &[(&str, &str)]) -> Self {
-        let files = texts
+        let mut sources = Sources::new(PathBuf::from("/nonexistent"));
+        sources.files = texts
             .iter()
             .map(|(path, text)| ((*path).to_owned(), Rc::new(parse(text.as_bytes()))))
             .collect();
-        Sources {
-            root: PathBuf::from("/nonexistent"),
-            files,
-            keep: false,
-            syntaxes: HashMap::new(),
-            kept_tokens: 0,
-        }
+        sources
     }
 
     /// The parsed file at the path relative to the root. A file that
@@ -187,21 +169,22 @@ impl Sources {
         self.insert(path, parse_full(text.as_bytes()))
     }
 
-    /// Adds a parsed file, and keeps its syntax tree when the reader asks
-    /// for it and the kept trees stay within `KEEP` tokens.
+    /// Adds a parsed file, takes the summaries of the patterns from its
+    /// tree without its test items, and drops the tree.
     fn insert(&mut self, path: &str, parsed: (SourceFile, Option<syn::File>)) -> Rc<SourceFile> {
         let (file, syntax) = parsed;
-        let fits = self.kept_tokens.saturating_add(file.tokens) <= KEEP;
-        if let (true, true, Some(mut syntax)) = (self.keep, fits, syntax) {
+        if let (false, Some(mut syntax)) = (self.used.is_empty(), syntax) {
             without_tests(&mut syntax);
-            self.syntaxes.insert(path.to_owned(), syntax);
-            self.kept_tokens += file.tokens;
+            let summaries = self
+                .used
+                .iter()
+                .map(|pattern| pattern.summary(path, &syntax))
+                .collect();
+            self.summaries.insert(path.to_owned(), summaries);
         }
+        forget_spans();
         let file = Rc::new(file);
         self.files.insert(path.to_owned(), Rc::clone(&file));
-        if self.syntaxes.is_empty() {
-            forget_spans();
-        }
         file
     }
 }
@@ -210,8 +193,9 @@ impl Sources {
 /// `span-locations`, `proc_macro2` keeps the text and the line offsets of
 /// each file that it parses until the end of the thread, so they would
 /// add up over the files of a tree (04b, "The memory of the reader").
-/// The reader calls it only when no syntax tree is alive: the facts of a
-/// file hold their lines as numbers, not as spans.
+/// The reader calls it when no syntax tree is alive: the facts of a file
+/// and the summaries of the patterns hold their lines as numbers, not as
+/// spans.
 pub(crate) fn forget_spans() {
     proc_macro2::extra::invalidate_current_thread_spans();
 }
@@ -282,7 +266,6 @@ pub(crate) fn parse_full(bytes: &[u8]) -> (SourceFile, Option<syn::File>) {
                 inner_docs: doc_values(&file.attrs, true),
                 items: items_of(&file.items),
                 code: Rc::new(scope_code(&file.items, true)),
-                tokens: checked.tokens,
                 refused: false,
             };
             (made, Some(file))

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:32:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:51:59+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -272,32 +272,37 @@ files of a crate:
   and each `use` path with the same alias one time, with its lowest line:
   each copy resolves in the same way, and a fact keeps the lowest line
   (04c). So the facts of a file of many copies of one path stay small.
-- The patterns of a crate (04d) run in **one sweep** over the files of the
-  crate, in the order of the unit: the reader gives each syntax tree to
-  each pattern of the crate while the tree is alive, and then drops it.
-  Where a pattern needs facts of several files (the subcommand enums of
-  `clap`), it takes a small summary of each file in the sweep, and
-  resolves after the sweep, with no syntax tree.
-- While the reader walks a crate that uses a pattern library, it keeps
-  the trees of the files that it parses, at most **1 000 000** tokens of
-  them in all (half of the limit of tokens of one file). A file past the
-  budget is parsed one more time, in the sweep. So a file is parsed at
-  most two times, whatever the number of patterns.
+- The patterns of a crate (04d) keep no syntax tree. While the reader
+  walks a crate that uses a pattern library, it gives the tree of each
+  file that it parses (without its test items) to each pattern of the
+  crate, and keeps only what the pattern takes from the file: a small
+  **summary**. For most patterns the summary is the list of the steps of
+  the budget of 03c in the order of the file: each item, each entry, and
+  each text that costs bytes (a prefix of `axum`). A summary holds at
+  most what one budget allows, and then an end: the budget of the crate
+  is never larger, so it ends there too, or before. For `clap` the
+  summary is the list of the structs and the enums of the file. After
+  the walk, each pattern finds its items from the summaries of the files
+  in the order of the unit, with the budget of the crate, so the result
+  is the same as from the trees.
+- A file that the walk of another crate parsed before has no summaries
+  for this crate: it is parsed one more time, for all the patterns of
+  the crate together, and its tree is dropped at once. So a file is
+  parsed at most two times, whatever the number of patterns, and in most
+  trees one time.
 - With the feature `span-locations`, `proc_macro2` keeps the text and the
   line offsets of each file that it parses, for the life of the thread,
   so they would add up over the files of a tree (and its byte offsets,
   32-bit numbers, would overflow after 4 GiB of text). The facts of a
-  file hold their lines as numbers, so the reader forgets these texts
-  each time no syntax tree is alive: after each file of the walk while it
-  keeps no tree, at the end of each crate, and in the sweep after the
-  visit of the last kept tree.
+  file and the summaries hold their lines as numbers, so the reader
+  forgets these texts after each parse, when the tree is dropped.
 
-So the peak memory is about the kept trees plus one file: at most about
-1.5 times the memory of the largest file, for any number of files. Tests
-check the budget of the kept trees, that the sweep parses a file one
-time for all the patterns, and that the texts of the parsed files do not
-add up. Real crates stay inside the budget (1 000 000
-tokens are about 4 MB of Rust), so each of their files is parsed one time.
+So the peak memory is about that of the largest file, for any number of
+files. Tests check that the summaries are taken only for the patterns of
+the crate, that a summary stays within one budget, that the patterns
+give the same result from the summaries, that a file is parsed one time
+for all the patterns, and that the texts of the parsed files do not add
+up.
 
 ## Module parts
 
