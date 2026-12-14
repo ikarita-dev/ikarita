@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 
 use ikarita_model::NAME;
 
-use super::kept::{keep, old_place};
+use super::kept::{old_place, write_with_kept};
 use super::safe_write::replace_in;
 use super::script::{is_script, script};
 use crate::commands::SetupAction;
@@ -192,9 +192,8 @@ fn hooks_folder(repository: &Repository, output: &mut Output, dry_run: bool) -> 
 }
 
 /// Writes the script of one event: a temporary file in the folder of the
-/// hooks, mode 755, renamed onto the file. First a hook that an earlier
-/// version kept, and a hook of the repository, move to the kept place
-/// (`kept`). Gives the older kept hooks that moved to `<event>.<n>`.
+/// hooks, mode 755, renamed onto the file, after the moves of the kept
+/// hooks (`kept`). Gives the older kept hooks that moved to `<event>.<n>`.
 fn write_hook(
     folder: &Path,
     file: &Path,
@@ -203,15 +202,8 @@ fn write_hook(
     migrate: bool,
     keep_it: bool,
 ) -> std::io::Result<Vec<PathBuf>> {
-    let mut older = Vec::new();
-    if migrate {
-        older.extend(keep(folder, &old_place(folder, event), event)?);
-    }
-    if keep_it {
-        older.extend(keep(folder, file, event)?);
-    }
-    replace_in(folder, file, text, 0o755)?;
-    Ok(older)
+    let write = |folder: &Path, file: &Path, text: &[u8]| replace_in(folder, file, text, 0o755);
+    write_with_kept(folder, file, event, text, migrate, keep_it, &write)
 }
 
 /// Sets the merge setting of the clone (11d) when a value is different,

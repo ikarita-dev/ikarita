@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:23:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T23:23:34+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -127,10 +127,10 @@ lines on standard error do not change. A hook script never gives
 2. Run every git call in the current folder of the hook (the top of the
    worktree). When `GIT_INDEX_FILE` is relative, make it absolute against
    that folder before any other step (fact 1, fact 8).
-3. Stop with no output when the repository does not use ikarita:
-   `docs/ikarita/README.md` does not exist in the working folder, or it
-   has no key `x-ikarita-format` (`11b`). Each event but `post-merge`
-   then deletes the record `ikarita-merge` that a stopped merge left.
+3. Each event but `post-merge` deletes the record `ikarita-merge` that a
+   stopped merge left. Then stop with no output when the repository does
+   not use ikarita: `docs/ikarita/README.md` does not exist in the
+   working folder, or it has no key `x-ikarita-format` (`11b`).
 4. Read `x-ikarita-version` of `docs/ikarita/README.md` (in `post-commit`
    and `post-merge` only when there is a commit to replace). When the tool
    is older, stop with the failure line of `tool-older`; when the key is
@@ -310,7 +310,7 @@ the warning `foreign-file` of `10d`:
 | `git commit --no-verify` | post-commit (nothing to do) | no | The guard; the next normal commit repairs it |
 | `git merge`, fast-forward (also `git pull`) | post-merge (nothing to do) | as the commit of the other branch | The guard checked that commit |
 | `git merge` with no conflict, `--no-ff` or two parents (also `git pull`) | pre-merge-commit, post-merge replaces the merge commit (D120) | yes | — |
-| `git merge --no-verify` | post-merge (no record) | no | The guard |
+| `git merge --no-verify` | post-merge (no record; with an old record of the same merge, it replaces the commit, and the map is right: the tree is the same merge) | no (a known case: yes) | The guard |
 | A merge with a conflict, resolved, then `git commit` | pre-commit, post-commit | yes | — |
 | `git merge --no-commit` or `--squash`, then `git commit` | pre-commit, post-commit | yes | — |
 | `git cherry-pick <one>`, `git revert <one>` | post-commit replaces the commit (D120) | yes | — |

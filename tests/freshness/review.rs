@@ -258,3 +258,55 @@ fn the_merge_of_a_signed_tag_is_not_replaced() {
         )
     );
 }
+
+#[test]
+fn a_kept_link_to_another_kept_hook_still_dispatches() {
+    let fresh = Fresh::bare();
+    let hooks = fresh.root().join(".git/hooks");
+    write_script(
+        &hooks.join("pre-commit"),
+        "echo \"dispatch $(basename \"$0\")\" >&2",
+    );
+    symlink("pre-commit", hooks.join("post-merge")).expect("a link");
+    assert_eq!(fresh.tool(&["map"]).code, Some(0));
+    let kept = hooks.join("before-ikarita/post-merge");
+    assert_eq!(
+        fs::read_link(&kept).expect("a link"),
+        std::path::Path::new("pre-commit")
+    );
+    fresh.commit("map");
+    fresh.git(&["checkout", "-q", "-b", "side"]);
+    fresh.repo.write("notes.txt", "a note\n");
+    fresh.commit("notes");
+    fresh.git(&["checkout", "-q", "main"]);
+    let ran = fresh.git_ran(&["merge", "-q", "side"]);
+    assert_eq!(ran.code, Some(0), "{ran:?}");
+    assert!(ran.stderr.contains("dispatch post-merge"), "{}", ran.stderr);
+}
+
+#[test]
+fn a_stale_record_is_deleted_also_where_ikarita_is_not_used() {
+    let fresh = Fresh::bare();
+    let record = fresh.root().join(".git/ikarita-merge");
+    fs::write(&record, "a b c\n").expect("a record");
+    let ran = fresh.tool(&["hook", "pre-commit"]);
+    assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), ""));
+    assert!(!record.exists());
+}
+
+#[test]
+fn an_identical_broken_link_makes_no_older_copy() {
+    let fresh = Fresh::bare();
+    let hooks = fresh.root().join(".git/hooks");
+    symlink("missing-dispatch", hooks.join("pre-commit")).expect("a link");
+    assert_eq!(fresh.tool(&["map"]).code, Some(0));
+    symlink("missing-dispatch", hooks.join("pre-commit.new")).expect("a link");
+    fs::rename(hooks.join("pre-commit.new"), hooks.join("pre-commit")).expect("a rename");
+    let ran = fresh.tool(&["check"]);
+    assert!(!ran.stderr.contains("older hook"), "{}", ran.stderr);
+    assert!(fs::symlink_metadata(hooks.join("before-ikarita/pre-commit.1")).is_err());
+    assert_eq!(
+        fs::read_link(hooks.join("before-ikarita/pre-commit")).expect("a link"),
+        std::path::Path::new("../missing-dispatch")
+    );
+}

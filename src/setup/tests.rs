@@ -99,3 +99,36 @@ fn the_go_mod_with_the_highest_version() {
     assert_eq!(go_mod_of(&folder, &map).as_deref(), Some("b/go.mod"));
     let _ = std::fs::remove_dir_all(&folder);
 }
+
+#[test]
+fn a_failed_write_of_the_script_moves_the_kept_hook_back() {
+    use super::kept::write_with_kept;
+    use std::os::unix::fs::symlink;
+    let hooks = std::env::temp_dir().join(format!("setup-kept-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&hooks);
+    std::fs::create_dir_all(&hooks).expect("a folder");
+    let fail = |_: &Path, _: &Path, _: &[u8]| -> std::io::Result<()> {
+        Err(std::io::Error::other("injected"))
+    };
+    // A regular hook of the repository.
+    std::fs::write(hooks.join("pre-commit"), "#!/bin/sh\nexit 1\n").expect("a hook");
+    let file = hooks.join("pre-commit");
+    let result = write_with_kept(&hooks, &file, "pre-commit", b"script", false, true, &fail);
+    assert!(result.is_err());
+    assert_eq!(
+        std::fs::read_to_string(&file).expect("the hook is back"),
+        "#!/bin/sh\nexit 1\n"
+    );
+    assert!(std::fs::symlink_metadata(hooks.join("before-ikarita/pre-commit")).is_err());
+    // A link of the repository comes back as the same link.
+    symlink("dispatch", hooks.join("post-merge")).expect("a link");
+    let file = hooks.join("post-merge");
+    let result = write_with_kept(&hooks, &file, "post-merge", b"script", false, true, &fail);
+    assert!(result.is_err());
+    assert_eq!(
+        std::fs::read_link(&file).expect("the link is back"),
+        Path::new("dispatch")
+    );
+    assert!(std::fs::symlink_metadata(hooks.join("before-ikarita/post-merge")).is_err());
+    let _ = std::fs::remove_dir_all(&hooks);
+}

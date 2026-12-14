@@ -6,7 +6,7 @@
 
 pub mod ci_job;
 mod install;
-mod kept;
+pub mod kept;
 mod probe;
 pub mod safe_write;
 pub mod script;

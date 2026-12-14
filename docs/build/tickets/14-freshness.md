@@ -7,7 +7,7 @@ x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["13"]
 x-ikarita-milestone: "M2"
 tags: [ikarita, build, m2]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:23:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T23:23:34+09:00" }
 ---
 
 ## Question
@@ -93,6 +93,12 @@ milestone branch `feat/m2-freshness-skill`), for the review of the lead.
   that `commit-tree` drops (`mergetag`) is not replaced; the export
   compares real paths; the repair after `git commit <paths>` ignores an
   untracked file; `tool-older` is one line for each commit.
+- The re-review found four more, each fixed test first: a kept link to
+  another event's hook names the kept copy; the stale record is deleted
+  also where ikarita is not used; links compare by their text; a failed
+  write of the script moves the kept hook back. A merge with
+  `--no-verify` and an old record of the same merge is a known case in
+  the table of `11a` (the map is right).
 
 ## Related
 

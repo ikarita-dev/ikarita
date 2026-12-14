@@ -81,16 +81,16 @@ pub fn run_event(
     };
     let repository = Repository::open(run.folder, &env)?;
     let root = repository.root.clone();
-    if !uses_tool(&root) {
-        return Ok(());
-    }
-    let git = repository.git();
-    let git_error = |error| Failure::Map(of_git(&error));
     if event != "post-merge" {
         // A record that a merge left when it stopped after
         // pre-merge-commit is stale: no post-merge may use it (D120).
         let _ = fs::remove_file(merge_record(&repository)?);
     }
+    if !uses_tool(&root) {
+        return Ok(());
+    }
+    let git = repository.git();
+    let git_error = |error| Failure::Map(of_git(&error));
     match event {
         "pre-commit" => {
             let raised = version_rule(&root, run.version)?;

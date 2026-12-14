@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:23:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T23:23:34+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -110,14 +110,20 @@ exit 0
    3. Else `F` is a hook of the repository: move it to the kept place
       `H/before-ikarita/<event>` (make the folder). A file keeps its mode;
       a symbolic link stays a link to the same target (a relative target
-      gets `../`). When the kept place holds a hook with other bytes (a
-      hook manager wrote its hook again), that older hook first moves to
+      gets `../`; a link to the hook of one of the four events, or to its
+      old kept place, names the kept copy `<event>` in the same folder,
+      because the script of ikarita now has that place). When the kept place holds a hook with other bytes (a
+      hook manager wrote its hook again; two links compare by their text,
+      also a broken link), that older hook first moves to
       `H/before-ikarita/<event>.<n>`, the first free `n` from 1, which
       does not run, with the line `hook-kept-older`. Nothing is deleted.
       Then write the script.
    4. A hook at `H/<event>.before-ikarita` (the place of an earlier
       version) moves to the kept place by the same rule, and the script
       is written again.
+   When a move or the write of the script fails, each move of that event
+   is taken back (the hook of the repository is at `F` again), and the
+   warning `hooks-not-installed` follows.
    Each write goes to a temporary file in `H`, gets mode 755, and is
    renamed onto `F`. The tool never changes the `.sample` files.
 4. Set the merge setting when a value is different:
