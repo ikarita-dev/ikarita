@@ -41,6 +41,16 @@ open question of the wayfinder map.
 
 * [Audit of milestone M1 — 2026-12-13](/audit/2026-12-13-m1-audit.md) - The findings of the audit of milestone M1 of ikarita (the commands map and check) at commit 8773adf, before the first publish: four critical, four major and ten minor findings, each with its proof and a proposal for the fix.
 
+## Open issues
+
+The known defects and limits that are not fixed yet, each with the milestone in which to settle it. Read them at the start of that milestone.
+
+* [The parse in a child process (D156)](/issues/01-parse-in-a-child-process.md) - On macOS, a hostile repository still makes the tool use some gigabytes of memory. The owner decided (D156) that the readers parse in a child process before the share service is built. Settle it in milestone M4.
+* [Many different paths in a hostile file make the facts add up](/issues/02-many-paths-in-a-hostile-file.md) - A hostile Rust file with a very large number of different paths makes the reader keep one fact for each path, so the memory grows with the input. Settle it in milestone M4, with the parse in a child process.
+* [A very large flat function is refused](/issues/03-large-flat-function-is-refused.md) - The guard of the Rust reader refuses a file with about 20,000 match arms, 20,000 functions inside one function or 6,666 else-if branches, although it is not deeply nested. Decide before the release (milestone M5): fix or accept.
+* [A submodule at Docs in another letter case is not seen](/issues/04-submodule-docs-in-another-letter-case.md) - On a disk that ignores the letter case, a submodule at Docs that is not checked out does not block the map: ikarita map writes into its folder. Rare. Decide before the release (milestone M5): fix or accept.
+* [The error root-not-utf8 has no test on macOS](/issues/05-root-not-utf8-on-macos.md) - The test of a repository root whose name is not UTF-8 runs only on Linux. Closed with no work: macOS refuses such a name, and the code is the same on each system.
+
 ## History
 
 See [log.md](/log.md).
