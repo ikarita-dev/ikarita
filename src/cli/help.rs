@@ -14,6 +14,7 @@ pub fn help(topic: Topic, version: &str) -> String {
         Topic::Tool => tool(version),
         Topic::Map => map(),
         Topic::Check => check(),
+        Topic::Skill => skill(),
     }
 }
 
@@ -95,6 +96,34 @@ could not run.
 Examples:
   {NAME} check
   {NAME} check --json
+"
+    )
+}
+
+fn skill() -> String {
+    format!(
+        "\
+Install the skill that tells an agent how to use {NAME}.
+
+Usage: {NAME} skill [--dir <folder>] [--print] [--json]
+
+Writes the skill text inside this binary, one time for you, not for each
+repository: to ~/.claude/skills/{NAME}/SKILL.md when ~/.claude exists,
+and to ~/.agents/skills/{NAME}/SKILL.md. It replaces only a skill that
+{NAME} installed. It needs no git repository.
+
+Options:
+  --dir <folder>   Write only <folder>/{NAME}/SKILL.md
+  --print          Print the skill text; install nothing
+  --json           Print the result as one JSON document
+  -h, --help       Show this help
+
+Exit codes: 0 the skill is installed or already current, 2 an error.
+
+Examples:
+  {NAME} skill
+  {NAME} skill --dir ~/.config/example-tool/skills
+  {NAME} skill --print
 "
     )
 }

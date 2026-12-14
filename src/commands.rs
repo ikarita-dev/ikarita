@@ -4,6 +4,7 @@
 
 pub mod check;
 pub mod map;
+pub mod skill;
 
 use std::ffi::OsString;
 use std::fs;

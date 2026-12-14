@@ -1,0 +1,93 @@
+---
+name: {{NAME}}
+description: Read and keep the {{NAME}} map of a repository. Use in a repository that has docs/{{NAME}}/ before you change code, to see what the change can break; when the map says "No description in the code."; when git reports a merge conflict in docs/{{NAME}}/; when the CI check of the map fails; when {{NAME}} warns that a git hook does not run it.
+license: MIT OR Apache-2.0
+metadata:
+  {{NAME}}-version: "{{VERSION}}"
+---
+
+# {{NAME}}
+
+`docs/{{NAME}}/` is the map of the architecture of this repository. The tool
+`{{NAME}}` writes it from the code. A git hook writes it again at each
+commit, and CI runs `{{NAME}} check`. So the map is the map of the code of
+the last commit. It does not show changes that are not committed.
+
+## Before you change code
+
+1. Read `docs/{{NAME}}/README.md`. It shows the top parts of the repository,
+   the parts with no description, and "What the map did not look for".
+2. Read the page of each part that you will change. Follow the links of
+   the path and of "Inside" to find it.
+3. Read "Used by" on each of these pages. These parts use the part, so your
+   change can break them. Check them after your change. "Indirect" gives
+   the number of parts that use it through other parts.
+4. Read "What the map did not look for". The map shows only the relations
+   that it looks for. Two parts with no line between them can still be
+   related, for example by a call over the network.
+5. An `approximate` relation comes from a parse of the text, with no
+   type-check. An `exact` relation comes from a Cargo dependency, a Go
+   import or a binding name.
+6. When you need the data as JSON, run `{{NAME}} map --json --dry-run`. It
+   writes no file. The key `data` inside `map` holds the parts and the
+   relations.
+
+## Write a missing description
+
+A part with no doc comment says "No description in the code.". The
+section "Descriptions" of the README lists each such part with its file.
+Write the description in the code, as a doc comment:
+
+- Crate: a `//!` comment at the top of the file on the line "Code" of its
+  page (`src/lib.rs` or `src/main.rs`). The `description` in `Cargo.toml`
+  also counts.
+- Rust module: a `//!` comment at the top of its file. For a module
+  written inside a file (`mod name { … }`), the `//!` lines go first
+  inside its braces.
+- Go package: a comment directly above `package name`, with no empty line
+  between. It starts with `// Package name`. Put it in one file of the
+  package only, best in `doc.go`.
+- Go module: the description is the comment of the Go package in the
+  folder of `go.mod`. When that folder has no `.go` file, add `doc.go`
+  there with only the comment and the package clause:
+
+  ```go
+  // Package fleet syncs the stock of each depot with the supplier.
+  package fleet
+  ```
+
+  The package name is the last element of the module path, without a
+  version element such as `v2`, in lower case, with only letters and
+  digits. This adds one Go package to the map. Then run `go build .` in
+  that folder. When the folder has `.go` files but no package (only test
+  files, or files that a build constraint excludes), do not add
+  `doc.go`. Tell the person.
+
+The first sentence must stand alone. It says what the part does, for a
+developer. The box on the map shows only this sentence. Read the code
+first, and write what the code does now. Add more sentences only when
+they help. Commit the comment as a normal change, so that a person can
+review it. The hook then updates the map.
+
+## The map folder
+
+- `{{NAME}}` owns `docs/{{NAME}}/`. Change the code, and the tool changes
+  the map. Never edit or add a file in that folder by hand.
+- A commit updates the map. You do not need to run `{{NAME}} map` before a
+  commit.
+- After a merge conflict in `docs/{{NAME}}/`: resolve the conflicts in the
+  code, run `{{NAME}} map`, then `git commit`. `{{NAME}} map` marks the
+  conflicts in `docs/{{NAME}}/` as resolved.
+- When CI says that the map is not current, or after a rebase, run
+  `{{NAME}} check`. When it fails, run `{{NAME}} map` and commit
+  `docs/{{NAME}}/`.
+- A line that starts with `{{NAME}}:` after a commit says what was not done
+  and how to repair it. Do what it says.
+- When {{NAME}} says that a git hook does not run {{NAME}}, add the line
+  that it gives to the file that it names, and change nothing else in
+  that file. Do it in a normal commit that a person reviews, and tell the
+  person what you added and why: the hook keeps the map current.
+- Run `{{NAME}} map` in a repository with no `docs/{{NAME}}/` only when the
+  person asks: the first run sets up the map, the git hooks and a CI job.
+- `{{NAME}} open` opens the map in a browser, for a person. Use
+  `{{NAME}} map --json --dry-run` for the data.

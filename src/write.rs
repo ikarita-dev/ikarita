@@ -51,11 +51,53 @@ pub fn stop(code: i32) -> ! {
 /// The name of a new temporary file (09a):
 /// `.<name>-<16 random hexadecimal digits>.tmp`.
 fn temporary_name() -> Result<String, ErrorMessage> {
+    random_name().map_err(|error| internal(&error.to_string()))
+}
+
+/// The name of a new temporary file, with the error of the system.
+fn random_name() -> io::Result<String> {
     let mut bytes = [0u8; 8];
     getrandom::fill(&mut bytes)
-        .map_err(|error| internal(&format!("no random number for a file name: {error}")))?;
+        .map_err(|error| io::Error::other(format!("no random number for a file name: {error}")))?;
     let hex: String = bytes.iter().map(|byte| format!("{byte:02x}")).collect();
     Ok(format!(".{NAME}-{hex}.tmp"))
+}
+
+/// Writes the bytes to the file by a new temporary file in the same
+/// folder (`.<name>-<16 hexadecimal digits>.tmp`, with the mode), then a
+/// rename. The rename never follows a symbolic link at the path. A signal
+/// during the write deletes the temporary file; a failure deletes it too.
+///
+/// # Errors
+///
+/// The error of the system when the temporary file cannot be made or
+/// written, or the rename fails.
+pub fn replace_file(path: &Path, bytes: &[u8], mode: u32) -> io::Result<()> {
+    use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
+    let folder = path.parent().unwrap_or(Path::new("."));
+    let temporary = folder.join(random_name()?);
+    let mut file = {
+        let mut held = pending();
+        let file = fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .mode(mode)
+            .open(&temporary)?;
+        held.push(temporary.clone());
+        file
+    };
+    let written = file
+        .write_all(bytes)
+        .and_then(|()| file.set_permissions(fs::Permissions::from_mode(mode)))
+        .and_then(|()| file.sync_all());
+    drop(file);
+    let mut held = pending();
+    let result = written.and_then(|()| fs::rename(&temporary, path));
+    if result.is_err() {
+        let _ = fs::remove_file(&temporary);
+    }
+    held.retain(|other| *other != temporary);
+    result
 }
 
 /// The error of a path that has a symbolic link on its way: the tool
