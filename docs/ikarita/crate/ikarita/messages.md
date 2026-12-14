@@ -30,7 +30,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/messages.rs:9`](../../../../src/messages.rs#L9)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

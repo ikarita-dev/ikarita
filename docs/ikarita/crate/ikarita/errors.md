@@ -25,6 +25,7 @@ None.
 ## Uses
 
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, path in the code · [`src/errors.rs:5`](../../../../src/errors.rs#L5)
+- [crate `ikarita-exec`](../ikarita-exec.md) · approximate · path in the code · [`src/errors.rs:95`](../../../../src/errors.rs#L95)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`src/errors.rs:6`](../../../../src/errors.rs#L6)
 - [module `ikarita::shown`](shown.md) · approximate · `use` line · [`src/errors.rs:8`](../../../../src/errors.rs#L8)
 
