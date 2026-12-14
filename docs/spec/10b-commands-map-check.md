@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:02:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T18:13:25+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -33,11 +33,18 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
    tool, stop with `tool-older`, exit 2. Nothing is written. When it is
    older, the map gets the version of the tool, and the CI job file too
    (the note `version-raised`). The tool reads the version exactly only
-   from one header line `x-ikarita-version: "<version>"`. When the header
+   from one header line `x-ikarita-version: "<version>"`. A header line
+   **has the key** when it contains the text `x-ikarita-version`
+   anywhere, with ASCII letters compared without case. When a header line
    has the key in any other form (single quotes, no quotes, a comment
    after the value, a space before `:`, a quoted or indented key, a block
-   scalar, or the key two times), stop with `version-unreadable`, exit 2,
-   with each line of the key as written and its number. Nothing is
+   scalar, a flow mapping such as `meta: { x-ikarita-version: "9.0.0" }`,
+   a complex key `? x-ikarita-version`, other letter case such as
+   `X-IKARITA-VERSION`, a longer key such as `x-ikarita-versions`, or the
+   key two times), stop with `version-unreadable`, exit 2, with each line
+   that has the key, as written, and its number. The tool does not read
+   YAML: a key written with YAML escapes (`"x-ikarita-versi\u006fn"`) is
+   out of scope and is not found. Nothing is
    written: `map` never writes its own version over a version that it
    cannot read, and an install does not repair it; the person writes the
    one exact line. A version that the line gives exactly and that does

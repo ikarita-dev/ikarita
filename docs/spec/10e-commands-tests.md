@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:02:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T18:13:25+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -70,7 +70,9 @@ folder, and deletes the folder at the end.
 7. **check.** Exit 0 on a fresh map; exit 1 for each group and for "no
    map yet"; exit 2 for a reader error, for `tool-older` and for
    `version-unreadable` (single quotes, no quotes, a comment, the key two
-   times, with no change of the README by `map`); it changes no
+   times, the key in a flow mapping, a complex key `? x-ikarita-version`,
+   the key in upper case, with no change of the README by `map`); it
+   changes no
    byte of the working folder and of the index. With no map yet,
    `check --json` has `noMap` true, the 33 files of `example-shop` in the
    group `missing`, `counts.missing` 33, and `version.map` null.
