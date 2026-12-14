@@ -37,10 +37,9 @@ fn alone() -> Vec<Vec<String>> {
 
 #[test]
 fn each_file_is_parsed_one_time_for_all_the_patterns() {
-    // The sweep goes over the files one time and gives each tree to each
-    // pattern (04b, "The memory of the reader"): a file that the reader
-    // did not keep is parsed again one time, not one time for each
-    // pattern.
+    // A file with no summaries from the walk is parsed one more time, and
+    // its tree goes to all the patterns (04b, "The memory of the
+    // reader"): one parse, not one parse for each pattern.
     let mut unit = unit_of("app", &FILES);
     let found = search_all(&mut unit, &PATTERNS);
     assert_eq!(unit.parses(), FILES.len());
