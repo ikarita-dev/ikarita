@@ -21,6 +21,7 @@ mod commands {
     pub mod process;
     pub mod readers;
     pub mod repository_edges;
+    pub mod root_not_utf8;
     pub mod safety;
     pub mod signals;
     pub mod streams;

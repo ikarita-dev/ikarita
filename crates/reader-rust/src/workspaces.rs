@@ -113,7 +113,7 @@ pub(crate) fn workspaces(
         if covered.contains(candidate) {
             continue;
         }
-        let metadata = match metadata(tree, run, candidate)? {
+        let metadata = match metadata(run, candidate)? {
             Called::Result(mut metadata) => {
                 let same = spelling::identity;
                 spelling::respell(&mut metadata, &tree.root, paths, candidates, &same);
@@ -174,11 +174,11 @@ enum Called {
     Refused(String),
 }
 
-fn metadata(tree: &Tree, run: &dyn CommandRunner, candidate: &str) -> Result<Called, ReaderError> {
+fn metadata(run: &dyn CommandRunner, candidate: &str) -> Result<Called, ReaderError> {
     let folder = folder_of(&parent(candidate)).map_err(|error| ReaderError::Internal {
         message: error.to_string(),
     })?;
-    let output = call(tree, run, candidate, &folder)?;
+    let output = call(run, candidate, &folder)?;
     if !output.success {
         return Ok(Called::Refused(
             String::from_utf8_lossy(&output.stderr).into_owned(),
@@ -195,14 +195,14 @@ fn metadata(tree: &Tree, run: &dyn CommandRunner, candidate: &str) -> Result<Cal
         })
 }
 
+/// The call for the candidate, in its folder, with the manifest relative
+/// to that folder: the runner makes it absolute without passing the root
+/// through a text, so a root that is not UTF-8 is not changed (03e).
 fn call(
-    tree: &Tree,
     run: &dyn CommandRunner,
     candidate: &str,
     folder: &Folder,
 ) -> Result<RunOutput, ReaderError> {
-    let manifest = tree.root.join(candidate);
-    let manifest = manifest.to_string_lossy();
     let args = [
         "metadata",
         "--format-version",
@@ -210,7 +210,7 @@ fn call(
         "--no-deps",
         "--offline",
         "--manifest-path",
-        manifest.as_ref(),
+        "Cargo.toml",
     ];
     run.run(Program::Cargo, &args, folder)
         .map_err(|error| ReaderError::from_run(error, candidate))

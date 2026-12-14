@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:39:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:43:18+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -162,11 +162,15 @@ These cases follow from the steps:
 The reader runs exactly this command, one time for each workspace:
 
 ```text
-cargo metadata --format-version 1 --no-deps --offline --manifest-path <absolute path of the candidate>
+cargo metadata --format-version 1 --no-deps --offline --manifest-path Cargo.toml
 ```
 
 - The reader runs it through the `CommandRunner` of the core, for the
-  folder of the candidate. The runner runs `cargo` in `/` with the channel
+  folder of the candidate, with the manifest relative to that folder. The
+  runner gives `cargo` the absolute path of the candidate; the root never
+  passes through a text, so a root path that is not UTF-8 is not changed
+  (Linux allows it; `cargo` refuses it, see
+  [the command runner](/spec/03e-command-runner.md)). The runner runs `cargo` in `/` with the channel
   of the toolchain file of the repository (not a personal `rustup override`),
   and sets the variables, the input and the time limit ([the command runner](/spec/03e-command-runner.md)).
 - The reader reads standard output as JSON, and keeps standard error for

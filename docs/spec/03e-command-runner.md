@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:39:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:43:18+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -53,6 +53,15 @@ enforces these rules (D59):
   system (`/`), never in the repository, with the absolute path of the
   manifest: the `--manifest-path` of the call made absolute from the
   folder of the call, or `<folder>/Cargo.toml` when the call has none.
+  `cargo` takes only UTF-8 arguments. When that absolute path is not
+  UTF-8 (only the root can make it so: each file of the tree is UTF-8;
+  Linux allows such a root), the runner does not start `cargo` and gives
+  `CommandFailed` with the message `the path of the repository is not
+  valid UTF-8, and cargo takes only UTF-8 paths`. The tool gives this
+  message the code `root-not-utf8`
+  ([The commands: output and messages](/spec/10d-commands-output.md)).
+  `go` runs in the folder with relative arguments, so it reads such a
+  repository.
   `rustup` reads a toolchain file (`rust-toolchain.toml`,
   `rust-toolchain`) from the folder of the run and the folders above it,
   not from the manifest (measured with rustup 1.29.3), and a toolchain

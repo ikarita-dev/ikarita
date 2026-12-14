@@ -179,13 +179,17 @@ impl CommandRunner for LanguageRunner {
         let (variables, args, directory) = match program {
             Program::Cargo => {
                 let manifest = directory.join(checked.manifest_path.unwrap_or("Cargo.toml"));
-                let folder = manifest.parent().unwrap_or(&directory);
+                // cargo takes only UTF-8 arguments, and the path must be
+                // absolute: it runs in `/`.
+                if manifest.to_str().is_none() {
+                    return Err(self.failed(command, folder, ROOT_NOT_UTF8));
+                }
                 let tree = channel::Tree {
                     root: &self.root,
                     resolved: &self.resolved,
                     files: &self.files,
                 };
-                channel = channel_of(folder, &tree);
+                channel = channel_of(manifest.parent().unwrap_or(&directory), &tree);
                 (
                     CARGO,
                     cargo_args(args, &directory, checked.manifest_path),
@@ -261,6 +265,12 @@ fn not_installed(stderr: &[u8]) -> bool {
     text.lines()
         .any(|line| line.starts_with("error: toolchain '") && line.ends_with("' is not installed"))
 }
+
+/// The message of a manifest whose absolute path is not UTF-8 (03e): the
+/// files of the tree are UTF-8, so the root is not. The tool gives it its
+/// own code (10d, `root-not-utf8`).
+pub const ROOT_NOT_UTF8: &str =
+    "the path of the repository is not valid UTF-8, and cargo takes only UTF-8 paths";
 
 /// The message of a toolchain that is not installed (03e). The tool gives
 /// it its own code and repair (10d, `toolchain-missing`).

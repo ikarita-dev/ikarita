@@ -92,6 +92,16 @@ impl ErrorMessage {
                     "." => "the root of the repository",
                     other => other,
                 };
+                if message == ikarita_exec::ROOT_NOT_UTF8 {
+                    return ErrorMessage::new(
+                        "root-not-utf8",
+                        &format!(
+                            "the path of the repository is not valid UTF-8, and \"{command}\" takes only UTF-8 paths"
+                        ),
+                        "Move the repository to a path that is valid UTF-8, then run the command again.",
+                        Vec::new(),
+                    );
+                }
                 if let Some(channel) = ikarita_exec::missing_toolchain(message) {
                     return ErrorMessage::new(
                         "toolchain-missing",
