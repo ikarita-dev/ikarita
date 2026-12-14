@@ -38,6 +38,8 @@ pub struct Call {
     /// True when the run starts from an empty environment, not from the
     /// environment of the person.
     clear: bool,
+    /// The file whose bytes are the standard input; none: an empty input.
+    input: Option<PathBuf>,
     limit: Duration,
 }
 
@@ -103,8 +105,18 @@ impl Call {
             folder: folder.into(),
             env: Vec::new(),
             clear: false,
+            input: None,
             limit,
         }
+    }
+
+    /// Gives the bytes of the file as the standard input of the program
+    /// (for example the paths of `git checkout-index --stdin`, 13a). A
+    /// file needs no thread that writes to a pipe.
+    #[must_use]
+    pub fn stdin_file(mut self, file: impl Into<PathBuf>) -> Self {
+        self.input = Some(file.into());
+        self
     }
 
     /// Adds the arguments, in their order.
@@ -146,6 +158,10 @@ impl Call {
     /// See `CallError`.
     pub fn run(&self) -> Result<Finished, CallError> {
         let deadline = Instant::now() + self.limit;
+        let input = match &self.input {
+            Some(file) => Stdio::from(std::fs::File::open(file).map_err(CallError::Start)?),
+            None => Stdio::null(),
+        };
         let mut command = Command::new(&self.program);
         if self.clear {
             command.env_clear();
@@ -157,7 +173,7 @@ impl Call {
             .args(&self.args)
             .current_dir(&self.folder)
             .envs(self.env.iter().map(|(key, value)| (key, value)))
-            .stdin(Stdio::null())
+            .stdin(input)
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
             .process_group(0)

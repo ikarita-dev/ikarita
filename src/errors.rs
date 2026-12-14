@@ -16,6 +16,9 @@ pub struct ErrorMessage {
     pub code: &'static str,
     /// The first line without the prefix `<name>: `: `<reason>. <repair>`.
     pub message: String,
+    /// The reason alone: the text before the repair. The line of a hook
+    /// that failed names it (10d, `hook-failed`).
+    pub reason: String,
     /// The detail lines, without their two spaces.
     pub details: Vec<String>,
 }
@@ -26,16 +29,25 @@ impl ErrorMessage {
     /// (10a).
     #[must_use]
     pub fn new(code: &'static str, reason: &str, repair: &str, details: Vec<String>) -> Self {
-        ErrorMessage::whole(code, &format!("{reason}. {repair}"), details)
+        let mut error = ErrorMessage::whole(code, &format!("{reason}. {repair}"), details);
+        error.reason = shown(reason);
+        error
     }
 
     /// An error whose whole line is given, with the escapes of the
-    /// characters that cannot be printed (10a).
+    /// characters that cannot be printed (10a). Its reason is the text up
+    /// to the first `. ` (10d, `hook-failed`: "its text up to the first
+    /// `.`"; a `.` inside a path or a version is not the end).
     #[must_use]
     pub fn whole(code: &'static str, message: &str, details: Vec<String>) -> Self {
+        let message = shown(message);
+        let reason = message
+            .split_once(". ")
+            .map_or_else(|| message.clone(), |(reason, _)| reason.to_owned());
         ErrorMessage {
             code,
-            message: shown(message),
+            message,
+            reason,
             details: details.iter().map(|line| shown_detail(line)).collect(),
         }
     }

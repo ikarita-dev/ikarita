@@ -10,7 +10,7 @@ use std::time::SystemTime;
 
 use serde_json::Value;
 
-use super::harness::{TestRepo, example, files};
+use super::harness::{SETUP_LINES, TestRepo, example, files};
 use super::help::binary_has;
 
 /// The expected committed map of the example, with the version of the
@@ -75,7 +75,7 @@ fn first_map_text(name: &str, dry_run: bool) -> String {
         }
         text.push('\n');
     } else {
-        text.push_str("Commit docs/ikarita/ with the code.\n");
+        text.push_str("Commit docs/ikarita/ and .github/workflows/ikarita.yml with the code.\n");
     }
     text
 }
@@ -108,7 +108,8 @@ fn each_example_in_text_and_json(name: &str) {
     assert_eq!(result["first"], true);
     assert!(repo.map_folder().is_empty(), "--dry-run wrote a file");
     let ran = repo.run(&["map"]);
-    assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), ""));
+    // The first map does the setup of 11b; a later map does not (10e).
+    assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), SETUP_LINES));
     assert_eq!(ran.stdout, first_map_text(name, false));
     assert_eq!(repo.map_folder(), expected_map(name));
     // A second run writes nothing and says that the map is current.

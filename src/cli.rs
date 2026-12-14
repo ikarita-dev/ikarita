@@ -13,6 +13,7 @@ use ikarita_model::NAME;
 
 use crate::commands::{Run, check::check, map::map};
 use crate::errors::ErrorMessage;
+use crate::hook::hook;
 use crate::output::{ErrorObject, Output, colour, json_document};
 use args::{Command, Parsed, parse};
 
@@ -69,6 +70,7 @@ pub fn run(context: Context) -> i32 {
             match command {
                 Command::Map { dry_run, json } => (map(&mut run, dry_run, json), json),
                 Command::Check { json } => (check(&mut run, json), json),
+                Command::Hook { words, json } => (Ok(hook(&mut run, &words, json)), json),
             }
         }
     };

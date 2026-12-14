@@ -12,7 +12,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
-use super::harness::{Ran, TestRepo, ran};
+use super::harness::{Ran, TestRepo, ran, without_setup};
 use super::messages::assert_error;
 
 const PACKAGE: &str = "[package]\nname = \"victim\"\nversion = \"0.1.0\"\nedition = \"2021\"\n";
@@ -250,7 +250,7 @@ fn assert_maps(repo: &TestRepo, folder: &Path, case: &str) {
     };
     let mapped = run(&["map"]);
     assert_eq!(mapped.code, Some(0), "{case}: {}", mapped.stderr);
-    assert_eq!(mapped.stderr, "", "{case}");
+    assert_eq!(without_setup(&mapped.stderr), "", "{case}");
     assert!(folder.join("docs/ikarita/README.md").is_file(), "{case}");
     let checked = run(&["check"]);
     assert_eq!(checked.code, Some(0), "{case}: {}", checked.stdout);

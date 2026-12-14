@@ -1,0 +1,212 @@
+//! The CI job file (11c, "The CI job file"): its exact text for a
+//! repository with and without a Go module, the choice of the `go.mod`,
+//! its writing at the first map, and the change of its line
+//! `<NAME>_VERSION` when the map gets a newer version.
+
+use std::cmp::Ordering;
+use std::fs;
+use std::io;
+use std::path::Path;
+
+use ikarita_model::{Kind, Map, NAME};
+
+use super::safe_write::{writable_place, write_file};
+
+/// The path of the CI job file, from the root.
+#[must_use]
+pub fn job_path() -> String {
+    format!(".github/workflows/{NAME}.yml")
+}
+
+/// The first line of the file: the tool changes a file only when its
+/// first line is this line.
+fn first_line() -> String {
+    format!(
+        "# Written by {NAME}. {NAME} changes only the line {}_VERSION. It checks that docs/{NAME}/ is the map of the code.",
+        NAME.to_ascii_uppercase()
+    )
+}
+
+/// The start of the line of the version, up to its value.
+fn version_key() -> String {
+    format!("      {}_VERSION: \"", NAME.to_ascii_uppercase())
+}
+
+/// The text of the file for the version of the tool and the `go.mod`
+/// (from the root) of the step `setup-go`, if any.
+#[must_use]
+pub fn job_text(version: &str, go_mod: Option<&str>) -> String {
+    let upper = NAME.to_ascii_uppercase();
+    let go = go_mod.map_or_else(String::new, |path| {
+        let escaped = path.replace('\\', "\\\\").replace('"', "\\\"");
+        format!(
+            "      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0\n        with:\n          go-version-file: \"{escaped}\"\n          cache: false\n"
+        )
+    });
+    format!(
+        "{first}
+name: {NAME}
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    name: {NAME} check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+{key}{version}\"
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: cache
+        with:
+          path: ~/.cargo/bin/{NAME}
+          key: {NAME}-${{{{ env.{upper}_VERSION }}}}-${{{{ runner.os }}}}-${{{{ runner.arch }}}}
+      - name: Install {NAME}
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: cargo install {NAME} --locked --version \"${upper}_VERSION\"
+{go}      - name: Check the map
+        run: {NAME} check
+",
+        first = first_line(),
+        key = version_key(),
+    )
+}
+
+/// The `go.mod` of the CI job (11c): of the Go modules of the map, the one
+/// whose `go` line has the highest version, the first in byte order of
+/// the path for equal versions. A file that cannot be read counts as one
+/// with no `go` line.
+#[must_use]
+pub fn go_mod_of(root: &Path, map: &Map) -> Option<String> {
+    let mut modules: Vec<(String, String)> = map
+        .parts
+        .iter()
+        .filter(|part| part.kind == Kind::GoModule)
+        .map(|part| {
+            let text = fs::read(root.join(&part.code.path)).unwrap_or_default();
+            (
+                part.code.path.clone(),
+                go_line(&String::from_utf8_lossy(&text)),
+            )
+        })
+        .collect();
+    modules.sort_by(|(a_path, a), (b_path, b)| compare_go(b, a).then_with(|| a_path.cmp(b_path)));
+    modules.into_iter().next().map(|(path, _)| path)
+}
+
+/// The version of the `go` line of a `go.mod`; `1.16` when it has none
+/// (11c).
+#[must_use]
+pub fn go_line(text: &str) -> String {
+    text.lines()
+        .filter_map(|line| {
+            let line = line.split("//").next().unwrap_or_default().trim();
+            let rest = line.strip_prefix("go")?;
+            rest.starts_with([' ', '\t'])
+                .then(|| rest.trim().to_owned())
+                .filter(|version| !version.is_empty())
+        })
+        .next()
+        .unwrap_or_else(|| "1.16".to_owned())
+}
+
+/// Compares two versions of Go (11c): by the numbers of `x.y.z`, a missing
+/// number is 0; a pre-release is lower than the release of its numbers;
+/// two pre-releases of the same numbers compare by the bytes of their
+/// text.
+#[must_use]
+pub fn compare_go(a: &str, b: &str) -> Ordering {
+    let split = |text: &str| -> ([u64; 3], bool) {
+        let end = text
+            .find(|letter: char| !letter.is_ascii_digit() && letter != '.')
+            .unwrap_or(text.len());
+        let mut numbers = [0u64; 3];
+        for (slot, piece) in numbers.iter_mut().zip(text[..end].split('.')) {
+            *slot = piece.parse().unwrap_or(0);
+        }
+        (numbers, end < text.len())
+    };
+    let ((a_numbers, a_pre), (b_numbers, b_pre)) = (split(a), split(b));
+    a_numbers.cmp(&b_numbers).then(match (a_pre, b_pre) {
+        (false, false) => Ordering::Equal,
+        (true, false) => Ordering::Less,
+        (false, true) => Ordering::Greater,
+        (true, true) => a.as_bytes().cmp(b.as_bytes()),
+    })
+}
+
+/// What the setup did with the CI job file.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum JobFile {
+    /// The file was written (or would be, with `--dry-run`).
+    Written,
+    /// A different file has the path.
+    NotWritten,
+    /// The file has the bytes already: nothing to do.
+    Same,
+}
+
+/// The CI job file at the first map: written only when no file has its
+/// path. With `dry_run`, nothing is written.
+///
+/// # Errors
+///
+/// The error of the write; a folder on the way that is a symbolic link
+/// or a file is an error too.
+pub fn write_job(root: &Path, text: &str, dry_run: bool) -> io::Result<JobFile> {
+    let path = job_path();
+    match fs::symlink_metadata(root.join(&path)) {
+        Ok(meta) if meta.is_file() && fs::read(root.join(&path))? == text.as_bytes() => {
+            return Ok(JobFile::Same);
+        }
+        Ok(_) => return Ok(JobFile::NotWritten),
+        Err(_) => {}
+    }
+    if !dry_run {
+        writable_place(root, &path)?;
+        write_file(root, &path, text.as_bytes(), 0o644)?;
+    }
+    Ok(JobFile::Written)
+}
+
+/// Changes the value of the line of the version of the CI job file to the
+/// version of the tool (11c), only when the file is a regular file whose
+/// first line is the first line of the tool. True when the file changed.
+///
+/// # Errors
+///
+/// The error of the write.
+pub fn raise_version(root: &Path, version: &str) -> io::Result<bool> {
+    let path = job_path();
+    let full = root.join(&path);
+    if !fs::symlink_metadata(&full).is_ok_and(|meta| meta.is_file())
+        || writable_place(root, &path).is_err()
+    {
+        return Ok(false);
+    }
+    let text = String::from_utf8_lossy(&fs::read(&full)?).into_owned();
+    if text.split('\n').next() != Some(first_line().as_str()) {
+        return Ok(false);
+    }
+    let key = version_key();
+    let changed: Vec<String> = text
+        .split('\n')
+        .map(|line| match line.strip_prefix(&key) {
+            Some(_) => format!("{key}{version}\""),
+            None => line.to_owned(),
+        })
+        .collect();
+    let changed = changed.join("\n");
+    if changed == text {
+        return Ok(false);
+    }
+    write_file(root, &path, changed.as_bytes(), 0o644)?;
+    Ok(true)
+}

@@ -221,6 +221,7 @@ dependencies = [
 name = "ikarita-git"
 version = "0.1.0"
 dependencies = [
+ "getrandom",
  "ikarita-exec",
 ]
 

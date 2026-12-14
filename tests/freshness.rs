@@ -1,0 +1,23 @@
+//! The tests of freshness (11c "Tests", 10e "The hooks" and "The hook",
+//! 16b): real git repositories that the tests make in a temporary folder,
+//! with the built binary in the hook scripts.
+
+// The tests start the binary and git as a person does; only the code of
+// the tool must start each program through `ikarita-exec` (16a).
+#![allow(clippy::disallowed_types)]
+
+#[allow(dead_code)]
+#[path = "commands/harness.rs"]
+mod harness;
+
+mod freshness {
+    pub mod check_hooks;
+    pub mod events;
+    pub mod facts;
+    pub mod hook_command;
+    pub mod install;
+    pub mod merges;
+    pub mod picks;
+    pub mod setup;
+    pub mod support;
+}

@@ -1,0 +1,141 @@
+//! The parts of `map` that come with freshness (10b, steps 2, 8 and 9;
+//! 11b, 11c, 11d): the setup of the first map, the note `version-raised`
+//! with the change of the CI job file, and the repair of a conflict in the
+//! map folder.
+
+use ikarita_core::{MapFile, map_folder};
+use ikarita_model::Map;
+
+use super::{SetupAction, add_map};
+use crate::errors::ErrorMessage;
+use crate::messages::{
+    Notice, ci_job_not_written, ci_job_written, conflicts_resolved, hooks_skipped_ci, of_git,
+    version_raised, write_failed,
+};
+use crate::output::Output;
+use crate::repository::Repository;
+use crate::setup::ci_job::{JobFile, go_mod_of, job_path, job_text, raise_version, write_job};
+use crate::setup::{HookState, check_hooks, in_ci, install};
+use std::ffi::OsString;
+
+/// What the setup of the first map did.
+pub struct FirstSetup {
+    pub actions: Vec<SetupAction>,
+    pub hooks: HookState,
+    /// True when the CI job file was written (or would be, with
+    /// `--dry-run`).
+    pub job_written: bool,
+}
+
+/// The setup of the first map (11b, "The first map in a repository"):
+/// the hooks, the merge setting and the check of the hooks (in CI only the
+/// line `hooks-skipped-ci`), then the CI job file. With `dry_run`, the
+/// actions with `done` false, no line and no write.
+pub fn first_setup(
+    repository: &Repository,
+    env: &[(OsString, OsString)],
+    version: &str,
+    map: &Map,
+    output: &mut Output,
+    dry_run: bool,
+) -> FirstSetup {
+    let done = !dry_run;
+    let (mut actions, hooks) = if in_ci(env) {
+        if done {
+            output.note(hooks_skipped_ci());
+        }
+        let skipped = SetupAction {
+            action: "hooks-skipped-ci",
+            path: None,
+            done,
+        };
+        (vec![skipped], HookState::not_checked())
+    } else {
+        let actions = install(repository, output, dry_run);
+        let hooks = if dry_run {
+            HookState::not_checked()
+        } else {
+            check_hooks(repository, output)
+        };
+        (actions, hooks)
+    };
+    let root = &repository.root;
+    let path = job_path();
+    let text = job_text(version, go_mod_of(root, map).as_deref());
+    let mut job_written = false;
+    let job = match write_job(root, &text, dry_run) {
+        Ok(JobFile::Written) => {
+            job_written = true;
+            Some(("ci-job-written", ci_job_written(&path)))
+        }
+        Ok(JobFile::NotWritten) => Some(("ci-job-not-written", ci_job_not_written(&path))),
+        Ok(JobFile::Same) => None,
+        Err(error) => {
+            // A failure of a step of the setup is a warning (11b).
+            let failed = write_failed(&path, &error);
+            output.warning(Notice {
+                code: failed.code,
+                message: failed.message,
+            });
+            None
+        }
+    };
+    if let Some((code, line)) = job {
+        if done {
+            output.note(line);
+        }
+        actions.push(SetupAction {
+            action: code,
+            path: Some(path),
+            done,
+        });
+    }
+    FirstSetup {
+        actions,
+        hooks,
+        job_written,
+    }
+}
+
+/// The map has a newer version (11c): the line of the version of the CI
+/// job file changes, and the note `version-raised`. True when the CI job
+/// file changed.
+///
+/// # Errors
+///
+/// `write-failed` for the CI job file.
+pub fn raise(
+    repository: &Repository,
+    tool: &str,
+    old: &str,
+    output: &mut Output,
+) -> Result<bool, ErrorMessage> {
+    let changed =
+        raise_version(&repository.root, tool).map_err(|error| write_failed(&job_path(), &error))?;
+    output.note(version_raised(tool, old));
+    Ok(changed)
+}
+
+/// The repair of a conflict (10b, step 9; 11d): when a path in the map
+/// folder is unmerged, the map goes into the index with "the paths that
+/// ikarita adds", and the note `conflicts-resolved`. True when it did.
+///
+/// # Errors
+///
+/// `git-failed`.
+pub fn resolve_conflicts(
+    repository: &Repository,
+    files: &[MapFile],
+    output: &mut Output,
+) -> Result<bool, ErrorMessage> {
+    let unmerged = repository
+        .git()
+        .has_unmerged(&repository.root, &map_folder())
+        .map_err(|error| of_git(&error))?;
+    if !unmerged {
+        return Ok(false);
+    }
+    add_map(repository, None, files)?;
+    output.note(conflicts_resolved());
+    Ok(true)
+}

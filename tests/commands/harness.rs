@@ -87,10 +87,12 @@ impl TestRepo {
         fs::read_to_string(self.root.join(path)).expect("a file")
     }
 
-    /// `git add -A` and a commit.
+    /// `git add -A` and a commit. The hooks of the tool do not run: the
+    /// tests of the commands test `map` and `check`; the tests of
+    /// freshness test the hooks.
     pub fn commit_all(&self) {
         self.git(&["add", "-A"]);
-        self.git(&["commit", "-q", "--allow-empty", "-m", "test"]);
+        self.git(&["commit", "-q", "--no-verify", "--allow-empty", "-m", "test"]);
     }
 
     /// The variables of the isolated environment (16b).
@@ -254,6 +256,27 @@ pub fn make_writable(folder: &Path) {
             make_writable(&entry.path());
         }
     }
+}
+
+/// The lines of the setup of a first map in a clone on a computer (11b).
+pub const SETUP_LINES: &str = "ikarita: installed the git hooks pre-commit, pre-merge-commit, post-commit and post-merge; they keep the map current at each commit and merge.
+ikarita: set the merge driver \"ikarita\" in the git setting of this clone.
+ikarita: wrote .github/workflows/ikarita.yml; CI checks the map at each push and pull request.
+";
+
+/// Standard error without the lines of the setup and of its repair
+/// (11b), for a test whose subject is not the setup.
+pub fn without_setup(text: &str) -> String {
+    const STARTS: [&str; 4] = [
+        "ikarita: installed the git hooks ",
+        "ikarita: set the merge driver ",
+        "ikarita: wrote .github/workflows/ikarita.yml",
+        "ikarita: installed no git hook ",
+    ];
+    text.lines()
+        .filter(|line| !STARTS.iter().any(|start| line.starts_with(start)))
+        .map(|line| format!("{line}\n"))
+        .collect()
 }
 
 /// The text of the output with the version of the build in place of the

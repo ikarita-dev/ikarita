@@ -6,7 +6,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use ikarita_git::{Git, OLDEST};
-use ikarita_model::Tree;
+use ikarita_model::{NAME, Tree};
 
 use crate::errors::ErrorMessage;
 use crate::messages::{git_too_old, not_a_repository, of_git};
@@ -30,7 +30,9 @@ impl Repository {
     ///
     /// `git-missing`, `git-too-old`, `not-a-repository` or `git-failed`.
     pub fn open(folder: &Path, env: &[(OsString, OsString)]) -> Result<Repository, ErrorMessage> {
-        let git = Git::find(env, folder).map_err(|error| of_git(&error))?;
+        let git = Git::find(env, folder)
+            .map_err(|error| of_git(&error))?
+            .with_name(NAME);
         // A current folder that was deleted is in no working folder.
         if !folder.is_dir() {
             return Err(not_a_repository());
@@ -51,6 +53,12 @@ impl Repository {
             .filter_map(|path| String::from_utf8(path).ok())
             .collect();
         Ok(Repository { git, root, paths })
+    }
+
+    /// Git, with the environment of the command.
+    #[must_use]
+    pub fn git(&self) -> &Git {
+        &self.git
     }
 
     /// The paths (from the root) that git ignores, of the list.

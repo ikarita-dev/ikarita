@@ -1,0 +1,71 @@
+//! The setup of freshness (11b, 11c): the hook scripts and their
+//! installation, the merge setting, the check of the hooks (D121), and the
+//! CI job file. `map`, `check` (and later `open` and `share`) repair the
+//! setup and check the hooks before their own work; the first `map` does
+//! the whole setup after it wrote the map.
+
+pub mod ci_job;
+mod install;
+mod probe;
+pub mod safe_write;
+pub mod script;
+
+use std::ffi::OsString;
+use std::fs;
+use std::path::Path;
+
+pub use install::install;
+pub use probe::{HookState, check_hooks};
+
+use crate::commands::{SetupAction, readme_path};
+use crate::folder::{is_own, real_folders};
+use crate::output::Output;
+use crate::repository::Repository;
+
+/// True when `CI` or `GITHUB_ACTIONS` is `true`: then no command installs
+/// or checks a hook (11b, D68, D121).
+#[must_use]
+pub fn in_ci(env: &[(OsString, OsString)]) -> bool {
+    ["CI", "GITHUB_ACTIONS"].iter().any(|name| {
+        env.iter()
+            .rev()
+            .find(|(key, _)| key == name)
+            .is_some_and(|(_, value)| value == "true")
+    })
+}
+
+/// True when the repository uses the tool (11b): `docs/<name>/README.md`
+/// is a regular file at the top of the worktree, inside real folders, and
+/// has the key `x-<name>-format` in its header.
+#[must_use]
+pub fn uses_tool(root: &Path) -> bool {
+    let readme = readme_path();
+    let full = root.join(&readme);
+    fs::symlink_metadata(&full).is_ok_and(|meta| meta.is_file())
+        && real_folders(root, &readme)
+        && fs::read(&full).is_ok_and(|bytes| is_own("README.md", &bytes))
+}
+
+/// The two steps before the work of a command (11b, "When the tool
+/// touches the hooks"): the installation (when `install` is true; not with
+/// `map --dry-run`) and the check of the hooks. Nothing in CI, and nothing
+/// in a repository that does not use the tool.
+pub fn repair(
+    repository: &Repository,
+    env: &[(OsString, OsString)],
+    output: &mut Output,
+    install_too: bool,
+) -> (Vec<SetupAction>, HookState) {
+    if in_ci(env) || !uses_tool(&repository.root) {
+        return (Vec::new(), HookState::not_checked());
+    }
+    let actions = if install_too {
+        install(repository, output, false)
+    } else {
+        Vec::new()
+    };
+    (actions, check_hooks(repository, output))
+}
+
+#[cfg(test)]
+mod tests;

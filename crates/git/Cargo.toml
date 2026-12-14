@@ -9,3 +9,4 @@ repository.workspace = true
 
 [dependencies]
 ikarita-exec = { path = "../exec", version = "=0.1.0" }
+getrandom = "0.4.4"

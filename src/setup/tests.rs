@@ -1,0 +1,101 @@
+//! The unit tests of the setup (11b, 11c): the hook script, the CI job
+//! file and the versions of Go.
+
+use std::path::Path;
+
+use super::script::{is_script, script};
+
+/// The exact text of 11b for `pre-commit`.
+const SPEC: &str = r#"#!/bin/sh
+# Written by ikarita (hook script 1). Do not edit: ikarita writes this file again.
+[ -n "$IKARITA_HOOK_RUNNING" ] && exit 0
+IKARITA_HOOK_RUNNING=1
+export IKARITA_HOOK_RUNNING
+kept="$(dirname "$0")/pre-commit.before-ikarita"
+if [ -f "$kept" ] && [ -x "$kept" ]; then
+  "$kept" "$@" || exit $?
+fi
+if command -v ikarita >/dev/null 2>&1; then
+  ikarita hook pre-commit "$@" </dev/null || true
+elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
+  '/home/dev/.cargo/bin/ikarita' hook pre-commit "$@" </dev/null || true
+else
+  echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
+fi
+exit 0
+"#;
+
+#[test]
+fn the_script_of_the_spec() {
+    let text = script("pre-commit", Path::new("/home/dev/.cargo/bin/ikarita"));
+    assert_eq!(String::from_utf8_lossy(&text), SPEC);
+    assert!(is_script(&text));
+    assert!(!is_script(b"#!/bin/sh\nnpx lint-staged\n"));
+}
+
+#[test]
+fn a_quote_in_the_path() {
+    let text = script("post-merge", Path::new("/home/it's/bin/ikarita"));
+    let text = String::from_utf8_lossy(&text);
+    assert!(text.contains("elif [ -x '/home/it'\\''s/bin/ikarita' ]; then\n"));
+    assert!(text.contains("ikarita hook post-merge \"$@\""));
+}
+
+#[test]
+fn the_versions_of_go() {
+    use super::ci_job::{compare_go, go_line};
+    use std::cmp::Ordering;
+    assert_eq!(compare_go("1.22", "1.22.1"), Ordering::Less);
+    assert_eq!(compare_go("1.22", "1.22.0"), Ordering::Equal);
+    assert_eq!(compare_go("1.23rc1", "1.23"), Ordering::Less);
+    assert_eq!(compare_go("1.23rc1", "1.23.0"), Ordering::Less);
+    assert_eq!(compare_go("1.23rc2", "1.23rc1"), Ordering::Greater);
+    assert_eq!(compare_go("1.23rc1", "1.22.9"), Ordering::Greater);
+    assert_eq!(compare_go("1.10", "1.9"), Ordering::Greater);
+    assert_eq!(go_line("module example.com/a\n"), "1.16");
+    assert_eq!(go_line("module a\n\ngo 1.22.1 // a comment\n"), "1.22.1");
+    assert_eq!(go_line("module a\ngodebug x=1\ngo\t1.23rc1\n"), "1.23rc1");
+}
+
+#[test]
+fn the_path_of_the_go_mod_is_a_yaml_string() {
+    use super::ci_job::job_text;
+    let text = job_text("0.1.0", Some("tools/my \"sync\"\\x/go.mod"));
+    assert!(text.contains("          go-version-file: \"tools/my \\\"sync\\\"\\\\x/go.mod\"\n"));
+    let text = job_text("0.1.0", Some("tools/a b/go.mod"));
+    assert!(text.contains("go-version-file: \"tools/a b/go.mod\"\n"));
+    assert!(!job_text("0.1.0", None).contains("setup-go"));
+}
+
+#[test]
+fn the_go_mod_with_the_highest_version() {
+    use super::ci_job::go_mod_of;
+    use ikarita_model::Map;
+    let folder = std::env::temp_dir().join(format!("setup-go-{}", std::process::id()));
+    let files = [
+        ("go.mod", "module a\ngo 1.22\n"),
+        ("b/go.mod", "module b\ngo 1.22.1\n"),
+        ("c/go.mod", "module c\ngo 1.22.1\n"),
+        ("d/go.mod", "module d\n"),
+    ];
+    for (path, text) in files {
+        let full = folder.join(path);
+        std::fs::create_dir_all(full.parent().expect("a folder")).expect("a folder");
+        std::fs::write(full, text).expect("a file");
+    }
+    let parts: Vec<String> = files
+        .iter()
+        .map(|(path, _)| {
+            format!(
+                r#"{{"name":"go-module:{path}","kind":"go-module","label":"x","parent":null,"outputs":[],"description":null,"facts":[],"tags":[],"entryPoints":[],"pages":[],"code":{{"path":"{path}","line":null}},"span":null,"files":[]}}"#
+            )
+        })
+        .collect();
+    let map: Map = serde_json::from_str(&format!(
+        r#"{{"format":1,"parts":[{}],"relations":[],"notLookedFor":[]}}"#,
+        parts.join(",")
+    ))
+    .expect("a map");
+    assert_eq!(go_mod_of(&folder, &map).as_deref(), Some("b/go.mod"));
+    let _ = std::fs::remove_dir_all(&folder);
+}

@@ -1,0 +1,202 @@
+//! The check of the hooks (11b, D121; 10e "The hooks"): with
+//! `core.hooksPath` and no line, one warning for each event at each run of
+//! `map` and `check`, none of `hook`, none in CI; the line in a plain
+//! hook, in the file of husky, of lefthook and of the pre-commit framework
+//! ends the warning; a hook that the user cannot run still warns.
+
+use std::fs;
+use std::os::unix::fs::PermissionsExt;
+
+use serde_json::Value;
+
+use super::support::{Fresh, write_script};
+
+const EVENTS: [&str; 4] = [
+    "pre-commit",
+    "pre-merge-commit",
+    "post-commit",
+    "post-merge",
+];
+
+/// A mapped repository whose hooks are in `.githooks/` (`core.hooksPath`).
+fn with_hooks_path(path: &str) -> Fresh {
+    let fresh = Fresh::bare();
+    fresh.git(&["config", "core.hooksPath", path]);
+    fs::create_dir_all(fresh.root().join(path)).expect("a folder");
+    assert_eq!(fresh.tool(&["map"]).code, Some(0));
+    fresh.commit("map");
+    fresh
+}
+
+/// The warning `hooks-missing` of the event for the file.
+fn missing(event: &str, file: &str) -> String {
+    format!(
+        "ikarita: the git hook {event} does not run ikarita, so the map does not stay current. Add the line 'ikarita hook {event} \"$@\" || true' to {file}.\n"
+    )
+}
+
+fn all_missing(file: impl Fn(&str) -> String) -> String {
+    EVENTS
+        .iter()
+        .map(|event| missing(event, &file(event)))
+        .collect()
+}
+
+#[test]
+fn each_run_of_map_and_check_warns_and_hook_and_ci_do_not() {
+    let fresh = with_hooks_path(".githooks");
+    let expected = all_missing(|event| format!(".githooks/{event}"));
+    for _ in 0..2 {
+        assert_eq!(fresh.tool(&["map"]).stderr, expected);
+        assert_eq!(fresh.tool(&["check"]).stderr, expected);
+    }
+    for args in [&["map", "--json"][..], &["check", "--json"]] {
+        let ran = fresh.tool(args);
+        let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+        let result = &document[args[0]];
+        assert_eq!(result["hooks"], "missing");
+        assert_eq!(result["hooksMissing"], serde_json::json!(EVENTS));
+        assert_eq!(result["warnings"][0]["code"], "hooks-missing");
+    }
+    let ran = fresh.tool(&["hook", "pre-commit"]);
+    assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), ""));
+    for variable in ["CI", "GITHUB_ACTIONS"] {
+        let ran = fresh.tool_in(fresh.root(), &["check", "--json"], &[(variable, "true")]);
+        assert_eq!(ran.stderr, "");
+        let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+        assert_eq!(document["check"]["hooks"], "not-checked");
+    }
+}
+
+#[test]
+fn an_absolute_hooks_folder_outside_the_worktree_is_named_absolute() {
+    let fresh = Fresh::bare();
+    let folder = fresh.repo.folder().join("hooks-outside");
+    fs::create_dir_all(&folder).expect("a folder");
+    let folder = folder.canonicalize().expect("a real folder");
+    fresh.git(&["config", "core.hooksPath", &folder.to_string_lossy()]);
+    let ran = fresh.tool(&["map"]);
+    let expected = all_missing(|event| folder.join(event).to_string_lossy().into_owned());
+    assert!(ran.stderr.contains(&expected), "{}", ran.stderr);
+}
+
+#[test]
+fn the_line_in_a_plain_hook_ends_the_warning_and_a_hook_that_cannot_run_warns() {
+    let fresh = with_hooks_path(".githooks");
+    for event in EVENTS {
+        write_script(
+            &fresh.root().join(".githooks").join(event),
+            &format!("npx lint-staged\nikarita hook {event} \"$@\" || true"),
+        );
+    }
+    assert_eq!(fresh.tool(&["check"]).stderr, "");
+    let document: Value =
+        serde_json::from_str(&fresh.tool(&["check", "--json"]).stdout).expect("JSON");
+    assert_eq!(document["check"]["hooks"], "installed");
+    let file = fresh.root().join(".githooks/post-merge");
+    fs::set_permissions(&file, fs::Permissions::from_mode(0o644)).expect("a mode");
+    assert_eq!(
+        fresh.tool(&["check"]).stderr,
+        missing("post-merge", ".githooks/post-merge")
+    );
+}
+
+#[test]
+fn the_line_in_the_file_of_husky() {
+    let fresh = with_hooks_path(".husky/_");
+    for event in EVENTS {
+        write_script(
+            &fresh.root().join(".husky/_").join(event),
+            ". \"$(dirname \"$0\")/h\"",
+        );
+    }
+    assert_eq!(
+        fresh.tool(&["check"]).stderr,
+        all_missing(|event| format!(".husky/{event}"))
+    );
+    for event in EVENTS {
+        fresh.repo.write(
+            &format!(".husky/{event}"),
+            &format!("ikarita hook {event} \"$@\" || true\n"),
+        );
+    }
+    assert_eq!(fresh.tool(&["check"]).stderr, "");
+}
+
+#[test]
+fn the_line_in_each_file_of_lefthook() {
+    let names = [
+        "lefthook.yml",
+        "lefthook.yaml",
+        ".lefthook.yml",
+        ".lefthook.yaml",
+    ];
+    for (at, name) in names.iter().enumerate() {
+        let fresh = with_hooks_path(".githooks");
+        for event in EVENTS {
+            write_script(
+                &fresh.root().join(".githooks").join(event),
+                &format!("lefthook run {event} \"$@\""),
+            );
+        }
+        // No configuration file: the warning names lefthook.yml.
+        assert_eq!(
+            fresh.tool(&["check"]).stderr,
+            all_missing(|_| "lefthook.yml".to_owned())
+        );
+        // A later file of the order, and this one with the line: the
+        // warning names the first that exists; the line ends it.
+        let later = names[(at + 1) % names.len()];
+        fresh.repo.write(later, "pre-commit:\n  commands: {}\n");
+        fresh.repo.write(name, "pre-commit:\n");
+        let first = names
+            .iter()
+            .find(|candidate| **candidate == *name || **candidate == later)
+            .expect("a name");
+        assert_eq!(
+            fresh.tool(&["check"]).stderr,
+            all_missing(|_| (*first).to_owned()),
+            "{name}"
+        );
+        let lines: String = EVENTS
+            .iter()
+            .map(|event| format!("{event}:\n  commands:\n    map:\n      run: ikarita hook {event} \"$@\" || true\n"))
+            .collect();
+        fresh.repo.write(name, &lines);
+        assert_eq!(fresh.tool(&["check"]).stderr, "", "{name}");
+    }
+}
+
+#[test]
+fn the_line_in_the_file_of_the_pre_commit_framework() {
+    let fresh = with_hooks_path(".githooks");
+    for event in EVENTS {
+        write_script(
+            &fresh.root().join(".githooks").join(event),
+            "# File generated by pre-commit: https://pre-commit.com\nexec pre-commit hook-impl",
+        );
+    }
+    assert_eq!(
+        fresh.tool(&["check"]).stderr,
+        all_missing(|_| ".pre-commit-config.yaml".to_owned())
+    );
+    let lines: String = EVENTS
+        .iter()
+        .map(|event| format!("      entry: ikarita hook {event} \"$@\" || true\n"))
+        .collect();
+    fresh.repo.write(".pre-commit-config.yaml", &lines);
+    assert_eq!(fresh.tool(&["check"]).stderr, "");
+}
+
+#[test]
+fn a_readme_with_no_format_key_does_not_use_ikarita() {
+    let fresh = Fresh::bare();
+    fresh
+        .repo
+        .write("docs/ikarita/README.md", "---\ntype: Map\n---\n# Notes\n");
+    fresh.commit("notes");
+    let ran = fresh.tool(&["check"]);
+    assert_eq!(ran.code, Some(1));
+    assert_eq!(ran.stderr, "");
+    assert!(fresh.hooks().is_empty());
+}

@@ -1,15 +1,16 @@
 //! `<name> map` (10b): writes the committed map of the working folder in
-//! `docs/<name>/`, or with `--dry-run` only says what it would write. The
-//! setup of the first map and the check of the hooks come with build
-//! step 14.
+//! `docs/<name>/`, or with `--dry-run` only says what it would write. It
+//! repairs the setup and checks the hooks first, and does the setup at
+//! the first map (11b).
 
 use ikarita_core::map_folder;
 use ikarita_model::Map;
 use serde::Serialize;
 
+use super::first_map::{first_setup, raise, resolve_conflicts};
 use super::{
-    HOOKS_NOT_CHECKED, Run, SetupAction, file_line, map_now, part_counts, readme_path,
-    readme_version_of_tree, warn_when_ignored,
+    Run, SetupAction, file_line, map_now, part_counts, readme_path, readme_version_of_tree,
+    warn_when_ignored,
 };
 use crate::compare::{Action, plan};
 use crate::errors::ErrorMessage;
@@ -19,6 +20,8 @@ use crate::messages::{
 };
 use crate::output::{Warning, json_document};
 use crate::repository::Repository;
+use crate::setup::ci_job::job_path;
+use crate::setup::repair;
 use crate::version::{Rule, rule};
 use crate::write::write;
 
@@ -67,11 +70,13 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
     let root = &repository.root;
     let listed = listed(root, &repository.paths);
     let map_version = readme_version_of_tree(root, &listed);
-    match rule(map_version.as_ref(), run.version) {
+    let raised = match rule(map_version.as_ref(), run.version) {
         Rule::ToolOlder { map } => return Err(tool_older(&map, run.version)),
         Rule::Unreadable { lines } => return Err(version_unreadable(&readme_path(), &lines)),
-        Rule::MapOlder { .. } | Rule::Same => {}
-    }
+        Rule::MapOlder { map } => Some(map),
+        Rule::Same => None,
+    };
+    let (mut setup, mut hooks) = repair(&repository, run.env, run.output, !dry_run);
     let (made, files) = map_now(&repository, run)?;
     let first = std::fs::symlink_metadata(root.join(readme_path())).is_err();
     let folder = map_folder();
@@ -86,8 +91,29 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
         run.output.warning(map_file_case(alias, path));
     }
     warn_when_ignored(&repository, &files, run.output);
+    let mut job_written = false;
+    let mut resolved = false;
     if !dry_run {
         write(root, &plan)?;
+        if let Some(old) = &raised {
+            raise(&repository, run.version, old, run.output)?;
+        }
+    }
+    if first {
+        let done = first_setup(
+            &repository,
+            run.env,
+            run.version,
+            &made.map,
+            run.output,
+            dry_run,
+        );
+        setup.extend(done.actions);
+        hooks = done.hooks;
+        job_written = done.job_written && !dry_run;
+    }
+    if !dry_run {
+        resolved = resolve_conflicts(&repository, &files, run.output)?;
     }
     let count = |action: Action| {
         plan.actions
@@ -119,10 +145,10 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
                 })
                 .collect(),
             counts,
-            setup: Vec::new(),
-            hooks: HOOKS_NOT_CHECKED,
-            hooks_missing: Vec::new(),
-            resolved_conflicts: false,
+            setup,
+            hooks: hooks.hooks,
+            hooks_missing: hooks.missing,
+            resolved_conflicts: resolved,
             foreign: &plan.foreign,
             warnings: run.output.warnings(),
             data: &made.map,
@@ -130,20 +156,35 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
         let text = json_document("map", &result);
         run.output.result(&text);
     } else {
-        let text = text(&plan.actions, &counts, files.len(), dry_run, first);
+        let shown = Shown {
+            files: files.len(),
+            dry_run,
+            first,
+            job_written,
+        };
+        let text = text(&plan.actions, &counts, &shown);
         run.output.result(&text);
     }
     Ok(0)
 }
 
-/// The text output of `map` (10b, "The text output").
-fn text(
-    actions: &[(String, Action)],
-    counts: &Counts,
+/// What the text output of `map` shows besides the files and the counts.
+struct Shown {
     files: usize,
     dry_run: bool,
     first: bool,
-) -> String {
+    /// The setup of the first map wrote the CI job file.
+    job_written: bool,
+}
+
+/// The text output of `map` (10b, "The text output").
+fn text(actions: &[(String, Action)], counts: &Counts, shown: &Shown) -> String {
+    let Shown {
+        files,
+        dry_run,
+        first,
+        job_written,
+    } = *shown;
     let mut text = String::new();
     for (path, action) in actions {
         if *action != Action::Unchanged {
@@ -181,6 +222,11 @@ fn text(
             }
             text.push('\n');
         }
+    } else if wrote && job_written {
+        text.push_str(&format!(
+            "Commit {folder}/ and {} with the code.\n",
+            job_path()
+        ));
     } else if wrote {
         text.push_str(&format!("Commit {folder}/ with the code.\n"));
     }

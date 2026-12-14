@@ -8,12 +8,15 @@ use crate::errors::ErrorMessage;
 use crate::messages::{option_two_times, too_many, unknown_command, unknown_option};
 
 /// A command of this version of the tool, with its options.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Command {
     /// `map [--dry-run] [--json]`.
     Map { dry_run: bool, json: bool },
     /// `check [--json]`.
     Check { json: bool },
+    /// `hook <event> [arguments of git] [--json]`: `words` are the event
+    /// and the arguments of git, without `--json` (10c, 11a).
+    Hook { words: Vec<String>, json: bool },
 }
 
 /// The command of a help text.
@@ -22,6 +25,7 @@ pub enum Topic {
     Tool,
     Map,
     Check,
+    Hook,
 }
 
 /// What the arguments ask for.
@@ -43,7 +47,7 @@ fn options(topic: Topic) -> &'static [&'static str] {
     match topic {
         Topic::Map => &["--dry-run", "--json"],
         Topic::Check => &["--json"],
-        Topic::Tool => &[],
+        Topic::Tool | Topic::Hook => &[],
     }
 }
 
@@ -93,6 +97,18 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
     if before_end(rest).iter().any(|word| is_help(word)) {
         return Ok(Parsed::Help(topic));
     }
+    if topic == Topic::Hook {
+        // The hook takes each word: it never stops a commit with a usage
+        // error (10c, D73).
+        return Ok(Parsed::Run(Command::Hook {
+            words: rest
+                .iter()
+                .filter(|word| *word != "--json")
+                .cloned()
+                .collect(),
+            json: rest.iter().any(|word| word == "--json"),
+        }));
+    }
     let known = options(topic);
     let mut seen: Vec<&str> = Vec::new();
     let mut end = false;
@@ -123,7 +139,7 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
             dry_run: has("--dry-run"),
             json: has("--json"),
         },
-        Topic::Check | Topic::Tool => Command::Check {
+        Topic::Check | Topic::Tool | Topic::Hook => Command::Check {
             json: has("--json"),
         },
     }))

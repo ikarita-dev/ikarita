@@ -14,7 +14,22 @@ pub fn help(topic: Topic, version: &str) -> String {
         Topic::Tool => tool(version),
         Topic::Map => map(),
         Topic::Check => check(),
+        Topic::Hook => hook(),
     }
+}
+
+fn hook() -> String {
+    format!(
+        "\
+Only for the git hooks that {NAME} installs. Do not run it yourself.
+
+Usage: {NAME} hook <event> [arguments of git] [--json]
+
+Events: pre-commit, pre-merge-commit, post-commit, post-merge.
+It always exits 0, so it never stops a commit. To write the map yourself,
+run \"{NAME} map\".
+"
+    )
 }
 
 fn tool(version: &str) -> String {
