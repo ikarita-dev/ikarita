@@ -3,11 +3,11 @@ type: Ticket
 title: "Freshness"
 description: "Builds the git hooks, their installation, the CI job file and the hook command that keep the committed map current."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["13"]
 x-ikarita-milestone: "M2"
 tags: [ikarita, build, m2]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:00:19+09:00" }
 ---
 
 ## Question
@@ -57,7 +57,34 @@ None named in `16c`.
 
 ## Answer
 
-Not resolved yet.
+Resolved 2026-12-14, on the branch `feat/step-14-freshness` (from the
+milestone branch `feat/m2-freshness-skill`), for the review of the lead.
+
+- `ikarita-git`: the export of a tree (13a) for a commit and for an
+  index, with each filter turned off and its folder deleted at the end
+  and on a signal; the paths that the tool adds (literal pathspecs from a
+  temporary file); the replacement of `HEAD` with a tree (D120); the git
+  paths, the setting and the revisions of the hooks.
+- `ikarita hook <event>` with `--json`: the map of the index (the fast
+  path or the export), the record of `pre-merge-commit`, the replacement
+  of a merge commit and of one cherry-pick or one revert, the repair of
+  the index after `git commit <paths>`, the failure line. It always
+  exits 0.
+- The setup: the hook scripts (the text of `11b` byte for byte), their
+  installation with the kept hook, the merge setting, the check of the
+  hooks with husky, lefthook and the pre-commit framework (D121), the
+  setup of the first map (also in CI), the CI job file for Rust and Go,
+  `version-raised`, and the repair of a conflict by `map` (D122).
+- The tests of `11c` and `10e` in `tests/freshness/` (57 tests with real
+  git: each git event, each merge case, each git fact, the installation,
+  the setup, the CI job file, the versions, the hook), and the tests of
+  the export in `ikarita-git`. The job `git-2.31` runs them.
+- The rules that the spec did not give are now in `10c`, `11a`, `11b`,
+  `11c` and `13a`.
+- Open question for the lead: after `git commit <paths>`, the condition
+  of the repair of `post-commit` (11a, step 1) does not hold for a new
+  page, which the real index does not have: `git status` then shows
+  `D ` and `??` for that page until the next commit, which repairs it.
 
 ## Related
 

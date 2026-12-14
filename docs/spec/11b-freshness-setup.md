@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:00:19+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -94,7 +94,10 @@ exit 0
    (below) then warns until the hooks of the repository call the tool.
 2. `H` = `git rev-parse --path-format=absolute --git-path hooks`. With no
    `core.hooksPath` this is `<git common dir>/hooks`, the one folder of all
-   worktrees of the clone (tested). Make it when it does not exist.
+   worktrees of the clone (tested). Make it when it does not exist. When
+   `H` is a symbolic link or not a folder, write nothing there: the
+   warning `hooks-not-installed` with `it is a symbolic link` or `it is
+   not a folder`.
 3. For each of the four events, `F` = `H/<event>`:
    1. `F` does not exist: write the script.
    2. `F` is the ikarita script: write it again only when its bytes are
@@ -108,10 +111,14 @@ exit 0
    `git config --local merge.ikarita.name "ikarita: keep this page; the hook makes the map again"`
    and `git config --local merge.ikarita.driver true`.
 5. Print one line to standard error for each thing that changed (the lines
-   of "The setup"). When nothing changed, print nothing.
+   of "The setup"). When nothing changed, print nothing. The line
+   `hooks-installed` comes when at least one script was written, also an
+   older script of the tool that is written again.
 6. When a write fails, print the warning `hooks-not-installed`:
    `ikarita: the git hooks were not installed: <path>: <system message>.`
-   and continue the command.
+   and continue the command. `<path>` is the file (from the root when it
+   is inside the worktree); for a git call that fails, it is the git
+   command (`git config`, `git rev-parse`) and the message is its error.
 
 The reasons for step 1 (D121): a folder that `core.hooksPath` names
 belongs to a hook manager or to the repository. When it is inside the
@@ -135,8 +142,10 @@ checks, after the installation, that the hooks of the repository call
 2. For each event, in the order `pre-commit`, `pre-merge-commit`,
    `post-commit`, `post-merge`: `F` = `H/<event>`. The event is
    **installed** when `F` is a regular file (after symbolic links), the
-   user can run it, and the text `ikarita hook <event>` is in `F` or in
-   the configuration file of the hook manager that `F` belongs to:
+   user can run it (its mode has an execute bit), and the text
+   `ikarita hook <event>` is in `F` or in the configuration file of the
+   hook manager that `F` belongs to. When git cannot give `H`, each event
+   is not installed, and the warning names `.git/hooks/<event>`:
 
 | Hook manager | It is the manager of `F` when | Configuration file (from the root) |
 | --- | --- | --- |
@@ -172,7 +181,10 @@ working folder (D70). `map` then:
 
 1. writes the map folder (D71), with `.gitattributes`;
 2. installs the hooks and the merge setting (above), and checks them;
-3. writes the CI job file (`11c`), when no file with that path exists;
+3. writes the CI job file (`11c`), when no file with that path exists (a
+   file with the same bytes is no action and no line; a write that fails
+   is a warning with the code and the text of `write-failed`, and `map`
+   goes on);
 4. prints to standard error the lines below, one line each, in this
    order, for each thing that it did. `map` itself prints its file lines,
    its summary and the line that names the files to commit

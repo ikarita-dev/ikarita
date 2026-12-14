@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:02:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:00:19+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -107,8 +107,9 @@ folder of hooks (`core.hooksPath`) adds to its hooks. `<event>` is
 `pre-commit`, `pre-merge-commit`, `post-commit` or `post-merge`; the
 arguments of git follow it. It reads no standard input, uses no network
 and builds nothing (D59). It always exits 0 (D73). On success it prints
-nothing on standard error, except the line of a replaced commit (below).
-It does not install, repair or check hooks.
+on standard error only the line of a replaced commit (below), the
+warning `foreign-file` and the note `version-raised` (`11c`). It does
+not install, repair or check hooks.
 
 With `--json` (D57), standard output holds one JSON document
 ([The commands: JSON and messages](/spec/10d-commands-output.md)); the
@@ -177,9 +178,10 @@ index. They never add a foreign file (`09a`), and never run
    `git rm --cached -q --ignore-unmatch --pathspec-from-file=<file> --pathspec-file-nul`
    with the paths of `D`.
 
-`<file>` is a temporary file of the tool, outside the repository. A
-foreign file stays in the index as it is, and the hook prints its
-warning (below).
+`<file>` is a temporary file of the tool, outside the repository. Each
+pathspec of the tool is literal (`git --literal-pathspecs`): the name of
+a page is never a pattern. A foreign file stays in the index as it is,
+and the hook prints its warning (below).
 
 ## pre-commit
 
@@ -273,8 +275,10 @@ ikarita: the map was not updated: <reason>. Run "ikarita map" for the details, t
 ```
 
 `<reason>` is the reason of the error that `map` gives in the same case
-(the tables of `10d`). `ikarita map` then prints the whole message, with
-its repair and its detail lines. Examples:
+(the tables of `10d`; for a message that is one whole text, the text up
+to the first `. `, so a `.` in a path or a version does not end it).
+`ikarita map` then prints the whole message, with its repair and its
+detail lines. Examples:
 
 | Failure | The line |
 | --- | --- |

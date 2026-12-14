@@ -46,6 +46,7 @@
 - Milestone M2 (steps 14 and 15) starts on the branch
   `feat/m2-freshness-skill`. The owner postponed the trial of the software
   factory, so M2 uses the method of M1.
+- Step 14, freshness, is built test first on `feat/step-14-freshness`: the hook scripts and their installation by the first `ikarita map`, the repair in each clone, the warning `hooks-missing` at each run for `core.hooksPath` (D121), the merge setting, the CI job file, `ikarita hook <event>` with `--json`, the replacement of a merge commit and of one cherry-pick or one revert (D120), the repair of a conflict by `map` (D122), and the export of a tree in `ikarita-git`. 57 tests with real git; the rules that the spec did not give are in `10c`, `11a`, `11b`, `11c` and `13a`; one open question on the repair of the index after `git commit <paths>` with a new page.
 
 ## 2026-12-13
 
