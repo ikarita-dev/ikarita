@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-14T16:21:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:29:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -167,9 +167,14 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D154 | 2026-12-13 | **The README of the map records the version of the tool** (`x-ikarita-version`), so that an older tool does not write over a map of a newer tool. A newer tool raises the version. |
 | D155 | 2026-12-13 | **The CI job installs ikarita with `cargo install --locked`** and a cache, in exactly the version of the map. |
 | D156 | 2026-12-14 | **The memory of the tool on macOS with a hostile repository is a known limit for now.** Before the share service is built (milestone M4), **the readers parse the Rust and Go files in a child process**, so that the system takes all the memory back when the child ends. |
+| D157 | 2026-12-13 | **A version of the tool can have a pre-release part**, as SemVer 2.0 gives it: MAJOR.MINOR.PATCH with an optional -<pre-release> (for example 0.1.0-alpha.1) and an optional +<build> that has no effect on the order. The tool compares two versions by the rules of SemVer 2.0 §11, so a pre-release is lower than its release. The rule of D154 (an older tool does not write over the map of a newer tool) uses this order. |
 
 # Notes
 
+- D157 is a decision of the owner, taken when the first publish on
+  crates.io was prepared. The first publish is `0.1.0-alpha.1`, so the
+  tool must read and order a version with a pre-release part. Before
+  D157, a version had numbers only.
 - D156 is a decision of the owner on 2026-12-14, after the second
   verification of the audit of M1. The readers free their memory, but
   the allocator of macOS keeps freed blocks: eight hostile files of
