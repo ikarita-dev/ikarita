@@ -5,6 +5,7 @@
 use ikarita_model::{Program, RunError};
 
 use super::{CARGO, Setup, run};
+use crate::channel::is_channel;
 use crate::language::{LanguageRunner, missing_toolchain};
 use crate::support::TempDir;
 
@@ -56,33 +57,58 @@ fn real_cargo(file: &str, text: &str) -> Result<ikarita_model::RunOutput, RunErr
     run(&runner, Program::Cargo, CARGO, ".")
 }
 
-/// The version of the `rustc` of the PATH: a toolchain that is installed.
-fn installed_version() -> String {
-    let output = std::process::Command::new("rustc")
-        .arg("--version")
+/// The name of the active toolchain of this repository, as rustup gives
+/// it (for example `stable-aarch64-apple-darwin`), and the same name
+/// without the host (`stable`): both are installed. The version of
+/// `rustc --version` is not: rustup installs the toolchain file of the
+/// repository (`channel = "stable"`) as `stable-<host>`, so a toolchain
+/// with the name of the version is often absent.
+fn installed_channels() -> Vec<String> {
+    let output = std::process::Command::new("rustup")
+        .args(["show", "active-toolchain"])
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .env("RUSTUP_AUTO_INSTALL", "0")
+        .output()
+        .expect("rustup runs");
+    let text = String::from_utf8_lossy(&output.stdout).into_owned();
+    let name = text
+        .split_whitespace()
+        .next()
+        .expect("an active toolchain")
+        .to_owned();
+    let host = std::process::Command::new("rustc")
+        .arg("-vV")
         .env("RUSTUP_AUTO_INSTALL", "0")
         .output()
         .expect("rustc runs");
-    let text = String::from_utf8_lossy(&output.stdout).into_owned();
-    text.split_whitespace()
-        .nth(1)
-        .expect("a version")
-        .to_owned()
+    let host = String::from_utf8_lossy(&host.stdout)
+        .lines()
+        .find_map(|line| line.strip_prefix("host: ").map(str::to_owned))
+        .expect("a host");
+    let mut channels = vec![name.clone()];
+    if let Some(short) = name.strip_suffix(&format!("-{host}")) {
+        channels.push(short.to_owned());
+    }
+    for channel in &channels {
+        assert!(is_channel(channel), "{channel}");
+    }
+    channels
 }
 
 #[test]
 fn the_real_cargo_runs_with_an_installed_channel() {
-    let version = installed_version();
-    for (file, text) in [
-        (
-            "rust-toolchain.toml",
-            format!("[toolchain]\nchannel = \"{version}\"\n"),
-        ),
-        ("rust-toolchain", format!("{version}\n")),
-    ] {
-        let output = real_cargo(file, &text).expect("cargo runs");
-        let stderr = String::from_utf8_lossy(&output.stderr).into_owned();
-        assert!(output.success, "{file}: {stderr}");
+    for channel in installed_channels() {
+        for (file, text) in [
+            (
+                "rust-toolchain.toml",
+                format!("[toolchain]\nchannel = \"{channel}\"\n"),
+            ),
+            ("rust-toolchain", format!("{channel}\n")),
+        ] {
+            let output = real_cargo(file, &text).expect("cargo runs");
+            let stderr = String::from_utf8_lossy(&output.stderr).into_owned();
+            assert!(output.success, "{channel} {file}: {stderr}");
+        }
     }
 }
 
