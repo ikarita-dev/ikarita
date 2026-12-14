@@ -72,6 +72,10 @@
   crates.io is `crates-io.md`, `README.md` without its front matter;
   the new check `cargo xtask readme` keeps the two files the same, and
   `cargo xtask readme --write` writes it (`16a`, `16b`).
+- The owner approved milestone M2 (steps 14 and 15: freshness and the
+  skill), which is now in `development`. The first publish of
+  `0.1.0-alpha.1` is the commit `b58da75` (M1 only), after a delta audit
+  of `821cbe7..b58da75`.
 
 ## 2026-12-13
 
