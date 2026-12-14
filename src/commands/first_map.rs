@@ -118,7 +118,7 @@ pub fn raise(
 
 /// The repair of a conflict (10b, step 9; 11d): when a path in the map
 /// folder is unmerged, the map goes into the index with "the paths that
-/// ikarita adds", and the note `conflicts-resolved`. True when it did.
+/// the tool adds", and the note `conflicts-resolved`. True when it did.
 ///
 /// # Errors
 ///

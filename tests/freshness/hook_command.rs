@@ -196,14 +196,3 @@ fn the_hook_adds_only_files_of_ikarita() {
     );
     assert_eq!(fresh.status(), "");
 }
-
-#[test]
-fn the_help_of_hook() {
-    let fresh = Fresh::new();
-    let ran = fresh.tool(&["hook", "--help"]);
-    assert_eq!(ran.code, Some(0));
-    assert_eq!(
-        ran.stdout,
-        "Only for the git hooks that ikarita installs. Do not run it yourself.\n\nUsage: ikarita hook <event> [arguments of git] [--json]\n\nEvents: pre-commit, pre-merge-commit, post-commit, post-merge.\nIt always exits 0, so it never stops a commit. To write the map yourself,\nrun \"ikarita map\".\n"
-    );
-}

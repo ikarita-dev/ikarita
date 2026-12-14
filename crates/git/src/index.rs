@@ -104,7 +104,7 @@ impl Git {
         Ok(!finished.stdout.is_empty())
     }
 
-    /// "The paths that ikarita adds" (11a): `git add` of the paths of
+    /// "The paths that the tool adds" (11a): `git add` of the paths of
     /// `add`, then `git rm --cached` of the paths of `remove`, each with
     /// its paths in a temporary file outside the repository, each path
     /// ending with a NUL byte. The pathspecs are literal: a name of a page

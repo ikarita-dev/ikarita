@@ -247,6 +247,30 @@ fn ikarita_not_on_the_path_with_and_without_the_binary_at_its_path() {
     assert!(!fresh.right("HEAD"));
 }
 
+#[test]
+fn a_write_that_fails_is_a_warning_and_the_command_goes_on() {
+    let fresh = Fresh::bare();
+    let hooks = fresh.root().join(".git/hooks");
+    fs::set_permissions(&hooks, fs::Permissions::from_mode(0o555)).expect("a mode");
+    let ran = fresh.tool(&["map"]);
+    fs::set_permissions(&hooks, fs::Permissions::from_mode(0o755)).expect("a mode");
+    if ran.stderr.contains("installed the git hooks") {
+        crate::harness::note("this user can write in a read-only folder");
+        return;
+    }
+    assert_eq!(ran.code, Some(0), "{ran:?}");
+    for event in EVENTS {
+        let line = format!(
+            "ikarita: the git hooks were not installed: .git/hooks/{event}: Permission denied.\n"
+        );
+        assert!(ran.stderr.contains(&line), "{}", ran.stderr);
+    }
+    assert!(fresh.root().join("docs/ikarita/README.md").is_file());
+    // The next command installs them.
+    let ran = fresh.tool(&["check"]);
+    line_with(&ran.stderr, "ikarita: installed the git hooks");
+}
+
 /// A new folder outside each test repository.
 fn tempfolder() -> std::path::PathBuf {
     let folder = std::env::temp_dir().join(format!(
