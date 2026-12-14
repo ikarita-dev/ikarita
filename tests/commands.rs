@@ -10,16 +10,20 @@ mod commands {
     pub mod check;
     pub mod fleet;
     pub mod folder;
+    pub mod git_environment;
     pub mod harness;
     pub mod help;
     pub mod json;
     pub mod map;
+    pub mod map_folder_edges;
     pub mod messages;
     pub mod names;
     pub mod process;
     pub mod readers;
     pub mod repository_edges;
+    pub mod root_not_utf8;
     pub mod safety;
     pub mod signals;
     pub mod streams;
+    pub mod workspace_edges;
 }

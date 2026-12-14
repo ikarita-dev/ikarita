@@ -25,12 +25,13 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · path in the code · [`src/messages.rs:160`](../../../../src/messages.rs#L160)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · path in the code · [`src/messages.rs:161`](../../../../src/messages.rs#L161)
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, path in the code · [`src/messages.rs:8`](../../../../src/messages.rs#L8)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/messages.rs:9`](../../../../src/messages.rs#L9)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
+- [module `ikarita::version`](version.md) · approximate · `use` line · [`src/messages.rs:12`](../../../../src/messages.rs#L12)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

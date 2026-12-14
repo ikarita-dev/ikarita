@@ -34,11 +34,11 @@ None.
 - [module `ikarita::folder`](folder.md) · approximate · `use` line · [`src/write.rs:18`](../../../../src/write.rs#L18)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:21`](../../../../src/commands/map.rs#L21)
+- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:23`](../../../../src/commands/map.rs#L23)
 
 Indirect: 1 more part, through the parts above.
 

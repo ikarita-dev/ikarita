@@ -45,7 +45,7 @@ fn a_relative_git_dir_is_read_from_the_current_folder() {
     let mut variables = env(&folder.0);
     variables.push(("GIT_DIR".into(), OsString::from("../.git")));
     variables.push(("GIT_WORK_TREE".into(), OsString::from("..")));
-    variables.push(("GIT_INDEX_FILE".into(), OsString::from("../.git/index")));
+    variables.push(("GIT_INDEX_FILE".into(), OsString::from(".git/index")));
     let git = Git::find(&variables, &sub).expect("git on the PATH");
     let root = git
         .toplevel(&sub)

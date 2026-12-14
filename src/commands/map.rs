@@ -14,7 +14,9 @@ use super::{
 use crate::compare::{Action, plan};
 use crate::errors::ErrorMessage;
 use crate::folder::{listed, temporary_on_disk};
-use crate::messages::{foreign_file, map_file_case, map_folder_blocked, tool_older, write_failed};
+use crate::messages::{
+    foreign_file, map_file_case, map_folder_blocked, tool_older, version_unreadable, write_failed,
+};
 use crate::output::{Warning, json_document};
 use crate::repository::Repository;
 use crate::version::{Rule, rule};
@@ -65,8 +67,10 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
     let root = &repository.root;
     let listed = listed(root, &repository.paths);
     let map_version = readme_version_of_tree(root, &listed);
-    if let Rule::ToolOlder { map } = rule(map_version.as_deref(), run.version) {
-        return Err(tool_older(&map, run.version));
+    match rule(map_version.as_ref(), run.version) {
+        Rule::ToolOlder { map } => return Err(tool_older(&map, run.version)),
+        Rule::Unreadable { lines } => return Err(version_unreadable(&readme_path(), &lines)),
+        Rule::MapOlder { .. } | Rule::Same => {}
     }
     let (made, files) = map_now(&repository, run)?;
     let first = std::fs::symlink_metadata(root.join(readme_path())).is_err();
@@ -80,7 +84,7 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
     for (alias, path) in &plan.aliases {
         run.output.warning(map_file_case(alias, path));
     }
-    warn_when_ignored(&repository, &files, run.output)?;
+    warn_when_ignored(&repository, &files, run.output);
     if !dry_run {
         write(root, &plan)?;
     }

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T00:25:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T14:12:12+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -85,18 +85,46 @@ The reader finds the Cargo packages itself (D18). It runs these steps.
 4. Start with an empty set "covered".
 5. For each candidate C in this order, if C is not in "covered":
    1. Run `cargo metadata` for C (next section).
-   2. If the call fails, the standard error of `cargo` says that C
-      "believes it's in a workspace", and a folder above C, inside the
-      tree, is the `workspace_root` of a kept workspace whose root
-      `Cargo.toml` has a table `[workspace]`, then C is a package that
-      this workspace does not include. Skip C and add the entry `Cargo
-      packages under a workspace that does not include them`, with the
-      place of C (line null) (see [the patterns](/spec/04d-rust-patterns.md)).
+   2. If the call fails and the standard error of `cargo`, after the
+      runner removed the root, starts with the fixed text of `cargo` for
+      a package that its workspace does not include, with C and the root
+      `Cargo.toml` of a kept workspace in a folder above C, inside the
+      tree, whose root `Cargo.toml` has a table `[workspace]`:
+
+      ```text
+      error: current package believes it's in a workspace when it's not:
+      current:   <C>
+      workspace: <workspace_root>/Cargo.toml
+      ```
+
+      (measured with cargo 1.100.1), then C is a package that this
+      workspace does not include. Words of this text in another line of
+      the error do not count: a `Cargo.toml` can put them into the error
+      of `cargo`, for example in a package name that is not valid. Skip
+      C and add the entry `Cargo packages under a workspace that does
+      not include them`, with the place of C (line null) (see
+      [the patterns](/spec/04d-rust-patterns.md)).
       Go to the next candidate. Each other refusal is step 5.3, also a
       broken `Cargo.toml` under a workspace (a syntax error).
    3. If the call fails for any other reason, the reader fails (see "When
       `cargo metadata` fails").
-   4. If `workspace_root` of the result is outside the root of the tree,
+   4. If the call passes and the result does not hold C, the reader
+      skips C and adds the entry `Cargo packages that cargo names at
+      another path`, with the place of C (line null) (see
+      [the patterns](/spec/04d-rust-patterns.md)); it keeps no workspace
+      and adds nothing to "covered" from this result. The result holds C
+      when the `manifest_path` of a package is C, or C is
+      `<workspace_root>/Cargo.toml` (a virtual manifest). `cargo` can name
+      a path in another way than the file list: cargo 1.99 and 1.100 drop
+      the byte 0x7F of a folder name, and on macOS git and `cargo` can
+      spell a decomposed `é` in two ways. So, before this test, each
+      `manifest_path` (and `<workspace_root>/Cargo.toml`) that is not a
+      candidate but is the same file as a candidate (the same device and
+      inode) takes the spelling of that candidate: its folder is replaced
+      by the folder of the candidate at the start of each path of its
+      package (`manifest_path`, `src_path`, the `path` of a dependency)
+      and of `workspace_root`. A crate is never dropped with no entry.
+   5. If `workspace_root` of the result is outside the root of the tree,
       the reader fails with `BrokenManifest { path: C, line: null }` and
       the message `belongs to a Cargo workspace outside the repository`.
       The tool prints the line of
@@ -104,9 +132,9 @@ The reader finds the Cargo packages itself (D18). It runs these steps.
       (code `broken-manifest`): `ikarita: <C> belongs to a Cargo workspace
       outside the repository. Run the command in the repository of that
       workspace: one map shows one repository.`
-   5. Add to "covered": `<workspace_root>/Cargo.toml`, and the
+   6. Add to "covered": `<workspace_root>/Cargo.toml`, and the
       `manifest_path` of each package of the result.
-   6. If no earlier result has the same `workspace_root`, keep the result
+   7. If no earlier result has the same `workspace_root`, keep the result
       as one **workspace**.
 6. A **crate** is each package of a kept workspace whose `manifest_path`
    is a candidate, and that has at least one target of kind `lib`,
@@ -124,6 +152,7 @@ These cases follow from the steps:
 | Several workspaces in one repository | One call for each workspace. |
 | A package in `exclude` of a workspace | Cargo makes it its own root. One more call. |
 | A `Cargo.toml` under a workspace that neither lists nor excludes it | Skipped, with an entry of `notLookedFor`. |
+| A `Cargo.toml` that the result of `cargo` names at another path, not the same file | Skipped, with an entry of `notLookedFor`. |
 | A path dependency inside the workspace folder | Cargo adds it as a member. It is a crate. |
 | A package in a folder `examples/` or `tests/`, also as a member | Not a crate. |
 | A copy of a published crate, also as a member through a path dependency | Not a crate; no part owns its files; one entry. |
@@ -133,11 +162,15 @@ These cases follow from the steps:
 The reader runs exactly this command, one time for each workspace:
 
 ```text
-cargo metadata --format-version 1 --no-deps --offline --manifest-path <absolute path of the candidate>
+cargo metadata --format-version 1 --no-deps --offline --manifest-path Cargo.toml
 ```
 
 - The reader runs it through the `CommandRunner` of the core, for the
-  folder of the candidate. The runner runs `cargo` in `/` with the channel
+  folder of the candidate, with the manifest relative to that folder. The
+  runner gives `cargo` the absolute path of the candidate; the root never
+  passes through a text, so a root path that is not UTF-8 is not changed
+  (Linux allows it; `cargo` refuses it, see
+  [the command runner](/spec/03e-command-runner.md)). The runner runs `cargo` in `/` with the channel
   of the toolchain file of the repository (not a personal `rustup override`),
   and sets the variables, the input and the time limit ([the command runner](/spec/03e-command-runner.md)).
 - The reader reads standard output as JSON, and keeps standard error for
@@ -165,7 +198,14 @@ paths of the computer.
 
 Before it makes a path relative, the reader resolves symbolic links in the
 root of the tree and in each path from `cargo`, so that `/tmp` and
-`/private/tmp` on macOS give the same relative path.
+`/private/tmp` on macOS give the same relative path. One exception keeps
+the spelling of the file list: when a path from `cargo`, below the root
+as given or as resolved, is a file or a folder of the file list as
+`cargo` spells it, and no name on the way is a symbolic link, the
+relative path is that spelling. On macOS the resolved path has the
+spelling of the disk (a decomposed `é`, `e` + U+0301), while git lists the
+precomposed `é` and `cargo` prints the spelling that it was given; without
+this rule no manifest of such a folder would match its candidate.
 
 ## When cargo is missing
 
@@ -192,7 +232,8 @@ runner already removed the absolute root of the tree
 not do it again. The tool writes
 no partial map (D59). It prints the line of
 [The commands: output and messages](/spec/10d-commands-output.md) (code
-`broken-manifest` or `command-failed`), with the lines of `message` as
+`broken-manifest`, `command-failed`, or `toolchain-missing` for a toolchain
+that is not installed), with the lines of `message` as
 detail lines, each indented by two spaces:
 
 ```text

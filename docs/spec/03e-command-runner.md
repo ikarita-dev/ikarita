@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T07:23:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:43:18+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -53,6 +53,15 @@ enforces these rules (D59):
   system (`/`), never in the repository, with the absolute path of the
   manifest: the `--manifest-path` of the call made absolute from the
   folder of the call, or `<folder>/Cargo.toml` when the call has none.
+  `cargo` takes only UTF-8 arguments. When that absolute path is not
+  UTF-8 (only the root can make it so: each file of the tree is UTF-8;
+  Linux allows such a root), the runner does not start `cargo` and gives
+  `CommandFailed` with the message `the path of the repository is not
+  valid UTF-8, and cargo takes only UTF-8 paths`. The tool gives this
+  message the code `root-not-utf8`
+  ([The commands: output and messages](/spec/10d-commands-output.md)).
+  `go` runs in the folder with relative arguments, so it reads such a
+  repository.
   `rustup` reads a toolchain file (`rust-toolchain.toml`,
   `rust-toolchain`) from the folder of the run and the folders above it,
   not from the manifest (measured with rustup 1.29.3), and a toolchain
@@ -81,7 +90,9 @@ enforces these rules (D59):
   to `rustup`. When `rustup` says that the channel is not installed
   (`error: toolchain '…' is not installed`), the runner gives
   `CommandFailed` with the message `needs the Rust toolchain <channel>,
-  which is not installed: run rustup toolchain install <channel>`.
+  which is not installed`. The tool gives this message the code
+  `toolchain-missing`, with its own repair
+  ([The commands: output and messages](/spec/10d-commands-output.md)).
 - Each run has an empty standard input.
 - Each run is in a process group of its own. When the command stops, and
   at the time limit, the runner kills the whole group, so that no program
@@ -105,7 +116,14 @@ enforces these rules (D59):
 - It removes the absolute root of the tree from the standard error that it
   returns and from its own messages: each occurrence of the root followed
   by `/`, and of the same root after its symbolic links are resolved (on
-  macOS, `/private/var/…` for `/var/…`). The readers do not do it again.
+  macOS, `/private/var/…` for `/var/…`). It also removes both roots
+  without their first `/`, followed by `/`, at the start of a path (at
+  the start of the text, or after a space, a line end, a quote, a
+  backquote, `(`, `[`, `<` or `=`): `cargo` runs in `/` and prints the
+  path of a manifest from there (` --> tmp/x/Cargo.toml:1:9`). So each
+  path is the path from the root of the repository (`Cargo.toml`,
+  `sub/Cargo.toml`), the same on each computer. The readers do not do it
+  again.
 
 A reader sets no environment variable itself. `cargo` and `go` are tools
 of the language, not readers (D75).

@@ -8,6 +8,7 @@ use serde_json::Value;
 
 use super::harness::TestRepo;
 use super::map::expected_map;
+use super::messages::assert_error;
 
 fn mapped() -> TestRepo {
     let repo = TestRepo::with_example("example-shop");
@@ -220,4 +221,47 @@ fn a_readme_with_cr_lf_keeps_the_version_rule() {
         );
     }
     assert_eq!(repo.read("docs/ikarita/README.md"), newer);
+}
+
+/// A key `x-ikarita-version` that the tool cannot read exactly stops
+/// `map` and `check` with `version-unreadable`, which names the line as
+/// written: `map` never writes its own version over it, and no install
+/// repairs it.
+#[test]
+fn a_version_line_that_cannot_be_read_exactly_is_unreadable() {
+    let version = format!("x-ikarita-version: \"{}\"", env!("CARGO_PKG_VERSION"));
+    let repair = "Write it as one line x-ikarita-version: \"<version>\", with double quotes and nothing else on the line, then run the command again.";
+    let one = |line: &str| (line.to_owned(), format!("line 6 is {line}"));
+    for (line, places) in [
+        one(&format!(
+            "x-ikarita-version: '{}'",
+            env!("CARGO_PKG_VERSION")
+        )),
+        one("x-ikarita-version: '9.9.9'"),
+        one("x-ikarita-version: 9.9.9"),
+        one("x-ikarita-version: \"9.9.9\" # a comment"),
+        one("x-ikarita-version : \"9.9.9\""),
+        (
+            format!("{version}\nx-ikarita-version: \"9.9.9\""),
+            format!("line 6 is {version} and line 7 is x-ikarita-version: \"9.9.9\""),
+        ),
+    ] {
+        let repo = mapped();
+        let readme = repo.read("docs/ikarita/README.md");
+        assert_eq!(readme.lines().nth(5), Some(version.as_str()));
+        let readme = readme.replace(&version, &line);
+        repo.write("docs/ikarita/README.md", &readme);
+        repo.commit_all();
+        let before = repo.all_files();
+        let message = format!(
+            "the version in docs/ikarita/README.md cannot be read exactly: {places}. {repair}"
+        );
+        for command in ["map", "check"] {
+            let text = repo.run(&[command]);
+            let json = repo.run(&[command, "--json"]);
+            assert_error(&text, &json, "version-unreadable", &message);
+        }
+        assert!(repo.all_files() == before, "{line}: a file changed");
+        assert_eq!(repo.read("docs/ikarita/README.md"), readme);
+    }
 }

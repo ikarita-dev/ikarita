@@ -59,3 +59,20 @@ flowchart TB
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
+
+## Inside
+
+This level has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph crate__ikarita_reader_rust__workspaces ["module workspaces"]
+    crate__ikarita_reader_rust__workspaces__spelling["module spelling"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-reader-rust::workspaces::spelling`](workspaces/spelling.md) · The spelling of a path from `cargo` (04a, step 5.2): `cargo` can name a manifest in another way than the file list (cargo 1.99 drops the byte 0x7F of a folder name; on macOS, git and cargo can spell a decomposed `é` in two ways). · uses 0, used by 0

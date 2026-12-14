@@ -4,8 +4,9 @@ use ikarita_model::{RunError, RunOutput};
 
 use super::*;
 
-/// A runner that gives one fixed answer for each manifest and records the
-/// calls.
+mod members;
+
+/// A runner with one answer for each manifest; it records the calls.
 struct Fake {
     answers: Vec<(&'static str, Result<RunOutput, RunError>)>,
     calls: Mutex<Vec<(Vec<String>, String)>>,
@@ -17,15 +18,30 @@ impl CommandRunner for Fake {
         if let Ok(mut calls) = self.calls.lock() {
             calls.push((args.clone(), folder.to_string()));
         }
-        let manifest = args.last().cloned().unwrap_or_default();
+        let manifest = format!("{folder}/{}", args.last().cloned().unwrap_or_default());
+        let manifest = manifest.strip_prefix("./").unwrap_or(&manifest);
         self.answers
             .iter()
-            .find(|(path, _)| manifest == format!("/repo/{path}"))
+            .find(|(path, _)| manifest == *path)
             .map_or_else(
-                || Err(RunError::Internal { message: manifest }),
+                || {
+                    Err(RunError::Internal {
+                        message: manifest.to_owned(),
+                    })
+                },
                 |(_, answer)| answer.clone(),
             )
     }
+}
+
+/// The error of cargo 1.100.1 for a package that its workspace does not include.
+fn not_a_member(current: &str, workspace: &str) -> String {
+    format!(
+        "error: current package believes it's in a workspace when it's not:\n\
+         current:   {current}\nworkspace: {workspace}\n\n\
+         this may be fixable by adding `x` to the `workspace.members` array of the manifest \
+         located at: {workspace}\n"
+    )
 }
 
 fn ok(json: &str) -> Result<RunOutput, RunError> {
@@ -104,7 +120,7 @@ fn one_call_for_a_workspace_and_one_for_an_excluded_package() {
         ),
         (
             "tools/orphan/Cargo.toml",
-            refused("error: current package believes it's in a workspace"),
+            refused(&not_a_member("tools/orphan/Cargo.toml", "Cargo.toml")),
         ),
     ]);
     let (kept, entries) = run(
@@ -146,7 +162,7 @@ fn one_call_for_a_workspace_and_one_for_an_excluded_package() {
                 "--no-deps",
                 "--offline",
                 "--manifest-path",
-                "/repo/crates/old/Cargo.toml"
+                "Cargo.toml"
             ]
             .iter()
             .map(|arg| (*arg).to_owned())
@@ -240,7 +256,7 @@ fn the_error_of_cargo_about_a_workspace_is_a_package_outside_its_workspace() {
         ("Cargo.toml", ok(&metadata("/repo", &["Cargo.toml"]))),
         (
             "sub/Cargo.toml",
-            refused("error: current package believes it's in a workspace when it's not:\n"),
+            refused(&not_a_member("sub/Cargo.toml", "Cargo.toml")),
         ),
     ]);
     let workspace = |path: &str| {
@@ -278,4 +294,15 @@ fn a_broken_manifest_under_a_workspace_is_a_broken_manifest() {
         made,
         Err(ReaderError::BrokenManifest { ref path, .. }) if path == "b/Cargo.toml"
     ));
+}
+
+#[test]
+fn an_answer_without_its_candidate_is_an_entry_and_no_workspace() {
+    let answer = ok(&metadata("/repo/ab", &["ab/Cargo.toml"]));
+    let fake = fake(vec![("a\u{7f}b/Cargo.toml", answer)]);
+    let (kept, entries) = run(&fake, &["a\u{7f}b/Cargo.toml"]).unwrap_or_default();
+    assert!(kept.is_empty());
+    let place = Some(Place::file("a\u{7f}b/Cargo.toml"));
+    let text = spelling::OTHER_PATH.to_owned();
+    assert_eq!(entries, vec![NotLookedFor { text, place }]);
 }

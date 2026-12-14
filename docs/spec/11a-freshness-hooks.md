@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:02:13+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -131,7 +131,9 @@ lines on standard error do not change. A hook script never gives
    `docs/ikarita/README.md` does not exist in the working folder, or it
    has no key `x-ikarita-format` (`11b`).
 4. Read `x-ikarita-version` of `docs/ikarita/README.md`. When the tool is
-   older, stop with the failure line of `tool-older` (versions: `11c`).
+   older, stop with the failure line of `tool-older`; when the key is not
+   in the one exact form, with the failure line of `version-unreadable`
+   (versions: `11c`).
 5. Each git call has the limit of 60 seconds of
    [The command runner](/spec/03e-command-runner.md). The hook has no other
    time limit.

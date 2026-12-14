@@ -9,6 +9,7 @@ use ikarita_git::{GitError, GitVersion};
 use ikarita_model::NAME;
 
 use crate::errors::ErrorMessage;
+use crate::version::KeyLine;
 
 /// One line of a warning or a note on standard error, and its item of
 /// `warnings` in JSON (10a): the code, and the text without `<name>: `.
@@ -214,6 +215,29 @@ pub fn tool_older(map: &str, tool: &str) -> ErrorMessage {
         format!(
             "the map was made by {NAME} {map}, and this is {NAME} {tool}. Install {NAME} {map} or later: cargo install {NAME} --locked"
         ),
+    )
+}
+
+/// `version-unreadable` (11c): the key `x-<name>-version` of the README
+/// is in a form that the tool cannot read exactly; each line of the key
+/// as written, with its number.
+#[must_use]
+pub fn version_unreadable(readme: &str, lines: &[KeyLine]) -> ErrorMessage {
+    let places: Vec<String> = lines
+        .iter()
+        .map(|line| format!("line {} is {}", line.number, line.line))
+        .collect();
+    let places = match places.split_last() {
+        Some((last, rest)) if !rest.is_empty() => format!("{} and {last}", rest.join(", ")),
+        _ => places.concat(),
+    };
+    ErrorMessage::new(
+        "version-unreadable",
+        &format!("the version in {readme} cannot be read exactly: {places}"),
+        &format!(
+            "Write it as one line x-{NAME}-version: \"<version>\", with double quotes and nothing else on the line, then run the command again."
+        ),
+        Vec::new(),
     )
 }
 

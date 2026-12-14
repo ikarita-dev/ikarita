@@ -78,7 +78,7 @@ impl ikarita_model::Reader for RustReader {
             facts.sort();
             return Ok(facts);
         }
-        let paths = Paths::new(&tree.root);
+        let paths = Paths::new(&tree.root).listing(&set);
         let (kept, entries) = workspaces(tree, run, &paths, &candidates, &read)?;
         let (found, skipped) = crates::crates(&kept, &candidates, &paths, &set);
         let keys = crates::keys(&found).map_err(internal)?;

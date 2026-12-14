@@ -33,7 +33,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, path in the code, and 1 relation of a part inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, path in the code, and 2 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, `use` line, path in the code · [`crates/git/Cargo.toml:11`](../../../crates/git/Cargo.toml#L11)
 
 ## Neighbours
@@ -84,4 +84,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-exec::arguments`](ikarita-exec/arguments.md) · The arguments that the runner permits (03e), and the name of a call. · uses 1, used by 1
 - [module `ikarita-exec::call`](ikarita-exec/call.md) · The general runner (16a, 10a): it starts one outside program, found on the PATH, in a folder, with an empty standard input, the environment of the person plus the variables of the call, and a time limit. · uses 0, used by 1
 - [module `ikarita-exec::channel`](ikarita-exec/channel.md) · The channel of a toolchain file of the repository (03e). · uses 0, used by 1
-- [module `ikarita-exec::strip`](ikarita-exec/strip.md) · The removal of the root of the tree from a text (03a, 03e): each occurrence of the root followed by `/`, and of the root after its symbolic links are resolved. · uses 0, used by 1
+- [module `ikarita-exec::strip`](ikarita-exec/strip.md) · The removal of the root of the tree from a text (03a, 03e): each occurrence of the root followed by `/`, and of the root after its symbolic links are resolved; and the same roots without their first `/` at the start of a path, as `cargo` prints a path from its folder `/` (` --> tmp/x/Cargo.toml:1:9`). · uses 0, used by 1
