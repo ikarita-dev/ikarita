@@ -41,7 +41,7 @@ Indirect: 2 more parts, through the parts above.
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 2 relations of parts inside · [`src/hook.rs:14`](../../../../src/hook.rs#L14)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:13`](../../../../src/output.rs#L13)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/repository.rs:12`](../../../../src/repository.rs#L12)
-- [module `ikarita::setup`](setup.md) · approximate · 3 relations of parts inside · [`src/setup/install.rs:16`](../../../../src/setup/install.rs#L16)
+- [module `ikarita::setup`](setup.md) · approximate · 4 relations of parts inside · [`src/setup/install.rs:16`](../../../../src/setup/install.rs#L16)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
 
 ## Neighbours

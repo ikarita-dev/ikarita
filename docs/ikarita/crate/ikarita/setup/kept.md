@@ -29,6 +29,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/setup/kept.rs:14`](../../../../../src/setup/kept.rs#L14)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/kept.rs:16`](../../../../../src/setup/kept.rs#L16)
 
 ## Used by
 
@@ -41,10 +42,12 @@ Indirect: 2 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__messages["module messages"]:::outside
   crate__ikarita__setup__install["module install"]
   crate__ikarita__setup__kept["module kept"]:::this
   crate__ikarita__setup__install -.-> crate__ikarita__setup__kept
   crate__ikarita__setup__kept -.-> crate__ikarita_model
+  crate__ikarita__setup__kept -.-> crate__ikarita__messages
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
