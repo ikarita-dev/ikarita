@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:40:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:49:26+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -161,7 +161,14 @@ come from the first target, in the order of the targets, that gives one.
   each `|` adds 1 (a `>` that closes a `<` adds nothing), and the words
   `if`, `match`, `while`, `in`, `let`, `return`, `break`, `yield`, `box`,
   `become` and `as` add 1; a `!` of a macro, `:`, `::`, `=>` and `#` add
-  nothing. A joined operator applies the rule of each of its characters,
+  nothing, except one case of `::`: after the word `use`, up to the `;`
+  that ends the item, each `::` adds 1, also inside the `{}` groups of
+  that use tree (a `{}` group right after `use` or after such a `::`),
+  because `syn` parses a use tree by recursion (`UseTree::parse`). A
+  `{}` group that is not a group of the use tree ends this for its level
+  (the body after `impl Sized + use<'a>`). A `::` elsewhere adds nothing:
+  `syn` reads the segments of a path in a loop, and the paths of normal
+  code must not add up. A joined operator applies the rule of each of its characters,
   in order (`|a||b|` ends one closure and starts the next; the `=` of
   `A::<u8>=` ends a pattern), except the tokens that `syn` always reads
   whole: `->` (`ReturnType::parse`), `=>` (`Arm::parse`), and `||` or

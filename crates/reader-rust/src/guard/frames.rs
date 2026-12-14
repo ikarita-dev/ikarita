@@ -57,6 +57,14 @@ pub(super) struct Level<'a> {
     unsure: bool,
     /// For the group of an attribute: the last token of the level around it.
     restore: Option<Last>,
+    /// Inside a `use` item, up to its `;`: each `::` adds 1, because `syn`
+    /// parses a use tree by recursion (`UseTree::parse`).
+    in_use: bool,
+    /// True when the last token was `use` or a `::` of a `use` item: a
+    /// `{}` group here is a group of the use tree.
+    tree_next: bool,
+    /// True for a `{}` group of a use tree.
+    use_tree: bool,
 }
 
 /// The state of the guard.
@@ -76,7 +84,7 @@ impl<'a> Guard<'a> {
             depth: 0,
             count: Rc::default(),
         };
-        guard.push_level(tokens, Delimiter::None, None);
+        guard.push_level(tokens, Delimiter::None, None, false);
         guard
     }
 
@@ -85,6 +93,7 @@ impl<'a> Guard<'a> {
         tokens: Box<dyn Iterator<Item = TokenTree> + 'a>,
         delimiter: Delimiter,
         restore: Option<Last>,
+        use_tree: bool,
     ) {
         // Each token counts when it is read, also the joined punctuation
         // and the parts of a lifetime that the rules read.
@@ -101,6 +110,9 @@ impl<'a> Guard<'a> {
             params: None,
             unsure: false,
             restore,
+            in_use: use_tree,
+            tree_next: false,
+            use_tree,
         });
         self.depth += 1;
     }
@@ -120,14 +132,47 @@ impl<'a> Guard<'a> {
     }
 
     /// A group token: its tokens are read next. The group of an attribute
-    /// gives back the last token before the `#`.
-    pub(super) fn open_group(&mut self, group: Group) {
+    /// gives back the last token before the `#`. A `{}` group after `use`
+    /// or after a `::` of a `use` item is a group of the use tree.
+    pub(super) fn open_group(&mut self, group: Group, tree_next: bool) {
         let restore = self.level().and_then(|level| {
             let hash = level.hash.take();
             hash.filter(|_| level.last == Last::Hash && group.delimiter() == Delimiter::Bracket)
         });
         let delimiter = group.delimiter();
-        self.push_level(Box::new(group.stream().into_iter()), delimiter, restore);
+        let use_tree = tree_next && delimiter == Delimiter::Brace;
+        self.push_level(
+            Box::new(group.stream().into_iter()),
+            delimiter,
+            restore,
+            use_tree,
+        );
+    }
+
+    /// Takes the mark of a token after `use` or after a `::` of a `use`
+    /// item: it holds only for the next token.
+    pub(super) fn take_tree_next(&mut self) -> bool {
+        self.level()
+            .is_some_and(|level| std::mem::take(&mut level.tree_next))
+    }
+
+    /// The word `use`: a `use` item starts, up to its `;`.
+    pub(super) fn start_use(&mut self) {
+        if let Some(level) = self.level() {
+            level.in_use = true;
+            level.tree_next = true;
+        }
+    }
+
+    /// A `::`: inside a `use` item, one more form.
+    pub(super) fn path_separator(&mut self) {
+        let in_use = self.level().is_some_and(|level| level.in_use);
+        if in_use {
+            self.add(1);
+            if let Some(level) = self.level() {
+                level.tree_next = true;
+            }
+        }
     }
 
     /// The end of the tokens of a group: its count ends with it, because
@@ -135,6 +180,14 @@ impl<'a> Guard<'a> {
     pub(super) fn end_group(&mut self) {
         if let Some(level) = self.levels.pop() {
             self.depth -= 1 + level.count;
+            // A `{}` body that is not a group of the use tree ends a `use`
+            // of the level around it (`impl Sized + use<'a> { … }`).
+            if level.delimiter == Delimiter::Brace
+                && !level.use_tree
+                && let Some(outer) = self.levels.last_mut()
+            {
+                outer.in_use = false;
+            }
             let last = match (level.restore, level.delimiter) {
                 (Some(last), _) => last,
                 (None, Delimiter::Parenthesis | Delimiter::Bracket) => Last::Operand,
@@ -192,6 +245,7 @@ impl<'a> Guard<'a> {
             level.marks.clear();
             level.params = None;
             level.unsure = false;
+            level.in_use = false;
         }
     }
 

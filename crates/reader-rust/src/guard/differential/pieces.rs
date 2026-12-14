@@ -212,6 +212,18 @@ const JOINED: &[(&str, &str)] = &[
     ("|a: V<u8>|", ""),
 ];
 
+/// Pieces of a use tree: `syn` parses it by recursion.
+const USE: &[(&str, &str)] = &[
+    ("a::", ""),
+    ("a::{", "}"),
+    ("a::{b, ", "}"),
+    ("a::{b::c, ", "}"),
+    ("a::{self, b as c, ", "}"),
+    ("a::{b::{c, d}, ", ", e::f}"),
+    ("{", "}"),
+    ("{a, ", "}"),
+];
+
 pub(super) const CONTEXTS: &[Context] = &[
     Context {
         before: "fn f() { ",
@@ -248,6 +260,18 @@ pub(super) const CONTEXTS: &[Context] = &[
         after: "x",
         end: " = 1; }",
         pieces: PAT,
+    },
+    Context {
+        before: "use ",
+        after: "a",
+        end: ";",
+        pieces: USE,
+    },
+    Context {
+        before: "fn f() { pub use ::",
+        after: "a",
+        end: "; }",
+        pieces: USE,
     },
     Context {
         before: "fn f() { match 1 { ",

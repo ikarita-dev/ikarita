@@ -2,7 +2,8 @@
 //! texts from units of the hostile forms and of a list of pieces of
 //! expressions, types and patterns, with fixed seeds. Each text that
 //! `syn` parses gives the real depth of its tree (the nested items,
-//! statements, expressions, types and patterns); the largest count of the
+//! statements, expressions, types, patterns and use trees); the largest
+//! count of the
 //! guard times `FACTOR` must be at least that depth.
 //!
 //! A postfix chain (`f()()`, `a[0][0]`, `a.f().g()`, `a?`, `a.b`,
@@ -57,7 +58,8 @@ counted!(
     visit_type: syn::Type,
     visit_pat: syn::Pat,
     visit_item: syn::Item,
-    visit_stmt: syn::Stmt
+    visit_stmt: syn::Stmt,
+    visit_use_tree: syn::UseTree
 );
 
 impl Depth {

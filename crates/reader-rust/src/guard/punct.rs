@@ -68,6 +68,14 @@ pub(super) fn punct(guard: &mut Guard, first: &Punct) {
             guard.add(2);
             guard.set_last(Last::Prefix);
         }
+        // `::` inside a `use` item, up to its `;`: `syn` parses a use tree
+        // by recursion (`UseTree::parse`), one level for each `::`, also
+        // inside the `{}` groups of the item. Elsewhere `::` adds nothing:
+        // `syn` reads the segments of a path in a loop.
+        "::" => {
+            guard.path_separator();
+            guard.set_last(Last::Prefix);
+        }
         _ => operator
             .chars()
             .for_each(|character| single(guard, character)),

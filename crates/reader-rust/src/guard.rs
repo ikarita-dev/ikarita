@@ -11,7 +11,9 @@
 //! can make `syn` recurse adds to the count: each operator (`&&` adds 2),
 //! each `<` (a `>` that closes a `<` adds nothing), each `|`, and the words
 //! `if`, `match`, `while`, `in`, `let`, `return`, `break`, `yield`, `box`,
-//! `become` and `as`. The count of a group ends with it, because the
+//! `become` and `as`. After the word `use`, up to its `;`, each `::`
+//! adds 1, also in the `{}` groups of the use tree: `syn` parses a use
+//! tree by recursion. The count of a group ends with it, because the
 //! recursion of `syn` inside a group ends at its end. In a group the count
 //! goes down only where `syn` is surely back: at `;` to 0, and at `,` to
 //! the count after the last mark that is still open, or to 0. Each `<`
@@ -97,8 +99,9 @@ fn measure_all<'a>(
             guard.end_group();
             continue;
         };
+        let tree_next = guard.take_tree_next();
         match token {
-            TokenTree::Group(group) => guard.open_group(group),
+            TokenTree::Group(group) => guard.open_group(group, tree_next),
             TokenTree::Ident(ident) => word(&mut guard, &ident.to_string()),
             TokenTree::Literal(_) => guard.set_last(Last::Operand),
             TokenTree::Punct(punct) => punct::punct(&mut guard, &punct),
@@ -135,6 +138,9 @@ const PREFIXES: [&str; 2] = ["move", "async"];
 fn word(guard: &mut Guard, word: &str) {
     if ADDS.contains(&word) {
         guard.add(1);
+    }
+    if word == "use" {
+        guard.start_use();
     }
     if word == "if" || word == "in" {
         // A match guard or the `in` of `for`: no closure parameter.
