@@ -14,11 +14,11 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The unit of a Rust pattern (03c, 04d): one crate. Its files give their
-> syntax trees one at a time: a tree that the reader kept from the walk
-> of the modules, or else a tree parsed again from the file and dropped
-> after its visit. So the memory of the patterns depends on the largest
-> file, not on the sum of the files (04b, "The memory of the reader").
+> The unit of a Rust pattern (03c, 04d): one crate. Each file of the unit
+> gives what each pattern takes from it: the summaries that the reader
+> took while it held the syntax tree of the file for the walk, or else
+> summaries from a tree parsed one more time and dropped at once. So the
+> patterns keep no syntax tree (04b, "The memory of the reader").
 
 ## Entry points and pages
 
@@ -27,9 +27,9 @@ None.
 ## Uses
 
 - [module `ikarita-reader-rust::patterns::strip`](strip.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/unit.rs:10`](../../../../../crates/reader-rust/src/patterns/unit.rs#L10)
-- [module `ikarita-reader-rust::source`](../source.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/unit.rs:11`](../../../../../crates/reader-rust/src/patterns/unit.rs#L11)
+- [module `ikarita-reader-rust::source`](../source.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/unit.rs:12`](../../../../../crates/reader-rust/src/patterns/unit.rs#L12)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 

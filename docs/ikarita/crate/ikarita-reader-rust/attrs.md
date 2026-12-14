@@ -28,7 +28,7 @@ None at this level.
 
 ## Used by
 
-- [module `ikarita-reader-rust::code`](code.md) · approximate · `use` line · [`crates/reader-rust/src/code.rs:16`](../../../../crates/reader-rust/src/code.rs#L16)
+- [module `ikarita-reader-rust::code`](code.md) · approximate · `use` line · [`crates/reader-rust/src/code.rs:19`](../../../../crates/reader-rust/src/code.rs#L19)
 - [module `ikarita-reader-rust::docs`](docs.md) · approximate · `use` line · [`crates/reader-rust/src/docs.rs:5`](../../../../crates/reader-rust/src/docs.rs#L5)
 - [module `ikarita-reader-rust::patterns`](patterns.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/patterns/strip.rs:9`](../../../../crates/reader-rust/src/patterns/strip.rs#L9)
 - [module `ikarita-reader-rust::scan`](scan.md) · approximate · `use` line · [`crates/reader-rust/src/scan.rs:13`](../../../../crates/reader-rust/src/scan.rs#L13)

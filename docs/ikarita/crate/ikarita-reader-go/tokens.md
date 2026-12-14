@@ -29,7 +29,7 @@ None at this level.
 ## Used by
 
 - [module `ikarita-reader-go::package`](package.md) · approximate · path in the code · [`crates/reader-go/src/package.rs:37`](../../../../crates/reader-go/src/package.rs#L37)
-- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/patterns/source.rs:14`](../../../../crates/reader-go/src/patterns/source.rs#L14)
+- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/patterns/source.rs:15`](../../../../crates/reader-go/src/patterns/source.rs#L15)
 
 Indirect: 3 more parts, through the parts above.
 
