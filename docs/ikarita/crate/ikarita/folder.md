@@ -29,11 +29,11 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:18`](../../../../src/commands.rs#L18)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:19`](../../../../src/commands.rs#L19)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:11`](../../../../src/compare.rs#L11)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:18`](../../../../src/write.rs#L18)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

@@ -4,10 +4,7 @@
 //! file itself and gives only a channel name to `rustup`, never a path.
 
 use std::collections::BTreeSet;
-use std::io::Read;
 use std::path::Path;
-
-use rustix::fs::{Mode, OFlags};
 
 /// The longest channel name.
 const LONGEST: usize = 100;
@@ -64,17 +61,7 @@ pub(crate) fn channel_of(folder: &Path, tree: &Tree) -> Option<String> {
 /// without following a symbolic link and without blocking (a FIFO), and
 /// is read only when it is a regular file.
 fn read_small(path: &Path) -> Option<String> {
-    if !std::fs::symlink_metadata(path).is_ok_and(|meta| meta.is_file()) {
-        return None;
-    }
-    let flags = OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC;
-    let file = std::fs::File::from(rustix::fs::open(path, flags, Mode::empty()).ok()?);
-    let meta = file.metadata().ok()?;
-    if !meta.is_file() || meta.len() > LARGEST {
-        return None;
-    }
-    let mut bytes = Vec::new();
-    file.take(LARGEST + 1).read_to_end(&mut bytes).ok()?;
+    let bytes = crate::read_regular(path, LARGEST).ok()??;
     if bytes.len() as u64 > LARGEST {
         return None;
     }

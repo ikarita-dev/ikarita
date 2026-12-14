@@ -11,6 +11,9 @@ use ikarita_model::NAME;
 use crate::errors::ErrorMessage;
 use crate::version::KeyLine;
 
+mod skill;
+pub use skill::{no_home, skill_foreign, skill_not_file, skill_outdated, skill_write_failed};
+
 /// One line of a warning or a note on standard error, and its item of
 /// `warnings` in JSON (10a): the code, and the text without `<name>: `.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -57,6 +60,29 @@ pub fn option_two_times(option: &str) -> ErrorMessage {
         "usage",
         &format!("the option {option} is given two times"),
         "Give it one time.",
+        Vec::new(),
+    )
+}
+
+/// `usage`: an option that needs a value and has none, with the example
+/// of its value (10d).
+#[must_use]
+pub fn needs_value(command: &str, option: &str, example: &str) -> ErrorMessage {
+    ErrorMessage::new(
+        "usage",
+        &format!("the option {option} needs a value"),
+        &format!("For example: {NAME} {command} {option} {example}."),
+        Vec::new(),
+    )
+}
+
+/// `usage`: two options that cannot go together.
+#[must_use]
+pub fn cannot_go_with(command: &str, option: &str, other: &str) -> ErrorMessage {
+    ErrorMessage::new(
+        "usage",
+        &format!("{option} cannot go with {other}"),
+        &format!("Run \"{NAME} {command} --help\"."),
         Vec::new(),
     )
 }

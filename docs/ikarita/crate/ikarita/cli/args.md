@@ -27,7 +27,7 @@ None.
 
 - [module `ikarita::cli::listing`](listing.md) · approximate · `use` line · [`src/cli/args.rs:6`](../../../../../src/cli/args.rs#L6)
 - [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/cli/args.rs:7`](../../../../../src/cli/args.rs#L7)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/cli/args.rs:8`](../../../../../src/cli/args.rs#L8)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/cli/args.rs:9`](../../../../../src/cli/args.rs#L9)
 
 Indirect: 1 more part, through the parts above.
 

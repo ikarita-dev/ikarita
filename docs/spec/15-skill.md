@@ -4,19 +4,13 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita v0: what it is, its complete text and header, where the command ikarita skill installs it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:03:47+09:00" }
 ---
 
-This file specifies the skill: the text that tells an agent how to use the
-tool. It gives the complete text, its header, the installation by
-`ikarita skill`, the notice when an installed skill is for a different
-version of the tool.
-
-The options, the exit codes and the general rules of output of
-`ikarita skill` are in
-[The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md)
-and [The commands: the common rules](/spec/10a-commands.md). This file
-gives what the command does and the exact lines that it prints.
+This file specifies the skill, the text that tells an agent how to use
+the tool: the text, its header, its installation by `ikarita skill`, the
+lines that it prints, and the note for a skill of another version. The
+options, the exit codes and the rules of output are in `10c` and `10a`.
 
 # What the skill is
 
@@ -215,12 +209,14 @@ With no option, the targets are, in this order (D149):
    tool follows it.
 2. When `SKILL.md` does not exist: write it. Result `installed`.
 3. When `SKILL.md` is a symbolic link, or is not a regular file: do not
-   write. Result `refused`.
+   write. Result `refused`. The tool checks the type before the open and
+   on the open file (no follow, no wait), and reads at most 64 KiB.
 4. Read the file. When its first line is `---`, the lines up to the next
    line `---` parse as YAML, and that YAML has `name: ikarita` and a
    string at `metadata.ikarita-version`, the file is a file of ikarita.
    Else it is a foreign file: do not write. Result `refused`. ikarita
-   never overwrites a `SKILL.md` that it did not write.
+   never overwrites a `SKILL.md` that it did not write. A file over 64 KiB,
+   or a header with an anchor, an alias or a depth over 64, is foreign.
 5. When its bytes are equal to the text: write nothing. Result
    `unchanged`.
 6. Else write the text. Result `updated`. This is also true when the
@@ -228,9 +224,14 @@ With no option, the targets are, in this order (D149):
    tool that the agent runs.
 
 A write goes to a temporary file `.ikarita-<16 random hexadecimal
-digits>.tmp` in the same folder, with mode 644, then a rename to
-`SKILL.md`. The tool never changes or deletes another file in the folder
-`ikarita/`. A write that fails (no access, no space) is result `failed`.
+digits>.tmp` in the same folder, with mode 644. A new file takes the
+path by a hard link, which never replaces a file (with no hard links,
+as on exFAT: a new file made with `O_EXCL`); an update takes it by a
+rename, only when the file still has the bytes of step 4. Else the steps
+run again, at most 3 times, then `failed`. The tool never changes or
+deletes another file in the folder `ikarita/`. A write that fails (no
+access, no space) is result `failed`. A known limit: a write by another
+program between the last read and the rename of an update can be lost.
 
 ## What it prints
 

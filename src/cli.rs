@@ -11,7 +11,7 @@ use std::path::PathBuf;
 
 use ikarita_model::NAME;
 
-use crate::commands::{Run, check::check, map::map};
+use crate::commands::{Run, check::check, map::map, skill::skill};
 use crate::errors::ErrorMessage;
 use crate::output::{ErrorObject, Output, colour, json_document};
 use args::{Command, Parsed, parse};
@@ -69,6 +69,10 @@ pub fn run(context: Context) -> i32 {
             match command {
                 Command::Map { dry_run, json } => (map(&mut run, dry_run, json), json),
                 Command::Check { json } => (check(&mut run, json), json),
+                Command::Skill { dir, print, json } => {
+                    let dir = dir.map(|_| skill_dir(&context.args));
+                    (skill(&mut run, dir.as_deref(), print, json), json)
+                }
             }
         }
     };
@@ -80,6 +84,24 @@ pub fn run(context: Context) -> i32 {
         }
     };
     if output.out_failed() { FAILED } else { code }
+}
+
+/// The exact value of `--dir`, as the process got it: the parse of the
+/// arguments reads them as text, and a folder whose name is not UTF-8
+/// must not become another folder (15). The parse already checked the
+/// arguments, so the option and its value are there.
+fn skill_dir(args: &[OsString]) -> OsString {
+    use std::os::unix::ffi::{OsStrExt, OsStringExt};
+    let mut words = args.iter().take_while(|word| *word != "--");
+    while let Some(word) = words.next() {
+        if word == "--dir" {
+            return words.next().cloned().unwrap_or_default();
+        }
+        if let Some(value) = word.as_bytes().strip_prefix(b"--dir=") {
+            return OsString::from_vec(value.to_vec());
+        }
+    }
+    OsString::new()
 }
 
 /// Prints an error on standard error, and with `--json` the error object

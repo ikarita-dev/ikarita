@@ -51,9 +51,14 @@ pub fn stop(code: i32) -> ! {
 /// The name of a new temporary file (09a):
 /// `.<name>-<16 random hexadecimal digits>.tmp`.
 fn temporary_name() -> Result<String, ErrorMessage> {
+    random_name().map_err(|error| internal(&error.to_string()))
+}
+
+/// The name of a new temporary file, with the error of the system.
+fn random_name() -> io::Result<String> {
     let mut bytes = [0u8; 8];
     getrandom::fill(&mut bytes)
-        .map_err(|error| internal(&format!("no random number for a file name: {error}")))?;
+        .map_err(|error| io::Error::other(format!("no random number for a file name: {error}")))?;
     let hex: String = bytes.iter().map(|byte| format!("{byte:02x}")).collect();
     Ok(format!(".{NAME}-{hex}.tmp"))
 }
@@ -182,6 +187,9 @@ fn remove_empty_folders(folder: &Path) {
         }
     }
 }
+
+mod temporary;
+pub use temporary::Temporary;
 
 #[cfg(test)]
 mod tests;

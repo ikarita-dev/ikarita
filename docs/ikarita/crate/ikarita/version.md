@@ -28,10 +28,10 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands.rs:22`](../../../../src/commands.rs#L22)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands.rs:23`](../../../../src/commands.rs#L23)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/messages.rs:12`](../../../../src/messages.rs#L12)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 

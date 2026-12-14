@@ -73,17 +73,17 @@ fn each_usage_error() {
     let cases: &[(&[&str], &str, bool)] = &[
         (
             &["mapp"],
-            "unknown command 'mapp'. The commands are map and check. Run \"ikarita --help\".",
+            "unknown command 'mapp'. The commands are map, check and skill. Run \"ikarita --help\".",
             false,
         ),
         (
             &["--json"],
-            "unknown command '--json'. The commands are map and check. Run \"ikarita --help\".",
+            "unknown command '--json'. The commands are map, check and skill. Run \"ikarita --help\".",
             true,
         ),
         (
             &["help", "nothing"],
-            "unknown command 'nothing'. The commands are map and check. Run \"ikarita --help\".",
+            "unknown command 'nothing'. The commands are map, check and skill. Run \"ikarita --help\".",
             false,
         ),
         (
@@ -135,4 +135,43 @@ fn each_usage_error() {
     for (args, message, json) in cases {
         assert_eq!(usage(args), ((*message).to_owned(), *json), "{args:?}");
     }
+}
+
+#[test]
+fn the_options_of_skill() {
+    let skill = |dir: Option<&str>, print, json| {
+        Parsed::Run(Command::Skill {
+            dir: dir.map(str::to_owned),
+            print,
+            json,
+        })
+    };
+    assert_eq!(parsed(&["skill"]), skill(None, false, false));
+    assert_eq!(
+        parsed(&["skill", "--json", "--print"]),
+        skill(None, true, true)
+    );
+    assert_eq!(
+        parsed(&["skill", "--dir", "a b"]),
+        skill(Some("a b"), false, false)
+    );
+    assert_eq!(
+        parsed(&["skill", "--dir=-x", "--json"]),
+        skill(Some("-x"), false, true)
+    );
+    assert_eq!(
+        parsed(&["skill", "--dir", "--help"]),
+        Parsed::Help(Topic::Skill)
+    );
+    let (message, json) = usage(&["skill", "--dir", "--json"]);
+    assert!(
+        message.starts_with("the option --dir needs a value."),
+        "{message}"
+    );
+    assert!(json);
+    let (message, _) = usage(&["skill", "--dir", "x", "--print"]);
+    assert!(
+        message.starts_with("--print cannot go with --dir."),
+        "{message}"
+    );
 }

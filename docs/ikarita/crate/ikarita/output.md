@@ -35,7 +35,7 @@ Indirect: 4 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita::cli`](cli.md) · approximate · `use` line, path in the code · [`src/cli.rs:16`](../../../../src/cli.rs#L16)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands.rs:20`](../../../../src/commands.rs#L20)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 3 relations of parts inside · [`src/commands.rs:21`](../../../../src/commands.rs#L21)
 
 ## Neighbours
 

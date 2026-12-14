@@ -32,13 +32,13 @@ None.
 ## Used by
 
 - [module `ikarita::cli`](cli.md) · approximate · `use` line, and 1 relation of a part inside · [`src/cli.rs:15`](../../../../src/cli.rs#L15)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:17`](../../../../src/commands.rs#L17)
-- [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/commands.rs:18`](../../../../src/commands.rs#L18)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:12`](../../../../src/output.rs#L12)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/repository.rs:11`](../../../../src/repository.rs#L11)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:17`](../../../../src/write.rs#L17)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

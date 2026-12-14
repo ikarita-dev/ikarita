@@ -8,10 +8,12 @@ mod arguments;
 mod call;
 mod channel;
 mod language;
+mod regular;
 mod strip;
 
 pub use call::{Call, CallError, Finished, find_program, kill_children_and};
 pub use language::{LIMIT, LanguageRunner, ROOT_NOT_UTF8, missing_toolchain};
+pub use regular::read_regular;
 
 #[cfg(test)]
 mod support;

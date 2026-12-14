@@ -105,6 +105,10 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
         code_parts,
         no_description,
     };
+    // The note of an installed skill of another version (15, 10b step 10).
+    for notice in crate::skill::outdated(run.env, run.folder, run.version) {
+        run.output.note(notice);
+    }
     if json {
         let result = MapResult {
             dry_run,

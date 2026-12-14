@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:41:00+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -190,7 +190,18 @@ result. This is the reference.
   when a target is `refused` or `failed`, or `HOME` is not set and no
   `--dir` is given. Each target is independent, so the result `skill`
   (not `error`) is printed also when one target failed, and the exit code
-  says it.
+  says it. A `refused` or `failed` line is an error, not an item of
+  `warnings`.
+- The value of `--dir` is the next word, or the text after `--dir=`. A
+  next word that starts with `-`, or an empty value, is "needs a value".
+  `--print` with `--dir` gives `--print cannot go with --dir`. `--print`
+  needs no `HOME`. A relative `HOME` or `--dir` is from the current
+  folder; the path drops each `.` and resolves no link. The value is
+  taken from the raw arguments, so a name that is not UTF-8 stays exact.
+- A `SKILL.md` that cannot be read is `failed`, with `skill-write-failed`,
+  whose system message has no `(os error <n>)`, as in `write-failed`.
+- `map` (and `open`) print the note of `15` only when they do their work,
+  before the result, so it is in `warnings`; a link is not a skill there.
 
 ```text
 Install the skill that tells an agent how to use ikarita.

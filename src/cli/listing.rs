@@ -41,6 +41,13 @@ pub const COMMANDS: &[Listed] = &[
         summary: "Fail when docs/{name}/ is not the map of the code",
         examples: &[("check", "in CI: fail when the map is old")],
     },
+    Listed {
+        name: "skill",
+        topic: Topic::Skill,
+        usage: "",
+        summary: "Install the skill that tells an agent how to use {name}",
+        examples: &[],
+    },
 ];
 
 /// The text with the name of the tool in place of `{name}`.
@@ -114,7 +121,7 @@ mod tests {
         assert_eq!(
             command_lines(),
             format!(
-                "  map                Write the map of the code to docs/{NAME}/\n  check              Fail when docs/{NAME}/ is not the map of the code\n"
+                "  map                Write the map of the code to docs/{NAME}/\n  check              Fail when docs/{NAME}/ is not the map of the code\n  skill              Install the skill that tells an agent how to use {NAME}\n"
             )
         );
         assert!(example_lines().starts_with(&format!(
@@ -124,7 +131,7 @@ mod tests {
 
     #[test]
     fn the_names_in_words() {
-        assert_eq!(names_in_words(), "map and check");
+        assert_eq!(names_in_words(), "map, check and skill");
         assert!(!has_setup());
         assert_eq!(topic_of("check"), Some(Topic::Check));
         assert_eq!(topic_of("open"), None);

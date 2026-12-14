@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T18:17:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:41:00+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -130,10 +130,12 @@ The tests of the repository of ikarita check the text of the skill of
    of the tool, and must be accepted: `ikarita check`, `ikarita map`,
    `ikarita map --json --dry-run`, `ikarita open`. Each such code span is
    in a list in the test, so a new one fails until a person adds it.
+   As for the help (`10a`), the test parses only the commands that the
+   binary has: `ikarita open` is checked from build step 17 (`16c`).
 3. **The fixed words.** Each text that the skill quotes from the map is
    in the output of the tool for the example `example-shop`:
    `docs/ikarita/README.md`, `What the map did not look for`,
-   `Descriptions`, `Used by`, `Uses`, `Inside`, `Indirect`, `Code`,
+   `Descriptions`, `Used by`, `Inside`, `Indirect`, `Code`,
    `No description in the code.`, `exact`, `approximate`, the key `data`
    inside `map` of `ikarita map --json --dry-run`. The words
    `does not run ikarita` are in the text of the warning `hooks-missing`
