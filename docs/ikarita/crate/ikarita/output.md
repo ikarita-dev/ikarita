@@ -34,8 +34,10 @@ Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::cli`](cli.md) · approximate · `use` line, path in the code · [`src/cli.rs:16`](../../../../src/cli.rs#L16)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands.rs:20`](../../../../src/commands.rs#L20)
+- [module `ikarita::cli`](cli.md) · approximate · `use` line, path in the code · [`src/cli.rs:17`](../../../../src/cli.rs#L17)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 3 relations of parts inside · [`src/commands.rs:21`](../../../../src/commands.rs#L21)
+- [module `ikarita::hook`](hook.md) · approximate · `use` line · [`src/hook.rs:15`](../../../../src/hook.rs#L15)
+- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 2 relations of parts inside · [`src/setup.rs:22`](../../../../src/setup.rs#L22)
 
 ## Neighbours
 
@@ -45,15 +47,19 @@ flowchart TB
   crate__ikarita__cli["module cli"]
   crate__ikarita__commands["module commands"]
   crate__ikarita__errors["module errors"]
+  crate__ikarita__hook["module hook"]
   crate__ikarita__messages["module messages"]
   crate__ikarita__output["module output"]:::this
+  crate__ikarita__setup["module setup"]
   crate__ikarita__shown["module shown"]
   crate__ikarita__cli -.-> crate__ikarita__output
   crate__ikarita__commands -.-> crate__ikarita__output
+  crate__ikarita__hook -.-> crate__ikarita__output
   crate__ikarita__output -.-> crate__ikarita_model
   crate__ikarita__output -.-> crate__ikarita__errors
   crate__ikarita__output -.-> crate__ikarita__messages
   crate__ikarita__output -.-> crate__ikarita__shown
+  crate__ikarita__setup -.-> crate__ikarita__output
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
