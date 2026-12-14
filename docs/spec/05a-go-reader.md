@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:51:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:39:51+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -306,20 +306,26 @@ package:
 
 - The reader parses one built file at a time and takes its facts (the
   package clause, the imports, the doc comment) as plain data.
-- The patterns of a package (05c) visit the files one at a time. The
-  reader keeps the syntax trees of the files of a package, at most
-  **250 000** tokens of them in all, counted as in "Rules for the whole
-  reader" (an eighth of the limit of tokens of one file). Each other file
-  is read and parsed again when a pattern visits it, and its tree is
-  dropped after the visit. Where a pattern needs facts of several files
-  (the known names of the receiver rule, the commands of cobra), it
-  visits the files once to take a small summary of each, then once more
-  to use it; a node is known again by its bytes and its kind.
+- The patterns of a package (05c) visit the files in at most **two
+  sweeps**, in the order of the unit. Each sweep goes over the files one
+  time and gives each syntax tree to each pattern that needs the sweep;
+  between the sweeps a pattern resolves what it took from the files (the
+  known names of the receiver rule, the functions and constructors of
+  cobra). The first sweep runs while the reader reads the files, on each
+  tree that it holds, for each pattern, before the reader knows which
+  patterns the package turns on; the second sweep runs after the read.
+- The reader keeps the syntax trees of the files of a package, at most
+  **1 000 000** tokens of them in all, counted as in "Rules for the whole
+  reader" (half of the limit of tokens of one file). A file past the
+  budget is read and parsed one more time, for the second sweep. So a
+  file is parsed at most two times, whatever the number of patterns. A
+  kept tree is dropped after its visit in the second sweep.
 
-So a package of 8 hostile files needs about as much memory as one of them
-(a test checks the budget of the kept trees). The cost is time: a file
-past the budget is parsed again for each visit. Real packages are mostly
-inside the budget.
+So the peak memory is about the kept trees plus one file: at most about
+1.5 times the memory of the largest file, for any number of files. Tests
+check the budget of the kept trees, and how many times the sweeps parse
+a file. Real packages stay inside the budget, so each of their files is
+parsed one time.
 
 # Sameness
 

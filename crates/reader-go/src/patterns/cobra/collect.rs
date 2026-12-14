@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use tree_sitter::Node;
 
 use super::literal::{Command, command_of, is_cobra, is_constructor};
-use crate::patterns::GoUnit;
+use crate::parse::Syntax;
 use crate::patterns::node::{
     Step, field_children, items, line, method_call, nodes, text, unparen, walk_skipping,
 };
@@ -63,20 +63,26 @@ pub(super) struct Collector {
     pub(super) adds: Vec<Add>,
 }
 
-/// The commands of a unit, in two passes over its files, each with one
+/// The commands of a unit, in two sweeps over its files, each with one
 /// syntax tree at a time (05a, "The memory of the reader"): first the
 /// literals, the package variables and the constructors; then the
 /// functions, which need the constructors of each file.
-pub(crate) fn collect(unit: &GoUnit) -> Collected {
-    let mut collector = Collector::default();
-    // The number of the first function of each file.
-    let mut starts = Vec::new();
-    let mut functions = 0;
-    for (file, source) in unit.files.iter().enumerate() {
-        starts.push(functions);
-        let Some(syntax) = source.syntax() else {
-            continue;
-        };
+#[derive(Default)]
+pub(crate) struct Collect {
+    collector: Collector,
+    /// The number of the first function of each file.
+    starts: Vec<usize>,
+    /// The number of functions so far.
+    functions: usize,
+}
+
+impl Collect {
+    /// The first sweep: one file, the file at this index of the unit.
+    pub(crate) fn first(&mut self, file: usize, syntax: &Syntax) {
+        while self.starts.len() <= file {
+            self.starts.push(self.functions);
+        }
+        let collector = &mut self.collector;
         let names = syntax.names(is_cobra);
         let text_of = syntax.source.as_str();
         let root = syntax.tree.root_node();
@@ -92,8 +98,8 @@ pub(crate) fn collect(unit: &GoUnit) -> Collected {
             match declaration.kind() {
                 "var_declaration" => collector.package_vars(declaration, text_of, file),
                 "function_declaration" | "method_declaration" => {
-                    let number = functions;
-                    functions += 1;
+                    let number = self.functions;
+                    self.functions += 1;
                     let constructor = declaration.kind() == "function_declaration"
                         && is_constructor(declaration, text_of, &names);
                     if let (true, Some(name)) =
@@ -109,26 +115,37 @@ pub(crate) fn collect(unit: &GoUnit) -> Collected {
             }
         }
     }
-    collector.locals = vec![HashMap::new(); functions];
-    collector.constructor_numbers = vec![false; functions];
-    for number in collector.constructors.values() {
-        if let Some(flag) = collector.constructor_numbers.get_mut(*number) {
-            *flag = true;
+
+    /// Between the sweeps: the functions and the constructors are known.
+    pub(crate) fn between(&mut self) {
+        let collector = &mut self.collector;
+        collector.locals = vec![HashMap::new(); self.functions];
+        collector.constructor_numbers = vec![false; self.functions];
+        for number in collector.constructors.values() {
+            if let Some(flag) = collector.constructor_numbers.get_mut(*number) {
+                *flag = true;
+            }
         }
     }
-    for (file, (source, start)) in unit.files.iter().zip(starts).enumerate() {
-        let Some(syntax) = source.syntax() else {
-            continue;
+
+    /// The second sweep: the functions of one file.
+    pub(crate) fn second(&mut self, file: usize, syntax: &Syntax) {
+        let Some(&start) = self.starts.get(file) else {
+            return;
         };
         let text_of = syntax.source.as_str();
         let declarations = items(syntax.tree.root_node())
             .into_iter()
             .filter(|node| matches!(node.kind(), "function_declaration" | "method_declaration"));
         for (number, declaration) in (start..).zip(declarations) {
-            collector.function(file, number, declaration, text_of);
+            self.collector.function(file, number, declaration, text_of);
         }
     }
-    collector.resolve_all()
+
+    /// The commands and the steps of their tree.
+    pub(crate) fn resolve(self) -> Collected {
+        self.collector.resolve_all()
+    }
 }
 
 /// The key of a node that stays the same when its file is parsed again:

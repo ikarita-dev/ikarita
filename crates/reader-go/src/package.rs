@@ -8,7 +8,7 @@ use ikarita_model::{Kind, NotLookedFor, Output, PartFact, Place, ReaderError, St
 
 use crate::modules::{Module, Package};
 use crate::parse::{GoFile, GoParser};
-use crate::patterns::{self, GoSource, GoUnit};
+use crate::patterns::{self, GoSource, GoUnit, Searches};
 use crate::tags::tag_of;
 
 /// The largest Go file that the reader parses (05a): a larger file does
@@ -71,6 +71,9 @@ pub(crate) struct Files {
     pub second: Vec<String>,
     /// The tokens of the kept syntax trees: at most `patterns::KEEP`.
     pub kept: usize,
+    /// The searches of the patterns: their first sweep runs on each tree
+    /// while the reader holds it (05a, "The memory of the reader").
+    pub searches: Searches,
 }
 
 impl Files {
@@ -98,6 +101,7 @@ impl Files {
             Some((file, syntax)) => {
                 let imports = file.imports.iter().filter_map(|i| i.path.clone());
                 let imports = imports.collect();
+                self.searches.first(self.sources.len(), path, &syntax);
                 // A tree past the budget is dropped now, and parsed again
                 // when a pattern visits the file (05a).
                 self.sources.push(if self.kept + count <= patterns::KEEP {
@@ -136,6 +140,7 @@ pub(crate) fn read_package(
         refused,
         second,
         kept: _,
+        searches,
     } = files;
     let doc = package_doc(&content);
     let code = doc
@@ -169,7 +174,7 @@ pub(crate) fn read_package(
         .cloned()
         .collect();
     part.folder = Some(package.folder.clone());
-    let (entry_points, pattern_entries) = patterns::apply(&GoUnit { files: sources });
+    let (entry_points, pattern_entries) = patterns::apply(&mut GoUnit::new(sources), searches);
     part.entry_points = entry_points;
     part.sort();
     let import_path = if package.short == "." {

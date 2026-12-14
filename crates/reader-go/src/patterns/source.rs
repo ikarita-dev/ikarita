@@ -1,8 +1,8 @@
 //! The files of the unit of a Go pattern (05a, "The memory of the
 //! reader"): each file gives its syntax tree one at a time, the tree that
 //! the reader kept, or else a tree parsed again from the file and dropped
-//! after its visit. So the memory of the patterns depends on the largest
-//! file, not on the sum of the files of a package.
+//! after its visit. So the memory of the patterns depends on the kept
+//! trees and the largest file, not on the sum of the files of a package.
 
 use std::ops::Deref;
 use std::path::PathBuf;
@@ -10,8 +10,9 @@ use std::path::PathBuf;
 use crate::parse::{GoParser, Syntax};
 
 /// The most tokens of the syntax trees that the reader keeps for the
-/// patterns of one Go package: an eighth of the largest file.
-pub(crate) const KEEP: usize = crate::tokens::TOKENS / 8;
+/// patterns of one Go package: half of the largest file. Real packages
+/// stay inside it, so their files are parsed one time.
+pub(crate) const KEEP: usize = crate::tokens::TOKENS / 2;
 
 /// One file of a unit that parses.
 pub(crate) struct GoSource {
@@ -30,6 +31,8 @@ enum Origin {
     /// A text, for the tests.
     #[cfg(test)]
     Text(String),
+    /// A kept tree after its last visit: it is gone.
+    Visited,
 }
 
 /// A syntax tree that the unit kept, or one parsed for this visit.
@@ -78,10 +81,20 @@ impl GoSource {
         }
     }
 
-    /// True when the reader kept the tree of the file, for the tests.
-    #[cfg(test)]
+    /// True when the reader kept the tree of the file.
     pub(crate) fn is_kept(&self) -> bool {
         matches!(self.origin, Origin::Kept(_))
+    }
+
+    /// The kept tree of the file, for its last visit.
+    pub(crate) fn take_kept(&mut self) -> Option<Syntax> {
+        match std::mem::replace(&mut self.origin, Origin::Visited) {
+            Origin::Kept(syntax) => Some(syntax),
+            other => {
+                self.origin = other;
+                None
+            }
+        }
     }
 
     /// The syntax tree of the file; `None` when it does not parse again
@@ -92,6 +105,7 @@ impl GoSource {
             Origin::Disk(full) => std::fs::read(full).ok()?,
             #[cfg(test)]
             Origin::Text(text) => text.clone().into_bytes(),
+            Origin::Visited => return None,
         };
         let small = bytes.len() as u64 <= crate::package::LIMIT
             && crate::tokens::count(&bytes) <= crate::tokens::TOKENS;

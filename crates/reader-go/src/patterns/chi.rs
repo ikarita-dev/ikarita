@@ -8,8 +8,9 @@ use ikarita_model::{Budget, Gives, Interface, PatternFound, PatternItem, Place};
 use tree_sitter::Node;
 
 use super::node::{Step, is_library, line, method_call, string_literal, unparen, walk};
-use super::receiver::{Known, Rule};
-use super::{GoPattern, GoUnit};
+use super::receiver::{Known, Rule, Summary};
+use super::{GoPattern, GoSearch, GoUnit};
+use crate::parse::Syntax;
 use crate::tags::is_in_family;
 
 /// The entry of a pattern, a prefix or a method that cannot be read.
@@ -47,35 +48,64 @@ impl GoPattern for ChiRoute {
         Some(|path| is_in_family(path, "github.com/go-chi/chi"))
     }
 
-    fn find(&self, unit: &GoUnit, budget: &mut Budget) -> PatternFound {
-        let known = Known::of(unit, &RULE);
-        let mut routes = Routes {
-            known: &known,
-            found: PatternFound::default(),
-            prefix: String::new(),
-            open: Vec::new(),
-            waiting: HashMap::new(),
-            stopped: false,
-        };
-        for file in &unit.files {
-            let Some(syntax) = file.syntax() else {
-                continue;
-            };
-            let source = syntax.source.as_str();
-            routes.waiting.clear();
-            walk(syntax.tree.root_node(), |step| {
-                routes.step(step, &file.path, source, budget);
-            });
-            if routes.stopped {
-                break;
-            }
-        }
-        routes.found
+    fn search(&self, budget: Budget) -> Box<dyn GoSearch> {
+        Box::new(ChiSearch {
+            summary: Summary::default(),
+            routes: Routes {
+                known: Known::default(),
+                found: PatternFound::default(),
+                prefix: String::new(),
+                open: Vec::new(),
+                waiting: HashMap::new(),
+                stopped: false,
+            },
+            budget,
+        })
     }
 }
 
-struct Routes<'k> {
-    known: &'k Known,
+/// The search of the routes of a package: the receiver rule in the first
+/// sweep, the routes in the second.
+struct ChiSearch {
+    summary: Summary,
+    routes: Routes,
+    budget: Budget,
+}
+
+impl GoSearch for ChiSearch {
+    fn sweeps(&self) -> usize {
+        2
+    }
+
+    fn file(&mut self, sweep: usize, _: usize, path: &str, syntax: &Syntax) {
+        if sweep == 0 {
+            self.summary.file(syntax, &RULE);
+            return;
+        }
+        let routes = &mut self.routes;
+        if routes.stopped {
+            return;
+        }
+        let source = syntax.source.as_str();
+        routes.waiting.clear();
+        walk(syntax.tree.root_node(), |step| {
+            routes.step(step, path, source, &mut self.budget);
+        });
+    }
+
+    fn after(&mut self, sweep: usize) {
+        if sweep == 0 {
+            self.routes.known = std::mem::take(&mut self.summary).known();
+        }
+    }
+
+    fn end(self: Box<Self>, _: &GoUnit) -> (PatternFound, Budget) {
+        (self.routes.found, self.budget)
+    }
+}
+
+struct Routes {
+    known: Known,
     found: PatternFound,
     /// The joined literal prefixes around the code, each without one `/`
     /// at its end.
@@ -90,7 +120,7 @@ struct Routes<'k> {
     stopped: bool,
 }
 
-impl Routes<'_> {
+impl Routes {
     fn known(&self, node: Node<'_>, source: &str) -> bool {
         // A call `<known value>.With(…)` is also a known value.
         let mut at = node;
