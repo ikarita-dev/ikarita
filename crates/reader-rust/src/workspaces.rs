@@ -133,7 +133,11 @@ impl Paths {
             };
             names.push(name.to_str()?);
             at.push(name);
-            if std::fs::symlink_metadata(&at).ok()?.file_type().is_symlink() {
+            if std::fs::symlink_metadata(&at)
+                .ok()?
+                .file_type()
+                .is_symlink()
+            {
                 return None;
             }
         }

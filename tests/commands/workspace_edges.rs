@@ -183,8 +183,7 @@ fn part_names(repo: &TestRepo) -> Vec<String> {
 #[cfg(target_os = "macos")]
 #[test]
 fn a_decomposed_folder_name_on_macos_takes_the_spelling_of_the_list() {
-    const VICTIM: &str =
-        "[package]\nname = \"victim\"\nversion = \"0.1.0\"\nedition = \"2021\"\n";
+    const VICTIM: &str = "[package]\nname = \"victim\"\nversion = \"0.1.0\"\nedition = \"2021\"\n";
     let decomposed = "cafe\u{301}";
     let alone = TestRepo::new();
     let member = TestRepo::new();
@@ -197,7 +196,8 @@ fn a_decomposed_folder_name_on_macos_takes_the_spelling_of_the_list() {
         repo.write(&format!("{decomposed}/src/lib.rs"), "//! The victim.\n");
         repo.commit_all();
         assert!(
-            repo.git(&["-c", "core.quotepath=false", "ls-files"]).contains("caf\u{e9}/Cargo.toml"),
+            repo.git(&["-c", "core.quotepath=false", "ls-files"])
+                .contains("caf\u{e9}/Cargo.toml"),
             "git lists the precomposed name"
         );
         assert!(

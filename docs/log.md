@@ -2,6 +2,7 @@
 
 ## 2026-12-14
 
+- Three more defects of the verification of the audit are fixed test first: a version key that the tool cannot read exactly stops `map` and `check` with the new code `version-unreadable`, which names the line as written and its repair, in place of `tool-older` (`10b`, `10d`, `11a`, `11c`); a path from `cargo` that the file list spells in the same way keeps that spelling, so a folder with a decomposed `é` on macOS is mapped (`04a`); the test of an installed channel uses the active toolchain of rustup, as on CI.
 - The verification of the audit fixes of M1 found one incomplete fix and five small defects; each is fixed test first: a package under a workspace needs the fixed error of `cargo` that names it and a kept workspace (`04a`); the warning `map-folder-ignored` never stops `map` or `check` (`10d`); a relative `GIT_INDEX_FILE` is read from the top of the working folder (`10a`); the detail lines of `cargo` name the path from the root (`03e`); a candidate that `cargo` names at another path gives an entry (`04a`, `04d`); `toolchain-missing`, `root-not-utf8` and a strict version key (`10b`, `10d`).
 - The audit of M1 (`docs/audit/2026-12-13-m1-audit.md`, four critical,
   four major and ten minor findings) is fixed, each finding test first, with
