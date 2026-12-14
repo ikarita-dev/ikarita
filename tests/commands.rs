@@ -18,6 +18,7 @@ mod commands {
     pub mod map_folder_edges;
     pub mod messages;
     pub mod names;
+    pub mod other_repository;
     pub mod process;
     pub mod readers;
     pub mod repository_edges;

@@ -179,6 +179,11 @@ pub enum Blocked {
     File(String),
     /// A symbolic link where the path of a page needs a folder.
     LinkFolder(String),
+    /// `docs` or the map folder is another git repository: it holds
+    /// `.git`, or the index has a gitlink (a submodule) at its path.
+    Repository(String),
+    /// A folder inside the map folder is another git repository.
+    RepositoryInside(String),
 }
 
 /// `map-folder-blocked`.
@@ -186,6 +191,8 @@ pub enum Blocked {
 pub fn map_folder_blocked(blocked: &Blocked) -> ErrorMessage {
     let away = format!("Move it away, then run \"{NAME} map\" again.");
     let again = format!("Move it out of docs/{NAME}/, then run \"{NAME} map\" again.");
+    let other = "is another git repository (a submodule or a nested repository)";
+    let git_mv = "(with \"git mv\" for a submodule), then run";
     whole(
         "map-folder-blocked",
         match blocked {
@@ -203,6 +210,12 @@ pub fn map_folder_blocked(blocked: &Blocked) -> ErrorMessage {
             Blocked::LinkFolder(path) => {
                 format!("{path} is a symbolic link, and the map needs a folder there. {again}")
             }
+            Blocked::Repository(path) => format!(
+                "{path} {other}, and the map of this repository cannot be committed there. Move it away {git_mv} \"{NAME} map\" again."
+            ),
+            Blocked::RepositoryInside(path) => format!(
+                "{path} {other}, and {NAME} writes no file in it. Move it out of docs/{NAME}/ {git_mv} \"{NAME} map\" again."
+            ),
         },
     )
 }

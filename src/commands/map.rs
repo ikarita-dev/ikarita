@@ -13,7 +13,7 @@ use super::{
 };
 use crate::compare::{Action, plan};
 use crate::errors::ErrorMessage;
-use crate::folder::{listed, temporary_on_disk};
+use crate::folder::{listed, on_disk};
 use crate::messages::{
     foreign_file, map_file_case, map_folder_blocked, tool_older, version_unreadable, write_failed,
 };
@@ -75,9 +75,10 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
     let (made, files) = map_now(&repository, run)?;
     let first = std::fs::symlink_metadata(root.join(readme_path())).is_err();
     let folder = map_folder();
-    let temporary = temporary_on_disk(root).map_err(|error| write_failed(&folder, &error))?;
-    let plan =
-        plan(root, &files, &listed, &temporary).map_err(|blocked| map_folder_blocked(&blocked))?;
+    let disk = on_disk(root).map_err(|error| write_failed(&folder, &error))?;
+    let gitlinks = repository.gitlinks_in_docs()?;
+    let plan = plan(root, &files, &listed, &disk, &gitlinks)
+        .map_err(|blocked| map_folder_blocked(&blocked))?;
     for path in &plan.foreign {
         run.output.warning(foreign_file(path));
     }

@@ -59,8 +59,9 @@ pub fn listed(root: &Path, paths: &[String]) -> Vec<FolderFile> {
 
 /// True when `docs`, the map folder and each folder between the map
 /// folder and the path (from the root) are real folders, not symbolic
-/// links: then the path names a place inside the map folder, and the tool
-/// can write or delete there.
+/// links, and none of them holds `.git` (another git repository): then
+/// the path names a place inside the map folder of this repository, and
+/// the tool can write or delete there.
 #[must_use]
 pub fn real_folders(root: &Path, path: &str) -> bool {
     let mut at = String::new();
@@ -71,7 +72,10 @@ pub fn real_folders(root: &Path, path: &str) -> bool {
             at.push('/');
         }
         at.push_str(piece);
-        if !fs::symlink_metadata(root.join(&at)).is_ok_and(|meta| meta.is_dir()) {
+        let folder = root.join(&at);
+        if !fs::symlink_metadata(&folder).is_ok_and(|meta| meta.is_dir())
+            || fs::symlink_metadata(folder.join(".git")).is_ok()
+        {
             return false;
         }
     }
@@ -102,8 +106,9 @@ pub fn answerable_by_git(root: &Path, path: &str) -> bool {
 
 /// The kind of the thing at the path (from the root) on the disk, or
 /// `None` when nothing is there. A folder (for example a submodule) is
-/// foreign. A file under a symbolic link to a folder is foreign: it is
-/// not inside the map folder. A file that cannot be read is foreign: the
+/// foreign. A file under a symbolic link to a folder, or in another git
+/// repository, is foreign: it is not inside the map folder of this
+/// repository. A file that cannot be read is foreign: the
 /// tool never touches it.
 #[must_use]
 pub fn kind(root: &Path, relative: &str) -> Option<Kind> {
@@ -158,16 +163,36 @@ pub fn is_own(name: &str, bytes: &[u8]) -> bool {
     false
 }
 
-/// Each regular file with the name of a temporary file of the tool under
-/// the folder on the disk, also one that git ignores, by its path from
-/// the root. The walk never follows a symbolic link.
+/// True when the file name is `.git` in any letter case: the walks of
+/// the map folder never enter such a folder (09a, the safety rule), so
+/// that they never delete a file or remove a folder of a git repository.
+#[must_use]
+pub fn is_git_name(name: &str) -> bool {
+    name.eq_ignore_ascii_case(".git")
+}
+
+/// What the walk of the map folder finds on the disk, also what git
+/// ignores, by the path from the root, sorted.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct OnDisk {
+    /// Each regular file with the name of a temporary file of the tool.
+    pub temporary: Vec<String>,
+    /// Each folder inside the map folder (not the map folder itself) that
+    /// holds `.git`, a folder, a file or a symbolic link: another git
+    /// repository (09a, step 1).
+    pub repositories: Vec<String>,
+}
+
+/// Walks the tree of the map folder on the disk. The walk never follows a
+/// symbolic link and never enters a folder named `.git`.
 ///
 /// # Errors
 ///
 /// The error of a folder that cannot be read.
-pub fn temporary_on_disk(root: &Path) -> io::Result<Vec<String>> {
-    let mut found = Vec::new();
-    let mut folders = vec![map_folder()];
+pub fn on_disk(root: &Path) -> io::Result<OnDisk> {
+    let mut found = OnDisk::default();
+    let top = map_folder();
+    let mut folders = vec![top.clone()];
     while let Some(folder) = folders.pop() {
         let entries = match fs::read_dir(root.join(&folder)) {
             Ok(entries) => entries,
@@ -190,14 +215,22 @@ pub fn temporary_on_disk(root: &Path) -> io::Result<Vec<String>> {
             };
             let path = format!("{folder}/{name}");
             let kind = entry.file_type()?;
-            if kind.is_dir() {
+            if is_git_name(&name) {
+                // On a disk that ignores the letter case, `.GIT` is the
+                // `.git` of git.
+                let git = fs::symlink_metadata(root.join(&folder).join(".git")).is_ok();
+                if git && folder != top && found.repositories.last() != Some(&folder) {
+                    found.repositories.push(folder.clone());
+                }
+            } else if kind.is_dir() {
                 folders.push(path);
             } else if kind.is_file() && is_temporary_name(&name) {
-                found.push(path);
+                found.temporary.push(path);
             }
         }
     }
-    found.sort();
+    found.temporary.sort();
+    found.repositories.sort();
     Ok(found)
 }
 

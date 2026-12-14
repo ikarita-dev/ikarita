@@ -44,6 +44,14 @@ fn each_text_of_a_blocked_folder() {
         text(Blocked::File("docs/ikarita/crate".to_owned())),
         "docs/ikarita/crate is a file, and the map needs a folder there. Move it out of docs/ikarita/, then run \"ikarita map\" again."
     );
+    assert_eq!(
+        text(Blocked::Repository("docs".to_owned())),
+        "docs is another git repository (a submodule or a nested repository), and the map of this repository cannot be committed there. Move it away (with \"git mv\" for a submodule), then run \"ikarita map\" again."
+    );
+    assert_eq!(
+        text(Blocked::RepositoryInside("docs/ikarita/crate".to_owned())),
+        "docs/ikarita/crate is another git repository (a submodule or a nested repository), and ikarita writes no file in it. Move it out of docs/ikarita/ (with \"git mv\" for a submodule), then run \"ikarita map\" again."
+    );
 }
 
 #[test]

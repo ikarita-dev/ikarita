@@ -64,6 +64,19 @@ impl Repository {
             .map_err(|error| of_git(&error))
     }
 
+    /// The gitlinks of the index (submodules, also those that are not
+    /// checked out) at `docs` or below it, from the root, sorted (09a,
+    /// the safety rule, step 1).
+    ///
+    /// # Errors
+    ///
+    /// `git-failed`.
+    pub fn gitlinks_in_docs(&self) -> Result<Vec<String>, ErrorMessage> {
+        self.git
+            .gitlinks(&self.root, "docs")
+            .map_err(|error| of_git(&error))
+    }
+
     /// The tree of the working folder (03a): the paths that are regular
     /// files on the disk. A tracked file that is deleted, a symbolic link,
     /// a submodule and a folder are not in it.
