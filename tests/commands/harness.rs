@@ -101,13 +101,17 @@ impl TestRepo {
         let mut env: Vec<(OsString, OsString)> = [
             ("GIT_CONFIG_GLOBAL", OsString::from("/dev/null")),
             ("GIT_CONFIG_NOSYSTEM", OsString::from("1")),
-            ("GIT_CONFIG_COUNT", OsString::from("3")),
+            ("GIT_CONFIG_COUNT", OsString::from("4")),
             ("GIT_CONFIG_KEY_0", OsString::from("maintenance.auto")),
             ("GIT_CONFIG_VALUE_0", OsString::from("false")),
             ("GIT_CONFIG_KEY_1", OsString::from("gc.auto")),
             ("GIT_CONFIG_VALUE_1", OsString::from("0")),
             ("GIT_CONFIG_KEY_2", OsString::from("core.fsmonitor")),
             ("GIT_CONFIG_VALUE_2", OsString::from("false")),
+            // No identity guessed from the user and the computer: a git
+            // call with no identity fails on each computer, as on CI.
+            ("GIT_CONFIG_KEY_3", OsString::from("user.useConfigOnly")),
+            ("GIT_CONFIG_VALUE_3", OsString::from("true")),
             ("GIT_AUTHOR_NAME", OsString::from("Test Author")),
             ("GIT_AUTHOR_EMAIL", OsString::from("author@example.com")),
             ("GIT_AUTHOR_DATE", OsString::from("2026-01-01T00:00:00Z")),

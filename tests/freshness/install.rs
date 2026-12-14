@@ -134,17 +134,24 @@ fn a_hook_manager_that_runs_the_saved_script_makes_no_loop() {
 #[test]
 fn a_hooks_path_relative_absolute_or_global_gets_no_write() {
     let outside = tempfolder();
-    let global = outside.join("global-config");
     let absolute = outside.join("absolute-hooks");
     fs::create_dir_all(&absolute).expect("a folder");
-    fs::write(
-        &global,
-        format!("[core]\n\thooksPath = {}\n", absolute.display()),
-    )
-    .expect("a file");
     for case in ["relative", "absolute", "global"] {
         let fresh = Fresh::bare();
+        // The global file is `$HOME/.gitconfig`, and `GIT_CONFIG_GLOBAL`
+        // names it too: git before 2.32 ignores that variable and reads
+        // the file of `HOME`; a newer git reads the file of the variable.
+        let home = fresh.repo.folder().join("home");
+        fs::create_dir_all(&home).expect("a folder");
+        let global = home.join(".gitconfig");
         let global_text = global.to_string_lossy().into_owned();
+        if case == "global" {
+            fs::write(
+                &global,
+                format!("[core]\n\thooksPath = {}\n", absolute.display()),
+            )
+            .expect("a file");
+        }
         let more: Vec<(&str, &str)> = match case {
             "relative" => {
                 fresh.git(&["config", "core.hooksPath", ".githooks"]);

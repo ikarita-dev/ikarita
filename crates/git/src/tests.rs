@@ -31,13 +31,42 @@ impl Drop for Folder {
     }
 }
 
-/// The environment of the tests: the PATH of the process, and git with no
-/// global or system setting.
+/// The setting of git in each test (16b): no global or system file, and a
+/// fixed author and committer, as git gives them to a hook. With
+/// `user.useConfigOnly`, git never guesses an identity from the user and
+/// the computer, so a call with no identity fails on each computer, as on
+/// a runner of CI, not only where the user has no name.
+const ISOLATED: [(&str, &str); 9] = [
+    ("GIT_CONFIG_GLOBAL", "/dev/null"),
+    ("GIT_CONFIG_NOSYSTEM", "1"),
+    ("GIT_CONFIG_COUNT", "1"),
+    ("GIT_CONFIG_KEY_0", "user.useConfigOnly"),
+    ("GIT_CONFIG_VALUE_0", "true"),
+    ("GIT_AUTHOR_NAME", "Test Author"),
+    ("GIT_AUTHOR_EMAIL", "author@example.com"),
+    ("GIT_COMMITTER_NAME", "Test Author"),
+    ("GIT_COMMITTER_EMAIL", "author@example.com"),
+];
+
+/// The environment of the tests: the PATH of the process, `HOME` in the
+/// folder, and the isolated setting of git.
 pub(super) fn env(folder: &Path) -> Vec<(OsString, OsString)> {
-    vec![
+    let mut env: Vec<(OsString, OsString)> = vec![
         ("PATH".into(), std::env::var_os("PATH").unwrap_or_default()),
         ("HOME".into(), folder.as_os_str().to_owned()),
-    ]
+    ];
+    env.extend(ISOLATED.map(|(key, value)| (key.into(), value.into())));
+    env
+}
+
+/// A call of git with only the environment of the tests.
+fn isolated_call(folder: &Path, home: &Path) -> ikarita_exec::Call {
+    let path = std::env::var_os("PATH").unwrap_or_default();
+    let program = ikarita_exec::find_program("git", Some(&path)).expect("git on the PATH");
+    env(home).into_iter().fold(
+        ikarita_exec::Call::new(program, folder, Duration::from_secs(60)).env_clear(),
+        |call, (key, value)| call.env(key, value),
+    )
 }
 
 /// Runs git for the setup of a test, with the isolated setting of 16b.
@@ -47,19 +76,7 @@ pub(super) fn setup(folder: &Path, args: &[&str]) {
 
 /// Runs git for a test, and gives its standard output.
 pub(super) fn setup_output(folder: &Path, args: &[&str]) -> String {
-    let path = std::env::var_os("PATH").unwrap_or_default();
-    let program = ikarita_exec::find_program("git", Some(&path)).expect("git on the PATH");
-    let call = ikarita_exec::Call::new(program, folder, Duration::from_secs(60))
-        .env_clear()
-        .env("PATH", &path)
-        .env("HOME", folder)
-        .env("GIT_CONFIG_GLOBAL", "/dev/null")
-        .env("GIT_CONFIG_NOSYSTEM", "1")
-        .env("GIT_AUTHOR_NAME", "Test Author")
-        .env("GIT_AUTHOR_EMAIL", "author@example.com")
-        .env("GIT_COMMITTER_NAME", "Test Author")
-        .env("GIT_COMMITTER_EMAIL", "author@example.com")
-        .args(args);
+    let call = isolated_call(folder, folder).args(args);
     let finished = call.run().expect("git runs");
     assert!(
         finished.success(),
@@ -141,14 +158,7 @@ fn the_index_that_git_gives_is_used() {
     fs::write(repo.join(".gitignore"), "only-in-the-other-index.txt\n").expect("a file");
     fs::write(repo.join("only-in-the-other-index.txt"), "x").expect("a file");
     let other = folder.0.join("other-index");
-    let path = std::env::var_os("PATH").unwrap_or_default();
-    let program = ikarita_exec::find_program("git", Some(&path)).expect("git");
-    let finished = ikarita_exec::Call::new(program, &repo, Duration::from_secs(60))
-        .env_clear()
-        .env("PATH", &path)
-        .env("HOME", &folder.0)
-        .env("GIT_CONFIG_GLOBAL", "/dev/null")
-        .env("GIT_CONFIG_NOSYSTEM", "1")
+    let finished = isolated_call(&repo, &folder.0)
         .env("GIT_INDEX_FILE", &other)
         .args(["add", "-f", "only-in-the-other-index.txt"])
         .run()
