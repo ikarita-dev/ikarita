@@ -165,6 +165,8 @@ fn word(guard: &mut Guard, word: &str) {
 #[cfg(test)]
 mod differential;
 #[cfg(test)]
+mod item_tests;
+#[cfg(test)]
 mod probes;
 #[cfg(test)]
 pub(crate) mod tests;
