@@ -102,6 +102,20 @@ struct Frame {
     file: bool,
 }
 
+/// The item at this index of a list of the walk. Each read of an item
+/// goes through here, so that the tests count the work of the walk.
+fn read(items: &[ModItem], at: usize) -> Option<&ModItem> {
+    #[cfg(test)]
+    READS.with(|reads| reads.set(reads.get() + 1));
+    items.get(at)
+}
+
+#[cfg(test)]
+thread_local! {
+    /// The reads of items of the walks on this thread.
+    static READS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
 impl Frame {
     /// The items that the frame walks.
     fn items(&self) -> &[ModItem] {
@@ -167,7 +181,7 @@ impl<'a> Walker<'a> {
         while let Some(frame) = stack.last_mut() {
             let at = frame.next;
             frame.next += 1;
-            let Some(item) = frame.items().get(at) else {
+            let Some(item) = read(frame.items(), at) else {
                 if stack.pop().is_some_and(|done| done.file) {
                     chain.pop();
                 }
