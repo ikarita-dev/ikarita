@@ -28,8 +28,7 @@ impl CommandRunner for Fake {
     }
 }
 
-/// The error of cargo 1.100.1 for a package under a workspace that does
-/// not include it, after the runner removed the root of the tree.
+/// The error of cargo 1.100.1 for a package that its workspace does not include.
 fn not_a_member(current: &str, workspace: &str) -> String {
     format!(
         "error: current package believes it's in a workspace when it's not:\n\
@@ -311,7 +310,6 @@ fn only_the_error_of_cargo_for_this_package_and_a_kept_workspace_is_an_entry() {
         ),
         // Another package.
         (not_a_member("other/Cargo.toml", "Cargo.toml"), false),
-        // A workspace that is not kept, or not above the candidate.
         (not_a_member("sub/Cargo.toml", "sub/x/Cargo.toml"), false),
         (not_a_member("sub/Cargo.toml", "w/Cargo.toml"), false),
         // The first line only.
@@ -337,4 +335,15 @@ fn only_the_error_of_cargo_for_this_package_and_a_kept_workspace_is_an_entry() {
             Err(error) => panic!("{error:?}"),
         }
     }
+}
+
+#[test]
+fn an_answer_without_its_candidate_is_an_entry_and_no_workspace() {
+    let answer = ok(&metadata("/repo/ab", &["ab/Cargo.toml"]));
+    let fake = fake(vec![("a\u{7f}b/Cargo.toml", answer)]);
+    let (kept, entries) = run(&fake, &["a\u{7f}b/Cargo.toml"]).unwrap_or_default();
+    assert!(kept.is_empty());
+    let place = Some(Place::file("a\u{7f}b/Cargo.toml"));
+    let text = spelling::OTHER_PATH.to_owned();
+    assert_eq!(entries, vec![NotLookedFor { text, place }]);
 }

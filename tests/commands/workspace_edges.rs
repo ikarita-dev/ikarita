@@ -123,3 +123,41 @@ fn the_detail_lines_of_cargo_name_the_path_from_the_root() {
         );
     }
 }
+
+/// The entries of `notLookedFor` of the map data, as text and path.
+fn entries(repo: &TestRepo) -> Vec<(String, String)> {
+    let ran = repo.run(&["map", "--dry-run", "--json"]);
+    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+    let document: serde_json::Value = serde_json::from_str(&ran.stdout).expect("JSON");
+    document["map"]["data"]["notLookedFor"]
+        .as_array()
+        .expect("entries")
+        .iter()
+        .map(|entry| {
+            (
+                entry["text"].as_str().unwrap_or_default().to_owned(),
+                entry["place"]["path"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_owned(),
+            )
+        })
+        .collect()
+}
+
+#[test]
+fn a_package_that_cargo_names_at_another_path_is_an_entry() {
+    // cargo 1.99 and 1.100 print a path without the byte 0x7F.
+    let repo = TestRepo::new();
+    repo.write("a\u{7f}b/Cargo.toml", MEMBER);
+    repo.write("a\u{7f}b/src/lib.rs", "");
+    repo.commit_all();
+    assert!(
+        entries(&repo).contains(&(
+            "Cargo packages that cargo names at another path".to_owned(),
+            "a\u{7f}b/Cargo.toml".to_owned()
+        )),
+        "{:?}",
+        entries(&repo)
+    );
+}

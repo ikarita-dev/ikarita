@@ -114,7 +114,18 @@ pub(crate) fn workspaces(
             continue;
         }
         let metadata = match metadata(tree, run, candidate)? {
-            Called::Result(metadata) => metadata,
+            Called::Result(mut metadata) => {
+                let same = spelling::identity;
+                spelling::respell(&mut metadata, &tree.root, paths, candidates, &same);
+                if !spelling::holds(&metadata, paths, candidate) {
+                    entries.push(NotLookedFor {
+                        text: spelling::OTHER_PATH.to_owned(),
+                        place: Some(Place::file(candidate)),
+                    });
+                    continue;
+                }
+                metadata
+            }
             Called::Refused(message) if outside_its_workspace(&message, &kept, candidate) => {
                 entries.push(NotLookedFor {
                     text: NOT_INCLUDED.to_owned(),
@@ -244,6 +255,8 @@ fn join(folder: &str, name: &str) -> String {
         format!("{folder}/{name}")
     }
 }
+
+mod spelling;
 
 #[cfg(test)]
 mod tests;

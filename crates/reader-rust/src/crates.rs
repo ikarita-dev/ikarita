@@ -99,6 +99,9 @@ pub(crate) fn crates(
             let Some(manifest) = paths.relative(&package.manifest_path) else {
                 continue;
             };
+            // A package that is not a candidate is in a skipped folder or
+            // not in the file list. A candidate that `cargo` names at
+            // another path already has its entry (`workspaces`).
             if !candidates.contains(manifest.as_str()) {
                 continue;
             }
