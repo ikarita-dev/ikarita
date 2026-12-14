@@ -59,6 +59,7 @@ pub(super) fn punct(guard: &mut Guard, first: &Punct) {
         // and its guard): the end of a pattern, no `=` and no `>`.
         "=>" => {
             guard.end_leading_vert(false);
+            guard.equals();
             guard.set_last(Last::Prefix);
         }
         // `a || b` and `a |= b` after an operand: `syn` reads `Token![||]`
@@ -66,6 +67,17 @@ pub(super) fn punct(guard: &mut Guard, first: &Punct) {
         // binary operator.
         "||" | "|=" if binary(guard, last) => {
             guard.add(2);
+            if operator == "|=" {
+                guard.equals();
+            }
+            guard.set_last(Last::Prefix);
+        }
+        // `::` inside a `use` item, up to its `;`: `syn` parses a use tree
+        // by recursion (`UseTree::parse`), one level for each `::`, also
+        // inside the `{}` groups of the item. Elsewhere `::` adds nothing:
+        // `syn` reads the segments of a path in a loop.
+        "::" => {
+            guard.path_separator();
             guard.set_last(Last::Prefix);
         }
         _ => operator
@@ -78,6 +90,10 @@ pub(super) fn punct(guard: &mut Guard, first: &Punct) {
 fn single(guard: &mut Guard, character: char) {
     let last = guard.last();
     let mut next = Last::Prefix;
+    // The mark of a `!` holds only up to the next character (`!=`).
+    if let Some(level) = guard.level() {
+        level.bang_next = false;
+    }
     match character {
         '#' => {
             if let Some(level) = guard.level() {
@@ -85,15 +101,24 @@ fn single(guard: &mut Guard, character: char) {
             }
             next = Last::Hash;
         }
-        // `#!` of an inner attribute.
-        '!' if last == Last::Hash => next = Last::Hash,
-        // The `!` of a macro call.
-        '!' if last == Last::Ident => {}
+        // `#!` of an inner attribute; the `!` of a macro call; or the
+        // never type or a `!` of an expression, which adds 1. A `{}` group
+        // right after it can be the body of a macro (see `items`).
+        '!' => {
+            if last == Last::Hash {
+                next = Last::Hash;
+            } else if last != Last::Ident {
+                guard.add(1);
+            }
+            guard.bang(last == Last::Prefix);
+        }
         ';' => guard.reset(),
         ',' => guard.comma(),
-        // The end of a pattern: `let | A = x`.
+        // The end of a pattern: `let | A = x`. After its `>` (`V<u8>=`),
+        // a `=` can start an expression of an item.
         '=' => {
             guard.end_leading_vert(true);
+            guard.equals();
             guard.add(1);
         }
         ':' | '$' => {}

@@ -4,7 +4,7 @@
 //! covers.
 
 use std::collections::BTreeSet;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 use ikarita_model::{
     CommandRunner, Folder, NotLookedFor, Place, Program, ReaderError, RunOutput, Tree,
@@ -71,25 +71,78 @@ pub(crate) struct Workspace {
 }
 
 /// The paths of the tree: a path from `cargo` becomes relative to the
-/// root, after the symbolic links of both are resolved (04a).
+/// root, after the symbolic links of both are resolved (04a). When the
+/// path, as `cargo` spells it, is a file or a folder of the file list
+/// with no symbolic link on the way, it keeps that spelling: on macOS the
+/// resolved path has the spelling of the disk (a decomposed `é`), and git
+/// lists the precomposed one.
 pub(crate) struct Paths {
+    given: PathBuf,
     resolved: PathBuf,
+    /// The files of the list and their folders, as the list spells them.
+    listed: BTreeSet<String>,
 }
 
 impl Paths {
     pub(crate) fn new(root: &Path) -> Self {
         Paths {
+            given: root.to_path_buf(),
             resolved: root.canonicalize().unwrap_or_else(|_| root.to_path_buf()),
+            listed: BTreeSet::new(),
         }
+    }
+
+    /// The same paths, with the spelling of the files of the list.
+    pub(crate) fn listing(mut self, files: &BTreeSet<String>) -> Self {
+        for file in files {
+            self.listed.insert(file.clone());
+            let mut at = file.as_str();
+            while let Some((folder, _)) = at.rsplit_once('/') {
+                if !self.listed.insert(folder.to_owned()) {
+                    break;
+                }
+                at = folder;
+            }
+        }
+        self
     }
 
     /// The path relative to the root, with `/`, the empty text for the
     /// root itself, or `None` for a path outside the tree.
     pub(crate) fn relative(&self, path: &Path) -> Option<String> {
+        if let Some(spelled) = self.as_listed(path) {
+            return Some(spelled);
+        }
         let resolved = path.canonicalize().unwrap_or_else(|_| path.to_path_buf());
         let rest = resolved.strip_prefix(&self.resolved).ok()?;
         let names: Option<Vec<&str>> = rest.iter().map(|name| name.to_str()).collect();
         Some(names?.join("/"))
+    }
+
+    /// The path below the root as it is spelled, when that is a file or
+    /// a folder of the list and no name on the way is a symbolic link.
+    fn as_listed(&self, path: &Path) -> Option<String> {
+        let (root, rest) = [&self.given, &self.resolved]
+            .into_iter()
+            .find_map(|root| Some((root, path.strip_prefix(root).ok()?)))?;
+        let mut names = Vec::new();
+        let mut at = root.clone();
+        for component in rest.components() {
+            let Component::Normal(name) = component else {
+                return None;
+            };
+            names.push(name.to_str()?);
+            at.push(name);
+            if std::fs::symlink_metadata(&at)
+                .ok()?
+                .file_type()
+                .is_symlink()
+            {
+                return None;
+            }
+        }
+        let relative = names.join("/");
+        self.listed.contains(&relative).then_some(relative)
     }
 }
 
@@ -113,8 +166,19 @@ pub(crate) fn workspaces(
         if covered.contains(candidate) {
             continue;
         }
-        let metadata = match metadata(tree, run, candidate)? {
-            Called::Result(metadata) => metadata,
+        let metadata = match metadata(run, candidate)? {
+            Called::Result(mut metadata) => {
+                let same = spelling::identity;
+                spelling::respell(&mut metadata, &tree.root, paths, candidates, &same);
+                if !spelling::holds(&metadata, paths, candidate) {
+                    entries.push(NotLookedFor {
+                        text: spelling::OTHER_PATH.to_owned(),
+                        place: Some(Place::file(candidate)),
+                    });
+                    continue;
+                }
+                metadata
+            }
             Called::Refused(message) if outside_its_workspace(&message, &kept, candidate) => {
                 entries.push(NotLookedFor {
                     text: NOT_INCLUDED.to_owned(),
@@ -163,11 +227,11 @@ enum Called {
     Refused(String),
 }
 
-fn metadata(tree: &Tree, run: &dyn CommandRunner, candidate: &str) -> Result<Called, ReaderError> {
+fn metadata(run: &dyn CommandRunner, candidate: &str) -> Result<Called, ReaderError> {
     let folder = folder_of(&parent(candidate)).map_err(|error| ReaderError::Internal {
         message: error.to_string(),
     })?;
-    let output = call(tree, run, candidate, &folder)?;
+    let output = call(run, candidate, &folder)?;
     if !output.success {
         return Ok(Called::Refused(
             String::from_utf8_lossy(&output.stderr).into_owned(),
@@ -184,14 +248,14 @@ fn metadata(tree: &Tree, run: &dyn CommandRunner, candidate: &str) -> Result<Cal
         })
 }
 
+/// The call for the candidate, in its folder, with the manifest relative
+/// to that folder: the runner makes it absolute without passing the root
+/// through a text, so a root that is not UTF-8 is not changed (03e).
 fn call(
-    tree: &Tree,
     run: &dyn CommandRunner,
     candidate: &str,
     folder: &Folder,
 ) -> Result<RunOutput, ReaderError> {
-    let manifest = tree.root.join(candidate);
-    let manifest = manifest.to_string_lossy();
     let args = [
         "metadata",
         "--format-version",
@@ -199,22 +263,36 @@ fn call(
         "--no-deps",
         "--offline",
         "--manifest-path",
-        manifest.as_ref(),
+        "Cargo.toml",
     ];
     run.run(Program::Cargo, &args, folder)
         .map_err(|error| ReaderError::from_run(error, candidate))
 }
 
+/// The first line of the error of `cargo` for a package under a
+/// workspace that does not include it, then the lines that name the
+/// package and the workspace (measured with cargo 1.100.1; the text has
+/// not changed since cargo 1.0).
+const NOT_A_MEMBER: &str = "error: current package believes it's in a workspace when it's not:";
+
 /// True when `cargo` refused the candidate because it is a package under a
-/// workspace that does not include it (04a, step 5.2): the error of
-/// `cargo` says so, and a kept workspace with a table `[workspace]` is in
-/// a folder above it. Each other refusal, also of a package under a
-/// workspace (a syntax error), is a broken manifest.
+/// workspace that does not include it (04a, step 5.2): the standard error
+/// of `cargo` starts with the fixed text of `cargo` for that case, which
+/// names the candidate (`current:`) and the root `Cargo.toml` of a kept
+/// workspace with a table `[workspace]` in a folder above it
+/// (`workspace:`). The runner removed the root of the tree from the
+/// paths. Each other refusal, also of a package under a workspace (a
+/// syntax error, or a name that holds the words of `cargo`), is a broken
+/// manifest.
 fn outside_its_workspace(message: &str, kept: &[Workspace], candidate: &str) -> bool {
-    message.contains("believes it's in a workspace")
-        && kept
-            .iter()
-            .any(|workspace| workspace.table && is_above(&workspace.root, candidate))
+    kept.iter()
+        .filter(|workspace| workspace.table && is_above(&workspace.root, candidate))
+        .any(|workspace| {
+            let manifest = join(&workspace.root, "Cargo.toml");
+            message.starts_with(&format!(
+                "{NOT_A_MEMBER}\ncurrent:   {candidate}\nworkspace: {manifest}\n"
+            ))
+        })
 }
 
 /// True when the folder is a folder above the file: the root of the tree
@@ -230,6 +308,8 @@ fn join(folder: &str, name: &str) -> String {
         format!("{folder}/{name}")
     }
 }
+
+mod spelling;
 
 #[cfg(test)]
 mod tests;

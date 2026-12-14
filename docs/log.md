@@ -2,6 +2,13 @@
 
 ## 2026-12-14
 
+- The defects and limits that stay open after the audit of M1 are now issues in `/issues/`: the parse in a child process (D156) and the paths of a hostile file for M4, a very large flat function and a submodule at `Docs` in another letter case for M5; the missing test of `root-not-utf8` on macOS is closed with no work. The build map and the tickets 19 and 21 name them.
+- Two leftover defects of M1 are fixed test first. The map folder in another git repository: a submodule (checked out or not) or a nested repository at `docs`, at `docs/ikarita` or inside `docs/ikarita/` stops `map` with `map-folder-blocked` before any write and any delete, with two new texts; `check` gives its result, as for a symbolic link there; the walks of the map folder never enter `.git`, so `map` no longer removes the empty folders of a nested repository (D71) (`09a`, `10b`, `10d`, `10e`).
+- A version line that the tool cannot read is no longer written over: a header line has the key when it holds the text `x-ikarita-version` anywhere, ASCII letters compared without case, so a flow mapping, a complex key or upper case gives `version-unreadable`; a key with YAML escapes is out of scope (`10b`, `10d`, `10e`).
+- The owner decided D156: the memory of the tool on macOS with a hostile repository is a known limit for now, and the readers parse in a child process before the share service is built (M4). It is in "Not yet specified" of the build map.
+- The test of the walk of nested inline modules failed at random on one CI runner: it compared two measured times. It now counts the reads of items of the walk, which test builds only count, and fails if four times the levels cost more than five times the reads (the quadratic copy gave 16 times); the test of the doubling chain of path files counts the reads too, in place of a limit of one second. The other tests with a time limit keep a fixed limit far above the measured time.
+- Three more defects of the verification of the audit are fixed test first: a version key that the tool cannot read exactly stops `map` and `check` with the new code `version-unreadable`, which names the line as written and its repair, in place of `tool-older` (`10b`, `10d`, `11a`, `11c`); a path from `cargo` that the file list spells in the same way keeps that spelling, so a folder with a decomposed `é` on macOS is mapped (`04a`); the test of an installed channel uses the active toolchain of rustup, as on CI.
+- The verification of the audit fixes of M1 found one incomplete fix and five small defects; each is fixed test first: a package under a workspace needs the fixed error of `cargo` that names it and a kept workspace (`04a`); the warning `map-folder-ignored` never stops `map` or `check` (`10d`); a relative `GIT_INDEX_FILE` is read from the top of the working folder (`10a`); the detail lines of `cargo` name the path from the root (`03e`); a candidate that `cargo` names at another path gives an entry (`04a`, `04d`); `toolchain-missing`, `root-not-utf8` and a strict version key (`10b`, `10d`).
 - The audit of M1 (`docs/audit/2026-12-13-m1-audit.md`, four critical,
   four major and ten minor findings) is fixed, each finding test first, with
   five rounds of review. The main changes: the guard before the Rust parse
@@ -17,6 +24,25 @@
   and a map folder that git ignores each have their rule (`02a`, `02d`,
   `03a`, `06a`, `10a`, `10b`, `10d`); the help lists only the commands that
   the binary has; the crate README describes the alpha.
+- The second round of the audit of M1, the readers: the patterns of a Rust
+  crate and of a Go package get one syntax tree at a time, and the kept
+  trees stay within 250 000 tokens (`04b`, `05a`); each `::` of a `use`
+  item counts in the guard; a file that a limit refuses has the entry
+  `files too large or too deeply nested to read` (`02b`, `03a`, `04b`,
+  `04d`, `05a`, `05c`); at an item level the guard count goes back to 0 at
+  the end of an item; the walk of nested inline modules is linear.
+- The third round of the audit of M1, the guard: a `{}` group right after
+  the `!` of a macro call ends no item and opens no item level, so a type
+  macro in the header of a function (`fn f() -> m!{} where impl A: B {
+  … }`) cannot make its body an item level; the differential test has
+  type macros in each type position of a header (`04b`).
+- The memory of the readers, reworked after measurement on macOS: the
+  Rust patterns take a small summary of each file while the walk holds
+  its tree, so they keep no syntax tree and each file is parsed one time;
+  the Go patterns share at most two sweeps, the first while the reader
+  reads the files, and keep trees up to 1 000 000 tokens; the texts that
+  `proc_macro2` keeps of each parsed file are forgotten; the code of a
+  scope keeps each path one time (`04b`, `04d`, `05a`, `05c`).
 - Milestone M2 (steps 14 and 15) starts on the branch
   `feat/m2-freshness-skill`. The owner postponed the trial of the software
   factory, so M2 uses the method of M1.

@@ -13,8 +13,10 @@ use super::{
 };
 use crate::compare::{Action, plan};
 use crate::errors::ErrorMessage;
-use crate::folder::{listed, temporary_on_disk};
-use crate::messages::{foreign_file, map_file_case, map_folder_blocked, tool_older, write_failed};
+use crate::folder::{listed, on_disk};
+use crate::messages::{
+    foreign_file, map_file_case, map_folder_blocked, tool_older, version_unreadable, write_failed,
+};
 use crate::output::{Warning, json_document};
 use crate::repository::Repository;
 use crate::version::{Rule, rule};
@@ -65,22 +67,25 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
     let root = &repository.root;
     let listed = listed(root, &repository.paths);
     let map_version = readme_version_of_tree(root, &listed);
-    if let Rule::ToolOlder { map } = rule(map_version.as_deref(), run.version) {
-        return Err(tool_older(&map, run.version));
+    match rule(map_version.as_ref(), run.version) {
+        Rule::ToolOlder { map } => return Err(tool_older(&map, run.version)),
+        Rule::Unreadable { lines } => return Err(version_unreadable(&readme_path(), &lines)),
+        Rule::MapOlder { .. } | Rule::Same => {}
     }
     let (made, files) = map_now(&repository, run)?;
     let first = std::fs::symlink_metadata(root.join(readme_path())).is_err();
     let folder = map_folder();
-    let temporary = temporary_on_disk(root).map_err(|error| write_failed(&folder, &error))?;
-    let plan =
-        plan(root, &files, &listed, &temporary).map_err(|blocked| map_folder_blocked(&blocked))?;
+    let disk = on_disk(root).map_err(|error| write_failed(&folder, &error))?;
+    let gitlinks = repository.gitlinks_in_docs()?;
+    let plan = plan(root, &files, &listed, &disk, &gitlinks)
+        .map_err(|blocked| map_folder_blocked(&blocked))?;
     for path in &plan.foreign {
         run.output.warning(foreign_file(path));
     }
     for (alias, path) in &plan.aliases {
         run.output.warning(map_file_case(alias, path));
     }
-    warn_when_ignored(&repository, &files, run.output)?;
+    warn_when_ignored(&repository, &files, run.output);
     if !dry_run {
         write(root, &plan)?;
     }

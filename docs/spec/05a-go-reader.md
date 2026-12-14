@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T08:11:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:39:51+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -41,7 +41,8 @@ core joins, sorts and draws (D76).
   …).
 - A parse is a parse only: no type-check (D25).
 - The reader parses the files and runs the patterns on a thread with a
-  stack of 256 MiB of virtual memory. tree-sitter parses with a stack of
+  stack of 256 MiB of virtual memory (see also "The memory of the
+  reader"). tree-sitter parses with a stack of
   its own, and the reader walks a tree with a cursor, not by recursion, so
   the large stack is only a margin for the code of the libraries.
 - A file **does not parse** when it is larger than 8 MiB (the reader does
@@ -289,10 +290,42 @@ A built file that does not parse (see the reader boundary):
    the file lists that `go list -e` still gives;
 2. gives no relation, no tag, no entry point and no description;
 3. gives the entry `files with a syntax error` with the place of the file
-   and a null line (D46).
+   and a null line (D46); a file that a limit refuses (larger than 8 MiB,
+   or more than 2 000 000 tokens) may be valid Go, so it gives instead the
+   entry `files too large or too deeply nested to read`, with the place of the file and a null line.
 
 A package whose built files all do not parse is still a part, with no
 description and the `code` of its first built file.
+
+# The memory of the reader
+
+A syntax tree of tree-sitter needs 300 to 600 bytes for each token, so a
+hostile file of 2 000 000 tokens needs about 700 MB. The peak memory of
+the reader depends on the largest file, not on the sum of the files of a
+package:
+
+- The reader parses one built file at a time and takes its facts (the
+  package clause, the imports, the doc comment) as plain data.
+- The patterns of a package (05c) visit the files in at most **two
+  sweeps**, in the order of the unit. Each sweep goes over the files one
+  time and gives each syntax tree to each pattern that needs the sweep;
+  between the sweeps a pattern resolves what it took from the files (the
+  known names of the receiver rule, the functions and constructors of
+  cobra). The first sweep runs while the reader reads the files, on each
+  tree that it holds, for each pattern, before the reader knows which
+  patterns the package turns on; the second sweep runs after the read.
+- The reader keeps the syntax trees of the files of a package, at most
+  **1 000 000** tokens of them in all, counted as in "Rules for the whole
+  reader" (half of the limit of tokens of one file). A file past the
+  budget is read and parsed one more time, for the second sweep. So a
+  file is parsed at most two times, whatever the number of patterns. A
+  kept tree is dropped after its visit in the second sweep.
+
+So the peak memory is about the kept trees plus one file: at most about
+1.5 times the memory of the largest file, for any number of files. Tests
+check the budget of the kept trees, and how many times the sweeps parse
+a file. Real packages stay inside the budget, so each of their files is
+parsed one time.
 
 # Sameness
 

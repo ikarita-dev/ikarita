@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use tree_sitter::Node;
 
 use super::literal::{Command, command_of, is_cobra, is_constructor};
-use crate::patterns::GoUnit;
+use crate::parse::Syntax;
 use crate::patterns::node::{
     Step, field_children, items, line, method_call, nodes, text, unparen, walk_skipping,
 };
@@ -50,8 +50,8 @@ pub(crate) struct Collected {
 #[derive(Default)]
 pub(super) struct Collector {
     pub(super) commands: Vec<Command>,
-    /// The command of each literal, by file and node.
-    pub(super) literals: HashMap<(usize, usize), usize>,
+    /// The command of each literal, by file and the key of its node.
+    pub(super) literals: HashMap<(usize, (usize, usize, u16)), usize>,
     pub(super) package: HashMap<String, usize>,
     /// The names of the constructors, and the function number of each.
     pub(super) constructors: HashMap<String, usize>,
@@ -63,18 +63,34 @@ pub(super) struct Collector {
     pub(super) adds: Vec<Add>,
 }
 
-pub(crate) fn collect(unit: &GoUnit) -> Collected {
-    let mut collector = Collector::default();
-    let mut functions = Vec::new();
-    for (file, source) in unit.files.iter().enumerate() {
-        let names = source.names(is_cobra);
-        let text_of = source.syntax.source.as_str();
-        let root = source.syntax.tree.root_node();
+/// The commands of a unit, in two sweeps over its files, each with one
+/// syntax tree at a time (05a, "The memory of the reader"): first the
+/// literals, the package variables and the constructors; then the
+/// functions, which need the constructors of each file.
+#[derive(Default)]
+pub(crate) struct Collect {
+    collector: Collector,
+    /// The number of the first function of each file.
+    starts: Vec<usize>,
+    /// The number of functions so far.
+    functions: usize,
+}
+
+impl Collect {
+    /// The first sweep: one file, the file at this index of the unit.
+    pub(crate) fn first(&mut self, file: usize, syntax: &Syntax) {
+        while self.starts.len() <= file {
+            self.starts.push(self.functions);
+        }
+        let collector = &mut self.collector;
+        let names = syntax.names(is_cobra);
+        let text_of = syntax.source.as_str();
+        let root = syntax.tree.root_node();
         for node in nodes(root) {
             if let Some(command) = command_of(node, text_of, &names, file) {
                 collector
                     .literals
-                    .insert((file, node.id()), collector.commands.len());
+                    .insert((file, key(node)), collector.commands.len());
                 collector.commands.push(command);
             }
         }
@@ -82,8 +98,8 @@ pub(crate) fn collect(unit: &GoUnit) -> Collected {
             match declaration.kind() {
                 "var_declaration" => collector.package_vars(declaration, text_of, file),
                 "function_declaration" | "method_declaration" => {
-                    let number = functions.len();
-                    functions.push((file, declaration));
+                    let number = self.functions;
+                    self.functions += 1;
                     let constructor = declaration.kind() == "function_declaration"
                         && is_constructor(declaration, text_of, &names);
                     if let (true, Some(name)) =
@@ -99,18 +115,43 @@ pub(crate) fn collect(unit: &GoUnit) -> Collected {
             }
         }
     }
-    collector.locals = vec![HashMap::new(); functions.len()];
-    collector.constructor_numbers = vec![false; functions.len()];
-    for number in collector.constructors.values() {
-        if let Some(flag) = collector.constructor_numbers.get_mut(*number) {
-            *flag = true;
+
+    /// Between the sweeps: the functions and the constructors are known.
+    pub(crate) fn between(&mut self) {
+        let collector = &mut self.collector;
+        collector.locals = vec![HashMap::new(); self.functions];
+        collector.constructor_numbers = vec![false; self.functions];
+        for number in collector.constructors.values() {
+            if let Some(flag) = collector.constructor_numbers.get_mut(*number) {
+                *flag = true;
+            }
         }
     }
-    for (number, (file, declaration)) in functions.iter().enumerate() {
-        let source = unit.files[*file].syntax.source.as_str();
-        collector.function(*file, number, *declaration, source);
+
+    /// The second sweep: the functions of one file.
+    pub(crate) fn second(&mut self, file: usize, syntax: &Syntax) {
+        let Some(&start) = self.starts.get(file) else {
+            return;
+        };
+        let text_of = syntax.source.as_str();
+        let declarations = items(syntax.tree.root_node())
+            .into_iter()
+            .filter(|node| matches!(node.kind(), "function_declaration" | "method_declaration"));
+        for (number, declaration) in (start..).zip(declarations) {
+            self.collector.function(file, number, declaration, text_of);
+        }
     }
-    collector.resolve_all()
+
+    /// The commands and the steps of their tree.
+    pub(crate) fn resolve(self) -> Collected {
+        self.collector.resolve_all()
+    }
+}
+
+/// The key of a node that stays the same when its file is parsed again:
+/// its bytes and its kind.
+fn key(node: Node<'_>) -> (usize, usize, u16) {
+    (node.start_byte(), node.end_byte(), node.kind_id())
 }
 
 impl Collector {
@@ -119,7 +160,7 @@ impl Collector {
         if node.kind() == "unary_expression" {
             node = unparen(node.child_by_field_name("operand")?);
         }
-        self.literals.get(&(file, node.id())).copied()
+        self.literals.get(&(file, key(node))).copied()
     }
 
     fn package_vars(&mut self, declaration: Node<'_>, source: &str, file: usize) {

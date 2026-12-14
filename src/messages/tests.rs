@@ -2,7 +2,8 @@
 
 use std::io;
 
-use super::{Blocked, map_folder_blocked, system_message, write_failed};
+use super::{Blocked, map_folder_blocked, system_message, version_unreadable, write_failed};
+use crate::version::KeyLine;
 
 #[test]
 fn the_message_of_the_system_has_no_number() {
@@ -42,5 +43,43 @@ fn each_text_of_a_blocked_folder() {
     assert_eq!(
         text(Blocked::File("docs/ikarita/crate".to_owned())),
         "docs/ikarita/crate is a file, and the map needs a folder there. Move it out of docs/ikarita/, then run \"ikarita map\" again."
+    );
+    assert_eq!(
+        text(Blocked::Repository("docs".to_owned())),
+        "docs is another git repository (a submodule or a nested repository), and the map of this repository cannot be committed there. Move it away (with \"git mv\" for a submodule), then run \"ikarita map\" again."
+    );
+    assert_eq!(
+        text(Blocked::RepositoryInside("docs/ikarita/crate".to_owned())),
+        "docs/ikarita/crate is another git repository (a submodule or a nested repository), and ikarita writes no file in it. Move it out of docs/ikarita/ (with \"git mv\" for a submodule), then run \"ikarita map\" again."
+    );
+}
+
+#[test]
+fn the_text_of_a_version_that_cannot_be_read() {
+    let line = |number: usize, line: &str| KeyLine {
+        number,
+        line: line.to_owned(),
+    };
+    let readme = "docs/ikarita/README.md";
+    let error = version_unreadable(readme, &[line(4, "x-ikarita-version: '0.1.0'")]);
+    assert_eq!(error.code, "version-unreadable");
+    assert_eq!(
+        error.message,
+        "the version in docs/ikarita/README.md cannot be read exactly: line 4 is x-ikarita-version: '0.1.0'. Write it as one line x-ikarita-version: \"<version>\", with double quotes and nothing else on the line, then run the command again."
+    );
+    assert!(error.details.is_empty());
+    let two = version_unreadable(
+        readme,
+        &[
+            line(4, "x-ikarita-version: \"0.0.1\""),
+            line(5, "x-ikarita-version: \"9.9.9\"\u{1b}[31m"),
+        ],
+    );
+    assert!(
+        two.message.starts_with(
+            "the version in docs/ikarita/README.md cannot be read exactly: line 4 is x-ikarita-version: \"0.0.1\" and line 5 is x-ikarita-version: \"9.9.9\"\\u{1b}[31m. Write it"
+        ),
+        "{}",
+        two.message
     );
 }

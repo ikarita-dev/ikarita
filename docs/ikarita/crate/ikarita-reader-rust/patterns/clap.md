@@ -25,14 +25,15 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-rust/src/patterns/clap.rs:10`](../../../../../crates/reader-rust/src/patterns/clap.rs#L10)
-- [module `ikarita-reader-rust::patterns::syntax`](syntax.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/patterns/clap/collect.rs:15`](../../../../../crates/reader-rust/src/patterns/clap/collect.rs#L15)
-- [module `ikarita-reader-rust::source`](../source.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/patterns/clap/collect.rs:17`](../../../../../crates/reader-rust/src/patterns/clap/collect.rs#L17)
+- [module `ikarita-reader-rust::patterns::syntax`](syntax.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/patterns/clap/collect.rs:14`](../../../../../crates/reader-rust/src/patterns/clap/collect.rs#L14)
+- [module `ikarita-reader-rust::source`](../source.md) · approximate · 2 relations of parts inside · [`crates/reader-rust/src/patterns/clap/collect.rs:16`](../../../../../crates/reader-rust/src/patterns/clap/collect.rs#L16)
 
 Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-rust::entries`](../entries.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/entries.rs:60`](../../../../../crates/reader-rust/src/entries.rs#L60)
+- [module `ikarita-reader-rust::entries`](../entries.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/entries.rs:61`](../../../../../crates/reader-rust/src/entries.rs#L61)
+- [module `ikarita-reader-rust::patterns::summary`](summary.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/summary.rs:9`](../../../../../crates/reader-rust/src/patterns/summary.rs#L9)
 
 ## Neighbours
 
@@ -41,12 +42,14 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_rust__entries["module entries"]:::outside
   crate__ikarita_reader_rust__patterns__clap["module clap"]:::this
+  crate__ikarita_reader_rust__patterns__summary["module summary"]
   crate__ikarita_reader_rust__patterns__syntax["module syntax"]
   crate__ikarita_reader_rust__source["module source"]:::outside
   crate__ikarita_reader_rust__entries -.-> crate__ikarita_reader_rust__patterns__clap
   crate__ikarita_reader_rust__patterns__clap -.-> crate__ikarita_model
   crate__ikarita_reader_rust__patterns__clap -.-> crate__ikarita_reader_rust__patterns__syntax
   crate__ikarita_reader_rust__patterns__clap -.-> crate__ikarita_reader_rust__source
+  crate__ikarita_reader_rust__patterns__summary -.-> crate__ikarita_reader_rust__patterns__clap
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

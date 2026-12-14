@@ -2,7 +2,7 @@ use std::str::FromStr;
 
 use super::*;
 
-fn deep(text: &str) -> bool {
+pub(crate) fn deep(text: &str) -> bool {
     too_deep(TokenStream::from_str(text).expect("the test text is a token stream"))
 }
 
@@ -12,7 +12,7 @@ fn form(before: &str, unit: &str, after: &str, close: &str, end: &str, n: usize)
 }
 
 /// Each hostile form, with n nestings: (before, unit, after, close, end).
-pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 63] = [
+pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 72] = [
     // The forms of the audit (finding 1).
     ("pub type T = ", "*const ", "u8;", "", ""),
     ("pub type T<'a> = ", "&'a ", "u8;", "", ""),
@@ -119,6 +119,23 @@ pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 63] = [
         " }",
     ),
     ("fn f() { ", "if let | A::<u8>= !|a, b| ", "0", " {}", " }"),
+    // A use tree: `syn` parses it by recursion (second audit, item 2).
+    ("use ", "a::", "a;", "", ""),
+    ("use ", "a::{", "a", "}", ";"),
+    ("pub(crate) use ", "a::{b, ", "c", "}", ";"),
+    ("fn f() { use ", "a::", "a; }", "", ""),
+    // A `{}` group that does not end an item (second audit, item 3).
+    ("const X: u8 = ", "|| || || {a} + ", "0;", "", ""),
+    ("const X: u8 = ", "-----{a}.f(", "0", ")", ";"),
+    (
+        "impl ",
+        "A<A<A<{1}, B<B<B<{2}, ",
+        "u8",
+        ">>>>>>",
+        " for X {}",
+    ),
+    ("static X: V<u8>= ", "|| {a} + ", "0;", "", ""),
+    ("impl A<{ ", "|| {a} + ", "0", "", " }> for X {}"),
 ];
 
 /// The text of a form with n nestings.
@@ -228,6 +245,38 @@ fn long_lists_of_patterns_and_closures_pass() {
         format!("fn f() {{ let _ = [{}]; }}", "a || b, a |= b, ".repeat(n)),
     ];
     for text in texts {
+        assert!(!deep(&text), "{}", &text[..60]);
+    }
+}
+
+#[test]
+fn a_long_use_path_passes_the_limit() {
+    // `syn` parses a use tree by recursion: each `::` of a `use` item is
+    // one level, also inside the `{}` groups of the item.
+    let path = |n: usize| format!("use {}a;", "a::".repeat(n));
+    assert!(deep(&path(DEPTH)));
+    assert!(!deep(&path(DEPTH - 10)));
+    let nested = format!("use a::{{b::{{c}}, {}e}};", "e::".repeat(DEPTH));
+    assert!(deep(&nested));
+    let pub_use = format!("pub(crate) use {}a;", "a::".repeat(DEPTH));
+    assert!(deep(&pub_use));
+    let in_body = format!("fn f() {{ use {}a; }}", "a::".repeat(DEPTH));
+    assert!(deep(&in_body));
+}
+
+#[test]
+fn paths_in_normal_code_and_many_use_items_pass() {
+    // The `;` of each `use` item ends its count; a `::` outside a `use`
+    // item adds nothing, also after `use<'a>` in a type.
+    let n = DEPTH;
+    let uses =
+        "use std::collections::{HashMap, hash_map::Entry};\npub use a::b::c as d;\n".repeat(n);
+    let paths = format!("fn f() {{ let _ = [{}]; }}", "a::b::c::d(), ".repeat(n));
+    let precise = format!(
+        "fn f<'a>() -> impl Sized + use<'a> {{ }}\n{}",
+        "impl a::b::C for d::e::F {}\n".repeat(DEPTH / 10)
+    );
+    for text in [uses, paths, precise] {
         assert!(!deep(&text), "{}", &text[..60]);
     }
 }

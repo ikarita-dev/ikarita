@@ -78,7 +78,7 @@ impl ikarita_model::Reader for RustReader {
             facts.sort();
             return Ok(facts);
         }
-        let paths = Paths::new(&tree.root);
+        let paths = Paths::new(&tree.root).listing(&set);
         let (kept, entries) = workspaces(tree, run, &paths, &candidates, &read)?;
         let (found, skipped) = crates::crates(&kept, &candidates, &paths, &set);
         let keys = crates::keys(&found).map_err(internal)?;
@@ -106,14 +106,14 @@ impl ikarita_model::Reader for RustReader {
                         message: format!("the Rust reader has no crate key for {}", item.manifest),
                     })?;
                 let first = facts.parts.len();
-                // The syntax trees are kept only for the patterns of this
-                // crate, and dropped after them.
-                sources.keep_syntax(patterns::uses_a_pattern(item));
+                // The summaries of the patterns are taken only for the
+                // patterns of this crate, and dropped after them.
+                sources.summarize(patterns::used(item));
                 let code =
                     add_crate(item, key, &files, &mut sources, &mut facts).map_err(internal)?;
                 let parts = facts.parts.get_mut(first..).unwrap_or_default();
                 let entries = patterns::apply(item, &code, &mut sources, parts);
-                sources.keep_syntax(false);
+                sources.summarize(Vec::new());
                 facts.not_looked_for.extend(entries);
                 codes.push(code);
             }

@@ -127,3 +127,29 @@ fn removes_the_root_and_the_resolved_root_from_the_standard_error_only() {
         ]
     );
 }
+
+/// Only Linux allows a folder name that is not UTF-8.
+#[cfg(target_os = "linux")]
+#[test]
+fn cargo_does_not_run_for_a_root_that_is_not_utf_8() {
+    use std::os::unix::ffi::OsStrExt;
+    let setup = Setup::new();
+    setup.program("cargo", &format!("{}\necho '{{}}'", setup.mark()));
+    let root = setup
+        .tree
+        .path()
+        .join(std::ffi::OsStr::from_bytes(b"bad\xffroot"));
+    std::fs::create_dir_all(&root).expect("a folder");
+    std::fs::write(root.join("Cargo.toml"), "[package]\n").expect("a file");
+    let runner = LanguageRunner::with_path(&root, Some(setup.path())).expect("a runner");
+    let error = run(&runner, Program::Cargo, CARGO, ".").expect_err("an error");
+    assert_eq!(
+        error,
+        RunError::CommandFailed {
+            command: "cargo metadata".to_owned(),
+            folder: Folder::root(),
+            message: crate::ROOT_NOT_UTF8.to_owned(),
+        }
+    );
+    assert!(!setup.started(), "cargo ran");
+}

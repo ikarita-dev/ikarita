@@ -74,6 +74,13 @@ pub(crate) struct Syntax {
     pub tree: Tree,
 }
 
+impl Syntax {
+    /// The local names of the imports of the file whose path is accepted.
+    pub(crate) fn names(&self, accept: fn(&str) -> bool) -> Vec<String> {
+        crate::patterns::local_names(&self.tree, &self.source, accept)
+    }
+}
+
 /// The facts of a tree with no error.
 fn facts_of(tree: &Tree, source: &str) -> Option<GoFile> {
     let root = tree.root_node();

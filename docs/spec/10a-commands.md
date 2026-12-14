@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T06:56:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:34:10+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -43,8 +43,15 @@ D84). There is no MCP server in v0 (D57).
 2. Each git call of a command runs as `git -C <root> …`, with the
    environment that the tool got, as git gave it (in a hook `GIT_DIR`,
    `GIT_INDEX_FILE` and the others stay; [Freshness: the hooks](/spec/11a-freshness-hooks.md)),
-   and `LC_ALL=C`, each relative path of `GIT_DIR`, `GIT_WORK_TREE`, … made
-   absolute from the current folder. The tool reads git only with `git`.
+   and `LC_ALL=C`. Git reads a relative path of `GIT_DIR`,
+   `GIT_WORK_TREE`, `GIT_OBJECT_DIRECTORY` and `GIT_COMMON_DIR` from the
+   current folder, so the tool makes these four absolute from the current
+   folder. Git reads a relative `GIT_INDEX_FILE` (`.git/index` in a hook)
+   and `GIT_ALTERNATE_OBJECT_DIRECTORIES` from the top of the working
+   folder, so they stay as they are. The rule, with one test for each
+   variable with the real git: the tool sees the same files as
+   `git ls-files` that the person runs in the same folder with the same
+   environment. The tool reads git only with `git`.
 3. Each path that a command prints, in text or in JSON, is relative to the
    root, with `/`, for example `docs/ikarita/README.md`. These paths are
    absolute: the page of `open`; the file of `open --out` in JSON; each

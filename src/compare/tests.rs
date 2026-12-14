@@ -9,7 +9,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use ikarita_core::MapFile;
 
 use super::{Action, Group, Plan, groups, plan};
-use crate::folder::{FolderFile, listed};
+use crate::folder::{FolderFile, OnDisk, listed};
 use crate::messages::Blocked;
 
 static COUNTER: AtomicU64 = AtomicU64::new(0);
@@ -69,7 +69,7 @@ fn paths(root: &Path) -> Vec<String> {
 
 fn plan_of(root: &Root, files: &[MapFile]) -> Result<Plan, Blocked> {
     let listed = listed(&root.0, &paths(&root.0));
-    plan(&root.0, files, &listed, &[])
+    plan(&root.0, files, &listed, &OnDisk::default(), &[])
 }
 
 #[test]

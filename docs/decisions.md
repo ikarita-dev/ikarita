@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:45:45+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-14T16:21:42+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -166,9 +166,18 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D153 | 2026-12-13 | **The made-up changes of `example-fleet-before`**: a new crate `fleet-simulator`, a removed crate `fleet-legacy-import`, the changed crates `fleet-billing`, `fleet-routing` and `fleet-api`, and the changed data store `kv:SESSIONS` (a staging environment). |
 | D154 | 2026-12-13 | **The README of the map records the version of the tool** (`x-ikarita-version`), so that an older tool does not write over a map of a newer tool. A newer tool raises the version. |
 | D155 | 2026-12-13 | **The CI job installs ikarita with `cargo install --locked`** and a cache, in exactly the version of the map. |
+| D156 | 2026-12-14 | **The memory of the tool on macOS with a hostile repository is a known limit for now.** Before the share service is built (milestone M4), **the readers parse the Rust and Go files in a child process**, so that the system takes all the memory back when the child ends. |
 
 # Notes
 
+- D156 is a decision of the owner on 2026-12-14, after the second
+  verification of the audit of M1. The readers free their memory, but
+  the allocator of macOS keeps freed blocks: eight hostile files of
+  2.7 MB each still make the tool use about 4.5 GB there, and a normal
+  crate of 300 files needs 16 MB. The owner chose the lead's
+  recommendation from four options (a child process, a restart with
+  the cache of the allocator off, another allocator, accept). The child
+  process needs a change of `03e` and is not specified yet.
 - D123–D155 are the rules that the lead proposed while the spec was
   drafted, during the night of 2026-12-13, each marked "proposed" in the
   drafts. The owner confirmed all of them on the same day ("yes to all").

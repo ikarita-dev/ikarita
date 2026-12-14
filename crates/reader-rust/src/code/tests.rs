@@ -123,3 +123,30 @@ fn extern_crate_with_as_only_at_the_top_of_a_file() {
     let file = syn::parse_file("extern crate a as b;").expect("parses");
     assert!(scope_code(&file.items, false).externs.is_empty());
 }
+
+#[test]
+fn the_same_path_in_the_same_scope_is_kept_one_time_with_its_lowest_line() {
+    // A path resolves in the same way at each place of a scope, and the
+    // facts keep the lowest line (04c), so the code keeps it one time: the
+    // facts of a file of many copies of one path stay small (04b, "The
+    // memory of the reader").
+    let found = code(
+        "use a::b;\nuse a::b;\nuse a::b as c;\nfn f() {\n    x::y;\n    ::x::y;\n    x::y;\n    a::b();\n}\nfn g() { x::y; mod m { use a::b; fn h() { x::y; } } }\n",
+    );
+    assert_eq!(
+        uses(&found),
+        [item("a::b", Some("b"), 1), item("a::b", Some("c"), 3)]
+    );
+    assert_eq!(
+        paths(&found),
+        [
+            ("x::y".to_owned(), 5),
+            ("::x::y".to_owned(), 6),
+            ("a::b".to_owned(), 8)
+        ]
+    );
+    // An inline module in a body is a scope of its own.
+    let inner = &found.inner[0];
+    assert_eq!(uses(inner), [item("a::b", Some("b"), 10)]);
+    assert_eq!(paths(inner), [("x::y".to_owned(), 10)]);
+}

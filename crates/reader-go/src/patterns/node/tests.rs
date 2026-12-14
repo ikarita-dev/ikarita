@@ -7,7 +7,7 @@ fn the_local_name_of_an_import() {
         "a.go",
         "package a\n\nimport (\n\t\"net/http\"\n\tweb \"net/http\"\n\t_ \"net/http\"\n\t. \"net/http\"\n\t\"github.com/go-chi/chi/v5\"\n\t\"github.com/go-chi/chi/v5/middleware\"\n\t\"example.com/v1\"\n)\n",
     )]);
-    let file = &unit.files[0];
+    let file = unit.files[0].syntax().expect("the test file parses");
     assert_eq!(file.names(|path| path == "net/http"), ["http", "web"]);
     assert_eq!(
         file.names(|path| is_library(path, "github.com/go-chi/chi")),
@@ -26,7 +26,8 @@ fn the_local_name_of_an_import() {
 #[test]
 fn the_walk_enters_and_leaves_each_node_once() {
     let unit = unit_of(&[("a.go", "package a\n\nfunc f() { g(func() { h() }) }\n")]);
-    let root = unit.files[0].syntax.tree.root_node();
+    let syntax = unit.files[0].syntax().expect("the test file parses");
+    let root = syntax.tree.root_node();
     let mut depth = 0i64;
     let mut most = 0i64;
     let mut count = 0;

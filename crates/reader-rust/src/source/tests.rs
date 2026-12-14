@@ -44,22 +44,67 @@ fn a_file_over_the_limit_is_not_parsed_and_not_scanned() {
 }
 
 #[test]
-fn a_syntax_tree_is_kept_only_while_the_reader_asks_for_it() {
+fn the_summaries_are_taken_only_for_the_patterns_of_the_crate() {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../testdata/examples/rust-pattern-axum-route/repo/crates/api");
     let mut sources = Sources::new(root);
     sources.get("src/lib.rs");
-    assert_eq!(sources.kept(), 0);
-    sources.keep_syntax(true);
+    assert_eq!(sources.summed(), 0);
+    sources.summarize(vec![&crate::patterns::axum::AxumRoute]);
     sources.get("src/routes/mod.rs");
     sources.get("src/routes/admin.rs");
-    assert_eq!(sources.kept(), 2);
-    // A kept tree is taken; a file parsed before is parsed again.
-    assert!(sources.take_syntax("src/routes/mod.rs").is_some());
-    assert!(sources.take_syntax("src/lib.rs").is_some());
-    assert_eq!(sources.kept(), 1);
-    sources.keep_syntax(false);
-    assert_eq!(sources.kept(), 0);
+    assert_eq!(sources.summed(), 2);
+    // The summaries are taken; a file parsed before is parsed again.
+    assert!(matches!(
+        sources.take_summaries("src/routes/mod.rs"),
+        Some(Origin::Summed(summaries)) if summaries.len() == 1
+    ));
+    assert!(matches!(
+        sources.take_summaries("src/lib.rs"),
+        Some(Origin::Disk(_))
+    ));
+    assert_eq!(sources.summed(), 1);
+    sources.summarize(Vec::new());
+    assert_eq!(sources.summed(), 0);
     sources.get("src/routes/orders.rs");
-    assert_eq!(sources.kept(), 0);
+    assert_eq!(sources.summed(), 0);
+}
+
+/// A function with `statements` statements `a;`: two tokens each.
+fn statements(statements: usize) -> String {
+    format!("pub fn f() {{ {}}}\n", "a; ".repeat(statements))
+}
+
+/// Where the first span of a fresh parse starts in the texts that
+/// `proc_macro2` keeps for this thread.
+fn first_span_start() -> usize {
+    let (_, syntax) = parse_full(b"fn f() {}\n");
+    let syntax = syntax.expect("the file parses");
+    let Some(Item::Fn(function)) = syntax.items.first() else {
+        panic!("a function");
+    };
+    let text = format!("{:?}", function.sig.fn_token.span);
+    let start = text.trim_start_matches("bytes(");
+    start[..start.find("..").expect("a range")]
+        .parse()
+        .expect("a number")
+}
+
+#[test]
+fn the_texts_of_the_parsed_files_do_not_add_up() {
+    // Each parse adds the text of the file to the source map of
+    // `proc_macro2`; the reader forgets them after each file, as no
+    // syntax tree stays alive (04b, "The memory of the reader").
+    let text = statements(10_000);
+    let mut sources = Sources::new(std::path::PathBuf::from("/nonexistent"));
+    for path in ["src/a.rs", "src/b.rs", "src/c.rs"] {
+        assert!(!sources.insert_text(path, &text).syntax_error);
+    }
+    assert!(first_span_start() < 100);
+    // The patterns keep summaries, not trees: the texts go after each
+    // file too.
+    sources.summarize(crate::patterns::PATTERNS.to_vec());
+    sources.insert_text("src/d.rs", &text);
+    assert_eq!(sources.summed(), 1);
+    assert!(first_span_start() < 100);
 }

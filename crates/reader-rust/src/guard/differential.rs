@@ -2,7 +2,8 @@
 //! texts from units of the hostile forms and of a list of pieces of
 //! expressions, types and patterns, with fixed seeds. Each text that
 //! `syn` parses gives the real depth of its tree (the nested items,
-//! statements, expressions, types and patterns); the largest count of the
+//! statements, expressions, types, patterns and use trees); the largest
+//! count of the
 //! guard times `FACTOR` must be at least that depth.
 //!
 //! A postfix chain (`f()()`, `a[0][0]`, `a.f().g()`, `a?`, `a.b`,
@@ -57,7 +58,11 @@ counted!(
     visit_type: syn::Type,
     visit_pat: syn::Pat,
     visit_item: syn::Item,
-    visit_stmt: syn::Stmt
+    visit_stmt: syn::Stmt,
+    visit_use_tree: syn::UseTree,
+    visit_impl_item: syn::ImplItem,
+    visit_trait_item: syn::TraitItem,
+    visit_foreign_item: syn::ForeignItem
 );
 
 impl Depth {
@@ -125,9 +130,10 @@ impl Random {
     }
 }
 
+mod contexts;
 mod pieces;
 
-use pieces::CONTEXTS;
+use contexts::CONTEXTS;
 
 /// One random text: `n` units of one to three pieces of one context.
 fn random_text(random: &mut Random) -> String {
@@ -195,6 +201,7 @@ fn on_large_stack<T: Send>(work: impl FnOnce() -> T + Send) -> T {
 #[test]
 fn the_guard_counts_at_least_the_depth_of_the_tree_of_syn() {
     let parsed = on_large_stack(|| check(&[1, 2, 3], 1_500));
+    println!("{parsed} texts parse");
     // Most random texts parse; a change of the pieces must keep it so.
     assert!(parsed > 1_500, "only {parsed} texts parse");
 }

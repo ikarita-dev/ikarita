@@ -8,7 +8,7 @@ use std::path::Path;
 
 use ikarita_core::{MapFile, map_folder};
 
-use crate::folder::{FolderFile, Kind, kind};
+use crate::folder::{FolderFile, Kind, OnDisk, kind};
 use crate::messages::Blocked;
 
 /// What `map` does with one file.
@@ -104,22 +104,26 @@ fn full(file: &MapFile) -> String {
 }
 
 /// Makes the plan of `map`, after the checks 1 and 2 of the safety rule.
-/// `listed` are the files of the tree in the folder; `temporary` the
-/// temporary files on the disk.
+/// `listed` are the files of the tree in the folder; `disk` what the walk
+/// of the folder found; `gitlinks` the gitlinks of the index under
+/// `docs`.
 ///
 /// # Errors
 ///
-/// The reason that blocks the map: the folder is not a folder, or a map
-/// file has a foreign file, a folder, or a file in the place of a folder
-/// at its path.
+/// The reason that blocks the map: the folder is not a folder or is in
+/// another git repository, or a map file has a foreign file, a folder, or
+/// a file in the place of a folder at its path.
 pub fn plan(
     root: &Path,
     files: &[MapFile],
     listed: &[FolderFile],
-    temporary: &[String],
+    disk: &OnDisk,
+    gitlinks: &[String],
 ) -> Result<Plan, Blocked> {
     // A `docs` or a map folder that is a file or a symbolic link: the map
-    // would be written outside the folder.
+    // would be written outside the folder. Another git repository there
+    // or inside the map folder: the map would be written into it, and the
+    // repository of the command could not commit it.
     let folder = map_folder();
     for path in ["docs", folder.as_str()] {
         match fs::symlink_metadata(root.join(path)) {
@@ -127,6 +131,19 @@ pub fn plan(
             Ok(meta) if !meta.is_dir() => return Err(Blocked::NotAFolder(path.to_owned())),
             _ => {}
         }
+        let holds_git = fs::symlink_metadata(root.join(path).join(".git")).is_ok();
+        if holds_git || gitlinks.iter().any(|link| link == path) {
+            return Err(Blocked::Repository(path.to_owned()));
+        }
+    }
+    let inside = format!("{folder}/");
+    let repository = gitlinks
+        .iter()
+        .filter(|link| link.starts_with(&inside))
+        .chain(&disk.repositories)
+        .min();
+    if let Some(path) = repository {
+        return Err(Blocked::RepositoryInside(path.clone()));
     }
     let mut plan = Plan::default();
     let mut actions = BTreeMap::new();
@@ -161,7 +178,7 @@ pub fn plan(
             Kind::Foreign => plan.foreign.push(file.path.clone()),
         }
     }
-    deletes.extend(temporary.iter().cloned());
+    deletes.extend(disk.temporary.iter().cloned());
     for path in &deletes {
         actions.insert(path.clone(), Action::Deleted);
     }

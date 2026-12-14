@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T22:57:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T18:17:38+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -57,7 +57,14 @@ folder, and deletes the folder at the end.
    and prints that the map is current. `--dry-run` changes no byte of the
    repository and of `.git` (a hash of each file before and after). The
    first map does the setup of `11b`; a later map does not. A file of a
-   part that no longer exists is deleted. After a merge with a conflict in
+   part that no longer exists is deleted. Another git repository at
+   `docs`, at `docs/ikarita` or inside it (a submodule, checked out or
+   not; a nested repository, with or without a commit; a `.git` file):
+   `map`, `map --dry-run` and `map --json` stop with
+   `map-folder-blocked`, no entry of the disk changes in either
+   repository, and `check` exits 1 with no error. A repository that is
+   itself a submodule or a linked worktree, and a submodule at another
+   path, are mapped as usual. After a merge with a conflict in
    `docs/ikarita/`, `map` marks it resolved, and a foreign file there stays
    out of the index.
 6. **No partial map.** With a reader error, and with a write that fails
@@ -68,7 +75,11 @@ folder, and deletes the folder at the end.
    temporary file stays. `SIGTERM` while a fake `cargo` sleeps: the tool
    exits 143, and the fake `cargo` stops.
 7. **check.** Exit 0 on a fresh map; exit 1 for each group and for "no
-   map yet"; exit 2 for a reader error and for `tool-older`; it changes no
+   map yet"; exit 2 for a reader error, for `tool-older` and for
+   `version-unreadable` (single quotes, no quotes, a comment, the key two
+   times, the key in a flow mapping, a complex key `? x-ikarita-version`,
+   the key in upper case, with no change of the README by `map`); it
+   changes no
    byte of the working folder and of the index. With no map yet,
    `check --json` has `noMap` true, the 33 files of `example-shop` in the
    group `missing`, `counts.missing` 33, and `version.map` null.

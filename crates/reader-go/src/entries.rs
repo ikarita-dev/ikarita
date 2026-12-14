@@ -33,6 +33,10 @@ const COBRA_TREES: &str = "cobra command trees across Go packages";
 /// The entry of a file that does not parse, the same for each reader.
 const SYNTAX_ERROR: &str = "files with a syntax error";
 
+/// The entry of a file that a limit refused (05a), the same for each
+/// reader.
+const OVER_A_LIMIT: &str = "files too large or too deeply nested to read";
+
 /// The entry of a built file with a second package name.
 const SECOND_NAME: &str = "Go files with a second package name in one folder";
 
@@ -68,6 +72,9 @@ pub(crate) fn entries(
     for package in packages {
         for path in &package.broken {
             entries.push(entry(SYNTAX_ERROR, Some(Place::file(path))));
+        }
+        for path in &package.refused {
+            entries.push(entry(OVER_A_LIMIT, Some(Place::file(path))));
         }
         for path in &package.second {
             entries.push(entry(SECOND_NAME, Some(Place::file(path))));
@@ -134,6 +141,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         CHI_ROUTERS,
         COBRA_TREES,
         SYNTAX_ERROR,
+        OVER_A_LIMIT,
         SECOND_NAME,
         REFUSED,
         crate::relations::AMBIGUOUS,

@@ -25,8 +25,8 @@ None.
 ## Uses
 
 - [module `ikarita-reader-rust::patterns::clap::fields`](fields.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/clap/collect.rs:11`](../../../../../../crates/reader-rust/src/patterns/clap/collect.rs#L11)
-- [module `ikarita-reader-rust::patterns::syntax`](../syntax.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/patterns/clap/collect.rs:15`](../../../../../../crates/reader-rust/src/patterns/clap/collect.rs#L15)
-- [module `ikarita-reader-rust::source`](../../source.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/clap/collect.rs:17`](../../../../../../crates/reader-rust/src/patterns/clap/collect.rs#L17)
+- [module `ikarita-reader-rust::patterns::syntax`](../syntax.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/patterns/clap/collect.rs:14`](../../../../../../crates/reader-rust/src/patterns/clap/collect.rs#L14)
+- [module `ikarita-reader-rust::source`](../../source.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/clap/collect.rs:16`](../../../../../../crates/reader-rust/src/patterns/clap/collect.rs#L16)
 
 ## Used by
 

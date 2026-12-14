@@ -19,7 +19,8 @@ x-ikarita-format: "1"
 > hostile file under 8 MiB can still need more stack than the thread has.
 > The reader reads the tokens first, with a stack of its own, and counts
 > each nesting that can make `syn` recurse. A file over the limit counts
-> as a file with a syntax error.
+> as a file with a syntax error, with an entry of its own: a file that a
+> limit refuses.
 >
 > The count is **monotone**: it never goes down on a guess about the
 > grammar. The count at a token is the sum, over the open groups `()`
@@ -27,10 +28,14 @@ x-ikarita-format: "1"
 > can make `syn` recurse adds to the count: each operator (`&&` adds 2),
 > each `<` (a `>` that closes a `<` adds nothing), each `|`, and the words
 > `if`, `match`, `while`, `in`, `let`, `return`, `break`, `yield`, `box`,
-> `become` and `as`. The count of a group ends with it, because the
+> `become` and `as`. After the word `use`, up to its `;`, each `::`
+> adds 1, also in the `{}` groups of the use tree: `syn` parses a use
+> tree by recursion. The count of a group ends with it, because the
 > recursion of `syn` inside a group ends at its end. In a group the count
-> goes down only where `syn` is surely back: at `;` to 0, and at `,` to
-> the count after the last mark that is still open, or to 0. Each `<`
+> goes down only where `syn` is surely back: at `;` to 0, at `,` to the
+> count after the last mark that is still open, or to 0, and at the end
+> of an item at an item level (see `items`; the body of a macro call,
+> `m!{}`, ends no item). Each `<`
 > marks, and a `>` takes off its mark. A joined operator applies the
 > rule of each of its characters (see `punct`). A `|` marks as `syn`
 > reads it: the first `|` of the parameters of a closure marks until the
@@ -74,14 +79,17 @@ flowchart TB
 
 ## Inside
 
-This level has 2 parts inside, 0 related parts outside and 1 relation.
+This level has 3 parts inside, 0 related parts outside and 3 relations.
 
 ```mermaid
 flowchart TB
   subgraph crate__ikarita_reader_rust__guard ["module guard"]
     crate__ikarita_reader_rust__guard__frames["module frames"]
+    crate__ikarita_reader_rust__guard__items["module items"]
     crate__ikarita_reader_rust__guard__punct["module punct"]
   end
+  crate__ikarita_reader_rust__guard__frames -.-> crate__ikarita_reader_rust__guard__items
+  crate__ikarita_reader_rust__guard__items -.-> crate__ikarita_reader_rust__guard__frames
   crate__ikarita_reader_rust__guard__punct -.-> crate__ikarita_reader_rust__guard__frames
 ```
 
@@ -93,4 +101,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-reader-rust::guard::frames`](guard/frames.md) · The levels and the count of the guard (see the guard). · uses 0, used by 1
+- [module `ikarita-reader-rust::guard::frames`](guard/frames.md) · The levels and the count of the guard (see the guard). · uses 1, used by 2
+- [module `ikarita-reader-rust::guard::items`](guard/items.md) · The end of an item in the guard (04b, "A file over a limit of depth"): at an item level, the count goes back to 0 when a `{}` group ends an item, because `syn` parses the items of a level in a loop (`File::parse`, `ItemImpl::parse`, …) and is back at that loop after the item. · uses 1, used by 1

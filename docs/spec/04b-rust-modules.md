@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T08:36:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:51:59+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -150,8 +150,8 @@ come from the first target, in the order of the targets, that gives one.
   part" below).
 - **A file that does not parse:** see the next section.
 - **A file larger than 8 MiB:** the reader does not parse it and does not
-  scan its tokens. It counts as a file with a syntax error (next
-  section), with no module from it.
+  scan its tokens. It is a **file that a limit refuses** (below), with no
+  module from it.
 - **A file over a limit of depth:** before the parse, the reader reads
   the tokens with `proc-macro2`, with a stack of its own, and counts at
   each token the nestings that can make `syn` recurse. The count is
@@ -161,14 +161,49 @@ come from the first target, in the order of the targets, that gives one.
   each `|` adds 1 (a `>` that closes a `<` adds nothing), and the words
   `if`, `match`, `while`, `in`, `let`, `return`, `break`, `yield`, `box`,
   `become` and `as` add 1; a `!` of a macro, `:`, `::`, `=>` and `#` add
-  nothing. A joined operator applies the rule of each of its characters,
+  nothing, except one case of `::`: after the word `use`, up to the `;`
+  that ends the item, each `::` adds 1, also inside the `{}` groups of
+  that use tree (a `{}` group right after `use` or after such a `::`),
+  because `syn` parses a use tree by recursion (`UseTree::parse`). A
+  `{}` group that is not a group of the use tree ends this for its level
+  (the body after `impl Sized + use<'a>`). A `::` elsewhere adds nothing:
+  `syn` reads the segments of a path in a loop, and the paths of normal
+  code must not add up. A joined operator applies the rule of each of its characters,
   in order (`|a||b|` ends one closure and starts the next; the `=` of
   `A::<u8>=` ends a pattern), except the tokens that `syn` always reads
   whole: `->` (`ReturnType::parse`), `=>` (`Arm::parse`), and `||` or
   `|=` after an operand (`BinOp::parse`). The count of a group ends with the group, because the recursion
   of `syn` inside it ends there. In a group the count goes down only
-  where `syn` is surely back: at `;` to 0, and at `,` to the count after
-  the last mark that is still open, or to 0. Each `<` marks, and a `>`
+  where `syn` is surely back: at `;` to 0, at `,` to the count after
+  the last mark that is still open, or to 0, and at the end of an item
+  to 0. The end of an item is a `}` that ends a `{}` group at an **item
+  level** when no `<` is open, no `=` was read outside a `<…>` since
+  the count was last 0, and the group is not the body of a macro call:
+  `syn` parses the items of a level in a loop
+  (`File::parse`, the items of an `impl`), and a braced item ends with
+  its `{}` group. An item level is the file, and the body of an item
+  whose header (since the count was last 0, with no `<` open) has `impl`,
+  `trait`, `mod` or `extern` and none of `fn`, `struct`, `enum` and
+  `union`; the body of a macro call is never an item level. The body of
+  a macro call is a `{}` group right after a `!` that does not follow a
+  token after which an operand starts (`->`, an operator, `,`, `=`,
+  `return`, …): `m!{}`, `a::m!{}`, `self!{}`, and also `impl ! {}`,
+  where the rule takes too much, never too little. In `syn` 3.0.10 the
+  body of a type macro is the only `{}` group of the header of an item
+  outside `<…>`, `()` and `[]` (bounds, generics, where clauses, an ABI
+  and a visibility have none). So in `fn f() -> m!{} where impl A: B {
+  … }` the `{}` of the macro does not end the item, the word `fn` stays,
+  and the body of the function is a block. A `!` after `->` is the
+  never type: the body of `fn f() -> ! { … }` ends its item. A macro
+  call with braces at an item level (`m! { … }`) is an item that resets
+  nothing. A block (the body of a function, a closure, an arm of a
+  `match`) is never an item level: there an expression goes on after a
+  `{}` group (`|| {a} + b`, `-{a}.f(…)`), and so it does after a `=` of a
+  `const` or a `static` (a `=` that ends a joined `>=` counts); a `{}`
+  group inside `<…>` is a const argument of the header
+  (`impl A<{1}> for B {}`). So a file of 40 000 flat functions, methods
+  of one `impl`, structs or `impl` blocks passes, and a `match` of 20 000
+  arms `A | B => {…}` with no `,` still passes the limit. Each `<` marks, and a `>`
   takes off the mark of a `<`. A `|` marks as `syn` reads it: at the
   start of a group or after a token that an operand follows (an
   operator, `,`, `=`, `=>`, `return`, `move`, …), it opens the parameters
@@ -188,9 +223,9 @@ come from the first target, in the order of the targets, that gives one.
   tokens, also each character of a joined operator and each part of a
   lifetime. A file whose count passes the limit, or that has more than
   **2 000 000** tokens (`syn` needs about 120 bytes for each token; the
-  largest real file has 1 313 128), counts as a file with a syntax error
-  (next section); the token scan of its modules still runs, on the same
-  tokens, and does not read an attribute whose count passes the limit.
+  largest real file has 1 313 128), is a **file that a limit refuses**;
+  the token scan of its modules still runs, on the same tokens, and does
+  not read an attribute whose count passes the limit.
   The reader parses and walks on a thread with a stack of **1 GiB**, and
   the limit is **20 000** in each build: the debug build (and the tests)
   optimizes `syn`, `proc-macro2` and the reader (`opt-level = 3` in the
@@ -227,8 +262,60 @@ When `syn` cannot parse a file (a syntax error), the reader does not stop
    with the place of the file and a null line. A test file (see "Test
    modules") gives no entry: the reader gives no fact from it.
 
+A **file that a limit refuses** (larger than 8 MiB, more than 2 000 000
+tokens, or a count of the guard over its limit) counts as a file with a
+syntax error by the steps above, except its entry: the file may be valid
+Rust, so the reader adds the entry `files too large or too deeply nested to read`, with the place of the file and a
+null line, and not `files with a syntax error`. A test file gives no entry.
+
 A `mod x;` that the token scan finds has no doc comment from its item: its
 description comes only from the inner doc attributes of its file.
+
+## The memory of the reader
+
+The syntax tree of a file needs much more memory than its text: `syn`
+needs about 280 bytes for each token, and about 360 while it parses, so a
+hostile file of 3 MB with 2 000 000 tokens needs about 700 MB. The peak
+memory of the reader depends on the largest file, not on the sum of the
+files of a crate:
+
+- The walk of the modules parses one file at a time, takes its facts as
+  plain data (its `mod` items, its doc attributes, the code of 04c) and
+  drops its syntax tree. The code of a scope keeps each path one time,
+  and each `use` path with the same alias one time, with its lowest line:
+  each copy resolves in the same way, and a fact keeps the lowest line
+  (04c). So the facts of a file of many copies of one path stay small.
+- The patterns of a crate (04d) keep no syntax tree. While the reader
+  walks a crate that uses a pattern library, it gives the tree of each
+  file that it parses (without its test items) to each pattern of the
+  crate, and keeps only what the pattern takes from the file: a small
+  **summary**. For most patterns the summary is the list of the steps of
+  the budget of 03c in the order of the file: each item, each entry, and
+  each text that costs bytes (a prefix of `axum`). A summary holds at
+  most what one budget allows, and then an end: the budget of the crate
+  is never larger, so it ends there too, or before. For `clap` the
+  summary is the list of the structs and the enums of the file. After
+  the walk, each pattern finds its items from the summaries of the files
+  in the order of the unit, with the budget of the crate, so the result
+  is the same as from the trees.
+- A file that the walk of another crate parsed before has no summaries
+  for this crate: it is parsed one more time, for all the patterns of
+  the crate together, and its tree is dropped at once. So a file is
+  parsed at most two times, whatever the number of patterns, and in most
+  trees one time.
+- With the feature `span-locations`, `proc_macro2` keeps the text and the
+  line offsets of each file that it parses, for the life of the thread,
+  so they would add up over the files of a tree (and its byte offsets,
+  32-bit numbers, would overflow after 4 GiB of text). The facts of a
+  file and the summaries hold their lines as numbers, so the reader
+  forgets these texts after each parse, when the tree is dropped.
+
+So the peak memory is about that of the largest file, for any number of
+files. Tests check that the summaries are taken only for the patterns of
+the crate, that a summary stays within one budget, that the patterns
+give the same result from the summaries, that a file is parsed one time
+for all the patterns, and that the texts of the parsed files do not add
+up.
 
 ## Module parts
 

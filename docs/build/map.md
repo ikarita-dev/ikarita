@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T08:41:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:18:05+09:00" }
 ---
 
 ## Destination
@@ -95,6 +95,13 @@ steps, each one a ticket in `/build/tickets/`.
 - [git, map and check](/build/tickets/13-git-map-check.md): `ikarita map` and `ikarita check` work on a real repository, safe against links, signals and foreign files; the map of this repository is committed (D151). Milestone M1 is complete.
 
 ## Not yet specified
+
+Each line is an issue in `/issues/`. Read the issues of a milestone at its start, and settle each one before the step that it names.
+
+- **M4, before [the share service](/build/tickets/19-share-service.md).** [The parse in a child process (D156)](/issues/01-parse-in-a-child-process.md): it needs a change of [`03e`](/spec/03e-command-runner.md) and has no ticket yet. Until then, the memory of the tool on macOS with a hostile repository is a known limit.
+- **M4.** [Many different paths in a hostile file make the facts add up](/issues/02-many-paths-in-a-hostile-file.md): the same subject as the child process; one design for both.
+- **M5, before [the release](/build/tickets/21-release.md).** [A very large flat function is refused](/issues/03-large-flat-function-is-refused.md): fix or accept.
+- **M5, before the release.** [A submodule at Docs in another letter case is not seen](/issues/04-submodule-docs-in-another-letter-case.md): fix or accept.
 
 ## Out of scope
 

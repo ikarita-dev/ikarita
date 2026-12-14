@@ -15,11 +15,11 @@ use ikarita_model::{Map, Reader, RunError};
 use serde::Serialize;
 
 use crate::errors::ErrorMessage;
-use crate::folder::{FolderFile, Kind, prefix};
+use crate::folder::{FolderFile, Kind, answerable_by_git, prefix};
 use crate::messages::{internal, map_folder_ignored};
 use crate::output::Output;
 use crate::repository::Repository;
-use crate::version::readme_version;
+use crate::version::{MapVersion, readme_version};
 
 /// What a command gets from the run of the tool.
 pub struct Run<'r, 'o> {
@@ -76,29 +76,29 @@ pub fn map_now(
 /// then the map cannot be committed, and `check` does not see it. It
 /// names the first such path. A path in the list of the working folder is
 /// not ignored, so git runs (one call) only for the map files that are
-/// not in the list.
-///
-/// # Errors
-///
-/// `git-failed`.
-pub fn warn_when_ignored(
-    repository: &Repository,
-    files: &[MapFile],
-    output: &mut Output,
-) -> Result<(), ErrorMessage> {
+/// not in the list, and only for those that git can answer for: with no
+/// symbolic link and no other git repository on the way. The warning is
+/// only a help: when git still refuses, there is no warning, and the
+/// result of the command does not change.
+pub fn warn_when_ignored(repository: &Repository, files: &[MapFile], output: &mut Output) {
+    let root = &repository.root;
     let mut absent: Vec<String> = files
         .iter()
         .map(|file| format!("{}{}", prefix(), file.path))
         .filter(|path| repository.paths.binary_search(path).is_err())
+        .filter(|path| answerable_by_git(root, path))
         .collect();
     if absent.is_empty() {
-        return Ok(());
+        return;
     }
     absent.sort();
-    if let Some(first) = repository.ignored(&absent)?.into_iter().min() {
+    if let Some(first) = repository
+        .ignored(&absent)
+        .ok()
+        .and_then(|ignored| ignored.into_iter().min())
+    {
         output.warning(map_folder_ignored(&first));
     }
-    Ok(())
 }
 
 /// The path of the README of the map, from the root.
@@ -111,7 +111,7 @@ pub fn readme_path() -> String {
 /// the files of the tree), when the README is a file of the tool and has
 /// `x-<name>-version`. `listed` are the files of the tree in the folder.
 #[must_use]
-pub fn readme_version_of_tree(root: &Path, listed: &[FolderFile]) -> Option<String> {
+pub fn readme_version_of_tree(root: &Path, listed: &[FolderFile]) -> Option<MapVersion> {
     let readme = readme_path();
     listed
         .iter()

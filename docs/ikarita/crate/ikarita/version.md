@@ -29,8 +29,9 @@ None.
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands.rs:22`](../../../../src/commands.rs#L22)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/messages.rs:12`](../../../../src/messages.rs#L12)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 
@@ -38,8 +39,10 @@ Indirect: 1 more part, through the parts above.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__commands["module commands"]
+  crate__ikarita__messages["module messages"]
   crate__ikarita__version["module version"]:::this
   crate__ikarita__commands -.-> crate__ikarita__version
+  crate__ikarita__messages -.-> crate__ikarita__version
   crate__ikarita__version -.-> crate__ikarita_model
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

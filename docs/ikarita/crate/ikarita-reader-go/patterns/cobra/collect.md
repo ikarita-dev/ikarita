@@ -24,6 +24,7 @@ None.
 
 ## Uses
 
+- [module `ikarita-reader-go::parse`](../../parse.md) · approximate · `use` line · [`crates/reader-go/src/patterns/cobra/collect.rs:10`](../../../../../../crates/reader-go/src/patterns/cobra/collect.rs#L10)
 - [module `ikarita-reader-go::patterns::cobra::literal`](literal.md) · approximate · `use` line · [`crates/reader-go/src/patterns/cobra/collect.rs:9`](../../../../../../crates/reader-go/src/patterns/cobra/collect.rs#L9)
 - [module `ikarita-reader-go::patterns::node`](../node.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/patterns/cobra/collect.rs:12`](../../../../../../crates/reader-go/src/patterns/cobra/collect.rs#L12)
 
@@ -35,10 +36,12 @@ None.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_go__parse["module parse"]:::outside
   crate__ikarita_reader_go__patterns__cobra__collect["module collect"]:::this
   crate__ikarita_reader_go__patterns__cobra__literal["module literal"]
   crate__ikarita_reader_go__patterns__cobra__resolve["module resolve"]
   crate__ikarita_reader_go__patterns__node["module node"]:::outside
+  crate__ikarita_reader_go__patterns__cobra__collect -.-> crate__ikarita_reader_go__parse
   crate__ikarita_reader_go__patterns__cobra__collect -.-> crate__ikarita_reader_go__patterns__cobra__literal
   crate__ikarita_reader_go__patterns__cobra__collect -.-> crate__ikarita_reader_go__patterns__node
   crate__ikarita_reader_go__patterns__cobra__resolve -.-> crate__ikarita_reader_go__patterns__cobra__collect

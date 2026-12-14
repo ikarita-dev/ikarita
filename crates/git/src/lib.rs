@@ -11,6 +11,7 @@
 
 #![forbid(unsafe_code)]
 
+mod gitlinks;
 mod ignore;
 mod version;
 
@@ -27,19 +28,21 @@ pub use version::{GitVersion, OLDEST};
 /// The time limit of each git call (10a).
 pub const LIMIT: Duration = Duration::from_secs(60);
 
-/// The variables of git that hold a path. Git reads a relative path from
-/// the current folder of the process that set it; each call runs in
-/// another folder (`-C`), so the tool makes them absolute first.
-const PATH_VARIABLES: [&str; 5] = [
+/// The variables of git that hold a path that git reads from the current
+/// folder of the process that set it. Each call runs in another folder
+/// (`-C`), so the tool makes them absolute first. Git reads a relative
+/// `GIT_INDEX_FILE` (the form `.git/index` that git gives to a hook) and
+/// `GIT_ALTERNATE_OBJECT_DIRECTORIES` from the top of the working folder,
+/// where each call that reads them runs: they stay as they are. The rule,
+/// tested with the real git for each variable: the tool sees the same
+/// files as `git ls-files` that the person runs in the same folder with
+/// the same environment.
+const PATH_VARIABLES: [&str; 4] = [
     "GIT_DIR",
     "GIT_WORK_TREE",
-    "GIT_INDEX_FILE",
     "GIT_OBJECT_DIRECTORY",
     "GIT_COMMON_DIR",
 ];
-
-/// The variable of git that holds a list of paths, with `:` between them.
-const PATH_LIST_VARIABLE: &str = "GIT_ALTERNATE_OBJECT_DIRECTORIES";
 
 /// Why a git call gave no result.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -235,22 +238,12 @@ impl Git {
 /// The value of a variable, with a relative path of a variable of git made
 /// absolute from the current folder.
 fn absolute_value(key: &OsStr, value: &OsStr, current: &Path) -> OsString {
-    let absolute = |path: &[u8]| -> Vec<u8> {
-        if path.is_empty() || path.starts_with(b"/") {
-            path.to_vec()
-        } else {
-            current
-                .join(OsStr::from_bytes(path))
-                .into_os_string()
-                .into_vec()
-        }
-    };
     let bytes = value.as_bytes();
-    if PATH_VARIABLES.iter().any(|name| key == *name) {
-        OsString::from_vec(absolute(bytes))
-    } else if key == PATH_LIST_VARIABLE {
-        let parts: Vec<Vec<u8>> = bytes.split(|byte| *byte == b':').map(absolute).collect();
-        OsString::from_vec(parts.join(&b':'))
+    if PATH_VARIABLES.iter().any(|name| key == *name)
+        && !bytes.is_empty()
+        && !bytes.starts_with(b"/")
+    {
+        current.join(value).into_os_string()
     } else {
         value.to_owned()
     }
@@ -280,6 +273,10 @@ fn failed(command: &str, stderr: &[u8]) -> GitError {
     }
 }
 
+#[cfg(test)]
+mod environment_tests;
+#[cfg(test)]
+mod gitlinks_tests;
 #[cfg(test)]
 mod paths_tests;
 #[cfg(test)]
