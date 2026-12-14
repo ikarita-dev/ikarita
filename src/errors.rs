@@ -92,6 +92,18 @@ impl ErrorMessage {
                     "." => "the root of the repository",
                     other => other,
                 };
+                if let Some(channel) = ikarita_exec::missing_toolchain(message) {
+                    return ErrorMessage::new(
+                        "toolchain-missing",
+                        &format!(
+                            "\"{command}\" needs the Rust toolchain {channel} in {folder}, and it is not installed"
+                        ),
+                        &format!(
+                            "Install it with \"rustup toolchain install {channel}\", then run the command again."
+                        ),
+                        Vec::new(),
+                    );
+                }
                 ErrorMessage::new(
                     "command-failed",
                     &format!("\"{command}\" failed in {folder}: {first}"),

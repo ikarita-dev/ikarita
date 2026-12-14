@@ -222,10 +222,10 @@ fn a_toolchain_that_is_not_installed_is_named() {
     assert_error(
         &text,
         &json,
-        "command-failed",
-        "\"cargo metadata\" failed in the root of the repository: needs the Rust toolchain \
-         nightly-2001-01-01, which is not installed: run rustup toolchain install \
-         nightly-2001-01-01. Run the command again; if it fails again, run \"cargo metadata\" \
-         in that folder to see why.",
+        "toolchain-missing",
+        "\"cargo metadata\" needs the Rust toolchain nightly-2001-01-01 in the root of the \
+         repository, and it is not installed. Install it with \"rustup toolchain install \
+         nightly-2001-01-01\", then run the command again.",
     );
+    assert_eq!(text.stderr.matches("rustup toolchain install").count(), 1);
 }

@@ -208,14 +208,7 @@ impl CommandRunner for LanguageRunner {
                 if !finished.success() && channel.is_some() && not_installed(&finished.stderr) =>
             {
                 let channel = channel.unwrap_or_default();
-                Err(self.failed(
-                    command,
-                    folder,
-                    &format!(
-                        "needs the Rust toolchain {channel}, which is not installed: run \
-                         rustup toolchain install {channel}"
-                    ),
-                ))
+                Err(self.failed(command, folder, &not_installed_message(&channel)))
             }
             Ok(finished) => Ok(RunOutput {
                 success: finished.success(),
@@ -267,6 +260,25 @@ fn not_installed(stderr: &[u8]) -> bool {
     let text = String::from_utf8_lossy(stderr);
     text.lines()
         .any(|line| line.starts_with("error: toolchain '") && line.ends_with("' is not installed"))
+}
+
+/// The message of a toolchain that is not installed (03e). The tool gives
+/// it its own code and repair (10d, `toolchain-missing`).
+fn not_installed_message(channel: &str) -> String {
+    format!("{NOT_INSTALLED_START}{channel}{NOT_INSTALLED_END}")
+}
+
+const NOT_INSTALLED_START: &str = "needs the Rust toolchain ";
+const NOT_INSTALLED_END: &str = ", which is not installed";
+
+/// The channel when the message of a `CommandFailed` of the runner is the
+/// message of a toolchain that is not installed, whole.
+#[must_use]
+pub fn missing_toolchain(message: &str) -> Option<&str> {
+    let channel = message
+        .strip_prefix(NOT_INSTALLED_START)?
+        .strip_suffix(NOT_INSTALLED_END)?;
+    channel::is_channel(channel).then_some(channel)
 }
 
 fn internal(message: String) -> RunError {

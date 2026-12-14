@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the command runner"
 description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:35:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:39:48+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -81,7 +81,9 @@ enforces these rules (D59):
   to `rustup`. When `rustup` says that the channel is not installed
   (`error: toolchain '…' is not installed`), the runner gives
   `CommandFailed` with the message `needs the Rust toolchain <channel>,
-  which is not installed: run rustup toolchain install <channel>`.
+  which is not installed`. The tool gives this message the code
+  `toolchain-missing`, with its own repair
+  ([The commands: output and messages](/spec/10d-commands-output.md)).
 - Each run has an empty standard input.
 - Each run is in a process group of its own. When the command stops, and
   at the time limit, the runner kills the whole group, so that no program

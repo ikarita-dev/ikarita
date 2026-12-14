@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:37:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:39:48+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -221,7 +221,8 @@ runner already removed the absolute root of the tree
 not do it again. The tool writes
 no partial map (D59). It prints the line of
 [The commands: output and messages](/spec/10d-commands-output.md) (code
-`broken-manifest` or `command-failed`), with the lines of `message` as
+`broken-manifest`, `command-failed`, or `toolchain-missing` for a toolchain
+that is not installed), with the lines of `message` as
 detail lines, each indented by two spaces:
 
 ```text

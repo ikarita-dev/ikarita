@@ -11,7 +11,7 @@ mod language;
 mod strip;
 
 pub use call::{Call, CallError, Finished, find_program, kill_children_and};
-pub use language::{LIMIT, LanguageRunner};
+pub use language::{LIMIT, LanguageRunner, missing_toolchain};
 
 #[cfg(test)]
 mod support;

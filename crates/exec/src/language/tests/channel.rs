@@ -5,7 +5,7 @@
 use ikarita_model::{Program, RunError};
 
 use super::{CARGO, Setup, run};
-use crate::language::LanguageRunner;
+use crate::language::{LanguageRunner, missing_toolchain};
 use crate::support::TempDir;
 
 #[test]
@@ -99,7 +99,7 @@ fn a_channel_that_is_not_installed_is_named() {
     assert_eq!(command, "cargo metadata");
     assert_eq!(
         message,
-        "needs the Rust toolchain nightly-2001-01-01, which is not installed: run rustup \
-         toolchain install nightly-2001-01-01"
+        "needs the Rust toolchain nightly-2001-01-01, which is not installed"
     );
+    assert_eq!(missing_toolchain(&message), Some("nightly-2001-01-01"));
 }
