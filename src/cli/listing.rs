@@ -2,7 +2,7 @@
 //! version"): the help of the tool lists them, the message of an unknown
 //! command names them, and the parse of the arguments knows them. Each
 //! build step that adds a command adds it here (16c). The texts of the
-//! setup come with the command `hook` (step 14).
+//! setup came with the command `hook` (step 14).
 
 use ikarita_model::NAME;
 
@@ -40,6 +40,20 @@ pub const COMMANDS: &[Listed] = &[
         usage: "",
         summary: "Fail when docs/{name}/ is not the map of the code",
         examples: &[("check", "in CI: fail when the map is old")],
+    },
+    Listed {
+        name: "skill",
+        topic: Topic::Skill,
+        usage: "",
+        summary: "Install the skill that tells an agent how to use {name}",
+        examples: &[],
+    },
+    Listed {
+        name: "hook",
+        topic: Topic::Hook,
+        usage: "<event>",
+        summary: "Only for the git hooks that {name} installs",
+        examples: &[],
     },
 ];
 
@@ -114,7 +128,7 @@ mod tests {
         assert_eq!(
             command_lines(),
             format!(
-                "  map                Write the map of the code to docs/{NAME}/\n  check              Fail when docs/{NAME}/ is not the map of the code\n"
+                "  map                Write the map of the code to docs/{NAME}/\n  check              Fail when docs/{NAME}/ is not the map of the code\n  skill              Install the skill that tells an agent how to use {NAME}\n  hook <event>       Only for the git hooks that {NAME} installs\n"
             )
         );
         assert!(example_lines().starts_with(&format!(
@@ -124,8 +138,9 @@ mod tests {
 
     #[test]
     fn the_names_in_words() {
-        assert_eq!(names_in_words(), "map and check");
-        assert!(!has_setup());
+        assert_eq!(names_in_words(), "map, check and skill");
+        assert!(has_setup());
+        assert_eq!(topic_of("hook"), Some(Topic::Hook));
         assert_eq!(topic_of("check"), Some(Topic::Check));
         assert_eq!(topic_of("open"), None);
     }

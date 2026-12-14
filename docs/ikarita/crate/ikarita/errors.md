@@ -25,20 +25,21 @@ None.
 ## Uses
 
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, path in the code · [`src/errors.rs:5`](../../../../src/errors.rs#L5)
-- [crate `ikarita-exec`](../ikarita-exec.md) · approximate · path in the code · [`src/errors.rs:95`](../../../../src/errors.rs#L95)
+- [crate `ikarita-exec`](../ikarita-exec.md) · approximate · path in the code · [`src/errors.rs:107`](../../../../src/errors.rs#L107)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`src/errors.rs:6`](../../../../src/errors.rs#L6)
 - [module `ikarita::shown`](shown.md) · approximate · `use` line · [`src/errors.rs:8`](../../../../src/errors.rs#L8)
 
 ## Used by
 
 - [module `ikarita::cli`](cli.md) · approximate · `use` line, and 1 relation of a part inside · [`src/cli.rs:15`](../../../../src/cli.rs#L15)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:17`](../../../../src/commands.rs#L17)
-- [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`src/commands.rs:19`](../../../../src/commands.rs#L19)
+- [module `ikarita::hook`](hook.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:19`](../../../../src/hook/events.rs#L19)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:12`](../../../../src/output.rs#L12)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/repository.rs:11`](../../../../src/repository.rs#L11)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:17`](../../../../src/write.rs#L17)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

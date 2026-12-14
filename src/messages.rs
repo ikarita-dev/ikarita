@@ -11,6 +11,13 @@ use ikarita_model::NAME;
 use crate::errors::ErrorMessage;
 use crate::version::{KeyLine, Version};
 
+mod skill;
+mod usage;
+pub use skill::{no_home, skill_foreign, skill_not_file, skill_outdated, skill_write_failed};
+pub use usage::{
+    cannot_go_with, needs_value, option_two_times, too_many, unknown_command, unknown_option,
+};
+
 /// One line of a warning or a note on standard error, and its item of
 /// `warnings` in JSON (10a): the code, and the text without `<name>: `.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -23,53 +30,6 @@ pub struct Notice {
 /// "Text").
 fn whole(code: &'static str, message: String) -> ErrorMessage {
     ErrorMessage::whole(code, &message, Vec::new())
-}
-
-/// `usage`: an unknown command.
-#[must_use]
-pub fn unknown_command(word: &str) -> ErrorMessage {
-    ErrorMessage::new(
-        "usage",
-        &format!("unknown command '{word}'"),
-        &format!(
-            "The commands are {}. Run \"{NAME} --help\".",
-            crate::cli::listing::names_in_words()
-        ),
-        Vec::new(),
-    )
-}
-
-/// `usage`: an unknown option of a command.
-#[must_use]
-pub fn unknown_option(option: &str, command: &str) -> ErrorMessage {
-    ErrorMessage::new(
-        "usage",
-        &format!("unknown option '{option}' for \"{NAME} {command}\""),
-        &format!("Run \"{NAME} {command} --help\"."),
-        Vec::new(),
-    )
-}
-
-/// `usage`: an option that is given two times.
-#[must_use]
-pub fn option_two_times(option: &str) -> ErrorMessage {
-    ErrorMessage::new(
-        "usage",
-        &format!("the option {option} is given two times"),
-        "Give it one time.",
-        Vec::new(),
-    )
-}
-
-/// `usage`: one argument too many, for a command that takes no argument.
-#[must_use]
-pub fn too_many(command: &str, word: &str) -> ErrorMessage {
-    ErrorMessage::new(
-        "usage",
-        &format!("\"{NAME} {command}\" takes no argument and got '{word}'"),
-        &format!("Run \"{NAME} {command} --help\"."),
-        Vec::new(),
-    )
 }
 
 /// `not-a-repository`.
@@ -113,6 +73,12 @@ pub fn of_git(error: &GitError) -> ErrorMessage {
             &format!("\"{command}\" failed: {message}"),
             "Run the command again; if it fails again, run that git command to see why.",
             details.clone(),
+        ),
+        GitError::Write { path, message } => ErrorMessage::new(
+            "write-failed",
+            &format!("{} cannot be written ({message})", path.display()),
+            "Check the free space, the folder and its permissions, then run the command again.",
+            Vec::new(),
         ),
     }
 }
@@ -311,6 +277,10 @@ pub fn foreign_file(path: &str) -> Notice {
         ),
     }
 }
+
+mod freshness;
+
+pub use freshness::*;
 
 #[cfg(test)]
 mod tests;

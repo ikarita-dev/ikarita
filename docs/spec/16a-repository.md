@@ -233,7 +233,7 @@ place below takes the name from this definition (D148):
 | The map folder `docs/ikarita/`, the temporary files `.ikarita-*.tmp` | `docs/<NAME>/` | `09a` |
 | The header keys `x-ikarita-format`, `x-ikarita-version` | `x-<NAME>-…` | `09a`, `11b` |
 | The attribute file and the merge setting (`merge=ikarita`, `merge.ikarita.name`, `merge.ikarita.driver`) | `<NAME>` | `11a`, `11b` |
-| The hook scripts (`# Written by ikarita`, `.before-ikarita`, `IKARITA_HOOK_RUNNING`) | text of the script | `11b` |
+| The hook scripts (`# Written by ikarita`, `before-ikarita/`, `IKARITA_HOOK_RUNNING`) | text of the script | `11b` |
 | The CI job file `.github/workflows/ikarita.yml` and its `IKARITA_VERSION` | text of the file | `11b` |
 | The folder of the tool in the git folder (`<git common dir>/ikarita/`, `ikarita-merge`) | `<NAME>` | `11b`, `13a` |
 | The cache folder and the data folder of the user | `<NAME>` | `10c`, `14c` |

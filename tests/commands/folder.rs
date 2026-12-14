@@ -7,7 +7,7 @@ use std::os::unix::fs::symlink;
 
 use serde_json::Value;
 
-use super::harness::{TestRepo, files};
+use super::harness::{TestRepo, files, without_setup};
 use super::messages::assert_error;
 
 fn mapped() -> TestRepo {
@@ -234,7 +234,7 @@ fn map_files_that_git_ignores() {
         );
         for args in [&["map"][..], &["map"], &["check"]] {
             let ran = repo.run(args);
-            assert_eq!(ran.stderr, warning, "{rule} {args:?}");
+            assert_eq!(without_setup(&ran.stderr), warning, "{rule} {args:?}");
         }
         let ran = repo.run(&["check", "--json"]);
         let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
@@ -245,6 +245,6 @@ fn map_files_that_git_ignores() {
     }
     // A map that git does not ignore gives no warning.
     let repo = TestRepo::with_example("rust-one-crate");
-    assert_eq!(repo.run(&["map"]).stderr, "");
+    assert_eq!(without_setup(&repo.run(&["map"]).stderr), "");
     assert_eq!(repo.run(&["check"]).stderr, "");
 }

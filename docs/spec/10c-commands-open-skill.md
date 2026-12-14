@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T23:26:39+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -181,16 +181,25 @@ result. This is the reference.
 | `--print` | Print the skill text, byte for byte, and install nothing. It cannot go with `--dir`: a usage error, exit 2. |
 | `--json` | The result `skill` of `15`. |
 
-- `skill` needs no repository and works outside one. It runs no git,
-  uses no network and asks no question.
-- It replaces only a `SKILL.md` that has the mark of ikarita (`15`), and
-  never a different file. A second run with no new version writes nothing
-  (`unchanged`).
+- `skill` needs no repository, runs no git, uses no network and asks no
+  question. It replaces only a `SKILL.md` with the mark of ikarita (`15`);
+  a second run with no new version writes nothing (`unchanged`).
 - Exit 0 when each target is `installed`, `updated` or `unchanged`. Exit 2
   when a target is `refused` or `failed`, or `HOME` is not set and no
   `--dir` is given. Each target is independent, so the result `skill`
   (not `error`) is printed also when one target failed, and the exit code
-  says it.
+  says it. A `refused` or `failed` line is an error, not an item of
+  `warnings`.
+- The value of `--dir` is the next word, or the text after `--dir=`. A
+  next word that starts with `-`, or an empty value, is "needs a value".
+  `--print` with `--dir` gives `--print cannot go with --dir`. `--print`
+  needs no `HOME`. A relative `HOME` or `--dir` is from the current
+  folder; the path drops each `.` and resolves no link. The value is
+  taken from the raw arguments, so a name that is not UTF-8 stays exact.
+- A `SKILL.md` that cannot be read is `failed`, with `skill-write-failed`,
+  whose system message has no `(os error <n>)`, as in `write-failed`.
+- `map` (and `open`) print the note of `15` only when they do their work,
+  before the result, so it is in `warnings`; a link is not a skill there.
 
 ```text
 Install the skill that tells an agent how to use ikarita.
@@ -294,7 +303,10 @@ and for the lines that a repository with its own folder of hooks adds
 that it reads, its lines and its failures. It takes `--json` (D57); the
 result is in [The commands: JSON and messages](/spec/10d-commands-output.md).
 It always exits 0, also for an unknown event or a wrong argument, so it
-never stops a commit (D73). Its help:
+never stops a commit (D73). Another word than the four events, or no
+word, does nothing and prints nothing (with `--json`, the result with
+that word or null as `event`). Run by hand with no `GIT_INDEX_FILE`, it
+uses the index of `git rev-parse --git-path index`. Its help:
 
 ```text
 Only for the git hooks that ikarita installs. Do not run it yourself.

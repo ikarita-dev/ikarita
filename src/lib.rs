@@ -1,5 +1,6 @@
 //! The tool as a library: the fixed list of readers, the messages, the
-//! commands `map` and `check` and the writing of the committed map. The
+//! commands `map`, `check` and `skill`, the skill and the writing of the
+//! committed map. The
 //! binary `src/main.rs` calls it, and the tests of the repository use it.
 
 #![forbid(unsafe_code)]
@@ -10,12 +11,15 @@ pub mod commands;
 pub mod compare;
 pub mod errors;
 pub mod folder;
+pub mod hook;
 pub mod messages;
 pub mod output;
 pub mod places_json;
 pub mod readers;
 pub mod repository;
+pub mod setup;
 pub mod shown;
+pub mod skill;
 pub mod version;
 pub mod write;
 

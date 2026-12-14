@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T23:23:34+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -41,7 +41,7 @@ have `ikarita` (for example an editor). The exact text for `pre-commit`:
 [ -n "$IKARITA_HOOK_RUNNING" ] && exit 0
 IKARITA_HOOK_RUNNING=1
 export IKARITA_HOOK_RUNNING
-kept="$(dirname "$0")/pre-commit.before-ikarita"
+kept="$(dirname "$0")/before-ikarita/pre-commit"
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
@@ -60,7 +60,9 @@ exit 0
 - The script contains the text `ikarita hook <event>`, so the check of
   the hooks (below) finds it.
 - The kept hook of the repository runs first, with the same arguments and
-  standard input. When it fails, the script stops with its exit code, so
+  standard input, from `<hooks>/before-ikarita/<event>`: its file name is
+  still the name of its event, so a hook that dispatches on
+  `basename "$0"` (a dispatcher linked as several hooks) still works. When it fails, the script stops with its exit code, so
   the hook of the repository still decides (D70). ikarita runs last, so it
   maps the files after a formatter changed and added them (tested).
 - The ikarita part never fails (D73).
@@ -92,26 +94,50 @@ exit 0
 1. When `git config --get core.hooksPath` gives a value, in any scope,
    write no hook and no merge setting (D121). Stop. The check of the hooks
    (below) then warns until the hooks of the repository call the tool.
-2. `H` = `git rev-parse --path-format=absolute --git-path hooks`. With no
-   `core.hooksPath` this is `<git common dir>/hooks`, the one folder of all
-   worktrees of the clone (tested). Make it when it does not exist.
+2. `H` = `<git common dir>/hooks`, the one folder of all worktrees of the
+   clone (tested), where `<git common dir>` is
+   `git rev-parse --git-common-dir` made absolute against the top, with no
+   symbolic link resolved. Make it when it does not exist. When `H` is a
+   symbolic link or not a folder, or the real path of
+   `git rev-parse --path-format=absolute --git-path hooks` is not the real
+   path of `<git common dir>` plus `/hooks`, write nothing: the warning
+   `hooks-not-installed` with `it is a symbolic link` or `it is not a
+   folder`. So no script is written outside the git folder.
 3. For each of the four events, `F` = `H/<event>`:
    1. `F` does not exist: write the script.
    2. `F` is the ikarita script: write it again only when its bytes are
       different from the text that this tool writes.
-   3. Else `F` is a hook of the repository: rename it to
-      `H/<event>.before-ikarita`, also when a file of that name exists (a
-      hook manager wrote its hook again), then write the script.
+   3. Else `F` is a hook of the repository: move it to the kept place
+      `H/before-ikarita/<event>` (make the folder). A file keeps its mode;
+      a symbolic link stays a link to the same target (a relative target
+      gets `../`; a link to the hook of one of the four events, or to its
+      old kept place, names the kept copy `<event>` in the same folder,
+      because the script of ikarita now has that place). When the kept place holds a hook with other bytes (a
+      hook manager wrote its hook again; two links compare by their text,
+      also a broken link), that older hook first moves to
+      `H/before-ikarita/<event>.<n>`, the first free `n` from 1, which
+      does not run, with the line `hook-kept-older`. Nothing is deleted.
+      Then write the script.
+   4. A hook at `H/<event>.before-ikarita` (the place of an earlier
+      version) moves to the kept place by the same rule, and the script
+      is written again.
+   When a move or the write of the script fails, each move of that event
+   is taken back (the hook of the repository is at `F` again), and the
+   warning `hooks-not-installed` follows.
    Each write goes to a temporary file in `H`, gets mode 755, and is
    renamed onto `F`. The tool never changes the `.sample` files.
 4. Set the merge setting when a value is different:
    `git config --local merge.ikarita.name "ikarita: keep this page; the hook makes the map again"`
    and `git config --local merge.ikarita.driver true`.
 5. Print one line to standard error for each thing that changed (the lines
-   of "The setup"). When nothing changed, print nothing.
+   of "The setup"). When nothing changed, print nothing. The line
+   `hooks-installed` comes when at least one script was written, also an
+   older script of the tool that is written again.
 6. When a write fails, print the warning `hooks-not-installed`:
    `ikarita: the git hooks were not installed: <path>: <system message>.`
-   and continue the command.
+   and continue the command. `<path>` is the file (from the root when it
+   is inside the worktree); for a git call that fails, it is the git
+   command (`git config`, `git rev-parse`) and the message is its error.
 
 The reasons for step 1 (D121): a folder that `core.hooksPath` names
 belongs to a hook manager or to the repository. When it is inside the
@@ -135,8 +161,10 @@ checks, after the installation, that the hooks of the repository call
 2. For each event, in the order `pre-commit`, `pre-merge-commit`,
    `post-commit`, `post-merge`: `F` = `H/<event>`. The event is
    **installed** when `F` is a regular file (after symbolic links), the
-   user can run it, and the text `ikarita hook <event>` is in `F` or in
-   the configuration file of the hook manager that `F` belongs to:
+   user can run it (its mode has an execute bit), and the text
+   `ikarita hook <event>` is in `F` or in the configuration file of the
+   hook manager that `F` belongs to. When git cannot give `H`, each event
+   is not installed, and the warning names `.git/hooks/<event>`:
 
 | Hook manager | It is the manager of `F` when | Configuration file (from the root) |
 | --- | --- | --- |
@@ -172,7 +200,10 @@ working folder (D70). `map` then:
 
 1. writes the map folder (D71), with `.gitattributes`;
 2. installs the hooks and the merge setting (above), and checks them;
-3. writes the CI job file (`11c`), when no file with that path exists;
+3. writes the CI job file (`11c`), when no file with that path exists (a
+   file with the same bytes is no action and no line; a write that fails
+   is a warning with the code and the text of `write-failed`, and `map`
+   goes on);
 4. prints to standard error the lines below, one line each, in this
    order, for each thing that it did. `map` itself prints its file lines,
    its summary and the line that names the files to commit
@@ -180,7 +211,8 @@ working folder (D70). `map` then:
 
 ```text
 ikarita: installed the git hooks pre-commit, pre-merge-commit, post-commit and post-merge; they keep the map current at each commit and merge.
-ikarita: kept the hook pre-commit that was there; it runs first, as pre-commit.before-ikarita.
+ikarita: kept the hook pre-commit that was there; it runs first, as before-ikarita/pre-commit.
+ikarita: kept the older hook pre-commit as .git/hooks/before-ikarita/pre-commit.1; it does not run.
 ikarita: set the merge driver "ikarita" in the git setting of this clone.
 ikarita: wrote .github/workflows/ikarita.yml; CI checks the map at each push and pull request.
 ```
@@ -192,6 +224,7 @@ Each line is one action of the setup, with a code for the JSON result
 | --- | --- | --- |
 | installed the git hooks | `hooks-installed` | null |
 | kept the hook | `hook-kept` | null |
+| kept the older hook | `hook-kept-older` | null |
 | set the merge driver | `merge-driver-set` | null |
 | wrote the CI job file | `ci-job-written` | `.github/workflows/ikarita.yml` |
 | did not write the CI job file | `ci-job-not-written` | `.github/workflows/ikarita.yml` |

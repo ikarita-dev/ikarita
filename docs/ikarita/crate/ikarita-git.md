@@ -42,7 +42,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 2 relations of parts inside · [`Cargo.toml:56`](../../../Cargo.toml#L56)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 4 relations of parts inside · [`Cargo.toml:56`](../../../Cargo.toml#L56)
 
 ## Neighbours
 
@@ -58,21 +58,25 @@ flowchart TB
 
 ## Inside
 
-This level has 3 parts inside, 0 related parts outside and 0 relations.
+This level has 8 parts inside, 0 related parts outside and 3 relations.
 
-```mermaid
-flowchart TB
-  subgraph crate__ikarita_git ["crate ikarita-git · library"]
-    crate__ikarita_git__gitlinks["module gitlinks"]
-    crate__ikarita_git__ignore["module ignore"]
-    crate__ikarita_git__version["module version"]
-  end
-```
+This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
+- [module `ikarita-git::export`](ikarita-git/export.md) · The export of a tree (13a, "The export"): the regular files of a commit, or of an index, written to a new temporary folder outside the repository, with each filter of the git configuration turned off, so that no program of the user runs and no network is used (D59). · uses 1, used by 0
 - [module `ikarita-git::gitlinks`](ikarita-git/gitlinks.md) · The gitlinks of the index (`git ls-files --stage`), for the safety rule of the map folder (09a, step 1): a submodule at a path, also one that is not checked out, whose folder is empty. · uses 0, used by 0
+- [module `ikarita-git::hooks`](ikarita-git/hooks.md) · The calls for the hooks and their setup (11a, 11b): the paths in the git folder, the git setting, and the revisions. · uses 0, used by 0
 - [module `ikarita-git::ignore`](ikarita-git/ignore.md) · Which paths git ignores (`git check-ignore`), for the warning `map-folder-ignored` (10d). · uses 0, used by 0
+- [module `ikarita-git::index`](ikarita-git/~69ndex.md) · The calls on an index (11a, 11d): the fast path of the hook, the tree of an index, the paths that the tool adds, the unmerged paths, and the repair of the index after `git commit <paths>`. · uses 1, used by 0
+- [module `ikarita-git::replace`](ikarita-git/replace.md) · The replacement of `HEAD` with a tree (11a, "Replacing HEAD with a tree"; D120): the same parents, the same message byte for byte, the same author, and a signature again when the commit had one. · uses 1, used by 0
+
+### Row 2
+
 - [module `ikarita-git::version`](ikarita-git/version.md) · The version of git (10a): the first three numbers after `git version `, and the oldest version that the tool needs. · uses 0, used by 0
+
+### Row 3
+
+- [module `ikarita-git::temp`](ikarita-git/temp.md) · The temporary folders of the tool (13a, "The export", "The cleanup"): `<name>-<16 random hexadecimal digits>` with mode 700 in the temporary folder of the system, never inside the repository. · uses 0, used by 3

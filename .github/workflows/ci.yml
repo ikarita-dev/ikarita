@@ -119,6 +119,7 @@ jobs:
             sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           fi
       - run: cargo test --locked --test commands
+      - run: cargo test --locked --test freshness
       - run: cargo test --locked -p ikarita-git
 
   # ikarita maps its own repository (D151): the committed map in

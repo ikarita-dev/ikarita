@@ -25,6 +25,9 @@ mod commands {
     pub mod root_not_utf8;
     pub mod safety;
     pub mod signals;
+    pub mod skill;
+    pub mod skill_errors;
+    pub mod skill_map;
     pub mod streams;
     pub mod workspace_edges;
 }

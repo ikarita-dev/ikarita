@@ -83,7 +83,28 @@ fn the_document_of_map() {
     );
     let result = &value["map"];
     assert_eq!(result["folder"], "docs/ikarita");
-    assert_eq!(result["setup"], Value::Array(Vec::new()));
+    // A first map with --dry-run lists the actions of the setup with
+    // `done` false, and checks no hook (10d).
+    let actions: Vec<(&str, bool)> = result["setup"]
+        .as_array()
+        .expect("setup")
+        .iter()
+        .map(|action| {
+            (
+                action["action"].as_str().unwrap_or_default(),
+                action["done"].as_bool().unwrap_or(true),
+            )
+        })
+        .collect();
+    assert_eq!(
+        actions,
+        [
+            ("hooks-installed", false),
+            ("merge-driver-set", false),
+            ("ci-job-written", false)
+        ]
+    );
+    assert_eq!(result["setup"][2]["path"], ".github/workflows/ikarita.yml");
     assert_eq!(result["hooks"], "not-checked");
     assert_eq!(result["resolvedConflicts"], false);
     warnings_match_standard_error(result, &ran);

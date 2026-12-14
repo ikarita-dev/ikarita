@@ -42,6 +42,11 @@ pub(super) fn env(folder: &Path) -> Vec<(OsString, OsString)> {
 
 /// Runs git for the setup of a test, with the isolated setting of 16b.
 pub(super) fn setup(folder: &Path, args: &[&str]) {
+    setup_output(folder, args);
+}
+
+/// Runs git for a test, and gives its standard output.
+pub(super) fn setup_output(folder: &Path, args: &[&str]) -> String {
     let path = std::env::var_os("PATH").unwrap_or_default();
     let program = ikarita_exec::find_program("git", Some(&path)).expect("git on the PATH");
     let call = ikarita_exec::Call::new(program, folder, Duration::from_secs(60))
@@ -61,6 +66,7 @@ pub(super) fn setup(folder: &Path, args: &[&str]) {
         "git {args:?}: {}",
         String::from_utf8_lossy(&finished.stderr)
     );
+    String::from_utf8_lossy(&finished.stdout).into_owned()
 }
 
 fn git(folder: &Path) -> Git {

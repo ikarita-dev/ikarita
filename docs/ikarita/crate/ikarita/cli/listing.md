@@ -18,7 +18,7 @@ x-ikarita-format: "1"
 > version"): the help of the tool lists them, the message of an unknown
 > command names them, and the parse of the arguments knows them. Each
 > build step that adds a command adds it here (16c). The texts of the
-> setup come with the command `hook` (step 14).
+> setup came with the command `hook` (step 14).
 
 ## Entry points and pages
 
@@ -35,7 +35,7 @@ Indirect: 2 more parts, through the parts above.
 
 - [module `ikarita::cli::args`](args.md) · approximate · `use` line · [`src/cli/args.rs:6`](../../../../../src/cli/args.rs#L6)
 - [module `ikarita::cli::help`](help.md) · approximate · `use` line · [`src/cli/help.rs:8`](../../../../../src/cli/help.rs#L8)
-- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:177`](../../../../../src/commands/map.rs#L177)
+- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:222`](../../../../../src/commands/map.rs#L222)
 
 ## Neighbours
 

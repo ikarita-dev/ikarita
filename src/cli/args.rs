@@ -5,15 +5,26 @@
 
 use super::listing::topic_of;
 use crate::errors::ErrorMessage;
-use crate::messages::{option_two_times, too_many, unknown_command, unknown_option};
+use crate::messages::{
+    cannot_go_with, needs_value, option_two_times, too_many, unknown_command, unknown_option,
+};
 
 /// A command of this version of the tool, with its options.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Command {
     /// `map [--dry-run] [--json]`.
     Map { dry_run: bool, json: bool },
     /// `check [--json]`.
     Check { json: bool },
+    /// `skill [--dir <folder>] [--print] [--json]` (10c).
+    Skill {
+        dir: Option<String>,
+        print: bool,
+        json: bool,
+    },
+    /// `hook <event> [arguments of git] [--json]`: `words` are the event
+    /// and the arguments of git, without `--json` (10c, 11a).
+    Hook { words: Vec<String>, json: bool },
 }
 
 /// The command of a help text.
@@ -22,6 +33,8 @@ pub enum Topic {
     Tool,
     Map,
     Check,
+    Skill,
+    Hook,
 }
 
 /// What the arguments ask for.
@@ -38,12 +51,22 @@ pub enum Parsed {
     },
 }
 
-/// The options that a command takes: each is a flag with no value.
+/// The options that a command takes with no value.
 fn options(topic: Topic) -> &'static [&'static str] {
     match topic {
         Topic::Map => &["--dry-run", "--json"],
         Topic::Check => &["--json"],
-        Topic::Tool => &[],
+        Topic::Skill => &["--print", "--json"],
+        Topic::Tool | Topic::Hook => &[],
+    }
+}
+
+/// The options that a command takes with a value, each with the example
+/// of its value in the message of a missing value (10d).
+fn valued(topic: Topic) -> &'static [(&'static str, &'static str)] {
+    match topic {
+        Topic::Skill => &[("--dir", "~/.config/example-tool/skills")],
+        Topic::Map | Topic::Check | Topic::Tool | Topic::Hook => &[],
     }
 }
 
@@ -93,15 +116,53 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
     if before_end(rest).iter().any(|word| is_help(word)) {
         return Ok(Parsed::Help(topic));
     }
+    if topic == Topic::Hook {
+        // The hook takes each word: it never stops a commit with a usage
+        // error (10c, D73).
+        return Ok(Parsed::Run(Command::Hook {
+            words: rest
+                .iter()
+                .filter(|word| *word != "--json")
+                .cloned()
+                .collect(),
+            json: rest.iter().any(|word| word == "--json"),
+        }));
+    }
     let known = options(topic);
     let mut seen: Vec<&str> = Vec::new();
+    let mut values: Vec<(&str, String)> = Vec::new();
     let mut end = false;
-    for word in rest {
+    let mut words = rest.iter().peekable();
+    while let Some(word) = words.next() {
         if !end && word == "--" {
             end = true;
             continue;
         }
         if !end && word.starts_with('-') && word.len() > 1 {
+            let (option, inline) = word
+                .split_once('=')
+                .map_or((word.as_str(), None), |(option, value)| {
+                    (option, Some(value))
+                });
+            if let Some((option, example)) =
+                valued(topic).iter().find(|(known, _)| *known == option)
+            {
+                // The value is the word after the option, unless that word
+                // is an option too; a value that starts with `-` is given
+                // as `--dir=-x`.
+                let value = match inline {
+                    Some(value) => Some(value.to_owned()),
+                    None => words.next_if(|next| !next.starts_with('-')).cloned(),
+                };
+                let value = value
+                    .filter(|value| !value.is_empty())
+                    .ok_or_else(|| needs_value(name, option, example))?;
+                if values.iter().any(|(known, _)| known == option) {
+                    return Err(option_two_times(option));
+                }
+                values.push((option, value));
+                continue;
+            }
             let Some(option) = known.iter().find(|option| **option == word) else {
                 let shown = match word.split_once('=') {
                     Some((option, _)) if !known.contains(&option) => option,
@@ -118,12 +179,29 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
         return Err(too_many(name, word));
     }
     let has = |option: &str| seen.contains(&option);
+    let value = |option: &str| {
+        values
+            .iter()
+            .find(|(known, _)| *known == option)
+            .map(|(_, value)| value.clone())
+    };
     Ok(Parsed::Run(match topic {
+        Topic::Skill => {
+            let dir = value("--dir");
+            if has("--print") && dir.is_some() {
+                return Err(cannot_go_with(name, "--print", "--dir"));
+            }
+            Command::Skill {
+                dir,
+                print: has("--print"),
+                json: has("--json"),
+            }
+        }
         Topic::Map => Command::Map {
             dry_run: has("--dry-run"),
             json: has("--json"),
         },
-        Topic::Check | Topic::Tool => Command::Check {
+        Topic::Check | Topic::Tool | Topic::Hook => Command::Check {
             json: has("--json"),
         },
     }))

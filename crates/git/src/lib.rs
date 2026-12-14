@@ -11,8 +11,13 @@
 
 #![forbid(unsafe_code)]
 
+mod export;
 mod gitlinks;
+mod hooks;
 mod ignore;
+mod index;
+mod replace;
+mod temp;
 mod version;
 
 use std::ffi::{OsStr, OsString};
@@ -23,6 +28,9 @@ use std::time::Duration;
 
 use ikarita_exec::{Call, CallError, Finished, find_program};
 
+pub use export::{Export, Source};
+pub use replace::{ReplaceError, Replaced};
+pub use temp::{TempFolder, remove_temporary_folders};
 pub use version::{GitVersion, OLDEST};
 
 /// The time limit of each git call (10a).
@@ -57,6 +65,9 @@ pub enum GitError {
         message: String,
         details: Vec<String>,
     },
+    /// A temporary file or folder of the tool cannot be written: the
+    /// path, and the message of the system.
+    Write { path: PathBuf, message: String },
 }
 
 impl fmt::Display for GitError {
@@ -66,6 +77,13 @@ impl fmt::Display for GitError {
             GitError::Failed {
                 command, message, ..
             } => write!(formatter, "\"{command}\" failed: {message}"),
+            GitError::Write { path, message } => {
+                write!(
+                    formatter,
+                    "{} cannot be written ({message})",
+                    path.display()
+                )
+            }
         }
     }
 }
@@ -78,6 +96,9 @@ pub struct Git {
     program: PathBuf,
     env: Vec<(OsString, OsString)>,
     limit: Duration,
+    /// The name of the tool, the start of the name of each temporary
+    /// folder of the tool (13a).
+    name: String,
 }
 
 impl Git {
@@ -107,7 +128,24 @@ impl Git {
             program,
             env: clean,
             limit: LIMIT,
+            name: String::from("tool"),
         })
+    }
+
+    /// The same git, with the name of the tool for its temporary folders.
+    #[must_use]
+    pub fn with_name(mut self, name: &str) -> Git {
+        name.clone_into(&mut self.name);
+        self
+    }
+
+    /// The value of a variable of the environment of the calls.
+    fn var(&self, name: &str) -> Option<&OsStr> {
+        self.env
+            .iter()
+            .rev()
+            .find(|(key, _)| key == name)
+            .map(|(_, value)| value.as_os_str())
     }
 
     /// The same git, with another time limit (for the tests).
@@ -212,16 +250,37 @@ impl Git {
     /// One call: `git -C <folder> <args>`, in the folder, with the clean
     /// environment and the time limit.
     fn call(&self, folder: &Path, args: &[&str], command: &str) -> Result<Finished, GitError> {
+        self.call_with(folder, args, command, &[], None)
+    }
+
+    /// One call with more variables, which win over the environment (for
+    /// example `GIT_INDEX_FILE` of a temporary index of the tool, 11a), and
+    /// with the bytes of a file as its standard input.
+    fn call_with(
+        &self,
+        folder: &Path,
+        args: &[&str],
+        command: &str,
+        more: &[(&str, &OsStr)],
+        input: Option<&Path>,
+    ) -> Result<Finished, GitError> {
         let mut all: Vec<&OsStr> = vec![OsStr::new("-C"), folder.as_os_str()];
         all.extend(args.iter().map(OsStr::new));
-        let call = self
+        let mut call = self
             .env
             .iter()
+            .filter(|(key, _)| !more.iter().any(|(name, _)| key == name))
             .fold(
                 Call::new(&self.program, folder, self.limit).env_clear(),
                 |call, (key, value)| call.env(key, value),
             )
             .args(all);
+        for (key, value) in more {
+            call = call.env(key, value);
+        }
+        if let Some(input) = input {
+            call = call.stdin_file(input);
+        }
         call.run().map_err(|error| GitError::Failed {
             command: command.to_owned(),
             message: match error {
@@ -275,6 +334,8 @@ fn failed(command: &str, stderr: &[u8]) -> GitError {
 
 #[cfg(test)]
 mod environment_tests;
+#[cfg(test)]
+mod freshness_tests;
 #[cfg(test)]
 mod gitlinks_tests;
 #[cfg(test)]
