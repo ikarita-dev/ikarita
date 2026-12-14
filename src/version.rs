@@ -1,30 +1,118 @@
 //! The versions of a map (11c, "The versions"): `x-<name>-version` of the
-//! README, compared with the version of the tool as `MAJOR.MINOR.PATCH`,
-//! number by number.
+//! README, compared with the version of the tool by the rules of SemVer
+//! 2.0 (D157).
 
 use std::cmp::Ordering;
 
 use ikarita_model::NAME;
 
-/// A version `MAJOR.MINOR.PATCH`, with numbers only.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub struct Version([u64; 3]);
+/// A version `MAJOR.MINOR.PATCH[-<pre-release>][+<build>]` of SemVer 2.0
+/// (D157). The build part has no effect on the order, so it is not kept.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Version {
+    numbers: [u64; 3],
+    /// The identifiers of the pre-release part; empty for a release.
+    pre: Vec<Identifier>,
+}
+
+/// One identifier of a pre-release. A number is lower than a text, numbers
+/// compare as numbers and texts in ASCII order (SemVer 2.0 §11), which is
+/// the order that `derive` gives.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+enum Identifier {
+    Number(u64),
+    Text(String),
+}
 
 impl Version {
-    /// The version of the text, or `None` when it is not three numbers
-    /// joined by `.`.
+    /// The version of the text, or `None` when it is not a version of
+    /// SemVer 2.0: three numbers joined by `.`, then an optional `-` and
+    /// pre-release identifiers, then an optional `+` and build
+    /// identifiers. An identifier is not empty and has only `[0-9A-Za-z-]`;
+    /// a number (and a pre-release identifier of digits only) has no
+    /// leading zero and fits in 64 bits.
     #[must_use]
     pub fn parse(text: &str) -> Option<Version> {
-        let mut numbers = [0u64; 3];
-        let mut pieces = text.split('.');
-        for number in &mut numbers {
-            let piece = pieces.next()?;
-            if piece.is_empty() || !piece.bytes().all(|byte| byte.is_ascii_digit()) {
-                return None;
-            }
-            *number = piece.parse().ok()?;
+        let (text, build) = match text.split_once('+') {
+            Some((text, build)) => (text, Some(build)),
+            None => (text, None),
+        };
+        if let Some(build) = build
+            && !build.split('.').all(is_identifier)
+        {
+            return None;
         }
-        pieces.next().is_none().then_some(Version(numbers))
+        let (core, pre) = match text.split_once('-') {
+            Some((core, pre)) => (core, Some(pre)),
+            None => (text, None),
+        };
+        let mut numbers = [0u64; 3];
+        let mut pieces = core.split('.');
+        for number in &mut numbers {
+            *number = parse_number(pieces.next()?)?;
+        }
+        if pieces.next().is_some() {
+            return None;
+        }
+        let pre = match pre {
+            Some(pre) => pre
+                .split('.')
+                .map(parse_identifier)
+                .collect::<Option<Vec<_>>>()?,
+            None => Vec::new(),
+        };
+        Some(Version { numbers, pre })
+    }
+}
+
+impl Ord for Version {
+    /// SemVer 2.0 §11: the numbers one by one; then a release is higher
+    /// than each of its pre-releases; then the identifiers one by one, and
+    /// a shorter set is lower when all earlier identifiers are equal.
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.numbers.cmp(&other.numbers).then_with(|| {
+            match (self.pre.is_empty(), other.pre.is_empty()) {
+                (true, true) => Ordering::Equal,
+                (true, false) => Ordering::Greater,
+                (false, true) => Ordering::Less,
+                (false, false) => self.pre.cmp(&other.pre),
+            }
+        })
+    }
+}
+
+impl PartialOrd for Version {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+/// True when the text is one identifier: not empty, only `[0-9A-Za-z-]`.
+fn is_identifier(text: &str) -> bool {
+    !text.is_empty()
+        && text
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
+}
+
+/// A number with no leading zero that fits in 64 bits.
+fn parse_number(text: &str) -> Option<u64> {
+    let digits = !text.is_empty() && text.bytes().all(|byte| byte.is_ascii_digit());
+    if !digits || (text.len() > 1 && text.starts_with('0')) {
+        return None;
+    }
+    text.parse().ok()
+}
+
+/// One identifier of a pre-release: a number when it has digits only.
+fn parse_identifier(text: &str) -> Option<Identifier> {
+    if !is_identifier(text) {
+        return None;
+    }
+    if text.bytes().all(|byte| byte.is_ascii_digit()) {
+        parse_number(text).map(Identifier::Number)
+    } else {
+        Some(Identifier::Text(text.to_owned()))
     }
 }
 
@@ -119,9 +207,10 @@ pub enum Rule {
     Unreadable { lines: Vec<KeyLine> },
 }
 
-/// The rule of the version of the map against the tool. A version of the
-/// map that does not parse (a number that is too large, a pre-release) is
-/// newer than the tool: the tool cannot know that it may write it.
+/// The rule of the version of the map against the tool, in the order of
+/// SemVer 2.0 (D157). A version of the map that does not parse (a number
+/// that is too large, a leading zero) is newer than the tool: the tool
+/// cannot know that it may write it.
 #[must_use]
 pub fn rule(map: Option<&MapVersion>, tool: &str) -> Rule {
     let (Some(map), Some(tool)) = (map, Version::parse(tool)) else {

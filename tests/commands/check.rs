@@ -178,7 +178,12 @@ fn a_file_that_git_ignores_is_not_seen() {
 
 #[test]
 fn a_version_of_the_map_that_does_not_parse_is_newer() {
-    for version in ["0.2.0-rc1", "99999999999999999999.0.0"] {
+    for version in [
+        "01.0.0",
+        "0.1.0-",
+        "0.1.0-rc.01",
+        "99999999999999999999.0.0",
+    ] {
         let repo = mapped();
         let readme = repo.read("docs/ikarita/README.md").replace(
             &format!("x-ikarita-version: \"{}\"", env!("CARGO_PKG_VERSION")),
@@ -194,6 +199,42 @@ fn a_version_of_the_map_that_does_not_parse_is_newer() {
             assert_eq!(document["error"]["code"], "tool-older");
         }
         assert!(repo.all_files() == before, "a file changed");
+    }
+}
+
+/// A map version with a pre-release or a build part follows the order of
+/// SemVer 2.0 (D157): a newer pre-release stops `check`, and an older
+/// pre-release is older. A build part changes nothing in the order: the
+/// map is not older, only its README differs from the README of the tool.
+#[test]
+fn a_map_version_with_a_pre_release_follows_semver() {
+    let tool = env!("CARGO_PKG_VERSION");
+    for (version, code, warnings) in [
+        ("999.0.0-alpha.1".to_owned(), 2, 0),
+        ("0.0.1-alpha.1".to_owned(), 1, 1),
+        (format!("{tool}+other.build"), 1, 0),
+    ] {
+        let repo = mapped();
+        let readme = repo.read("docs/ikarita/README.md").replace(
+            &format!("x-ikarita-version: \"{tool}\""),
+            &format!("x-ikarita-version: \"{version}\""),
+        );
+        repo.write("docs/ikarita/README.md", &readme);
+        let ran = repo.run(&["check", "--json"]);
+        assert_eq!(ran.code, Some(code), "{version}: {}", ran.stderr);
+        let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+        if code == 2 {
+            assert_eq!(document["error"]["code"], "tool-older", "{version}");
+            continue;
+        }
+        let result = &document["check"];
+        assert_eq!(result["version"]["map"], version.as_str());
+        assert_eq!(result["files"][0]["path"], "docs/ikarita/README.md");
+        let found = result["warnings"].as_array().map_or(0, Vec::len);
+        assert_eq!(found, warnings, "{version}: {}", ran.stderr);
+        if warnings == 1 {
+            assert_eq!(result["warnings"][0]["code"], "map-older");
+        }
     }
 }
 
