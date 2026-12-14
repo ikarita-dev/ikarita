@@ -19,7 +19,7 @@ use crate::folder::{FolderFile, Kind, answerable_by_git, prefix};
 use crate::messages::{internal, map_folder_ignored};
 use crate::output::Output;
 use crate::repository::Repository;
-use crate::version::readme_version;
+use crate::version::{MapVersion, readme_version};
 
 /// What a command gets from the run of the tool.
 pub struct Run<'r, 'o> {
@@ -111,7 +111,7 @@ pub fn readme_path() -> String {
 /// the files of the tree), when the README is a file of the tool and has
 /// `x-<name>-version`. `listed` are the files of the tree in the folder.
 #[must_use]
-pub fn readme_version_of_tree(root: &Path, listed: &[FolderFile]) -> Option<String> {
+pub fn readme_version_of_tree(root: &Path, listed: &[FolderFile]) -> Option<MapVersion> {
     let readme = readme_path();
     listed
         .iter()

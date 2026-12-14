@@ -28,23 +28,65 @@ impl Version {
     }
 }
 
-/// The value of `x-<name>-version` in the header of a README: the text
-/// between the double quotes. `None` when the text has no header or no
-/// such key. One `\r` at the end of a line does not count, so a README
-/// with CR LF keeps its version (11c).
+/// The version of the map, as the header of its README gives it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MapVersion {
+    /// The text between the double quotes, or, when the key cannot be
+    /// read exactly, its first value as written.
+    pub text: String,
+    /// False when the header has the key in a form that the tool cannot
+    /// read exactly: the rule takes it as a version that does not parse.
+    pub exact: bool,
+}
+
+/// The version in the header of a README: `None` when the text has no
+/// header or no key `x-<name>-version` in any form. The one form that the
+/// tool reads exactly is one line `x-<name>-version: "<version>"`, with no
+/// other line of the key, no `"` and no `\` in the version. Any other
+/// form (single quotes, no quotes, a comment after the value, a space
+/// before `:`, a quoted key, an indented line, the key two times) is not
+/// exact (11c). One `\r` at the end of a line does not count, so a README
+/// with CR LF keeps its version.
 #[must_use]
-pub fn readme_version(text: &str) -> Option<String> {
+pub fn readme_version(text: &str) -> Option<MapVersion> {
     let mut lines = text
         .split('\n')
         .map(|line| line.strip_suffix('\r').unwrap_or(line));
     if lines.next() != Some("---") {
         return None;
     }
-    let key = format!("x-{NAME}-version: \"");
-    lines
+    let key = format!("x-{NAME}-version");
+    let found: Vec<(&str, &str)> = lines
         .take_while(|line| *line != "---")
-        .find_map(|line| line.strip_prefix(&key)?.strip_suffix('"'))
-        .map(str::to_owned)
+        .filter_map(|line| Some((line, value_of(line, &key)?)))
+        .collect();
+    let (line, value) = *found.first()?;
+    let exact = line
+        .strip_prefix(&format!("{key}: \""))
+        .and_then(|rest| rest.strip_suffix('"'))
+        .filter(|version| found.len() == 1 && !version.contains(['"', '\\']));
+    Some(match exact {
+        Some(version) => MapVersion {
+            text: version.to_owned(),
+            exact: true,
+        },
+        None => MapVersion {
+            text: if value.is_empty() { line.trim() } else { value }.to_owned(),
+            exact: false,
+        },
+    })
+}
+
+/// The value of the line when it has the key in any form: the key, alone
+/// or in quotes, after any indentation, then `:` after any spaces.
+fn value_of<'l>(line: &'l str, key: &str) -> Option<&'l str> {
+    let rest = line.trim_start();
+    let rest = ["\"", "'", ""].iter().find_map(|quote| {
+        rest.strip_prefix(quote)?
+            .strip_prefix(key)?
+            .strip_prefix(quote)
+    })?;
+    Some(rest.trim_start().strip_prefix(':')?.trim())
 }
 
 /// How the version of the map compares with the version of the tool.
@@ -59,19 +101,23 @@ pub enum Rule {
 }
 
 /// The rule of the version of the map against the tool. A version of the
-/// map that does not parse (a number that is too large, a pre-release) is
-/// newer than the tool: the tool cannot know that it may write it.
+/// map that does not parse (a number that is too large, a pre-release) or
+/// that the header does not give exactly is newer than the tool: the tool
+/// cannot know that it may write it.
 #[must_use]
-pub fn rule(map: Option<&str>, tool: &str) -> Rule {
-    let (Some(text), Some(tool)) = (map, Version::parse(tool)) else {
+pub fn rule(map: Option<&MapVersion>, tool: &str) -> Rule {
+    let (Some(map), Some(tool)) = (map, Version::parse(tool)) else {
         return Rule::Same;
     };
-    match Version::parse(text).map_or(Ordering::Greater, |map| map.cmp(&tool)) {
+    let order = Version::parse(&map.text)
+        .filter(|_| map.exact)
+        .map_or(Ordering::Greater, |version| version.cmp(&tool));
+    match order {
         Ordering::Greater => Rule::ToolOlder {
-            map: text.to_owned(),
+            map: map.text.clone(),
         },
         Ordering::Less => Rule::MapOlder {
-            map: text.to_owned(),
+            map: map.text.clone(),
         },
         Ordering::Equal => Rule::Same,
     }

@@ -65,7 +65,7 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
     let root = &repository.root;
     let listed = listed(root, &repository.paths);
     let map_version = readme_version_of_tree(root, &listed);
-    if let Rule::ToolOlder { map } = rule(map_version.as_deref(), run.version) {
+    if let Rule::ToolOlder { map } = rule(map_version.as_ref(), run.version) {
         return Err(tool_older(&map, run.version));
     }
     let (made, files) = map_now(&repository, run)?;

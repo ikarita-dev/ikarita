@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:14:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:41:18+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -32,7 +32,14 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
    when `x-ikarita-version` of `docs/ikarita/README.md` is newer than the
    tool, stop with `tool-older`, exit 2. Nothing is written. When it is
    older, the map gets the version of the tool, and the CI job file too
-   (the note `version-raised`).
+   (the note `version-raised`). The tool reads the version exactly only
+   from one header line `x-ikarita-version: "<version>"`. When the header
+   has the key in any other form (single quotes, no quotes, a comment
+   after the value, a space before `:`, a quoted or indented key, or the
+   key two times), the version is one that does not parse: newer than the
+   tool, so `tool-older`, with the first value as written as
+   `<map version>`. So `map` never writes its own version over a version
+   that it cannot read.
 3. The repair of the setup (D70) and the check of the hooks (D121) of
    [Freshness: the setup](/spec/11b-freshness-setup.md); with `--dry-run`,
    only the check; with `CI` or `GITHUB_ACTIONS` = `true`, neither.
@@ -161,7 +168,8 @@ Compares the committed map with the map that the code gives (D57, D68).
    setup and the check of the hooks (D70, D121), except with `CI` or
    `GITHUB_ACTIONS` = `true`.
 2. The version rule of `11c`: when the README is newer than the tool,
-   stop with `tool-older`, exit 2.
+   stop with `tool-older`, exit 2. A key that the tool cannot read
+   exactly is newer than the tool (`map`, step 2).
 3. Make the map of the working folder in memory. A reader error stops the
    command with exit 2: the check could not run.
 4. Make the map files and compare them with the files of `docs/ikarita/`

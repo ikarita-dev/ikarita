@@ -221,3 +221,31 @@ fn a_readme_with_cr_lf_keeps_the_version_rule() {
     }
     assert_eq!(repo.read("docs/ikarita/README.md"), newer);
 }
+
+/// A key `x-ikarita-version` that the tool cannot read exactly is a
+/// version that does not parse: `map` never writes its own version over
+/// it (second verification of the audit of M1, item 6b).
+#[test]
+fn a_version_line_that_cannot_be_read_exactly_is_newer() {
+    let version = format!("x-ikarita-version: \"{}\"", env!("CARGO_PKG_VERSION"));
+    for line in [
+        "x-ikarita-version: '9.9.9'".to_owned(),
+        "x-ikarita-version: 9.9.9".to_owned(),
+        "x-ikarita-version: \"9.9.9\" # a comment".to_owned(),
+        "x-ikarita-version : \"9.9.9\"".to_owned(),
+        format!("{version}\nx-ikarita-version: \"9.9.9\""),
+    ] {
+        let repo = mapped();
+        let readme = repo.read("docs/ikarita/README.md").replace(&version, &line);
+        repo.write("docs/ikarita/README.md", &readme);
+        repo.commit_all();
+        let before = repo.all_files();
+        for command in ["map", "check"] {
+            let ran = repo.run(&[command, "--json"]);
+            assert_eq!(ran.code, Some(2), "{line} {command}: {}", ran.stderr);
+            let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+            assert_eq!(document["error"]["code"], "tool-older", "{line}");
+        }
+        assert!(repo.all_files() == before, "{line}: a file changed");
+    }
+}

@@ -67,7 +67,7 @@ pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
     let readme = readme_path();
     let map_version = readme_version_of_tree(root, &listed);
     let mut different = Vec::new();
-    match rule(map_version.as_deref(), run.version) {
+    match rule(map_version.as_ref(), run.version) {
         Rule::ToolOlder { map } => return Err(tool_older(&map, run.version)),
         Rule::MapOlder { map } => {
             run.output.note(map_older(&map, run.version));
@@ -117,7 +117,7 @@ pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
             no_map,
             folder: map_folder(),
             version: VersionPair {
-                map: map_version.as_deref(),
+                map: map_version.as_ref().map(|version| version.text.as_str()),
                 tool: run.version,
             },
             files: found
