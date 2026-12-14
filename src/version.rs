@@ -32,7 +32,8 @@ impl Version {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct MapVersion {
     /// The text between the double quotes, or, when the key cannot be
-    /// read exactly, its first value as written.
+    /// read exactly, each value as written (the line when it has none),
+    /// joined with `, `.
     pub text: String,
     /// False when the header has the key in a form that the tool cannot
     /// read exactly: the rule takes it as a version that does not parse.
@@ -60,7 +61,7 @@ pub fn readme_version(text: &str) -> Option<MapVersion> {
         .take_while(|line| *line != "---")
         .filter_map(|line| Some((line, value_of(line, &key)?)))
         .collect();
-    let (line, value) = *found.first()?;
+    let (line, _) = *found.first()?;
     let exact = line
         .strip_prefix(&format!("{key}: \""))
         .and_then(|rest| rest.strip_suffix('"'))
@@ -71,7 +72,11 @@ pub fn readme_version(text: &str) -> Option<MapVersion> {
             exact: true,
         },
         None => MapVersion {
-            text: if value.is_empty() { line.trim() } else { value }.to_owned(),
+            text: found
+                .iter()
+                .map(|(line, value)| if value.is_empty() { line.trim() } else { value })
+                .collect::<Vec<_>>()
+                .join(", "),
             exact: false,
         },
     })

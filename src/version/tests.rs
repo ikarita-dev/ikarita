@@ -92,7 +92,7 @@ fn a_key_that_cannot_be_read_exactly_is_a_version_that_does_not_parse() {
         ("\"x-ikarita-version\": \"0.0.1\"", "\"0.0.1\""),
         (
             "x-ikarita-version: \"0.0.1\"\nx-ikarita-version: \"9.9.9\"",
-            "\"0.0.1\"",
+            "\"0.0.1\", \"9.9.9\"",
         ),
         ("x-ikarita-version: \"0.0\\.1\"", "\"0.0\\.1\""),
         ("x-ikarita-version:", "x-ikarita-version:"),

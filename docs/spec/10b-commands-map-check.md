@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:41:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:45:25+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -37,8 +37,8 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
    has the key in any other form (single quotes, no quotes, a comment
    after the value, a space before `:`, a quoted or indented key, or the
    key two times), the version is one that does not parse: newer than the
-   tool, so `tool-older`, with the first value as written as
-   `<map version>`. So `map` never writes its own version over a version
+   tool, so `tool-older`, with each value as written, joined with `, `,
+   as `<map version>`. So `map` never writes its own version over a version
    that it cannot read.
 3. The repair of the setup (D70) and the check of the hooks (D121) of
    [Freshness: the setup](/spec/11b-freshness-setup.md); with `--dry-run`,
