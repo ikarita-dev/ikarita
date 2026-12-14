@@ -26,7 +26,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-rust::guard::items`](items.md) · approximate · `use` line · [`crates/reader-rust/src/guard/items.rs:21`](../../../../../crates/reader-rust/src/guard/items.rs#L21)
+- [module `ikarita-reader-rust::guard::items`](items.md) · approximate · `use` line · [`crates/reader-rust/src/guard/items.rs:34`](../../../../../crates/reader-rust/src/guard/items.rs#L34)
 - [module `ikarita-reader-rust::guard::punct`](punct.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/guard/punct.rs:5`](../../../../../crates/reader-rust/src/guard/punct.rs#L5)
 
 ## Neighbours
