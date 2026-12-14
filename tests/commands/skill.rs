@@ -55,7 +55,7 @@ pub fn skill(repo: &TestRepo, args: &[&str]) -> Ran {
     ran(output)
 }
 
-fn put(path: &Path, text: &str) {
+pub fn put(path: &Path, text: &str) {
     fs::create_dir_all(path.parent().expect("a folder")).expect("the folders");
     fs::write(path, text).expect("a file");
 }
@@ -67,7 +67,7 @@ fn installed(path: &Path) -> String {
     )
 }
 
-fn json(ran: &Ran) -> Value {
+pub fn json(ran: &Ran) -> Value {
     serde_json::from_str(&ran.stdout).expect("JSON")
 }
 
@@ -101,7 +101,7 @@ fn print_gives_the_text_and_installs_nothing() {
     assert_eq!(ran_of(output).stdout, skill_text());
 }
 
-fn ran_of(output: std::process::Output) -> Ran {
+pub fn ran_of(output: std::process::Output) -> Ran {
     ran(output)
 }
 
@@ -285,99 +285,4 @@ fn dir_writes_only_its_target() {
         .output()
         .expect("the binary runs");
     assert_eq!(ran_of(output).code, Some(0));
-}
-
-#[test]
-fn no_home() {
-    let repo = TestRepo::new();
-    let message = "HOME is not set. Give the folder with --dir <folder>.";
-    for home in [None, Some("")] {
-        let run = |args: &[&str]| {
-            let mut command = repo.command(args);
-            command.current_dir(repo.folder().join("tmp"));
-            match home {
-                None => command.env_remove("HOME"),
-                Some(value) => command.env("HOME", value),
-            };
-            ran_of(command.output().expect("the binary runs"))
-        };
-        let text = run(&["skill"]);
-        let json = run(&["skill", "--json"]);
-        super::messages::assert_error(&text, &json, "no-home", message);
-    }
-}
-
-#[test]
-fn a_target_that_cannot_be_written_fails() {
-    let repo = TestRepo::new();
-    let skills = home(&repo).join(".agents/skills");
-    fs::create_dir_all(&skills).expect("the folders");
-    fs::set_permissions(&skills, fs::Permissions::from_mode(0o555)).expect("read-only");
-    let ran = skill(&repo, &["skill"]);
-    let json_ran = skill(&repo, &["skill", "--json"]);
-    fs::set_permissions(&skills, fs::Permissions::from_mode(0o755)).expect("writable");
-    assert_eq!(ran.code, Some(2));
-    let message = format!(
-        "could not write {} (Permission denied).",
-        agents(&repo).display()
-    );
-    assert_eq!(ran.stderr, format!("ikarita: {message}\n"));
-    assert_eq!(json_ran.code, Some(2));
-    let target = &json(&json_ran)["skill"]["targets"][0];
-    assert_eq!(target["result"], "failed");
-    assert_eq!(target["message"], message);
-    assert!(!agents(&repo).exists());
-    // A file of the tool in a read-only folder: the update fails, and the
-    // file keeps its bytes.
-    let old = text_of_version("0.0.9");
-    put(&agents(&repo), &old);
-    let folder = agents(&repo).parent().expect("a folder").to_path_buf();
-    fs::set_permissions(&folder, fs::Permissions::from_mode(0o555)).expect("read-only");
-    let ran = skill(&repo, &["skill", "--json"]);
-    fs::set_permissions(&folder, fs::Permissions::from_mode(0o755)).expect("writable");
-    assert_eq!(ran.code, Some(2));
-    let target = &json(&ran)["skill"]["targets"][0];
-    assert_eq!(
-        (target["result"].as_str(), target["before"].as_str()),
-        (Some("failed"), Some("0.0.9"))
-    );
-    assert_eq!(fs::read_to_string(agents(&repo)).expect("the file"), old);
-}
-
-#[test]
-fn the_usage_errors_of_skill() {
-    let repo = TestRepo::new();
-    for (args, message) in [
-        (
-            &["skill", "--print", "--dir", "x"][..],
-            "--print cannot go with --dir. Run \"ikarita skill --help\".",
-        ),
-        (
-            &["skill", "--dir"],
-            "the option --dir needs a value. For example: ikarita skill --dir ~/.config/example-tool/skills.",
-        ),
-        (
-            &["skill", "--dir="],
-            "the option --dir needs a value. For example: ikarita skill --dir ~/.config/example-tool/skills.",
-        ),
-        (
-            &["skill", "--dir", "a", "--dir", "b"],
-            "the option --dir is given two times. Give it one time.",
-        ),
-        (
-            &["skill", "extra"],
-            "\"ikarita skill\" takes no argument and got 'extra'. Run \"ikarita skill --help\".",
-        ),
-        (
-            &["skill", "--dry-run"],
-            "unknown option '--dry-run' for \"ikarita skill\". Run \"ikarita skill --help\".",
-        ),
-    ] {
-        let text = skill(&repo, args);
-        let mut with_json = args.to_vec();
-        with_json.push("--json");
-        let json = skill(&repo, &with_json);
-        super::messages::assert_error(&text, &json, "usage", message);
-    }
-    assert!(fs::read_dir(home(&repo)).expect("home").next().is_none());
 }
