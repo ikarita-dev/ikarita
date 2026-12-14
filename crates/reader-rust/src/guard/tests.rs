@@ -12,7 +12,7 @@ fn form(before: &str, unit: &str, after: &str, close: &str, end: &str, n: usize)
 }
 
 /// Each hostile form, with n nestings: (before, unit, after, close, end).
-pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 67] = [
+pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 72] = [
     // The forms of the audit (finding 1).
     ("pub type T = ", "*const ", "u8;", "", ""),
     ("pub type T<'a> = ", "&'a ", "u8;", "", ""),
@@ -124,6 +124,18 @@ pub(crate) const FORMS: [(&str, &str, &str, &str, &str); 67] = [
     ("use ", "a::{", "a", "}", ";"),
     ("pub(crate) use ", "a::{b, ", "c", "}", ";"),
     ("fn f() { use ", "a::", "a; }", "", ""),
+    // A `{}` group that does not end an item (second audit, item 3).
+    ("const X: u8 = ", "|| || || {a} + ", "0;", "", ""),
+    ("const X: u8 = ", "-----{a}.f(", "0", ")", ";"),
+    (
+        "impl ",
+        "A<A<A<{1}, B<B<B<{2}, ",
+        "u8",
+        ">>>>>>",
+        " for X {}",
+    ),
+    ("static X: V<u8>= ", "|| {a} + ", "0;", "", ""),
+    ("impl A<{ ", "|| {a} + ", "0", "", " }> for X {}"),
 ];
 
 /// The text of a form with n nestings.
@@ -266,5 +278,62 @@ fn paths_in_normal_code_and_many_use_items_pass() {
     );
     for text in [uses, paths, precise] {
         assert!(!deep(&text), "{}", &text[..60]);
+    }
+}
+
+#[test]
+fn flat_items_do_not_add_up() {
+    // Second audit, item 3: items that end with `}` at the level of the
+    // file or in the body of an `impl`, a `trait`, a `mod` or an `extern`
+    // block. `rustc` accepts each of these files.
+    let n = 2 * DEPTH;
+    let functions: String = (0..n)
+        .map(|at| format!("pub fn f{at}(a: &u32) -> u32 {{ *a + {at} }}\n"))
+        .collect();
+    let methods = format!("impl S {{\n{functions}}}\n");
+    let structs: String = (0..n)
+        .map(|at| format!("pub struct S{at}<T> {{ pub a: Vec<T> }}\n"))
+        .collect();
+    let impls: String = (0..n)
+        .map(|at| format!("impl From<T{at}> for U {{ fn from(_: T{at}) -> U {{ U }} }}\n"))
+        .collect();
+    let nested = format!(
+        "pub mod a {{ pub trait T {{ }} {} }}\n",
+        "impl A { }\n".repeat(n)
+    );
+    let foreign = format!("extern \"C\" {{ {} }}\n", "fn f() -> u32;\n".repeat(n));
+    for text in [functions, methods, structs, impls, nested, foreign] {
+        assert!(!deep(&text), "{}", &text[..60]);
+    }
+}
+
+#[test]
+fn a_group_that_does_not_end_an_item_keeps_its_count() {
+    // The texts of the second audit that break simple rules: a closure
+    // body goes on after a `{}` group, prefix operators stay open after
+    // it, and a `{}` group in the header of an item does not end it.
+    let n = DEPTH;
+    let closures = format!("const X: u8 = {}0;\n", "|| || || {a} + ".repeat(n / 3));
+    let prefixes = format!(
+        "const X: u8 = {}0{};\n",
+        "-----{a}.f(".repeat(n / 5),
+        ")".repeat(n / 5)
+    );
+    let header = format!(
+        "impl {}u8{} for X {{}}\n",
+        "A<A<A<{1}, B<B<B<{2}, ".repeat(n / 4),
+        ">>>>>>".repeat(n / 4)
+    );
+    // The `=` of a joined `>=` after the `>` that closes a `<`.
+    let joined = format!("static X: V<u8>= {}0;\n", "|| || || {a} + ".repeat(n / 3));
+    // A function body is a block: its items and its statements keep the
+    // rules of a block.
+    let blocks = format!(
+        "fn f() {{ {}0{} }}\n",
+        "-{a}.f(".repeat(n / 2),
+        ")".repeat(n / 2)
+    );
+    for text in [closures, prefixes, header, joined, blocks] {
+        assert!(deep(&text), "{}", &text[..60]);
     }
 }

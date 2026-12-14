@@ -59,7 +59,10 @@ counted!(
     visit_pat: syn::Pat,
     visit_item: syn::Item,
     visit_stmt: syn::Stmt,
-    visit_use_tree: syn::UseTree
+    visit_use_tree: syn::UseTree,
+    visit_impl_item: syn::ImplItem,
+    visit_trait_item: syn::TraitItem,
+    visit_foreign_item: syn::ForeignItem
 );
 
 impl Depth {

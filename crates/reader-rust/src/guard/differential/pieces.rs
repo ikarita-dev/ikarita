@@ -210,6 +210,38 @@ const JOINED: &[(&str, &str)] = &[
     ("move |a, b| ", ""),
     ("|a|-> u8 { ", " }"),
     ("|a: V<u8>|", ""),
+    // The texts of the second audit, item 3.
+    ("|| || || {a} + ", ""),
+    ("-----{a}.f(", ")"),
+];
+
+/// Items and items inside items: a `{}` group that ends an item, and the
+/// `{}` groups that do not (second audit, item 3).
+const ITEMS: &[(&str, &str)] = &[
+    ("fn f() {} ", ""),
+    ("impl A { ", " }"),
+    ("mod a { ", " }"),
+    ("trait A { ", " }"),
+    ("extern \"C\" { fn g() -> u8; } ", ""),
+    ("pub struct S<T> { a: Vec<T> } ", ""),
+    ("impl From<T> for U { fn from(_: T) -> U { U } } ", ""),
+    ("impl<T> A for B where T: C<{ 1 }> { ", " }"),
+    ("impl<I: Iterator<Item = u8>> A for B { ", " }"),
+    ("impl A for B<{ ", " 1 }> {}"),
+    ("impl A<{ || {a} + { ", " 1 } }> for X {}"),
+    ("impl A<A<A<{1}, B<B<B<{ ", " 2 }>>>>>> for X {}"),
+    ("fn f() -> u8 { ", " 1 }"),
+    ("const X: u8 = { ", " 1 };"),
+    ("const X: u8 = || || || {a} + { ", " 1 };"),
+    ("const X: u8 = -----{a}.f({ ", " 1 });"),
+    ("static X: V<u8>= { ", " 1 };"),
+    ("static X: V<u8>= || {a} + { ", " 1 };"),
+    ("impl A { fn f() { ", " } }"),
+    ("impl A { const X: u8 = { ", " 1 }; }"),
+    ("enum E { A = { ", " 1 } }"),
+    ("use a::{b, c}; ", ""),
+    ("#[a] ", ""),
+    ("pub(crate) ", ""),
 ];
 
 /// Pieces of a use tree: `syn` parses it by recursion.
@@ -225,6 +257,36 @@ const USE: &[(&str, &str)] = &[
 ];
 
 pub(super) const CONTEXTS: &[Context] = &[
+    Context {
+        before: "",
+        after: "fn f() {}",
+        end: "",
+        pieces: ITEMS,
+    },
+    Context {
+        before: "impl A { ",
+        after: "fn f() {}",
+        end: " }",
+        pieces: ITEMS,
+    },
+    Context {
+        before: "fn f() { ",
+        after: "fn f() {}",
+        end: " }",
+        pieces: ITEMS,
+    },
+    Context {
+        before: "const X: u8 = ",
+        after: "a",
+        end: ";",
+        pieces: EXPR,
+    },
+    Context {
+        before: "static X: V<u8>= ",
+        after: "a",
+        end: ";",
+        pieces: JOINED,
+    },
     Context {
         before: "fn f() { ",
         after: "0",

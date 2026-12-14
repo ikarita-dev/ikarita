@@ -6,6 +6,8 @@ use std::rc::Rc;
 
 use proc_macro2::{Delimiter, Group, TokenTree};
 
+use super::items::ItemLevel;
+
 /// The kind of a mark: a `<` or a `|` that can open a list whose `,` does
 /// not end the forms before it.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -59,12 +61,14 @@ pub(super) struct Level<'a> {
     restore: Option<Last>,
     /// Inside a `use` item, up to its `;`: each `::` adds 1, because `syn`
     /// parses a use tree by recursion (`UseTree::parse`).
-    in_use: bool,
+    pub in_use: bool,
     /// True when the last token was `use` or a `::` of a `use` item: a
     /// `{}` group here is a group of the use tree.
-    tree_next: bool,
+    pub tree_next: bool,
     /// True for a `{}` group of a use tree.
     use_tree: bool,
+    /// The items of the level (see `items`).
+    pub item: ItemLevel,
 }
 
 /// The state of the guard.
@@ -84,7 +88,7 @@ impl<'a> Guard<'a> {
             depth: 0,
             count: Rc::default(),
         };
-        guard.push_level(tokens, Delimiter::None, None, false);
+        guard.push_level(tokens, Delimiter::None, None, false, true);
         guard
     }
 
@@ -94,6 +98,7 @@ impl<'a> Guard<'a> {
         delimiter: Delimiter,
         restore: Option<Last>,
         use_tree: bool,
+        items: bool,
     ) {
         // Each token counts when it is read, also the joined punctuation
         // and the parts of a lifetime that the rules read.
@@ -113,6 +118,7 @@ impl<'a> Guard<'a> {
             in_use: use_tree,
             tree_next: false,
             use_tree,
+            item: ItemLevel::new(items),
         });
         self.depth += 1;
     }
@@ -141,38 +147,18 @@ impl<'a> Guard<'a> {
         });
         let delimiter = group.delimiter();
         let use_tree = tree_next && delimiter == Delimiter::Brace;
+        let items = delimiter == Delimiter::Brace
+            && !use_tree
+            && self
+                .level()
+                .is_some_and(|level| level.item.opens_items() && !level.angle_open());
         self.push_level(
             Box::new(group.stream().into_iter()),
             delimiter,
             restore,
             use_tree,
+            items,
         );
-    }
-
-    /// Takes the mark of a token after `use` or after a `::` of a `use`
-    /// item: it holds only for the next token.
-    pub(super) fn take_tree_next(&mut self) -> bool {
-        self.level()
-            .is_some_and(|level| std::mem::take(&mut level.tree_next))
-    }
-
-    /// The word `use`: a `use` item starts, up to its `;`.
-    pub(super) fn start_use(&mut self) {
-        if let Some(level) = self.level() {
-            level.in_use = true;
-            level.tree_next = true;
-        }
-    }
-
-    /// A `::`: inside a `use` item, one more form.
-    pub(super) fn path_separator(&mut self) {
-        let in_use = self.level().is_some_and(|level| level.in_use);
-        if in_use {
-            self.add(1);
-            if let Some(level) = self.level() {
-                level.tree_next = true;
-            }
-        }
     }
 
     /// The end of the tokens of a group: its count ends with it, because
@@ -187,6 +173,15 @@ impl<'a> Guard<'a> {
                 && let Some(outer) = self.levels.last_mut()
             {
                 outer.in_use = false;
+            }
+            // At an item level, a `{}` group with no `<` open and no `=`
+            // before it ends an item: `syn` is back at its loop of items.
+            if level.delimiter == Delimiter::Brace
+                && let Some(outer) = self.levels.last()
+                && outer.item.ends_item()
+                && !outer.angle_open()
+            {
+                self.reset();
             }
             let last = match (level.restore, level.delimiter) {
                 (Some(last), _) => last,
@@ -246,6 +241,7 @@ impl<'a> Guard<'a> {
             level.params = None;
             level.unsure = false;
             level.in_use = false;
+            level.item.reset();
         }
     }
 
@@ -307,5 +303,12 @@ impl<'a> Guard<'a> {
             level.marks.truncate(at);
             level.params = None;
         }
+    }
+}
+
+impl Level<'_> {
+    /// True when a `<` of the level is still open.
+    pub(super) fn angle_open(&self) -> bool {
+        self.marks.iter().any(|(mark, _)| *mark == Mark::Angle)
     }
 }

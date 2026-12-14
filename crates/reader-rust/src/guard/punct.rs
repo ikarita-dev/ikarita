@@ -59,6 +59,7 @@ pub(super) fn punct(guard: &mut Guard, first: &Punct) {
         // and its guard): the end of a pattern, no `=` and no `>`.
         "=>" => {
             guard.end_leading_vert(false);
+            guard.equals();
             guard.set_last(Last::Prefix);
         }
         // `a || b` and `a |= b` after an operand: `syn` reads `Token![||]`
@@ -66,6 +67,9 @@ pub(super) fn punct(guard: &mut Guard, first: &Punct) {
         // binary operator.
         "||" | "|=" if binary(guard, last) => {
             guard.add(2);
+            if operator == "|=" {
+                guard.equals();
+            }
             guard.set_last(Last::Prefix);
         }
         // `::` inside a `use` item, up to its `;`: `syn` parses a use tree
@@ -99,9 +103,11 @@ fn single(guard: &mut Guard, character: char) {
         '!' if last == Last::Ident => {}
         ';' => guard.reset(),
         ',' => guard.comma(),
-        // The end of a pattern: `let | A = x`.
+        // The end of a pattern: `let | A = x`. After its `>` (`V<u8>=`),
+        // a `=` can start an expression of an item.
         '=' => {
             guard.end_leading_vert(true);
+            guard.equals();
             guard.add(1);
         }
         ':' | '$' => {}

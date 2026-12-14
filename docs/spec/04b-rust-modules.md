@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:51:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:10:09+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -174,8 +174,23 @@ come from the first target, in the order of the targets, that gives one.
   whole: `->` (`ReturnType::parse`), `=>` (`Arm::parse`), and `||` or
   `|=` after an operand (`BinOp::parse`). The count of a group ends with the group, because the recursion
   of `syn` inside it ends there. In a group the count goes down only
-  where `syn` is surely back: at `;` to 0, and at `,` to the count after
-  the last mark that is still open, or to 0. Each `<` marks, and a `>`
+  where `syn` is surely back: at `;` to 0, at `,` to the count after
+  the last mark that is still open, or to 0, and at the end of an item
+  to 0. The end of an item is a `}` that ends a `{}` group at an **item
+  level** when no `<` is open and no `=` was read outside a `<…>` since
+  the count was last 0: `syn` parses the items of a level in a loop
+  (`File::parse`, the items of an `impl`), and a braced item ends with
+  its `{}` group. An item level is the file, and the body of an item
+  whose header (since the count was last 0, with no `<` open) has `impl`,
+  `trait`, `mod` or `extern` and none of `fn`, `struct`, `enum` and
+  `union`. A block (the body of a function, a closure, an arm of a
+  `match`) is never an item level: there an expression goes on after a
+  `{}` group (`|| {a} + b`, `-{a}.f(…)`), and so it does after a `=` of a
+  `const` or a `static` (a `=` that ends a joined `>=` counts); a `{}`
+  group inside `<…>` is a const argument of the header
+  (`impl A<{1}> for B {}`). So a file of 40 000 flat functions, methods
+  of one `impl`, structs or `impl` blocks passes, and a `match` of 20 000
+  arms `A | B => {…}` with no `,` still passes the limit. Each `<` marks, and a `>`
   takes off the mark of a `<`. A `|` marks as `syn` reads it: at the
   start of a group or after a token that an operand follows (an
   operator, `,`, `=`, `=>`, `return`, `move`, …), it opens the parameters
