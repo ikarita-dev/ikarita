@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T22:57:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:33:25+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -187,9 +187,11 @@ advisories); that is a check of the repository, not a test.
 One version for all things of one release: the crates, the binary, the
 skill (its mark), the view (`assets/v/<version>/`), the key
 `x-ikarita-version` of a map, and `IKARITA_VERSION` of a CI job file. It
-is `MAJOR.MINOR.PATCH`, with numbers only, because the tool compares
-versions number by number ([Freshness: the CI job, the versions and the tests](/spec/11c-freshness-ci.md)).
-The first release is `0.1.0`.
+is a version of SemVer 2.0: `MAJOR.MINOR.PATCH` with an optional
+`-<pre-release>` and an optional `+<build>`, and the tool compares two
+versions by the rules of SemVer 2.0 §11 (D157,
+[Freshness: the CI job, the versions and the tests](/spec/11c-freshness-ci.md)).
+The first publish is `0.1.0-alpha.1` (D157); the first release is `0.1.0`.
 
 The steps, in this order. A step starts only when the step before it
 succeeded:
@@ -256,6 +258,7 @@ itself.
 | D105 | The release (the share service before the tool) |
 | D108 | The release (crates.io, GitHub Releases, four targets); The CI (`test`) |
 | D119 | The CI (`lint`) |
+| D157 | The release (the form of a version) |
 
 # Related
 

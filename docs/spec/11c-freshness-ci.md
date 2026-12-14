@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the CI job, the versions and the tests"
 description: "Specifies the CI job file for GitHub Actions, the versions of a map and the rule that a map never goes back to an older tool, the local files of the tool in a clone, and the tests of freshness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:02:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:33:25+09:00" }
 ---
 
 This file specifies the CI job file that the first map writes (D68, D70),
@@ -109,7 +109,11 @@ file for other hosts is after v0 (D107).
 
 - Each page has the key `x-ikarita-format: "1"` (D113). `README.md` also
   has `x-ikarita-version: "<version of the tool>"`, for example `"0.1.0"` (D154).
-  Versions compare as `MAJOR.MINOR.PATCH`, number by number. The tool
+  A version is a version of SemVer 2.0 (D157): `MAJOR.MINOR.PATCH`, an
+  optional `-<pre-release>` (for example `0.1.0-alpha.1`) and an optional
+  `+<build>`. Two versions compare by the rules of SemVer 2.0 §11, so a
+  pre-release is lower than its release, and the build part has no
+  effect on the order. The tool
   reads the version only from that one line, with double quotes and
   nothing else on it; a key in any other form stops `map`, `check` and
   the hook with `version-unreadable` (`10b`, `map`, step 2), and nothing
@@ -201,6 +205,7 @@ repositories that the tests make in a temporary folder:
 | D120, D121, D122 | Tests |
 | D154 | The versions |
 | D155 | The CI job file |
+| D157 | The versions (SemVer 2.0 and its order) |
 
 # Related
 
