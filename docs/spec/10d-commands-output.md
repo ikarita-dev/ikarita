@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T06:56:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:32:37+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -246,7 +246,7 @@ ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the fil
 | `map-folder-blocked` | error | `docs` or `docs/ikarita` is a file or a symbolic link (`09a`, step 1); `<path>` is `docs` or `docs/ikarita` | a file: `ikarita: <path> is not a folder. Move it away, then run "ikarita map" again.`; a symbolic link: `ikarita: <path> is a symbolic link. Move it away, then run "ikarita map" again.` |
 | `map-folder-blocked` | error | a foreign file, a folder, or a file where a folder must be, at a path of the map (`09a`, step 2) | `ikarita: <path> was not made by ikarita, and the map needs this path. Move it out of docs/ikarita/, then run "ikarita map" again.` (for a folder: `<path> is a folder, and the map needs this path for a page`; for a file: `<path> is a file, and the map needs a folder there`; for a symbolic link where a folder must be: `<path> is a symbolic link, and the map needs a folder there`) |
 | `foreign-file` | warning | a foreign file in the folder (`09a`, step 5); also in the hook | `ikarita: <path> was not made by ikarita. Move it out of docs/ikarita/: ikarita owns this folder.` |
-| `map-folder-ignored` | warning (`map`, `check`) | git ignores a map file that it does not track: one call of `git check-ignore` with the map files that are not in the list of the working folder; `<path>` is the first in byte order | `ikarita: git ignores <path>, so the map cannot be committed and "ikarita check" does not see it. Remove the rule that "git check-ignore -v <path>" shows.` |
+| `map-folder-ignored` | warning (`map`, `check`) | git ignores a map file that it does not track: one call of `git check-ignore` with the map files that are not in the list of the working folder and that git can answer for (each folder on the way is a real folder or does not exist, and none holds `.git`: no symbolic link and no other git repository, such as a submodule, on the way); `<path>` is the first in byte order. The warning only helps: when git refuses the call, there is no warning, and the result of the command does not change | `ikarita: git ignores <path>, so the map cannot be committed and "ikarita check" does not see it. Remove the rule that "git check-ignore -v <path>" shows.` |
 | `map-file-case` | warning (`map`, `check`) | a file of the tree is an alias of a map file (`10b`, step 5) | `ikarita: <alias> is the map file <path> with other letter case. Run "git mv -f <alias> <path>", then commit.` |
 | `conflicts-resolved` | note | `map` put the map of unmerged paths into the index (`11d`) | `ikarita: the conflicts in docs/ikarita/ are resolved with the new map.` |
 | `hooks-not-installed` | warning | a write of the setup fails (`11b`) | `ikarita: the git hooks were not installed: <path>: <system message>.` |

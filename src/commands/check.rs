@@ -76,7 +76,7 @@ pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
         Rule::Same => {}
     }
     let (_, files) = map_now(&repository, run)?;
-    warn_when_ignored(&repository, &files, run.output)?;
+    warn_when_ignored(&repository, &files, run.output);
     let map_paths: Vec<String> = files
         .iter()
         .map(|file| format!("{}/{}", map_folder(), file.path))

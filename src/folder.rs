@@ -78,6 +78,28 @@ pub fn real_folders(root: &Path, path: &str) -> bool {
     true
 }
 
+/// True when git can answer for the path (from the root): each folder on
+/// the way is a real folder or does not exist yet, so that no symbolic
+/// link and nothing else is on the way, and no such folder holds `.git`
+/// (a folder or a file), so that the path is not in another git
+/// repository: a submodule or a repository inside the working folder.
+#[must_use]
+pub fn answerable_by_git(root: &Path, path: &str) -> bool {
+    let mut at = root.to_path_buf();
+    let mut pieces: Vec<&str> = path.split('/').collect();
+    pieces.pop();
+    for piece in pieces {
+        at.push(piece);
+        match fs::symlink_metadata(&at) {
+            Err(_) => return true,
+            Ok(meta) if !meta.is_dir() => return false,
+            Ok(_) if fs::symlink_metadata(at.join(".git")).is_ok() => return false,
+            Ok(_) => {}
+        }
+    }
+    true
+}
+
 /// The kind of the thing at the path (from the root) on the disk, or
 /// `None` when nothing is there. A folder (for example a submodule) is
 /// foreign. A file under a symbolic link to a folder is foreign: it is

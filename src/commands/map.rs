@@ -80,7 +80,7 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
     for (alias, path) in &plan.aliases {
         run.output.warning(map_file_case(alias, path));
     }
-    warn_when_ignored(&repository, &files, run.output)?;
+    warn_when_ignored(&repository, &files, run.output);
     if !dry_run {
         write(root, &plan)?;
     }

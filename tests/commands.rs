@@ -14,6 +14,7 @@ mod commands {
     pub mod help;
     pub mod json;
     pub mod map;
+    pub mod map_folder_edges;
     pub mod messages;
     pub mod names;
     pub mod process;
