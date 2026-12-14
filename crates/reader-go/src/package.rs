@@ -2,7 +2,7 @@
 //! files of each part", "A file that does not parse"; 05b,
 //! "Descriptions" and "Tags").
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use ikarita_model::{Kind, NotLookedFor, Output, PartFact, Place, ReaderError, StableName, Text};
 
@@ -15,13 +15,16 @@ use crate::tags::tag_of;
 /// not parse, and is not read.
 pub(crate) const LIMIT: u64 = 8 << 20;
 
-/// The bytes of a Go file, or `None` when it is larger than `LIMIT` or
-/// has more than `tokens::TOKENS` tokens.
+/// The bytes of a Go file and the count of its tokens, or `None` when it
+/// is larger than `LIMIT` or has more than `tokens::TOKENS` tokens.
 ///
 /// # Errors
 ///
 /// `ReadFailed` when the file cannot be read.
-pub(crate) fn go_file_bytes(root: &Path, path: &str) -> Result<Option<Vec<u8>>, ReaderError> {
+pub(crate) fn go_file_bytes(
+    root: &Path,
+    path: &str,
+) -> Result<Option<(Vec<u8>, usize)>, ReaderError> {
     let full = root.join(path);
     let failed = |error: std::io::Error| ReaderError::ReadFailed {
         path: path.to_owned(),
@@ -31,7 +34,8 @@ pub(crate) fn go_file_bytes(root: &Path, path: &str) -> Result<Option<Vec<u8>>, 
         return Ok(None);
     }
     let bytes = std::fs::read(&full).map_err(failed)?;
-    Ok((crate::tokens::count(&bytes) <= crate::tokens::TOKENS).then_some(bytes))
+    let count = crate::tokens::count(&bytes);
+    Ok((count <= crate::tokens::TOKENS).then_some((bytes, count)))
 }
 
 /// A Go package that is a part, with the files that give facts from
@@ -52,6 +56,58 @@ pub(crate) struct ReadPackage {
     pub pattern_entries: Vec<NotLookedFor>,
 }
 
+/// The built files of a package, as the reader reads them one by one.
+#[derive(Default)]
+pub(crate) struct Files {
+    /// The files that parse and have the name of the package.
+    pub content: Vec<(String, GoFile)>,
+    /// The same files, for the patterns.
+    pub sources: Vec<GoSource>,
+    pub broken: Vec<String>,
+    pub second: Vec<String>,
+    /// The tokens of the kept syntax trees: at most `patterns::KEEP`.
+    pub kept: usize,
+}
+
+impl Files {
+    /// Adds one built file: its bytes and the count of its tokens, or
+    /// `None` when a limit refused it, and its full path.
+    pub(crate) fn add(
+        &mut self,
+        parser: &mut GoParser,
+        name: &str,
+        path: &str,
+        read: Option<(Vec<u8>, usize)>,
+        full: PathBuf,
+    ) {
+        let Some((bytes, count)) = read else {
+            self.broken.push(path.to_owned());
+            return;
+        };
+        match parser.parse_with_tree(&bytes) {
+            None => self.broken.push(path.to_owned()),
+            // A name that differs from `Name` of `go` is a second package
+            // name; with no `Name`, no file is.
+            Some((file, _)) if !name.is_empty() && file.package != name => {
+                self.second.push(path.to_owned());
+            }
+            Some((file, syntax)) => {
+                let imports = file.imports.iter().filter_map(|i| i.path.clone());
+                let imports = imports.collect();
+                // A tree past the budget is dropped now, and parsed again
+                // when a pattern visits the file (05a).
+                self.sources.push(if self.kept + count <= patterns::KEEP {
+                    self.kept += count;
+                    GoSource::kept(path.to_owned(), imports, syntax)
+                } else {
+                    GoSource::on_disk(path.to_owned(), imports, full)
+                });
+                self.content.push((path.to_owned(), file));
+            }
+        }
+    }
+}
+
 /// Reads the built files of a package with at least one built file, and
 /// makes its part.
 ///
@@ -64,32 +120,18 @@ pub(crate) fn read_package(
     module: &Module,
     package: &Package,
 ) -> Result<ReadPackage, ReaderError> {
-    let mut content = Vec::new();
-    let mut sources = Vec::new();
-    let mut broken = Vec::new();
-    let mut second = Vec::new();
+    let mut files = Files::default();
     for path in &package.built {
-        let Some(bytes) = go_file_bytes(root, path)? else {
-            broken.push(path.clone());
-            continue;
-        };
-        match parser.parse_with_tree(&bytes) {
-            None => broken.push(path.clone()),
-            // A name that differs from `Name` of `go` is a second package
-            // name; with no `Name`, no file is.
-            Some((file, _)) if !package.name.is_empty() && file.package != package.name => {
-                second.push(path.clone());
-            }
-            Some((file, syntax)) => {
-                sources.push(GoSource {
-                    path: path.clone(),
-                    syntax,
-                    imports: file.imports.iter().filter_map(|i| i.path.clone()).collect(),
-                });
-                content.push((path.clone(), file));
-            }
-        }
+        let read = go_file_bytes(root, path)?;
+        files.add(parser, &package.name, path, read, root.join(path));
     }
+    let Files {
+        content,
+        sources,
+        broken,
+        second,
+        kept: _,
+    } = files;
     let doc = package_doc(&content);
     let code = doc
         .as_ref()

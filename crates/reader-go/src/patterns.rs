@@ -8,12 +8,12 @@ pub(crate) mod cobra;
 pub(crate) mod net_http;
 mod node;
 mod receiver;
+mod source;
 
-pub(crate) use node::is_library;
+pub(crate) use node::{is_library, local_names};
+pub(crate) use source::{GoSource, KEEP};
 
 use ikarita_model::{Budget, EntryPoint, Gives, Listed, NotLookedFor, PatternFound, Place};
-
-use crate::parse::Syntax;
 
 /// One pattern of the Go reader (03c).
 pub(crate) trait GoPattern: Sync {
@@ -39,23 +39,9 @@ pub(crate) const PATTERNS: [&dyn GoPattern; 3] = [
 
 /// The unit of a Go pattern: one Go package (03c).
 pub(crate) struct GoUnit {
-    /// The files, in byte order of path.
+    /// The files, in byte order of path. Each gives its syntax tree one
+    /// at a time (see `source`).
     pub files: Vec<GoSource>,
-}
-
-/// One parsed file of a unit.
-pub(crate) struct GoSource {
-    pub path: String,
-    pub syntax: Syntax,
-    /// The import paths of the file.
-    pub imports: Vec<String>,
-}
-
-impl GoSource {
-    /// The local names of the imports of the file whose path is accepted.
-    pub(crate) fn names(&self, accept: fn(&str) -> bool) -> Vec<String> {
-        node::local_names(&self.syntax.tree, &self.syntax.source, accept)
-    }
 }
 
 /// The entry points of the patterns of the unit's libraries, and the
@@ -95,14 +81,11 @@ pub(crate) fn unit_of(texts: &[(&str, &str)]) -> GoUnit {
         files: texts
             .iter()
             .map(|(path, text)| {
-                let (file, syntax) = parser
+                let (file, _) = parser
                     .parse_with_tree(text.as_bytes())
                     .expect("the test file parses");
-                GoSource {
-                    path: (*path).to_owned(),
-                    syntax,
-                    imports: file.imports.into_iter().filter_map(|i| i.path).collect(),
-                }
+                let imports = file.imports.into_iter().filter_map(|i| i.path).collect();
+                GoSource::text((*path).to_owned(), imports, (*text).to_owned())
             })
             .collect(),
     }

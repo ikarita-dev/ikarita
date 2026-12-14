@@ -55,9 +55,12 @@ impl Known {
         // The functions of the unit whose first result is a type of the set.
         let mut functions: HashSet<String> = HashSet::new();
         for file in &unit.files {
-            let source = file.syntax.source.as_str();
-            let local = file.names(rule.library);
-            for node in items(file.syntax.tree.root_node()) {
+            let Some(syntax) = file.syntax() else {
+                continue;
+            };
+            let source = syntax.source.as_str();
+            let local = syntax.names(rule.library);
+            for node in items(syntax.tree.root_node()) {
                 if node.kind() != "function_declaration" {
                     continue;
                 }
@@ -71,10 +74,13 @@ impl Known {
         }
         let mut names = HashSet::new();
         for file in &unit.files {
-            let source = file.syntax.source.as_str();
-            let local = file.names(rule.library);
+            let Some(syntax) = file.syntax() else {
+                continue;
+            };
+            let source = syntax.source.as_str();
+            let local = syntax.names(rule.library);
             let is_value = |value: Node<'_>| is_set_value(value, source, &local, rule, &functions);
-            for node in nodes(file.syntax.tree.root_node()) {
+            for node in nodes(syntax.tree.root_node()) {
                 match node.kind() {
                     "parameter_declaration" | "field_declaration" | "var_spec" => {
                         let typed = node

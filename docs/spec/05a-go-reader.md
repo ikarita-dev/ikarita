@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T08:11:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:45:36+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -41,7 +41,8 @@ core joins, sorts and draws (D76).
   …).
 - A parse is a parse only: no type-check (D25).
 - The reader parses the files and runs the patterns on a thread with a
-  stack of 256 MiB of virtual memory. tree-sitter parses with a stack of
+  stack of 256 MiB of virtual memory (see also "The memory of the
+  reader"). tree-sitter parses with a stack of
   its own, and the reader walks a tree with a cursor, not by recursion, so
   the large stack is only a margin for the code of the libraries.
 - A file **does not parse** when it is larger than 8 MiB (the reader does
@@ -293,6 +294,30 @@ A built file that does not parse (see the reader boundary):
 
 A package whose built files all do not parse is still a part, with no
 description and the `code` of its first built file.
+
+# The memory of the reader
+
+A syntax tree of tree-sitter needs 300 to 600 bytes for each token, so a
+hostile file of 2 000 000 tokens needs about 700 MB. The peak memory of
+the reader depends on the largest file, not on the sum of the files of a
+package:
+
+- The reader parses one built file at a time and takes its facts (the
+  package clause, the imports, the doc comment) as plain data.
+- The patterns of a package (05c) visit the files one at a time. The
+  reader keeps the syntax trees of the files of a package, at most
+  **250 000** tokens of them in all, counted as in "Rules for the whole
+  reader" (an eighth of the limit of tokens of one file). Each other file
+  is read and parsed again when a pattern visits it, and its tree is
+  dropped after the visit. Where a pattern needs facts of several files
+  (the known names of the receiver rule, the commands of cobra), it
+  visits the files once to take a small summary of each, then once more
+  to use it; a node is known again by its bytes and its kind.
+
+So a package of 8 hostile files needs about as much memory as one of them
+(a test checks the budget of the kept trees). The cost is time: a file
+past the budget is parsed again for each visit. Real packages are mostly
+inside the budget.
 
 # Sameness
 

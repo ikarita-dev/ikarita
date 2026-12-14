@@ -54,10 +54,13 @@ impl GoPattern for NetHttpRoute {
         let known = Known::of(unit, &RULE);
         let mut found = PatternFound::default();
         for file in &unit.files {
-            let source = file.syntax.source.as_str();
-            let local = file.names(is_net_http);
+            let Some(syntax) = file.syntax() else {
+                continue;
+            };
+            let source = syntax.source.as_str();
+            let local = syntax.names(is_net_http);
             let default_mux = |node| is_qualified(node, source, &local, &["DefaultServeMux"]);
-            for node in nodes(file.syntax.tree.root_node()) {
+            for node in nodes(syntax.tree.root_node()) {
                 let Some((method, operand, arguments)) = method_call(node, source) else {
                     continue;
                 };

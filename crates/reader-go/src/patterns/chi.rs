@@ -58,9 +58,12 @@ impl GoPattern for ChiRoute {
             stopped: false,
         };
         for file in &unit.files {
-            let source = file.syntax.source.as_str();
+            let Some(syntax) = file.syntax() else {
+                continue;
+            };
+            let source = syntax.source.as_str();
             routes.waiting.clear();
-            walk(file.syntax.tree.root_node(), |step| {
+            walk(syntax.tree.root_node(), |step| {
                 routes.step(step, &file.path, source, budget);
             });
             if routes.stopped {
