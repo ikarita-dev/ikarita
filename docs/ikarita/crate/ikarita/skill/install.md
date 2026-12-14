@@ -25,8 +25,8 @@ None.
 
 ## Uses
 
-- [module `ikarita::skill::mark`](mark.md) · approximate · `use` line · [`src/skill/install.rs:11`](../../../../../src/skill/install.rs#L11)
-- [module `ikarita::write`](../write.md) · approximate · `use` line · [`src/skill/install.rs:12`](../../../../../src/skill/install.rs#L12)
+- [module `ikarita::skill::mark`](mark.md) · approximate · `use` line, path in the code · [`src/skill/install.rs:11`](../../../../../src/skill/install.rs#L11)
+- [module `ikarita::write`](../write.md) · approximate · `use` line, path in the code · [`src/skill/install.rs:12`](../../../../../src/skill/install.rs#L12)
 
 Indirect: 1 more part, through the parts above.
 

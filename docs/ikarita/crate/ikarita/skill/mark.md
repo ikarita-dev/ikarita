@@ -16,7 +16,8 @@ x-ikarita-format: "1"
 
 > The mark of the tool in a `SKILL.md` (15, "The header"): the key
 > `<name>-version` inside `metadata`. A `SKILL.md` that has it, with the
-> `name` of the tool, was written by the tool.
+> `name` of the tool, was written by the tool. The file can be hostile,
+> so the read and the parse have limits.
 
 ## Entry points and pages
 
@@ -24,11 +25,11 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/skill/mark.rs:5`](../../../../../src/skill/mark.rs#L5)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/skill/mark.rs:11`](../../../../../src/skill/mark.rs#L11)
 
 ## Used by
 
-- [module `ikarita::skill::install`](install.md) · approximate · `use` line · [`src/skill/install.rs:11`](../../../../../src/skill/install.rs#L11)
+- [module `ikarita::skill::install`](install.md) · approximate · `use` line, path in the code · [`src/skill/install.rs:11`](../../../../../src/skill/install.rs#L11)
 
 Indirect: 1 more part, through the parts above.
 
