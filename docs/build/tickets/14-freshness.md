@@ -7,7 +7,7 @@ x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["13"]
 x-ikarita-milestone: "M2"
 tags: [ikarita, build, m2]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:00:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:02:50+09:00" }
 ---
 
 ## Question
@@ -81,10 +81,10 @@ milestone branch `feat/m2-freshness-skill`), for the review of the lead.
   the export in `ikarita-git`. The job `git-2.31` runs them.
 - The rules that the spec did not give are now in `10c`, `11a`, `11b`,
   `11c` and `13a`.
-- Open question for the lead: after `git commit <paths>`, the condition
-  of the repair of `post-commit` (11a, step 1) does not hold for a new
-  page, which the real index does not have: `git status` then shows
-  `D ` and `??` for that page until the next commit, which repairs it.
+- The lead decided the one open question: after `git commit <paths>`,
+  `post-commit` compares the working folder with a temporary index of
+  `HEAD`, so a new page is repaired too (`11a`, step 1; tested: the
+  status is clean, and a next commit with `--no-verify` keeps the page).
 
 ## Related
 

@@ -155,18 +155,54 @@ impl Git {
 
     /// The repair of the index after `git commit <paths>` (11a,
     /// post-commit, step 1): when the path in the working folder is equal
-    /// to `HEAD`, and the index is not, `git reset -q HEAD -- <path>`.
+    /// to `HEAD` (a temporary index of `HEAD`: no difference with the
+    /// working folder, and no file that it does not have, so a new page
+    /// counts), and the real index is not, `git reset -q HEAD -- <path>`.
     /// True when it repaired the index.
     ///
     /// # Errors
     ///
-    /// `Failed` when a call fails.
+    /// `Failed` when a call fails, `Write` for the temporary folder.
     pub fn repair_index(&self, top: &Path, path: &str) -> Result<bool, GitError> {
-        let working = ["diff", "--quiet", "HEAD", "--", path];
         let staged = ["diff", "--cached", "--quiet", "HEAD", "--", path];
-        if !self.yes_or_no(top, &working, "git diff")?
-            || self.yes_or_no(top, &staged, "git diff")?
-        {
+        if self.yes_or_no(top, &staged, "git diff")? {
+            return Ok(false);
+        }
+        let folder = self.temp_folder(top)?;
+        let index = folder.path().join("index");
+        let more = Self::index_var(Some(&index));
+        let read = ["read-tree", "HEAD"];
+        succeeded(
+            self.call_with(top, &read, "git read-tree", &more, None)?,
+            "git read-tree",
+        )?;
+        const DIFF: &str = "git diff";
+        let working = [
+            "--literal-pathspecs",
+            "diff",
+            "--quiet",
+            "--no-ext-diff",
+            "--",
+            path,
+        ];
+        let finished = self.call_with(top, &working, DIFF, &more, None)?;
+        match finished.code {
+            Some(0) => {}
+            Some(1) => return Ok(false),
+            _ => return Err(failed(DIFF, &finished.stderr)),
+        }
+        const OTHERS: &str = "git ls-files";
+        let others = [
+            "--literal-pathspecs",
+            "ls-files",
+            "-z",
+            "--others",
+            "--exclude-standard",
+            "--",
+            path,
+        ];
+        let finished = succeeded(self.call_with(top, &others, OTHERS, &more, None)?, OTHERS)?;
+        if !finished.stdout.is_empty() {
             return Ok(false);
         }
         const COMMAND: &str = "git reset";

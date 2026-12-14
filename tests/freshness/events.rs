@@ -28,6 +28,27 @@ fn commit_and_commit_all_and_commit_include() {
 }
 
 #[test]
+fn commit_of_paths_with_a_new_page_repairs_the_real_index() {
+    let fresh = Fresh::new();
+    fresh.add_module("alpha");
+    fresh.git(&["add", "src/alpha.rs"]);
+    fresh.git(&["commit", "-q", "-m", "alpha", "src/lib.rs", "src/alpha.rs"]);
+    assert!(fresh.right("HEAD"));
+    // The new page is in the real index: no `D ` and no `??`.
+    assert_eq!(fresh.status(), "");
+    // A commit with no hook does not delete the page.
+    fresh.repo.write("notes.txt", "a note\n");
+    fresh.git(&["add", "notes.txt"]);
+    fresh.git(&["commit", "-q", "--no-verify", "-m", "notes"]);
+    let pages = fresh.git(&["ls-tree", "-r", "--name-only", "HEAD", "docs/ikarita"]);
+    assert!(
+        pages.contains("docs/ikarita/crate/shop-notes/alpha.md"),
+        "{pages}"
+    );
+    assert!(fresh.right("HEAD"));
+}
+
+#[test]
 fn commit_of_paths_repairs_the_real_index() {
     let fresh = Fresh::new();
     // A new description changes pages that exist (11a, fact 2).

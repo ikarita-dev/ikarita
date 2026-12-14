@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:00:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:02:42+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -179,9 +179,8 @@ index. They never add a foreign file (`09a`), and never run
    with the paths of `D`.
 
 `<file>` is a temporary file of the tool, outside the repository. Each
-pathspec of the tool is literal (`git --literal-pathspecs`): the name of
-a page is never a pattern. A foreign file stays in the index as it is,
-and the hook prints its warning (below).
+pathspec of the tool is literal (`git --literal-pathspecs`). A foreign
+file stays in the index as it is; the hook prints its warning (below).
 
 ## pre-commit
 
@@ -213,8 +212,10 @@ The replacement of a merge commit (D120):
 The replacement after one cherry-pick or one revert (D120):
 
 1. Repair the index after `git commit <paths>` (fact 2): when
-   `git diff --quiet HEAD -- docs/ikarita` exits 0 and
-   `git diff --cached --quiet HEAD -- docs/ikarita` exits 1, run
+   `git diff --cached --quiet HEAD -- docs/ikarita` exits 1, and on a
+   temporary index of `HEAD` (`git read-tree HEAD`) `git diff --quiet`
+   and `git ls-files --others --exclude-standard` show nothing under
+   `docs/ikarita` (so a new page counts too), run
    `git reset -q HEAD -- docs/ikarita`.
 2. `R` = `git reflog -1 --format=%gs HEAD`. Continue only when `R` starts
    with `cherry-pick: ` or `revert: `, and none of
@@ -276,9 +277,8 @@ ikarita: the map was not updated: <reason>. Run "ikarita map" for the details, t
 
 `<reason>` is the reason of the error that `map` gives in the same case
 (the tables of `10d`; for a message that is one whole text, the text up
-to the first `. `, so a `.` in a path or a version does not end it).
-`ikarita map` then prints the whole message, with its repair and its
-detail lines. Examples:
+to the first `. `). `ikarita map` then prints the whole message, with
+its repair and its detail lines. Examples:
 
 | Failure | The line |
 | --- | --- |
