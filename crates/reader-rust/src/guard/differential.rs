@@ -130,9 +130,10 @@ impl Random {
     }
 }
 
+mod contexts;
 mod pieces;
 
-use pieces::CONTEXTS;
+use contexts::CONTEXTS;
 
 /// One random text: `n` units of one to three pieces of one context.
 fn random_text(random: &mut Random) -> String {
@@ -200,6 +201,7 @@ fn on_large_stack<T: Send>(work: impl FnOnce() -> T + Send) -> T {
 #[test]
 fn the_guard_counts_at_least_the_depth_of_the_tree_of_syn() {
     let parsed = on_large_stack(|| check(&[1, 2, 3], 1_500));
+    println!("{parsed} texts parse");
     // Most random texts parse; a change of the pieces must keep it so.
     assert!(parsed > 1_500, "only {parsed} texts parse");
 }

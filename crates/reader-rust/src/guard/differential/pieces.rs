@@ -1,16 +1,8 @@
 //! The pieces of the random texts of the differential test: pieces of
-//! expressions, types and patterns, each with the text that closes it.
+//! expressions, types, patterns, items and use trees, each with the text
+//! that closes it.
 
-/// The pieces of one context: the text around them, and each piece with
-/// the text that closes it.
-pub(super) struct Context {
-    pub before: &'static str,
-    pub after: &'static str,
-    pub end: &'static str,
-    pub pieces: &'static [(&'static str, &'static str)],
-}
-
-const EXPR: &[(&str, &str)] = &[
+pub(super) const EXPR: &[(&str, &str)] = &[
     // Closures with no space, chains, lists of `|` and of `<`.
     ("|a,b|", ""),
     ("|a|", ""),
@@ -127,7 +119,7 @@ const EXPR: &[(&str, &str)] = &[
     ("{ a; ", " }"),
 ];
 
-const TYPE: &[(&str, &str)] = &[
+pub(super) const TYPE: &[(&str, &str)] = &[
     ("Vec<", ">"),
     ("&'a ", ""),
     ("&", ""),
@@ -170,7 +162,7 @@ const TYPE: &[(&str, &str)] = &[
     ("V<*const ", ">"),
 ];
 
-const PAT: &[(&str, &str)] = &[
+pub(super) const PAT: &[(&str, &str)] = &[
     ("x @ ", ""),
     ("&", ""),
     ("&&", ""),
@@ -191,7 +183,7 @@ const PAT: &[(&str, &str)] = &[
 
 /// Joined operators, with closures: each character of a joined operator
 /// must apply its own rule (`if let | A::<u8>= |a, b| …`).
-const JOINED: &[(&str, &str)] = &[
+pub(super) const JOINED: &[(&str, &str)] = &[
     ("if let | A::<u8>= ", " {}"),
     ("if let | A::<V<u8>>= ", " {}"),
     ("while let | A::<u8>= ", " {}"),
@@ -217,7 +209,7 @@ const JOINED: &[(&str, &str)] = &[
 
 /// Items and items inside items: a `{}` group that ends an item, and the
 /// `{}` groups that do not (second audit, item 3).
-const ITEMS: &[(&str, &str)] = &[
+pub(super) const ITEMS: &[(&str, &str)] = &[
     ("fn f() {} ", ""),
     ("impl A { ", " }"),
     ("mod a { ", " }"),
@@ -242,10 +234,38 @@ const ITEMS: &[(&str, &str)] = &[
     ("use a::{b, c}; ", ""),
     ("#[a] ", ""),
     ("pub(crate) ", ""),
+    // A type macro with braces in each type position of a header, and a
+    // container word after it (third audit): the `{}` group of the macro
+    // ends no item.
+    ("fn f() -> m!{} where impl A: B { ", " }"),
+    ("fn f(a: m!{}) -> m!{} { ", " }"),
+    ("fn f() where m!{}: A, impl B: C { ", " }"),
+    ("impl m!{} { ", " }"),
+    ("impl m!{} for m!{} where m!{}: A { ", " }"),
+    ("impl A for X where m!{}: B, impl C: D { ", " }"),
+    ("trait T: A where m!{}: B { ", " }"),
+    ("struct S where m!{}: A, impl B: C { a: u8 } ", ""),
+    ("const X: m!{} = { ", " 1 };"),
+    ("type T = m!{}; ", ""),
+    ("m!{} ", ""),
+    ("a::m!{} ", ""),
+    ("impl ! { ", " }"),
+    ("fn f() -> ! { ", " }"),
+];
+
+/// Pieces of the body of a function: each `}` in them ends no item.
+pub(super) const CHAINS: &[(&str, &str)] = &[
+    ("|| {} + ", ""),
+    ("break {} + ", ""),
+    ("return {} + ", ""),
+    ("|| {a} + ", ""),
+    ("m!{} + ", ""),
+    ("-{a}.f(", ")"),
+    ("{ m!{} ", " }"),
 ];
 
 /// Pieces of a use tree: `syn` parses it by recursion.
-const USE: &[(&str, &str)] = &[
+pub(super) const USE: &[(&str, &str)] = &[
     ("a::", ""),
     ("a::{", "}"),
     ("a::{b, ", "}"),
@@ -254,91 +274,4 @@ const USE: &[(&str, &str)] = &[
     ("a::{b::{c, d}, ", ", e::f}"),
     ("{", "}"),
     ("{a, ", "}"),
-];
-
-pub(super) const CONTEXTS: &[Context] = &[
-    Context {
-        before: "",
-        after: "fn f() {}",
-        end: "",
-        pieces: ITEMS,
-    },
-    Context {
-        before: "impl A { ",
-        after: "fn f() {}",
-        end: " }",
-        pieces: ITEMS,
-    },
-    Context {
-        before: "fn f() { ",
-        after: "fn f() {}",
-        end: " }",
-        pieces: ITEMS,
-    },
-    Context {
-        before: "const X: u8 = ",
-        after: "a",
-        end: ";",
-        pieces: EXPR,
-    },
-    Context {
-        before: "static X: V<u8>= ",
-        after: "a",
-        end: ";",
-        pieces: JOINED,
-    },
-    Context {
-        before: "fn f() { ",
-        after: "0",
-        end: " }",
-        pieces: JOINED,
-    },
-    Context {
-        before: "fn f() { let _ = ",
-        after: "a",
-        end: "; }",
-        pieces: EXPR,
-    },
-    Context {
-        before: "fn f() { ",
-        after: "a",
-        end: " }",
-        pieces: EXPR,
-    },
-    Context {
-        before: "pub type T = ",
-        after: "u8",
-        end: ";",
-        pieces: TYPE,
-    },
-    Context {
-        before: "pub type T = V<",
-        after: "u8",
-        end: ">;",
-        pieces: TYPE,
-    },
-    Context {
-        before: "fn f() { let ",
-        after: "x",
-        end: " = 1; }",
-        pieces: PAT,
-    },
-    Context {
-        before: "use ",
-        after: "a",
-        end: ";",
-        pieces: USE,
-    },
-    Context {
-        before: "fn f() { pub use ::",
-        after: "a",
-        end: "; }",
-        pieces: USE,
-    },
-    Context {
-        before: "fn f() { match 1 { ",
-        after: "x",
-        end: " => {} } }",
-        pieces: PAT,
-    },
 ];
