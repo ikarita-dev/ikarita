@@ -70,7 +70,7 @@ impl TestRepo {
         let home = self.folder.join("home");
         let parent = self.folder.parent().unwrap_or(&self.folder);
         let set: Vec<(OsString, OsString)> = [
-            ("GIT_CONFIG_COUNT", OsString::from("4")),
+            ("GIT_CONFIG_COUNT", OsString::from("5")),
             ("GIT_CONFIG_KEY_0", OsString::from("maintenance.auto")),
             ("GIT_CONFIG_VALUE_0", OsString::from("false")),
             ("GIT_CONFIG_KEY_1", OsString::from("maintenance.autoDetach")),
@@ -79,6 +79,10 @@ impl TestRepo {
             ("GIT_CONFIG_VALUE_2", OsString::from("0")),
             ("GIT_CONFIG_KEY_3", OsString::from("core.fsmonitor")),
             ("GIT_CONFIG_VALUE_3", OsString::from("false")),
+            // No identity guessed from the user and the computer: a git
+            // call with no identity fails on each computer, as on CI.
+            ("GIT_CONFIG_KEY_4", OsString::from("user.useConfigOnly")),
+            ("GIT_CONFIG_VALUE_4", OsString::from("true")),
             ("GIT_CONFIG_GLOBAL", OsString::from("/dev/null")),
             ("GIT_CONFIG_NOSYSTEM", OsString::from("1")),
             ("GIT_CEILING_DIRECTORIES", parent.as_os_str().to_owned()),
