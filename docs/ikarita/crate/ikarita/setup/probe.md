@@ -32,7 +32,7 @@ None.
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/setup/probe.rs:16`](../../../../../src/setup/probe.rs#L16)
 - [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/probe.rs:13`](../../../../../src/setup/probe.rs#L13)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 

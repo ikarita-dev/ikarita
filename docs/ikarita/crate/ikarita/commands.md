@@ -45,7 +45,7 @@ Indirect: 3 more parts, through the parts above.
 
 - [module `ikarita::cli`](cli.md) · approximate · `use` line, and 2 relations of parts inside · [`src/cli.rs:14`](../../../../src/cli.rs#L14)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 3 relations of parts inside · [`src/hook.rs:12`](../../../../src/hook.rs#L12)
-- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup.rs:20`](../../../../src/setup.rs#L20)
+- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup.rs:21`](../../../../src/setup.rs#L21)
 
 ## Neighbours
 

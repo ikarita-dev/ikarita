@@ -28,7 +28,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/install.rs:12`](../../../../../src/setup/install.rs#L12)
+- [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/install.rs:13`](../../../../../src/setup/install.rs#L13)
 
 Indirect: 2 more parts, through the parts above.
 
