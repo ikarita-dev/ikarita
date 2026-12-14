@@ -12,7 +12,11 @@ use crate::errors::ErrorMessage;
 use crate::version::{KeyLine, Version};
 
 mod skill;
+mod usage;
 pub use skill::{no_home, skill_foreign, skill_not_file, skill_outdated, skill_write_failed};
+pub use usage::{
+    cannot_go_with, needs_value, option_two_times, too_many, unknown_command, unknown_option,
+};
 
 /// One line of a warning or a note on standard error, and its item of
 /// `warnings` in JSON (10a): the code, and the text without `<name>: `.
@@ -26,76 +30,6 @@ pub struct Notice {
 /// "Text").
 fn whole(code: &'static str, message: String) -> ErrorMessage {
     ErrorMessage::whole(code, &message, Vec::new())
-}
-
-/// `usage`: an unknown command.
-#[must_use]
-pub fn unknown_command(word: &str) -> ErrorMessage {
-    ErrorMessage::new(
-        "usage",
-        &format!("unknown command '{word}'"),
-        &format!(
-            "The commands are {}. Run \"{NAME} --help\".",
-            crate::cli::listing::names_in_words()
-        ),
-        Vec::new(),
-    )
-}
-
-/// `usage`: an unknown option of a command.
-#[must_use]
-pub fn unknown_option(option: &str, command: &str) -> ErrorMessage {
-    ErrorMessage::new(
-        "usage",
-        &format!("unknown option '{option}' for \"{NAME} {command}\""),
-        &format!("Run \"{NAME} {command} --help\"."),
-        Vec::new(),
-    )
-}
-
-/// `usage`: an option that is given two times.
-#[must_use]
-pub fn option_two_times(option: &str) -> ErrorMessage {
-    ErrorMessage::new(
-        "usage",
-        &format!("the option {option} is given two times"),
-        "Give it one time.",
-        Vec::new(),
-    )
-}
-
-/// `usage`: an option that needs a value and has none, with the example
-/// of its value (10d).
-#[must_use]
-pub fn needs_value(command: &str, option: &str, example: &str) -> ErrorMessage {
-    ErrorMessage::new(
-        "usage",
-        &format!("the option {option} needs a value"),
-        &format!("For example: {NAME} {command} {option} {example}."),
-        Vec::new(),
-    )
-}
-
-/// `usage`: two options that cannot go together.
-#[must_use]
-pub fn cannot_go_with(command: &str, option: &str, other: &str) -> ErrorMessage {
-    ErrorMessage::new(
-        "usage",
-        &format!("{option} cannot go with {other}"),
-        &format!("Run \"{NAME} {command} --help\"."),
-        Vec::new(),
-    )
-}
-
-/// `usage`: one argument too many, for a command that takes no argument.
-#[must_use]
-pub fn too_many(command: &str, word: &str) -> ErrorMessage {
-    ErrorMessage::new(
-        "usage",
-        &format!("\"{NAME} {command}\" takes no argument and got '{word}'"),
-        &format!("Run \"{NAME} {command} --help\"."),
-        Vec::new(),
-    )
 }
 
 /// `not-a-repository`.

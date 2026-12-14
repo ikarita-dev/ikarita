@@ -25,10 +25,10 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · path in the code · [`src/messages.rs:193`](../../../../src/messages.rs#L193)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · path in the code · [`src/messages.rs:127`](../../../../src/messages.rs#L127)
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, path in the code · [`src/messages.rs:8`](../../../../src/messages.rs#L8)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 2 relations of parts inside · [`src/messages.rs:9`](../../../../src/messages.rs#L9)
-- [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`src/messages.rs:9`](../../../../src/messages.rs#L9)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
 - [module `ikarita::version`](version.md) · approximate · `use` line, path in the code · [`src/messages.rs:12`](../../../../src/messages.rs#L12)
 
 Indirect: 2 more parts, through the parts above.
@@ -51,7 +51,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 2 parts inside, 2 related parts outside and 4 relations.
+This level has 3 parts inside, 2 related parts outside and 6 relations.
 
 ```mermaid
 flowchart TB
@@ -60,11 +60,14 @@ flowchart TB
   subgraph crate__ikarita__messages ["module messages"]
     crate__ikarita__messages__freshness["module freshness"]
     crate__ikarita__messages__skill["module skill"]
+    crate__ikarita__messages__usage["module usage"]
   end
   crate__ikarita__messages__freshness -.-> crate__ikarita_model
   crate__ikarita__messages__freshness -.-> crate__ikarita__errors
   crate__ikarita__messages__skill -.-> crate__ikarita_model
   crate__ikarita__messages__skill -.-> crate__ikarita__errors
+  crate__ikarita__messages__usage -.-> crate__ikarita_model
+  crate__ikarita__messages__usage -.-> crate__ikarita__errors
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -74,3 +77,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita::messages::freshness`](messages/freshness.md) · The messages of freshness (10d, "The messages of map and check" for the setup, "The messages of the hook"; 11a, 11b, 11c), with the name of the tool from its one definition. · uses 2, used by 0
 - [module `ikarita::messages::skill`](messages/skill.md) · The messages of `skill` (10d, "The messages of skill"), and the note `skill-outdated` of `map` and `open`. · uses 2, used by 0
+- [module `ikarita::messages::usage`](messages/usage.md) · The usage errors of the arguments (10a, "Options and usage errors"; 10d, "The common errors"): code `usage`, exit 2. · uses 2, used by 0
