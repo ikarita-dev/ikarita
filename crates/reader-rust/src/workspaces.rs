@@ -205,16 +205,30 @@ fn call(
         .map_err(|error| ReaderError::from_run(error, candidate))
 }
 
+/// The first line of the error of `cargo` for a package under a
+/// workspace that does not include it, then the lines that name the
+/// package and the workspace (measured with cargo 1.100.1; the text has
+/// not changed since cargo 1.0).
+const NOT_A_MEMBER: &str = "error: current package believes it's in a workspace when it's not:";
+
 /// True when `cargo` refused the candidate because it is a package under a
-/// workspace that does not include it (04a, step 5.2): the error of
-/// `cargo` says so, and a kept workspace with a table `[workspace]` is in
-/// a folder above it. Each other refusal, also of a package under a
-/// workspace (a syntax error), is a broken manifest.
+/// workspace that does not include it (04a, step 5.2): the standard error
+/// of `cargo` starts with the fixed text of `cargo` for that case, which
+/// names the candidate (`current:`) and the root `Cargo.toml` of a kept
+/// workspace with a table `[workspace]` in a folder above it
+/// (`workspace:`). The runner removed the root of the tree from the
+/// paths. Each other refusal, also of a package under a workspace (a
+/// syntax error, or a name that holds the words of `cargo`), is a broken
+/// manifest.
 fn outside_its_workspace(message: &str, kept: &[Workspace], candidate: &str) -> bool {
-    message.contains("believes it's in a workspace")
-        && kept
-            .iter()
-            .any(|workspace| workspace.table && is_above(&workspace.root, candidate))
+    kept.iter()
+        .filter(|workspace| workspace.table && is_above(&workspace.root, candidate))
+        .any(|workspace| {
+            let manifest = join(&workspace.root, "Cargo.toml");
+            message.starts_with(&format!(
+                "{NOT_A_MEMBER}\ncurrent:   {candidate}\nworkspace: {manifest}\n"
+            ))
+        })
 }
 
 /// True when the folder is a folder above the file: the root of the tree

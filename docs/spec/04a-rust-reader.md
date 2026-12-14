@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T00:25:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:31:16+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -85,11 +85,22 @@ The reader finds the Cargo packages itself (D18). It runs these steps.
 4. Start with an empty set "covered".
 5. For each candidate C in this order, if C is not in "covered":
    1. Run `cargo metadata` for C (next section).
-   2. If the call fails, the standard error of `cargo` says that C
-      "believes it's in a workspace", and a folder above C, inside the
-      tree, is the `workspace_root` of a kept workspace whose root
-      `Cargo.toml` has a table `[workspace]`, then C is a package that
-      this workspace does not include. Skip C and add the entry `Cargo
+   2. If the call fails and the standard error of `cargo`, after the
+      runner removed the root, starts with the fixed text of `cargo` for
+      a package that its workspace does not include, with C and the root
+      `Cargo.toml` of a kept workspace in a folder above C, inside the
+      tree, whose root `Cargo.toml` has a table `[workspace]`:
+
+      ```text
+      error: current package believes it's in a workspace when it's not:
+      current:   <C>
+      workspace: <workspace_root>/Cargo.toml
+      ```
+
+      (measured with cargo 1.100.1), then C is a package that this
+      workspace does not include. Words of this text in another line of
+      the error do not count: a `Cargo.toml` can put them into the error
+      of `cargo`, for example in a package name that is not valid. Skip C and add the entry `Cargo
       packages under a workspace that does not include them`, with the
       place of C (line null) (see [the patterns](/spec/04d-rust-patterns.md)).
       Go to the next candidate. Each other refusal is step 5.3, also a

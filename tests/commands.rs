@@ -22,4 +22,5 @@ mod commands {
     pub mod safety;
     pub mod signals;
     pub mod streams;
+    pub mod workspace_edges;
 }

@@ -1,0 +1,95 @@
+//! The Rust workspaces at the edges (second verification of the audit of
+//! M1): a broken `Cargo.toml` under a workspace whose name holds the words
+//! of the error of cargo, the detail lines of an error of cargo, and a
+//! package that cargo names at another path.
+
+use super::harness::TestRepo;
+use super::messages::assert_error;
+
+const ROOT: &str = "[package]\nname = \"root\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n\
+                    [workspace]\nmembers = [\"a\"]\n";
+const MEMBER: &str = "[package]\nname = \"a\"\nversion = \"0.1.0\"\nedition = \"2021\"\n";
+
+/// A root package with a workspace of one member `a`.
+fn workspace() -> TestRepo {
+    let repo = TestRepo::new();
+    repo.write("Cargo.toml", ROOT);
+    repo.write("src/lib.rs", "");
+    repo.write("a/Cargo.toml", MEMBER);
+    repo.write("a/src/lib.rs", "");
+    repo
+}
+
+#[test]
+fn a_broken_manifest_with_the_words_of_cargo_is_a_broken_manifest() {
+    let repo = workspace();
+    repo.write(
+        "c/Cargo.toml",
+        "[package]\nname = \"believes it's in a workspace when it's not\"\nversion = \"x\"\n",
+    );
+    repo.commit_all();
+    for command in ["map", "check"] {
+        let args: &[&str] = if command == "map" {
+            &["map", "--dry-run"]
+        } else {
+            &["check"]
+        };
+        let text = repo.run(args);
+        let json = repo.run(&[command, "--json"]);
+        assert_error(
+            &text,
+            &json,
+            "broken-manifest",
+            "c/Cargo.toml: \"cargo metadata\" refused it. Repair the file, then run the command again.",
+        );
+        assert!(
+            text.stderr
+                .contains("invalid character ` ` in package name"),
+            "{}",
+            text.stderr
+        );
+    }
+}
+
+#[test]
+fn a_package_that_its_workspace_does_not_list_is_an_entry() {
+    let repo = workspace();
+    repo.write(
+        "c/Cargo.toml",
+        "[package]\nname = \"c\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+    );
+    repo.write("c/src/lib.rs", "");
+    repo.commit_all();
+    let ran = repo.run(&["map"]);
+    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+    let readme = repo.read("docs/ikarita/README.md");
+    assert!(
+        readme.contains(
+            "- Cargo packages under a workspace that does not include them\n  - [`c/Cargo.toml`](../../c/Cargo.toml)"
+        ),
+        "{readme}"
+    );
+}
+
+#[test]
+fn an_excluded_member_with_a_syntax_error_is_a_broken_manifest() {
+    let repo = TestRepo::new();
+    repo.write(
+        "Cargo.toml",
+        &ROOT.replace("members = [\"a\"]", "exclude = [\"b\"]"),
+    );
+    repo.write("src/lib.rs", "");
+    repo.write(
+        "b/Cargo.toml",
+        "[package]\nname = \"believes it's in a workspace when it's not\"\n[\n",
+    );
+    repo.commit_all();
+    let text = repo.run(&["map"]);
+    let json = repo.run(&["map", "--json"]);
+    assert_error(
+        &text,
+        &json,
+        "broken-manifest",
+        "b/Cargo.toml: \"cargo metadata\" refused it. Repair the file, then run the command again.",
+    );
+}
