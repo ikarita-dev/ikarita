@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-15
+
+- The CI of `development` is green again after M2; the product did not change. A test of the replacement of `HEAD` ran git with no identity and passed only where the user of the computer has a name; its calls now get the fixed author and committer of 16b. Each isolated test environment sets `user.useConfigOnly=true`, so a test that runs git with no identity fails on each computer, and new tests show that the replacement uses the identity of `git -c`, or of the variables, that git gives the hook, and that with no identity git makes no commit to replace. Two tests failed with git 2.31: the global file of `core.hooksPath` is now `$HOME/.gitconfig` (git before 2.32 ignores `GIT_CONFIG_GLOBAL`), and the fake gpg writes a status line before `SIG_CREATED`, as the real gpg (`16b`).
+
 ## 2026-12-14
 
 - The defects and limits that stay open after the audit of M1 are now issues in `/issues/`: the parse in a child process (D156) and the paths of a hostile file for M4, a very large flat function and a submodule at `Docs` in another letter case for M5; the missing test of `root-not-utf8` on macOS is closed with no work. The build map and the tickets 19 and 21 name them.
