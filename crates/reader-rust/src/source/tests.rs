@@ -101,3 +101,38 @@ fn the_kept_syntax_trees_of_a_crate_stay_within_the_budget() {
     }
     assert_eq!(sources.kept(), 3);
 }
+
+/// Where the first span of a fresh parse starts in the texts that
+/// `proc_macro2` keeps for this thread.
+fn first_span_start() -> usize {
+    let (_, syntax) = parse_full(b"fn f() {}\n");
+    let syntax = syntax.expect("the file parses");
+    let Some(Item::Fn(function)) = syntax.items.first() else {
+        panic!("a function");
+    };
+    let text = format!("{:?}", function.sig.fn_token.span);
+    let start = text.trim_start_matches("bytes(");
+    start[..start.find("..").expect("a range")]
+        .parse()
+        .expect("a number")
+}
+
+#[test]
+fn the_texts_of_the_parsed_files_do_not_add_up() {
+    // Each parse adds the text of the file to the source map of
+    // `proc_macro2`; the reader forgets them when no syntax tree is alive
+    // (04b, "The memory of the reader").
+    let text = statements(10_000);
+    let mut sources = Sources::new(std::path::PathBuf::from("/nonexistent"));
+    for path in ["src/a.rs", "src/b.rs", "src/c.rs"] {
+        assert!(!sources.insert_text(path, &text).syntax_error);
+    }
+    assert!(first_span_start() < 100);
+    // While a tree is kept, the texts stay; they go with the kept trees.
+    sources.keep_syntax(true);
+    sources.insert_text("src/d.rs", &text);
+    assert_eq!(sources.kept(), 1);
+    assert!(first_span_start() > text.len());
+    sources.keep_syntax(false);
+    assert!(first_span_start() < 100);
+}

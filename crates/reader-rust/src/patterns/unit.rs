@@ -10,7 +10,7 @@ use std::cell::Cell;
 use std::path::PathBuf;
 
 use super::strip::without_tests;
-use crate::source::parse_full;
+use crate::source::{forget_spans, parse_full};
 
 /// The unit of a Rust pattern: one crate (03c).
 pub(crate) struct RustUnit {
@@ -84,14 +84,21 @@ impl RustUnit {
     /// The sweep of the patterns: each file with its syntax tree, one at a
     /// time, in the order of the unit. Each tree is dropped after its
     /// visit, a kept tree too, so a file is visited one time only.
+    /// When no kept tree is left, the texts of the parsed files are
+    /// forgotten after each visit (see `forget_spans`).
     pub(crate) fn visit(&mut self, mut each: impl FnMut(&RustFile<'_>)) {
+        let is_kept = |file: &UnitFile| matches!(file.origin, Origin::Kept(_));
+        let mut kept = self.files.iter().filter(|file| is_kept(file)).count();
         for at in 0..self.files.len() {
             let Some(file) = self.files.get_mut(at) else {
                 continue;
             };
             let origin = std::mem::replace(&mut file.origin, Origin::Visited);
             let syntax = match origin {
-                Origin::Kept(syntax) => Some(syntax),
+                Origin::Kept(syntax) => {
+                    kept -= 1;
+                    Some(syntax)
+                }
                 other => self.parse(&other),
             };
             if let Some(syntax) = syntax {
@@ -101,6 +108,9 @@ impl RustUnit {
                     path,
                     syntax: &syntax,
                 });
+            }
+            if kept == 0 {
+                forget_spans();
             }
         }
     }

@@ -127,6 +127,7 @@ impl Sources {
         self.keep = keep;
         self.syntaxes = HashMap::new();
         self.kept_tokens = 0;
+        forget_spans();
     }
 
     /// How many syntax trees are kept, for the tests.
@@ -198,8 +199,21 @@ impl Sources {
         }
         let file = Rc::new(file);
         self.files.insert(path.to_owned(), Rc::clone(&file));
+        if self.syntaxes.is_empty() {
+            forget_spans();
+        }
         file
     }
+}
+
+/// Forgets the texts of the parsed files of this thread. With the feature
+/// `span-locations`, `proc_macro2` keeps the text and the line offsets of
+/// each file that it parses until the end of the thread, so they would
+/// add up over the files of a tree (04b, "The memory of the reader").
+/// The reader calls it only when no syntax tree is alive: the facts of a
+/// file hold their lines as numbers, not as spans.
+pub(crate) fn forget_spans() {
+    proc_macro2::extra::invalidate_current_thread_spans();
 }
 
 /// The largest Rust file that the reader parses: a larger file counts as

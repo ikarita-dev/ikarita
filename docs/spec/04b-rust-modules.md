@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:25:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:26:23+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -280,11 +280,20 @@ files of a crate:
   them in all (half of the limit of tokens of one file). A file past the
   budget is parsed one more time, in the sweep. So a file is parsed at
   most two times, whatever the number of patterns.
+- With the feature `span-locations`, `proc_macro2` keeps the text and the
+  line offsets of each file that it parses, for the life of the thread,
+  so they would add up over the files of a tree (and its byte offsets,
+  32-bit numbers, would overflow after 4 GiB of text). The facts of a
+  file hold their lines as numbers, so the reader forgets these texts
+  each time no syntax tree is alive: after each file of the walk while it
+  keeps no tree, at the end of each crate, and in the sweep after the
+  visit of the last kept tree.
 
 So the peak memory is about the kept trees plus one file: at most about
 1.5 times the memory of the largest file, for any number of files. Tests
-check the budget of the kept trees, and that the sweep parses a file one
-time for all the patterns. Real crates stay inside the budget (1 000 000
+check the budget of the kept trees, that the sweep parses a file one
+time for all the patterns, and that the texts of the parsed files do not
+add up. Real crates stay inside the budget (1 000 000
 tokens are about 4 MB of Rust), so each of their files is parsed one time.
 
 ## Module parts
