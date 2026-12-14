@@ -15,7 +15,7 @@ use ikarita_model::NAME;
 
 use crate::compare::Plan;
 use crate::errors::ErrorMessage;
-use crate::folder::real_folders;
+use crate::folder::{is_git_name, real_folders};
 use crate::messages::{internal, write_failed};
 
 /// The temporary files and the new folders of the writing that runs now,
@@ -164,12 +164,16 @@ fn make_folders(root: &Path, folder: &Path) -> io::Result<()> {
 
 /// Removes each empty folder inside the folder, the deepest first; never
 /// the folder itself. A folder with a file that git ignores stays. The
-/// walk never follows a symbolic link.
+/// walk never follows a symbolic link and never enters a folder named
+/// `.git`: the empty folders of a git repository stay (D71).
 fn remove_empty_folders(folder: &Path) {
     let Ok(entries) = fs::read_dir(folder) else {
         return;
     };
     for entry in entries.flatten() {
+        if entry.file_name().to_str().is_some_and(is_git_name) {
+            continue;
+        }
         if entry.file_type().is_ok_and(|kind| kind.is_dir()) {
             let path = entry.path();
             remove_empty_folders(&path);
@@ -178,3 +182,6 @@ fn remove_empty_folders(folder: &Path) {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

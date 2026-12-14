@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T19:55:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T18:17:38+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -71,7 +71,8 @@ The bytes of `docs/ikarita/.gitattributes` are these three lines:
 ## Which files are files of ikarita
 
 A file in `docs/ikarita/` is a **file of ikarita** when each folder from
-`docs/ikarita` down to it is a real folder (not a symbolic link), and:
+`docs/ikarita` down to it is a real folder (not a symbolic link) that
+holds no `.git` (it is not another git repository), and:
 
 - its name ends in `.md`, its first line is `---`, and one line before the
   next line `---` starts with `x-ikarita-format:`; or
@@ -99,7 +100,16 @@ it computed the map files, `map` does these steps:
 
 1. When `docs` or `docs/ikarita` exists and is a file or a symbolic link,
    stop with `map-folder-blocked` and its text for that path and kind
-   (10d). Write nothing.
+   (10d). Write nothing. The same when `docs` or `docs/ikarita` is
+   **another git repository**: an entry named `.git` (a file, a folder or
+   a symbolic link) is in it, or the index has a gitlink (mode `160000`,
+   a submodule, also one that is not checked out) at its path. The map
+   belongs to the repository that the command runs in; in another
+   repository it could not be committed. The same, with the text for a
+   folder inside the map folder, when a folder in or below
+   `docs/ikarita/` holds `.git` (on the disk, also what git ignores) or
+   is a gitlink of the index: the tool never writes, deletes or removes a
+   folder in or below a folder that holds `.git`.
 2. For each map file, on the disk: when a foreign file, a symbolic link
    or a folder is at its path, or a file or a symbolic link where its path
    needs a folder, stop with an error that names that path. Write nothing.
@@ -116,6 +126,9 @@ it computed the map files, `map` does these steps:
    path from the root.
 6. Remove each empty folder inside `docs/ikarita/`, the deepest first; not
    `docs/ikarita/` itself. Never touch a file or a folder outside it.
+   The walks of the folder (the temporary files, the empty folders) never
+   follow a symbolic link and never enter a folder named `.git`, in any
+   letter case.
 
 When the hook runs `map`, it adds to the index only the paths of the map
 files that step 3 wrote and of the files of ikarita that step 4 deleted:

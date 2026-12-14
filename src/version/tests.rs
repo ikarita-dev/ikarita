@@ -97,6 +97,16 @@ fn a_key_that_cannot_be_read_exactly_is_unreadable() {
         one("x-ikarita-version: \"0.0\\.1\""),
         one("x-ikarita-version:"),
         one("x-ikarita-version: >"),
+        // The key anywhere in the line, in any letter case of its ASCII
+        // letters (10b, step 2).
+        one("meta: { x-ikarita-version: \"9.0.0\" }"),
+        one("{ x-ikarita-version: \"9.0.0\" }"),
+        one("X-IKARITA-VERSION: \"9.0.0\""),
+        one("X-Ikarita-Version: \"0.1.0\""),
+        one("? x-ikarita-version"),
+        one("x-ikarita-versions: \"9.9.9\""),
+        one("y-x-ikarita-version: \"9.9.9\""),
+        one("description: \"see x-ikarita-version\""),
         (
             "x-ikarita-version: \"0.0.1\"\nx-ikarita-version: \"9.9.9\"".to_owned(),
             vec![
@@ -123,11 +133,10 @@ fn a_key_that_cannot_be_read_exactly_is_unreadable() {
             "x-ikarita-version: '0.1.0'"
         )]))
     );
-    // Other keys are not the key.
-    for lines in [
-        "x-ikarita-versions: \"9.9.9\"",
-        "y-x-ikarita-version: \"9.9.9\"",
-    ] {
-        assert_eq!(readme_version(&header(lines)), None, "{lines}");
-    }
+    // A key written with YAML escapes is out of scope (10b, step 2):
+    // the line does not hold the text of the key.
+    let escaped = "\"x-ikarita-versi\\u006fn\": \"9.9.9\"";
+    assert_eq!(readme_version(&header(escaped)), None);
+    // A line with no text of the key is not the key.
+    assert_eq!(readme_version(&header("x-ikarita-format: \"1\"")), None);
 }

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:02:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T18:17:38+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -33,11 +33,18 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
    tool, stop with `tool-older`, exit 2. Nothing is written. When it is
    older, the map gets the version of the tool, and the CI job file too
    (the note `version-raised`). The tool reads the version exactly only
-   from one header line `x-ikarita-version: "<version>"`. When the header
+   from one header line `x-ikarita-version: "<version>"`. A header line
+   **has the key** when it contains the text `x-ikarita-version`
+   anywhere, with ASCII letters compared without case. When a header line
    has the key in any other form (single quotes, no quotes, a comment
    after the value, a space before `:`, a quoted or indented key, a block
-   scalar, or the key two times), stop with `version-unreadable`, exit 2,
-   with each line of the key as written and its number. Nothing is
+   scalar, a flow mapping such as `meta: { x-ikarita-version: "9.0.0" }`,
+   a complex key `? x-ikarita-version`, other letter case such as
+   `X-IKARITA-VERSION`, a longer key such as `x-ikarita-versions`, or the
+   key two times), stop with `version-unreadable`, exit 2, with each line
+   that has the key, as written, and its number. The tool does not read
+   YAML: a key written with YAML escapes (`"x-ikarita-versi\u006fn"`) is
+   out of scope and is not found. Nothing is
    written: `map` never writes its own version over a version that it
    cannot read, and an install does not repair it; the person writes the
    one exact line. A version that the line gives exactly and that does
@@ -62,7 +69,10 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
    deleted; `map` and `check` give the warning `map-file-case` for it,
    with the `git mv -f` that repairs the index. The checks 1
    and 2 of the safety rule of `09a` stop the command with
-   `map-folder-blocked`, exit 2, before any write.
+   `map-folder-blocked`, exit 2, before any write and any delete, also
+   with `--dry-run` and `--json`: also another git repository (a
+   submodule or a nested repository) at `docs`, at `docs/ikarita` or
+   inside it.
 6. With `--dry-run`, stop here and print. The command writes nothing: no
    page, no hook, no setting, no index.
 7. Write the folder: the steps 3 to 6 of the safety rule of `09a`, with
@@ -182,6 +192,13 @@ Compares the committed map with the map that the code gives (D57, D68).
    the same.
 5. Exit 0 when each map file is the same and no file is in a group. Else
    exit 1.
+
+`check` has no check 1 or 2 of the safety rule and never stops with
+`map-folder-blocked`. When `docs` or `docs/ikarita` is a symbolic link
+or another git repository, no file there is a file of ikarita (`09a`):
+`check` prints that the repository has no map yet, or puts each such
+file in `foreign`, and exits 1. A file under a symbolic link or in
+another git repository inside `docs/ikarita/` is in `foreign` too.
 
 `check` writes nothing in the working folder and never changes the index.
 It reads no git history, so a CI job with only the last commit can run it

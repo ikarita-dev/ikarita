@@ -241,6 +241,14 @@ fn a_version_line_that_cannot_be_read_exactly_is_unreadable() {
         one("x-ikarita-version: 9.9.9"),
         one("x-ikarita-version: \"9.9.9\" # a comment"),
         one("x-ikarita-version : \"9.9.9\""),
+        // The key anywhere in a line, in any letter case (10b, step 2).
+        one("meta: { x-ikarita-version: \"9.0.0\" }"),
+        one("{ x-ikarita-version: \"9.0.0\" }"),
+        one("X-IKARITA-VERSION: \"9.0.0\""),
+        (
+            "? x-ikarita-version\n: \"9.0.0\"".to_owned(),
+            "line 6 is ? x-ikarita-version".to_owned(),
+        ),
         (
             format!("{version}\nx-ikarita-version: \"9.9.9\""),
             format!("line 6 is {version} and line 7 is x-ikarita-version: \"9.9.9\""),

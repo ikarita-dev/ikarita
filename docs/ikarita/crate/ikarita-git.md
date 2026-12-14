@@ -58,11 +58,12 @@ flowchart TB
 
 ## Inside
 
-This level has 2 parts inside, 0 related parts outside and 0 relations.
+This level has 3 parts inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
   subgraph crate__ikarita_git ["crate ikarita-git · library"]
+    crate__ikarita_git__gitlinks["module gitlinks"]
     crate__ikarita_git__ignore["module ignore"]
     crate__ikarita_git__version["module version"]
   end
@@ -72,5 +73,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-git::gitlinks`](ikarita-git/gitlinks.md) · The gitlinks of the index (`git ls-files --stage`), for the safety rule of the map folder (09a, step 1): a submodule at a path, also one that is not checked out, whose folder is empty. · uses 0, used by 0
 - [module `ikarita-git::ignore`](ikarita-git/ignore.md) · Which paths git ignores (`git check-ignore`), for the warning `map-folder-ignored` (10d). · uses 0, used by 0
 - [module `ikarita-git::version`](ikarita-git/version.md) · The version of git (10a): the first three numbers after `git version `, and the oldest version that the tool needs. · uses 0, used by 0
