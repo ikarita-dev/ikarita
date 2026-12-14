@@ -48,7 +48,7 @@ flowchart TB
 
 ## Inside
 
-This level has 7 parts inside, 1 related part outside and 16 relations.
+This level has 8 parts inside, 1 related part outside and 19 relations.
 
 ```mermaid
 flowchart TB
@@ -61,12 +61,14 @@ flowchart TB
     crate__xtask__git["module git"]
     crate__xtask__lines["module lines"]
     crate__xtask__name["module name"]
+    crate__xtask__readme["module readme"]
   end
   crate__xtask__ci -.-> crate__ikarita_model
   crate__xtask__ci -.-> crate__xtask__error
   crate__xtask__ci -.-> crate__xtask__git
   crate__xtask__ci -.-> crate__xtask__lines
   crate__xtask__ci -.-> crate__xtask__name
+  crate__xtask__ci -.-> crate__xtask__readme
   crate__xtask__exceptions -.-> crate__xtask__error
   crate__xtask__files -.-> crate__xtask__error
   crate__xtask__files -.-> crate__xtask__git
@@ -78,6 +80,8 @@ flowchart TB
   crate__xtask__name -.-> crate__xtask__error
   crate__xtask__name -.-> crate__xtask__files
   crate__xtask__name -.-> crate__xtask__git
+  crate__xtask__readme -.-> crate__xtask__error
+  crate__xtask__readme -.-> crate__xtask__git
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -85,7 +89,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `xtask::ci`](xtask/ci.md) · The task `ci`: runs on this computer the steps of the jobs `lint` and `test` of `.github/workflows/ci.yml` (16b), in their order, and stops at the first step that fails. · uses 5, used by 0
+- [module `xtask::ci`](xtask/ci.md) · The task `ci`: runs on this computer the steps of the jobs `lint` and `test` of `.github/workflows/ci.yml` (16b), in their order, and stops at the first step that fails. · uses 6, used by 0
 
 ### Row 2
 
@@ -94,7 +98,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `xtask::error`](xtask/error.md) · The errors of the tasks. · uses 0, used by 5
+- [module `xtask::error`](xtask/error.md) · The errors of the tasks. · uses 0, used by 6
 - [module `xtask::exceptions`](xtask/exceptions.md) · The exceptions file of the line rule, `xtask/line-exceptions.toml` (16a, D119). · uses 1, used by 1
 - [module `xtask::files`](xtask/files.md) · The files of the code: each regular file that git tracks with an extension of the code, except the files that 16a leaves out. · uses 2, used by 2
-- [module `xtask::git`](xtask/git.md) · The environment of each git call of the tasks. · uses 0, used by 4
+- [module `xtask::git`](xtask/git.md) · The environment of each git call of the tasks. · uses 0, used by 5
+- [module `xtask::readme`](xtask/readme.md) · The task `readme` (16a, D159): `crates-io.md`, the page of the crate on crates.io, is `README.md` without its front matter. · uses 2, used by 1

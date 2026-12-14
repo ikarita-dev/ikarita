@@ -29,6 +29,7 @@ None.
 - [module `xtask::git`](git.md) · approximate · `use` line, path in the code · [`xtask/src/ci.rs:16`](../../../../xtask/src/ci.rs#L16)
 - [module `xtask::lines`](lines.md) · approximate · `use` line · [`xtask/src/ci.rs:17`](../../../../xtask/src/ci.rs#L17)
 - [module `xtask::name`](name.md) · approximate · `use` line · [`xtask/src/ci.rs:17`](../../../../xtask/src/ci.rs#L17)
+- [module `xtask::readme`](readme.md) · approximate · `use` line · [`xtask/src/ci.rs:17`](../../../../xtask/src/ci.rs#L17)
 
 Indirect: 2 more parts, through the parts above.
 
@@ -38,19 +39,4 @@ None at this level.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__xtask__ci["module ci"]:::this
-  crate__xtask__error["module error"]
-  crate__xtask__git["module git"]
-  crate__xtask__lines["module lines"]
-  crate__xtask__name["module name"]
-  crate__xtask__ci -.-> crate__ikarita_model
-  crate__xtask__ci -.-> crate__xtask__error
-  crate__xtask__ci -.-> crate__xtask__git
-  crate__xtask__ci -.-> crate__xtask__lines
-  crate__xtask__ci -.-> crate__xtask__name
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
