@@ -55,6 +55,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         crate::walk::NO_FILE,
         crate::walk::SECOND_ITEM,
         crate::parts::SYNTAX_ERROR,
+        crate::parts::OVER_A_LIMIT,
         crate::patterns::axum::NOT_LITERAL,
         crate::patterns::axum::UNREADABLE,
         crate::patterns::clap::walk::NOT_FOUND,

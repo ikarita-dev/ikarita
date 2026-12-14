@@ -3,7 +3,8 @@
 //! hostile file under 8 MiB can still need more stack than the thread has.
 //! The reader reads the tokens first, with a stack of its own, and counts
 //! each nesting that can make `syn` recurse. A file over the limit counts
-//! as a file with a syntax error.
+//! as a file with a syntax error, with an entry of its own: a file that a
+//! limit refuses.
 //!
 //! The count is **monotone**: it never goes down on a guess about the
 //! grammar. The count at a token is the sum, over the open groups `()`

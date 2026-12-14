@@ -64,6 +64,9 @@ pub(crate) struct Walker<'a> {
     pub test_files: BTreeSet<String>,
     /// The walked files that are not test files and have a syntax error.
     pub syntax_errors: BTreeSet<String>,
+    /// The walked files that are not test files and that a limit refused
+    /// (04b, "A file that the reader does not parse").
+    pub refused: BTreeSet<String>,
     pub not_looked_for: Vec<NotLookedFor>,
     /// The scopes of the last target, in the order of the walk; the
     /// caller takes them after each target.
@@ -117,9 +120,20 @@ impl<'a> Walker<'a> {
             sources,
             test_files: BTreeSet::new(),
             syntax_errors: BTreeSet::new(),
+            refused: BTreeSet::new(),
             not_looked_for: Vec::new(),
             scopes: Vec::new(),
             ids: ModuleIds::default(),
+        }
+    }
+
+    /// Notes a file that gives no fact from its content: a file that a
+    /// limit refused, or a file with a syntax error.
+    fn not_read(&mut self, file: &str, source: &SourceFile) {
+        if source.refused {
+            self.refused.insert(file.to_owned());
+        } else if source.syntax_error {
+            self.syntax_errors.insert(file.to_owned());
         }
     }
 
@@ -135,9 +149,7 @@ impl<'a> Walker<'a> {
     /// the steps of 04b.
     pub(crate) fn target(&mut self, root: &str) -> Vec<Occurrence> {
         let source = self.sources.get(root);
-        if source.syntax_error {
-            self.syntax_errors.insert(root.to_owned());
-        }
+        self.not_read(root, &source);
         self.scope(ROOT, root, &source.code);
         let mut walked: HashSet<String> = HashSet::from([root.to_owned()]);
         let mut chain: Vec<String> = vec![root.to_owned()];
@@ -286,8 +298,8 @@ impl<'a> Walker<'a> {
             }
             return None;
         }
-        if source.syntax_error && !test {
-            self.syntax_errors.insert(file.clone());
+        if !test {
+            self.not_read(&file, &source);
         }
         if !test {
             self.scope(module, &file, &source.code);

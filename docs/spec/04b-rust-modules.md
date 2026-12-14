@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:49:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:51:58+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -150,8 +150,8 @@ come from the first target, in the order of the targets, that gives one.
   part" below).
 - **A file that does not parse:** see the next section.
 - **A file larger than 8 MiB:** the reader does not parse it and does not
-  scan its tokens. It counts as a file with a syntax error (next
-  section), with no module from it.
+  scan its tokens. It is a **file that a limit refuses** (below), with no
+  module from it.
 - **A file over a limit of depth:** before the parse, the reader reads
   the tokens with `proc-macro2`, with a stack of its own, and counts at
   each token the nestings that can make `syn` recurse. The count is
@@ -195,9 +195,9 @@ come from the first target, in the order of the targets, that gives one.
   tokens, also each character of a joined operator and each part of a
   lifetime. A file whose count passes the limit, or that has more than
   **2 000 000** tokens (`syn` needs about 120 bytes for each token; the
-  largest real file has 1 313 128), counts as a file with a syntax error
-  (next section); the token scan of its modules still runs, on the same
-  tokens, and does not read an attribute whose count passes the limit.
+  largest real file has 1 313 128), is a **file that a limit refuses**;
+  the token scan of its modules still runs, on the same tokens, and does
+  not read an attribute whose count passes the limit.
   The reader parses and walks on a thread with a stack of **1 GiB**, and
   the limit is **20 000** in each build: the debug build (and the tests)
   optimizes `syn`, `proc-macro2` and the reader (`opt-level = 3` in the
@@ -233,6 +233,12 @@ When `syn` cannot parse a file (a syntax error), the reader does not stop
 4. In both cases the reader adds the entry `files with a syntax error`,
    with the place of the file and a null line. A test file (see "Test
    modules") gives no entry: the reader gives no fact from it.
+
+A **file that a limit refuses** (larger than 8 MiB, more than 2 000 000
+tokens, or a count of the guard over its limit) counts as a file with a
+syntax error by the steps above, except its entry: the file may be valid
+Rust, so the reader adds the entry `files too large or too deeply nested to read`, with the place of the file and a
+null line, and not `files with a syntax error`. A test file gives no entry.
 
 A `mod x;` that the token scan finds has no doc comment from its item: its
 description comes only from the inner doc attributes of its file.

@@ -1,3 +1,4 @@
+use crate::guard::DEPTH;
 use ikarita_model::Text;
 
 use super::*;
@@ -336,4 +337,28 @@ fn a_chain_of_path_files_stops_making_parts_at_the_deepest_level() {
             place: Some(Place::line("src/m63.rs", 2)),
         }]
     );
+}
+
+#[test]
+fn a_file_that_a_limit_refuses_is_not_a_file_with_a_syntax_error() {
+    // Second audit, item 3: the entry of a file that a limit refuses says
+    // so; a file with a syntax error keeps its own entry.
+    let files: BTreeSet<String> = ["src/lib.rs", "src/deep.rs", "src/large.rs", "src/broken.rs"]
+        .iter()
+        .map(|path| (*path).to_owned())
+        .collect();
+    let deep = format!("fn f() {{ let x = {}a; }}\n", "!".repeat(DEPTH + 1));
+    let large = format!("fn f() {{}}\n{}", " ".repeat(crate::source::LIMIT));
+    let mut sources = Sources::from_texts(&[
+        ("src/lib.rs", "mod deep;\nmod large;\nmod broken;\n"),
+        ("src/deep.rs", &deep),
+        ("src/large.rs", &large),
+        ("src/broken.rs", "fn f() { let = ; }\n"),
+    ]);
+    let mut walker = Walker::new(&files, &mut sources);
+    walker.target("src/lib.rs");
+    let errors: Vec<&str> = walker.syntax_errors.iter().map(String::as_str).collect();
+    assert_eq!(errors, ["src/broken.rs"]);
+    let refused: Vec<&str> = walker.refused.iter().map(String::as_str).collect();
+    assert_eq!(refused, ["src/deep.rs", "src/large.rs"]);
 }

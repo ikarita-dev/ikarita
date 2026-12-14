@@ -7,14 +7,16 @@ use crate::guard::too_deep;
 use crate::source::LIMIT;
 
 /// Walks one root file on the large stack: the number of occurrences, and
-/// true when the file counts as a file with a syntax error.
+/// true when the file gives no fact: a limit refused it, or it has a
+/// syntax error.
 fn walk_on_large_stack(text: String) -> (usize, bool) {
     ikarita_model::on_large_stack("test", crate::stack::STACK, move || {
         let files = BTreeSet::from(["src/lib.rs".to_owned()]);
         let mut sources = Sources::from_texts(&[("src/lib.rs", text.as_str())]);
         let mut walker = Walker::new(&files, &mut sources);
         let found = walker.target("src/lib.rs").len();
-        (found, !walker.syntax_errors.is_empty())
+        let not_read = !walker.syntax_errors.is_empty() || !walker.refused.is_empty();
+        (found, not_read)
     })
     .expect("the thread starts")
 }

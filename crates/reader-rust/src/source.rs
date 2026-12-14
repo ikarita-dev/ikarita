@@ -19,8 +19,12 @@ use crate::{guard, scan};
 /// One Rust file.
 #[derive(Debug, Default)]
 pub(crate) struct SourceFile {
-    /// True when `syn` cannot parse the file, or it is not UTF-8 (04b).
+    /// True when the file gives no fact from its content: `syn` cannot
+    /// parse it, it is not UTF-8, or a limit refused it (04b).
     pub syntax_error: bool,
+    /// True when a limit refused the file: its size, its tokens or its
+    /// depth (04b, "A file that the reader does not parse").
+    pub refused: bool,
     /// The inner doc attributes at the top of the file; empty for a file
     /// with a syntax error, so that it gives no description.
     pub inner_docs: Vec<DocValue>,
@@ -166,7 +170,7 @@ impl Sources {
         let full = self.root.join(path);
         let too_large = std::fs::metadata(&full).is_ok_and(|data| data.len() > LIMIT as u64);
         let parsed = if too_large {
-            broken()
+            refused()
         } else {
             parse_full(&std::fs::read(&full).unwrap_or_default())
         };
@@ -196,7 +200,7 @@ impl Sources {
 }
 
 /// The largest Rust file that the reader parses: a larger file counts as
-/// a file with a syntax error, with no token scan (04b).
+/// a file that a limit refuses, with no token scan (04b).
 pub(crate) const LIMIT: usize = 8 << 20;
 
 /// Parses the bytes of one Rust file.
@@ -214,10 +218,20 @@ fn broken() -> (SourceFile, Option<syn::File>) {
     (file, None)
 }
 
+/// A file that a limit refused, with no module.
+fn refused() -> (SourceFile, Option<syn::File>) {
+    let file = SourceFile {
+        syntax_error: true,
+        refused: true,
+        ..SourceFile::default()
+    };
+    (file, None)
+}
+
 /// Parses the bytes of one Rust file, and gives its syntax tree too.
 pub(crate) fn parse_full(bytes: &[u8]) -> (SourceFile, Option<syn::File>) {
     if bytes.len() > LIMIT {
-        return broken();
+        return refused();
     }
     let Ok(text) = std::str::from_utf8(bytes) else {
         return broken();
@@ -236,6 +250,7 @@ pub(crate) fn parse_full(bytes: &[u8]) -> (SourceFile, Option<syn::File>) {
     if checked.passed {
         let made = SourceFile {
             syntax_error: true,
+            refused: true,
             items: scan::mod_items_of(read.into_iter().chain(rest)),
             ..SourceFile::default()
         };
@@ -251,6 +266,7 @@ pub(crate) fn parse_full(bytes: &[u8]) -> (SourceFile, Option<syn::File>) {
                 items: items_of(&file.items),
                 code: Rc::new(scope_code(&file.items, true)),
                 tokens: checked.tokens,
+                refused: false,
             };
             (made, Some(file))
         }

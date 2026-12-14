@@ -68,6 +68,7 @@ fn package(module: &Module, short: &str, doc: Option<Text>) -> ReadPackage {
         import_path: String::new(),
         content: Vec::new(),
         broken: Vec::new(),
+        refused: Vec::new(),
         second: Vec::new(),
         pattern_entries: Vec::new(),
     }
@@ -161,4 +162,16 @@ fn a_file_whose_tree_is_not_kept_is_parsed_again_for_the_patterns() {
     assert_eq!(syntax.names(|path| path == "net/http"), ["http"]);
     let missing = GoSource::on_disk(main.to_owned(), Vec::new(), root.join("missing.go"));
     assert!(missing.syntax().is_none());
+}
+
+#[test]
+fn a_file_that_a_limit_refuses_is_not_a_broken_file() {
+    let mut parser = GoParser::new().expect("the grammar loads");
+    let mut files = Files::default();
+    files.add(&mut parser, "a", "a/big.go", None, PathBuf::new());
+    let text = b"package a\n\nfunc f( {\n".to_vec();
+    let read = Some((text, 10));
+    files.add(&mut parser, "a", "a/broken.go", read, PathBuf::new());
+    assert_eq!(files.refused, ["a/big.go"]);
+    assert_eq!(files.broken, ["a/broken.go"]);
 }

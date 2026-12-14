@@ -121,8 +121,10 @@ fn a_go_file_larger_than_8_mib_does_not_parse() {
         repo.write_bytes("g.go", &go_file(size));
         repo.commit_all();
         let readme = mapped(&repo);
-        let entry = "- files with a syntax error\n  - [`g.go`](../../g.go)";
+        // A file that a limit refuses has an entry of its own (05a).
+        let entry = "- files too large or too deeply nested to read\n  - [`g.go`](../../g.go)";
         assert_eq!(readme.contains(entry), !parses, "{size}: {readme}");
+        assert!(!readme.contains("files with a syntax error"), "{readme}");
     }
 }
 
@@ -142,8 +144,9 @@ fn a_go_file_with_too_many_tokens_does_not_parse() {
         repo.write("g.go", &text);
         repo.commit_all();
         let readme = mapped(&repo);
-        let entry = "- files with a syntax error\n  - [`g.go`](../../g.go)";
+        let entry = "- files too large or too deeply nested to read\n  - [`g.go`](../../g.go)";
         assert_eq!(readme.contains(entry), !parses, "{count}: {readme}");
+        assert!(!readme.contains("files with a syntax error"), "{readme}");
     }
 }
 
@@ -228,4 +231,23 @@ fn a_toolchain_that_is_not_installed_is_named() {
          nightly-2001-01-01. Run the command again; if it fails again, run \"cargo metadata\" \
          in that folder to see why.",
     );
+}
+
+#[test]
+fn a_rust_file_that_a_limit_refuses_is_not_a_file_with_a_syntax_error() {
+    // Second audit, item 3: valid Rust over the limit of depth of the
+    // guard, and a file with a real syntax error, each with its entry.
+    let repo = TestRepo::new();
+    repo.write("Cargo.toml", PACKAGE);
+    repo.write("src/lib.rs", "//! The victim.\nmod deep;\nmod broken;\n");
+    let deep = format!("pub fn f() -> bool {{ {}true }}\n", "!".repeat(20_001));
+    repo.write("src/deep.rs", &deep);
+    repo.write("src/broken.rs", "fn f( {}\n");
+    repo.commit_all();
+    let readme = mapped(&repo);
+    let refused =
+        "- files too large or too deeply nested to read\n  - [`src/deep.rs`](../../src/deep.rs)";
+    let broken = "- files with a syntax error\n  - [`src/broken.rs`](../../src/broken.rs)\n";
+    assert!(readme.contains(refused), "{readme}");
+    assert!(readme.contains(broken), "{readme}");
 }

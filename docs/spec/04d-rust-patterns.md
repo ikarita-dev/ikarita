@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: entry-point patterns"
 description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:23:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:51:58+09:00" }
 ---
 
 This file is the fourth of four files on the Rust reader. It specifies the
@@ -296,7 +296,10 @@ case" is given one time for each place.
   reader also gives the entry `files with a syntax error` of
   [the content of a part](/spec/02b-part-content.md), with the place of
   the file and a null line (see
-  [the modules](/spec/04b-rust-modules.md)).
+  [the modules](/spec/04b-rust-modules.md)). For each file that a limit
+  refuses (its size, its tokens or its depth), except a test file, it
+  gives instead the entry `files too large or too deeply nested to read`, with the place of the file and a null
+  line.
 
 # Decisions covered
 

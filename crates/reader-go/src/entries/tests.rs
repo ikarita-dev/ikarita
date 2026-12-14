@@ -1,6 +1,6 @@
 use ikarita_model::{Folder, Kind, NotLookedFor, PartFact, Place, StableName};
 
-use super::entries;
+use super::{OVER_A_LIMIT, SYNTAX_ERROR, entries, not_looked_for_texts};
 use crate::modules::Module;
 use crate::package::ReadPackage;
 use crate::parse::{GoFile, Import};
@@ -42,6 +42,7 @@ fn package(folder: &str, imports: &[&str], broken: &[&str], second: &[&str]) -> 
         import_path: String::new(),
         content: vec![("x.go".to_owned(), file)],
         broken: texts(broken),
+        refused: Vec::new(),
         second: texts(second),
         pattern_entries: Vec::new(),
     }
@@ -151,4 +152,18 @@ fn a_folder_that_go_refuses_gives_its_own_entry_and_not_the_entry_of_build_const
             Some("sp ace/a.go".to_owned())
         )]
     );
+}
+
+#[test]
+fn a_file_that_a_limit_refuses_gives_its_own_entry() {
+    // Second audit, item 3: not the entry of a syntax error.
+    let mut big = package("c", &[], &["c/broken.go"], &[]);
+    big.refused = vec!["c/big.go".to_owned()];
+    let list = entries(&[], &[module(".")], &[big]);
+    let found = texts(&list);
+    let place = |path: &str| Some(path.to_owned());
+    assert!(found.contains(&(OVER_A_LIMIT.to_owned(), place("c/big.go"))));
+    assert!(found.contains(&(SYNTAX_ERROR.to_owned(), place("c/broken.go"))));
+    assert!(!found.contains(&(SYNTAX_ERROR.to_owned(), place("c/big.go"))));
+    assert!(not_looked_for_texts().contains(&OVER_A_LIMIT.to_owned()));
 }

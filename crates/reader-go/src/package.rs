@@ -50,6 +50,8 @@ pub(crate) struct ReadPackage {
     pub content: Vec<(String, GoFile)>,
     /// The built files that do not parse.
     pub broken: Vec<String>,
+    /// The built files that a limit refused (05a).
+    pub refused: Vec<String>,
     /// The built files whose package clause has a different name.
     pub second: Vec<String>,
     /// The entries of the cases that a pattern cannot read (05c).
@@ -64,6 +66,8 @@ pub(crate) struct Files {
     /// The same files, for the patterns.
     pub sources: Vec<GoSource>,
     pub broken: Vec<String>,
+    /// The files that a limit refused: their size or their tokens.
+    pub refused: Vec<String>,
     pub second: Vec<String>,
     /// The tokens of the kept syntax trees: at most `patterns::KEEP`.
     pub kept: usize,
@@ -81,7 +85,7 @@ impl Files {
         full: PathBuf,
     ) {
         let Some((bytes, count)) = read else {
-            self.broken.push(path.to_owned());
+            self.refused.push(path.to_owned());
             return;
         };
         match parser.parse_with_tree(&bytes) {
@@ -129,6 +133,7 @@ pub(crate) fn read_package(
         content,
         sources,
         broken,
+        refused,
         second,
         kept: _,
     } = files;
@@ -177,6 +182,7 @@ pub(crate) fn read_package(
         import_path,
         content,
         broken,
+        refused,
         second,
         pattern_entries,
     })

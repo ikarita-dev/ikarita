@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:45:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:51:58+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -290,7 +290,9 @@ A built file that does not parse (see the reader boundary):
    the file lists that `go list -e` still gives;
 2. gives no relation, no tag, no entry point and no description;
 3. gives the entry `files with a syntax error` with the place of the file
-   and a null line (D46).
+   and a null line (D46); a file that a limit refuses (larger than 8 MiB,
+   or more than 2 000 000 tokens) may be valid Go, so it gives instead the
+   entry `files too large or too deeply nested to read`, with the place of the file and a null line.
 
 A package whose built files all do not parse is still a part, with no
 description and the `code` of its first built file.
