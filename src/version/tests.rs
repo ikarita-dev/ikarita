@@ -31,6 +31,8 @@ fn a_version_is_semver() {
         "1.0.0-x-y-z.--",
         "1.0.0-0.3.7",
         "1.0.0-alpha0.valid",
+        "1.2.0-18446744073709551616",
+        "1.2.0-alpha.99999999999999999999999999999999999999",
         "1.0.0+0.build.1-rc.10000aaa-kk-0.1",
         "18446744073709551615.0.0",
     ] {
@@ -62,7 +64,6 @@ fn the_forms_that_do_not_parse() {
         "0.1.0-alpha..1",
         "0.1.0-alpha.01",
         "0.1.0-00",
-        "0.1.0-18446744073709551616",
         "0.1.0-alpha_1",
         "0.1.0-alpha+",
         "0.1.0+build.",
@@ -112,6 +113,28 @@ fn versions_compare_by_semver_11() {
     assert!(version("0.1.0-alpha.1") < version("0.1.0"));
     assert!(version("0.1.0-alpha.1") < version("0.1.0-alpha.2"));
     assert!(version("0.1.0-alpha.9") < version("0.1.0-alpha.10"));
+    // A numeric identifier has no limit of size: it compares by its
+    // length, then by its bytes.
+    let large = [
+        "1.2.0-9",
+        "1.2.0-18446744073709551615",
+        "1.2.0-18446744073709551616",
+        "1.2.0-100000000000000000000000000000000000000",
+        "1.2.0-100000000000000000000000000000000000001",
+        "1.2.0-0a",
+    ];
+    for pair in large.windows(2) {
+        assert!(
+            version(pair[0]) < version(pair[1]),
+            "{} < {}",
+            pair[0],
+            pair[1]
+        );
+    }
+    assert_eq!(
+        version("1.2.0-18446744073709551616"),
+        version("1.2.0-18446744073709551616+build")
+    );
     // Text in ASCII order: upper case before lower case, `-` before digits.
     assert!(version("1.0.0-Beta") < version("1.0.0-alpha"));
     assert!(version("1.0.0--") < version("1.0.0-0a"));

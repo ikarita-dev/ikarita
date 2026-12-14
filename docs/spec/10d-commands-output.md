@@ -4,20 +4,21 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:42:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:49:53+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
 result of `map`, `check`, `open` and `skill`, and the table of all
-messages. The tests are in [The commands: tests](/spec/10e-commands-tests.md). The form of each JSON document (one object
-with one key, the error object, `warnings`, the bytes) is in
-[The commands: the common rules](/spec/10a-commands.md). The results of
-`share`, `share --list` and `unshare` are in
+messages. The tests are in [The commands: tests](/spec/10e-commands-tests.md).
+The form of each JSON document (one object with one key, the error
+object, `warnings`, the bytes) is in [The commands: the common rules](/spec/10a-commands.md).
+The results of `share`, `share --list` and `unshare` are in
 [Sharing: the commands](/spec/14c-share-commands.md).
 
 # The JSON results
 
-Each listing gives the keys in their order. The examples are the bytes, shortened only where `…` stands.
+Each listing gives the keys in their order. The examples are the bytes,
+shortened only where `…` stands.
 
 ## map
 
@@ -163,16 +164,15 @@ with `--print`. `message` is null when `result` is not `refused` or
 # The messages
 
 In the tables with the columns "Reason" and "Repair", the line on
-standard error is `ikarita: <reason>. <repair>`. In the other tables, the
-column "Text" is the whole line. The JSON `message` is the same text
+standard error is `ikarita: <reason>. <repair>`. In the other tables,
+the column "Text" is the whole line. The JSON `message` is the same text
 without `ikarita: `. Each text that names a command writes it in double
 quotes. A hook prints its failure in one form ("The messages of the
-hook").
-Values in `<…>` are filled in. "Detail" means
-the detail lines of the common rules. The exit code of each error is 2; a
-warning and a note change no exit code. Each line of a warning or a note
-is one item of `warnings` in the JSON result, with its code (`10a`).
-Paths are from the root, except the absolute paths of `10a`.
+hook"). Values in `<…>` are filled in. "Detail" means the detail lines
+of the common rules. The exit code of each error is 2; a warning and a
+note change no exit code. Each line of a warning or a note is one item
+of `warnings` in the JSON result, with its code (`10a`). Paths are from
+the root, except the absolute paths of `10a`.
 
 ## The common errors
 

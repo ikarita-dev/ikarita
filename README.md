@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha: map and check work."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:33:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:49:21+09:00" }
 ---
 
 # ikarita
@@ -25,10 +25,8 @@ interactive page and sharing come later.
 
 ## Install
 
-After the first publish:
-
 ```sh
-cargo install ikarita --version 0.1.0-alpha.1
+cargo install ikarita --locked --version 0.1.0-alpha.1
 ```
 
 ikarita needs git 2.31 or later. For a Rust repository it needs `cargo`;
@@ -65,6 +63,10 @@ This alpha has these known limits:
 
 Each limit is an open issue in
 [docs/issues](https://github.com/ikarita-dev/ikarita/tree/main/docs/issues).
+
+A map that a build of ikarita 0.1.0 from source made needs that build
+until ikarita 0.1.0 is published, because this alpha is older and does
+not write over it.
 
 ## The spec
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the CI job, the versions and the tests"
 description: "Specifies the CI job file for GitHub Actions, the versions of a map and the rule that a map never goes back to an older tool, the local files of the tool in a clone, and the tests of freshness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:33:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:50:13+09:00" }
 ---
 
 This file specifies the CI job file that the first map writes (D68, D70),
@@ -113,7 +113,9 @@ file for other hosts is after v0 (D107).
   optional `-<pre-release>` (for example `0.1.0-alpha.1`) and an optional
   `+<build>`. Two versions compare by the rules of SemVer 2.0 §11, so a
   pre-release is lower than its release, and the build part has no
-  effect on the order. The tool
+  effect on the order. The one limit of size: each of `MAJOR`, `MINOR`
+  and `PATCH` is at most 18446744073709551615 (2^64 − 1); a numeric
+  identifier of the pre-release has no limit. The tool
   reads the version only from that one line, with double quotes and
   nothing else on it; a key in any other form stops `map`, `check` and
   the hook with `version-unreadable` (`10b`, `map`, step 2), and nothing

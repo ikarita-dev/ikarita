@@ -20,8 +20,29 @@ pub struct Version {
 /// the order that `derive` gives.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 enum Identifier {
-    Number(u64),
+    Number(Digits),
     Text(String),
+}
+
+/// The digits of a numeric identifier, with no leading zero and no limit
+/// of size (SemVer 2.0 sets none): a shorter number is lower, and two
+/// numbers of the same length compare by their bytes.
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct Digits(String);
+
+impl Ord for Digits {
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.0
+            .len()
+            .cmp(&other.0.len())
+            .then_with(|| self.0.cmp(&other.0))
+    }
+}
+
+impl PartialOrd for Digits {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
 }
 
 impl Version {
@@ -30,7 +51,8 @@ impl Version {
     /// pre-release identifiers, then an optional `+` and build
     /// identifiers. An identifier is not empty and has only `[0-9A-Za-z-]`;
     /// a number (and a pre-release identifier of digits only) has no
-    /// leading zero and fits in 64 bits.
+    /// leading zero. The three numbers of the core fit in 64 bits; a
+    /// numeric pre-release identifier has no limit of size.
     #[must_use]
     pub fn parse(text: &str) -> Option<Version> {
         let (text, build) = match text.split_once('+') {
@@ -101,13 +123,17 @@ fn is_identifier(text: &str) -> bool {
             .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
 }
 
-/// A number with no leading zero that fits in 64 bits.
+/// True when the text has digits only, and no leading zero.
+fn is_number(text: &str) -> bool {
+    !text.is_empty()
+        && text.bytes().all(|byte| byte.is_ascii_digit())
+        && (text.len() == 1 || !text.starts_with('0'))
+}
+
+/// A number of the core: no leading zero, and it fits in 64 bits (the one
+/// limit of size, as in the `semver` crate; 11c).
 fn parse_number(text: &str) -> Option<u64> {
-    let digits = !text.is_empty() && text.bytes().all(|byte| byte.is_ascii_digit());
-    if !digits || (text.len() > 1 && text.starts_with('0')) {
-        return None;
-    }
-    text.parse().ok()
+    is_number(text).then(|| text.parse().ok()).flatten()
 }
 
 /// One identifier of a pre-release: a number when it has digits only.
@@ -116,7 +142,7 @@ fn parse_identifier(text: &str) -> Option<Identifier> {
         return None;
     }
     if text.bytes().all(|byte| byte.is_ascii_digit()) {
-        parse_number(text).map(Identifier::Number)
+        is_number(text).then(|| Identifier::Number(Digits(text.to_owned())))
     } else {
         Some(Identifier::Text(text.to_owned()))
     }
