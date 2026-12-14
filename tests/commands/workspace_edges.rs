@@ -163,6 +163,7 @@ fn a_package_that_cargo_names_at_another_path_is_an_entry() {
 }
 
 /// The names of the parts of the map data.
+#[cfg(target_os = "macos")]
 fn part_names(repo: &TestRepo) -> Vec<String> {
     let ran = repo.run(&["map", "--dry-run", "--json"]);
     assert_eq!(ran.code, Some(0), "{}", ran.stderr);
