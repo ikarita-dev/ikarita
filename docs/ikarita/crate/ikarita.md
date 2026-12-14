@@ -49,7 +49,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 14 parts inside, 4 related parts outside and 51 relations.
+This level has 14 parts inside, 4 related parts outside and 52 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -69,7 +69,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 3
 
 - [module `ikarita::compare`](ikarita/compare.md) · The map files against the folder (09a, "The safety rule"; 10b): the action of each file for `map`, with the checks 1 and 2 of the safety rule, and the group of each file for `check`. · uses 3, used by 2
-- [module `ikarita::messages`](ikarita/messages.md) · The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors. · uses 4, used by 6
+- [module `ikarita::messages`](ikarita/messages.md) · The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors. · uses 5, used by 6
 - [module `ikarita::output`](ikarita/output.md) · Standard output and standard error (10a): the result on standard output, each error, warning and note on standard error with the prefix `<name>: `, colour only where it is allowed, and the items of `warnings` of the JSON result. · uses 4, used by 2
 - [module `ikarita::repository`](ikarita/repository.md) · The repository of a command (10a, "The repository"; 03a): git and its version, the root of the working folder, and the list of its files. · uses 4, used by 1
 
@@ -79,4 +79,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::folder`](ikarita/folder.md) · The files of the map folder `docs/<name>/` (09a, which files are files of the tool): each file of the tree in the folder is a file of the tool, a foreign file, or a temporary file that a run left. · uses 2, used by 3
 - [module `ikarita::readers`](ikarita/readers.md) · The fixed list of readers (16a, 03a, D75): the core gets it as an argument, so it does not depend on a reader. · uses 1, used by 1
 - [module `ikarita::shown`](ikarita/shown.md) · The rule of the characters that cannot be printed (10a, "Standard output and standard error"): in a line of text, each control character and each other character that cannot be printed is its escape, so that a file name cannot add a line, move the cursor or change a colour. · uses 0, used by 2
-- [module `ikarita::version`](ikarita/version.md) · The versions of a map (11c, "The versions"): `x-<name>-version` of the README, compared with the version of the tool as `MAJOR.MINOR.PATCH`, number by number. · uses 1, used by 1
+- [module `ikarita::version`](ikarita/version.md) · The versions of a map (11c, "The versions"): `x-<name>-version` of the README, compared with the version of the tool as `MAJOR.MINOR.PATCH`, number by number. · uses 1, used by 2
