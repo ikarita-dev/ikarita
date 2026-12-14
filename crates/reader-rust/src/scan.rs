@@ -120,15 +120,17 @@ fn mod_item(trees: &[TokenTree], before: &Before, top: bool) -> Option<(ModItem,
     };
     let body = match end {
         TokenTree::Punct(punct) if punct.as_char() == ';' => None,
-        TokenTree::Group(group) if group.delimiter() == Delimiter::Brace => Some(Body {
-            items: if top {
-                scan(group.stream().into_iter(), false)
-            } else {
-                Vec::new()
-            },
-            last_line: line(group.span_close().end().line),
-            code: std::rc::Rc::default(),
-        }),
+        TokenTree::Group(group) if group.delimiter() == Delimiter::Brace => {
+            Some(std::rc::Rc::new(Body {
+                items: if top {
+                    scan(group.stream().into_iter(), false)
+                } else {
+                    Vec::new()
+                },
+                last_line: line(group.span_close().end().line),
+                code: std::rc::Rc::default(),
+            }))
+        }
         _ => return None,
     };
     let mod_line = line(word.span().start().line);

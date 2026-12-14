@@ -19,6 +19,25 @@
   and a map folder that git ignores each have their rule (`02a`, `02d`,
   `03a`, `06a`, `10a`, `10b`, `10d`); the help lists only the commands that
   the binary has; the crate README describes the alpha.
+- The second round of the audit of M1, the readers: the patterns of a Rust
+  crate and of a Go package get one syntax tree at a time, and the kept
+  trees stay within 250 000 tokens (`04b`, `05a`); each `::` of a `use`
+  item counts in the guard; a file that a limit refuses has the entry
+  `files too large or too deeply nested to read` (`02b`, `03a`, `04b`,
+  `04d`, `05a`, `05c`); at an item level the guard count goes back to 0 at
+  the end of an item; the walk of nested inline modules is linear.
+- The third round of the audit of M1, the guard: a `{}` group right after
+  the `!` of a macro call ends no item and opens no item level, so a type
+  macro in the header of a function (`fn f() -> m!{} where impl A: B {
+  … }`) cannot make its body an item level; the differential test has
+  type macros in each type position of a header (`04b`).
+- The memory of the readers, reworked after measurement on macOS: the
+  Rust patterns take a small summary of each file while the walk holds
+  its tree, so they keep no syntax tree and each file is parsed one time;
+  the Go patterns share at most two sweeps, the first while the reader
+  reads the files, and keep trees up to 1 000 000 tokens; the texts that
+  `proc_macro2` keeps of each parsed file are forgotten; the code of a
+  scope keeps each path one time (`04b`, `04d`, `05a`, `05c`).
 
 ## 2026-12-13
 

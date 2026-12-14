@@ -3,18 +3,20 @@
 
 use super::*;
 use crate::guard::tests::{FORMS, hostile};
-use crate::guard::too_deep;
+use crate::guard::{DEPTH, too_deep};
 use crate::source::LIMIT;
 
 /// Walks one root file on the large stack: the number of occurrences, and
-/// true when the file counts as a file with a syntax error.
+/// true when the file gives no fact: a limit refused it, or it has a
+/// syntax error.
 fn walk_on_large_stack(text: String) -> (usize, bool) {
     ikarita_model::on_large_stack("test", crate::stack::STACK, move || {
         let files = BTreeSet::from(["src/lib.rs".to_owned()]);
         let mut sources = Sources::from_texts(&[("src/lib.rs", text.as_str())]);
         let mut walker = Walker::new(&files, &mut sources);
         let found = walker.target("src/lib.rs").len();
-        (found, !walker.syntax_errors.is_empty())
+        let not_read = !walker.syntax_errors.is_empty() || !walker.refused.is_empty();
+        (found, not_read)
     })
     .expect("the thread starts")
 }
@@ -106,4 +108,59 @@ fn a_long_chain_of_calls_or_indexes_parses_on_the_stack_of_the_reader() {
         assert!(!error, "{unit}");
         assert_eq!(found, 1, "{unit}");
     }
+}
+
+/// The time of the walk of one root file of `n` nested inline modules,
+/// after its parse.
+fn walk_time(n: usize) -> std::time::Duration {
+    let text = format!("{}{}\n", "pub mod a { ".repeat(n), "}".repeat(n));
+    ikarita_model::on_large_stack("test", crate::stack::STACK, move || {
+        let files = BTreeSet::from(["src/lib.rs".to_owned()]);
+        let mut sources = Sources::from_texts(&[("src/lib.rs", text.as_str())]);
+        let mut walker = Walker::new(&files, &mut sources);
+        let start = std::time::Instant::now();
+        let found = walker.target("src/lib.rs").len();
+        assert_eq!(found, MODULE_DEPTH);
+        start.elapsed()
+    })
+    .expect("the thread starts")
+}
+
+#[test]
+fn the_walk_of_nested_inline_modules_is_linear() {
+    // Second audit, item 4: each level cost a copy of the path from the
+    // file down to it. Four times the levels must take about four times
+    // the time, not sixteen times (25 times before the fix); the best of
+    // five runs of each.
+    let best = |n: usize| (0..5).map(|_| walk_time(n)).min().unwrap_or_default();
+    let small = best(19_990 / 4);
+    let large = best(19_990);
+    assert!(
+        large < small * 10,
+        "{small:?} for 4 997 levels, {large:?} for 19 990 levels"
+    );
+}
+
+#[test]
+fn a_file_that_a_limit_refuses_is_not_a_file_with_a_syntax_error() {
+    // Second audit, item 3: the entry of a file that a limit refuses says
+    // so; a file with a syntax error keeps its own entry.
+    let files: BTreeSet<String> = ["src/lib.rs", "src/deep.rs", "src/large.rs", "src/broken.rs"]
+        .iter()
+        .map(|path| (*path).to_owned())
+        .collect();
+    let deep = format!("fn f() {{ let x = {}a; }}\n", "!".repeat(DEPTH + 1));
+    let large = format!("fn f() {{}}\n{}", " ".repeat(crate::source::LIMIT));
+    let mut sources = Sources::from_texts(&[
+        ("src/lib.rs", "mod deep;\nmod large;\nmod broken;\n"),
+        ("src/deep.rs", &deep),
+        ("src/large.rs", &large),
+        ("src/broken.rs", "fn f() { let = ; }\n"),
+    ]);
+    let mut walker = Walker::new(&files, &mut sources);
+    walker.target("src/lib.rs");
+    let errors: Vec<&str> = walker.syntax_errors.iter().map(String::as_str).collect();
+    assert_eq!(errors, ["src/broken.rs"]);
+    let refused: Vec<&str> = walker.refused.iter().map(String::as_str).collect();
+    assert_eq!(refused, ["src/deep.rs", "src/large.rs"]);
 }

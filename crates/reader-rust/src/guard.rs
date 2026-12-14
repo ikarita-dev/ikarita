@@ -3,7 +3,8 @@
 //! hostile file under 8 MiB can still need more stack than the thread has.
 //! The reader reads the tokens first, with a stack of its own, and counts
 //! each nesting that can make `syn` recurse. A file over the limit counts
-//! as a file with a syntax error.
+//! as a file with a syntax error, with an entry of its own: a file that a
+//! limit refuses.
 //!
 //! The count is **monotone**: it never goes down on a guess about the
 //! grammar. The count at a token is the sum, over the open groups `()`
@@ -11,10 +12,14 @@
 //! can make `syn` recurse adds to the count: each operator (`&&` adds 2),
 //! each `<` (a `>` that closes a `<` adds nothing), each `|`, and the words
 //! `if`, `match`, `while`, `in`, `let`, `return`, `break`, `yield`, `box`,
-//! `become` and `as`. The count of a group ends with it, because the
+//! `become` and `as`. After the word `use`, up to its `;`, each `::`
+//! adds 1, also in the `{}` groups of the use tree: `syn` parses a use
+//! tree by recursion. The count of a group ends with it, because the
 //! recursion of `syn` inside a group ends at its end. In a group the count
-//! goes down only where `syn` is surely back: at `;` to 0, and at `,` to
-//! the count after the last mark that is still open, or to 0. Each `<`
+//! goes down only where `syn` is surely back: at `;` to 0, at `,` to the
+//! count after the last mark that is still open, or to 0, and at the end
+//! of an item at an item level (see `items`; the body of a macro call,
+//! `m!{}`, ends no item). Each `<`
 //! marks, and a `>` takes off its mark. A joined operator applies the
 //! rule of each of its characters (see `punct`). A `|` marks as `syn`
 //! reads it: the first `|` of the parameters of a closure marks until the
@@ -30,6 +35,7 @@
 //! build holds a chain of 8 MiB.
 
 mod frames;
+mod items;
 mod punct;
 
 use proc_macro2::{TokenStream, TokenTree};
@@ -53,22 +59,43 @@ pub(crate) const TOKENS: usize = 2_000_000;
 
 /// True when the tokens pass a limit: the file must not go to `syn`.
 pub(crate) fn too_deep(stream: TokenStream) -> bool {
-    too_deep_tokens(stream.into_iter())
+    check(stream.into_iter()).passed
 }
 
-/// True when the top-level tokens of a file pass a limit. The guard
-/// stops at the first limit, so that the caller can read the rest.
-pub(crate) fn too_deep_tokens<'a>(tokens: impl Iterator<Item = TokenTree> + 'a) -> bool {
-    measure(tokens, DEPTH).1
+/// What the guard found in the tokens of a file.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct Checked {
+    /// True when the tokens pass a limit: the file must not go to `syn`.
+    pub passed: bool,
+    /// The tokens read, groups included: all tokens of a file that passes
+    /// no limit.
+    pub tokens: usize,
+}
+
+/// Checks the top-level tokens of a file. The guard stops at the first
+/// limit, so that the caller can read the rest.
+pub(crate) fn check<'a>(tokens: impl Iterator<Item = TokenTree> + 'a) -> Checked {
+    let (_, passed, tokens) = measure_all(tokens, DEPTH);
+    Checked { passed, tokens }
 }
 
 /// The largest count of the tokens, and true when a limit passed: the
 /// count passed `limit`, or the tokens passed `TOKENS`. It stops at the
 /// first limit.
+#[cfg(test)]
 pub(crate) fn measure<'a>(
     tokens: impl Iterator<Item = TokenTree> + 'a,
     limit: usize,
 ) -> (usize, bool) {
+    let (most, passed, _) = measure_all(tokens, limit);
+    (most, passed)
+}
+
+/// `measure`, with the number of tokens read.
+fn measure_all<'a>(
+    tokens: impl Iterator<Item = TokenTree> + 'a,
+    limit: usize,
+) -> (usize, bool, usize) {
     let mut guard = Guard::new(Box::new(tokens));
     let mut most = 0;
     while let Some(level) = guard.levels.last_mut() {
@@ -76,18 +103,20 @@ pub(crate) fn measure<'a>(
             guard.end_group();
             continue;
         };
+        let tree_next = guard.take_tree_next();
+        let bang_next = guard.take_bang_next();
         match token {
-            TokenTree::Group(group) => guard.open_group(group),
+            TokenTree::Group(group) => guard.open_group(group, tree_next, bang_next),
             TokenTree::Ident(ident) => word(&mut guard, &ident.to_string()),
             TokenTree::Literal(_) => guard.set_last(Last::Operand),
             TokenTree::Punct(punct) => punct::punct(&mut guard, &punct),
         }
         most = most.max(guard.depth);
         if guard.depth > limit || guard.count.get() > TOKENS {
-            return (most, true);
+            return (most, true, guard.count.get());
         }
     }
-    (most, false)
+    (most, false, guard.count.get())
 }
 
 /// The words that add a form: `syn` can recurse after each of them.
@@ -115,6 +144,10 @@ fn word(guard: &mut Guard, word: &str) {
     if ADDS.contains(&word) {
         guard.add(1);
     }
+    if word == "use" {
+        guard.start_use();
+    }
+    guard.item_word(word);
     if word == "if" || word == "in" {
         // A match guard or the `in` of `for`: no closure parameter.
         guard.end_leading_vert(false);
@@ -133,6 +166,8 @@ fn word(guard: &mut Guard, word: &str) {
 
 #[cfg(test)]
 mod differential;
+#[cfg(test)]
+mod item_tests;
 #[cfg(test)]
 mod probes;
 #[cfg(test)]

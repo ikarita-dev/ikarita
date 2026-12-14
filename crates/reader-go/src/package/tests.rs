@@ -1,9 +1,13 @@
 use ikarita_model::{Folder, Kind, PartFact, Place, StableName, Text};
 
-use super::{ReadPackage, module_part, package_doc};
+use std::path::PathBuf;
+
+use super::{Files, ReadPackage, module_part, package_doc};
 use crate::doc::FileDoc;
 use crate::modules::Module;
 use crate::parse::GoFile;
+use crate::parse::GoParser;
+use crate::patterns::{GoSource, KEEP};
 
 fn file(doc: Option<(&str, u32, u32)>) -> GoFile {
     GoFile {
@@ -64,6 +68,7 @@ fn package(module: &Module, short: &str, doc: Option<Text>) -> ReadPackage {
         import_path: String::new(),
         content: Vec::new(),
         broken: Vec::new(),
+        refused: Vec::new(),
         second: Vec::new(),
         pattern_entries: Vec::new(),
     }
@@ -101,4 +106,72 @@ fn a_module_with_no_root_package_has_no_doc_comment() {
         part.folder,
         Some(Folder::new("tools/sync").expect("folder"))
     );
+}
+
+/// A Go file of `minus` operators: about `minus` tokens.
+fn minus_file(minus: usize, route: &str) -> String {
+    format!(
+        "package a\n\nimport \"net/http\"\n\nvar _ = {}1\n\nfunc init() {{ http.HandleFunc(\"{route}\", nil) }}\n",
+        "-".repeat(minus)
+    )
+}
+
+#[test]
+fn the_kept_syntax_trees_of_a_package_stay_within_the_budget() {
+    // Three files of more than half the budget each: the reader keeps the
+    // tree of the first one only, so that the memory of the patterns
+    // depends on the largest file and not on the sum of the files (05a).
+    let mut parser = GoParser::new().expect("the grammar loads");
+    let mut files = Files::default();
+    for name in ["a", "b", "c"] {
+        let text = minus_file(KEEP / 2 + 100, &format!("/{name}"));
+        let count = crate::tokens::count(text.as_bytes());
+        assert!(count > KEEP / 2);
+        let read = Some((text.into_bytes(), count));
+        let path = format!("a/{name}.go");
+        files.add(&mut parser, "a", &path, read, PathBuf::from("/nonexistent"));
+    }
+    assert_eq!(files.content.len(), 3);
+    let kept: Vec<bool> = files.sources.iter().map(GoSource::is_kept).collect();
+    assert_eq!(kept, [true, false, false]);
+    assert!(files.kept <= KEEP);
+    // Small files are all kept.
+    let mut files = Files::default();
+    for name in ["a", "b", "c"] {
+        let text = minus_file(10, "/");
+        let count = crate::tokens::count(text.as_bytes());
+        let path = format!("a/{name}.go");
+        files.add(
+            &mut parser,
+            "a",
+            &path,
+            Some((text.into_bytes(), count)),
+            PathBuf::new(),
+        );
+    }
+    assert!(files.sources.iter().all(GoSource::is_kept));
+}
+
+#[test]
+fn a_file_whose_tree_is_not_kept_is_parsed_again_for_the_patterns() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../testdata/examples/go-pattern-net-http-route/repo");
+    let main = "api/api.go";
+    let source = GoSource::on_disk(main.to_owned(), Vec::new(), root.join(main));
+    let syntax = source.syntax().expect("the file parses again");
+    assert_eq!(syntax.names(|path| path == "net/http"), ["http"]);
+    let missing = GoSource::on_disk(main.to_owned(), Vec::new(), root.join("missing.go"));
+    assert!(missing.syntax().is_none());
+}
+
+#[test]
+fn a_file_that_a_limit_refuses_is_not_a_broken_file() {
+    let mut parser = GoParser::new().expect("the grammar loads");
+    let mut files = Files::default();
+    files.add(&mut parser, "a", "a/big.go", None, PathBuf::new());
+    let text = b"package a\n\nfunc f( {\n".to_vec();
+    let read = Some((text, 10));
+    files.add(&mut parser, "a", "a/broken.go", read, PathBuf::new());
+    assert_eq!(files.refused, ["a/big.go"]);
+    assert_eq!(files.broken, ["a/broken.go"]);
 }

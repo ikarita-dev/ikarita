@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: entry-point patterns and what it did 
 description: "The three entry-point patterns of the Go reader of ikarita v0 (net/http, chi, cobra), the entries of what the Go reader did not look for, and the example repositories that the Go reader needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T15:58:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:39:51+09:00" }
 ---
 
 This file is the third of three files on the Go reader. It specifies the
@@ -33,6 +33,12 @@ Each pattern is a separate small unit in the reader, with its own example
   are not in the unit.
 - A pattern with a library runs only on a Go package that imports it in
   one of these files.
+- A pattern sees the files one at a time, in the order of the unit, in at
+  most two sweeps that all the patterns of the package share (see "The
+  memory of the reader" in [The Go reader](/spec/05a-go-reader.md)).
+  Where it needs facts of several files, it takes a small summary of each
+  file in the first sweep and resolves before the second. The result is
+  the same as if the pattern read the files alone, in the same order.
 - The **owner** of each entry point is the Go package (a Go package has no
   part inside it). The entry point is an item in its list (D33). The
   reader adds the pattern identifier.
@@ -74,7 +80,10 @@ one rule. Each pattern gives a set of **types** and a set of
    value.
 3. The names are collected for the whole unit, not for one function. Two
    values with the same name in two functions of one package are one
-   name. This is simple, and rarely wrong in real code.
+   name. This is simple, and rarely wrong in real code. Each file gives a
+   summary: its functions whose first result type is a type of the set,
+   its known names, and each name whose value is a call `f(…)`; the call
+   gives a known name when `f` is one of the functions of the unit.
 
 ## The pattern of a route
 
@@ -285,6 +294,7 @@ give them. The order is that of the model: by text, then by place.
 | a Go package imports chi | `chi routes in a router that Mount or Route gets from a variable or a function` | null |
 | a Go package imports cobra | `cobra command trees across Go packages` | null |
 | each case | `files with a syntax error` | the file, line null |
+| each file that a limit refuses (05a) | `files too large or too deeply nested to read` | the file, line null |
 | each folder of a Go module with a non-test Go file of the list and no Go package | `Go code that build constraints exclude for linux/amd64` | its first such file in byte order, line null |
 | each folder of a package that `go` gives with no file list (a folder that `go` refuses as a package, for example a name with a space) | `Go folders that go refuses as packages` | its first Go file in byte order, line null; this folder gets no entry `Go code that build constraints exclude for linux/amd64` |
 | each built file with a second package name | `Go files with a second package name in one folder` | the file, line null |

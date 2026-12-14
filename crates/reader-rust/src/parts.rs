@@ -17,6 +17,10 @@ use crate::walk::{Scope, Walker};
 /// The entry for each Rust file that `syn` cannot parse (03a, 04b).
 pub(crate) const SYNTAX_ERROR: &str = "files with a syntax error";
 
+/// The entry of a file that a limit refused (04b, 05a): the same text in
+/// each reader.
+pub(crate) const OVER_A_LIMIT: &str = "files too large or too deeply nested to read";
+
 /// The folders directly in a crate folder whose files no part owns (04b).
 const NOT_OWNED_FOLDERS: [&str; 2] = ["target", "vendor"];
 
@@ -76,6 +80,7 @@ pub(crate) fn add_crate(
     let test_files = std::mem::take(&mut walker.test_files);
     let entries = std::mem::take(&mut walker.not_looked_for);
     let syntax_errors = std::mem::take(&mut walker.syntax_errors);
+    let refused = std::mem::take(&mut walker.refused);
     let ids = std::mem::take(&mut walker.ids);
     let mut part = crate_part(item, name.clone(), files, sources)?;
     part.own_files.retain(|path| files.set.contains(path));
@@ -97,6 +102,12 @@ pub(crate) fn add_crate(
         .not_looked_for
         .extend(syntax_errors.iter().map(|path| NotLookedFor {
             text: SYNTAX_ERROR.to_owned(),
+            place: Some(Place::file(path)),
+        }));
+    facts
+        .not_looked_for
+        .extend(refused.iter().map(|path| NotLookedFor {
+            text: OVER_A_LIMIT.to_owned(),
             place: Some(Place::file(path)),
         }));
     let targets = scopes

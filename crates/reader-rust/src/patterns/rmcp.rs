@@ -8,7 +8,7 @@ use syn::{Attribute, Ident, ImplItemFn, ItemFn};
 use ikarita_model::{Budget, Gives, Interface, PatternFound, PatternItem, Place};
 
 use super::syntax::{KeyValue, arguments, attr_is, attr_line, key_value};
-use super::{RustPattern, RustUnit};
+use super::{RustPattern, Summary};
 use crate::source::unraw;
 
 pub(crate) struct RmcpTool;
@@ -26,17 +26,16 @@ impl RustPattern for RmcpTool {
         "rmcp"
     }
 
-    fn find(&self, unit: &RustUnit, budget: &mut Budget) -> PatternFound {
+    fn summary(&self, path: &str, syntax: &syn::File) -> Summary {
+        let mut budget = Budget::default();
         let mut tools = Tools {
-            path: "",
+            path,
             found: PatternFound::default(),
-            budget,
+            budget: &mut budget,
         };
-        for file in &unit.files {
-            tools.path = &file.path;
-            tools.visit_file(&file.syntax);
-        }
-        tools.found
+        tools.visit_file(syntax);
+        let found = tools.found;
+        Summary::of_items(found, &budget)
     }
 }
 

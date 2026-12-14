@@ -26,11 +26,14 @@ None.
 
 - [module `ikarita-reader-go::doc`](doc.md) · approximate · `use` line · [`crates/reader-go/src/parse.rs:7`](../../../../crates/reader-go/src/parse.rs#L7)
 - [module `ikarita-reader-go::literal`](literal.md) · approximate · `use` line · [`crates/reader-go/src/parse.rs:8`](../../../../crates/reader-go/src/parse.rs#L8)
+- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · path in the code · [`crates/reader-go/src/parse.rs:80`](../../../../crates/reader-go/src/parse.rs#L80)
+
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-go::package`](package.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:10`](../../../../crates/reader-go/src/package.rs#L10)
-- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-go/src/patterns.rs:16`](../../../../crates/reader-go/src/patterns.rs#L16)
+- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · `use` line, and 7 relations of parts inside · [`crates/reader-go/src/patterns.rs:20`](../../../../crates/reader-go/src/patterns.rs#L20)
 
 Indirect: 2 more parts, through the parts above.
 
@@ -46,6 +49,7 @@ flowchart TB
   crate__ikarita_reader_go__package -.-> crate__ikarita_reader_go__parse
   crate__ikarita_reader_go__parse -.-> crate__ikarita_reader_go__doc
   crate__ikarita_reader_go__parse -.-> crate__ikarita_reader_go__literal
+  crate__ikarita_reader_go__parse -.-> crate__ikarita_reader_go__patterns
   crate__ikarita_reader_go__patterns -.-> crate__ikarita_reader_go__parse
   classDef this stroke-width:3px
 ```

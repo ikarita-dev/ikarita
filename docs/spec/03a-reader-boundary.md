@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:14:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:51:58+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -274,7 +274,10 @@ A Rust or Go file with a syntax error does not stop the tool (D127):
    stays a part.
 3. The reader adds to `notLookedFor` the entry with the text
    `files with a syntax error` and the place of the file, with a null
-   line. This entry is the same for each reader.
+   line. This entry is the same for each reader. A file that a limit of
+   the reader refuses (its size, its tokens or its depth) may be valid
+   code: it gives the same facts, but the entry `files too large or too deeply nested to read` instead, also the
+   same for each reader.
 
 The map then is the map of all code that the tool can read, and it says
 what it could not read (D46). The result is the same on each computer, so

@@ -22,10 +22,11 @@ None.
 
 ## Uses
 
-None at this level.
+- [module `ikarita-reader-rust::guard::items`](items.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/guard/frames.rs:9`](../../../../../crates/reader-rust/src/guard/frames.rs#L9)
 
 ## Used by
 
+- [module `ikarita-reader-rust::guard::items`](items.md) · approximate · `use` line · [`crates/reader-rust/src/guard/items.rs:34`](../../../../../crates/reader-rust/src/guard/items.rs#L34)
 - [module `ikarita-reader-rust::guard::punct`](punct.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/guard/punct.rs:5`](../../../../../crates/reader-rust/src/guard/punct.rs#L5)
 
 ## Neighbours
@@ -33,7 +34,10 @@ None at this level.
 ```mermaid
 flowchart TB
   crate__ikarita_reader_rust__guard__frames["module frames"]:::this
+  crate__ikarita_reader_rust__guard__items["module items"]
   crate__ikarita_reader_rust__guard__punct["module punct"]
+  crate__ikarita_reader_rust__guard__frames -.-> crate__ikarita_reader_rust__guard__items
+  crate__ikarita_reader_rust__guard__items -.-> crate__ikarita_reader_rust__guard__frames
   crate__ikarita_reader_rust__guard__punct -.-> crate__ikarita_reader_rust__guard__frames
   classDef this stroke-width:3px
 ```

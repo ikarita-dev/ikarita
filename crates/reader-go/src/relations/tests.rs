@@ -35,6 +35,7 @@ fn package(name: &str, import_path: &str, files: &[(&str, &[(&str, u32)])]) -> R
         import_path: import_path.to_owned(),
         content,
         broken: Vec::new(),
+        refused: Vec::new(),
         second: Vec::new(),
         pattern_entries: Vec::new(),
     }

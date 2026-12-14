@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T20:47:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:51:58+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -253,8 +253,9 @@ the entry `binding names with no data store in a Wrangler file`, with the
 place of the binding name in the code, for each binding name that no data
 store carries (see [The core](/spec/07a-core-map.md)). The entry for a
 file that a reader cannot parse is the same for each reader: the text
-`files with a syntax error`, and the place of the file, with a null line
-(see [The reader boundary](/spec/03a-reader-boundary.md)).
+`files with a syntax error`, and the place of the file, with a null line;
+for a file that a limit of the reader refuses, the text is
+`files too large or too deeply nested to read` (see [The reader boundary](/spec/03a-reader-boundary.md)).
 
 Order: by text in byte order, then by place: a null place first, then by
 path, then by line, with a null line first. Two equal entries are one

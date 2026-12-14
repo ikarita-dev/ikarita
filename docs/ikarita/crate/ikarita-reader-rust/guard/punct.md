@@ -24,6 +24,8 @@ None.
 
 - [module `ikarita-reader-rust::guard::frames`](frames.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/guard/punct.rs:5`](../../../../../crates/reader-rust/src/guard/punct.rs#L5)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 None at this level.

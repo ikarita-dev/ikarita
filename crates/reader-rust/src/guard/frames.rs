@@ -6,6 +6,8 @@ use std::rc::Rc;
 
 use proc_macro2::{Delimiter, Group, TokenTree};
 
+use super::items::ItemLevel;
+
 /// The kind of a mark: a `<` or a `|` that can open a list whose `,` does
 /// not end the forms before it.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -57,6 +59,21 @@ pub(super) struct Level<'a> {
     unsure: bool,
     /// For the group of an attribute: the last token of the level around it.
     restore: Option<Last>,
+    /// Inside a `use` item, up to its `;`: each `::` adds 1, because `syn`
+    /// parses a use tree by recursion (`UseTree::parse`).
+    pub in_use: bool,
+    /// True when the last token was `use` or a `::` of a `use` item: a
+    /// `{}` group here is a group of the use tree.
+    pub tree_next: bool,
+    /// True for a `{}` group of a use tree.
+    use_tree: bool,
+    /// True when the last token was a `!` that can end the path of a
+    /// macro call: a `{}` group here is the body of the macro.
+    pub bang_next: bool,
+    /// True for the `{}` body of a macro call (see `items`).
+    macro_body: bool,
+    /// The items of the level (see `items`).
+    pub item: ItemLevel,
 }
 
 /// The state of the guard.
@@ -76,7 +93,7 @@ impl<'a> Guard<'a> {
             depth: 0,
             count: Rc::default(),
         };
-        guard.push_level(tokens, Delimiter::None, None);
+        guard.push_level(tokens, Delimiter::None, None, false, true);
         guard
     }
 
@@ -85,6 +102,8 @@ impl<'a> Guard<'a> {
         tokens: Box<dyn Iterator<Item = TokenTree> + 'a>,
         delimiter: Delimiter,
         restore: Option<Last>,
+        use_tree: bool,
+        items: bool,
     ) {
         // Each token counts when it is read, also the joined punctuation
         // and the parts of a lifetime that the rules read.
@@ -101,6 +120,12 @@ impl<'a> Guard<'a> {
             params: None,
             unsure: false,
             restore,
+            in_use: use_tree,
+            tree_next: false,
+            use_tree,
+            bang_next: false,
+            macro_body: false,
+            item: ItemLevel::new(items),
         });
         self.depth += 1;
     }
@@ -120,14 +145,34 @@ impl<'a> Guard<'a> {
     }
 
     /// A group token: its tokens are read next. The group of an attribute
-    /// gives back the last token before the `#`.
-    pub(super) fn open_group(&mut self, group: Group) {
+    /// gives back the last token before the `#`. A `{}` group after `use`
+    /// or after a `::` of a `use` item is a group of the use tree. A `{}`
+    /// group right after the `!` of a macro call is the body of the macro:
+    /// it opens no item level and ends no item (see `items`).
+    pub(super) fn open_group(&mut self, group: Group, tree_next: bool, bang_next: bool) {
         let restore = self.level().and_then(|level| {
             let hash = level.hash.take();
             hash.filter(|_| level.last == Last::Hash && group.delimiter() == Delimiter::Bracket)
         });
         let delimiter = group.delimiter();
-        self.push_level(Box::new(group.stream().into_iter()), delimiter, restore);
+        let use_tree = tree_next && delimiter == Delimiter::Brace;
+        let macro_body = bang_next && delimiter == Delimiter::Brace;
+        let items = delimiter == Delimiter::Brace
+            && !use_tree
+            && !macro_body
+            && self
+                .level()
+                .is_some_and(|level| level.item.opens_items() && !level.angle_open());
+        self.push_level(
+            Box::new(group.stream().into_iter()),
+            delimiter,
+            restore,
+            use_tree,
+            items,
+        );
+        if let Some(level) = self.level() {
+            level.macro_body = macro_body;
+        }
     }
 
     /// The end of the tokens of a group: its count ends with it, because
@@ -135,6 +180,26 @@ impl<'a> Guard<'a> {
     pub(super) fn end_group(&mut self) {
         if let Some(level) = self.levels.pop() {
             self.depth -= 1 + level.count;
+            // A `{}` body that is not a group of the use tree ends a `use`
+            // of the level around it (`impl Sized + use<'a> { … }`).
+            if level.delimiter == Delimiter::Brace
+                && !level.use_tree
+                && let Some(outer) = self.levels.last_mut()
+            {
+                outer.in_use = false;
+            }
+            // At an item level, a `{}` group with no `<` open and no `=`
+            // before it ends an item: `syn` is back at its loop of items.
+            // The body of a macro call does not: in a header it is a type
+            // (`fn f() -> m!{} where … { … }`).
+            if level.delimiter == Delimiter::Brace
+                && !level.macro_body
+                && let Some(outer) = self.levels.last()
+                && outer.item.ends_item()
+                && !outer.angle_open()
+            {
+                self.reset();
+            }
             let last = match (level.restore, level.delimiter) {
                 (Some(last), _) => last,
                 (None, Delimiter::Parenthesis | Delimiter::Bracket) => Last::Operand,
@@ -192,6 +257,8 @@ impl<'a> Guard<'a> {
             level.marks.clear();
             level.params = None;
             level.unsure = false;
+            level.in_use = false;
+            level.item.reset();
         }
     }
 
@@ -253,5 +320,12 @@ impl<'a> Guard<'a> {
             level.marks.truncate(at);
             level.params = None;
         }
+    }
+}
+
+impl Level<'_> {
+    /// True when a `<` of the level is still open.
+    pub(super) fn angle_open(&self) -> bool {
+        self.marks.iter().any(|(mark, _)| *mark == Mark::Angle)
     }
 }
