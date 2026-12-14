@@ -14,7 +14,7 @@ use crate::code::ScopeCode;
 use crate::docs::module_description;
 use crate::module_ids::{ModuleIds, ROOT};
 use crate::resolve::{FileContext, module_file};
-use crate::source::{ModItem, SourceFile, Sources};
+use crate::source::{Body, ModItem, SourceFile, Sources};
 
 mod found;
 
@@ -79,9 +79,10 @@ pub(crate) struct Walker<'a> {
 /// of an inline module in it, with where the walk is.
 struct Frame {
     source: Rc<SourceFile>,
-    /// The indexes of the inline modules, from the items of the file down
-    /// to the body whose items this frame walks.
-    body: Vec<usize>,
+    /// The body of the inline module whose items this frame walks; `None`
+    /// for the items of the file. A frame holds its own list, so that a
+    /// level costs the same at each depth (second audit, item 4).
+    body: Option<Rc<Body>>,
     /// The index of the next item of the list.
     next: usize,
     context: Rc<FileContext>,
@@ -101,16 +102,13 @@ struct Frame {
     file: bool,
 }
 
-/// The items of the list at the indexes `body` of the file.
-fn list<'s>(source: &'s SourceFile, body: &[usize]) -> &'s [ModItem] {
-    let mut items = source.items.as_slice();
-    for &at in body {
-        items = items
-            .get(at)
-            .and_then(|item| item.body.as_ref())
-            .map_or(&[], |body| body.items.as_slice());
+impl Frame {
+    /// The items that the frame walks.
+    fn items(&self) -> &[ModItem] {
+        self.body
+            .as_ref()
+            .map_or(self.source.items.as_slice(), |body| body.items.as_slice())
     }
-    items
 }
 
 impl<'a> Walker<'a> {
@@ -155,7 +153,7 @@ impl<'a> Walker<'a> {
         let mut chain: Vec<String> = vec![root.to_owned()];
         let mut stack = vec![Frame {
             source,
-            body: Vec::new(),
+            body: None,
             next: 0,
             context: Rc::new(FileContext::root(root)),
             inline: Inline::default(),
@@ -169,14 +167,13 @@ impl<'a> Walker<'a> {
         while let Some(frame) = stack.last_mut() {
             let at = frame.next;
             frame.next += 1;
-            let source = Rc::clone(&frame.source);
-            let Some(item) = list(&source, &frame.body).get(at) else {
+            let Some(item) = frame.items().get(at) else {
                 if stack.pop().is_some_and(|done| done.file) {
                     chain.pop();
                 }
                 continue;
             };
-            let next = self.item(item, frame, at, &mut walked, &mut chain, &mut found);
+            let next = self.item(item, frame, &mut walked, &mut chain, &mut found);
             stack.extend(next);
         }
         found
@@ -188,7 +185,6 @@ impl<'a> Walker<'a> {
         &mut self,
         item: &ModItem,
         frame: &Frame,
-        at: usize,
         walked: &mut HashSet<String>,
         chain: &mut Vec<String>,
         found: &mut Vec<Occurrence>,
@@ -231,8 +227,6 @@ impl<'a> Walker<'a> {
                     folder: None,
                 });
             }
-            let mut inside = frame.body.clone();
-            inside.push(at);
             if !test {
                 self.scope(module, &frame.context.path, &body.code);
             }
@@ -241,7 +235,7 @@ impl<'a> Walker<'a> {
                 .with(path_attribute.unwrap_or_else(|| item.name.clone()));
             return Some(Frame {
                 source: Rc::clone(&frame.source),
-                body: inside,
+                body: Some(Rc::clone(body)),
                 next: 0,
                 context: Rc::clone(&frame.context),
                 inline,
@@ -307,7 +301,7 @@ impl<'a> Walker<'a> {
         chain.push(file);
         Some(Frame {
             source,
-            body: Vec::new(),
+            body: None,
             next: 0,
             context: Rc::new(context),
             inline: Inline::default(),

@@ -52,8 +52,9 @@ pub(crate) struct ModItem {
     pub mod_line: u32,
     /// The first line of its attributes and doc comments, or of the item.
     pub first_line: u32,
-    /// The items of a module written inside a file (`mod x { … }`).
-    pub body: Option<Body>,
+    /// The items of a module written inside a file (`mod x { … }`),
+    /// shared with the frame of the walk that walks them.
+    pub body: Option<Rc<Body>>,
 }
 
 /// What the outer attributes of a `mod` item say (04a, 04b).
@@ -305,10 +306,12 @@ fn mod_item(item: &ItemMod) -> ModItem {
         .iter()
         .find(|attr| matches!(attr.style, syn::AttrStyle::Outer))
         .map_or(item_line, |attr| line(attr.pound_token.span.start().line));
-    let body = item.content.as_ref().map(|(brace, items)| Body {
-        items: items_of(items),
-        last_line: line(brace.span.close().end().line),
-        code: Rc::new(scope_code(items, false)),
+    let body = item.content.as_ref().map(|(brace, items)| {
+        Rc::new(Body {
+            items: items_of(items),
+            last_line: line(brace.span.close().end().line),
+            code: Rc::new(scope_code(items, false)),
+        })
     });
     ModItem {
         attrs: ItemAttrs::of(&item.attrs),

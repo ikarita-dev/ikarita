@@ -109,3 +109,34 @@ fn a_long_chain_of_calls_or_indexes_parses_on_the_stack_of_the_reader() {
         assert_eq!(found, 1, "{unit}");
     }
 }
+
+/// The time of the walk of one root file of `n` nested inline modules,
+/// after its parse.
+fn walk_time(n: usize) -> std::time::Duration {
+    let text = format!("{}{}\n", "pub mod a { ".repeat(n), "}".repeat(n));
+    ikarita_model::on_large_stack("test", crate::stack::STACK, move || {
+        let files = BTreeSet::from(["src/lib.rs".to_owned()]);
+        let mut sources = Sources::from_texts(&[("src/lib.rs", text.as_str())]);
+        let mut walker = Walker::new(&files, &mut sources);
+        let start = std::time::Instant::now();
+        let found = walker.target("src/lib.rs").len();
+        assert_eq!(found, MODULE_DEPTH);
+        start.elapsed()
+    })
+    .expect("the thread starts")
+}
+
+#[test]
+fn the_walk_of_nested_inline_modules_is_linear() {
+    // Second audit, item 4: each level cost a copy of the path from the
+    // file down to it. Four times the levels must take about four times
+    // the time, not sixteen times (25 times before the fix); the best of
+    // five runs of each.
+    let best = |n: usize| (0..5).map(|_| walk_time(n)).min().unwrap_or_default();
+    let small = best(19_990 / 4);
+    let large = best(19_990);
+    assert!(
+        large < small * 10,
+        "{small:?} for 4 997 levels, {large:?} for 19 990 levels"
+    );
+}
