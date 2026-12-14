@@ -24,6 +24,13 @@
   `files too large or too deeply nested to read` (`02b`, `03a`, `04b`,
   `04d`, `05a`, `05c`); at an item level the guard count goes back to 0 at
   the end of an item; the walk of nested inline modules is linear.
+- The memory of the readers, reworked after measurement on macOS: the
+  Rust patterns take a small summary of each file while the walk holds
+  its tree, so they keep no syntax tree and each file is parsed one time;
+  the Go patterns share at most two sweeps, the first while the reader
+  reads the files, and keep trees up to 1 000 000 tokens; the texts that
+  `proc_macro2` keeps of each parsed file are forgotten; the code of a
+  scope keeps each path one time (`04b`, `04d`, `05a`, `05c`).
 
 ## 2026-12-13
 
