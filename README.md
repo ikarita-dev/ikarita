@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha: map and check work."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T22:57:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:49:21+09:00" }
 ---
 
 # ikarita
@@ -25,10 +25,8 @@ interactive page and sharing come later.
 
 ## Install
 
-After the first publish:
-
 ```sh
-cargo install ikarita --version 0.1.0-alpha.1
+cargo install ikarita --locked --version 0.1.0-alpha.1
 ```
 
 ikarita needs git 2.31 or later. For a Rust repository it needs `cargo`;
@@ -48,6 +46,27 @@ ikarita check                   # exit 1 when docs/ikarita/ is not current
 Commit `docs/ikarita/` with the code. Do not edit it by hand. In CI, run
 `ikarita check`: it fails when the map is not the map of the code. Run
 `ikarita --help` and `ikarita <command> --help` for each option.
+
+## Known limits
+
+This alpha has these known limits:
+
+- On macOS, a hostile repository can make ikarita use some gigabytes of
+  memory.
+- A hostile Rust file with very many different paths makes the memory of
+  the Rust reader grow with the size of the file.
+- The Rust reader refuses a file with a very large flat function (for
+  example about 20 000 match arms), although the function is not deeply
+  nested.
+- On a disk that ignores letter case, a submodule at `Docs` that is not
+  checked out does not stop `ikarita map`: ikarita writes into its folder.
+
+Each limit is an open issue in
+[docs/issues](https://github.com/ikarita-dev/ikarita/tree/main/docs/issues).
+
+A map that a build of ikarita 0.1.0 from source made needs that build
+until ikarita 0.1.0 is published, because this alpha is older and does
+not write over it.
 
 ## The spec
 

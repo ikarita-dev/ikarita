@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:23:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:24:33+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -15,8 +15,7 @@ rules of the code.
 
 [The tests and the release](/spec/16b-tests-release.md) specifies the
 tests, the CI of the repository and the release.
-[The build order](/spec/16c-build-order.md) gives the steps in which an
-agent builds v0.
+[The build order](/spec/16c-build-order.md) gives the build steps of v0.
 [The repository of ikarita: the libraries](/spec/16d-libraries.md) gives
 the libraries, the allowed licences and `deny.toml`. This file does not
 specify the repository that the tool maps; the other spec files do that.
@@ -24,8 +23,7 @@ specify the repository that the tool maps; the other spec files do that.
 # The workspace
 
 The repository is one Cargo workspace. All things in it have the licence
-`MIT OR Apache-2.0` (D63). A contributor gives their work under the same
-licence (D65).
+`MIT OR Apache-2.0` (D63). Each contribution has the same licence (D65).
 
 - The root `Cargo.toml` is the workspace and also the package `ikarita`,
   the binary (D62). So `cargo install ikarita` installs the command
@@ -41,8 +39,7 @@ licence (D65).
   that the service does not take `rust-version`: the minimum Rust applies
   to the published crates only, and the service builds with the Rust of
   `rust-toolchain.toml`.
-- `resolver = "3"`, so that cargo chooses library versions that work with
-  `rust-version`.
+- `resolver = "3"`: cargo picks libraries that work with `rust-version`.
 - A crate of the workspace names another crate of the workspace with
   `path` and an exact version: `ikarita-model = { path = "crates/model",
   version = "=0.1.0" }`. So the published tool always uses the libraries
@@ -86,8 +83,7 @@ The reasons:
   crate with its examples and one line in the fixed list
   ([Example repositories](/spec/03b-example-repositories.md)). A change in
   one reader does not build the other readers again, and the three build
-  at the same time; the C code of `tree-sitter-go` builds only in its
-  crate.
+  at the same time; the C code of `tree-sitter-go` builds in one crate.
 - **The fixed list of readers is in `ikarita`**, in `src/readers.rs`, in
   reader order (`rust`, `go`, `wrangler`). The core gets the list as an
   argument, so it does not depend on a reader.
@@ -118,7 +114,7 @@ ikarita/
   .cargo/config.toml    the alias: xtask = "run --package xtask --"
   .go-version           the Go of the tests and of CI
   .node-version         the Node.js of the tests of the page and the service
-  LICENSE-MIT  LICENSE-APACHE  README.md
+  LICENSE-MIT  LICENSE-APACHE  README.md  crates-io.md
   src/                  lib.rs (the library) and main.rs (the binary)
   skill/SKILL.md        the skill text, with the tokens of "The name"
   tests/                the tests of the binary (16b)
@@ -150,11 +146,18 @@ The files `LICENSE-MIT`, `LICENSE-APACHE` and `README.md` exist. The last
 step of the build order adds to `README.md` the sections Install, Use,
 How it works, Contribute and Licence.
 
+`crates-io.md` is the page of the crate `ikarita` on crates.io (D159):
+`readme` and `include` of the root `Cargo.toml`. crates.io shows a front
+matter as a large heading, so it is `README.md` without its front matter
+(the first line `---` to the next line `---`, and one blank line after
+it), with no OKF front matter. `cargo xtask readme` fails when it is
+different or `README.md` has no front matter, and names the repair
+`cargo xtask readme --write`, which writes it.
+
 # The view
 
 The view is the HTML, the style and the script of the interactive page,
-without data. The local page and the share service use the same view
-(D84).
+without data. The local page and the share service use one view (D84).
 
 - The view has no outside library and no package manager (D91). Each file
   in `crates/view/files/` is written for ikarita.
@@ -245,8 +248,7 @@ Rules:
 
 - A text file of the code (the view, the skill, the site of the service)
   writes the name only as the token `{{NAME}}`. The code that gives the
-  text replaces it with `NAME`, and `{{VERSION}}` with the version of the
-  tool.
+  text replaces it with `NAME`, and `{{VERSION}}` with the tool version.
 - The task `cargo xtask name` fails when the word `ikarita`, in any case,
   is in a file of the code outside `name.rs`. It scans the files that
   `cargo xtask lines` scans (the same extensions and the same files left
@@ -331,6 +333,7 @@ The libraries of the tool and of the service, the allowed licences and
 | D119 | The view; The rules of the code (size of a file) |
 | D148 | The name in one place |
 | D152 | The crates (one crate for each reader; the names `ikarita-…`) |
+| D159 | The tree of folders (`crates-io.md`, `cargo xtask readme`) |
 
 # Related
 

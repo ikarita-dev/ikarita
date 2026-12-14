@@ -4,15 +4,15 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T18:17:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:49:53+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
 result of `map`, `check`, `open` and `skill`, and the table of all
-messages. The tests are in [The commands: tests](/spec/10e-commands-tests.md). The form of each JSON document (one object
-with one key, the error object, `warnings`, the bytes) is in
-[The commands: the common rules](/spec/10a-commands.md). The results of
-`share`, `share --list` and `unshare` are in
+messages. The tests are in [The commands: tests](/spec/10e-commands-tests.md).
+The form of each JSON document (one object with one key, the error
+object, `warnings`, the bytes) is in [The commands: the common rules](/spec/10a-commands.md).
+The results of `share`, `share --list` and `unshare` are in
 [Sharing: the commands](/spec/14c-share-commands.md).
 
 # The JSON results
@@ -164,16 +164,15 @@ with `--print`. `message` is null when `result` is not `refused` or
 # The messages
 
 In the tables with the columns "Reason" and "Repair", the line on
-standard error is `ikarita: <reason>. <repair>`. In the other tables, the
-column "Text" is the whole line. The JSON `message` is the same text
+standard error is `ikarita: <reason>. <repair>`. In the other tables,
+the column "Text" is the whole line. The JSON `message` is the same text
 without `ikarita: `. Each text that names a command writes it in double
 quotes. A hook prints its failure in one form ("The messages of the
-hook").
-Values in `<…>` are filled in. "Detail" means
-the detail lines of the common rules. The exit code of each error is 2; a
-warning and a note change no exit code. Each line of a warning or a note
-is one item of `warnings` in the JSON result, with its code (`10a`).
-Paths are from the root, except the absolute paths of `10a`.
+hook"). Values in `<…>` are filled in. "Detail" means the detail lines
+of the common rules. The exit code of each error is 2; a warning and a
+note change no exit code. Each line of a warning or a note is one item
+of `warnings` in the JSON result, with its code (`10a`). Paths are from
+the root, except the absolute paths of `10a`.
 
 ## The common errors
 
@@ -242,7 +241,7 @@ ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the fil
 
 | Code | Kind | When | Text |
 | --- | --- | --- | --- |
-| `tool-older` | error | the README is newer than the tool (`11c`) | `ikarita: the map was made by ikarita <map version>, and this is ikarita <tool version>. Install ikarita <map version> or later: cargo install ikarita --locked` |
+| `tool-older` | error | the README is newer than the tool (`11c`); `<install>` is `cargo install ikarita --locked`, and when the map version has a pre-release part (D157) `cargo install ikarita --locked --version <map version>`, because `cargo install` with no `--version` never installs a pre-release | `ikarita: the map was made by ikarita <map version>, and this is ikarita <tool version>. Install ikarita <map version> or later: <install>` |
 | `version-unreadable` | error | a header line of the README has the key `x-ikarita-version` (the text anywhere in the line, ASCII letters compared without case), and the key is not one line `x-ikarita-version: "<version>"` (`10b`, `map`, step 2); `<places>` is `line <n> is <line as written>` for each line that has the key, joined with `, ` and, before the last, ` and ` | `ikarita: the version in docs/ikarita/README.md cannot be read exactly: <places>. Write it as one line x-ikarita-version: "<version>", with double quotes and nothing else on the line, then run the command again.` |
 | `map-older` | note (`check`, exit 1) | the README is older than the tool (`11c`) | `ikarita: the map was made by ikarita <map version>, and this is ikarita <tool version>. Run "ikarita map" and commit to update the map.` |
 | `version-raised` | note (`map`) | the map gets the newer version (`11c`) | `ikarita: the map now has the version <tool version> (it had <map version>). The CI job file installs <tool version>.` |

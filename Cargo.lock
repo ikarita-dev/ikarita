@@ -183,7 +183,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 dependencies = [
  "getrandom",
  "ikarita-core",
@@ -203,7 +203,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-core"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 dependencies = [
  "ikarita-model",
  "sha2",
@@ -211,7 +211,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-exec"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 dependencies = [
  "ikarita-model",
  "rustix",
@@ -219,7 +219,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-git"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 dependencies = [
  "getrandom",
  "ikarita-exec",
@@ -227,7 +227,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-model"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -235,7 +235,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-reader-go"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 dependencies = [
  "ikarita-model",
  "serde_json",
@@ -245,7 +245,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-reader-rust"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 dependencies = [
  "ikarita-model",
  "proc-macro2",
@@ -257,7 +257,7 @@ dependencies = [
 
 [[package]]
 name = "ikarita-reader-wrangler"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 dependencies = [
  "ikarita-model",
  "toml_edit",
@@ -265,21 +265,21 @@ dependencies = [
 
 [[package]]
 name = "ikarita-share"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 dependencies = [
  "ikarita-model",
 ]
 
 [[package]]
 name = "ikarita-share-service"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 dependencies = [
  "ikarita-share",
 ]
 
 [[package]]
 name = "ikarita-view"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 dependencies = [
  "ikarita-model",
 ]
@@ -605,7 +605,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 dependencies = [
  "ikarita-model",
  "ikarita-view",

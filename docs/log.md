@@ -52,6 +52,26 @@
 - Step 15, the skill, is built test first: the text of `15` inside the binary, `ikarita skill` with its targets, `--dir`, `--print` and `--json`, and the note `skill-outdated` of `map`. The rules where the spec was silent (the value of `--dir`, a relative `HOME`, an unreadable `SKILL.md`, when the note comes) are in `10c`.
 - The review of step 15 found three safety defects of `skill` and of the note of `map`, now fixed test first: a hostile header (an alias bomb, a deep nesting) is a foreign file, the read opens a `SKILL.md` one time with no follow and no wait and reads at most 64 KiB (`libc`, a new row of `16d`), and a new skill takes its path by a hard link, so a file that comes in between is never replaced (`15`).
 - The second review of step 15: a new skill on a file system with no hard links (exFAT) is made with `O_EXCL`; a socket at `SKILL.md` is `refused`; one shared read of a small regular file in `ikarita-exec` (with `rustix`, no `libc`) serves a toolchain file and a `SKILL.md`; the depth limit of a header is tested at 64 and 65; a lost write during an update is a known limit (`15`, `16d`).
+- The owner decided D157 when the first publish on crates.io was
+  prepared: a version of the tool can have a pre-release part and a
+  build part (SemVer 2.0), and the tool orders versions by SemVer 2.0
+  §11. The first publish is `0.1.0-alpha.1`.
+- When the map version has a pre-release part, the repair of
+  `tool-older` gives
+  `cargo install ikarita --locked --version <map version>`, because
+  `cargo install` with no `--version` never installs a pre-release
+  (`10d`). The coverage of the decisions has D156 and D157 (`18`).
+- After the review of the first publish: a numeric identifier of a
+  pre-release has no limit of size, and only the three numbers of the
+  core fit in 64 bits (`11c`); the package of `ikarita` has no
+  `tests/`; the crate README names the limit of a map of a build of
+  0.1.0 from source.
+- The owner decided D158 and D159. D158: the release publishes to
+  crates.io with Trusted Publishing, a short-lived token from GitHub
+  OIDC, and no stored secret (`16b`). D159: the page of the crate on
+  crates.io is `crates-io.md`, `README.md` without its front matter;
+  the new check `cargo xtask readme` keeps the two files the same, and
+  `cargo xtask readme --write` writes it (`16a`, `16b`).
 
 ## 2026-12-13
 

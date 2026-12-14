@@ -8,4 +8,4 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-ikarita-model = { path = "../model", version = "=0.1.0" }
+ikarita-model = { path = "../model", version = "=0.1.0-alpha.1" }

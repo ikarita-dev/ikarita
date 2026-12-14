@@ -9,7 +9,7 @@ use ikarita_git::{GitError, GitVersion};
 use ikarita_model::NAME;
 
 use crate::errors::ErrorMessage;
-use crate::version::KeyLine;
+use crate::version::{KeyLine, Version};
 
 mod skill;
 pub use skill::{no_home, skill_foreign, skill_not_file, skill_outdated, skill_write_failed};
@@ -252,13 +252,26 @@ pub fn map_folder_blocked(blocked: &Blocked) -> ErrorMessage {
     )
 }
 
-/// `tool-older` (11c).
+/// `tool-older` (11c). When the version of the map has a pre-release
+/// part, the repair names it with `--version`: with no `--version`,
+/// `cargo install` never selects a pre-release ("Version requirements
+/// exclude pre-release versions [...] cargo install will avoid
+/// pre-releases unless explicitly asked to install one", The Cargo Book,
+/// "Specifying Dependencies", "Pre-releases"), and a version with no
+/// requirement operator installs exactly that version (`cargo help
+/// install`, `--version`) (D157).
 #[must_use]
 pub fn tool_older(map: &str, tool: &str) -> ErrorMessage {
+    let pre_release = Version::parse(map).is_some_and(|version| version.is_pre_release());
+    let exact = if pre_release {
+        format!(" --version {map}")
+    } else {
+        String::new()
+    };
     whole(
         "tool-older",
         format!(
-            "the map was made by {NAME} {map}, and this is {NAME} {tool}. Install {NAME} {map} or later: cargo install {NAME} --locked"
+            "the map was made by {NAME} {map}, and this is {NAME} {tool}. Install {NAME} {map} or later: cargo install {NAME} --locked{exact}"
         ),
     )
 }

@@ -2,7 +2,9 @@
 
 use std::io;
 
-use super::{Blocked, map_folder_blocked, system_message, version_unreadable, write_failed};
+use super::{
+    Blocked, map_folder_blocked, system_message, tool_older, version_unreadable, write_failed,
+};
 use crate::version::KeyLine;
 
 #[test]
@@ -81,5 +83,30 @@ fn the_text_of_a_version_that_cannot_be_read() {
         ),
         "{}",
         two.message
+    );
+}
+
+/// `tool-older` (10d): a map version with a pre-release part gives the
+/// exact version to install, because `cargo install` with no `--version`
+/// never installs a pre-release (D157).
+#[test]
+fn the_repair_of_tool_older() {
+    assert_eq!(
+        tool_older("0.3.0", "0.2.1").message,
+        "the map was made by ikarita 0.3.0, and this is ikarita 0.2.1. Install ikarita 0.3.0 or later: cargo install ikarita --locked"
+    );
+    assert_eq!(
+        tool_older("0.1.0-alpha.2", "0.1.0-alpha.1").message,
+        "the map was made by ikarita 0.1.0-alpha.2, and this is ikarita 0.1.0-alpha.1. Install ikarita 0.1.0-alpha.2 or later: cargo install ikarita --locked --version 0.1.0-alpha.2"
+    );
+    // A build part alone is not a pre-release.
+    assert_eq!(
+        tool_older("0.3.0+other", "0.2.1").message,
+        "the map was made by ikarita 0.3.0+other, and this is ikarita 0.2.1. Install ikarita 0.3.0+other or later: cargo install ikarita --locked"
+    );
+    // A version that does not parse has no pre-release part.
+    assert_eq!(
+        tool_older("0.1.0-", "0.1.0").message,
+        "the map was made by ikarita 0.1.0-, and this is ikarita 0.1.0. Install ikarita 0.1.0- or later: cargo install ikarita --locked"
     );
 }

@@ -279,21 +279,31 @@ fn a_foreign_file_is_kept_with_a_warning() {
     assert_eq!(repo.read("docs/ikarita/notes.txt"), "a person wrote it\n");
 }
 
+/// `tool-older`; for a map version with a pre-release part, the repair
+/// gives the exact version (D157).
 #[test]
 fn tool_older() {
-    let repo = TestRepo::with_example("rust-one-crate");
-    assert_eq!(repo.run(&["map"]).code, Some(0));
-    let readme = repo.read("docs/ikarita/README.md").replace(
-        &format!("x-ikarita-version: \"{}\"", env!("CARGO_PKG_VERSION")),
-        "x-ikarita-version: \"999.0.0\"",
-    );
-    repo.write("docs/ikarita/README.md", &readme);
-    let before = repo.all_files();
-    let message = format!(
-        "the map was made by ikarita 999.0.0, and this is ikarita {}. Install ikarita 999.0.0 or later: cargo install ikarita --locked",
-        env!("CARGO_PKG_VERSION")
-    );
-    error_of(&repo, "map", "tool-older", &message);
-    error_of(&repo, "check", "tool-older", &message);
-    assert!(repo.all_files() == before, "a file changed");
+    for (version, install) in [
+        ("999.0.0", "cargo install ikarita --locked"),
+        (
+            "999.0.0-alpha.1",
+            "cargo install ikarita --locked --version 999.0.0-alpha.1",
+        ),
+    ] {
+        let repo = TestRepo::with_example("rust-one-crate");
+        assert_eq!(repo.run(&["map"]).code, Some(0));
+        let readme = repo.read("docs/ikarita/README.md").replace(
+            &format!("x-ikarita-version: \"{}\"", env!("CARGO_PKG_VERSION")),
+            &format!("x-ikarita-version: \"{version}\""),
+        );
+        repo.write("docs/ikarita/README.md", &readme);
+        let before = repo.all_files();
+        let message = format!(
+            "the map was made by ikarita {version}, and this is ikarita {}. Install ikarita {version} or later: {install}",
+            env!("CARGO_PKG_VERSION")
+        );
+        error_of(&repo, "map", "tool-older", &message);
+        error_of(&repo, "check", "tool-older", &message);
+        assert!(repo.all_files() == before, "a file changed");
+    }
 }
