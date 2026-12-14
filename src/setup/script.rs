@@ -42,7 +42,7 @@ pub fn script(event: &str, program: &Path) -> Vec<u8> {
              [ -n \"${running}\" ] && exit 0\n\
              {running}=1\n\
              export {running}\n\
-             kept=\"$(dirname \"$0\")/{event}.before-{NAME}\"\n\
+             kept=\"$(dirname \"$0\")/before-{NAME}/{event}\"\n\
              if [ -f \"$kept\" ] && [ -x \"$kept\" ]; then\n  \"$kept\" \"$@\" || exit $?\nfi\n\
              if command -v {NAME} >/dev/null 2>&1; then\n  {NAME} hook {event} \"$@\" </dev/null || true\n\
              elif [ -x ",

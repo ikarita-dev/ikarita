@@ -39,8 +39,18 @@ pub fn hook_kept(event: &str) -> Notice {
     Notice {
         code: "setup",
         message: format!(
-            "kept the hook {event} that was there; it runs first, as {event}.before-{NAME}."
+            "kept the hook {event} that was there; it runs first, as before-{NAME}/{event}."
         ),
+    }
+}
+
+/// The note `setup` of an older kept hook (`hook-kept-older`, 11b): the
+/// event and the path where it is kept.
+#[must_use]
+pub fn hook_kept_older(event: &str, path: &str) -> Notice {
+    Notice {
+        code: "setup",
+        message: format!("kept the older hook {event} as {path}; it does not run."),
     }
 }
 

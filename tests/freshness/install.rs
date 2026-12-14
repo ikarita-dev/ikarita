@@ -60,9 +60,9 @@ fn a_hook_of_the_repository_is_kept_and_runs_first() {
     let ran = fresh.tool(&["map"]);
     assert_eq!(
         line_with(&ran.stderr, "kept the hook"),
-        "ikarita: kept the hook pre-commit that was there; it runs first, as pre-commit.before-ikarita."
+        "ikarita: kept the hook pre-commit that was there; it runs first, as before-ikarita/pre-commit."
     );
-    let kept = fs::read(fresh.root().join(".git/hooks/pre-commit.before-ikarita"));
+    let kept = fs::read(fresh.root().join(".git/hooks/before-ikarita/pre-commit"));
     assert_eq!(kept.expect("the kept hook"), before);
     fresh.commit("map");
     assert_eq!(fs::read_to_string(&log).expect("a log"), "kept \n");
@@ -126,7 +126,7 @@ fn a_hook_manager_that_runs_the_saved_script_makes_no_loop() {
         "ikarita: kept the hook pre-commit that was there",
     );
     assert_eq!(
-        fs::read_to_string(hooks.join("pre-commit.before-ikarita")).expect("a hook"),
+        fs::read_to_string(hooks.join("before-ikarita/pre-commit")).expect("a hook"),
         format!("#!/bin/sh\n{body}\n")
     );
 }

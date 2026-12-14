@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:02:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:23:25+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -120,21 +120,21 @@ lines on standard error do not change. A hook script never gives
 
 1. Keep the environment of git as it is. Never set or remove `GIT_DIR`
    or `GIT_WORK_TREE` for a git call of the hook. Never set or remove
-   `GIT_INDEX_FILE` for a git call on the index of git (the index that git
-   gave the hook, or the real index). A git call on a temporary index of
-   the tool (the export of
-   [The compared point](/spec/13a-compared-point.md)) sets
-   `GIT_INDEX_FILE` to the absolute path of that temporary index.
+   `GIT_INDEX_FILE` for a git call on the index of git (the index that
+   git gave the hook, or the real index). A git call on a temporary
+   index of the tool (the export of `13a`) sets `GIT_INDEX_FILE` to the
+   absolute path of that temporary index.
 2. Run every git call in the current folder of the hook (the top of the
    worktree). When `GIT_INDEX_FILE` is relative, make it absolute against
    that folder before any other step (fact 1, fact 8).
 3. Stop with no output when the repository does not use ikarita:
    `docs/ikarita/README.md` does not exist in the working folder, or it
-   has no key `x-ikarita-format` (`11b`).
-4. Read `x-ikarita-version` of `docs/ikarita/README.md`. When the tool is
-   older, stop with the failure line of `tool-older`; when the key is not
-   in the one exact form, with the failure line of `version-unreadable`
-   (versions: `11c`).
+   has no key `x-ikarita-format` (`11b`). Each event but `post-merge`
+   then deletes the record `ikarita-merge` that a stopped merge left.
+4. Read `x-ikarita-version` of `docs/ikarita/README.md` (in `post-commit`
+   and `post-merge` only when there is a commit to replace). When the tool
+   is older, stop with the failure line of `tool-older`; when the key is
+   not in the one exact form, of `version-unreadable` (`11c`).
 5. Each git call has the limit of 60 seconds of
    [The command runner](/spec/03e-command-runner.md). The hook has no other
    time limit.
@@ -162,10 +162,9 @@ lines on standard error do not change. A hook script never gives
 
 ## The paths that ikarita adds
 
-The hook, and `map` after a conflict
-([Freshness: merges](/spec/11d-freshness-merges.md)), put only files of ikarita into an
-index. They never add a foreign file (`09a`), and never run
-`git add -A -- docs/ikarita`:
+The hook, and `map` after a conflict (`11d`), put only files of ikarita
+into an index. They never add a foreign file (`09a`), and never run `git
+add -A -- docs/ikarita`:
 
 1. `M` = the path of each map file of the new map. `D` = the path of each
    file of ikarita that the index has under `docs/ikarita/` and that is not
@@ -203,9 +202,9 @@ The replacement of a merge commit (D120):
    first argument is `1` (a squash), stop.
 2. Replace `HEAD` with tree `A` (below) only when all are true:
    `git rev-parse -q --verify HEAD^2` succeeds (a merge commit);
-   `git rev-parse HEAD^1` is the recorded `<HEAD>`;
-   `git rev-parse HEAD^{tree}` is `B`. So the tool only replaces the merge
-   commit that git made in this run, never a commit of a fast-forward.
+   `HEAD^1` and `HEAD@{1}` are the recorded `<HEAD>`; `HEAD^{tree}` is
+   `B`; `R` (below) has no `Fast-forward`. So the tool only replaces the
+   merge commit that git made in this run, never one of a fast-forward.
 
 ## post-commit
 
@@ -215,8 +214,8 @@ The replacement after one cherry-pick or one revert (D120):
    `git diff --cached --quiet HEAD -- docs/ikarita` exits 1, and on a
    temporary index of `HEAD` (`git read-tree HEAD`) `git diff --quiet`
    and `git ls-files --others --exclude-standard` show nothing under
-   `docs/ikarita` (so a new page counts too), run
-   `git reset -q HEAD -- docs/ikarita`.
+   `docs/ikarita` that is in `HEAD` or in the real index (a new page
+   counts; an untracked file does not), run `git reset -q HEAD -- <it>`.
 2. `R` = `git reflog -1 --format=%gs HEAD`. Continue only when `R` starts
    with `cherry-pick: ` or `revert: `, and none of
    `git rev-parse --git-path <name>` exists for `rebase-merge`,
@@ -236,9 +235,11 @@ the same byte for byte:
 
 1. `O` = `git rev-parse HEAD`. When `T` equals `git rev-parse HEAD^{tree}`,
    stop: the map is already right.
-2. Read `git cat-file commit HEAD`. When it has an `encoding` header, stop
-   with the failure line "replace". The message is the bytes after the
-   first empty line.
+2. Read `git cat-file commit HEAD`. When it has a header other than
+   `tree`, `parent`, `author`, `committer` or `gpgsig…` (`commit-tree`
+   drops it, for example `encoding` or `mergetag`), stop with
+   `commit-not-replaced`, reason `it has a <name> header` (`an` before a
+   vowel). The message is the bytes after the first empty line.
 3. Run `git commit-tree <T> -p <parent>… -F <message file>`, with the
    parents of `git rev-parse HEAD^@` in their order, with `-S` when the
    commit has a `gpgsig` header (a signature again, D120), and with `GIT_AUTHOR_NAME`,
@@ -256,12 +257,11 @@ replacement changes no shared history.
 # Speed
 
 Measured on a repository of 5,200 files (24 MB), git 2.54.0, each time
-with about 20 ms of overhead of the measurement: the two git calls of the
-fast path about 25 ms each; the export of the index about 300 ms;
-a `git add` of 200 changed pages about 25 ms (130 ms
-the first time); `git write-tree` and `git read-tree` about 22 ms. The
-readers take the rest. No time limit other than the 60 seconds of each
-call is necessary.
+with about 20 ms of overhead of the measurement: the two git calls of
+the fast path about 25 ms each; the export of the index about 300 ms; a
+`git add` of 200 changed pages about 25 ms (130 ms the first time); `git
+write-tree` and `git read-tree` about 22 ms. The readers take the rest.
+No time limit other than the 60 seconds of each call is necessary.
 
 # Failures of a hook
 

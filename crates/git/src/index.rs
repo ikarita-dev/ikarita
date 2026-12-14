@@ -156,8 +156,9 @@ impl Git {
     /// The repair of the index after `git commit <paths>` (11a,
     /// post-commit, step 1): when the path in the working folder is equal
     /// to `HEAD` (a temporary index of `HEAD`: no difference with the
-    /// working folder, and no file that it does not have, so a new page
-    /// counts), and the real index is not, `git reset -q HEAD -- <path>`.
+    /// working folder, and no file of the real index that it does not
+    /// have, so a new page counts and an untracked file does not), and
+    /// the real index is not, `git reset -q HEAD -- <path>`.
     /// True when it repaired the index.
     ///
     /// # Errors
@@ -202,7 +203,13 @@ impl Git {
             path,
         ];
         let finished = succeeded(self.call_with(top, &others, OTHERS, &more, None)?, OTHERS)?;
-        if !finished.stdout.is_empty() {
+        // Only a path of the real index counts: a file that is in neither
+        // `HEAD` nor the real index is untracked, and changes nothing.
+        let real = self.index_paths(top, None, path)?;
+        if nul_paths(&finished.stdout)
+            .iter()
+            .any(|other| real.binary_search(other).is_ok())
+        {
             return Ok(false);
         }
         const COMMAND: &str = "git reset";

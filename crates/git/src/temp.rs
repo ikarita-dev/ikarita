@@ -62,16 +62,21 @@ impl Git {
     }
 
     /// Makes a new temporary folder with mode 700, outside the worktree
-    /// `top`: when the temporary folder of the system is inside it, the
-    /// folder goes to `/tmp` (a `cargo` command in a folder inside the
-    /// repository could find the `Cargo.toml` of the repository, 13a).
+    /// `top`: when the temporary folder of the system is inside it (after
+    /// symbolic links), or cannot be resolved, the folder goes to `/tmp`
+    /// (a `cargo` command in a folder inside the repository could find
+    /// the `Cargo.toml` of the repository, 13a).
     ///
     /// # Errors
     ///
     /// `Write` when the folder cannot be made.
     pub fn temp_folder(&self, top: &Path) -> Result<TempFolder, GitError> {
         let mut base = self.system_temporary();
-        if base.starts_with(top) {
+        let inside = match (fs::canonicalize(&base), fs::canonicalize(top)) {
+            (Ok(base), Ok(top)) => base.starts_with(top),
+            _ => true,
+        };
+        if inside || base.starts_with(top) {
             base = PathBuf::from("/tmp");
         }
         let mut bytes = [0u8; 8];

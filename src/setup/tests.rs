@@ -11,7 +11,7 @@ const SPEC: &str = r#"#!/bin/sh
 [ -n "$IKARITA_HOOK_RUNNING" ] && exit 0
 IKARITA_HOOK_RUNNING=1
 export IKARITA_HOOK_RUNNING
-kept="$(dirname "$0")/pre-commit.before-ikarita"
+kept="$(dirname "$0")/before-ikarita/pre-commit"
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi

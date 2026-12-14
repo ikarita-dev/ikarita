@@ -21,8 +21,11 @@ pub struct Replaced {
 /// Why the tool did not replace `HEAD`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ReplaceError {
-    /// The commit has an `encoding` header. `old` is the commit.
-    Encoding { old: String },
+    /// The commit has a header that `git commit-tree` does not write again
+    /// (`encoding`, `mergetag`, …): any header other than `tree`,
+    /// `parent`, `author`, `committer` and `gpgsig…`. `old` is the commit,
+    /// `name` the first such header.
+    Header { old: String, name: String },
     /// `HEAD` is no longer the commit that the hook read.
     Moved { old: String },
     /// A git call failed; `old` is the commit, when the tool read it.
@@ -73,8 +76,8 @@ impl Git {
                 .split(|byte| *byte == b'\n')
                 .any(|line| line.starts_with(name))
         };
-        if header(b"encoding ") {
-            return Err(ReplaceError::Encoding { old });
+        if let Some(name) = other_header(headers) {
+            return Err(ReplaceError::Header { old, name });
         }
         let parents = self.head_parents(top).map_err(with_old)?;
         let author = self.author(top).map_err(with_old)?;
@@ -157,6 +160,28 @@ impl Git {
             })
         }
     }
+}
+
+/// The name of the first header that the replacement would lose: each
+/// header other than `tree`, `parent`, `author`, `committer` and those
+/// that start with `gpgsig`. A line that starts with a space goes on with
+/// the header above it.
+fn other_header(headers: &[u8]) -> Option<String> {
+    headers
+        .split(|byte| *byte == b'\n')
+        .filter(|line| !line.is_empty() && !line.starts_with(b" "))
+        .map(|line| {
+            let end = line
+                .iter()
+                .position(|byte| *byte == b' ')
+                .unwrap_or(line.len());
+            &line[..end]
+        })
+        .find(|name| {
+            !matches!(*name, b"tree" | b"parent" | b"author" | b"committer")
+                && !name.starts_with(b"gpgsig")
+        })
+        .map(|name| String::from_utf8_lossy(name).into_owned())
 }
 
 fn missing_head() -> GitError {

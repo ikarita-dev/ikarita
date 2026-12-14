@@ -6,7 +6,7 @@
 use std::ffi::OsString;
 use std::fs;
 use std::os::unix::ffi::OsStrExt;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use ikarita_core::map_folder;
 use ikarita_git::{ReplaceError, Replaced, Source};
@@ -84,21 +84,20 @@ pub fn run_event(
     if !uses_tool(&root) {
         return Ok(());
     }
-    let readme = String::from_utf8_lossy(&fs::read(root.join(readme_path())).unwrap_or_default())
-        .into_owned();
-    let raised = match rule(readme_version(&readme).as_ref(), run.version) {
-        Rule::ToolOlder { map } => return Err(tool_older(&map, run.version).into()),
-        Rule::Unreadable { lines } => {
-            return Err(version_unreadable(&readme_path(), &lines).into());
-        }
-        Rule::MapOlder { map } => Some(map),
-        Rule::Same => None,
-    };
     let git = repository.git();
     let git_error = |error| Failure::Map(of_git(&error));
+    if event != "post-merge" {
+        // A record that a merge left when it stopped after
+        // pre-merge-commit is stale: no post-merge may use it (D120).
+        let _ = fs::remove_file(merge_record(&repository)?);
+    }
     match event {
-        "pre-commit" => map_index(&mut run, &repository, raised.as_deref(), &env, state),
+        "pre-commit" => {
+            let raised = version_rule(&root, run.version)?;
+            map_index(&mut run, &repository, raised.as_deref(), &env, state)
+        }
         "pre-merge-commit" => {
+            let raised = version_rule(&root, run.version)?;
             let before = git.write_tree(&root, None).map_err(git_error)?;
             map_index(&mut run, &repository, raised.as_deref(), &env, state)?;
             let after = git.write_tree(&root, None).map_err(git_error)?;
@@ -111,7 +110,24 @@ pub fn run_event(
             Ok(())
         }
         "post-merge" => post_merge(&mut run, &repository, args, state),
-        _ => post_commit(&mut run, &repository, raised.as_deref(), state),
+        _ => post_commit(&mut run, &repository, state),
+    }
+}
+
+/// The version rule of the README of the working folder (11c): the
+/// version of an older map, which the hook raises.
+///
+/// # Errors
+///
+/// `tool-older` or `version-unreadable`.
+fn version_rule(root: &Path, version: &str) -> Result<Option<String>, Failure> {
+    let readme = String::from_utf8_lossy(&fs::read(root.join(readme_path())).unwrap_or_default())
+        .into_owned();
+    match rule(readme_version(&readme).as_ref(), version) {
+        Rule::ToolOlder { map } => Err(tool_older(&map, version).into()),
+        Rule::Unreadable { lines } => Err(version_unreadable(&readme_path(), &lines).into()),
+        Rule::MapOlder { map } => Ok(Some(map)),
+        Rule::Same => Ok(None),
     }
 }
 
@@ -210,7 +226,17 @@ fn post_merge(
     let is_merge = git.revision(root, "HEAD^2").map_err(git_error)?.is_some();
     let parent = git.revision(root, "HEAD^1").map_err(git_error)?;
     let tree = git.revision(root, "HEAD^{tree}").map_err(git_error)?;
-    if is_merge && parent.as_deref() == Some(head) && tree.as_deref() == Some(before) {
+    let previous = git.revision(root, "HEAD@{1}").map_err(git_error)?;
+    let subject = git.reflog_subject(root).map_err(git_error)?;
+    // The merge commit that git made in this run: never a commit that a
+    // fast-forward brought (D120).
+    if is_merge
+        && parent.as_deref() == Some(head)
+        && previous.as_deref() == Some(head)
+        && tree.as_deref() == Some(before)
+        && !subject.contains("Fast-forward")
+    {
+        version_rule(root, run.version)?;
         replace(run, repository, after, state)?;
     }
     Ok(())
@@ -219,12 +245,7 @@ fn post_merge(
 /// The repair of the index after `git commit <paths>`, then the
 /// replacement after one cherry-pick or one revert (11a, post-commit;
 /// D120). Never in a rebase or a sequence of commits.
-fn post_commit(
-    run: &mut Run,
-    repository: &Repository,
-    raised: Option<&str>,
-    state: &mut State,
-) -> Result<(), Failure> {
+fn post_commit(run: &mut Run, repository: &Repository, state: &mut State) -> Result<(), Failure> {
     let git = repository.git();
     let root = &repository.root;
     let git_error = |error| Failure::Map(of_git(&error));
@@ -238,6 +259,9 @@ fn post_commit(
             return Ok(());
         }
     }
+    // The version only when there is a commit to replace: a failure line
+    // of pre-commit is not printed a second time.
+    let raised = version_rule(root, run.version)?;
     let export = git
         .export(root, Source::Commit("HEAD"))
         .map_err(git_error)?;
@@ -248,13 +272,10 @@ fn post_commit(
     let (files, actions) = map_into_folder(run, repository, &tree)?;
     state.files = actions;
     add_map(repository, Some(&export.index), &files)?;
-    let job = raised.is_some()
-        && raise(
-            repository,
-            run.version,
-            raised.unwrap_or_default(),
-            run.output,
-        )?;
+    let job = match &raised {
+        Some(old) => raise(repository, run.version, old, run.output)?,
+        None => false,
+    };
     if job {
         git.add_paths(root, Some(&export.index), &[job_path()], &[])
             .map_err(git_error)?;
@@ -292,7 +313,7 @@ fn replace(
         }
         Err(error) => {
             let (commit, reason) = match error {
-                ReplaceError::Encoding { old } => (old, "it has an encoding header".to_owned()),
+                ReplaceError::Header { old, name } => (old, header_reason(&name)),
                 ReplaceError::Moved { old } => (old, "HEAD changed during the hook".to_owned()),
                 ReplaceError::Git { old, error } => (
                     old.unwrap_or_else(|| "HEAD".to_owned()),
@@ -302,4 +323,15 @@ fn replace(
             Err(Failure::Replace { commit, reason })
         }
     }
+}
+
+/// The reason of a commit with a header that the replacement would lose:
+/// `it has an encoding header`, `it has a mergetag header` (11a).
+fn header_reason(name: &str) -> String {
+    let article = if name.starts_with(['a', 'e', 'i', 'o', 'u']) {
+        "an"
+    } else {
+        "a"
+    };
+    format!("it has {article} {name} header")
 }

@@ -18,6 +18,7 @@ mod freshness {
     pub mod install;
     pub mod merges;
     pub mod picks;
+    pub mod review;
     pub mod setup;
     pub mod support;
 }

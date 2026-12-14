@@ -26,6 +26,24 @@ impl Git {
         Ok(PathBuf::from(OsString::from_vec(bytes)))
     }
 
+    /// The common git folder of the clone (`git rev-parse
+    /// --git-common-dir`), made absolute against `top`, with no symbolic
+    /// link resolved (11b).
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when the call fails.
+    pub fn common_dir(&self, top: &Path) -> Result<PathBuf, GitError> {
+        const COMMAND: &str = "git rev-parse";
+        let args = ["rev-parse", "--git-common-dir"];
+        let finished = succeeded(self.call(top, &args, COMMAND)?, COMMAND)?;
+        let mut bytes = finished.stdout;
+        if bytes.last() == Some(&b'\n') {
+            bytes.pop();
+        }
+        Ok(top.join(PathBuf::from(OsString::from_vec(bytes))))
+    }
+
     /// The value of a key of the git setting, in any scope
     /// (`git config --get <key>`), or with `local` only in the setting of
     /// the clone (`--local`). `None` when the key is not set.

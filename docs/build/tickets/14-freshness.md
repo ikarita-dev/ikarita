@@ -7,7 +7,7 @@ x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["13"]
 x-ikarita-milestone: "M2"
 tags: [ikarita, build, m2]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:02:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:23:56+09:00" }
 ---
 
 ## Question
@@ -85,6 +85,14 @@ milestone branch `feat/m2-freshness-skill`), for the review of the lead.
   `post-commit` compares the working folder with a temporary index of
   `HEAD`, so a new page is repaired too (`11a`, step 1; tested: the
   status is clean, and a next commit with `--no-verify` keeps the page).
+- The review of the lead found six defects, each fixed test first: a
+  stale record of a merge no longer replaces a fast-forward (D120); a
+  hooks folder that is a symbolic link gets no write; a kept hook is
+  kept as `before-ikarita/<event>`, so a dispatcher still sees its name,
+  and an older kept hook moves to `<event>.<n>`; a commit with a header
+  that `commit-tree` drops (`mergetag`) is not replaced; the export
+  compares real paths; the repair after `git commit <paths>` ignores an
+  untracked file; `tool-older` is one line for each commit.
 
 ## Related
 

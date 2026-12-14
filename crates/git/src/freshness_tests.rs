@@ -238,8 +238,67 @@ fn does_not_replace_a_commit_with_an_encoding_header() {
         .to_owned();
     assert_eq!(
         git.replace_head(&repo, &tree, "test"),
-        Err(ReplaceError::Encoding { old: head })
+        Err(ReplaceError::Header {
+            old: head,
+            name: "encoding".to_owned()
+        })
     );
+}
+
+#[test]
+fn does_not_replace_a_commit_with_a_header_that_commit_tree_drops() {
+    let folder = Folder::new();
+    let repo = repository(&folder);
+    let raw = setup_output(&repo, &["cat-file", "commit", "HEAD"]);
+    let (headers, message) = raw.split_once("\n\n").expect("a message");
+    // A `mergetag` header, with its lines that go on with a space.
+    let object = format!(
+        "{headers}\nmergetag object 0000000000000000000000000000000000000000\n type commit\n tag v1\n\n{message}"
+    );
+    let file = folder.0.join("object");
+    fs::write(&file, object).expect("a file");
+    let commit = setup_output(
+        &repo,
+        &["hash-object", "-t", "commit", "-w", &file.to_string_lossy()],
+    )
+    .trim()
+    .to_owned();
+    setup(&repo, &["update-ref", "HEAD", &commit]);
+    fs::write(repo.join("map.md"), "map\n").expect("a file");
+    setup(&repo, &["add", "map.md"]);
+    let git = git(&folder.0);
+    let tree = git.write_tree(&repo, None).expect("a tree");
+    assert_eq!(
+        git.replace_head(&repo, &tree, "test"),
+        Err(ReplaceError::Header {
+            old: commit.clone(),
+            name: "mergetag".to_owned()
+        })
+    );
+    assert_eq!(setup_output(&repo, &["rev-parse", "HEAD"]).trim(), commit);
+}
+
+#[test]
+fn a_temporary_folder_through_a_link_into_the_worktree_goes_to_tmp() {
+    let folder = Folder::new();
+    let repo = repository(&folder);
+    let link = folder.0.join("tmp-link");
+    symlink(repo.join("src"), &link).expect("a link");
+    let env = vec![
+        ("PATH".into(), std::env::var_os("PATH").unwrap_or_default()),
+        ("HOME".into(), folder.0.clone().into_os_string()),
+        ("TMPDIR".into(), link.into_os_string()),
+    ];
+    let git = Git::find(&env, &folder.0).expect("git");
+    let temp = git.temp_folder(&repo).expect("a folder");
+    assert!(temp.path().starts_with("/tmp"), "{}", temp.path().display());
+    let env = vec![
+        ("PATH".into(), std::env::var_os("PATH").unwrap_or_default()),
+        ("TMPDIR".into(), OsString::from("relative/tmp")),
+    ];
+    let git = Git::find(&env, &folder.0).expect("git");
+    let temp = git.temp_folder(&repo).expect("a folder");
+    assert!(temp.path().starts_with("/tmp"), "{}", temp.path().display());
 }
 
 #[test]

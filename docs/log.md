@@ -47,6 +47,7 @@
   `feat/m2-freshness-skill`. The owner postponed the trial of the software
   factory, so M2 uses the method of M1.
 - Step 14, freshness, is built test first on `feat/step-14-freshness`: the hook scripts and their installation by the first `ikarita map`, the repair in each clone, the warning `hooks-missing` at each run for `core.hooksPath` (D121), the merge setting, the CI job file, `ikarita hook <event>` with `--json`, the replacement of a merge commit and of one cherry-pick or one revert (D120), the repair of a conflict by `map` (D122), and the export of a tree in `ikarita-git`. 57 tests with real git; the rules that the spec did not give are in `10c`, `11a`, `11b`, `11c` and `13a`; after the decision of the lead, the repair of the index after `git commit <paths>` compares with a temporary index of `HEAD`, so a new page is repaired too (`11a`).
+- The review of step 14 found six defects, each fixed test first: a stale record of a merge replaced a fast-forward (now `post-merge` also needs `HEAD@{1}` and no `Fast-forward`, and the other events delete a stale record); a hooks folder that is a symbolic link was written through; a kept hook moves to `before-ikarita/<event>`, so a dispatcher still sees its name, and an older kept hook moves to `<event>.<n>`, never deleted; a commit with a `mergetag` (or any other header that `commit-tree` drops) is not replaced; the export compares real paths; the repair after `git commit <paths>` ignores an untracked file; `tool-older` is one line for each commit (`11a`, `11b`, `13a`).
 
 ## 2026-12-13
 
