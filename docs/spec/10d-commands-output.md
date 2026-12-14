@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:39:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:42:04+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -17,8 +17,7 @@ with one key, the error object, `warnings`, the bytes) is in
 
 # The JSON results
 
-Each listing gives the keys in their order. The examples are the bytes,
-shortened only where `…` stands.
+Each listing gives the keys in their order. The examples are the bytes, shortened only where `…` stands.
 
 ## map
 
