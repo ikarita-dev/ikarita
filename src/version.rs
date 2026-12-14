@@ -58,13 +58,14 @@ pub struct KeyLine {
 }
 
 /// The version in the header of a README: `None` when the text has no
-/// header or no key `x-<name>-version` in any form. The one form that the
-/// tool reads exactly is one line `x-<name>-version: "<version>"`, with no
-/// other line of the key, no `"` and no `\` in the version. Any other
-/// form (single quotes, no quotes, a comment after the value, a space
-/// before `:`, a quoted key, an indented line, the key two times) is
-/// unreadable (11c). One `\r` at the end of a line does not count, so a
-/// README with CR LF keeps its version.
+/// header or no line with the key `x-<name>-version` in any form. The one
+/// form that the tool reads exactly is one line
+/// `x-<name>-version: "<version>"`, with no other line of the key, no `"`
+/// and no `\` in the version. Each other line that has the key (single
+/// quotes, no quotes, a comment after the value, a space before `:`, a
+/// quoted or indented key, a flow mapping, a complex key, other letter
+/// case, the key two times) is unreadable (11c). One `\r` at the end of a
+/// line does not count, so a README with CR LF keeps its version.
 #[must_use]
 pub fn readme_version(text: &str) -> Option<MapVersion> {
     let mut lines = text
@@ -95,18 +96,13 @@ pub fn readme_version(text: &str) -> Option<MapVersion> {
     })
 }
 
-/// True when the line has the key in any form: the key, alone or in
-/// quotes, after any indentation, then `:` after any spaces.
+/// True when the line has the key in any form: the text of the key
+/// anywhere in the line, with ASCII letters compared without case (10b,
+/// `map`, step 2). The tool does not read YAML, so a key written with
+/// YAML escapes is not found.
 fn has_key(line: &str, key: &str) -> bool {
-    let rest = line.trim_start();
-    ["\"", "'", ""]
-        .iter()
-        .find_map(|quote| {
-            rest.strip_prefix(quote)?
-                .strip_prefix(key)?
-                .strip_prefix(quote)
-        })
-        .is_some_and(|rest| rest.trim_start().starts_with(':'))
+    line.to_ascii_lowercase()
+        .contains(&key.to_ascii_lowercase())
 }
 
 /// How the version of the map compares with the version of the tool.
