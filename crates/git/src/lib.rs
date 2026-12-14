@@ -11,6 +11,7 @@
 
 #![forbid(unsafe_code)]
 
+mod gitlinks;
 mod ignore;
 mod version;
 
@@ -274,6 +275,8 @@ fn failed(command: &str, stderr: &[u8]) -> GitError {
 
 #[cfg(test)]
 mod environment_tests;
+#[cfg(test)]
+mod gitlinks_tests;
 #[cfg(test)]
 mod paths_tests;
 #[cfg(test)]
