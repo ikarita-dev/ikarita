@@ -29,11 +29,11 @@ impl RustPattern for TauriCommand {
 
     fn find(&self, unit: &RustUnit, budget: &mut Budget) -> PatternFound {
         let mut found = PatternFound::default();
-        for file in &unit.files {
+        for file in unit.files() {
             let mut imports = Imports::default();
             imports.visit_file(&file.syntax);
             let mut commands = Commands {
-                path: &file.path,
+                path: file.path,
                 short: imports.command,
                 found: &mut found,
                 budget,

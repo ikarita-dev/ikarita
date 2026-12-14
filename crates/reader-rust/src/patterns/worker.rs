@@ -34,8 +34,8 @@ impl RustPattern for WorkerEvent {
             found: PatternFound::default(),
             budget,
         };
-        for file in &unit.files {
-            events.path = &file.path;
+        for file in unit.files() {
+            events.path = file.path;
             events.visit_file(&file.syntax);
         }
         events.found

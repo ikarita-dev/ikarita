@@ -54,8 +54,8 @@ impl RustPattern for AxumRoute {
             budget,
             stopped: false,
         };
-        for file in &unit.files {
-            routes.path = &file.path;
+        for file in unit.files() {
+            routes.path = file.path;
             routes.visit_file(&file.syntax);
         }
         routes.found

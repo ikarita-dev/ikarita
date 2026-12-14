@@ -63,3 +63,41 @@ fn a_syntax_tree_is_kept_only_while_the_reader_asks_for_it() {
     sources.get("src/routes/orders.rs");
     assert_eq!(sources.kept(), 0);
 }
+
+/// A function with `statements` statements `a;`: two tokens each.
+fn statements(statements: usize) -> String {
+    format!("pub fn f() {{ {}}}\n", "a; ".repeat(statements))
+}
+
+#[test]
+fn the_kept_syntax_trees_of_a_crate_stay_within_the_budget() {
+    // Three files of more than half the budget each: the reader keeps the
+    // tree of the first one only, so that the memory of the patterns
+    // depends on the largest file and not on the sum of the files (04b).
+    let text = statements(KEEP / 4 + 100);
+    let mut sources = Sources::new(std::path::PathBuf::from("/nonexistent"));
+    sources.keep_syntax(true);
+    for path in ["src/a.rs", "src/b.rs", "src/c.rs"] {
+        let file = sources.insert_text(path, &text);
+        assert!(!file.syntax_error);
+        assert!(file.tokens > KEEP / 2);
+    }
+    assert_eq!(sources.kept(), 1);
+    assert!(sources.kept_tokens <= KEEP);
+    assert!(matches!(
+        sources.take_syntax("src/a.rs"),
+        Some(Origin::Kept(_))
+    ));
+    // A file past the budget is parsed again from its file.
+    assert!(matches!(
+        sources.take_syntax("src/b.rs"),
+        Some(Origin::Disk(_))
+    ));
+    // Small files are all kept.
+    sources.keep_syntax(true);
+    let small = statements(10);
+    for path in ["src/d.rs", "src/e.rs", "src/f.rs"] {
+        sources.insert_text(path, &small);
+    }
+    assert_eq!(sources.kept(), 3);
+}

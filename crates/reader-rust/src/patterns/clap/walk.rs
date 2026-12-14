@@ -91,12 +91,7 @@ pub(crate) struct Walk<'a> {
 
 impl Walk<'_> {
     fn place(&self, file: usize, line: u32) -> Place {
-        let path = self
-            .unit
-            .files
-            .get(file)
-            .map_or("", |file| file.path.as_str());
-        Place::line(path, line)
+        Place::line(self.unit.path(file), line)
     }
 
     /// True when the item is on the path; takes one step for each link.

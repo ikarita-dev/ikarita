@@ -93,8 +93,8 @@ impl Items {
             file: 0,
             items: Vec::new(),
         };
-        for (at, file) in unit.files.iter().enumerate() {
-            collector.file = at;
+        for file in unit.files() {
+            collector.file = file.at;
             collector.visit_file(&file.syntax);
         }
         let mut enums: HashMap<String, Vec<usize>> = HashMap::new();

@@ -31,8 +31,8 @@ impl RustPattern for AskamaTemplate {
             found: PatternFound::default(),
             budget,
         };
-        for file in &unit.files {
-            templates.path = &file.path;
+        for file in unit.files() {
+            templates.path = file.path;
             templates.visit_file(&file.syntax);
         }
         templates.found

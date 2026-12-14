@@ -13,7 +13,7 @@ use syn::{Attribute, Item, ItemMod, Visibility};
 
 use crate::attrs::{DocValue, doc_values, is_cfg_test, is_test_item, line, path_value};
 use crate::code::{ScopeCode, scope_code};
-use crate::patterns::without_tests;
+use crate::patterns::{Origin, without_tests};
 use crate::{guard, scan};
 
 /// One Rust file.
@@ -29,6 +29,8 @@ pub(crate) struct SourceFile {
     /// The code of the file without its inline modules (04c); empty for
     /// a file with a syntax error, so that it gives no relation.
     pub code: Rc<ScopeCode>,
+    /// The tokens of a file that `syn` parsed; 0 for each other file.
+    pub tokens: usize,
 }
 
 /// One `mod` item.
@@ -81,9 +83,15 @@ pub(crate) struct Body {
     pub code: Rc<ScopeCode>,
 }
 
-/// The files of one tree, each parsed one time. The syntax trees of the
-/// patterns (04d) are kept only while the reader reads a crate that uses
-/// a pattern library, and dropped after its patterns ran.
+/// The most tokens of the syntax trees that the reader keeps for the
+/// patterns of one crate (04b, "The memory of the reader"): an eighth of
+/// the largest file. A file past it is parsed again for the patterns.
+pub(crate) const KEEP: usize = guard::TOKENS / 8;
+
+/// The files of one tree, each parsed one time for the walk. The syntax
+/// trees of the patterns (04d) are kept only while the reader reads a
+/// crate that uses a pattern library, at most `KEEP` tokens of them, and
+/// dropped after its patterns ran.
 pub(crate) struct Sources {
     root: PathBuf,
     files: HashMap<String, Rc<SourceFile>>,
@@ -91,6 +99,8 @@ pub(crate) struct Sources {
     keep: bool,
     /// The kept syntax trees, without their test items.
     syntaxes: HashMap<String, syn::File>,
+    /// The tokens of the kept syntax trees.
+    kept_tokens: usize,
 }
 
 impl Sources {
@@ -100,6 +110,7 @@ impl Sources {
             files: HashMap::new(),
             keep: false,
             syntaxes: HashMap::new(),
+            kept_tokens: 0,
         }
     }
 
@@ -108,6 +119,7 @@ impl Sources {
     pub(crate) fn keep_syntax(&mut self, keep: bool) {
         self.keep = keep;
         self.syntaxes = HashMap::new();
+        self.kept_tokens = 0;
     }
 
     /// How many syntax trees are kept, for the tests.
@@ -116,21 +128,17 @@ impl Sources {
         self.syntaxes.len()
     }
 
-    /// The syntax tree of a file without its test items, for the patterns.
-    /// A file parsed while no tree was kept is parsed again. `None` for a
-    /// file with a syntax error.
-    pub(crate) fn take_syntax(&mut self, path: &str) -> Option<syn::File> {
+    /// Where the patterns get the syntax tree of a file, without its test
+    /// items: the kept tree, or else the file, which is parsed again at
+    /// each visit. `None` for a file with a syntax error.
+    pub(crate) fn take_syntax(&mut self, path: &str) -> Option<Origin> {
         if let Some(syntax) = self.syntaxes.remove(path) {
-            return Some(syntax);
+            return Some(Origin::Kept(syntax));
         }
         if self.get(path).syntax_error {
             return None;
         }
-        let (_, mut syntax) = parse_full(&std::fs::read(self.root.join(path)).ok()?);
-        if let Some(syntax) = &mut syntax {
-            without_tests(syntax);
-        }
-        syntax
+        Some(Origin::Disk(self.root.join(path)))
     }
 
     /// Sources made from texts, for the tests: each other file is empty.
@@ -145,6 +153,7 @@ impl Sources {
             files,
             keep: false,
             syntaxes: HashMap::new(),
+            kept_tokens: 0,
         }
     }
 
@@ -156,19 +165,30 @@ impl Sources {
         }
         let full = self.root.join(path);
         let too_large = std::fs::metadata(&full).is_ok_and(|data| data.len() > LIMIT as u64);
-        let file = if too_large {
-            SourceFile {
-                syntax_error: true,
-                ..SourceFile::default()
-            }
+        let parsed = if too_large {
+            broken()
         } else {
-            let (file, syntax) = parse_full(&std::fs::read(&full).unwrap_or_default());
-            if let (true, Some(mut syntax)) = (self.keep, syntax) {
-                without_tests(&mut syntax);
-                self.syntaxes.insert(path.to_owned(), syntax);
-            }
-            file
+            parse_full(&std::fs::read(&full).unwrap_or_default())
         };
+        self.insert(path, parsed)
+    }
+
+    /// Parses a text as the file at the path, as `get` does, for the tests.
+    #[cfg(test)]
+    pub(crate) fn insert_text(&mut self, path: &str, text: &str) -> Rc<SourceFile> {
+        self.insert(path, parse_full(text.as_bytes()))
+    }
+
+    /// Adds a parsed file, and keeps its syntax tree when the reader asks
+    /// for it and the kept trees stay within `KEEP` tokens.
+    fn insert(&mut self, path: &str, parsed: (SourceFile, Option<syn::File>)) -> Rc<SourceFile> {
+        let (file, syntax) = parsed;
+        let fits = self.kept_tokens.saturating_add(file.tokens) <= KEEP;
+        if let (true, true, Some(mut syntax)) = (self.keep, fits, syntax) {
+            without_tests(&mut syntax);
+            self.syntaxes.insert(path.to_owned(), syntax);
+            self.kept_tokens += file.tokens;
+        }
         let file = Rc::new(file);
         self.files.insert(path.to_owned(), Rc::clone(&file));
         file
@@ -212,13 +232,12 @@ pub(crate) fn parse_full(bytes: &[u8]) -> (SourceFile, Option<syn::File>) {
     // tokens after them: no copy of the whole token list.
     let mut rest = tokens.into_iter();
     let mut read: Vec<TokenTree> = Vec::new();
-    let deep = guard::too_deep_tokens(rest.by_ref().inspect(|token| read.push(token.clone())));
-    if deep {
+    let checked = guard::check(rest.by_ref().inspect(|token| read.push(token.clone())));
+    if checked.passed {
         let made = SourceFile {
             syntax_error: true,
-            inner_docs: Vec::new(),
             items: scan::mod_items_of(read.into_iter().chain(rest)),
-            code: Rc::default(),
+            ..SourceFile::default()
         };
         return (made, None);
     }
@@ -231,15 +250,15 @@ pub(crate) fn parse_full(bytes: &[u8]) -> (SourceFile, Option<syn::File>) {
                 inner_docs: doc_values(&file.attrs, true),
                 items: items_of(&file.items),
                 code: Rc::new(scope_code(&file.items, true)),
+                tokens: checked.tokens,
             };
             (made, Some(file))
         }
         None => {
             let made = SourceFile {
                 syntax_error: true,
-                inner_docs: Vec::new(),
                 items: scan::mod_items(text).unwrap_or_default(),
-                code: Rc::default(),
+                ..SourceFile::default()
             };
             (made, None)
         }

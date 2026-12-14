@@ -12,6 +12,7 @@ mod rmcp;
 mod strip;
 mod syntax;
 mod tauri;
+mod unit;
 mod worker;
 
 use std::collections::HashSet;
@@ -23,6 +24,7 @@ use crate::parts::CrateCode;
 use crate::source::Sources;
 
 pub(crate) use strip::without_tests;
+pub(crate) use unit::{Origin, RustUnit, UnitFile};
 
 /// One pattern of the Rust reader (03c).
 pub(crate) trait RustPattern: Sync {
@@ -47,23 +49,6 @@ pub(crate) const PATTERNS: [&dyn RustPattern; 6] = [
     &tauri::TauriCommand,
     &askama::AskamaTemplate,
 ];
-
-/// The unit of a Rust pattern: one crate (03c).
-pub(crate) struct RustUnit {
-    /// The package name, the default name of a clap root (04d).
-    pub package: String,
-    /// The files of the targets that count that parse, without test files,
-    /// in the order of the stable names of their parts, then of their
-    /// paths.
-    pub files: Vec<RustFile>,
-}
-
-/// One parsed file of a unit.
-pub(crate) struct RustFile {
-    pub path: String,
-    /// The syntax tree, without its test items.
-    pub syntax: syn::File,
-}
 
 /// True when the crate has a normal dependency on the library of a
 /// pattern: only then the reader keeps the syntax trees of its files.
@@ -119,8 +104,8 @@ pub(crate) fn apply(
     entries
 }
 
-/// The unit of the crate: each file of its scopes once, with a syntax
-/// tree, in the order of the stable names of their parts.
+/// The unit of the crate: each file of its scopes once, with the origin
+/// of its syntax tree, in the order of the stable names of their parts.
 fn unit(
     item: &Crate,
     code: &CrateCode,
@@ -138,40 +123,35 @@ fn unit(
         .collect();
     let places: Vec<Place> = paths.iter().map(|path| Place::file(path)).collect();
     let owned = owners.owners(&places);
-    let mut files: Vec<(&str, RustFile)> = Vec::new();
+    let mut files: Vec<(&str, UnitFile)> = Vec::new();
     for (path, at) in paths.into_iter().zip(owned) {
-        let Some(syntax) = sources.take_syntax(&path) else {
+        let Some(origin) = sources.take_syntax(&path) else {
             continue;
         };
         let name = parts.get(at).map_or("", |part| part.name.as_str());
-        files.push((name, RustFile { path, syntax }));
+        files.push((name, UnitFile { path, origin }));
     }
     files.sort_by(|a, b| (a.0, &a.1.path).cmp(&(b.0, &b.1.path)));
-    RustUnit {
-        package: item.package.clone(),
-        files: files.into_iter().map(|(_, file)| file).collect(),
-    }
+    let files = files.into_iter().map(|(_, file)| file).collect();
+    RustUnit::new(item.package.clone(), files)
 }
 
 /// A unit made from texts, for the tests: each text is one file, in the
 /// order of the list, without its test items.
 #[cfg(test)]
 pub(crate) fn unit_of(package: &str, texts: &[(&str, &str)]) -> RustUnit {
-    RustUnit {
-        package: package.to_owned(),
-        files: texts
-            .iter()
-            .map(|(path, text)| RustFile {
+    let files = texts
+        .iter()
+        .map(|(path, text)| {
+            let (_, syntax) = crate::source::parse_full(text.as_bytes());
+            assert!(syntax.is_some(), "the test file parses");
+            UnitFile {
                 path: (*path).to_owned(),
-                syntax: {
-                    let (_, syntax) = crate::source::parse_full(text.as_bytes());
-                    let mut syntax = syntax.expect("the test file parses");
-                    without_tests(&mut syntax);
-                    syntax
-                },
-            })
-            .collect(),
-    }
+                origin: Origin::Text((*text).to_owned()),
+            }
+        })
+        .collect();
+    RustUnit::new(package.to_owned(), files)
 }
 
 /// The items of a pattern as sorted lines `<label> <path>:<line>`, then

@@ -32,8 +32,8 @@ impl RustPattern for RmcpTool {
             found: PatternFound::default(),
             budget,
         };
-        for file in &unit.files {
-            tools.path = &file.path;
+        for file in unit.files() {
+            tools.path = file.path;
             tools.visit_file(&file.syntax);
         }
         tools.found

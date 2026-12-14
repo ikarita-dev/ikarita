@@ -53,22 +53,43 @@ pub(crate) const TOKENS: usize = 2_000_000;
 
 /// True when the tokens pass a limit: the file must not go to `syn`.
 pub(crate) fn too_deep(stream: TokenStream) -> bool {
-    too_deep_tokens(stream.into_iter())
+    check(stream.into_iter()).passed
 }
 
-/// True when the top-level tokens of a file pass a limit. The guard
-/// stops at the first limit, so that the caller can read the rest.
-pub(crate) fn too_deep_tokens<'a>(tokens: impl Iterator<Item = TokenTree> + 'a) -> bool {
-    measure(tokens, DEPTH).1
+/// What the guard found in the tokens of a file.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct Checked {
+    /// True when the tokens pass a limit: the file must not go to `syn`.
+    pub passed: bool,
+    /// The tokens read, groups included: all tokens of a file that passes
+    /// no limit.
+    pub tokens: usize,
+}
+
+/// Checks the top-level tokens of a file. The guard stops at the first
+/// limit, so that the caller can read the rest.
+pub(crate) fn check<'a>(tokens: impl Iterator<Item = TokenTree> + 'a) -> Checked {
+    let (_, passed, tokens) = measure_all(tokens, DEPTH);
+    Checked { passed, tokens }
 }
 
 /// The largest count of the tokens, and true when a limit passed: the
 /// count passed `limit`, or the tokens passed `TOKENS`. It stops at the
 /// first limit.
+#[cfg(test)]
 pub(crate) fn measure<'a>(
     tokens: impl Iterator<Item = TokenTree> + 'a,
     limit: usize,
 ) -> (usize, bool) {
+    let (most, passed, _) = measure_all(tokens, limit);
+    (most, passed)
+}
+
+/// `measure`, with the number of tokens read.
+fn measure_all<'a>(
+    tokens: impl Iterator<Item = TokenTree> + 'a,
+    limit: usize,
+) -> (usize, bool, usize) {
     let mut guard = Guard::new(Box::new(tokens));
     let mut most = 0;
     while let Some(level) = guard.levels.last_mut() {
@@ -84,10 +105,10 @@ pub(crate) fn measure<'a>(
         }
         most = most.max(guard.depth);
         if guard.depth > limit || guard.count.get() > TOKENS {
-            return (most, true);
+            return (most, true, guard.count.get());
         }
     }
-    (most, false)
+    (most, false, guard.count.get())
 }
 
 /// The words that add a form: `syn` can recurse after each of them.

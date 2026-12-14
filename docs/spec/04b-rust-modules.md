@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T08:36:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:40:15+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -229,6 +229,30 @@ When `syn` cannot parse a file (a syntax error), the reader does not stop
 
 A `mod x;` that the token scan finds has no doc comment from its item: its
 description comes only from the inner doc attributes of its file.
+
+## The memory of the reader
+
+The syntax tree of a file needs much more memory than its text: `syn`
+needs about 120 bytes for each token, so a hostile file of 2.7 MB with
+2 000 000 tokens needs about 800 MB. The peak memory of the reader
+depends on the largest file, not on the sum of the files of a crate:
+
+- The walk of the modules parses one file at a time, takes its facts as
+  plain data (its `mod` items, its doc attributes, the code of 04c) and
+  drops its syntax tree.
+- The patterns of a crate (04d) need the syntax trees of all its files.
+  While the reader walks a crate that uses a pattern library, it keeps
+  the trees of the files that it parses, at most **250 000** tokens of
+  them in all (an eighth of the limit of tokens of one file). Each other
+  file is parsed again when a pattern visits it, and its tree is dropped
+  after the visit. A pattern visits the files one at a time; where it
+  needs facts of several files (the subcommand enums of `clap`), it takes
+  a small summary of each file first and then resolves.
+
+So a crate of 8 hostile files needs about as much memory as one of them
+(a test checks the budget of the kept trees). The cost is time: a file
+past the budget is parsed one more time for each pattern of the crate.
+Real crates are mostly inside the budget.
 
 ## Module parts
 
