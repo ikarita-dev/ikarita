@@ -46,6 +46,7 @@
 - Milestone M2 (steps 14 and 15) starts on the branch
   `feat/m2-freshness-skill`. The owner postponed the trial of the software
   factory, so M2 uses the method of M1.
+- Step 15, the skill, is built test first: the text of `15` inside the binary, `ikarita skill` with its targets, `--dir`, `--print` and `--json`, and the note `skill-outdated` of `map`. The rules where the spec was silent (the value of `--dir`, a relative `HOME`, an unreadable `SKILL.md`, when the note comes) are in `10c`.
 
 ## 2026-12-13
 
