@@ -2,6 +2,7 @@
 
 ## 2026-12-14
 
+- The defects and limits that stay open after the audit of M1 are now issues in `/issues/`: the parse in a child process (D156) and the paths of a hostile file for M4, a very large flat function and a submodule at `Docs` in another letter case for M5; the missing test of `root-not-utf8` on macOS is closed with no work. The build map and the tickets 19 and 21 name them.
 - Two leftover defects of M1 are fixed test first. The map folder in another git repository: a submodule (checked out or not) or a nested repository at `docs`, at `docs/ikarita` or inside `docs/ikarita/` stops `map` with `map-folder-blocked` before any write and any delete, with two new texts; `check` gives its result, as for a symbolic link there; the walks of the map folder never enter `.git`, so `map` no longer removes the empty folders of a nested repository (D71) (`09a`, `10b`, `10d`, `10e`).
 - A version line that the tool cannot read is no longer written over: a header line has the key when it holds the text `x-ikarita-version` anywhere, ASCII letters compared without case, so a flow mapping, a complex key or upper case gives `version-unreadable`; a key with YAML escapes is out of scope (`10b`, `10d`, `10e`).
 - The owner decided D156: the memory of the tool on macOS with a hostile repository is a known limit for now, and the readers parse in a child process before the share service is built (M4). It is in "Not yet specified" of the build map.
