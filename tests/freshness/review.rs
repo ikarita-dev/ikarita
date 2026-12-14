@@ -236,11 +236,13 @@ fn tool_older_is_one_line_for_each_commit_and_merge() {
 #[test]
 fn the_merge_of_a_signed_tag_is_not_replaced() {
     let fresh = two_branches();
-    // A fake gpg: it signs with a fixed text, and each check passes.
+    // A fake gpg: it signs with a fixed text, and each check passes. As
+    // the real gpg, it writes another status line before `SIG_CREATED`:
+    // git before 2.36 finds `SIG_CREATED` only after a new line.
     let gpg = fresh.repo.folder().join("fake-gpg");
     write_script(
         &gpg,
-        "for arg in \"$@\"; do [ \"$arg\" = --verify ] && exit 0; done\ncat > /dev/null\necho '[GNUPG:] SIG_CREATED D 1 8 00 1 0' >&2\nprintf -- '-----BEGIN PGP SIGNATURE-----\\n\\nfake\\n-----END PGP SIGNATURE-----\\n'",
+        "for arg in \"$@\"; do [ \"$arg\" = --verify ] && exit 0; done\ncat > /dev/null\necho '[GNUPG:] BEGIN_SIGNING H8' >&2\necho '[GNUPG:] SIG_CREATED D 1 8 00 1 0' >&2\nprintf -- '-----BEGIN PGP SIGNATURE-----\\n\\nfake\\n-----END PGP SIGNATURE-----\\n'",
     );
     fresh.git(&["config", "gpg.program", &gpg.to_string_lossy()]);
     fresh.git(&["config", "user.signingkey", "test-key"]);
