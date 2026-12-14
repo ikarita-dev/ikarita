@@ -79,6 +79,24 @@ impl Guard<'_> {
             .is_some_and(|level| std::mem::take(&mut level.tree_next))
     }
 
+    /// Takes the mark of a token after a `!` that can end the path of a
+    /// macro call: it holds only for the next token.
+    pub(super) fn take_bang_next(&mut self) -> bool {
+        self.level()
+            .is_some_and(|level| std::mem::take(&mut level.bang_next))
+    }
+
+    /// A `!`. After a token that an operand follows (`->`, `&`, `,`, …)
+    /// it is the never type or a `!` of an expression; after any other
+    /// token it can end the path of a macro call (`m!`, `a::m!`,
+    /// `self!`, `gen!`, and also `impl !`, which is no macro: the rule may
+    /// take too much for a macro, never too little).
+    pub(super) fn bang(&mut self, after_prefix: bool) {
+        if let Some(level) = self.level() {
+            level.bang_next = !after_prefix;
+        }
+    }
+
     /// The word `use`: a `use` item starts, up to its `;`.
     pub(super) fn start_use(&mut self) {
         if let Some(level) = self.level() {

@@ -103,8 +103,9 @@ fn measure_all<'a>(
             continue;
         };
         let tree_next = guard.take_tree_next();
+        let bang_next = guard.take_bang_next();
         match token {
-            TokenTree::Group(group) => guard.open_group(group, tree_next),
+            TokenTree::Group(group) => guard.open_group(group, tree_next, bang_next),
             TokenTree::Ident(ident) => word(&mut guard, &ident.to_string()),
             TokenTree::Literal(_) => guard.set_last(Last::Operand),
             TokenTree::Punct(punct) => punct::punct(&mut guard, &punct),
