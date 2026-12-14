@@ -202,3 +202,17 @@ fn a_file_over_64_kib_has_no_mark() {
     let padded = format!("{file}{}", "y".repeat(super::mark::MAX_BYTES - file.len()));
     assert_eq!(mark(padded.as_bytes()), Some("1".to_owned()));
 }
+
+#[test]
+fn the_depth_limit_is_exactly_64() {
+    // The map of the header is level 1; each `[` adds one level.
+    let nested = |levels: usize| {
+        let inner = levels - 1;
+        with_mark(&format!("x: {}1{}\n", "[".repeat(inner), "]".repeat(inner)))
+    };
+    assert_eq!(mark(nested(64).as_bytes()), Some("1".to_owned()));
+    assert_eq!(mark(nested(65).as_bytes()), None);
+    let block = |levels: usize| with_mark(&format!("x:\n{}y\n", "- ".repeat(levels - 1)));
+    assert_eq!(mark(block(64).as_bytes()), Some("1".to_owned()));
+    assert_eq!(mark(block(65).as_bytes()), None);
+}

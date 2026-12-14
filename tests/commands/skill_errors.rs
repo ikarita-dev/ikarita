@@ -122,3 +122,29 @@ fn a_fifo_at_skill_md_is_refused_with_no_wait() {
     let ran = super::skill_map::run_limited(repo.command(&["map", "--dry-run"]));
     assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), ""));
 }
+
+#[test]
+fn a_socket_at_skill_md_is_refused() {
+    // The path of a socket is short (104 bytes on macOS), so the folder of
+    // --dir is a new folder in /tmp.
+    let repo = TestRepo::new();
+    let short = std::path::PathBuf::from(format!("/tmp/ikr-{}", std::process::id()));
+    let target = short.join("ikarita/SKILL.md");
+    fs::create_dir_all(target.parent().expect("a folder")).expect("the folders");
+    let listener = std::os::unix::net::UnixListener::bind(&target);
+    let ran = listener.as_ref().ok().map(|_| {
+        skill(
+            &repo,
+            &["skill", "--json", "--dir", short.to_str().expect("UTF-8")],
+        )
+    });
+    let _ = fs::remove_dir_all(&short);
+    let ran = ran.expect("a socket");
+    assert_eq!(ran.code, Some(2));
+    assert!(
+        ran.stderr.ends_with("it is not a regular file.\n"),
+        "{}",
+        ran.stderr
+    );
+    assert_eq!(json(&ran)["skill"]["targets"][0]["result"], "refused");
+}

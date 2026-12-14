@@ -3,9 +3,7 @@
 //! `name` of the tool, was written by the tool. The file can be hostile,
 //! so the read and the parse have limits.
 
-use std::fs::{File, OpenOptions};
-use std::io::{self, Read};
-use std::os::unix::fs::OpenOptionsExt;
+use std::io;
 use std::path::Path;
 
 use ikarita_model::NAME;
@@ -24,35 +22,24 @@ const MAX_DEPTH: usize = 64;
 pub enum Found {
     /// A regular file: its first bytes, at most `MAX_BYTES + 1`.
     File(Vec<u8>),
-    /// A symbolic link, a folder, a FIFO or another file that is not a
-    /// regular file.
+    /// A symbolic link, a folder, a FIFO, a socket or another file that
+    /// is not a regular file.
     NotFile,
 }
 
-/// Reads a `SKILL.md` with one open that never follows a symbolic link
-/// and never waits (a FIFO), and at most `MAX_BYTES + 1` bytes. Each read
-/// of a `SKILL.md` (`skill` and the note of `map`) uses it.
+/// Reads a `SKILL.md` with the shared read of a small regular file
+/// (`ikarita_exec::read_regular`): no open of a link, a FIFO or a socket,
+/// no wait, and at most `MAX_BYTES + 1` bytes. Each read of a `SKILL.md`
+/// (`skill` and the note of `map`) uses it.
 ///
 /// # Errors
 ///
 /// The error of the system; `NotFound` when there is no file.
 pub fn read_skill(path: &Path) -> io::Result<Found> {
-    let opened = OpenOptions::new()
-        .read(true)
-        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
-        .open(path);
-    let file: File = match opened {
-        Ok(file) => file,
-        // A symbolic link at the path (`O_NOFOLLOW`).
-        Err(error) if error.raw_os_error() == Some(libc::ELOOP) => return Ok(Found::NotFile),
-        Err(error) => return Err(error),
-    };
-    if !file.metadata()?.is_file() {
-        return Ok(Found::NotFile);
-    }
-    let mut bytes = Vec::new();
-    file.take(MAX_BYTES as u64 + 1).read_to_end(&mut bytes)?;
-    Ok(Found::File(bytes))
+    Ok(match ikarita_exec::read_regular(path, MAX_BYTES as u64)? {
+        Some(bytes) => Found::File(bytes),
+        None => Found::NotFile,
+    })
 }
 
 /// The version of the mark when the bytes are a file of the tool (15,

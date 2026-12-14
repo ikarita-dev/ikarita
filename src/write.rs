@@ -63,82 +63,6 @@ fn random_name() -> io::Result<String> {
     Ok(format!(".{NAME}-{hex}.tmp"))
 }
 
-/// A temporary file of the tool (`.<name>-<16 hexadecimal digits>.tmp`)
-/// with its bytes, written and synced. A signal deletes it while it is
-/// there; when the value is dropped, the file is deleted.
-pub struct Temporary {
-    /// The path, until a rename gives the file its own name.
-    path: Option<PathBuf>,
-}
-
-impl Temporary {
-    /// Writes the bytes to a new temporary file in the folder, with the
-    /// mode.
-    ///
-    /// # Errors
-    ///
-    /// The error of the system when the file cannot be made or written.
-    pub fn write(folder: &Path, bytes: &[u8], mode: u32) -> io::Result<Temporary> {
-        use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
-        let path = folder.join(random_name()?);
-        let mut file = {
-            let mut held = pending();
-            let file = fs::OpenOptions::new()
-                .write(true)
-                .create_new(true)
-                .mode(mode)
-                .open(&path)?;
-            held.push(path.clone());
-            file
-        };
-        let temporary = Temporary { path: Some(path) };
-        file.write_all(bytes)?;
-        file.set_permissions(fs::Permissions::from_mode(mode))?;
-        file.sync_all()?;
-        Ok(temporary)
-    }
-
-    /// Gives the file the path, only when no file is there: a hard link,
-    /// which never replaces a file (`AlreadyExists`). Then the temporary
-    /// name is deleted.
-    ///
-    /// # Errors
-    ///
-    /// The error of the system; `AlreadyExists` when a file is there.
-    pub fn link_new(self, path: &Path) -> io::Result<()> {
-        match &self.path {
-            Some(temporary) => fs::hard_link(temporary, path),
-            None => Ok(()),
-        }
-    }
-
-    /// Renames the file to the path. The rename replaces the entry at the
-    /// path and never follows a symbolic link there.
-    ///
-    /// # Errors
-    ///
-    /// The error of the system.
-    pub fn rename(mut self, path: &Path) -> io::Result<()> {
-        let mut held = pending();
-        if let Some(temporary) = &self.path {
-            fs::rename(temporary, path)?;
-            held.retain(|other| other != temporary);
-        }
-        self.path = None;
-        Ok(())
-    }
-}
-
-impl Drop for Temporary {
-    fn drop(&mut self) {
-        if let Some(temporary) = self.path.take() {
-            let mut held = pending();
-            let _ = fs::remove_file(&temporary);
-            held.retain(|other| *other != temporary);
-        }
-    }
-}
-
 /// The error of a path that has a symbolic link on its way: the tool
 /// never writes or deletes through one (09a).
 fn through_link() -> io::Error {
@@ -263,6 +187,9 @@ fn remove_empty_folders(folder: &Path) {
         }
     }
 }
+
+mod temporary;
+pub use temporary::Temporary;
 
 #[cfg(test)]
 mod tests;

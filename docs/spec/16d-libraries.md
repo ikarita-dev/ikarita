@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the libraries"
 description: "Specifies the libraries of the tool and of the share service, the licences that deny.toml allows, the content of deny.toml, and the rule for a new library."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:53:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:03:47+09:00" }
 ---
 
 This file is the fourth of four files on the repository of ikarita. It
@@ -63,10 +63,9 @@ licence of the version in `Cargo.lock` counts.
 | `getrandom` | share, ikarita, service (`wasm_js`) | the key, the nonce, the token, the identifier, temporary names | `MIT OR Apache-2.0` |
 | `base64` | share, service | base64url | `MIT OR Apache-2.0` |
 | `ureq`, `rustls` (provider `ring`), `rustls-platform-verifier` | ikarita | the HTTP client of `share` and `unshare` | see `14c` |
-| `rustix` (features `process`, `event`) | exec | the process group of a run and its kill (`03e`); `poll` on the pipes, so that no thread waits after a run | `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT` |
+| `rustix` (features `process`, `event`, `fs`) | exec | the process group of a run and its kill (`03e`); `poll` on the pipes, so that no thread waits after a run; the read of a small regular file with no follow and no wait (a toolchain file, a `SKILL.md` of `15`) | `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT` |
 | `signal-hook` | ikarita | the cleanup on `SIGINT`, `SIGTERM` and `SIGHUP` | `MIT OR Apache-2.0` |
 | `yaml-rust2` | ikarita | the header of a `SKILL.md` that is there (`15`), with its event parser | `MIT OR Apache-2.0` |
-| `libc` | ikarita | `O_NOFOLLOW` and `O_NONBLOCK` for the read of a `SKILL.md` (`15`) | `MIT OR Apache-2.0` |
 | `worker`, `worker-build` | service | the Worker | `Apache-2.0` |
 
 - The Wrangler reader parses JSON and JSONC with its own code (comments

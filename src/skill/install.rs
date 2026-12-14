@@ -66,10 +66,11 @@ const FOLDER_MODE: u32 = 0o755;
 /// during them.
 const ATTEMPTS: usize = 3;
 
-/// One run of the steps: a result, or the file changed during the steps.
+/// One run of the steps: a result, or the file changed during the steps
+/// (with the version of the mark that the tool read, if any).
 enum Step {
     Done(Outcome),
-    Again,
+    Again(Option<String>),
 }
 
 /// Installs the text at the path of `SKILL.md`.
@@ -94,13 +95,15 @@ pub(crate) fn install_between(path: &Path, text: &str, between: &mut dyn FnMut()
             error,
         };
     }
+    let mut before = None;
     for _ in 0..ATTEMPTS {
-        if let Step::Done(outcome) = attempt(path, folder, text, between) {
-            return outcome;
+        match attempt(path, folder, text, between) {
+            Step::Done(outcome) => return outcome,
+            Step::Again(read) => before = read.or(before),
         }
     }
     Outcome::Failed {
-        before: None,
+        before,
         error: io::Error::other("another program changes the file at the same time"),
     }
 }
@@ -118,9 +121,9 @@ fn attempt(path: &Path, folder: &Path, text: &str, between: &mut dyn FnMut()) ->
                 Err(error) => return failed(None, error),
             };
             between();
-            return match temporary.link_new(path) {
+            return match temporary.link_new(path, text.as_bytes(), FILE_MODE) {
                 Ok(()) => Step::Done(Outcome::Installed),
-                Err(error) if error.kind() == io::ErrorKind::AlreadyExists => Step::Again,
+                Err(error) if error.kind() == io::ErrorKind::AlreadyExists => Step::Again(None),
                 Err(error) => failed(None, error),
             };
         }
@@ -141,7 +144,7 @@ fn attempt(path: &Path, folder: &Path, text: &str, between: &mut dyn FnMut()) ->
     between();
     match read_skill(path) {
         Ok(Found::File(now)) if now == bytes => {}
-        _ => return Step::Again,
+        _ => return Step::Again(Some(before)),
     }
     match temporary.rename(path) {
         Ok(()) => Step::Done(Outcome::Updated { before }),

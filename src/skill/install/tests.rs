@@ -142,3 +142,23 @@ fn a_new_install_and_a_large_file() {
     assert!(matches!(install(&path, &text("0.1.0")), Outcome::Foreign));
     assert_eq!(fs::read_to_string(&path).expect("the file"), large);
 }
+
+#[test]
+fn a_file_that_changes_at_each_attempt_fails_with_its_version() {
+    let folder = Folder::new();
+    let path = folder.skill();
+    fs::create_dir_all(path.parent().expect("a folder")).expect("the folder");
+    fs::write(&path, text("0.0.1")).expect("a file");
+    let mut count = 1;
+    let mut between = || {
+        count += 1;
+        fs::write(&path, text(&format!("0.0.{count}"))).expect("a file");
+    };
+    let outcome = install_between(&path, &text("0.1.0"), &mut between);
+    assert!(
+        matches!(&outcome, Outcome::Failed { before: Some(before), .. } if before == "0.0.3"),
+        "{outcome:?}"
+    );
+    assert_eq!(fs::read_to_string(&path).expect("the file"), text("0.0.4"));
+    assert_eq!(folder.names(), ["SKILL.md"]);
+}
