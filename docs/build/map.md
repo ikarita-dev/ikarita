@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T20:00:42+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-14T16:21:42+09:00" }
 ---
 
 ## Destination
@@ -95,6 +95,8 @@ steps, each one a ticket in `/build/tickets/`.
 - [git, map and check](/build/tickets/13-git-map-check.md): `ikarita map` and `ikarita check` work on a real repository, safe against links, signals and foreign files; the map of this repository is committed (D151). Milestone M1 is complete.
 
 ## Not yet specified
+
+- The parse of the Rust and Go files in a child process (D156), before [the share service](/build/tickets/19-share-service.md): it needs a change of [`03e`](/spec/03e-command-runner.md) and has no ticket yet. Until then, the memory of the tool on macOS with a hostile repository is a known limit.
 
 ## Out of scope
 
