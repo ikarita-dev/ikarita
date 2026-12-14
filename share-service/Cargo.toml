@@ -11,4 +11,4 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-ikarita-share = { path = "../crates/share", version = "=0.1.0" }
+ikarita-share = { path = "../crates/share", version = "=0.1.0-alpha.1" }

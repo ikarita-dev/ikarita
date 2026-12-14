@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::version"
-description: "The versions of a map (11c, \"The versions\"): `x-<name>-version` of the README, compared with the version of the tool as `MAJOR.MINOR.PATCH`, number by number."
+description: "The versions of a map (11c, \"The versions\"): `x-<name>-version` of the README, compared with the version of the tool by the rules of SemVer 2.0 (D157)."
 x-ikarita-format: "1"
 ---
 
@@ -15,8 +15,8 @@ x-ikarita-format: "1"
 ## What it does
 
 > The versions of a map (11c, "The versions"): `x-<name>-version` of the
-> README, compared with the version of the tool as `MAJOR.MINOR.PATCH`,
-> number by number.
+> README, compared with the version of the tool by the rules of SemVer
+> 2.0 (D157).
 
 ## Entry points and pages
 
