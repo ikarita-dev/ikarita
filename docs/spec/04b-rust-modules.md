@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:26:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:32:18+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -268,7 +268,10 @@ files of a crate:
 
 - The walk of the modules parses one file at a time, takes its facts as
   plain data (its `mod` items, its doc attributes, the code of 04c) and
-  drops its syntax tree.
+  drops its syntax tree. The code of a scope keeps each path one time,
+  and each `use` path with the same alias one time, with its lowest line:
+  each copy resolves in the same way, and a fact keeps the lowest line
+  (04c). So the facts of a file of many copies of one path stay small.
 - The patterns of a crate (04d) run in **one sweep** over the files of the
   crate, in the order of the unit: the reader gives each syntax tree to
   each pattern of the crate while the tree is alive, and then drops it.
