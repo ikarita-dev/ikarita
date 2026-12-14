@@ -7,7 +7,7 @@ x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["13"]
 x-ikarita-milestone: "M2"
 tags: [ikarita, build, m2]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:40:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:52:30+09:00" }
 ---
 
 ## Question
@@ -51,10 +51,9 @@ and `--json`. `map` prints the note `skill-outdated`. The tests are "The
 tests of the skill" of `10e`, the help, the usage errors and the
 messages of `skill`. The rules where the spec was silent are in `10c`.
 
-Two points for the lead: `10e` lists `Uses` as a word that the skill
-quotes, but the text of `15` does not quote it (the test checks it only
-in the map); the text names `ikarita open`, which the binary has only
-from step 17 (the test of the commands skips `open` until then).
+The lead decided two points: `Uses` is no longer a fixed word of `10e`
+(the text of `15` does not quote it), and the test of the commands
+checks `ikarita open` from step 17, as for the help (`10e`, item 2).
 
 ## Related
 

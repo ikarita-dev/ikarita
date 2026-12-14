@@ -27,7 +27,6 @@ fn the_words_that_the_skill_quotes_are_in_the_output_of_the_tool() {
         "What the map did not look for",
         "Descriptions",
         "Used by",
-        "Uses",
         "Inside",
         "Indirect",
         "Code",
@@ -36,11 +35,7 @@ fn the_words_that_the_skill_quotes_are_in_the_output_of_the_tool() {
         "approximate",
     ] {
         assert!(pages.contains(words), "the map has {words:?}");
-        // 10e lists `Uses`, but the text of 15 does not quote it (it
-        // names only "Used by"); the map must still have it.
-        if words != "Uses" {
-            assert!(text.contains(words), "the skill has {words:?}");
-        }
+        assert!(text.contains(words), "the skill has {words:?}");
     }
     let ran = repo.run(&["map", "--json", "--dry-run"]);
     let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");

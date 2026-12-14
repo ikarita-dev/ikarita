@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:40:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:52:30+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -196,8 +196,10 @@ result. This is the reference.
   next word that starts with `-`, or an empty value, is "needs a value".
   `--print` with `--dir` gives `--print cannot go with --dir`. `--print`
   needs no `HOME`. A relative `HOME` or `--dir` is from the current
-  folder; the path drops each `.` and resolves no link.
-- A `SKILL.md` that cannot be read is `failed`, with `skill-write-failed`.
+  folder; the path drops each `.` and resolves no link. The value is
+  taken from the raw arguments, so a name that is not UTF-8 stays exact.
+- A `SKILL.md` that cannot be read is `failed`, with `skill-write-failed`,
+  whose system message has no `(os error <n>)`, as in `write-failed`.
 - `map` (and `open`) print the note of `15` only when they do their work,
   before the result, so it is in `warnings`; a link is not a skill there.
 
