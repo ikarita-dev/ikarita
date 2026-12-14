@@ -4,7 +4,7 @@
 //! covers.
 
 use std::collections::BTreeSet;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 use ikarita_model::{
     CommandRunner, Folder, NotLookedFor, Place, Program, ReaderError, RunOutput, Tree,
@@ -71,25 +71,74 @@ pub(crate) struct Workspace {
 }
 
 /// The paths of the tree: a path from `cargo` becomes relative to the
-/// root, after the symbolic links of both are resolved (04a).
+/// root, after the symbolic links of both are resolved (04a). When the
+/// path, as `cargo` spells it, is a file or a folder of the file list
+/// with no symbolic link on the way, it keeps that spelling: on macOS the
+/// resolved path has the spelling of the disk (a decomposed `é`), and git
+/// lists the precomposed one.
 pub(crate) struct Paths {
+    given: PathBuf,
     resolved: PathBuf,
+    /// The files of the list and their folders, as the list spells them.
+    listed: BTreeSet<String>,
 }
 
 impl Paths {
     pub(crate) fn new(root: &Path) -> Self {
         Paths {
+            given: root.to_path_buf(),
             resolved: root.canonicalize().unwrap_or_else(|_| root.to_path_buf()),
+            listed: BTreeSet::new(),
         }
+    }
+
+    /// The same paths, with the spelling of the files of the list.
+    pub(crate) fn listing(mut self, files: &BTreeSet<String>) -> Self {
+        for file in files {
+            self.listed.insert(file.clone());
+            let mut at = file.as_str();
+            while let Some((folder, _)) = at.rsplit_once('/') {
+                if !self.listed.insert(folder.to_owned()) {
+                    break;
+                }
+                at = folder;
+            }
+        }
+        self
     }
 
     /// The path relative to the root, with `/`, the empty text for the
     /// root itself, or `None` for a path outside the tree.
     pub(crate) fn relative(&self, path: &Path) -> Option<String> {
+        if let Some(spelled) = self.as_listed(path) {
+            return Some(spelled);
+        }
         let resolved = path.canonicalize().unwrap_or_else(|_| path.to_path_buf());
         let rest = resolved.strip_prefix(&self.resolved).ok()?;
         let names: Option<Vec<&str>> = rest.iter().map(|name| name.to_str()).collect();
         Some(names?.join("/"))
+    }
+
+    /// The path below the root as it is spelled, when that is a file or
+    /// a folder of the list and no name on the way is a symbolic link.
+    fn as_listed(&self, path: &Path) -> Option<String> {
+        let (root, rest) = [&self.given, &self.resolved]
+            .into_iter()
+            .find_map(|root| Some((root, path.strip_prefix(root).ok()?)))?;
+        let mut names = Vec::new();
+        let mut at = root.clone();
+        for component in rest.components() {
+            let Component::Normal(name) = component else {
+                return None;
+            };
+            names.push(name.to_str()?);
+            at.push(name);
+            if std::fs::symlink_metadata(&at).ok()?.file_type().is_symlink() {
+                return None;
+            }
+        }
+        let relative = names.join("/");
+        self.listed.contains(&relative).then_some(relative)
     }
 }
 

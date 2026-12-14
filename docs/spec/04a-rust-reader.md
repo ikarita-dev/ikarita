@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:43:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T14:12:12+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -198,7 +198,14 @@ paths of the computer.
 
 Before it makes a path relative, the reader resolves symbolic links in the
 root of the tree and in each path from `cargo`, so that `/tmp` and
-`/private/tmp` on macOS give the same relative path.
+`/private/tmp` on macOS give the same relative path. One exception keeps
+the spelling of the file list: when a path from `cargo`, below the root
+as given or as resolved, is a file or a folder of the file list as
+`cargo` spells it, and no name on the way is a symbolic link, the
+relative path is that spelling. On macOS the resolved path has the
+spelling of the disk (a decomposed `é`, `e` + U+0301), while git lists the
+precomposed `é` and `cargo` prints the spelling that it was given; without
+this rule no manifest of such a folder would match its candidate.
 
 ## When cargo is missing
 
