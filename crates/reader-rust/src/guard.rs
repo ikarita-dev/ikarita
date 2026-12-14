@@ -18,7 +18,8 @@
 //! recursion of `syn` inside a group ends at its end. In a group the count
 //! goes down only where `syn` is surely back: at `;` to 0, at `,` to the
 //! count after the last mark that is still open, or to 0, and at the end
-//! of an item at an item level (see `items`). Each `<`
+//! of an item at an item level (see `items`; the body of a macro call,
+//! `m!{}`, ends no item). Each `<`
 //! marks, and a `>` takes off its mark. A joined operator applies the
 //! rule of each of its characters (see `punct`). A `|` marks as `syn`
 //! reads it: the first `|` of the parameters of a closure marks until the

@@ -17,6 +17,19 @@
 //! `type` can go on after a `{}` group). A `=` inside `<…>` binds a type
 //! or gives a default (`Iterator<Item = u8>`); it opens no expression of
 //! the item.
+//!
+//! A `{}` group right after a `!` that can end the path of a macro call
+//! (a `!` that does not follow `->`, an operator, `,`, `=` or another
+//! token after which an operand starts) is the body of the macro: it
+//! ends no item and opens no item level, and the words of the item stay.
+//! In `syn` 3.0.10, the only `{}` group of a header of an item outside
+//! `<…>`, `()` and `[]` is the body of a type macro (`ty::ambig_ty`:
+//! `fn f() -> m!{} where impl A: B { … }`, `where m!{}: A`, `impl m!{}
+//! for X`): bounds, generics, where clauses, an ABI and a visibility
+//! have none. A `!` after `->` is the never type, so the body of
+//! `fn f() -> ! { … }` still ends its item. A macro call with braces at
+//! an item level (`m! { … }`) is an item that resets nothing; nothing
+//! adds up after it.
 
 use super::frames::Guard;
 

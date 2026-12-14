@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:10:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:05:08+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -177,13 +177,26 @@ come from the first target, in the order of the targets, that gives one.
   where `syn` is surely back: at `;` to 0, at `,` to the count after
   the last mark that is still open, or to 0, and at the end of an item
   to 0. The end of an item is a `}` that ends a `{}` group at an **item
-  level** when no `<` is open and no `=` was read outside a `<…>` since
-  the count was last 0: `syn` parses the items of a level in a loop
+  level** when no `<` is open, no `=` was read outside a `<…>` since
+  the count was last 0, and the group is not the body of a macro call:
+  `syn` parses the items of a level in a loop
   (`File::parse`, the items of an `impl`), and a braced item ends with
   its `{}` group. An item level is the file, and the body of an item
   whose header (since the count was last 0, with no `<` open) has `impl`,
   `trait`, `mod` or `extern` and none of `fn`, `struct`, `enum` and
-  `union`. A block (the body of a function, a closure, an arm of a
+  `union`; the body of a macro call is never an item level. The body of
+  a macro call is a `{}` group right after a `!` that does not follow a
+  token after which an operand starts (`->`, an operator, `,`, `=`,
+  `return`, …): `m!{}`, `a::m!{}`, `self!{}`, and also `impl ! {}`,
+  where the rule takes too much, never too little. In `syn` 3.0.10 the
+  body of a type macro is the only `{}` group of the header of an item
+  outside `<…>`, `()` and `[]` (bounds, generics, where clauses, an ABI
+  and a visibility have none). So in `fn f() -> m!{} where impl A: B {
+  … }` the `{}` of the macro does not end the item, the word `fn` stays,
+  and the body of the function is a block. A `!` after `->` is the
+  never type: the body of `fn f() -> ! { … }` ends its item. A macro
+  call with braces at an item level (`m! { … }`) is an item that resets
+  nothing. A block (the body of a function, a closure, an arm of a
   `match`) is never an item level: there an expression goes on after a
   `{}` group (`|| {a} + b`, `-{a}.f(…)`), and so it does after a `=` of a
   `const` or a `static` (a `=` that ends a joined `>=` counts); a `{}`

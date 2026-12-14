@@ -24,6 +24,11 @@
   `files too large or too deeply nested to read` (`02b`, `03a`, `04b`,
   `04d`, `05a`, `05c`); at an item level the guard count goes back to 0 at
   the end of an item; the walk of nested inline modules is linear.
+- The third round of the audit of M1, the guard: a `{}` group right after
+  the `!` of a macro call ends no item and opens no item level, so a type
+  macro in the header of a function (`fn f() -> m!{} where impl A: B {
+  … }`) cannot make its body an item level; the differential test has
+  type macros in each type position of a header (`04b`).
 
 ## 2026-12-13
 
