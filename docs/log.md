@@ -47,6 +47,7 @@
   `feat/m2-freshness-skill`. The owner postponed the trial of the software
   factory, so M2 uses the method of M1.
 - Step 15, the skill, is built test first: the text of `15` inside the binary, `ikarita skill` with its targets, `--dir`, `--print` and `--json`, and the note `skill-outdated` of `map`. The rules where the spec was silent (the value of `--dir`, a relative `HOME`, an unreadable `SKILL.md`, when the note comes) are in `10c`.
+- The review of step 15 found three safety defects of `skill` and of the note of `map`, now fixed test first: a hostile header (an alias bomb, a deep nesting) is a foreign file, the read opens a `SKILL.md` one time with no follow and no wait and reads at most 64 KiB (`libc`, a new row of `16d`), and a new skill takes its path by a hard link, so a file that comes in between is never replaced (`15`).
 
 ## 2026-12-13
 

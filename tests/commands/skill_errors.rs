@@ -102,3 +102,23 @@ fn the_usage_errors_of_skill() {
     }
     assert!(fs::read_dir(home(&repo)).expect("home").next().is_none());
 }
+
+#[test]
+fn a_fifo_at_skill_md_is_refused_with_no_wait() {
+    let repo = TestRepo::with_example("example-shop");
+    fs::create_dir_all(agents(&repo).parent().expect("a folder")).expect("the folders");
+    let made = std::process::Command::new("mkfifo")
+        .arg(agents(&repo))
+        .status()
+        .expect("mkfifo runs");
+    assert!(made.success());
+    let ran = super::skill_map::run_limited(repo.command(&["skill"]));
+    assert_eq!(ran.code, Some(2));
+    assert!(
+        ran.stderr.ends_with("it is not a regular file.\n"),
+        "{}",
+        ran.stderr
+    );
+    let ran = super::skill_map::run_limited(repo.command(&["map", "--dry-run"]));
+    assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), ""));
+}

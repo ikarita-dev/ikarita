@@ -63,41 +63,80 @@ fn random_name() -> io::Result<String> {
     Ok(format!(".{NAME}-{hex}.tmp"))
 }
 
-/// Writes the bytes to the file by a new temporary file in the same
-/// folder (`.<name>-<16 hexadecimal digits>.tmp`, with the mode), then a
-/// rename. The rename never follows a symbolic link at the path. A signal
-/// during the write deletes the temporary file; a failure deletes it too.
-///
-/// # Errors
-///
-/// The error of the system when the temporary file cannot be made or
-/// written, or the rename fails.
-pub fn replace_file(path: &Path, bytes: &[u8], mode: u32) -> io::Result<()> {
-    use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
-    let folder = path.parent().unwrap_or(Path::new("."));
-    let temporary = folder.join(random_name()?);
-    let mut file = {
-        let mut held = pending();
-        let file = fs::OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(mode)
-            .open(&temporary)?;
-        held.push(temporary.clone());
-        file
-    };
-    let written = file
-        .write_all(bytes)
-        .and_then(|()| file.set_permissions(fs::Permissions::from_mode(mode)))
-        .and_then(|()| file.sync_all());
-    drop(file);
-    let mut held = pending();
-    let result = written.and_then(|()| fs::rename(&temporary, path));
-    if result.is_err() {
-        let _ = fs::remove_file(&temporary);
+/// A temporary file of the tool (`.<name>-<16 hexadecimal digits>.tmp`)
+/// with its bytes, written and synced. A signal deletes it while it is
+/// there; when the value is dropped, the file is deleted.
+pub struct Temporary {
+    /// The path, until a rename gives the file its own name.
+    path: Option<PathBuf>,
+}
+
+impl Temporary {
+    /// Writes the bytes to a new temporary file in the folder, with the
+    /// mode.
+    ///
+    /// # Errors
+    ///
+    /// The error of the system when the file cannot be made or written.
+    pub fn write(folder: &Path, bytes: &[u8], mode: u32) -> io::Result<Temporary> {
+        use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
+        let path = folder.join(random_name()?);
+        let mut file = {
+            let mut held = pending();
+            let file = fs::OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .mode(mode)
+                .open(&path)?;
+            held.push(path.clone());
+            file
+        };
+        let temporary = Temporary { path: Some(path) };
+        file.write_all(bytes)?;
+        file.set_permissions(fs::Permissions::from_mode(mode))?;
+        file.sync_all()?;
+        Ok(temporary)
     }
-    held.retain(|other| *other != temporary);
-    result
+
+    /// Gives the file the path, only when no file is there: a hard link,
+    /// which never replaces a file (`AlreadyExists`). Then the temporary
+    /// name is deleted.
+    ///
+    /// # Errors
+    ///
+    /// The error of the system; `AlreadyExists` when a file is there.
+    pub fn link_new(self, path: &Path) -> io::Result<()> {
+        match &self.path {
+            Some(temporary) => fs::hard_link(temporary, path),
+            None => Ok(()),
+        }
+    }
+
+    /// Renames the file to the path. The rename replaces the entry at the
+    /// path and never follows a symbolic link there.
+    ///
+    /// # Errors
+    ///
+    /// The error of the system.
+    pub fn rename(mut self, path: &Path) -> io::Result<()> {
+        let mut held = pending();
+        if let Some(temporary) = &self.path {
+            fs::rename(temporary, path)?;
+            held.retain(|other| other != temporary);
+        }
+        self.path = None;
+        Ok(())
+    }
+}
+
+impl Drop for Temporary {
+    fn drop(&mut self) {
+        if let Some(temporary) = self.path.take() {
+            let mut held = pending();
+            let _ = fs::remove_file(&temporary);
+            held.retain(|other| *other != temporary);
+        }
+    }
 }
 
 /// The error of a path that has a symbolic link on its way: the tool

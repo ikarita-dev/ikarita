@@ -157,3 +157,48 @@ fn a_foreign_file_has_no_mark() {
     let deep = format!("---\nname: {}\n---\n", "[".repeat(100_000));
     assert_eq!(mark(deep.as_bytes()), None);
 }
+
+/// A header with the mark and the lines, as a file.
+fn with_mark(lines: &str) -> String {
+    format!("---\nname: ikarita\nmetadata:\n  ikarita-version: \"1\"\n{lines}---\nx\n")
+}
+
+#[test]
+fn an_alias_bomb_has_no_mark() {
+    let mut lines = String::from("a: &a [x, x, x, x, x, x, x, x, x]\n");
+    let names = ["a", "b", "c", "d", "e", "f", "g", "h", "i"];
+    for pair in names.windows(2) {
+        let items = vec![format!("*{}", pair[0]); 9].join(", ");
+        lines.push_str(&format!("{}: &{} [{items}]\n", pair[1], pair[1]));
+    }
+    let file = with_mark(&lines);
+    assert!(file.len() < 1024);
+    assert_eq!(mark(file.as_bytes()), None);
+    // One anchor, or one alias, is enough to refuse the header.
+    assert_eq!(mark(with_mark("a: &a x\n").as_bytes()), None);
+    assert_eq!(mark(with_mark("a: *a\n").as_bytes()), None);
+    assert_eq!(mark(with_mark("a: &a [x]\n").as_bytes()), None);
+}
+
+#[test]
+fn a_deep_nesting_has_no_mark() {
+    let block = format!("x:\n{}y\n", "- ".repeat(10_000));
+    assert_eq!(mark(with_mark(&block).as_bytes()), None);
+    let flow = format!("x: {}\n", "[".repeat(10_000));
+    assert_eq!(mark(with_mark(&flow).as_bytes()), None);
+    let maps = format!("x: {}\n", "{a: ".repeat(10_000));
+    assert_eq!(mark(with_mark(&maps).as_bytes()), None);
+    // A nesting of 60 levels is still a header.
+    let fine = format!("x: {}1{}\n", "[".repeat(60), "]".repeat(60));
+    assert_eq!(mark(with_mark(&fine).as_bytes()), Some("1".to_owned()));
+}
+
+#[test]
+fn a_file_over_64_kib_has_no_mark() {
+    let padding = "x".repeat(super::mark::MAX_BYTES);
+    let file = format!("{}{padding}\n", text("0.0.9"));
+    assert_eq!(mark(file.as_bytes()), None);
+    let file = with_mark("");
+    let padded = format!("{file}{}", "y".repeat(super::mark::MAX_BYTES - file.len()));
+    assert_eq!(mark(padded.as_bytes()), Some("1".to_owned()));
+}

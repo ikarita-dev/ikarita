@@ -124,3 +124,62 @@ fn check_prints_no_note() {
     let ran = repo.run(&["check"]);
     assert!(!ran.stderr.contains("skill"), "{}", ran.stderr);
 }
+
+/// A header of less than 1 KB whose aliases make about 10^9 nodes.
+fn alias_bomb() -> String {
+    let mut lines = String::from("a: &a [x, x, x, x, x, x, x, x, x]\n");
+    let names = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
+    for pair in names.windows(2) {
+        let items = vec![format!("*{}", pair[0]); 9].join(", ");
+        lines.push_str(&format!("{}: &{} [{items}]\n", pair[1], pair[1]));
+    }
+    format!("---\nname: ikarita\nmetadata:\n  ikarita-version: \"0.0.1\"\n{lines}---\n")
+}
+
+/// A header with a block nesting of 10000 levels.
+fn deep_block() -> String {
+    format!(
+        "---\nname: ikarita\nmetadata:\n  ikarita-version: \"0.0.1\"\nx:\n{}y\n---\n",
+        "- ".repeat(10_000)
+    )
+}
+
+/// Runs the binary and stops it after 60 seconds.
+pub fn run_limited(mut command: std::process::Command) -> super::harness::Ran {
+    use std::process::Stdio;
+    use std::time::{Duration, Instant};
+    let mut child = command
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("the binary runs");
+    let start = Instant::now();
+    while child.try_wait().expect("a status").is_none() {
+        if start.elapsed() > Duration::from_secs(60) {
+            let _ = child.kill();
+            panic!("the command did not stop in 60 seconds");
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    super::harness::ran(child.wait_with_output().expect("the output"))
+}
+
+#[test]
+fn a_hostile_skill_md_is_a_foreign_file_for_map_and_skill() {
+    let repo = TestRepo::with_example("example-shop");
+    fs::create_dir(home(&repo).join(".claude")).expect("the folder");
+    put(&claude(&repo), &alias_bomb());
+    put(&agents(&repo), &deep_block());
+    let ran = run_limited(repo.command(&["map", "--dry-run"]));
+    assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), ""));
+    let ran = run_limited(repo.command(&["skill"]));
+    assert_eq!(ran.code, Some(2));
+    assert_eq!(
+        ran.stderr.matches("a different SKILL.md is there").count(),
+        2
+    );
+    assert_eq!(
+        fs::read_to_string(claude(&repo)).expect("the file"),
+        alias_bomb()
+    );
+}

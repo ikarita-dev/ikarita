@@ -71,7 +71,8 @@ pub fn default_targets(home: &Path) -> Vec<PathBuf> {
 /// The note `skill-outdated` (10d) for each default target that holds a
 /// file of the tool whose mark is not this version (15, "A new version of
 /// the tool"). With no `HOME`, no note. A symbolic link is not a file of
-/// the tool. It reads at most two small files and changes nothing.
+/// the tool. It reads at most 64 KiB of each of two files, and changes
+/// nothing.
 #[must_use]
 pub fn outdated(env: &[(OsString, OsString)], folder: &Path, version: &str) -> Vec<Notice> {
     let Some(home) = home(env, folder) else {
@@ -79,9 +80,11 @@ pub fn outdated(env: &[(OsString, OsString)], folder: &Path, version: &str) -> V
     };
     default_targets(&home)
         .into_iter()
-        .filter(|path| fs::symlink_metadata(path).is_ok_and(|meta| meta.is_file()))
         .filter_map(|path| {
-            let before = mark::mark(&fs::read(&path).ok()?)?;
+            let mark::Found::File(bytes) = mark::read_skill(&path).ok()? else {
+                return None;
+            };
+            let before = mark::mark(&bytes)?;
             (before != version).then(|| crate::messages::skill_outdated(&path, &before, version))
         })
         .collect()

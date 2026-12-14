@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:52:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:41:00+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the

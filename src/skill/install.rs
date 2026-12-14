@@ -3,13 +3,13 @@
 //! write, never writes through a symbolic link at `SKILL.md`, and never
 //! changes or deletes another file of the folder.
 
-use std::fs::{self, DirBuilder};
+use std::fs::DirBuilder;
 use std::io;
 use std::os::unix::fs::DirBuilderExt;
 use std::path::Path;
 
-use super::mark::mark;
-use crate::write::replace_file;
+use super::mark::{Found, mark, read_skill};
+use crate::write::Temporary;
 
 /// The result of one target.
 #[derive(Debug)]
@@ -62,45 +62,92 @@ const FILE_MODE: u32 = 0o644;
 /// The mode of a new folder, less the umask (15).
 const FOLDER_MODE: u32 = 0o755;
 
+/// How many times the steps run when another program changes `SKILL.md`
+/// during them.
+const ATTEMPTS: usize = 3;
+
+/// One run of the steps: a result, or the file changed during the steps.
+enum Step {
+    Done(Outcome),
+    Again,
+}
+
 /// Installs the text at the path of `SKILL.md`.
 #[must_use]
 pub fn install(path: &Path, text: &str) -> Outcome {
-    let failed = |before: Option<String>, error: io::Error| Outcome::Failed { before, error };
-    if let Some(folder) = path.parent() {
-        // A folder of the path can be a symbolic link to a folder; the
-        // tool follows it.
-        let made = DirBuilder::new()
-            .recursive(true)
-            .mode(FOLDER_MODE)
-            .create(folder);
-        if let Err(error) = made {
-            return failed(None, error);
+    install_between(path, text, &mut || {})
+}
+
+/// Installs the text; `between` runs after the temporary file is written
+/// and before it takes the path (a test puts a file there).
+pub(crate) fn install_between(path: &Path, text: &str, between: &mut dyn FnMut()) -> Outcome {
+    let folder = path.parent().unwrap_or(Path::new("."));
+    // A folder of the path can be a symbolic link to a folder; the tool
+    // follows it.
+    let made = DirBuilder::new()
+        .recursive(true)
+        .mode(FOLDER_MODE)
+        .create(folder);
+    if let Err(error) = made {
+        return Outcome::Failed {
+            before: None,
+            error,
+        };
+    }
+    for _ in 0..ATTEMPTS {
+        if let Step::Done(outcome) = attempt(path, folder, text, between) {
+            return outcome;
         }
     }
-    match fs::symlink_metadata(path) {
-        Err(error) if error.kind() == io::ErrorKind::NotFound => {
-            match replace_file(path, text.as_bytes(), FILE_MODE) {
-                Ok(()) => Outcome::Installed,
-                Err(error) => failed(None, error),
-            }
-        }
-        Err(error) => failed(None, error),
-        Ok(meta) if !meta.file_type().is_file() => Outcome::NotFile,
-        Ok(_) => {
-            let bytes = match fs::read(path) {
-                Ok(bytes) => bytes,
-                Err(error) => return failed(None, error),
-            };
-            let Some(before) = mark(&bytes) else {
-                return Outcome::Foreign;
-            };
-            if bytes == text.as_bytes() {
-                return Outcome::Unchanged { before };
-            }
-            match replace_file(path, text.as_bytes(), FILE_MODE) {
-                Ok(()) => Outcome::Updated { before },
-                Err(error) => failed(Some(before), error),
-            }
-        }
+    Outcome::Failed {
+        before: None,
+        error: io::Error::other("another program changes the file at the same time"),
     }
 }
+
+/// The steps 2 to 6 of 15, one time. A new file takes the path only when
+/// no file is there (a hard link); an update takes it only when the file
+/// still has the bytes that the tool read. Else the steps run again.
+fn attempt(path: &Path, folder: &Path, text: &str, between: &mut dyn FnMut()) -> Step {
+    let failed =
+        |before: Option<String>, error: io::Error| Step::Done(Outcome::Failed { before, error });
+    let bytes = match read_skill(path) {
+        Err(error) if error.kind() == io::ErrorKind::NotFound => {
+            let temporary = match Temporary::write(folder, text.as_bytes(), FILE_MODE) {
+                Ok(temporary) => temporary,
+                Err(error) => return failed(None, error),
+            };
+            between();
+            return match temporary.link_new(path) {
+                Ok(()) => Step::Done(Outcome::Installed),
+                Err(error) if error.kind() == io::ErrorKind::AlreadyExists => Step::Again,
+                Err(error) => failed(None, error),
+            };
+        }
+        Err(error) => return failed(None, error),
+        Ok(Found::NotFile) => return Step::Done(Outcome::NotFile),
+        Ok(Found::File(bytes)) => bytes,
+    };
+    let Some(before) = mark(&bytes) else {
+        return Step::Done(Outcome::Foreign);
+    };
+    if bytes == text.as_bytes() {
+        return Step::Done(Outcome::Unchanged { before });
+    }
+    let temporary = match Temporary::write(folder, text.as_bytes(), FILE_MODE) {
+        Ok(temporary) => temporary,
+        Err(error) => return failed(Some(before), error),
+    };
+    between();
+    match read_skill(path) {
+        Ok(Found::File(now)) if now == bytes => {}
+        _ => return Step::Again,
+    }
+    match temporary.rename(path) {
+        Ok(()) => Step::Done(Outcome::Updated { before }),
+        Err(error) => failed(Some(before), error),
+    }
+}
+
+#[cfg(test)]
+mod tests;
