@@ -1,14 +1,13 @@
 //! `<name> check` (10b): compares the committed map with the map that the
-//! code gives, byte for byte, and writes nothing. The check of the hooks
-//! comes with build step 14.
+//! code gives, byte for byte, and writes nothing in the working folder.
+//! It repairs the setup and checks the hooks first (11b).
 
 use ikarita_core::map_folder;
 use ikarita_model::NAME;
 use serde::Serialize;
 
 use super::{
-    HOOKS_NOT_CHECKED, Run, SetupAction, file_line, map_now, readme_path, readme_version_of_tree,
-    warn_when_ignored,
+    Run, SetupAction, file_line, map_now, readme_path, readme_version_of_tree, warn_when_ignored,
 };
 use crate::compare::{Group, case_aliases, groups};
 use crate::errors::ErrorMessage;
@@ -16,6 +15,7 @@ use crate::folder::{Kind, listed};
 use crate::messages::{map_file_case, map_older, tool_older, version_unreadable};
 use crate::output::{Output, Warning, json_document};
 use crate::repository::Repository;
+use crate::setup::repair;
 use crate::version::{MapVersion, Rule, rule};
 
 #[derive(Serialize)]
@@ -62,6 +62,7 @@ struct CheckResult<'a> {
 /// is current (exit 2).
 pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
     let repository = Repository::open(run.folder, run.env)?;
+    let (setup, hooks) = repair(&repository, run.env, run.output, true);
     let root = &repository.root;
     let listed = listed(root, &repository.paths);
     let readme = readme_path();
@@ -129,9 +130,9 @@ pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
                 })
                 .collect(),
             counts,
-            setup: Vec::new(),
-            hooks: HOOKS_NOT_CHECKED,
-            hooks_missing: Vec::new(),
+            setup,
+            hooks: hooks.hooks,
+            hooks_missing: hooks.missing,
             warnings: run.output.warnings(),
         };
         let text = json_document("check", &result);

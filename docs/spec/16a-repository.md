@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:02:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:23:45+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -230,7 +230,7 @@ place below takes the name from this definition (D148):
 | The map folder `docs/ikarita/`, the temporary files `.ikarita-*.tmp` | `docs/<NAME>/` | `09a` |
 | The header keys `x-ikarita-format`, `x-ikarita-version` | `x-<NAME>-…` | `09a`, `11b` |
 | The attribute file and the merge setting (`merge=ikarita`, `merge.ikarita.name`, `merge.ikarita.driver`) | `<NAME>` | `11a`, `11b` |
-| The hook scripts (`# Written by ikarita`, `.before-ikarita`, `IKARITA_HOOK_RUNNING`) | text of the script | `11b` |
+| The hook scripts (`# Written by ikarita`, `before-ikarita/`, `IKARITA_HOOK_RUNNING`) | text of the script | `11b` |
 | The CI job file `.github/workflows/ikarita.yml` and its `IKARITA_VERSION` | text of the file | `11b` |
 | The folder of the tool in the git folder (`<git common dir>/ikarita/`, `ikarita-merge`) | `<NAME>` | `11b`, `13a` |
 | The cache folder and the data folder of the user | `<NAME>` | `10c`, `14c` |

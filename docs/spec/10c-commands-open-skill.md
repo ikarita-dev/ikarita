@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T21:41:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T23:26:39+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -181,11 +181,9 @@ result. This is the reference.
 | `--print` | Print the skill text, byte for byte, and install nothing. It cannot go with `--dir`: a usage error, exit 2. |
 | `--json` | The result `skill` of `15`. |
 
-- `skill` needs no repository and works outside one. It runs no git,
-  uses no network and asks no question.
-- It replaces only a `SKILL.md` that has the mark of ikarita (`15`), and
-  never a different file. A second run with no new version writes nothing
-  (`unchanged`).
+- `skill` needs no repository, runs no git, uses no network and asks no
+  question. It replaces only a `SKILL.md` with the mark of ikarita (`15`);
+  a second run with no new version writes nothing (`unchanged`).
 - Exit 0 when each target is `installed`, `updated` or `unchanged`. Exit 2
   when a target is `refused` or `failed`, or `HOME` is not set and no
   `--dir` is given. Each target is independent, so the result `skill`
@@ -305,7 +303,10 @@ and for the lines that a repository with its own folder of hooks adds
 that it reads, its lines and its failures. It takes `--json` (D57); the
 result is in [The commands: JSON and messages](/spec/10d-commands-output.md).
 It always exits 0, also for an unknown event or a wrong argument, so it
-never stops a commit (D73). Its help:
+never stops a commit (D73). Another word than the four events, or no
+word, does nothing and prints nothing (with `--json`, the result with
+that word or null as `event`). Run by hand with no `GIT_INDEX_FILE`, it
+uses the index of `git rev-parse --git-path index`. Its help:
 
 ```text
 Only for the git hooks that ikarita installs. Do not run it yourself.

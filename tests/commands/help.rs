@@ -167,6 +167,27 @@ fn the_help_of_map_and_check_is_the_text_of_the_spec() {
     }
 }
 
+/// The help of `hook` in the spec (10c).
+fn hook_help() -> String {
+    spec_block(
+        "10c-commands-open-skill.md",
+        Some("# ikarita hook"),
+        "Its help:",
+    )
+}
+
+#[test]
+fn the_help_of_hook_is_the_text_of_the_spec() {
+    let repo = TestRepo::new();
+    for args in [
+        &["hook", "--help"][..],
+        &["help", "hook"],
+        &["hook", "pre-commit", "-h"],
+    ] {
+        assert_eq!(help_of(&repo, args), hook_help(), "{args:?}");
+    }
+}
+
 #[test]
 fn the_help_of_skill_is_the_text_of_the_spec() {
     let repo = TestRepo::new();
@@ -182,7 +203,13 @@ fn the_help_of_skill_is_the_text_of_the_spec() {
 
 #[test]
 fn each_line_of_a_help_has_at_most_78_characters() {
-    for text in [tool_help(), map_help(), check_help(), skill_help()] {
+    for text in [
+        tool_help(),
+        map_help(),
+        check_help(),
+        skill_help(),
+        hook_help(),
+    ] {
         for line in text.lines() {
             assert!(line.chars().count() <= 78, "{line}");
         }

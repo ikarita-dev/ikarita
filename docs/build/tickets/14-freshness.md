@@ -3,11 +3,11 @@ type: Ticket
 title: "Freshness"
 description: "Builds the git hooks, their installation, the CI job file and the hook command that keep the committed map current."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["13"]
 x-ikarita-milestone: "M2"
 tags: [ikarita, build, m2]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T23:23:34+09:00" }
 ---
 
 ## Question
@@ -57,7 +57,48 @@ None named in `16c`.
 
 ## Answer
 
-Not resolved yet.
+Resolved 2026-12-14, on the branch `feat/step-14-freshness` (from the
+milestone branch `feat/m2-freshness-skill`), for the review of the lead.
+
+- `ikarita-git`: the export of a tree (13a) for a commit and for an
+  index, with each filter turned off and its folder deleted at the end
+  and on a signal; the paths that the tool adds (literal pathspecs from a
+  temporary file); the replacement of `HEAD` with a tree (D120); the git
+  paths, the setting and the revisions of the hooks.
+- `ikarita hook <event>` with `--json`: the map of the index (the fast
+  path or the export), the record of `pre-merge-commit`, the replacement
+  of a merge commit and of one cherry-pick or one revert, the repair of
+  the index after `git commit <paths>`, the failure line. It always
+  exits 0.
+- The setup: the hook scripts (the text of `11b` byte for byte), their
+  installation with the kept hook, the merge setting, the check of the
+  hooks with husky, lefthook and the pre-commit framework (D121), the
+  setup of the first map (also in CI), the CI job file for Rust and Go,
+  `version-raised`, and the repair of a conflict by `map` (D122).
+- The tests of `11c` and `10e` in `tests/freshness/` (57 tests with real
+  git: each git event, each merge case, each git fact, the installation,
+  the setup, the CI job file, the versions, the hook), and the tests of
+  the export in `ikarita-git`. The job `git-2.31` runs them.
+- The rules that the spec did not give are now in `10c`, `11a`, `11b`,
+  `11c` and `13a`.
+- The lead decided the one open question: after `git commit <paths>`,
+  `post-commit` compares the working folder with a temporary index of
+  `HEAD`, so a new page is repaired too (`11a`, step 1; tested: the
+  status is clean, and a next commit with `--no-verify` keeps the page).
+- The review of the lead found six defects, each fixed test first: a
+  stale record of a merge no longer replaces a fast-forward (D120); a
+  hooks folder that is a symbolic link gets no write; a kept hook is
+  kept as `before-ikarita/<event>`, so a dispatcher still sees its name,
+  and an older kept hook moves to `<event>.<n>`; a commit with a header
+  that `commit-tree` drops (`mergetag`) is not replaced; the export
+  compares real paths; the repair after `git commit <paths>` ignores an
+  untracked file; `tool-older` is one line for each commit.
+- The re-review found four more, each fixed test first: a kept link to
+  another event's hook names the kept copy; the stale record is deleted
+  also where ikarita is not used; links compare by their text; a failed
+  write of the script moves the kept hook back. A merge with
+  `--no-verify` and an old record of the same merge is a known case in
+  the table of `11a` (the map is right).
 
 ## Related
 

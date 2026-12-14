@@ -45,6 +45,8 @@ fn remove_all(paths: &mut Vec<PathBuf>) {
 pub fn stop(code: i32) -> ! {
     let mut paths = pending();
     remove_all(&mut paths);
+    // The folders of an export of a tree (13a, "The cleanup").
+    ikarita_git::remove_temporary_folders();
     std::process::exit(code);
 }
 

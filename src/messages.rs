@@ -140,6 +140,12 @@ pub fn of_git(error: &GitError) -> ErrorMessage {
             "Run the command again; if it fails again, run that git command to see why.",
             details.clone(),
         ),
+        GitError::Write { path, message } => ErrorMessage::new(
+            "write-failed",
+            &format!("{} cannot be written ({message})", path.display()),
+            "Check the free space, the folder and its permissions, then run the command again.",
+            Vec::new(),
+        ),
     }
 }
 
@@ -324,6 +330,10 @@ pub fn foreign_file(path: &str) -> Notice {
         ),
     }
 }
+
+mod freshness;
+
+pub use freshness::*;
 
 #[cfg(test)]
 mod tests;

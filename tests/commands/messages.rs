@@ -9,7 +9,7 @@ use std::path::Path;
 
 use serde_json::Value;
 
-use super::harness::{Ran, TestRepo};
+use super::harness::{Ran, TestRepo, without_setup};
 use super::help::the_commands_are;
 
 /// Checks the one error line, the exit code 2 and the JSON error object.
@@ -269,7 +269,7 @@ fn a_foreign_file_is_kept_with_a_warning() {
     for args in [&["map", "--dry-run"][..], &["map"], &["map"]] {
         let ran = repo.run(args);
         assert_eq!(ran.code, Some(0));
-        assert_eq!(ran.stderr, format!("ikarita: {warning}\n"));
+        assert_eq!(without_setup(&ran.stderr), format!("ikarita: {warning}\n"));
     }
     let ran = repo.run(&["map", "--json"]);
     let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");

@@ -1,0 +1,67 @@
+---
+type: Part
+title: "module ikarita::setup"
+description: "The setup of freshness (11b, 11c): the hook scripts and their installation, the merge setting, the check of the hooks (D121), and the CI job file."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita`](../ikarita.md) › module `ikarita::setup`
+
+# module `ikarita::setup`
+
+- Kind: module
+- Code: [`src/setup.rs`](../../../../src/setup.rs)
+
+## What it does
+
+> The setup of freshness (11b, 11c): the hook scripts and their
+> installation, the merge setting, the check of the hooks (D121), and the
+> CI job file. `map`, `check` (and later `open` and `share`) repair the
+> setup and check the hooks before their own work; the first `map` does
+> the whole setup after it wrote the map.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · 6 relations of parts inside · [`src/setup/ci_job.rs:11`](../../../../src/setup/ci_job.rs#L11)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup.rs:21`](../../../../src/setup.rs#L21)
+- [module `ikarita::folder`](folder.md) · approximate · `use` line · [`src/setup.rs:22`](../../../../src/setup.rs#L22)
+- [module `ikarita::messages`](messages.md) · approximate · 4 relations of parts inside · [`src/setup/install.rs:16`](../../../../src/setup/install.rs#L16)
+- [module `ikarita::output`](output.md) · approximate · `use` line, and 2 relations of parts inside · [`src/setup.rs:23`](../../../../src/setup.rs#L23)
+- [module `ikarita::repository`](repository.md) · approximate · `use` line, and 2 relations of parts inside · [`src/setup.rs:24`](../../../../src/setup.rs#L24)
+
+Indirect: 12 more parts, through the parts above.
+
+## Used by
+
+- [module `ikarita::commands`](commands.md) · approximate · 6 relations of parts inside · [`src/commands/check.rs:18`](../../../../src/commands/check.rs#L18)
+- [module `ikarita::hook`](hook.md) · approximate · 3 relations of parts inside · [`src/hook/events.rs:24`](../../../../src/hook/events.rs#L24)
+
+Indirect: 1 more part, through the parts above.
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This level has 6 parts inside, 6 related parts outside and 24 relations.
+
+This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita::setup::ci_job`](setup/ci_job.md) · The CI job file (11c, "The CI job file"): its exact text for a repository with and without a Go module, the choice of the `go.mod`, its writing at the first map, and the change of its line `<NAME>_VERSION` when the map gets a newer version. · uses 2, used by 2
+- [module `ikarita::setup::probe`](setup/probe.md) · The check of the hooks (11b, D121): for each event, the hook file of the repository must be a regular file that the user can run, and the text `<name> hook <event>` must be in it or in the configuration file of its hook manager. · uses 5, used by 0
+
+### Row 2
+
+- [module `ikarita::setup::install`](setup/install.md) · Installing the hooks and the merge setting (11b, "Installing the hooks"). · uses 8, used by 2
+- [module `ikarita::setup::kept`](setup/kept.md) · The kept hook of the repository (11b): a hook that the tool did not write moves to `<hooks>/before-<name>/<event>`, a folder of its own, so that its file name is still the name of its event (a hook that dispatches on `basename "$0"` still works). · uses 2, used by 1
+- [module `ikarita::setup::safe_write`](setup/safe_write.md) · The writing of a file of the setup (11b, 11c): the new bytes go to a temporary file in the same folder, get their mode, and are renamed onto the file. · uses 1, used by 3
+- [module `ikarita::setup::script`](setup/script.md) · The hook script (11b, "The hook scripts"): one text for each event, with the absolute path of the binary that wrote it. · uses 2, used by 1

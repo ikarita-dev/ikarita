@@ -26,34 +26,21 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 2 relations of parts inside · [`src/cli.rs:12`](../../../../src/cli.rs#L12)
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, and 3 relations of parts inside · [`src/cli.rs:14`](../../../../src/cli.rs#L14)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line, and 1 relation of a part inside · [`src/cli.rs:15`](../../../../src/cli.rs#L15)
+- [module `ikarita::hook`](hook.md) · approximate · `use` line · [`src/cli.rs:16`](../../../../src/cli.rs#L16)
 - [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
-- [module `ikarita::output`](output.md) · approximate · `use` line, path in the code · [`src/cli.rs:16`](../../../../src/cli.rs#L16)
+- [module `ikarita::output`](output.md) · approximate · `use` line, path in the code · [`src/cli.rs:17`](../../../../src/cli.rs#L17)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:181`](../../../../src/commands/map.rs#L181)
+- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:222`](../../../../src/commands/map.rs#L222)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita__cli["module cli"]:::this
-  crate__ikarita__commands["module commands"]
-  crate__ikarita__errors["module errors"]
-  crate__ikarita__messages["module messages"]
-  crate__ikarita__output["module output"]
-  crate__ikarita__cli -.-> crate__ikarita_model
-  crate__ikarita__cli -.-> crate__ikarita__commands
-  crate__ikarita__cli -.-> crate__ikarita__errors
-  crate__ikarita__cli -.-> crate__ikarita__messages
-  crate__ikarita__cli -.-> crate__ikarita__output
-  crate__ikarita__commands -.-> crate__ikarita__cli
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 

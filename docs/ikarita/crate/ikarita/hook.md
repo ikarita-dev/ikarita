@@ -1,0 +1,69 @@
+---
+type: Part
+title: "module ikarita::hook"
+description: "`<name> hook <event>` (10c, 11a): only for the hook scripts of the tool and the lines that a repository with its own folder of hooks adds (D121)."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita`](../ikarita.md) › module `ikarita::hook`
+
+# module `ikarita::hook`
+
+- Kind: module
+- Code: [`src/hook.rs`](../../../../src/hook.rs)
+
+## What it does
+
+> `<name> hook <event>` (10c, 11a): only for the hook scripts of the
+> tool and the lines that a repository with its own folder of hooks adds
+> (D121). It makes the map of the commit that git makes, and replaces a
+> merge commit or one cherry-pick or one revert (D120). It always exits
+> 0, never stops a commit (D73), and prints at most one failure line.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:11`](../../../../src/hook/events.rs#L11)
+- [crate `ikarita-git`](../ikarita-git.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:12`](../../../../src/hook/events.rs#L12)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:13`](../../../../src/hook/events.rs#L13)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 3 relations of parts inside · [`src/hook.rs:12`](../../../../src/hook.rs#L12)
+- [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/hook.rs:13`](../../../../src/hook.rs#L13)
+- [module `ikarita::errors`](errors.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:19`](../../../../src/hook/events.rs#L19)
+- [module `ikarita::folder`](folder.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:13`](../../../../src/hook/folder.rs#L13)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line, and 2 relations of parts inside · [`src/hook.rs:14`](../../../../src/hook.rs#L14)
+- [module `ikarita::output`](output.md) · approximate · `use` line · [`src/hook.rs:15`](../../../../src/hook.rs#L15)
+- [module `ikarita::repository`](repository.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:21`](../../../../src/hook/events.rs#L21)
+- [module `ikarita::setup`](setup.md) · approximate · 3 relations of parts inside · [`src/hook/events.rs:24`](../../../../src/hook/events.rs#L24)
+- [module `ikarita::version`](version.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:25`](../../../../src/hook/events.rs#L25)
+- [module `ikarita::write`](write.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:16`](../../../../src/hook/folder.rs#L16)
+
+Indirect: 5 more parts, through the parts above.
+
+## Used by
+
+- [module `ikarita::cli`](cli.md) · approximate · `use` line · [`src/cli.rs:16`](../../../../src/cli.rs#L16)
+
+Indirect: 2 more parts, through the parts above.
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This level has 2 parts inside, 12 related parts outside and 20 relations.
+
+This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita::hook::events`](hook/events.md) · The four events of the hook (11a): the start of each event, the map of the index (`pre-commit`, `pre-merge-commit`), the replacement of a merge commit (`post-merge`) and of one cherry-pick or one revert (`post-commit`), D120. · uses 11, used by 0
+
+### Row 2
+
+- [module `ikarita::hook::folder`](hook/folder.md) · The map of a tree written into the map folder of the working folder, for the hook (11a, "The map of the index", step 4): the safety rule of 09a, with the files of the index as the files of the folder. · uses 9, used by 1

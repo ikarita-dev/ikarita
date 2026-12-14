@@ -94,6 +94,20 @@ fn gives_the_output_the_folder_and_an_empty_input() {
 }
 
 #[test]
+fn gives_the_bytes_of_a_file_as_the_input() {
+    let folder = TempDir::new();
+    let program = write_program(folder.path(), "tool", "cat");
+    let input = folder.path().join("input");
+    std::fs::write(&input, b"one\0two\n").expect("a file");
+    let call = Call::new(program, folder.path(), LIMIT).stdin_file(&input);
+    let finished = run(&call).expect("a finished run");
+    assert_eq!(finished.stdout, b"one\0two\n");
+    // A file that cannot be opened: the program does not start.
+    let missing = Call::new("/bin/cat", folder.path(), LIMIT).stdin_file(folder.path().join("no"));
+    assert!(matches!(run(&missing), Err(CallError::Start(_))));
+}
+
+#[test]
 fn a_run_that_succeeds() {
     let folder = TempDir::new();
     let program = write_program(folder.path(), "tool", "true");

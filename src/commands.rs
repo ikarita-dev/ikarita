@@ -3,6 +3,7 @@
 //! their JSON results (10d).
 
 pub mod check;
+pub mod first_map;
 pub mod map;
 pub mod skill;
 
@@ -10,14 +11,14 @@ use std::ffi::OsString;
 use std::fs;
 use std::path::Path;
 
-use ikarita_core::{CoreMap, MapFile, map_files, map_tree};
+use ikarita_core::{CoreMap, MapFile, map_files, map_folder, map_tree};
 use ikarita_exec::LanguageRunner;
-use ikarita_model::{Map, Reader, RunError};
+use ikarita_model::{Map, Reader, RunError, Tree};
 use serde::Serialize;
 
 use crate::errors::ErrorMessage;
 use crate::folder::{FolderFile, Kind, answerable_by_git, prefix};
-use crate::messages::{internal, map_folder_ignored};
+use crate::messages::{internal, map_folder_ignored, of_git};
 use crate::output::Output;
 use crate::repository::Repository;
 use crate::version::{MapVersion, readme_version};
@@ -54,7 +55,16 @@ pub fn map_now(
     repository: &Repository,
     run: &Run,
 ) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
-    let tree = repository.tree();
+    map_of_tree(&repository.tree(), run)
+}
+
+/// The map of a tree (the working folder, or a tree that the export of
+/// 13a wrote), and its map files with the version of the tool.
+///
+/// # Errors
+///
+/// The error of a reader or of the core.
+pub fn map_of_tree(tree: &Tree, run: &Run) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
     let runner = LanguageRunner::with_path(&tree.root, run.var("PATH").cloned())
         .map(|runner| runner.with_files(&tree.files))
         .map_err(|error| match error {
@@ -68,7 +78,7 @@ pub fn map_now(
         })?;
     let readers = crate::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
-    let made = map_tree(&tree, &readers, &runner).map_err(|error| ErrorMessage::of_core(&error))?;
+    let made = map_tree(tree, &readers, &runner).map_err(|error| ErrorMessage::of_core(&error))?;
     let files = map_files(&made.map, run.version);
     Ok((made, files))
 }
@@ -100,6 +110,39 @@ pub fn warn_when_ignored(repository: &Repository, files: &[MapFile], output: &mu
     {
         output.warning(map_folder_ignored(&first));
     }
+}
+
+/// "The paths that the tool adds" (11a): `git add` of each map file, and
+/// `git rm --cached` of each path of the index under the map folder that
+/// is not a map file and is not in the working folder (the files of the
+/// tool that the run deleted, or that were already absent). A file that is
+/// in the working folder and is not a map file is a foreign file: it stays
+/// in the index as it is. `index` is a temporary index of the tool, or
+/// none for the index of the environment.
+///
+/// # Errors
+///
+/// `git-failed`, or `write-failed` for the temporary file of the paths.
+pub fn add_map(
+    repository: &Repository,
+    index: Option<&Path>,
+    files: &[MapFile],
+) -> Result<(), ErrorMessage> {
+    let git = repository.git();
+    let root = &repository.root;
+    let add: Vec<String> = files
+        .iter()
+        .map(|file| format!("{}{}", prefix(), file.path))
+        .collect();
+    let remove: Vec<String> = git
+        .index_paths(root, index, &map_folder())
+        .map_err(|error| of_git(&error))?
+        .into_iter()
+        .filter(|path| !add.contains(path))
+        .filter(|path| fs::symlink_metadata(root.join(path)).is_err())
+        .collect();
+    git.add_paths(root, index, &add, &remove)
+        .map_err(|error| of_git(&error))
 }
 
 /// The path of the README of the map, from the root.
@@ -136,18 +179,13 @@ pub fn part_counts(map: &Map) -> (usize, usize, usize) {
     (map.parts.len(), code.len(), none)
 }
 
-/// One action of the setup (10d). The setup comes with build step 14;
-/// until then the list is always empty.
+/// One action of the setup (10d, 11b).
 #[derive(Serialize)]
 pub struct SetupAction {
     pub action: &'static str,
     pub path: Option<String>,
     pub done: bool,
 }
-
-/// The result of the check of the hooks (10d), before build step 14
-/// adds the check.
-pub const HOOKS_NOT_CHECKED: &str = "not-checked";
 
 /// One line of text output: the word in a field of 9 characters, one
 /// space, and the path, with the escapes of the characters that cannot

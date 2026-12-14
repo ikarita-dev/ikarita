@@ -175,3 +175,28 @@ fn the_options_of_skill() {
         "{message}"
     );
 }
+
+#[test]
+fn hook_takes_each_word_and_never_gives_a_usage_error() {
+    let hook = |words: &[&str], json| {
+        Parsed::Run(Command::Hook {
+            words: words.iter().map(|word| (*word).to_owned()).collect(),
+            json,
+        })
+    };
+    assert_eq!(
+        parsed(&["hook", "pre-commit"]),
+        hook(&["pre-commit"], false)
+    );
+    assert_eq!(
+        parsed(&["hook", "post-merge", "0", "--json"]),
+        hook(&["post-merge", "0"], true)
+    );
+    assert_eq!(
+        parsed(&["hook", "--json", "nothing", "--unknown", "a", "b"]),
+        hook(&["nothing", "--unknown", "a", "b"], true)
+    );
+    assert_eq!(parsed(&["hook"]), hook(&[], false));
+    assert_eq!(parsed(&["hook", "--help"]), Parsed::Help(Topic::Hook));
+    assert_eq!(parsed(&["help", "hook"]), Parsed::Help(Topic::Hook));
+}

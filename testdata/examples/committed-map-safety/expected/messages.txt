@@ -1,1 +1,3 @@
 ikarita: docs/ikarita/team-notes.md was not made by ikarita. Move it out of docs/ikarita/: ikarita owns this folder.
+ikarita: installed no git hook and no merge driver, because this runs in CI; run "ikarita map" in a clone on a computer to install them.
+ikarita: wrote .github/workflows/ikarita.yml; CI checks the map at each push and pull request.

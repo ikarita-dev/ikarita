@@ -164,8 +164,12 @@ fn assert_path_too_long(names: &[String]) {
         &format!("{opens}{}\n", "}".repeat(names.len())),
     );
     repo.commit_all();
-    let text = repo.run(&["map"]);
-    let json = repo.run(&["map", "--json"]);
+    // The first run renames some pages before the rename that fails, so
+    // the second run is not a first map: in CI, neither run touches the
+    // hooks, and both print the same lines.
+    let ci = std::ffi::OsString::from("true");
+    let text = repo.run_with(&["map"], &[("CI", &ci)]);
+    let json = repo.run_with(&["map", "--json"], &[("CI", &ci)]);
     let first = text.stderr.lines().next().unwrap_or_default().to_owned();
     let path = first
         .strip_prefix("ikarita: ")

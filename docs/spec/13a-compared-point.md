@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:23:45+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -222,10 +222,10 @@ It sets `GIT_INDEX_FILE` only to its own temporary index, as an absolute
 path; it never sets or removes it for the index of the worktree.
 
 1. Make a new folder `<tmp>` in the temporary folder of the system
-   (`$TMPDIR`, else `/tmp`), with the name `ikarita-<16 random
-   hexadecimal digits>` and mode 700. It is never inside the repository: a
-   `cargo` command in an exported tree inside the repository could find
-   the `Cargo.toml` of the repository above it.
+   (`$TMPDIR` when it is absolute and its real path is outside the real
+   path of the worktree, else `/tmp`), named `ikarita-<16 random hexadecimal digits>`, mode 700.
+   It is never inside the repository: a `cargo` command in an exported
+   tree inside the repository could find the `Cargo.toml` above it.
 2. `GIT_INDEX_FILE=<tmp>/index git read-tree <commit>`. The path must be
    absolute: git reads a relative `GIT_INDEX_FILE` from the root of the
    worktree. The index of the worktree does not change.

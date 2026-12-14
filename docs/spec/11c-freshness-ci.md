@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the CI job, the versions and the tests"
 description: "Specifies the CI job file for GitHub Actions, the versions of a map and the rule that a map never goes back to an older tool, the local files of the tool in a clone, and the tests of freshness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:02:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:00:19+09:00" }
 ---
 
 This file specifies the CI job file that the first map writes (D68, D70),
@@ -98,9 +98,11 @@ The reasons:
   `cargo metadata`.
 - CI does not repair (D68): the job has no write permission.
 
-When the tool writes the file again: only when the file exists and its
-first line is the first line above. Then it changes only the value of the
-line `IKARITA_VERSION` (versions, below). The tool writes the file only at
+When the tool writes the file again: only when the file exists, is a
+regular file with no symbolic link on its path, and its first line is
+the first line above. Then it changes only the value of the line
+`IKARITA_VERSION` (versions, below); when that write fails, `map` stops
+with `write-failed`, exit 2, after it wrote the map. The tool writes the file only at
 the setup, so after a person deleted it the tool never writes it again.
 The file is written also when the repository is not on GitHub (D70). A job
 file for other hosts is after v0 (D107).
@@ -141,6 +143,9 @@ They are inside the git folder, so they are never committed:
 | `<git dir of the worktree>/ikarita-merge` | The record of `pre-merge-commit` (`11a`) |
 
 `<git common dir>` is `git rev-parse --path-format=absolute --git-common-dir`.
+The tool writes the record of `pre-merge-commit` with a temporary file
+and a rename, reads it only when it is a regular file, and deletes it at
+each `post-merge`.
 
 # Tests
 

@@ -13,6 +13,7 @@ use ikarita_model::NAME;
 
 use crate::commands::{Run, check::check, map::map, skill::skill};
 use crate::errors::ErrorMessage;
+use crate::hook::hook;
 use crate::output::{ErrorObject, Output, colour, json_document};
 use args::{Command, Parsed, parse};
 
@@ -73,6 +74,7 @@ pub fn run(context: Context) -> i32 {
                     let dir = dir.map(|_| skill_dir(&context.args));
                     (skill(&mut run, dir.as_deref(), print, json), json)
                 }
+                Command::Hook { words, json } => (Ok(hook(&mut run, &words, json)), json),
             }
         }
     };
