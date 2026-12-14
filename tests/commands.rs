@@ -10,6 +10,7 @@ mod commands {
     pub mod check;
     pub mod fleet;
     pub mod folder;
+    pub mod git_environment;
     pub mod harness;
     pub mod help;
     pub mod json;
