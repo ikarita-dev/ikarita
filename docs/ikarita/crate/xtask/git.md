@@ -37,6 +37,7 @@ None at this level.
 - [module `xtask::files`](files.md) · approximate · `use` line · [`xtask/src/files.rs:13`](../../../../xtask/src/files.rs#L13)
 - [module `xtask::lines`](lines.md) · approximate · `use` line · [`xtask/src/lines.rs:16`](../../../../xtask/src/lines.rs#L16)
 - [module `xtask::name`](name.md) · approximate · `use` line · [`xtask/src/name.rs:21`](../../../../xtask/src/name.rs#L21)
+- [module `xtask::readme`](readme.md) · approximate · `use` line · [`xtask/src/readme.rs:17`](../../../../xtask/src/readme.rs#L17)
 
 ## Neighbours
 
@@ -47,9 +48,11 @@ flowchart TB
   crate__xtask__git["module git"]:::this
   crate__xtask__lines["module lines"]
   crate__xtask__name["module name"]
+  crate__xtask__readme["module readme"]
   crate__xtask__ci -.-> crate__xtask__git
   crate__xtask__files -.-> crate__xtask__git
   crate__xtask__lines -.-> crate__xtask__git
   crate__xtask__name -.-> crate__xtask__git
+  crate__xtask__readme -.-> crate__xtask__git
   classDef this stroke-width:3px
 ```

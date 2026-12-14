@@ -29,15 +29,15 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 10 relations of parts inside · [`Cargo.toml:53`](../../../Cargo.toml#L53)
-- [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 2 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
-- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 2 relations of parts inside · [`Cargo.toml:55`](../../../Cargo.toml#L55)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 16 relations of parts inside · [`Cargo.toml:49`](../../../Cargo.toml#L49)
-- [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency · [`Cargo.toml:51`](../../../Cargo.toml#L51)
-- [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency · [`Cargo.toml:50`](../../../Cargo.toml#L50)
-- [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency · [`Cargo.toml:52`](../../../Cargo.toml#L52)
-- [crate `ikarita-share`](ikarita-share.md) · exact · Cargo dependency · [`Cargo.toml:57`](../../../Cargo.toml#L57)
-- [crate `ikarita-view`](ikarita-view.md) · exact · Cargo dependency · [`Cargo.toml:56`](../../../Cargo.toml#L56)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 10 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
+- [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 2 relations of parts inside · [`Cargo.toml:55`](../../../Cargo.toml#L55)
+- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 2 relations of parts inside · [`Cargo.toml:56`](../../../Cargo.toml#L56)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 16 relations of parts inside · [`Cargo.toml:50`](../../../Cargo.toml#L50)
+- [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency · [`Cargo.toml:52`](../../../Cargo.toml#L52)
+- [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency · [`Cargo.toml:51`](../../../Cargo.toml#L51)
+- [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency · [`Cargo.toml:53`](../../../Cargo.toml#L53)
+- [crate `ikarita-share`](ikarita-share.md) · exact · Cargo dependency · [`Cargo.toml:58`](../../../Cargo.toml#L58)
+- [crate `ikarita-view`](ikarita-view.md) · exact · Cargo dependency · [`Cargo.toml:57`](../../../Cargo.toml#L57)
 
 ## Used by
 
@@ -79,4 +79,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::folder`](ikarita/folder.md) · The files of the map folder `docs/<name>/` (09a, which files are files of the tool): each file of the tree in the folder is a file of the tool, a foreign file, or a temporary file that a run left. · uses 2, used by 3
 - [module `ikarita::readers`](ikarita/readers.md) · The fixed list of readers (16a, 03a, D75): the core gets it as an argument, so it does not depend on a reader. · uses 1, used by 1
 - [module `ikarita::shown`](ikarita/shown.md) · The rule of the characters that cannot be printed (10a, "Standard output and standard error"): in a line of text, each control character and each other character that cannot be printed is its escape, so that a file name cannot add a line, move the cursor or change a colour. · uses 0, used by 2
-- [module `ikarita::version`](ikarita/version.md) · The versions of a map (11c, "The versions"): `x-<name>-version` of the README, compared with the version of the tool as `MAJOR.MINOR.PATCH`, number by number. · uses 1, used by 2
+- [module `ikarita::version`](ikarita/version.md) · The versions of a map (11c, "The versions"): `x-<name>-version` of the README, compared with the version of the tool by the rules of SemVer 2.0 (D157). · uses 1, used by 2

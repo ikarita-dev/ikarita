@@ -8,4 +8,4 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-ikarita-exec = { path = "../exec", version = "=0.1.0" }
+ikarita-exec = { path = "../exec", version = "=0.1.0-alpha.1" }

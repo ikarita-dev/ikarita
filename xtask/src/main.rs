@@ -9,6 +9,7 @@ mod files;
 mod git;
 mod lines;
 mod name;
+mod readme;
 #[cfg(test)]
 mod test_repo;
 
@@ -27,11 +28,24 @@ Tasks:
           listed file of 350 lines or less (16a)
   name    fail for the name of the product in a file of the code outside
           crates/model/src/name.rs (16a)
+  readme  fail when crates-io.md is not README.md without its front
+          matter; cargo xtask readme --write writes it (16a)
   ci      run the steps of the jobs lint and test of ci.yml (16b)";
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let task = match args.as_slice() {
+        [task, flag] if task == "readme" && flag == "--write" => {
+            let written = repository_root().and_then(|root| readme::write(&root));
+            return match written.map(|findings| report("readme --write", findings)) {
+                Ok(true) => ExitCode::SUCCESS,
+                Ok(false) => ExitCode::FAILURE,
+                Err(error) => {
+                    eprintln!("xtask readme --write: {error}");
+                    ExitCode::FAILURE
+                }
+            };
+        }
         [task] => task.as_str(),
         [] => {
             eprintln!("{USAGE}");
@@ -47,6 +61,9 @@ fn main() -> ExitCode {
             .and_then(|root| lines::check(&root, &GitEnv::from_process()).map(|f| report(task, f))),
         "name" => repository_root()
             .and_then(|root| name::check(&root, &GitEnv::from_process()).map(|f| report(task, f))),
+        "readme" => repository_root().and_then(|root| {
+            readme::check(&root, &GitEnv::from_process()).map(|f| report(task, f))
+        }),
         "ci" => repository_root().and_then(|root| ci::run(&root)),
         "help" | "--help" | "-h" => {
             println!("{USAGE}");

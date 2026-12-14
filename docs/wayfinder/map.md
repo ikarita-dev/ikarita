@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the ikarita spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [ikarita, wayfinder, map]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T20:00:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:24:11+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -21,7 +21,7 @@ readers who know software but do not write code daily.
 - **Domain.** Developer tooling: architecture extraction and visualisation for
   Rust and Go repositories.
 - **Start from.** The [Brief](/brief.md) and the
-  [confirmed decisions](/decisions.md) (D1–D155). They are settled;
+  [confirmed decisions](/decisions.md) (D1–D159). They are settled;
   do not reopen them without the owner.
 - **Name.** The product has the name "ikarita" (D62). Until 2026-12-12 the
   working name was "archiframe". The name appears in four

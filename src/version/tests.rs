@@ -1,5 +1,7 @@
 //! The versions of a map (11c).
 
+use std::cmp::Ordering;
+
 use super::{KeyLine, MapVersion, Rule, Version, readme_version, rule};
 
 fn exact(text: &str) -> MapVersion {
@@ -19,10 +21,58 @@ fn key_line(number: usize, line: &str) -> KeyLine {
 }
 
 #[test]
-fn a_version_is_three_numbers() {
-    assert!(Version::parse("0.1.0").is_some());
-    assert!(Version::parse("10.20.30").is_some());
-    for text in ["0.1", "0.1.0.0", "0.1.x", "", "0..1", "v0.1.0", "0.1.0-rc1"] {
+fn a_version_is_semver() {
+    for text in [
+        "0.1.0",
+        "10.20.30",
+        "0.1.0-alpha.1",
+        "1.0.0-rc.1+build.5",
+        "1.0.0+20261213",
+        "1.0.0-x-y-z.--",
+        "1.0.0-0.3.7",
+        "1.0.0-alpha0.valid",
+        "1.2.0-18446744073709551616",
+        "1.2.0-alpha.99999999999999999999999999999999999999",
+        "1.0.0+0.build.1-rc.10000aaa-kk-0.1",
+        "18446744073709551615.0.0",
+    ] {
+        assert!(Version::parse(text).is_some(), "{text}");
+    }
+}
+
+#[test]
+fn the_forms_that_do_not_parse() {
+    for text in [
+        "",
+        "0.1",
+        "0.1.0.0",
+        "0.1.x",
+        "0..1",
+        "v0.1.0",
+        " 0.1.0",
+        "0.1.0 ",
+        "01.0.0",
+        "0.01.0",
+        "0.1.00",
+        "-1.0.0",
+        "+1.0.0",
+        "18446744073709551616.0.0",
+        "0.1.0-",
+        "0.1.0+",
+        "0.1.0-alpha.",
+        "0.1.0-.alpha",
+        "0.1.0-alpha..1",
+        "0.1.0-alpha.01",
+        "0.1.0-00",
+        "0.1.0-alpha_1",
+        "0.1.0-alpha+",
+        "0.1.0+build.",
+        "0.1.0+build..1",
+        "0.1.0+build+1",
+        "0.1.0+bu_ild",
+        "0.1.0-é",
+        "1.0.0-alpha+beta+gamma",
+    ] {
         assert_eq!(Version::parse(text), None, "{text}");
     }
 }
@@ -35,11 +85,124 @@ fn versions_compare_number_by_number() {
     assert!(older("1.2.3", "10.0.0"));
 }
 
+fn version(text: &str) -> Version {
+    Version::parse(text).unwrap_or_else(|| panic!("{text}"))
+}
+
+/// The chain of SemVer 2.0 §11: each version is lower than the next.
+#[test]
+fn versions_compare_by_semver_11() {
+    let chain = [
+        "1.0.0-alpha",
+        "1.0.0-alpha.1",
+        "1.0.0-alpha.beta",
+        "1.0.0-beta",
+        "1.0.0-beta.2",
+        "1.0.0-beta.11",
+        "1.0.0-rc.1",
+        "1.0.0",
+        "1.0.1-0",
+        "1.0.1",
+    ];
+    for (index, lower) in chain.iter().enumerate() {
+        for higher in &chain[index + 1..] {
+            assert!(version(lower) < version(higher), "{lower} < {higher}");
+            assert!(version(higher) > version(lower), "{higher} > {lower}");
+        }
+    }
+    assert!(version("0.1.0-alpha.1") < version("0.1.0"));
+    assert!(version("0.1.0-alpha.1") < version("0.1.0-alpha.2"));
+    assert!(version("0.1.0-alpha.9") < version("0.1.0-alpha.10"));
+    // A numeric identifier has no limit of size: it compares by its
+    // length, then by its bytes.
+    let large = [
+        "1.2.0-9",
+        "1.2.0-18446744073709551615",
+        "1.2.0-18446744073709551616",
+        "1.2.0-100000000000000000000000000000000000000",
+        "1.2.0-100000000000000000000000000000000000001",
+        "1.2.0-0a",
+    ];
+    for pair in large.windows(2) {
+        assert!(
+            version(pair[0]) < version(pair[1]),
+            "{} < {}",
+            pair[0],
+            pair[1]
+        );
+    }
+    assert_eq!(
+        version("1.2.0-18446744073709551616"),
+        version("1.2.0-18446744073709551616+build")
+    );
+    // Text in ASCII order: upper case before lower case, `-` before digits.
+    assert!(version("1.0.0-Beta") < version("1.0.0-alpha"));
+    assert!(version("1.0.0--") < version("1.0.0-0a"));
+    // A number is lower than a text, also a text of digits and letters.
+    assert!(version("1.0.0-999") < version("1.0.0-0a"));
+}
+
+/// The build part has no effect on the order.
+#[test]
+fn the_build_part_is_ignored() {
+    assert_eq!(version("1.0.0+a").cmp(&version("1.0.0+b")), Ordering::Equal);
+    assert_eq!(version("1.0.0+a"), version("1.0.0"));
+    assert_eq!(
+        version("1.0.0-rc.1+zzz").cmp(&version("1.0.0-rc.1")),
+        Ordering::Equal
+    );
+    assert!(version("1.0.0-rc.1+zzz") < version("1.0.0+aaa"));
+}
+
+/// The version of this build always parses, so the rule of the versions
+/// is never off.
+#[test]
+fn the_version_of_the_tool_parses() {
+    assert!(Version::parse(env!("CARGO_PKG_VERSION")).is_some());
+}
+
+/// A map of a pre-release follows the same rule (D157).
+#[test]
+fn a_map_of_a_pre_release() {
+    assert_eq!(
+        rule(Some(&exact("0.1.0-alpha.2")), "0.1.0-alpha.1"),
+        Rule::ToolOlder {
+            map: "0.1.0-alpha.2".to_owned()
+        }
+    );
+    assert_eq!(
+        rule(Some(&exact("0.1.0-alpha.1")), "0.1.0"),
+        Rule::MapOlder {
+            map: "0.1.0-alpha.1".to_owned()
+        }
+    );
+    assert_eq!(
+        rule(Some(&exact("0.1.0")), "0.1.0-alpha.1"),
+        Rule::ToolOlder {
+            map: "0.1.0".to_owned()
+        }
+    );
+    assert_eq!(
+        rule(Some(&exact("0.1.0-alpha.1")), "0.1.0-alpha.1"),
+        Rule::Same
+    );
+    assert_eq!(
+        rule(Some(&exact("0.1.0-alpha.1+other")), "0.1.0-alpha.1"),
+        Rule::Same
+    );
+}
+
 #[test]
 fn the_rule_of_the_map_and_the_tool() {
     assert_eq!(rule(None, "0.1.0"), Rule::Same);
     assert_eq!(rule(Some(&exact("0.1.0")), "0.1.0"), Rule::Same);
-    for text in ["not a version", "0.2.0-rc1", "99999999999999999999.0.0"] {
+    for text in [
+        "not a version",
+        "0.2.0-rc1",
+        "0.1.0-",
+        "01.0.0",
+        "99999999999999999999.0.0",
+    ] {
         assert_eq!(
             rule(Some(&exact(text)), "0.1.0"),
             Rule::ToolOlder {

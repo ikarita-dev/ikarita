@@ -32,21 +32,8 @@ None at this level.
 - [module `xtask::files`](files.md) · approximate · `use` line, path in the code · [`xtask/src/files.rs:12`](../../../../xtask/src/files.rs#L12)
 - [module `xtask::lines`](lines.md) · approximate · `use` line · [`xtask/src/lines.rs:13`](../../../../xtask/src/lines.rs#L13)
 - [module `xtask::name`](name.md) · approximate · `use` line · [`xtask/src/name.rs:19`](../../../../xtask/src/name.rs#L19)
+- [module `xtask::readme`](readme.md) · approximate · `use` line, path in the code · [`xtask/src/readme.rs:16`](../../../../xtask/src/readme.rs#L16)
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__xtask__ci["module ci"]
-  crate__xtask__error["module error"]:::this
-  crate__xtask__exceptions["module exceptions"]
-  crate__xtask__files["module files"]
-  crate__xtask__lines["module lines"]
-  crate__xtask__name["module name"]
-  crate__xtask__ci -.-> crate__xtask__error
-  crate__xtask__exceptions -.-> crate__xtask__error
-  crate__xtask__files -.-> crate__xtask__error
-  crate__xtask__lines -.-> crate__xtask__error
-  crate__xtask__name -.-> crate__xtask__error
-  classDef this stroke-width:3px
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

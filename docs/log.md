@@ -43,6 +43,26 @@
   reads the files, and keep trees up to 1 000 000 tokens; the texts that
   `proc_macro2` keeps of each parsed file are forgotten; the code of a
   scope keeps each path one time (`04b`, `04d`, `05a`, `05c`).
+- The owner decided D157 when the first publish on crates.io was
+  prepared: a version of the tool can have a pre-release part and a
+  build part (SemVer 2.0), and the tool orders versions by SemVer 2.0
+  §11. The first publish is `0.1.0-alpha.1`.
+- When the map version has a pre-release part, the repair of
+  `tool-older` gives
+  `cargo install ikarita --locked --version <map version>`, because
+  `cargo install` with no `--version` never installs a pre-release
+  (`10d`). The coverage of the decisions has D156 and D157 (`18`).
+- After the review of the first publish: a numeric identifier of a
+  pre-release has no limit of size, and only the three numbers of the
+  core fit in 64 bits (`11c`); the package of `ikarita` has no
+  `tests/`; the crate README names the limit of a map of a build of
+  0.1.0 from source.
+- The owner decided D158 and D159. D158: the release publishes to
+  crates.io with Trusted Publishing, a short-lived token from GitHub
+  OIDC, and no stored secret (`16b`). D159: the page of the crate on
+  crates.io is `crates-io.md`, `README.md` without its front matter;
+  the new check `cargo xtask readme` keeps the two files the same, and
+  `cargo xtask readme --write` writes it (`16a`, `16b`).
 
 ## 2026-12-13
 
