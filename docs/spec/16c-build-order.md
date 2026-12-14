@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the build order"
 description: "Gives the order in which an agent builds ikarita v0, as steps that can become tickets: for each step the spec files that it implements, what it needs first, its acceptance criteria and the checks that a machine can run."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T22:57:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:02:13+09:00" }
 ---
 
 This file is the third of four files on the repository of ikarita. It
@@ -224,8 +224,8 @@ and the suites of tests are in
 - **Needs:** 13.
 - **Acceptance:** the hook scripts, their installation, the repair in
   each clone, the warning at each run for `core.hooksPath` (D121), the
-  merge setting, the CI job file, the versions (the rows `tool-older` and
-  `map-older` are in step 13; this step adds the note `version-raised`,
+  merge setting, the CI job file, the versions (the rows `tool-older`,
+  `version-unreadable` and `map-older` are in step 13; this step adds the note `version-raised`,
   which changes the CI job file), `ikarita hook <event>`,
   `ikarita hook <event> --json` (the result `hook { event, files,
   replaced, warnings }` of `10d`), the replacement of a commit (D120),

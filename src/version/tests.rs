@@ -1,19 +1,21 @@
 //! The versions of a map (11c).
 
-use super::{MapVersion, Rule, Version, readme_version, rule};
+use super::{KeyLine, MapVersion, Rule, Version, readme_version, rule};
 
 fn exact(text: &str) -> MapVersion {
-    MapVersion {
-        text: text.to_owned(),
-        exact: true,
-    }
+    MapVersion::Exact(text.to_owned())
 }
 
 /// The version text of a README, when the tool reads it exactly.
 fn read(text: &str) -> Option<String> {
-    readme_version(text)
-        .filter(|version| version.exact)
-        .map(|version| version.text)
+    readme_version(text).and_then(|version| version.exact().map(str::to_owned))
+}
+
+fn key_line(number: usize, line: &str) -> KeyLine {
+    KeyLine {
+        number,
+        line: line.to_owned(),
+    }
 }
 
 #[test]
@@ -77,37 +79,50 @@ fn a_readme_with_cr_lf_has_its_version() {
     assert_eq!(read(text), Some("9.9.9".to_owned()));
 }
 
+/// A key that the tool cannot read exactly is not a version: the rule
+/// gives each line of the key as written, with its number, so that the
+/// person can repair it (`version-unreadable`). `map` never writes over
+/// it.
 #[test]
-fn a_key_that_cannot_be_read_exactly_is_a_version_that_does_not_parse() {
+fn a_key_that_cannot_be_read_exactly_is_unreadable() {
     let header = |lines: &str| format!("---\ntype: Map\n{lines}\n---\n# Map\n");
-    for (lines, text) in [
-        ("x-ikarita-version: '9.9.9'", "'9.9.9'"),
-        ("x-ikarita-version: 9.9.9", "9.9.9"),
+    let one = |line: &str| (line.to_owned(), vec![key_line(3, line)]);
+    for (lines, expected) in [
+        one("x-ikarita-version: '9.9.9'"),
+        one("x-ikarita-version: 9.9.9"),
+        one("x-ikarita-version: \"9.9.9\" # a comment"),
+        one("x-ikarita-version : \"0.0.1\""),
+        one("  x-ikarita-version: \"0.0.1\""),
+        one("\"x-ikarita-version\": \"0.0.1\""),
+        one("x-ikarita-version: \"0.0\\.1\""),
+        one("x-ikarita-version:"),
+        one("x-ikarita-version: >"),
         (
-            "x-ikarita-version: \"9.9.9\" # a comment",
-            "\"9.9.9\" # a comment",
+            "x-ikarita-version: \"0.0.1\"\nx-ikarita-version: \"9.9.9\"".to_owned(),
+            vec![
+                key_line(3, "x-ikarita-version: \"0.0.1\""),
+                key_line(4, "x-ikarita-version: \"9.9.9\""),
+            ],
         ),
-        ("x-ikarita-version : \"0.0.1\"", "\"0.0.1\""),
-        ("  x-ikarita-version: \"0.0.1\"", "\"0.0.1\""),
-        ("\"x-ikarita-version\": \"0.0.1\"", "\"0.0.1\""),
-        (
-            "x-ikarita-version: \"0.0.1\"\nx-ikarita-version: \"9.9.9\"",
-            "\"0.0.1\", \"9.9.9\"",
-        ),
-        ("x-ikarita-version: \"0.0\\.1\"", "\"0.0\\.1\""),
-        ("x-ikarita-version:", "x-ikarita-version:"),
     ] {
-        let version = readme_version(&header(lines)).unwrap_or_else(|| panic!("{lines}"));
-        assert!(!version.exact, "{lines}");
-        assert_eq!(version.text, text, "{lines}");
+        let version = readme_version(&header(&lines)).unwrap_or_else(|| panic!("{lines}"));
+        assert_eq!(version, MapVersion::Unreadable(expected.clone()), "{lines}");
+        assert_eq!(version.exact(), None, "{lines}");
         assert_eq!(
             rule(Some(&version), "0.1.0"),
-            Rule::ToolOlder {
-                map: text.to_owned()
-            },
+            Rule::Unreadable { lines: expected },
             "{lines}"
         );
     }
+    // A line with CR LF is given without its CR.
+    let text = "---\r\nx-ikarita-version: '0.1.0'\r\n---\r\n";
+    assert_eq!(
+        readme_version(text),
+        Some(MapVersion::Unreadable(vec![key_line(
+            2,
+            "x-ikarita-version: '0.1.0'"
+        )]))
+    );
     // Other keys are not the key.
     for lines in [
         "x-ikarita-versions: \"9.9.9\"",

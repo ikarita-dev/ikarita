@@ -13,10 +13,10 @@ use super::{
 use crate::compare::{Group, case_aliases, groups};
 use crate::errors::ErrorMessage;
 use crate::folder::{Kind, listed};
-use crate::messages::{map_file_case, map_older, tool_older};
+use crate::messages::{map_file_case, map_older, tool_older, version_unreadable};
 use crate::output::{Output, Warning, json_document};
 use crate::repository::Repository;
-use crate::version::{Rule, rule};
+use crate::version::{MapVersion, Rule, rule};
 
 #[derive(Serialize)]
 struct VersionPair<'a> {
@@ -69,6 +69,7 @@ pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
     let mut different = Vec::new();
     match rule(map_version.as_ref(), run.version) {
         Rule::ToolOlder { map } => return Err(tool_older(&map, run.version)),
+        Rule::Unreadable { lines } => return Err(version_unreadable(&readme, &lines)),
         Rule::MapOlder { map } => {
             run.output.note(map_older(&map, run.version));
             different.push(readme.clone());
@@ -117,7 +118,7 @@ pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
             no_map,
             folder: map_folder(),
             version: VersionPair {
-                map: map_version.as_ref().map(|version| version.text.as_str()),
+                map: map_version.as_ref().and_then(MapVersion::exact),
                 tool: run.version,
             },
             files: found

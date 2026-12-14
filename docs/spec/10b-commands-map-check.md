@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:45:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:02:13+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -35,11 +35,14 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
    (the note `version-raised`). The tool reads the version exactly only
    from one header line `x-ikarita-version: "<version>"`. When the header
    has the key in any other form (single quotes, no quotes, a comment
-   after the value, a space before `:`, a quoted or indented key, or the
-   key two times), the version is one that does not parse: newer than the
-   tool, so `tool-older`, with each value as written, joined with `, `,
-   as `<map version>`. So `map` never writes its own version over a version
-   that it cannot read.
+   after the value, a space before `:`, a quoted or indented key, a block
+   scalar, or the key two times), stop with `version-unreadable`, exit 2,
+   with each line of the key as written and its number. Nothing is
+   written: `map` never writes its own version over a version that it
+   cannot read, and an install does not repair it; the person writes the
+   one exact line. A version that the line gives exactly and that does
+   not parse (a pre-release, a number that is too large) is newer than
+   the tool: `tool-older`.
 3. The repair of the setup (D70) and the check of the hooks (D121) of
    [Freshness: the setup](/spec/11b-freshness-setup.md); with `--dry-run`,
    only the check; with `CI` or `GITHUB_ACTIONS` = `true`, neither.
@@ -169,7 +172,7 @@ Compares the committed map with the map that the code gives (D57, D68).
    `GITHUB_ACTIONS` = `true`.
 2. The version rule of `11c`: when the README is newer than the tool,
    stop with `tool-older`, exit 2. A key that the tool cannot read
-   exactly is newer than the tool (`map`, step 2).
+   exactly stops it with `version-unreadable`, exit 2 (`map`, step 2).
 3. Make the map of the working folder in memory. A reader error stops the
    command with exit 2: the check could not run.
 4. Make the map files and compare them with the files of `docs/ikarita/`

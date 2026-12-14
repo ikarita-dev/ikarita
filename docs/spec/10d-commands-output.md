@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:43:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:02:13+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -243,6 +243,7 @@ ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the fil
 | Code | Kind | When | Text |
 | --- | --- | --- | --- |
 | `tool-older` | error | the README is newer than the tool (`11c`) | `ikarita: the map was made by ikarita <map version>, and this is ikarita <tool version>. Install ikarita <map version> or later: cargo install ikarita --locked` |
+| `version-unreadable` | error | the key `x-ikarita-version` of the README is not one line `x-ikarita-version: "<version>"` (`10b`, `map`, step 2); `<places>` is `line <n> is <line as written>` for each line of the key, joined with `, ` and, before the last, ` and ` | `ikarita: the version in docs/ikarita/README.md cannot be read exactly: <places>. Write it as one line x-ikarita-version: "<version>", with double quotes and nothing else on the line, then run the command again.` |
 | `map-older` | note (`check`, exit 1) | the README is older than the tool (`11c`) | `ikarita: the map was made by ikarita <map version>, and this is ikarita <tool version>. Run "ikarita map" and commit to update the map.` |
 | `version-raised` | note (`map`) | the map gets the newer version (`11c`) | `ikarita: the map now has the version <tool version> (it had <map version>). The CI job file installs <tool version>.` |
 | `map-folder-blocked` | error | `docs` or `docs/ikarita` is a file or a symbolic link (`09a`, step 1); `<path>` is `docs` or `docs/ikarita` | a file: `ikarita: <path> is not a folder. Move it away, then run "ikarita map" again.`; a symbolic link: `ikarita: <path> is a symbolic link. Move it away, then run "ikarita map" again.` |
@@ -262,7 +263,7 @@ always exits 0 (D73; [Freshness: the hooks](/spec/11a-freshness-hooks.md)).
 
 | Code | Kind | When | Text |
 | --- | --- | --- | --- |
-| `hook-failed` | warning | the hook cannot make or write the map: each error of this file that `map` gives in that case | `ikarita: the map was not updated: <reason>. Run "ikarita map" for the details, then commit.` `<reason>` is the reason of that error; for `tool-older`: `the map was made by ikarita <map version>, and this is ikarita <tool version>`; for `map-folder-blocked`: its text up to the first `.` |
+| `hook-failed` | warning | the hook cannot make or write the map: each error of this file that `map` gives in that case | `ikarita: the map was not updated: <reason>. Run "ikarita map" for the details, then commit.` `<reason>` is the reason of that error; for `tool-older`: `the map was made by ikarita <map version>, and this is ikarita <tool version>`; for `version-unreadable`: `the version in docs/ikarita/README.md cannot be read exactly: <places>`; for `map-folder-blocked`: its text up to the first `.` |
 | `hook-no-tool` | warning | the hook script finds no `ikarita` (`11b`) | `ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.` |
 | `commit-replaced` | note | the hook replaced a commit (D120) | `ikarita: the map was added to the commit <short old>; it is now <short new>.` |
 | `commit-not-replaced` | warning | the replacement of a commit fails (D120) | `ikarita: the commit <short> has an old map: <reason>. Run "ikarita map" and commit.` `<reason>`: `it has an encoding header`, `HEAD changed during the hook`, or the reason of `git-failed` |
