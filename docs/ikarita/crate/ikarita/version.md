@@ -29,7 +29,7 @@ None.
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands.rs:24`](../../../../src/commands.rs#L24)
-- [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:25`](../../../../src/hook/events.rs#L25)
+- [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:24`](../../../../src/hook/events.rs#L24)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code · [`src/messages.rs:12`](../../../../src/messages.rs#L12)
 
 Indirect: 7 more parts, through the parts above.

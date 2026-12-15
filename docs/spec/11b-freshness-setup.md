@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T23:23:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:16:45+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to

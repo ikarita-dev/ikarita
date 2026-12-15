@@ -1,34 +1,43 @@
-//! The four events of the hook (11a): the start of each event, the map of
-//! the index (`pre-commit`, `pre-merge-commit`), the replacement of a
-//! merge commit (`post-merge`) and of one cherry-pick or one revert
-//! (`post-commit`), D120.
+//! The four events of the hook (11a): the start of each event and the map
+//! of the index (`pre-commit`, `pre-merge-commit`). The replacements of
+//! `post-merge` and `post-commit` (D120) are in `replace`.
 
 use std::ffi::OsString;
 use std::fs;
 use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 
-use ikarita_core::map_folder;
-use ikarita_git::{ReplaceError, Replaced, Source};
+use ikarita_git::{Replaced, Source};
 use ikarita_model::{NAME, Tree};
 
 use super::folder::map_into_folder;
+use super::job::raise_in_index;
+use super::replace::{post_commit, post_merge};
 use crate::commands::first_map::raise;
 use crate::commands::{Run, add_map, readme_path};
 use crate::compare::Action;
 use crate::errors::ErrorMessage;
-use crate::messages::{commit_replaced, of_git, tool_older, version_unreadable, write_failed};
+use crate::messages::{of_git, tool_older, version_unreadable, write_failed};
 use crate::repository::Repository;
-use crate::setup::ci_job::job_path;
 use crate::setup::safe_write::replace_in;
 use crate::setup::uses_tool;
 use crate::version::{Rule, readme_version, rule};
 
 /// Why the hook did not do its work: the error of `map` in that case
-/// (`hook-failed`), or the replacement of a commit (`commit-not-replaced`).
+/// (`hook-failed`), the replacement of a commit (`commit-not-replaced`),
+/// or a step on the real index after the replacement (`index-not-updated`:
+/// the commit has the map, and `paths` are the paths to reset).
 pub enum Failure {
     Map(ErrorMessage),
-    Replace { commit: String, reason: String },
+    Replace {
+        commit: String,
+        reason: String,
+    },
+    Index {
+        commit: String,
+        reason: String,
+        paths: Vec<String>,
+    },
 }
 
 impl From<ErrorMessage> for Failure {
@@ -120,7 +129,7 @@ pub fn run_event(
 /// # Errors
 ///
 /// `tool-older` or `version-unreadable`.
-fn version_rule(root: &Path, version: &str) -> Result<Option<String>, Failure> {
+pub(super) fn version_rule(root: &Path, version: &str) -> Result<Option<String>, Failure> {
     let readme = String::from_utf8_lossy(&fs::read(root.join(readme_path())).unwrap_or_default())
         .into_owned();
     match rule(readme_version(&readme).as_ref(), version) {
@@ -133,7 +142,7 @@ fn version_rule(root: &Path, version: &str) -> Result<Option<String>, Failure> {
 
 /// The path of the record of `pre-merge-commit`, in the git folder of
 /// the worktree.
-fn merge_record(repository: &Repository) -> Result<PathBuf, Failure> {
+pub(super) fn merge_record(repository: &Repository) -> Result<PathBuf, Failure> {
     repository
         .git()
         .git_path(&repository.root, &format!("{NAME}-merge"))
@@ -174,8 +183,10 @@ fn map_index(
     raise_in_hook(run, repository, raised)
 }
 
-/// A map of an older tool (11c): the CI job file gets the version of the
-/// tool, and the hook adds it, so that the commit and its CI job agree.
+/// A map of an older tool (11c): the CI job file of the working folder
+/// gets the version of the tool, as with `map`, and the hook changes the
+/// same line in the file of the index, so that the commit and its CI job
+/// agree. An unstaged edit of the file stays unstaged.
 fn raise_in_hook(
     run: &mut Run,
     repository: &Repository,
@@ -184,154 +195,7 @@ fn raise_in_hook(
     let Some(old) = raised else {
         return Ok(());
     };
-    if raise(repository, run.version, old, run.output)? {
-        repository
-            .git()
-            .add_one(&repository.root, &job_path())
-            .map_err(|error| Failure::Map(of_git(&error)))?;
-    }
+    raise(repository, run.version, old, run.output)?;
+    raise_in_index(repository, None, run.version)?;
     Ok(())
-}
-
-/// The replacement of a merge commit (11a, post-merge; D120).
-fn post_merge(
-    run: &mut Run,
-    repository: &Repository,
-    args: &[String],
-    state: &mut State,
-) -> Result<(), Failure> {
-    let git = repository.git();
-    let root = &repository.root;
-    let git_error = |error| Failure::Map(of_git(&error));
-    let record = merge_record(repository)?;
-    let text = match fs::symlink_metadata(&record) {
-        Ok(meta) => {
-            let text = if meta.is_file() {
-                fs::read_to_string(&record).unwrap_or_default()
-            } else {
-                String::new()
-            };
-            let _ = fs::remove_file(&record);
-            text
-        }
-        Err(_) => return Ok(()),
-    };
-    if args.first().is_some_and(|arg| arg == "1") {
-        return Ok(());
-    }
-    let fields: Vec<&str> = text.split_whitespace().collect();
-    let [head, before, after] = fields[..] else {
-        return Ok(());
-    };
-    let is_merge = git.revision(root, "HEAD^2").map_err(git_error)?.is_some();
-    let parent = git.revision(root, "HEAD^1").map_err(git_error)?;
-    let tree = git.revision(root, "HEAD^{tree}").map_err(git_error)?;
-    let previous = git.revision(root, "HEAD@{1}").map_err(git_error)?;
-    let subject = git.reflog_subject(root).map_err(git_error)?;
-    // The merge commit that git made in this run: never a commit that a
-    // fast-forward brought (D120).
-    if is_merge
-        && parent.as_deref() == Some(head)
-        && previous.as_deref() == Some(head)
-        && tree.as_deref() == Some(before)
-        && !subject.contains("Fast-forward")
-    {
-        version_rule(root, run.version)?;
-        replace(run, repository, after, state)?;
-    }
-    Ok(())
-}
-
-/// The repair of the index after `git commit <paths>`, then the
-/// replacement after one cherry-pick or one revert (11a, post-commit;
-/// D120). Never in a rebase or a sequence of commits.
-fn post_commit(run: &mut Run, repository: &Repository, state: &mut State) -> Result<(), Failure> {
-    let git = repository.git();
-    let root = &repository.root;
-    let git_error = |error| Failure::Map(of_git(&error));
-    git.repair_index(root, &map_folder()).map_err(git_error)?;
-    let subject = git.reflog_subject(root).map_err(git_error)?;
-    if !subject.starts_with("cherry-pick: ") && !subject.starts_with("revert: ") {
-        return Ok(());
-    }
-    for name in ["rebase-merge", "rebase-apply", "sequencer"] {
-        if fs::symlink_metadata(git.git_path(root, name).map_err(git_error)?).is_ok() {
-            return Ok(());
-        }
-    }
-    // The version only when there is a commit to replace: a failure line
-    // of pre-commit is not printed a second time.
-    let raised = version_rule(root, run.version)?;
-    let export = git
-        .export(root, Source::Commit("HEAD"))
-        .map_err(git_error)?;
-    let tree = Tree {
-        root: export.tree.clone(),
-        files: export.files.clone(),
-    };
-    let (files, actions) = map_into_folder(run, repository, &tree)?;
-    state.files = actions;
-    add_map(repository, Some(&export.index), &files)?;
-    let job = match &raised {
-        Some(old) => raise(repository, run.version, old, run.output)?,
-        None => false,
-    };
-    if job {
-        git.add_paths(root, Some(&export.index), &[job_path()], &[])
-            .map_err(git_error)?;
-    }
-    let tree = git
-        .write_tree(root, Some(&export.index))
-        .map_err(git_error)?;
-    replace(run, repository, &tree, state)?;
-    add_map(repository, None, &files)?;
-    if job {
-        git.add_one(root, &job_path()).map_err(git_error)?;
-    }
-    Ok(())
-}
-
-/// Replaces `HEAD` with the tree (11a, "Replacing HEAD with a tree"), and
-/// prints the note `commit-replaced`.
-fn replace(
-    run: &mut Run,
-    repository: &Repository,
-    tree: &str,
-    state: &mut State,
-) -> Result<(), Failure> {
-    let reflog = format!("{NAME}: add the map to the commit");
-    match repository
-        .git()
-        .replace_head(&repository.root, tree, &reflog)
-    {
-        Ok(None) => Ok(()),
-        Ok(Some(replaced)) => {
-            run.output
-                .note(commit_replaced(&replaced.old, &replaced.new));
-            state.replaced = Some(replaced);
-            Ok(())
-        }
-        Err(error) => {
-            let (commit, reason) = match error {
-                ReplaceError::Header { old, name } => (old, header_reason(&name)),
-                ReplaceError::Moved { old } => (old, "HEAD changed during the hook".to_owned()),
-                ReplaceError::Git { old, error } => (
-                    old.unwrap_or_else(|| "HEAD".to_owned()),
-                    of_git(&error).reason,
-                ),
-            };
-            Err(Failure::Replace { commit, reason })
-        }
-    }
-}
-
-/// The reason of a commit with a header that the replacement would lose:
-/// `it has an encoding header`, `it has a mergetag header` (11a).
-fn header_reason(name: &str) -> String {
-    let article = if name.starts_with(['a', 'e', 'i', 'o', 'u']) {
-        "an"
-    } else {
-        "a"
-    };
-    format!("it has {article} {name} header")
 }

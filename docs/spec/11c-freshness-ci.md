@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the CI job, the versions and the tests"
 description: "Specifies the CI job file for GitHub Actions, the versions of a map and the rule that a map never goes back to an older tool, the local files of the tool in a clone, and the tests of freshness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:00:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:16:45+09:00" }
 ---
 
 This file specifies the CI job file that the first map writes (D68, D70),
@@ -128,8 +128,25 @@ file for other hosts is after v0 (D107).
 | Command | Tool older than the map | Tool equal | Tool newer than the map |
 | --- | --- | --- | --- |
 | `map` | Writes nothing; exit 2; `tool-older` | Writes the map | Writes the map with its version; changes the line `IKARITA_VERSION` of the CI job file; `version-raised` |
-| `hook` | The failure line of `tool-older` (`11a`); the commit passes | Makes the map | As `map`, and also runs `git add -- .github/workflows/ikarita.yml` when it changed that file (the only path outside `docs/ikarita/` that the hook adds), so that the commit and its CI job agree |
+| `hook` | The failure line of `tool-older` (`11a`); the commit passes | Makes the map | As `map` (the file of the working folder), and also changes the same line in the CI job file of the index of the commit (below), so that the commit and its CI job agree |
 | `check` | Exit 2; `tool-older` | Compares the pages | Exit 1; `map-older` |
+
+**The CI job file in the index (the hook).** `.github/workflows/ikarita.yml`
+is the only path outside `docs/ikarita/` that the hook changes in an
+index, and the hook never stages an unstaged edit of the person: it never
+runs `git add` on that file. It reads the blob of the file in the index
+(`git ls-files -s`, then `git cat-file blob`), changes only the line
+`IKARITA_VERSION` (when the first line is the first line of the tool),
+writes the new blob (`git hash-object -w --no-filters`) and puts it in
+the index with the same mode (`git update-index --cacheinfo`). An index
+with no regular file at that path (no file, a link, a conflict) does not
+change. The file of the working folder gets the same line as with
+`map`, and keeps each other edit of the person, which stays unstaged.
+So a commit of other paths (`git commit <paths>`), a replaced merge and
+a replaced cherry-pick hold the CI job file of the index with the raised
+line, and nothing else of the working folder (tested). After the commit,
+`post-commit` gives the real index the file of `HEAD` when the two differ
+only by that line (`11a`, post-commit, step 1).
 
 The messages `tool-older`, `version-raised` and `map-older` of `10d`:
 
@@ -174,7 +191,10 @@ repositories that the tests make in a temporary folder:
 - The installation: no hook; a kept shell hook; a kept formatter (the map
   is of the formatted files); a kept hook that fails (the commit stops
   with its code); a hook manager that writes its hook again and runs the
-  saved ikarita script (no loop); `core.hooksPath` relative, absolute and
+  saved ikarita script (no loop); a kept `post-commit` hook that adds a
+  note and a kept `post-merge` hook that pushes (both of the replaced
+  commit); a kept hook that commits in another repository (that commit
+  gets its map); `core.hooksPath` relative, absolute and
   global (no write); a second worktree; a commit in a
   sub-folder; `ikarita` not on the `PATH`, with and without the binary at
   `<path>`.
@@ -191,7 +211,9 @@ repositories that the tests make in a temporary folder:
   working folder but not in the index goes into the commit.
 - The setup lines, the CI job file for a Rust, a Go and a mixed repository
   (byte for byte), a deleted CI job file (not written again), and each row
-  of the table of versions.
+  of the table of versions. A raise in the hook with an unstaged edit of
+  the CI job file, for a commit, a commit of paths, a replaced merge and a
+  replaced cherry-pick: the edit stays unstaged and out of the commit.
 - The first `map` with `CI=true`: the map and the CI job file are
   written, no hook and no merge setting, and the one line
   `hooks-skipped-ci` (`11b`).

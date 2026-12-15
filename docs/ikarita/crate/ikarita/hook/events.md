@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::hook::events"
-description: "The four events of the hook (11a): the start of each event, the map of the index (`pre-commit`, `pre-merge-commit`), the replacement of a merge commit (`post-merge`) and of one cherry-pick or one revert (`post-commit`), D120."
+description: "The four events of the hook (11a): the start of each event and the map of the index (`pre-commit`, `pre-merge-commit`)."
 x-ikarita-format: "1"
 ---
 
@@ -14,10 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The four events of the hook (11a): the start of each event, the map of
-> the index (`pre-commit`, `pre-merge-commit`), the replacement of a
-> merge commit (`post-merge`) and of one cherry-pick or one revert
-> (`post-commit`), D120.
+> The four events of the hook (11a): the start of each event and the map
+> of the index (`pre-commit`, `pre-merge-commit`). The replacements of
+> `post-merge` and `post-commit` (D120) are in `replace`.
 
 ## Entry points and pages
 
@@ -25,23 +24,24 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/hook/events.rs:11`](../../../../../src/hook/events.rs#L11)
-- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/hook/events.rs:12`](../../../../../src/hook/events.rs#L12)
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/hook/events.rs:13`](../../../../../src/hook/events.rs#L13)
+- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/hook/events.rs:10`](../../../../../src/hook/events.rs#L10)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/hook/events.rs:11`](../../../../../src/hook/events.rs#L11)
 - [module `ikarita::commands`](../commands.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook/events.rs:17`](../../../../../src/hook/events.rs#L17)
 - [module `ikarita::compare`](../compare.md) · approximate · `use` line · [`src/hook/events.rs:18`](../../../../../src/hook/events.rs#L18)
 - [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/hook/events.rs:19`](../../../../../src/hook/events.rs#L19)
-- [module `ikarita::hook::folder`](folder.md) · approximate · `use` line · [`src/hook/events.rs:15`](../../../../../src/hook/events.rs#L15)
+- [module `ikarita::hook::folder`](folder.md) · approximate · `use` line · [`src/hook/events.rs:13`](../../../../../src/hook/events.rs#L13)
+- [module `ikarita::hook::job`](job.md) · approximate · `use` line · [`src/hook/events.rs:14`](../../../../../src/hook/events.rs#L14)
+- [module `ikarita::hook::replace`](replace.md) · approximate · `use` line · [`src/hook/events.rs:15`](../../../../../src/hook/events.rs#L15)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/hook/events.rs:20`](../../../../../src/hook/events.rs#L20)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line, path in the code · [`src/hook/events.rs:21`](../../../../../src/hook/events.rs#L21)
-- [module `ikarita::setup`](../setup.md) · approximate · `use` line, and 2 relations of parts inside · [`src/hook/events.rs:24`](../../../../../src/hook/events.rs#L24)
-- [module `ikarita::version`](../version.md) · approximate · `use` line, path in the code · [`src/hook/events.rs:25`](../../../../../src/hook/events.rs#L25)
+- [module `ikarita::setup`](../setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook/events.rs:23`](../../../../../src/hook/events.rs#L23)
+- [module `ikarita::version`](../version.md) · approximate · `use` line, path in the code · [`src/hook/events.rs:24`](../../../../../src/hook/events.rs#L24)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-None at this level.
+- [module `ikarita::hook::replace`](replace.md) · approximate · `use` line, path in the code · [`src/hook/replace.rs:10`](../../../../../src/hook/replace.rs#L10)
 
 ## Neighbours
 
