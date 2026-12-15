@@ -14,6 +14,7 @@ use ikarita_model::NAME;
 use crate::commands::{Run, check::check, map::map, skill::skill};
 use crate::errors::ErrorMessage;
 use crate::hook::hook;
+use crate::merge_driver::merge_driver;
 use crate::output::{ErrorObject, Output, colour, json_document};
 use args::{Command, Parsed, parse};
 
@@ -42,6 +43,15 @@ const FAILED: i32 = 2;
 
 /// Runs the tool. Gives the exit code.
 pub fn run(context: Context) -> i32 {
+    // The merge driver of the merge setting (11d): its own exit codes, no
+    // output, the paths of git as they are; not in the help.
+    if context
+        .args
+        .first()
+        .is_some_and(|word| word == "merge-driver")
+    {
+        return merge_driver(&context.args[1..], &context.env, &context.folder);
+    }
     let args: Vec<String> = context
         .args
         .iter()

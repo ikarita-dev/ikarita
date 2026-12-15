@@ -4,7 +4,7 @@
 //! the scripts name.
 
 use std::fs;
-use std::os::unix::ffi::OsStrExt;
+use std::os::unix::ffi::OsStringExt;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
@@ -12,7 +12,7 @@ use ikarita_model::NAME;
 
 use super::kept::{kept_folder, old_place};
 use super::manager::{read_file, recognise};
-use super::script::{is_script, script};
+use super::script::{is_script, script, unquoted};
 
 /// What the installation does with the file of one event.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -66,18 +66,9 @@ fn stored_path(bytes: &[u8]) -> Option<PathBuf> {
     let line = bytes
         .split(|byte| *byte == b'\n')
         .find_map(|line| line.strip_prefix(b"elif [ -x ")?.strip_suffix(b" ]; then"))?;
-    let mut out = Vec::new();
-    let mut rest = line;
-    loop {
-        rest = rest.strip_prefix(b"'")?;
-        let end = rest.iter().position(|byte| *byte == b'\'')?;
-        out.extend_from_slice(&rest[..end]);
-        rest = &rest[end + 1..];
-        if rest.is_empty() {
-            return Some(PathBuf::from(std::ffi::OsStr::from_bytes(&out)));
-        }
-        rest = rest.strip_prefix(b"\\'")?;
-        out.push(b'\'');
+    match unquoted(line)? {
+        (path, b"") => Some(PathBuf::from(std::ffi::OsString::from_vec(path))),
+        _ => None,
     }
 }
 

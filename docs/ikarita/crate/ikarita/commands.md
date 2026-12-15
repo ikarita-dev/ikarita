@@ -41,14 +41,14 @@ None.
 - [module `ikarita::version`](version.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands.rs:24`](../../../../src/commands.rs#L24)
 - [module `ikarita::write`](write.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:26`](../../../../src/commands/map.rs#L26)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::cli`](cli.md) · approximate · `use` line, and 3 relations of parts inside · [`src/cli.rs:14`](../../../../src/cli.rs#L14)
 - [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/old_map.rs:17`](../../../../src/history/old_map.rs#L17)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 5 relations of parts inside · [`src/hook.rs:14`](../../../../src/hook.rs#L14)
-- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup.rs:24`](../../../../src/setup.rs#L24)
+- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup.rs:25`](../../../../src/setup.rs#L25)
 
 ## Neighbours
 

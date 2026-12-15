@@ -18,6 +18,10 @@ const EVENTS: [&str; 4] = [
     "post-merge",
 ];
 
+/// The line of the merge setting: the first run after the hooks call the
+/// tool sets it (11b, step 4; audit of M2, finding 4).
+const SET: &str = "ikarita: set the merge driver \"ikarita\" in the git setting of this clone.\n";
+
 /// The guarded line that `hooks-missing` asks for (11b).
 fn line(event: &str) -> String {
     format!(
@@ -126,6 +130,7 @@ fn a_comment_is_not_the_line() {
             .repo
             .write(&format!(".husky/{event}"), &format!("  {}\n", line(event)));
     }
+    assert_eq!(check_limited(&fresh).stderr, SET);
     assert_eq!(check_limited(&fresh).stderr, "");
 }
 
@@ -154,6 +159,7 @@ fn the_local_and_the_other_files_of_lefthook_count() {
             })
             .collect();
         fresh.repo.write(name, &lines);
+        assert_eq!(check_limited(&fresh).stderr, SET, "{name}");
         assert_eq!(check_limited(&fresh).stderr, "", "{name}");
     }
 }
@@ -174,6 +180,7 @@ fn the_old_line_warns_and_the_guarded_line_says_when_ikarita_is_missing() {
             .repo
             .write(&format!(".husky/{event}"), &format!("{}\n", line(event)));
     }
+    assert_eq!(check_limited(&fresh).stderr, SET);
     assert_eq!(check_limited(&fresh).stderr, "");
     // A commit with no `ikarita` on the `PATH` says so, and passes.
     fresh.add_module("alpha");

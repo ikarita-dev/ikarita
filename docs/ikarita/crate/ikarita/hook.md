@@ -40,7 +40,7 @@ None.
 - [module `ikarita::version`](version.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:24`](../../../../src/hook/events.rs#L24)
 - [module `ikarita::write`](write.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:16`](../../../../src/hook/folder.rs#L16)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 

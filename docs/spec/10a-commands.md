@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:34:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:57:00+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -30,6 +30,13 @@ is made from that one value (D30, D62).
 | `ikarita share [position]` | Sends a locked snapshot and prints a link (D82) | yes (not with `--list`) | yes (not with `--list`) |
 | `ikarita unshare <link or identifier>` | Deletes a share now (D85) | no | yes |
 | `ikarita hook <event>` | Only for the hook scripts of ikarita | yes | no |
+
+The binary also has `ikarita merge-driver <base> <current> <other>
+<path>`, only for the merge setting of ikarita (11d): git runs it at a
+merge. It is not in the help and not in the message of an unknown
+command, takes its four arguments as they are (no option, no `--json`),
+needs no repository, touches no hook, prints nothing, and exits 0 when
+the file is merged, else 1 (a conflict for git).
 
 `share` and `unshare` are the only commands that use the network (D59,
 D84). There is no MCP server in v0 (D57).

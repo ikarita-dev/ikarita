@@ -14,6 +14,7 @@ pub mod errors;
 pub mod folder;
 pub mod history;
 pub mod hook;
+pub mod merge_driver;
 pub mod messages;
 pub mod output;
 pub mod places_json;

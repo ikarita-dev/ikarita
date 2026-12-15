@@ -37,13 +37,20 @@ fn the_first_map_installs_four_scripts_and_the_merge_setting() {
         let mode = fs::metadata(&file).expect("a file").permissions().mode();
         assert_eq!(mode & 0o777, 0o755);
     }
+    // The driver: the tool from the `PATH`, else from the path of the
+    // binary (`bin/ikarita`, the entry of the `PATH`), else the normal
+    // merge of git (11d).
+    let bin = fresh.repo.folder().join("bin/ikarita");
     assert_eq!(
         fresh.git(&["config", "--local", "merge.ikarita.driver"]),
-        "true\n"
+        format!(
+            "if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P; elif [ -x '{0}' ]; then '{0}' merge-driver %O %A %B %P; else git merge-file -L current -L base -L other %A %O %B; fi\n",
+            bin.display()
+        )
     );
     assert_eq!(
         fresh.git(&["config", "--local", "merge.ikarita.name"]),
-        "ikarita: keep this page; the hook makes the map again\n"
+        "ikarita: keep the map page of this branch, the hook makes the map again; merge each other file\n"
     );
     // A later command finds nothing to change and prints nothing.
     let ran = fresh.tool(&["check"]);

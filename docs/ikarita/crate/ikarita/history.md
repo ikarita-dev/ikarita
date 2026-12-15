@@ -43,7 +43,7 @@ None.
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`src/history.rs:33`](../../../../src/history.rs#L33)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/history.rs:34`](../../../../src/history.rs#L34)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Used by
 

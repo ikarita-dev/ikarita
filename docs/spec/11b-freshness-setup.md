@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:57:00+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -116,6 +116,21 @@ exit 0
 - With no kept hook, the lines of `kept` do nothing. So there are two
   texts, one for each order.
 
+# The driver command
+
+The value of `merge.ikarita.driver` is one line for `sh`, which git runs
+for a file of `docs/ikarita/` that both branches changed (11d):
+
+```sh
+if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P; elif [ -x '<path>' ]; then '<path>' merge-driver %O %A %B %P; else git merge-file -L current -L base -L other %A %O %B; fi
+```
+
+`<path>` is the path of the binary, as in the hook scripts. A path that
+is not UTF-8, or that holds `%` (git expands it) or a line end, is left
+out (`''`): then only the `PATH` finds the tool. With no tool, the driver
+is the normal text merge of git, so a merge never loses a change: a map
+page can then conflict, and its repair is `ikarita map` (D122).
+
 # When the tool touches the hooks
 
 - A repository **uses ikarita** when `docs/ikarita/README.md` exists at
@@ -137,7 +152,7 @@ exit 0
 # Installing the hooks
 
 One installation runs at a time in a clone (not with `--dry-run`).
-Before step 2 the tool takes an exclusive lock (`flock`) on
+Before step 1 the tool takes an exclusive lock (`flock`) on
 `<git common dir>/ikarita-hooks.lock`, opened with no symbolic link
 followed, and holds it to the end of step 4; each `F` is read under the
 lock, so two commands at the same time never move the hook of the
@@ -151,8 +166,8 @@ the path opens the path again. When another process holds the lock for
 the lock).
 
 1. When `git config --get core.hooksPath` gives a value, in any scope,
-   write no hook and no merge setting (D121). Stop. The check of the hooks
-   (below) then warns until the hooks of the repository call the tool.
+   write no hook (D121) and go to step 4. The check of the hooks (below)
+   then warns until the hooks of the repository call the tool.
 2. `H` = `<git common dir>/hooks`, the one folder of all worktrees of the
    clone (tested), where `<git common dir>` is
    `git rev-parse --git-common-dir` made absolute against the top, with no
@@ -199,12 +214,40 @@ the lock).
       is written again.
    When a move or the write of the script fails, each move of that event
    is taken back (the hook of the repository is at `F` again), and the
-   warning `hooks-not-installed` follows.
+   warning `hooks-not-installed` follows. When step 2 writes nothing, go
+   to step 4.
    Each write goes to a temporary file in `H`, gets mode 755, and is
    renamed onto `F`. The tool never changes the `.sample` files.
-4. Set the merge setting when a value is different:
-   `git config --local merge.ikarita.name "ikarita: keep this page; the hook makes the map again"`
-   and `git config --local merge.ikarita.driver true`.
+4. The merge setting (11d), two keys of the local git setting:
+   `merge.ikarita.name` =
+   `ikarita: keep the map page of this branch, the hook makes the map again; merge each other file`
+   and `merge.ikarita.driver` = the driver command of "The driver
+   command" (below). After step 3, the tool runs the check of the hooks
+   (below) with no line printed (with `--dry-run`, an event whose script
+   step 3 would write, or that has the script, counts as calling the
+   tool):
+   - **each of the four events calls the tool** (the scripts of ikarita,
+     or the lines of the person in the folder of `core.hooksPath` or in
+     the configuration file of a hook manager of step 3.1): set each key
+     whose local value is different, with
+     `git config --local <key> <value>`. A driver value for another
+     `<path>` at which a file that the user can run exists is not
+     different (as the scripts, step 3.3).
+   - **else** (also when no script could be written, or the lock or git
+     failed before step 2): no key is set, and each key whose local value
+     is a value that a version of ikarita set (the name above or
+     `ikarita: keep this page; the hook makes the map again`; a driver of
+     "The driver command" for any `<path>`, or `true`) is removed with
+     `git config --local --unset <key>`. A key with another value (a
+     driver of the person) stays.
+
+   The reason: the driver keeps the map page of the current branch, and
+   only `pre-merge-commit` and `post-merge` make the map of the merge
+   again (`11a`). Without them, the merge commit would have a mixed map
+   that only CI finds; with no driver, git reports a conflict in the map,
+   and its repair is `ikarita map` (D122). A hook manager or
+   `core.hooksPath` does not change this: no hook manager owns the
+   merge setting (audit of M2, findings 4 and 20).
 5. Print one line to standard error for each thing that changed (the lines
    of "The setup"). When nothing changed, print nothing. The line
    `hooks-installed` comes when at least one script was written, also an
@@ -353,6 +396,7 @@ Each line is one action of the setup, with a code for the JSON result
 | kept the hook | `hook-kept` | null |
 | kept the older hook | `hook-kept-older` | null |
 | set the merge driver | `merge-driver-set` | null |
+| removed the merge driver | `merge-driver-removed` | null |
 | wrote the CI job file | `ci-job-written` | `.github/workflows/ikarita.yml` |
 | did not write the CI job file | `ci-job-not-written` | `.github/workflows/ikarita.yml` |
 | installed no git hook (in CI) | `hooks-skipped-ci` | null |
@@ -365,8 +409,10 @@ prints the one line
 with the `action` `hooks-skipped-ci` (`path` null).
 
 The second line is there once for each kept hook. With `core.hooksPath`,
-lines 1 to 3 are not printed, and the warnings of the check of the hooks
-follow. When a different file has the path of the CI job file, the last
+lines 1 to 3 are not printed, the line of the merge driver comes only
+when the hooks of the person already call the tool, and the warnings of
+the check of the hooks follow. When step 4 removes the keys, the line is
+`ikarita: removed the merge driver "ikarita" from the git setting of this clone, because the git hooks do not run ikarita.` When a different file has the path of the CI job file, the last
 line is
 `ikarita: did not write .github/workflows/ikarita.yml: a different file has this name.`
 
@@ -408,6 +454,7 @@ none.
 | D18, D70 | The hook scripts; When the tool touches the hooks; Installing the hooks; The setup |
 | D68 | When the tool touches the hooks (CI) |
 | D71 | The setup; What the tool owns |
+| D72 | Installing the hooks (step 4); The driver command |
 | D73 | The hook scripts |
 | D108 | Requirements |
 | D121 | When the tool touches the hooks; Installing the hooks (step 1); The check of the hooks |

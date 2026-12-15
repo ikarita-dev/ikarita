@@ -1,23 +1,25 @@
 //! Installing the hooks and the merge setting (11b, "Installing the
-//! hooks"). With `core.hooksPath` the tool writes nothing (D121). The
+//! hooks"). With `core.hooksPath` the tool writes no hook (D121). The
 //! script of a known hook manager stays (see `manager`). Another hook
 //! that the tool did not write is kept as `before-<name>/<event>` (see
 //! `kept`), never deleted. One installation at a time (see `lock`). With
-//! `--dry-run` it only says what it would do.
+//! `--dry-run` it only says what it would do. The merge setting follows
+//! the hooks that call the tool (see `driver`).
 
 use std::fs;
 use std::path::{Path, PathBuf};
 
 use ikarita_model::NAME;
 
+use super::driver::merge_setting;
 use super::kept::{set_aside, write_with_kept};
 use super::lock::{lock_path, take};
 use super::plan::{Step, plan, program};
+use super::probe::calls_tool;
 use super::safe_write::replace_in;
 use crate::commands::SetupAction;
 use crate::messages::{
-    EVENTS, hook_kept, hook_kept_older, hooks_installed, hooks_not_installed, merge_driver_set,
-    system_message,
+    EVENTS, hook_kept, hook_kept_older, hooks_installed, hooks_not_installed, system_message,
 };
 use crate::output::Output;
 use crate::repository::Repository;
@@ -43,14 +45,6 @@ pub fn install(repository: &Repository, output: &mut Output, dry_run: bool) -> V
     let warn = |output: &mut Output, path: &str, message: &str| {
         output.warning(hooks_not_installed(path, message));
     };
-    match git.config_get(root, "core.hooksPath", false) {
-        Ok(None) => {}
-        Ok(Some(_)) => return actions,
-        Err(error) => {
-            warn(output, "git config", &error.to_string());
-            return actions;
-        }
-    }
     // The lock is held to the end of the installation (11b).
     let _lock = if dry_run {
         None
@@ -75,20 +69,62 @@ pub fn install(repository: &Repository, output: &mut Output, dry_run: bool) -> V
             }
         }
     };
-    let Some(folder) = hooks_folder(repository, output, dry_run) else {
-        return actions;
+    let hooks_path = match git.config_get(root, "core.hooksPath", false) {
+        Ok(hooks_path) => hooks_path,
+        Err(error) => {
+            warn(output, "git config", &error.to_string());
+            return actions;
+        }
     };
     let program = program();
+    // With `core.hooksPath` the tool writes no hook (step 1).
+    let folder = match hooks_path {
+        None => hooks_folder(repository, output, dry_run),
+        Some(_) => None,
+    };
+    let planned = folder.map_or([false; 4], |folder| {
+        write_hooks(repository, output, dry_run, &folder, &program, &mut actions)
+    });
+    // Step 4: the merge setting when each hook calls the tool. With
+    // `--dry-run`, a script that would be written counts.
+    let calls = calls_tool(repository);
+    let wanted = (0..4).all(|index| calls[index] || (dry_run && planned[index]));
+    if let Some(code) = merge_setting(repository, output, dry_run, wanted, &program) {
+        actions.push(action(code, !dry_run));
+    }
+    actions
+}
+
+/// Step 3 and its lines: the script of each event. Gives, for each event
+/// of `EVENTS`, true when its script is there or written (or would be).
+fn write_hooks(
+    repository: &Repository,
+    output: &mut Output,
+    dry_run: bool,
+    folder: &Path,
+    program: &Path,
+    actions: &mut Vec<SetupAction>,
+) -> [bool; 4] {
+    let root = &repository.root;
+    let warn = |output: &mut Output, path: &str, message: &str| {
+        output.warning(hooks_not_installed(path, message));
+    };
+    let mut scripts = [false; 4];
     let mut installed = false;
     let mut kept = Vec::new();
     let mut older = Vec::new();
     let mut older_planned = 0;
-    for planned in EVENTS.map(|event| plan(&folder, event, &program)) {
+    for (index, planned) in EVENTS
+        .map(|event| plan(folder, event, program))
+        .into_iter()
+        .enumerate()
+    {
         let event = planned.event;
         match planned.step {
-            Step::Nothing | Step::Manager(false) => continue,
+            Step::Nothing => scripts[index] = true,
+            Step::Manager(false) => {}
             Step::Manager(true) if dry_run => older_planned += 1,
-            Step::Manager(true) => match set_aside(&folder, event) {
+            Step::Manager(true) => match set_aside(folder, event) {
                 Ok(path) => older.push((event, path)),
                 Err(error) => warn(
                     output,
@@ -100,14 +136,7 @@ pub fn install(repository: &Repository, output: &mut Output, dry_run: bool) -> V
                 let keep_it = planned.step == Step::Keep;
                 if !dry_run {
                     let file = &planned.file;
-                    match write_hook(
-                        &folder,
-                        file,
-                        event,
-                        &planned.text,
-                        planned.migrate,
-                        keep_it,
-                    ) {
+                    match write_hook(folder, file, event, &planned.text, planned.migrate, keep_it) {
                         Ok(moved) => older.extend(moved.into_iter().map(|path| (event, path))),
                         Err(error) => {
                             warn(output, &shown_path(root, file), &system_message(&error));
@@ -116,6 +145,7 @@ pub fn install(repository: &Repository, output: &mut Output, dry_run: bool) -> V
                     }
                 }
                 installed = true;
+                scripts[index] = true;
                 if keep_it || planned.migrate {
                     kept.push(event);
                 }
@@ -142,10 +172,7 @@ pub fn install(repository: &Repository, output: &mut Output, dry_run: bool) -> V
     for _ in 0..older_planned {
         actions.push(action("hook-kept-older", done));
     }
-    if merge_setting(repository, output, dry_run) {
-        actions.push(action("merge-driver-set", done));
-    }
-    actions
+    scripts
 }
 
 fn action(code: &'static str, done: bool) -> SetupAction {
@@ -214,38 +241,4 @@ fn write_hook(
 ) -> std::io::Result<Vec<PathBuf>> {
     let write = |folder: &Path, file: &Path, text: &[u8]| replace_in(folder, file, text, 0o755);
     write_with_kept(folder, file, event, text, migrate, keep_it, &write)
-}
-
-/// Sets the merge setting of the clone (11d) when a value is different,
-/// and prints its line. True when it changed (or would change) a value.
-fn merge_setting(repository: &Repository, output: &mut Output, dry_run: bool) -> bool {
-    let git = repository.git();
-    let root = &repository.root;
-    let values = [
-        (
-            format!("merge.{NAME}.name"),
-            format!("{NAME}: keep this page; the hook makes the map again"),
-        ),
-        (format!("merge.{NAME}.driver"), "true".to_owned()),
-    ];
-    let mut changed = false;
-    for (key, value) in &values {
-        match git.config_get(root, key, true) {
-            Ok(Some(found)) if found == *value => continue,
-            Ok(_) => {}
-            Err(error) => {
-                output.warning(hooks_not_installed("git config", &error.to_string()));
-                return changed;
-            }
-        }
-        if !dry_run && let Err(error) = git.config_set_local(root, key, value) {
-            output.warning(hooks_not_installed("git config", &error.to_string()));
-            return changed;
-        }
-        changed = true;
-    }
-    if changed && !dry_run {
-        output.note(merge_driver_set());
-    }
-    changed
 }
