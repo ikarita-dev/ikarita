@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita v0: what it is, its complete text and header, where the command ikarita skill installs it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:12:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:20:00+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -153,10 +153,10 @@ review it. The hook then updates the map.
     `.github/workflows/ikarita.yml` too when the line names it.
   - `ikarita: docs/ikarita/`: move the file that it names out of there.
 - When a line `ikarita: the git hook` says that a hook does not run ikarita,
-  add the line that it gives (`if command -v ikarita` … `fi`) to the file that
-  it names, and change nothing else there (in YAML, as a block scalar: the
-  line holds `: `). Do it in a normal commit that a person reviews, and tell
-  the person what you added and why: the hook keeps the map current.
+  add the text that it gives (`if command -v ikarita` … `fi`, or a YAML item
+  of `repos:`) to the file that it names, as it is (in lefthook YAML, as a
+  block scalar of `run:`). Replace an older ikarita item; change nothing else.
+  Do it in a commit that a person reviews; tell the person what and why.
 - Run `ikarita map` in a repository with no `docs/ikarita/` only when
   the person asks: the first run sets up the map, the hooks and a CI job.
 - `ikarita open` opens the map in a browser, for a person.

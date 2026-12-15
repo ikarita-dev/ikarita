@@ -8,7 +8,7 @@ use std::fs;
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
-use super::support::{Fresh, write_script};
+use super::support::{Fresh, hook_line as line, write_script};
 use crate::harness::Ran;
 
 const EVENTS: [&str; 4] = [
@@ -21,13 +21,6 @@ const EVENTS: [&str; 4] = [
 /// The line of the merge setting: the first run after the hooks call the
 /// tool sets it (11b, step 4; audit of M2, finding 4).
 const SET: &str = "ikarita: set the merge driver \"ikarita\" in the git setting of this clone.\n";
-
-/// The guarded line that `hooks-missing` asks for (11b).
-fn line(event: &str) -> String {
-    format!(
-        "if command -v ikarita >/dev/null 2>&1; then ikarita hook {event} \"$@\" </dev/null || true; else echo 'ikarita: the map was not updated: the command \"ikarita\" was not found. Install it, then run \"ikarita map\" and commit.' >&2; fi"
-    )
-}
 
 /// A mapped repository whose hooks are in a folder of `core.hooksPath`.
 fn with_hooks_path(path: &str) -> Fresh {
@@ -193,8 +186,13 @@ fn the_old_line_warns_and_the_guarded_line_says_when_ikarita_is_missing() {
         .expect("git runs");
     assert!(output.status.success());
     let stderr = String::from_utf8_lossy(&output.stderr);
-    assert!(
-        stderr.contains("ikarita: the map was not updated: the command \"ikarita\" was not found."),
+    // One line for the commit: only pre-commit prints it, as hook
+    // script 4 (audit of M2, finding 19).
+    assert_eq!(
+        stderr
+            .matches("ikarita: the map was not updated: the command \"ikarita\" was not found.")
+            .count(),
+        1,
         "{stderr}"
     );
 }

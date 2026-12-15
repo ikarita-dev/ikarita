@@ -91,10 +91,10 @@ review it. The hook then updates the map.
     `.github/workflows/{{NAME}}.yml` too when the line names it.
   - `{{NAME}}: docs/{{NAME}}/`: move the file that it names out of there.
 - When a line `{{NAME}}: the git hook` says that a hook does not run {{NAME}},
-  add the line that it gives (`if command -v {{NAME}}` … `fi`) to the file that
-  it names, and change nothing else there (in YAML, as a block scalar: the
-  line holds `: `). Do it in a normal commit that a person reviews, and tell
-  the person what you added and why: the hook keeps the map current.
+  add the text that it gives (`if command -v {{NAME}}` … `fi`, or a YAML item
+  of `repos:`) to the file that it names, as it is (in lefthook YAML, as a
+  block scalar of `run:`). Replace an older {{NAME}} item; change nothing else.
+  Do it in a commit that a person reviews; tell the person what and why.
 - Run `{{NAME}} map` in a repository with no `docs/{{NAME}}/` only when
   the person asks: the first run sets up the map, the hooks and a CI job.
 - `{{NAME}} open` opens the map in a browser, for a person.

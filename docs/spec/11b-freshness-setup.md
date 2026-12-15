@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, the removal of the hooks by hand, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:09:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:20:00+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -343,17 +343,78 @@ checks, after the installation, that the hooks of the repository call
    device or a file over the limit) counts as a file that does not call
    the tool.
 4. For each event that is not installed, print the warning `hooks-missing`
-   to standard error, at each run, until the hooks call the tool (D121):
+   to standard error, at each run, until the hooks call the tool (D121).
+   For a hook file, husky and lefthook it gives the line; for the
+   pre-commit framework it gives an item of `repos:`:
 
 ```text
-ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; else echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2; fi
+ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: <line>
+ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this item to "repos:" in .pre-commit-config.yaml: <item>
+```
+
+`<line>` for `pre-commit` and `pre-merge-commit`:
+
+```text
+if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; else echo "ikarita: the map was not updated: the command \"ikarita\" was not found. Install it, then run \"ikarita map\" and commit." >&2; fi
+```
+
+`<line>` for `post-commit` and `post-merge`:
+
+```text
+if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; fi
 ```
 
 The line runs the tool as the ikarita script does: when it is on the
 `PATH`, with the arguments of git and no standard input
-(`</dev/null`), and else it prints the line `hook-no-tool` of `10d`; it
-never fails (D73). In a YAML file it goes in a quoted or a block scalar, because it
-holds `: `.
+(`</dev/null`), and else, only before a commit or a merge, it prints the
+line `hook-no-tool` of `10d`, so a commit or a merge prints it one time
+(hook script 4, audit of M2, finding 19); it never fails (D73). It holds
+no `'`, so it fits in a single-quoted YAML scalar unchanged. In a YAML
+file of lefthook it goes in a block scalar of `run:` (`run: |`, the line
+on the next line), because it holds `: `. lefthook (2.3.3) and husky
+(9.1.7) run it with `sh`, so it runs there as it is (tested with the real
+programs).
+
+`<item>` is one line of YAML in flow style, for the event:
+
+```text
+- {repo: local, hooks: [{id: ikarita-<event>, name: ikarita <event>, entry: sh -c, args: ['<line>'], language: system, pass_filenames: false, always_run: true, verbose: true, stages: [<event>]}]}
+```
+
+The pre-commit framework splits `entry` into words and runs them with no
+shell, so the line itself cannot be the `entry`: with
+`entry: |` and the line, each commit failed with
+`Executable 'if' not found`, and git made no commit, which broke D73
+(the verification of the audit of M2). So `entry` is `sh -c`, and the
+line is its one argument in `args`, which the framework passes as it is.
+`pass_filenames: false` gives the line no file names; `always_run: true`
+runs it also with no staged file (the framework needs it for
+`post-commit`); `verbose: true` shows the lines of ikarita (a replaced
+commit, a warning) also when the hook passes, because the framework
+hides the output of a hook that passes; `stages` is the event, with the
+names of the stages of pre-commit 3.2 and later, which are the names of
+the git hooks. The framework runs the item only for a hook that it
+installed: `pre-commit install` installs only `pre-commit`, so the other
+events need `pre-commit install --hook-type <event>`, or the top-level
+key `default_install_hook_types: [pre-commit, pre-merge-commit,
+post-commit, post-merge]` and `pre-commit install`. The warning comes
+only for an event whose hook is already the script of the framework, so
+it never needs that step; an event whose hook the framework did not
+install keeps the ikarita script. The item goes in the list `repos:`, at
+the indentation of the other items. The check takes only a line that is
+exactly the item of the event, with only spaces or tabs before and after
+it; any other text, also an older item of ikarita, is not installed, and
+the warning gives the item again. The older item (`entry: |` with the
+line, which an earlier version asked for) stops each commit, so it must
+be replaced. A known limit: before a hook of `post-commit` and
+`post-merge`, the framework stashes the changes that are not staged and
+gives them back after it. So after `git commit <paths>` with the
+`post-commit` hook of the framework, the repair of the index (`11a`, "The git
+facts that the design uses", 2) finds a working folder that differs from `HEAD` and
+changes nothing: the commit has the new map, the index keeps the old map
+until the next commit, which maps the index again (tested by hand with
+pre-commit 4.7.0). The ikarita script of `post-commit` has no such limit.
+
 `<file>` is the configuration file of the manager of `F`, from the root;
 with no manager, `F`, from the root when it is inside the worktree, else
 absolute. With no `core.hooksPath`, the installation wrote the scripts, so

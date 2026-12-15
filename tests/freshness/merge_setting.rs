@@ -8,7 +8,7 @@
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 
-use super::support::{Fresh, line_with, write_script};
+use super::support::{Fresh, hook_line as line, line_with, pre_commit_item, write_script};
 
 const EVENTS: [&str; 4] = [
     "pre-commit",
@@ -16,13 +16,6 @@ const EVENTS: [&str; 4] = [
     "post-commit",
     "post-merge",
 ];
-
-/// The guarded line that `hooks-missing` asks for (11b).
-fn line(event: &str) -> String {
-    format!(
-        "if command -v ikarita >/dev/null 2>&1; then ikarita hook {event} \"$@\" </dev/null || true; else echo 'ikarita: the map was not updated: the command \"ikarita\" was not found. Install it, then run \"ikarita map\" and commit.' >&2; fi"
-    )
-}
 
 /// The local value of a key, or `None`.
 fn local(fresh: &Fresh, key: &str) -> Option<String> {
@@ -110,10 +103,7 @@ fn a_hook_manager_gets_the_merge_setting_only_with_the_lines() {
     assert_eq!(local(&fresh, "merge.ikarita.driver"), None);
     fresh.repo.write(
         ".pre-commit-config.yaml",
-        &format!(
-            "repos:\n  - repo: local\n    hooks:\n      - id: ikarita\n        name: ikarita\n        language: system\n        entry: |\n          sh -c '{}'\n",
-            line("pre-commit").replace('\'', "'\\''")
-        ),
+        &format!("repos:\n{}\n", pre_commit_item("pre-commit")),
     );
     let ran = fresh.tool(&["check"]);
     line_with(
