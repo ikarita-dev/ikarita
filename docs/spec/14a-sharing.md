@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T18:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T18:54:56+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -76,8 +76,7 @@ snapshot; a new run makes a new one.
 
 ```text
 Snapshot {
-  snapshot:    integer          // the version of this document: 1 in v0
-  tool:        string           // the version of the tool, for example "0.1.0"
+  snapshot:    integer          // the version of this document: 2 in v0
   made:        string           // the date and time of the snapshot, UTC
   mode:        string           // "local", "file" or "shared"
   repository:  string           // the name of the repository
@@ -85,14 +84,14 @@ Snapshot {
   uncommitted: boolean          // the map includes changes that are not committed
   start:       string           // the start position; "" is home
   homeOpen:    string | null    // the open part of home
-  now:         Map              // the map data of the working folder
+  now:         SnapshotMap      // the map data of the working folder
   compared:    Compared         // the compared point, or why there is none
   change:      Change | null    // the change data
   levels:      [SnapshotLevel]  // the places and the data of each level
   ages:        [DescriptionAge] // the age of each description, as it was
   codeLinks:   CodeLinks        // the base addresses of the links to the code
 }
-Commit        { id: string, date: string }
+Commit        { id: string }
 Compared      { case: string, commit: string | null, time: string | null,
                 since: string | null, message: string | null }
 SnapshotLevel { open: string | null, places: LevelPlaces, data: Level }
@@ -103,20 +102,18 @@ place of the relations: see "The lines of a level in the snapshot".
 
 | Key | Content | Owner of the format |
 | --- | --- | --- |
-| `snapshot` | `1` in v0 | this file |
-| `tool` | the version of the tool that made the snapshot, as `ikarita --version` prints it | this file |
+| `snapshot` | `2` in v0 (`1` before D162) | this file |
 | `made` | RFC 3339 in UTC with seconds and `Z`: `2026-12-13T08:15:42Z` | this file |
 | `mode` | `local` for `open`, `file` for `open --out`, `shared` for `share`; what it changes | [The interactive page](/spec/12a-interactive-page.md) |
 | `repository` | the name of the repository: the name of the folder of the main worktree, for example `example-shop` | [The core: the map data](/spec/07a-core-map.md) |
 | `commit.id` | the full object name of `HEAD`, lowercase hexadecimal (40 or 64 characters) | this file |
-| `commit.date` | the committer date of `HEAD`, converted to UTC, in the form of `made`; the tool reads the same moment as seconds (`git log --no-show-signature --no-color -1 --format=%ct --end-of-options <commit> --`), so the setting of the person changes nothing | this file |
 | `uncommitted` | see below | this file |
 | `start` | the position text given to `open` or `share`, in its canonical text; `""` when none was given | [The position](/spec/12f-page-position-keys.md) |
 | `homeOpen` | the part that home has open, or null | [The core: levels](/spec/07b-core-levels.md) |
-| `now` | the complete map data of the working folder | [The map data](/spec/02c-map-data.md) |
+| `now` | the map data of the working folder, without the keys that the page never reads: see "The map data in the snapshot" | [The map data](/spec/02c-map-data.md); the keys left out: this file |
 | `compared` | the compared point (D8, D80): below | this file; the cases and the words: [The compared point](/spec/13a-compared-point.md) |
-| `change` | what is new, changed, changed inside, removed and may be affected, with the content of each removed part, and the new and removed entry points and pages of each part (`PartChange.entryPoints`, `pages`: `ItemChange`); null when `compared.case` is not `look`, `parent` or `since` | [The core: the change](/spec/07c-core-change.md) |
-| `levels` | one item for level 1 and for each part that has parts inside, sorted by `open` (null first, then byte order): `places` is its `LevelPlaces`, `data` its `Level` (the lines as `SnapshotLine`, and the facts) | [The places: boxes and rows](/spec/08a-places-rows.md); [The core: levels](/spec/07b-core-levels.md); `SnapshotLine`: this file |
+| `change` | what is new, changed, changed inside, removed and may be affected, with the content of each removed part (in the form of a part of `now`), and the new and removed entry points and pages of each part (`PartChange.entryPoints`, `pages`: `ItemChange`); null when `compared.case` is not `look`, `parent` or `since` | [The core: the change](/spec/07c-core-change.md) |
+| `levels` | one item for level 1 and for each part that has parts inside, sorted by `open` (null first, then byte order): `places` is its `LevelPlaces` without `open`, `rowCount` and the `row` of each box, `data` its `Level` (the lines as `SnapshotLine`, and the facts) | [The places: boxes and rows](/spec/08a-places-rows.md); [The core: levels](/spec/07b-core-levels.md); `SnapshotLine`: this file |
 | `ages` | the age of each description, as it was at the moment of the snapshot (D53, D89) | [The age of a description](/spec/13b-description-age.md) |
 | `codeLinks` | `{ now, before, notCommitted }` | [The card](/spec/12e-page-card.md) |
 
@@ -141,6 +138,9 @@ place of the relations: see "The lines of a level in the snapshot".
   default rule of `13a`. The "last looked" marker of the person who opens
   the page is never used (D80).
 - The snapshot holds no neighbours: the page makes them (below).
+- The snapshot holds no key that the page never reads (D162). A later
+  change that makes the page read a key that this file leaves out adds
+  it again, with 1 more to `snapshot`.
 - The snapshot holds no date when the link stops. The share service gives
   that date ([The share service](/spec/14b-share-service.md)), because the
   time of the service decides it. So `open` and `share` make the same
@@ -154,8 +154,7 @@ line has its two ends one time, in `places.lines`. So a line of
 [The core: levels](/spec/07b-core-levels.md) ("The lines of a level"):
 
 ```text
-SnapshotLine { exact: boolean, direct: integer | null,
-               behind: [integer], insideCount: integer }
+SnapshotLine { exact: boolean, direct: integer | null, insideCount: integer }
 ```
 
 - **By position.** `data.lines` and `places.lines` of one level have the
@@ -170,17 +169,42 @@ SnapshotLine { exact: boolean, direct: integer | null,
   one relation for each pair, so the index is fixed by the map data.
 - For a line of now (`removed: false`): `direct` is the index of its
   direct relation (the relation with the `from` and the `to` of the
-  line), or null when it has none. `behind` is the index of each relation
-  behind the line, in the order of `07b` (by `from`, then `to`, so the
-  indexes go up); it has `direct` too.
-- For a removed line: `direct` is null and `behind` is empty. Its
+  line), or null when it has none. The relations behind the line are not
+  in the snapshot: the page never reads them (D162).
+- For a removed line: `direct` is null. Its
   relations are of the compared map, which the snapshot does not hold,
   and the page shows no "how it was found" for a removed line
   ([The map of a level](/spec/12b-page-map.md), "The line").
 - `exact` and `insideCount` are those of `07b`, for each line: for a
   removed line, `insideCount` counts the relations of the compared map.
-  So for a line of now, `insideCount` is the length of `behind`, minus 1
-  when `direct` is not null.
+
+## The map data in the snapshot
+
+`now` and each removed part of `change` have the form of the map data of
+[The map data](/spec/02c-map-data.md), in its key order, without the keys
+that the page never reads (D162):
+
+| Left out | Where | Size in the page of `example-fleet` |
+| --- | --- | --- |
+| `files` | each part | 7870 bytes |
+| `span` | each part | 1860 bytes |
+| `place` | `docComment` and `cargoDescription` of a description | 7245 bytes |
+| `lastLine` | `docComment` and `cargoDescription` of a description | 1521 bytes |
+| `pattern` | each entry point and each page (also an `item` of `change.parts`) | 177 bytes |
+
+So a text of a description is `{ text }`, an entry point is
+`{ interface, label, place }` and a page is `{ label, place }`. The rest of
+the snapshot leaves out, in the same way: `behind` of a line of a level
+(4658 bytes), `open` (766), `rowCount` (351) and the `row` of each box
+(1704) of the places of a level, `tool` (23) and `commit.date` (30). In
+all, 26205 bytes of the 285945 of the data. `now.format` stays the format
+of the map data, because each key that the snapshot holds has its form
+of 02c. The committed map, the cache of the compared map and
+`expected/change.json` keep the complete map data.
+
+The keys that the page does not read but a spec needs stay: none. Each
+other key of the snapshot is read by the page (12a to 12g, 13a, 13b) or
+by the check of `snapshot` and `now.format` (14e, step 5).
 
 ## The neighbours on the page
 
@@ -324,9 +348,13 @@ with the message
 4. The snapshot inside the page of `open --out` has no space and no line
    end between the tokens, has the keys of the top level in the order of
    the listing; on each level, `data.lines` and `places.lines` have one
-   length, and the direct relation and the relations behind a line of
-   now are the relations of `now.relations` at their indexes, with the
-   ends of the place of the line.
+   length, a line has only `exact`, `direct` and `insideCount`, and the
+   direct relation of a line of now is the relation of `now.relations` at
+   its index, with the ends of the place of the line.
+7. No key of "The map data in the snapshot" is in the snapshot of
+   `example-fleet` with `example-fleet-before`, in `now`, in the removed
+   parts and in the places of the levels; the change data of
+   `example-shop` is `expected/change.json` without those keys (D162).
 5. `uncommitted` is false in a clean clone, true after a change to a
    tracked file or a new file that is not ignored, and false after a
    change only under `docs/ikarita/`.
@@ -350,6 +378,7 @@ with the message
 | D88 | The link |
 | D89 | The snapshot; The top level |
 | D90 | The two ways to share; The link |
+| D162 | The top level; The lines of a level in the snapshot; The map data in the snapshot |
 
 # Related
 
