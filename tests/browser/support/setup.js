@@ -80,8 +80,16 @@ module.exports = async function setup() {
     'expired-firefox': { lock: 'fleet', version: 'this', days: 1 },
     'expired-webkit': { lock: 'fleet', version: 'this', days: 1 },
     gone: { lock: 'fleet', version: 'gone', days: 30 },
+  }, async (origin) => {
+    // `share` of the tool (14c, "Tests", 1): its printed link opens at its
+    // position, with the dates of the answer.
+    const snapshot = JSON.parse(fs.readFileSync(fleetLocked.plain, 'utf8'));
+    const position = `view=impact&open=${snapshot.levels.find((level) => level.open !== null).open}`;
+    const text = fleet.run(['share', position, '--since', 'HEAD~1', '--service', origin]).stdout;
+    const json = JSON.parse(fleet.run(['share', position, '--since', 'HEAD~1', '--service', origin, '--json']).stdout).share;
+    return { text, json, position };
   });
-  process.env.PAGE_TESTS_SERVICE = JSON.stringify({ origin: service.origin, shares: service.shares });
+  process.env.PAGE_TESTS_SERVICE = JSON.stringify({ origin: service.origin, shares: service.shares, tool: service.tool });
 
   process.env.PAGE_TESTS_SCRATCH = scratch;
   process.env.PAGE_TESTS_PAGES = JSON.stringify(pages);

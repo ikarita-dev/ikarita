@@ -73,17 +73,17 @@ fn each_usage_error() {
     let cases: &[(&[&str], &str, bool)] = &[
         (
             &["mapp"],
-            "unknown command 'mapp'. The commands are map, check, open and skill. Run \"ikarita --help\".",
+            "unknown command 'mapp'. The commands are map, check, open, share, unshare and skill. Run \"ikarita --help\".",
             false,
         ),
         (
             &["--json"],
-            "unknown command '--json'. The commands are map, check, open and skill. Run \"ikarita --help\".",
+            "unknown command '--json'. The commands are map, check, open, share, unshare and skill. Run \"ikarita --help\".",
             true,
         ),
         (
             &["help", "nothing"],
-            "unknown command 'nothing'. The commands are map, check, open and skill. Run \"ikarita --help\".",
+            "unknown command 'nothing'. The commands are map, check, open, share, unshare and skill. Run \"ikarita --help\".",
             false,
         ),
         (
@@ -229,4 +229,87 @@ fn open_takes_one_position_and_its_options() {
         usage(&["open", "--since"]).0,
         "the option --since needs a value. For example: ikarita open --since HEAD~1."
     );
+}
+
+#[test]
+fn the_options_of_share_and_unshare() {
+    let share = |position: Option<&str>, days: Option<&str>, service: Option<&str>, list| {
+        Parsed::Run(Command::Share {
+            position: position.map(str::to_owned),
+            days: days.map(str::to_owned),
+            service: service.map(str::to_owned),
+            since: None,
+            list,
+            json: false,
+        })
+    };
+    assert_eq!(parsed(&["share"]), share(None, None, None, false));
+    assert_eq!(
+        parsed(&[
+            "share",
+            "--days",
+            "7",
+            "view=change",
+            "--service=http://localhost:1"
+        ]),
+        share(
+            Some("view=change"),
+            Some("7"),
+            Some("http://localhost:1"),
+            false
+        )
+    );
+    // The command checks the value of --days, not the parse.
+    assert_eq!(
+        parsed(&["share", "--days=0"]),
+        share(None, Some("0"), None, false)
+    );
+    assert_eq!(parsed(&["share", "--list"]), share(None, None, None, true));
+    assert_eq!(parsed(&["help", "share"]), Parsed::Help(Topic::Share));
+    assert_eq!(parsed(&["unshare", "-h"]), Parsed::Help(Topic::Unshare));
+    // An identifier can start with `-`.
+    assert_eq!(
+        parsed(&["unshare", "-q2-7wAAAAC-ASNFZ4mrzQ", "--json"]),
+        Parsed::Run(Command::Unshare {
+            target: "-q2-7wAAAAC-ASNFZ4mrzQ".to_owned(),
+            json: true
+        })
+    );
+    let cases: &[(&[&str], &str)] = &[
+        (
+            &["share", "--days"],
+            "the option --days needs a value. For example: ikarita share --days 7.",
+        ),
+        (
+            &["share", "--service"],
+            "the option --service needs a value. For example: ikarita share --service https://ikarita.dev.",
+        ),
+        (
+            &["share", "--list", "--days", "7"],
+            "--list cannot go with --days. Run \"ikarita share --help\".",
+        ),
+        (
+            &["share", "--list", "view=change"],
+            "--list cannot go with a position. Run \"ikarita share --help\".",
+        ),
+        (
+            &["share", "view=change", "view=impact"],
+            "\"ikarita share\" takes one position and got 'view=impact'. Put a position in single quotes. Run \"ikarita share --help\".",
+        ),
+        (
+            &["unshare"],
+            "\"ikarita unshare\" needs a link or an identifier. For example: ikarita unshare 3q2-7wAAAAC-ASNFZ4mrzQ.",
+        ),
+        (
+            &["unshare", "a", "b"],
+            "\"ikarita unshare\" takes one link or identifier and got 'b'. Put a link in single quotes. Run \"ikarita unshare --help\".",
+        ),
+        (
+            &["unshare", "--days", "7"],
+            "unknown option '--days' for \"ikarita unshare\". Run \"ikarita unshare --help\".",
+        ),
+    ];
+    for (args, message) in cases {
+        assert_eq!(usage(args).0, *message, "{args:?}");
+    }
 }

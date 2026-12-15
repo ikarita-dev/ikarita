@@ -2,7 +2,8 @@
 // --out` of the release build: the snapshot and the whole page hold no
 // absolute path, no value of the user and the computer of the test, no
 // remote address and no author; the snapshot has its encoding. Test 3
-// (`share`) and the tests of 14d and 14e come with the share service (M4).
+// (`share` and `open --out` make the same snapshot) is in the tests of
+// `share` against the local service (`tests/share/share_link.rs`).
 
 const os = require('node:os');
 const fs = require('node:fs');

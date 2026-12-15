@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:58:00+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -188,8 +188,9 @@ repair (audit of M2, finding 22).
 | `usage` | an option two times | `the option <option> is given two times` | `Give it one time.` |
 | `usage` | an option with no value | `the option <option> needs a value` | `For example: ikarita <command> <option> <example>.` — the examples: `--since HEAD~1`, `--out map.html`, `--days 7`, `--service https://ikarita.dev`, `--dir ~/.config/example-tool/skills` |
 | `usage` | `unshare` with no argument | `"ikarita unshare" needs a link or an identifier` | `For example: ikarita unshare 3q2-7wAAAAC-ASNFZ4mrzQ.` |
+| `usage` | `unshare` with a second argument | `"ikarita unshare" takes one link or identifier and got '<word>'` | `Put a link in single quotes. Run "ikarita unshare --help".` |
 | `usage` | one argument too many | `"ikarita <command>" takes <no argument / one position> and got '<word>'` | for a command with a position (`open`, `share`): `Put a position in single quotes. Run "ikarita <command> --help".`; for a command with no argument (`map`, `check`): `Run "ikarita <command> --help".` |
-| `usage` | two options that cannot go together | `<option> cannot go with <option>` | `Run "ikarita <command> --help".` |
+| `usage` | two options that cannot go together | `<option> cannot go with <option>`; for `share --list` with a position: `--list cannot go with a position` | `Run "ikarita <command> --help".` |
 | `not-a-repository` | no working folder of git | `the current folder is not inside the working folder of a git repository` | `Run the command inside the repository to map.` |
 | `git-missing` | no `git` on the `PATH` | `the command "git" was not found` | `Install git 2.31 or later, then run the command again.` |
 | `git-too-old` | git older than 2.31 | `this is git <version>, and ikarita needs git 2.31 or later` | `Install a newer git, then run the command again.` |

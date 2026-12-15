@@ -12,7 +12,8 @@ use std::path::PathBuf;
 use ikarita_model::NAME;
 
 use crate::commands::open::{Options, open};
-use crate::commands::{Run, check::check, map::map, skill::skill};
+use crate::commands::share::{self, list, share};
+use crate::commands::{Run, check::check, map::map, skill::skill, unshare::unshare};
 use crate::errors::ErrorMessage;
 use crate::hook::hook;
 use crate::merge_driver::merge_driver;
@@ -100,6 +101,27 @@ pub fn run(context: Context) -> i32 {
                     };
                     (open(&mut run, &options), json)
                 }
+                Command::Share {
+                    list: true, json, ..
+                } => (list(&mut run, json), json),
+                Command::Share {
+                    position,
+                    days,
+                    service,
+                    since,
+                    json,
+                    ..
+                } => {
+                    let options = share::Options {
+                        position: position.as_deref(),
+                        days: days.as_deref(),
+                        service: service.as_deref(),
+                        since: since.as_deref(),
+                        json,
+                    };
+                    (share(&mut run, &options), json)
+                }
+                Command::Unshare { target, json } => (unshare(&mut run, &target, json), json),
                 Command::Skill { dir, print, json } => {
                     let dir = dir.map(|_| skill_dir(&context.args));
                     (skill(&mut run, dir.as_deref(), print, json), json)

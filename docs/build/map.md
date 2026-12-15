@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T01:00:00+09:00" }
 ---
 
 ## Destination
@@ -99,6 +99,9 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
 - [The compared point and the age of a description](/build/tickets/16-compared-point-description-age.md): the looks, the compared point, the map of a commit with its cache, and the age of each description, as a library for `ikarita open`; no git setting of the person and no hostile file name changes what the tool reads.
 - [The interactive page and open](/build/tickets/17-interactive-page-and-open.md): `ikarita open` writes one page with the map, the three views, the tree, the card and the position, under a content policy, checked in Chromium, Firefox and WebKit. Milestone M3 is complete.
 - [The parse in a child process](/build/tickets/22-parse-in-a-child-process.md): the Rust and Go readers parse in a child process that gives its memory back; a stop of a child loses only its files; a budget of 10 000 paths for each Rust file (D163). Eight hostile Rust files need 730 MB instead of 4 GB.
+- [The lock](/build/tickets/18-lock.md): the layout `IKS1` and the lock of a snapshot (raw DEFLATE, AES-256-GCM, a new key and nonce), with one test vector that the tool and the view in each browser pass.
+- [The share service](/build/tickets/19-share-service.md): one Worker in Rust with R2 that stores only locked bytes, with its limits, expiry, headers and the shared page, tested against `wrangler dev` and in three browsers (D164).
+- [share and unshare](/build/tickets/20-share-and-unshare.md): `ikarita share` locks the snapshot of `open`, sends it and prints a link with the key after `#`; the delete token stays in a record that only the user can read; `ikarita unshare` deletes a share now. Milestone M4 is complete.
 
 ## Not yet specified
 

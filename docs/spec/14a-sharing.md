@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T18:54:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:58:00+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -344,7 +344,8 @@ with the message
    author name or e-mail.
 2. The same test on the whole page that `open --out` writes.
 3. `open --out <file>` and `share` on the same repository at the same
-   moment make the same snapshot, except `made` and `mode`.
+   moment make the same snapshot, except `made` and `mode` (in
+   `tests/share/share_link.rs`, against `wrangler dev`).
 4. The snapshot inside the page of `open --out` has no space and no line
    end between the tokens, has the keys of the top level in the order of
    the listing; on each level, `data.lines` and `places.lines` have one
