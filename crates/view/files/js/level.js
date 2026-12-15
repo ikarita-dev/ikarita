@@ -12,10 +12,14 @@ function lineGroup(place, line, parts) {
   const from = parts.get(place.from);
   const to = parts.get(place.to);
   const exact = line ? line.exact : true;
-  let title = `${from ? from.label : place.from} uses ${to ? to.label : place.to}`
-    + ` — ${exact ? 'exact' : 'approximate'}`;
-  const how = line ? foundWords(line).split('`').join('') : '';
-  if (how) title += `, ${how}`;
+  let title = `${from ? from.label : place.from} uses ${to ? to.label : place.to}`;
+  if (place.removed) {
+    title += ' — removed';
+  } else {
+    title += ` — ${exact ? 'exact' : 'approximate'}`;
+    const how = line ? foundWords(line).split('`').join('') : '';
+    if (how) title += `, ${how}`;
+  }
   return svgElement('g', {
     class: exact ? 'line' : 'line approximate',
     'data-from': place.from,
@@ -28,20 +32,39 @@ function lineGroup(place, line, parts) {
   ]);
 }
 
+// The number of parts inside a part, for its button `<n> inside ›`: the
+// parts of now of its level, and in the change view the boxes of the
+// bands `code` and `store` that the change view shows there (12b).
+function insideOf(inner, all) {
+  if (!inner) return 0;
+  if (!all) return inner.data.facts.parts;
+  return inner.places.boxes.filter((place) => place.band === 'code' || place.band === 'store').length;
+}
+
+// The frame that a view draws, in the coordinates of the picture: its
+// height is `frame.height` in the change view, else `frame.heightNow`.
+function frameOf(places, all) {
+  const frame = places.frame;
+  if (!frame) return null;
+  return { x: frame.x, y: frame.y, width: frame.width, height: all ? frame.height : frame.heightNow };
+}
+
 // Draws the level in the SVG. `view` gives: the level ({ places, data }),
-// the parts by name, the levels by open part, and the action `open`.
-// The structure view shows each box and line that is not only for the
-// change view (12b, "The SVG").
+// the parts by name (with the removed parts), the levels by open part,
+// the view (`structure`, `change` or `impact`) and the action `open`.
+// Only the change view shows a box with `changeOnly` and a line with
+// `removed` (12b, "The SVG").
 function drawLevel(svg, view, entering) {
   const { level, parts, levels } = view;
   const { places, data } = level;
+  const all = view.view === 'change';
   const linesData = new Map(data.lines.map((line) => [lineKey(line.from, line.to), line]));
   const lines = svgElement('g', { class: 'lines' });
   for (const place of places.lines) {
-    if (place.removed) continue;
+    if (place.removed && !all) continue;
     lines.appendChild(lineGroup(place, linesData.get(lineKey(place.from, place.to)), parts));
   }
-  const shown = places.boxes.filter((place) => !place.changeOnly);
+  const shown = places.boxes.filter((place) => all || !place.changeOnly);
   const inFrame = shown.filter((place) => place.band === 'code' || place.band === 'store').length;
   const items = shown.map((place) => ({ place, open: false }));
   if (places.openPart) items.push({ place: places.openPart, open: true });
@@ -54,18 +77,18 @@ function drawLevel(svg, view, entering) {
     const look = {
       outside: !open && (place.band === 'uses-level' || place.band === 'used-by-level'),
       openCount: open ? inFrame : null,
-      insideCount: !open && inner ? inner.data.facts.parts : 0,
+      insideCount: open ? 0 : insideOf(inner, all),
       open: () => view.open(place.part),
       frame: null,
     };
-    if (open && places.frame) {
-      const frame = places.frame;
+    const frame = frameOf(places, all);
+    if (open && frame) {
       look.frame = svgElement('rect', {
         class: 'frame',
         x: frame.x - place.x,
         y: frame.y - place.y,
         width: frame.width,
-        height: frame.heightNow,
+        height: frame.height,
       });
     }
     const group = boxGroup(place, part, look);
@@ -78,7 +101,7 @@ function drawLevel(svg, view, entering) {
     lines.classList.add('entering');
     boxes.classList.add('entering');
   }
-  svg.setAttribute('class', 'map view-structure');
+  svg.setAttribute('class', `map view-${view.view}`);
   svg.replaceChildren(lines, boxes);
 }
 
@@ -106,14 +129,15 @@ function lightPart(svg, name, on) {
   if (on) raiseLines(lines);
 }
 
-// The look of the selected part and of its lines (12b).
-function showSelection(svg, name) {
+// The look of the selected part and of its lines (12b). In the impact
+// view the lines of the selected part keep the look of their mark.
+function showSelection(svg, name, lines) {
   for (const box of svg.querySelectorAll('.box')) {
     const chosen = box.dataset.part === name;
     box.classList.toggle('selected', chosen);
     box.setAttribute('aria-pressed', chosen ? 'true' : 'false');
   }
-  const chosen = name === null ? [] : linesOf(svg, name);
+  const chosen = name === null || !lines ? [] : linesOf(svg, name);
   for (const line of svg.querySelectorAll('.line')) line.classList.toggle('chosen', chosen.includes(line));
   raiseLines(chosen);
 }

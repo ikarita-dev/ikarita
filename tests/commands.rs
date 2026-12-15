@@ -19,6 +19,7 @@ mod commands {
     pub mod messages;
     pub mod names;
     pub mod open;
+    pub mod open_change;
     pub mod other_repository;
     pub mod process;
     pub mod readers;

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T15:20:00+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -229,7 +229,10 @@ From the left to the right (D103):
 The note is one line under the bar, with the items below in this order.
 It is hidden when it has no item. Padding 6 px 16 px, background
 `--chrome`, a 1 px border `--line` at its bottom, 12px, `--quiet`, a gap
-of 22 px between items. A word in bold is in `--text`.
+of 22 px between items. A word in bold is in `--text`. An item does not break
+inside: when the items are longer than the line, the next item starts a
+second line, 4 px below (for example the line of a snapshot and the
+summary of the change view at 1440 px).
 
 | Item | When | Words |
 | --- | --- | --- |

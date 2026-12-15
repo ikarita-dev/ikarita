@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T15:20:00+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -252,6 +252,32 @@ between backticks are in the code style.
 - On a box with a mark, a secondary text takes `--soft`, not `--quiet`.
 - The automatic check measures each of these pairs
   ([The tests](/spec/12g-page-grounds-tests.md)).
+
+# Details of the drawing
+
+These rules complete the sections above (slice 17b):
+
+- The frame of the open part keeps the look of
+  [The map of a level](/spec/12b-page-map.md) in each view; only the box of
+  the open part takes its mark.
+- A box with a mark keeps the colour of its mark under the pointer and
+  with the focus; only the look "selected" changes its border.
+- In the change view, a line with a mark keeps its colour under the
+  pointer and when its part is selected; it takes the width of
+  [The map of a level](/spec/12b-page-map.md) (2, and 2.8 for the selected
+  part).
+- In the impact view, the lines of the selected part keep the look of
+  their mark (they do not take the look of a selected line). With no
+  selected part, the lines under the pointer take `--accent` at strength
+  1 and width 1.
+- The tooltip of a removed line is `<label> uses <label> — removed`.
+- The tooltip of the words of the compared point is the full commit, then
+  ` · ` and the time of the case; only the full commit when the time is
+  null.
+- A selected part that the new view does not show (a removed part, after
+  a change from the change view) is no longer selected.
+- In the legend panel, a place of the code of `notLookedFor` is text
+  (`<path>:<line>`); its link to the code comes with the card.
 
 # Decisions covered
 
