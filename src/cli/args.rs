@@ -6,9 +6,11 @@
 use super::listing::topic_of;
 use crate::errors::ErrorMessage;
 use crate::messages::{
-    cannot_go_with, needs_value, option_two_times, too_many, too_many_positions, unknown_command,
-    unknown_option,
+    cannot_go_with, needs_share_argument, needs_value, option_two_times, too_many,
+    too_many_positions, unknown_command, unknown_option,
 };
+use ikarita_model::NAME;
+use ikarita_share::api::is_id;
 
 /// A command of this version of the tool, with its options.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -25,6 +27,19 @@ pub enum Command {
         out: Option<String>,
         json: bool,
     },
+    /// `share [position] [--days <n>] [--service <address>] [--since
+    /// <revision>] [--json]`, or `share --list [--json]` (10c, 14c). The
+    /// values of `--days` and `--service` are checked by the command.
+    Share {
+        position: Option<String>,
+        days: Option<String>,
+        service: Option<String>,
+        since: Option<String>,
+        list: bool,
+        json: bool,
+    },
+    /// `unshare <link or identifier> [--json]` (10c, 14c).
+    Unshare { target: String, json: bool },
     /// `skill [--dir <folder>] [--print] [--json]` (10c).
     Skill {
         dir: Option<String>,
@@ -43,6 +58,8 @@ pub enum Topic {
     Map,
     Check,
     Open,
+    Share,
+    Unshare,
     Skill,
     Hook,
 }
@@ -65,19 +82,26 @@ pub enum Parsed {
 fn options(topic: Topic) -> &'static [&'static str] {
     match topic {
         Topic::Map => &["--dry-run", "--json"],
-        Topic::Check | Topic::Open => &["--json"],
+        Topic::Check | Topic::Open | Topic::Unshare => &["--json"],
+        Topic::Share => &["--list", "--json"],
         Topic::Skill => &["--print", "--json"],
         Topic::Tool | Topic::Hook => &[],
     }
 }
 
 /// The options that a command takes with a value, each with the example
-/// of its value in the message of a missing value (10d).
+/// of its value in the message of a missing value (10d); `{name}` stands
+/// for the name of the tool.
 fn valued(topic: Topic) -> &'static [(&'static str, &'static str)] {
     match topic {
         Topic::Skill => &[("--dir", "~/.config/example-tool/skills")],
         Topic::Open => &[("--since", "HEAD~1"), ("--out", "map.html")],
-        Topic::Map | Topic::Check | Topic::Tool | Topic::Hook => &[],
+        Topic::Share => &[
+            ("--days", "7"),
+            ("--service", "https://{name}.dev"),
+            ("--since", "HEAD~1"),
+        ],
+        Topic::Map | Topic::Check | Topic::Tool | Topic::Hook | Topic::Unshare => &[],
     }
 }
 
@@ -151,7 +175,9 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
             end = true;
             continue;
         }
-        if !end && word.starts_with('-') && word.len() > 1 {
+        // An identifier of a share can start with `-` (14a).
+        let share_id = topic == Topic::Unshare && is_id(word);
+        if !end && !share_id && word.starts_with('-') && word.len() > 1 {
             let (option, inline) = word
                 .split_once('=')
                 .map_or((word.as_str(), None), |(option, value)| {
@@ -169,7 +195,7 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
                 };
                 let value = value
                     .filter(|value| !value.is_empty())
-                    .ok_or_else(|| needs_value(name, option, example))?;
+                    .ok_or_else(|| needs_value(name, option, &example.replace("{name}", NAME)))?;
                 if values.iter().any(|(known, _)| known == option) {
                     return Err(option_two_times(option));
                 }
@@ -189,9 +215,13 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
             seen.push(option);
             continue;
         }
-        if topic == Topic::Open {
+        if matches!(topic, Topic::Open | Topic::Share | Topic::Unshare) {
             if position.is_some() {
-                return Err(too_many_positions(name, word));
+                return Err(if topic == Topic::Unshare {
+                    too_many_targets(word)
+                } else {
+                    too_many_positions(name, word)
+                });
             }
             position = Some(word.clone());
             continue;
@@ -223,6 +253,32 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
             out: value("--out"),
             json: has("--json"),
         },
+        Topic::Share => {
+            let list = has("--list");
+            if list {
+                if let Some(other) = ["--days", "--service", "--since"]
+                    .into_iter()
+                    .find(|option| value(option).is_some())
+                {
+                    return Err(cannot_go_with(name, "--list", other));
+                }
+                if position.is_some() {
+                    return Err(cannot_go_with(name, "--list", "a position"));
+                }
+            }
+            Command::Share {
+                position,
+                days: value("--days"),
+                service: value("--service"),
+                since: value("--since"),
+                list,
+                json: has("--json"),
+            }
+        }
+        Topic::Unshare => Command::Unshare {
+            target: position.ok_or_else(needs_share_argument)?,
+            json: has("--json"),
+        },
         Topic::Map => Command::Map {
             dry_run: has("--dry-run"),
             json: has("--json"),
@@ -231,6 +287,16 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
             json: has("--json"),
         },
     }))
+}
+
+/// `usage`: a second argument of `unshare`.
+fn too_many_targets(word: &str) -> ErrorMessage {
+    ErrorMessage::new(
+        "usage",
+        &format!("\"{NAME} unshare\" takes one link or identifier and got '{word}'"),
+        &format!("Put a link in single quotes. Run \"{NAME} unshare --help\"."),
+        Vec::new(),
+    )
 }
 
 #[cfg(test)]

@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > The snapshot (14a, "The snapshot"): the one JSON document that the
 > interactive page draws. `open` makes it and puts it into the page;
-> `share` will make it with the same code (D84, D89).
+> `share` makes it with the same code and locks it (D84, D89).
 
 ## Entry points and pages
 
@@ -32,14 +32,14 @@ None.
 - [module `ikarita::places_json`](places_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:14`](../../../../src/snapshot.rs#L14)
 - [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:15`](../../../../src/snapshot.rs#L15)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 23 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/open.rs:20`](../../../../src/commands/open.rs#L20)
+- [module `ikarita::commands`](commands.md) · approximate · 5 relations of parts inside · [`src/commands/now.rs:16`](../../../../src/commands/now.rs#L16)
 - [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/links.rs:14`](../../../../src/history/links.rs#L14)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

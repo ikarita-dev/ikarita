@@ -165,8 +165,9 @@ impl ErrorMessage {
 }
 
 /// `read-failed`: a file of the tree cannot be read, by the core or by a
-/// reader.
-fn read_failed(path: &str, message: &str) -> ErrorMessage {
+/// reader; or the record of shares (14c).
+#[must_use]
+pub fn read_failed(path: &str, message: &str) -> ErrorMessage {
     ErrorMessage::new(
         "read-failed",
         &format!(

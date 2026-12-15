@@ -1,6 +1,6 @@
 //! The snapshot (14a, "The snapshot"): the one JSON document that the
 //! interactive page draws. `open` makes it and puts it into the page;
-//! `share` will make it with the same code (D84, D89).
+//! `share` makes it with the same code and locks it (D84, D89).
 
 use serde::Serialize;
 
@@ -22,6 +22,7 @@ pub const SNAPSHOT: u32 = 2;
 pub enum Mode {
     Local,
     File,
+    Shared,
 }
 
 impl Mode {
@@ -30,6 +31,7 @@ impl Mode {
         match self {
             Mode::Local => "local",
             Mode::File => "file",
+            Mode::Shared => "shared",
         }
     }
 }

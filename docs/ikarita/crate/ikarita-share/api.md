@@ -29,15 +29,18 @@ None.
 
 ## Used by
 
+- [crate `ikarita`](../ikarita.md) · approximate · 7 relations of parts inside · [`src/cli/args.rs:13`](../../../../src/cli/args.rs#L13)
 - [crate `ikarita-share-service`](../ikarita-share-service.md) · approximate · 5 relations of parts inside · [`share-service/src/answer.rs:5`](../../../../share-service/src/answer.rs#L5)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita("crate ikarita · library, binary"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_share_service("crate ikarita-share-service · Worker"):::outside
   crate__ikarita_share__api["module api"]:::this
+  crate__ikarita -.-> crate__ikarita_share__api
   crate__ikarita_share_service -.-> crate__ikarita_share__api
   crate__ikarita_share__api -.-> crate__ikarita_model
   classDef this stroke-width:3px

@@ -1,7 +1,6 @@
 //! The tool as a library: the fixed list of readers, the messages, the
-//! commands `map`, `check` and `skill`, the skill, the change view (the
-//! history of git that `open` reads) and the writing of the
-//! committed map. The
+//! commands, the skill, the change view (the history of git that `open`
+//! and `share` read), sharing and the writing of the committed map. The
 //! binary `src/main.rs` calls it, and the tests of the repository use it.
 
 #![forbid(unsafe_code)]
@@ -24,6 +23,7 @@ pub mod position;
 pub mod readers;
 pub mod repository;
 pub mod setup;
+pub mod sharing;
 pub mod shown;
 pub mod skill;
 pub mod snapshot;

@@ -222,6 +222,36 @@ fn the_help_of_skill_is_the_text_of_the_spec() {
     }
 }
 
+/// The helps of `share` and `unshare` in the spec (10c).
+fn share_helps() -> (String, String) {
+    let under = Some("# ikarita share and ikarita unshare");
+    let file = "10c-commands-open-skill.md";
+    (
+        spec_block(file, under, "Help texts:"),
+        spec_block(file, under, "  ikarita share --list\n"),
+    )
+}
+
+#[test]
+fn the_help_of_share_and_unshare_is_the_text_of_the_spec() {
+    let repo = TestRepo::new();
+    let (share, unshare) = share_helps();
+    for args in [
+        &["share", "--help"][..],
+        &["help", "share"],
+        &["share", "--list", "--days", "x", "-h"],
+    ] {
+        assert_eq!(help_of(&repo, args), share, "{args:?}");
+    }
+    for args in [
+        &["unshare", "--help"][..],
+        &["help", "unshare"],
+        &["unshare", "a", "b", "-h"],
+    ] {
+        assert_eq!(help_of(&repo, args), unshare, "{args:?}");
+    }
+}
+
 #[test]
 fn each_line_of_a_help_has_at_most_78_characters() {
     for text in [
@@ -231,6 +261,8 @@ fn each_line_of_a_help_has_at_most_78_characters() {
         skill_help(),
         hook_help(),
         open_help(),
+        share_helps().0,
+        share_helps().1,
     ] {
         for line in text.lines() {
             assert!(line.chars().count() <= 78, "{line}");

@@ -15,6 +15,8 @@ pub fn help(topic: Topic, version: &str) -> String {
         Topic::Map => map(),
         Topic::Check => check(),
         Topic::Open => open(),
+        Topic::Share => share(),
+        Topic::Unshare => unshare(),
         Topic::Skill => skill(),
         Topic::Hook => hook(),
     }
@@ -151,6 +153,65 @@ Examples:
   {NAME} open 'view=change' --since main
   {NAME} open --since HEAD        only the changes that are not committed
   {NAME} open --out map.html      a file to put on a host or to send
+"
+    )
+}
+
+fn share() -> String {
+    format!(
+        "\
+Send a locked snapshot of the map to a share service and print a link.
+
+Usage: {NAME} share [position] [--days <n>] [--service <address>]
+                     [--since <revision>] [--json]
+       {NAME} share --list [--json]
+
+The snapshot is what \"{NAME} open\" shows now. It is locked on this
+computer, and the key is only in the link. Each person who has the
+complete link can open the map until the link stops.
+
+Arguments:
+  position              Where the link opens, as \"Copy position\" gives it
+
+Options:
+  --days <n>            The link stops after n days, 1 to 90 (default: 30)
+  --service <address>   The share service (default: https://{NAME}.dev,
+                        or the variable {variable})
+  --since <revision>    Compare with this commit in the change view
+  --list                List the shares of this computer that did not stop
+  --json                Print the result as one JSON document
+  -h, --help            Show this help
+
+Exit codes: 0 the link is made, 2 an error (nothing was shared).
+
+Examples:
+  {NAME} share
+  {NAME} share 'view=impact&open=crate:shop-api' --days 7
+  {NAME} share --list
+",
+        variable = crate::sharing::address::service_variable()
+    )
+}
+
+fn unshare() -> String {
+    format!(
+        "\
+Delete a shared link now.
+
+Usage: {NAME} unshare <link or identifier> [--json]
+
+Only the computer that made a share has its delete key. It needs no git
+repository.
+
+Options:
+  --json      Print the result as one JSON document
+  -h, --help  Show this help
+
+Exit codes: 0 the share is deleted or already stopped, 2 an error.
+
+Examples:
+  {NAME} unshare 3q2-7wAAAAC-ASNFZ4mrzQ
+  {NAME} unshare 'https://{NAME}.dev/s/3q2-7wAAAAC-ASNFZ4mrzQ#k=...'
 "
     )
 }

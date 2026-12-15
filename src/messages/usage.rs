@@ -86,3 +86,14 @@ pub fn too_many_positions(command: &str, word: &str) -> ErrorMessage {
         Vec::new(),
     )
 }
+
+/// `usage`: `unshare` with no argument (10d).
+#[must_use]
+pub fn needs_share_argument() -> ErrorMessage {
+    ErrorMessage::new(
+        "usage",
+        &format!("\"{NAME} unshare\" needs a link or an identifier"),
+        &format!("For example: {NAME} unshare 3q2-7wAAAAC-ASNFZ4mrzQ."),
+        Vec::new(),
+    )
+}

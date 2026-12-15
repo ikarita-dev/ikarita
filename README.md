@@ -1,9 +1,9 @@
 ---
 type: Readme
 title: ikarita
-description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha: map and check are published; the hooks, the skill and the interactive page come in 0.1.0-alpha.2."
+description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha: map and check are published; the hooks, the skill, the interactive page and sharing come in 0.1.0-alpha.2."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:31:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:50:00+09:00" }
 ---
 
 # ikarita
@@ -24,9 +24,11 @@ of the code.
 `map` and `check`. The next version, `0.1.0-alpha.2`, is not published
 yet. It adds what this README marks with "alpha.2": the git hooks that
 keep the map current, the replacement of a merge, cherry-pick or revert
-commit, the CI job file, the merge driver, `ikarita skill`, and
-`ikarita open`, the interactive page (M3, in work). Sharing (M4) comes
-later.
+commit, the CI job file, the merge driver, `ikarita skill`,
+`ikarita open`, the interactive page, and sharing: `ikarita share` and
+`ikarita unshare`. Sharing is in development: the share service at
+`https://ikarita.dev` is not deployed yet, so a share needs a service of
+your own (`--service`).
 
 ## Install
 
@@ -47,6 +49,9 @@ ikarita map --dry-run           # see which pages would change; write nothing
 ikarita map --json --dry-run    # the map data as JSON, for an agent
 ikarita check                   # exit 1 when docs/ikarita/ is not current
 ikarita open                    # alpha.2: the interactive map in the browser
+ikarita open --out map.html     # alpha.2: the same page as a file to send
+ikarita share --days 7          # alpha.2: a locked link that stops in 7 days
+ikarita unshare <link>          # alpha.2: delete that link now
 ikarita skill                   # alpha.2: install the skill for an agent
 ```
 
@@ -56,6 +61,13 @@ Commit `docs/ikarita/` with the code. Do not edit it by hand. In CI, run
 
 `ikarita open` writes one page that holds everything (no network) in
 the cache folder of the user and opens it in the browser.
+`ikarita share` sends the same snapshot to a share service, locked on
+your computer, and prints a link; the key is only in the part of the link
+after `#`, so the service cannot read the map. Each person who has the
+complete link can open the map until the link stops (30 days by default,
+at most 90). Only the computer that made a share can delete it early:
+`ikarita share --list` shows its shares. `share` and `unshare` are the
+only commands that use the network.
 `ikarita skill` writes a skill that tells an agent how to read and keep
 the map, one time for each user.
 

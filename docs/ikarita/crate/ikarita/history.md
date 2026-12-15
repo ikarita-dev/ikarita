@@ -45,11 +45,12 @@ None.
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/history.rs:36`](../../../../src/history.rs#L36)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 1 relation of a part inside · [`src/history/links.rs:14`](../../../../src/history/links.rs#L14)
 
-Indirect: 20 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 3 relations of parts inside · [`src/commands/open.rs:15`](../../../../src/commands/open.rs#L15)
+- [module `ikarita::commands`](commands.md) · approximate · 6 relations of parts inside · [`src/commands/now.rs:11`](../../../../src/commands/now.rs#L11)
+- [module `ikarita::sharing`](sharing.md) · approximate · 2 relations of parts inside · [`src/sharing/answer.rs:9`](../../../../src/sharing/answer.rs#L9)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:12`](../../../../src/snapshot.rs#L12)
 
 Indirect: 3 more parts, through the parts above.
@@ -60,7 +61,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 7 parts inside, 7 related parts outside and 28 relations.
+This level has 7 parts inside, 8 related parts outside and 29 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -80,4 +81,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita::history::looks`](history/looks.md) · The looks (13a, "The looks"): the file `<common>/<name>/looks`, which all worktrees of a clone share, its format, and the one function that records a look under a lock, so that two runs at the same time lose no look and never break the file. · uses 3, used by 2
 - [module `ikarita::history::old_map`](history/old_map.md) · The map of the compared point (13a, "The map of the compared point"): the export of the tree of the commit to a temporary folder, the readers of this tool on it, and the cache; and the cleanup of the temporary folders that a stopped process left. · uses 7, used by 1
-- [module `ikarita::history::time`](history/time.md) · The times of the change view: seconds since 1970 in UTC, written as `YYYY-MM-DDTHH:MM:SSZ`, and the calendar date `YYYY-MM-DD` (13a, 13b, D141). · uses 0, used by 5
+- [module `ikarita::history::time`](history/time.md) · The times of the change view: seconds since 1970 in UTC, written as `YYYY-MM-DDTHH:MM:SSZ`, and the calendar date `YYYY-MM-DD` (13a, 13b, D141). · uses 0, used by 6

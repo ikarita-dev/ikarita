@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the commands"
 description: "Specifies ikarita share as far as sharing goes, its request, output and errors, the local record of shares, ikarita unshare and share --list."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:01:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:55:00+09:00" }
 ---
 
 This file is the third of six files on sharing. It specifies the steps
@@ -38,12 +38,17 @@ ikarita share --list [--json]
    is 30 (D85). Else stop with `bad-days`:
    `ikarita: --days must be a whole number from 1 to 90, not '<value>'.`
    Check the address of the service (`bad-service`,
-   [Sharing: the snapshot and the link](/spec/14a-sharing.md)).
+   [Sharing: the snapshot and the link](/spec/14a-sharing.md)). Check the
+   position with the steps 1 to 3 of "The position text" of `10a`
+   (`bad-position`). Then read the local record: a damaged record stops
+   the command with `shares-damaged`, and a record that cannot be read
+   with `read-failed` (`<path> cannot be read (<message of the system>)`),
+   so that the tool never makes a share whose delete token it cannot
+   keep. With no `HOME`, there is no record to read.
 2. Find the repository (`git rev-parse --show-toplevel`), and do the
    repair of the setup and the check of the hooks (D70, D121) of
-   [The commands: the common rules](/spec/10a-commands.md). Check the
-   position with the steps 1 to 3 of "The position text" of `10a`. When it
-   is not valid, stop with `bad-position`:
+   [The commands: the common rules](/spec/10a-commands.md). A position
+   that is not valid stops with `bad-position`:
    `ikarita: the position '<text>' is not valid: <reason>.`
 3. Make the map of now, the map of the compared point of `--since` or of
    the default, the change and the ages, as `open` does (D80, D89). Then
@@ -55,21 +60,25 @@ ikarita share --list [--json]
    [Sharing: the lock](/spec/14d-share-lock.md)).
    The limits of the plain text and of the locked bytes are checked here,
    before any network request.
-5. Make a delete token: 32 bytes from the random source of the system,
+5. Make a delete token (a failure of the random source of the system is
+   the error `internal`): 32 bytes from the random source of the system,
    written as base64url with no padding (43 characters). Its hash is the
    SHA-256 of the 43 ASCII bytes of that text, as 64 lowercase
    hexadecimal characters.
 6. Send the request below. Do not follow a redirect: an answer `3xx` is an
    error (`share-answer`).
 7. On `201`, read the answer. Check that `id` has the form of an
-   identifier and that `url` is exactly `<address>/s/<id>`. Else the error
-   `share-answer`.
+   identifier, that `url` is exactly `<address>/s/<id>`, and that
+   `created` and `expires` have the form `YYYY-MM-DDTHH:MM:SSZ`. Else the
+   error `share-answer`. The tool reads at most 1 MiB of an answer.
 8. Write the record of the share ("The local record"). When the record
    cannot be written, print on standard error the warning
    `record-not-written`
    `ikarita: the share was made, but this computer could not record its delete key (<reason>). It cannot be deleted before it stops on <date>.`
    and continue; the exit code stays 0. `<date>` is the date of
-   `expires`, `YYYY-MM-DD`.
+   `expires`, `YYYY-MM-DD`. `<reason>` is the message of the system, with
+   no `(os error <n>)`; `HOME is not set`; or `<path> is damaged` when the
+   record became damaged after step 1.
 9. Make the link: `url` + `#k=` + the key + (`&` + the position, when the
    position is not empty).
 10. Print the result. Forget the key.
@@ -95,16 +104,36 @@ Ikarita-Delete-Hash: <64 hexadecimal characters>
 - The three headers of its own are `Ikarita-Version`, `Ikarita-Days` and
   `Ikarita-Delete-Hash`. `Host`, `User-Agent`, `Content-Type` and
   `Content-Length` are the headers that each HTTP request has. No cookie,
-  no `Authorization`, no other header.
+  no `Authorization`, no `Accept`, no `Accept-Encoding`, no other header.
 - The time limit is 10 seconds to connect and 60 seconds for the whole
   request. A time-out stops the command (`share-timeout`).
-- The tool uses TLS with the root certificates of the system, so a company
-  that has its own certificate authority works. It obeys the environment
-  variables `HTTPS_PROXY`, `ALL_PROXY` and `NO_PROXY` (also in lowercase).
-- The HTTP client is `ureq` (`MIT OR Apache-2.0`) with `rustls`
-  (`Apache-2.0 OR ISC OR MIT`), its `ring` provider (`Apache-2.0 AND ISC`)
-  and `rustls-platform-verifier` (`MIT OR Apache-2.0`). The builder checks
-  these licences in `Cargo.lock`.
+- The tool uses TLS with the root certificates of the system, so a
+  company that has its own certificate authority works: at each `https`
+  request it loads them with `rustls-native-certs` (the keychains on
+  macOS, the files of the system on Linux). An `http` address (only on
+  `localhost`, 14a) loads no certificate.
+- It obeys the environment variables of a proxy: `HTTPS_PROXY`, else
+  `ALL_PROXY` (each also in lowercase; an empty value counts as not set).
+  `NO_PROXY` (or `no_proxy`) is a list of entries joined with `,`: `*`
+  is each host; another entry is a host or a domain, with or without a
+  `.` at its start and with or without a port, and names that host and
+  each host under it. A proxy address that is not valid is the error
+  `share-network` with the reason
+  `the proxy address in <variable> is not valid`. `HTTP_PROXY` is not
+  read.
+- The HTTP client is `ureq` 3.6 (`MIT OR Apache-2.0`, with no default
+  feature and the feature `rustls-no-provider`) with `rustls` 0.23
+  (`Apache-2.0 OR ISC OR MIT`), its `ring` provider (`ring`:
+  `Apache-2.0 AND ISC`) and `rustls-native-certs` 0.8
+  (`Apache-2.0 OR ISC OR MIT`). The builder checks these licences in
+  `Cargo.lock`. Two notes of step 20: `rustls-platform-verifier`, which
+  this file named before, brings on `wasm32` the crate `webpki-root-certs`
+  (`CDLA-Permissive-2.0`), a licence that is not in the list of
+  [The libraries](/spec/16d-libraries.md); `cargo deny` checks each
+  target, so the tool uses `rustls-native-certs`. And `rustls` 0.23.48
+  marks its `ring` provider as deprecated, because it has no post-quantum
+  key exchange; the tool keeps `ring` (the other provider, `aws-lc-rs`,
+  is a large C build), with the warning allowed in one place.
 
 ## The output
 
@@ -141,8 +170,7 @@ With `--json`, standard output is (the form of `10a`):
     "expires": "2027-01-12T08:15:42Z",
     "repository": "example-shop",
     "commit": {
-      "id": "3f2a9c1e5b7d…",
-      "date": "2026-12-13T08:10:02Z"
+      "id": "3f2a9c1e5b7d…"
     },
     "uncommitted": true,
     "recorded": true,
@@ -151,7 +179,10 @@ With `--json`, standard output is (the form of `10a`):
 }
 ```
 
-`commit` has the shape of the snapshot (null with no commit).
+`commit` has the shape of the snapshot: `{ id }`, or null with no commit
+(the snapshot has no `commit.date` since D162). The keys are in this
+order; the delete token and the key are never in the result, only in the
+link.
 
 ## The errors
 
@@ -168,7 +199,7 @@ the table and `details` `[]`.
 | `version-unknown` | `422` with this code | `ikarita: the share service at <address> has no view for ikarita <version>. Install a released version of ikarita, or send to your own service with --service.` |
 | `too-many-requests` | `429` | `ikarita: the share service received too many shares from this address. Wait <s> seconds, then run the command again.` (`<s>` from `Retry-After`; 60 when absent) |
 | `share-refused` | each other answer `4xx` or `5xx` with the JSON error of the API | `ikarita: the share service refused the map: <message of the service> (<code of the service>).` |
-| `share-answer` | an answer that is not an answer of the API (no JSON error, a redirect, a wrong `id` or `url`) | `ikarita: the answer of <address> (HTTP <status>) is not an answer of an ikarita share service. Check the address.` |
+| `share-answer` | an answer that is not an answer of the API (no JSON error, a redirect, another `2xx` than `201`, a wrong `id`, `url`, `created` or `expires`) | `ikarita: the answer of <address> (HTTP <status>) is not an answer of an ikarita share service. Check the address.` |
 
 # The local record
 
@@ -177,18 +208,31 @@ developer, outside the repository (D85). It does not keep the key of the
 link, so the record cannot give the link again.
 
 - The file is `shares.json` in the data folder of the user:
-  `$XDG_DATA_HOME/ikarita/shares.json`, else
-  `~/.local/share/ikarita/shares.json` on Linux;
-  `~/Library/Application Support/ikarita/shares.json` on macOS.
+  `$XDG_DATA_HOME/ikarita/shares.json` when `XDG_DATA_HOME` is an
+  absolute path, else `~/.local/share/ikarita/shares.json` on Linux;
+  `~/Library/Application Support/ikarita/shares.json` on macOS. `~` is
+  `HOME`; with no `HOME` (or an empty one) there is no record: `share`
+  gives the warning `record-not-written`, `share --list` lists no share,
+  and `unshare` gives `share-unknown`.
 - The folder has the mode 700 and the file has the mode 600 (only the
   user can read it). The tool makes them with these modes, and sets the
   modes again at each write.
 - A write takes an exclusive lock on `shares.json.lock` in the same folder
-  (`std::fs::File::lock`), reads the file, changes it, writes a temporary
-  file with the mode 600 in the same folder, and renames it over
-  `shares.json`. So two commands at the same time lose no record.
-- Each write also removes the records whose `expires` is in the past.
-- A file that is not valid JSON is not overwritten: the command stops with
+  (`std::fs::File::lock`; the file has the mode 600 and stays), reads the
+  file, changes it, writes a temporary file
+  `.shares.json.tmp-<process id>` with the mode 600 in the same folder,
+  and renames it over `shares.json`. So two commands at the same time
+  lose no record.
+- Each write also removes the records whose `expires` is not after the
+  time of the computer, and sorts the records.
+- The file is written as the JSON of `10a` (two spaces of indent, the
+  keys in the order of the listing below, one LF at the end).
+- A file that is not a record of this form is damaged and is not
+  overwritten: not JSON, a `format` that is not 1, a missing or unknown
+  key, or a value out of its form (an `id` that is not an identifier, a
+  `service` that is not a normalised address, a `deleteToken` that is not
+  43 characters of base64url, a time that is not `YYYY-MM-DDTHH:MM:SSZ`).
+  The command stops with
   `shares-damaged`: `ikarita: the record of shares <path> is damaged. Move it away, then run the command again.`
 
 ```json
@@ -227,6 +271,10 @@ first, one line each. It uses no network and does not write the record.
 ```
 
 The commit column is the short commit, or `-` when `commit` is null.
+The columns are joined with two spaces, with no padding. A record that is
+damaged stops with `shares-damaged`; with no record (or no `HOME`), the
+list is empty. `--list` cannot go with a position (the usage error
+`--list cannot go with a position`), `--days`, `--service` or `--since`.
 
 With no share: `This computer has no share that has not stopped yet.`
 With `--json`: `{ "shares": { "items": [ { "id", "service", "created",
@@ -248,6 +296,11 @@ ikarita unshare <link or identifier> [--json]
    identifier (22 characters of base64url). Else stop with
    `bad-share-argument`:
    `ikarita: '<argument>' is not a shared link or an identifier.`
+   The service of a link is checked and normalised as an address of the
+   service (14a); a link whose path has more than `/s/<identifier>` (a
+   `/` at the end, a query), or whose service is not a valid address, is
+   `bad-share-argument`. An identifier that starts with `-` is the
+   argument, not an option.
 2. Find the record with this identifier (and this service, for a link).
    When there is none, stop with `share-unknown`, exit 2:
    `ikarita: this computer did not make the share <id>, so it has no delete key for it. Only the computer that made a share can delete it. It stops by itself on its date.`
@@ -264,12 +317,16 @@ ikarita unshare <link or identifier> [--json]
 | `204` | removed | `Deleted the share <id>. The link no longer opens the map.` | 0 |
 | `404` or `410` | removed | `The share <id> no longer exists on the service: it stopped or was deleted.` | 0 |
 | `403` | kept | `delete-refused`: `ikarita: the share service refused the delete key of <id>.` | 2 |
-| no answer, time-out, other | kept | the messages of `share-network`, `share-timeout` or `share-refused` | 2 |
+| no answer, time-out, other | kept | the messages of `share-network`, `share-timeout` or `share-refused` (each other error of the API, also `429`); an answer that is not one of the API: `share-answer` | 2 |
 
 With `--json`, the result is
 `{ "unshare": { "id", "service", "result", "warnings" } }`, where `result`
 is `deleted` (`204`), `gone` (`404` or `410`) or `already-stopped` (step
 3). An error gives the error object of `10a`.
+
+When the record cannot be written after `204`, `404`, `410` or step 3,
+the command still succeeds: the share is gone, and each later write of
+the record removes it after its date.
 
 A page that a browser already shows stays on that screen until it is
 loaded again.
@@ -295,6 +352,20 @@ loaded again.
    written (the warning, no offer of `unshare`, exit 0).
 7. A position with an unknown part stops with `bad-position` and the
    local service receives no request.
+
+Where the tests are (step 20): 1 in the browser specs
+(`tests/browser/specs/shared.spec.js`: the global setup runs `share` of
+the release build against `wrangler dev`, and the service is started
+again on the same port); 2 to 7 and privacy test 3 of
+[Sharing: the snapshot and the link](/spec/14a-sharing.md) in
+`tests/share/` (`cargo test --test share`), with small servers of the
+test on `localhost` that record each request (also one that passes it to
+the service), answer HTML or a redirect, or never answer; the checks that
+need no service (the options, `share --list`, `unshare` where the record
+decides, the help) in `tests/commands/share.rs`. No test sends a request
+to an address that is not on `localhost`: each run passes `--service`,
+and the variable `IKARITA_SHARE_SERVICE` names a port where nothing
+listens.
 
 # Decisions covered
 

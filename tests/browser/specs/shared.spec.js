@@ -107,6 +107,28 @@ test('a link opens at its position, with the line of a shared page', async ({ pa
   expect(await problems()).toEqual([]);
 });
 
+test('the link that share printed opens at its position, with the dates of the answer (14c, 1)', async ({ page }) => {
+  const problems = await watch(page);
+  const { text, json, position } = service().tool;
+  // The text output: line 2 is the link alone.
+  const printed = text.split('\n')[1];
+  expect(printed).toMatch(new RegExp(`^${service().origin}/s/[A-Za-z0-9_-]{22}#k=[A-Za-z0-9_-]{43}&`));
+  expect(printed.endsWith(`&${position}`)).toBe(true);
+  expect(text.split('\n')[3]).toMatch(/^The link stops on \d{4}-\d{2}-\d{2} \(UTC\)\. To delete it before: /);
+  // The link of the JSON result, as a person copies it.
+  await openMap(page, json.link);
+  const now = await shown(page);
+  const open = position.split('open=')[1];
+  expect([now.view, now.open]).toEqual(['impact', open]);
+  const commit = `commit ${json.commit.id.slice(0, 7)}`;
+  const line = await page.locator('#note .snapshot').textContent();
+  const made = new RegExp(`^Shared snapshot · ${commit} · made (\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}) UTC · this link stops on ${minute(json.expires)}$`).exec(line);
+  expect(made, line).not.toBeNull();
+  // The snapshot was made before the service stored it.
+  expect(made[1] <= minute(json.created).slice(0, 16)).toBe(true);
+  expect(await problems()).toEqual([]);
+});
+
 for (const works of [true, false]) {
   test(`Copy position in a shared page ${works ? 'copies the full link' : 'shows it when the browser refuses'}`, async ({ page }) => {
     const problems = await watch(page);

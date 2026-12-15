@@ -36,6 +36,8 @@ None at this level.
 
 - [module `ikarita-share::lock`](lock.md) · approximate · `use` line · [`crates/share/src/lock.rs:17`](../../../../crates/share/src/lock.rs#L17)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

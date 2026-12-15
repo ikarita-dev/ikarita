@@ -30,11 +30,12 @@ None.
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code · [`src/skill.rs:15`](../../../../src/skill.rs#L15)
 - [module `ikarita::write`](write.md) · approximate · 1 relation of a part inside · [`src/skill/install.rs:12`](../../../../src/skill/install.rs#L12)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 5 relations of parts inside · [`src/commands/map.rs:146`](../../../../src/commands/map.rs#L146)
+- [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/sharing/record.rs:20`](../../../../src/sharing/record.rs#L20)
 
 Indirect: 5 more parts, through the parts above.
 
@@ -46,9 +47,11 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__commands["module commands"]
   crate__ikarita__messages["module messages"]
+  crate__ikarita__sharing["module sharing"]
   crate__ikarita__skill["module skill"]:::this
   crate__ikarita__write["module write"]
   crate__ikarita__commands -.-> crate__ikarita__skill
+  crate__ikarita__sharing -.-> crate__ikarita__skill
   crate__ikarita__skill -.-> crate__ikarita_exec
   crate__ikarita__skill -.-> crate__ikarita_model
   crate__ikarita__skill -.-> crate__ikarita__messages

@@ -105,6 +105,34 @@ fn prepared() -> &'static Prepared {
     })
 }
 
+/// The configuration of a service whose assets have no view of this
+/// version: `share` of this build gets `422` (14c, "Tests", 3).
+fn without_view() -> &'static Path {
+    static CONFIG: OnceLock<PathBuf> = OnceLock::new();
+    CONFIG.get_or_init(|| {
+        let assets = &prepared().assets;
+        let folder = assets.parent().expect("a folder").join("without-view");
+        let _ = fs::remove_dir_all(&folder);
+        copy_folder(assets, &folder.join("assets"));
+        fs::remove_dir_all(folder.join("assets/v").join(VERSION)).expect("the view");
+        let config = folder.join("wrangler.toml");
+        fs::write(&config, test_config(&folder.join("assets"))).expect("the configuration");
+        config
+    })
+}
+
+fn copy_folder(from: &Path, to: &Path) {
+    fs::create_dir_all(to).expect("a folder");
+    for entry in fs::read_dir(from).expect("a folder") {
+        let entry = entry.expect("an entry");
+        if entry.file_type().expect("a type").is_dir() {
+            copy_folder(&entry.path(), &to.join(entry.file_name()));
+        } else {
+            fs::copy(entry.path(), to.join(entry.file_name())).expect("a copy");
+        }
+    }
+}
+
 /// The `wrangler.toml` of the service for the tests.
 fn test_config(assets: &Path) -> String {
     let real = fs::read_to_string(service_folder().join("wrangler.toml")).expect("wrangler.toml");
@@ -182,17 +210,28 @@ impl Service {
         service
     }
 
+    /// A service with no view of this version, and a new bucket.
+    pub fn without_view() -> Service {
+        let state = new_state();
+        let mut service = Service::configured(without_view(), &state, 0, None);
+        service.own_state = Some(state);
+        service
+    }
+
     /// A service with its bucket in `state`, the time offset `offset`
     /// (`TEST_NOW_OFFSET`) and, when given, its `REPORT_ADDRESS`.
     pub fn with(state: &State, offset: i64, report: Option<&str>) -> Service {
+        Service::configured(&prepared().config, state, offset, report)
+    }
+
+    fn configured(config: &Path, state: &State, offset: i64, report: Option<&str>) -> Service {
         let state = state.path();
-        let prepared = prepared();
         let port = free_port();
         let log = state.join(format!("wrangler-{port}.log"));
         let mut args: Vec<String> = [
             "dev",
             "--config",
-            &prepared.config.to_string_lossy(),
+            &config.to_string_lossy(),
             "--env",
             "test",
             "--ip",
@@ -214,7 +253,7 @@ impl Service {
         let output = fs::File::create(&log).expect("the log of wrangler");
         let child = Command::new(service_folder().join("node_modules/.bin/wrangler"))
             .args(&args)
-            .current_dir(prepared.config.parent().expect("a folder"))
+            .current_dir(config.parent().expect("a folder"))
             .env("WRANGLER_SEND_METRICS", "false")
             .env("WRANGLER_HIDE_BANNER", "true")
             .env("CI", "true")

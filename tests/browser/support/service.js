@@ -2,9 +2,11 @@
 // `wrangler dev` in local mode, with a local bucket, on a free port of
 // localhost. The global setup builds the Worker, makes the assets with
 // `cargo xtask view <version> --out <folder>`, stores the shares of the
-// tests with the time offset 0, then starts the service again two days
-// later, so that a share of one day has stopped, and a share of a version
-// whose view was removed gives the page `service-error`.
+// tests with the time offset 0 (also the shares that `share` of the tool
+// sends, 14c "Tests", 1), then starts the service again two days later on
+// the same port, so that the links that `share` printed still open, a
+// share of one day has stopped, and a share of a version whose view was
+// removed gives the page `service-error`.
 
 const fs = require('node:fs');
 const net = require('node:net');
@@ -55,9 +57,9 @@ function freePort() {
 }
 
 // Starts `wrangler dev`; gives the process and the origin when it answers.
-async function start(scratch, config, state, offset) {
+async function start(scratch, config, state, offset, samePort = null) {
   if (!fs.existsSync(WRANGLER)) throw new Error(`No wrangler at ${WRANGLER}. Run "npm ci" in share-service/ first.`);
-  const port = await freePort();
+  const port = samePort || await freePort();
   const log = fs.openSync(path.join(scratch, `wrangler-${port}.log`), 'w');
   const child = spawn(WRANGLER, ['dev', '--config', config, '--env', 'test', '--ip', '127.0.0.1',
     '--port', String(port), '--inspector-port', String(await freePort()), '--persist-to', state,
@@ -122,8 +124,10 @@ async function store(origin, lockedFile, version, days) {
 
 // Builds and starts the service with the shares of the tests. `locks`
 // names each locked snapshot ({ locked, key }); `plan` gives, for each
-// share, its lock, version and days.
-async function startService(scratch, locks, plan) {
+// share, its lock, version and days. `withTool` runs `share` of the tool
+// against the first service (its origin is the argument); its result is
+// `tool`.
+async function startService(scratch, locks, plan, withTool) {
   run('worker-build', ['--release'], SERVICE);
   const assets = path.join(scratch, 'assets');
   run('cargo', ['run', '--locked', '-q', '--package', 'xtask', '--', 'view', VERSION, '--out', assets], ROOT);
@@ -134,17 +138,19 @@ async function startService(scratch, locks, plan) {
   fs.mkdirSync(state);
   const first = await start(scratch, config, state, 0);
   const shares = {};
+  let tool = null;
   try {
     for (const [name, { lock, version, days }] of Object.entries(plan)) {
       const answer = await store(first.origin, locks[lock].locked, version === 'gone' ? GONE_VERSION : VERSION, days);
       shares[name] = { id: answer.id, key: locks[lock].key, expires: answer.expires, plain: locks[lock].plain };
     }
+    tool = await withTool(first.origin);
   } finally {
     await stop(first.child);
   }
   fs.rmSync(path.join(assets, 'v', GONE_VERSION), { recursive: true });
-  const later = await start(scratch, config, state, OFFSET);
-  return { child: later.child, origin: later.origin, shares, assets };
+  const later = await start(scratch, config, state, OFFSET, Number(new URL(first.origin).port));
+  return { child: later.child, origin: later.origin, shares, assets, tool };
 }
 
 module.exports = { startService, stop, VERSION };

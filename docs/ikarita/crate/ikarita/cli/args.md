@@ -25,11 +25,11 @@ None.
 
 ## Uses
 
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/cli/args.rs:12`](../../../../../src/cli/args.rs#L12)
+- [crate `ikarita-share`](../../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:13`](../../../../../src/cli/args.rs#L13)
 - [module `ikarita::cli::listing`](listing.md) · approximate · `use` line · [`src/cli/args.rs:6`](../../../../../src/cli/args.rs#L6)
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/cli/args.rs:7`](../../../../../src/cli/args.rs#L7)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line, path in the code · [`src/cli/args.rs:7`](../../../../../src/cli/args.rs#L7)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/cli/args.rs:9`](../../../../../src/cli/args.rs#L9)
-
-Indirect: 1 more part, through the parts above.
 
 ## Used by
 
@@ -42,11 +42,15 @@ Indirect: 1 more part, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_share("crate ikarita-share · library"):::outside
   crate__ikarita__cli__args["module args"]:::this
   crate__ikarita__cli__help["module help"]
   crate__ikarita__cli__listing["module listing"]
   crate__ikarita__errors["module errors"]:::outside
   crate__ikarita__messages["module messages"]:::outside
+  crate__ikarita__cli__args -.-> crate__ikarita_model
+  crate__ikarita__cli__args -.-> crate__ikarita_share
   crate__ikarita__cli__args -.-> crate__ikarita__cli__listing
   crate__ikarita__cli__args -.-> crate__ikarita__errors
   crate__ikarita__cli__args -.-> crate__ikarita__messages

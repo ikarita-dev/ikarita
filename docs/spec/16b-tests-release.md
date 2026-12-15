@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:07:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:58:00+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -182,7 +182,17 @@ Each request sends its own `CF-Connecting-IP`, so the limits of one
 sender never stop a test. The scheduled handler runs through the path
 `/cdn-cgi/local/scheduled` of the local runtime. It runs the tests of
 [The share service](/spec/14b-share-service.md) and of
-[Sharing: the commands](/spec/14c-share-commands.md). The service runs
+[Sharing: the commands](/spec/14c-share-commands.md) (step 20: the
+tests of `share` and `unshare` run the built binary with `CI=true`, each
+with a new service, so that the limit of 5 requests a minute of
+`127.0.0.1` stops only the test of that limit; with small servers of the
+test on `localhost`: one that records each request and passes it to the
+service, so that the test sees the exact request, one that answers fixed
+bytes, and one that never answers, for the time-out of 60 seconds; a
+second assets folder with no view of this version, for `422`; and
+privacy test 3 of `14a`: the locked bytes that the service stored, opened
+with the key of the link, are the snapshot of `open --out` at the same
+moment, except `made` and `mode`). The service runs
 with `--env test`; a test moves the time of the service with
 `TEST_NOW_OFFSET` (`14b`). The test of the exact rate limit is a unit
 test of the Worker code, with a stand-in of the binding. The lock is
@@ -264,7 +274,13 @@ How it is built (step 17):
   a page of an error, only its own status at its own address; for the
   view, only lines that name the address of the API, also the request
   that the test aborts for `no-network`).
-- Left for step 20: privacy test 3 of `14a` (`share`).
+- The tool's own `share` (step 20): the global setup runs `share` of the
+  release build on the scratch copy of `example-fleet`, with a position,
+  against the first service (its two `POST`s come from `127.0.0.1`), and
+  starts the service again on the same port, so that the printed link
+  opens: `shared.spec.js` checks that it opens at its position with the
+  dates of the answer (`14c`, "Tests", 1). Privacy test 3 of `14a` is in
+  `tests/share/` (below).
 
 # The CI of the repository of ikarita
 
