@@ -59,8 +59,9 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     // 3. The old temporary folders.
     let history = History::new(&repository, run.env, run.version)?;
     history.remove_old_folders();
-    // 4. The map of now.
-    let (now, _) = map_now(&repository, run)?;
+    // 4. The map of now (the page does not show the version of the map
+    // files, so the version of the tool stands for it).
+    let (now, _) = map_now(&repository, run, run.version)?;
     // 5. The compared point, its map, the change and the ages.
     let point = history.compared_point(options.since)?;
     let status = history.uncommitted()?;

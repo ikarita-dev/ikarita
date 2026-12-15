@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:18:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:41:10+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -171,9 +171,18 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D158 | 2026-12-14 | **The release publishes to crates.io with Trusted Publishing**: the release workflow gets a short-lived token from GitHub OIDC (`permissions: id-token: write`, the action `rust-lang/crates-io-auth-action` pinned by its full commit hash). No secret token of crates.io is stored: `CARGO_REGISTRY_TOKEN` is not in the plan. |
 | D159 | 2026-12-14 | **The page of the crate `ikarita` on crates.io is `crates-io.md`**: the body of `README.md` with no front matter, because crates.io shows a front matter as a large heading. The package names it with `readme`. The check `cargo xtask readme` fails when it is not exactly `README.md` without its front matter, and `cargo xtask readme --write` writes it. `crates-io.md` has no OKF front matter. |
 | D160 | 2026-12-15 | **A replaced commit copies the committer of the commit that it replaces**: the hook gives `git commit-tree` the committer name, e-mail and date of the old commit, as it gives the author. So the new commit differs from the old one only in its tree and its signature, and the result does not depend on how long the map takes or on an identity of the hook. When git cannot write the commit again in that way, the hook does not replace it. This completes D120. |
+| D161 | 2026-12-15 | **A build from source is not a release build.** The build script of the package `ikarita` marks a release build when the folder of the package has `Cargo.toml.orig` (cargo writes it into each package; git never tracks it, `cargo xtask mark`) or when `IKARITA_RELEASE_VERSION` is the version of the package (the release workflow). A build from source writes no CI job file, never raises the version of a map, and gives a new map its version with the build part `+source`. The first release build that runs on a map with that mark gives it its own version and writes the CI job file as the first map does, when no file has its path. The tests make the binary act as a release build with `IKARITA_TEST_RELEASE_BUILD=1`. |
 
 # Notes
 
+- D161 is a decision of the lead on 2026-12-15, under the delegation of
+  the owner for this finding, after the audit of M2 (finding 6: a build
+  from source wrote a version that crates.io does not have into the CI
+  job file). The lead chose option A of three (the mark `Cargo.toml.orig`
+  of a package; a `+dev` version on `development`; a variable of the
+  release workflow alone), and added the adoption by the first release
+  build, because the owner uses a build from source in other
+  repositories.
 - D160 is a decision of the owner on 2026-12-15, after the audit of M2
   (finding 8). The owner chose option B of the audit, the lead's
   recommendation, from three options (the identity of the hook with the

@@ -8,6 +8,7 @@ mod exceptions;
 mod files;
 mod git;
 mod lines;
+mod mark;
 mod name;
 mod readme;
 #[cfg(test)]
@@ -30,6 +31,8 @@ Tasks:
           crates/model/src/name.rs (16a)
   readme  fail when crates-io.md is not README.md without its front
           matter; cargo xtask readme --write writes it (16a)
+  mark    fail when git tracks a file named Cargo.toml.orig, the mark of a
+          release build (16a, D161)
   ci      run the steps of the jobs lint and test of ci.yml (16b)";
 
 fn main() -> ExitCode {
@@ -64,6 +67,8 @@ fn main() -> ExitCode {
         "readme" => repository_root().and_then(|root| {
             readme::check(&root, &GitEnv::from_process()).map(|f| report(task, f))
         }),
+        "mark" => repository_root()
+            .and_then(|root| mark::check(&root, &GitEnv::from_process()).map(|f| report(task, f))),
         "ci" => repository_root().and_then(|root| ci::run(&root)),
         "help" | "--help" | "-h" => {
             println!("{USAGE}");

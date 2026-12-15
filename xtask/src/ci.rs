@@ -14,7 +14,7 @@ use ikarita_model::NAME;
 
 use crate::error::Error;
 use crate::git::GitEnv;
-use crate::{lines, name, readme};
+use crate::{lines, mark, name, readme};
 
 /// The folder of the target folders of `cargo package`, from the root.
 /// The packaged crates have the version of the workspace, so cargo takes
@@ -63,6 +63,7 @@ fn steps(package_target: &str) -> Vec<Step> {
         Step::Task("lines", lines::check),
         Step::Task("name", name::check),
         Step::Task("readme", readme::check),
+        Step::Task("mark", mark::check),
         cargo(&["deny", "--workspace", "check"]),
         Step::Remove(PACKAGE_TARGET),
         cargo(&[

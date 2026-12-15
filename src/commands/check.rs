@@ -7,16 +7,18 @@ use ikarita_model::NAME;
 use serde::Serialize;
 
 use super::{
-    Run, SetupAction, file_line, map_now, readme_path, readme_version_of_tree, warn_when_ignored,
+    Run, SetupAction, file_line, map_now, readme_path, readme_version_of_tree, stopped,
+    warn_when_ignored,
 };
 use crate::compare::{Group, case_aliases, groups};
 use crate::errors::ErrorMessage;
 use crate::folder::{Kind, listed};
-use crate::messages::{map_file_case, map_older, tool_older, version_unreadable};
+use crate::messages::{map_file_case, map_older};
 use crate::output::{Output, Warning, json_document};
 use crate::repository::Repository;
 use crate::setup::repair;
-use crate::version::{MapVersion, Rule, rule};
+use crate::version::MapVersion;
+use crate::version::stamp::stamp;
 
 #[derive(Serialize)]
 struct VersionPair<'a> {
@@ -68,16 +70,15 @@ pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
     let readme = readme_path();
     let map_version = readme_version_of_tree(root, &listed);
     let mut different = Vec::new();
-    match rule(map_version.as_ref(), run.version) {
-        Rule::ToolOlder { map } => return Err(tool_older(&map, run.version)),
-        Rule::Unreadable { lines } => return Err(version_unreadable(&readme, &lines)),
-        Rule::MapOlder { map } => {
-            run.output.note(map_older(&map, run.version));
-            different.push(readme.clone());
-        }
-        Rule::Same => {}
+    // A build from source keeps an older version, so for it the map is
+    // not older (11c, "The builds").
+    let stamp = stamp(map_version.as_ref(), run.version, run.release)
+        .map_err(|stop| stopped(stop, run.version))?;
+    if let Some(map) = &stamp.raised {
+        run.output.note(map_older(map, run.version));
+        different.push(readme.clone());
     }
-    let (_, files) = map_now(&repository, run)?;
+    let (_, files) = map_now(&repository, run, &stamp.version)?;
     warn_when_ignored(&repository, &files, run.output);
     let map_paths: Vec<String> = files
         .iter()

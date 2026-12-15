@@ -5,7 +5,7 @@
 use std::path::Path;
 
 use ikarita_core::{MapFile, map_folder};
-use ikarita_model::Tree;
+use ikarita_model::{Map, Tree};
 
 use crate::commands::{Run, map_of_tree};
 use crate::compare::{Action, plan};
@@ -15,11 +15,13 @@ use crate::messages::{foreign_file, map_folder_blocked, of_git, write_failed};
 use crate::repository::Repository;
 use crate::write::write;
 
-/// The map files of a run, and the action of each file of the folder.
-pub type Written = (Vec<MapFile>, Vec<(String, Action)>);
+/// The map files of a run, the action of each file of the folder, and
+/// the map.
+pub type Written = (Vec<MapFile>, Vec<(String, Action)>, Map);
 
-/// Makes the map of the tree, writes its map files into the map folder,
-/// and gives the map files and the action of each file.
+/// Makes the map of the tree with the version `stamp` (11c, "The
+/// builds"), writes its map files into the map folder, and gives the map
+/// files, the action of each file and the map.
 ///
 /// # Errors
 ///
@@ -29,8 +31,9 @@ pub fn map_into_folder(
     run: &mut Run,
     repository: &Repository,
     tree: &Tree,
+    stamp: &str,
 ) -> Result<Written, ErrorMessage> {
-    let (_, files) = map_of_tree(tree, run)?;
+    let (made, files) = map_of_tree(tree, run, stamp)?;
     let root: &Path = &repository.root;
     let folder = map_folder();
     let index_paths = repository
@@ -46,5 +49,5 @@ pub fn map_into_folder(
         run.output.warning(foreign_file(path));
     }
     write(root, &plan)?;
-    Ok((files, plan.actions))
+    Ok((files, plan.actions, made.map))
 }
