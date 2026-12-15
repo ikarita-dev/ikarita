@@ -1,0 +1,9 @@
+{
+  "name": "share-service",
+  "private": true,
+  "description": "Wrangler, the one Node.js tool of the share service: it runs the service locally for the tests and deploys it (16a).",
+  "license": "MIT OR Apache-2.0",
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}

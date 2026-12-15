@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the libraries"
 description: "Specifies the libraries of the tool and of the share service, the licences that deny.toml allows, the content of deny.toml, and the rule for a new library."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:14:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:04:50+09:00" }
 ---
 
 This file is the fourth of four files on the repository of ikarita. It
@@ -39,7 +39,15 @@ each of its licences is in the list.
   registry (`unknown-registry = "deny"`, `unknown-git = "deny"`).
 - `[advisories]`: each library with an advisory of the RustSec database
   fails: a security advisory, an unmaintained crate or an unsound crate
-  (the defaults of `cargo deny`). A yanked version is a warning.
+  (the defaults of `cargo deny`). A yanked version is a warning. One
+  advisory is ignored, with its reason (D164): RUSTSEC-2026-0543, `chrono`
+  is unmaintained. Each version of the `worker` crate depends on `chrono`;
+  the service never calls it. The ignore is reviewed at each update of
+  `worker`.
+- `[bans]`: `chrono` is denied except through `worker` (`deny = [{ crate
+  = "chrono", wrappers = ["worker"] }]`), so the ignore above can never
+  cover a new use of `chrono` (D164). A scratch dependency on `chrono` from
+  another crate makes the check fail (`bans FAILED`).
 - The check covers each crate of the workspace, also the service and
   `xtask`. Because the root `Cargo.toml` is also a package, CI runs
   `cargo deny --workspace check`; without `--workspace`, the check covers
@@ -60,13 +68,13 @@ licence of the version in `Cargo.lock` counts.
 | `sha2` | core, share, view, service | the hash of a file, a page name, the delete token, the hashes of the content policy of the local page (`12g`) | `MIT OR Apache-2.0` |
 | `flate2` 1.1 (back end `miniz_oxide`) | share (`lock`) | raw DEFLATE | `MIT OR Apache-2.0` |
 | `aes-gcm` 0.11 (features `aes`, `alloc` only) | share (`lock`) | AES-256-GCM | `Apache-2.0 OR MIT` |
-| `getrandom` | share, ikarita, service (`wasm_js`) | the key, the nonce, the token, the identifier, temporary names | `MIT OR Apache-2.0` |
+| `getrandom` | share, ikarita, service (`wasm_js`) | the key, the nonce, the token, the identifier, temporary names; in 0.4 the feature `wasm_js` alone selects the random source of the Workers runtime on `wasm32-unknown-unknown`, with no `rustflags` (the README and the CHANGELOG of 0.4.4) | `MIT OR Apache-2.0` |
 | `base64` 0.23 | share (`lock`; later also without it), service | base64url | `MIT OR Apache-2.0` |
 | `ureq`, `rustls` (provider `ring`), `rustls-platform-verifier` | ikarita | the HTTP client of `share` and `unshare` | see `14c` |
 | `rustix` (features `process`, `event`, `fs`) | exec | the process group of a run and its kill (`03e`); `poll` on the pipes, so that no thread waits after a run; the read of a small regular file with no follow and no wait (a toolchain file, a `SKILL.md` of `15`); the memory limit of the parse child on Linux (`setrlimit`, `03e`) | `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT` |
 | `signal-hook` | ikarita | the cleanup on `SIGINT`, `SIGTERM` and `SIGHUP` | `MIT OR Apache-2.0` |
 | `yaml-rust2` | ikarita | the header of a `SKILL.md` that is there (`15`), with its event parser | `MIT OR Apache-2.0` |
-| `worker`, `worker-build` | service | the Worker | `Apache-2.0` |
+| `worker` 0.9.0, `worker-build` 0.9.0 | service | the Worker (`worker-build` is a tool that CI installs with `cargo install worker-build --version 0.9.0 --locked`; it is not in `Cargo.lock`). `worker` always brings `chrono` (D164) | `Apache-2.0` |
 
 - The Wrangler reader parses JSON and JSONC with its own code (comments
   and trailing commas only, the last of two equal keys wins, the line of
@@ -81,6 +89,13 @@ licence of the version in `Cargo.lock` counts.
   source that is not crates.io, and each library with an advisory
   ([The tests and the release](/spec/16b-tests-release.md)). A licence
   that is not in the list needs a decision of the owner.
+- The Node.js packages of the share service: `wrangler` 4.173.1
+  (`MIT OR Apache-2.0`), pinned in `share-service/package.json` and
+  `package-lock.json`, with what it brings: `miniflare` (`MIT`),
+  `workerd` (`Apache-2.0`) and `esbuild` (`MIT`). `worker-build` itself
+  downloads `esbuild` and, when the computer has no `wasm-bindgen` of the
+  version of `Cargo.lock`, `wasm-bindgen`, into the cache folder of the
+  user; that is the build, not a test.
 - **No library inside the page** (D91). The view has no outside script,
   no outside style and no package of npm. The Node.js packages of the
   repository (`wrangler`, Playwright) are tools of the tests and of the
@@ -92,6 +107,7 @@ licence of the version in `Cargo.lock` counts.
 | --- | --- |
 | D63, D65 | The allowed licences |
 | D91 | The libraries (no library inside the page) |
+| D164 | deny.toml (the ignore of RUSTSEC-2026-0543 and the ban of `chrono`) |
 
 # Related
 

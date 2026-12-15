@@ -144,8 +144,8 @@ jobs:
       - run: cargo build --locked --package ikarita
       - run: target/debug/ikarita check
 
-  # The tests of the page (16b, "The page"; 12g): the pages come from the
-  # release build of this commit; Playwright, pinned in
+  # The tests of the page (16b, "The page"; 12g; 14e): the pages come from
+  # the release build of this commit; Playwright, pinned in
   # tests/browser/package-lock.json, runs them in Chromium, Firefox and
   # WebKit. The browsers are installed in a step before the tests, so no
   # test downloads a browser. Go is for the readers of the examples.
@@ -166,6 +166,13 @@ jobs:
         with:
           node-version-file: .node-version
       - run: cargo build --release --locked
+      # The shared page runs against the share service in wrangler dev
+      # (14e): worker-build builds the Worker, wrangler is pinned in
+      # share-service/package-lock.json.
+      - name: Install worker-build
+        run: cargo install worker-build --version 0.9.0 --locked
+      - run: npm ci
+        working-directory: share-service
       - run: npm ci
         working-directory: tests/browser
       - name: Install the three browsers of Playwright
@@ -173,3 +180,78 @@ jobs:
         working-directory: tests/browser
       - run: npm test
         working-directory: tests/browser
+
+  # The share service (16b, "The share service"): the unit tests of the
+  # Worker code (natively, with a stand-in of the runtime), the build of
+  # the Worker with worker-build, and the tests of 14b against wrangler dev
+  # in local mode (no Cloudflare account; tests/share.rs, test = false).
+  service:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust of rust-toolchain.toml
+        run: rustup toolchain install
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      - name: Install worker-build
+        run: cargo install worker-build --version 0.9.0 --locked
+      - run: npm ci
+        working-directory: share-service
+      - run: cargo test --locked -p ikarita-share-service
+      - name: Build the Worker
+        run: worker-build --release
+        working-directory: share-service
+      - run: cargo test --locked --test share
+
+  # The views of the share service never change (D84, 16b): each folder of
+  # share-service/assets/v/ that this push or pull request adds is the view
+  # that this build makes; each folder that existed before keeps the bytes
+  # of the commit that added it, and is never removed.
+  view:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install the Rust of rust-toolchain.toml
+        run: rustup toolchain install
+      - name: Check the views
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          views=share-service/assets/v
+          # The commit before the push or the pull request; none for a new
+          # branch: then each folder counts as one that existed before.
+          if [ -z "${BASE:-}" ] || ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+            BASE=""
+          fi
+          failed=0
+          if [ -n "$BASE" ]; then
+            for old in $(git ls-tree --name-only "$BASE" "$views/" 2>/dev/null); do
+              if [ ! -d "$old" ]; then
+                echo "$old was removed: a view is never removed (D84)"
+                failed=1
+              fi
+            done
+          fi
+          for folder in "$views"/*/; do
+            [ -d "$folder" ] || continue
+            version=$(basename "$folder")
+            if [ -n "$BASE" ] && ! git cat-file -e "$BASE:$views/$version" 2>/dev/null; then
+              cargo xtask view --check "$version" || failed=1
+            else
+              added=$(git log --diff-filter=A --format=%H -- "$views/$version" | tail -n 1)
+              if ! git diff --quiet "$added" HEAD -- "$views/$version"; then
+                echo "$views/$version changed after $added: a view never changes (D84)"
+                failed=1
+              fi
+            fi
+          done
+          exit "$failed"

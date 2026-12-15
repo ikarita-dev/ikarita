@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:04:38+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -174,9 +174,19 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D161 | 2026-12-15 | **A build from source is not a release build.** The build script of the package `ikarita` marks a release build when the folder of the package has `Cargo.toml.orig` (cargo writes it into each package; git never tracks it, `cargo xtask mark`) or when `IKARITA_RELEASE_VERSION` is the version of the package (the release workflow). A build from source writes no CI job file, never raises the version of a map, and gives a new map its version with the build part `+source`. The first release build that runs on a map with that mark gives it its own version and writes the CI job file as the first map does, when no file has its path. The tests make the binary act as a release build with `IKARITA_TEST_RELEASE_BUILD=1`. |
 | D162 | 2026-12-15 | **The limits of the page are set again after the full page exists (slice 17c)**: the page of `example-fleet` is at most 450 KB and the script (the style and the script together, as 12g measures them, with no minification) at most 150 KB; the speed limits do not change. The fields that the page never reads are removed from the snapshot (14a, "The map data in the snapshot"). |
 | D163 | 2026-12-15 | **The parse in a child process is step 22 of the build**, after step 18 and before step 19 (the share service): it amends D152, so the build order has 22 steps. **A budget of paths for each Rust file** (issue 02, option 3): over the budget, the reader keeps no more paths of that file, and the map gets an entry that says so, as for the budget of the patterns; the child process is the last safety. **When a child stops** (a crash, a stack overflow, its memory or time limit), only the files that it was parsing are lost: they get the entry `files too large or too deeply nested to read`, and the map goes on; the run never stops for one hostile file. |
+| D164 | 2026-12-15 | **The share service keeps the `worker` crate, and `cargo deny` ignores one advisory, only on that path.** `worker` (every version, 0.9.0 included) always depends on `chrono`, which RustSec marks as unmaintained (RUSTSEC-2026-0543), and 16d makes each advisory fail. `deny.toml` ignores that one advisory, with its reason (chrono comes only through the `worker` crate of the share service; the service never calls it; unmaintained, not a vulnerability; review at each update of `worker`), and a `[bans]` rule denies `chrono` except through `worker`, so the ignore can never cover a new use of chrono. |
 
 # Notes
 
+- D164 is a decision of the lead on 2026-12-15, under the delegation of
+  the owner, at step 19. The worker of the step found the conflict before
+  it wrote the service: the `worker` crate that D86 and 14b name, and the
+  rule of 16d that fails each crate with an advisory. The lead chose
+  option A of three (a scoped ignore; a Worker without the `worker` crate,
+  with `wasm-bindgen` and its own JS entry; a Worker in JS, against D86)
+  and made it strict with the ban. The worker proved the ban: a scratch
+  dependency on chrono from `ikarita-model` makes `cargo deny --workspace
+  check` fail with `bans FAILED` (the probe was not committed).
 - D163 is a decision of the lead on 2026-12-15, under the delegation of
   the owner, to settle issues 01 and 02 before step 19. The lead chose
   option 3 of issue 02 (a budget and the child process) from three

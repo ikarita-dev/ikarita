@@ -1,0 +1,224 @@
+// The tests of the shared page (14e, "Tests", 1 to 5) against the local
+// share service (`wrangler dev`), in Chromium, Firefox and WebKit: a link
+// opens at its position, the line with the dates of the answer, each
+// message, the HTML of a snapshot drawn as text, the content policy, the
+// headers and the requests of each page, and Copy position.
+
+const fs = require('node:fs');
+const { test, expect } = require('@playwright/test');
+const { shown } = require('../support/page');
+const { IMAGE, SCRIPT } = require('../support/hostile');
+
+// The service runs on localhost: the page needs its network.
+test.use({ offline: false });
+
+const service = () => JSON.parse(process.env.PAGE_TESTS_SERVICE);
+const share = (name) => service().shares[name];
+const link = (name, after = null) => {
+  const { id, key } = share(name);
+  const hash = after === null ? `k=${key}` : after;
+  return `${service().origin}/s/${id}#${hash}`;
+};
+
+// The messages of 14e, "The messages".
+const MESSAGES = {
+  'no-key': 'This link is not complete: the key after # is missing, so the map cannot be opened. Ask the person who shared it for the complete link.',
+  'wrong-key': 'This link is not correct: its key does not open this map, or the data is damaged. Ask the person who shared it for the complete link.',
+  'not-found': 'This shared map does not exist. Its link may have stopped, or the person who shared it deleted it.',
+  stopped: (date) => `This shared link stopped on ${date} UTC. The person who shared it can share the map again.`,
+  'no-feature': 'This browser cannot open a shared map. It needs the Web Crypto API and DecompressionStream with deflate-raw: Chrome or Edge 103, Firefox 113, Safari 16.4, or a newer version.',
+  'no-network': 'The map could not be loaded. Check the network, then load the page again.',
+  'service-error': 'The share service had an error. Load the page again later.',
+  'unknown-format': 'This map has a format that this page does not know. Load the page again; if the message stays, report it.',
+};
+
+// The one message of the console that is allowed, only in Firefox (16b).
+const FIREFOX_STREAM_NOTE = /^\[JavaScript Warning: "The execution of microtasks on this page was reordered to avoid unsafe execution\." \{file: "[^"]*" line: 0\}\]$/;
+
+let sender = 0;
+
+// Records each error of the script, each message of the console, each
+// request to another origin, each dialog and each violation of the
+// content policy (14e, "Tests", 3 and 4). Each test reads with its own
+// address, so the limit of reads of one sender never stops a test.
+async function watch(page) {
+  const problems = [];
+  const origin = service().origin;
+  const firefox = page.context().browser().browserType().name() === 'firefox';
+  sender += 1;
+  await page.setExtraHTTPHeaders({ 'CF-Connecting-IP': `10.8.${process.pid % 250}.${sender % 250}` });
+  page.on('pageerror', (error) => problems.push(`error of the script: ${error.message}`));
+  page.on('console', (message) => {
+    if (!(firefox && message.type() === 'warning' && FIREFOX_STREAM_NOTE.test(message.text()))) {
+      const at = message.location() && message.location().url;
+      problems.push(`console ${message.type()}: ${message.text()}${at ? ` (at ${at})` : ''}`);
+    }
+  });
+  page.on('dialog', (dialog) => { problems.push(`dialog: ${dialog.message()}`); dialog.dismiss(); });
+  page.on('request', (request) => {
+    if (!request.url().startsWith(`${origin}/`)) problems.push(`request to ${request.url()}`);
+  });
+  await page.addInitScript(() => {
+    document.addEventListener('securitypolicyviolation', (event) => {
+      window.__violations = (window.__violations || []).concat(`${event.violatedDirective} ${event.blockedURI}`);
+    });
+  });
+  return async () => {
+    const violations = await page.evaluate(() => window.__violations || []).catch(() => []);
+    return problems.concat(violations.map((text) => `violation of the content policy: ${text}`));
+  };
+}
+
+// Opens a shared link and waits for the map.
+async function openMap(page, url) {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(url);
+  await page.locator('#map .box').first().waitFor();
+}
+
+// The heading and the message of the page of an error.
+async function expectMessage(page, message) {
+  await expect(page.locator('.stage .error h1')).toHaveText('The map cannot be opened');
+  await expect(page.locator('.stage .error p')).toHaveText(message);
+}
+
+const minute = (text) => `${text.slice(0, 10)} ${text.slice(11, 16)} UTC`;
+
+test('a link opens at its position, with the line of a shared page', async ({ page }) => {
+  const problems = await watch(page);
+  const snapshot = JSON.parse(fs.readFileSync(share('fleet').plain, 'utf8'));
+  const open = snapshot.levels.find((level) => level.open !== null).open;
+  const position = `view=impact&open=${open}`;
+  await openMap(page, link('fleet', `k=${share('fleet').key}&${position}`));
+  const now = await shown(page);
+  expect([now.view, now.open]).toEqual(['impact', open]);
+  expect(now.hash.startsWith(`k=${share('fleet').key}&`)).toBe(true);
+  let commit = snapshot.commit ? `commit ${snapshot.commit.id.slice(0, 7)}` : 'no commit yet';
+  if (snapshot.commit && snapshot.uncommitted) commit += ', with changes that are not committed';
+  await expect(page.locator('#note .snapshot')).toHaveText(
+    `Shared snapshot · ${commit} · made ${minute(snapshot.made)} · this link stops on ${minute(share('fleet').expires)}`,
+  );
+  // Home is only the key, and stays home after a reload.
+  await page.click('#home');
+  expect((await shown(page)).hash).toBe(`k=${share('fleet').key}`);
+  await page.reload();
+  await page.locator('#map .box').first().waitFor();
+  expect(await shown(page)).toMatchObject({ view: 'structure', sel: null, hash: `k=${share('fleet').key}` });
+  expect(await problems()).toEqual([]);
+});
+
+for (const works of [true, false]) {
+  test(`Copy position in a shared page ${works ? 'copies the full link' : 'shows it when the browser refuses'}`, async ({ page }) => {
+    const problems = await watch(page);
+    await page.addInitScript((ok) => {
+      const writeText = (text) => {
+        window.__copied = text;
+        return ok ? Promise.resolve() : Promise.reject(new Error('refused'));
+      };
+      Object.defineProperty(Navigator.prototype, 'clipboard', { configurable: true, get: () => ({ writeText }) });
+    }, works);
+    const full = link('fleet', `k=${share('fleet').key}&view=change`);
+    await openMap(page, full);
+    await page.click('#copy');
+    expect(await page.evaluate(() => window.__copied)).toBe(full);
+    if (works) await expect(page.locator('#tip')).toHaveText('Link copied. Each person who has this link can open the map.');
+    else await expect(page.locator('#tip')).toHaveText(`The browser did not copy the link. Copy it from here.${full}`);
+    expect(await problems()).toEqual([]);
+  });
+}
+
+test('the HTML of a snapshot is drawn as text', async ({ page }) => {
+  const problems = await watch(page);
+  await openMap(page, link('hostile'));
+  const box = page.locator('#map .box').first();
+  await box.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#map .box.selected')).toHaveCount(1);
+  const found = await page.evaluate(() => ({
+    images: document.querySelectorAll('img').length,
+    scripts: [...document.querySelectorAll('script')].map((script) => script.getAttribute('src')),
+    handlers: [...document.querySelectorAll('*')].filter((node) => [...node.attributes].some((a) => a.name.startsWith('on'))).length,
+    text: document.body.textContent,
+  }));
+  expect(found.images).toBe(0);
+  expect(found.scripts.every((src) => src && src.startsWith('/v/'))).toBe(true);
+  expect(found.scripts).toHaveLength(2);
+  expect(found.handlers).toBe(0);
+  expect(found.text).toContain(IMAGE);
+  expect(found.text).toContain(SCRIPT);
+  expect(await problems()).toEqual([]);
+});
+
+test('each message of a shared page', async ({ page }) => {
+  const problems = await watch(page);
+  const api = `${service().origin}/api/v1/shares/${share('fleet').id}`;
+  const cases = [
+    ['no-key', link('fleet', 'view=change'), null],
+    ['wrong-key', link('fleet', 'k=short'), null],
+    ['wrong-key', link('fleet', 'k=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8'), null],
+    ['unknown-format', link('unknown'), null],
+    ['not-found', link('fleet'), (route) => route.fulfill({ status: 404, contentType: 'application/json', body: '{"error":{"code":"not-found","message":"x"}}' })],
+    ['stopped', link('fleet'), (route) => route.fulfill({ status: 410, contentType: 'application/json', body: '{"error":{"code":"stopped","message":"x","expires":"2027-01-12T08:15:42Z"}}' })],
+    ['service-error', link('fleet'), (route) => route.fulfill({ status: 500, contentType: 'application/json', body: '{"error":{"code":"server-error","message":"x"}}' })],
+    ['no-network', link('fleet'), (route) => route.abort('failed')],
+  ];
+  for (const [name, url, answer] of cases) {
+    await page.unrouteAll();
+    if (answer) await page.route(api, answer);
+    await page.goto('about:blank');
+    await page.goto(url);
+    await expectMessage(page, name === 'stopped' ? MESSAGES.stopped('2027-01-12') : MESSAGES[name]);
+    // The bar keeps the name and the ground; the aside stays.
+    await expect(page.locator('#views')).toBeHidden();
+    await expect(page.locator('#aside')).toBeVisible();
+  }
+  // The browser writes one line for each answer of the API that is not
+  // 2xx, and for the request that the test aborts (no-network): each names
+  // the address of the API. No other line is allowed.
+  expect((await problems()).filter((text) => !(text.startsWith('console ') && text.includes(api)))).toEqual([]);
+});
+
+test('a browser with no DecompressionStream shows no-feature', async ({ page }) => {
+  const problems = await watch(page);
+  await page.addInitScript(() => { delete window.DecompressionStream; });
+  await page.goto(link('fleet'));
+  await expectMessage(page, MESSAGES['no-feature']);
+  expect(await problems()).toEqual([]);
+});
+
+// Each page of the service: its status, its headers, no cookie, no request
+// to another origin and no violation of the content policy (14e, "Tests",
+// 3 and 4); the pages of an error have the words of the view.
+const PAGES = [
+  ['the view', () => link('fleet'), 200, null],
+  ['the home page', () => `${service().origin}/`, 200, null],
+  ['the page not-found', () => `${service().origin}/s/AAAAAAAAAAAAAAAAAAAAAA`, 404, () => MESSAGES['not-found']],
+  // A share of one day for each browser: the first read of an expired
+  // share deletes it.
+  ['the page stopped', (browser) => link(`expired-${browser}`), 410, (browser) => MESSAGES.stopped(share(`expired-${browser}`).expires.slice(0, 10))],
+  ['the page service-error', () => link('gone'), 500, () => MESSAGES['service-error']],
+];
+for (const [name, url, status, message] of PAGES) {
+  test(`${name} has the headers of 14e and no violation`, async ({ page, browserName }) => {
+    const problems = await watch(page);
+    const answer = await page.goto(url(browserName));
+    expect(answer.status()).toBe(status);
+    const headers = answer.headers();
+    expect(headers['content-security-policy']).toBe("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'");
+    expect(headers['referrer-policy']).toBe('no-referrer');
+    expect(headers['x-content-type-options']).toBe('nosniff');
+    expect(headers['cross-origin-opener-policy']).toBe('same-origin');
+    expect(headers['cross-origin-embedder-policy']).toBe('require-corp');
+    expect(headers['set-cookie']).toBeUndefined();
+    if (status === 200 && name === 'the view') await page.locator('#map .box').first().waitFor();
+    if (message) await expectMessage(page, message(browserName));
+    // The switch of the ground works on each page.
+    await page.click('#ground [data-ground="paper"]');
+    await expect(page.locator('html')).toHaveAttribute('data-ground', 'paper');
+    // A page of an error has its status by design (14b); the one line of
+    // the browser about that status of this page is not a defect.
+    const note = (text) => status !== 200 && text.startsWith('console error: Failed to load resource: ')
+      && text.includes(`${status}`) && text.endsWith(`(at ${url(browserName)})`);
+    expect((await problems()).filter((text) => !note(text))).toEqual([]);
+  });
+}

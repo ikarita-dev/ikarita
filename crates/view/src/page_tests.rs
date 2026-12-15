@@ -101,7 +101,9 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
 #[test]
 fn the_page_starts_at_the_position_of_the_address_else_at_start() {
     let code = script("0.1.0");
-    assert!(code.contains("readText(text === null ? data.start : text)"));
+    assert!(code.contains("readText(text === null ? start : text)"));
+    // A shared page starts at the position of the address only (12f).
+    assert!(code.contains("const start = data.mode === 'shared' ? '' : data.start;"));
     assert!(code.contains("const href = window.location.href;"));
     assert!(code.contains("href.includes('#')"));
     assert!(!code.contains("view: 'structure', open: data.homeOpen, sel: null };\n  draw"));

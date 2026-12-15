@@ -26,7 +26,8 @@ The doc comment:
 > differ, `ground.js`, and the style and the script in files of at most
 > 350 lines, joined here in one fixed order at build time. This crate
 > gives the local page of `open`: one file with everything inline (12a),
-> with a content policy that allows only its own inline blocks (12g).
+> with a content policy that allows only its own inline blocks (12g),
+> and the four files of the view of the share service (`service`).
 
 ## Entry points and pages
 
@@ -39,7 +40,7 @@ None.
 ## Used by
 
 - [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:57`](../../../Cargo.toml#L57)
-- [crate `xtask`](xtask.md) · exact · Cargo dependency · [`xtask/Cargo.toml:13`](../../../xtask/Cargo.toml#L13)
+- [crate `xtask`](xtask.md) · exact · Cargo dependency, and 2 relations of parts inside · [`xtask/Cargo.toml:13`](../../../xtask/Cargo.toml#L13)
 
 ## Neighbours
 
@@ -57,13 +58,17 @@ flowchart TB
 
 ## Inside
 
-This level has 1 part inside, 0 related parts outside and 0 relations.
+This level has 2 parts inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
+  crate__xtask("crate xtask · binary"):::outside
   subgraph crate__ikarita_view ["crate ikarita-view · library"]
     crate__ikarita_view__policy["module policy"]
+    crate__ikarita_view__service["module service"]
   end
+  crate__xtask -.-> crate__ikarita_view__service
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
@@ -71,3 +76,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-view::policy`](ikarita-view/policy.md) · The content policy of the local page (12g, "The content policy"): a `<meta http-equiv="Content-Security-Policy">` that allows no outside source, and only the inline script and style blocks of the page, each by the SHA-256 hash of its exact text. · uses 0, used by 0
+- [module `ikarita-view::service`](ikarita-view/service.md) · The view of the share service (16a, "The view"; 14b, "The views"): four files at `/v/<version>/`, with no inline script and no inline style, so that the content policy of the service needs no hash (14e). · uses 0, used by 1

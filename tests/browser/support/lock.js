@@ -32,13 +32,13 @@ function plainOfPage(file) {
   return `${page.slice(start, page.indexOf('</script>', start)).replaceAll('\\u003c', '<')}\n`;
 }
 
-// Locks the snapshot of a page with the lock of the tool (the share crate
-// with its feature `lock`, through its example `lock`). Gives the files of
-// the plain text and of the locked bytes, and the key text.
-function lockWithTool(page, scratch) {
-  const plain = path.join(scratch, 'lock-plain.json');
-  const locked = path.join(scratch, 'lock-locked.bin');
-  fs.writeFileSync(plain, plainOfPage(page));
+// Locks a plain text with the lock of the tool (the share crate with its
+// feature `lock`, through its example `lock`). Gives the files of the
+// plain text and of the locked bytes, and the key text.
+function lockPlain(text, scratch, name) {
+  const plain = path.join(scratch, `${name}-plain.json`);
+  const locked = path.join(scratch, `${name}-locked.bin`);
+  fs.writeFileSync(plain, text);
   const ran = spawnSync('cargo', ['run', '--locked', '-q', '--package', `${NAME}-share`, '--features', 'lock',
     '--example', 'lock', '--', locked], {
     cwd: ROOT, input: fs.readFileSync(plain), encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'],
@@ -47,9 +47,14 @@ function lockWithTool(page, scratch) {
   return { plain, locked, key: ran.stdout.trim() };
 }
 
+// Locks the snapshot of a page with the lock of the tool.
+function lockWithTool(page, scratch) {
+  return lockPlain(plainOfPage(page), scratch, 'lock');
+}
+
 // The snapshot of example-fleet that the global setup locked.
 function fleetLocked() {
   return JSON.parse(process.env.PAGE_TESTS_LOCKED);
 }
 
-module.exports = { testPageUrl, vector, hexBytes, lockWithTool, fleetLocked };
+module.exports = { testPageUrl, vector, hexBytes, plainOfPage, lockPlain, lockWithTool, fleetLocked };

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Copy position in a shared page, the safety rules of the view and the headers, and the home page and error pages of the share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:06:15+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -34,7 +34,7 @@ are in [The share service](/spec/14b-share-service.md).
 3. It reads `k` from the part after `#`. When `k` is missing, it shows
    `no-key`. When `k` is not 43 characters of base64url, it shows
    `wrong-key`.
-4. It reads the identifier from the path, and sends
+4. It reads the identifier from the path (its last segment), and sends
    `fetch("/api/v1/shares/<identifier>", { cache: "no-store", credentials: "omit" })`.
    `404` gives `not-found`, `410` gives `stopped` (with the date of
    `expires` of the JSON error, as `YYYY-MM-DD` in UTC, the same form as
@@ -126,10 +126,17 @@ Referrer-Policy: no-referrer
 X-Content-Type-Options: nosniff
 Strict-Transport-Security: max-age=63072000; includeSubDomains
 Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
 Cross-Origin-Resource-Policy: same-origin
 ```
 
-The view, the home page and the error pages also have:
+`Cross-Origin-Embedder-Policy` goes with `Cross-Origin-Opener-Policy`:
+each file of a page is of the same origin, so the page is isolated, and
+WebKit writes no console note that it is not (found at step 19).
+
+The view, the home page and the error pages also have the content policy
+below. The service sends it with each answer, so that one rule sets it in
+one place:
 
 ```text
 Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'
@@ -151,6 +158,17 @@ third party.
 | `/v/<v>/<file>` | `public, max-age=31536000, immutable` |
 | `/`, `/site/<file>` | `public, max-age=3600` |
 
+# The script of the view in a shared page
+
+The view of the service has no data block, so the joined script of the
+view (the same in the local page, D84) starts the shared page when the
+page has no data block (`js/shared.js`). It keeps the item `k=<key>` and
+writes it first after `#` at each move
+([The position](/spec/12f-page-position-keys.md)); the line of the page
+uses the header `Ikarita-Expires` of the answer of step 4. A local page
+always has its data block, and its content policy has no `connect-src`,
+so the one `fetch` of the view never runs in a local page.
+
 # The pages of the service
 
 Each page of the service has the bar, the aside and the stage (D103):
@@ -171,14 +189,34 @@ links to `/`. In the view of a share, "ikarita" goes home in the map
 - **The error pages** `not-found`, `stopped` and `service-error` have the
   heading `The map cannot be opened` and the message of "The messages".
   The aside has one link: `What is ikarita?` to `/`.
+- The sources are in `share-service/site/` with the token `{{NAME}}` and
+  the token `{{LICENCE}}` (the licence line of the page, as in the view).
+  `cargo xtask view` writes `assets/site/`: each page; `site.css`, which
+  is the joined style of the view and then the rules of
+  `share-service/site/site.css` (so the bar, the aside, the stage and the
+  page of an error look the same as in the view); and `site.js`, which is
+  the licence comment line, the line of the ground of
+  [The grounds](/spec/12g-page-grounds-tests.md) and the switch of the
+  ground, which waits for `DOMContentLoaded`.
+- The home page has the sections `What ikarita is`, `Install`, `This
+  service cannot read a shared map` (with the report line), `What
+  Cloudflare records`, `How long a link lives` and `The licence`.
 
 # Tests
 
 1. The shared page with Playwright in Chromium, Firefox and WebKit, on
-   each push, against the local service (`wrangler dev`); Safari by hand
+   each push, against the local service (`wrangler dev`;
+   `tests/browser/specs/shared.spec.js`); Safari by hand
    before each release ([The tests and the release](/spec/16b-tests-release.md)): a link opens at its position; the line
    shows the dates of the answer; each message of "The messages"; a page
    with no `DecompressionStream` (the test removes it) shows `no-feature`.
+   `no-key`, `wrong-key` and `unknown-format` come from real shares and
+   links; `not-found`, `stopped`, `service-error` and `no-network` of the
+   view come from answers of the API that the test gives in place of the
+   service (or aborts). The pages `not-found`, `stopped` and
+   `service-error` of the service come from the real service: the global
+   setup stores the shares with the time offset 0, removes the view of
+   one version, and starts the service again two days later.
 2. The page draws a snapshot whose labels, descriptions and facts hold
    `<img src=x onerror=alert(1)>` and `<script>` as text, and no element
    other than those of the view is made.

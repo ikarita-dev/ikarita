@@ -18,21 +18,31 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - calls over the network
 - calls through a trait
+- cron triggers
+  - [`share-service/wrangler.toml:44`](../../share-service/wrangler.toml#L44)
 - entry points of frameworks with no pattern
 - external services and databases outside Cloudflare
+- other Wrangler bindings
+  - [`share-service/wrangler.toml:16`](../../share-service/wrangler.toml#L16)
+  - [`share-service/wrangler.toml:28`](../../share-service/wrangler.toml#L28)
+  - [`share-service/wrangler.toml:70`](../../share-service/wrangler.toml#L70)
+- routes of worker::Router
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
+- variables and secrets of a Worker
+  - [`share-service/wrangler.toml:54`](../../share-service/wrangler.toml#L54)
+  - [`share-service/wrangler.toml:62`](../../share-service/wrangler.toml#L62)
 - which Rust code a cfg condition or a feature turns off
 
 ## Descriptions
 
-0 of 256 parts have no description in the code.
+0 of 269 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 
 ## Level 1
 
-Level 1 has 12 parts and 20 relations.
+Level 1 has 13 parts and 21 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -41,7 +51,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [crate `ikarita`](crate/ikarita.md) · library, binary · The map of your code: an always-current graphic view of the architecture of a Rust or Go repository. · uses 9, used by 0
-- [crate `ikarita-share-service`](crate/ikarita-share-service.md) · library · The share service: one Cloudflare Worker that stores and serves locked snapshots. · uses 1, used by 0
+- [crate `ikarita-share-service`](crate/ikarita-share-service.md) · Worker · The share service: one Cloudflare Worker that stores and serves locked snapshots. · uses 2, used by 0
 - [crate `xtask`](crate/xtask.md) · binary · The tasks of the repository. · uses 2, used by 0
 
 ### Row 2
@@ -64,3 +74,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 5
 
 - [crate `ikarita-model`](crate/ikarita-model.md) · library · The map data, its JSON form, the stable names and the types of the reader boundary. · uses 0, used by 9
+
+### Row 6
+
+- [R2 bucket `ikarita-shares`](data-store/r2-ikarita-shares.md) · R2 bucket: binding `SHARES`, bucket name `ikarita-shares`. · uses 0, used by 1

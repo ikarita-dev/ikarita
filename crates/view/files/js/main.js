@@ -173,7 +173,9 @@ function startMap(data) {
     const text = addressText();
     // The second event of one move, after the page wrote the address.
     if (!first && text === canonical(state, data.homeOpen)) return;
-    const { position, notices } = resolvePosition(readText(text === null ? data.start : text), map);
+    // A shared page starts at the position of the address only (12f).
+    const start = data.mode === 'shared' ? '' : data.start;
+    const { position, notices } = resolvePosition(readText(text === null ? start : text), map);
     go(position, { notices, replace: true, first });
   }
 
@@ -241,6 +243,11 @@ function startMap(data) {
 }
 
 startGround();
-const data = readData();
-if (data === null) showError('The data in this page cannot be read. Run "{{NAME}} open" again.');
-else startMap(data);
+// The view of the share service has no data block (16a): it is a shared
+// page (14e).
+if (document.getElementById('{{NAME}}-data') === null) startShared();
+else {
+  const data = readData();
+  if (data === null) showError('The data in this page cannot be read. Run "{{NAME}} open" again.');
+  else startMap(data);
+}

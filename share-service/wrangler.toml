@@ -1,0 +1,83 @@
+# The share service (14b, 14f, 16a): one Worker in Rust, built with
+# worker-build, with the bucket SHARES, the assets ASSETS, three rate
+# limiting bindings and one cron trigger. No account, no route and no
+# domain are in this file: the operator of a service adds them for its own
+# deploy (14f, "Hosting your own service"). The tests run it only with
+# `wrangler dev` in local mode (16b).
+name = "ikarita-share"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-12-01"
+
+[build]
+command = "worker-build --release"
+
+# Each request goes through the Worker, which sets each header in one
+# place; the assets never redirect or drop `.html` from a path (14b).
+[assets]
+directory = "assets"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+
+[[r2_buckets]]
+binding = "SHARES"
+bucket_name = "ikarita-shares"
+
+# The limits of requests (14b, "The limit of requests"). A namespace_id is
+# a number that the operator chooses, unique in its account.
+[[ratelimits]]
+name = "POST_LIMIT"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+[[ratelimits]]
+name = "READ_LIMIT"
+namespace_id = "1002"
+simple = { limit = 120, period = 60 }
+
+[[ratelimits]]
+name = "ALL_POSTS"
+namespace_id = "1003"
+simple = { limit = 300, period = 60 }
+
+# Each day at 03:17 UTC: guard 2 of the expiry (14b).
+[triggers]
+crons = ["17 3 * * *"]
+
+# No Workers logs of Cloudflare (14f, "The log").
+[observability]
+enabled = false
+
+# The address of the report line of the home page (14f, "Abuse"). Empty
+# here, so the home page shows no report line: the operator of a service
+# sets its own address for its own deploy, as it adds its own domain.
+[vars]
+REPORT_ADDRESS = ""
+
+# The tests (16b): the same service with the time offset TEST_NOW_OFFSET,
+# which only this section sets. Wrangler does not give the bindings and the
+# variables to an environment, so they are written again here.
+[env.test]
+
+[env.test.vars]
+REPORT_ADDRESS = "report@share.example"
+TEST_NOW_OFFSET = "0"
+
+[[env.test.r2_buckets]]
+binding = "SHARES"
+bucket_name = "ikarita-shares"
+
+[[env.test.ratelimits]]
+name = "POST_LIMIT"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+[[env.test.ratelimits]]
+name = "READ_LIMIT"
+namespace_id = "1002"
+simple = { limit = 120, period = 60 }
+
+[[env.test.ratelimits]]
+name = "ALL_POSTS"
+namespace_id = "1003"
+simple = { limit = 300, period = 60 }

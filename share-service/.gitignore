@@ -1,0 +1,5 @@
+# The output of worker-build, the packages of npm and the local state of
+# wrangler.
+/build/
+/node_modules/
+/.wrangler/

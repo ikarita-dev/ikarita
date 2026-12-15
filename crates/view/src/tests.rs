@@ -88,6 +88,14 @@ fn the_script_never_writes_html_and_never_sets_a_style_attribute() {
 #[test]
 fn the_page_holds_everything_and_uses_no_network() {
     let page = page();
+    // The one fetch of the view is the one of a shared page (14e, step 4):
+    // it runs only in the view of the share service, which has no data
+    // block, and the content policy of the local page has no
+    // `connect-src`, so a local page can never send it.
+    let shared_fetch = "await fetch(`${SHARES_ROUTE}${id}`";
+    assert_eq!(page.matches("fetch(").count(), 1);
+    assert!(page.contains(shared_fetch));
+    let page = page.replace(shared_fetch, "");
     let lower = page.to_ascii_lowercase();
     for forbidden in [
         " src=",

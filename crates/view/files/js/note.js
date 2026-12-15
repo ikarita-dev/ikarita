@@ -1,5 +1,5 @@
 // The note under the bar (12a, "The note"): the line of a snapshot in
-// the mode `file`, the summary of the change view with the words of the
+// the modes `file` and `shared`, the summary of the change view with the words of the
 // compared point, and the help of the impact view. It is hidden when it
 // has no item.
 
@@ -8,16 +8,19 @@ function utcMinute(text) {
   return `${text.slice(0, 10)} ${text.slice(11, 16)} UTC`;
 }
 
-// The line of a snapshot (14e, D89).
+// The line of a snapshot (14e, D89): in a shared page with the stop date
+// of the answer of the service.
 function snapshotLine(data) {
   let commit = 'no commit yet';
   if (data.commit) {
     commit = `commit ${data.commit.id.slice(0, 7)}`;
     if (data.uncommitted) commit += ', with changes that are not committed';
   }
+  const shared = data.mode === 'shared';
+  const stops = shared && data.stops ? ` · this link stops on ${utcMinute(data.stops)}` : '';
   return element('span', 'snapshot', [
-    element('strong', null, 'Snapshot'),
-    ` · ${commit} · made ${utcMinute(data.made)}`,
+    element('strong', null, shared ? 'Shared snapshot' : 'Snapshot'),
+    ` · ${commit} · made ${utcMinute(data.made)}${stops}`,
   ]);
 }
 
@@ -41,7 +44,7 @@ function changeSummary(data, levelChange) {
 // notices of a position that the page changed (12f).
 function showNote(node, data, change, state, notices) {
   node.replaceChildren();
-  if (data.mode === 'file') append(node, snapshotLine(data));
+  if (data.mode === 'file' || data.mode === 'shared') append(node, snapshotLine(data));
   if (state.view === 'change') {
     append(node, changeSummary(data, change ? change.level(state.open) : null));
   }

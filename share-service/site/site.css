@@ -1,0 +1,24 @@
+/* The pages of the share service (14e, "The pages of the service"): the
+   style of the view, then these rules for the home page and the aside. */
+.site-gap { flex: 1; }
+.site-nav { display: flex; flex-direction: column; padding: 0 6px; }
+.site-nav a {
+  padding: 5px 8px;
+  color: var(--soft);
+  text-decoration: none;
+  font-size: 13px;
+}
+.site-nav a:hover { color: var(--text); background: var(--panel-3); }
+.site-text {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 36px 40px 60px;
+  color: var(--soft);
+  line-height: 1.55;
+}
+.site-text > * { max-width: 680px; }
+.site-text h1 { margin: 0 0 24px; font-size: 24px; font-weight: 700; color: var(--text); }
+.site-text h2 { margin: 28px 0 8px; font-size: 16px; font-weight: 700; color: var(--text); }
+.site-text p { margin: 0 0 10px; }
+.site-text a { color: var(--accent-strong); }
