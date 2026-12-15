@@ -15,9 +15,11 @@ x-ikarita-format: "1"
 ## What it does
 
 > Installing the hooks and the merge setting (11b, "Installing the
-> hooks"). With `core.hooksPath` the tool writes nothing (D121). A hook
+> hooks"). With `core.hooksPath` the tool writes nothing (D121). The
+> script of a known hook manager stays (see `manager`). Another hook
 > that the tool did not write is kept as `before-<name>/<event>` (see
-> `kept`), never deleted. With `--dry-run` it only says what it would do.
+> `kept`), never deleted. One installation at a time (see `lock`). With
+> `--dry-run` it only says what it would do.
 
 ## Entry points and pages
 
@@ -25,21 +27,22 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/setup/install.rs:9`](../../../../../src/setup/install.rs#L9)
-- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/setup/install.rs:14`](../../../../../src/setup/install.rs#L14)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/install.rs:16`](../../../../../src/setup/install.rs#L16)
-- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/setup/install.rs:19`](../../../../../src/setup/install.rs#L19)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/setup/install.rs:20`](../../../../../src/setup/install.rs#L20)
-- [module `ikarita::setup::kept`](kept.md) · approximate · `use` line · [`src/setup/install.rs:11`](../../../../../src/setup/install.rs#L11)
-- [module `ikarita::setup::safe_write`](safe_write.md) · approximate · `use` line · [`src/setup/install.rs:12`](../../../../../src/setup/install.rs#L12)
-- [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/install.rs:13`](../../../../../src/setup/install.rs#L13)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/setup/install.rs:11`](../../../../../src/setup/install.rs#L11)
+- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/setup/install.rs:17`](../../../../../src/setup/install.rs#L17)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/install.rs:19`](../../../../../src/setup/install.rs#L19)
+- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/setup/install.rs:22`](../../../../../src/setup/install.rs#L22)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/setup/install.rs:23`](../../../../../src/setup/install.rs#L23)
+- [module `ikarita::setup::kept`](kept.md) · approximate · `use` line · [`src/setup/install.rs:13`](../../../../../src/setup/install.rs#L13)
+- [module `ikarita::setup::lock`](lock.md) · approximate · `use` line · [`src/setup/install.rs:14`](../../../../../src/setup/install.rs#L14)
+- [module `ikarita::setup::plan`](plan.md) · approximate · `use` line, path in the code · [`src/setup/install.rs:15`](../../../../../src/setup/install.rs#L15)
+- [module `ikarita::setup::safe_write`](safe_write.md) · approximate · `use` line · [`src/setup/install.rs:16`](../../../../../src/setup/install.rs#L16)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/first_map.rs:18`](../../../../../src/commands/first_map.rs#L18)
-- [module `ikarita::setup::probe`](probe.md) · approximate · `use` line · [`src/setup/probe.rs:13`](../../../../../src/setup/probe.rs#L13)
+- [module `ikarita::setup::probe`](probe.md) · approximate · `use` line · [`src/setup/probe.rs:11`](../../../../../src/setup/probe.rs#L11)
 
 ## Neighbours
 

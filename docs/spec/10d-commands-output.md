@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:24:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:30:00+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -252,8 +252,8 @@ ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the fil
 | `map-folder-ignored` | warning (`map`, `check`) | git ignores a map file that it does not track: one call of `git check-ignore` with the map files that are not in the list of the working folder and that git can answer for (each folder on the way is a real folder or does not exist, and none holds `.git`: no symbolic link and no other git repository, such as a submodule, on the way); `<path>` is the first in byte order. The warning only helps: when git refuses the call, there is no warning, and the result of the command does not change | `ikarita: git ignores <path>, so the map cannot be committed and "ikarita check" does not see it. Remove the rule that "git check-ignore -v <path>" shows.` |
 | `map-file-case` | warning (`map`, `check`) | a file of the tree is an alias of a map file (`10b`, step 5) | `ikarita: <alias> is the map file <path> with other letter case. Run "git mv -f <alias> <path>", then commit.` |
 | `conflicts-resolved` | note | `map` put the map of unmerged paths into the index (`11d`) | `ikarita: the conflicts in docs/ikarita/ are resolved with the new map.` |
-| `hooks-not-installed` | warning | a write of the setup fails (`11b`) | `ikarita: the git hooks were not installed: <path>: <system message>.` |
-| `hooks-missing` | warning, at each run | a hook does not call `ikarita hook` (`11b`, D121); one line for each such event | `ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add the line 'ikarita hook <event> "$@" \|\| true' to <file>.` |
+| `hooks-not-installed` | warning | a write of the setup fails, or another run of ikarita holds the lock of the installation for 5 seconds (`11b`; the path of the lock file and `another run of ikarita holds this lock`) | `ikarita: the git hooks were not installed: <path>: <system message>.` |
+| `hooks-missing` | warning, at each run | a hook does not call `ikarita hook` (`11b`, D121); one line for each such event | `ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null \|\| true; else echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2; fi` (the line ends the message, with no period; it prints `hook-no-tool` when `ikarita` is not on the `PATH`) |
 | `setup` | note | each line of the setup and of the repair (`11b`) | the lines of `11b`, "The setup" |
 
 ## The messages of the hook

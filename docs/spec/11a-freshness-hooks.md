@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120, specified in 11e), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:24:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:30:00+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -102,8 +102,8 @@ Each fact was seen in a real run. A builder must not design against them.
 # The command `ikarita hook <event>`
 
 Only two things call it (`11b`): the hook scripts of ikarita, and the
-line `ikarita hook <event> "$@" || true` that a repository with its own
-folder of hooks (`core.hooksPath`) adds to its hooks. `<event>` is
+line of the warning `hooks-missing` (`11b`) that a repository with its own
+folder of hooks (`core.hooksPath`) or a hook manager adds to its hooks. `<event>` is
 `pre-commit`, `pre-merge-commit`, `post-commit` or `post-merge`; the
 arguments of git follow it. It reads no standard input, uses no network
 and builds nothing (D59). It always exits 0 (D73). On success it prints

@@ -28,10 +28,18 @@ fn with_hooks_path(path: &str) -> Fresh {
     fresh
 }
 
+/// The guarded line that `hooks-missing` asks for (11b).
+fn line(event: &str) -> String {
+    format!(
+        "if command -v ikarita >/dev/null 2>&1; then ikarita hook {event} \"$@\" </dev/null || true; else echo 'ikarita: the map was not updated: the command \"ikarita\" was not found. Install it, then run \"ikarita map\" and commit.' >&2; fi"
+    )
+}
+
 /// The warning `hooks-missing` of the event for the file.
 fn missing(event: &str, file: &str) -> String {
     format!(
-        "ikarita: the git hook {event} does not run ikarita, so the map does not stay current. Add the line 'ikarita hook {event} \"$@\" || true' to {file}.\n"
+        "ikarita: the git hook {event} does not run ikarita, so the map does not stay current. Add this line to {file}: {}\n",
+        line(event)
     )
 }
 
@@ -86,7 +94,7 @@ fn the_line_in_a_plain_hook_ends_the_warning_and_a_hook_that_cannot_run_warns() 
     for event in EVENTS {
         write_script(
             &fresh.root().join(".githooks").join(event),
-            &format!("npx lint-staged\nikarita hook {event} \"$@\" || true"),
+            &format!("npx lint-staged\n{}", line(event)),
         );
     }
     assert_eq!(fresh.tool(&["check"]).stderr, "");
@@ -115,10 +123,9 @@ fn the_line_in_the_file_of_husky() {
         all_missing(|event| format!(".husky/{event}"))
     );
     for event in EVENTS {
-        fresh.repo.write(
-            &format!(".husky/{event}"),
-            &format!("ikarita hook {event} \"$@\" || true\n"),
-        );
+        fresh
+            .repo
+            .write(&format!(".husky/{event}"), &format!("{}\n", line(event)));
     }
     assert_eq!(fresh.tool(&["check"]).stderr, "");
 }
@@ -136,7 +143,7 @@ fn the_line_in_each_file_of_lefthook() {
         for event in EVENTS {
             write_script(
                 &fresh.root().join(".githooks").join(event),
-                &format!("lefthook run {event} \"$@\""),
+                &format!("call_lefthook()\n{{\n  true\n}}\ncall_lefthook run \"{event}\" \"$@\""),
             );
         }
         // No configuration file: the warning names lefthook.yml.
@@ -160,7 +167,12 @@ fn the_line_in_each_file_of_lefthook() {
         );
         let lines: String = EVENTS
             .iter()
-            .map(|event| format!("{event}:\n  commands:\n    map:\n      run: ikarita hook {event} \"$@\" || true\n"))
+            .map(|event| {
+                format!(
+                    "{event}:\n  commands:\n    map:\n      run: {}\n",
+                    line(event)
+                )
+            })
             .collect();
         fresh.repo.write(name, &lines);
         assert_eq!(fresh.tool(&["check"]).stderr, "", "{name}");
@@ -182,7 +194,7 @@ fn the_line_in_the_file_of_the_pre_commit_framework() {
     );
     let lines: String = EVENTS
         .iter()
-        .map(|event| format!("      entry: ikarita hook {event} \"$@\" || true\n"))
+        .map(|event| format!("      entry: {}\n", line(event)))
         .collect();
     fresh.repo.write(".pre-commit-config.yaml", &lines);
     assert_eq!(fresh.tool(&["check"]).stderr, "");

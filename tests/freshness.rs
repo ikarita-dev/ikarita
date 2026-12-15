@@ -12,6 +12,7 @@ mod harness;
 
 mod freshness {
     pub mod check_hooks;
+    pub mod check_limits;
     pub mod events;
     pub mod facts;
     pub mod hook_command;
@@ -19,6 +20,7 @@ mod freshness {
     pub mod index;
     pub mod install;
     pub mod kept;
+    pub mod managers;
     pub mod merges;
     pub mod picks;
     pub mod review;

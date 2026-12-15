@@ -7,6 +7,9 @@
 pub mod ci_job;
 mod install;
 pub mod kept;
+mod lock;
+mod manager;
+mod plan;
 mod probe;
 pub mod safe_write;
 pub mod script;

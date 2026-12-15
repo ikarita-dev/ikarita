@@ -108,6 +108,17 @@ pub fn hooks_not_installed(path: &str, message: &str) -> Notice {
     }
 }
 
+/// The line that a hook of the repository needs for the event (11b): it
+/// runs the tool, and prints the line `hook-no-tool` when the tool is not
+/// on the `PATH`.
+#[must_use]
+pub fn hook_line(event: &str) -> String {
+    format!(
+        "if command -v {NAME} >/dev/null 2>&1; then {NAME} hook {event} \"$@\" </dev/null || true; else echo '{NAME}: {}' >&2; fi",
+        hook_no_tool()
+    )
+}
+
 /// The warning `hooks-missing` (11b, D121): the event and the file where
 /// the line goes.
 #[must_use]
@@ -115,7 +126,8 @@ pub fn hooks_missing(event: &str, file: &str) -> Notice {
     Notice {
         code: "hooks-missing",
         message: format!(
-            "the git hook {event} does not run {NAME}, so the map does not stay current. Add the line '{NAME} hook {event} \"$@\" || true' to {file}."
+            "the git hook {event} does not run {NAME}, so the map does not stay current. Add this line to {file}: {}",
+            hook_line(event)
         ),
     }
 }

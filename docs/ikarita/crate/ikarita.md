@@ -32,9 +32,9 @@ None.
 ## Uses
 
 - [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 16 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
-- [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 3 relations of parts inside · [`Cargo.toml:55`](../../../Cargo.toml#L55)
+- [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 4 relations of parts inside · [`Cargo.toml:55`](../../../Cargo.toml#L55)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 11 relations of parts inside · [`Cargo.toml:56`](../../../Cargo.toml#L56)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 38 relations of parts inside · [`Cargo.toml:50`](../../../Cargo.toml#L50)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 40 relations of parts inside · [`Cargo.toml:50`](../../../Cargo.toml#L50)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency · [`Cargo.toml:52`](../../../Cargo.toml#L52)
 - [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency · [`Cargo.toml:51`](../../../Cargo.toml#L51)
 - [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency · [`Cargo.toml:53`](../../../Cargo.toml#L53)
@@ -51,7 +51,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 18 parts inside, 4 related parts outside and 87 relations.
+This level has 18 parts inside, 4 related parts outside and 88 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -71,7 +71,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `ikarita::setup`](ikarita/setup.md) · The setup of freshness (11b, 11c): the hook scripts and their installation, the merge setting, the check of the hooks (D121), and the CI job file. · uses 6, used by 2
+- [module `ikarita::setup`](ikarita/setup.md) · The setup of freshness (11b, 11c): the hook scripts and their installation, the merge setting, the check of the hooks (D121), and the CI job file. · uses 7, used by 2
 - [module `ikarita::skill`](ikarita/skill.md) · The skill (15): the text that tells an agent how to use the tool. · uses 4, used by 1
 - [module `ikarita::write`](ikarita/write.md) · The writing of the map folder (09a, the steps 3, 4 and 6 of the safety rule; 10a, "No partial map"): the new bytes of each map file go to a temporary file in the same folder first; when each of them is written, the tool renames them, deletes the old files, and removes the empty folders. · uses 7, used by 3
 

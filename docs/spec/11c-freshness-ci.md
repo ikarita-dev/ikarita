@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the CI job, the versions and the tests"
 description: "Specifies the CI job file for GitHub Actions, the versions of a map and the rule that a map never goes back to an older tool, the local files of the tool in a clone, and the tests of freshness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:16:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:30:00+09:00" }
 ---
 
 This file specifies the CI job file that the first map writes (D68, D70),
@@ -197,14 +197,28 @@ repositories that the tests make in a temporary folder:
   gets its map); `core.hooksPath` relative, absolute and
   global (no write); a second worktree; a commit in a
   sub-folder; `ikarita` not on the `PATH`, with and without the binary at
-  `<path>`.
+  `<path>`; the script of the pre-commit framework, of lefthook and of
+  husky 4 in `.git/hooks` (simulated with their real markers: never
+  moved, no write, `hooks-missing` at each run, the commit passes), a
+  hook that only names a manager (kept), the state that an earlier
+  version left with the pre-commit framework in migration mode (the
+  kept script of the framework moves to `<event>.1`, and the commit
+  passes with a current map); a held lock of the installation (no move,
+  the warning, and the next run installs and removes the lock file);
+  two binaries in turn (no write again; the script names the entry of
+  the `PATH`), and a script whose binary is gone (written again).
 - The check of the hooks (D121): with `core.hooksPath` and no line, one
   warning for each event at each run of `map`, `check`, `open` and
   `share`, none of `hook`, `skill` and `unshare`, and none with `CI=true`
   or `GITHUB_ACTIONS=true`; the line added to a plain hook, to
   `.husky/<event>`, to each of `lefthook.yml`, `lefthook.yaml`,
   `.lefthook.yml` and `.lefthook.yaml`, and to `.pre-commit-config.yaml`
-  ends the warning; a hook that the user cannot run still warns;
+  ends the warning; the line of an earlier version with no guard, and a
+  comment with the line, still warn; the line in `lefthook-local.yml`,
+  `.config/lefthook.yml`, `.lefthook.toml` and `lefthook.json` ends the
+  warning; a FIFO as a hook or as a file of husky makes no wait; with no
+  `ikarita` on the `PATH`, a commit through the guarded line prints
+  `hook-no-tool` and passes; a hook that the user cannot run still warns;
   `map --json` and `check --json` report `hooks` and `hooksMissing`.
 - The hook adds only files of ikarita: a foreign file in
   `docs/ikarita/` stays out of the commit, and a page that is in the

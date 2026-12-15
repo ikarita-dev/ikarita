@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:16:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:30:00+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -33,9 +33,14 @@ The tool installs four hooks: `pre-commit`, `pre-merge-commit`,
 hook first for `pre-commit` and `pre-merge-commit`, and ikarita first
 for `post-commit` and `post-merge`. Else only `<event>` and `<path>`
 change. `<path>` is the absolute path of the binary that wrote the
-script, in single quotes, with each `'` written as `'\''`. It serves
-when a program starts git with a `PATH` that does not have `ikarita`
-(for example an editor). The exact text for `pre-commit`:
+script, in single quotes, with each `'` written as `'\''`: the first
+entry `<folder>/ikarita` of the `PATH` (an absolute folder) whose real
+path is the real path of the running binary, else the path that the
+system gives for the running binary, with no symbolic link resolved. So
+a link of a package manager (for example `/opt/homebrew/bin/ikarita`)
+stays a link, and an upgrade does not break it. It serves when a
+program starts git with a `PATH` that does not have `ikarita` (for
+example an editor). The exact text for `pre-commit`:
 
 ```sh
 #!/bin/sh
@@ -131,6 +136,20 @@ exit 0
 
 # Installing the hooks
 
+One installation runs at a time in a clone (not with `--dry-run`).
+Before step 2 the tool takes an exclusive lock (`flock`) on
+`<git common dir>/ikarita-hooks.lock`, opened with no symbolic link
+followed, and holds it to the end of step 4; each `F` is read under the
+lock, so two commands at the same time never move the hook of the
+repository twice. The system frees the lock when the process ends, so a
+crash leaves no stale lock. The tool removes the file before it frees
+the lock; a process that gets the lock on a file that is no longer at
+the path opens the path again. When another process holds the lock for
+5 seconds, the tool writes nothing and prints the warning
+`hooks-not-installed` with the path of the lock file and the message
+`another run of ikarita holds this lock` (tested by a test that holds
+the lock).
+
 1. When `git config --get core.hooksPath` gives a value, in any scope,
    write no hook and no merge setting (D121). Stop. The check of the hooks
    (below) then warns until the hooks of the repository call the tool.
@@ -143,22 +162,39 @@ exit 0
    path of `<git common dir>` plus `/hooks`, write nothing: the warning
    `hooks-not-installed` with `it is a symbolic link` or `it is not a
    folder`. So no script is written outside the git folder.
-3. For each of the four events, `F` = `H/<event>`:
-   1. `F` does not exist: write the script.
-   2. `F` is the ikarita script: write it again only when its bytes are
-      different from the text that this tool writes.
-   3. Else `F` is a hook of the repository: move it to the kept place
+3. For each of the four events, `F` = `H/<event>`. A hook file is read
+   as in "The hook managers" (no link followed, no wait, at most 1 MiB);
+   a file over the limit is a hook of the repository:
+   1. `F` is a regular file and the script of a known hook manager (the
+      markers of "The hook managers"): write nothing for this event, as
+      for `core.hooksPath`. The check of the hooks then warns
+      `hooks-missing` with the configuration file of the manager. When
+      the kept place `H/before-ikarita/<event>` holds the script of a
+      known manager (an earlier version kept it), it moves to
+      `H/before-ikarita/<event>.<n>`, the first free `n` from 1, which
+      does not run, with the line `hook-kept-older`: a manager such as
+      the pre-commit framework in its migration mode runs the old
+      ikarita script, which would run the kept script of the manager
+      from another folder, and that fails (audit of M2, finding 3).
+   2. `F` does not exist: write the script.
+   3. `F` is the ikarita script: write it again only when its bytes are
+      different from the text that this tool writes, and are not the
+      text that this tool writes for another `<path>` at which a file
+      that the user can run exists. So two binaries (for example a build
+      from source and an installed one) do not write the scripts again
+      at each run.
+   4. Else `F` is a hook of the repository: move it to the kept place
       `H/before-ikarita/<event>` (make the folder). A file keeps its mode;
       a symbolic link stays a link to the same target (a relative target
       gets `../`; a link to the hook of one of the four events, or to its
       old kept place, names the kept copy `<event>` in the same folder,
       because the script of ikarita now has that place). When the kept place holds a hook with other bytes (a
       hook manager wrote its hook again; two links compare by their text,
-      also a broken link), that older hook first moves to
+      also a broken link; a file over the limit is never the same), that older hook first moves to
       `H/before-ikarita/<event>.<n>`, the first free `n` from 1, which
       does not run, with the line `hook-kept-older`. Nothing is deleted.
       Then write the script.
-   4. A hook at `H/<event>.before-ikarita` (the place of an earlier
+   5. A hook at `H/<event>.before-ikarita` (the place of an earlier
       version) moves to the kept place by the same rule, and the script
       is written again.
    When a move or the write of the script fails, each move of that event
@@ -178,6 +214,15 @@ exit 0
    and continue the command. `<path>` is the file (from the root when it
    is inside the worktree); for a git call that fails, it is the git
    command (`git config`, `git rev-parse`) and the message is its error.
+
+The reasons for step 3.1: a hook manager writes its script again at
+each of its installs (a new clone, an update, a `prepare` script). When
+the tool moves that script aside, the manager moves the ikarita script
+aside in its turn: the pre-commit framework to `<event>.legacy`, which
+its migration mode runs, and lefthook to `<event>.old`, which never
+runs. The cycle repeats at each install, and with the pre-commit
+framework each commit fails, which breaks D73. So the configuration file
+of the manager gets the line, as with `core.hooksPath`.
 
 The reasons for step 1 (D121): a folder that `core.hooksPath` names
 belongs to a hook manager or to the repository. When it is inside the
@@ -201,33 +246,70 @@ checks, after the installation, that the hooks of the repository call
 2. For each event, in the order `pre-commit`, `pre-merge-commit`,
    `post-commit`, `post-merge`: `F` = `H/<event>`. The event is
    **installed** when `F` is a regular file (after symbolic links), the
-   user can run it (its mode has an execute bit), and the text
-   `ikarita hook <event>` is in `F` or in the configuration file of the
-   hook manager that `F` belongs to. When git cannot give `H`, each event
-   is not installed, and the warning names `.git/hooks/<event>`:
-
-| Hook manager | It is the manager of `F` when | Configuration file (from the root) |
-| --- | --- | --- |
-| husky | the value of `core.hooksPath` ends with `.husky/_` or `.husky` | `.husky/<event>` |
-| lefthook | `F` contains the text `lefthook` | `lefthook.yml`, `lefthook.yaml`, `.lefthook.yml`, `.lefthook.yaml`: the search reads each that exists; the warning names the first that exists in this order, or `lefthook.yml` when none exists |
-| the pre-commit framework | `F` contains the text `pre-commit.com` | `.pre-commit-config.yaml` |
-
-3. The search is a plain search of the bytes, with no parse. A file that
-   cannot be read counts as a file without the text.
+   user can run it (its mode has an execute bit), and `F` or a
+   configuration file of the hook manager that `F` belongs to (see "The
+   hook managers") **calls the tool**:
+   - `F` is the ikarita script and holds the text `ikarita hook <event>`;
+     or
+   - one line of the file, which is not a comment (its first character
+     that is not a space or a tab is not `#`), holds both the text
+     `command -v ikarita` and the text `ikarita hook <event>`.
+   So the line with no guard (`ikarita hook <event> "$@" || true`,
+   which an earlier version asked for) does not count: with a `PATH`
+   that has no `ikarita` it fails with no line of ikarita, and the check
+   agrees with the text of the warning (audit of M2, finding 16).
+   When git cannot give `H`, each event is not installed, and the
+   warning names `.git/hooks/<event>`.
+3. The search is a search of the lines, with no parse. Each file is read
+   as in "The hook managers"; a file that cannot be read (also a FIFO, a
+   device or a file over the limit) counts as a file that does not call
+   the tool.
 4. For each event that is not installed, print the warning `hooks-missing`
    to standard error, at each run, until the hooks call the tool (D121):
 
 ```text
-ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add the line 'ikarita hook <event> "$@" || true' to <file>.
+ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; else echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2; fi
 ```
 
+The line runs the tool as the ikarita script does: when it is on the
+`PATH`, with the arguments of git and no standard input
+(`</dev/null`), and else it prints the line `hook-no-tool` of `10d`; it
+never fails (D73). In a YAML file it goes in a quoted or a block scalar, because it
+holds `: `.
 `<file>` is the configuration file of the manager of `F`, from the root;
 with no manager, `F`, from the root when it is inside the worktree, else
 absolute. With no `core.hooksPath`, the installation wrote the scripts, so
-the check finds each event and prints nothing. `map --json` and
+the check finds each event and prints nothing, except for an event whose
+hook is the script of a known manager (step 3.1 of the installation). `map --json` and
 `check --json` report the result in `hooks` and `hooksMissing` (`10d`).
 
-The skill tells an agent to add these lines in a normal commit that a
+## The hook managers
+
+The tool knows the script of a hook manager only by an exact marker, so
+that a hook that only names a manager is a hook of the repository. The
+lines of a file are split at LF, with a CR at the end of a line removed.
+
+| Hook manager | It is the manager of `F` when | Configuration files (from the root) | The warning names |
+| --- | --- | --- | --- |
+| husky 5 and later | the value of `core.hooksPath` ends with `.husky/_` or `.husky` | `.husky/<event>` | `.husky/<event>` |
+| the pre-commit framework | `F` has the line `# File generated by pre-commit: https://pre-commit.com` | `.pre-commit-config.yaml` | `.pre-commit-config.yaml` |
+| lefthook | `F` has a line that starts with `call_lefthook()` | `<base>.<ext>` for each `<base>` of `lefthook`, `.lefthook`, `.config/lefthook`, then of `lefthook-local`, `.lefthook-local`, `.config/lefthook-local`, and each `<ext>` of `yml`, `yaml`, `json`, `jsonc`, `toml`, in this order | the first file that exists and is not a local file, else `lefthook.yml` |
+| husky 4 | the second line of `F` is `# husky` | `package.json`, `.huskyrc`, `.huskyrc.json`, `.huskyrc.yaml`, `.huskyrc.yml`, `.huskyrc.js`, `.huskyrc.cjs`, `husky.config.js`, `husky.config.cjs` | the first file that exists, else `package.json` |
+
+The rows are tried in this order; the first row that matches gives the
+manager. The check reads each configuration file that exists. The
+installation (step 3.1) uses the rows of the markers of `F`: husky 5 and
+later always use `core.hooksPath`.
+
+A hook file or a configuration file is read with the shared bounded
+read of `ikarita-exec`: the check first resolves the symbolic links of
+the path (by the path, without an open), and the read then opens the
+result with no symbolic link followed and with no wait, reads only a
+regular file, and stops after 1 MiB. A FIFO, a socket, a device and a
+larger file are not read (audit of M2, finding 14). The installation
+reads the files of `H` with no symbolic link resolved.
+
+The skill tells an agent to add the line of `hooks-missing` in a normal commit that a
 person reviews ([The skill](/spec/15-skill.md), D121). The tool never
 changes a configuration file of a hook manager.
 
