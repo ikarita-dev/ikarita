@@ -1,0 +1,174 @@
+//! The merge setting of the clone (11b, "Installing the hooks", step 4;
+//! 11d): the two local keys `merge.<name>.name` and
+//! `merge.<name>.driver`. They are set when the four hooks call the tool,
+//! and the keys with a value of the tool are removed when they do not
+//! (audit of M2, findings 4 and 20). The driver is a command for `sh`:
+//! `<name> merge-driver` from the `PATH`, else from the path of the binary
+//! that set it, else the normal text merge of git (`git merge-file`), so
+//! a merge with no tool never loses a change (finding 5).
+
+use std::fs;
+use std::os::unix::fs::PermissionsExt;
+use std::path::{Path, PathBuf};
+
+use ikarita_model::NAME;
+
+use super::script::{quoted, unquoted};
+use crate::messages::{hooks_not_installed, merge_driver_removed, merge_driver_set};
+use crate::output::Output;
+use crate::repository::Repository;
+
+/// The value of `merge.<name>.name`.
+fn name_value() -> String {
+    format!(
+        "{NAME}: keep the map page of this branch, the hook makes the map again; merge each other file"
+    )
+}
+
+/// The values of `merge.<name>.name` that an earlier version set.
+fn earlier_names() -> [String; 1] {
+    [format!(
+        "{NAME}: keep this page; the hook makes the map again"
+    )]
+}
+
+/// The value of `merge.<name>.driver` for the binary at the path. A path
+/// that is not UTF-8, or that holds `%` (git expands it) or a line end,
+/// is left out: then only the `PATH` finds the tool.
+#[must_use]
+pub fn driver_value(program: &Path) -> String {
+    let path = program
+        .to_str()
+        .filter(|path| !path.contains(['%', '\n', '\r']))
+        .unwrap_or_default();
+    let path = String::from_utf8_lossy(&quoted(path.as_bytes())).into_owned();
+    format!(
+        "if command -v {NAME} >/dev/null 2>&1; then {NAME} merge-driver %O %A %B %P; \
+         elif [ -x {path} ]; then {path} merge-driver %O %A %B %P; \
+         else git merge-file -L current -L base -L other %A %O %B; fi"
+    )
+}
+
+/// The path in a value of the driver of the tool, when the value is the
+/// text of `driver_value` for that path.
+fn stored_path(value: &str) -> Option<PathBuf> {
+    let (_, after) = value.split_once("; elif [ -x ")?;
+    let (path, _) = unquoted(after.as_bytes())?;
+    let path = PathBuf::from(String::from_utf8(path).ok()?);
+    (driver_value(&path) == value).then_some(path)
+}
+
+/// True when the driver value needs no write: the value for this binary,
+/// or for another binary that the user can still run (as the scripts,
+/// 11b, step 3.3).
+fn current_driver(value: &str, program: &Path) -> bool {
+    value == driver_value(program)
+        || stored_path(value).is_some_and(|path| {
+            fs::metadata(&path)
+                .is_ok_and(|meta| meta.is_file() && meta.permissions().mode() & 0o111 != 0)
+        })
+}
+
+/// True when the value of the key is one that a version of the tool set.
+fn tool_value(driver: bool, value: &str) -> bool {
+    if driver {
+        value == "true" || stored_path(value).is_some()
+    } else {
+        value == name_value() || earlier_names().iter().any(|name| name == value)
+    }
+}
+
+/// Sets the merge setting when `wanted` and a value is different, else
+/// removes each key whose value is one of the tool; prints the line. Gives
+/// the code of the action, when it changed (or would change) a value.
+pub fn merge_setting(
+    repository: &Repository,
+    output: &mut Output,
+    dry_run: bool,
+    wanted: bool,
+    program: &Path,
+) -> Option<&'static str> {
+    let git = repository.git();
+    let root = &repository.root;
+    let keys = [
+        (format!("merge.{NAME}.name"), false),
+        (format!("merge.{NAME}.driver"), true),
+    ];
+    let warn = |output: &mut Output, error: &dyn std::fmt::Display| {
+        output.warning(hooks_not_installed("git config", &error.to_string()));
+    };
+    let mut changed = false;
+    for (key, driver) in &keys {
+        let found = match git.config_get(root, key, true) {
+            Ok(found) => found,
+            Err(error) => {
+                warn(output, &error);
+                break;
+            }
+        };
+        let write = if wanted {
+            let value = if *driver {
+                driver_value(program)
+            } else {
+                name_value()
+            };
+            match &found {
+                Some(found) if *found == value => continue,
+                Some(found) if *driver && current_driver(found, program) => continue,
+                _ => Some(value),
+            }
+        } else if found.is_some_and(|found| tool_value(*driver, &found)) {
+            None
+        } else {
+            continue;
+        };
+        let result = match (dry_run, &write) {
+            (true, _) => Ok(()),
+            (false, Some(value)) => git.config_set_local(root, key, value),
+            (false, None) => git.config_unset_local(root, key),
+        };
+        if let Err(error) = result {
+            warn(output, &error);
+            break;
+        }
+        changed = true;
+    }
+    if !changed {
+        return None;
+    }
+    if !dry_run {
+        output.note(if wanted {
+            merge_driver_set()
+        } else {
+            merge_driver_removed()
+        });
+    }
+    Some(if wanted {
+        "merge-driver-set"
+    } else {
+        "merge-driver-removed"
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_driver_value_names_the_path_and_falls_back_to_git() {
+        let value = driver_value(Path::new("/opt/it's/tool"));
+        assert_eq!(
+            value,
+            format!(
+                "if command -v {NAME} >/dev/null 2>&1; then {NAME} merge-driver %O %A %B %P; elif [ -x '/opt/it'\\''s/tool' ]; then '/opt/it'\\''s/tool' merge-driver %O %A %B %P; else git merge-file -L current -L base -L other %A %O %B; fi"
+            )
+        );
+        assert_eq!(stored_path(&value), Some(PathBuf::from("/opt/it's/tool")));
+        assert!(tool_value(true, &value) && tool_value(true, "true"));
+        assert!(!tool_value(true, "cat %A") && !tool_value(false, "mine"));
+        // A path with `%` is left out.
+        assert!(driver_value(Path::new("/a%Ab/tool")).contains("[ -x '' ]"));
+        assert!(current_driver(&value, Path::new("/opt/it's/tool")));
+        assert!(!current_driver(&value, Path::new("/elsewhere/tool")));
+    }
+}

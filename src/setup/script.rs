@@ -16,7 +16,7 @@ pub fn mark() -> String {
 }
 
 /// The path in single quotes for `sh`, with each `'` written as `'\''`.
-fn quoted(bytes: &[u8]) -> Vec<u8> {
+pub(super) fn quoted(bytes: &[u8]) -> Vec<u8> {
     let mut out = vec![b'\''];
     for byte in bytes {
         if *byte == b'\'' {
@@ -27,6 +27,25 @@ fn quoted(bytes: &[u8]) -> Vec<u8> {
     }
     out.push(b'\'');
     out
+}
+
+/// The bytes of a text that `quoted` wrote at the start of `rest`, and
+/// the bytes after it; `None` when `rest` does not start with one.
+pub(super) fn unquoted(mut rest: &[u8]) -> Option<(Vec<u8>, &[u8])> {
+    let mut out = Vec::new();
+    loop {
+        rest = rest.strip_prefix(b"'")?;
+        let end = rest.iter().position(|byte| *byte == b'\'')?;
+        out.extend_from_slice(&rest[..end]);
+        rest = &rest[end + 1..];
+        match rest.strip_prefix(b"\\'") {
+            Some(after) => {
+                out.push(b'\'');
+                rest = after;
+            }
+            None => return Some((out, rest)),
+        }
+    }
 }
 
 /// True for the events whose kept hook runs after the tool (11b): git

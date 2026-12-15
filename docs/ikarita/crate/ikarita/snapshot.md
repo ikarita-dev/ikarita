@@ -31,7 +31,7 @@ None.
 - [module `ikarita::levels_json`](levels_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:15`](../../../../src/snapshot.rs#L15)
 - [module `ikarita::places_json`](places_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:16`](../../../../src/snapshot.rs#L16)
 
-Indirect: 19 more parts, through the parts above.
+Indirect: 20 more parts, through the parts above.
 
 ## Used by
 

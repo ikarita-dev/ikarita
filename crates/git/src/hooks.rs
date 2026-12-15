@@ -86,6 +86,59 @@ impl Git {
         Ok(())
     }
 
+    /// `git config --local --unset <key>`; a key that is not set is no
+    /// error (git exits 5).
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when the call fails for another reason.
+    pub fn config_unset_local(&self, top: &Path, key: &str) -> Result<(), GitError> {
+        const COMMAND: &str = "git config";
+        let finished = self.call(top, &["config", "--local", "--unset", key], COMMAND)?;
+        match finished.code {
+            Some(0 | 5) => Ok(()),
+            _ => Err(failed(COMMAND, &finished.stderr)),
+        }
+    }
+
+    /// The normal text merge of three files in the folder, into `current`
+    /// (`git merge-file -L current -L base -L other <current> <base>
+    /// <other>`, 11d). True when it merged with no conflict.
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when git could not merge them (for example a binary file)
+    /// or the call failed.
+    pub fn merge_file(
+        &self,
+        folder: &Path,
+        current: &str,
+        base: &str,
+        other: &str,
+    ) -> Result<bool, GitError> {
+        const COMMAND: &str = "git merge-file";
+        let args = [
+            "merge-file",
+            "-L",
+            "current",
+            "-L",
+            "base",
+            "-L",
+            "other",
+            "--",
+            current,
+            base,
+            other,
+        ];
+        let finished = self.call(folder, &args, COMMAND)?;
+        match finished.code {
+            Some(0) => Ok(true),
+            // The number of conflicts, at most 127; 255 is an error.
+            Some(1..=127) => Ok(false),
+            _ => Err(failed(COMMAND, &finished.stderr)),
+        }
+    }
+
     /// The full hash of a revision (`git rev-parse -q --verify
     /// --end-of-options <revision>`), or `None` when it does not exist.
     ///

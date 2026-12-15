@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T18:17:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:57:00+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -56,8 +56,12 @@ The bytes of `docs/ikarita/.gitattributes` are these three lines:
 
 - `merge=ikarita` names the merge driver that the setup puts in the local
   git configuration (see
-  [Freshness: merges](/spec/11d-freshness-merges.md)) (D72). With the
-  driver, git reports no conflict in the folder, except in one case: one
+  [Freshness: merges](/spec/11d-freshness-merges.md)) (D72). The pattern
+  `*` gives it to each file of the folder, but the driver keeps the
+  current version only of a map file (by its header, "Which files are
+  files of ikarita" below); a foreign file gets the normal text merge, so
+  a merge never loses a change to it (audit of M2, finding 5). With the
+  driver, git reports no conflict in the map files, except in one case: one
   branch removed a part and the other branch changed the page of that
   part. The repair is `ikarita map` and then `git commit`; nobody edits
   the map by hand (D122,

@@ -5,6 +5,7 @@
 //! the whole setup after it wrote the map.
 
 pub mod ci_job;
+mod driver;
 mod install;
 pub mod kept;
 mod lock;

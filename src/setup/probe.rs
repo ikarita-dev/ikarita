@@ -43,20 +43,18 @@ fn manager(hooks_path: Option<&str>, hook: &[u8]) -> Option<Manager> {
     recognise(hook)
 }
 
-/// Checks the hooks, and prints the warning `hooks-missing` for each
-/// event that does not call the tool. A failure of git counts as a hook
-/// that does not call the tool: the folder of the hooks is not known.
-pub fn check_hooks(repository: &Repository, output: &mut Output) -> HookState {
+/// For each event, in the order of `EVENTS`: `None` when its hook calls
+/// the tool, else the file that the warning `hooks-missing` names. A
+/// failure of git counts as a hook that does not call the tool: the
+/// folder of the hooks is not known.
+fn missing_files(repository: &Repository) -> [Option<String>; 4] {
     let git = repository.git();
     let root = &repository.root;
     let folder = git.git_path(root, "hooks").ok();
     let hooks_path = git.config_get(root, "core.hooksPath", false).ok().flatten();
-    let mut missing = Vec::new();
-    for event in EVENTS {
+    EVENTS.map(|event| {
         let Some(folder) = &folder else {
-            missing.push(event.to_owned());
-            output.warning(hooks_missing(event, &format!(".git/hooks/{event}")));
-            continue;
+            return Some(format!(".git/hooks/{event}"));
         };
         let file = folder.join(event);
         let hook = read_after_links(&file).unwrap_or_default();
@@ -71,11 +69,29 @@ pub fn check_hooks(repository: &Repository, output: &mut Output) -> HookState {
                 })
             });
         if runs && called {
-            continue;
+            return None;
         }
-        let named = found.map_or_else(|| shown_path(root, &file), |(_, named)| named);
-        missing.push(event.to_owned());
-        output.warning(hooks_missing(event, &named));
+        Some(found.map_or_else(|| shown_path(root, &file), |(_, named)| named))
+    })
+}
+
+/// For each event, in the order of `EVENTS`: true when its hook calls the
+/// tool, as the check of the hooks finds it, with no line printed. The
+/// merge setting follows it (11b, "Installing the hooks", step 4).
+#[must_use]
+pub fn calls_tool(repository: &Repository) -> [bool; 4] {
+    missing_files(repository).map(|missing| missing.is_none())
+}
+
+/// Checks the hooks, and prints the warning `hooks-missing` for each
+/// event that does not call the tool.
+pub fn check_hooks(repository: &Repository, output: &mut Output) -> HookState {
+    let mut missing = Vec::new();
+    for (event, file) in EVENTS.iter().zip(missing_files(repository)) {
+        if let Some(file) = file {
+            missing.push((*event).to_owned());
+            output.warning(hooks_missing(event, &file));
+        }
     }
     HookState {
         hooks: if missing.is_empty() {

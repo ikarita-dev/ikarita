@@ -36,7 +36,7 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/install.rs:13`](../../../../../src/setup/install.rs#L13)
+- [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/install.rs:15`](../../../../../src/setup/install.rs#L15)
 - [module `ikarita::setup::plan`](plan.md) · approximate · `use` line · [`src/setup/plan.rs:13`](../../../../../src/setup/plan.rs#L13)
 
 Indirect: 2 more parts, through the parts above.

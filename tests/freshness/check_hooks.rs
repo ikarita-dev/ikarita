@@ -18,6 +18,10 @@ const EVENTS: [&str; 4] = [
     "post-merge",
 ];
 
+/// The line of the merge setting: the first run after the hooks call the
+/// tool sets it (11b, step 4; audit of M2, finding 4).
+const SET: &str = "ikarita: set the merge driver \"ikarita\" in the git setting of this clone.\n";
+
 /// A mapped repository whose hooks are in `.githooks/` (`core.hooksPath`).
 fn with_hooks_path(path: &str) -> Fresh {
     let fresh = Fresh::bare();
@@ -97,12 +101,21 @@ fn the_line_in_a_plain_hook_ends_the_warning_and_a_hook_that_cannot_run_warns() 
             &format!("npx lint-staged\n{}", line(event)),
         );
     }
+    assert_eq!(fresh.tool(&["check"]).stderr, SET);
     assert_eq!(fresh.tool(&["check"]).stderr, "");
     let document: Value =
         serde_json::from_str(&fresh.tool(&["check", "--json"]).stdout).expect("JSON");
     assert_eq!(document["check"]["hooks"], "installed");
     let file = fresh.root().join(".githooks/post-merge");
     fs::set_permissions(&file, fs::Permissions::from_mode(0o644)).expect("a mode");
+    // The hook no longer runs: the merge setting goes (finding 20).
+    assert_eq!(
+        fresh.tool(&["check"]).stderr,
+        format!(
+            "ikarita: removed the merge driver \"ikarita\" from the git setting of this clone, because the git hooks do not run ikarita.\n{}",
+            missing("post-merge", ".githooks/post-merge")
+        )
+    );
     assert_eq!(
         fresh.tool(&["check"]).stderr,
         missing("post-merge", ".githooks/post-merge")
@@ -127,6 +140,7 @@ fn the_line_in_the_file_of_husky() {
             .repo
             .write(&format!(".husky/{event}"), &format!("{}\n", line(event)));
     }
+    assert_eq!(fresh.tool(&["check"]).stderr, SET);
     assert_eq!(fresh.tool(&["check"]).stderr, "");
 }
 
@@ -175,6 +189,7 @@ fn the_line_in_each_file_of_lefthook() {
             })
             .collect();
         fresh.repo.write(name, &lines);
+        assert_eq!(fresh.tool(&["check"]).stderr, SET, "{name}");
         assert_eq!(fresh.tool(&["check"]).stderr, "", "{name}");
     }
 }
@@ -197,6 +212,7 @@ fn the_line_in_the_file_of_the_pre_commit_framework() {
         .map(|event| format!("      entry: {}\n", line(event)))
         .collect();
     fresh.repo.write(".pre-commit-config.yaml", &lines);
+    assert_eq!(fresh.tool(&["check"]).stderr, SET);
     assert_eq!(fresh.tool(&["check"]).stderr, "");
 }
 

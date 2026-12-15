@@ -32,30 +32,12 @@ None.
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:21`](../../../../src/commands.rs#L21)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:11`](../../../../src/compare.rs#L11)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:13`](../../../../src/hook/folder.rs#L13)
-- [module `ikarita::setup`](setup.md) · approximate · `use` line · [`src/setup.rs:25`](../../../../src/setup.rs#L25)
+- [module `ikarita::merge_driver`](merge_driver.md) · approximate · `use` line · [`src/merge_driver.rs:16`](../../../../src/merge_driver.rs#L16)
+- [module `ikarita::setup`](setup.md) · approximate · `use` line · [`src/setup.rs:26`](../../../../src/setup.rs#L26)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:18`](../../../../src/write.rs#L18)
 
 Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_core("crate ikarita-core · library"):::outside
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita__commands["module commands"]
-  crate__ikarita__compare["module compare"]
-  crate__ikarita__folder["module folder"]:::this
-  crate__ikarita__hook["module hook"]
-  crate__ikarita__setup["module setup"]
-  crate__ikarita__write["module write"]
-  crate__ikarita__commands -.-> crate__ikarita__folder
-  crate__ikarita__compare -.-> crate__ikarita__folder
-  crate__ikarita__folder -.-> crate__ikarita_core
-  crate__ikarita__folder -.-> crate__ikarita_model
-  crate__ikarita__hook -.-> crate__ikarita__folder
-  crate__ikarita__setup -.-> crate__ikarita__folder
-  crate__ikarita__write -.-> crate__ikarita__folder
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

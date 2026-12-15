@@ -43,7 +43,7 @@ Indirect: 2 more parts, through the parts above.
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:13`](../../../../src/output.rs#L13)
 - [module `ikarita::position`](position.md) · approximate · `use` line · [`src/position.rs:6`](../../../../src/position.rs#L6)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/repository.rs:12`](../../../../src/repository.rs#L12)
-- [module `ikarita::setup`](setup.md) · approximate · 4 relations of parts inside · [`src/setup/install.rs:19`](../../../../src/setup/install.rs#L19)
+- [module `ikarita::setup`](setup.md) · approximate · 5 relations of parts inside · [`src/setup/driver.rs:17`](../../../../src/setup/driver.rs#L17)
 - [module `ikarita::skill`](skill.md) · approximate · `use` line, path in the code · [`src/skill.rs:15`](../../../../src/skill.rs#L15)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
 

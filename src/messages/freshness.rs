@@ -69,6 +69,18 @@ pub fn merge_driver_set() -> Notice {
     }
 }
 
+/// The note `setup` of the removal of the merge setting
+/// (`merge-driver-removed`, 11b).
+#[must_use]
+pub fn merge_driver_removed() -> Notice {
+    Notice {
+        code: "setup",
+        message: format!(
+            "removed the merge driver \"{NAME}\" from the git setting of this clone, because the git hooks do not run {NAME}."
+        ),
+    }
+}
+
 /// The note `setup` of the CI job file (`ci-job-written`, 11b).
 #[must_use]
 pub fn ci_job_written(path: &str) -> Notice {
