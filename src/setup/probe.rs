@@ -1,16 +1,15 @@
 //! The check of the hooks (11b, D121): for each event, the hook file of
-//! the repository must be a regular file that the user can run, and the
-//! text `<name> hook <event>` must be in it or in the configuration file
-//! of its hook manager. Each event that fails gives the warning
-//! `hooks-missing`, at each run. A plain search of the bytes, no parse.
+//! the repository must be a regular file that the user can run, and it,
+//! or a configuration file of its hook manager, must call the tool (see
+//! `manager::calls`). Each event that fails gives the warning
+//! `hooks-missing`, at each run. A search of the lines, no parse; each
+//! file is read with a limit, never a FIFO or a device.
 
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
-use std::path::Path;
-
-use ikarita_model::NAME;
 
 use super::install::shown_path;
+use super::manager::{Manager, calls, config_files, read_after_links, recognise};
 use crate::messages::{EVENTS, hooks_missing};
 use crate::output::Output;
 use crate::repository::Repository;
@@ -34,56 +33,14 @@ impl HookState {
     }
 }
 
-/// The configuration files of lefthook, in the order of 11b.
-const LEFTHOOK: [&str; 4] = [
-    "lefthook.yml",
-    "lefthook.yaml",
-    ".lefthook.yml",
-    ".lefthook.yaml",
-];
-
-/// The bytes of a file; a file that cannot be read has none.
-fn bytes(path: &Path) -> Vec<u8> {
-    fs::read(path).unwrap_or_default()
-}
-
-fn contains(haystack: &[u8], needle: &[u8]) -> bool {
-    haystack
-        .windows(needle.len())
-        .any(|window| window == needle)
-}
-
-/// The configuration files of the hook manager of the hook file, from the
-/// root (each one that the search reads), and the one that the warning
-/// names; none when no manager is found.
-fn manager(
-    root: &Path,
-    hooks_path: Option<&str>,
-    hook: &[u8],
-    event: &str,
-) -> Option<(Vec<String>, String)> {
+/// The manager of the hook file: husky by the value of `core.hooksPath`,
+/// else by the marker of its script (11b).
+fn manager(hooks_path: Option<&str>, hook: &[u8]) -> Option<Manager> {
     let path = hooks_path.map(|path| path.trim_end_matches('/'));
     if path.is_some_and(|path| path.ends_with(".husky/_") || path.ends_with(".husky")) {
-        let file = format!(".husky/{event}");
-        return Some((vec![file.clone()], file));
+        return Some(Manager::Husky);
     }
-    if contains(hook, b"lefthook") {
-        let found: Vec<String> = LEFTHOOK
-            .iter()
-            .filter(|name| fs::symlink_metadata(root.join(name)).is_ok())
-            .map(|name| (*name).to_owned())
-            .collect();
-        let named = found
-            .first()
-            .cloned()
-            .unwrap_or_else(|| LEFTHOOK[0].to_owned());
-        return Some((found, named));
-    }
-    if contains(hook, b"pre-commit.com") {
-        let file = ".pre-commit-config.yaml".to_owned();
-        return Some((vec![file.clone()], file));
-    }
-    None
+    recognise(hook)
 }
 
 /// Checks the hooks, and prints the warning `hooks-missing` for each
@@ -96,22 +53,22 @@ pub fn check_hooks(repository: &Repository, output: &mut Output) -> HookState {
     let hooks_path = git.config_get(root, "core.hooksPath", false).ok().flatten();
     let mut missing = Vec::new();
     for event in EVENTS {
-        let needle = format!("{NAME} hook {event}");
         let Some(folder) = &folder else {
             missing.push(event.to_owned());
             output.warning(hooks_missing(event, &format!(".git/hooks/{event}")));
             continue;
         };
         let file = folder.join(event);
-        let hook = bytes(&file);
-        let found = manager(root, hooks_path.as_deref(), &hook, event);
+        let hook = read_after_links(&file).unwrap_or_default();
+        let found =
+            manager(hooks_path.as_deref(), &hook).map(|manager| config_files(root, manager, event));
         let runs = fs::metadata(&file)
             .is_ok_and(|meta| meta.is_file() && meta.permissions().mode() & 0o111 != 0);
-        let called = contains(&hook, needle.as_bytes())
+        let called = calls(&hook, event)
             || found.as_ref().is_some_and(|(files, _)| {
-                files
-                    .iter()
-                    .any(|name| contains(&bytes(&root.join(name)), needle.as_bytes()))
+                files.iter().any(|name| {
+                    read_after_links(&root.join(name)).is_some_and(|bytes| calls(&bytes, event))
+                })
             });
         if runs && called {
             continue;

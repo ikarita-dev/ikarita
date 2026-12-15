@@ -26,14 +26,15 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · 6 relations of parts inside · [`src/setup/ci_job.rs:11`](../../../../src/setup/ci_job.rs#L11)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup.rs:21`](../../../../src/setup.rs#L21)
-- [module `ikarita::folder`](folder.md) · approximate · `use` line · [`src/setup.rs:22`](../../../../src/setup.rs#L22)
-- [module `ikarita::messages`](messages.md) · approximate · 4 relations of parts inside · [`src/setup/install.rs:16`](../../../../src/setup/install.rs#L16)
-- [module `ikarita::output`](output.md) · approximate · `use` line, and 2 relations of parts inside · [`src/setup.rs:23`](../../../../src/setup.rs#L23)
-- [module `ikarita::repository`](repository.md) · approximate · `use` line, and 2 relations of parts inside · [`src/setup.rs:24`](../../../../src/setup.rs#L24)
+- [crate `ikarita-exec`](../ikarita-exec.md) · approximate · 1 relation of a part inside · [`src/setup/manager.rs:9`](../../../../src/setup/manager.rs#L9)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · 8 relations of parts inside · [`src/setup/ci_job.rs:11`](../../../../src/setup/ci_job.rs#L11)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup.rs:24`](../../../../src/setup.rs#L24)
+- [module `ikarita::folder`](folder.md) · approximate · `use` line · [`src/setup.rs:25`](../../../../src/setup.rs#L25)
+- [module `ikarita::messages`](messages.md) · approximate · 4 relations of parts inside · [`src/setup/install.rs:19`](../../../../src/setup/install.rs#L19)
+- [module `ikarita::output`](output.md) · approximate · `use` line, and 2 relations of parts inside · [`src/setup.rs:26`](../../../../src/setup.rs#L26)
+- [module `ikarita::repository`](repository.md) · approximate · `use` line, and 2 relations of parts inside · [`src/setup.rs:27`](../../../../src/setup.rs#L27)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 11 more parts, through the parts above.
 
 ## Used by
 
@@ -48,7 +49,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 6 parts inside, 6 related parts outside and 24 relations.
+This level has 9 parts inside, 7 related parts outside and 34 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -57,11 +58,20 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita::setup::ci_job`](setup/ci_job.md) · The CI job file (11c, "The CI job file"): its exact text for a repository with and without a Go module, the choice of the `go.mod`, its writing at the first map, and the change of its line `<NAME>_VERSION` when the map gets a newer version. · uses 2, used by 2
-- [module `ikarita::setup::probe`](setup/probe.md) · The check of the hooks (11b, D121): for each event, the hook file of the repository must be a regular file that the user can run, and the text `<name> hook <event>` must be in it or in the configuration file of its hook manager. · uses 5, used by 0
+- [module `ikarita::setup::probe`](setup/probe.md) · The check of the hooks (11b, D121): for each event, the hook file of the repository must be a regular file that the user can run, and it, or a configuration file of its hook manager, must call the tool (see `manager::calls`). · uses 5, used by 0
 
 ### Row 2
 
-- [module `ikarita::setup::install`](setup/install.md) · Installing the hooks and the merge setting (11b, "Installing the hooks"). · uses 8, used by 2
-- [module `ikarita::setup::kept`](setup/kept.md) · The kept hook of the repository (11b): a hook that the tool did not write moves to `<hooks>/before-<name>/<event>`, a folder of its own, so that its file name is still the name of its event (a hook that dispatches on `basename "$0"` still works). · uses 2, used by 1
+- [module `ikarita::setup::install`](setup/install.md) · Installing the hooks and the merge setting (11b, "Installing the hooks"). · uses 9, used by 2
+
+### Row 3
+
+- [module `ikarita::setup::kept`](setup/kept.md) · The kept hook of the repository (11b): a hook that the tool did not write moves to `<hooks>/before-<name>/<event>`, a folder of its own, so that its file name is still the name of its event (a hook that dispatches on `basename "$0"` still works). · uses 3, used by 2
+- [module `ikarita::setup::plan`](setup/plan.md) · What the installation does with the file of each event (11b, "Installing the hooks", step 3), decided from the files as they are under the lock of the installation; and the path of the binary that the scripts name. · uses 4, used by 1
+
+### Row 4
+
+- [module `ikarita::setup::lock`](setup/lock.md) · The lock of the installation of the hooks (11b, "Installing the hooks"): one installation at a time in a clone, so that two commands at the same time never move the hook of the repository twice. · uses 1, used by 1
+- [module `ikarita::setup::manager`](setup/manager.md) · The hook managers that the tool knows (11b, "The hook managers"): how the script of a manager is recognised, the configuration files that the check of the hooks reads, the bounded read of a hook or of such a file, and the line that calls the tool. · uses 3, used by 3
 - [module `ikarita::setup::safe_write`](setup/safe_write.md) · The writing of a file of the setup (11b, 11c): the new bytes go to a temporary file in the same folder, get their mode, and are renamed onto the file. · uses 1, used by 3
-- [module `ikarita::setup::script`](setup/script.md) · The hook script (11b, "The hook scripts"): one text for each event, with the absolute path of the binary that wrote it. · uses 2, used by 1
+- [module `ikarita::setup::script`](setup/script.md) · The hook script (11b, "The hook scripts"): one text for each event, with the absolute path of the binary that wrote it. · uses 2, used by 2

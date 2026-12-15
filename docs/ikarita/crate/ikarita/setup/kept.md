@@ -29,11 +29,15 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/setup/kept.rs:14`](../../../../../src/setup/kept.rs#L14)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/kept.rs:16`](../../../../../src/setup/kept.rs#L16)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/kept.rs:17`](../../../../../src/setup/kept.rs#L17)
+- [module `ikarita::setup::manager`](manager.md) · approximate · `use` line · [`src/setup/kept.rs:16`](../../../../../src/setup/kept.rs#L16)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/install.rs:11`](../../../../../src/setup/install.rs#L11)
+- [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/install.rs:13`](../../../../../src/setup/install.rs#L13)
+- [module `ikarita::setup::plan`](plan.md) · approximate · `use` line · [`src/setup/plan.rs:13`](../../../../../src/setup/plan.rs#L13)
 
 Indirect: 2 more parts, through the parts above.
 
@@ -45,9 +49,13 @@ flowchart TB
   crate__ikarita__messages["module messages"]:::outside
   crate__ikarita__setup__install["module install"]
   crate__ikarita__setup__kept["module kept"]:::this
+  crate__ikarita__setup__manager["module manager"]
+  crate__ikarita__setup__plan["module plan"]
   crate__ikarita__setup__install -.-> crate__ikarita__setup__kept
   crate__ikarita__setup__kept -.-> crate__ikarita_model
   crate__ikarita__setup__kept -.-> crate__ikarita__messages
+  crate__ikarita__setup__kept -.-> crate__ikarita__setup__manager
+  crate__ikarita__setup__plan -.-> crate__ikarita__setup__kept
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

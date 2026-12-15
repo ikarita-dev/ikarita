@@ -195,6 +195,7 @@ dependencies = [
  "ikarita-reader-wrangler",
  "ikarita-share",
  "ikarita-view",
+ "rustix",
  "serde",
  "serde_json",
  "signal-hook",

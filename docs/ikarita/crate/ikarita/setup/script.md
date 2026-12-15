@@ -28,9 +28,10 @@ None.
 
 ## Used by
 
-- [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/install.rs:13`](../../../../../src/setup/install.rs#L13)
+- [module `ikarita::setup::manager`](manager.md) · approximate · `use` line · [`src/setup/manager.rs:12`](../../../../../src/setup/manager.rs#L12)
+- [module `ikarita::setup::plan`](plan.md) · approximate · `use` line · [`src/setup/plan.rs:15`](../../../../../src/setup/plan.rs#L15)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 
@@ -38,9 +39,11 @@ Indirect: 2 more parts, through the parts above.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__messages["module messages"]:::outside
-  crate__ikarita__setup__install["module install"]
+  crate__ikarita__setup__manager["module manager"]
+  crate__ikarita__setup__plan["module plan"]
   crate__ikarita__setup__script["module script"]:::this
-  crate__ikarita__setup__install -.-> crate__ikarita__setup__script
+  crate__ikarita__setup__manager -.-> crate__ikarita__setup__script
+  crate__ikarita__setup__plan -.-> crate__ikarita__setup__script
   crate__ikarita__setup__script -.-> crate__ikarita_model
   crate__ikarita__setup__script -.-> crate__ikarita__messages
   classDef this stroke-width:3px
