@@ -13,6 +13,7 @@ mod name;
 mod readme;
 #[cfg(test)]
 mod test_repo;
+mod view;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -33,7 +34,12 @@ Tasks:
           matter; cargo xtask readme --write writes it (16a)
   mark    fail when git tracks a file named Cargo.toml.orig, the mark of a
           release build (16a, D161)
-  ci      run the steps of the jobs lint and test of ci.yml (16b)";
+  ci      run the steps of the jobs lint and test of ci.yml (16b)
+  view    cargo xtask view <version> [--out <folder>] writes the view of
+          the version of this build and the pages of the share service
+          to share-service/assets/ (or <folder>); cargo xtask view --check
+          <version> fails when share-service/assets/v/<version>/ is not
+          the view of this build (14b, 16a, 16b)";
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -49,6 +55,7 @@ fn main() -> ExitCode {
                 }
             };
         }
+        [task, rest @ ..] if task == "view" => return view_task(rest),
         [task] => task.as_str(),
         [] => {
             eprintln!("{USAGE}");
@@ -84,6 +91,39 @@ fn main() -> ExitCode {
         Ok(false) => ExitCode::FAILURE,
         Err(error) => {
             eprintln!("xtask {task}: {error}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+/// The task `view` with its arguments.
+fn view_task(args: &[String]) -> ExitCode {
+    let strs: Vec<&str> = args.iter().map(String::as_str).collect();
+    let (label, result) = match strs.as_slice() {
+        ["--check", version] => (
+            "view --check",
+            repository_root().and_then(|root| view::check(&root, version)),
+        ),
+        [version] if !version.starts_with('-') => (
+            "view",
+            repository_root().and_then(|root| view::write(&root, version, None)),
+        ),
+        [version, "--out", out] if !version.starts_with('-') => (
+            "view",
+            repository_root().and_then(|root| view::write(&root, version, Some(Path::new(out)))),
+        ),
+        _ => {
+            eprintln!(
+                "xtask view: expected <version> [--out <folder>], or --check <version>\n\n{USAGE}"
+            );
+            return ExitCode::from(2);
+        }
+    };
+    match result.map(|findings| report(label, findings)) {
+        Ok(true) => ExitCode::SUCCESS,
+        Ok(false) => ExitCode::FAILURE,
+        Err(error) => {
+            eprintln!("xtask {label}: {error}");
             ExitCode::FAILURE
         }
     }

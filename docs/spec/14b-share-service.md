@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the share service"
 description: "Specifies the share service of ikarita v0: the Worker and its bucket, the API version 1, the time of the service, the stored object, expiry, limits, the view of each released version, the licence notice, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:05:53+09:00" }
 ---
 
 This file is the second of six files on sharing. It specifies the share
@@ -44,11 +44,18 @@ release are in [The tests and the release](/spec/16b-tests-release.md).
 - The code is in the repository of ikarita, with its licence (D63, D87).
 
 The identifier needs random bytes in the Worker: `getrandom` with its
-`wasm_js` back end (the random source of the Workers runtime). The file
-`share-service/.cargo/config.toml` sets the `rustflags` that `getrandom`
-needs to select `wasm_js` for `wasm32-unknown-unknown`. The builder
-verifies the exact flag in the documentation of the version of
-`getrandom` that `Cargo.lock` holds.
+`wasm_js` back end (the random source of the Workers runtime). In
+`getrandom` 0.4 (0.4.4 in `Cargo.lock`), the crate feature `wasm_js`
+alone selects that back end for `wasm32-unknown-unknown`: its README and
+its CHANGELOG need no `rustflags`. So the service has no
+`share-service/.cargo/config.toml`. A newer version of `getrandom` is
+checked again against its documentation.
+
+The code of the service is written against one seam, `Platform` (the
+bucket, the three rate limiting bindings, the assets, the random source
+and the log), and one request type. `cloudflare.rs` binds them to the
+Workers runtime; the unit tests give a stand-in that counts the limits
+exactly, can make the bucket fail, and records the log ("Tests").
 
 ## The time of the service
 
@@ -78,24 +85,58 @@ The routes, with no other route:
 | `GET /site/<file>` | a file of the home page and of the error pages |
 
 - `<id>` is 22 characters of `A`–`Z`, `a`–`z`, `0`–`9`, `-`, `_`. Another
-  form is `400` with the code `bad-id` (on `/s/`, the page `not-found`).
+  form is `400` with the code `bad-id` (on `/s/`, the page `not-found`
+  with `404`). The service checks the form first, before a limit counts
+  the request and before the bucket.
 - `HEAD` is answered as `GET` with no body. Another method on a route is
-  `405` with the code `method`. Another path under `/api/` is `404` with
+  `405` with the code `method`, and `Allow` names the methods of the route
+  (`POST`; `GET, HEAD, DELETE`; or `GET, HEAD`). Another path under `/api/` is `404` with
   the code `api-unknown`; another path elsewhere is the page `not-found`.
 - The pages `not-found`, `stopped` and `service-error` are HTML pages with
   the words of [Sharing: the shared page](/spec/14e-shared-page.md).
   `cargo xtask view` writes each one to `assets/site/<name>.html`. The
   file `stopped.html` holds the token `{{DATE}}` in place of `<date>`.
   The Worker replaces it with the date of `expires` as `YYYY-MM-DD`
-  (UTC), escaped as text (`&`, `<`, `>`, `"` and `'` as entities). No
-  other page has a token.
+  (UTC), escaped as text (`&`, `<`, `>`, `"` and `'` as entities). The
+  home page `home.html` holds the token `{{REPORT}}`: the Worker replaces
+  it with the report line of `REPORT_ADDRESS`, escaped in the same way, or
+  with nothing when the variable is empty
+  ([The share service: safety and own hosting](/spec/14f-share-service-safety.md)).
+  No other page has a token.
+- `GET /` answers `assets/site/home.html`. `GET /site/<file>` answers only
+  `site.css` and `site.js`; each other file, also a page of an error, is
+  the page `not-found`. `GET /v/<v>/<file>` answers only the four files of
+  a view, for a `<v>` of the form of `Ikarita-Version`.
+- When the file of a page of an error is missing, the Worker answers a
+  minimal HTML page with the words of `service-error`.
 - Each error of the API is JSON with `Content-Type: application/json`:
 
 ```json
 { "error": { "code": "too-large", "message": "The locked map is larger than 2097152 bytes (2 MiB)." } }
 ```
 
-The answer `410` adds `"expires": "<RFC 3339 UTC>"` inside `error`.
+The answer `410` adds `"expires": "<RFC 3339 UTC>"` inside `error`. The
+messages of the other codes:
+
+| Code | Message |
+| --- | --- |
+| `too-many-requests` | `This address sent too many requests. Wait 60 seconds, then try again.` |
+| `bad-version` | `The header of the version is 1 to 64 characters of 0-9, a-z, A-Z, ., - and +, and does not start with a dot.` |
+| `bad-days` | `The number of days is a whole number from 1 to 90.` |
+| `bad-delete-hash` | `The hash of the delete token is 64 lowercase hexadecimal characters.` |
+| `length-required` | `The request has no Content-Length.` |
+| `not-locked-data` | `The body is not locked data: it must have exactly Content-Length bytes, at least 32, and start with IKS1.` |
+| `bad-id` | `The identifier of a share is 22 characters of A-Z, a-z, 0-9, - and _.` |
+| `not-found` | `This shared map does not exist.` |
+| `stopped` | `This shared link stopped on <YYYY-MM-DD> UTC.` |
+| `bad-delete-token` | `The delete token is 43 characters of A-Z, a-z, 0-9, - and _.` |
+| `wrong-delete-token` | `The delete token is not the token of this share.` |
+| `method` | `The method <method> is not allowed on this path.` |
+| `api-unknown` | `The API has no such path.` |
+| `server-error` | `The share service had an error. Try again later.` |
+
+The forms of the values of the headers, the routes and the limits are in
+the module `api` of `ikarita-share`, which the tool also uses (`16a`).
 
 ## POST /api/v1/shares
 
@@ -105,12 +146,12 @@ The service checks in this order and gives the first error:
 
 | Check | Error |
 | --- | --- |
-| 1. `POST_LIMIT` and `ALL_POSTS` allow the request | `429`, `too-many-requests`, header `Retry-After: 60` |
+| 1. `POST_LIMIT` and `ALL_POSTS` allow the request (`ALL_POSTS` counts only a request that `POST_LIMIT` allowed) | `429`, `too-many-requests`, header `Retry-After: 60` |
 | 2. `Ikarita-Version` has 1 to 64 characters of `0`–`9`, `a`–`z`, `A`–`Z`, `.`, `-`, `+`, and does not start with `.` | `400`, `bad-version` |
 | 3. the view of that version exists ("The views") | `422`, `version-unknown`: `This service has no view for ikarita <version>.` |
-| 4. `Ikarita-Days` is a whole number from 1 to 90 | `400`, `bad-days` |
+| 4. `Ikarita-Days` is a whole number from 1 to 90, in plain decimal (no sign, no leading zero, no space) | `400`, `bad-days` |
 | 5. `Ikarita-Delete-Hash` is 64 lowercase hexadecimal characters | `400`, `bad-delete-hash` |
-| 6. `Content-Length` is present and at most 2097152 | `411`, `length-required`, or `413`, `too-large` |
+| 6. `Content-Length` is present (only digits) and at most 2097152 | `411`, `length-required`, or `413`, `too-large` |
 | 7. the body has exactly `Content-Length` bytes, at least 32, and starts with `IKS1` | `400`, `not-locked-data` |
 
 Then:
@@ -161,7 +202,7 @@ So a service on a different domain needs no setting.
 ## GET /s/<id>
 
 1. `READ_LIMIT` allows the request, else the page `service-error` with
-   `429`.
+   `429` and `Retry-After: 60`.
 2. `head("shares/<id>")`. None: the page `not-found`, `404`.
 3. Expired: delete the object, then the page `stopped`, `410`.
 4. Answer the file `/v/<version>/view.html` of the assets, with `200`.
@@ -199,9 +240,13 @@ the developer (D85). Three guards delete a share after its time:
 2. **The scheduled handler**, at each run of the cron trigger: list
    `shares/` with `include: ["customMetadata"]`, page by page with the
    cursor (1000 keys a page); collect each key whose `expires` is not after
-   the time of the run; delete them in calls of at most 1000 keys. It stops
-   after 40 calls to the bucket in one run; the next run goes on. A failure
-   is written to the log of the Worker, with no identifier.
+   the time of the run; delete them in calls of at most 1000 keys. The
+   handler deletes the keys of each page before it lists the next page, so
+   each delete call has at most 1000 keys and each run makes progress. It
+   stops after 40 calls to the bucket in one run (a list or a delete
+   counts one); the next run goes on. A key whose `expires` is missing or
+   not in its form is left for guard 3. A failure is written to the log of
+   the Worker, with no identifier, and ends the run.
 3. **A lifecycle rule** of the bucket: delete each object under `shares/`
    91 days after its upload. R2 deletes an object within 24 hours after
    that time. This is the last guard, for an object that the other two
@@ -238,8 +283,12 @@ bindings (D142):
 | `ALL_POSTS` | `all` | 300 | 60 s | `POST /api/v1/shares` |
 
 - `<sender>` is the header `CF-Connecting-IP`: an IPv4 address as it is;
-  for an IPv6 address, its first 64 bits in the form `2001:db8:1:2::/64`.
-  Without the header (a local test), `unknown`.
+  for an IPv6 address, its first 64 bits in the form `2001:db8:1:2::/64`
+  (each of the four groups in lowercase hexadecimal with no leading zero).
+  Without the header, or with a value that is not an address, `unknown`.
+  The local runtime of `wrangler dev` sets the header itself to
+  `127.0.0.1` when the client sends none, and keeps the value that a
+  client sends; so each test sends its own address.
 - The key is given to the binding only. It is never stored or logged.
 - `ALL_POSTS` protects the bucket: it limits all new shares in one
   location. A strict limit over all locations needs a Durable Object; v0
@@ -290,8 +339,19 @@ service of a company are in
 
 # Tests
 
-The tests run the Worker in the local Workers runtime with `wrangler dev`
-(it runs `workerd` with a local bucket) and send HTTP requests to it:
+The unit tests of the Worker code run natively with the stand-in of the
+seam (`cargo test -p ikarita-share-service`): each check of `POST` in its
+order, `GET` and `DELETE`, the headers and the `Cache-Control` of each
+route, the pages, the time offset, the exact limit of test 3, the log of
+[The share service: safety and own hosting](/spec/14f-share-service-safety.md)
+with a bucket that fails, and the scheduled handler (each expired share
+and no other; at most 40 calls in one run).
+
+The tests of `tests/share.rs` run the Worker in the local Workers runtime
+with `wrangler dev` (it runs `workerd` with a local bucket) and send HTTP
+requests to it. A body shorter than its `Content-Length` never reaches
+the Worker there: the proxy of the local runtime answers `500` itself.
+Only the unit test checks that case. The tests:
 
 1. Each route and each error of the API, with the exact JSON, status and
    headers; a request of 2097153 bytes gives `413`.

@@ -81,16 +81,41 @@ function resolvePosition(found, map) {
   return { position: { view, open, sel }, notices };
 }
 
+// The item `k=<key>` of a shared page (12f, "The address and the
+// history"): always first after `#`; '' in the other modes.
+let addressKey = '';
+
+function keepAddressKey(keyText) {
+  addressKey = `k=${keyText}`;
+}
+
 // The text after the first `#` of the address, or null with no `#`
-// (`location.hash` is empty also for an address that ends with `#`).
+// (`location.hash` is empty also for an address that ends with `#`). In a
+// shared page, without its first item `k=<key>`.
 function addressText() {
   const href = window.location.href;
-  return href.includes('#') ? href.slice(href.indexOf('#') + 1) : null;
+  if (!href.includes('#')) return null;
+  const text = href.slice(href.indexOf('#') + 1);
+  if (addressKey === '' || (text !== addressKey && !text.startsWith(`${addressKey}&`))) return text;
+  return text.slice(addressKey.length + 1);
+}
+
+// The text after `#` of the address of a position: `k=<key>`, then `&`
+// when the position is not empty, then its text, in a shared page.
+function addressOf(text) {
+  if (addressKey === '') return text;
+  return text === '' ? addressKey : `${addressKey}&${text}`;
+}
+
+// The complete address of the page at a position.
+function fullAddress(text) {
+  return `${window.location.href.split('#')[0]}#${addressOf(text)}`;
 }
 
 // Writes the canonical text: a new entry of the history, or the same
 // entry; nothing when the address has it (12f).
 function writeAddress(text, push) {
-  if (addressText() === text) return;
-  window.history[push ? 'pushState' : 'replaceState'](null, '', `${window.location.href.split('#')[0]}#${text}`);
+  const href = window.location.href;
+  if (href.includes('#') && href.slice(href.indexOf('#') + 1) === addressOf(text)) return;
+  window.history[push ? 'pushState' : 'replaceState'](null, '', fullAddress(text));
 }

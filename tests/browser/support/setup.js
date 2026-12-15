@@ -7,7 +7,9 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { NAME, BINARY, ScratchRepo } = require('./repo');
-const { lockWithTool } = require('./lock');
+const { lockWithTool, lockPlain } = require('./lock');
+const { startService, stop } = require('./service');
+const { hostileSnapshot } = require('./hostile');
 
 // The remote of the repository of the privacy tests (14a, "Tests", 1): its
 // strings must never be in a page.
@@ -28,6 +30,7 @@ module.exports = async function setup() {
   }
   const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'page-tests-')));
   fs.mkdirSync(path.join(scratch, 'pages'));
+  fs.mkdirSync(path.join(scratch, 'service'));
   const pages = {};
 
   const shop = ScratchRepo.withComparedPoint(scratch, 'shop', 'example-shop');
@@ -61,6 +64,25 @@ module.exports = async function setup() {
   pages.shopLocal = out(scratch, 'shop-local.html');
   fs.copyFileSync(printed.trim(), pages.shopLocal);
 
+  // The share service with the shares of the tests of the shared page
+  // (14e, "Tests").
+  const fleetPlain = fs.readFileSync(fleetLocked.plain, 'utf8');
+  const locks = {
+    fleet: fleetLocked,
+    hostile: lockPlain(hostileSnapshot(fleetPlain), scratch, 'hostile'),
+    unknown: lockPlain(`${JSON.stringify({ ...JSON.parse(fleetPlain), snapshot: 99 })}\n`, scratch, 'unknown'),
+  };
+  const service = await startService(path.join(scratch, 'service'), locks, {
+    fleet: { lock: 'fleet', version: 'this', days: 30 },
+    hostile: { lock: 'hostile', version: 'this', days: 30 },
+    unknown: { lock: 'unknown', version: 'this', days: 30 },
+    'expired-chromium': { lock: 'fleet', version: 'this', days: 1 },
+    'expired-firefox': { lock: 'fleet', version: 'this', days: 1 },
+    'expired-webkit': { lock: 'fleet', version: 'this', days: 1 },
+    gone: { lock: 'fleet', version: 'gone', days: 30 },
+  });
+  process.env.PAGE_TESTS_SERVICE = JSON.stringify({ origin: service.origin, shares: service.shares });
+
   process.env.PAGE_TESTS_SCRATCH = scratch;
   process.env.PAGE_TESTS_PAGES = JSON.stringify(pages);
   process.env.PAGE_TESTS_LOCKED = JSON.stringify(fleetLocked);
@@ -70,6 +92,7 @@ module.exports = async function setup() {
     start: START,
   });
   return async () => {
+    await stop(service.child);
     fs.rmSync(scratch, { recursive: true, force: true });
   };
 };

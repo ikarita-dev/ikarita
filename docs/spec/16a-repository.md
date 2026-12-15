@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:14:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:07:01+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -67,8 +67,8 @@ responsibility (D152):
 | `ikarita-core` | `crates/core` | From the facts to the map data, the join, the levels, the change and the impact (`07a`–`07f`); the reference walk of `07d`, only for the tests; the places (`08a`, `08b`); the bytes of each page of the committed map (`09a`–`09c`). It reads the files of a tree. It writes no file and runs no program. It has no `serde`: the JSON of the change data is made in `ikarita`, and the JSON of `expected/impact.json` in the test harness. | model |
 | `ikarita-exec` | `crates/exec` | The only code that starts an outside program: the `CommandRunner` of `cargo` and `go` (`03e`), `git`, and the program that opens the browser; the time limits of `10a` | model |
 | `ikarita-git` | `crates/git` | Each call of `git`, as a typed function (list the files, the export of a tree of `13a`, the hooks folder, `log`, `rev-list`, `add`, the replacement of a commit of D120). The tool reads git only with the `git` command. | exec |
-| `ikarita-view` | `crates/view` | The view: the HTML, the style and the script of the page, without data (`12a`–`12g`, `14e`); it gives the local page and the files of the service; the test page of the lock (`14d`), only in the tests | model |
-| `ikarita-share` | `crates/share` | The share format: the API version 1 (routes, headers, codes, limits, the form of an identifier) and the layout `IKS1` of the locked bytes (`14b`, `14d`). With its feature `lock`, also the lock itself. | model |
+| `ikarita-view` | `crates/view` | The view: the HTML, the style and the script of the page, without data (`12a`–`12g`, `14e`); it gives the local page and the four files of the view of the service (its module `service`); the test page of the lock (`14d`), only in the tests | model |
+| `ikarita-share` | `crates/share` | The share format: the API version 1 (routes, headers, codes, limits, the form of an identifier; its module `api`) and the layout `IKS1` of the locked bytes (`14b`, `14d`). With its feature `lock`, also the lock itself. | model |
 | `ikarita-share-service` | `share-service` | The share service: one Cloudflare Worker (`14b`, `14e`). Not published. | share |
 | `xtask` | `xtask` | The tasks of the repository (below), a tool of the developers. Not published. | view, model |
 
@@ -118,6 +118,7 @@ ikarita/
   src/                  lib.rs (the library) and main.rs (the binary)
   skill/SKILL.md        the skill text, with the tokens of "The name"
   tests/                the tests of the binary (16b)
+    share.rs  share/    the tests of the share service against wrangler dev
     browser/            the tests of the page and of the shared page
   crates/
     model/  reader-rust/  reader-go/  reader-wrangler/
@@ -127,6 +128,7 @@ ikarita/
       examples/lock.rs  the lock of the tool for the browser test (14d)
     view/
       src/lib.rs        the list of the view files, and their assembly
+      src/service.rs    the four files of the view of the service
       files/view.html   the HTML of the page, with tokens
       files/ground.js   the script that sets the ground before the first paint
       files/css/        the style, in files of at most 350 lines
@@ -134,12 +136,10 @@ ikarita/
       test-page/lock.html  the test page of the lock (14d), only for the tests
   share-service/
     Cargo.toml  wrangler.toml  package.json  package-lock.json
-    .cargo/config.toml  the rustflags of getrandom for wasm_js (14b)
-    src/                the Worker
+    src/                the Worker, and its unit tests (*_tests.rs)
     site/               the sources of the home page and the error pages
     assets/v/<version>/ the view of each released version, never changed
     assets/site/        the files of the home page and the error pages
-    tests/              the tests of the service
   xtask/                the tasks of the repository
   testdata/examples/    the example repositories (03b, 03d)
   docs/                 the design record and this spec
@@ -219,11 +219,28 @@ which writes the four files to `share-service/assets/v/<version>/`, as
   cron trigger of [The share service](/spec/14b-share-service.md), sets
   `REPORT_ADDRESS`, sets `TEST_NOW_OFFSET` only in `[env.test]`, and
   turns `observability` off.
-- `share-service/.cargo/config.toml` sets, for the target
-  `wasm32-unknown-unknown`, the `rustflags` that `getrandom` needs to
-  select its `wasm_js` back end ([The share service](/spec/14b-share-service.md)).
+- The service has no `share-service/.cargo/config.toml`: `getrandom` 0.4
+  selects its `wasm_js` back end with its crate feature alone, with no
+  `rustflags` ([The share service](/spec/14b-share-service.md)).
+- `wrangler.toml` writes the bindings and the variables again in
+  `[env.test]`, because Wrangler gives an environment the assets and the
+  triggers but not the bindings and the variables. It names no account,
+  no route and no domain.
 - `site/` holds the sources of the home page and the error pages, with the
-  token `{{NAME}}`. `cargo xtask view` writes them to `assets/site/`.
+  token `{{NAME}}`. `cargo xtask view` writes them to `assets/site/`
+  ([Sharing: the shared page](/spec/14e-shared-page.md), "The pages of the
+  service").
+- The task `view`: `cargo xtask view <version> [--out <folder>]` writes
+  `v/<version>/` (the four files of the view) and `site/` under
+  `share-service/assets/`, or under `<folder>`; the tests write their
+  assets to a temporary folder with `--out`, so that no test writes into
+  the repository. It refuses each version that is not the version of the
+  build (the version of the workspace): the view of an older version is
+  never changed (D84). `cargo xtask view --check <version>` fails when a
+  file of `share-service/assets/v/<version>/` is missing, has other bytes
+  than the view of the build, or is not a file of a view (the job `view`).
+  Until the release of a version, no folder of `assets/v/` and no
+  `assets/site/` is committed.
 - `package.json` pins the version of `wrangler`, the only Node.js tool of
   the service. It deploys the service and runs it locally for the tests.
 - The service is not published to crates.io. Its code is in this

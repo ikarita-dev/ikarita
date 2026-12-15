@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the share service: safety and own hosting"
 description: "Specifies the log of the share service, what an operator can and cannot see, the tools against abuse, how a company hosts its own share service, what stays stable for each service, and the door for the private link."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:06:15+09:00" }
 ---
 
 This file is the sixth of six files on sharing. It specifies the safety
@@ -23,7 +23,10 @@ and their headers are in
 
 The Worker writes no log line with the address of a sender, a header, an
 identifier or the size of a share. It writes one line only for a failure
-of its own (a failure of the bucket), with the route and the error. The
+of its own (a failure of the bucket), with the route and the error:
+`<route>: <error>`, where the route is the pattern (`GET
+/api/v1/shares/<id>`), never the path, and each copy of the identifier in
+the text of the error is written `<id>`. The
 Workers logs of Cloudflare (`observability`) are off in the configuration
 of the service. What Cloudflare itself records about a request is outside
 the tool, and the home page says so.
@@ -46,7 +49,16 @@ the limits of requests, the expiry and `unshare`. The home page gives the
 address of `REPORT_ADDRESS` (for `ikarita.dev`: `report@ikarita.dev`) and
 asks for the complete link. The operator deletes a share with
 `wrangler r2 object delete <bucket>/shares/<id> --remote`. With an empty
-`REPORT_ADDRESS`, the home page shows no report line.
+`REPORT_ADDRESS`, the home page shows no report line. The report line is
+`To report a shared map, write to <a href="mailto:<address>"><address></a> with its complete link.`,
+with the address escaped as text.
+
+`share-service/wrangler.toml` holds no account, no route, no domain and
+no report address: its `REPORT_ADDRESS` is empty, and the operator of a
+service sets its own address with its own domain for its own deploy (for
+`ikarita.dev`: `report@ikarita.dev`, set at the deploy of step 21). Its
+`[env.test]` has `report@share.example` (a reserved domain), for the
+tests.
 
 # Hosting your own service
 
@@ -77,8 +89,11 @@ tool. v0 designs nothing more ([After v0](/spec/17-after-v0.md)).
 
 1. The Worker writes no log line for a request that succeeds; for a
    failure of the bucket it writes one line with the route and the error,
-   and no identifier, no address and no header.
-2. With an empty `REPORT_ADDRESS`, the home page has no report line.
+   and no identifier, no address and no header. A unit test with the
+   stand-in of the bucket: the local runtime cannot make the bucket fail.
+2. With an empty `REPORT_ADDRESS`, the home page has no report line: a
+   unit test, and `tests/share.rs` with `wrangler dev --var
+   REPORT_ADDRESS:` (empty).
 
 # Decisions covered
 

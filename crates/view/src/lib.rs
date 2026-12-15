@@ -5,13 +5,15 @@
 //! differ, `ground.js`, and the style and the script in files of at most
 //! 350 lines, joined here in one fixed order at build time. This crate
 //! gives the local page of `open`: one file with everything inline (12a),
-//! with a content policy that allows only its own inline blocks (12g).
+//! with a content policy that allows only its own inline blocks (12g),
+//! and the four files of the view of the share service (`service`).
 
 #![forbid(unsafe_code)]
 
 use ikarita_model::NAME;
 
 mod policy;
+pub mod service;
 
 pub use policy::policy;
 
@@ -63,6 +65,7 @@ const SCRIPT: (&[&str], &str) = joined!(
     "js/cardlists.js",
     "js/card.js",
     "js/copy.js",
+    "js/shared.js",
     "js/main.js",
 );
 
@@ -93,7 +96,8 @@ pub fn licence_line(version: &str) -> String {
 }
 
 /// A text of the view with `{{NAME}}` and `{{VERSION}}` replaced (16a).
-fn named(text: &str, version: &str) -> String {
+#[must_use]
+pub fn named(text: &str, version: &str) -> String {
     text.replace("{{NAME}}", NAME)
         .replace("{{VERSION}}", version)
 }

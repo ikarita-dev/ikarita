@@ -1,0 +1,76 @@
+//! The routes of the service (14b, "The API, version 1"), with no other
+//! route: each request goes through `answer`, which gives each header of
+//! the answer in one place (14e).
+
+use ikarita_share::api::{PAGE_PREFIX, SHARES_ROUTE};
+
+use crate::answer::{self, Answer};
+use crate::platform::{Incoming, Platform, Settings};
+use crate::{api, pages};
+
+/// The methods of a route that reads.
+const READ: &str = "GET, HEAD";
+
+/// The answer of one request. `HEAD` is answered as `GET`; the runtime
+/// glue sends no body for it.
+pub async fn answer(
+    platform: &impl Platform,
+    request: &mut impl Incoming,
+    settings: &Settings,
+) -> Answer {
+    let Some(now) = settings.now else {
+        platform.log("request: TEST_NOW_OFFSET is not a whole number");
+        return answer::server_error();
+    };
+    let method = request.method().to_owned();
+    let path = request.path().to_owned();
+    let reads = method == "GET" || method == "HEAD";
+
+    if path == SHARES_ROUTE {
+        return match method.as_str() {
+            "POST" => api::post(platform, request, now).await,
+            _ => answer::method(&method, "POST"),
+        };
+    }
+    if let Some(id) = path
+        .strip_prefix(SHARES_ROUTE)
+        .and_then(|rest| rest.strip_prefix('/'))
+    {
+        return match method.as_str() {
+            "GET" | "HEAD" => api::get(platform, request, id, now).await,
+            "DELETE" => api::delete(platform, request, id, now).await,
+            _ => answer::method(&method, "GET, HEAD, DELETE"),
+        };
+    }
+    if path == "/api" || path.starts_with("/api/") {
+        return answer::error(404, "api-unknown", "The API has no such path.");
+    }
+    if let Some(id) = path.strip_prefix(PAGE_PREFIX) {
+        if !reads {
+            return answer::method(&method, READ);
+        }
+        return pages::shared(platform, request, id, now).await;
+    }
+    if path == "/" {
+        if !reads {
+            return answer::method(&method, READ);
+        }
+        return pages::home(platform, &settings.report_address).await;
+    }
+    if let Some((version, name)) = path
+        .strip_prefix("/v/")
+        .and_then(|rest| rest.split_once('/'))
+    {
+        if !reads {
+            return answer::method(&method, READ);
+        }
+        return pages::view_file(platform, version, name).await;
+    }
+    if let Some(name) = path.strip_prefix("/site/") {
+        if !reads {
+            return answer::method(&method, READ);
+        }
+        return pages::site_file(platform, name).await;
+    }
+    pages::error_page(platform, "not-found", 404, None).await
+}

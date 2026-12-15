@@ -16,7 +16,18 @@ all-features = true
 unmaintained = "all"
 unsound = "all"
 yanked = "warn"
-ignore = []
+# D164: chrono is unmaintained (RUSTSEC-2026-0543), and the worker crate of
+# the share service always depends on it. The ban below keeps chrono out
+# of each other crate, so this ignore covers only that one path.
+ignore = [
+    { id = "RUSTSEC-2026-0543", reason = "chrono comes only through the worker crate of the share service; the service never calls it; unmaintained, not a vulnerability; review at each update of worker" },
+]
+
+[bans]
+# D164: chrono only through the worker crate of the share service.
+deny = [
+    { crate = "chrono", wrappers = ["worker"], reason = "chrono is unmaintained (RUSTSEC-2026-0543); only the worker crate of the share service may bring it (D164)" },
+]
 
 [licenses]
 # Exactly the allowed licences of 16d. Each other licence fails.

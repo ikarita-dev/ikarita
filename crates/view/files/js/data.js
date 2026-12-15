@@ -5,6 +5,12 @@
 const SNAPSHOT_VERSION = 2;
 const MAP_FORMAT = 1;
 
+// True when the view knows the values `snapshot` and `now.format` of a
+// snapshot (14a, "The encoding"; 14e, step 5).
+function knownSnapshot(data) {
+  return Boolean(data && data.snapshot === SNAPSHOT_VERSION && data.now && data.now.format === MAP_FORMAT);
+}
+
 // The snapshot of the block, or null when it cannot be parsed or has a
 // version that this view does not know.
 function readData() {
@@ -12,9 +18,7 @@ function readData() {
   if (!block) return null;
   try {
     const data = JSON.parse(block.textContent);
-    if (!data || data.snapshot !== SNAPSHOT_VERSION) return null;
-    if (!data.now || data.now.format !== MAP_FORMAT) return null;
-    return data;
+    return knownSnapshot(data) ? data : null;
   } catch (error) {
     return null;
   }

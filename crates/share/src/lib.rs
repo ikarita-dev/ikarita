@@ -8,6 +8,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod api;
 mod layout;
 #[cfg(feature = "lock")]
 mod lock;
