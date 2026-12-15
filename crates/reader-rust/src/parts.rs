@@ -6,6 +6,7 @@ use std::collections::{BTreeSet, HashMap};
 use ikarita_model::{CrateKey, Facts, Kind, NameError, NotLookedFor, PartFact, Place, StableName};
 
 use crate::candidates::NOT_PARTS;
+use crate::code::OVER_PATHS;
 use crate::crates::Crate;
 use crate::docs::inner_description;
 use crate::manifest::cargo_description;
@@ -81,6 +82,7 @@ pub(crate) fn add_crate(
     let entries = std::mem::take(&mut walker.not_looked_for);
     let syntax_errors = std::mem::take(&mut walker.syntax_errors);
     let refused = std::mem::take(&mut walker.refused);
+    let over_paths = std::mem::take(&mut walker.over_paths);
     let ids = std::mem::take(&mut walker.ids);
     let mut part = crate_part(item, name.clone(), files, sources)?;
     part.own_files.retain(|path| files.set.contains(path));
@@ -108,6 +110,12 @@ pub(crate) fn add_crate(
         .not_looked_for
         .extend(refused.iter().map(|path| NotLookedFor {
             text: OVER_A_LIMIT.to_owned(),
+            place: Some(Place::file(path)),
+        }));
+    facts
+        .not_looked_for
+        .extend(over_paths.iter().map(|path| NotLookedFor {
+            text: OVER_PATHS.to_owned(),
             place: Some(Place::file(path)),
         }));
     let targets = scopes

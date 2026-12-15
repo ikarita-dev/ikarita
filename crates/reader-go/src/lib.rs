@@ -7,6 +7,7 @@
 
 #![forbid(unsafe_code)]
 
+mod child;
 mod doc;
 mod entries;
 mod golist;
@@ -26,10 +27,10 @@ pub use entries::not_looked_for_texts;
 #[cfg(test)]
 mod support;
 
-use ikarita_model::{CommandRunner, Facts, Reader, ReaderError, ReaderId, Tree};
+use ikarita_model::{CommandRunner, Facts, ParseServer, Reader, ReaderError, ReaderId, Tree};
 
+use crate::child::GoPackages;
 use crate::package::{module_part, read_package};
-use crate::parse::GoParser;
 use crate::stack::STACK;
 use ikarita_model::on_large_stack;
 
@@ -46,6 +47,10 @@ impl Reader for GoReader {
         !paths::candidates(files).is_empty()
     }
 
+    fn parse_server(&self) -> Option<Box<dyn ParseServer>> {
+        Some(Box::new(child::child_server()))
+    }
+
     fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
         let modules = modules::modules(tree, run)?;
         if modules.is_empty() {
@@ -57,14 +62,14 @@ impl Reader for GoReader {
                 not_owned.extend(package.tests.iter().cloned());
             }
         }
-        // The parse and the patterns run on a large stack.
+        // The parse and the patterns run in the parse child of the runner,
+        // or with none in this process, on a large stack (03e, 05a).
+        let mut parse = GoPackages::new(tree.root.clone(), run.parse_channel(ReaderId::Go));
         let mut packages = on_large_stack("go-reader", STACK, || {
-            let mut parser =
-                GoParser::new().map_err(|message| ReaderError::Internal { message })?;
             let mut packages = Vec::new();
             for module in &modules {
                 for package in module.packages.iter().filter(|p| !p.built.is_empty()) {
-                    packages.push(read_package(&mut parser, &tree.root, module, package)?);
+                    packages.push(read_package(&mut parse, module, package)?);
                 }
             }
             Ok::<_, ReaderError>(packages)

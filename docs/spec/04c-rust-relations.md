@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the Rust reader: relations"
-description: "How the Rust reader of ikarita v0 makes the relations: Cargo dependencies, use lines and paths in Rust code with the resolution of a path by its text, and binding names."
+description: "How the Rust reader of ikarita v0 makes the relations: Cargo dependencies, use lines and paths in Rust code with the resolution of a path by its text, binding names, and the budget of paths of one file."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T20:47:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
 ---
 
 This file is the third of four files on the Rust reader. It specifies the
@@ -197,6 +197,35 @@ call`, `which Rust code a cfg condition or a feature turns off` and
 - Paths inside a macro call, and paths that a macro makes, are not seen.
 - A method call (`store.save()`) has no path, so it gives no relation.
 
+## The budget of paths
+
+A hostile file can hold a very large number of different paths, and each
+one is a fact that the reader keeps for the run (issue 02, D163). So the
+reader keeps at most **10 000 code facts of one file**, over all its
+scopes: each different path (above), each different `use` path with its
+alias, and each binding call. A copy of a fact that the scope already
+has takes nothing. The code of a test module is not collected and takes
+nothing ([the modules](/spec/04b-rust-modules.md)).
+
+- The order of the budget is fixed: the modules written inside the file
+  first (a module inside another one before it), then the code of the
+  file around them; in each scope the order of the visit of `syn`. So the
+  same file keeps the same facts on each computer.
+- Over the budget, the reader keeps no more facts of that file; the facts
+  that it kept give their relations as usual, and the reader adds the
+  entry `Rust files with paths over the limit of the map`, with the place
+  of the file and a null line. A test file gives no entry. The entry says
+  that the relations of that file are not complete.
+- **The number.** Measured on 2026-12-15: the largest count of 55 131
+  Rust files of public crates (the sources of the local registry of
+  Cargo, with large generated bindings) is 3 120, in a generated file;
+  the mean is 18; a file of this repository has at most 59. The budget
+  is more than 3 times the largest real file, so it never applies to
+  normal code, and it keeps the facts of one file at a few MB. Eight
+  hostile files of 3 MB, each with 300 000 different paths, made the
+  tool use 2.8 GB on macOS before the budget; with the budget and the
+  parse child, 0.54 GB at the peak (the child), and 19 MB in the tool.
+
 ## Binding names
 
 Exact, `fact: "binding"` (D45, D48). This rule applies only in a crate
@@ -238,6 +267,7 @@ the same names, except `queue`.
 | D48 | Relations (the core makes `exact` and `found`) |
 | D78 | Binding names |
 | D132 | use lines and paths in Rust code |
+| D163 | The budget of paths |
 
 # Related
 

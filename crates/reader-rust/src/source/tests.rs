@@ -1,4 +1,5 @@
 use super::*;
+use syn::Item;
 
 #[test]
 fn a_parsed_file_gives_its_mod_items_with_their_lines() {
@@ -54,14 +55,15 @@ fn the_summaries_are_taken_only_for_the_patterns_of_the_crate() {
     sources.get("src/routes/mod.rs");
     sources.get("src/routes/admin.rs");
     assert_eq!(sources.summed(), 2);
-    // The summaries are taken; a file parsed before is parsed again.
+    // The summaries are taken; a file parsed before is parsed again, for
+    // the patterns of the crate.
     assert!(matches!(
         sources.take_summaries("src/routes/mod.rs"),
         Some(Origin::Summed(summaries)) if summaries.len() == 1
     ));
     assert!(matches!(
         sources.take_summaries("src/lib.rs"),
-        Some(Origin::Disk(_))
+        Some(Origin::Summed(summaries)) if summaries.len() == 1
     ));
     assert_eq!(sources.summed(), 1);
     sources.summarize(Vec::new());

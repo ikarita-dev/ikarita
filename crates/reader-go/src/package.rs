@@ -6,9 +6,10 @@ use std::path::{Path, PathBuf};
 
 use ikarita_model::{Kind, NotLookedFor, Output, PartFact, Place, ReaderError, StableName, Text};
 
+use crate::child::{GoPackages, PackageFiles};
 use crate::modules::{Module, Package};
 use crate::parse::{GoFile, GoParser};
-use crate::patterns::{self, GoSource, GoUnit, Searches};
+use crate::patterns::{self, GoSource, Searches};
 use crate::tags::tag_of;
 
 /// The largest Go file that the reader parses (05a): a larger file does
@@ -117,31 +118,26 @@ impl Files {
 }
 
 /// Reads the built files of a package with at least one built file, and
-/// makes its part.
+/// makes its part. The files are read in the parse child (05a, "The
+/// parse child").
 ///
 /// # Errors
 ///
-/// `ReadFailed` when a file of the list cannot be read.
+/// `ReadFailed` when a file of the list cannot be read; `Internal` when
+/// a parse child fails.
 pub(crate) fn read_package(
-    parser: &mut GoParser,
-    root: &Path,
+    packages: &mut GoPackages,
     module: &Module,
     package: &Package,
 ) -> Result<ReadPackage, ReaderError> {
-    let mut files = Files::default();
-    for path in &package.built {
-        let read = go_file_bytes(root, path)?;
-        files.add(parser, &package.name, path, read, root.join(path));
-    }
-    let Files {
+    let PackageFiles {
         content,
-        sources,
         broken,
         refused,
         second,
-        kept: _,
-        searches,
-    } = files;
+        entry_points,
+        pattern_entries,
+    } = packages.read(&package.name, &package.built)?;
     let doc = package_doc(&content);
     let code = doc
         .as_ref()
@@ -174,7 +170,6 @@ pub(crate) fn read_package(
         .cloned()
         .collect();
     part.folder = Some(package.folder.clone());
-    let (entry_points, pattern_entries) = patterns::apply(&mut GoUnit::new(sources), searches);
     part.entry_points = entry_points;
     part.sort();
     let import_path = if package.short == "." {

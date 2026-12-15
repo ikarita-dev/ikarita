@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:51:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -111,6 +111,7 @@ Reader
   id() -> ReaderId                       // "rust" | "go" | "wrangler"
   recognises(files: [Path]) -> bool      // true when the list has a file that it reads
   read(tree: Tree, run: CommandRunner) -> Facts | ReaderError
+  parseServer() -> ParseServer | null    // its side in the parse child (03e); null: it parses no file
 
 Tree           { root: AbsoluteFolder, files: [Path] }
 Facts          { parts: [PartFact], uses: [UsesFact],
@@ -129,6 +130,14 @@ FactKind       = "cargo-dependency" | "go-import" | "binding" | "use-line" | "pa
 
 CommandRunner
   run(command: "cargo" | "go", args: [string], folder: Path) -> Output | RunError
+  parseChannel(reader: ReaderId) -> ParseChannel | null   // null: the reader serves its requests itself
+ParseChannel
+  ask(request: bytes, limit: Duration) -> bytes | ParseStop
+ParseStop      = Stopped                          // the files of the request are refused (D163)
+               | Failed           { message: string }   // the reader stops with Internal
+ParseServer
+  stack() -> int                         // the stack of the thread that serves
+  serve(request: bytes) -> { reply: bytes, work: int }  // work: the tokens parsed
 Output         { stdout: bytes, stderr: bytes, success: bool }  // stderr without the root
 RunError       = MissingCommand   { command: "cargo" | "go" }
                | CommandFailed    { command: string, folder: Path, message: string }
@@ -275,7 +284,8 @@ A Rust or Go file with a syntax error does not stop the tool (D127):
 3. The reader adds to `notLookedFor` the entry with the text
    `files with a syntax error` and the place of the file, with a null
    line. This entry is the same for each reader. A file that a limit of
-   the reader refuses (its size, its tokens or its depth) may be valid
+   the reader refuses (its size, its tokens or its depth, or a parse
+   child that stopped on it: 03e, D163) may be valid
    code: it gives the same facts, but the entry `files too large or too deeply nested to read` instead, also the
    same for each reader.
 
@@ -321,6 +331,14 @@ through the `CommandRunner` of the core (D59, D75).
 [The command runner](/spec/03e-command-runner.md) lists them and gives
 the rules of each run.
 
+The Rust and Go readers parse their files in the parse child that the
+runner starts (D156, D163): `parseChannel` gives a reader its channel,
+and `parseServer` its side in the child. With no channel, a reader serves
+its requests itself, with the same code. A file of a request whose child
+stops is a file that a limit refuses ("A file that cannot be parsed").
+[The command runner](/spec/03e-command-runner.md), "The parse child",
+gives the rules.
+
 # Decisions covered
 
 | Decision | Where in this file |
@@ -335,6 +353,7 @@ the rules of each run.
 | D75 | Readers and the core; Outside commands |
 | D78 | A relation to a part of a different reader |
 | D79, D106 | Readers and the core (the patterns; the rules are in the patterns file) |
+| D156, D163 | The boundary (`parseChannel`, `parseServer`); Outside commands |
 
 # Related
 

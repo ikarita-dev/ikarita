@@ -9,6 +9,7 @@ use ikarita_model::{Budget, NotLookedFor, PatternFound, PatternItem};
 use super::clap::Item;
 
 /// What a pattern takes from one file, in the order of the file.
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(crate) enum Summary {
     /// The steps of the budget, and what each step gives.
     Steps(Vec<Step>),
@@ -17,6 +18,7 @@ pub(crate) enum Summary {
 }
 
 /// One step of a pattern in one file.
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(crate) enum Step {
     /// The bytes of a text that is not an item, for example a prefix.
     Bytes(usize),

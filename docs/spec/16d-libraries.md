@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the libraries"
 description: "Specifies the libraries of the tool and of the share service, the licences that deny.toml allows, the content of deny.toml, and the rule for a new library."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
 ---
 
 This file is the fourth of four files on the repository of ikarita. It
@@ -53,7 +53,7 @@ licence of the version in `Cargo.lock` counts.
 
 | Library | Crate of ikarita | Work | Licence |
 | --- | --- | --- | --- |
-| `serde`, `serde_json` | model, readers, ikarita, service | the JSON of `cargo`, `go`, the map data, the cache, the record | `MIT OR Apache-2.0` |
+| `serde`, `serde_json` | model, readers, ikarita, service | the JSON of `cargo`, `go`, the map data, the cache, the record, the messages of the parse child (`03e`; the Rust reader turns on the feature `unbounded_depth` of `serde_json`, because the guard bounds the depth) | `MIT OR Apache-2.0` |
 | `syn`, `proc-macro2` | reader-rust | Rust files | `MIT OR Apache-2.0` |
 | `toml_edit` | reader-rust, reader-wrangler | TOML with the line of each key | `MIT OR Apache-2.0` |
 | `tree-sitter` 0.26 (with `tree-sitter-language` 0.1.7), `tree-sitter-go` 0.25 | reader-go | Go files; 0.27 of `tree-sitter` and 0.1.8 of `tree-sitter-language` need Rust 1.90, and the minimum is 1.89 (`16a`) | `MIT` |
@@ -63,7 +63,7 @@ licence of the version in `Cargo.lock` counts.
 | `getrandom` | share, ikarita, service (`wasm_js`) | the key, the nonce, the token, the identifier, temporary names | `MIT OR Apache-2.0` |
 | `base64` | share, service | base64url | `MIT OR Apache-2.0` |
 | `ureq`, `rustls` (provider `ring`), `rustls-platform-verifier` | ikarita | the HTTP client of `share` and `unshare` | see `14c` |
-| `rustix` (features `process`, `event`, `fs`) | exec | the process group of a run and its kill (`03e`); `poll` on the pipes, so that no thread waits after a run; the read of a small regular file with no follow and no wait (a toolchain file, a `SKILL.md` of `15`) | `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT` |
+| `rustix` (features `process`, `event`, `fs`) | exec | the process group of a run and its kill (`03e`); `poll` on the pipes, so that no thread waits after a run; the read of a small regular file with no follow and no wait (a toolchain file, a `SKILL.md` of `15`); the memory limit of the parse child on Linux (`setrlimit`, `03e`) | `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT` |
 | `signal-hook` | ikarita | the cleanup on `SIGINT`, `SIGTERM` and `SIGHUP` | `MIT OR Apache-2.0` |
 | `yaml-rust2` | ikarita | the header of a `SKILL.md` that is there (`15`), with its event parser | `MIT OR Apache-2.0` |
 | `worker`, `worker-build` | service | the Worker | `Apache-2.0` |

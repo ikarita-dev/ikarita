@@ -3,28 +3,36 @@
 //! with a syntax error. Each file is read and parsed one time.
 
 use std::collections::HashMap;
+#[cfg(test)]
 use std::path::PathBuf;
 use std::rc::Rc;
-use std::str::FromStr;
 
-use proc_macro2::{TokenStream, TokenTree};
+use syn::Attribute;
 
-use syn::{Attribute, Item, ItemMod, Visibility};
+use crate::attrs::{DocValue, is_cfg_test, is_test_item, path_value};
+use crate::child::{Parser, Reply};
+use crate::code::ScopeCode;
+use crate::patterns::{Origin, RustPattern, Summary};
 
-use crate::attrs::{DocValue, doc_values, is_cfg_test, is_test_item, line, path_value};
-use crate::code::{ScopeCode, scope_code};
-use crate::patterns::{Origin, RustPattern, Summary, without_tests};
-use crate::{guard, scan};
+mod parse;
+
+#[cfg(test)]
+pub(crate) use parse::parse_full;
+pub(crate) use parse::{LIMIT, parse_counted, refused};
 
 /// One Rust file.
-#[derive(Debug, Default)]
+#[derive(Debug, Default, serde::Serialize, serde::Deserialize)]
 pub(crate) struct SourceFile {
     /// True when the file gives no fact from its content: `syn` cannot
     /// parse it, it is not UTF-8, or a limit refused it (04b).
     pub syntax_error: bool,
     /// True when a limit refused the file: its size, its tokens or its
-    /// depth (04b, "A file that the reader does not parse").
+    /// depth (04b, "A file that the reader does not parse"), or its parse
+    /// child stopped (03e).
     pub refused: bool,
+    /// True when the file has more code facts than the budget of paths:
+    /// the reader kept only the first ones (04c).
+    pub over_paths: bool,
     /// The inner doc attributes at the top of the file; empty for a file
     /// with a syntax error, so that it gives no description.
     pub inner_docs: Vec<DocValue>,
@@ -36,7 +44,7 @@ pub(crate) struct SourceFile {
 }
 
 /// One `mod` item.
-#[derive(Debug)]
+#[derive(Debug, serde::Serialize, serde::Deserialize)]
 pub(crate) struct ModItem {
     /// What its outer attributes say.
     pub attrs: ItemAttrs,
@@ -56,7 +64,7 @@ pub(crate) struct ModItem {
 }
 
 /// What the outer attributes of a `mod` item say (04a, 04b).
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct ItemAttrs {
     /// A `cfg` that needs `test`: a test module.
     pub test_module: bool,
@@ -77,7 +85,7 @@ impl ItemAttrs {
 }
 
 /// The inside of a module written inside a file.
-#[derive(Debug)]
+#[derive(Debug, serde::Serialize, serde::Deserialize)]
 pub(crate) struct Body {
     pub items: Vec<ModItem>,
     /// The line of the closing brace.
@@ -92,7 +100,9 @@ pub(crate) struct Body {
 /// and keeps their small summaries, not the tree, until its patterns ran
 /// (04b, "The memory of the reader").
 pub(crate) struct Sources {
-    root: PathBuf,
+    /// The parse of each file: in a parse child, or in this process
+    /// (03e, "The parse child").
+    parser: Parser,
     files: HashMap<String, Rc<SourceFile>>,
     /// The patterns of the crate that the reader walks.
     used: Vec<&'static dyn RustPattern>,
@@ -101,13 +111,25 @@ pub(crate) struct Sources {
 }
 
 impl Sources {
+    /// The sources of the tree at the root, parsed in this process.
+    #[cfg(test)]
     pub(crate) fn new(root: PathBuf) -> Self {
+        Self::with_parser(Parser::new(root, None))
+    }
+
+    pub(crate) fn with_parser(parser: Parser) -> Self {
         Sources {
-            root,
+            parser,
             files: HashMap::new(),
             used: Vec::new(),
             summaries: HashMap::new(),
         }
+    }
+
+    /// The first failure of the parse children: the reader then stops
+    /// with an internal error.
+    pub(crate) fn failure(&self) -> Option<&str> {
+        self.parser.failure()
     }
 
     /// Takes the summaries of these patterns from the files parsed from
@@ -123,9 +145,10 @@ impl Sources {
         self.summaries.len()
     }
 
-    /// Where the patterns get the summaries of a file: the summaries of
-    /// the walk, or else the file, which is parsed one more time. `None`
-    /// for a file with a syntax error.
+    /// The summaries of a file for the patterns of the crate: the
+    /// summaries of the walk, or else the summaries of the file parsed one
+    /// more time, for all the patterns together. `None` for a file with a
+    /// syntax error; empty summaries when the file does not parse again.
     pub(crate) fn take_summaries(&mut self, path: &str) -> Option<Origin> {
         if let Some(summaries) = self.summaries.remove(path) {
             return Some(Origin::Summed(summaries));
@@ -133,7 +156,8 @@ impl Sources {
         if self.get(path).syntax_error {
             return None;
         }
-        Some(Origin::Disk(self.root.join(path)))
+        let reply = self.parser.parse(path, &self.used, false);
+        Some(Origin::Summed(reply.summaries.unwrap_or_default()))
     }
 
     /// Sources made from texts, for the tests: each other file is empty.
@@ -147,46 +171,39 @@ impl Sources {
         sources
     }
 
-    /// The parsed file at the path relative to the root. A file that
+    /// The parsed file at the path relative to the root, and the
+    /// summaries of the patterns of the crate from its tree. A file that
     /// cannot be read gives no module, as a file that is not UTF-8.
     pub(crate) fn get(&mut self, path: &str) -> Rc<SourceFile> {
         if let Some(file) = self.files.get(path) {
             return Rc::clone(file);
         }
-        let full = self.root.join(path);
-        let too_large = std::fs::metadata(&full).is_ok_and(|data| data.len() > LIMIT as u64);
-        let parsed = if too_large {
-            refused()
-        } else {
-            parse_full(&std::fs::read(&full).unwrap_or_default())
-        };
-        self.insert(path, parsed)
+        let reply = self.parser.parse(path, &self.used, true);
+        self.insert(path, reply)
     }
 
     /// Parses a text as the file at the path, as `get` does, for the tests.
     #[cfg(test)]
     pub(crate) fn insert_text(&mut self, path: &str, text: &str) -> Rc<SourceFile> {
-        self.insert(path, parse_full(text.as_bytes()))
+        let reply = crate::child::reply_of(path, text.as_bytes(), &self.used, true).0;
+        self.insert(path, reply)
     }
 
-    /// Adds a parsed file, takes the summaries of the patterns from its
-    /// tree without its test items, and drops the tree.
-    fn insert(&mut self, path: &str, parsed: (SourceFile, Option<syn::File>)) -> Rc<SourceFile> {
-        let (file, syntax) = parsed;
-        if let (false, Some(mut syntax)) = (self.used.is_empty(), syntax) {
-            without_tests(&mut syntax);
-            let summaries = self
-                .used
-                .iter()
-                .map(|pattern| pattern.summary(path, &syntax))
-                .collect();
+    /// Adds a parsed file and the summaries of its tree.
+    fn insert(&mut self, path: &str, reply: Reply) -> Rc<SourceFile> {
+        if let (false, Some(summaries)) = (self.used.is_empty(), reply.summaries) {
             self.summaries.insert(path.to_owned(), summaries);
         }
-        forget_spans();
-        let file = Rc::new(file);
+        let file = Rc::new(reply.file.unwrap_or_else(refused));
         self.files.insert(path.to_owned(), Rc::clone(&file));
         file
     }
+}
+
+/// Parses the bytes of one Rust file, for the tests.
+#[cfg(test)]
+pub(crate) fn parse(bytes: &[u8]) -> SourceFile {
+    parse_full(bytes).0
 }
 
 /// Forgets the texts of the parsed files of this thread. With the feature
@@ -198,129 +215,6 @@ impl Sources {
 /// spans.
 pub(crate) fn forget_spans() {
     proc_macro2::extra::invalidate_current_thread_spans();
-}
-
-/// The largest Rust file that the reader parses: a larger file counts as
-/// a file that a limit refuses, with no token scan (04b).
-pub(crate) const LIMIT: usize = 8 << 20;
-
-/// Parses the bytes of one Rust file.
-#[cfg(test)]
-pub(crate) fn parse(bytes: &[u8]) -> SourceFile {
-    parse_full(bytes).0
-}
-
-/// A file with a syntax error and no module.
-fn broken() -> (SourceFile, Option<syn::File>) {
-    let file = SourceFile {
-        syntax_error: true,
-        ..SourceFile::default()
-    };
-    (file, None)
-}
-
-/// A file that a limit refused, with no module.
-fn refused() -> (SourceFile, Option<syn::File>) {
-    let file = SourceFile {
-        syntax_error: true,
-        refused: true,
-        ..SourceFile::default()
-    };
-    (file, None)
-}
-
-/// Parses the bytes of one Rust file, and gives its syntax tree too.
-pub(crate) fn parse_full(bytes: &[u8]) -> (SourceFile, Option<syn::File>) {
-    if bytes.len() > LIMIT {
-        return refused();
-    }
-    let Ok(text) = std::str::from_utf8(bytes) else {
-        return broken();
-    };
-    // A file that is not a token stream, or that passes a limit of the
-    // guard, does not go to `syn` (04b).
-    let Ok(tokens) = TokenStream::from_str(text) else {
-        return broken();
-    };
-    // The guard reads the tokens one time. The top-level tokens that it
-    // read (at most `guard::TOKENS`) are kept for the token scan, with the
-    // tokens after them: no copy of the whole token list.
-    let mut rest = tokens.into_iter();
-    let mut read: Vec<TokenTree> = Vec::new();
-    let checked = guard::check(rest.by_ref().inspect(|token| read.push(token.clone())));
-    if checked.passed {
-        let made = SourceFile {
-            syntax_error: true,
-            refused: true,
-            items: scan::mod_items_of(read.into_iter().chain(rest)),
-            ..SourceFile::default()
-        };
-        return (made, None);
-    }
-    // `syn` makes its own tokens: these are not kept during the parse.
-    drop((read, rest));
-    match syn::parse_file(text).ok() {
-        Some(file) => {
-            let made = SourceFile {
-                syntax_error: false,
-                inner_docs: doc_values(&file.attrs, true),
-                items: items_of(&file.items),
-                code: Rc::new(scope_code(&file.items, true)),
-                refused: false,
-            };
-            (made, Some(file))
-        }
-        None => {
-            let made = SourceFile {
-                syntax_error: true,
-                items: scan::mod_items(text).unwrap_or_default(),
-                ..SourceFile::default()
-            };
-            (made, None)
-        }
-    }
-}
-
-/// The `mod` items of a list of items. The items inside a function, an
-/// `impl`, a trait or a macro call are not visited (04b).
-fn items_of(items: &[Item]) -> Vec<ModItem> {
-    items
-        .iter()
-        .filter_map(|item| match item {
-            Item::Mod(item) => Some(mod_item(item)),
-            _ => None,
-        })
-        .collect()
-}
-
-fn mod_item(item: &ItemMod) -> ModItem {
-    let mod_line = line(item.mod_token.span.start().line);
-    let item_line = match &item.vis {
-        Visibility::Public(token) => line(token.span.start().line),
-        Visibility::Restricted(restricted) => line(restricted.pub_token.span.start().line),
-        Visibility::Inherited => mod_line,
-    };
-    let first_line = item
-        .attrs
-        .iter()
-        .find(|attr| matches!(attr.style, syn::AttrStyle::Outer))
-        .map_or(item_line, |attr| line(attr.pound_token.span.start().line));
-    let body = item.content.as_ref().map(|(brace, items)| {
-        Rc::new(Body {
-            items: items_of(items),
-            last_line: line(brace.span.close().end().line),
-            code: Rc::new(scope_code(items, false)),
-        })
-    });
-    ModItem {
-        attrs: ItemAttrs::of(&item.attrs),
-        outer_docs: doc_values(&item.attrs, false),
-        inner_docs: doc_values(&item.attrs, true),
-        name: unraw(&item.ident.to_string()),
-        mod_line,
-        first_line,
-        body,
-    }
 }
 
 /// The name without a leading `r#`.

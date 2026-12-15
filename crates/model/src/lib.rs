@@ -8,6 +8,7 @@ mod check;
 mod json;
 mod map;
 mod name;
+mod parse;
 mod path;
 mod pattern;
 mod runner;
@@ -25,6 +26,9 @@ pub use map::{
     Span, Text,
 };
 pub use name::NAME;
+pub use parse::{
+    CHILD_WORK, ParseChannel, ParseServer, ParseStop, SECONDS_FOR_EACH_FILE, Served, time_limit,
+};
 pub use path::is_relative_path;
 pub use pattern::{Budget, Gives, Listed, PatternFound, PatternItem, over_the_limit};
 pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};

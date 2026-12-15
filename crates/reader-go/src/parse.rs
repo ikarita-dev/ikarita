@@ -8,7 +8,7 @@ use crate::doc::{Comment, FileDoc, file_doc};
 use crate::literal::string_value;
 
 /// What the reader takes from a Go file that parses.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct GoFile {
     /// The name of its package clause.
     pub package: String,
@@ -20,7 +20,7 @@ pub(crate) struct GoFile {
 
 /// One `import_spec`: the value of its path (`None` when the literal has
 /// no value) and its line.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct Import {
     pub path: Option<String>,
     pub line: u32,

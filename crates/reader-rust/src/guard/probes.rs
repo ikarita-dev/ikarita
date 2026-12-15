@@ -63,7 +63,7 @@ fn the_stack_of_the_reader_holds_the_tree() {
     let count = guard_count(&text);
     let depth = ikarita_model::on_large_stack("probe", crate::stack::STACK, move || {
         let file = syn::parse_file(&text).ok()?;
-        let _code = crate::code::scope_code(&file.items, true);
+        let _code = crate::code::scope_code(&file.items, true, &crate::code::PathBudget::new());
         tree_depth(&text)
     })
     .expect("the thread starts");

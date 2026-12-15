@@ -1,18 +1,50 @@
 ---
 type: Issue
 title: "The parse in a child process (D156)"
-description: "On macOS, a hostile repository still makes the tool use some gigabytes of memory. The owner decided (D156) that the readers parse in a child process before the share service is built. Settle it in milestone M4."
-x-ikarita-issue-status: open
+description: "On macOS, a hostile repository made the tool use some gigabytes of memory. The readers now parse in a child process (D156, D163, ticket 22). Closed on 2026-12-15."
+x-ikarita-issue-status: closed
 x-ikarita-milestone: "M4"
 tags: [ikarita, issue, m4, readers, memory]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-14T21:03:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
 ---
 
 This issue is the work that decision D156 of
-[the decisions](/decisions.md) asks for. It is not specified yet.
-**Settle it before step 19, [the share service](/build/tickets/19-share-service.md).**
+[the decisions](/decisions.md) asks for.
+**Closed on 2026-12-15 by D163 and
+[ticket 22](/build/tickets/22-parse-in-a-child-process.md).** It is kept
+here so that nobody opens it again.
 
-## What happens
+## How it is settled
+
+- The Rust and Go readers parse in the parse child of
+  [the command runner](/spec/03e-command-runner.md): the tool itself,
+  started again with `__parse-child <reader>`. A child ends after
+  1 000 000 tokens of work, so the system takes its memory back.
+- The limits of a child: 60 seconds for each file of a request; on Linux
+  an address space of 4 GiB. macOS enforces no memory limit
+  (`setrlimit` gives `EINVAL`, measured), so there the child gives its
+  memory back when it ends.
+- When a child stops, only the files that it was parsing are lost: they
+  get the entry `files too large or too deeply nested to read`, and the
+  map goes on (D163).
+- The stack of 1 GiB of the Rust reader stays, in the child: it is
+  virtual memory, and the guard and its proof depend on it
+  ([the modules](/spec/04b-rust-modules.md)).
+
+Measured again on 2026-12-15 on macOS 27.2 (Apple silicon), with inputs
+of the same kind (the generators of the first measure are not in the
+repository): the peak of the tool and all its children.
+
+| Input | Before | After |
+| --- | --- | --- |
+| A crate of 1 030 Rust files (13 crates of public crates) | 46 MB, 1.39 s | 38 MB, 1.19 s |
+| Eight hostile Rust files of 1.8 MB each | 4 053 MB | 730 MB (the tool 4 MB) |
+| Eight hostile Go files of 1.8 MB each | 2 905 MB | 758 MB (the tool 4 MB) |
+
+The peak after is one child with one hostile file; its memory goes back
+to the system when it ends.
+
+## What happened
 
 The Rust and Go readers free their memory after each file. On macOS with
 default settings, the allocator of the system keeps the freed large

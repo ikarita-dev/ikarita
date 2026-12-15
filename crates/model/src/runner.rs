@@ -4,7 +4,8 @@
 
 use crate::map::Place;
 use crate::stable_name::{Folder, StableName};
-use crate::values::Program;
+use crate::parse::ParseChannel;
+use crate::values::{Program, ReaderId};
 
 /// Runs `cargo` or `go` for a reader, in a folder of the tree (03a, 03e).
 /// The runner knows the root of the tree, so `folder` is relative to it.
@@ -17,6 +18,13 @@ pub trait CommandRunner: Send + Sync {
     ///
     /// See `RunError`.
     fn run(&self, program: Program, args: &[&str], folder: &Folder) -> Result<RunOutput, RunError>;
+
+    /// A new channel to a parse child for one run of the reader (03e,
+    /// "The parse child"); `None` when this runner has no child: the
+    /// reader then serves its own requests in its process.
+    fn parse_channel(&self, _reader: ReaderId) -> Option<Box<dyn ParseChannel>> {
+        None
+    }
 }
 
 /// The output of one run. `stderr` holds no path of the root of the tree:

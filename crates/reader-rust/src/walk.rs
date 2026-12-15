@@ -67,6 +67,9 @@ pub(crate) struct Walker<'a> {
     /// The walked files that are not test files and that a limit refused
     /// (04b, "A file that the reader does not parse").
     pub refused: BTreeSet<String>,
+    /// The walked files that are not test files and that passed the
+    /// budget of paths (04c).
+    pub over_paths: BTreeSet<String>,
     pub not_looked_for: Vec<NotLookedFor>,
     /// The scopes of the last target, in the order of the walk; the
     /// caller takes them after each target.
@@ -133,6 +136,7 @@ impl<'a> Walker<'a> {
             test_files: BTreeSet::new(),
             syntax_errors: BTreeSet::new(),
             refused: BTreeSet::new(),
+            over_paths: BTreeSet::new(),
             not_looked_for: Vec::new(),
             scopes: Vec::new(),
             ids: ModuleIds::default(),
@@ -140,8 +144,12 @@ impl<'a> Walker<'a> {
     }
 
     /// Notes a file that gives no fact from its content: a file that a
-    /// limit refused, or a file with a syntax error.
+    /// limit refused, or a file with a syntax error; and a file that
+    /// passed the budget of paths.
     fn not_read(&mut self, file: &str, source: &SourceFile) {
+        if source.over_paths {
+            self.over_paths.insert(file.to_owned());
+        }
         if source.refused {
             self.refused.insert(file.to_owned());
         } else if source.syntax_error {

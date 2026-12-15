@@ -3,15 +3,16 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:10:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
 ---
 
 ## Destination
 
 **ikarita v0, released as version 0.1.0**, built from the spec in
 `/spec/`. The spec starts with [the overview](/spec/01a-overview.md).
-The order of the work is [the build order](/spec/16c-build-order.md): 21
-steps, each one a ticket in `/build/tickets/`.
+The order of the work is [the build order](/spec/16c-build-order.md): 22
+steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
+18 and before step 19 (D163).
 
 ## Notes
 
@@ -38,8 +39,8 @@ steps, each one a ticket in `/build/tickets/`.
     the skill.
   - **M3 — the picture** (steps 16–17). The compared point, the age of a
     description, the interactive page and `open`.
-  - **M4 — sharing** (steps 18–20). The lock, the share service, `share`
-    and `unshare`.
+  - **M4 — sharing** (steps 18, 22, 19 and 20). The lock, the parse in a
+    child process, the share service, `share` and `unshare`.
   - **M5 — the release** (step 21). Version 0.1.0.
 - **Branches.** Each milestone has one branch `feat/mN-<name>` from
   `development`: `feat/m1-map-and-check`, `feat/m2-always-current`,
@@ -96,13 +97,12 @@ steps, each one a ticket in `/build/tickets/`.
 - [Freshness](/build/tickets/14-freshness.md): the git hooks and their installation at the first `ikarita map`, `ikarita hook`, the CI job file, the replacement of a commit and the repair of a conflict; a hook never blocks a commit by mistake and never loses work.
 - [The skill](/build/tickets/15-skill.md): `ikarita skill` writes the skill for coding agents, safe against hostile files, links, races and file systems with no hard links. Milestone M2 is complete.
 - [The compared point and the age of a description](/build/tickets/16-compared-point-description-age.md): the looks, the compared point, the map of a commit with its cache, and the age of each description, as a library for `ikarita open`; no git setting of the person and no hostile file name changes what the tool reads.
+- [The parse in a child process](/build/tickets/22-parse-in-a-child-process.md): the Rust and Go readers parse in a child process that gives its memory back; a stop of a child loses only its files; a budget of 10 000 paths for each Rust file (D163). Eight hostile Rust files need 730 MB instead of 4 GB.
 
 ## Not yet specified
 
 Each line is an issue in `/issues/`. Read the issues of a milestone at its start, and settle each one before the step that it names.
 
-- **M4, before [the share service](/build/tickets/19-share-service.md).** [The parse in a child process (D156)](/issues/01-parse-in-a-child-process.md): it needs a change of [`03e`](/spec/03e-command-runner.md) and has no ticket yet. Until then, the memory of the tool on macOS with a hostile repository is a known limit.
-- **M4.** [Many different paths in a hostile file make the facts add up](/issues/02-many-paths-in-a-hostile-file.md): the same subject as the child process; one design for both.
 - **M5, before [the release](/build/tickets/21-release.md).** [A very large flat function is refused](/issues/03-large-flat-function-is-refused.md): fix or accept.
 - **M5, before the release.** [A submodule at Docs in another letter case is not seen](/issues/04-submodule-docs-in-another-letter-case.md): fix or accept.
 

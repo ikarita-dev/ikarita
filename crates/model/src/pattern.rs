@@ -17,7 +17,7 @@ pub enum Gives {
 }
 
 /// One item that a pattern finds: its label and its place (03c).
-#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 pub struct PatternItem {
     pub label: String,
     pub place: Place,

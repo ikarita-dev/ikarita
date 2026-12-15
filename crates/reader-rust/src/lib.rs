@@ -4,6 +4,7 @@
 
 mod attrs;
 mod candidates;
+mod child;
 mod code;
 mod copies;
 mod crates;
@@ -29,8 +30,11 @@ pub use entries::not_looked_for_texts;
 
 use std::collections::BTreeSet;
 
-use ikarita_model::{CommandRunner, Facts, NameError, ReaderError, ReaderId, Tree};
+use ikarita_model::{
+    CommandRunner, Facts, NameError, ParseServer, ReaderError, ReaderId, Tree,
+};
 
+use crate::child::{Parser, RustServer};
 use crate::dependencies::dependency_facts;
 use crate::entries::fixed_entries;
 use crate::parts::{TreeFiles, add_crate};
@@ -52,6 +56,10 @@ impl ikarita_model::Reader for RustReader {
 
     fn recognises(&self, files: &[String]) -> bool {
         !candidates::candidates(files).is_empty()
+    }
+
+    fn parse_server(&self) -> Option<Box<dyn ParseServer>> {
+        Some(Box::new(RustServer))
     }
 
     fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError> {
@@ -93,10 +101,12 @@ impl ikarita_model::Reader for RustReader {
         facts.not_looked_for.extend(split.entries());
         facts.not_looked_for.extend(fixed_entries(&found));
         facts.not_looked_for.extend(skipped);
-        // The parse, the walk and the visit of the Rust files run on a
-        // large stack.
+        // The parse runs in the parse child of the runner, or with none in
+        // this process (03e); the walk and the visit of the Rust files run
+        // on a large stack.
+        let parser = Parser::new(tree.root.clone(), run.parse_channel(ReaderId::Rust));
         let parts = on_large_stack("rust-reader", STACK, || {
-            let mut sources = Sources::new(tree.root.clone());
+            let mut sources = Sources::with_parser(parser);
             let mut facts = Facts::default();
             let mut codes = Vec::new();
             for item in &found {
@@ -122,6 +132,11 @@ impl ikarita_model::Reader for RustReader {
             let (uses, entries) = code_facts(&found, &codes, &facts.parts);
             facts.uses.extend(uses);
             facts.not_looked_for.extend(entries);
+            if let Some(message) = sources.failure() {
+                return Err(ReaderError::Internal {
+                    message: message.to_owned(),
+                });
+            }
             Ok::<Facts, ReaderError>(facts)
         })??;
         facts.parts = parts.parts;

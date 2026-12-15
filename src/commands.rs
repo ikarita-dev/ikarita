@@ -101,6 +101,10 @@ pub fn map_of_tree_with(
 ) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
     let runner = LanguageRunner::with_path(&tree.root, path)
         .map(|runner| runner.with_files(&tree.files))
+        .map(|runner| match crate::parse_child::program() {
+            Some(program) => runner.with_parse_children(program),
+            None => runner,
+        })
         .map_err(|error| match error {
             RunError::Internal { message } => internal(&message),
             RunError::MissingCommand { command } => {
