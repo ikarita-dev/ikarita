@@ -3,11 +3,11 @@ type: Ticket
 title: "The interactive page and open"
 description: "Builds the crate ikarita-view and the command open, which writes the interactive page."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["10", "11", "14", "15", "16"]
 x-ikarita-milestone: "M3"
 tags: [ikarita, build, m3]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:01:29+09:00" }
 ---
 
 ## Question
@@ -60,7 +60,18 @@ None named in `16c`.
 
 ## Answer
 
-Not resolved yet.
+Built in three slices and their repairs, all merged into `development`:
+slice 17a (`ikarita open`, `--out` and `--since`, the page and the map
+of a level), slice 17b (the views, the marks and the legend), slice 17c
+(the tree, the path, the card, the position and the keys, the links to
+the code), the repairs of [the audit of M3](/audit/2026-12-15-m3-audit.md)
+(the size of the page, the zoom, the content policy, D162) and the fit
+beside the card. The job `browser` runs the checks of this ticket in
+Chromium, Firefox and WebKit (`tests/browser/`, 16b) and passed in the CI
+at commit 04b5a2f. Left for M4, as 16b marks: privacy test 3 of
+[`14a`](/spec/14a-sharing.md) (`share`), the test page of the lock
+([`14d`](/spec/14d-share-lock.md)) and the tests of
+[`14e`](/spec/14e-shared-page.md).
 
 ## Related
 
