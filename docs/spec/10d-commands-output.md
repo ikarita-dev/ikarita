@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:58:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T01:14:35+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -125,7 +125,7 @@ open { mode, page, bytes, browser, repository, commit, uncommitted, start,
 | `page` | the absolute path of the page that the command wrote |
 | `bytes` | the size of the page in bytes |
 | `browser` | true when the browser is open; false when it could not be opened; null with `--out` |
-| `repository`, `commit`, `uncommitted`, `start`, `compared` | the values of the snapshot, with their shapes ([Sharing](/spec/14a-sharing.md)); `commit` is `{ id, date }` or null |
+| `repository`, `commit`, `uncommitted`, `start`, `compared` | the values of the snapshot, with their shapes ([Sharing](/spec/14a-sharing.md)); `commit` is `{ id }` or null (D162, D166) |
 | `comparedWords` | the words of the compared point ([The compared point](/spec/13a-compared-point.md)), as line 3 of the text output |
 | `lookRecorded` | true when the look was recorded; false with `--out` and when the record failed |
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the libraries"
 description: "Specifies the libraries of the tool and of the share service, the licences that deny.toml allows, the content of deny.toml, and the rule for a new library."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:58:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T01:14:59+09:00" }
 ---
 
 This file is the fourth of four files on the repository of ikarita. It
@@ -70,7 +70,7 @@ licence of the version in `Cargo.lock` counts.
 | `aes-gcm` 0.11 (features `aes`, `alloc` only) | share (`lock`) | AES-256-GCM | `Apache-2.0 OR MIT` |
 | `getrandom` | share, ikarita, service (`wasm_js`) | the key, the nonce, the token, the identifier, temporary names; in 0.4 the feature `wasm_js` alone selects the random source of the Workers runtime on `wasm32-unknown-unknown`, with no `rustflags` (the README and the CHANGELOG of 0.4.4) | `MIT OR Apache-2.0` |
 | `base64` 0.23 | share (`lock`; later also without it), service | base64url | `MIT OR Apache-2.0` |
-| `ureq` 3.6, `rustls` 0.23 (provider `ring`), `rustls-native-certs` 0.8 | ikarita | the HTTP client of `share` and `unshare`, with the root certificates of the system; not `rustls-platform-verifier`, whose `wasm32` dependency `webpki-root-certs` has `CDLA-Permissive-2.0` (step 20, `14c`) | `ureq`: `MIT OR Apache-2.0`; `rustls`, `rustls-native-certs`: `Apache-2.0 OR ISC OR MIT`; `ring`: `Apache-2.0 AND ISC`; what they bring has `MIT OR Apache-2.0` or a choice with it, except `rustls-webpki` and `untrusted` (`ISC`), `subtle` (`BSD-3-Clause`) and, on Windows only, `schannel` (`MIT`) |
+| `ureq` 3.6, `rustls` 0.23 (provider `ring`), `rustls-native-certs` 0.8 | ikarita | the HTTP client of `share` and `unshare`, with the root certificates of the system; not `rustls-platform-verifier`, whose `wasm32` dependency `webpki-root-certs` has `CDLA-Permissive-2.0` (step 20, `14c`, D166). The `ring` provider stays, with its deprecation warning allowed only in `tls` of `src/sharing/client.rs`, because `aws-lc-rs` needs a large C build; reviewed at each update of rustls (D166) | `ureq`: `MIT OR Apache-2.0`; `rustls`, `rustls-native-certs`: `Apache-2.0 OR ISC OR MIT`; `ring`: `Apache-2.0 AND ISC`; what they bring has `MIT OR Apache-2.0` or a choice with it, except `rustls-webpki` and `untrusted` (`ISC`), `subtle` (`BSD-3-Clause`) and, on Windows only, `schannel` (`MIT`) |
 | `rustix` (features `process`, `event`, `fs`) | exec | the process group of a run and its kill (`03e`); `poll` on the pipes, so that no thread waits after a run; the read of a small regular file with no follow and no wait (a toolchain file, a `SKILL.md` of `15`); the memory limit of the parse child on Linux (`setrlimit`, `03e`) | `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT` |
 | `signal-hook` | ikarita | the cleanup on `SIGINT`, `SIGTERM` and `SIGHUP` | `MIT OR Apache-2.0` |
 | `yaml-rust2` | ikarita | the header of a `SKILL.md` that is there (`15`), with its event parser | `MIT OR Apache-2.0` |
@@ -108,6 +108,7 @@ licence of the version in `Cargo.lock` counts.
 | D63, D65 | The allowed licences |
 | D91 | The libraries (no library inside the page) |
 | D164 | deny.toml (the ignore of RUSTSEC-2026-0543 and the ban of `chrono`) |
+| D166 | The libraries (`rustls-native-certs`, the provider `ring`) |
 
 # Related
 

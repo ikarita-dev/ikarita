@@ -3,11 +3,11 @@ type: Ticket
 title: "The release"
 description: "Builds the release workflow and the README, and releases ikarita v0 as version 0.1.0."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T01:15:33+09:00" }
 ---
 
 ## Question
@@ -73,7 +73,98 @@ None named in `16c`.
 
 ## Answer
 
-Not resolved yet.
+Not resolved yet: the build is done, and the check in a fork waits for
+the owner. The ticket stays `claimed` until that run passes.
+
+**What is built.** `.github/workflows/release.yml`, as
+[16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
+file"): the jobs `prepare`, `build` (the four targets, each with its
+smoke test), `seal` (`SHA256SUMS` and the attestation), `service` (the
+deploy and the check of the service), `crates` (Trusted Publishing; in a
+fork, `cargo publish --workspace --dry-run --locked`) and `binaries`
+(the GitHub Release). The README has the sections Install (with the
+binaries), Use, How it works, The share service (with Host your own
+service), Known limits, The spec, Licence and Contribute. The install
+line still names `0.1.0-alpha.1`.
+
+**What was checked here, with no network publish and no deploy.**
+`actionlint` 1.7 with `shellcheck` passes on `release.yml` and
+`ci.yml`. `cargo publish --workspace --dry-run --locked` passes with
+cargo 1.90.0, the minimum (cargo 1.89 refuses `--workspace` as
+unstable): the ten crates package, build from their packages, and stop
+before the upload. The scripts of the smoke test and of the archive ran
+on macOS arm64 with a release build of this commit
+(`IKARITA_RELEASE_VERSION`); a build from source fails the smoke test
+(`ci-job-not-written`). The script of step 7 ran against a local server
+of the view: it passes with the bytes of the view, and fails with one
+changed byte and with an older version that the service does not serve.
+The lookup of the sparse index found `0.1.0-alpha.1` of `ikarita` and
+`ikarita-model`, and not `0.1.0-alpha.2`.
+
+**The check in a fork (the owner).** Use a version that is never
+released, for example `0.1.0-test.1` (a pre-release, so the release of
+the fork is marked as one):
+
+1. Fork `ikarita-dev/ikarita` to a personal account, with all branches.
+   In the fork, enable Actions.
+2. In a Cloudflare account for tests: create the R2 bucket
+   `ikarita-shares` (`npx wrangler r2 bucket create ikarita-shares`), and
+   an API token with the template "Edit Cloudflare Workers" for that
+   account. The test service is then
+   `https://ikarita-share.<subdomain>.workers.dev`, where `<subdomain>`
+   is the `workers.dev` subdomain of the account (Workers, Settings).
+3. In the fork, Settings, Environments: create `release` (a required
+   reviewer is optional for the test). Add the secret
+   `CLOUDFLARE_API_TOKEN` (the token of step 2). Add the variable
+   `CLOUDFLARE_ACCOUNT_ID` only when the token reaches more than one
+   account. Leave `REPORT_ADDRESS` unset. No trusted publisher and no
+   crates.io token: in a fork, step 8 is a dry run.
+4. In a clone of the fork, on a new branch from `development`: set the
+   test version (step 1 of 16b: `[workspace.package] version` and the
+   `=<version>` of each crate of the workspace, then `cargo update
+   --workspace`), run `cargo xtask view <version>`, commit the version,
+   `Cargo.lock`, `share-service/assets/v/<version>/` and
+   `share-service/assets/site/`, and push the branch to the fork.
+5. Push the tag `v<version>` of that commit to the fork. The run that the
+   tag starts uses the default service `https://ikarita.dev` and stops
+   at the deploy (the token cannot reach that domain); cancel it, or
+   approve nothing. Then in the fork, Actions, `release`, "Run
+   workflow": choose the tag `v<version>`, and give the input `service`
+   the address of step 2.
+6. Approve the job `service`, then the job `crates`. The run passes when
+   each job is green: the four smoke tests, `SHA256SUMS` and the
+   attestation, the deploy, the check of the view, the dry run of the
+   publish, and the GitHub Release `v<version>` of the fork with the four
+   archives, `SHA256SUMS` and `ikarita-<version>.sigstore.jsonl`.
+7. Afterwards, delete the release and the tag in the fork, and the test
+   Worker and bucket in Cloudflare, or keep them for the next test.
+
+**The real release (the owner), after the check.**
+
+1. On crates.io, for each of the ten crates (`ikarita-model`, the three
+   readers, `ikarita-core`, `ikarita-exec`, `ikarita-git`,
+   `ikarita-view`, `ikarita-share`, `ikarita`), add a trusted publisher:
+   GitHub, owner `ikarita-dev`, repository `ikarita`, workflow
+   `release.yml`, environment `release`. All ten exist since
+   `0.1.0-alpha.1`.
+2. In Cloudflare: the zone `ikarita.dev` in the account; the R2 bucket
+   `ikarita-shares` with the lifecycle rule
+   (`npx wrangler r2 bucket lifecycle add ikarita-shares expire-shares shares/ --expire-days 91`);
+   an API token that can edit Workers and the routes and custom domains
+   of the zone.
+3. In `ikarita-dev/ikarita`, Settings, Environments: `release` with the
+   owner as required reviewer and a deployment rule for tags `v*`; the
+   secret `CLOUDFLARE_API_TOKEN`; the variable `REPORT_ADDRESS` =
+   `report@ikarita.dev` (and `CLOUDFLARE_ACCOUNT_ID` if needed).
+4. Steps 1 to 4 of 16b: set the version, `cargo xtask view <version>`,
+   commit and merge into `development` and `main`, CI green, push the tag
+   `v<version>`. Approve the deploy, then the publish of the crates.
+5. In the same commit as step 1 of 16b, the README changes for the
+   published version: the install line names the new version; "Status"
+   and the description of the front matter no longer say that alpha.2 is
+   unpublished, and drop the marks "alpha.2" that the version makes
+   true; "The share service" no longer says that `ikarita.dev` is not
+   deployed; then `cargo xtask readme --write`.
 
 ## Related
 

@@ -1,0 +1,349 @@
+# The release (16b, "The release", steps 4 to 9), on a tag v<version> or by
+# hand on a tag. Each action is pinned by its full commit hash. Each job has
+# only the permissions that it needs; the builds get nothing of the
+# environment `release`. Only ikarita-dev/ikarita publishes the crates: in
+# a fork (the check of ticket 21), step 8 is a dry run with no token.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      service:
+        description: "The address of the share service that step 7 checks, with no path."
+        required: true
+        default: "https://ikarita.dev"
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  # On a push of a tag the input is empty: its default.
+  SERVICE: ${{ inputs.service || 'https://ikarita.dev' }}
+  PUBLISHER: ikarita-dev/ikarita
+
+jobs:
+  # The ref is the tag v<version> of the version of the workspace, and the
+  # view of that version is committed (steps 2 and 4).
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust of rust-toolchain.toml
+        run: rustup toolchain install
+      - id: version
+        name: Check the tag, the input service and the view
+        run: |
+          set -euo pipefail
+          version=$(cargo metadata --no-deps --format-version 1 --locked \
+            | jq -r '.packages[] | select(.name == "ikarita") | .version')
+          if [ "$GITHUB_REF_TYPE" != tag ] || [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::the release runs on the tag v$version, not on $GITHUB_REF"
+            exit 1
+          fi
+          if ! printf '%s' "$SERVICE" | grep -Eq '^https://[a-z0-9]([a-z0-9.-]*[a-z0-9])?$'; then
+            echo "::error::the input service is https://<host>, with no port and no path: $SERVICE"
+            exit 1
+          fi
+          cargo xtask view --check "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  # Step 5: the four binaries, release builds of this commit (D161), each
+  # with its smoke test, in an archive.
+  build:
+    needs: prepare
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { target: aarch64-apple-darwin, runner: macos-15 }
+          - { target: x86_64-apple-darwin, runner: macos-15-intel }
+          - { target: x86_64-unknown-linux-musl, runner: ubuntu-24.04 }
+          - { target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust of rust-toolchain.toml and the target
+        run: |
+          rustup toolchain install
+          rustup target add "$TARGET"
+      # The smoke test maps example-shop, which has a Go module.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: .go-version
+          cache: false
+      # The C code (tree-sitter-go, ring) builds against musl, so the
+      # binary is static.
+      - name: Install musl
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
+          echo "CC_${TARGET//-/_}=musl-gcc" >> "$GITHUB_ENV"
+      - name: Build the release binary
+        env:
+          IKARITA_RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
+        run: cargo build --release --locked --package ikarita --target "$TARGET"
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          binary="$PWD/target/$TARGET/release/ikarita"
+          if [ "$RUNNER_OS" = Linux ]; then
+            file "$binary" | grep -Eq 'statically linked|static-pie linked'
+          fi
+          test "$("$binary" --version)" = "ikarita $VERSION"
+          shop="$RUNNER_TEMP/example-shop"
+          cp -R testdata/examples/example-shop/repo "$shop"
+          cd "$shop"
+          export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+          export GIT_AUTHOR_NAME=release GIT_AUTHOR_EMAIL=release@example.invalid
+          export GIT_COMMITTER_NAME=release GIT_COMMITTER_EMAIL=release@example.invalid
+          git init -q -b main
+          git add -A
+          git commit -q -m example-shop
+          # A build from source names ci-job-not-written here (D161).
+          "$binary" map --dry-run --json > "$RUNNER_TEMP/dry-run.json"
+          jq -e '.map.setup | any(.action == "ci-job-written")' "$RUNNER_TEMP/dry-run.json"
+          "$binary" map --dry-run
+      - name: Make the archive
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/stage"
+          mkdir "$stage"
+          cp "target/$TARGET/release/ikarita" LICENSE-MIT LICENSE-APACHE README.md "$stage/"
+          COPYFILE_DISABLE=1 tar -czf "ikarita-$VERSION-$TARGET.tar.gz" -C "$stage" \
+            ikarita LICENSE-MIT LICENSE-APACHE README.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archive-${{ matrix.target }}
+          path: ikarita-${{ needs.prepare.outputs.version }}-${{ matrix.target }}.tar.gz
+          if-no-files-found: error
+
+  # Step 5, end: SHA256SUMS and one build provenance attestation whose
+  # subjects are the four archives. This job compiles nothing.
+  seal:
+    needs: [prepare, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: archive-*
+          merge-multiple: true
+          path: dist
+      - name: Write SHA256SUMS
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          test "$(find . -name 'ikarita-*.tar.gz' | wc -l)" -eq 4
+          sha256sum ikarita-*.tar.gz > SHA256SUMS
+          cat SHA256SUMS
+      - id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: dist/SHA256SUMS
+      - name: Keep the attestation
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: cp "$BUNDLE" "dist/ikarita-$VERSION.sigstore.jsonl"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: seal
+          path: |
+            dist/SHA256SUMS
+            dist/ikarita-*.sigstore.jsonl
+          if-no-files-found: error
+
+  # Steps 6 and 7: deploy the share service of this commit, then check
+  # that it serves the view of this version and of each older version.
+  service:
+    needs: [prepare, seal]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: release
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust of rust-toolchain.toml
+        run: rustup toolchain install
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      - name: Install worker-build
+        run: cargo install worker-build --version 0.9.0 --locked
+      - run: npm ci
+        working-directory: share-service
+      # The build runs before the step that has the token; the build command
+      # of wrangler.toml then finds it fresh.
+      - name: Build the Worker
+        run: worker-build --release
+        working-directory: share-service
+      # The domain and the report address are the operator's (14f): the
+      # host of the input service, unless it is on workers.dev, and the
+      # variable REPORT_ADDRESS of the environment (empty: no report line).
+      - name: Deploy the service
+        working-directory: share-service
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          REPORT_ADDRESS: ${{ vars.REPORT_ADDRESS }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set -euo pipefail
+          if [ -n "$ACCOUNT_ID" ]; then export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT_ID"; fi
+          host=${SERVICE#https://}
+          domain=()
+          case "$host" in
+            *.workers.dev) ;;
+            *) domain=(--domain "$host") ;;
+          esac
+          npx wrangler deploy --var "REPORT_ADDRESS:$REPORT_ADDRESS" \
+            --message "release v$VERSION" "${domain[@]}"
+      - name: Check the service
+        run: |
+          set -euo pipefail
+          views=share-service/assets/v
+          fetched="$RUNNER_TEMP/view"
+          mkdir "$fetched"
+          # A new deploy can take some seconds to reach each place.
+          for attempt in $(seq 1 12); do
+            failed=0
+            for file in view.html ground.js view.css view.js; do
+              if ! curl -fsS -o "$fetched/$file" "$SERVICE/v/$VERSION/$file" \
+                || ! cmp -s "$fetched/$file" "$views/$VERSION/$file"; then
+                failed=1
+              fi
+            done
+            [ "$failed" -eq 0 ] && break
+            echo "attempt $attempt: the view of $VERSION is not served yet"
+            sleep 10
+          done
+          if [ "$failed" -ne 0 ]; then
+            echo "::error::$SERVICE does not serve the view of $VERSION of this commit"
+            exit 1
+          fi
+          for folder in "$views"/*/; do
+            old=$(basename "$folder")
+            status=$(curl -sS -o /dev/null -w '%{http_code}' "$SERVICE/v/$old/view.html")
+            if [ "$status" != 200 ]; then
+              echo "::error::$SERVICE/v/$old/view.html answers $status, not 200"
+              exit 1
+            fi
+          done
+
+  # Step 8: the crates, in the order of their dependencies, with Trusted
+  # Publishing (D158). A version that the sparse index lists is skipped, so
+  # the step can run again after a failure.
+  crates:
+    needs: [prepare, service]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # cargo publish --workspace needs cargo 1.90 or later (stable is).
+      - name: Install the Rust of rust-toolchain.toml
+        run: rustup toolchain install
+      - name: Check the publish in a fork
+        if: github.repository != env.PUBLISHER
+        run: cargo publish --workspace --dry-run --locked
+      - id: auth
+        if: github.repository == env.PUBLISHER
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+      - name: Publish the crates
+        if: github.repository == env.PUBLISHER
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: |
+          set -euo pipefail
+          for crate in ikarita-model ikarita-reader-rust ikarita-reader-go \
+            ikarita-reader-wrangler ikarita-core ikarita-exec ikarita-git \
+            ikarita-view ikarita-share ikarita; do
+            # The path of a name of 4 or more characters in the sparse index.
+            entry="https://index.crates.io/${crate:0:2}/${crate:2:2}/$crate"
+            status=$(curl -sS -o "$RUNNER_TEMP/entry" -w '%{http_code}' "$entry")
+            if [ "$status" = 200 ] \
+              && jq -e --arg v "$VERSION" 'select(.vers == $v)' "$RUNNER_TEMP/entry" > /dev/null; then
+              echo "$crate $VERSION is already on crates.io"
+              continue
+            fi
+            if [ "$status" != 200 ] && [ "$status" != 404 ]; then
+              echo "::error::the sparse index answers $status for $crate"
+              exit 1
+            fi
+            cargo publish --locked --package "$crate"
+          done
+
+  # Step 9: the GitHub Release with the four archives, SHA256SUMS and the
+  # attestation. Run again, it replaces the files of the release.
+  binaries:
+    needs: [prepare, crates]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: archive-*
+          merge-multiple: true
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: seal
+          path: dist
+      - name: Publish the GitHub Release
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          files=(ikarita-*.tar.gz SHA256SUMS ikarita-*.sigstore.jsonl)
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            gh release upload "v$VERSION" "${files[@]}" --clobber
+          else
+            prerelease=()
+            case "$VERSION" in *-*) prerelease=(--prerelease) ;; esac
+            gh release create "v$VERSION" "${files[@]}" --verify-tag \
+              --title "ikarita $VERSION" --notes "ikarita $VERSION." "${prerelease[@]}"
+          fi

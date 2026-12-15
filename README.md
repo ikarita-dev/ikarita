@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha: map and check are published; the hooks, the skill, the interactive page and sharing come in 0.1.0-alpha.2."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T01:14:01+09:00" }
 ---
 
 # ikarita
@@ -37,7 +37,31 @@ cargo install ikarita --locked --version 0.1.0-alpha.1
 ```
 
 ikarita needs git 2.31 or later. For a Rust repository it needs `cargo`;
-for a Go repository it needs `go`.
+for a Go repository it needs `go`. `cargo install` needs Rust 1.89 or
+later and a C compiler.
+
+### Binaries (from alpha.2)
+
+From `0.1.0-alpha.2` on, each release on
+[GitHub Releases](https://github.com/ikarita-dev/ikarita/releases) also
+has a binary for macOS and Linux, on arm64 and on x86-64:
+`ikarita-<version>-<target>.tar.gz` for the targets
+`aarch64-apple-darwin`, `x86_64-apple-darwin`,
+`aarch64-unknown-linux-musl` and `x86_64-unknown-linux-musl`. The Linux
+binaries are static, so they run on each distribution. `0.1.0-alpha.1`
+has no binaries. Each archive holds the binary `ikarita`, the two
+licences and this README. Check an archive before you use it, then put
+`ikarita` in a folder on your `PATH`:
+
+```sh
+sha256sum -c SHA256SUMS --ignore-missing
+gh attestation verify ikarita-<version>-<target>.tar.gz --repo ikarita-dev/ikarita
+tar -xzf ikarita-<version>-<target>.tar.gz ikarita
+```
+
+On macOS, use `shasum -a 256 -c SHA256SUMS --ignore-missing`. A binary
+of a release and a `cargo install` from crates.io are release builds;
+a build from a clone is not ("Known limits").
 
 ## Use
 
@@ -125,6 +149,61 @@ merge driver again while the repository has `docs/ikarita/`. No option
 of ikarita stops this. To stop using ikarita in a repository, also
 remove `docs/ikarita/` and `.github/workflows/ikarita.yml` in a commit.
 
+## How it works
+
+ikarita reads the code with one reader for each language: Rust (the
+crates and modules of a Cargo workspace), Go (the modules and packages)
+and Wrangler (the Workers and their bindings). A reader only reads files
+and runs `cargo metadata` or `go list`; it never builds or runs your
+code. The core turns the facts of the readers into the map data: the
+parts, their relations, the levels and the place of each box. The same
+map data gives the committed map in `docs/ikarita/` (markdown pages with
+Mermaid pictures) and the interactive page of `ikarita open`. So the two
+can never disagree.
+
+The map has no date and nothing of your computer: the same code gives
+the same bytes on each computer. That is why `ikarita check` can compare
+the committed map with the map of the code. The git hooks (alpha.2)
+write the map again at each commit, and the CI job runs `ikarita check`
+at each push and pull request.
+
+`ikarita map`, `check`, `open` and `skill` never use the network. Only
+`share` and `unshare` do.
+
+## The share service (alpha.2)
+
+`ikarita share` locks the snapshot on your computer (AES-256-GCM, with a
+new key for each share) and sends only the locked bytes to a share
+service. The key is in the part of the link after `#`, which a browser
+never sends, so the service cannot read the map. The service keeps each
+share until it stops (at most 90 days) and serves the view of each
+released version at `/v/<version>/`, so an old link still opens.
+
+The service of the project is `https://ikarita.dev`. Each release deploys
+it before the tool of that version is published, so the service can
+always show a share of a published version. It is not deployed yet.
+
+### Host your own service
+
+The service is one Cloudflare Worker with one R2 bucket, in
+`share-service/` of this repository, with the same licence. A company
+can host its own:
+
+1. Deploy the Worker of the commit of a release with its own bucket, its
+   own domain and its own report address (`npx wrangler deploy --domain
+   <domain> --var REPORT_ADDRESS:<address>` in `share-service/`, after
+   `npm ci`), and add the rule that deletes old shares:
+   `npx wrangler r2 bucket lifecycle add ikarita-shares expire-shares shares/ --expire-days 91`.
+2. Put the routes `/s/*` and `GET /api/v1/shares/*` behind its own
+   sign-in. `POST /api/v1/shares` and `DELETE /api/v1/shares/*` stay
+   open to the network of the company: the tool sends no sign-in header,
+   and they carry only locked bytes.
+3. Set `IKARITA_SHARE_SERVICE=https://<domain>` on the computers of the
+   developers, or use `ikarita share --service https://<domain>`.
+
+The details are in
+[the spec of the service](https://github.com/ikarita-dev/ikarita/blob/main/docs/spec/14f-share-service-safety.md).
+
 ## Known limits
 
 This alpha has these known limits:
@@ -153,8 +232,8 @@ A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
 with `+source` (for example `0.1.0-alpha.2+source`). The first release
-build from crates.io that runs on that map gives it its own version and
-writes the CI job file. A map that a build from source made with a newer
+build (from crates.io, or a binary of a release) that runs on that map
+gives it its own version and writes the CI job file. A map that a build from source made with a newer
 version than this alpha still needs that build until the version is
 published, because this alpha does not write over it.
 
@@ -175,7 +254,22 @@ at your option.
 The map that ikarita makes of your repository belongs to you. The licence of
 ikarita does not apply to it.
 
-## Contribution
+## Contribute
+
+ikarita is built from its spec: read
+[docs/spec](https://github.com/ikarita-dev/ikarita/tree/main/docs/spec)
+before a change, and change the spec with the code. To build and test:
+
+```sh
+cargo build
+cargo xtask ci     # the steps of the jobs lint and test of the CI
+```
+
+The tests need `cargo`, `go` and `git`. The tests of the share service
+and of the page also need Node.js (the version of `.node-version`); the
+CI job file `.github/workflows/ci.yml` gives their commands. ikarita
+maps its own repository: commit `docs/ikarita/` with your change. A
+reader of a new language is one new crate with its example repositories.
 
 Unless you explicitly state otherwise, any contribution intentionally
 submitted for inclusion in the work by you, as defined in the Apache-2.0
