@@ -25,8 +25,8 @@ None.
 ## Uses
 
 - [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/runner.rs:5`](../../../../crates/model/src/runner.rs#L5)
-- [module `ikarita-model::parse`](parse.md) · approximate · `use` line · [`crates/model/src/runner.rs:7`](../../../../crates/model/src/runner.rs#L7)
-- [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/runner.rs:6`](../../../../crates/model/src/runner.rs#L6)
+- [module `ikarita-model::parse`](parse.md) · approximate · `use` line · [`crates/model/src/runner.rs:6`](../../../../crates/model/src/runner.rs#L6)
+- [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/runner.rs:7`](../../../../crates/model/src/runner.rs#L7)
 - [module `ikarita-model::values`](values.md) · approximate · `use` line · [`crates/model/src/runner.rs:8`](../../../../crates/model/src/runner.rs#L8)
 
 Indirect: 1 more part, through the parts above.

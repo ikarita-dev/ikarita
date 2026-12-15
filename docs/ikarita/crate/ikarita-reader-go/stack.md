@@ -30,7 +30,7 @@ None at this level.
 
 ## Used by
 
-- [module `ikarita-reader-go::child`](child.md) · approximate · `use` line · [`crates/reader-go/src/child.rs:22`](../../../../crates/reader-go/src/child.rs#L22)
+- [module `ikarita-reader-go::child`](child.md) · approximate · `use` line · [`crates/reader-go/src/child.rs:21`](../../../../crates/reader-go/src/child.rs#L21)
 
 Indirect: 5 more parts, through the parts above.
 

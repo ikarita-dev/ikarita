@@ -30,10 +30,10 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/child.rs:14`](../../../../crates/reader-go/src/child.rs#L14)
-- [module `ikarita-reader-go::package`](package.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/child.rs:19`](../../../../crates/reader-go/src/child.rs#L19)
-- [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/child.rs:20`](../../../../crates/reader-go/src/child.rs#L20)
-- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/child.rs:21`](../../../../crates/reader-go/src/child.rs#L21)
-- [module `ikarita-reader-go::stack`](stack.md) · approximate · `use` line · [`crates/reader-go/src/child.rs:22`](../../../../crates/reader-go/src/child.rs#L22)
+- [module `ikarita-reader-go::package`](package.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/child.rs:18`](../../../../crates/reader-go/src/child.rs#L18)
+- [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/child.rs:19`](../../../../crates/reader-go/src/child.rs#L19)
+- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/child.rs:20`](../../../../crates/reader-go/src/child.rs#L20)
+- [module `ikarita-reader-go::stack`](stack.md) · approximate · `use` line · [`crates/reader-go/src/child.rs:21`](../../../../crates/reader-go/src/child.rs#L21)
 
 Indirect: 7 more parts, through the parts above.
 
