@@ -1,7 +1,9 @@
 //! The JSON form of the levels (07b, "The lines of a level", "The data of
 //! a level for the views"): the names of the keys of 07b, in the form of
 //! the map data (02c). A snapshot holds them (14a): a line has no ends of
-//! its own, and each relation of a line is its index in `now.relations`.
+//! its own, its direct relation is its index in `now.relations`, and it
+//! has no list of the relations behind it, which the page never reads
+//! (D162).
 
 use serde::Serialize;
 
@@ -35,16 +37,15 @@ impl<'a> LevelData<'a> {
     }
 }
 
-/// `LevelLine { exact, direct, behind, insideCount }` in the form of the
-/// snapshot (14a, "The lines of a level in the snapshot"): `from`, `to`
-/// and `removed` are those of the line of `places.lines` at the same
-/// position, and each relation is its index in `now.relations`.
+/// `LevelLine { exact, direct, insideCount }` in the form of the snapshot
+/// (14a, "The lines of a level in the snapshot"): `from`, `to` and
+/// `removed` are those of the line of `places.lines` at the same position,
+/// and the direct relation is its index in `now.relations`.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 struct LineData {
     exact: bool,
     direct: Option<usize>,
-    behind: Vec<usize>,
     inside_count: usize,
 }
 
@@ -52,23 +53,16 @@ impl LineData {
     fn of(line: &LevelLine, now: &Map) -> Self {
         // A removed line has its relations in the compared map, which the
         // snapshot does not hold: no index (14a).
-        let (direct, behind) = if line.removed {
-            (None, Vec::new())
+        let direct = if line.removed {
+            None
         } else {
-            (
-                line.direct
-                    .as_ref()
-                    .and_then(|direct| index_of(now, &direct.from, &direct.to)),
-                line.behind
-                    .iter()
-                    .filter_map(|key| index_of(now, &key.from, &key.to))
-                    .collect(),
-            )
+            line.direct
+                .as_ref()
+                .and_then(|direct| index_of(now, &direct.from, &direct.to))
         };
         LineData {
             exact: line.exact,
             direct,
-            behind,
             inside_count: line.inside_count,
         }
     }
@@ -97,8 +91,8 @@ impl FactsData {
 
 /// The index of the relation (from, to) in `now.relations` (14a):
 /// `relations` is sorted by `from`, then `to` (02c), and has at most one
-/// relation for each pair. Each relation of a line of now is a relation of
-/// now, because the core makes the lines of now from it.
+/// relation for each pair. The direct relation of a line of now is a
+/// relation of now, because the core makes the lines of now from it.
 fn index_of(now: &Map, from: &StableName, to: &StableName) -> Option<usize> {
     let found = now
         .relations

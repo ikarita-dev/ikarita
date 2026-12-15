@@ -26,6 +26,7 @@ pub mod setup;
 pub mod shown;
 pub mod skill;
 pub mod snapshot;
+pub mod snapshot_map;
 pub mod version;
 pub mod write;
 

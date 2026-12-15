@@ -106,24 +106,17 @@ fn an_address_with_a_user_or_another_host_gives_no_link_and_is_never_copied() {
 }
 
 #[test]
-fn a_changed_file_is_not_committed_and_the_date_is_the_committer_date() {
+fn a_changed_file_is_not_committed() {
     let repo = TestRepo::with_example("example-shop");
-    // The author date of 2025; the committer date of the harness (2026).
-    repo.git(&[
-        "commit",
-        "-q",
-        "--amend",
-        "--no-verify",
-        "--no-edit",
-        "--date=2025-06-01T12:00:00Z",
-    ]);
     repo.write("crates/shop-core/src/lib.rs", "//! Changed.\n");
     let (_, snapshot) = page(&repo, &[]);
-    assert_eq!(snapshot["commit"]["date"], "2026-01-01T00:00:00Z");
     assert_eq!(
         snapshot["codeLinks"]["notCommitted"],
         serde_json::json!(["crates/shop-core/src/lib.rs"])
     );
+    // D162: the commit is its full name only.
+    let commit = snapshot["commit"].as_object().expect("the commit");
+    assert_eq!(commit.keys().collect::<Vec<_>>(), ["id"]);
 }
 
 #[test]

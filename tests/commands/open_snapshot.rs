@@ -55,7 +55,6 @@ fn the_snapshot_follows_14a() {
         top_keys(data),
         [
             "snapshot",
-            "tool",
             "made",
             "mode",
             "repository",
@@ -71,7 +70,7 @@ fn the_snapshot_follows_14a() {
             "codeLinks"
         ]
     );
-    assert_eq!(snapshot["snapshot"], 1);
+    assert_eq!(snapshot["snapshot"], 2);
     assert_eq!(snapshot["start"], "open=crate:shop-api");
     assert_eq!(snapshot["uncommitted"], true);
     assert_eq!(
@@ -95,8 +94,8 @@ fn the_snapshot_follows_14a() {
 
 /// 14a, "The lines of a level in the snapshot": the lines of the data and
 /// of the places have one length; the line at the same position has its
-/// direct relation (from, to) and the relations behind it by their index
-/// in `now`.
+/// direct relation (from, to) by its index in `now`, and no list of the
+/// relations behind it (D162).
 pub(super) fn check_lines(snapshot: &Value) {
     let list = |value: &Value| value.as_array().expect("a list").clone();
     let relations = list(&snapshot["now"]["relations"]);
@@ -113,22 +112,95 @@ pub(super) fn check_lines(snapshot: &Value) {
         );
         assert_eq!(data.len(), places.len());
         for (line, place) in data.iter().zip(&places) {
-            assert!(line.get("from").is_none() && line.get("removed").is_none());
+            let mut keys: Vec<_> = line.as_object().expect("a line").keys().collect();
+            keys.sort();
+            assert_eq!(keys, ["direct", "exact", "insideCount"]);
             if place["removed"] == true {
                 // The relations of a removed line are of the compared map.
-                assert!(line["direct"].is_null() && list(&line["behind"]).is_empty());
+                assert!(line["direct"].is_null());
                 continue;
             }
             let ends = (place["from"].clone(), place["to"].clone());
-            let behind: Vec<_> = list(&line["behind"]).iter().map(relation).collect();
             if !line["direct"].is_null() {
                 assert_eq!(relation(&line["direct"]), ends);
-                assert!(behind.contains(&ends));
                 direct_lines += 1;
             }
-            let inside = behind.len() - usize::from(!line["direct"].is_null());
-            assert_eq!(line["insideCount"], inside);
         }
     }
     assert!(direct_lines > 0);
+}
+
+/// A list of keys in byte order, as a `Value` gives the keys of an object.
+fn sorted(list: &[&str]) -> Vec<String> {
+    let mut list: Vec<String> = list.iter().map(|key| (*key).to_owned()).collect();
+    list.sort();
+    list
+}
+
+/// D162: the snapshot holds no key that the page never reads (14a, "The
+/// map data in the snapshot"), in `now`, in the removed parts and in the
+/// places of a level.
+#[test]
+fn the_snapshot_holds_no_key_that_the_page_never_reads() {
+    let repo = super::open_change::before_and_after("example-fleet", true);
+    let ran = repo.run(&["open", "--out", "../tmp/map.html", "--since", "HEAD~1"]);
+    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+    let page = fs::read_to_string(repo.folder().join("tmp/map.html")).expect("the page");
+    let snapshot = snapshot_of(&page);
+    let keys = |value: &Value| -> Vec<String> {
+        value
+            .as_object()
+            .expect("an object")
+            .keys()
+            .cloned()
+            .collect()
+    };
+    let removed = snapshot["change"]["removedParts"]
+        .as_array()
+        .expect("the removed parts");
+    assert!(!removed.is_empty());
+    let parts = snapshot["now"]["parts"].as_array().expect("the parts");
+    for part in parts.iter().chain(removed) {
+        let expected = [
+            "name",
+            "kind",
+            "label",
+            "parent",
+            "outputs",
+            "description",
+            "facts",
+            "tags",
+            "entryPoints",
+            "pages",
+            "code",
+        ];
+        assert_eq!(keys(part), sorted(&expected));
+        for text in ["docComment", "cargoDescription"] {
+            let text = &part["description"][text];
+            if text.is_object() {
+                assert_eq!(keys(text), sorted(&["text"]));
+            }
+        }
+        for entry in part["entryPoints"].as_array().expect("a list") {
+            assert_eq!(keys(entry), sorted(&["interface", "label", "place"]));
+        }
+        for item in part["pages"].as_array().expect("a list") {
+            assert_eq!(keys(item), sorted(&["label", "place"]));
+        }
+    }
+    // The items of the change of example-fleet: none; the test of
+    // example-shop compares them (`open_change`).
+    for level in snapshot["levels"].as_array().expect("the levels") {
+        let places = &level["places"];
+        assert_eq!(
+            keys(places),
+            sorted(&["width", "height", "frame", "openPart", "boxes", "lines"])
+        );
+        for item in places["boxes"].as_array().expect("the boxes") {
+            assert!(item.get("row").is_none());
+        }
+    }
+    assert!(!page.contains("\"files\":") && !page.contains("\"span\":"));
+    assert!(!page.contains("\"lastLine\":") && !page.contains("\"pattern\":"));
+    assert!(!page.contains("\"behind\":") && !page.contains("\"rowCount\":"));
 }

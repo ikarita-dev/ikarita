@@ -92,7 +92,6 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
         &status,
     );
     let header = Header {
-        tool: run.version,
         made: time::now(),
         mode: match target {
             Target::Pages(_) => Mode::Local,
@@ -169,21 +168,13 @@ fn repository_name(common: &Path) -> String {
     name.strip_suffix(".git").map(str::to_owned).unwrap_or(name)
 }
 
-/// The commit of `HEAD` with its date (14a); none with no commit. The
-/// date is the committer date of `HEAD`, in UTC.
+/// The commit of `HEAD` (14a); none with no commit.
 fn commit(history: &History, point: &ComparedPoint) -> Result<Option<Commit>, ErrorMessage> {
-    let Some(id) = point
+    let head = point
         .head
         .clone()
-        .map_or_else(|| history.head(), |head| Ok(Some(head)))?
-    else {
-        return Ok(None);
-    };
-    let date = history
-        .committer_time(&id)
-        .map(time::utc_time)
-        .unwrap_or_default();
-    Ok(Some(Commit { id, date }))
+        .map_or_else(|| history.head(), |head| Ok(Some(head)))?;
+    Ok(head.map(|id| Commit { id }))
 }
 
 /// The text up to the end of its first sentence: the line of the case

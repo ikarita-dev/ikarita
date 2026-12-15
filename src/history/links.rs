@@ -61,13 +61,6 @@ pub fn not_committed(status: &[StatusEntry]) -> Vec<String> {
 }
 
 impl History<'_> {
-    /// The committer time of a commit, in seconds since 1970 (14a,
-    /// `commit.date`); none when git does not give it.
-    #[must_use]
-    pub fn committer_time(&self, commit: &str) -> Option<i64> {
-        self.git.committer_time(self.top, commit).ok()
-    }
-
     /// The links to the code (12e): `head` is the full commit of `HEAD`,
     /// `before` the commit of the compared point, `status` the list of
     /// `uncommitted`.
