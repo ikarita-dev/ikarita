@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T17:20:00+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -130,7 +130,7 @@ The page uses these values of the snapshot:
 | `now` | the parts, their content, `notLookedFor` | [The map data](/spec/02c-map-data.md) |
 | `change` | the marks of the change view, the removed parts, the counts | [The core: the change](/spec/07c-core-change.md) |
 | `levels`: the places of each level | the boxes, the frame, the lines | [The places: boxes and rows](/spec/08a-places-rows.md) |
-| `levels`: the lines of each level (`exact`, `direct` as an index in `now.relations`, `behind`, `insideCount`) and its facts | the lines, the line of facts, the card, the neighbours of a part | [The core: levels](/spec/07b-core-levels.md); [Sharing](/spec/14a-sharing.md) |
+| `levels`: the lines of each level (`exact`, `direct`, `behind`, `insideCount`, by position with `places.lines`, each relation as an index in `now.relations`) and its facts | the lines, the line of facts, the card, the neighbours of a part | [The core: levels](/spec/07b-core-levels.md); [Sharing](/spec/14a-sharing.md) |
 | `homeOpen` | home | [The core: levels](/spec/07b-core-levels.md) |
 | `ages` | the age of a description on the card | [The age of a description](/spec/13b-description-age.md) |
 | `codeLinks` | the links to the code | [The card](/spec/12e-page-card.md) |

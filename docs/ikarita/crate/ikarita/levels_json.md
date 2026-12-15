@@ -16,8 +16,8 @@ x-ikarita-format: "1"
 
 > The JSON form of the levels (07b, "The lines of a level", "The data of
 > a level for the views"): the names of the keys of 07b, in the form of
-> the map data (02c). A snapshot holds them (14a), with each direct
-> relation as its index in `now.relations`.
+> the map data (02c). A snapshot holds them (14a): a line has no ends of
+> its own, and each relation of a line is its index in `now.relations`.
 
 ## Entry points and pages
 

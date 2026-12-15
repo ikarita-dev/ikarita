@@ -30,7 +30,6 @@ fn map_dry_run_on_example_fleet_takes_less_than_five_seconds() {
 /// point, so that the page also holds the change data (12g, "The
 /// automatic check of the page").
 #[test]
-#[ignore = "the page is 402 KB after the compact snapshot, without neighbours and with the index of each direct relation; the next cut waits for the owner (docs/audit/2026-12-15-m3-audit.md, finding 1)"]
 fn the_page_of_example_fleet_is_at_most_400_kb() {
     let repo = before_and_after("example-fleet", true);
     let ran = repo.run(&["open", "--out", "../tmp/map.html", "--since", "HEAD~1"]);

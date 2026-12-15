@@ -65,12 +65,13 @@ function drawLevel(svg, view, entering) {
   const { level, parts, levels, relations } = view;
   const { places, data } = level;
   const all = view.view === 'change';
-  const linesData = new Map(data.lines.map((line) => [lineKey(line.from, line.to), line]));
+  // The line of the data at the same position as the line of the places
+  // (14a): the two lists have the same length and order.
   const lines = svgElement('g', { class: 'lines' });
-  for (const place of places.lines) {
-    if (place.removed && !all) continue;
-    lines.appendChild(lineGroup(place, linesData.get(lineKey(place.from, place.to)), parts, relations));
-  }
+  places.lines.forEach((place, at) => {
+    if (place.removed && !all) return;
+    lines.appendChild(lineGroup(place, data.lines[at], parts, relations));
+  });
   const shown = places.boxes.filter((place) => all || !place.changeOnly);
   const inFrame = shown.filter((place) => place.band === 'code' || place.band === 'store').length;
   const items = shown.map((place) => ({ place, open: false }));

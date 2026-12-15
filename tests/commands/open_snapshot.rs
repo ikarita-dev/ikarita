@@ -81,21 +81,7 @@ fn the_snapshot_follows_14a() {
     assert_eq!(snapshot["levels"].as_array().map(Vec::len), Some(6));
     assert_eq!(snapshot["levels"][0]["open"], Value::Null);
     assert_eq!(snapshot["levels"][0]["data"]["facts"]["parts"], 9);
-    // 14a: a line points to its direct relation by its index in `now`.
-    let relations = snapshot["now"]["relations"].as_array().expect("relations");
-    let lines = snapshot["levels"][0]["data"]["lines"]
-        .as_array()
-        .expect("lines");
-    let line = lines
-        .iter()
-        .find(|line| line["direct"].is_u64())
-        .expect("a direct line");
-    let direct =
-        &relations[usize::try_from(line["direct"].as_u64().expect("an index")).expect("small")];
-    assert_eq!(
-        (&direct["from"], &direct["to"]),
-        (&line["from"], &line["to"])
-    );
+    check_lines(&snapshot);
     // 14a, "What a snapshot must never hold", 2 and 3: no absolute path,
     // no home folder.
     for text in [
@@ -105,4 +91,44 @@ fn the_snapshot_follows_14a() {
     ] {
         assert!(!data.contains(&text), "the snapshot holds {text}");
     }
+}
+
+/// 14a, "The lines of a level in the snapshot": the lines of the data and
+/// of the places have one length; the line at the same position has its
+/// direct relation (from, to) and the relations behind it by their index
+/// in `now`.
+pub(super) fn check_lines(snapshot: &Value) {
+    let list = |value: &Value| value.as_array().expect("a list").clone();
+    let relations = list(&snapshot["now"]["relations"]);
+    let relation = |index: &Value| {
+        let at = usize::try_from(index.as_u64().expect("an index")).expect("small");
+        let found = &relations[at];
+        (found["from"].clone(), found["to"].clone())
+    };
+    let mut direct_lines = 0;
+    for level in list(&snapshot["levels"]) {
+        let (data, places) = (
+            list(&level["data"]["lines"]),
+            list(&level["places"]["lines"]),
+        );
+        assert_eq!(data.len(), places.len());
+        for (line, place) in data.iter().zip(&places) {
+            assert!(line.get("from").is_none() && line.get("removed").is_none());
+            if place["removed"] == true {
+                // The relations of a removed line are of the compared map.
+                assert!(line["direct"].is_null() && list(&line["behind"]).is_empty());
+                continue;
+            }
+            let ends = (place["from"].clone(), place["to"].clone());
+            let behind: Vec<_> = list(&line["behind"]).iter().map(relation).collect();
+            if !line["direct"].is_null() {
+                assert_eq!(relation(&line["direct"]), ends);
+                assert!(behind.contains(&ends));
+                direct_lines += 1;
+            }
+            let inside = behind.len() - usize::from(!line["direct"].is_null());
+            assert_eq!(line["insideCount"], inside);
+        }
+    }
+    assert!(direct_lines > 0);
 }

@@ -1,11 +1,11 @@
 //! The JSON form of the levels (07b, "The lines of a level", "The data of
 //! a level for the views"): the names of the keys of 07b, in the form of
-//! the map data (02c). A snapshot holds them (14a), with each direct
-//! relation as its index in `now.relations`.
+//! the map data (02c). A snapshot holds them (14a): a line has no ends of
+//! its own, and each relation of a line is its index in `now.relations`.
 
 use serde::Serialize;
 
-use ikarita_core::{Level, LevelFacts, LevelLine, RelationKey};
+use ikarita_core::{Level, LevelFacts, LevelLine};
 use ikarita_model::{Map, StableName};
 
 /// `Level { open, parts, lines, facts }`.
@@ -13,7 +13,7 @@ use ikarita_model::{Map, StableName};
 pub struct LevelData<'a> {
     open: Option<&'a StableName>,
     parts: &'a [StableName],
-    lines: Vec<LineData<'a>>,
+    lines: Vec<LineData>,
     facts: FactsData,
 }
 
@@ -35,46 +35,41 @@ impl<'a> LevelData<'a> {
     }
 }
 
-/// `LevelLine { from, to, removed, exact, direct, behind, insideCount }`,
-/// with `direct` as the index of the relation in `now.relations` (14a).
+/// `LevelLine { exact, direct, behind, insideCount }` in the form of the
+/// snapshot (14a, "The lines of a level in the snapshot"): `from`, `to`
+/// and `removed` are those of the line of `places.lines` at the same
+/// position, and each relation is its index in `now.relations`.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-struct LineData<'a> {
-    from: &'a StableName,
-    to: &'a StableName,
-    removed: bool,
+struct LineData {
     exact: bool,
     direct: Option<usize>,
-    behind: Vec<KeyData<'a>>,
+    behind: Vec<usize>,
     inside_count: usize,
 }
 
-impl<'a> LineData<'a> {
-    fn of(line: &'a LevelLine, now: &Map) -> Self {
+impl LineData {
+    fn of(line: &LevelLine, now: &Map) -> Self {
+        // A removed line has its relations in the compared map, which the
+        // snapshot does not hold: no index (14a).
+        let (direct, behind) = if line.removed {
+            (None, Vec::new())
+        } else {
+            (
+                line.direct
+                    .as_ref()
+                    .and_then(|direct| index_of(now, &direct.from, &direct.to)),
+                line.behind
+                    .iter()
+                    .filter_map(|key| index_of(now, &key.from, &key.to))
+                    .collect(),
+            )
+        };
         LineData {
-            from: &line.from,
-            to: &line.to,
-            removed: line.removed,
             exact: line.exact,
-            direct: direct_index(line, now),
-            behind: line.behind.iter().map(KeyData::of).collect(),
+            direct,
+            behind,
             inside_count: line.inside_count,
-        }
-    }
-}
-
-/// `RelationKey { from, to }`.
-#[derive(Serialize)]
-struct KeyData<'a> {
-    from: &'a StableName,
-    to: &'a StableName,
-}
-
-impl<'a> KeyData<'a> {
-    fn of(key: &'a RelationKey) -> Self {
-        KeyData {
-            from: &key.from,
-            to: &key.to,
         }
     }
 }
@@ -100,25 +95,15 @@ impl FactsData {
     }
 }
 
-/// The index in `now.relations` of the direct relation of a line of now
-/// (14a): `relations` is sorted by `from`, then `to` (02c), and has at most
-/// one relation for each pair. A removed line has null: its relation is of
-/// the compared map, which the snapshot does not hold.
-fn direct_index(line: &LevelLine, now: &Map) -> Option<usize> {
-    if line.removed {
-        return None;
-    }
-    let direct = line.direct.as_ref()?;
+/// The index of the relation (from, to) in `now.relations` (14a):
+/// `relations` is sorted by `from`, then `to` (02c), and has at most one
+/// relation for each pair. Each relation of a line of now is a relation of
+/// now, because the core makes the lines of now from it.
+fn index_of(now: &Map, from: &StableName, to: &StableName) -> Option<usize> {
     let found = now
         .relations
-        .binary_search_by(|relation| {
-            (&relation.from, &relation.to).cmp(&(&direct.from, &direct.to))
-        })
+        .binary_search_by(|relation| (&relation.from, &relation.to).cmp(&(from, to)))
         .ok();
-    // The core takes the direct relation of a line of now from now itself.
-    debug_assert!(
-        found.is_some(),
-        "the direct relation of a line of now is in now"
-    );
+    debug_assert!(found.is_some(), "a relation of a line of now is in now");
     found
 }

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T17:20:00+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -98,8 +98,8 @@ Compared      { case: string, commit: string | null, time: string | null,
 SnapshotLevel { open: string | null, places: LevelPlaces, data: Level }
 ```
 
-In `data`, each line of the level has `direct: integer | null` in place
-of the relation itself: see "The lines of a level in the snapshot".
+In `data`, each line of the level is a `SnapshotLine`, with indexes in
+place of the relations: see "The lines of a level in the snapshot".
 
 | Key | Content | Owner of the format |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ of the relation itself: see "The lines of a level in the snapshot".
 | `now` | the complete map data of the working folder | [The map data](/spec/02c-map-data.md) |
 | `compared` | the compared point (D8, D80): below | this file; the cases and the words: [The compared point](/spec/13a-compared-point.md) |
 | `change` | what is new, changed, changed inside, removed and may be affected, with the content of each removed part, and the new and removed entry points and pages of each part (`PartChange.entryPoints`, `pages`: `ItemChange`); null when `compared.case` is not `look`, `parent` or `since` | [The core: the change](/spec/07c-core-change.md) |
-| `levels` | one item for level 1 and for each part that has parts inside, sorted by `open` (null first, then byte order): `places` is its `LevelPlaces`, `data` its `Level` (the lines with `exact`, `direct` as an index, `behind`, `insideCount`, and the facts) | [The places: boxes and rows](/spec/08a-places-rows.md); [The core: levels](/spec/07b-core-levels.md); `direct`: this file |
+| `levels` | one item for level 1 and for each part that has parts inside, sorted by `open` (null first, then byte order): `places` is its `LevelPlaces`, `data` its `Level` (the lines as `SnapshotLine`, and the facts) | [The places: boxes and rows](/spec/08a-places-rows.md); [The core: levels](/spec/07b-core-levels.md); `SnapshotLine`: this file |
 | `ages` | the age of each description, as it was at the moment of the snapshot (D53, D89) | [The age of a description](/spec/13b-description-age.md) |
 | `codeLinks` | `{ now, before, notCommitted }` | [The card](/spec/12e-page-card.md) |
 
@@ -148,24 +148,39 @@ of the relation itself: see "The lines of a level in the snapshot".
 
 ## The lines of a level in the snapshot
 
-Each relation is in the snapshot one time, in `now.relations`. A line of
-`levels[].data.lines` does not copy its direct relation
-([The core: levels](/spec/07b-core-levels.md), "The lines of a level"):
+Each relation is in the snapshot one time, in `now.relations`, and each
+line has its two ends one time, in `places.lines`. So a line of
+`levels[].data.lines` has this form, in place of the `LevelLine` of
+[The core: levels](/spec/07b-core-levels.md) ("The lines of a level"):
 
-- For a line of now (`removed: false`), `direct` is the index of its
-  direct relation in `now.relations`, counted from 0, or null when the
-  line has no direct relation. That relation has the `from` and the `to`
-  of the line. `now.relations` is sorted by `from`, then `to`, and has
-  at most one relation for each pair, so the index is fixed by the map
-  data.
-- For a removed line, `direct` is null. Its relations are of the
-  compared map, which the snapshot does not hold, and the page shows no
-  "how it was found" for a removed line
-  ([The map of a level](/spec/12b-page-map.md), "The line"). Its
-  `behind` still has the key (`from`, `to`) of the line when the compared
-  map had a direct relation, and `insideCount` keeps its value of `07b`.
-- The other fields of the line (`from`, `to`, `removed`, `exact`,
-  `behind`, `insideCount`) are those of `07b`.
+```text
+SnapshotLine { exact: boolean, direct: integer | null,
+               behind: [integer], insideCount: integer }
+```
+
+- **By position.** `data.lines` and `places.lines` of one level have the
+  same length and the same order (by `from`, then `to`): the line at
+  position i of `data.lines` is the line at position i of `places.lines`,
+  and its `from`, `to` and `removed` are those of that place. The page
+  matches them by position only. A test checks the length and the order
+  on each level of `example-shop` and `example-fleet`, with and without
+  their compared map.
+- **An index** is the position of a relation in `now.relations`, counted
+  from 0. `now.relations` is sorted by `from`, then `to`, and has at most
+  one relation for each pair, so the index is fixed by the map data.
+- For a line of now (`removed: false`): `direct` is the index of its
+  direct relation (the relation with the `from` and the `to` of the
+  line), or null when it has none. `behind` is the index of each relation
+  behind the line, in the order of `07b` (by `from`, then `to`, so the
+  indexes go up); it has `direct` too.
+- For a removed line: `direct` is null and `behind` is empty. Its
+  relations are of the compared map, which the snapshot does not hold,
+  and the page shows no "how it was found" for a removed line
+  ([The map of a level](/spec/12b-page-map.md), "The line").
+- `exact` and `insideCount` are those of `07b`, for each line: for a
+  removed line, `insideCount` counts the relations of the compared map.
+  So for a line of now, `insideCount` is the length of `behind`, minus 1
+  when `direct` is not null.
 
 ## The neighbours on the page
 
@@ -308,8 +323,10 @@ with the message
    moment make the same snapshot, except `made` and `mode`.
 4. The snapshot inside the page of `open --out` has no space and no line
    end between the tokens, has the keys of the top level in the order of
-   the listing, and a line with a direct relation points to the relation
-   of `now.relations` with its `from` and its `to`.
+   the listing; on each level, `data.lines` and `places.lines` have one
+   length, and the direct relation and the relations behind a line of
+   now are the relations of `now.relations` at their indexes, with the
+   ends of the place of the line.
 5. `uncommitted` is false in a clean clone, true after a change to a
    tracked file or a new file that is not ignored, and false after a
    change only under `docs/ikarita/`.
