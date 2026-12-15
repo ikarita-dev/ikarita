@@ -20,6 +20,12 @@ The `description` in `Cargo.toml`: The share format: the API version 1 and the l
 The doc comment:
 
 > The share format: the API version 1 and the layout of the locked bytes, with the lock as an option.
+>
+> The layout `IKS1` of the locked bytes and its limits are always here
+> (14d), because the share service checks the magic of each upload. The
+> lock itself (the compression, AES-256-GCM and the key) is only in the
+> feature `lock`, so that the service has no code that could read a
+> snapshot (D83, 16a).
 
 ## Entry points and pages
 
@@ -31,7 +37,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency · [`Cargo.toml:58`](../../../Cargo.toml#L58)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency · [`Cargo.toml:59`](../../../Cargo.toml#L59)
 - [crate `ikarita-share-service`](ikarita-share-service.md) · exact · Cargo dependency · [`share-service/Cargo.toml:14`](../../../share-service/Cargo.toml#L14)
 
 ## Neighbours
@@ -47,3 +53,26 @@ flowchart TB
   crate__ikarita_share_service --> crate__ikarita_share
   classDef this stroke-width:3px
 ```
+
+## Inside
+
+This level has 2 parts inside, 0 related parts outside and 1 relation.
+
+```mermaid
+flowchart TB
+  subgraph crate__ikarita_share ["crate ikarita-share · library"]
+    crate__ikarita_share__layout["module layout"]
+    crate__ikarita_share__lock["module lock"]
+  end
+  crate__ikarita_share__lock -.-> crate__ikarita_share__layout
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-share::lock`](ikarita-share/lock.md) · The lock of a snapshot (14d): raw DEFLATE at the best level, then AES-256-GCM with a new key and a new nonce from the random source of the system, and the additional authenticated data `IKS1`. · uses 1, used by 0
+
+### Row 2
+
+- [module `ikarita-share::layout`](ikarita-share/layout.md) · The layout of the locked bytes, version 1 (14d, "The steps of the tool", step 5): · uses 0, used by 1

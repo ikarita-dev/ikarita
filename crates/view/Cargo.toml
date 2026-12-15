@@ -6,6 +6,8 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+# The test page of the lock exists only in the tests (14d).
+exclude = ["/test-page/"]
 
 [dependencies]
 ikarita-model = { path = "../model", version = "=0.1.0-alpha.2" }

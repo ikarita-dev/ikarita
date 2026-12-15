@@ -55,7 +55,8 @@ ikarita-core = { path = "crates/core", version = "=0.1.0-alpha.2" }
 ikarita-exec = { path = "crates/exec", version = "=0.1.0-alpha.2" }
 ikarita-git = { path = "crates/git", version = "=0.1.0-alpha.2" }
 ikarita-view = { path = "crates/view", version = "=0.1.0-alpha.2" }
-ikarita-share = { path = "crates/share", version = "=0.1.0-alpha.2" }
+# The tool locks a snapshot (14d); the share service never enables `lock`.
+ikarita-share = { path = "crates/share", version = "=0.1.0-alpha.2", features = ["lock"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 sha2 = "0.11.3"

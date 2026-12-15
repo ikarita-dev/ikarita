@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- The test page of the lock (14d, "Tests", 2 and 3). It exists only in
+the tests: no page of the tool or of the service holds it, and the package
+of the view crate leaves it out. It loads the unlock file of the view
+itself, calls the unlock function with locked bytes and a key, stops after
+the decompression, and reports the plain text. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The test page of the lock</title>
+<script src="../files/js/unlock.js"></script>
+<script>
+"use strict";
+// The bytes of a text of standard base64 (only the test sends them).
+function bytesOf(base64) {
+  return Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+}
+
+// Unlocks the locked bytes (standard base64) with the key text of a
+// link, and reports the plain text, or the error.
+window.lockTest = async function lockTest(lockedBase64, keyText) {
+  const output = document.getElementById('result');
+  let result;
+  try {
+    const key = keyFromText(keyText);
+    if (key === null) throw new Error('wrong-key');
+    const plain = await unlock(bytesOf(lockedBase64), key);
+    result = { plain: new TextDecoder('utf-8', { fatal: true }).decode(plain), size: plain.length };
+  } catch (error) {
+    result = { error: error.message };
+  }
+  output.textContent = JSON.stringify(result);
+  return result;
+};
+
+window.lockReady = { features: lockFeatures(), secure: window.isSecureContext };
+</script>
+</head>
+<body>
+<output id="result"></output>
+</body>
+</html>

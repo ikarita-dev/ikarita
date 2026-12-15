@@ -1,0 +1,12 @@
+{
+  "about": "The test vector of the lock, layout IKS1 (14d, 'The test vector'). The Rust tests of the share crate and the browser test of the unlock both read this file.",
+  "plain": "7b22736e617073686f74223a317d0a",
+  "compressed": "ab562ace4b2c28cec82f51b232ace50200",
+  "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "keyText": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+  "nonce": "a0a1a2a3a4a5a6a7a8a9aaab",
+  "aad": "494b5331",
+  "ciphertext": "4d4e56e30ee72a71aa4ad66135d625dc70",
+  "tag": "e34c6dd22a068da245e75c8d07c55334",
+  "locked": "494b5331a0a1a2a3a4a5a6a7a8a9aaab4d4e56e30ee72a71aa4ad66135d625dc70e34c6dd22a068da245e75c8d07c55334"
+}

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T20:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:14:04+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -209,9 +209,23 @@ How it is built (step 17):
   error of the script, each message of the console, each request and each
   violation of the content policy of its page. No test retries.
 - The speed runs in each job `browser`, only in Chromium.
-- Left for M4: privacy test 3 of `14a` (`share`), the test page of the
-  lock (`14d`) and the tests of the shared page against `wrangler dev`
-  (`14e`). They need the lock and the share service.
+- The tests of the lock (`specs/lock.spec.js`, step 18) open the test
+  page of the lock of the view crate from its folder, with the test
+  vector of `ikarita-share`; the global setup also locks the snapshot of
+  `example-fleet` with the example `lock` of `ikarita-share` (`cargo run`
+  at the root; [Sharing: the lock](/spec/14d-share-lock.md), "The code").
+  One message of the console is allowed there, only in Firefox: the
+  warning `The execution of microtasks on this page was reordered to
+  avoid unsafe execution.`, which Firefox writes for each stream of the
+  Streams API that a page makes (also a bare `new TransformStream()`), so
+  for each `DecompressionStream`. It is a note of the browser, not a
+  defect of the page. Each other message still fails the test.
+- The unit tests of the lock run in `cargo test`: the binary `ikarita`
+  enables the feature `lock` of `ikarita-share`, so the default members
+  build it with the lock.
+- Left for M4: privacy test 3 of `14a` (`share`) and the tests of the
+  shared page against `wrangler dev` (`14e`). They need the share
+  service.
 
 # The CI of the repository of ikarita
 

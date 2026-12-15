@@ -177,4 +177,25 @@ function inPage() {
   return problems;
 }
 
-module.exports = { inPage };
+// The second part of check 6 (12g; 12b, "The fit"): after a fit with the
+// small card, no box is under the card and no box is under the line of
+// facts. It runs inside the page after a click on `Fit`.
+function afterFit() {
+  const problems = [];
+  const card = document.querySelector('.card');
+  if (!card || card.hidden || card.classList.contains('large')) return ['6: no small card at the fit'];
+  const facts = document.getElementById('facts');
+  const covers = [['the card', card.getBoundingClientRect()]];
+  if (facts && facts.getClientRects().length > 0) covers.push(['the line of facts', facts.getBoundingClientRect()]);
+  for (const box of document.querySelectorAll('#map .box')) {
+    const s = box.querySelector('.shape').getBoundingClientRect();
+    for (const [what, c] of covers) {
+      const x = Math.min(s.right, c.right) - Math.max(s.left, c.left);
+      const y = Math.min(s.bottom, c.bottom) - Math.max(s.top, c.top);
+      if (x > 0.5 && y > 0.5) problems.push(`6: after a fit, box ${box.dataset.part} is under ${what}`);
+    }
+  }
+  return problems;
+}
+
+module.exports = { inPage, afterFit };

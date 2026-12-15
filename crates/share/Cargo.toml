@@ -9,3 +9,23 @@ repository.workspace = true
 
 [dependencies]
 ikarita-model = { path = "../model", version = "=0.1.0-alpha.2" }
+# The lock (14d, "The libraries of the tool"): only with the feature
+# `lock`, so that the share service, which never reads a snapshot (D83),
+# has no code that could unlock one.
+flate2 = { version = "1.1.11", optional = true }
+aes-gcm = { version = "0.11.1", optional = true, default-features = false, features = ["aes", "alloc"] }
+getrandom = { version = "0.4.4", optional = true }
+base64 = { version = "0.23.1", optional = true }
+
+[features]
+lock = ["dep:flate2", "dep:aes-gcm", "dep:getrandom", "dep:base64"]
+
+[[example]]
+# Locks the text of standard input, for the test of the unlock in the
+# browser (14d, "Tests", 3).
+name = "lock"
+required-features = ["lock"]
+
+[dev-dependencies]
+# The test vector of the lock is a JSON file, shared with the browser test.
+serde_json = "1.0.157"
