@@ -33,13 +33,19 @@ pub fn hooks_installed() -> Notice {
     }
 }
 
-/// The note `setup` of a kept hook (`hook-kept`, 11b).
+/// The note `setup` of a kept hook (`hook-kept`, 11b): it runs first,
+/// but after the tool in `post-commit` and `post-merge`.
 #[must_use]
 pub fn hook_kept(event: &str) -> Notice {
+    let when = if matches!(event, "post-commit" | "post-merge") {
+        format!("after {NAME}")
+    } else {
+        "first".to_owned()
+    };
     Notice {
         code: "setup",
         message: format!(
-            "kept the hook {event} that was there; it runs first, as before-{NAME}/{event}."
+            "kept the hook {event} that was there; it runs {when}, as before-{NAME}/{event}."
         ),
     }
 }

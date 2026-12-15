@@ -252,7 +252,11 @@ the same byte for byte:
    `ikarita: the map was added to the commit <short O>; it is now <short N>.`
 
 The commit was made in this run and exists in no other place, so the
-replacement changes no shared history.
+replacement changes no shared history. No other hook saw it: in
+`post-commit` and `post-merge` the hook script runs ikarita before the
+kept hook of the repository ([Freshness: the setup](/spec/11b-freshness-setup.md),
+"The order"), so a note, a tag or a push of the kept hook is of the
+replaced commit `N`.
 
 # Speed
 

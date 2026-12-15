@@ -5,11 +5,12 @@ use std::path::Path;
 
 use super::script::{is_script, script};
 
-/// The exact text of 11b for `pre-commit`.
+/// The exact text of 11b for `pre-commit`: the kept hook first.
 const SPEC: &str = r#"#!/bin/sh
-# Written by ikarita (hook script 1). Do not edit: ikarita writes this file again.
-[ -n "$IKARITA_HOOK_RUNNING" ] && exit 0
-IKARITA_HOOK_RUNNING=1
+# Written by ikarita (hook script 2). Do not edit: ikarita writes this file again.
+running="$(pwd -P):pre-commit"
+[ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
+IKARITA_HOOK_RUNNING="$running"
 export IKARITA_HOOK_RUNNING
 kept="$(dirname "$0")/before-ikarita/pre-commit"
 if [ -f "$kept" ] && [ -x "$kept" ]; then
@@ -25,10 +26,44 @@ fi
 exit 0
 "#;
 
+/// The exact text of 11b for `post-commit`: ikarita first.
+const SPEC_POST: &str = r#"#!/bin/sh
+# Written by ikarita (hook script 2). Do not edit: ikarita writes this file again.
+running="$(pwd -P):post-commit"
+[ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
+IKARITA_HOOK_RUNNING="$running"
+export IKARITA_HOOK_RUNNING
+kept="$(dirname "$0")/before-ikarita/post-commit"
+if command -v ikarita >/dev/null 2>&1; then
+  ikarita hook post-commit "$@" </dev/null || true
+elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
+  '/home/dev/.cargo/bin/ikarita' hook post-commit "$@" </dev/null || true
+else
+  echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
+fi
+if [ -f "$kept" ] && [ -x "$kept" ]; then
+  "$kept" "$@" || exit $?
+fi
+exit 0
+"#;
+
 #[test]
 fn the_script_of_the_spec() {
-    let text = script("pre-commit", Path::new("/home/dev/.cargo/bin/ikarita"));
+    let program = Path::new("/home/dev/.cargo/bin/ikarita");
+    let text = script("pre-commit", program);
     assert_eq!(String::from_utf8_lossy(&text), SPEC);
+    assert_eq!(
+        String::from_utf8_lossy(&script("post-commit", program)),
+        SPEC_POST
+    );
+    assert_eq!(
+        String::from_utf8_lossy(&script("pre-merge-commit", program)),
+        SPEC.replace("pre-commit", "pre-merge-commit")
+    );
+    assert_eq!(
+        String::from_utf8_lossy(&script("post-merge", program)),
+        SPEC_POST.replace("post-commit", "post-merge")
+    );
     assert!(is_script(&text));
     assert!(!is_script(b"#!/bin/sh\nnpx lint-staged\n"));
 }

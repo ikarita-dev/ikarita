@@ -17,6 +17,7 @@ mod freshness {
     pub mod hook_command;
     pub mod identity;
     pub mod install;
+    pub mod kept;
     pub mod merges;
     pub mod picks;
     pub mod review;
