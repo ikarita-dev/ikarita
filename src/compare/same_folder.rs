@@ -1,8 +1,10 @@
-//! A gitlink of the index against a map folder (09a, the safety rule,
-//! step 1): the same folder on the disk, not the same bytes. On a disk
-//! that ignores the letter case (the default on macOS), the gitlink
-//! `Docs` is the folder `docs`; on a disk that keeps it (Linux), they are
-//! two folders.
+//! Two paths of the repository that differ only in the letter case,
+//! compared by the entry on the disk, not by the bytes: a gitlink of the
+//! index against a map folder (09a, the safety rule, step 1), and a file
+//! of the tree against a map file (10b, step 5). On a disk that ignores
+//! the letter case (the default on macOS), the gitlink `Docs` is the
+//! folder `docs` and `Readme.md` is `README.md`; on a disk that keeps it
+//! (Linux), they are two entries.
 
 use std::os::unix::fs::MetadataExt;
 use std::path::Path;
@@ -36,11 +38,18 @@ pub fn same_folder(root: &Path, link: &str, path: &str) -> bool {
     if link == path {
         return true;
     }
-    if !link.eq_ignore_ascii_case(path) {
-        return false;
-    }
-    match (identity(&root.join(link)), identity(&root.join(path))) {
-        (Some(of_link), Some(of_path)) => of_link == of_path,
+    link.eq_ignore_ascii_case(path) && same_entry(root, link, path)
+}
+
+/// True when the paths `one` and `other` (from the root), which differ
+/// only in the letter case, are one entry on the disk (device and inode).
+/// When neither is on the disk, an entry that the tool writes at one of
+/// them would be the other exactly when the disk ignores the letter case.
+/// When only one is on the disk, they are two entries.
+#[must_use]
+pub fn same_entry(root: &Path, one: &str, other: &str) -> bool {
+    match (identity(&root.join(one)), identity(&root.join(other))) {
+        (Some(of_one), Some(of_other)) => of_one == of_other,
         (None, None) => ignores_case(root),
         _ => false,
     }

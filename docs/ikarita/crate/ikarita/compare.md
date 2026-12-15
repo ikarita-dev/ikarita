@@ -74,4 +74,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::compare::same_folder`](compare/same_folder.md) · A gitlink of the index against a map folder (09a, the safety rule, step 1): the same folder on the disk, not the same bytes. · uses 0, used by 0
+- [module `ikarita::compare::same_folder`](compare/same_folder.md) · Two paths of the repository that differ only in the letter case, compared by the entry on the disk, not by the bytes: a gitlink of the index against a map folder (09a, the safety rule, step 1), and a file of the tree against a map file (10b, step 5). · uses 0, used by 0
