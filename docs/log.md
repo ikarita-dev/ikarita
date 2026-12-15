@@ -2,6 +2,7 @@
 
 ## 2026-12-15
 
+- Audit of M2, finding 12, fixed: the two tests that make a read-only folder and expect `write-failed` (`map` and `skill`) now return with a note when the user can still write there (root), as the other tests of this kind do; the test `write_failed` of the messages prints the same note.
 - Audit of M2, findings 2 and 17, fixed test first: in `post-commit` and `post-merge` the hook script now runs ikarita before the kept hook, so a note or a push of the kept hook is of the replaced commit; `pre-commit` and `pre-merge-commit` keep the kept hook first. `IKARITA_HOOK_RUNNING` now holds the folder of the hook and the event, so a kept hook that commits in another repository still gets the hook of ikarita there, and the guard against a loop stays (hook script 2; `11a`, `11b`, `11c`).
 - Audit of M2, finding 9, fixed test first: when a step on the real index fails after the replacement of a commit, the hook prints the new warning `index-not-updated`, which says that the commit has the map and names the repair `git reset -q -- docs/ikarita`; a final period of the message of git is removed before the template adds its own (`10d`, `11a`).
 - Audit of M2, finding 10, fixed test first: a raise of the version in the hook changes the line `IKARITA_VERSION` in the blob of the CI job file in the index, and never runs `git add` on it, so an unstaged edit of that file stays unstaged; `post-commit` gives the real index the raised file after a commit of paths (`11a`, `11c`).
