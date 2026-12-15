@@ -54,22 +54,22 @@ fn the_status_has_each_change_but_the_map_folder() {
     let folder = Folder::new();
     let repo = empty(&folder);
     commit(&repo, "src/a.rs", "a\n", 1_000);
-    commit(&repo, "docs/ikarita/README.md", "map\n", 1_000);
+    commit(&repo, "docs/map/README.md", "map\n", 1_000);
     commit(&repo, "old.rs", "o\n", 1_000);
     let git = git(&folder.0);
-    assert_eq!(git.status_entries(&repo, "docs/ikarita"), Ok(Vec::new()));
+    assert_eq!(git.status_entries(&repo, "docs/map"), Ok(Vec::new()));
     fs::write(repo.join("src/a.rs"), "b\n").expect("a file");
-    fs::write(repo.join("docs/ikarita/README.md"), "new map\n").expect("a file");
-    fs::write(repo.join("docs/ikarita/new.md"), "x\n").expect("a file");
-    fs::write(repo.join("docs/ikaritaX.rs"), "x\n").expect("a file");
+    fs::write(repo.join("docs/map/README.md"), "new map\n").expect("a file");
+    fs::write(repo.join("docs/map/new.md"), "x\n").expect("a file");
+    fs::write(repo.join("docs/mapX.rs"), "x\n").expect("a file");
     fs::write(repo.join("new.rs"), "n\n").expect("a file");
     setup(&repo, &["mv", "old.rs", "moved.rs"]);
-    let mut entries = git.status_entries(&repo, "docs/ikarita").expect("a status");
+    let mut entries = git.status_entries(&repo, "docs/map").expect("a status");
     entries.sort_by(|a, b| a.path.cmp(&b.path));
     assert_eq!(
         entries,
         [
-            entry(b'?', b'?', "docs/ikaritaX.rs", None),
+            entry(b'?', b'?', "docs/mapX.rs", None),
             entry(b'R', b' ', "moved.rs", Some("old.rs")),
             entry(b'?', b'?', "new.rs", None),
             entry(b' ', b'M', "src/a.rs", None),
@@ -77,7 +77,7 @@ fn the_status_has_each_change_but_the_map_folder() {
     );
     // From a sub-folder, the paths are still from the root.
     let entries = git
-        .status_entries(&repo.join("src"), "docs/ikarita")
+        .status_entries(&repo.join("src"), "docs/map")
         .expect("a status");
     assert!(entries.iter().any(|entry| entry.path == b"src/a.rs"));
 }

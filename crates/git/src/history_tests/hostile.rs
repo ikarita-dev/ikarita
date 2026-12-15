@@ -128,7 +128,7 @@ fn the_diff_and_the_status_read_only_the_hostile_file() {
     decoys.sort();
     for git in [super::git(&folder.0), magic_git(&folder.0)] {
         let mut paths: Vec<Vec<u8>> = git
-            .status_entries(&repo, "docs/ikarita")
+            .status_entries(&repo, "docs/map")
             .expect("a status")
             .into_iter()
             .map(|entry| entry.path)
@@ -142,23 +142,20 @@ fn the_diff_and_the_status_read_only_the_hostile_file() {
 fn the_status_exclude_stays_with_a_hostile_name_beside_it() {
     let folder = Folder::new();
     let repo = empty(&folder);
-    commit(&repo, "docs/ikarita/README.md", "map\n", 1_000);
+    commit(&repo, "docs/map/README.md", "map\n", 1_000);
     let git = magic_git(&folder.0);
-    fs::write(repo.join("docs/ikarita/README.md"), "changed\n").expect("a file");
-    fs::write(repo.join("docs/ikarita/*"), "x\n").expect("a file");
-    fs::write(repo.join("docs/:!ikarita"), "x\n").expect("a file");
-    fs::write(repo.join("docs/ikarita*"), "x\n").expect("a file");
+    fs::write(repo.join("docs/map/README.md"), "changed\n").expect("a file");
+    fs::write(repo.join("docs/map/*"), "x\n").expect("a file");
+    fs::write(repo.join("docs/:!map"), "x\n").expect("a file");
+    fs::write(repo.join("docs/map*"), "x\n").expect("a file");
     let mut paths: Vec<Vec<u8>> = git
-        .status_entries(&repo, "docs/ikarita")
+        .status_entries(&repo, "docs/map")
         .expect("a status")
         .into_iter()
         .map(|entry| entry.path)
         .collect();
     paths.sort();
-    assert_eq!(
-        paths,
-        [b"docs/:!ikarita".to_vec(), b"docs/ikarita*".to_vec()]
-    );
+    assert_eq!(paths, [b"docs/:!map".to_vec(), b"docs/map*".to_vec()]);
     assert_eq!(head(&repo).len(), 40);
 }
 
@@ -175,7 +172,7 @@ fn the_status_gives_a_name_that_is_not_utf8_as_its_bytes() {
     fs::write(repo.join("caf.rs"), "x\n").expect("a file");
     setup(&repo, &["add", "-A"]);
     let mut paths: Vec<Vec<u8>> = super::git(&folder.0)
-        .status_entries(&repo, "docs/ikarita")
+        .status_entries(&repo, "docs/map")
         .expect("a status")
         .into_iter()
         .map(|entry| entry.path)

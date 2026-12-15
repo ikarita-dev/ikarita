@@ -131,7 +131,7 @@ fn the_setting_of_the_person_changes_no_result() {
     // A rename stays a rename in `status`, and in `diff -M`.
     setup(&repo, &["mv", "old.rs", "dé.rs"]);
     let entries = git
-        .status_entries(&repo.join("src"), "docs/ikarita")
+        .status_entries(&repo.join("src"), "docs/map")
         .expect("a status");
     assert!(
         entries.contains(&StatusEntry {
