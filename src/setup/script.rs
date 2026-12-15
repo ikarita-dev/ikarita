@@ -58,9 +58,10 @@ fn tool_first(event: &str) -> bool {
 /// The lines that run the tool for the event: never a failure (D73).
 /// `hook` always exits 0, so another exit (an older tool on the `PATH`
 /// with no `hook`: a usage error, exit 2) runs the binary at the path.
+/// Only the events before a commit print the line of a missing tool, so a
+/// commit prints it one time (audit of M2, finding 19).
 fn tool_part(event: &str, program: &Path) -> Vec<u8> {
     let path = quoted(program.as_os_str().as_bytes());
-    let no_tool = quoted(format!("{NAME}: {}", hook_no_tool()).as_bytes());
     let mut text = Vec::new();
     text.extend_from_slice(
         format!(
@@ -71,14 +72,16 @@ fn tool_part(event: &str, program: &Path) -> Vec<u8> {
     text.extend_from_slice(&path);
     text.extend_from_slice(b" ]; then\n  ");
     text.extend_from_slice(&path);
-    text.extend_from_slice(
-        format!(
-            " hook {event} \"$@\" </dev/null || true\nelif ! command -v {NAME} >/dev/null 2>&1; then\n  echo "
-        )
-        .as_bytes(),
-    );
-    text.extend_from_slice(&no_tool);
-    text.extend_from_slice(b" >&2\nfi\n");
+    text.extend_from_slice(format!(" hook {event} \"$@\" </dev/null || true\n").as_bytes());
+    if !tool_first(event) {
+        let no_tool = quoted(format!("{NAME}: {}", hook_no_tool()).as_bytes());
+        text.extend_from_slice(
+            format!("elif ! command -v {NAME} >/dev/null 2>&1; then\n  echo ").as_bytes(),
+        );
+        text.extend_from_slice(&no_tool);
+        text.extend_from_slice(b" >&2\n");
+    }
+    text.extend_from_slice(b"fi\n");
     text
 }
 
@@ -89,7 +92,7 @@ pub fn script(event: &str, program: &Path) -> Vec<u8> {
     let kept =
         b"if [ -f \"$kept\" ] && [ -x \"$kept\" ]; then\n  \"$kept\" \"$@\" || exit $?\nfi\n";
     let mut text = format!(
-        "#!/bin/sh\n{} (hook script 3). Do not edit: {NAME} writes this file again.\n\
+        "#!/bin/sh\n{} (hook script 4). Do not edit: {NAME} writes this file again.\n\
          running=\"$(pwd -P):{event}\"\n\
          [ \"${running}\" = \"$running\" ] && exit 0\n\
          {running}=\"$running\"\n\

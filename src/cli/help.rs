@@ -30,6 +30,12 @@ Usage: {NAME} hook <event> [arguments of git] [--json]
 Events: pre-commit, pre-merge-commit, post-commit, post-merge.
 It always exits 0, so it never stops a commit. To write the map yourself,
 run \"{NAME} map\".
+
+After a merge, a cherry-pick or a revert, the hook can replace the new
+commit with the same commit plus the map. To undo that merge or pick,
+reset to ORIG_HEAD (after a merge) or, right after it, to HEAD@{{2}}.
+HEAD@{{1}} is the replaced commit, not the commit before. The reflog entry
+names the commit to reset to.
 "
     )
 }

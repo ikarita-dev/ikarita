@@ -259,9 +259,26 @@ fn ikarita_not_on_the_path_with_and_without_the_binary_at_its_path() {
     assert!(output.status.success());
     assert_eq!(
         String::from_utf8_lossy(&output.stderr),
-        "ikarita: the map was not updated: the command \"ikarita\" was not found. Install it, then run \"ikarita map\" and commit.\n".repeat(2)
+        "ikarita: the map was not updated: the command \"ikarita\" was not found. Install it, then run \"ikarita map\" and commit.\n",
+        "only pre-commit prints the line of a missing tool (audit of M2, finding 19)"
     );
     assert!(!fresh.right("HEAD"));
+    // A merge commit: only pre-merge-commit prints the line, not post-merge.
+    fresh.git(&["checkout", "-q", "-b", "side"]);
+    fresh.add_module("gamma");
+    assert!(commit("gamma on the side").status.success());
+    fresh.git(&["checkout", "-q", "-"]);
+    let mut command = fresh.git_command(
+        fresh.root(),
+        &["merge", "-q", "--no-ff", "--no-edit", "side"],
+    );
+    command.env("PATH", &without);
+    let output = command.output().expect("git runs");
+    assert!(output.status.success());
+    assert_eq!(
+        String::from_utf8_lossy(&output.stderr),
+        "ikarita: the map was not updated: the command \"ikarita\" was not found. Install it, then run \"ikarita map\" and commit.\n"
+    );
 }
 
 #[test]

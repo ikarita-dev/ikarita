@@ -1,9 +1,9 @@
 ---
 type: Readme
 title: ikarita
-description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha: map and check work."
+description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha: map and check are published; the hooks, the skill and the interactive page come in 0.1.0-alpha.2."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:41:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:12:10+09:00" }
 ---
 
 # ikarita
@@ -20,8 +20,13 @@ of the code.
 
 ## Status
 
-**Alpha.** The commands `map` and `check` work. The git hooks, the
-interactive page and sharing come later.
+**Alpha.** The published version, `0.1.0-alpha.1`, has the commands
+`map` and `check`. The next version, `0.1.0-alpha.2`, is not published
+yet. It adds what this README marks with "alpha.2": the git hooks that
+keep the map current, the replacement of a merge, cherry-pick or revert
+commit, the CI job file, the merge driver, `ikarita skill`, and
+`ikarita open`, the interactive page (M3, in work). Sharing (M4) comes
+later.
 
 ## Install
 
@@ -41,11 +46,71 @@ ikarita map                     # write the map to docs/ikarita/
 ikarita map --dry-run           # see which pages would change; write nothing
 ikarita map --json --dry-run    # the map data as JSON, for an agent
 ikarita check                   # exit 1 when docs/ikarita/ is not current
+ikarita open                    # alpha.2: the interactive map in the browser
+ikarita skill                   # alpha.2: install the skill for an agent
 ```
 
 Commit `docs/ikarita/` with the code. Do not edit it by hand. In CI, run
 `ikarita check`: it fails when the map is not the map of the code. Run
 `ikarita --help` and `ikarita <command> --help` for each option.
+
+`ikarita open` writes one page that holds everything (no network) in
+the cache folder of the user and opens it in the browser.
+`ikarita skill` writes a skill that tells an agent how to read and keep
+the map, one time for each user.
+
+### The first map sets up the repository (alpha.2)
+
+The first `ikarita map` in a repository also does these steps:
+
+- It installs four git hooks in `.git/hooks`: `pre-commit`,
+  `pre-merge-commit`, `post-commit` and `post-merge`. They write the map
+  again at each commit and merge, so run no `ikarita map` before a
+  commit. A hook never stops a commit. A hook that was there moves to
+  `.git/hooks/before-ikarita/` and still runs. Each other clone gets the
+  hooks at its first `map`, `check` or `open`. With `core.hooksPath`, or
+  with the script of a hook manager (husky, lefthook, the pre-commit
+  framework), ikarita writes no hook: at each run it prints the line to
+  add to the hook of the repository.
+- It sets the merge driver `ikarita` in the git setting of the clone. At
+  a merge, a map page keeps the version of the current branch, and the
+  hook makes the map of the merge.
+- It writes `.github/workflows/ikarita.yml`, a CI job that runs
+  `ikarita check` at each push and pull request. Commit it.
+
+### When a hook replaces a commit (alpha.2)
+
+At a merge, a cherry-pick or a revert, git makes the commit before the
+hook can add the map. So the hook replaces that new commit with the same
+commit plus the map: the same parents, message, author, committer and
+signing key. It prints
+`ikarita: the map was added to the commit <old>; it is now <new>.`
+The commit exists only in your clone at that time, so no shared history
+changes. When ikarita cannot copy the commit exactly (for example a
+commit signed with a key that is not your default key), it replaces
+nothing and says so; CI then finds the old map.
+
+To undo a merge or a pick that ikarita replaced, reset to `ORIG_HEAD`
+(after a merge) or, right after it, to `HEAD@{2}`. `HEAD@{1}` is the
+replaced commit, not the commit before. The entry of `git reflog` names
+the commit to reset to.
+
+### Remove the hooks (alpha.2)
+
+ikarita has no command for this. In each clone:
+
+1. Delete the four scripts that ikarita wrote: `.git/hooks/pre-commit`,
+   `pre-merge-commit`, `post-commit` and `post-merge`, each only when its
+   second line starts with `# Written by ikarita`.
+2. Move each `.git/hooks/before-ikarita/<event>` back to
+   `.git/hooks/<event>`.
+3. Remove the merge driver:
+   `git config --local --remove-section merge.ikarita`.
+
+The next `ikarita map`, `check` or `open` installs the hooks and the
+merge driver again while the repository has `docs/ikarita/`. No option
+of ikarita stops this. To stop using ikarita in a repository, also
+remove `docs/ikarita/` and `.github/workflows/ikarita.yml` in a commit.
 
 ## Known limits
 
@@ -63,6 +128,10 @@ This alpha has these known limits:
 
 Each limit is an open issue in
 [docs/issues](https://github.com/ikarita-dev/ikarita/tree/main/docs/issues).
+
+The hooks (alpha.2) do not update the map at a rebase, at a cherry-pick
+or a revert of several commits, at `git commit --no-verify`, or at a
+merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file

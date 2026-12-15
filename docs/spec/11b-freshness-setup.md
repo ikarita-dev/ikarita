@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
-description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, and what the tool owns in docs/ikarita/."
+description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, the removal of the hooks by hand, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:29:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:09:56+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -44,7 +44,7 @@ example an editor). The exact text for `pre-commit`:
 
 ```sh
 #!/bin/sh
-# Written by ikarita (hook script 3). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 4). Do not edit: ikarita writes this file again.
 running="$(pwd -P):pre-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
@@ -63,12 +63,12 @@ fi
 exit 0
 ```
 
-The exact text for `post-commit` (the same lines; the lines of `kept`
-come after the lines of ikarita):
+The exact text for `post-commit` (the same lines, with no line of a
+missing tool; the lines of `kept` come after the lines of ikarita):
 
 ```sh
 #!/bin/sh
-# Written by ikarita (hook script 3). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 4). Do not edit: ikarita writes this file again.
 running="$(pwd -P):post-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
@@ -78,8 +78,6 @@ if command -v ikarita >/dev/null 2>&1 && ikarita hook post-commit "$@" </dev/nul
   :
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
   '/home/dev/.cargo/bin/ikarita' hook post-commit "$@" </dev/null || true
-elif ! command -v ikarita >/dev/null 2>&1; then
-  echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
 fi
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
@@ -113,8 +111,16 @@ exit 0
   binary that wrote it, so the map stays current (tested; audit of M3).
   The usage error of the older tool still shows: it tells the developer
   to update it. With no `ikarita` on the `PATH` and none at `<path>`,
-  the script prints `hook-no-tool`; with only the older tool, its usage
-  error is the only line.
+  the script of `pre-commit` or `pre-merge-commit` prints
+  `hook-no-tool`; with only the older tool, its usage error is the only
+  line.
+- **One line of a missing tool for each commit.** Only `pre-commit` and
+  `pre-merge-commit` print `hook-no-tool`. A commit runs `pre-commit` and
+  `post-commit`, and a merge runs `pre-merge-commit` and `post-merge`, so
+  the line comes one time for each commit, not two (tested; audit of M2,
+  finding 19). A fast-forward, a cherry-pick, a revert and
+  `git commit --no-verify` run no hook before the commit, so they print
+  no line of a missing tool.
 - `IKARITA_HOOK_RUNNING` stops a loop: a hook manager that saved the
   ikarita script under a different name and runs it from its own hook
   gets an immediate exit 0 there (tested). Its value is the folder of the
@@ -464,6 +470,33 @@ the rule of "When the tool touches the hooks". The first time, the tool
 prints the lines of step 5, for example
 `ikarita: installed the git hooks pre-commit, pre-merge-commit, post-commit and post-merge; they keep the map current at each commit and merge.`
 After that each run finds nothing to change and prints nothing.
+
+## Removing the hooks
+
+The tool has no command that removes the hooks. A person removes them by
+hand, in each clone, with `H` = `.git/hooks` (the folder of step 2 of
+"Installing the hooks"):
+
+1. Delete each of the four scripts that the tool wrote:
+   `H/pre-commit`, `H/pre-merge-commit`, `H/post-commit` and
+   `H/post-merge`, each only when its second line starts with
+   `# Written by ikarita`.
+2. For each event, move the kept hook `H/before-ikarita/<event>` back to
+   `H/<event>`. An older hook at `H/before-ikarita/<event>.<n>` did not
+   run; the person decides if it goes back. Then delete the empty folder
+   `H/before-ikarita`.
+3. Remove the merge setting: `git config --local --remove-section merge.ikarita`.
+   The line `merge=ikarita` in `docs/ikarita/.gitattributes` can stay:
+   with no driver in the git setting, git merges those files as text.
+
+The next command of "When the tool touches the hooks" (`map`, `check`,
+`open`, `share`) installs the hooks and the merge setting again, while
+the repository uses ikarita. No setting of the tool stops this (D70,
+D121). Only two cases install nothing: `CI` or `GITHUB_ACTIONS` is
+`true` for the command, or `core.hooksPath` has a value (step 1); then
+the check of the hooks prints `hooks-missing` at each run. To stop using
+ikarita in a repository, remove the hooks and the folder `docs/ikarita/`
+in a commit, and remove `.github/workflows/ikarita.yml`.
 
 # What the tool owns in `docs/ikarita/`
 

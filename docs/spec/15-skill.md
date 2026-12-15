@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita v0: what it is, its complete text and header, where the command ikarita skill installs it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:35:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:12:30+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -118,12 +118,11 @@ Write the description in the code, as a doc comment:
   package fleet
   ```
 
-  The package name is the last element of the module path, without a
-  version element such as `v2`, in lower case, with only letters and
-  digits. This adds one Go package to the map. Then run `go build .` in
-  that folder. When the folder has `.go` files but no package (only test
-  files, or files that a build constraint excludes), do not add
-  `doc.go`. Tell the person.
+  The package name is the last element of the module path, without a version
+  element such as `v2`, in lower case, with only letters and digits. This adds
+  one Go package to the map. Then run `go build .` in that folder. When the
+  folder has `.go` files but no package (only test files, or files that a
+  build constraint excludes), do not add `doc.go`. Tell the person.
 
 The first sentence must stand alone. It says what the part does, for a
 developer. The box on the map shows only this sentence. Read the code
@@ -138,6 +137,8 @@ review it. The hook then updates the map.
 - A commit updates the map: run no `ikarita map` before a commit.
 - After a merge conflict in `docs/ikarita/`: resolve the conflicts in the
   code, run `ikarita map` (it resolves `docs/ikarita/`), then `git commit`.
+- To undo a merge or a pick that the hook replaced, reset to `ORIG_HEAD`
+  (after a merge) or `HEAD@{2}`, never to `HEAD@{1}`: the replaced commit.
 - When CI says that the map is not current, or after a rebase, run
   `ikarita check`; when it fails, run `ikarita map` and commit.
 - A line that starts with `ikarita:` after a commit says what was not
@@ -152,11 +153,10 @@ review it. The hook then updates the map.
     `.github/workflows/ikarita.yml` too when the line names it.
   - `ikarita: docs/ikarita/`: move the file that it names out of there.
 - When a line `ikarita: the git hook` says that a hook does not run ikarita,
-  add the line that it gives (`if command -v ikarita` … `fi`) to the file
-  that it names, and change nothing else there (in YAML, as a block
-  scalar: the line holds `: `). Do it in a normal commit that a person
-  reviews, and tell the person what you added and why: the hook keeps
-  the map current.
+  add the line that it gives (`if command -v ikarita` … `fi`) to the file that
+  it names, and change nothing else there (in YAML, as a block scalar: the
+  line holds `: `). Do it in a normal commit that a person reviews, and tell
+  the person what you added and why: the hook keeps the map current.
 - Run `ikarita map` in a repository with no `docs/ikarita/` only when
   the person asks: the first run sets up the map, the hooks and a CI job.
 - `ikarita open` opens the map in a browser, for a person.
