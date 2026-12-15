@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each kind, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T14:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:45:00+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -273,9 +273,17 @@ So the level is centred in the free width, and a low level is a little
 above the middle.
 
 The page fits the level: when a level is drawn for the first time after
-the open part changed (when the card is small); when the window changes
-its size; when the tree is hidden or shown; and at a click on `Fit`. When
-the card is large, the fit waits until the card is small again.
+the open part changed (when the card is small); at the first layout of
+the page; when the window changes its size; when the tree is hidden or
+shown; and at a click on `Fit`. When the card is large, the fit waits
+until the card is small again.
+
+The page does not fit when only the stage changes its size, for example
+when the note under the bar shows, goes away or takes a second line. Then
+k stays, and the picture stays at its place in the window: the `viewBox`
+takes the new size of the stage, and its y changes by the move of the top
+of the stage, divided by k. So the zoom and the move of the reader stay
+when a view or a selection changes the note.
 
 ## Showing the selected box
 

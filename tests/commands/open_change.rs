@@ -10,6 +10,7 @@ use std::fs;
 use serde_json::Value;
 
 use super::harness::{TestRepo, example};
+use super::open_snapshot::check_lines;
 
 /// The snapshot inside a page (12a, "The data inside the page").
 fn snapshot_of(page: &str) -> Value {
@@ -22,7 +23,7 @@ fn snapshot_of(page: &str) -> Value {
 /// A repository with the `-before` example committed, then the example
 /// itself: committed when `commit` is true, else left as changes that are
 /// not committed.
-fn before_and_after(name: &str, commit: bool) -> TestRepo {
+pub(super) fn before_and_after(name: &str, commit: bool) -> TestRepo {
     let repo = TestRepo::with_example(&format!("{name}-before"));
     repo.git(&["rm", "-r", "-q", "--", "."]);
     repo.copy(&example(name).join("repo"));
@@ -141,6 +142,7 @@ fn the_page_of_example_fleet_holds_the_change_since_example_fleet_before() {
     assert_eq!(snapshot["uncommitted"], false);
     assert_eq!(snapshot["change"], expected_change("example-fleet"));
     check_levels(&snapshot);
+    check_lines(&snapshot);
     let first = &snapshot["change"]["levels"][0]["counts"];
     assert_eq!(
         (&first["new"], &first["changed"], &first["removed"]),
@@ -158,6 +160,7 @@ fn the_page_of_example_shop_holds_the_change_and_says_it_is_not_committed() {
     assert!(!texts(&snapshot["codeLinks"]["notCommitted"]).is_empty());
     assert_eq!(snapshot["change"], expected_change("example-shop"));
     check_levels(&snapshot);
+    check_lines(&snapshot);
     // 07c, "The counts of a level": level 1 of this pair.
     assert_eq!(
         snapshot["change"]["levels"][0]["counts"],

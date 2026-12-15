@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:45:00+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -149,7 +149,9 @@ other views it has only the items of now.
 
 The headings are `Uses` and `Used by`, each with the count of its items.
 The items are `uses` and `usedBy` of the neighbours of the part
-([The core: levels](/spec/07b-core-levels.md)), in their order. The card
+([The core: levels](/spec/07b-core-levels.md)), in their order. The page
+makes them from the lines of the level
+([Sharing](/spec/14a-sharing.md), "The neighbours on the page"). The card
 of the open part shows the neighbours of its box on the level above. Each
 item is a row, padding 5 px 0 6 px, with a 1 px dashed border `--line`
 between two rows:

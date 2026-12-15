@@ -30,7 +30,6 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/snapshot.rs:8`](../../../../src/snapshot.rs#L8)
 - [module `ikarita-core::impact`](impact.md) · approximate · `use` line, path in the code · [`crates/core/src/impact.rs:11`](../../../../crates/core/src/impact.rs#L11)
 - [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:20`](../../../../crates/core/src/pages.rs#L20)
 
@@ -38,13 +37,11 @@ None.
 
 ```mermaid
 flowchart TB
-  crate__ikarita("crate ikarita · library, binary"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__impact["module impact"]
   crate__ikarita_core__levels["module levels"]
   crate__ikarita_core__neighbours["module neighbours"]:::this
   crate__ikarita_core__pages["module pages"]
-  crate__ikarita -.-> crate__ikarita_core__neighbours
   crate__ikarita_core__impact -.-> crate__ikarita_core__neighbours
   crate__ikarita_core__neighbours -.-> crate__ikarita_model
   crate__ikarita_core__neighbours -.-> crate__ikarita_core__levels

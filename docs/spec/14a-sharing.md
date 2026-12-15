@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:01:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T17:20:00+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -89,7 +89,6 @@ Snapshot {
   compared:    Compared         // the compared point, or why there is none
   change:      Change | null    // the change data
   levels:      [SnapshotLevel]  // the places and the data of each level
-  neighbours:  [Neighbours]     // the neighbours of each part of now
   ages:        [DescriptionAge] // the age of each description, as it was
   codeLinks:   CodeLinks        // the base addresses of the links to the code
 }
@@ -98,6 +97,9 @@ Compared      { case: string, commit: string | null, time: string | null,
                 since: string | null, message: string | null }
 SnapshotLevel { open: string | null, places: LevelPlaces, data: Level }
 ```
+
+In `data`, each line of the level is a `SnapshotLine`, with indexes in
+place of the relations: see "The lines of a level in the snapshot".
 
 | Key | Content | Owner of the format |
 | --- | --- | --- |
@@ -114,8 +116,7 @@ SnapshotLevel { open: string | null, places: LevelPlaces, data: Level }
 | `now` | the complete map data of the working folder | [The map data](/spec/02c-map-data.md) |
 | `compared` | the compared point (D8, D80): below | this file; the cases and the words: [The compared point](/spec/13a-compared-point.md) |
 | `change` | what is new, changed, changed inside, removed and may be affected, with the content of each removed part, and the new and removed entry points and pages of each part (`PartChange.entryPoints`, `pages`: `ItemChange`); null when `compared.case` is not `look`, `parent` or `since` | [The core: the change](/spec/07c-core-change.md) |
-| `levels` | one item for level 1 and for each part that has parts inside, sorted by `open` (null first, then byte order): `places` is its `LevelPlaces`, `data` its `Level` (the lines with `exact`, `direct`, `insideCount`, and the facts) | [The places: boxes and rows](/spec/08a-places-rows.md); [The core: levels](/spec/07b-core-levels.md) |
-| `neighbours` | one `Neighbours` for each part of now, sorted by `part` | [The core: levels](/spec/07b-core-levels.md) |
+| `levels` | one item for level 1 and for each part that has parts inside, sorted by `open` (null first, then byte order): `places` is its `LevelPlaces`, `data` its `Level` (the lines as `SnapshotLine`, and the facts) | [The places: boxes and rows](/spec/08a-places-rows.md); [The core: levels](/spec/07b-core-levels.md); `SnapshotLine`: this file |
 | `ages` | the age of each description, as it was at the moment of the snapshot (D53, D89) | [The age of a description](/spec/13b-description-age.md) |
 | `codeLinks` | `{ now, before, notCommitted }` | [The card](/spec/12e-page-card.md) |
 
@@ -139,17 +140,80 @@ SnapshotLevel { open: string | null, places: LevelPlaces, data: Level }
 - With `--since <revision>`, the case is `since` (D80). Else it is the
   default rule of `13a`. The "last looked" marker of the person who opens
   the page is never used (D80).
+- The snapshot holds no neighbours: the page makes them (below).
 - The snapshot holds no date when the link stops. The share service gives
   that date ([The share service](/spec/14b-share-service.md)), because the
   time of the service decides it. So `open` and `share` make the same
   document.
 
+## The lines of a level in the snapshot
+
+Each relation is in the snapshot one time, in `now.relations`, and each
+line has its two ends one time, in `places.lines`. So a line of
+`levels[].data.lines` has this form, in place of the `LevelLine` of
+[The core: levels](/spec/07b-core-levels.md) ("The lines of a level"):
+
+```text
+SnapshotLine { exact: boolean, direct: integer | null,
+               behind: [integer], insideCount: integer }
+```
+
+- **By position.** `data.lines` and `places.lines` of one level have the
+  same length and the same order (by `from`, then `to`): the line at
+  position i of `data.lines` is the line at position i of `places.lines`,
+  and its `from`, `to` and `removed` are those of that place. The page
+  matches them by position only. A test checks the length and the order
+  on each level of `example-shop` and `example-fleet`, with and without
+  their compared map.
+- **An index** is the position of a relation in `now.relations`, counted
+  from 0. `now.relations` is sorted by `from`, then `to`, and has at most
+  one relation for each pair, so the index is fixed by the map data.
+- For a line of now (`removed: false`): `direct` is the index of its
+  direct relation (the relation with the `from` and the `to` of the
+  line), or null when it has none. `behind` is the index of each relation
+  behind the line, in the order of `07b` (by `from`, then `to`, so the
+  indexes go up); it has `direct` too.
+- For a removed line: `direct` is null and `behind` is empty. Its
+  relations are of the compared map, which the snapshot does not hold,
+  and the page shows no "how it was found" for a removed line
+  ([The map of a level](/spec/12b-page-map.md), "The line").
+- `exact` and `insideCount` are those of `07b`, for each line: for a
+  removed line, `insideCount` counts the relations of the compared map.
+  So for a line of now, `insideCount` is the length of `behind`, minus 1
+  when `direct` is not null.
+
+## The neighbours on the page
+
+The snapshot holds no `Neighbours`. The page makes the neighbours of a
+part S with the rule of [The core: levels](/spec/07b-core-levels.md)
+("The neighbours of a part"), from the item of `levels` whose `open` is
+the parent of S (null for a part of level 1):
+
+1. The lines of now of that level are its lines with `removed: false`.
+2. `uses` is one item for each such line (S, B), and `usedBy` one item
+   for each such line (A, S), sorted by `part`. The fields `exact`,
+   `direct` (through its index) and `insideCount` are those of the line.
+3. `indirectUses` and `indirectUsedBy` come from the indirect walk of
+   `07b` on the same lines: the parts with a depth of 2 or more. It is
+   the walk of the impact view from one part
+   ([The core: the impact](/spec/07d-core-impact.md)), which the page
+   already has.
+4. The open part of a level has the neighbours of its box on the level
+   above, as in `07b`.
+
+So the card has the same data as before, and each relation is in the
+page one time. The core still gives `Neighbours` to the committed map.
+
 ## The encoding
 
-The snapshot uses the encoding of the map data
-([The map data](/spec/02c-map-data.md), "Order and form"): UTF-8 with no
-byte order mark, two spaces of indent, keys in the order of the listings,
-each key always present, LF line ends, one LF at the end. A program that
+The snapshot is UTF-8 with no byte order mark, with no space and no line
+end between the tokens (the compact form of JSON), the keys in the order
+of the listings, each key always present, and one LF at the end. The
+values have the form of the map data
+([The map data](/spec/02c-map-data.md), "Order and form"). The compact
+form keeps the page of `example-fleet` small
+([The grounds and the tests](/spec/12g-page-grounds-tests.md), "The size
+and the speed"). A program that
 reads a snapshot (the view) refuses a value of `snapshot` that it does not
 know, and a value of `now.format` that it does not know.
 
@@ -257,10 +321,16 @@ with the message
 2. The same test on the whole page that `open --out` writes.
 3. `open --out <file>` and `share` on the same repository at the same
    moment make the same snapshot, except `made` and `mode`.
-4. `uncommitted` is false in a clean clone, true after a change to a
+4. The snapshot inside the page of `open --out` has no space and no line
+   end between the tokens, has the keys of the top level in the order of
+   the listing; on each level, `data.lines` and `places.lines` have one
+   length, and the direct relation and the relations behind a line of
+   now are the relations of `now.relations` at their indexes, with the
+   ends of the place of the line.
+5. `uncommitted` is false in a clean clone, true after a change to a
    tracked file or a new file that is not ignored, and false after a
    change only under `docs/ikarita/`.
-5. Each form of address of "The address of the service": the valid ones
+6. Each form of address of "The address of the service": the valid ones
    and the refused ones (`http://example.com`, a path, a user); the
    normalised form of `https://IKARITA.dev:443/` and of
    `http://localhost:80` (`https://ikarita.dev`, `http://localhost`).

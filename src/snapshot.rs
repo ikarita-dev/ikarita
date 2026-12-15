@@ -4,15 +4,13 @@
 
 use serde::Serialize;
 
-use ikarita_core::{
-    Change, CoreMap, Level, LevelPlaces, Neighbours, change, home_open, levels, neighbours, places,
-};
+use ikarita_core::{Change, CoreMap, Level, LevelPlaces, change, home_open, levels, places};
 use ikarita_model::{Map, StableName};
 
 use crate::change_json::ChangeData;
 use crate::history::time::utc_time;
 use crate::history::{Compared, DescriptionAge};
-use crate::levels_json::{LevelData, NeighboursData};
+use crate::levels_json::LevelData;
 use crate::places_json;
 
 /// The version of the snapshot document: 1 in v0 (14a).
@@ -53,15 +51,15 @@ pub struct CodeLinks {
 }
 
 /// What the core makes from the map of now and the map of the compared
-/// point for the views: the change, the levels with their places, the
-/// neighbours and home (07b, 07c, 08a).
+/// point for the views: the change, the levels with their places and home
+/// (07b, 07c, 08a). The page makes the neighbours of a part from the
+/// lines of its level (14a).
 pub struct Views {
     pub change: Option<Change>,
     /// Sorted by `open`: null first, then byte order (14a).
     pub levels: Vec<Level>,
     /// The places of each level, in the order of `levels`.
     pub places: Vec<LevelPlaces>,
-    pub neighbours: Vec<Neighbours>,
     pub home_open: Option<StableName>,
 }
 
@@ -77,7 +75,6 @@ impl Views {
             change: before.map(|before| change(now, before)),
             levels: all,
             places: placed,
-            neighbours: neighbours(&now.map),
             home_open: home_open(&now.map),
         }
     }
@@ -127,7 +124,6 @@ struct Snapshot<'a> {
     compared: &'a Compared,
     change: Option<ChangeData<'a>>,
     levels: Vec<SnapshotLevel<'a>>,
-    neighbours: Vec<NeighboursData<'a>>,
     ages: &'a [DescriptionAge],
     code_links: &'a CodeLinks,
 }
@@ -140,8 +136,9 @@ struct SnapshotLevel<'a> {
     data: LevelData<'a>,
 }
 
-/// The bytes of the snapshot (14a, "The encoding"): two spaces of indent,
-/// the keys in the order of 14a, LF line ends and one LF at the end.
+/// The bytes of the snapshot (14a, "The encoding"): no space and no line
+/// end between the tokens, the keys in the order of 14a, and one LF at the
+/// end.
 #[must_use]
 pub fn snapshot_json(header: &Header, now: &Map, views: &Views) -> String {
     let document = Snapshot {
@@ -164,16 +161,15 @@ pub fn snapshot_json(header: &Header, now: &Map, views: &Views) -> String {
             .map(|(level, placed)| SnapshotLevel {
                 open: level.open.as_ref(),
                 places: places_json::LevelData::of(placed),
-                data: LevelData::of(level),
+                data: LevelData::of(level, now),
             })
             .collect(),
-        neighbours: views.neighbours.iter().map(NeighboursData::of).collect(),
         ages: header.ages,
         code_links: &header.code_links,
     };
     // Only strings, numbers, booleans, lists and objects with fixed keys:
     // serde_json cannot fail on them, so an error is a defect.
-    let mut text = serde_json::to_string_pretty(&document).expect("the snapshot always serializes");
+    let mut text = serde_json::to_string(&document).expect("the snapshot always serializes");
     text.push('\n');
     text
 }

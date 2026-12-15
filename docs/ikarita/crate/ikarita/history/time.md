@@ -32,7 +32,7 @@ None at this level.
 - [module `ikarita::history::ages`](ages.md) · approximate · `use` line · [`src/history/ages.rs:16`](../../../../../src/history/ages.rs#L16)
 - [module `ikarita::history::looks`](looks.md) · approximate · `use` line · [`src/history/looks.rs:14`](../../../../../src/history/looks.rs#L14)
 - [module `ikarita::history::point`](point.md) · approximate · `use` line · [`src/history/point.rs:11`](../../../../../src/history/point.rs#L11)
-- [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line · [`src/snapshot.rs:13`](../../../../../src/snapshot.rs#L13)
+- [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line · [`src/snapshot.rs:11`](../../../../../src/snapshot.rs#L11)
 
 Indirect: 2 more parts, through the parts above.
 

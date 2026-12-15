@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T15:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T17:20:00+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -68,7 +68,9 @@ or the snapshot, the lock and the share service (see
    `<!-- ikarita <version> (https://github.com/ikarita-dev/ikarita) wrote this page. Its script and its style have the licence MIT OR Apache-2.0. The map in it belongs to the owner of the repository. -->`
    `<version>` is the version of the tool, for example `0.1.0`.
 3. `<html lang="en" data-ground="ink">`, then `<head>` with
-   `<meta charset="utf-8">`,
+   `<meta charset="utf-8">`, the content policy (only in the local page:
+   `<meta http-equiv="Content-Security-Policy" …>`, see
+   [The grounds](/spec/12g-page-grounds-tests.md), "The content policy"),
    `<meta name="viewport" content="width=device-width, initial-scale=1">`,
    `<title>ikarita</title>`, the script of the ground (see
    [The grounds](/spec/12g-page-grounds-tests.md)), then the style. In the
@@ -128,15 +130,17 @@ The page uses these values of the snapshot:
 | `now` | the parts, their content, `notLookedFor` | [The map data](/spec/02c-map-data.md) |
 | `change` | the marks of the change view, the removed parts, the counts | [The core: the change](/spec/07c-core-change.md) |
 | `levels`: the places of each level | the boxes, the frame, the lines | [The places: boxes and rows](/spec/08a-places-rows.md) |
-| `levels`: the lines of each level (`exact`, `direct`, `insideCount`) and its facts | the lines, the line of facts, the card | [The core: levels](/spec/07b-core-levels.md) |
-| `neighbours`, `homeOpen` | the card; home | [The core: levels](/spec/07b-core-levels.md) |
+| `levels`: the lines of each level (`exact`, `direct`, `behind`, `insideCount`, by position with `places.lines`, each relation as an index in `now.relations`) and its facts | the lines, the line of facts, the card, the neighbours of a part | [The core: levels](/spec/07b-core-levels.md); [Sharing](/spec/14a-sharing.md) |
+| `homeOpen` | home | [The core: levels](/spec/07b-core-levels.md) |
 | `ages` | the age of a description on the card | [The age of a description](/spec/13b-description-age.md) |
 | `codeLinks` | the links to the code | [The card](/spec/12e-page-card.md) |
 
-The page calculates no place, no route, no change and no neighbour. It
-calculates only the impact walk, when the reader selects a part
-([The core: the impact](/spec/07d-core-impact.md)), and the counts of the
-size of the picture.
+The page calculates no place, no route and no change. It calculates only
+the impact walk, when the reader selects a part
+([The core: the impact](/spec/07d-core-impact.md)), the neighbours of a
+part from the lines of its level, with the same walk
+([Sharing](/spec/14a-sharing.md), "The neighbours on the page"), and the
+counts of the size of the picture.
 
 When the block cannot be parsed, or the snapshot has a version that the
 page does not know, a local page shows the page of an error (below) with

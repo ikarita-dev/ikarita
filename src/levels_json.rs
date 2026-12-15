@@ -1,74 +1,75 @@
-//! The JSON form of the levels and of the neighbours (07b, "The lines of
-//! a level", "The data of a level for the views", "The neighbours of a
-//! part"): the names of the keys of 07b, in the form of the map data
-//! (02c). A snapshot holds them (14a).
+//! The JSON form of the levels (07b, "The lines of a level", "The data of
+//! a level for the views"): the names of the keys of 07b, in the form of
+//! the map data (02c). A snapshot holds them (14a): a line has no ends of
+//! its own, and each relation of a line is its index in `now.relations`.
 
 use serde::Serialize;
 
-use ikarita_core::{Level, LevelFacts, LevelLine, Neighbour, Neighbours, RelationKey};
-use ikarita_model::{Relation, StableName};
+use ikarita_core::{Level, LevelFacts, LevelLine};
+use ikarita_model::{Map, StableName};
 
 /// `Level { open, parts, lines, facts }`.
 #[derive(Serialize)]
 pub struct LevelData<'a> {
     open: Option<&'a StableName>,
     parts: &'a [StableName],
-    lines: Vec<LineData<'a>>,
+    lines: Vec<LineData>,
     facts: FactsData,
 }
 
 impl<'a> LevelData<'a> {
-    /// The JSON form of one level.
+    /// The JSON form of one level; `now` is the map data of now, whose
+    /// relations the lines point to.
     #[must_use]
-    pub fn of(level: &'a Level) -> Self {
+    pub fn of(level: &'a Level, now: &Map) -> Self {
         LevelData {
             open: level.open.as_ref(),
             parts: &level.parts,
-            lines: level.lines.iter().map(LineData::of).collect(),
+            lines: level
+                .lines
+                .iter()
+                .map(|line| LineData::of(line, now))
+                .collect(),
             facts: FactsData::of(level.facts),
         }
     }
 }
 
-/// `LevelLine { from, to, removed, exact, direct, behind, insideCount }`.
+/// `LevelLine { exact, direct, behind, insideCount }` in the form of the
+/// snapshot (14a, "The lines of a level in the snapshot"): `from`, `to`
+/// and `removed` are those of the line of `places.lines` at the same
+/// position, and each relation is its index in `now.relations`.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-struct LineData<'a> {
-    from: &'a StableName,
-    to: &'a StableName,
-    removed: bool,
+struct LineData {
     exact: bool,
-    direct: Option<&'a Relation>,
-    behind: Vec<KeyData<'a>>,
+    direct: Option<usize>,
+    behind: Vec<usize>,
     inside_count: usize,
 }
 
-impl<'a> LineData<'a> {
-    fn of(line: &'a LevelLine) -> Self {
+impl LineData {
+    fn of(line: &LevelLine, now: &Map) -> Self {
+        // A removed line has its relations in the compared map, which the
+        // snapshot does not hold: no index (14a).
+        let (direct, behind) = if line.removed {
+            (None, Vec::new())
+        } else {
+            (
+                line.direct
+                    .as_ref()
+                    .and_then(|direct| index_of(now, &direct.from, &direct.to)),
+                line.behind
+                    .iter()
+                    .filter_map(|key| index_of(now, &key.from, &key.to))
+                    .collect(),
+            )
+        };
         LineData {
-            from: &line.from,
-            to: &line.to,
-            removed: line.removed,
             exact: line.exact,
-            direct: line.direct.as_ref(),
-            behind: line.behind.iter().map(KeyData::of).collect(),
+            direct,
+            behind,
             inside_count: line.inside_count,
-        }
-    }
-}
-
-/// `RelationKey { from, to }`.
-#[derive(Serialize)]
-struct KeyData<'a> {
-    from: &'a StableName,
-    to: &'a StableName,
-}
-
-impl<'a> KeyData<'a> {
-    fn of(key: &'a RelationKey) -> Self {
-        KeyData {
-            from: &key.from,
-            to: &key.to,
         }
     }
 }
@@ -94,48 +95,15 @@ impl FactsData {
     }
 }
 
-/// `Neighbours { part, uses, usedBy, indirectUses, indirectUsedBy }`.
-#[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct NeighboursData<'a> {
-    part: &'a StableName,
-    uses: Vec<NeighbourData<'a>>,
-    used_by: Vec<NeighbourData<'a>>,
-    indirect_uses: usize,
-    indirect_used_by: usize,
-}
-
-impl<'a> NeighboursData<'a> {
-    /// The JSON form of the neighbours of one part.
-    #[must_use]
-    pub fn of(found: &'a Neighbours) -> Self {
-        NeighboursData {
-            part: &found.part,
-            uses: found.uses.iter().map(NeighbourData::of).collect(),
-            used_by: found.used_by.iter().map(NeighbourData::of).collect(),
-            indirect_uses: found.indirect_uses,
-            indirect_used_by: found.indirect_used_by,
-        }
-    }
-}
-
-/// `Neighbour { part, exact, direct, insideCount }`.
-#[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
-struct NeighbourData<'a> {
-    part: &'a StableName,
-    exact: bool,
-    direct: Option<&'a Relation>,
-    inside_count: usize,
-}
-
-impl<'a> NeighbourData<'a> {
-    fn of(neighbour: &'a Neighbour) -> Self {
-        NeighbourData {
-            part: &neighbour.part,
-            exact: neighbour.exact,
-            direct: neighbour.direct.as_ref(),
-            inside_count: neighbour.inside_count,
-        }
-    }
+/// The index of the relation (from, to) in `now.relations` (14a):
+/// `relations` is sorted by `from`, then `to` (02c), and has at most one
+/// relation for each pair. Each relation of a line of now is a relation of
+/// now, because the core makes the lines of now from it.
+fn index_of(now: &Map, from: &StableName, to: &StableName) -> Option<usize> {
+    let found = now
+        .relations
+        .binary_search_by(|relation| (&relation.from, &relation.to).cmp(&(from, to)))
+        .ok();
+    debug_assert!(found.is_some(), "a relation of a line of now is in now");
+    found
 }

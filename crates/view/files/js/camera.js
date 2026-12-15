@@ -9,6 +9,10 @@ const LARGEST_FIT = 1.2;
 
 function makeCamera(stage, svg, percent) {
   const camera = { k: 1, x: 0, y: 0, width: 0, height: 0 };
+  // The top of the stage in the window at the last view, and whether a
+  // fit was ever applied (the first layout).
+  let top = stage.getBoundingClientRect().top;
+  let fitted = false;
 
   function size() {
     return { cw: stage.clientWidth, ch: stage.clientHeight };
@@ -17,6 +21,7 @@ function makeCamera(stage, svg, percent) {
   function apply() {
     const { cw, ch } = size();
     if (cw === 0 || ch === 0) return;
+    top = stage.getBoundingClientRect().top;
     svg.setAttribute('viewBox', `${camera.x} ${camera.y} ${cw / camera.k} ${ch / camera.k}`);
     percent.textContent = `${Math.round(camera.k * 100)}%`;
   }
@@ -36,6 +41,21 @@ function makeCamera(stage, svg, percent) {
     camera.k = k;
     camera.x = (W - free / k) / 2;
     camera.y = -26 / k - Math.max(0, ah / k - H) * 0.35;
+    fitted = true;
+    apply();
+  }
+
+  // The stage changed its size, and the window did not (12b): the note
+  // shows or goes away. Before the first fit, this is the first layout,
+  // so the picture fits. Else the scale stays, and the picture stays at
+  // its place in the window: the stage only shows more or less of it.
+  function follow() {
+    if (!fitted) {
+      fit();
+      return;
+    }
+    const now = stage.getBoundingClientRect().top;
+    camera.y += (now - top) / camera.k;
     apply();
   }
 
@@ -73,6 +93,7 @@ function makeCamera(stage, svg, percent) {
 
   return {
     fit,
+    follow,
     scaleAtCentre,
     moveBy,
     // The size of the picture of the level: the width and the height of

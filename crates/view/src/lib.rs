@@ -4,11 +4,16 @@
 //! at each place where the local page and the view of the share service
 //! differ, `ground.js`, and the style and the script in files of at most
 //! 350 lines, joined here in one fixed order at build time. This crate
-//! gives the local page of `open`: one file with everything inline (12a).
+//! gives the local page of `open`: one file with everything inline (12a),
+//! with a content policy that allows only its own inline blocks (12g).
 
 #![forbid(unsafe_code)]
 
 use ikarita_model::NAME;
+
+mod policy;
+
+pub use policy::policy;
 
 /// The list of the files of a folder of `files/` in their order, and their
 /// joined text.
@@ -110,28 +115,32 @@ pub fn data_block(snapshot: &str) -> String {
 }
 
 /// The local page (12a, 16a): one HTML file with the licence line, the
-/// script of the ground, the style, the data block and the script inline.
-/// `snapshot` is the text of the snapshot (14a).
+/// content policy, the script of the ground, the style, the data block and
+/// the script inline. `snapshot` is the text of the snapshot (14a).
 #[must_use]
 pub fn local_page(version: &str, snapshot: &str) -> String {
+    let ground = policy::inline_text(named(GROUND, version).trim_end());
+    let style = policy::inline_text(&format!("\n{}", style(version)));
+    let script = policy::inline_text(&format!("\n{}", script(version)));
     let view = named(HTML, version)
         .replace("{{LICENCE}}", &licence_line(version))
         .replace(
-            "{{GROUND}}",
-            &format!("<script>{}</script>", named(GROUND, version).trim_end()),
+            "{{POLICY}}",
+            &policy::policy_meta(&[&ground, &script], &[&style]),
         )
-        .replace("{{STYLE}}", &format!("<style>\n{}</style>", style(version)))
-        .replace(
-            "{{SCRIPT}}",
-            &format!("<script>\n{}</script>", script(version)),
-        );
+        .replace("{{GROUND}}", &format!("<script>{ground}</script>"))
+        .replace("{{STYLE}}", &format!("<style>{style}</style>"))
+        .replace("{{SCRIPT}}", &format!("<script>{script}</script>"));
     // The data goes in last, so that no text of the data is read as a
-    // token.
+    // token. The data block is not a script that runs, so the policy
+    // needs no hash for it.
     match view.split_once("{{DATA}}") {
         Some((before, after)) => format!("{before}{}{after}", data_block(snapshot)),
         None => view,
     }
 }
 
+#[cfg(test)]
+mod policy_tests;
 #[cfg(test)]
 mod tests;

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T13:37:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:45:00+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -180,12 +180,14 @@ without data. The local page and the share service use one view (D84).
 - `view.html` holds the order of the file of
   [The interactive page](/spec/12a-interactive-page.md). It has one token
   on a line of its own at each place where the two forms differ:
-  `{{LICENCE}}`, `{{GROUND}}`, `{{STYLE}}`, `{{DATA}}`, `{{SCRIPT}}`.
+  `{{LICENCE}}`, `{{POLICY}}`, `{{GROUND}}`, `{{STYLE}}`, `{{DATA}}`,
+  `{{SCRIPT}}`.
 - The view crate gives two forms:
 
 | Token | The local page (one file, `open`) | The view of the service (`/v/<v>/`) |
 | --- | --- | --- |
 | `{{LICENCE}}` | the licence line of `12a` | the same line |
+| `{{POLICY}}` | the `<meta>` of the content policy of `12g`, with the hash of each inline block | nothing: the service sends its policy as a header (`14e`) |
 | `{{GROUND}}` | `<script>` with the text of `ground.js` | `<script src="/v/<v>/ground.js"></script>` |
 | `{{STYLE}}` | `<style>` with the joined style | `<link rel="stylesheet" href="/v/<v>/view.css">` |
 | `{{DATA}}` | the data block of `12a`, with the snapshot | nothing |

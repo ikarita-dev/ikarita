@@ -82,9 +82,11 @@ function storeFacts(part) {
 
 // How a line was found (12e): the words of the items of `found` of
 // `direct`, each word one time, then the relations of parts inside.
-function foundWords(line) {
+// `direct` is the relation of `now.relations` that the line points to by
+// its index (14a), or null.
+function foundWords(line, direct) {
   const words = [];
-  for (const item of line.direct ? line.direct.found : []) {
+  for (const item of direct ? direct.found : []) {
     const word = item.fact === 'binding'
       ? (item.name === null ? 'binding' : `binding \`${item.name}\``)
       : FOUND_WORDS[item.fact] || item.fact;
@@ -95,7 +97,7 @@ function foundWords(line) {
     const inside = line.insideCount === 1
       ? '1 relation of a part inside'
       : `${line.insideCount} relations of parts inside`;
-    text = line.direct ? `${text}, and ${inside}` : inside;
+    text = direct ? `${text}, and ${inside}` : inside;
   }
   return text;
 }

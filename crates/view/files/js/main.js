@@ -74,7 +74,9 @@ function startMap(data) {
     const focused = document.activeElement && document.activeElement.closest
       ? document.activeElement.closest('.box') : null;
     const focusedPart = focused ? focused.dataset.part : null;
-    drawLevel(svg, { level, parts: drawn, levels, view: state.view, open: openPart }, entering);
+    drawLevel(svg, {
+      level, parts: drawn, levels, relations: data.now.relations, view: state.view, open: openPart,
+    }, entering);
     // A part that the view does not show is not selected (12f).
     if (state.sel !== null && boxesOf(svg, state.sel).length === 0) state.sel = null;
     if (state.view === 'change') {
@@ -166,7 +168,10 @@ function startMap(data) {
   document.getElementById('smaller').addEventListener('click', () => camera.scaleAtCentre(0.8));
   document.getElementById('larger').addEventListener('click', () => camera.scaleAtCentre(1.25));
   document.getElementById('fit').addEventListener('click', () => camera.fit());
-  new ResizeObserver(() => camera.fit()).observe(stage);
+  // A new size of the window fits the picture again; a new size of the
+  // stage alone keeps the scale and the place of the picture (12b).
+  window.addEventListener('resize', () => camera.fit());
+  new ResizeObserver(() => camera.follow()).observe(stage);
 
   startTabs(showView);
   svg.hidden = false;

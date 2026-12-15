@@ -11,6 +11,7 @@ mod examples {
     pub mod extra;
     pub mod fleet;
     pub mod harness;
+    pub mod level_lines;
     pub mod places;
     pub mod shop;
     pub mod shop_join;

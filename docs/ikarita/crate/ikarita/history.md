@@ -48,7 +48,7 @@ Indirect: 19 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 3 relations of parts inside · [`src/commands/open.rs:15`](../../../../src/commands/open.rs#L15)
-- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:14`](../../../../src/snapshot.rs#L14)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:12`](../../../../src/snapshot.rs#L12)
 
 Indirect: 3 more parts, through the parts above.
 

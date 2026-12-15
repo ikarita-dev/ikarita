@@ -216,58 +216,6 @@ fn out_writes_the_mode_file_records_no_look_and_opens_no_browser() {
 }
 
 #[test]
-fn the_snapshot_follows_14a() {
-    let repo = TestRepo::with_example("example-shop");
-    repo.write("crates/shop-core/src/lib.rs.new", "x\n");
-    let ran = repo.run(&["open", "--out", "../tmp/map.html", "open=crate:shop-api"]);
-    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
-    let page = fs::read_to_string(repo.folder().join("tmp/map.html")).expect("the page");
-    let snapshot = snapshot_of(&page);
-    let data = page.split("id=\"ikarita-data\">").nth(1).expect("the data");
-    assert_eq!(
-        keys_at(data, 2),
-        [
-            "snapshot",
-            "tool",
-            "made",
-            "mode",
-            "repository",
-            "commit",
-            "uncommitted",
-            "start",
-            "homeOpen",
-            "now",
-            "compared",
-            "change",
-            "levels",
-            "neighbours",
-            "ages",
-            "codeLinks"
-        ]
-    );
-    assert_eq!(snapshot["snapshot"], 1);
-    assert_eq!(snapshot["start"], "open=crate:shop-api");
-    assert_eq!(snapshot["uncommitted"], true);
-    assert_eq!(
-        snapshot["codeLinks"]["notCommitted"][0],
-        "crates/shop-core/src/lib.rs.new"
-    );
-    assert_eq!(snapshot["levels"].as_array().map(Vec::len), Some(6));
-    assert_eq!(snapshot["levels"][0]["open"], Value::Null);
-    assert_eq!(snapshot["levels"][0]["data"]["facts"]["parts"], 9);
-    assert_eq!(snapshot["neighbours"].as_array().map(Vec::len), Some(31));
-    // 14a, "What a snapshot must never hold", 2 and 3: no absolute path,
-    // no home folder.
-    for text in [
-        repo.folder().to_string_lossy().into_owned(),
-        "/Users/".to_owned(),
-        "/home/".to_owned(),
-    ] {
-        assert!(!data.contains(&text), "the snapshot holds {text}");
-    }
-}
-
-#[test]
 fn the_messages_of_open() {
     let repo = TestRepo::with_example("rust-one-crate");
     let error = |args: &[&str], env: &[(&str, &OsString)]| {

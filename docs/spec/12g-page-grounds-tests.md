@@ -1,15 +1,15 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the interactive page: the grounds, the look and the tests"
-description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
+description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:45:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
-page, the fonts and the look, the limits of size and speed, and the
-automatic check of the page. The use of each mark colour is in
+page, the content policy of the local page, the fonts and the look, the
+limits of size and speed, and the automatic check of the page. The use of each mark colour is in
 [The views and the marks](/spec/12c-page-views.md).
 
 # The two grounds
@@ -99,6 +99,45 @@ other colour value is in the style or in the script. `color-mix` is
 - The view of the share service has no inline script and no inline
   style, so its content policy (`script-src 'self'`, `style-src 'self'`)
   needs no hash ([Sharing: the shared page](/spec/14e-shared-page.md)).
+
+# The content policy
+
+The local page (of `open` and of `open --out`) holds its own
+Content-Security-Policy, because `--out` makes a file to put on a host,
+and a host may send no policy. It is one element in `<head>`, right after
+`<meta charset="utf-8">` and before each script and style
+([The interactive page](/spec/12a-interactive-page.md), "The order of the
+file"):
+
+```text
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-<ground>' 'sha256-<script>'; style-src 'sha256-<style>'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+```
+
+- `<ground>`, `<script>` and `<style>` are the SHA-256 of the exact text
+  of the inline block (the bytes between `<script>` and `</script>`, or
+  `<style>` and `</style>`), in standard base64 with `=` padding. The view
+  crate calculates them from the same text that it puts into the page,
+  when it makes the page; so a new version of a view file never needs a
+  hash written by hand.
+- The text of each inline block has LF line ends only, because the HTML
+  parser turns CR LF into LF before it reads a block, and the hash must
+  be of the same bytes.
+- The data block (`type="application/json"`) is not a script that runs,
+  so it needs no hash.
+- So the page loads nothing from outside, and runs no other script: no
+  inline event handler (`onclick=` and the like), no `javascript:`
+  address, no `eval`, no other inline block. It applies no `style`
+  attribute; a size set through the CSSOM is not a `style` attribute and
+  is allowed ([The interactive page](/spec/12a-interactive-page.md)).
+  `require-trusted-types-for` makes each HTML sink fail in a browser that
+  supports it, as in the policy of the service.
+- `'unsafe-inline'`, `'unsafe-eval'`, `'unsafe-hashes'`, a nonce, a host
+  and `'self'` are never in the policy.
+- A `<meta>` policy cannot hold `frame-ancestors`; the local page does
+  not need it.
+- The view of the share service has no `<meta>` policy: the service
+  sends its own policy as a header
+  ([Sharing: the shared page](/spec/14e-shared-page.md)).
 
 # The look
 
@@ -192,7 +231,14 @@ and view. For each combination it checks:
 - The page of a local file: the page opens from a `file:` address with no
   network, and `localStorage` that throws an error does not stop it.
 - The size of the page of `example-fleet` and the speed of the first
-  drawing (above).
+  drawing (above). The size test makes the page with `open --out`, with
+  `example-fleet-before` as the compared point, and fails when the file
+  has more than 400000 bytes.
+- The content policy: the page has one policy, before each script and
+  style; it has only the directives above; each inline script and style
+  block of the page matches one hash of it, and each hash matches a
+  block; the page has no inline event handler. In the automatic check of
+  the page, the console has no report of a violation of the policy.
 
 ## What the test needs in the repository of ikarita
 

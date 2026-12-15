@@ -28,7 +28,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/snapshot.rs:8`](../../../../src/snapshot.rs#L8)
+- [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/snapshot.rs:7`](../../../../src/snapshot.rs#L7)
 - [module `ikarita-core::change`](change.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/change.rs:14`](../../../../crates/core/src/change.rs#L14)
 - [module `ikarita-core::impact`](impact.md) · approximate · `use` line · [`crates/core/src/impact.rs:10`](../../../../crates/core/src/impact.rs#L10)
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: levels"
 description: "Specifies the levels of the map, how a relation shows on a level, the boxes and the lines of each level, the picture that the places need, the data of a level for the views, where the page starts, and the neighbours of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:02:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:45:00+09:00" }
 ---
 
 This file specifies the levels of the map and what the core gives for each
@@ -283,6 +283,11 @@ Examples on level 1 of `example-shop`:
 For `d1:shop-production` the card writes "Indirect: 3 more parts, through
 the parts above": `shop-api`, `shop-admin` and `shop-cli`, which use
 `shop-store`. The committed map gives the same numbers (D49).
+
+The core gives `Neighbours` to the committed map. The interactive page
+makes them itself from the lines of the level in the snapshot, with the
+same rule, so the snapshot does not hold them
+([Sharing](/spec/14a-sharing.md), "The neighbours on the page").
 
 # Sameness
 
