@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:35:00+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -173,7 +173,11 @@ hook"). Values in `<…>` are filled in. "Detail" means the detail lines
 of the common rules. The exit code of each error is 2; a warning and a
 note change no exit code. Each line of a warning or a note is one item
 of `warnings` in the JSON result, with its code (`10a`). Paths are from
-the root, except the absolute paths of `10a`.
+the root, except the absolute paths of `10a`. A path cannot start a line:
+its line break is an escape (`10a`). So a line that starts with
+`ikarita: ` and a fixed text of these tables is a line of the tool; the
+skill (`15`) lets an agent act only on such lines, and only with their
+repair (audit of M2, finding 22).
 
 ## The common errors
 
