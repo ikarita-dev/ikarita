@@ -1,5 +1,10 @@
 //! The rules that the tests check on the places of a level (08b, "Tests",
-//! checks 2 to 5). Only the tests use this module.
+//! checks 2 to 5, and the rule of the words of a mark of 12b). Only the
+//! tests use this module.
+
+mod words;
+
+pub use words::problems as word_problems;
 
 use super::{BoxPlace, Direction, LevelPlaces, LinePlace};
 
@@ -53,7 +58,8 @@ fn near(a: f64, b: f64) -> bool {
     (a - b).abs() <= CLOSE
 }
 
-/// Each break of the rules 2, 3 and 5 of 08b, as a text. Empty when the
+/// Each break of the rules 2, 3 and 5 of 08b and of the rule of the words
+/// of a mark (12b, "Where a line meets a box"), as a text. Empty when the
 /// places keep them.
 #[must_use]
 pub fn problems(placed: &LevelPlaces) -> Vec<String> {
@@ -111,6 +117,7 @@ pub fn problems(placed: &LevelPlaces) -> Vec<String> {
     for line in &placed.lines {
         problems.extend(line_problems(placed, line, &all));
     }
+    problems.extend(words::problems(placed));
     problems
 }
 

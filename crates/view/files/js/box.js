@@ -2,12 +2,22 @@
 // part", "The box of the open part and the frame"): its group, its shape,
 // its text in a foreignObject, and its title.
 
+// A word of a mark (12c), hidden with no mark: the word of the mark is the
+// first item of line 1, and the word "description not updated" is a line
+// under the description. Both are inside the box, where no line goes.
+function markWord(cls) {
+  const word = element('span', cls);
+  word.hidden = true;
+  return word;
+}
+
 // The text of a box of the level: the kind word with one chip for each
 // output, the label, the description or the facts, and the badges with
 // the count of the parts inside.
 function levelText(part, ending) {
   const lines = [
     element('div', 'l1', [
+      markWord('mark-word'),
       element('span', 'kind', kindWord(part)),
       outputWords(part).map((word) => element('span', 'chip', word)),
     ]),
@@ -27,6 +37,7 @@ function levelText(part, ending) {
   } else {
     lines.push(element('div', 'summary none', 'no description in the code'));
   }
+  lines.push(markWord('stale-word'));
   lines.push(element('div', 'l4', [
     element('span', 'badges', badgeWords(part).map((word) => element('span', 'badge', word))),
     ending,
@@ -39,10 +50,12 @@ function levelText(part, ending) {
 function outsideText(part) {
   return [
     element('div', 'l1', [
+      markWord('mark-word'),
       element('span', 'kind', kindWord(part)),
       element('span', 'chip outside-word', 'outside'),
     ]),
     element('div', 'label', part.label),
+    markWord('stale-word'),
   ];
 }
 
@@ -92,14 +105,8 @@ function boxGroup(place, part, look) {
   const text = element('div', 'text', look.outside ? outsideText(part) : levelText(part, ending));
   text.style.width = `${w}px`;
   text.style.height = `${h}px`;
-  // The word of a mark at the top left, and the word "description not
-  // updated" at the bottom left; hidden with no mark (12c).
-  const word = element('span', 'mark-word');
-  const stale = element('span', 'stale-word');
-  word.hidden = true;
-  stale.hidden = true;
-  const holder = svgElement('foreignObject', { x: -6, y: -13, width: w + 12, height: h + 26 });
-  holder.appendChild(element('div', 'holder', [text, word, stale]));
+  const holder = svgElement('foreignObject', { x: 0, y: 0, width: w, height: h });
+  holder.appendChild(text);
   group.appendChild(holder);
   group.appendChild(svgElement('title', {}, `${kindWord(part)} ${part.label}`));
   return group;

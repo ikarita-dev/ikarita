@@ -20,18 +20,27 @@
 .box.marked.selected .shape, .box.marked.selected .shape-extra { stroke: var(--text); stroke-width: 2.4; }
 .box.marked .kind, .box.marked .chip.outside-word { color: var(--soft); }
 .box.m-removed .label { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+/* The words of a mark (12c) are inside the box, where no line goes: the
+   word of the mark is the first item of line 1, and the kind word and the
+   chips after it show only when they fit whole; the word "description not
+   updated" is a line under a description of one line. */
 .mark-word, .stale-word {
-  position: absolute;
-  left: 18px;
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
   padding: 0 6px;
   border: 1px solid;
-  font: 700 10px/14px var(--mono);
+  font: 700 10px/12px var(--mono);
   white-space: nowrap;
+  text-overflow: ellipsis;
   pointer-events: none;
 }
-.mark-word { top: 4px; border-color: var(--mk); background: var(--mk); color: var(--bg); }
+.mark-word { border-color: var(--mk); background: var(--mk); color: var(--bg); }
 .box.indirect .mark-word { background: var(--box); color: var(--mk); }
-.stale-word { bottom: 5px; font-weight: 600; border-color: var(--earth); background: var(--box); color: var(--earth); }
+.box.marked .l1 { flex-wrap: wrap; align-content: flex-start; }
+.stale-word { align-self: flex-start; margin-top: 1px; font-weight: 600; border-color: var(--earth); background: var(--box); color: var(--earth); }
+.box.stale .summary { -webkit-line-clamp: 1; line-clamp: 1; }
+.box.outside.stale .text { padding: 3px 6px 2px; }
 
 /* A mark on a line in the change view: the lines with no change are
    quieter (D145); a new and a removed line carry their sign (D99). */

@@ -143,3 +143,32 @@ fn the_places_of_example_fleet_are_fast() {
     assert_eq!((first.boxes.len(), first.lines.len()), (31, 140));
     assert_eq!(with.len(), alone.len());
 }
+
+/// The rule of 12b, "Where a line meets a box": on each level of
+/// `example-shop` and `example-fleet`, alone and with `<name>-before` as
+/// the compared map, no line ends or passes under a word of a mark that a
+/// box can carry, so each arrow head is seen whole.
+#[test]
+fn no_line_meets_the_word_of_a_mark_in_example_shop_and_example_fleet() {
+    let readers = ikarita::readers::readers();
+    let readers: Vec<&dyn ikarita_model::Reader> = readers.iter().map(AsRef::as_ref).collect();
+    let examples = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples");
+    let map = |name: &str| {
+        super::harness::map_of(&examples.join(name).join("repo"), &readers)
+            .unwrap_or_else(|error| panic!("{name} is mapped: {error}"))
+    };
+    let mut broken = Vec::new();
+    for name in ["example-shop", "example-fleet"] {
+        let (now, before) = (map(name), map(&format!("{name}-before")));
+        for compared in [None, Some(&before.map)] {
+            for level in levels(&now.map, compared) {
+                let placed = places(&level.picture());
+                let open = placed.open.as_ref().map_or("level 1", |open| open.as_str());
+                for problem in ikarita_core::places_checks::word_problems(&placed) {
+                    broken.push(format!("{name}, {open}: {problem}"));
+                }
+            }
+        }
+    }
+    assert!(broken.is_empty(), "{}", broken.join("\n"));
+}

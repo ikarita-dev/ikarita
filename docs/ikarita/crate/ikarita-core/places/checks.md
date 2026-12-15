@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::places::checks"
-description: "The rules that the tests check on the places of a level (08b, \"Tests\", checks 2 to 5)."
+description: "The rules that the tests check on the places of a level (08b, \"Tests\", checks 2 to 5, and the rule of the words of a mark of 12b)."
 x-ikarita-format: "1"
 ---
 
@@ -15,7 +15,8 @@ x-ikarita-format: "1"
 ## What it does
 
 > The rules that the tests check on the places of a level (08b, "Tests",
-> checks 2 to 5). Only the tests use this module.
+> checks 2 to 5, and the rule of the words of a mark of 12b). Only the
+> tests use this module.
 
 ## Entry points and pages
 
@@ -23,7 +24,7 @@ None.
 
 ## Uses
 
-None at this level.
+- [module `ikarita-core::levels`](../levels.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/checks/words.rs:8`](../../../../../crates/core/src/places/checks/words.rs#L8)
 
 ## Used by
 
@@ -31,4 +32,31 @@ None at this level.
 
 ## Neighbours
 
-None at this level.
+```mermaid
+flowchart TB
+  crate__ikarita_core__levels["module levels"]:::outside
+  crate__ikarita_core__places__checks["module checks"]:::this
+  crate__ikarita_core__places__checks -.-> crate__ikarita_core__levels
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
+
+## Inside
+
+This level has 1 part inside, 1 related part outside and 1 relation.
+
+```mermaid
+flowchart TB
+  crate__ikarita_core__levels["module levels"]:::outside
+  subgraph crate__ikarita_core__places__checks ["module checks"]
+    crate__ikarita_core__places__checks__words["module words"]
+  end
+  crate__ikarita_core__places__checks__words -.-> crate__ikarita_core__levels
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-core::places::checks::words`](checks/words.md) · The rule of the words of a mark (12b, "Where a line meets a box"; 12c, "A mark on a box"): no line ends under, or passes under, the word of a mark or the word `description not updated` of any box, in any view, so each arrow head is seen whole. · uses 1, used by 0

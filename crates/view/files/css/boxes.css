@@ -13,14 +13,11 @@
 .box.open-part:hover .frame, .box.open-part.lit .frame, .box.open-part:focus-visible .frame { stroke: var(--soft); }
 .box.open-part.selected .frame { stroke: var(--text); stroke-width: 1.5; }
 
-/* The text of a box, in a foreignObject 13 points larger above and
-   below and 6 points at the sides; the holder places the words of a mark
-   on the borders (12c). */
-.holder { position: relative; display: flow-root; width: 100%; height: 100%; }
+/* The text of a box, in a foreignObject of the size of the box. The
+   words of a mark are in the text, so inside the box (12c). */
 .text {
   display: flex;
   flex-direction: column;
-  margin: 13px 6px;
   padding: 8px 11px 6px;
   overflow: hidden;
   font: 11px/1.3 var(--mono);
