@@ -1,0 +1,50 @@
+---
+type: Part
+title: "module ikarita::position"
+description: "The position text that `open` and `share` take (10a, \"The position text\"; 12f, \"The text\"): the strict check of its steps 1 to 4, and its canonical text, which becomes `start` of the snapshot (14a)."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita`](../ikarita.md) › module `ikarita::position`
+
+# module `ikarita::position`
+
+- Kind: module
+- Code: [`src/position.rs`](../../../../src/position.rs)
+
+## What it does
+
+> The position text that `open` and `share` take (10a, "The position
+> text"; 12f, "The text"): the strict check of its steps 1 to 4, and its
+> canonical text, which becomes `start` of the snapshot (14a).
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/position.rs:5`](../../../../src/position.rs#L5)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/position.rs:6`](../../../../src/position.rs#L6)
+
+Indirect: 6 more parts, through the parts above.
+
+## Used by
+
+- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/open.rs:17`](../../../../src/commands/open.rs#L17)
+
+Indirect: 5 more parts, through the parts above.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita__commands["module commands"]
+  crate__ikarita__errors["module errors"]
+  crate__ikarita__messages["module messages"]
+  crate__ikarita__position["module position"]:::this
+  crate__ikarita__commands -.-> crate__ikarita__position
+  crate__ikarita__position -.-> crate__ikarita__errors
+  crate__ikarita__position -.-> crate__ikarita__messages
+  classDef this stroke-width:3px
+```

@@ -11,6 +11,7 @@ use std::path::PathBuf;
 
 use ikarita_model::NAME;
 
+use crate::commands::open::{Options, open};
 use crate::commands::{Run, check::check, map::map, skill::skill};
 use crate::errors::ErrorMessage;
 use crate::hook::hook;
@@ -75,6 +76,20 @@ pub fn run(context: Context) -> i32 {
             match command {
                 Command::Map { dry_run, json } => (map(&mut run, dry_run, json), json),
                 Command::Check { json } => (check(&mut run, json), json),
+                Command::Open {
+                    position,
+                    since,
+                    out,
+                    json,
+                } => {
+                    let options = Options {
+                        position: position.as_deref(),
+                        since: since.as_deref(),
+                        out: out.as_deref(),
+                        json,
+                    };
+                    (open(&mut run, &options), json)
+                }
                 Command::Skill { dir, print, json } => {
                     let dir = dir.map(|_| skill_dir(&context.args));
                     (skill(&mut run, dir.as_deref(), print, json), json)

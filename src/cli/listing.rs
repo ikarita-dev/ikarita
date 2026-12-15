@@ -42,6 +42,16 @@ pub const COMMANDS: &[Listed] = &[
         examples: &[("check", "in CI: fail when the map is old")],
     },
     Listed {
+        name: "open",
+        topic: Topic::Open,
+        usage: "[position]",
+        summary: "Open the interactive map in the browser",
+        examples: &[(
+            "open 'view=change'",
+            "see what changed since your last look",
+        )],
+    },
+    Listed {
         name: "skill",
         topic: Topic::Skill,
         usage: "",
@@ -128,7 +138,7 @@ mod tests {
         assert_eq!(
             command_lines(),
             format!(
-                "  map                Write the map of the code to docs/{NAME}/\n  check              Fail when docs/{NAME}/ is not the map of the code\n  skill              Install the skill that tells an agent how to use {NAME}\n  hook <event>       Only for the git hooks that {NAME} installs\n"
+                "  map                Write the map of the code to docs/{NAME}/\n  check              Fail when docs/{NAME}/ is not the map of the code\n  open [position]    Open the interactive map in the browser\n  skill              Install the skill that tells an agent how to use {NAME}\n  hook <event>       Only for the git hooks that {NAME} installs\n"
             )
         );
         assert!(example_lines().starts_with(&format!(
@@ -138,10 +148,10 @@ mod tests {
 
     #[test]
     fn the_names_in_words() {
-        assert_eq!(names_in_words(), "map, check and skill");
+        assert_eq!(names_in_words(), "map, check, open and skill");
         assert!(has_setup());
         assert_eq!(topic_of("hook"), Some(Topic::Hook));
         assert_eq!(topic_of("check"), Some(Topic::Check));
-        assert_eq!(topic_of("open"), None);
+        assert_eq!(topic_of("open"), Some(Topic::Open));
     }
 }

@@ -1,4 +1,5 @@
-//! A temporary file of the tool outside the map folder (the skill, 15):
+//! A temporary file of the tool outside the map folder (the skill, 15;
+//! the page of `open`, 10c):
 //! written and synced, then given its path by a hard link that never
 //! replaces a file, or by a rename. A signal deletes it.
 
@@ -24,21 +25,39 @@ impl Temporary {
     ///
     /// The error of the system when the file cannot be made or written.
     pub fn write(folder: &Path, bytes: &[u8], mode: u32) -> io::Result<Temporary> {
+        Temporary::write_named(folder, &random_name()?, bytes, Some(mode))
+    }
+
+    /// Writes the bytes to a new temporary file with the name in the
+    /// folder: with the mode, or with no mode the normal mode of a new
+    /// file (0666 with the umask), as the page of `open --out` (10c).
+    ///
+    /// # Errors
+    ///
+    /// The error of the system when the file cannot be made or written.
+    pub fn write_named(
+        folder: &Path,
+        name: &str,
+        bytes: &[u8],
+        mode: Option<u32>,
+    ) -> io::Result<Temporary> {
         use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
-        let path = folder.join(random_name()?);
+        let path = folder.join(name);
         let mut file = {
             let mut held = pending();
             let file = fs::OpenOptions::new()
                 .write(true)
                 .create_new(true)
-                .mode(mode)
+                .mode(mode.unwrap_or(0o666))
                 .open(&path)?;
             held.push(path.clone());
             file
         };
         let temporary = Temporary { path: Some(path) };
         file.write_all(bytes)?;
-        file.set_permissions(fs::Permissions::from_mode(mode))?;
+        if let Some(mode) = mode {
+            file.set_permissions(fs::Permissions::from_mode(mode))?;
+        }
         file.sync_all()?;
         Ok(temporary)
     }

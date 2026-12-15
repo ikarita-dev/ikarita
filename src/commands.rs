@@ -5,6 +5,7 @@
 pub mod check;
 pub mod first_map;
 pub mod map;
+pub mod open;
 pub mod skill;
 
 use std::ffi::OsString;

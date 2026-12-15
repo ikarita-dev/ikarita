@@ -40,13 +40,13 @@ None.
 - [module `ikarita::version`](version.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:24`](../../../../src/hook/events.rs#L24)
 - [module `ikarita::write`](write.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:16`](../../../../src/hook/folder.rs#L16)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::cli`](cli.md) · approximate · `use` line · [`src/cli.rs:16`](../../../../src/cli.rs#L16)
+- [module `ikarita::cli`](cli.md) · approximate · `use` line · [`src/cli.rs:17`](../../../../src/cli.rs#L17)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

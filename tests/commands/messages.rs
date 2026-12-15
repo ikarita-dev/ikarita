@@ -217,7 +217,7 @@ fn write_failed() {
     let json = repo.run(&["map", "--json"]);
     fs::set_permissions(&docs, fs::Permissions::from_mode(0o755)).expect("a mode");
     if text.code == Some(0) {
-        // The tests run as a user who can write each folder (root).
+        super::harness::note("this user can write in a read-only folder");
         return;
     }
     let message = json_message(&json);

@@ -39,11 +39,11 @@ Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:26`](../../../../src/commands/map.rs#L26)
+- [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:26`](../../../../src/commands/map.rs#L26)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:16`](../../../../src/hook/folder.rs#L16)
 - [module `ikarita::skill`](skill.md) · approximate · 1 relation of a part inside · [`src/skill/install.rs:12`](../../../../src/skill/install.rs#L12)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 
@@ -64,4 +64,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::write::temporary`](write/temporary.md) · A temporary file of the tool outside the map folder (the skill, 15): written and synced, then given its path by a hard link that never replaces a file, or by a rename. · uses 0, used by 0
+- [module `ikarita::write::temporary`](write/temporary.md) · A temporary file of the tool outside the map folder (the skill, 15; the page of `open`, 10c): written and synced, then given its path by a hard link that never replaces a file, or by a rename. · uses 0, used by 0

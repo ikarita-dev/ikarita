@@ -12,11 +12,14 @@ use crate::errors::ErrorMessage;
 use crate::version::stamp::{from_source, without_build};
 use crate::version::{KeyLine, Version};
 
+mod open;
 mod skill;
 mod usage;
+pub use open::{bad_position, no_cache_folder, out_in_map_folder, out_is_folder};
 pub use skill::{no_home, skill_foreign, skill_not_file, skill_outdated, skill_write_failed};
 pub use usage::{
-    cannot_go_with, needs_value, option_two_times, too_many, unknown_command, unknown_option,
+    cannot_go_with, needs_value, option_two_times, too_many, too_many_positions, unknown_command,
+    unknown_option,
 };
 
 /// One line of a warning or a note on standard error, and its item of

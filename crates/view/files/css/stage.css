@@ -1,0 +1,104 @@
+/* The main area: the aside and the stage, with what lies over the
+   picture (12a, "The three areas", "The title of the level", "The line of
+   facts", "The size of the picture", "The page of an error"). */
+.main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+}
+.main.no-aside { grid-template-columns: minmax(0, 1fr); }
+.aside {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 0 16px;
+  background: var(--chrome);
+  border-right: 1px solid var(--line);
+}
+.aside-label {
+  margin: 2px 14px 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+.map {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.map.moving { cursor: grabbing; }
+
+.title {
+  position: absolute;
+  top: 9px;
+  left: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 4px 10px;
+  background: var(--chrome);
+  border: 1px solid var(--line-bright);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.title .repository { font-size: 14px; font-weight: 700; color: var(--text); }
+.title .level { font-size: 12px; color: var(--quiet); }
+
+.facts {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 32px;
+  padding: 0 200px 0 14px;
+  background: var(--chrome);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--quiet);
+}
+.facts .facts-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.facts .earth { color: var(--earth); }
+
+.size {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.size .tool { padding: 1px 8px; font-size: 12px; }
+.size .percent {
+  min-width: 40px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--quiet);
+}
+
+.error {
+  max-width: 560px;
+  margin: 60px auto 0;
+  padding: 0 16px;
+  text-align: center;
+}
+.error h1 { margin: 0 0 10px; font-size: 18px; font-weight: 700; color: var(--text); }
+.error p { margin: 0; color: var(--soft); }

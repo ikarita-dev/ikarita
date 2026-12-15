@@ -1,0 +1,75 @@
+/* The two grounds (12g, "The colour tokens"): each colour is defined once,
+   here. Ink, the default, is on :root, so the page is right before any
+   script runs; paper is on [data-ground="paper"]. A ground changes the
+   colours only, never a size, a place, a font or the layout (D97). */
+:root {
+  color-scheme: dark;
+  --bg: #1a1b26;
+  --panel: #1f2335;
+  --panel-2: #16161e;
+  --panel-3: #1e2030;
+  --text: #c0caf5;
+  --soft: #a9b1d6;
+  --muted: #7982a9;
+  --faint: #565f89;
+  --line: #292e42;
+  --line-bright: #3b4261;
+  --accent: #22c55e;
+  --accent-strong: #4ade80;
+  --accent-wash: rgba(34, 197, 94, 0.14);
+  --red: #f7768e;
+  --success: #9ece6a;
+  --amber: #e0af68;
+  --teal: #7dcfff;
+  --earth: #ff9e64;
+  --section-2: #bb9af7;
+  --section-4: #ff77c6;
+  --box: var(--panel);
+  --box-out: var(--panel-2);
+  --box-line: var(--faint);
+  --chrome: var(--panel-2);
+  --raise: var(--panel);
+  --rest: 0.55;
+  --code-bg: var(--panel-3);
+  --wash: 16%;
+  --accent-fill: var(--accent);
+  --quiet: color-mix(in srgb, var(--soft) 35%, var(--muted));
+  --new: var(--success);
+  --changed: var(--amber);
+  --removed: var(--red);
+  --affected: var(--section-2);
+  --usedby: var(--teal);
+  --uses: var(--section-4);
+  --mono: "Inconsolata", ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+[data-ground="paper"] {
+  color-scheme: light;
+  --bg: #e1e2e7;
+  --panel: rgba(31, 47, 102, 0.03);
+  --panel-2: rgba(31, 47, 102, 0.03);
+  --panel-3: rgba(31, 47, 102, 0.06);
+  --text: #1f2f66;
+  --soft: #4a5687;
+  --muted: #565f8a;
+  --faint: #8a92b2;
+  --line: rgba(31, 47, 102, 0.15);
+  --line-bright: rgba(31, 47, 102, 0.30);
+  --accent: #2e7de9;
+  --accent-strong: #1a59b4;
+  --accent-wash: rgba(46, 125, 233, 0.10);
+  --red: #b81d45;
+  --success: #4e6832;
+  --amber: #7e590d;
+  --teal: #016675;
+  --earth: #934a16;
+  --section-2: #7a3fbf;
+  --section-4: #b02a6b;
+  --box: color-mix(in srgb, var(--bg), #fff 55%);
+  --box-out: color-mix(in srgb, var(--bg), var(--text) 5%);
+  --chrome: color-mix(in srgb, var(--bg), var(--text) 3%);
+  --raise: var(--box);
+  --wash: 12%;
+  --accent-fill: var(--accent-strong);
+  --quiet: var(--soft);
+}

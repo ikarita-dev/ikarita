@@ -73,17 +73,17 @@ fn each_usage_error() {
     let cases: &[(&[&str], &str, bool)] = &[
         (
             &["mapp"],
-            "unknown command 'mapp'. The commands are map, check and skill. Run \"ikarita --help\".",
+            "unknown command 'mapp'. The commands are map, check, open and skill. Run \"ikarita --help\".",
             false,
         ),
         (
             &["--json"],
-            "unknown command '--json'. The commands are map, check and skill. Run \"ikarita --help\".",
+            "unknown command '--json'. The commands are map, check, open and skill. Run \"ikarita --help\".",
             true,
         ),
         (
             &["help", "nothing"],
-            "unknown command 'nothing'. The commands are map, check and skill. Run \"ikarita --help\".",
+            "unknown command 'nothing'. The commands are map, check, open and skill. Run \"ikarita --help\".",
             false,
         ),
         (
@@ -199,4 +199,34 @@ fn hook_takes_each_word_and_never_gives_a_usage_error() {
     assert_eq!(parsed(&["hook"]), hook(&[], false));
     assert_eq!(parsed(&["hook", "--help"]), Parsed::Help(Topic::Hook));
     assert_eq!(parsed(&["help", "hook"]), Parsed::Help(Topic::Hook));
+}
+
+#[test]
+fn open_takes_one_position_and_its_options() {
+    let open = |position: Option<&str>, since: Option<&str>, out: Option<&str>, json| {
+        Parsed::Run(Command::Open {
+            position: position.map(str::to_owned),
+            since: since.map(str::to_owned),
+            out: out.map(str::to_owned),
+            json,
+        })
+    };
+    assert_eq!(parsed(&["open"]), open(None, None, None, false));
+    assert_eq!(
+        parsed(&["open", "view=change", "--since", "main", "--json"]),
+        open(Some("view=change"), Some("main"), None, true)
+    );
+    assert_eq!(
+        parsed(&["open", "--out=map.html", "--", "sel=a"]),
+        open(Some("sel=a"), None, Some("map.html"), false)
+    );
+    assert_eq!(parsed(&["open", "-h"]), Parsed::Help(Topic::Open));
+    assert_eq!(
+        usage(&["open", "a=1", "b=2"]).0,
+        "\"ikarita open\" takes one position and got 'b=2'. Put a position in single quotes. Run \"ikarita open --help\"."
+    );
+    assert_eq!(
+        usage(&["open", "--since"]).0,
+        "the option --since needs a value. For example: ikarita open --since HEAD~1."
+    );
 }

@@ -30,7 +30,9 @@ None.
 
 ## Used by
 
-None at this level.
+- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:16`](../../../../src/snapshot.rs#L16)
+
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 
@@ -39,8 +41,10 @@ flowchart TB
   crate__ikarita_core("crate ikarita-core · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__places_Ujson["module places_json"]:::this
+  crate__ikarita__snapshot["module snapshot"]
   crate__ikarita__places_Ujson -.-> crate__ikarita_core
   crate__ikarita__places_Ujson -.-> crate__ikarita_model
+  crate__ikarita__snapshot -.-> crate__ikarita__places_Ujson
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
