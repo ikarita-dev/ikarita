@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T18:55:11+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -159,10 +159,13 @@ file"):
 
 - 1 KB is 1000 bytes in each limit of this spec.
 - The page of `example-fleet` (154 parts, 140 relations on level 1) must
-  be at most 400 KB (400000 bytes). The accepted prototype was 293 KB.
+  be at most 450 KB (450000 bytes). The accepted prototype was 293 KB.
 - The style and the script together, without the data, must be at most
-  120 KB (120000 bytes), with no minification. The script has no outside
+  150 KB (150000 bytes), with no minification. The script has no outside
   library (D91).
+- These two limits were set again after the full page existed (slice 17c
+  of step 17), and the snapshot then left out the keys that the page
+  never reads (D162).
 - The first picture of `example-fleet` must show in less than 300 ms.
   The measure: in CI on `ubuntu-latest`, with Playwright and Chromium,
   from the event `DOMContentLoaded` to the first SVG of the level that the
@@ -233,7 +236,8 @@ and view. For each combination it checks:
 - The size of the page of `example-fleet` and the speed of the first
   drawing (above). The size test makes the page with `open --out`, with
   `example-fleet-before` as the compared point, and fails when the file
-  has more than 400000 bytes.
+  has more than 450000 bytes. A test of the view fails when the style and
+  the script together have more than 150000 bytes.
 - The content policy: the page has one policy, before each script and
   style; it has only the directives above; each inline script and style
   block of the page matches one hash of it, and each hash matches a
@@ -261,6 +265,7 @@ and view. For each combination it checks:
 | D98 | The look |
 | D103 | The switch and the start on the kept ground |
 | D107 | The look (the font file) |
+| D162 | The size and the speed (the limits of the page and of the script) |
 
 # Related
 

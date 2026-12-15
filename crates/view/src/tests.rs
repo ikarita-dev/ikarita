@@ -106,18 +106,22 @@ fn the_page_holds_everything_and_uses_no_network() {
         assert!(!lower.contains(forbidden), "the page has {forbidden}");
     }
     // The only addresses: the repository of the tool in the licence line,
-    // and the namespace of SVG, which is a name and is never loaded. The
-    // word `http-equiv` of the content policy is not an address.
+    // the namespace of SVG, which is a name and is never loaded, and the
+    // pattern of a link to the code. The word `http-equiv` of the content
+    // policy is not an address.
     let licence = page.lines().nth(1).expect("the licence line");
     let rest = page.replacen(licence, "", 1).replace("http-equiv=", "");
     let addresses: Vec<&str> = rest
         .match_indices("http")
         .map(|(at, _)| &rest[at..(at + 26).min(rest.len())])
         .collect();
+    // The check of the base addresses of the links to the code (12e) is a
+    // pattern, never loaded.
     assert!(
-        addresses
-            .iter()
-            .all(|text| text.starts_with("http://www.w3.org/2000/svg")),
+        addresses.iter().all(|text| {
+            text.starts_with("http://www.w3.org/2000/svg")
+                || text.starts_with("https:\\/\\/github\\.com")
+        }),
         "{addresses:?}"
     );
 }
@@ -170,7 +174,7 @@ fn no_text_of_the_data_ends_its_block_or_becomes_a_token() {
 #[test]
 fn the_script_knows_the_versions_of_the_documents() {
     let code = script("0.1.0");
-    assert!(code.contains("const SNAPSHOT_VERSION = 1;"));
+    assert!(code.contains("const SNAPSHOT_VERSION = 2;"));
     assert!(code.contains(&format!("const MAP_FORMAT = {FORMAT};")));
 }
 
@@ -288,7 +292,7 @@ fn the_words_of_a_mark_are_inside_the_box() {
 #[test]
 fn only_a_new_size_of_the_window_fits_the_picture_again() {
     let main = read("js/main.js");
-    assert!(main.contains("window.addEventListener('resize', () => camera.fit());"));
+    assert!(main.contains("window.addEventListener('resize', () => fit());"));
     assert!(main.contains("new ResizeObserver(() => camera.follow()).observe(stage);"));
     assert!(!main.contains("ResizeObserver(() => camera.fit())"));
     let camera = read("js/camera.js");

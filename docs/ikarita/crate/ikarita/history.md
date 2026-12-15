@@ -24,6 +24,7 @@ x-ikarita-format: "1"
 > - `old_map`: the map of the compared commit, from its exported tree or
 >   from the cache (13a);
 > - `ages`: the age of each description (13b);
+> - `code_links`: the links to the code (12e);
 > - `remove_old_folders`: the cleanup of the temporary folders (13a).
 >
 > `open` reads the history only through this module; `map`, `check` and
@@ -35,13 +36,14 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 2 relations of parts inside · [`src/history.rs:28`](../../../../src/history.rs#L28)
-- [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, and 5 relations of parts inside · [`src/history.rs:29`](../../../../src/history.rs#L29)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 5 relations of parts inside · [`src/history.rs:30`](../../../../src/history.rs#L30)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 2 relations of parts inside · [`src/history.rs:30`](../../../../src/history.rs#L30)
+- [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, and 6 relations of parts inside · [`src/history.rs:31`](../../../../src/history.rs#L31)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 5 relations of parts inside · [`src/history.rs:32`](../../../../src/history.rs#L32)
 - [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/history/old_map.rs:17`](../../../../src/history/old_map.rs#L17)
-- [module `ikarita::errors`](errors.md) · approximate · `use` line, and 2 relations of parts inside · [`src/history.rs:32`](../../../../src/history.rs#L32)
-- [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`src/history.rs:33`](../../../../src/history.rs#L33)
-- [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/history.rs:34`](../../../../src/history.rs#L34)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line, and 2 relations of parts inside · [`src/history.rs:34`](../../../../src/history.rs#L34)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`src/history.rs:35`](../../../../src/history.rs#L35)
+- [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/history.rs:36`](../../../../src/history.rs#L36)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · 1 relation of a part inside · [`src/history/links.rs:14`](../../../../src/history/links.rs#L14)
 
 Indirect: 19 more parts, through the parts above.
 
@@ -58,7 +60,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 6 parts inside, 7 related parts outside and 26 relations.
+This level has 7 parts inside, 7 related parts outside and 28 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -67,6 +69,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita::history::ages`](history/ages.md) · The age of each description (13b): when the description of a part last changed, and how many commits changed the part after that; the words of the card, and the data of a snapshot. · uses 5, used by 0
+- [module `ikarita::history::links`](history/links.md) · The links to the code (12e, "A place in the code"): the two checked names of the remote `origin`, the base addresses `now` and `before`, and the files that are not committed. · uses 2, used by 0
 - [module `ikarita::history::point`](history/point.md) · The compared point (13a, "The compared point"): the default rule, `--since`, the words that the page shows, and the value `Compared` of a snapshot (14a). · uses 5, used by 0
 
 ### Row 2

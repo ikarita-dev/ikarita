@@ -39,9 +39,42 @@ fn page_of(repo: &TestRepo, since: &str) -> Value {
     snapshot_of(&fs::read_to_string(repo.folder().join("tmp/map.html")).expect("the page"))
 }
 
+/// `expected/change.json` in the form of the snapshot (14a, "The map data
+/// in the snapshot"; D162): without the keys that the page never reads.
 fn expected_change(name: &str) -> Value {
     let path = example(name).join("expected/change.json");
-    serde_json::from_str(&fs::read_to_string(path).expect("change.json")).expect("JSON")
+    let mut change: Value =
+        serde_json::from_str(&fs::read_to_string(path).expect("change.json")).expect("JSON");
+    let remove = |value: &mut Value, keys: &[&str]| {
+        let object = value.as_object_mut().expect("an object");
+        for key in keys {
+            assert!(object.remove(*key).is_some(), "no {key}");
+        }
+    };
+    let each = |value: &mut Value| value.as_array_mut().expect("a list").clone();
+    let mut parts = each(&mut change["removedParts"]);
+    for part in &mut parts {
+        remove(part, &["span", "files"]);
+        for text in ["docComment", "cargoDescription"] {
+            if part["description"][text].is_object() {
+                remove(&mut part["description"][text], &["place", "lastLine"]);
+            }
+        }
+        for key in ["entryPoints", "pages"] {
+            for item in part[key].as_array_mut().expect("a list") {
+                remove(item, &["pattern"]);
+            }
+        }
+    }
+    change["removedParts"] = Value::Array(parts);
+    for part in change["parts"].as_array_mut().expect("the parts") {
+        for key in ["entryPoints", "pages"] {
+            for item in part[key].as_array_mut().expect("a list") {
+                remove(&mut item["item"], &["pattern"]);
+            }
+        }
+    }
+    change
 }
 
 fn texts(value: &Value) -> Vec<&str> {

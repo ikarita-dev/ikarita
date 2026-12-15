@@ -1,0 +1,70 @@
+// A place in the code and its link, the text of a doc comment, and the
+// age of a description (12e, 13b).
+
+// The one form of a base address that makes a link (12e).
+const CODE_BASE = /^https:\/\/github\.com\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+\/blob\/[0-9a-f]{40}\/$/;
+
+// Each UTF-8 byte of a text that does not match `keep` as `%XX`.
+function percent(text, keep) {
+  let out = '';
+  for (const byte of new TextEncoder().encode(text)) {
+    const c = String.fromCharCode(byte);
+    out += keep.test(c) ? c : `%${byte.toString(16).toUpperCase().padStart(2, '0')}`;
+  }
+  return out;
+}
+
+// The links of the snapshot; a base of another form is null.
+function readLinks(data) {
+  const links = data.codeLinks || {};
+  const base = (text) => (CODE_BASE.test(text) ? text : null);
+  return { now: base(links.now), before: base(links.before), notCommitted: new Set(links.notCommitted || []) };
+}
+
+// A place: `<path>:<line>` or `<path>`, a link only when the links give
+// the address of that exact place. A place of the compared map
+// (`before`) has no test of `notCommitted` (D146).
+function placeNode(links, place, before) {
+  const text = place.line === null ? place.path : `${place.path}:${place.line}`;
+  const base = before ? links.before : links.now;
+  if (base === null || (!before && links.notCommitted.has(place.path))) return element('span', 'place', text);
+  const path = place.path.split('/').map((name) => percent(name, /[A-Za-z0-9\-._~]/)).join('/');
+  const href = `${base}${path}${place.line === null ? '' : `#L${place.line}`}`;
+  return element('a', 'place link', text, { href, target: '_blank', rel: 'noopener noreferrer' });
+}
+
+// A doc comment as plain text: an empty line starts a paragraph, other
+// line ends are spaces, a fence of ``` or ~~~ starts or ends a block as
+// it is, and a text between backticks is code. No other markdown.
+function docText(text) {
+  const blocks = [];
+  let lines = [];
+  let fence = null;
+  const close = () => {
+    if (fence) blocks.push(element('pre', 'block', fence.join('\n')));
+    else if (lines.length > 0) blocks.push(element('p', 'doc', withCode(lines.join(' '))));
+    lines = [];
+  };
+  for (const line of String(text).split('\n')) {
+    if (/^\s*(```|~~~)/.test(line)) {
+      close();
+      fence = fence ? null : [];
+    } else if (fence) fence.push(line);
+    else if (line.trim() === '') close();
+    else lines.push(line.trim());
+  }
+  close();
+  return blocks;
+}
+
+// The words of the age of a description (13b), or null.
+function ageWords(age) {
+  if (!age) return null;
+  if (age.state === 'not-committed') return 'Description changed, not committed.';
+  if (age.state !== 'committed') return 'The age of the description is not known.';
+  const commit = `commit ${age.commit.slice(0, 7)}`;
+  const count = age.after === 0 ? 'No commit changed' : plural(age.after, 'commit changed', 'commits changed');
+  const when = age.oldest ? `on or before ${age.time.slice(0, 10)} (${commit}, the oldest commit in this clone)`
+    : `on ${age.time.slice(0, 10)} (${commit})`;
+  return `Description last changed ${when}. ${count} this part after that.`;
+}

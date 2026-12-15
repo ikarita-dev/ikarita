@@ -1,7 +1,8 @@
 //! The JSON form of the places (08a, "The output"; 08b, "The text form"):
 //! the names of the keys of 08a, in the form of the map data (02c), and
-//! each number in the text form of 08b. The page data and a snapshot hold
-//! it; the tests compare it with `expected/places.json` (03b).
+//! each number in the text form of 08b. The tests compare it with
+//! `expected/places.json` (03b); a snapshot holds it without the keys that
+//! the page never reads (14a, D162).
 
 use serde::{Serialize, Serializer};
 
@@ -57,6 +58,64 @@ impl<'a> LevelData<'a> {
             open_part: placed.open_part.as_ref().map(OpenData::of),
             boxes: placed.boxes.iter().map(BoxData::of).collect(),
             lines: placed.lines.iter().map(LineData::of).collect(),
+        }
+    }
+}
+
+/// The places of one level in a snapshot (14a, D162): the JSON form
+/// without `open` (the `open` of the level holds it), `rowCount` and the
+/// `row` of each box, which the page never reads.
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SnapshotPlaces<'a> {
+    width: u64,
+    height: u64,
+    frame: Option<FrameData>,
+    open_part: Option<OpenData<'a>>,
+    boxes: Vec<SnapshotBox<'a>>,
+    lines: Vec<LineData<'a>>,
+}
+
+impl<'a> SnapshotPlaces<'a> {
+    /// The form of the places of one level in a snapshot.
+    #[must_use]
+    pub fn of(placed: &'a LevelPlaces) -> Self {
+        SnapshotPlaces {
+            width: placed.width,
+            height: placed.height,
+            frame: placed.frame.as_ref().map(FrameData::of),
+            open_part: placed.open_part.as_ref().map(OpenData::of),
+            boxes: placed.boxes.iter().map(SnapshotBox::of).collect(),
+            lines: placed.lines.iter().map(LineData::of).collect(),
+        }
+    }
+}
+
+/// A box in a snapshot: `BoxData` without `row`.
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct SnapshotBox<'a> {
+    part: &'a StableName,
+    band: &'static str,
+    removed: bool,
+    change_only: bool,
+    x: Number,
+    y: Number,
+    width: Number,
+    height: Number,
+}
+
+impl<'a> SnapshotBox<'a> {
+    fn of(item: &'a BoxPlace) -> Self {
+        SnapshotBox {
+            part: &item.part,
+            band: item.band.as_str(),
+            removed: item.removed,
+            change_only: item.change_only,
+            x: Number(item.x),
+            y: Number(item.y),
+            width: Number(item.width),
+            height: Number(item.height),
         }
     }
 }

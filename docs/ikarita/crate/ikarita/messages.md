@@ -38,7 +38,7 @@ Indirect: 2 more parts, through the parts above.
 - [module `ikarita::cli`](cli.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, and 6 relations of parts inside · [`src/commands.rs:22`](../../../../src/commands.rs#L22)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:12`](../../../../src/compare.rs#L12)
-- [module `ikarita::history`](history.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`src/history.rs:33`](../../../../src/history.rs#L33)
+- [module `ikarita::history`](history.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`src/history.rs:35`](../../../../src/history.rs#L35)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 4 relations of parts inside · [`src/hook.rs:16`](../../../../src/hook.rs#L16)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:13`](../../../../src/output.rs#L13)
 - [module `ikarita::position`](position.md) · approximate · `use` line · [`src/position.rs:6`](../../../../src/position.rs#L6)

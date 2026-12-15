@@ -1,12 +1,14 @@
 //! The JSON form of the change data (07c, "The data of the change"): the
 //! names of the JSON keys of 07c, in the form of the map data (02c). The
-//! page data and a snapshot hold it; the tests compare it with
-//! `expected/change.json`.
+//! tests compare it with `expected/change.json`. A snapshot holds it with
+//! the parts and the items in the form of the snapshot (14a, D162).
 
 use serde::Serialize;
 
 use ikarita_core::{BoxMark, Change, Counts, ItemChange, LevelChange, LineChange, PartChange};
 use ikarita_model::{EntryPoint, Page, Part, StableName};
+
+use crate::snapshot_map::{EntryData, PageData, PartData as SnapshotPart};
 
 /// The change data as JSON, in the form of 02c, with one LF at the end.
 #[must_use]
@@ -19,22 +21,52 @@ pub fn change_json(change: &Change) -> String {
     text
 }
 
-/// The JSON form of the change data; a snapshot holds it (14a).
+/// The JSON form of the change data: the full form, or the form of a
+/// snapshot (14a).
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ChangeData<'a> {
     parts: Vec<PartData<'a>>,
-    removed_parts: &'a [Part],
+    removed_parts: Vec<Form<&'a Part, SnapshotPart<'a>>>,
     levels: Vec<LevelData<'a>>,
 }
 
+/// A value in the full form of 02c, or in the form of a snapshot.
+#[derive(Serialize)]
+#[serde(untagged)]
+enum Form<F, S> {
+    Full(F),
+    Snapshot(S),
+}
+
 impl<'a> ChangeData<'a> {
-    /// The JSON form of the change data.
+    /// The full JSON form of the change data.
     #[must_use]
     pub fn of(change: &'a Change) -> Self {
+        Self::with(change, false)
+    }
+
+    /// The form of the change data in a snapshot (14a, D162).
+    #[must_use]
+    pub fn snapshot(change: &'a Change) -> Self {
+        Self::with(change, true)
+    }
+
+    fn with(change: &'a Change, snapshot: bool) -> Self {
+        let part = |part: &'a Part| {
+            if snapshot {
+                Form::Snapshot(SnapshotPart::of(part))
+            } else {
+                Form::Full(part)
+            }
+        };
         ChangeData {
-            parts: change.parts.iter().map(PartData::of).collect(),
-            removed_parts: &change.removed_parts,
+            parts: change
+                .parts
+                .iter()
+                .map(|part| PartData::of(part, snapshot))
+                .collect(),
+            removed_parts: change.removed_parts.iter().map(part).collect(),
             levels: change.levels.iter().map(LevelData::of).collect(),
         }
     }
@@ -47,33 +79,55 @@ struct PartData<'a> {
     change: Option<&'static str>,
     changed_inside: bool,
     description_not_updated: bool,
-    entry_points: Vec<ItemData<'a, EntryPoint>>,
-    pages: Vec<ItemData<'a, Page>>,
+    entry_points: Vec<ItemData<Form<&'a EntryPoint, EntryData<'a>>>>,
+    pages: Vec<ItemData<Form<&'a Page, PageData<'a>>>>,
 }
 
 impl<'a> PartData<'a> {
-    fn of(part: &'a PartChange) -> Self {
+    fn of(part: &'a PartChange, snapshot: bool) -> Self {
+        let entry = |item: &'a EntryPoint| {
+            if snapshot {
+                Form::Snapshot(EntryData::of(item))
+            } else {
+                Form::Full(item)
+            }
+        };
+        let page = |item: &'a Page| {
+            if snapshot {
+                Form::Snapshot(PageData::of(item))
+            } else {
+                Form::Full(item)
+            }
+        };
         PartData {
             part: &part.part,
             change: part.change.map(|change| change.as_str()),
             changed_inside: part.changed_inside,
             description_not_updated: part.description_not_updated,
-            entry_points: part.entry_points.iter().map(ItemData::of).collect(),
-            pages: part.pages.iter().map(ItemData::of).collect(),
+            entry_points: part
+                .entry_points
+                .iter()
+                .map(|item| ItemData::of(item, entry))
+                .collect(),
+            pages: part
+                .pages
+                .iter()
+                .map(|item| ItemData::of(item, page))
+                .collect(),
         }
     }
 }
 
 #[derive(Serialize)]
-struct ItemData<'a, T> {
-    item: &'a T,
+struct ItemData<I> {
+    item: I,
     change: &'static str,
 }
 
-impl<'a, T> ItemData<'a, T> {
-    fn of(item: &'a ItemChange<T>) -> Self {
+impl<I> ItemData<I> {
+    fn of<'a, T>(item: &'a ItemChange<T>, form: impl Fn(&'a T) -> I) -> Self {
         ItemData {
-            item: &item.item,
+            item: form(&item.item),
             change: item.change.as_str(),
         }
     }

@@ -11,10 +11,11 @@ use crate::change_json::ChangeData;
 use crate::history::time::utc_time;
 use crate::history::{Compared, DescriptionAge};
 use crate::levels_json::LevelData;
-use crate::places_json;
+use crate::places_json::SnapshotPlaces;
+use crate::snapshot_map::MapData;
 
-/// The version of the snapshot document: 1 in v0 (14a).
-pub const SNAPSHOT: u32 = 1;
+/// The version of the snapshot document: 2 in v0 (14a; 2 since D162).
+pub const SNAPSHOT: u32 = 2;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -33,12 +34,10 @@ impl Mode {
     }
 }
 
-/// `Commit { id, date }` (14a).
+/// `Commit { id }` (14a).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct Commit {
     pub id: String,
-    /// In the form of `made`.
-    pub date: String,
 }
 
 /// `CodeLinks { now, before, notCommitted }` (12e).
@@ -95,7 +94,6 @@ impl Views {
 
 /// The values of the top level of a snapshot that are not the map.
 pub struct Header<'a> {
-    pub tool: &'a str,
     /// Seconds since 1970.
     pub made: i64,
     pub mode: Mode,
@@ -112,7 +110,6 @@ pub struct Header<'a> {
 #[serde(rename_all = "camelCase")]
 struct Snapshot<'a> {
     snapshot: u32,
-    tool: &'a str,
     made: String,
     mode: &'static str,
     repository: &'a str,
@@ -120,7 +117,7 @@ struct Snapshot<'a> {
     uncommitted: bool,
     start: &'a str,
     home_open: Option<&'a StableName>,
-    now: &'a Map,
+    now: MapData<'a>,
     compared: &'a Compared,
     change: Option<ChangeData<'a>>,
     levels: Vec<SnapshotLevel<'a>>,
@@ -132,7 +129,7 @@ struct Snapshot<'a> {
 #[derive(Serialize)]
 struct SnapshotLevel<'a> {
     open: Option<&'a StableName>,
-    places: places_json::LevelData<'a>,
+    places: SnapshotPlaces<'a>,
     data: LevelData<'a>,
 }
 
@@ -143,7 +140,6 @@ struct SnapshotLevel<'a> {
 pub fn snapshot_json(header: &Header, now: &Map, views: &Views) -> String {
     let document = Snapshot {
         snapshot: SNAPSHOT,
-        tool: header.tool,
         made: utc_time(header.made),
         mode: header.mode.word(),
         repository: header.repository,
@@ -151,16 +147,16 @@ pub fn snapshot_json(header: &Header, now: &Map, views: &Views) -> String {
         uncommitted: header.uncommitted,
         start: &header.start,
         home_open: views.home_open.as_ref(),
-        now,
+        now: MapData::of(now),
         compared: &header.compared,
-        change: views.change.as_ref().map(ChangeData::of),
+        change: views.change.as_ref().map(ChangeData::snapshot),
         levels: views
             .levels
             .iter()
             .zip(&views.places)
             .map(|(level, placed)| SnapshotLevel {
                 open: level.open.as_ref(),
-                places: places_json::LevelData::of(placed),
+                places: SnapshotPlaces::of(placed),
                 data: LevelData::of(level, now),
             })
             .collect(),

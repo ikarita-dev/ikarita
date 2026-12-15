@@ -21,6 +21,7 @@ mod commands {
     pub mod names;
     pub mod open;
     pub mod open_change;
+    pub mod open_links;
     pub mod open_snapshot;
     pub mod other_repository;
     pub mod process;

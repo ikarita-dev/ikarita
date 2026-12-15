@@ -35,6 +35,8 @@ const STYLE: (&[&str], &str) = joined!(
     "css/boxes.css",
     "css/marks.css",
     "css/legend.css",
+    "css/tree.css",
+    "css/card.css",
 );
 
 /// The script files in their order, and their joined text. The order
@@ -45,6 +47,8 @@ const SCRIPT: (&[&str], &str) = joined!(
     "js/marks.js",
     "js/data.js",
     "js/shapes.js",
+    "js/code.js",
+    "js/position.js",
     "js/box.js",
     "js/level.js",
     "js/paint.js",
@@ -53,6 +57,11 @@ const SCRIPT: (&[&str], &str) = joined!(
     "js/note.js",
     "js/legend.js",
     "js/views.js",
+    "js/path.js",
+    "js/tree.js",
+    "js/cardlists.js",
+    "js/card.js",
+    "js/copy.js",
     "js/main.js",
 );
 
@@ -140,6 +149,8 @@ pub fn local_page(version: &str, snapshot: &str) -> String {
     }
 }
 
+#[cfg(test)]
+mod page_tests;
 #[cfg(test)]
 mod policy_tests;
 #[cfg(test)]

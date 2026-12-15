@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T18:40:00+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -93,7 +93,15 @@ page. A part is under the part that contains it (D94). It has the role
   card (D102; see [The card](/spec/12e-page-card.md)).
 - The tree has one Tab stop: the row with the focus has `tabindex="0"`,
   each other row `-1`. The focus starts on the row of the selected part,
-  else of the open part, else the repository.
+  else of the open part, else the repository. When the position changes
+  while the focus is not in the tree, the Tab stop goes to that row again.
+- "A part with parts inside" is a part whose box would have the button
+  `<n> inside ›` in the view ([The map of a level](/spec/12b-page-map.md)):
+  so in the change view also a part whose level is only in the compared
+  map.
+- The row of the repository has no chevron and stays expanded: Left does
+  nothing on it, Enter and a click go to level 1, and a double click does
+  nothing.
 - Each row has the role `treeitem`, `aria-level` (its depth + 1),
   `aria-expanded` when it has rows below it, `aria-selected` (true for the
   selected part), and `aria-current="location"` for the open part.

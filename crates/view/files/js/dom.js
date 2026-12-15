@@ -20,10 +20,11 @@ function append(node, content) {
   node.appendChild(content);
 }
 
-// An HTML element with its class and its content.
-function element(tag, className, content) {
+// An HTML element with its class, its content and its attributes.
+function element(tag, className, content, attributes) {
   const node = document.createElement(tag);
   if (className) node.className = className;
+  for (const [key, value] of Object.entries(attributes || {})) node.setAttribute(key, String(value));
   append(node, content);
   return node;
 }
@@ -50,4 +51,15 @@ function withCode(text) {
   if (pieces.length % 2 === 0) return [String(text)];
   return pieces.map((piece, index) => (index % 2 === 1 ? element('code', null, piece) : piece))
     .filter((piece) => piece !== '');
+}
+
+// The byte order of two texts: the order of their UTF-8 bytes, which is
+// the order of their code points (the order of the stable names, 02c).
+function codeOrder(a, b) {
+  const x = Array.from(a, (c) => c.codePointAt(0));
+  const y = Array.from(b, (c) => c.codePointAt(0));
+  for (let i = 0; i < x.length && i < y.length; i += 1) {
+    if (x[i] !== y[i]) return x[i] - y[i];
+  }
+  return x.length - y.length;
 }

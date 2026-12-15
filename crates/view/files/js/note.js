@@ -37,8 +37,9 @@ function changeSummary(data, levelChange) {
   return element('span', 'summary-line', [counts, words]);
 }
 
-// Draws the note for the view, the level and the selected part.
-function showNote(node, data, change, state) {
+// Draws the note for the view, the level and the selected part, with the
+// notices of a position that the page changed (12f).
+function showNote(node, data, change, state, notices) {
   node.replaceChildren();
   if (data.mode === 'file') append(node, snapshotLine(data));
   if (state.view === 'change') {
@@ -47,5 +48,6 @@ function showNote(node, data, change, state) {
   if (state.view === 'impact' && state.sel === null) {
     append(node, element('span', 'help', 'Select a part to see what it uses and what uses it.'));
   }
+  for (const text of notices) append(node, element('span', 'notice', text));
   node.hidden = node.childNodes.length === 0;
 }

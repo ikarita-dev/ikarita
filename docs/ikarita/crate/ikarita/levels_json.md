@@ -17,7 +17,9 @@ x-ikarita-format: "1"
 > The JSON form of the levels (07b, "The lines of a level", "The data of
 > a level for the views"): the names of the keys of 07b, in the form of
 > the map data (02c). A snapshot holds them (14a): a line has no ends of
-> its own, and each relation of a line is its index in `now.relations`.
+> its own, its direct relation is its index in `now.relations`, and it
+> has no list of the relations behind it, which the page never reads
+> (D162).
 
 ## Entry points and pages
 
@@ -25,8 +27,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/levels_json.rs:8`](../../../../src/levels_json.rs#L8)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/levels_json.rs:9`](../../../../src/levels_json.rs#L9)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/levels_json.rs:10`](../../../../src/levels_json.rs#L10)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/levels_json.rs:11`](../../../../src/levels_json.rs#L11)
 
 ## Used by
 

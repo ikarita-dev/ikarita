@@ -17,7 +17,7 @@ use crate::messages::{compared_map_failed, look_not_recorded};
 use crate::position::Position;
 use crate::repository::Repository;
 use crate::setup::repair;
-use crate::snapshot::{CodeLinks, Commit, Header, Mode, Views, snapshot_json};
+use crate::snapshot::{Commit, Header, Mode, Views, snapshot_json};
 use browser::open_browser;
 use page_file::{out_file, page_name, pages_folder, write_out, write_page};
 use result::{Done, print};
@@ -85,20 +85,25 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     position.check(|name| views.knows(&now.map, name))?;
     // 7. The snapshot.
     let uncommitted = !status.is_empty();
+    let commit = commit(&history, &point)?;
+    let code_links = history.code_links(
+        commit.as_ref().map(|commit| commit.id.as_str()),
+        point.commit.as_deref(),
+        &status,
+    );
     let header = Header {
-        tool: run.version,
         made: time::now(),
         mode: match target {
             Target::Pages(_) => Mode::Local,
             Target::Out { .. } => Mode::File,
         },
         repository: &repository_name(history.common()),
-        commit: commit(&history, &point)?,
+        commit,
         uncommitted,
         start: position.canonical(views.home_open.as_ref().map(|name| name.as_str())),
         compared: point.compared(failure.as_deref()),
         ages: &ages,
-        code_links: code_links(&status),
+        code_links,
     };
     let snapshot = snapshot_json(&header, &now.map, &views);
     let page = ikarita_view::local_page(run.version, &snapshot);
@@ -163,41 +168,13 @@ fn repository_name(common: &Path) -> String {
     name.strip_suffix(".git").map(str::to_owned).unwrap_or(name)
 }
 
-/// The commit of `HEAD` with its date (14a); none with no commit.
-///
-/// The date is the author date of `HEAD`: the git crate gives no
-/// committer date yet. The page of this step does not show it.
+/// The commit of `HEAD` (14a); none with no commit.
 fn commit(history: &History, point: &ComparedPoint) -> Result<Option<Commit>, ErrorMessage> {
-    let Some(id) = point
+    let head = point
         .head
         .clone()
-        .map_or_else(|| history.head(), |head| Ok(Some(head)))?
-    else {
-        return Ok(None);
-    };
-    let date = history
-        .author_time(&id)
-        .map(time::utc_time)
-        .unwrap_or_default();
-    Ok(Some(Commit { id, date }))
-}
-
-/// The links to the code (12e): `notCommitted` from the `git status` call
-/// of "Now" (13a), both paths of a rename, in byte order. `now` and
-/// `before` stay null until the git crate reads the remote `origin`.
-fn code_links(status: &[ikarita_git::StatusEntry]) -> CodeLinks {
-    let mut paths: Vec<String> = status
-        .iter()
-        .flat_map(|entry| std::iter::once(&entry.path).chain(entry.old.as_ref()))
-        .map(|path| String::from_utf8_lossy(path).into_owned())
-        .collect();
-    paths.sort();
-    paths.dedup();
-    CodeLinks {
-        now: None,
-        before: None,
-        not_committed: paths,
-    }
+        .map_or_else(|| history.head(), |head| Ok(Some(head)))?;
+    Ok(head.map(|id| Commit { id }))
 }
 
 /// The text up to the end of its first sentence: the line of the case
