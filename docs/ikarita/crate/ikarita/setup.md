@@ -30,7 +30,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · 9 relations of parts inside · [`src/setup/ci_job.rs:11`](../../../../src/setup/ci_job.rs#L11)
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup.rs:25`](../../../../src/setup.rs#L25)
 - [module `ikarita::folder`](folder.md) · approximate · `use` line · [`src/setup.rs:26`](../../../../src/setup.rs#L26)
-- [module `ikarita::messages`](messages.md) · approximate · 5 relations of parts inside · [`src/setup/driver.rs:17`](../../../../src/setup/driver.rs#L17)
+- [module `ikarita::messages`](messages.md) · approximate · 5 relations of parts inside · [`src/setup/driver.rs:20`](../../../../src/setup/driver.rs#L20)
 - [module `ikarita::output`](output.md) · approximate · `use` line, and 3 relations of parts inside · [`src/setup.rs:27`](../../../../src/setup.rs#L27)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line, and 3 relations of parts inside · [`src/setup.rs:28`](../../../../src/setup.rs#L28)
 

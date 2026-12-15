@@ -21,7 +21,10 @@ x-ikarita-format: "1"
 > (audit of M2, findings 4 and 20). The driver is a command for `sh`:
 > `<name> merge-driver` from the `PATH`, else from the path of the binary
 > that set it, else the normal text merge of git (`git merge-file`), so
-> a merge with no tool never loses a change (finding 5).
+> a merge with no tool never loses a change (finding 5). `merge-driver`
+> exits 0 (merged) or 1 (a conflict); each other exit (an older tool
+> with no `merge-driver`: a usage error, exit 2) goes to the next one,
+> so the result of a working driver is never merged again (audit of M3).
 
 ## Entry points and pages
 
@@ -29,11 +32,11 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/setup/driver.rs:14`](../../../../../src/setup/driver.rs#L14)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/driver.rs:17`](../../../../../src/setup/driver.rs#L17)
-- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/setup/driver.rs:18`](../../../../../src/setup/driver.rs#L18)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/setup/driver.rs:19`](../../../../../src/setup/driver.rs#L19)
-- [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/driver.rs:16`](../../../../../src/setup/driver.rs#L16)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/setup/driver.rs:17`](../../../../../src/setup/driver.rs#L17)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/driver.rs:20`](../../../../../src/setup/driver.rs#L20)
+- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/setup/driver.rs:21`](../../../../../src/setup/driver.rs#L21)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/setup/driver.rs:22`](../../../../../src/setup/driver.rs#L22)
+- [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/driver.rs:19`](../../../../../src/setup/driver.rs#L19)
 
 ## Used by
 
