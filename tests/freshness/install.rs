@@ -213,7 +213,11 @@ fn ikarita_not_on_the_path_with_and_without_the_binary_at_its_path() {
     let fresh = Fresh::bare();
     let copy = fresh.repo.folder().join("copy");
     fs::create_dir_all(&copy).expect("a folder");
-    fs::copy(crate::harness::BINARY, copy.join("ikarita")).expect("a copy");
+    // Written by another process: no "text file busy" when it runs.
+    crate::executable::copy_executable(
+        std::path::Path::new(crate::harness::BINARY),
+        &copy.join("ikarita"),
+    );
     // The map with the copy: the scripts name the path of the copy.
     let output = std::process::Command::new(copy.join("ikarita"))
         .env_clear()

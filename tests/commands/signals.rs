@@ -4,11 +4,11 @@
 
 use std::collections::BTreeMap;
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
 use std::os::unix::process::ExitStatusExt;
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+use super::executable::write_executable;
 use super::harness::{TestRepo, files};
 
 /// The number of runs with a signal at a random moment.
@@ -108,22 +108,13 @@ fn a_signal_stops_each_child_of_the_tool() {
     let bin = repo.folder().join("tmp/slow-bin");
     fs::create_dir_all(&bin).expect("a folder");
     let pid_file = repo.folder().join("tmp/cargo.pid");
-    let text = bin.join("cargo.text");
-    fs::write(
-        &text,
+    write_executable(
+        &bin.join("cargo"),
         format!(
             "#!/bin/sh\necho $$ > '{}'\nexec /bin/sleep 30\n",
             pid_file.display()
         ),
-    )
-    .expect("a script");
-    let status = Command::new("/bin/cp")
-        .arg(&text)
-        .arg(bin.join("cargo"))
-        .status()
-        .expect("cp runs");
-    assert!(status.success());
-    fs::set_permissions(bin.join("cargo"), fs::Permissions::from_mode(0o755)).expect("a mode");
+    );
     let mut path = bin.into_os_string();
     path.push(":");
     path.push(std::env::var_os("PATH").unwrap_or_default());

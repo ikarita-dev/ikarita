@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:41:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:46:45+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -46,6 +46,19 @@ runs. The layout of the repository is in
   It deletes the folder at the end. So the setting of the developer has
   no effect, and tests can run at the same time. git before 2.32 ignores
   `GIT_CONFIG_GLOBAL`; the empty `HOME` keeps the global file out.
+- A test writes a git setting that an old git does not know only when the
+  git of the test supports it: SSH signing (`gpg.format ssh`) only with
+  git 2.34 or later and an `ssh-keygen` that can sign. git 2.31 stops
+  each call on a setting that it rejects.
+- The process of the tests never opens for writing a file that a program
+  will run (a fake program, a hook script, a copy of the binary). The
+  tests start programs in many threads, and a started program keeps a
+  copy of each open file of the tests until it runs its own program; if
+  that copy is the new executable, the start of the executable fails with
+  "text file busy" on Linux, also when git starts it as a hook. A
+  `rename` does not help, and a retry does not help a start by git. So
+  `cp`, another process, writes each executable from a text file that is
+  never run, and exits before the test goes on.
 - A test that compares a text with the spec puts the fixed version text
   of that spec in place of the version of the build: `0.0.0` in the
   committed map of an example

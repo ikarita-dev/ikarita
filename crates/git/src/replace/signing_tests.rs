@@ -9,7 +9,8 @@ use std::fs;
 use std::path::PathBuf;
 
 use super::tests::{Repo, but_tree_and_signature, run, script, signature};
-use crate::{GitVersion, ReplaceError};
+use crate::ReplaceError;
+use crate::tests::SSH_SIGNING;
 
 const FINGERPRINT_A: [u8; 20] = [0xA1; 20];
 const FINGERPRINT_B: [u8; 20] = [0xB2; 20];
@@ -164,12 +165,7 @@ fn ssh_signing(repo: &Repo) -> Option<[PathBuf; 2]> {
         return None;
     }
     let version = repo.tool().version(&repo.folder.0).expect("a version");
-    let ssh = GitVersion {
-        major: 2,
-        minor: 34,
-        patch: 0,
-    };
-    if version.is_none_or(|version| version < ssh) {
+    if version.is_none_or(|version| version < SSH_SIGNING) {
         eprintln!("skipped: git before 2.34 cannot sign with SSH");
         return None;
     }

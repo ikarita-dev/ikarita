@@ -3,7 +3,6 @@
 //! repository with no commit, and the time limit of a git call.
 
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
 use std::time::Duration;
 
 use ikarita::history::{AgeState, DescriptionAge, History};
@@ -172,15 +171,13 @@ fn a_git_call_that_does_not_stop_in_its_limit_gives_an_unknown_age() {
     fs::create_dir_all(&bin).expect("a folder");
     let script = bin.join("git");
     // `git log -L` never stops; each other call is the real git.
-    fs::write(
+    crate::executable::write_executable(
         &script,
         format!(
             "#!/bin/sh\nfor arg in \"$@\"; do case \"$arg\" in -L*) exec sleep 600;; esac; done\nexec '{}' \"$@\"\n",
             real.display()
         ),
-    )
-    .expect("a script");
-    fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).expect("a mode");
+    );
     let mut env = hist.env();
     let mut path = bin.into_os_string();
     path.push(":");

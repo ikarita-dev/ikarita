@@ -10,6 +10,10 @@
 #[path = "commands/harness.rs"]
 mod harness;
 
+#[allow(dead_code)]
+#[path = "commands/executable.rs"]
+mod executable;
+
 mod freshness {
     pub mod check_hooks;
     pub mod check_limits;

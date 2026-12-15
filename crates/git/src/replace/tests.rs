@@ -4,13 +4,12 @@
 
 use std::ffi::OsString;
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use ikarita_exec::{Call, Finished, find_program};
 
-use crate::tests::{Folder, env};
+use crate::tests::{Folder, env, write_executable};
 use crate::{Git, ReplaceError, Replaced};
 
 /// A run of a program in the folder, with the environment of the tests
@@ -287,8 +286,8 @@ fn an_author_that_git_cannot_write_again_stops_the_replacement() {
     }
 }
 
-/// Writes an executable script.
+/// Writes an executable script, with no "text file busy" when git runs
+/// it.
 pub(super) fn script(path: &Path, body: &str) {
-    fs::write(path, format!("#!/bin/sh\n{body}\n")).expect("a script");
-    fs::set_permissions(path, fs::Permissions::from_mode(0o755)).expect("a mode");
+    write_executable(path, &format!("#!/bin/sh\n{body}\n"));
 }
