@@ -23,5 +23,6 @@ mod freshness {
     pub mod picks;
     pub mod review;
     pub mod setup;
+    pub mod signed;
     pub mod support;
 }
