@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-git::history"
-description: "The calls of the git history for the change view (13a, 13b): the changes that are not committed, the ancestry of a look, a shallow clone, the author time of a commit, the hunks of a file against `HEAD`, the last change of the lines of a description, and the counts of the commits after it."
+description: "The calls of the git history for the change view (13a, 13b): the changes that are not committed, the looks that are ancestors of `HEAD` (`ancestry`), a shallow clone, the author time of a commit, the hunks of a file against `HEAD`, the last change of the lines of a description, and the counts of the commits after it."
 x-ikarita-format: "1"
 ---
 
@@ -15,10 +15,10 @@ x-ikarita-format: "1"
 ## What it does
 
 > The calls of the git history for the change view (13a, 13b): the
-> changes that are not committed, the ancestry of a look, a shallow
-> clone, the author time of a commit, the hunks of a file against `HEAD`,
-> the last change of the lines of a description, and the counts of the
-> commits after it.
+> changes that are not committed, the looks that are ancestors of
+> `HEAD` (`ancestry`), a shallow clone, the author time of a commit, the
+> hunks of a file against `HEAD`, the last change of the lines of a
+> description, and the counts of the commits after it.
 >
 > Each call runs in `top`, the root of the worktree (13a). Each path
 > that the tool gives is a literal path from that root, never an option
@@ -52,3 +52,20 @@ None at this level.
 ## Neighbours
 
 None at this level.
+
+## Inside
+
+This level has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph crate__ikarita_git__history ["module history"]
+    crate__ikarita_git__history__ancestry["module ancestry"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-git::history::ancestry`](history/ancestry.md) · The commits of a list that are ancestors of a commit (13a, "The default rule"), with at most three git calls whatever the length of the list (audit of M3, finding 5): · uses 0, used by 0

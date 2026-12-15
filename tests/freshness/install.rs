@@ -39,12 +39,12 @@ fn the_first_map_installs_four_scripts_and_the_merge_setting() {
     }
     // The driver: the tool from the `PATH`, else from the path of the
     // binary (`bin/ikarita`, the entry of the `PATH`), else the normal
-    // merge of git (11d).
+    // merge of git (11d); only the exits 0 and 1 of a tool are a result.
     let bin = fresh.repo.folder().join("bin/ikarita");
     assert_eq!(
         fresh.git(&["config", "--local", "merge.ikarita.driver"]),
         format!(
-            "if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P; elif [ -x '{0}' ]; then '{0}' merge-driver %O %A %B %P; else git merge-file -L current -L base -L other %A %O %B; fi\n",
+            "if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '{0}' ]; then '{0}' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B\n",
             bin.display()
         )
     );

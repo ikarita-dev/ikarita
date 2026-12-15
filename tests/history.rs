@@ -23,5 +23,6 @@ mod history {
     pub mod old_map;
     pub mod old_map_cache;
     pub mod point;
+    pub mod point_many;
     pub mod support;
 }

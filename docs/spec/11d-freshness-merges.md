@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: merges"
 description: "Specifies the merge driver of the map folder, what git does with the map folder when two branches both changed the map, the one case that still gives a conflict (D122), and the repair after a conflict."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:57:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:29:33+09:00" }
 ---
 
 This file specifies what happens to `docs/ikarita/` at a merge: the
@@ -61,7 +61,10 @@ file, and is not in the help (`10a`). With no `ikarita` on the `PATH`
 and none at the path of the setting, the driver command runs
 `git merge-file` itself: the normal merge, so no change is lost; map
 pages can then conflict (the repair below). An older `ikarita` without
-`merge-driver` exits with a usage error: a conflict, with no loss.
+`merge-driver` (0.1.0-alpha.1) exits with a usage error (exit 2) and
+does not touch the file: the driver command then goes to the binary of
+the setting, else to `git merge-file`, because only exit 0 or 1 of a
+tool is a result (`11b`, "The driver command"; audit of M3).
 
 The reasons for a driver command, and not one line of `.gitattributes`
 for each map file: the attributes of a merge come from the current

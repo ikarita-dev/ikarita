@@ -90,12 +90,41 @@ fn an_ancestor_a_commit_of_another_branch_and_a_missing_commit() {
     let second = commit(&repo, "a.rs", "2\n", 2_000);
     setup(&repo, &["checkout", "-q", "-b", "other", &first]);
     let other = commit(&repo, "b.rs", "b\n", 3_000);
+    setup(&repo, &["checkout", "-q", "--orphan", "alone"]);
+    let alone = commit(&repo, "c.rs", "c\n", 4_000);
     let git = git(&folder.0);
-    assert_eq!(git.is_ancestor(&repo, &first, &second), Ok(true));
-    assert_eq!(git.is_ancestor(&repo, &second, &second), Ok(true));
-    assert_eq!(git.is_ancestor(&repo, &other, &second), Ok(false));
     let missing = "0123456789abcdef0123456789abcdef01234567";
-    assert!(git.is_ancestor(&repo, missing, &second).is_err());
+    let tree = setup_output(&repo, &["rev-parse", &format!("{second}^{{tree}}")]);
+    let all = [&first, &second, &other, missing, tree.trim()];
+    let found = git
+        .ancestors_among(&repo, &all, &second)
+        .expect("the ancestors");
+    let mut found: Vec<String> = found.into_iter().collect();
+    found.sort();
+    let mut wanted = vec![first.clone(), second.clone()];
+    wanted.sort();
+    assert_eq!(found, wanted);
+    // No common ancestor (exit 1 of `merge-base`): the whole walk.
+    let found = git
+        .ancestors_among(&repo, &[&alone, &first], &second)
+        .expect("the ancestors");
+    assert!(found.len() == 1 && found.contains(&first), "{found:?}");
+    // An ancestor that the walk reaches only through another commit of
+    // the list, and a list with nothing that exists.
+    let found = git
+        .ancestors_among(&repo, &[&first, &other], &other)
+        .expect("the ancestors");
+    assert_eq!(found.len(), 2);
+    assert!(
+        git.ancestors_among(&repo, &[missing], &second)
+            .expect("none")
+            .is_empty()
+    );
+    assert!(
+        git.ancestors_among(&repo, &[], &second)
+            .expect("none")
+            .is_empty()
+    );
 }
 
 #[test]

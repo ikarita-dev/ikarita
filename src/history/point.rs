@@ -172,22 +172,30 @@ pub fn compared_point(
     let Some(head_commit) = head.clone() else {
         return Ok(nothing(None, Case::NoCommit));
     };
-    for look in read_looks(common).into_iter().rev() {
-        if look.commit == head_commit {
-            continue;
-        }
-        // Exit 1 (not an ancestor) and each other exit: the next look.
-        if git.is_ancestor(top, &look.commit, &head_commit) == Ok(true) {
-            let author_time = git.author_time(top, &look.commit).ok();
-            return Ok(ComparedPoint {
-                head,
-                case: Case::Look,
-                commit: Some(look.commit),
-                time: Some(look.time),
-                author_time,
-                since: None,
-            });
-        }
+    // The looks from the newest, without `HEAD`; their ancestors of
+    // `HEAD` with a fixed number of calls. A failure skips the looks.
+    let looks: Vec<_> = read_looks(common)
+        .into_iter()
+        .rev()
+        .filter(|look| look.commit != head_commit)
+        .collect();
+    let commits: Vec<&str> = looks.iter().map(|look| look.commit.as_str()).collect();
+    let ancestors = git
+        .ancestors_among(top, &commits, &head_commit)
+        .unwrap_or_default();
+    if let Some(look) = looks
+        .into_iter()
+        .find(|look| ancestors.contains(&look.commit))
+    {
+        let author_time = git.author_time(top, &look.commit).ok();
+        return Ok(ComparedPoint {
+            head,
+            case: Case::Look,
+            commit: Some(look.commit),
+            time: Some(look.time),
+            author_time,
+            since: None,
+        });
     }
     if let Some(parent) = git.revision(top, "HEAD^1^{commit}").map_err(git_error)? {
         let author_time = git.author_time(top, &parent).ok();

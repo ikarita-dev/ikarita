@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T13:37:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:29:07+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -44,7 +44,7 @@ example an editor). The exact text for `pre-commit`:
 
 ```sh
 #!/bin/sh
-# Written by ikarita (hook script 2). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 3). Do not edit: ikarita writes this file again.
 running="$(pwd -P):pre-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
@@ -53,11 +53,11 @@ kept="$(dirname "$0")/before-ikarita/pre-commit"
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
-if command -v ikarita >/dev/null 2>&1; then
-  ikarita hook pre-commit "$@" </dev/null || true
+if command -v ikarita >/dev/null 2>&1 && ikarita hook pre-commit "$@" </dev/null; then
+  :
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
   '/home/dev/.cargo/bin/ikarita' hook pre-commit "$@" </dev/null || true
-else
+elif ! command -v ikarita >/dev/null 2>&1; then
   echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
 fi
 exit 0
@@ -68,17 +68,17 @@ come after the lines of ikarita):
 
 ```sh
 #!/bin/sh
-# Written by ikarita (hook script 2). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 3). Do not edit: ikarita writes this file again.
 running="$(pwd -P):post-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
 export IKARITA_HOOK_RUNNING
 kept="$(dirname "$0")/before-ikarita/post-commit"
-if command -v ikarita >/dev/null 2>&1; then
-  ikarita hook post-commit "$@" </dev/null || true
+if command -v ikarita >/dev/null 2>&1 && ikarita hook post-commit "$@" </dev/null; then
+  :
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
   '/home/dev/.cargo/bin/ikarita' hook post-commit "$@" </dev/null || true
-else
+elif ! command -v ikarita >/dev/null 2>&1; then
   echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
 fi
 if [ -f "$kept" ] && [ -x "$kept" ]; then
@@ -106,6 +106,15 @@ exit 0
   that commit (tested). Git ignores the exit code of these two hooks, so
   the order does not change what git does.
 - The ikarita part never fails (D73).
+- **An older tool on the `PATH`.** `ikarita hook` always exits 0
+  (`10a`). So an `ikarita` of the `PATH` that exits with another code
+  did not run the hook: for example 0.1.0-alpha.1, which has no `hook`
+  and gives a usage error (exit 2). Then the script runs `<path>`, the
+  binary that wrote it, so the map stays current (tested; audit of M3).
+  The usage error of the older tool still shows: it tells the developer
+  to update it. With no `ikarita` on the `PATH` and none at `<path>`,
+  the script prints `hook-no-tool`; with only the older tool, its usage
+  error is the only line.
 - `IKARITA_HOOK_RUNNING` stops a loop: a hook manager that saved the
   ikarita script under a different name and runs it from its own hook
   gets an immediate exit 0 there (tested). Its value is the folder of the
@@ -122,7 +131,7 @@ The value of `merge.ikarita.driver` is one line for `sh`, which git runs
 for a file of `docs/ikarita/` that both branches changed (11d):
 
 ```sh
-if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P; elif [ -x '<path>' ]; then '<path>' merge-driver %O %A %B %P; else git merge-file -L current -L base -L other %A %O %B; fi
+if command -v ikarita >/dev/null 2>&1; then ikarita merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '<path>' ]; then '<path>' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B
 ```
 
 `<path>` is the path of the binary, as in the hook scripts. A path that
@@ -130,6 +139,20 @@ is not UTF-8, or that holds `%` (git expands it) or a line end, is left
 out (`''`): then only the `PATH` finds the tool. With no tool, the driver
 is the normal text merge of git, so a merge never loses a change: a map
 page can then conflict, and its repair is `ikarita map` (D122).
+
+`merge-driver` exits 0 (merged) or 1 (a conflict), and nothing else
+(`10a`, `11d`). So the driver command takes exit 0 or 1 of a tool as
+the result, and goes to the next way for each other exit: the `PATH`,
+then `<path>`, then `git merge-file`. An older tool with no
+`merge-driver` (0.1.0-alpha.1: a usage error, exit 2, the file not
+touched) thus gives the result of the binary that set the driver, or the
+normal text merge, and never a conflict only because of the older tool.
+A conflict of a working `merge-driver` is never merged again, so the
+file has one set of markers (tested; audit of M3). `merge-driver`
+prints nothing, so `2>/dev/null` hides only the usage error of an older
+tool. The driver value of an earlier version (with `elif`) is a value
+of the tool: it is written again with this text, and it is removed as
+the others when the hooks no longer call the tool (step 4).
 
 # When the tool touches the hooks
 
@@ -232,12 +255,14 @@ the lock).
      whose local value is different, with
      `git config --local <key> <value>`. A driver value for another
      `<path>` at which a file that the user can run exists is not
-     different (as the scripts, step 3.3).
+     different (as the scripts, step 3.3); a value of an earlier version
+     is.
    - **else** (also when no script could be written, or the lock or git
      failed before step 2): no key is set, and each key whose local value
      is a value that a version of ikarita set (the name above or
      `ikarita: keep this page; the hook makes the map again`; a driver of
-     "The driver command" for any `<path>`, or `true`) is removed with
+     "The driver command" for any `<path>`, the same text with `elif`
+     of an earlier version, or `true`) is removed with
      `git config --local --unset <key>`. A key with another value (a
      driver of the person) stays.
 
