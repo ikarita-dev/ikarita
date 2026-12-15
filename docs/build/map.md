@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:10:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:01:29+09:00" }
 ---
 
 ## Destination
@@ -96,6 +96,7 @@ steps, each one a ticket in `/build/tickets/`.
 - [Freshness](/build/tickets/14-freshness.md): the git hooks and their installation at the first `ikarita map`, `ikarita hook`, the CI job file, the replacement of a commit and the repair of a conflict; a hook never blocks a commit by mistake and never loses work.
 - [The skill](/build/tickets/15-skill.md): `ikarita skill` writes the skill for coding agents, safe against hostile files, links, races and file systems with no hard links. Milestone M2 is complete.
 - [The compared point and the age of a description](/build/tickets/16-compared-point-description-age.md): the looks, the compared point, the map of a commit with its cache, and the age of each description, as a library for `ikarita open`; no git setting of the person and no hostile file name changes what the tool reads.
+- [The interactive page and open](/build/tickets/17-interactive-page-and-open.md): `ikarita open` writes one page with the map, the three views, the tree, the card and the position, under a content policy, checked in Chromium, Firefox and WebKit. Milestone M3 is complete.
 
 ## Not yet specified
 
