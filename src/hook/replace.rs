@@ -163,6 +163,7 @@ fn replace(
         Err(error) => {
             let (commit, reason) = match error {
                 ReplaceError::Header { old, name } => (old, header_reason(&name)),
+                ReplaceError::Refused { old, reason } => (old, reason),
                 ReplaceError::Moved { old } => (old, "HEAD changed during the hook".to_owned()),
                 ReplaceError::Git { old, error } => (
                     old.unwrap_or_else(|| "HEAD".to_owned()),

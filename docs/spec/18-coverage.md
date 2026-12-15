@@ -1,14 +1,14 @@
 ---
 type: Spec
 title: "ikarita v0 spec — coverage of the decisions"
-description: "Gives, for each decision D1 to D159, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
+description: "Gives, for each decision D1 to D160, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:25:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:18:32+09:00" }
 ---
 
 This file is the last file of the spec (D105). It gives one row for each
-decision of the owner, D1 to D159. A row names the spec file and the
+decision of the owner, D1 to D160. A row names the spec file and the
 section that state the decision as a rule. When a later decision changes
 an earlier one, the row of the earlier one names the later one, and the
 spec follows the later one.
@@ -147,7 +147,7 @@ reviewer see that no decision is missing.
 | D117 | The description of a crate on the box | [02b](/spec/02b-part-content.md): Descriptions; [04b](/spec/04b-rust-modules.md): Descriptions; [12e](/spec/12e-page-card.md): The sections, in order |
 | D118 | A module written inside a file is a part | [02a](/spec/02a-parts.md): Kinds (what is not a part); [04b](/spec/04b-rust-modules.md): Modules |
 | D119 | At most 350 lines in a file of the code | [16a](/spec/16a-repository.md): The rules of the code; [01a](/spec/01a-overview.md): The rules that apply everywhere |
-| D120 | The hook replaces a merge commit | [11a](/spec/11a-freshness-hooks.md): The rule, The command `ikarita hook <event>`, Which git events give a right map |
+| D120 | The hook replaces a merge commit | [11a](/spec/11a-freshness-hooks.md): The rule, The command `ikarita hook <event>`, Which git events give a right map; [11e](/spec/11e-freshness-replace.md): the whole file |
 | D121 | `core.hooksPath`: no hook, a warning | [11b](/spec/11b-freshness-setup.md): Installing the hooks, The check of the hooks; [10d](/spec/10d-commands-output.md): The messages; [15](/spec/15-skill.md): The text of the skill |
 | D122 | The one conflict in `docs/ikarita/` | [11d](/spec/11d-freshness-merges.md): The cases, The repair after a conflict in the map folder; [09a](/spec/09a-committed-map.md): The folder |
 | D123 | The Mermaid limit | [09b](/spec/09b-committed-map-pictures.md): The limit of a picture |
@@ -187,6 +187,7 @@ reviewer see that no decision is missing.
 | D157 | A version can have a pre-release part; the order of SemVer 2.0 §11 | [11c](/spec/11c-freshness-ci.md): The versions; [16b](/spec/16b-tests-release.md): The release; [10d](/spec/10d-commands-output.md): `tool-older` |
 | D158 | The release publishes to crates.io with Trusted Publishing | [16b](/spec/16b-tests-release.md): The release (steps 4 and 8) |
 | D159 | The page of the crate on crates.io is `crates-io.md` | [16a](/spec/16a-repository.md): The tree of folders; [16b](/spec/16b-tests-release.md): The CI (`lint`), The release (step 8) |
+| D160 | A replaced commit copies the committer of the old commit | [11e](/spec/11e-freshness-replace.md): Replacing HEAD with a tree, The committer |
 
 # Decisions covered
 

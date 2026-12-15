@@ -76,7 +76,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [module `ikarita-git::index`](ikarita-git/~69ndex.md) · The calls on an index (11a, 11d): the fast path of the hook, the tree of an index, the paths that the tool adds, the unmerged paths, and the repair of the index after `git commit <paths>`. · uses 1, used by 0
-- [module `ikarita-git::replace`](ikarita-git/replace.md) · The replacement of `HEAD` with a tree (11a, "Replacing HEAD with a tree"; D120): the same parents, the same message byte for byte, the same author, and a signature again when the commit had one. · uses 1, used by 0
+- [module `ikarita-git::replace`](ikarita-git/replace.md) · The replacement of `HEAD` with a tree (11e; D120, D160): the same parents, the same message byte for byte, the same author and committer, and a signature again with the same key when the commit had one. · uses 1, used by 0
 - [module `ikarita-git::version`](ikarita-git/version.md) · The version of git (10a): the first three numbers after `git version `, and the oldest version that the tool needs. · uses 0, used by 0
 
 ### Row 3

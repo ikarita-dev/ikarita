@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — freshness: the hooks"
-description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120), the paths that the hook adds, the failures of a hook, and which git events give a right map."
+description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120, specified in 11e), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:16:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:24:58+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -107,7 +107,7 @@ folder of hooks (`core.hooksPath`) adds to its hooks. `<event>` is
 `pre-commit`, `pre-merge-commit`, `post-commit` or `post-merge`; the
 arguments of git follow it. It reads no standard input, uses no network
 and builds nothing (D59). It always exits 0 (D73). On success it prints
-on standard error only the line of a replaced commit (below), the
+on standard error only the line of a replaced commit (`11e`), the
 warning `foreign-file` and the note `version-raised` (`11c`). It does
 not install, repair or check hooks.
 
@@ -222,7 +222,8 @@ The replacement after one cherry-pick or one revert (D120):
    gives the bytes of `HEAD`), the real index gets the file of `HEAD`
    (`git update-index --cacheinfo`). Each other staged change stays
    (`11c`, "The CI job file in the index").
-2. `R` = `git reflog -1 --format=%gs HEAD`. Continue only when `R` starts
+2. `R` = `git reflog -1 --no-show-signature --format=%gs HEAD` (no
+   `log.*` setting changes it, `11e`). Continue only when `R` starts
    with `cherry-pick: ` or `revert: `, and none of
    `git rev-parse --git-path <name>` exists for `rebase-merge`,
    `rebase-apply` and `sequencer` (fact 7; a rebase is after v0, D107).
@@ -240,33 +241,13 @@ The replacement after one cherry-pick or one revert (D120):
 
 ## Replacing HEAD with a tree
 
-The tool uses plumbing, so that no other hook runs and the message stays
-the same byte for byte:
-
-1. `O` = `git rev-parse HEAD`. When `T` equals `git rev-parse HEAD^{tree}`,
-   stop: the map is already right.
-2. Read `git cat-file commit HEAD`. When it has a header other than
-   `tree`, `parent`, `author`, `committer` or `gpgsig…` (`commit-tree`
-   drops it, for example `encoding` or `mergetag`), stop with
-   `commit-not-replaced`, reason `it has a <name> header` (`an` before a
-   vowel). The message is the bytes after the first empty line.
-3. Run `git commit-tree <T> -p <parent>… -F <message file>`, with the
-   parents of `git rev-parse HEAD^@` in their order, with `-S` when the
-   commit has a `gpgsig` header (a signature again, D120), and with `GIT_AUTHOR_NAME`,
-   `GIT_AUTHOR_EMAIL` and `GIT_AUTHOR_DATE` from
-   `git log -1 --format=%an%x00%ae%x00%ad --date=raw HEAD`. `N` = its
-   output.
-4. `git update-ref -m "ikarita: add the map to the commit" HEAD <N> <O>`.
-   The old value makes the change safe against a second process.
-5. Print to standard error the note `commit-replaced` (D120):
-   `ikarita: the map was added to the commit <short O>; it is now <short N>.`
-
-The commit was made in this run and exists in no other place, so the
-replacement changes no shared history. No other hook saw it: in
-`post-commit` and `post-merge` the hook script runs ikarita before the
-kept hook of the repository ([Freshness: the setup](/spec/11b-freshness-setup.md),
-"The order"), so a note, a tag or a push of the kept hook is of the
-replaced commit `N`.
+[Freshness: replacing a commit](/spec/11e-freshness-replace.md)
+specifies it (D120, D160): the same parents, message, author and
+committer as the commit object, a signature again with the same key, a
+check that the new commit differs only in its tree and its signature,
+a reflog message that names the commit for an undo, and the note
+`commit-replaced`. When the check fails, the hook replaces nothing and
+prints `commit-not-replaced`.
 
 # Speed
 
@@ -346,7 +327,8 @@ the warning `foreign-file` of `10d`:
 | D59 | The rule; The command `ikarita hook <event>` |
 | D66 | The rule; The tree that each command reads |
 | D67 | The rule; The command; Which git events give a right map |
-| D120 | The rule; post-merge; post-commit; Replacing HEAD with a tree; Which git events give a right map |
+| D120 | The rule; post-merge; post-commit; Replacing HEAD with a tree (`11e`); Which git events give a right map |
+| D160 | Replacing HEAD with a tree (`11e`) |
 | D121 | The rule; Which git events give a right map |
 | D122 | The paths that ikarita adds (the repair of [Freshness: merges](/spec/11d-freshness-merges.md)) |
 | D68 | The rule; Which git events give a right map |
@@ -358,6 +340,7 @@ the warning `foreign-file` of `10d`:
 - [Freshness: the setup](/spec/11b-freshness-setup.md)
 - [Freshness: the CI job and the versions](/spec/11c-freshness-ci.md)
 - [Freshness: merges](/spec/11d-freshness-merges.md)
+- [Freshness: replacing a commit](/spec/11e-freshness-replace.md)
 - [The committed map](/spec/09a-committed-map.md)
 - [The reader boundary](/spec/03a-reader-boundary.md)
 - [The command runner](/spec/03e-command-runner.md)
