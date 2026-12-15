@@ -2,7 +2,8 @@
 //! changes that are not committed, the looks that are ancestors of
 //! `HEAD` (`ancestry`), a shallow clone, the author time of a commit, the
 //! hunks of a file against `HEAD`, the last change of the lines of a
-//! description, and the counts of the commits after it.
+//! description, the counts of the commits after it, and the reads of the
+//! links to the code (`links`).
 //!
 //! Each call runs in `top`, the root of the worktree (13a). Each path
 //! that the tool gives is a literal path from that root, never an option
@@ -27,6 +28,9 @@ use std::path::Path;
 use super::{Git, GitError, succeeded};
 
 mod ancestry;
+mod links;
+#[cfg(test)]
+mod links_tests;
 
 /// The lines `first` to `last` (from 1, both included) of a file, from
 /// the root of the worktree.

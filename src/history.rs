@@ -8,12 +8,15 @@
 //! - `old_map`: the map of the compared commit, from its exported tree or
 //!   from the cache (13a);
 //! - `ages`: the age of each description (13b);
+//! - `code_links` and `committer_time`: the links to the code (12e) and
+//!   the date of `HEAD` (14a);
 //! - `remove_old_folders`: the cleanup of the temporary folders (13a).
 //!
 //! `open` reads the history only through this module; `map`, `check` and
 //! the hook never read it (D69).
 
 mod ages;
+mod links;
 pub mod looks;
 mod map_cache;
 mod old_map;
