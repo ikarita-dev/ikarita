@@ -29,7 +29,7 @@ None at this level.
 
 - [module `ikarita-core::describe`](describe.md) · approximate · `use` line · [`crates/core/src/describe.rs:7`](../../../../crates/core/src/describe.rs#L7)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

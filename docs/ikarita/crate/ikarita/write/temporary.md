@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::write::temporary"
-description: "A temporary file of the tool outside the map folder (the skill, 15): written and synced, then given its path by a hard link that never replaces a file, or by a rename."
+description: "A temporary file of the tool outside the map folder (the skill, 15; the page of `open`, 10c): written and synced, then given its path by a hard link that never replaces a file, or by a rename."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,8 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> A temporary file of the tool outside the map folder (the skill, 15):
+> A temporary file of the tool outside the map folder (the skill, 15;
+> the page of `open`, 10c):
 > written and synced, then given its path by a hard link that never
 > replaces a file, or by a rename. A signal deletes it.
 

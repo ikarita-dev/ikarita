@@ -74,3 +74,15 @@ pub fn too_many(command: &str, word: &str) -> ErrorMessage {
         Vec::new(),
     )
 }
+
+/// `usage`: one argument too many, for a command that takes one position
+/// (`open`, `share`).
+#[must_use]
+pub fn too_many_positions(command: &str, word: &str) -> ErrorMessage {
+    ErrorMessage::new(
+        "usage",
+        &format!("\"{NAME} {command}\" takes one position and got '{word}'"),
+        &format!("Put a position in single quotes. Run \"{NAME} {command} --help\"."),
+        Vec::new(),
+    )
+}

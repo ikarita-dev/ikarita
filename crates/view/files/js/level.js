@@ -1,0 +1,119 @@
+// The drawing of one level (12b): the SVG with the group of the lines and
+// the group of the boxes, from the places that the tool calculated. The
+// page calculates no place and no route (D91).
+
+// The key of a line: its two ends.
+function lineKey(from, to) {
+  return `${from}\n${to}`;
+}
+
+// The lines of one line of the level, with its look.
+function lineGroup(place, line, parts) {
+  const from = parts.get(place.from);
+  const to = parts.get(place.to);
+  const exact = line ? line.exact : true;
+  let title = `${from ? from.label : place.from} uses ${to ? to.label : place.to}`
+    + ` — ${exact ? 'exact' : 'approximate'}`;
+  const how = line ? foundWords(line).split('`').join('') : '';
+  if (how) title += `, ${how}`;
+  return svgElement('g', {
+    class: exact ? 'line' : 'line approximate',
+    'data-from': place.from,
+    'data-to': place.to,
+  }, [
+    svgElement('title', {}, title),
+    svgElement('path', { class: 'hit', d: place.path }),
+    svgElement('path', { class: 'path', d: place.path }),
+    svgElement('path', { class: 'head', d: arrowHead(place.arrow) }),
+  ]);
+}
+
+// Draws the level in the SVG. `view` gives: the level ({ places, data }),
+// the parts by name, the levels by open part, and the action `open`.
+// The structure view shows each box and line that is not only for the
+// change view (12b, "The SVG").
+function drawLevel(svg, view, entering) {
+  const { level, parts, levels } = view;
+  const { places, data } = level;
+  const linesData = new Map(data.lines.map((line) => [lineKey(line.from, line.to), line]));
+  const lines = svgElement('g', { class: 'lines' });
+  for (const place of places.lines) {
+    if (place.removed) continue;
+    lines.appendChild(lineGroup(place, linesData.get(lineKey(place.from, place.to)), parts));
+  }
+  const shown = places.boxes.filter((place) => !place.changeOnly);
+  const inFrame = shown.filter((place) => place.band === 'code' || place.band === 'store').length;
+  const items = shown.map((place) => ({ place, open: false }));
+  if (places.openPart) items.push({ place: places.openPart, open: true });
+  items.sort((a, b) => a.place.y - b.place.y || a.place.x - b.place.x);
+  const boxes = svgElement('g', { class: 'boxes' });
+  for (const { place, open } of items) {
+    const part = parts.get(place.part);
+    if (!part) continue;
+    const inner = levels.get(place.part);
+    const look = {
+      outside: !open && (place.band === 'uses-level' || place.band === 'used-by-level'),
+      openCount: open ? inFrame : null,
+      insideCount: !open && inner ? inner.data.facts.parts : 0,
+      open: () => view.open(place.part),
+      frame: null,
+    };
+    if (open && places.frame) {
+      const frame = places.frame;
+      look.frame = svgElement('rect', {
+        class: 'frame',
+        x: frame.x - place.x,
+        y: frame.y - place.y,
+        width: frame.width,
+        height: frame.heightNow,
+      });
+    }
+    const group = boxGroup(place, part, look);
+    if (!open && look.insideCount > 0) {
+      group.addEventListener('dblclick', () => view.open(place.part));
+    }
+    boxes.appendChild(group);
+  }
+  if (entering) {
+    lines.classList.add('entering');
+    boxes.classList.add('entering');
+  }
+  svg.setAttribute('class', 'map view-structure');
+  svg.replaceChildren(lines, boxes);
+}
+
+// The boxes and the lines of a part on the drawing.
+function boxesOf(svg, name) {
+  return [...svg.querySelectorAll('.box')].filter((box) => box.dataset.part === name);
+}
+
+function linesOf(svg, name) {
+  return [...svg.querySelectorAll('.line')]
+    .filter((line) => line.dataset.from === name || line.dataset.to === name);
+}
+
+// Draws the lines last, so that they are above the other lines; the boxes
+// stay above each line.
+function raiseLines(lines) {
+  for (const line of lines) line.parentNode.appendChild(line);
+}
+
+// The look "under the pointer" of a part and of its lines (12b, D94).
+function lightPart(svg, name, on) {
+  for (const box of boxesOf(svg, name)) box.classList.toggle('lit', on);
+  const lines = linesOf(svg, name);
+  for (const line of lines) line.classList.toggle('lit', on);
+  if (on) raiseLines(lines);
+}
+
+// The look of the selected part and of its lines (12b).
+function showSelection(svg, name) {
+  for (const box of svg.querySelectorAll('.box')) {
+    const chosen = box.dataset.part === name;
+    box.classList.toggle('selected', chosen);
+    box.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+  }
+  const chosen = name === null ? [] : linesOf(svg, name);
+  for (const line of svg.querySelectorAll('.line')) line.classList.toggle('chosen', chosen.includes(line));
+  raiseLines(chosen);
+}

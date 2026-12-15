@@ -24,19 +24,19 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 2 relations of parts inside · [`src/cli.rs:12`](../../../../src/cli.rs#L12)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 3 relations of parts inside · [`src/cli.rs:14`](../../../../src/cli.rs#L14)
-- [module `ikarita::errors`](errors.md) · approximate · `use` line, and 1 relation of a part inside · [`src/cli.rs:15`](../../../../src/cli.rs#L15)
-- [module `ikarita::hook`](hook.md) · approximate · `use` line · [`src/cli.rs:16`](../../../../src/cli.rs#L16)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 4 relations of parts inside · [`src/cli.rs:15`](../../../../src/cli.rs#L15)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line, and 1 relation of a part inside · [`src/cli.rs:16`](../../../../src/cli.rs#L16)
+- [module `ikarita::hook`](hook.md) · approximate · `use` line · [`src/cli.rs:17`](../../../../src/cli.rs#L17)
 - [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
-- [module `ikarita::output`](output.md) · approximate · `use` line, path in the code · [`src/cli.rs:17`](../../../../src/cli.rs#L17)
+- [module `ikarita::output`](output.md) · approximate · `use` line, path in the code · [`src/cli.rs:18`](../../../../src/cli.rs#L18)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:222`](../../../../src/commands/map.rs#L222)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

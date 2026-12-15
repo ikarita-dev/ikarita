@@ -29,11 +29,11 @@ None at this level.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/skill.rs:15`](../../../../src/commands/skill.rs#L15)
+- [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/open/result.rs:11`](../../../../src/commands/open/result.rs#L11)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/errors.rs:8`](../../../../src/errors.rs#L8)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:14`](../../../../src/output.rs#L14)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 11 more parts, through the parts above.
 
 ## Neighbours
 
