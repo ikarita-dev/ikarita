@@ -30,7 +30,7 @@ None at this level.
 
 - [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line · [`crates/reader-go/src/parse.rs:7`](../../../../crates/reader-go/src/parse.rs#L7)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

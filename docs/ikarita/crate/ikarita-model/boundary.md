@@ -31,9 +31,10 @@ None.
 ## Uses
 
 - [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/boundary.rs:15`](../../../../crates/model/src/boundary.rs#L15)
-- [module `ikarita-model::runner`](runner.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:16`](../../../../crates/model/src/boundary.rs#L16)
-- [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/boundary.rs:17`](../../../../crates/model/src/boundary.rs#L17)
-- [module `ikarita-model::values`](values.md) · approximate · `use` line · [`crates/model/src/boundary.rs:18`](../../../../crates/model/src/boundary.rs#L18)
+- [module `ikarita-model::parse`](parse.md) · approximate · `use` line · [`crates/model/src/boundary.rs:16`](../../../../crates/model/src/boundary.rs#L16)
+- [module `ikarita-model::runner`](runner.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:17`](../../../../crates/model/src/boundary.rs#L17)
+- [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/boundary.rs:18`](../../../../crates/model/src/boundary.rs#L18)
+- [module `ikarita-model::values`](values.md) · approximate · `use` line · [`crates/model/src/boundary.rs:19`](../../../../crates/model/src/boundary.rs#L19)
 
 Indirect: 1 more part, through the parts above.
 
@@ -47,10 +48,12 @@ None at this level.
 flowchart TB
   crate__ikarita_model__boundary["module boundary"]:::this
   crate__ikarita_model__map["module map"]
+  crate__ikarita_model__parse["module parse"]
   crate__ikarita_model__runner["module runner"]
   crate__ikarita_model__stable_Uname["module stable_name"]
   crate__ikarita_model__values["module values"]
   crate__ikarita_model__boundary -.-> crate__ikarita_model__map
+  crate__ikarita_model__boundary -.-> crate__ikarita_model__parse
   crate__ikarita_model__boundary -.-> crate__ikarita_model__runner
   crate__ikarita_model__boundary -.-> crate__ikarita_model__stable_Uname
   crate__ikarita_model__boundary -.-> crate__ikarita_model__values

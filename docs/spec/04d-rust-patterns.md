@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: entry-point patterns"
 description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:51:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
 ---
 
 This file is the fourth of four files on the Rust reader. It specifies the
@@ -292,18 +292,21 @@ case" is given one time for each place.
 | each case | `Axum routes or prefixes that are not a string literal` | the call |
 | each case | `Axum routes with a method router that the map cannot read` | the call |
 | each case | `clap subcommands that the map does not find` | the field |
+| each case | `Rust files with paths over the limit of the map` | the file |
 
 - "A crate uses X" means that a crate has a normal dependency on X.
 - The place of a `mod` item, a call or a field is its file and the line of
   its first token after the attributes: the word `mod`, the name of the
   method of the call (`route`, `nest`, `d1`), or the name of the field.
-  The place of a `Cargo.toml` has a null line.
+  The place of a `Cargo.toml` and of a file has a null line. The budget of
+  paths is in [the relations](/spec/04c-rust-relations.md).
 - For each Rust file that `syn` cannot parse, except a test file, the
   reader also gives the entry `files with a syntax error` of
   [the content of a part](/spec/02b-part-content.md), with the place of
   the file and a null line (see
   [the modules](/spec/04b-rust-modules.md)). For each file that a limit
-  refuses (its size, its tokens or its depth), except a test file, it
+  refuses (its size, its tokens, its depth, or a parse child that
+  stopped on it), except a test file, it
   gives instead the entry `files too large or too deeply nested to read`, with the place of the file and a null
   line.
 
@@ -317,6 +320,7 @@ case" is given one time for each place.
 | D106 | Entry points and pages; UTCP |
 | D111 | Entry points and pages (the interface types `worker` and `desktop`) |
 | D129 | Worker handlers |
+| D163 | What the Rust reader did not look for (the budget of paths; a file whose parse child stopped) |
 
 # Related
 

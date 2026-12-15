@@ -30,8 +30,16 @@ None at this level.
 
 ## Used by
 
-None at this level.
+- [module `ikarita-reader-go::child`](child.md) · approximate · `use` line · [`crates/reader-go/src/child.rs:21`](../../../../crates/reader-go/src/child.rs#L21)
+
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 
-None at this level.
+```mermaid
+flowchart TB
+  crate__ikarita_reader_go__child["module child"]
+  crate__ikarita_reader_go__stack["module stack"]:::this
+  crate__ikarita_reader_go__child -.-> crate__ikarita_reader_go__stack
+  classDef this stroke-width:3px
+```

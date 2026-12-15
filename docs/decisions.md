@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T18:55:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -173,9 +173,18 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D160 | 2026-12-15 | **A replaced commit copies the committer of the commit that it replaces**: the hook gives `git commit-tree` the committer name, e-mail and date of the old commit, as it gives the author. So the new commit differs from the old one only in its tree and its signature, and the result does not depend on how long the map takes or on an identity of the hook. When git cannot write the commit again in that way, the hook does not replace it. This completes D120. |
 | D161 | 2026-12-15 | **A build from source is not a release build.** The build script of the package `ikarita` marks a release build when the folder of the package has `Cargo.toml.orig` (cargo writes it into each package; git never tracks it, `cargo xtask mark`) or when `IKARITA_RELEASE_VERSION` is the version of the package (the release workflow). A build from source writes no CI job file, never raises the version of a map, and gives a new map its version with the build part `+source`. The first release build that runs on a map with that mark gives it its own version and writes the CI job file as the first map does, when no file has its path. The tests make the binary act as a release build with `IKARITA_TEST_RELEASE_BUILD=1`. |
 | D162 | 2026-12-15 | **The limits of the page are set again after the full page exists (slice 17c)**: the page of `example-fleet` is at most 450 KB and the script (the style and the script together, as 12g measures them, with no minification) at most 150 KB; the speed limits do not change. The fields that the page never reads are removed from the snapshot (14a, "The map data in the snapshot"). |
+| D163 | 2026-12-15 | **The parse in a child process is step 22 of the build**, after step 18 and before step 19 (the share service): it amends D152, so the build order has 22 steps. **A budget of paths for each Rust file** (issue 02, option 3): over the budget, the reader keeps no more paths of that file, and the map gets an entry that says so, as for the budget of the patterns; the child process is the last safety. **When a child stops** (a crash, a stack overflow, its memory or time limit), only the files that it was parsing are lost: they get the entry `files too large or too deeply nested to read`, and the map goes on; the run never stops for one hostile file. |
 
 # Notes
 
+- D163 is a decision of the lead on 2026-12-15, under the delegation of
+  the owner, to settle issues 01 and 02 before step 19. The lead chose
+  option 3 of issue 02 (a budget and the child process) from three
+  options (a budget only; the child process only, where one hostile file
+  stops the whole map; both). The worker of step 22 chose the design
+  within it: the budget is 10 000 code facts for each file
+  ([The Rust reader: relations](/spec/04c-rust-relations.md)), and the
+  parse child is in [the command runner](/spec/03e-command-runner.md).
 - D162 is a decision of the owner on 2026-12-15, after slice 17c of step
   17: with the full page, the style and the script were 118 KB and the
   page of `example-fleet` 407602 bytes, over the limit of 400 KB of 12g.

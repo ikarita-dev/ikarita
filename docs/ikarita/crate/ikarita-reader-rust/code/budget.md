@@ -1,0 +1,37 @@
+---
+type: Part
+title: "module ikarita-reader-rust::code::budget"
+description: "The budget of paths of one file (04c, \"The budget of paths\"): the reader keeps at most `PATHS` code facts of one file, over all its scopes."
+x-ikarita-format: "1"
+---
+
+[Map](../../../README.md) › [crate `ikarita-reader-rust`](../../ikarita-reader-rust.md) › [module `ikarita-reader-rust::code`](../code.md) › module `ikarita-reader-rust::code::budget`
+
+# module `ikarita-reader-rust::code::budget`
+
+- Kind: module
+- Code: [`crates/reader-rust/src/code/budget.rs`](../../../../../crates/reader-rust/src/code/budget.rs)
+
+## What it does
+
+> The budget of paths of one file (04c, "The budget of paths"): the
+> reader keeps at most `PATHS` code facts of one file, over all its
+> scopes. A hostile file with very many different paths then keeps a
+> small, fixed part of them, and the map says that the file is not
+> complete (D163).
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+None at this level.
+
+## Used by
+
+None at this level.
+
+## Neighbours
+
+None at this level.

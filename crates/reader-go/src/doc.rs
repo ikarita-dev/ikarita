@@ -14,7 +14,7 @@ pub(crate) struct Comment<'a> {
 /// The doc comment of one file: its text, the line of the first comment
 /// line whose text it keeps and the line of the last one (not a directive,
 /// not an empty line, not a line with only `/*`).
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct FileDoc {
     pub text: String,
     pub first_line: u32,

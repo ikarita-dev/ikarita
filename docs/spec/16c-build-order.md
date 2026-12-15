@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the build order"
 description: "Gives the order in which an agent builds ikarita v0, as steps that can become tickets: for each step the spec files that it implements, what it needs first, its acceptance criteria and the checks that a machine can run."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:02:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
 ---
 
 This file is the third of four files on the repository of ikarita. It
@@ -47,6 +47,10 @@ and the suites of tests are in
   does not exist ([Example repositories](/spec/03b-example-repositories.md)).
 
 # The steps
+
+There are 22 steps (D152, D163). Step 22 was added after the others were
+numbered, so it keeps its number and comes after step 18 and before step
+19 in the order of the work.
 
 ## 1. The workspace
 
@@ -279,11 +283,28 @@ and the suites of tests are in
   in the browser through the test page of the lock of the view crate;
   the other tests of `14d`.
 
+## 22. The parse in a child process
+
+- **Spec files:** `03e` (the parse child), `04b` (the parse child, the
+  memory of the reader, the stack), `04c` (the budget of paths), `05a`
+  (the parse child), `03a` (the boundary).
+- **Needs:** 5, 6, 7, 9 (the readers and their patterns). It comes
+  before step 19.
+- **Checks:** the tests of the parse child in `ikarita-exec` (a child
+  that serves many requests, ends after its work, stops one or two
+  times, passes its time limit, does not read a large request, has
+  another version); the requests and replies of each reader through a
+  channel and in its process; the budget of paths; the tests of the
+  commands with a child that stops on a Rust file and on a Go file, and
+  on Linux at the memory limit; the measures of the memory and the time
+  of `map` before and after, on this repository and on hostile files
+  (the ticket of the step records them).
+
 ## 19. The share service
 
 - **Spec files:** `14b`, `14e`, `14f`, `16a` (the service,
   `cargo xtask view`).
-- **Needs:** 18.
+- **Needs:** 18, 22.
 - **Checks:** the job `service` with the tests of `14b` and `14f`; the
   tests of `14e` in the job `browser`; the job `view`.
 
@@ -317,6 +338,7 @@ and the suites of tests are in
 | D151 | Step 13 (ikarita maps its own repository) |
 | D84 | Step 19 (the job `view`) |
 | D152 | The introduction; The steps |
+| D163 | The steps (step 22, before step 19) |
 
 # Related
 

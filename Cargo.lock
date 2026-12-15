@@ -240,6 +240,7 @@ name = "ikarita-reader-go"
 version = "0.1.0-alpha.2"
 dependencies = [
  "ikarita-model",
+ "serde",
  "serde_json",
  "tree-sitter",
  "tree-sitter-go",

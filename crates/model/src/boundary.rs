@@ -13,6 +13,7 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 
 use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span, Text};
+use crate::parse::ParseServer;
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
 use crate::values::{FactKind, Kind, Output, ReaderId, SharedNameType, StoreKind};
@@ -34,6 +35,13 @@ pub trait Reader: Send + Sync {
     ///
     /// An error that stops the tool (03a).
     fn read(&self, tree: &Tree, run: &dyn CommandRunner) -> Result<Facts, ReaderError>;
+
+    /// The side of the reader in a parse child (03e, "The parse child"):
+    /// the tool starts itself as a child and serves the requests of the
+    /// reader with it. `None` for a reader that parses no file.
+    fn parse_server(&self) -> Option<Box<dyn ParseServer>> {
+        None
+    }
 }
 
 /// One tree for the readers: its absolute root folder and its files,

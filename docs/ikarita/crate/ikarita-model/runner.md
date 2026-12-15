@@ -25,14 +25,15 @@ None.
 ## Uses
 
 - [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/runner.rs:5`](../../../../crates/model/src/runner.rs#L5)
-- [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/runner.rs:6`](../../../../crates/model/src/runner.rs#L6)
-- [module `ikarita-model::values`](values.md) · approximate · `use` line · [`crates/model/src/runner.rs:7`](../../../../crates/model/src/runner.rs#L7)
+- [module `ikarita-model::parse`](parse.md) · approximate · `use` line · [`crates/model/src/runner.rs:6`](../../../../crates/model/src/runner.rs#L6)
+- [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/runner.rs:7`](../../../../crates/model/src/runner.rs#L7)
+- [module `ikarita-model::values`](values.md) · approximate · `use` line · [`crates/model/src/runner.rs:8`](../../../../crates/model/src/runner.rs#L8)
 
 Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:16`](../../../../crates/model/src/boundary.rs#L16)
+- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:17`](../../../../crates/model/src/boundary.rs#L17)
 - [module `ikarita-model::stack`](stack.md) · approximate · `use` line, path in the code · [`crates/model/src/stack.rs:5`](../../../../crates/model/src/stack.rs#L5)
 
 ## Neighbours
@@ -41,12 +42,14 @@ Indirect: 1 more part, through the parts above.
 flowchart TB
   crate__ikarita_model__boundary["module boundary"]
   crate__ikarita_model__map["module map"]
+  crate__ikarita_model__parse["module parse"]
   crate__ikarita_model__runner["module runner"]:::this
   crate__ikarita_model__stable_Uname["module stable_name"]
   crate__ikarita_model__stack["module stack"]
   crate__ikarita_model__values["module values"]
   crate__ikarita_model__boundary -.-> crate__ikarita_model__runner
   crate__ikarita_model__runner -.-> crate__ikarita_model__map
+  crate__ikarita_model__runner -.-> crate__ikarita_model__parse
   crate__ikarita_model__runner -.-> crate__ikarita_model__stable_Uname
   crate__ikarita_model__runner -.-> crate__ikarita_model__values
   crate__ikarita_model__stack -.-> crate__ikarita_model__runner

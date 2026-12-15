@@ -4,10 +4,10 @@ title: "The share service"
 description: "Builds the share service on Cloudflare Workers with R2, and the shared page."
 x-wayfinder-type: task
 x-wayfinder-status: open
-x-wayfinder-blocked-by: ["18"]
+x-wayfinder-blocked-by: ["18", "22"]
 x-ikarita-milestone: "M4"
 tags: [ikarita, build, m4]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-14T21:03:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
 ---
 
 ## Question
@@ -28,13 +28,7 @@ milestone M4 of [the build map](/build/map.md).
 ## Blocked by
 
 - [The lock](/build/tickets/18-lock.md)
-
-## Open issues to settle first
-
-Not tickets, so not in `x-wayfinder-blocked-by`. The lead takes each one to the owner before this step starts.
-
-- [The parse in a child process (D156)](/issues/01-parse-in-a-child-process.md)
-- [Many different paths in a hostile file make the facts add up](/issues/02-many-paths-in-a-hostile-file.md)
+- [The parse in a child process](/build/tickets/22-parse-in-a-child-process.md)
 
 ## Acceptance
 

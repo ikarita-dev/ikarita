@@ -6,6 +6,17 @@ use std::io::IsTerminal;
 use std::os::fd::AsFd;
 
 fn main() {
+    let version = env!("CARGO_PKG_VERSION");
+    let args: Vec<_> = std::env::args_os().skip(1).collect();
+    let test = std::env::var_os(ikarita_exec::test_variable());
+    // The tool started as its own parse child (03e).
+    let child_test = test.as_ref().and_then(|value| value.to_str());
+    if let Some(code) = ikarita::parse_child::serve_when_child(&args, version, child_test) {
+        std::process::exit(code);
+    }
+    if let Ok(program) = std::env::current_exe() {
+        ikarita::parse_child::turn_on(program, version, test);
+    }
     ikarita::quiet_panics();
     ikarita::stop_on_signals();
     let folder = std::env::current_dir().unwrap_or_default();
@@ -19,10 +30,10 @@ fn main() {
     let out_terminal = stdout.is_terminal();
     let err_terminal = stderr.is_terminal();
     let code = ikarita::cli::run(ikarita::cli::Context {
-        args: std::env::args_os().skip(1).collect(),
+        args,
         folder,
         env: std::env::vars_os().collect(),
-        version: env!("CARGO_PKG_VERSION").to_owned(),
+        version: version.to_owned(),
         // Set by `build.rs` for a build of the published package or of
         // the release workflow (11c, "The builds").
         release: cfg!(release_build),

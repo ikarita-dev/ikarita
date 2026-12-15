@@ -8,12 +8,15 @@
 mod arguments;
 mod call;
 mod channel;
+mod child;
 mod language;
 mod launch;
 mod regular;
 mod strip;
 
 pub use call::{Call, CallError, Finished, find_program, kill_children_and};
+pub use child::serve::{MEMORY, serve};
+pub use child::{CHILD_ARGUMENT, ChildProgram, PROTOCOL, ParseChild, first_line, test_variable};
 pub use language::{LIMIT, LanguageRunner, ROOT_NOT_UTF8, missing_toolchain};
 pub use launch::{Launched, launch};
 pub use regular::read_regular;

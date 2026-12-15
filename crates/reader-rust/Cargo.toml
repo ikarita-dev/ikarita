@@ -10,7 +10,9 @@ repository.workspace = true
 [dependencies]
 ikarita-model = { path = "../model", version = "=0.1.0-alpha.2" }
 proc-macro2 = { version = "1.0.107", default-features = false, features = ["span-locations"] }
-serde = { version = "1.0.230", features = ["derive"] }
-serde_json = "1.0.157"
+serde = { version = "1.0.230", features = ["derive", "rc"] }
+# The facts of a file of deeply nested modules are a deep reply of the
+# parse child (03e, 04b): its depth has no limit of the library.
+serde_json = { version = "1.0.157", features = ["unbounded_depth"] }
 syn = { version = "3.0.10", default-features = false, features = ["full", "parsing", "visit", "visit-mut"] }
 toml_edit = { version = "0.25.21", default-features = false, features = ["parse"] }

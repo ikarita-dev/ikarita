@@ -1,18 +1,35 @@
 ---
 type: Issue
 title: "Many different paths in a hostile file make the facts add up"
-description: "A hostile Rust file with a very large number of different paths makes the reader keep one fact for each path, so the memory grows with the input. Settle it in milestone M4, with the parse in a child process."
-x-ikarita-issue-status: open
+description: "A hostile Rust file with a very large number of different paths made the reader keep one fact for each path. Settled with option 3: a budget of paths for each file and the child process (D163, ticket 22). Closed on 2026-12-15."
+x-ikarita-issue-status: closed
 x-ikarita-milestone: "M4"
 tags: [ikarita, issue, m4, readers, memory]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-14T21:03:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
 ---
 
 A leftover of the second verification of the audit of milestone M1.
-**Settle it in milestone M4, together with
-[the parse in a child process](/issues/01-parse-in-a-child-process.md).**
+**Closed on 2026-12-15 by D163 and
+[ticket 22](/build/tickets/22-parse-in-a-child-process.md)**, with
+option 3 below. It is kept here so that nobody opens it again.
 
-## What happens
+## How it is settled
+
+- The reader keeps at most 10 000 code facts of one file (its different
+  paths, its different `use` paths with their alias, its binding calls).
+  Over the budget it keeps no more, and the map gets the entry `Rust
+  files with paths over the limit of the map` for the file
+  ([the relations](/spec/04c-rust-relations.md), "The budget of paths").
+  The largest real file of 55 131 files of public crates has 3 120.
+- The parse child is the last safety
+  ([the parse in a child process](/issues/01-parse-in-a-child-process.md)).
+
+Measured again on 2026-12-15 on macOS 27.2 (Apple silicon), with eight
+files of 3 MB, each with 300 000 different paths (the generator of the
+first measure is not in the repository): before, 2 758 MB; after, 538 MB
+at the peak (one child) and 19 MB in the tool.
+
+## What happened
 
 The Rust reader keeps each different path of a scope one time. That is
 correct for normal code. A hostile file can hold a very large number of

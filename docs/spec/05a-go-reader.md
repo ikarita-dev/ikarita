@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: files, go, Go modules and Go packages
 description: "How the Go reader of ikarita v0 finds the Go modules, runs the go command, makes the Go module and Go package parts, gives the files of each part, and keeps its facts the same on each computer."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:39:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
 ---
 
 This file is the first of three files on the Go reader. It specifies how
@@ -40,7 +40,8 @@ core joins, sorts and draws (D76).
   of that grammar (`import_spec`, `call_expression`, `composite_literal`,
   …).
 - A parse is a parse only: no type-check (D25).
-- The reader parses the files and runs the patterns on a thread with a
+- The reader parses the files and runs the patterns in its parse child
+  (see "The parse child"), on a thread with a
   stack of 256 MiB of virtual memory (see also "The memory of the
   reader"). tree-sitter parses with a stack of
   its own, and the reader walks a tree with a cursor, not by recursion, so
@@ -291,7 +292,8 @@ A built file that does not parse (see the reader boundary):
 2. gives no relation, no tag, no entry point and no description;
 3. gives the entry `files with a syntax error` with the place of the file
    and a null line (D46); a file that a limit refuses (larger than 8 MiB,
-   or more than 2 000 000 tokens) may be valid Go, so it gives instead the
+   or more than 2 000 000 tokens, or a file that stops its parse child:
+   see "The parse child") may be valid Go, so it gives instead the
    entry `files too large or too deeply nested to read`, with the place of the file and a null line.
 
 A package whose built files all do not parse is still a part, with no
@@ -322,10 +324,49 @@ package:
   kept tree is dropped after its visit in the second sweep.
 
 So the peak memory is about the kept trees plus one file: at most about
-1.5 times the memory of the largest file, for any number of files. Tests
+1.5 times the memory of the largest file, for any number of files. This
+memory is in the parse child (next section), which gives it back when
+it ends; the reader itself keeps only the facts of each package. Tests
 check the budget of the kept trees, and how many times the sweeps parse
 a file. Real packages stay inside the budget, so each of their files is
 parsed one time.
+
+# The parse child
+
+The reader parses the Go files and runs the patterns in its parse child
+([the command runner](/spec/03e-command-runner.md), "The parse child";
+D156, D163), one request for each Go package with at least one built
+file, in the order of the packages:
+
+- **The request** is `{"name": <the Name of the package>, "files":
+  [[<path>, <refused>], …]}`: the built files in their order, each with
+  true when the reader already counts it as refused (below). The time
+  limit of the request is 60 seconds for each file that is not refused.
+- **The child** reads and parses the files that are not refused, one at
+  a time, as the sections above say, runs the patterns of 05c on the
+  package, and gives the reply. A refused file is not read: it is a file
+  that a limit refuses. Its work is the sum of the counts of tokens of
+  the files that it read.
+- **The reply** holds the files that parse and have the name of the
+  package with their facts (the package clause, the imports, the doc
+  comment), the files that do not parse, the files that a limit refuses,
+  the files with a second package name, the entry points of the patterns
+  and the entries of the patterns. A file that cannot be read gives the
+  error `ReadFailed` in the reply, and the reader stops with it, as
+  before.
+- **When the child stops on a package** (two stops, or one at the time
+  limit), only the files of that package are lost, and the reader first
+  finds which ones: for a package of one file, the file is refused. Else
+  the reader sends each built file alone, as a package of one file; each
+  file whose request stops is refused. Then it sends the package again,
+  with those files refused. When that request stops too, each built file
+  of the package is refused. A refused file gives the entry `files too
+  large or too deeply nested to read` ("A file that does not parse"), and
+  the map goes on (D163).
+
+With no parse child (a program that calls the library, the tests of the
+crate), the reader serves the same requests itself, with the same code,
+and gives the same facts.
 
 # Sameness
 
@@ -362,6 +403,7 @@ The same tree gives the same facts on each computer (D69, D72).
 | D75, D76 | Rules for the whole reader |
 | D112 | Go modules |
 | D137 | Sameness |
+| D156, D163 | Rules for the whole reader; A file that does not parse; The parse child |
 
 # Related
 

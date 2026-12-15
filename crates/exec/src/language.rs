@@ -9,11 +9,12 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
-use ikarita_model::{CommandRunner, Folder, Program, RunError, RunOutput};
+use ikarita_model::{CommandRunner, Folder, ParseChannel, Program, ReaderId, RunError, RunOutput};
 
 use crate::arguments;
 use crate::call::{Call, CallError, absolute_folders, find_program};
 use crate::channel::{self, channel_of};
+use crate::child::{ChildProgram, ParseChild};
 use crate::strip::RootText;
 
 /// The time limit of each run of `cargo` or `go` (03e, 10a).
@@ -63,6 +64,9 @@ pub struct LanguageRunner {
     limit: Duration,
     /// The files of the tree: only a toolchain file in it counts (03e).
     files: Arc<BTreeSet<String>>,
+    /// The program of the parse children; none: each reader parses in
+    /// its own process (03e, "The parse child").
+    children: Option<ChildProgram>,
 }
 
 impl LanguageRunner {
@@ -105,6 +109,7 @@ impl LanguageRunner {
             child_path,
             limit: LIMIT,
             files: Arc::default(),
+            children: None,
         })
     }
 
@@ -113,6 +118,13 @@ impl LanguageRunner {
     #[must_use]
     pub fn with_files(mut self, files: &[String]) -> Self {
         self.files = Arc::new(files.iter().cloned().collect());
+        self
+    }
+
+    /// The runner with the parse children of this program (03e).
+    #[must_use]
+    pub fn with_parse_children(mut self, children: ChildProgram) -> Self {
+        self.children = Some(children);
         self
     }
 
@@ -165,6 +177,15 @@ impl LanguageRunner {
 }
 
 impl CommandRunner for LanguageRunner {
+    fn parse_channel(&self, reader: ReaderId) -> Option<Box<dyn ParseChannel>> {
+        let children = self.children.clone()?;
+        Some(Box::new(ParseChild::new(
+            children,
+            reader,
+            self.root.clone(),
+        )))
+    }
+
     fn run(&self, program: Program, args: &[&str], folder: &Folder) -> Result<RunOutput, RunError> {
         let checked = arguments::check(program, args)?;
         let command = checked.command;

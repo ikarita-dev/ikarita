@@ -23,7 +23,7 @@ mod running;
 
 use pipe::Pipe;
 pub use running::kill_children_and;
-use running::running_groups;
+pub(crate) use running::running_groups;
 
 /// The longest wait between two looks at a running program.
 const LONGEST_WAIT: Duration = Duration::from_millis(20);

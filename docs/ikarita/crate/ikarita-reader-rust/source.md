@@ -24,19 +24,21 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-rust::attrs`](attrs.md) · approximate · `use` line · [`crates/reader-rust/src/source.rs:14`](../../../../crates/reader-rust/src/source.rs#L14)
-- [module `ikarita-reader-rust::code`](code.md) · approximate · `use` line · [`crates/reader-rust/src/source.rs:15`](../../../../crates/reader-rust/src/source.rs#L15)
-- [module `ikarita-reader-rust::guard`](guard.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/source.rs:17`](../../../../crates/reader-rust/src/source.rs#L17)
-- [module `ikarita-reader-rust::patterns`](patterns.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/source.rs:16`](../../../../crates/reader-rust/src/source.rs#L16)
-- [module `ikarita-reader-rust::scan`](scan.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/source.rs:17`](../../../../crates/reader-rust/src/source.rs#L17)
+- [module `ikarita-reader-rust::attrs`](attrs.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-rust/src/source.rs:12`](../../../../crates/reader-rust/src/source.rs#L12)
+- [module `ikarita-reader-rust::child`](child.md) · approximate · `use` line · [`crates/reader-rust/src/source.rs:13`](../../../../crates/reader-rust/src/source.rs#L13)
+- [module `ikarita-reader-rust::code`](code.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-rust/src/source.rs:14`](../../../../crates/reader-rust/src/source.rs#L14)
+- [module `ikarita-reader-rust::guard`](guard.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/source/parse.rs:14`](../../../../crates/reader-rust/src/source/parse.rs#L14)
+- [module `ikarita-reader-rust::patterns`](patterns.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/source.rs:15`](../../../../crates/reader-rust/src/source.rs#L15)
+- [module `ikarita-reader-rust::scan`](scan.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/source/parse.rs:14`](../../../../crates/reader-rust/src/source/parse.rs#L14)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-rust::child`](child.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:14`](../../../../crates/reader-rust/src/child.rs#L14)
 - [module `ikarita-reader-rust::code`](code.md) · approximate · `use` line · [`crates/reader-rust/src/code.rs:20`](../../../../crates/reader-rust/src/code.rs#L20)
-- [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line · [`crates/reader-rust/src/parts.rs:14`](../../../../crates/reader-rust/src/parts.rs#L14)
-- [module `ikarita-reader-rust::patterns`](patterns.md) · approximate · `use` line, and 5 relations of parts inside · [`crates/reader-rust/src/patterns.rs:25`](../../../../crates/reader-rust/src/patterns.rs#L25)
+- [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line · [`crates/reader-rust/src/parts.rs:15`](../../../../crates/reader-rust/src/parts.rs#L15)
+- [module `ikarita-reader-rust::patterns`](patterns.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/reader-rust/src/patterns.rs:25`](../../../../crates/reader-rust/src/patterns.rs#L25)
 - [module `ikarita-reader-rust::scan`](scan.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/scan.rs:15`](../../../../crates/reader-rust/src/scan.rs#L15)
 - [module `ikarita-reader-rust::walk`](walk.md) · approximate · `use` line · [`crates/reader-rust/src/walk.rs:17`](../../../../crates/reader-rust/src/walk.rs#L17)
 
@@ -44,25 +46,30 @@ Indirect: 7 more parts, through the parts above.
 
 ## Neighbours
 
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This level has 1 part inside, 4 related parts outside and 4 relations.
+
 ```mermaid
 flowchart TB
-  crate__ikarita_reader_rust__attrs["module attrs"]
-  crate__ikarita_reader_rust__code["module code"]
-  crate__ikarita_reader_rust__guard["module guard"]
-  crate__ikarita_reader_rust__parts["module parts"]
-  crate__ikarita_reader_rust__patterns["module patterns"]
-  crate__ikarita_reader_rust__scan["module scan"]
-  crate__ikarita_reader_rust__source["module source"]:::this
-  crate__ikarita_reader_rust__walk["module walk"]
-  crate__ikarita_reader_rust__code -.-> crate__ikarita_reader_rust__source
-  crate__ikarita_reader_rust__parts -.-> crate__ikarita_reader_rust__source
-  crate__ikarita_reader_rust__patterns -.-> crate__ikarita_reader_rust__source
-  crate__ikarita_reader_rust__scan -.-> crate__ikarita_reader_rust__source
-  crate__ikarita_reader_rust__source -.-> crate__ikarita_reader_rust__attrs
-  crate__ikarita_reader_rust__source -.-> crate__ikarita_reader_rust__code
-  crate__ikarita_reader_rust__source -.-> crate__ikarita_reader_rust__guard
-  crate__ikarita_reader_rust__source -.-> crate__ikarita_reader_rust__patterns
-  crate__ikarita_reader_rust__source -.-> crate__ikarita_reader_rust__scan
-  crate__ikarita_reader_rust__walk -.-> crate__ikarita_reader_rust__source
-  classDef this stroke-width:3px
+  crate__ikarita_reader_rust__attrs["module attrs"]:::outside
+  crate__ikarita_reader_rust__code["module code"]:::outside
+  crate__ikarita_reader_rust__guard["module guard"]:::outside
+  crate__ikarita_reader_rust__scan["module scan"]:::outside
+  subgraph crate__ikarita_reader_rust__source ["module source"]
+    crate__ikarita_reader_rust__source__parse["module parse"]
+  end
+  crate__ikarita_reader_rust__source__parse -.-> crate__ikarita_reader_rust__attrs
+  crate__ikarita_reader_rust__source__parse -.-> crate__ikarita_reader_rust__code
+  crate__ikarita_reader_rust__source__parse -.-> crate__ikarita_reader_rust__guard
+  crate__ikarita_reader_rust__source__parse -.-> crate__ikarita_reader_rust__scan
+  classDef outside stroke-dasharray:4 3
 ```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-reader-rust::source::parse`](source/parse.md) · The parse of one Rust file (04b): the guard, `syn`, the `mod` items, the code of each scope with the budget of paths of the file (04c), or the token scan of a file with a syntax error. · uses 4, used by 0

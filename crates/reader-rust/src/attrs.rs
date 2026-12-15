@@ -6,7 +6,7 @@ use proc_macro2::{Delimiter, TokenStream, TokenTree};
 use syn::{AttrStyle, Attribute, Expr, ImplItem, Item, Lit, Meta, TraitItem};
 
 /// One doc attribute whose value is a string literal (04b).
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct DocValue {
     pub text: String,
     /// True for a block comment (`/** */`, `/*! */`).

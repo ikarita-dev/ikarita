@@ -1,0 +1,180 @@
+use std::path::Path;
+use std::time::{Duration, Instant};
+
+use ikarita_model::{ParseChannel, ParseStop, ReaderId};
+
+use super::{ChildProgram, ParseChild, first_line};
+use crate::call::running_groups;
+use crate::support::{TempDir, write_program};
+
+const VERSION: &str = "9.8.7";
+
+/// A fake parse child: it writes the first line `first`, notes its start
+/// and its number in the folder, then runs the body for each request
+/// `$line`.
+fn child(folder: &Path, first: &str, body: &str) -> ParseChild {
+    let script = format!(
+        "echo x >> starts\necho $$ > pid\necho '{first}'\nwhile IFS= read -r line; do\n{body}\ndone"
+    );
+    let program = write_program(folder, "child", &script);
+    let program = ChildProgram {
+        program,
+        version: VERSION.to_owned(),
+        test: None,
+    };
+    ParseChild::new(program, ReaderId::Rust, folder.to_owned())
+}
+
+fn starts(folder: &Path) -> usize {
+    std::fs::read_to_string(folder.join("starts"))
+        .unwrap_or_default()
+        .lines()
+        .count()
+}
+
+fn pid(folder: &Path) -> u32 {
+    std::fs::read_to_string(folder.join("pid"))
+        .expect("the child wrote its number")
+        .trim()
+        .parse()
+        .expect("a number")
+}
+
+fn alive(pid: u32) -> bool {
+    std::process::Command::new("/bin/kill")
+        .args(["-0", &pid.to_string()])
+        .stderr(std::process::Stdio::null())
+        .status()
+        .is_ok_and(|status| status.success())
+}
+
+const SECOND: Duration = Duration::from_secs(10);
+
+#[test]
+fn a_child_serves_many_requests_and_is_recorded_while_it_runs() {
+    let folder = TempDir::new();
+    let mut channel = child(
+        folder.path(),
+        &first_line(VERSION),
+        "printf '+%s\\n' \"$line\"",
+    );
+    assert_eq!(channel.ask(b"{\"a\":1}", SECOND), Ok(b"{\"a\":1}".to_vec()));
+    assert_eq!(channel.ask(b"two", SECOND), Ok(b"two".to_vec()));
+    assert_eq!(starts(folder.path()), 1);
+    let pid = pid(folder.path());
+    assert!(running_groups().contains(&pid));
+    drop(channel);
+    assert!(!running_groups().contains(&pid));
+    assert!(!alive(pid));
+}
+
+#[test]
+fn a_child_that_ends_after_its_work_is_started_again() {
+    let folder = TempDir::new();
+    let mut channel = child(
+        folder.path(),
+        &first_line(VERSION),
+        "printf '.%s\\n' \"$line\"; exit 0",
+    );
+    assert_eq!(channel.ask(b"one", SECOND), Ok(b"one".to_vec()));
+    assert_eq!(channel.ask(b"two", SECOND), Ok(b"two".to_vec()));
+    assert_eq!(starts(folder.path()), 2);
+}
+
+#[test]
+fn a_child_that_stops_one_time_is_started_again_for_the_same_request() {
+    let folder = TempDir::new();
+    let body =
+        "if [ ! -f stopped ]; then echo > stopped; kill -9 $$; fi\nprintf '+%s\\n' \"$line\"";
+    let mut channel = child(folder.path(), &first_line(VERSION), body);
+    assert_eq!(channel.ask(b"one", SECOND), Ok(b"one".to_vec()));
+    assert_eq!(starts(folder.path()), 2);
+}
+
+#[test]
+fn a_child_that_stops_two_times_stops_the_request() {
+    let folder = TempDir::new();
+    let mut channel = child(folder.path(), &first_line(VERSION), "exit 3");
+    assert_eq!(channel.ask(b"one", SECOND), Err(ParseStop::Stopped));
+    assert_eq!(starts(folder.path()), 2);
+    // A half reply is a stop too.
+    let folder = TempDir::new();
+    let mut channel = child(
+        folder.path(),
+        &first_line(VERSION),
+        "printf '+half'; exit 0",
+    );
+    assert_eq!(channel.ask(b"one", SECOND), Err(ParseStop::Stopped));
+}
+
+#[test]
+fn a_child_at_its_time_limit_is_killed_and_not_started_again() {
+    let folder = TempDir::new();
+    let mut channel = child(folder.path(), &first_line(VERSION), "sleep 30");
+    let started = Instant::now();
+    let asked = channel.ask(b"one", Duration::from_millis(400));
+    assert_eq!(asked, Err(ParseStop::Stopped));
+    assert!(started.elapsed() < Duration::from_secs(5));
+    assert_eq!(starts(folder.path()), 1);
+    let pid = pid(folder.path());
+    assert!(!alive(pid));
+    assert!(!running_groups().contains(&pid));
+}
+
+#[test]
+fn a_large_request_to_a_child_that_does_not_read_stops_at_the_limit() {
+    let folder = TempDir::new();
+    let mut channel = child(folder.path(), &first_line(VERSION), "sleep 30");
+    // The first request fills nothing; the child then sleeps and never
+    // reads, so the second write cannot finish.
+    let _ = channel.ask(b"one", Duration::from_millis(200));
+    let large = vec![b'x'; 4 << 20];
+    let started = Instant::now();
+    assert_eq!(
+        channel.ask(&large, Duration::from_millis(400)),
+        Err(ParseStop::Stopped)
+    );
+    assert!(started.elapsed() < Duration::from_secs(5));
+}
+
+#[test]
+fn a_child_of_another_version_or_none_fails() {
+    let folder = TempDir::new();
+    let mut channel = child(folder.path(), &first_line("1.0.0"), "printf '+x\\n'");
+    let Err(ParseStop::Failed { message }) = channel.ask(b"one", SECOND) else {
+        panic!("a failure");
+    };
+    assert!(message.contains("did not start"), "{message}");
+    assert!(message.contains("1.0.0"), "{message}");
+    let missing = ChildProgram {
+        program: folder.path().join("none"),
+        version: VERSION.to_owned(),
+        test: None,
+    };
+    let mut channel = ParseChild::new(missing, ReaderId::Go, folder.path().to_owned());
+    assert!(matches!(
+        channel.ask(b"one", SECOND),
+        Err(ParseStop::Failed { .. })
+    ));
+}
+
+#[test]
+fn the_child_gets_its_arguments_the_folder_and_only_the_test_variable() {
+    let folder = TempDir::new();
+    let script = format!(
+        "echo '{}'\nwhile IFS= read -r line; do printf '+%s|%s|%s|%s\\n' \"$1 $2\" \"$(pwd -P)\" \"${{HOME-none}}\" \"${{{}-none}}\"; done",
+        first_line(VERSION),
+        super::test_variable()
+    );
+    let program = write_program(folder.path(), "child", &script);
+    let program = ChildProgram {
+        program,
+        version: VERSION.to_owned(),
+        test: Some("abort:x".into()),
+    };
+    let mut channel = ParseChild::new(program, ReaderId::Go, folder.path().to_owned());
+    let reply = channel.ask(b"one", SECOND).expect("a reply");
+    let resolved = folder.path().canonicalize().expect("the folder");
+    let expected = format!("__parse-child go|{}|none|abort:x", resolved.display());
+    assert_eq!(String::from_utf8_lossy(&reply), expected);
+}

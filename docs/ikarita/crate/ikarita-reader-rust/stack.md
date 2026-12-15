@@ -33,8 +33,16 @@ None at this level.
 
 ## Used by
 
-None at this level.
+- [module `ikarita-reader-rust::child`](child.md) · approximate · `use` line · [`crates/reader-rust/src/child.rs:15`](../../../../crates/reader-rust/src/child.rs#L15)
+
+Indirect: 13 more parts, through the parts above.
 
 ## Neighbours
 
-None at this level.
+```mermaid
+flowchart TB
+  crate__ikarita_reader_rust__child["module child"]
+  crate__ikarita_reader_rust__stack["module stack"]:::this
+  crate__ikarita_reader_rust__child -.-> crate__ikarita_reader_rust__stack
+  classDef this stroke-width:3px
+```

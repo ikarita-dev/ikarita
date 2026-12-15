@@ -17,7 +17,7 @@ use crate::source::unraw;
 
 /// A field `#[command(subcommand)]`: the last name of its type, after
 /// `Option<…>` and `Box<…>` are removed.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct SubField {
     pub type_name: Option<String>,
     pub optional: bool,
@@ -27,7 +27,7 @@ pub(crate) struct SubField {
 }
 
 /// One struct or enum of the crate.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub(crate) struct Item {
     /// The index of its file in the unit.
     pub file: usize,
@@ -41,7 +41,7 @@ pub(crate) struct Item {
     pub body: Body,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub(crate) enum Body {
     /// A struct, with its subcommand field.
     Struct(Option<SubField>),
@@ -54,7 +54,7 @@ pub(crate) enum Body {
 }
 
 /// One variant of an enum.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub(crate) struct Variant {
     pub ident: String,
     pub command_name: Option<String>,
@@ -62,7 +62,7 @@ pub(crate) struct Variant {
     pub kind: VariantKind,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub(crate) enum VariantKind {
     /// `#[command(skip)]` or `#[command(external_subcommand)]`.
     Skip,

@@ -9,7 +9,7 @@ use rustix::process::{Pid, Signal, kill_process_group};
 /// number of the child (`process_group(0)`).
 static RUNNING: Mutex<Vec<u32>> = Mutex::new(Vec::new());
 
-pub(super) fn running_groups() -> MutexGuard<'static, Vec<u32>> {
+pub(crate) fn running_groups() -> MutexGuard<'static, Vec<u32>> {
     RUNNING.lock().unwrap_or_else(PoisonError::into_inner)
 }
 

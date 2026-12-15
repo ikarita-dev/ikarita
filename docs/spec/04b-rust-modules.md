@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T13:51:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -226,8 +226,8 @@ come from the first target, in the order of the targets, that gives one.
   largest real file has 1 313 128), is a **file that a limit refuses**;
   the token scan of its modules still runs, on the same tokens, and does
   not read an attribute whose count passes the limit.
-  The reader parses and walks on a thread with a stack of **1 GiB**, and
-  the limit is **20 000** in each build: the debug build (and the tests)
+  The parse child parses on a thread with a stack of **1 GiB** (and the
+  reader walks on one too), and the limit is **20 000** in each build: the debug build (and the tests)
   optimizes `syn`, `proc-macro2` and the reader (`opt-level = 3` in the
   root `Cargo.toml`), so that a level of the tree takes the same stack as
   in the release build. No file of 43 750 Rust files of public crates
@@ -235,6 +235,15 @@ come from the first target, in the order of the targets, that gives one.
   the depth that overflows the stack (measured with `syn` 3.0.10: nested
   generics from 165 000 in the release build and 162 000 in the debug
   build, `impl Fn() ->` from 192 000, nested modules from 205 000).
+  **The stack of 1 GiB stays with the parse child (D163).** It is virtual
+  memory: only the pages that a parse uses are taken, so it costs nothing
+  for a normal file. The limit of the guard and its proof are relative to
+  it: a smaller stack would need a lower limit, which would refuse more
+  real files. The child does not replace the guard: a stack overflow in
+  the child loses the file, as the guard does, but only after a crash, a
+  second try and two new children, and its depth differs between
+  builds and versions of `syn`, so the guard keeps the result the same
+  on each computer.
 - **A module deeper than 64 levels:** see "The module tree".
 
 ## A file with a syntax error
@@ -263,10 +272,13 @@ When `syn` cannot parse a file (a syntax error), the reader does not stop
    modules") gives no entry: the reader gives no fact from it.
 
 A **file that a limit refuses** (larger than 8 MiB, more than 2 000 000
-tokens, or a count of the guard over its limit) counts as a file with a
+tokens, a count of the guard over its limit, or a file whose parse child
+stopped: 03e, D163) counts as a file with a
 syntax error by the steps above, except its entry: the file may be valid
 Rust, so the reader adds the entry `files too large or too deeply nested to read`, with the place of the file and a
 null line, and not `files with a syntax error`. A test file gives no entry.
+A file whose parse child stopped gives no module: the token scan runs in
+the child too.
 
 A `mod x;` that the token scan finds has no doc comment from its item: its
 description comes only from the inner doc attributes of its file.
@@ -275,16 +287,21 @@ description comes only from the inner doc attributes of its file.
 
 The syntax tree of a file needs much more memory than its text: `syn`
 needs about 280 bytes for each token, and about 360 while it parses, so a
-hostile file of 3 MB with 2 000 000 tokens needs about 700 MB. The peak
-memory of the reader depends on the largest file, not on the sum of the
-files of a crate:
+hostile file of 3 MB with 2 000 000 tokens needs about 700 MB. The reader
+parses in the parse child (next section), which ends after its work and
+gives its memory back (D156); the reader itself keeps only the facts of
+each file. The peak memory of the parse depends on the largest file, not
+on the sum of the files of a crate:
 
 - The walk of the modules parses one file at a time, takes its facts as
   plain data (its `mod` items, its doc attributes, the code of 04c) and
   drops its syntax tree. The code of a scope keeps each path one time,
   and each `use` path with the same alias one time, with its lowest line:
   each copy resolves in the same way, and a fact keeps the lowest line
-  (04c). So the facts of a file of many copies of one path stay small.
+  (04c). So the facts of a file of many copies of one path stay small,
+  and the budget of paths of 04c keeps the facts of a file of many
+  different paths small too. The code of a test module, and of each
+  module inside it, is not collected: the walk never uses it.
 - The patterns of a crate (04d) keep no syntax tree. While the reader
   walks a crate that uses a pattern library, it gives the tree of each
   file that it parses (without its test items) to each pattern of the
@@ -299,7 +316,8 @@ files of a crate:
   in the order of the unit, with the budget of the crate, so the result
   is the same as from the trees.
 - A file that the walk of another crate parsed before has no summaries
-  for this crate: it is parsed one more time, for all the patterns of
+  for this crate: it is parsed one more time (one request to the parse
+  child, before the patterns of the crate run), for all the patterns of
   the crate together, and its tree is dropped at once. So a file is
   parsed at most two times, whatever the number of patterns, and in most
   trees one time.
@@ -316,6 +334,37 @@ the crate, that a summary stays within one budget, that the patterns
 give the same result from the summaries, that a file is parsed one time
 for all the patterns, and that the texts of the parsed files do not add
 up.
+
+## The parse child
+
+The reader parses each Rust file in its parse child
+([the command runner](/spec/03e-command-runner.md), "The parse child";
+D156, D163), one request for each file, in the order in which the walk
+and the patterns need the files:
+
+- **The request** is `{"path": <the path of the file>, "patterns":
+  [<identifier>, …], "file": <bool>}`: the patterns of the crate whose
+  summaries the reply holds (in the order of 04d), and `file` true when
+  the walk needs the facts of the file (false for a file that the walk of
+  another crate parsed before, for its summaries only).
+- **The child** reads the file from the root of the tree (a file larger
+  than 8 MiB is refused with no read), parses it as the sections above
+  say, takes the summary of each pattern of the request from the tree
+  without its test items, forgets the texts of `proc_macro2`, and gives
+  the reply. Its work is the count of tokens of the guard.
+- **The reply** holds the facts of the file (`file`, when the request
+  asks for them: its flags, its inner doc attributes, its `mod` items
+  with the bodies of the modules written inside it, and the code of each
+  scope of 04c) and the summaries (`summaries`, or null when the request
+  has no pattern or `syn` did not parse the file).
+- **When the child stops** on a file, the file is a file that a limit
+  refuses (above), with no module and no summary, and the walk goes on.
+  The run of the reader stops with `Internal` only when a child fails
+  (03e): the reader finishes its walk, then gives the first failure.
+
+With no parse child (a program that calls the library, the tests of the
+crate), the reader serves the same requests itself, with the same code,
+and gives the same facts.
 
 ## Module parts
 
@@ -424,6 +473,8 @@ in byte order.
 | D117 | Descriptions (a crate) |
 | D118 | The module tree; Test modules; Module parts (`span`) |
 | D124 | Test modules |
+| D156 | The memory of the reader; The parse child |
+| D163 | A file that a limit refuses; The parse child |
 
 # Related
 

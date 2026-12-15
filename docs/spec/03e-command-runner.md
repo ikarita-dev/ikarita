@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the command runner"
-description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments."
+description: "Specifies the outside commands that a reader can use, and how the core runs the outside commands of a reader: the search on the PATH, the folder and the input, the time limit and the process group, the environment variables, and the permitted arguments; and the parse child, in which the Rust and Go readers parse their files."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T11:43:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
 ---
 
 This file specifies the outside commands that a reader can use, and the
@@ -13,7 +13,9 @@ and the errors are in
 [The reader boundary](/spec/03a-reader-boundary.md). The exact arguments
 of each command are in the reader files:
 [The Rust reader](/spec/04a-rust-reader.md) for `cargo metadata` and
-[The Go reader](/spec/05a-go-reader.md) for `go list`.
+[The Go reader](/spec/05a-go-reader.md) for `go list`. The runner also
+starts the **parse child**, in which the Rust and Go readers parse their
+files (D156, D163): see "The parse child" below.
 
 # The outside commands
 
@@ -170,6 +172,148 @@ result that depends on the computer (D59, D69):
   Go package with only such files is on the map. `go list` runs no C
   compiler for it (measured).
 
+# The parse child
+
+The Rust and Go readers parse their files in a child process, the
+**parse child**, so that the system takes back all the memory of a parse
+when the child ends (D156), and so that a crash of a parser stops only
+the child (D163). The child is the tool itself; the only code that starts
+it is the runner of this file (crate `ikarita-exec`).
+
+## Who starts it
+
+- The binary turns the parse child on at its start, with the path of its
+  own executable that the system gives (`std::env::current_exe`). When
+  the system gives no path, the binary does not turn it on. A program
+  that calls the library, and the tests of a crate, do not turn it on.
+  With no parse child, each reader serves its own requests in its own
+  process, with the same code and the same requests and replies; the
+  result is the same, only the memory is not given back.
+- Each run of a reader gets its own channel to a child from the runner
+  (`parseChannel(reader)` of 03a). The runner starts a child at the first
+  request of the channel, not before: a reader that parses nothing starts
+  no child. The Rust reader and the Go reader run at the same time, each
+  with its own child.
+
+## How it starts
+
+- The program is the executable of the tool, with the two arguments
+  `__parse-child <reader>` (`rust` or `go`). This argument is not a
+  command for a person and is not in the help. With another reader, or a
+  reader that parses no file, the tool exits with the code 2 at once.
+- The folder of the child is the root of the tree; each path of a
+  request is relative to it.
+- The environment of the child is empty, except the variable of the tests
+  (below) when the tool has it.
+- The standard input and the standard output are pipes; the standard
+  error goes to `/dev/null`, so no message of a crash reaches the person.
+- The child runs in a process group of its own. The runner records the
+  group while the child runs, as for each run: on `SIGINT`, `SIGTERM` and
+  `SIGHUP` the tool kills it before it exits ("The rules of the runner").
+  The child itself installs no handler of a signal.
+- **The first line.** The child first writes one line:
+  `<name>-parse-child <protocol> <version>`, where `<name>` is the name of
+  the tool, the protocol is `1`, and the version is the version of the
+  tool, for example `ikarita-parse-child 1 0.1.0-alpha.2`. The runner
+  waits for it at most 60 seconds. When the line does not come, or is not
+  exactly the line of this version of the tool (another version of the
+  executable is now at the path), the request fails: the reader stops
+  with `Internal` and the message `the parse child did not start: <the
+  reason>`. The tool stops with the error `internal`.
+
+## The messages
+
+- A **request** is one line: JSON in UTF-8 with no line break inside, and
+  a line feed at its end. Each reader defines its requests: one Rust file
+  ([The Rust reader: modules](/spec/04b-rust-modules.md), "The parse
+  child") or one Go package ([The Go reader](/spec/05a-go-reader.md),
+  "The parse child").
+- A **reply** is one line: one first byte, then JSON, then a line feed.
+  The first byte is `+` when the child waits for the next request, and
+  `.` when the child ends after this reply (its work is done, below). The
+  JSON is `{"Ok": <the reply of the reader>}`, or `{"Err": "<message>"}`
+  for a request that the child cannot serve (a defect of the tool): the
+  reader then stops with `Internal` and that message. A line that the
+  reader cannot read as its reply is a defect too: `Internal` with the
+  message `the parse child of the <Rust|Go> reader gave a reply that is
+  not valid: <the error>`.
+- The JSON form of a request and of a reply is internal to one version of
+  the tool: the first line makes sure that both sides are of the same
+  version. The JSON of a reply can be as deep as the nesting of the
+  modules of a file: the reader reads it with no limit of depth of the
+  library, on its large stack; the guard of the file bounds the depth.
+- The child serves one request at a time, in the order of the requests.
+
+## The work of a child
+
+The child counts the tokens of each file that it parses, as the limit of
+tokens of its reader counts them (04b: the tokens that the guard read;
+05a: the count before the parse). After the reply in which its count
+reaches **1 000 000** tokens, the child ends (`.`), and the runner starts
+a new child for the next request. So the system takes back the memory of
+the child, also the freed blocks that the allocator of macOS keeps
+(D156). A normal crate of a few hundred files needs one or a few
+children; a hostile file of about 2 000 000 tokens has a child for
+itself.
+
+## The limits of a child
+
+- **Time.** A request has **60 seconds for each file in it**, at least 60
+  seconds (one Rust file; a Go package of `n` files has `n` times 60
+  seconds). The time counts from the write of the request to the end of
+  the reply. At the limit the runner kills the group of the child.
+- **Memory on Linux.** At its start the child limits its own address
+  space (`setrlimit` with `RLIMIT_AS`) to **4 GiB**, or to the hard limit
+  of the system when that is lower. Over it, an allocation fails and the
+  child stops. The 4 GiB hold the stack of 1 GiB of the thread of the
+  Rust reader (virtual memory), the stack of 256 MiB of the Go reader, and
+  about 1 GB for a file of 2 000 000 tokens, with a margin.
+- **Memory on macOS.** No limit. macOS refuses a soft limit of
+  `RLIMIT_AS` or `RLIMIT_DATA` under infinity with `EINVAL`, and does not
+  enforce one: measured on 2026-12-15 on macOS 27.2 (Apple silicon), the
+  call fails and an allocation of 2 GiB still works. On macOS the memory
+  of a child is bounded only by the limits of each reader (8 MiB, 2 000
+  000 tokens, the guard of depth, the budget of paths of 04c) and by the
+  work of the child above, and the child gives all its memory back when
+  it ends.
+- These limits are far above what each file that the limits of its
+  reader accept needs, so on a normal computer they never change the
+  map. Only a file that needs more than 60 seconds can give another
+  result on a slower computer.
+
+## When a child stops
+
+A child **stops** when it exits or is killed before its full reply: a
+crash, a stack overflow, a panic, its memory limit, or the end of its
+pipe. A line of another form than a reply is a stop too.
+
+- After a stop that is not the time limit, the runner starts a new child
+  and sends the same request one more time, so that a stop that comes
+  from the earlier work of the child does not count against this file.
+  A second stop, or a stop at the time limit, is the stop of the request.
+- The reader then counts each file of the request as a **file that a
+  limit refuses**, with the entry `files too large or too deeply nested
+  to read` (03a), and the map goes on (D163): one hostile file never
+  stops the run. The Go reader first finds the files that stop a child
+  (05a, "The parse child").
+- When the system cannot start a child, write to it or read from it (an
+  error of a pipe other than its end), the reader stops with `Internal`:
+  `the parse child did not start: <the error>` or `the parse child could
+  not run: <the error>`.
+- At the end of the run of a reader, the runner kills the child that
+  still runs and waits for it.
+
+## The variable of the tests
+
+The variable `<NAME>_TEST_PARSE_CHILD` (`IKARITA_TEST_PARSE_CHILD`) is
+only for the tests. The runner gives it to the child when the tool has
+it. Its value is `<act>:<text>`: for a request whose JSON holds the text,
+the child does the act before it serves the request: `abort` (a crash),
+`hang` (it never replies), or `memory` (it asks for 8 GiB, more than the
+limit of Linux; on macOS nothing happens). A test makes the text match
+only the request that it means, for example `abort:"path":"src/bad.rs"`
+or `abort:["b/c.go",false]`.
+
 # Decisions covered
 
 | Decision | Where in this file |
@@ -177,6 +321,8 @@ result that depends on the computer (D59, D69):
 | D59 | The outside commands; The rules of the runner; The permitted arguments; Environment variables |
 | D69 | Environment variables |
 | D75 | The outside commands; The rules of the runner |
+| D156 | The parse child |
+| D163 | The parse child (When a child stops) |
 
 # Related
 
