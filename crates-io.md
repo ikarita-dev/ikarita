@@ -113,13 +113,13 @@ This alpha has these known limits:
   memory.
 - A hostile Rust file with very many different paths makes the memory of
   the Rust reader grow with the size of the file.
-- The Rust reader refuses a file with a very large flat function (for
-  example about 20 000 match arms), although the function is not deeply
-  nested.
-- On a disk that ignores letter case, a submodule at `Docs` that is not
-  checked out does not stop `ikarita map`: ikarita writes into its folder.
+- The Rust reader does not read a file with one very large function:
+  about 20 000 match arms or items inside the function, or about 6 666
+  `else if` branches. The function does not need to be deeply nested.
+  The map says that it did not read the file, and maps the other files.
+  People do not write such code, but generated code can reach it.
 
-Each limit is an open issue in
+Each limit has an issue in
 [docs/issues](https://github.com/ikarita-dev/ikarita/tree/main/docs/issues).
 
 The hooks (alpha.2) do not update the map at a rebase, at a cherry-pick

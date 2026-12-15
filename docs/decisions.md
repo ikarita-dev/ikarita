@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -174,9 +174,20 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D161 | 2026-12-15 | **A build from source is not a release build.** The build script of the package `ikarita` marks a release build when the folder of the package has `Cargo.toml.orig` (cargo writes it into each package; git never tracks it, `cargo xtask mark`) or when `IKARITA_RELEASE_VERSION` is the version of the package (the release workflow). A build from source writes no CI job file, never raises the version of a map, and gives a new map its version with the build part `+source`. The first release build that runs on a map with that mark gives it its own version and writes the CI job file as the first map does, when no file has its path. The tests make the binary act as a release build with `IKARITA_TEST_RELEASE_BUILD=1`. |
 | D162 | 2026-12-15 | **The limits of the page are set again after the full page exists (slice 17c)**: the page of `example-fleet` is at most 450 KB and the script (the style and the script together, as 12g measures them, with no minification) at most 150 KB; the speed limits do not change. The fields that the page never reads are removed from the snapshot (14a, "The map data in the snapshot"). |
 | D163 | 2026-12-15 | **The parse in a child process is step 22 of the build**, after step 18 and before step 19 (the share service): it amends D152, so the build order has 22 steps. **A budget of paths for each Rust file** (issue 02, option 3): over the budget, the reader keeps no more paths of that file, and the map gets an entry that says so, as for the budget of the patterns; the child process is the last safety. **When a child stops** (a crash, a stack overflow, its memory or time limit), only the files that it was parsing are lost: they get the entry `files too large or too deeply nested to read`, and the map goes on; the run never stops for one hostile file. |
+| D165 | 2026-12-16 | **The two issues before the release are settled.** **Issue 03** (a very large flat function is refused), option 1: **accept** it as a known limit, written in the README ("Known limits") and in `04a`. The parse child (D163) does not make a weaker guard safe by itself: the depth of a stack overflow differs between builds and versions of `syn`, so the map would differ between computers, and each such file would cost a crash of a child. **Issue 04** (a submodule at `Docs` in another letter case), option 2: **fix** it. The tool asks git for each gitlink at `docs` or below it in any letter case and compares it with the map folders by the folder on the disk (the same device and inode), not by the bytes (`09a`, the safety rule, step 1): on a disk that ignores the letter case, a submodule at `Docs`, checked out or not, stops `map` with `map-folder-blocked`; on a disk that keeps it, `Docs` and `docs` are two folders. |
 
 # Notes
 
+- D165 is a decision of the lead on 2026-12-16, under the delegation of
+  the owner, to settle issues 03 and 04 before step 21 (the release).
+  For issue 03 the lead chose option 1 (accept) from three options
+  (accept; let the count of the guard go back at more places, with a
+  proof for each form; wait for the child process and relax the guard).
+  For issue 04 the lead chose option 2 (fix) from two options (accept;
+  fix). The worker chose the design within it: one call of `git
+  ls-files` with the pathspec `:(top,literal,icase)docs`, the identity
+  of the entries on the disk, and, when the folder of the submodule is
+  not on the disk, a probe of the disk (`.GIT` and `.git` of the root).
 - D163 is a decision of the lead on 2026-12-15, under the delegation of
   the owner, to settle issues 01 and 02 before step 19. The lead chose
   option 3 of issue 02 (a budget and the child process) from three

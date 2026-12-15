@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T14:12:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -273,6 +273,25 @@ Each crate is one part (D31, D33).
 - **`ownFiles`:** its `Cargo.toml` and the `src_path` of each library and
   `bin` target. **`folder`:** the folder of its `Cargo.toml`. The other
   files of a part are in [the modules](/spec/04b-rust-modules.md).
+
+## Known limit: one very large function
+
+The guard of the parse ([the modules](/spec/04b-rust-modules.md), "A
+file that a limit refuses") counts the tokens that can make the parser
+go deeper, and the count goes back to 0 only at the end of an item at an
+item level. Inside the body of one function it never goes back. So the
+reader does not read a file with one function that is long but not deep:
+about 20 000 arms of one `match` (19 994 pass), about 20 000 items inside
+the function (19 998 pass), or about 6 666 branches `else if` (6 666
+pass). The file gets the entry `files too large or too deeply nested to
+read`, and the other files are mapped. People do not write such code;
+generated code (a large table as one `match`) can reach it.
+
+This is a known limit (D165, issue 03): the parse child does not make a
+weaker guard safe by itself, because the depth of a stack overflow
+differs between builds and versions of `syn`, the map would then differ
+between computers, and each such file would cost a crash of a child. The
+README names it in "Known limits".
 
 ## The output
 

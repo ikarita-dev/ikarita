@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-16
+
+- The lead decided D165 on 2026-12-16, under the delegation of the owner: issue 03 (a very large flat function is refused) is accepted as a known limit, in the README and in `04a`; issue 04 (a submodule at `Docs` in another letter case) is fixed. Both issues are closed.
+- Issue 04 is fixed test first (D165). On a disk that ignores the letter case, a submodule at `Docs`, `DOCS`, `Docs/Ikarita` or inside `DOCS/IKARITA/`, checked out or not, also with its folder deleted, now stops `map` with `map-folder-blocked`, and the message names its path in the index; before, `map` wrote the map into the empty folder of a submodule that was not checked out. The tool asks git for each gitlink at `docs` or below it in any letter case (`git ls-files -z --stage -- :(top,literal,icase)docs`, with no global pathspec magic) and compares each with the map folders by the entry on the disk (device and inode), not by the bytes (`09a`, step 1). On a disk that keeps the letter case, a submodule at `Docs` does not block a map at `docs`; its test ran on a case-sensitive APFS disk image.
+
 ## 2026-12-15
 
 - The flaky browser test "the ground and the tree are kept in localStorage" is fixed at its cause; the page did not change. In Chromium a click wrote both keys, and a reload at once sometimes read the store of the browser before the write: after the reload both keys were missing and the page was on ink (reproduced 2 times in 120 runs with 24 workers; the keys were in the page before the reload). The test now checks each step on its own: a click writes `ikarita.ground` and `ikarita.tree`, and a page load with these keys (written by an init script before the first script of the page) starts on paper with the tree hidden, also after a reload. 1350 runs of the three tests of `localStorage` with 24 workers passed. No other test reloads after a write to `localStorage` (`12g`).

@@ -1,16 +1,28 @@
 ---
 type: Issue
 title: "A very large flat function is refused"
-description: "The guard of the Rust reader refuses a file with about 20,000 match arms, 20,000 functions inside one function or 6,666 else-if branches, although it is not deeply nested. Decide before the release (milestone M5): fix or accept."
-x-ikarita-issue-status: open
+description: "The guard of the Rust reader refuses a file with about 20,000 match arms, 20,000 functions inside one function or 6,666 else-if branches, although it is not deeply nested. Accepted as a known limit (D165, option 1). Closed on 2026-12-16."
+x-ikarita-issue-status: closed
 x-ikarita-milestone: "M5"
 tags: [ikarita, issue, m5, rust-reader, guard]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-14T21:03:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
 ---
 
 A leftover of the second verification of the audit of milestone M1.
-**Decide before step 21, [the release](/build/tickets/21-release.md):
-fix it, or accept it and write it as a known limit.**
+**Closed on 2026-12-16 by D165** of [the decisions](/decisions.md),
+before step 21, [the release](/build/tickets/21-release.md). It is kept
+here so that nobody opens it again.
+
+## How it is settled
+
+Option 1: **accept** it as a known limit. The README names it in "Known
+limits", and [the Rust reader](/spec/04a-rust-reader.md) in "Known
+limit: one very large function". The parse child (D163,
+[ticket 22](/build/tickets/22-parse-in-a-child-process.md)) does not
+make a weaker guard safe by itself: the depth of a stack overflow
+differs between builds and versions of `syn`, so the map would differ
+between computers, and each such file would cost a crash of a child, a
+second try and two new children.
 
 ## What happens
 

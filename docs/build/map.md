@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
 ---
 
 ## Destination
@@ -104,8 +104,7 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
 
 Each line is an issue in `/issues/`. Read the issues of a milestone at its start, and settle each one before the step that it names.
 
-- **M5, before [the release](/build/tickets/21-release.md).** [A very large flat function is refused](/issues/03-large-flat-function-is-refused.md): fix or accept.
-- **M5, before the release.** [A submodule at Docs in another letter case is not seen](/issues/04-submodule-docs-in-another-letter-case.md): fix or accept.
+Nothing now: issues 03 and 04 are settled by D165 (03 accepted as a known limit, 04 fixed).
 
 ## Out of scope
 
