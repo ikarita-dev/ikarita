@@ -8,7 +8,9 @@
 
 use std::fs;
 use std::fs::File;
-use std::os::unix::fs::PermissionsExt;
+use std::path::Path;
+
+use crate::executable::{copy_executable, write_executable};
 
 use super::support::{Fresh, hook_file, line_with, write_script};
 
@@ -113,12 +115,7 @@ fn a_second_install_of_the_pre_commit_framework_no_longer_stops_each_commit() {
         &hooks.join("before-ikarita/pre-commit"),
         &pre_commit_migration(),
     );
-    fs::write(hooks.join("pre-commit.legacy"), &script).expect("the script");
-    fs::set_permissions(
-        hooks.join("pre-commit.legacy"),
-        fs::Permissions::from_mode(0o755),
-    )
-    .expect("a mode");
+    write_executable(&hooks.join("pre-commit.legacy"), &script);
     write_script(&hooks.join("pre-commit"), &pre_commit_migration());
     let ran = fresh.tool(&["check"]);
     assert_eq!(
@@ -180,7 +177,7 @@ fn two_binaries_do_not_write_the_hooks_again() {
     let fresh = Fresh::new();
     let copy = fresh.repo.folder().join("copy");
     fs::create_dir_all(&copy).expect("a folder");
-    fs::copy(crate::harness::BINARY, copy.join("ikarita")).expect("a copy");
+    copy_executable(Path::new(crate::harness::BINARY), &copy.join("ikarita"));
     // The binary runs by its own path; `bin/ikarita` on the `PATH` links
     // to it, so the scripts name that entry of the `PATH`.
     let entry = fresh.repo.folder().join("bin/ikarita");

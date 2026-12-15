@@ -9,6 +9,7 @@ use std::path::Path;
 
 use serde_json::Value;
 
+use super::executable::write_executable;
 use super::harness::{Ran, TestRepo, without_setup};
 use super::help::the_commands_are;
 
@@ -115,17 +116,7 @@ fn not_a_repository() {
 fn fake_git(repo: &TestRepo, body: &str) -> OsString {
     let bin = repo.folder().join("tmp/fake-bin");
     fs::create_dir_all(&bin).expect("a folder");
-    let text = bin.join("git.text");
-    fs::write(&text, format!("#!/bin/sh\n{body}\n")).expect("a script");
-    // Another process writes the program, so that no thread of this
-    // process has it open for writing while a program starts.
-    let status = std::process::Command::new("/bin/cp")
-        .arg(&text)
-        .arg(bin.join("git"))
-        .status()
-        .expect("cp runs");
-    assert!(status.success());
-    fs::set_permissions(bin.join("git"), fs::Permissions::from_mode(0o755)).expect("a mode");
+    write_executable(&bin.join("git"), format!("#!/bin/sh\n{body}\n"));
     bin.into_os_string()
 }
 

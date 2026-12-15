@@ -8,6 +8,7 @@
 
 mod commands {
     pub mod check;
+    pub mod executable;
     pub mod fleet;
     pub mod folder;
     pub mod git_environment;

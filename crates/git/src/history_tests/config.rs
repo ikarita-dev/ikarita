@@ -9,7 +9,7 @@ use std::time::Duration;
 
 use ikarita_exec::{Call, find_program};
 
-use super::super::tests::{Folder, env, setup};
+use super::super::tests::{Folder, SSH_SIGNING, env, setup};
 use super::super::{Lines, StatusEntry};
 use super::{commit, empty, git, head};
 
@@ -49,9 +49,14 @@ fn run(program: &str, folder: &Path, args: &[&str]) -> bool {
 
 /// Turns on the signing of each commit with an SSH key of the test, and
 /// the check of the signatures, so that `git log` prints a signature
-/// line. False when `ssh-keygen` is missing or this git cannot sign with
-/// SSH (before 2.34).
+/// line. False, with no setting written, when this git cannot sign with
+/// SSH (before 2.34: it rejects `gpg.format ssh`, and then each call of
+/// git fails) or when `ssh-keygen` is missing or cannot sign.
 fn sign_commits(folder: &Folder, repo: &Path) -> bool {
+    let version = git(&folder.0).version(repo).expect("a version");
+    if version.is_none_or(|version| version < SSH_SIGNING) {
+        return false;
+    }
     let key = folder.0.join("key");
     let key_text = key.to_string_lossy().into_owned();
     if !run(
@@ -59,6 +64,13 @@ fn sign_commits(folder: &Folder, repo: &Path) -> bool {
         &folder.0,
         &["-q", "-t", "ed25519", "-N", "", "-f", &key_text],
     ) {
+        return false;
+    }
+    let probe = folder.0.join("probe");
+    fs::write(&probe, "probe\n").expect("a file");
+    let probe = probe.to_string_lossy();
+    let sign = ["-Y", "sign", "-n", "git", "-f", &key_text, &probe];
+    if !run("ssh-keygen", &folder.0, &sign) {
         return false;
     }
     let public = fs::read_to_string(folder.0.join("key.pub")).expect("a public key");
@@ -75,7 +87,8 @@ fn sign_commits(folder: &Folder, repo: &Path) -> bool {
     }
     fs::write(repo.join("probe.txt"), "probe\n").expect("a file");
     setup(repo, &["add", "-A"]);
-    run("git", repo, &["commit", "-q", "-m", "probe"])
+    setup(repo, &["commit", "-q", "-m", "probe"]);
+    true
 }
 
 #[test]

@@ -11,6 +11,10 @@
 #[path = "commands/harness.rs"]
 mod harness;
 
+#[allow(dead_code)]
+#[path = "commands/executable.rs"]
+mod executable;
+
 mod history {
     pub mod ages;
     pub mod ages_cache;

@@ -184,12 +184,11 @@ pub fn hook_file(fresh: &Fresh, event: &str) -> PathBuf {
     fresh.root().join(".git/hooks").join(event)
 }
 
-/// Writes an executable shell script.
+/// Writes an executable shell script, with no "text file busy" when
+/// git runs it (see `executable.rs`).
 pub fn write_script(path: &Path, body: &str) {
-    use std::os::unix::fs::PermissionsExt;
     fs::create_dir_all(path.parent().expect("a folder")).expect("a folder");
-    fs::write(path, format!("#!/bin/sh\n{body}\n")).expect("a script");
-    fs::set_permissions(path, fs::Permissions::from_mode(0o755)).expect("a mode");
+    crate::executable::write_executable(path, format!("#!/bin/sh\n{body}\n"));
 }
 
 /// The one line of standard error that has the text, or a panic.
