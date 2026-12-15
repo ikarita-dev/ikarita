@@ -26,7 +26,8 @@ None.
 
 ## Uses
 
-- [module `ikarita-core::levels`](../../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/places/checks/words.rs:8`](../../../../../../crates/core/src/places/checks/words.rs#L8)
+- [module `ikarita-core::levels`](../../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/places/checks/words.rs:9`](../../../../../../crates/core/src/places/checks/words.rs#L9)
+- [module `ikarita-core::places::checks::route`](route.md) · approximate · `use` line · [`crates/core/src/places/checks/words.rs:8`](../../../../../../crates/core/src/places/checks/words.rs#L8)
 
 ## Used by
 
@@ -37,8 +38,10 @@ None at this level.
 ```mermaid
 flowchart TB
   crate__ikarita_core__levels["module levels"]:::outside
+  crate__ikarita_core__places__checks__route["module route"]
   crate__ikarita_core__places__checks__words["module words"]:::this
   crate__ikarita_core__places__checks__words -.-> crate__ikarita_core__levels
+  crate__ikarita_core__places__checks__words -.-> crate__ikarita_core__places__checks__route
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

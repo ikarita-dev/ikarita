@@ -27,9 +27,8 @@ None.
 
 - [crate `ikarita-exec`](../../ikarita-exec.md) · approximate · `use` line · [`src/setup/manager.rs:9`](../../../../../src/setup/manager.rs#L9)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/setup/manager.rs:10`](../../../../../src/setup/manager.rs#L10)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/manager.rs:13`](../../../../../src/setup/manager.rs#L13)
 - [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/manager.rs:12`](../../../../../src/setup/manager.rs#L12)
-
-Indirect: 1 more part, through the parts above.
 
 ## Used by
 
@@ -45,6 +44,7 @@ Indirect: 2 more parts, through the parts above.
 flowchart TB
   crate__ikarita_exec("crate ikarita-exec · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__messages["module messages"]:::outside
   crate__ikarita__setup__kept["module kept"]
   crate__ikarita__setup__manager["module manager"]:::this
   crate__ikarita__setup__plan["module plan"]
@@ -53,6 +53,7 @@ flowchart TB
   crate__ikarita__setup__kept -.-> crate__ikarita__setup__manager
   crate__ikarita__setup__manager -.-> crate__ikarita_exec
   crate__ikarita__setup__manager -.-> crate__ikarita_model
+  crate__ikarita__setup__manager -.-> crate__ikarita__messages
   crate__ikarita__setup__manager -.-> crate__ikarita__setup__script
   crate__ikarita__setup__plan -.-> crate__ikarita__setup__manager
   crate__ikarita__setup__probe -.-> crate__ikarita__setup__manager
