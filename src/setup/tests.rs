@@ -7,7 +7,7 @@ use super::script::{is_script, script};
 
 /// The exact text of 11b for `pre-commit`: the kept hook first.
 const SPEC: &str = r#"#!/bin/sh
-# Written by ikarita (hook script 3). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 4). Do not edit: ikarita writes this file again.
 running="$(pwd -P):pre-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
@@ -28,7 +28,7 @@ exit 0
 
 /// The exact text of 11b for `post-commit`: ikarita first.
 const SPEC_POST: &str = r#"#!/bin/sh
-# Written by ikarita (hook script 3). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 4). Do not edit: ikarita writes this file again.
 running="$(pwd -P):post-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
@@ -38,8 +38,6 @@ if command -v ikarita >/dev/null 2>&1 && ikarita hook post-commit "$@" </dev/nul
   :
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
   '/home/dev/.cargo/bin/ikarita' hook post-commit "$@" </dev/null || true
-elif ! command -v ikarita >/dev/null 2>&1; then
-  echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
 fi
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
