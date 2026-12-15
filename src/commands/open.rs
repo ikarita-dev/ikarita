@@ -164,7 +164,7 @@ fn repository_name(common: &Path) -> String {
 
 /// The commit of `HEAD` with its date (14a); none with no commit.
 ///
-/// The date is the author date of `HEAD`: `ikarita-git` gives no
+/// The date is the author date of `HEAD`: the git crate gives no
 /// committer date yet. The page of this step does not show it.
 fn commit(history: &History, point: &ComparedPoint) -> Result<Option<Commit>, ErrorMessage> {
     let Some(id) = point
@@ -183,7 +183,7 @@ fn commit(history: &History, point: &ComparedPoint) -> Result<Option<Commit>, Er
 
 /// The links to the code (12e): `notCommitted` from the `git status` call
 /// of "Now" (13a), both paths of a rename, in byte order. `now` and
-/// `before` stay null until `ikarita-git` reads the remote `origin`.
+/// `before` stay null until the git crate reads the remote `origin`.
 fn code_links(status: &[ikarita_git::StatusEntry]) -> CodeLinks {
     let mut paths: Vec<String> = status
         .iter()
