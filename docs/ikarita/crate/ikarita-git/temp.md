@@ -30,6 +30,7 @@ None at this level.
 
 ## Used by
 
+- [module `ikarita-git::blob`](blob.md) · approximate · `use` line · [`crates/git/src/blob.rs:8`](../../../../crates/git/src/blob.rs#L8)
 - [module `ikarita-git::export`](export.md) · approximate · `use` line · [`crates/git/src/export.rs:11`](../../../../crates/git/src/export.rs#L11)
 - [module `ikarita-git::index`](~69ndex.md) · approximate · `use` line · [`crates/git/src/index.rs:11`](../../../../crates/git/src/index.rs#L11)
 - [module `ikarita-git::replace`](replace.md) · approximate · `use` line · [`crates/git/src/replace.rs:11`](../../../../crates/git/src/replace.rs#L11)
@@ -38,10 +39,12 @@ None at this level.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_git__blob["module blob"]
   crate__ikarita_git__export["module export"]
   crate__ikarita_git___T69ndex["module index"]
   crate__ikarita_git__replace["module replace"]
   crate__ikarita_git__temp["module temp"]:::this
+  crate__ikarita_git__blob -.-> crate__ikarita_git__temp
   crate__ikarita_git__export -.-> crate__ikarita_git__temp
   crate__ikarita_git___T69ndex -.-> crate__ikarita_git__temp
   crate__ikarita_git__replace -.-> crate__ikarita_git__temp

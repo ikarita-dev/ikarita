@@ -11,6 +11,7 @@
 
 #![forbid(unsafe_code)]
 
+mod blob;
 mod export;
 mod gitlinks;
 mod history;
@@ -29,6 +30,7 @@ use std::time::Duration;
 
 use ikarita_exec::{Call, CallError, Finished, find_program};
 
+pub use blob::IndexBlob;
 pub use export::{Export, Source};
 pub use history::{Lines, StatusEntry};
 pub use replace::{ReplaceError, Replaced};

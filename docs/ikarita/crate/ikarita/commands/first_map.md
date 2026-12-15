@@ -36,7 +36,7 @@ None.
 ## Used by
 
 - [module `ikarita::commands::map`](map.md) · approximate · `use` line · [`src/commands/map.rs:10`](../../../../../src/commands/map.rs#L10)
-- [module `ikarita::hook`](../hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:16`](../../../../../src/hook/events.rs#L16)
+- [module `ikarita::hook`](../hook.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:16`](../../../../../src/hook/events.rs#L16)
 
 Indirect: 1 more part, through the parts above.
 

@@ -29,24 +29,21 @@ fn quoted(bytes: &[u8]) -> Vec<u8> {
     out
 }
 
-/// The bytes of the hook script of the event, for the binary at the path.
-#[must_use]
-pub fn script(event: &str, program: &Path) -> Vec<u8> {
-    let running = format!("{}_HOOK_RUNNING", NAME.to_ascii_uppercase());
+/// True for the events whose kept hook runs after the tool (11b): git
+/// ignores their exit code, and the tool replaces the commit there, so the
+/// kept hook sees the commit that stays on the branch.
+fn tool_first(event: &str) -> bool {
+    matches!(event, "post-commit" | "post-merge")
+}
+
+/// The lines that run the tool for the event: never a failure (D73).
+fn tool_part(event: &str, program: &Path) -> Vec<u8> {
     let path = quoted(program.as_os_str().as_bytes());
     let no_tool = quoted(format!("{NAME}: {}", hook_no_tool()).as_bytes());
     let mut text = Vec::new();
     text.extend_from_slice(
         format!(
-            "#!/bin/sh\n{} (hook script 1). Do not edit: {NAME} writes this file again.\n\
-             [ -n \"${running}\" ] && exit 0\n\
-             {running}=1\n\
-             export {running}\n\
-             kept=\"$(dirname \"$0\")/before-{NAME}/{event}\"\n\
-             if [ -f \"$kept\" ] && [ -x \"$kept\" ]; then\n  \"$kept\" \"$@\" || exit $?\nfi\n\
-             if command -v {NAME} >/dev/null 2>&1; then\n  {NAME} hook {event} \"$@\" </dev/null || true\n\
-             elif [ -x ",
-            mark()
+            "if command -v {NAME} >/dev/null 2>&1; then\n  {NAME} hook {event} \"$@\" </dev/null || true\nelif [ -x "
         )
         .as_bytes(),
     );
@@ -57,7 +54,34 @@ pub fn script(event: &str, program: &Path) -> Vec<u8> {
         format!(" hook {event} \"$@\" </dev/null || true\nelse\n  echo ").as_bytes(),
     );
     text.extend_from_slice(&no_tool);
-    text.extend_from_slice(b" >&2\nfi\nexit 0\n");
+    text.extend_from_slice(b" >&2\nfi\n");
+    text
+}
+
+/// The bytes of the hook script of the event, for the binary at the path.
+#[must_use]
+pub fn script(event: &str, program: &Path) -> Vec<u8> {
+    let running = format!("{}_HOOK_RUNNING", NAME.to_ascii_uppercase());
+    let kept =
+        b"if [ -f \"$kept\" ] && [ -x \"$kept\" ]; then\n  \"$kept\" \"$@\" || exit $?\nfi\n";
+    let mut text = format!(
+        "#!/bin/sh\n{} (hook script 2). Do not edit: {NAME} writes this file again.\n\
+         running=\"$(pwd -P):{event}\"\n\
+         [ \"${running}\" = \"$running\" ] && exit 0\n\
+         {running}=\"$running\"\n\
+         export {running}\n\
+         kept=\"$(dirname \"$0\")/before-{NAME}/{event}\"\n",
+        mark()
+    )
+    .into_bytes();
+    if tool_first(event) {
+        text.extend_from_slice(&tool_part(event, program));
+        text.extend_from_slice(kept);
+    } else {
+        text.extend_from_slice(kept);
+        text.extend_from_slice(&tool_part(event, program));
+    }
+    text.extend_from_slice(b"exit 0\n");
     text
 }
 

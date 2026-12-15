@@ -6,12 +6,14 @@
 
 mod events;
 mod folder;
+mod job;
+mod replace;
 
 use serde::Serialize;
 
 use crate::commands::Run;
 use crate::compare::Action;
-use crate::messages::{EVENTS, commit_not_replaced, hook_failed};
+use crate::messages::{EVENTS, commit_not_replaced, hook_failed, index_not_updated};
 use crate::output::{Warning, json_document};
 use events::{Failure, State, run_event};
 
@@ -47,6 +49,13 @@ pub fn hook(run: &mut Run, words: &[String], json: bool) -> i32 {
             Err(Failure::Replace { commit, reason }) => {
                 run.output.warning(commit_not_replaced(&commit, &reason));
             }
+            Err(Failure::Index {
+                commit,
+                reason,
+                paths,
+            }) => run
+                .output
+                .warning(index_not_updated(&commit, &reason, &paths)),
         }
     }
     if json {
