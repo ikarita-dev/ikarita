@@ -218,7 +218,11 @@ fn replaces_head_with_a_tree_and_keeps_the_message_and_the_author() {
     assert_eq!(author(&after), author(&before));
     assert_eq!(
         setup_output(&repo, &["reflog", "-1", "--format=%gs"]),
-        "test: replace\n"
+        format!(
+            "test: replace {}; to undo the commit, reset to {}\n",
+            &replaced.old[..12],
+            &parent[..12]
+        )
     );
     assert_eq!(setup_output(&repo, &["status", "--porcelain"]), "");
 }

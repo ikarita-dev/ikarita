@@ -32,7 +32,7 @@ None at this level.
 
 - [module `ikarita-git::export`](export.md) · approximate · `use` line · [`crates/git/src/export.rs:11`](../../../../crates/git/src/export.rs#L11)
 - [module `ikarita-git::index`](~69ndex.md) · approximate · `use` line · [`crates/git/src/index.rs:11`](../../../../crates/git/src/index.rs#L11)
-- [module `ikarita-git::replace`](replace.md) · approximate · `use` line · [`crates/git/src/replace.rs:11`](../../../../crates/git/src/replace.rs#L11)
+- [module `ikarita-git::replace`](replace.md) · approximate · `use` line · [`crates/git/src/replace.rs:21`](../../../../crates/git/src/replace.rs#L21)
 
 ## Neighbours
 

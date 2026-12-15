@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:24:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:18:32+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -170,9 +170,15 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D157 | 2026-12-13 | **A version of the tool can have a pre-release part**, as SemVer 2.0 gives it: MAJOR.MINOR.PATCH with an optional -<pre-release> (for example 0.1.0-alpha.1) and an optional +<build> that has no effect on the order. The tool compares two versions by the rules of SemVer 2.0 §11, so a pre-release is lower than its release. The rule of D154 (an older tool does not write over the map of a newer tool) uses this order. |
 | D158 | 2026-12-14 | **The release publishes to crates.io with Trusted Publishing**: the release workflow gets a short-lived token from GitHub OIDC (`permissions: id-token: write`, the action `rust-lang/crates-io-auth-action` pinned by its full commit hash). No secret token of crates.io is stored: `CARGO_REGISTRY_TOKEN` is not in the plan. |
 | D159 | 2026-12-14 | **The page of the crate `ikarita` on crates.io is `crates-io.md`**: the body of `README.md` with no front matter, because crates.io shows a front matter as a large heading. The package names it with `readme`. The check `cargo xtask readme` fails when it is not exactly `README.md` without its front matter, and `cargo xtask readme --write` writes it. `crates-io.md` has no OKF front matter. |
+| D160 | 2026-12-15 | **A replaced commit copies the committer of the commit that it replaces**: the hook gives `git commit-tree` the committer name, e-mail and date of the old commit, as it gives the author. So the new commit differs from the old one only in its tree and its signature, and the result does not depend on how long the map takes or on an identity of the hook. When git cannot write the commit again in that way, the hook does not replace it. This completes D120. |
 
 # Notes
 
+- D160 is a decision of the owner on 2026-12-15, after the audit of M2
+  (finding 8). The owner chose option B of the audit, the lead's
+  recommendation, from three options (the identity of the hook with the
+  time of the replacement; the committer of the replaced commit; the
+  identity of the hook with the date of the replaced commit).
 - D158 and D159 are decisions of the owner on 2026-12-14, after the
   review of the first publish. D158 replaces the secret
   `CARGO_REGISTRY_TOKEN` of `16b`; the release workflow is built in M5.

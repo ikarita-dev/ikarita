@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:08:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:18:32+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -195,6 +195,7 @@ one of them.
 | [11b](/spec/11b-freshness-setup.md) | Freshness | Hook scripts, the check of the hooks, the setup |
 | [11c](/spec/11c-freshness-ci.md) | Freshness | The CI job file, the versions, the tests of freshness |
 | [11d](/spec/11d-freshness-merges.md) | Freshness | Merges, the one conflict, the repair |
+| [11e](/spec/11e-freshness-replace.md) | Freshness | The replacement of a commit: identities, signature, undo |
 | [12a](/spec/12a-interactive-page.md) | Interactive page | The file, its data, its areas and controls |
 | [12b](/spec/12b-page-map.md) | Interactive page | The drawing of a level |
 | [12c](/spec/12c-page-views.md) | Interactive page | The three views and the marks |
