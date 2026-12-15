@@ -64,18 +64,18 @@ mod tests {
     fn a_link_with_other_bytes_or_another_name() {
         let root = std::env::temp_dir().join(format!("same-folder-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
-        std::fs::create_dir_all(root.join("docs/ikarita")).expect("a folder");
+        std::fs::create_dir_all(root.join("docs/map")).expect("a folder");
         assert!(same_folder(&root, "docs", "docs"));
         assert!(!same_folder(&root, "docsx", "docs"));
         assert!(!same_folder(&root, "lib", "docs"));
-        assert!(inside(&root, "docs/ikarita/a/b", "docs/ikarita"));
-        assert!(!inside(&root, "docs/ikarita", "docs/ikarita"));
-        assert!(!inside(&root, "docs/other/a", "docs/ikarita"));
+        assert!(inside(&root, "docs/map/a/b", "docs/map"));
+        assert!(!inside(&root, "docs/map", "docs/map"));
+        assert!(!inside(&root, "docs/other/a", "docs/map"));
         // No `.git` at the root: the disk counts as one that keeps the case.
         assert!(!same_folder(&root, "Missing", "missing"));
         let ignores = root.join("DOCS").is_dir();
         assert_eq!(same_folder(&root, "Docs", "docs"), ignores);
-        assert_eq!(inside(&root, "DOCS/IKARITA/x", "docs/ikarita"), ignores);
+        assert_eq!(inside(&root, "DOCS/MAP/x", "docs/map"), ignores);
         let _ = std::fs::remove_dir_all(&root);
     }
 }

@@ -47,11 +47,11 @@ fn the_gitlinks_in_any_letter_case() {
     setup(&repo, &["init", "-q"]);
     setup(&repo, &["commit", "-q", "--allow-empty", "-m", "x"]);
     let head = setup_output(&repo, &["rev-parse", "HEAD"]);
-    for path in ["DOCS/Ikarita/x", "Docs", "dOcs/a", "docsx", "lib", "x/docs"] {
+    for path in ["DOCS/Map/x", "Docs", "dOcs/a", "docsx", "lib", "x/docs"] {
         let info = format!("160000,{},{path}", head.trim());
         setup(&repo, &["update-index", "--add", "--cacheinfo", &info]);
     }
-    let expected = ["DOCS/Ikarita/x", "Docs", "dOcs/a"];
+    let expected = ["DOCS/Map/x", "Docs", "dOcs/a"];
     let mut base = env(&folder.0);
     let git = Git::find(&base, &repo).expect("git on the PATH");
     assert_eq!(git.gitlinks(&repo, "docs").expect("a call"), expected);
