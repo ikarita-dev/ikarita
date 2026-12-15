@@ -138,7 +138,7 @@ fn a_wrong_delete_key_then_a_share_that_stopped() {
         2,
         &format!("ikarita: the share service refused the delete key of {id}."),
     );
-    assert_eq!(ids(&repo), [id.clone()]);
+    assert_eq!(ids(&repo), std::slice::from_ref(&id));
     change_token(&repo, &id, &token);
     // 410: two days later on the service; the record still has it.
     let origin = service.origin();
