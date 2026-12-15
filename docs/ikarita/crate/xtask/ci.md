@@ -28,6 +28,7 @@ None.
 - [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/ci.rs:15`](../../../../xtask/src/ci.rs#L15)
 - [module `xtask::git`](git.md) · approximate · `use` line, path in the code · [`xtask/src/ci.rs:16`](../../../../xtask/src/ci.rs#L16)
 - [module `xtask::lines`](lines.md) · approximate · `use` line · [`xtask/src/ci.rs:17`](../../../../xtask/src/ci.rs#L17)
+- [module `xtask::mark`](mark.md) · approximate · `use` line · [`xtask/src/ci.rs:17`](../../../../xtask/src/ci.rs#L17)
 - [module `xtask::name`](name.md) · approximate · `use` line · [`xtask/src/ci.rs:17`](../../../../xtask/src/ci.rs#L17)
 - [module `xtask::readme`](readme.md) · approximate · `use` line · [`xtask/src/ci.rs:17`](../../../../xtask/src/ci.rs#L17)
 

@@ -25,11 +25,11 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · path in the code · [`src/messages.rs:127`](../../../../src/messages.rs#L127)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · path in the code · [`src/messages.rs:128`](../../../../src/messages.rs#L128)
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, path in the code · [`src/messages.rs:8`](../../../../src/messages.rs#L8)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`src/messages.rs:9`](../../../../src/messages.rs#L9)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
-- [module `ikarita::version`](version.md) · approximate · `use` line, path in the code · [`src/messages.rs:12`](../../../../src/messages.rs#L12)
+- [module `ikarita::version`](version.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/messages.rs:13`](../../../../src/messages.rs#L13)
 
 Indirect: 2 more parts, through the parts above.
 

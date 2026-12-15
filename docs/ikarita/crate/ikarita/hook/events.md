@@ -35,9 +35,9 @@ None.
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/hook/events.rs:20`](../../../../../src/hook/events.rs#L20)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line, path in the code · [`src/hook/events.rs:21`](../../../../../src/hook/events.rs#L21)
 - [module `ikarita::setup`](../setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook/events.rs:23`](../../../../../src/hook/events.rs#L23)
-- [module `ikarita::version`](../version.md) · approximate · `use` line, path in the code · [`src/hook/events.rs:24`](../../../../../src/hook/events.rs#L24)
+- [module `ikarita::version`](../version.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook/events.rs:24`](../../../../../src/hook/events.rs#L24)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 

@@ -31,6 +31,7 @@ None at this level.
 - [module `xtask::exceptions`](exceptions.md) · approximate · `use` line, path in the code · [`xtask/src/exceptions.rs:14`](../../../../xtask/src/exceptions.rs#L14)
 - [module `xtask::files`](files.md) · approximate · `use` line, path in the code · [`xtask/src/files.rs:12`](../../../../xtask/src/files.rs#L12)
 - [module `xtask::lines`](lines.md) · approximate · `use` line · [`xtask/src/lines.rs:13`](../../../../xtask/src/lines.rs#L13)
+- [module `xtask::mark`](mark.md) · approximate · `use` line · [`xtask/src/mark.rs:12`](../../../../xtask/src/mark.rs#L12)
 - [module `xtask::name`](name.md) · approximate · `use` line · [`xtask/src/name.rs:19`](../../../../xtask/src/name.rs#L19)
 - [module `xtask::readme`](readme.md) · approximate · `use` line, path in the code · [`xtask/src/readme.rs:16`](../../../../xtask/src/readme.rs#L16)
 

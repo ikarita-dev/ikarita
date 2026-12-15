@@ -28,9 +28,9 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands.rs:24`](../../../../src/commands.rs#L24)
-- [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:24`](../../../../src/hook/events.rs#L24)
-- [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code · [`src/messages.rs:12`](../../../../src/messages.rs#L12)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands.rs:25`](../../../../src/commands.rs#L25)
+- [module `ikarita::hook`](hook.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:24`](../../../../src/hook/events.rs#L24)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/messages.rs:13`](../../../../src/messages.rs#L13)
 
 Indirect: 8 more parts, through the parts above.
 
@@ -50,3 +50,27 @@ flowchart TB
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
+
+## Inside
+
+This level has 1 part inside, 3 related parts outside and 3 relations.
+
+```mermaid
+flowchart TB
+  crate__ikarita__commands["module commands"]:::outside
+  crate__ikarita__hook["module hook"]:::outside
+  crate__ikarita__messages["module messages"]:::outside
+  subgraph crate__ikarita__version ["module version"]
+    crate__ikarita__version__stamp["module stamp"]
+  end
+  crate__ikarita__commands -.-> crate__ikarita__version__stamp
+  crate__ikarita__hook -.-> crate__ikarita__version__stamp
+  crate__ikarita__messages -.-> crate__ikarita__version__stamp
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita::version::stamp`](version/stamp.md) · The version that a run writes into the map (11c, "The builds", D161): a release build writes its own version and raises an older map; a build from source never raises a map, and marks a new map with the build identifier `source`, which a release build later takes away. · uses 0, used by 3
