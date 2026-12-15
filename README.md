@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha: map and check are published; the hooks, the skill and the interactive page come in 0.1.0-alpha.2."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:12:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:20:00+09:00" }
 ---
 
 # ikarita
@@ -71,7 +71,8 @@ The first `ikarita map` in a repository also does these steps:
   hooks at its first `map`, `check` or `open`. With `core.hooksPath`, or
   with the script of a hook manager (husky, lefthook, the pre-commit
   framework), ikarita writes no hook: at each run it prints the line to
-  add to the hook of the repository.
+  add to the hook of the repository (for the pre-commit framework, an
+  item of `repos:` in `.pre-commit-config.yaml`).
 - It sets the merge driver `ikarita` in the git setting of the clone. At
   a merge, a map page keeps the version of the current branch, and the
   hook makes the map of the merge.

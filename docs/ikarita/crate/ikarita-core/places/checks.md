@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [module `ikarita-core::levels`](../levels.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/checks/words.rs:8`](../../../../../crates/core/src/places/checks/words.rs#L8)
+- [module `ikarita-core::levels`](../levels.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/checks/words.rs:9`](../../../../../crates/core/src/places/checks/words.rs#L9)
 
 ## Used by
 
@@ -43,15 +43,17 @@ flowchart TB
 
 ## Inside
 
-This level has 1 part inside, 1 related part outside and 1 relation.
+This level has 2 parts inside, 1 related part outside and 2 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_core__levels["module levels"]:::outside
   subgraph crate__ikarita_core__places__checks ["module checks"]
+    crate__ikarita_core__places__checks__route["module route"]
     crate__ikarita_core__places__checks__words["module words"]
   end
   crate__ikarita_core__places__checks__words -.-> crate__ikarita_core__levels
+  crate__ikarita_core__places__checks__words -.-> crate__ikarita_core__places__checks__route
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -59,4 +61,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::places::checks::words`](checks/words.md) · The rule of the words of a mark (12b, "Where a line meets a box"; 12c, "A mark on a box"): no line ends under, or passes under, the word of a mark or the word `description not updated` of any box, in any view, so each arrow head is seen whole. · uses 1, used by 0
+- [module `ikarita-core::places::checks::words`](checks/words.md) · The rule of the words of a mark (12b, "Where a line meets a box"; 12c, "A mark on a box"): no line ends under, or passes under, the word of a mark or the word `description not updated` of any box, in any view, so each arrow head is seen whole. · uses 2, used by 0
+
+### Row 2
+
+- [module `ikarita-core::places::checks::route`](checks/route.md) · The path of a line, read back from its text, and the exact test of each of its parts against the area of a box (08b, "Tests", check 3): a straight part is clipped to the box, and a curve is split until each piece is clearly outside, clearly inside, or a straight piece shorter than `FINE`. · uses 0, used by 1

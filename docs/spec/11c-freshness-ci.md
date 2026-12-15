@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the CI job, the versions and the tests"
 description: "Specifies the CI job file for GitHub Actions, the versions of a map and the rule that a map never goes back to an older tool, a release build and a build from source, the local files of the tool in a clone, and the tests of freshness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:41:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:20:00+09:00" }
 ---
 
 This file specifies the CI job file that the first map writes (D68, D70),
@@ -296,13 +296,20 @@ repositories that the tests make in a temporary folder:
   `share`, none of `hook`, `skill` and `unshare`, and none with `CI=true`
   or `GITHUB_ACTIONS=true`; the line added to a plain hook, to
   `.husky/<event>`, to each of `lefthook.yml`, `lefthook.yaml`,
-  `.lefthook.yml` and `.lefthook.yaml`, and to `.pre-commit-config.yaml`
-  ends the warning; the line of an earlier version with no guard, and a
-  comment with the line, still warn; the line in `lefthook-local.yml`,
+  `.lefthook.yml` and `.lefthook.yaml`, and the item of `repos:` added
+  to `.pre-commit-config.yaml`, ends the warning; the line of an earlier
+  version with no guard, a comment with the line or the item, and the
+  older item of the pre-commit framework (`entry: |` with the line)
+  still warn; the line in `lefthook-local.yml`,
   `.config/lefthook.yml`, `.lefthook.toml` and `lefthook.json` ends the
   warning; a FIFO as a hook or as a file of husky makes no wait; with no
   `ikarita` on the `PATH`, a commit through the guarded line prints
-  `hook-no-tool` and passes; a hook that the user cannot run still warns;
+  `hook-no-tool` one time and passes; the text of `hooks-missing` added
+  as a person does in the real pre-commit framework and the real
+  lefthook (when the program is on the `PATH`, `16b`): a commit, a
+  commit with no `ikarita` on the `PATH` (one line `hook-no-tool`) and a
+  true merge pass, and each commit has the right map; a hook that the
+  user cannot run still warns;
   `map --json` and `check --json` report `hooks` and `hooksMissing`.
 - The hook adds only files of ikarita: a foreign file in
   `docs/ikarita/` stays out of the commit, and a page that is in the

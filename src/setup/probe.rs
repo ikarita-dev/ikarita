@@ -9,7 +9,7 @@ use std::fs;
 use std::os::unix::fs::PermissionsExt;
 
 use super::install::shown_path;
-use super::manager::{Manager, calls, config_files, read_after_links, recognise};
+use super::manager::{Manager, calls, config_calls, config_files, read_after_links, recognise};
 use crate::messages::{EVENTS, hooks_missing};
 use crate::output::Output;
 use crate::repository::Repository;
@@ -44,34 +44,38 @@ fn manager(hooks_path: Option<&str>, hook: &[u8]) -> Option<Manager> {
 }
 
 /// For each event, in the order of `EVENTS`: `None` when its hook calls
-/// the tool, else the file that the warning `hooks-missing` names. A
+/// the tool, else the file that the warning `hooks-missing` names and
+/// whether it is the file of the pre-commit framework. A
 /// failure of git counts as a hook that does not call the tool: the
 /// folder of the hooks is not known.
-fn missing_files(repository: &Repository) -> [Option<String>; 4] {
+fn missing_files(repository: &Repository) -> [Option<(String, bool)>; 4] {
     let git = repository.git();
     let root = &repository.root;
     let folder = git.git_path(root, "hooks").ok();
     let hooks_path = git.config_get(root, "core.hooksPath", false).ok().flatten();
     EVENTS.map(|event| {
         let Some(folder) = &folder else {
-            return Some(format!(".git/hooks/{event}"));
+            return Some((format!(".git/hooks/{event}"), false));
         };
         let file = folder.join(event);
         let hook = read_after_links(&file).unwrap_or_default();
-        let found =
-            manager(hooks_path.as_deref(), &hook).map(|manager| config_files(root, manager, event));
+        let manager = manager(hooks_path.as_deref(), &hook);
+        let found = manager.map(|manager| (manager, config_files(root, manager, event)));
         let runs = fs::metadata(&file)
             .is_ok_and(|meta| meta.is_file() && meta.permissions().mode() & 0o111 != 0);
         let called = calls(&hook, event)
-            || found.as_ref().is_some_and(|(files, _)| {
+            || found.as_ref().is_some_and(|(manager, (files, _))| {
                 files.iter().any(|name| {
-                    read_after_links(&root.join(name)).is_some_and(|bytes| calls(&bytes, event))
+                    read_after_links(&root.join(name))
+                        .is_some_and(|bytes| config_calls(*manager, &bytes, event))
                 })
             });
         if runs && called {
             return None;
         }
-        Some(found.map_or_else(|| shown_path(root, &file), |(_, named)| named))
+        let pre_commit = manager == Some(Manager::PreCommit);
+        let named = found.map_or_else(|| shown_path(root, &file), |(_, (_, named))| named);
+        Some((named, pre_commit))
     })
 }
 
@@ -88,9 +92,9 @@ pub fn calls_tool(repository: &Repository) -> [bool; 4] {
 pub fn check_hooks(repository: &Repository, output: &mut Output) -> HookState {
     let mut missing = Vec::new();
     for (event, file) in EVENTS.iter().zip(missing_files(repository)) {
-        if let Some(file) = file {
+        if let Some((file, pre_commit)) = file {
             missing.push((*event).to_owned());
-            output.warning(hooks_missing(event, &file));
+            output.warning(hooks_missing(event, &file, pre_commit));
         }
     }
     HookState {

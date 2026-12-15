@@ -63,7 +63,8 @@ The first `ikarita map` in a repository also does these steps:
   hooks at its first `map`, `check` or `open`. With `core.hooksPath`, or
   with the script of a hook manager (husky, lefthook, the pre-commit
   framework), ikarita writes no hook: at each run it prints the line to
-  add to the hook of the repository.
+  add to the hook of the repository (for the pre-commit framework, an
+  item of `repos:` in `.pre-commit-config.yaml`).
 - It sets the merge driver `ikarita` in the git setting of the clone. At
   a merge, a map page keeps the version of the current branch, and the
   hook makes the map of the merge.

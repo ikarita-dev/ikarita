@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:12:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:20:00+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -258,7 +258,7 @@ ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the fil
 | `map-file-case` | warning (`map`, `check`) | a file of the tree is an alias of a map file (`10b`, step 5) | `ikarita: <alias> is the map file <path> with other letter case. Run "git mv -f <alias> <path>", then commit.` |
 | `conflicts-resolved` | note | `map` put the map of unmerged paths into the index (`11d`) | `ikarita: the conflicts in docs/ikarita/ are resolved with the new map.` |
 | `hooks-not-installed` | warning | a write of the setup fails, or another run of ikarita holds the lock of the installation for 5 seconds (`11b`; the path of the lock file and `another run of ikarita holds this lock`) | `ikarita: the git hooks were not installed: <path>: <system message>.` |
-| `hooks-missing` | warning, at each run | a hook does not call `ikarita hook` (`11b`, D121); one line for each such event | `ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null \|\| true; else echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2; fi` (the line ends the message, with no period; it prints `hook-no-tool` when `ikarita` is not on the `PATH`) |
+| `hooks-missing` | warning, at each run | a hook does not call `ikarita hook` (`11b`, D121); one line for each such event | `ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null \|\| true; … fi`, and for the file of the pre-commit framework `… Add this item to "repos:" in .pre-commit-config.yaml: - {repo: local, hooks: [{id: ikarita-<event>, … stages: [<event>]}]}` (the text ends the message, with no period; the full line and item are in `11b`; the line of `pre-commit` and `pre-merge-commit` prints `hook-no-tool` when `ikarita` is not on the `PATH`) |
 | `setup` | note | each line of the setup and of the repair (`11b`) | the lines of `11b`, "The setup" |
 
 ## The messages of the hook

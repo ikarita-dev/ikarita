@@ -78,7 +78,13 @@ impl Fresh {
     /// A command of git in the folder, with the isolated environment and
     /// the `PATH` of the tests.
     pub fn git_command(&self, folder: &Path, args: &[&str]) -> Command {
-        let mut command = Command::new("git");
+        self.program("git", folder, args)
+    }
+
+    /// A command of a program in the folder, with the isolated
+    /// environment and the `PATH` of the tests.
+    pub fn program(&self, program: &str, folder: &Path, args: &[&str]) -> Command {
+        let mut command = Command::new(program);
         command
             .env_clear()
             .envs(self.env())
@@ -211,4 +217,44 @@ pub fn line_with<'a>(text: &'a str, needle: &str) -> &'a str {
     text.lines()
         .find(|line| line.contains(needle))
         .unwrap_or_else(|| panic!("no line with {needle:?} in {text:?}"))
+}
+
+/// The guarded line that `hooks-missing` asks for (11b): with the line of
+/// a missing tool only for `pre-commit` and `pre-merge-commit`, as hook
+/// script 4.
+pub fn hook_line(event: &str) -> String {
+    let run = format!(
+        "if command -v ikarita >/dev/null 2>&1; then ikarita hook {event} \"$@\" </dev/null || true;"
+    );
+    if matches!(event, "post-commit" | "post-merge") {
+        return format!("{run} fi");
+    }
+    format!(
+        "{run} else echo \"ikarita: the map was not updated: the command \\\"ikarita\\\" was not found. Install it, then run \\\"ikarita map\\\" and commit.\" >&2; fi"
+    )
+}
+
+/// The item of `repos:` that `hooks-missing` asks for in the file of the
+/// pre-commit framework (11b).
+pub fn pre_commit_item(event: &str) -> String {
+    format!(
+        "- {{repo: local, hooks: [{{id: ikarita-{event}, name: ikarita {event}, entry: sh -c, args: ['{}'], language: system, pass_filenames: false, always_run: true, verbose: true, stages: [{event}]}}]}}",
+        hook_line(event)
+    )
+}
+
+/// The warning `hooks-missing` of the event for the file: the item of
+/// `repos:` for the file of the pre-commit framework, else the line.
+pub fn missing(event: &str, file: &str) -> String {
+    let what = if file == ".pre-commit-config.yaml" {
+        format!(
+            "this item to \"repos:\" in {file}: {}",
+            pre_commit_item(event)
+        )
+    } else {
+        format!("this line to {file}: {}", hook_line(event))
+    };
+    format!(
+        "ikarita: the git hook {event} does not run ikarita, so the map does not stay current. Add {what}\n"
+    )
 }

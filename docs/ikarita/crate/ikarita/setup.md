@@ -30,7 +30,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · 9 relations of parts inside · [`src/setup/ci_job.rs:11`](../../../../src/setup/ci_job.rs#L11)
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup.rs:25`](../../../../src/setup.rs#L25)
 - [module `ikarita::folder`](folder.md) · approximate · `use` line · [`src/setup.rs:26`](../../../../src/setup.rs#L26)
-- [module `ikarita::messages`](messages.md) · approximate · 5 relations of parts inside · [`src/setup/driver.rs:20`](../../../../src/setup/driver.rs#L20)
+- [module `ikarita::messages`](messages.md) · approximate · 6 relations of parts inside · [`src/setup/driver.rs:20`](../../../../src/setup/driver.rs#L20)
 - [module `ikarita::output`](output.md) · approximate · `use` line, and 3 relations of parts inside · [`src/setup.rs:27`](../../../../src/setup.rs#L27)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line, and 3 relations of parts inside · [`src/setup.rs:28`](../../../../src/setup.rs#L28)
 
@@ -49,7 +49,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 10 parts inside, 7 related parts outside and 41 relations.
+This level has 10 parts inside, 7 related parts outside and 42 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -70,6 +70,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita::setup::driver`](setup/driver.md) · The merge setting of the clone (11b, "Installing the hooks", step 4; 11d): the two local keys `merge.<name>.name` and `merge.<name>.driver`. · uses 5, used by 1
 - [module `ikarita::setup::lock`](setup/lock.md) · The lock of the installation of the hooks (11b, "Installing the hooks"): one installation at a time in a clone, so that two commands at the same time never move the hook of the repository twice. · uses 1, used by 1
-- [module `ikarita::setup::manager`](setup/manager.md) · The hook managers that the tool knows (11b, "The hook managers"): how the script of a manager is recognised, the configuration files that the check of the hooks reads, the bounded read of a hook or of such a file, and the line that calls the tool. · uses 3, used by 3
+- [module `ikarita::setup::manager`](setup/manager.md) · The hook managers that the tool knows (11b, "The hook managers"): how the script of a manager is recognised, the configuration files that the check of the hooks reads, the bounded read of a hook or of such a file, and the line that calls the tool. · uses 4, used by 3
 - [module `ikarita::setup::safe_write`](setup/safe_write.md) · The writing of a file of the setup (11b, 11c): the new bytes go to a temporary file in the same folder, get their mode, and are renamed onto the file. · uses 1, used by 3
 - [module `ikarita::setup::script`](setup/script.md) · The hook script (11b, "The hook scripts"): one text for each event, with the absolute path of the binary that wrote it. · uses 2, used by 3

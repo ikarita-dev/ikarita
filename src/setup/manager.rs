@@ -10,6 +10,7 @@ use ikarita_exec::read_regular;
 use ikarita_model::NAME;
 
 use super::script::is_script;
+use crate::messages::pre_commit_item;
 
 /// The largest hook or configuration file that the tool reads: a larger
 /// file counts as a file that cannot be read.
@@ -145,5 +146,30 @@ pub fn calls(bytes: &[u8], event: &str) -> bool {
         start.is_some_and(|at| line[at] != b'#')
             && contains(line, hook.as_bytes())
             && contains(line, guard.as_bytes())
+    })
+}
+
+/// True when a configuration file of the manager calls the tool for the
+/// event (11b): for the pre-commit framework, a line that is exactly the
+/// item of `repos:` that `hooks-missing` gives, with only spaces or tabs
+/// around it (an older item cannot run there, so it does not count); for
+/// each other manager, `calls`.
+#[must_use]
+pub fn config_calls(manager: Manager, bytes: &[u8], event: &str) -> bool {
+    if manager != Manager::PreCommit {
+        return calls(bytes, event);
+    }
+    let item = pre_commit_item(event);
+    lines(bytes).any(|line| {
+        let blank = |byte: &u8| matches!(byte, b' ' | b'\t');
+        let start = line
+            .iter()
+            .position(|byte| !blank(byte))
+            .unwrap_or(line.len());
+        let end = line
+            .iter()
+            .rposition(|byte| !blank(byte))
+            .map_or(start, |at| at + 1);
+        line.get(start..end) == Some(item.as_bytes())
     })
 }

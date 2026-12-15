@@ -2,6 +2,7 @@
 //! the places on small pictures.
 
 mod cases;
+mod checks;
 mod numbers;
 
 use ikarita_model::FactKind;

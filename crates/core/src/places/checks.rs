@@ -2,9 +2,12 @@
 //! checks 2 to 5, and the rule of the words of a mark of 12b). Only the
 //! tests use this module.
 
+mod route;
 mod words;
 
 pub use words::problems as word_problems;
+
+use route::{enters, points, segments};
 
 use super::{BoxPlace, Direction, LevelPlaces, LinePlace};
 
@@ -41,12 +44,6 @@ impl Rect {
             && other.x < self.right()
             && self.y < other.bottom()
             && other.y < self.bottom()
-    }
-
-    /// True when the point is inside, more than half a point from each
-    /// side.
-    fn holds(self, (x, y): (f64, f64)) -> bool {
-        x > self.x + 0.5 && x < self.right() - 0.5 && y > self.y + 0.5 && y < self.bottom() - 0.5
     }
 }
 
@@ -150,10 +147,13 @@ fn line_problems(placed: &LevelPlaces, line: &LinePlace, all: &[(String, Rect)])
     // 3. The line starts and ends on the sides of its two boxes.
     let ends = match line.arrow.direction {
         Direction::Right => {
+            let across = |rect: Rect, y: f64| y >= rect.y && y <= rect.bottom();
             near(first.0, from.right())
                 && near(arrow.0, to.x)
                 && near(last.0, arrow.0 - 7.0)
                 && near(first.1, arrow.1)
+                && across(from, first.1)
+                && across(to, arrow.1)
         }
         Direction::Down => {
             on_top(to, arrow)
@@ -174,22 +174,15 @@ fn line_problems(placed: &LevelPlaces, line: &LinePlace, all: &[(String, Rect)])
             line.path
         ));
     }
-    // 3. No part of the route is inside a box that is not one of its ends.
-    let others: Vec<&(String, Rect)> = all
-        .iter()
-        .filter(|(part, _)| part != line.from.as_str() && part != line.to.as_str())
-        .collect();
-    'segments: for (hull, points) in samples(&line.path) {
-        // A segment stays inside the rectangle of its points and control
-        // points, so only the boxes that meet it are tried.
-        let near: Vec<&&(String, Rect)> = others
-            .iter()
-            .filter(|(_, rect)| rect.overlaps(hull))
-            .collect();
-        for &point in &points {
-            if let Some((other, _)) = near.iter().find(|(_, rect)| rect.holds(point)) {
+    // 3. No part of the route is inside a box, also one of its own: a
+    // route meets its two boxes only at its end points. Each part of the
+    // path is tested exactly against the area of each box.
+    let parts = segments(&line.path).unwrap_or_default();
+    'parts: for part in parts {
+        for (other, rect) in all {
+            if enters(part, *rect) {
                 problems.push(format!("{name} goes through the box {other}"));
-                break 'segments;
+                break 'parts;
             }
         }
     }
@@ -214,80 +207,6 @@ fn line_problems(placed: &LevelPlaces, line: &LinePlace, all: &[(String, Rect)])
         }
     }
     problems
-}
-
-/// The end point of each command of a path.
-fn points(path: &str) -> Option<Vec<(f64, f64)>> {
-    Some(
-        commands(path)?
-            .into_iter()
-            .filter_map(|(_, numbers)| {
-                let n = numbers.len();
-                (n >= 2).then(|| (numbers[n - 2], numbers[n - 1]))
-            })
-            .collect(),
-    )
-}
-
-/// The commands of a path: the letter and its numbers.
-fn commands(path: &str) -> Option<Vec<(char, Vec<f64>)>> {
-    let mut commands: Vec<(char, Vec<f64>)> = Vec::new();
-    let mut rest = path;
-    while let Some(letter) = rest.chars().next() {
-        let end = rest[1..]
-            .find(['M', 'L', 'C'])
-            .map_or(rest.len(), |at| at + 1);
-        let numbers: Option<Vec<f64>> = rest[1..end].split(' ').map(|n| n.parse().ok()).collect();
-        commands.push((letter, numbers?));
-        rest = &rest[end..];
-    }
-    Some(commands)
-}
-
-/// Points along each segment of the path (24 on each), with the
-/// rectangle of the points and control points of the segment.
-fn samples(path: &str) -> Vec<(Rect, Vec<(f64, f64)>)> {
-    let mut samples = Vec::new();
-    let mut at: (f64, f64) = (0.0, 0.0);
-    for (letter, n) in commands(path).unwrap_or_default() {
-        let (mut x0, mut y0, mut x1, mut y1) = (at.0, at.1, at.0, at.1);
-        for pair in n.chunks(2) {
-            if let [x, y] = pair {
-                (x0, y0, x1, y1) = (x0.min(*x), y0.min(*y), x1.max(*x), y1.max(*y));
-            }
-        }
-        let hull = Rect {
-            x: x0 - 1.0,
-            y: y0 - 1.0,
-            width: x1 - x0 + 2.0,
-            height: y1 - y0 + 2.0,
-        };
-        let mut points = Vec::new();
-        for step in 0..=24 {
-            let t = f64::from(step) / 24.0;
-            let point = match (letter, n.as_slice()) {
-                ('L', [x, y]) => (at.0 + (x - at.0) * t, at.1 + (y - at.1) * t),
-                ('C', [x1, y1, x2, y2, x, y]) => {
-                    let u = 1.0 - t;
-                    let b = |p0: f64, p1: f64, p2: f64, p3: f64| {
-                        u * u * u * p0
-                            + 3.0 * u * u * t * p1
-                            + 3.0 * u * t * t * p2
-                            + t * t * t * p3
-                    };
-                    (b(at.0, *x1, *x2, *x), b(at.1, *y1, *y2, *y))
-                }
-                (_, [x, y]) => (*x, *y),
-                _ => at,
-            };
-            points.push(point);
-        }
-        samples.push((hull, points));
-        if n.len() >= 2 {
-            at = (n[n.len() - 2], n[n.len() - 1]);
-        }
-    }
-    samples
 }
 
 /// The rows of now (08b, check 4): for each row that holds a box of now,
