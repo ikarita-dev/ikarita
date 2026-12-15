@@ -40,6 +40,7 @@ open question of the wayfinder map.
 ## Audits
 
 * [Audit of milestone M1 — 2026-12-13](/audit/2026-12-13-m1-audit.md) - The findings of the audit of milestone M1 of ikarita (the commands map and check) at commit 8773adf, before the first publish: four critical, four major and ten minor findings, each with its proof and a proposal for the fix.
+* [Audit of milestone M2 — 2026-12-15](/audit/2026-12-15-m2-audit.md) - The findings of the audit of milestone M2 of ikarita (freshness: the hooks, the replacement of a commit, the setup, the CI job file and the skill) at commit dddfa11: one blocker, five major and sixteen minor findings, each with its proof and a proposal for the fix.
 
 ## Open issues
 
