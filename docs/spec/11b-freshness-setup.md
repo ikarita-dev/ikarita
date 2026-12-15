@@ -448,7 +448,7 @@ regular file, and stops after 1 MiB. A FIFO, a socket, a device and a
 larger file are not read (audit of M2, finding 14). The installation
 reads the files of `H` with no symbolic link resolved.
 
-The skill tells an agent to add the line of `hooks-missing` in a normal commit that a
+The skill tells an agent to add the line or the item of `hooks-missing` in a normal commit that a
 person reviews ([The skill](/spec/15-skill.md), D121). The tool never
 changes a configuration file of a hook manager.
 

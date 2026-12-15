@@ -67,8 +67,8 @@ fn the_counter_examples_use_the_places_of_the_probe() {
     assert_eq!(rect("crate:d")[3], "96");
 }
 
-/// 1. A Down line that starts on the top of its `from` box and goes down
-/// through that box.
+/// Counter-example 1: a Down line that starts on the top of its `from`
+/// box and goes down through that box.
 #[test]
 fn a_route_through_its_own_end_box_is_found() {
     let mut placed = four();
@@ -84,8 +84,8 @@ fn a_route_through_its_own_end_box_is_found() {
     );
 }
 
-/// 2. A long segment that 24 samples step over: it crosses box `d` two
-/// times.
+/// Counter-example 2: a long segment that 24 samples step over; it
+/// crosses box `d` two times.
 #[test]
 fn a_box_between_two_samples_is_found() {
     let mut placed = four();
@@ -98,7 +98,8 @@ fn a_box_between_two_samples_is_found() {
     );
 }
 
-/// 3. A Right line whose start and arrow are far above both boxes.
+/// Counter-example 3: a Right line whose start and arrow are far above
+/// both boxes.
 #[test]
 fn a_right_line_off_its_boxes_in_y_is_found() {
     let mut placed = four();
