@@ -1,5 +1,5 @@
-// What lies over the picture and under the bar (12a): the title of level
-// 1, the line of facts, and the note with the line of a snapshot.
+// What lies over the picture (12a): the title of level 1 and the line of
+// facts with the button `Legend`.
 
 // The title of level 1; inside an open part there is no title.
 function showTitle(node, data, level) {
@@ -15,7 +15,7 @@ function showTitle(node, data, level) {
 
 // The line of facts: the counts of now of the level, and what the map did
 // not look for (D46, D52).
-function showFacts(node, data, level, parts) {
+function showFacts(node, data, level, parts, button) {
   const facts = level.data.facts;
   const items = [
     plural(facts.parts, 'part', 'parts'),
@@ -46,29 +46,6 @@ function showFacts(node, data, level, parts) {
     append(text, item === earth ? element('span', 'earth', item) : item);
   });
   text.title = all.join(' · ');
-  node.replaceChildren(text);
+  node.replaceChildren(text, button);
   node.hidden = false;
-}
-
-// A date and time of a snapshot in UTC, to the minute.
-function utcMinute(text) {
-  return `${text.slice(0, 10)} ${text.slice(11, 16)} UTC`;
-}
-
-// The note under the bar: in the mode `file`, the line of a snapshot
-// (14e, D89). It is hidden when it has no item.
-function showNote(node, data) {
-  node.replaceChildren();
-  if (data.mode === 'file') {
-    let commit = 'no commit yet';
-    if (data.commit) {
-      commit = `commit ${data.commit.id.slice(0, 7)}`;
-      if (data.uncommitted) commit += ', with changes that are not committed';
-    }
-    append(node, element('span', 'snapshot', [
-      element('strong', null, 'Snapshot'),
-      ` · ${commit} · made ${utcMinute(data.made)}`,
-    ]));
-  }
-  node.hidden = node.childNodes.length === 0;
 }

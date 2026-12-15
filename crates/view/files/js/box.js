@@ -77,6 +77,7 @@ function boxGroup(place, part, look) {
     tabindex: 0,
     'aria-pressed': 'false',
     'aria-label': label,
+    'data-label': label,
     'data-part': part.name,
   });
   if (look.frame) group.appendChild(look.frame);
@@ -91,8 +92,14 @@ function boxGroup(place, part, look) {
   const text = element('div', 'text', look.outside ? outsideText(part) : levelText(part, ending));
   text.style.width = `${w}px`;
   text.style.height = `${h}px`;
+  // The word of a mark at the top left, and the word "description not
+  // updated" at the bottom left; hidden with no mark (12c).
+  const word = element('span', 'mark-word');
+  const stale = element('span', 'stale-word');
+  word.hidden = true;
+  stale.hidden = true;
   const holder = svgElement('foreignObject', { x: -6, y: -13, width: w + 12, height: h + 26 });
-  holder.appendChild(text);
+  holder.appendChild(element('div', 'holder', [text, word, stale]));
   group.appendChild(holder);
   group.appendChild(svgElement('title', {}, `${kindWord(part)} ${part.label}`));
   return group;

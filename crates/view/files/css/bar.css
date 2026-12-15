@@ -36,11 +36,14 @@
 .name:hover .word { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .path { flex: 1; min-width: 0; }
 
+/* An item of the note does not break; when the items are longer than the
+   line, the next item starts a second line. */
 .note {
   flex-shrink: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 22px;
+  gap: 4px 22px;
   padding: 6px 16px;
   background: var(--chrome);
   border-bottom: 1px solid var(--line);

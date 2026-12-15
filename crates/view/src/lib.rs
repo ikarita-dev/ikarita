@@ -28,6 +28,8 @@ const STYLE: (&[&str], &str) = joined!(
     "css/bar.css",
     "css/stage.css",
     "css/boxes.css",
+    "css/marks.css",
+    "css/legend.css",
 );
 
 /// The script files in their order, and their joined text. The order
@@ -35,12 +37,17 @@ const STYLE: (&[&str], &str) = joined!(
 const SCRIPT: (&[&str], &str) = joined!(
     "js/dom.js",
     "js/words.js",
+    "js/marks.js",
     "js/data.js",
     "js/shapes.js",
     "js/box.js",
     "js/level.js",
+    "js/paint.js",
     "js/camera.js",
     "js/stage.js",
+    "js/note.js",
+    "js/legend.js",
+    "js/views.js",
     "js/main.js",
 );
 

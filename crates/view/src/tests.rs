@@ -192,3 +192,69 @@ fn each_colour_is_a_token_of_the_grounds() {
         }
     }
 }
+
+#[test]
+fn the_bar_has_the_view_tabs_and_the_stage_has_the_legend_panel() {
+    // 12a, "The bar"; 12f, "Accessibility"; 12c, "The legend panel".
+    let html = read("view.html");
+    for text in [
+        "role=\"tablist\" aria-label=\"View\"",
+        "role=\"tab\" data-view=\"structure\" aria-selected=\"true\" title=\"What the architecture is now\">Structure</button>",
+        "role=\"tab\" data-view=\"change\" aria-selected=\"false\" title=\"What changed\">Change</button>",
+        "role=\"tab\" data-view=\"impact\" aria-selected=\"false\" title=\"What a part uses and what uses it\">Impact</button>",
+        "id=\"legend\" role=\"dialog\" aria-label=\"Legend\" hidden",
+    ] {
+        assert!(html.contains(text), "view.html has no {text}");
+    }
+    assert!(html.find("id=\"path\"") < html.find("role=\"tablist\""));
+    assert!(html.find("role=\"tablist\"") < html.find("id=\"ground\""));
+}
+
+#[test]
+fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
+    let code = script("0.1.0");
+    for words in [
+        // 12c, "The marks".
+        "'+ new'",
+        "'~ changed'",
+        "'~ changed inside'",
+        "'− removed'",
+        "'! may be affected'",
+        "'description not updated'",
+        "'▲ used by'",
+        "'▼ uses'",
+        // 12c, "The change view" and "The impact view".
+        "'The parts at this level, by mark'",
+        "'Select a part to see what it uses and what uses it.'",
+        // 13a, "The words".
+        "your last look on ",
+        "the parent of HEAD. No earlier look at an older commit of this branch.",
+        " (--since ",
+        "'Nothing to compare: HEAD is the first commit.'",
+        "'Nothing to compare: the parent of HEAD is not in this clone (a shallow clone).'",
+        "'Nothing to compare: the repository has no commit yet.'",
+        "No change to show: the map of ",
+        " could not be made. ",
+        "' The map of now includes changes that are not committed.'",
+        // 12c, "The legend panel" and "The legend of each view".
+        "'Marks in this view'",
+        "'This map'",
+        "'The map did not look for'",
+        "'The open part: a frame around its parts, with its box at the top-left corner. Its related parts outside are outside the frame.'",
+        "'A related part that is outside the open part.'",
+        "'An exact relation: \"A uses B\". The arrow is at the part that is used.'",
+        "'An approximate relation, from a parse of a `use` line or a path in Rust code.'",
+        "'~ changed, or a part inside it changed'",
+        "'! may be affected: it directly uses a changed part, or it is a data store that a changed part uses'",
+        "'The part changed, and its description did not.'",
+        "'a new relation: a \"+\" sign on the line'",
+        "'a removed relation: a \"−\" sign, and the line is dashed'",
+        "'a relation that did not change: quieter in this view'",
+        "'▲ used by, direct: it uses the selected part'",
+        "'▲ used by, indirect: through other parts'",
+        "'▼ uses, direct: the selected part uses it'",
+        "'▼ uses, indirect: through other parts'",
+    ] {
+        assert!(code.contains(words), "the script has no {words}");
+    }
+}
