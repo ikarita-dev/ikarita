@@ -29,7 +29,7 @@ None.
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/cli/listing.rs:7`](../../../../../src/cli/listing.rs#L7)
 - [module `ikarita::cli::args`](args.md) · approximate · `use` line, path in the code · [`src/cli/listing.rs:9`](../../../../../src/cli/listing.rs#L9)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

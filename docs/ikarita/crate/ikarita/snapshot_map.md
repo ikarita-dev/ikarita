@@ -33,7 +33,7 @@ None.
 - [module `ikarita::change_json`](change_json.md) · approximate · `use` line, path in the code · [`src/change_json.rs:11`](../../../../src/change_json.rs#L11)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:15`](../../../../src/snapshot.rs#L15)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 

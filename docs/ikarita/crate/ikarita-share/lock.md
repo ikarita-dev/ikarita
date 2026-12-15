@@ -29,14 +29,17 @@ None.
 
 ## Used by
 
-None at this level.
+- [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/commands/share.rs:10`](../../../../src/commands/share.rs#L10)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita("crate ikarita · library, binary"):::outside
   crate__ikarita_share__layout["module layout"]
   crate__ikarita_share__lock["module lock"]:::this
+  crate__ikarita -.-> crate__ikarita_share__lock
   crate__ikarita_share__lock -.-> crate__ikarita_share__layout
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

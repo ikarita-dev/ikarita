@@ -27,13 +27,13 @@ None.
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/position.rs:5`](../../../../src/position.rs#L5)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/position.rs:6`](../../../../src/position.rs#L6)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/open.rs:17`](../../../../src/commands/open.rs#L17)
+- [module `ikarita::commands`](commands.md) · approximate · 3 relations of parts inside · [`src/commands/now.rs:14`](../../../../src/commands/now.rs#L14)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 

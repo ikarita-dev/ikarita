@@ -28,16 +28,16 @@ None.
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/repository.rs:11`](../../../../src/repository.rs#L11)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/repository.rs:12`](../../../../src/repository.rs#L12)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands.rs:24`](../../../../src/commands.rs#L24)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 6 relations of parts inside · [`src/commands.rs:27`](../../../../src/commands.rs#L27)
 - [module `ikarita::history`](history.md) · approximate · `use` line · [`src/history.rs:36`](../../../../src/history.rs#L36)
 - [module `ikarita::hook`](hook.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:21`](../../../../src/hook/events.rs#L21)
 - [module `ikarita::setup`](setup.md) · approximate · `use` line, and 3 relations of parts inside · [`src/setup.rs:28`](../../../../src/setup.rs#L28)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

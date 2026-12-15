@@ -28,10 +28,10 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:117`](../../../../src/commands.rs#L117)
+- [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:120`](../../../../src/commands.rs#L120)
 - [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/parse_child.rs:47`](../../../../src/parse_child.rs#L47)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 

@@ -23,21 +23,22 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 2 relations of parts inside · [`src/cli.rs:12`](../../../../src/cli.rs#L12)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 4 relations of parts inside · [`src/cli.rs:15`](../../../../src/cli.rs#L15)
-- [module `ikarita::errors`](errors.md) · approximate · `use` line, and 1 relation of a part inside · [`src/cli.rs:16`](../../../../src/cli.rs#L16)
-- [module `ikarita::hook`](hook.md) · approximate · `use` line · [`src/cli.rs:17`](../../../../src/cli.rs#L17)
-- [module `ikarita::merge_driver`](merge_driver.md) · approximate · `use` line · [`src/cli.rs:18`](../../../../src/cli.rs#L18)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`src/cli.rs:12`](../../../../src/cli.rs#L12)
+- [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:13`](../../../../src/cli/args.rs#L13)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 7 relations of parts inside · [`src/cli.rs:16`](../../../../src/cli.rs#L16)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line, and 1 relation of a part inside · [`src/cli.rs:17`](../../../../src/cli.rs#L17)
+- [module `ikarita::hook`](hook.md) · approximate · `use` line · [`src/cli.rs:18`](../../../../src/cli.rs#L18)
+- [module `ikarita::merge_driver`](merge_driver.md) · approximate · `use` line · [`src/cli.rs:19`](../../../../src/cli.rs#L19)
 - [module `ikarita::messages`](messages.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
-- [module `ikarita::output`](output.md) · approximate · `use` line, path in the code · [`src/cli.rs:19`](../../../../src/cli.rs#L19)
+- [module `ikarita::output`](output.md) · approximate · `use` line, path in the code · [`src/cli.rs:20`](../../../../src/cli.rs#L20)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:237`](../../../../src/commands/map.rs#L237)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 
@@ -45,11 +46,12 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 3 parts inside, 4 related parts outside and 9 relations.
+This level has 3 parts inside, 5 related parts outside and 11 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_share("crate ikarita-share · library"):::outside
   crate__ikarita__commands["module commands"]:::outside
   crate__ikarita__errors["module errors"]:::outside
   crate__ikarita__messages["module messages"]:::outside
@@ -58,6 +60,8 @@ flowchart TB
     crate__ikarita__cli__help["module help"]
     crate__ikarita__cli__listing["module listing"]
   end
+  crate__ikarita__cli__args -.-> crate__ikarita_model
+  crate__ikarita__cli__args -.-> crate__ikarita_share
   crate__ikarita__cli__args -.-> crate__ikarita__cli__listing
   crate__ikarita__cli__args -.-> crate__ikarita__errors
   crate__ikarita__cli__args -.-> crate__ikarita__messages
@@ -78,5 +82,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita::cli::args`](cli/args.md) · The arguments of the tool (10a, "Options and usage errors", "Help and version"), with its own code, because the help texts and the usage errors are exact (16d). · uses 3, used by 2
+- [module `ikarita::cli::args`](cli/args.md) · The arguments of the tool (10a, "Options and usage errors", "Help and version"), with its own code, because the help texts and the usage errors are exact (16d). · uses 5, used by 2
 - [module `ikarita::cli::listing`](cli/listing.md) · The commands of this version of the tool, in one place (10a, "Help and version"): the help of the tool lists them, the message of an unknown command names them, and the parse of the arguments knows them. · uses 2, used by 3

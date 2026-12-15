@@ -37,7 +37,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency · [`Cargo.toml:59`](../../../Cargo.toml#L59)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 10 relations of parts inside · [`Cargo.toml:59`](../../../Cargo.toml#L59)
 - [crate `ikarita-share-service`](ikarita-share-service.md) · exact · Cargo dependency, and 6 relations of parts inside · [`share-service/Cargo.toml:14`](../../../share-service/Cargo.toml#L14)
 
 ## Neighbours
@@ -56,10 +56,11 @@ flowchart TB
 
 ## Inside
 
-This level has 3 parts inside, 2 related parts outside and 3 relations.
+This level has 3 parts inside, 3 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB
+  crate__ikarita("crate ikarita · library, binary"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_share_service("crate ikarita-share-service · Worker"):::outside
   subgraph crate__ikarita_share ["crate ikarita-share · library"]
@@ -67,6 +68,8 @@ flowchart TB
     crate__ikarita_share__layout["module layout"]
     crate__ikarita_share__lock["module lock"]
   end
+  crate__ikarita -.-> crate__ikarita_share__api
+  crate__ikarita -.-> crate__ikarita_share__lock
   crate__ikarita_share_service -.-> crate__ikarita_share__api
   crate__ikarita_share__api -.-> crate__ikarita_model
   crate__ikarita_share__lock -.-> crate__ikarita_share__layout
@@ -77,8 +80,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-share::api`](ikarita-share/api.md) · The API version 1 of the share service (14b): the routes, the headers, the forms of the values of the headers and of an identifier, and the limits. · uses 1, used by 1
-- [module `ikarita-share::lock`](ikarita-share/lock.md) · The lock of a snapshot (14d): raw DEFLATE at the best level, then AES-256-GCM with a new key and a new nonce from the random source of the system, and the additional authenticated data `IKS1`. · uses 1, used by 0
+- [module `ikarita-share::api`](ikarita-share/api.md) · The API version 1 of the share service (14b): the routes, the headers, the forms of the values of the headers and of an identifier, and the limits. · uses 1, used by 2
+- [module `ikarita-share::lock`](ikarita-share/lock.md) · The lock of a snapshot (14d): raw DEFLATE at the best level, then AES-256-GCM with a new key and a new nonce from the random source of the system, and the additional authenticated data `IKS1`. · uses 1, used by 1
 
 ### Row 2
 
