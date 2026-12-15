@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:41:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -74,7 +74,8 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
    `map-folder-blocked`, exit 2, before any write and any delete, also
    with `--dry-run` and `--json`: also another git repository (a
    submodule or a nested repository) at `docs`, at `docs/ikarita` or
-   inside it.
+   inside it, also a submodule in another letter case on a disk that
+   ignores it (`09a`, step 1, D165).
 6. With `--dry-run`, stop here and print. The command writes nothing: no
    page, no hook, no setting, no index.
 7. Write the folder: the steps 3 to 6 of the safety rule of `09a`, with

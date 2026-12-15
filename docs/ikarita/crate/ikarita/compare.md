@@ -58,3 +58,20 @@ flowchart TB
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
+
+## Inside
+
+This level has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph crate__ikarita__compare ["module compare"]
+    crate__ikarita__compare__same_Ufolder["module same_folder"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita::compare::same_folder`](compare/same_folder.md) · A gitlink of the index against a map folder (09a, the safety rule, step 1): the same folder on the disk, not the same bytes. · uses 0, used by 0

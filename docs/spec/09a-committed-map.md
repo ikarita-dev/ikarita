@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:57:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -114,6 +114,26 @@ it computed the map files, `map` does these steps:
    `docs/ikarita/` holds `.git` (on the disk, also what git ignores) or
    is a gitlink of the index: the tool never writes, deletes or removes a
    folder in or below a folder that holds `.git`.
+
+   **A gitlink in another letter case (D165).** The tool asks git for
+   each gitlink at `docs` or below it in any ASCII letter case (`git
+   ls-files -z --stage -- :(top,literal,icase)docs`, with no global
+   pathspec magic of the environment), and compares each with `docs`,
+   `docs/ikarita` and the folders inside it by the folder on the disk,
+   not by the bytes of the path. A gitlink is at a path when it has the
+   same bytes, or when it differs only in the letter case and its entry
+   and the entry at the path are one entry on the disk (the same device
+   and inode). When neither is on the disk (a submodule whose folder was
+   deleted), it is at the path when the disk ignores the letter case:
+   `.GIT` and `.git` of the root are one entry (with no `.git` at the
+   root, the disk counts as one that keeps the case). A gitlink is
+   inside the map folder when its first two pieces are at
+   `docs/ikarita`. So on a disk that ignores the letter case (macOS by
+   default) a submodule at `Docs`, checked out or not, blocks the map;
+   on a disk that keeps it (Linux) `Docs` and `docs` are two folders,
+   and a submodule at `Docs` does not block a map at `docs`. The message
+   names the gitlink by its path in the index (`Docs`), which `git mv`
+   moves; a gitlink comes before a `.git` on the disk.
 2. For each map file, on the disk: when a foreign file, a symbolic link
    or a folder is at its path, or a file or a symbolic link where its path
    needs a folder, stop with an error that names that path. Write nothing.

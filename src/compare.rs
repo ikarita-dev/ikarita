@@ -11,6 +11,10 @@ use ikarita_core::{MapFile, map_folder};
 use crate::folder::{FolderFile, Kind, OnDisk, kind};
 use crate::messages::Blocked;
 
+mod same_folder;
+
+use same_folder::{inside, same_folder};
+
 /// What `map` does with one file.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Action {
@@ -105,8 +109,9 @@ fn full(file: &MapFile) -> String {
 
 /// Makes the plan of `map`, after the checks 1 and 2 of the safety rule.
 /// `listed` are the files of the tree in the folder; `disk` what the walk
-/// of the folder found; `gitlinks` the gitlinks of the index under
-/// `docs`.
+/// of the folder found; `gitlinks` the gitlinks of the index at `docs`
+/// or below it, in any letter case: each counts when it is the folder on
+/// the disk (`same_folder`).
 ///
 /// # Errors
 ///
@@ -131,15 +136,18 @@ pub fn plan(
             Ok(meta) if !meta.is_dir() => return Err(Blocked::NotAFolder(path.to_owned())),
             _ => {}
         }
-        let holds_git = fs::symlink_metadata(root.join(path).join(".git")).is_ok();
-        if holds_git || gitlinks.iter().any(|link| link == path) {
+        // A gitlink first, by its path in the index (`Docs`), so that the
+        // message names what `git mv` moves.
+        if let Some(link) = gitlinks.iter().find(|link| same_folder(root, link, path)) {
+            return Err(Blocked::Repository(link.clone()));
+        }
+        if fs::symlink_metadata(root.join(path).join(".git")).is_ok() {
             return Err(Blocked::Repository(path.to_owned()));
         }
     }
-    let inside = format!("{folder}/");
     let repository = gitlinks
         .iter()
-        .filter(|link| link.starts_with(&inside))
+        .filter(|link| inside(root, link, &folder))
         .chain(&disk.repositories)
         .min();
     if let Some(path) = repository {
