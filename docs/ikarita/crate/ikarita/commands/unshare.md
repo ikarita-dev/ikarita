@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::commands::unshare"
-description: "`<name> unshare <link or identifier>` (14c, \"ikarita unshare\"): deletes a share now with the delete token of the record."
+description: "`<name> unshare <link or identifier>` (14c, \"unshare\"): deletes a share now with the delete token of the record."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> `<name> unshare <link or identifier>` (14c, "ikarita unshare"): deletes
+> `<name> unshare <link or identifier>` (14c, "unshare"): deletes
 > a share now with the delete token of the record. It needs no
 > repository.
 

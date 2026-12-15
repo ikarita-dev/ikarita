@@ -78,7 +78,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::commands::open`](commands/open.md) · `<name> open` (10c): writes the interactive page of the working folder, with the changes that are not committed, as one file, and opens it in the browser (D61, D89). · uses 16, used by 1
 - [module `ikarita::commands::share`](commands/share.md) · `<name> share` (14c, 10c): makes the snapshot of now with the code of `open`, locks it on this computer, sends the locked bytes to the share service, records the delete token, and prints the link with the key after `#`. · uses 13, used by 1
 - [module `ikarita::commands::skill`](commands/skill.md) · `<name> skill` (15, 10c): installs the skill text that is inside the binary in each target, or prints it with `--print`. · uses 6, used by 1
-- [module `ikarita::commands::unshare`](commands/unshare.md) · `<name> unshare <link or identifier>` (14c, "ikarita unshare"): deletes a share now with the delete token of the record. · uses 5, used by 1
+- [module `ikarita::commands::unshare`](commands/unshare.md) · `<name> unshare <link or identifier>` (14c, "unshare"): deletes a share now with the delete token of the record. · uses 5, used by 1
 
 ### Row 2
 

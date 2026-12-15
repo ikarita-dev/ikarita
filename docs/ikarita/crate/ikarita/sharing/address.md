@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::sharing::address"
-description: "The address of a share service (14a, \"The address of the service\"): the default, the option and the variable, the check and the normalised form; and the argument of `unshare`: a shared link or an identifier (14c, \"ikarita unshare\")."
+description: "The address of a share service (14a, \"The address of the service\"): the default, the option and the variable, the check and the normalised form; and the argument of `unshare`: a shared link or an identifier (14c, \"unshare\")."
 x-ikarita-format: "1"
 ---
 
@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 > The address of a share service (14a, "The address of the service"):
 > the default, the option and the variable, the check and the normalised
 > form; and the argument of `unshare`: a shared link or an identifier
-> (14c, "ikarita unshare").
+> (14c, "unshare").
 
 ## Entry points and pages
 

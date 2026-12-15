@@ -60,5 +60,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita::sharing::address`](sharing/address.md) · The address of a share service (14a, "The address of the service"): the default, the option and the variable, the check and the normalised form; and the argument of `unshare`: a shared link or an identifier (14c, "ikarita unshare"). · uses 2, used by 4
+- [module `ikarita::sharing::address`](sharing/address.md) · The address of a share service (14a, "The address of the service"): the default, the option and the variable, the check and the normalised form; and the argument of `unshare`: a shared link or an identifier (14c, "unshare"). · uses 2, used by 4
 - [module `ikarita::sharing::client`](sharing/client.md) · The requests of `share` and `unshare` to the share service (14c, "The request"): `ureq` with rustls, its `ring` provider and the root certificates of the system (16d). · uses 4, used by 2
