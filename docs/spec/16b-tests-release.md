@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T17:33:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T20:10:00+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -92,7 +92,7 @@ runs. The layout of the repository is in
 | The commands | `tests/commands/` | `cargo test` | `cargo`, `go`, `git` | `10a`–`10e`, `15` |
 | Freshness and history | `tests/freshness/`, `tests/history/` | `cargo test` | `cargo`, `git` | `11a`–`11d`, `13a`, `13b` |
 | The share service | `share-service/tests/`, and `tests/share.rs` (`test = false`) | `cargo test --test share` | the above, Node.js, `wrangler`, `worker-build` | `14b`, `14c`, `14e` |
-| The page | `tests/browser/` | `npm test` there | Node.js, Playwright and its browsers, a release build of `ikarita`, `wrangler` | `12a`–`12g`, `14d`, `14e` |
+| The page | `tests/browser/` | `npm test` there | Node.js, Playwright and its browsers, a release build of `ikarita`, `cargo`, `go`, `git`, `wrangler` (M4) | `12a`–`12g`, `14a`, `14d`, `14e` |
 | The repository | `xtask` | `cargo xtask lines`, `cargo xtask name`, `cargo xtask readme`, `cargo xtask mark` | `cargo`, `git` | `16a` |
 
 `cargo test` with no option runs the first four suites. It needs only
@@ -185,6 +185,34 @@ Playwright. The CI installs the browsers in a step before the tests, so
 no test downloads a browser. Safari itself is tested by hand before each
 release.
 
+How it is built (step 17):
+
+- `tests/browser/package.json` names `@playwright/test` with an exact
+  version, and `package-lock.json` is committed; `npm ci` installs it.
+  Playwright is the only test framework of the folder. Its files of code
+  follow the rule of 350 lines (`16a`); the task `name` does not scan
+  them (a folder `tests`).
+- A global setup (`support/setup.js`) makes the pages before the tests:
+  it needs `target/release/ikarita` (`cargo build --release --locked` at
+  the root; it stops with that command when the binary is missing), copies
+  each example and its `-before` example into a new temporary folder
+  outside the repository, commits them with the isolated git of "The rules
+  of all tests", and runs the tool there with `CI=true`, `open --out
+  <page> --since HEAD~1`. It also makes a page with a start position, a
+  page whose `origin` is on GitHub with a branch of `origin` that contains
+  `HEAD` (so the places are links), and the page of the mode `local` of
+  `open` with no `--out`. The pages are never committed; the folder is
+  removed at the end.
+- The project `page-file` runs the tests that need no browser (the size of
+  the page, the privacy tests 1, 2 and 4 of `14a`) one time; the projects
+  `chromium`, `firefox` and `webkit` run the others. A test fails on each
+  error of the script, each message of the console, each request and each
+  violation of the content policy of its page. No test retries.
+- The speed runs in each job `browser`, only in Chromium.
+- Left for M4: privacy test 3 of `14a` (`share`), the test page of the
+  lock (`14d`) and the tests of the shared page against `wrangler dev`
+  (`14e`). They need the lock and the share service.
+
 # The CI of the repository of ikarita
 
 The file `.github/workflows/ci.yml` runs on each push to `main` and
@@ -202,7 +230,7 @@ jobs:
 | `map` | Linux x86-64 | `cargo build --locked --package ikarita`, then `target/debug/ikarita check`: the committed map of the repository of ikarita is the map of its code, checked with the tool of the same commit (D151) |
 | `msrv` | Linux x86-64 | `cargo +1.89 build --locked --package ikarita` |
 | `service` | Linux x86-64 | builds the Worker with `worker-build`; `cargo test --locked --test share` |
-| `browser` | Linux x86-64 | `cargo build --release --locked`; `npm ci` and the installation of the three browsers of Playwright; `npm test` in `tests/browser/` |
+| `browser` | Linux x86-64 (`ubuntu-24.04`, the `ubuntu-latest` of now, pinned as the other jobs) | the Rust of `rust-toolchain.toml`, the Go of `.go-version` and the Node.js of `.node-version`; `cargo build --release --locked`; `npm ci` and `npx playwright install --with-deps chromium firefox webkit` in a step of its own; `npm test` in `tests/browser/` |
 | `view` | Linux x86-64 | For each folder of `share-service/assets/v/` that the commits of the push or the pull request add: `cargo xtask view --check <version>` (its bytes are the bytes that the view crate makes). For each folder that existed before: its bytes are the bytes of the commit that added it (`git log --diff-filter=A --format=%H -- <folder>`, the oldest); a change or a removal fails |
 
 The job `lint` uses the network for `cargo deny` (the database of

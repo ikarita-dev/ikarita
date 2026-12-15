@@ -3,3 +3,8 @@
 
 # Build output of cargo
 /target/
+
+# The packages and the results of the tests of the page (tests/browser)
+node_modules/
+/tests/browser/test-results/
+/tests/browser/playwright-report/

@@ -138,3 +138,33 @@ jobs:
         run: rustup toolchain install
       - run: cargo build --locked --package ikarita
       - run: target/debug/ikarita check
+
+  # The tests of the page (16b, "The page"; 12g): the pages come from the
+  # release build of this commit; Playwright, pinned in
+  # tests/browser/package-lock.json, runs them in Chromium, Firefox and
+  # WebKit. The browsers are installed in a step before the tests, so no
+  # test downloads a browser. Go is for the readers of the examples.
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust of rust-toolchain.toml
+        run: rustup toolchain install
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: .go-version
+          cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      - run: cargo build --release --locked
+      - run: npm ci
+        working-directory: tests/browser
+      - name: Install the three browsers of Playwright
+        run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: tests/browser
+      - run: npm test
+        working-directory: tests/browser

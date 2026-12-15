@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T18:55:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T20:10:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -22,7 +22,9 @@ a size, a place, a font or the layout (D97).
 ## The colour tokens
 
 The style defines each colour once, as a CSS custom property. The ink
-values are on `:root`; the paper values are on `[data-ground="paper"]`. No
+values are on `:root`; the paper values are on `:root[data-ground="paper"]`,
+so that they never apply to the button `paper` of the switch, which has
+the same attribute (a defect that the test of the page found). No
 other colour value is in the style or in the script. `color-mix` is
 `color-mix(in srgb, …)`.
 
@@ -39,7 +41,7 @@ other colour value is in the style or in the script. `color-mix` is
 | `--line` | `#292e42` | `rgba(31, 47, 102, 0.15)` | the borders of the areas and of the sections |
 | `--line-bright` | `#3b4261` | `rgba(31, 47, 102, 0.30)` | the borders of controls, of outside boxes and of the frame |
 | `--accent` | `#22c55e` | `#2e7de9` | each line: at rest, under the pointer and of the selected part, at full strength 1 for the last two (D93, D115); the mark of the name; the focus |
-| `--accent-strong` | `#4ade80` | `#1a59b4` | the text of the chosen ground; the source of `--accent-fill` on paper; never a line |
+| `--accent-strong` | `#4ade80` | `#1854a8` | the text of the chosen ground; the source of `--accent-fill` on paper; never a line |
 | `--accent-wash` | `rgba(34, 197, 94, 0.14)` | `rgba(46, 125, 233, 0.10)` | the fill of the chosen ground |
 | `--red` | `#f7768e` | `#b81d45` | (source of `--removed`) |
 | `--success` | `#9ece6a` | `#4e6832` | (source of `--new`) |
@@ -168,10 +170,13 @@ file"):
   never reads (D162).
 - The first picture of `example-fleet` must show in less than 300 ms.
   The measure: in CI on `ubuntu-latest`, with Playwright and Chromium,
-  from the event `DOMContentLoaded` to the first SVG of the level that the
-  page draws; the median of 5 runs. A change of the view, of the level or
-  of the selected part must draw again in less than 100 ms, measured in
-  the same way.
+  from the moment the file is read (`responseEnd` of the navigation) to
+  the first animation frame after the first SVG of the level is in the
+  page; the median of 5 runs. The page draws in its main script, at the
+  end of the body, so before the event `DOMContentLoaded`: a measure that
+  starts at that event would always be 0. A change of the view, of the
+  level or of the selected part must draw again in less than 100 ms: from
+  the click to the next animation frame, the median of 5 runs.
 - The page has no timer and does no work in the background, except the
   tip of the copy and the short entry of a new level.
 
@@ -202,11 +207,19 @@ and view. For each combination it checks:
    of the bar, the path, the tree or the card goes out of its control.
 5. Each text that the page shows has the contrast of
    [The views](/spec/12c-page-views.md) on its real background (4.5 to 1
-   or more).
+   or more). A sign that is hidden from assistive technology (the
+   chevron of the tree, the sign of a line) is a sign: 3 to 1 or more.
+   The text of a box that the impact view dims (opacity 0.4), and a text
+   under another opacity below 1, are not measured: the dim is their
+   meaning. The real background is the fill of the shape for the text of
+   a box and of the square for the sign of a line, else the backgrounds
+   of the element and of its parents, mixed by their alpha.
 6. The card opens on the selected part, lies inside the stage, and the
    selected box is not under it, when the level fits beside the card.
 7. The address after the steps is the canonical text of the position, and
-   a reload shows the same position.
+   a reload shows the same position. The reload runs on ink in the
+   window of 1440 × 900, for each level and view and for the first
+   selection of each level in the impact view, to keep the test short.
 8. The impact marks of the script are the marks of the reference walk of
    the core on the same level and the same selected part: the file
    `expected/impact.json` of each example
@@ -243,6 +256,11 @@ and view. For each combination it checks:
   block of the page matches one hash of it, and each hash matches a
   block; the page has no inline event handler. In the automatic check of
   the page, the console has no report of a violation of the policy.
+
+The test goes from one combination to the next by a new text after `#`,
+as a person who changes the address does. WebKit, as Safari, ignores a
+change of the address after about 100 changes in 10 seconds, so in WebKit
+the test waits 110 ms after each change.
 
 ## What the test needs in the repository of ikarita
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T14:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T20:10:00+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -257,6 +257,7 @@ between backticks are in the code style.
 | a mark colour as text on its wash (removed on ink; each mark on paper) | 4.57 | 4.62 to 4.98 |
 | `--bg` as text on a filled mark (paper) | — | 4.79 to 5.14 |
 | `--quiet` on `--panel-3` | 5.28 | 4.92 |
+| the chosen ground, `--accent-strong` on `--accent-wash` over `--panel` and `--chrome` | — | 4.62 (4.24 with the paper value `#1a59b4` before; the test of the page found it) |
 
 - On a box with a mark, a secondary text takes `--soft`, not `--quiet`.
 - The automatic check measures each of these pairs

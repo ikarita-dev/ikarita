@@ -1,0 +1,70 @@
+// The global setup of the tests of the page (16b, "The page"): the pages
+// come from `open` of the release build of the same commit, on scratch
+// copies of the examples, each with its `-before` example as the compared
+// point. No page is committed.
+
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { NAME, BINARY, ScratchRepo } = require('./repo');
+
+// The remote of the repository of the privacy tests (14a, "Tests", 1): its
+// strings must never be in a page.
+const SECRET_REMOTE = 'https://user:secret@example.invalid/x.git';
+const GITHUB_REMOTE = 'git@github.com:example-org/example-shop.git';
+
+// The position of the page with a start position (12f, "Home and the
+// start").
+const START = 'view=change&open=crate:shop-api';
+
+function out(scratch, name) {
+  return path.join(scratch, 'pages', name);
+}
+
+module.exports = async function setup() {
+  if (!fs.existsSync(BINARY)) {
+    throw new Error(`No release build of ${NAME} at ${BINARY}. Run "cargo build --release --locked" at the root first.`);
+  }
+  const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'page-tests-')));
+  fs.mkdirSync(path.join(scratch, 'pages'));
+  const pages = {};
+
+  const shop = ScratchRepo.withComparedPoint(scratch, 'shop', 'example-shop');
+  shop.git(['remote', 'add', 'origin', SECRET_REMOTE]);
+  pages.shop = out(scratch, 'shop.html');
+  shop.run(['open', '--out', pages.shop, '--since', 'HEAD~1']);
+  pages.shopStart = out(scratch, 'shop-start.html');
+  shop.run(['open', '--out', pages.shopStart, '--since', 'HEAD~1', START]);
+
+  const fleet = ScratchRepo.withComparedPoint(scratch, 'fleet', 'example-fleet');
+  pages.fleet = out(scratch, 'fleet.html');
+  fleet.run(['open', '--out', pages.fleet, '--since', 'HEAD~1']);
+
+  // A remote of GitHub, and a branch of `origin` that contains HEAD: the
+  // places in the code are links (12e, "A place in the code").
+  const github = ScratchRepo.withComparedPoint(scratch, 'github', 'example-shop');
+  github.git(['remote', 'add', 'origin', GITHUB_REMOTE]);
+  github.git(['update-ref', 'refs/remotes/origin/main', 'HEAD']);
+  pages.shopGithub = out(scratch, 'shop-github.html');
+  github.run(['open', '--out', pages.shopGithub, '--since', 'HEAD~1']);
+
+  // The page of the mode `local`: `open` with `CI=true` opens no browser
+  // and prints the path of the page in its cache folder.
+  const local = ScratchRepo.withComparedPoint(scratch, 'local', 'example-shop');
+  const ran = local.run(['open']);
+  const printed = `${ran.stdout}\n${ran.stderr}`.split('\n').find((line) => line.trim().endsWith('.html'));
+  if (!printed) throw new Error(`${NAME} open printed no page: ${ran.stdout}${ran.stderr}`);
+  pages.shopLocal = out(scratch, 'shop-local.html');
+  fs.copyFileSync(printed.trim(), pages.shopLocal);
+
+  process.env.PAGE_TESTS_SCRATCH = scratch;
+  process.env.PAGE_TESTS_PAGES = JSON.stringify(pages);
+  process.env.PAGE_TESTS_SECRETS = JSON.stringify({
+    scratch,
+    remote: SECRET_REMOTE,
+    start: START,
+  });
+  return async () => {
+    fs.rmSync(scratch, { recursive: true, force: true });
+  };
+};

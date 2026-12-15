@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the position and the keys"
 description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Copy position, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T18:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T20:10:00+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -194,7 +194,10 @@ position.`, its first two words in bold. In both modes, when the browser does no
 - The order of Tab: the bar (the name, `Parts`, the items of the path, the
   three view tabs, `Copy position`, `ink`, `paper`); the tree (one stop);
   the boxes of the map, row by row from the left; `Legend`; `−`, `+`,
-  `Fit`; the legend panel when it shows; the card when it shows.
+  `Fit`; the legend panel when it shows; the card when it shows. The
+  button `<n> inside ›` of a box and the SVG of the map are not stops
+  (`tabindex="-1"`): the box is the stop, and the keyboard opens a part
+  with the button `Open` of the card or with Enter in the tree.
 - When an action of the keyboard opens a level, the focus goes to the box
   of the open part. When Escape goes up one level, the focus goes to the
   box of the part that was open. When the card opens from the keyboard,

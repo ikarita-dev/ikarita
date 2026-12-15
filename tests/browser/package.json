@@ -1,0 +1,12 @@
+{
+  "name": "page-tests",
+  "private": true,
+  "description": "The tests of the page in Chromium, Firefox and WebKit (16b, 12g).",
+  "license": "MIT OR Apache-2.0",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}
