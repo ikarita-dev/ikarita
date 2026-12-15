@@ -1,0 +1,222 @@
+//! The change view as a library (13a, 13b): what `open` and `share` read
+//! from the git history. `History` holds git, the root of the worktree
+//! and the common git folder, and gives:
+//!
+//! - `uncommitted`: the changes that are not committed (13a, "Now");
+//! - `compared_point`: `--since`, else the default rule (13a);
+//! - `record_look`: the one function that records a look (13a);
+//! - `old_map`: the map of the compared commit, from its exported tree or
+//!   from the cache (13a);
+//! - `ages`: the age of each description (13b);
+//! - `remove_old_folders`: the cleanup of the temporary folders (13a).
+//!
+//! `open` reads the history only through this module; `map`, `check` and
+//! the hook never read it (D69).
+
+mod ages;
+pub mod looks;
+mod map_cache;
+mod old_map;
+mod point;
+pub mod time;
+
+use std::ffi::OsString;
+use std::path::{Path, PathBuf};
+use std::thread;
+use std::time::Duration;
+
+use ikarita_core::map_folder;
+use ikarita_git::{Git, StatusEntry};
+use ikarita_model::Map;
+
+use crate::errors::ErrorMessage;
+use crate::messages::of_git;
+use crate::repository::Repository;
+
+pub use ages::{AgeState, DescriptionAge};
+pub use looks::Look;
+pub use old_map::OldMap;
+pub use point::{Case, Compared, ComparedPoint};
+
+/// The time limit of each git call of the ages (13b).
+pub const AGE_LIMIT: Duration = Duration::from_secs(10);
+
+/// The git history of one worktree, for one run of `open` or `share`.
+pub struct History<'a> {
+    git: &'a Git,
+    top: &'a Path,
+    /// The common git folder of the clone, shared by all its worktrees.
+    common: PathBuf,
+    /// The version of the tool: the name of the cache folder.
+    version: &'a str,
+    /// The `PATH` of the readers in an exported tree.
+    path: Option<OsString>,
+    /// Git with the time limit of the calls of the ages.
+    age_git: Git,
+}
+
+impl<'a> History<'a> {
+    /// The history of the repository, with the environment of the command
+    /// and the version of the tool.
+    ///
+    /// # Errors
+    ///
+    /// `git-failed` when the common git folder cannot be found.
+    pub fn new(
+        repository: &'a Repository,
+        env: &[(OsString, OsString)],
+        version: &'a str,
+    ) -> Result<History<'a>, ErrorMessage> {
+        let git = repository.git();
+        let top = repository.root.as_path();
+        let common = git.common_dir(top).map_err(|error| of_git(&error))?;
+        let path = env
+            .iter()
+            .rev()
+            .find(|(key, _)| key == "PATH")
+            .map(|(_, value)| value.clone());
+        Ok(History {
+            git,
+            top,
+            common,
+            version,
+            path,
+            age_git: git.clone().with_limit(AGE_LIMIT),
+        })
+    }
+
+    /// The same history with another time limit for the calls of the ages
+    /// (for the tests).
+    #[must_use]
+    pub fn with_age_limit(mut self, limit: Duration) -> History<'a> {
+        self.age_git = self.git.clone().with_limit(limit);
+        self
+    }
+
+    /// The common git folder of the clone.
+    #[must_use]
+    pub fn common(&self) -> &Path {
+        &self.common
+    }
+
+    /// The full commit of `HEAD`, or none in a repository with no commit.
+    ///
+    /// # Errors
+    ///
+    /// `git-failed`.
+    pub fn head(&self) -> Result<Option<String>, ErrorMessage> {
+        self.git
+            .revision(self.top, "HEAD^{commit}")
+            .map_err(|error| of_git(&error))
+    }
+
+    /// The changes that are not committed (13a, "Now"), outside the map
+    /// folder: the page says "includes changes that are not committed"
+    /// when the list is not empty, and the ages read it.
+    ///
+    /// # Errors
+    ///
+    /// `git-failed`.
+    pub fn uncommitted(&self) -> Result<Vec<StatusEntry>, ErrorMessage> {
+        self.git
+            .status_entries(self.top, &map_folder())
+            .map_err(|error| of_git(&error))
+    }
+
+    /// The compared point: `--since <revision>`, else the default rule
+    /// (13a).
+    ///
+    /// # Errors
+    ///
+    /// `since-not-commit`; `git-failed` when a git call of the rule fails.
+    pub fn compared_point(&self, since: Option<&str>) -> Result<ComparedPoint, ErrorMessage> {
+        point::compared_point(self.git, self.top, &self.common, since)
+    }
+
+    /// Records a look at `HEAD`, now (13a). `open` calls it after it wrote
+    /// the page; `Ok(None)` in a repository with no commit.
+    ///
+    /// # Errors
+    ///
+    /// The reason for the warning `look-not-recorded`.
+    pub fn record_look(&self) -> Result<Option<Look>, String> {
+        self.record_look_at(time::now())
+    }
+
+    /// Records a look at `HEAD` with the time, in seconds since 1970.
+    ///
+    /// # Errors
+    ///
+    /// The reason for the warning `look-not-recorded`.
+    pub fn record_look_at(&self, time: i64) -> Result<Option<Look>, String> {
+        let head = self.head().map_err(|error| error.reason)?;
+        let Some(commit) = head else {
+            return Ok(None);
+        };
+        looks::record(&self.common, &commit, time)?;
+        Ok(Some(Look { commit, time }))
+    }
+
+    /// The looks of the clone, the oldest first.
+    #[must_use]
+    pub fn looks(&self) -> Vec<Look> {
+        looks::read_looks(&self.common)
+    }
+
+    /// The map of a commit (13a, "The map of the compared point").
+    ///
+    /// # Errors
+    ///
+    /// The error of the export, of a reader or of the core: the case "the
+    /// map of the compared point failed"; `open` goes on.
+    pub fn old_map(&self, commit: &str) -> Result<OldMap, ErrorMessage> {
+        old_map::old_map(
+            self.git,
+            self.top,
+            &self.common,
+            self.version,
+            self.path.clone(),
+            commit,
+        )
+    }
+
+    /// The age of each description of the map of now (13b), sorted by
+    /// part. `status` is the list of `uncommitted`.
+    #[must_use]
+    pub fn ages(&self, now: &Map, status: &[StatusEntry]) -> Vec<DescriptionAge> {
+        ages::ages(
+            &self.age_git,
+            self.top,
+            &self.common,
+            self.version,
+            now,
+            status,
+        )
+    }
+
+    /// The map of the compared commit and the ages, made at the same time
+    /// (13b, "Keeping open fast", step 1). With no compared commit, no map.
+    pub fn old_map_and_ages(
+        &self,
+        commit: Option<&str>,
+        now: &Map,
+        status: &[StatusEntry],
+    ) -> (Option<Result<OldMap, ErrorMessage>>, Vec<DescriptionAge>) {
+        thread::scope(|scope| {
+            let old = commit.map(|commit| scope.spawn(move || self.old_map(commit)));
+            let ages = self.ages(now, status);
+            let old = old.map(|handle| {
+                handle.join().unwrap_or_else(|_| {
+                    Err(crate::messages::internal("the map of a commit failed"))
+                })
+            });
+            (old, ages)
+        })
+    }
+
+    /// Deletes the temporary folders that a stopped process left (13a,
+    /// "The cleanup"). `open` and `share` call it when they start.
+    pub fn remove_old_folders(&self) {
+        old_map::remove_old_folders(self.git, self.top);
+    }
+}

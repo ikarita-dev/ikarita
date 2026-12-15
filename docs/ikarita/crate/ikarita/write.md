@@ -43,7 +43,7 @@ Indirect: 3 more parts, through the parts above.
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:16`](../../../../src/hook/folder.rs#L16)
 - [module `ikarita::skill`](skill.md) · approximate · 1 relation of a part inside · [`src/skill/install.rs:12`](../../../../src/skill/install.rs#L12)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 
