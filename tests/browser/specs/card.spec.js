@@ -134,17 +134,47 @@ test('the page opens from a file with no network and a localStorage that throws'
   expect(await watched.all()).toEqual([]);
 });
 
-test('the ground and the tree are kept in localStorage', async ({ page }) => {
+// The choice of the ground and of the tree is kept in two steps: a click
+// writes the key, and a page load reads it. The test checks each step on
+// its own. A reload right after the click is not a check of the page: in
+// Chromium a write to localStorage reaches the store of the browser after
+// the click, so a reload that starts at once can read the store before the
+// write (seen as "ink" and no key after the reload, in about 1 of 150 runs
+// under load). No wait can see that write from the test, so the test does
+// not race it.
+test('the switch of the ground and the button Parts write their choice to localStorage', async ({ page }) => {
   const file = pages().shop;
   const watched = await watch(page, file);
   await open(page, file, '');
+  const kept = () => page.evaluate((name) => [localStorage.getItem(`${name}.ground`), localStorage.getItem(`${name}.tree`)], NAME);
+  expect(await kept()).toEqual([null, null]);
   await page.click('#ground [data-ground="paper"]');
   await page.click('#parts');
+  expect(await kept()).toEqual(['paper', 'hidden']);
+  await page.click('#ground [data-ground="ink"]');
+  await page.click('#parts');
+  expect(await kept()).toEqual(['ink', 'shown']);
+  expect(await watched.all()).toEqual([]);
+});
+
+test('a page load starts on the kept ground and with the kept tree', async ({ page }) => {
+  const file = pages().shop;
+  const watched = await watch(page, file);
+  await page.addInitScript((name) => {
+    localStorage.setItem(`${name}.ground`, 'paper');
+    localStorage.setItem(`${name}.tree`, 'hidden');
+  }, NAME);
+  await open(page, file, '');
+  await expect(page.locator('html')).toHaveAttribute('data-ground', 'paper');
+  await expect(page.locator('#ground [data-ground="paper"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#aside')).toBeHidden();
+  await expect(page.locator('#parts')).toHaveAttribute('aria-pressed', 'false');
+  // A reload reads the keys again (here the init script wrote them before
+  // the first script of the page, so no write races the reload).
   await page.reload();
   await page.locator('#map .box').first().waitFor();
   await expect(page.locator('html')).toHaveAttribute('data-ground', 'paper');
   await expect(page.locator('#aside')).toBeHidden();
-  await expect(page.locator('#parts')).toHaveAttribute('aria-pressed', 'false');
   expect(await watched.all()).toEqual([]);
 });
 

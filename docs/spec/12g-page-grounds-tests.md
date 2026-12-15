@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T20:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:45:25+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -247,6 +247,13 @@ and view. For each combination it checks:
   a removed part.
 - The page of a local file: the page opens from a `file:` address with no
   network, and `localStorage` that throws an error does not stop it.
+- The kept ground and tree, in two steps: a click on the switch and on
+  `Parts` writes `ikarita.ground` and `ikarita.tree`; a page load with
+  these keys (written before the first script of the page) starts on
+  paper with the tree hidden, also after a reload. No test reloads right
+  after a click: in Chromium the write reaches the store of the browser
+  after the click, so such a reload can read the store before it (a
+  flaky test, about 1 run in 150 under load).
 - The size of the page of `example-fleet` and the speed of the first
   drawing (above). The size test makes the page with `open --out`, with
   `example-fleet-before` as the compared point, and fails when the file
