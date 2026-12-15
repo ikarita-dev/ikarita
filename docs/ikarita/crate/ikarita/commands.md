@@ -33,7 +33,7 @@ None.
 - [module `ikarita::folder`](folder.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:20`](../../../../src/commands.rs#L20)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands.rs:21`](../../../../src/commands.rs#L21)
 - [module `ikarita::output`](output.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands.rs:22`](../../../../src/commands.rs#L22)
-- [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/commands.rs:79`](../../../../src/commands.rs#L79)
+- [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/commands.rs:93`](../../../../src/commands.rs#L93)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line, and 3 relations of parts inside · [`src/commands.rs:23`](../../../../src/commands.rs#L23)
 - [module `ikarita::setup`](setup.md) · approximate · 6 relations of parts inside · [`src/commands/check.rs:18`](../../../../src/commands/check.rs#L18)
 - [module `ikarita::shown`](shown.md) · approximate · 1 relation of a part inside · [`src/commands/skill.rs:15`](../../../../src/commands/skill.rs#L15)
@@ -46,6 +46,7 @@ Indirect: 2 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita::cli`](cli.md) · approximate · `use` line, and 3 relations of parts inside · [`src/cli.rs:14`](../../../../src/cli.rs#L14)
+- [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/old_map.rs:17`](../../../../src/history/old_map.rs#L17)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 3 relations of parts inside · [`src/hook.rs:12`](../../../../src/hook.rs#L12)
 - [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup.rs:21`](../../../../src/setup.rs#L21)
 
