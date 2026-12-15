@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T15:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T14:05:00+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -60,11 +60,16 @@ lines at rest (the accent) is `#22c55e` on ink and `#2e7de9` on paper
   same colour.
 - The fill is the **wash** of the mark: `color-mix(in srgb, <mark> 16%,
   --box)` on ink and 12 % on paper (the token `--wash`).
-- The word of the mark is at the top left of the box: 12 points from its
-  left side, its middle on the top border (13 points above the text area,
-  4 px from the top of the `foreignObject`). Its look: 700 10px, line
-  height 14 px, padding 0 6 px, a 1 px border and a background in the
-  colour of the mark, text `--bg`, one line.
+- The word of the mark is the first item of line 1 of the text of the
+  box ([The map of a level](/spec/12b-page-map.md)), so at the top left,
+  inside the box. Its look: 700 10px, line height 12 px (14 px high with
+  the border, as a chip), padding 0 6 px, a 1 px border and a background
+  in the colour of the mark, text `--bg`, one line; it is never wider than
+  the line. On a box with a mark, the kind word and each chip after the
+  word show only when they fit whole on line 1 (they stay in the tooltip,
+  the aria label and the card).
+- The words of a mark are never on a border of the box: see "Where a line
+  meets a box" in [The map of a level](/spec/12b-page-map.md).
 - The kind word on a box with a mark takes `--soft`.
 - The label of a removed part has a line through it, 1.5 px thick.
 - A box that is selected keeps its border `--text`, 2.4 points (the word
@@ -74,11 +79,15 @@ lines at rest (the accent) is `#22c55e` on ink and `#2e7de9` on paper
 
 In the change view, a part that changed and whose description did not
 change has the mark "description not updated" (D53; which parts:
-[The core: the change](/spec/07c-core-change.md)). It is a second word, at
-the bottom left of the box, 12 points from its left side, with its middle
-on the bottom border: the words `description not updated`, 600 10px, line
-height 14 px, padding 0 6 px, a 1 px border `--earth`, background `--box`,
-text `--earth`. It is a word and a colour, so it is not a colour only.
+[The core: the change](/spec/07c-core-change.md)). It is a second word,
+inside the box: a line of its own under the description, which then shows
+one line at most (cut with `…`), 1 px below it, at the left. On an outside
+box, which has no description, it is the line under the label, and the
+text of that box then has a padding of 3 px at the top, 6 px at the sides
+and 2 px at the bottom. The words `description not updated`, 600 10px,
+line height 12 px, padding 0 6 px, a 1 px border `--earth`, background
+`--box`, text `--earth`. It is a word and a colour, so it is not a colour
+only.
 
 ## A mark on a line in the change view
 
@@ -256,6 +265,11 @@ between backticks are in the code style.
 # Details of the drawing
 
 These rules complete the sections above (slice 17b):
+
+- No line ends or passes under a word of a mark, in any view, and each
+  arrow head is seen whole: the words are inside the box, and no line goes
+  inside a box (see "Where a line meets a box" in
+  [The map of a level](/spec/12b-page-map.md)).
 
 - The frame of the open part keeps the look of
   [The map of a level](/spec/12b-page-map.md) in each view; only the box of

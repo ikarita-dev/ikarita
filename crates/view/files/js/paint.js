@@ -4,7 +4,7 @@
 // sign of a new or a removed line. The style gives the colours.
 
 const MARK_CLASSES = ['marked', 'm-new', 'm-changed', 'm-removed', 'm-affected',
-  'i-usedby', 'i-uses', 'direct', 'indirect', 'dim', 'seed'];
+  'i-usedby', 'i-uses', 'direct', 'indirect', 'dim', 'seed', 'stale'];
 
 // Removes each mark of the drawing.
 function clearMarks(svg) {
@@ -14,7 +14,8 @@ function clearMarks(svg) {
     word.hidden = true;
     word.textContent = '';
   }
-  for (const sign of svg.querySelectorAll('.sign')) sign.remove();
+  // Only the signs of the lines: the button `<n> inside ›` has a sign too.
+  for (const sign of svg.querySelectorAll('.line > .sign')) sign.remove();
   for (const box of svg.querySelectorAll('.box')) box.setAttribute('aria-label', box.dataset.label);
 }
 
@@ -26,6 +27,7 @@ function markBox(box, mark) {
   word.textContent = mark.word;
   word.hidden = false;
   if (mark.stale) {
+    box.classList.add('stale');
     const stale = box.querySelector('.stale-word');
     stale.textContent = NOT_UPDATED;
     stale.hidden = false;

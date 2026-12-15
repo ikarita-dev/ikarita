@@ -258,3 +258,25 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
         assert!(code.contains(words), "the script has no {words}");
     }
 }
+
+/// 12b, "Where a line meets a box": the words of a mark are in the flow of
+/// the text of the box (line 1, and the line under the description), never
+/// placed on a border, and the text is exactly the box; so no line and no
+/// arrow head is under a word (the places test the zones of these words).
+#[test]
+fn the_words_of_a_mark_are_inside_the_box() {
+    let style = read("css/marks.css");
+    let start = style.find(".mark-word, .stale-word {").expect("the words");
+    let block = &style[start..start + style[start..].find('}').expect("the end")];
+    for forbidden in ["position", "top:", "bottom:", "left:"] {
+        assert!(
+            !block.contains(forbidden),
+            "a word of a mark has {forbidden}"
+        );
+    }
+    let code = read("js/box.js");
+    assert!(code.contains("element('div', 'l1', [\n      markWord('mark-word'),"));
+    assert!(code.contains("lines.push(markWord('stale-word'));"));
+    assert!(code.contains("svgElement('foreignObject', { x: 0, y: 0, width: w, height: h })"));
+    assert!(!read("css/boxes.css").contains("margin: 13px"));
+}

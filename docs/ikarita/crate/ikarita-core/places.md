@@ -30,7 +30,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/places.rs:21`](../../../../crates/core/src/places.rs#L21)
-- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/places.rs:23`](../../../../crates/core/src/places.rs#L23)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:23`](../../../../crates/core/src/places.rs#L23)
 
 ## Used by
 
@@ -56,7 +56,7 @@ flowchart TB
 
 ## Inside
 
-This level has 9 parts inside, 2 related parts outside and 24 relations.
+This level has 9 parts inside, 2 related parts outside and 25 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -64,7 +64,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::places::checks`](places/checks.md) · The rules that the tests check on the places of a level (08b, "Tests", checks 2 to 5). · uses 0, used by 0
+- [module `ikarita-core::places::checks`](places/checks.md) · The rules that the tests check on the places of a level (08b, "Tests", checks 2 to 5, and the rule of the words of a mark of 12b). · uses 1, used by 0
 - [module `ikarita-core::places::output`](places/output.md) · The output of the places of one level (08a, "The output"): each number rounded to one decimal, the size of the picture rounded up. · uses 7, used by 0
 
 ### Row 2

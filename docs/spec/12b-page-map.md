@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each kind, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T14:05:00+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -52,10 +52,11 @@ group, in this order:
    `--box-line`.
 2. The extra line of the shape, when the kind has one, with no fill and
    the same border.
-3. A `foreignObject` at (−6, −13), of size (width + 12) × (height + 26).
-   It holds the text of the box (below), built with DOM calls. The 13
-   points above and below the box are room for the mark of the box and for
-   the mark "description not updated" (see [The views](/spec/12c-page-views.md)).
+3. A `foreignObject` at (0, 0), of the size of the box. It holds the text
+   of the box (below), built with DOM calls, with the words of its marks
+   (see [The views](/spec/12c-page-views.md)): nothing of a box is outside
+   its shape, so nothing of a box covers a line (see "Where a line meets a
+   box").
 4. An SVG `<title>`: the kind word and the label, for example
    `crate shop-api`.
 
@@ -69,7 +70,7 @@ the box: each line has its rule for a long text.
 
 | Line | Content | Look | Long text |
 | --- | --- | --- | --- |
-| 1 | the kind word, then one chip for each output | 14 px high; gap 6 px. The kind word: 600 9.5px, capitals, letter spacing 0.03em, `--quiet` (`--soft` on a box with a mark). An output chip: 600 10px, line height 12px, padding 0 5px, 1 px border `--line-bright`, `--soft`, not in capitals | cut at the end of the box |
+| 1 | the word of the mark when the box has one ([The views](/spec/12c-page-views.md)), the kind word, then one chip for each output | 14 px high; gap 6 px. The kind word: 600 9.5px, capitals, letter spacing 0.03em, `--quiet` (`--soft` on a box with a mark). An output chip: 600 10px, line height 12px, padding 0 5px, 1 px border `--line-bright`, `--soft`, not in capitals | cut at the end of the box; on a box with a mark, the kind word and a chip show only when they fit whole |
 | 2 | the label | 600 13.5px, line height 1.4, letter spacing −0.02em, margin 1 px at the top | one line, cut with `…` |
 | 3 | the description (a code part) or the facts (a data store) | 11px, line height 1.3, `--soft`, margin 1 px at the top | two lines at most, cut with `…` at the end of the second |
 | 4 | the badges, then the count of the parts inside | at the bottom of the box, 17 px high; only for a code part | the badges are cut at the right; the count is never cut |
@@ -136,7 +137,8 @@ An outside part (band `uses-level` or `used-by-level`) is a related part
 outside the open part (D95). Its box is 172 × 54 points, filled
 `--box-out`, with a 1 point border `--line-bright`. Its text has a padding
 of 11 px at the top (13 px for a data store), 10 px at the sides and 6 px
-at the bottom, and two lines only: line 1 with the kind word and the chip
+at the bottom (with the word `description not updated`: see
+[The views](/spec/12c-page-views.md)), and two lines only: line 1 with the kind word and the chip
 `outside` (a 1 px dashed border `--faint`, `--quiet`, weight 500; no
 output chip), and line 2 with the label in 12.5px. It has no description,
 no badges and no count.
@@ -198,11 +200,36 @@ fill); the arrow head.
   points wide ([The places: lines](/spec/08b-places-lines.md)). For
   `down`: `M x y l −4.2 −7.5 h 8.4 Z`; for `up`: `M x y l −4.2 7.5 h 8.4 Z`;
   for `right`: `M x y l −7.5 −4.2 v 8.4 Z`.
+- Where a line meets a box: see below.
 - The title of a line is `<label of from> uses <label of to> — exact` (or
   `— approximate`), then `, ` and the words of how it was found (see
   [The card](/spec/12e-page-card.md)).
 - The pointer on a line shows its title, as the browser shows a tooltip.
   A click on a line does nothing. A line takes no focus.
+
+## Where a line meets a box
+
+A line meets a box at a port that the tool calculated
+([The places: lines](/spec/08b-places-lines.md)): on the top side, on the
+bottom side, or at the middle of a side for a line to the next box. The
+rule: **no line ends or passes under a word of a mark or the word
+`description not updated` of any box, in any view, and each arrow head is
+seen whole.** It holds by construction:
+
+- The words of a mark are inside the box, in the flow of its text
+  ([The views](/spec/12c-page-views.md)); nothing of a box is drawn
+  outside its shape.
+- No line goes inside a box (08b, check 3), the arrow head is outside the
+  box (its tip on the side), and the boxes are above the lines.
+
+A word on a border could not keep the rule: the widest word of a mark is
+about 137 points and `description not updated` about 152, on a side of
+204 points, and the ports use the middle 76 % of a side (up to 20 ports
+on one side in `example-fleet`), so each word on a border would cover
+ports. The tests check the rule on the places of each level of each
+example: no arrow head and no point of a path is in the zone of a word
+that the box can carry, with the widest word (6.2 points for each
+character of 10px).
 
 # The pointer and the click on a box
 
