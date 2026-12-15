@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: lines"
 description: "Specifies the route of each line in the picture of one level, the text form of the numbers, the rules that make the places the same on each computer, the examples and the tests of the places."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:41:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:28:37+09:00" }
 ---
 
 This file specifies the route of each line in the picture of one level, the
@@ -271,8 +271,15 @@ Each test checks:
 1. The output is the expected file, byte for byte (D77).
 2. No box overlaps another box, the box of the open part or the frame
    border.
-3. Each line starts and ends on the sides of its two boxes, and no part of
-   a route is inside a box that is not one of its ends.
+3. Each line starts and ends on the sides of its two boxes (a line to the
+   next box: its start within the height of `from`, and its arrow within
+   the height of `to`), and no part of a route is inside a box, also one
+   of its two ends: a route meets its boxes only at its end points
+   ("inside" is more than half a point from each side). The test is
+   exact: each straight part of the path is clipped to the box, and each
+   curve is split until each piece is clearly outside, clearly inside, or
+   a straight piece shorter than 0.01; no part is tested only at samples
+   (verification of the audit of M2).
 4. With and without the compared point, and with a different compared
    point, the rows of now are in the same order, and each part of now has
    the same row among them and the same place in its row.

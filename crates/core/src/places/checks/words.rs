@@ -4,7 +4,8 @@
 //! each arrow head is seen whole. The zones are the places of the words
 //! that 12c gives, with the widest word that each zone can hold.
 
-use super::{Rect, samples};
+use super::Rect;
+use super::route::{enters, segments};
 use crate::levels::Band;
 use crate::places::{Direction, LevelPlaces, LinePlace};
 
@@ -131,9 +132,9 @@ pub fn problems(placed: &LevelPlaces) -> Vec<String> {
             ));
             continue;
         }
-        'segments: for (hull, points) in samples(&line.path) {
-            for (part, zone) in all.iter().filter(|(_, zone)| zone.overlaps(hull)) {
-                if points.iter().any(|&point| zone.holds(point)) {
+        'segments: for segment in segments(&line.path).unwrap_or_default() {
+            for (part, zone) in &all {
+                if enters(segment, *zone) {
                     problems.push(format!(
                         "{name} passes under a word of a mark of the box {part}"
                     ));
