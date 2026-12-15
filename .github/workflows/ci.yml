@@ -33,6 +33,7 @@ jobs:
       - run: cargo xtask lines
       - run: cargo xtask name
       - run: cargo xtask readme
+      - run: cargo xtask mark
       # --workspace: the check covers each crate of the workspace, also the
       # share service and xtask (16d).
       - run: cargo deny --workspace check

@@ -17,7 +17,9 @@ x-ikarita-format: "1"
 > The CI job file in an index, when the hook raises the version of the
 > map (11c, "The versions", row `hook`): the hook changes the line of the
 > version in the blob of the index and never runs `git add` on the file,
-> so an unstaged edit of the person stays unstaged.
+> so an unstaged edit of the person stays unstaged. And the CI job file
+> that the hook of a release build writes when it adopts a map of a
+> build from source ("The builds").
 
 ## Entry points and pages
 
@@ -25,10 +27,12 @@ None.
 
 ## Uses
 
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/hook/job.rs:8`](../../../../../src/hook/job.rs#L8)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/hook/job.rs:9`](../../../../../src/hook/job.rs#L9)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/hook/job.rs:10`](../../../../../src/hook/job.rs#L10)
-- [module `ikarita::setup`](../setup.md) · approximate · 1 relation of a part inside · [`src/hook/job.rs:11`](../../../../../src/hook/job.rs#L11)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/hook/job.rs:10`](../../../../../src/hook/job.rs#L10)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/hook/job.rs:12`](../../../../../src/hook/job.rs#L12)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/hook/job.rs:13`](../../../../../src/hook/job.rs#L13)
+- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/hook/job.rs:14`](../../../../../src/hook/job.rs#L14)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/hook/job.rs:15`](../../../../../src/hook/job.rs#L15)
+- [module `ikarita::setup`](../setup.md) · approximate · 1 relation of a part inside · [`src/hook/job.rs:16`](../../../../../src/hook/job.rs#L16)
 
 ## Used by
 
@@ -37,21 +41,4 @@ None.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita__errors["module errors"]:::outside
-  crate__ikarita__hook__events["module events"]
-  crate__ikarita__hook__job["module job"]:::this
-  crate__ikarita__hook__replace["module replace"]
-  crate__ikarita__messages["module messages"]:::outside
-  crate__ikarita__repository["module repository"]:::outside
-  crate__ikarita__setup["module setup"]:::outside
-  crate__ikarita__hook__events -.-> crate__ikarita__hook__job
-  crate__ikarita__hook__job -.-> crate__ikarita__errors
-  crate__ikarita__hook__job -.-> crate__ikarita__messages
-  crate__ikarita__hook__job -.-> crate__ikarita__repository
-  crate__ikarita__hook__job -.-> crate__ikarita__setup
-  crate__ikarita__hook__replace -.-> crate__ikarita__hook__job
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

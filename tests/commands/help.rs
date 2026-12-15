@@ -167,6 +167,27 @@ fn the_help_of_map_and_check_is_the_text_of_the_spec() {
     }
 }
 
+/// The help of `open` in the spec (10c).
+fn open_help() -> String {
+    spec_block(
+        "10c-commands-open-skill.md",
+        Some("# ikarita open"),
+        "## The help",
+    )
+}
+
+#[test]
+fn the_help_of_open_is_the_text_of_the_spec() {
+    let repo = TestRepo::new();
+    for args in [
+        &["open", "--help"][..],
+        &["help", "open"],
+        &["open", "view=x", "--out", "-h"],
+    ] {
+        assert_eq!(help_of(&repo, args), open_help(), "{args:?}");
+    }
+}
+
 /// The help of `hook` in the spec (10c).
 fn hook_help() -> String {
     spec_block(
@@ -209,6 +230,7 @@ fn each_line_of_a_help_has_at_most_78_characters() {
         check_help(),
         skill_help(),
         hook_help(),
+        open_help(),
     ] {
         for line in text.lines() {
             assert!(line.chars().count() <= 78, "{line}");
@@ -224,7 +246,7 @@ fn the_help_lists_only_the_commands_of_the_binary() {
         let listed = help.contains(&format!("\n  {command} "));
         assert_eq!(listed, binary_has(&command), "{command}");
     }
-    assert!(!binary_has("open"), "this version has no open");
+    assert!(binary_has("open"), "this version has open (16c, step 17)");
     let setup = help_of(&repo, &["map", "--help"]).contains("hooks");
     assert_eq!(setup, binary_has("hook"));
 }

@@ -6,6 +6,7 @@ use std::ffi::OsString;
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 
+use super::executable::write_executable;
 use super::harness::{TestRepo, example};
 use super::messages::assert_error;
 
@@ -16,19 +17,10 @@ fn only_git(repo: &TestRepo) -> OsString {
     let git = ikarita_exec::find_program("git", Some(&real)).expect("git");
     let bin = repo.folder().join("tmp/only-git");
     fs::create_dir_all(&bin).expect("a folder");
-    let text = bin.join("git.text");
-    fs::write(
-        &text,
+    write_executable(
+        &bin.join("git"),
         format!("#!/bin/sh\nexec '{}' \"$@\"\n", git.display()),
-    )
-    .expect("a script");
-    let status = std::process::Command::new("/bin/cp")
-        .arg(&text)
-        .arg(bin.join("git"))
-        .status()
-        .expect("cp runs");
-    assert!(status.success());
-    fs::set_permissions(bin.join("git"), fs::Permissions::from_mode(0o755)).expect("a mode");
+    );
     bin.into_os_string()
 }
 
@@ -81,16 +73,10 @@ fn broken_manifest() {
 fn command_failed() {
     let repo = TestRepo::with_example("rust-one-crate");
     let bin = only_git(&repo);
-    let text = repo.folder().join("tmp/only-git/cargo.text");
-    fs::write(&text, "#!/bin/sh\necho 'this is not JSON'\n").expect("a script");
-    let target = repo.folder().join("tmp/only-git/cargo");
-    let status = std::process::Command::new("/bin/cp")
-        .arg(&text)
-        .arg(&target)
-        .status()
-        .expect("cp runs");
-    assert!(status.success());
-    fs::set_permissions(&target, fs::Permissions::from_mode(0o755)).expect("a mode");
+    write_executable(
+        &repo.folder().join("tmp/only-git/cargo"),
+        "#!/bin/sh\necho 'this is not JSON'\n",
+    );
     both(
         &repo,
         &[("PATH", &bin)],

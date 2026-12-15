@@ -7,22 +7,22 @@ use ikarita_core::map_folder;
 use ikarita_model::Map;
 use serde::Serialize;
 
-use super::first_map::{first_setup, raise, resolve_conflicts};
+use super::first_map::{first_setup, job_setup, raise, resolve_conflicts};
 use super::{
     Run, SetupAction, file_line, map_now, part_counts, readme_path, readme_version_of_tree,
-    warn_when_ignored,
+    stopped, warn_when_ignored,
 };
 use crate::compare::{Action, plan};
 use crate::errors::ErrorMessage;
 use crate::folder::{listed, on_disk};
 use crate::messages::{
-    foreign_file, map_file_case, map_folder_blocked, tool_older, version_unreadable, write_failed,
+    foreign_file, map_file_case, map_folder_blocked, version_kept, write_failed,
 };
 use crate::output::{Warning, json_document};
 use crate::repository::Repository;
 use crate::setup::ci_job::job_path;
 use crate::setup::repair;
-use crate::version::{Rule, rule};
+use crate::version::stamp::stamp;
 use crate::write::write;
 
 #[derive(Serialize)]
@@ -70,14 +70,10 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
     let root = &repository.root;
     let listed = listed(root, &repository.paths);
     let map_version = readme_version_of_tree(root, &listed);
-    let raised = match rule(map_version.as_ref(), run.version) {
-        Rule::ToolOlder { map } => return Err(tool_older(&map, run.version)),
-        Rule::Unreadable { lines } => return Err(version_unreadable(&readme_path(), &lines)),
-        Rule::MapOlder { map } => Some(map),
-        Rule::Same => None,
-    };
+    let stamp = stamp(map_version.as_ref(), run.version, run.release)
+        .map_err(|stop| stopped(stop, run.version))?;
     let (mut setup, mut hooks) = repair(&repository, run.env, run.output, !dry_run);
-    let (made, files) = map_now(&repository, run)?;
+    let (made, files) = map_now(&repository, run, &stamp.version)?;
     let first = std::fs::symlink_metadata(root.join(readme_path())).is_err();
     let folder = map_folder();
     let disk = on_disk(root).map_err(|error| write_failed(&folder, &error))?;
@@ -95,15 +91,18 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
     let mut resolved = false;
     if !dry_run {
         write(root, &plan)?;
-        if let Some(old) = &raised {
+        if let Some(old) = &stamp.raised {
             raise(&repository, run.version, old, run.output)?;
+        }
+        if let Some(old) = &stamp.kept {
+            run.output.note(version_kept(old, run.version));
         }
     }
     if first {
         let done = first_setup(
             &repository,
             run.env,
-            run.version,
+            (run.version, run.release),
             &made.map,
             run.output,
             dry_run,
@@ -111,6 +110,18 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
         setup.extend(done.actions);
         hooks = done.hooks;
         job_written = done.job_written && !dry_run;
+    } else if stamp.adopted {
+        // The first map of a release build after a build from source
+        // (11c, "The builds").
+        let written = job_setup(
+            &repository,
+            run.version,
+            &made.map,
+            run.output,
+            dry_run,
+            &mut setup,
+        );
+        job_written = written && !dry_run;
     }
     if !dry_run {
         resolved = resolve_conflicts(&repository, &files, run.output)?;
@@ -165,6 +176,7 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
             dry_run,
             first,
             job_written,
+            release: run.release,
         };
         let text = text(&plan.actions, &counts, &shown);
         run.output.result(&text);
@@ -179,6 +191,8 @@ struct Shown {
     first: bool,
     /// The setup of the first map wrote the CI job file.
     job_written: bool,
+    /// A release build: a build from source writes no CI job file.
+    release: bool,
 }
 
 /// The text output of `map` (10b, "The text output").
@@ -188,6 +202,7 @@ fn text(actions: &[(String, Action)], counts: &Counts, shown: &Shown) -> String 
         dry_run,
         first,
         job_written,
+        release,
     } = *shown;
     let mut text = String::new();
     for (path, action) in actions {
@@ -219,10 +234,12 @@ fn text(actions: &[(String, Action)], counts: &Counts, shown: &Shown) -> String 
     if dry_run {
         if first {
             text.push_str("This repository has no map yet.");
-            if crate::cli::listing::has_setup() {
+            if crate::cli::listing::has_setup() && release {
                 text.push_str(
                     " Without --dry-run, the command also installs the git hooks and writes the CI job file.",
                 );
+            } else if crate::cli::listing::has_setup() {
+                text.push_str(" Without --dry-run, the command also installs the git hooks.");
             }
             text.push('\n');
         }

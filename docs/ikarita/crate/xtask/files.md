@@ -30,6 +30,7 @@ None.
 ## Used by
 
 - [module `xtask::lines`](lines.md) · approximate · `use` line, path in the code · [`xtask/src/lines.rs:15`](../../../../xtask/src/lines.rs#L15)
+- [module `xtask::mark`](mark.md) · approximate · `use` line, path in the code · [`xtask/src/mark.rs:13`](../../../../xtask/src/mark.rs#L13)
 - [module `xtask::name`](name.md) · approximate · `use` line, path in the code · [`xtask/src/name.rs:20`](../../../../xtask/src/name.rs#L20)
 
 Indirect: 1 more part, through the parts above.
@@ -42,10 +43,12 @@ flowchart TB
   crate__xtask__files["module files"]:::this
   crate__xtask__git["module git"]
   crate__xtask__lines["module lines"]
+  crate__xtask__mark["module mark"]
   crate__xtask__name["module name"]
   crate__xtask__files -.-> crate__xtask__error
   crate__xtask__files -.-> crate__xtask__git
   crate__xtask__lines -.-> crate__xtask__files
+  crate__xtask__mark -.-> crate__xtask__files
   crate__xtask__name -.-> crate__xtask__files
   classDef this stroke-width:3px
 ```

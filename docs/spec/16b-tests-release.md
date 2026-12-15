@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T00:33:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:46:45+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -46,6 +46,19 @@ runs. The layout of the repository is in
   It deletes the folder at the end. So the setting of the developer has
   no effect, and tests can run at the same time. git before 2.32 ignores
   `GIT_CONFIG_GLOBAL`; the empty `HOME` keeps the global file out.
+- A test writes a git setting that an old git does not know only when the
+  git of the test supports it: SSH signing (`gpg.format ssh`) only with
+  git 2.34 or later and an `ssh-keygen` that can sign. git 2.31 stops
+  each call on a setting that it rejects.
+- The process of the tests never opens for writing a file that a program
+  will run (a fake program, a hook script, a copy of the binary). The
+  tests start programs in many threads, and a started program keeps a
+  copy of each open file of the tests until it runs its own program; if
+  that copy is the new executable, the start of the executable fails with
+  "text file busy" on Linux, also when git starts it as a hook. A
+  `rename` does not help, and a retry does not help a start by git. So
+  `cp`, another process, writes each executable from a text file that is
+  never run, and exits before the test goes on.
 - A test that compares a text with the spec puts the fixed version text
   of that spec in place of the version of the build: `0.0.0` in the
   committed map of an example
@@ -71,7 +84,7 @@ runs. The layout of the repository is in
 | Freshness and history | `tests/freshness/`, `tests/history/` | `cargo test` | `cargo`, `git` | `11a`–`11d`, `13a`, `13b` |
 | The share service | `share-service/tests/`, and `tests/share.rs` (`test = false`) | `cargo test --test share` | the above, Node.js, `wrangler`, `worker-build` | `14b`, `14c`, `14e` |
 | The page | `tests/browser/` | `npm test` there | Node.js, Playwright and its browsers, a release build of `ikarita`, `wrangler` | `12a`–`12g`, `14d`, `14e` |
-| The repository | `xtask` | `cargo xtask lines`, `cargo xtask name`, `cargo xtask readme` | `cargo`, `git` | `16a` |
+| The repository | `xtask` | `cargo xtask lines`, `cargo xtask name`, `cargo xtask readme`, `cargo xtask mark` | `cargo`, `git` | `16a` |
 
 `cargo test` with no option runs the first four suites. It needs only
 `cargo`, `go` and `git`, which each developer of ikarita has.
@@ -174,7 +187,7 @@ jobs:
 
 | Job | Runner | Steps |
 | --- | --- | --- |
-| `lint` | Linux x86-64 | `cargo fmt --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo xtask lines`; `cargo xtask name`; `cargo xtask readme`; `cargo deny --workspace check`; `cargo package --workspace --exclude ikarita-share-service --exclude xtask --locked --target-dir target/package-check` (each published package builds from its published form, so each `include_str!` path is inside its package; cargo takes the packaged crates for registry crates of the same version, so after a crate changes it reuses their old build in the target folder and their old unpacked source in `$CARGO_HOME/registry/src/`, in a folder named after the path of the target folder; the CI job uses `target/package-check`, because a fresh runner has neither; `cargo xtask ci` removes `target/package-check` before the step and uses a new subfolder `target/package-check/<unix-nanos>` at each run, so that cargo never reuses an old unpacked source, and it does not touch the cargo cache of the person) |
+| `lint` | Linux x86-64 | `cargo fmt --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo xtask lines`; `cargo xtask name`; `cargo xtask readme`; `cargo xtask mark`; `cargo deny --workspace check`; `cargo package --workspace --exclude ikarita-share-service --exclude xtask --locked --target-dir target/package-check` (each published package builds from its published form, so each `include_str!` path is inside its package; cargo takes the packaged crates for registry crates of the same version, so after a crate changes it reuses their old build in the target folder and their old unpacked source in `$CARGO_HOME/registry/src/`, in a folder named after the path of the target folder; the CI job uses `target/package-check`, because a fresh runner has neither; `cargo xtask ci` removes `target/package-check` before the step and uses a new subfolder `target/package-check/<unix-nanos>` at each run, so that cargo never reuses an old unpacked source, and it does not touch the cargo cache of the person) |
 | `test` | Linux x86-64, Linux arm64, macOS arm64, macOS x86-64 | `cargo test --locked`, with the Rust of `rust-toolchain.toml`, the Go of `.go-version` and the git of the runner |
 | `git-2.31` | Linux x86-64 | builds git 2.31.8 from source (kept in the cache of the job), puts it first on the `PATH`, and runs the tests of the commands, freshness and history, and the tests of `ikarita-git` (`-p ikarita-git`) |
 | `map` | Linux x86-64 | `cargo build --locked --package ikarita`, then `target/debug/ikarita check`: the committed map of the repository of ikarita is the map of its code, checked with the tool of the same commit (D151) |
@@ -222,7 +235,13 @@ succeeded:
 5. **Build the binaries.** For the four targets of
    [The repository of ikarita](/spec/16a-repository.md), with
    `cargo build --release --locked`, on a native runner of each system
-   (the Linux targets with musl). Each binary runs `ikarita --version`
+   (the Linux targets with musl), with `IKARITA_RELEASE_VERSION=<version>`:
+   the binaries are built from the commit, not from the package, so this
+   variable makes them release builds (D161,
+   [Freshness: the CI job and the versions](/spec/11c-freshness-ci.md),
+   "The builds"). On `example-shop` with no map, `ikarita map --dry-run
+   --json` of each binary names the action `ci-job-written`, so a binary
+   that is not a release build stops the workflow. Each binary runs `ikarita --version`
    and `ikarita map --dry-run` on `example-shop`. Each archive is
    `ikarita-<version>-<target>.tar.gz` with the binary, `LICENSE-MIT`,
    `LICENSE-APACHE` and `README.md`. The workflow writes `SHA256SUMS` and
@@ -274,6 +293,7 @@ itself.
 | D157 | The release (the form of a version) |
 | D158 | The release (steps 4 and 8: Trusted Publishing) |
 | D159 | The release (step 8); The CI (`lint`: `cargo xtask readme`) |
+| D161 | The release (step 5); The CI (`lint`: `cargo xtask mark`) |
 
 # Related
 

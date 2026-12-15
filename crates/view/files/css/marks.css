@@ -1,0 +1,57 @@
+/* The marks (12c, "The marks"): the colour of each mark is --mk, and its
+   wash is --mk-wash, the fill of a box with that mark (12g). */
+.m-new { --mk: var(--new); }
+.m-changed { --mk: var(--changed); }
+.m-removed { --mk: var(--removed); }
+.m-affected { --mk: var(--affected); }
+.i-usedby { --mk: var(--usedby); }
+.i-uses { --mk: var(--uses); }
+.m-new, .m-changed, .m-removed, .m-affected, .i-usedby, .i-uses {
+  --mk-wash: color-mix(in srgb, var(--mk) var(--wash), var(--box));
+}
+
+/* A mark on a box: the border, the fill, the words. The mark stays under
+   the pointer; the selected box keeps its border --text. */
+.box.marked .shape { fill: var(--mk-wash); stroke: var(--mk); stroke-width: 1.6; }
+.box.marked .shape-extra { stroke: var(--mk); }
+.box.m-removed .shape { stroke-dasharray: 7 4; }
+.box.m-affected .shape { stroke-dasharray: 1.6 3.4; stroke-linecap: round; stroke-width: 2; }
+.box.indirect .shape { fill: var(--box); stroke-width: 1; }
+.box.marked.selected .shape, .box.marked.selected .shape-extra { stroke: var(--text); stroke-width: 2.4; }
+.box.marked .kind, .box.marked .chip.outside-word { color: var(--soft); }
+.box.m-removed .label { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.mark-word, .stale-word {
+  position: absolute;
+  left: 18px;
+  padding: 0 6px;
+  border: 1px solid;
+  font: 700 10px/14px var(--mono);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.mark-word { top: 4px; border-color: var(--mk); background: var(--mk); color: var(--bg); }
+.box.indirect .mark-word { background: var(--box); color: var(--mk); }
+.stale-word { bottom: 5px; font-weight: 600; border-color: var(--earth); background: var(--box); color: var(--earth); }
+
+/* A mark on a line in the change view: the lines with no change are
+   quieter (D145); a new and a removed line carry their sign (D99). */
+.view-change .line { opacity: 0.32; }
+.line.m-new { --lc: var(--new); --lw: 2; opacity: 1; }
+.line.m-removed { --lc: var(--removed); --lw: 2; opacity: 1; }
+.line.m-removed .path { stroke-dasharray: 7 4; }
+.view-change .line.lit, .view-change .line.chosen { opacity: 1; }
+.line.marked.lit { --lw: 2; }
+.line.marked.chosen { --lw: 2.8; }
+.sign { pointer-events: none; }
+.sign rect { fill: var(--box); stroke: var(--lc); stroke-width: 1; }
+.sign text { font: 700 12px var(--mono); fill: var(--lc); text-anchor: middle; }
+
+/* The impact view with a selected part (12c, "The impact view"). */
+.box.dim { opacity: 0.4; }
+.has-focus .line { opacity: 0.2; }
+.line.i-usedby { --lc: var(--usedby); }
+.line.i-uses { --lc: var(--uses); }
+.view-impact .line.lit { --lc: var(--accent); --lw: 1; opacity: 1; }
+.has-focus .line.direct { --lw: 2.4; opacity: 1; }
+.has-focus .line.indirect { --lw: 1.2; opacity: 0.8; }
+.has-focus .line.indirect.lit { opacity: 1; }

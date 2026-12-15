@@ -14,6 +14,7 @@ pub fn help(topic: Topic, version: &str) -> String {
         Topic::Tool => tool(version),
         Topic::Map => map(),
         Topic::Check => check(),
+        Topic::Open => open(),
         Topic::Skill => skill(),
         Topic::Hook => hook(),
     }
@@ -111,6 +112,39 @@ could not run.
 Examples:
   {NAME} check
   {NAME} check --json
+"
+    )
+}
+
+fn open() -> String {
+    format!(
+        "\
+Open the interactive map of the working folder in the browser.
+
+Usage: {NAME} open [position] [--since <revision>] [--out <file>] [--json]
+
+Makes one page that holds everything, also the changes that are not
+committed, writes it in the cache folder of the user and opens it. The
+change view compares with your last look, or with --since.
+
+Arguments:
+  position             Where the page starts, as \"Copy position\" gives it,
+                       for example 'view=impact&open=crate:shop-api'
+
+Options:
+  --since <revision>   Compare with this commit (a branch, a tag, HEAD~3)
+  --out <file>         Write the page to this file to share it; no browser.
+                       The page in the file is not locked.
+  --json               Print the result as one JSON document
+  -h, --help           Show this help
+
+Exit codes: 0 the page is written (also when no browser opens), 2 an error.
+
+Examples:
+  {NAME} open
+  {NAME} open 'view=change' --since main
+  {NAME} open --since HEAD        only the changes that are not committed
+  {NAME} open --out map.html      a file to put on a host or to send
 "
     )
 }

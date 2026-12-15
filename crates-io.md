@@ -56,9 +56,14 @@ This alpha has these known limits:
 Each limit is an open issue in
 [docs/issues](https://github.com/ikarita-dev/ikarita/tree/main/docs/issues).
 
-A map that a build of ikarita 0.1.0 from source made needs that build
-until ikarita 0.1.0 is published, because this alpha is older and does
-not write over it.
+A build from source (a clone, `cargo install --path` or `--git`) is not
+a release: crates.io can lack its version. So it writes no CI job file
+and never raises the version of a map, and a new map gets its version
+with `+source` (for example `0.1.0-alpha.2+source`). The first release
+build from crates.io that runs on that map gives it its own version and
+writes the CI job file. A map that a build from source made with a newer
+version than this alpha still needs that build until the version is
+published, because this alpha does not write over it.
 
 ## The spec
 

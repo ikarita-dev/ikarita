@@ -23,6 +23,9 @@ fn main() {
         folder,
         env: std::env::vars_os().collect(),
         version: env!("CARGO_PKG_VERSION").to_owned(),
+        // Set by `build.rs` for a build of the published package or of
+        // the release workflow (11c, "The builds").
+        release: cfg!(release_build),
         out: &mut stdout.lock(),
         err: &mut stderr.lock(),
         out_terminal,

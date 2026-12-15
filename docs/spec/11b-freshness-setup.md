@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:57:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T13:37:42+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -248,6 +248,10 @@ the lock).
    and its repair is `ikarita map` (D122). A hook manager or
    `core.hooksPath` does not change this: no hook manager owns the
    merge setting (audit of M2, findings 4 and 20).
+   A build from source (`11c`, "The builds") follows the same rule: the
+   difference of a release build is only in the CI job file and the
+   version of the map, never in the hooks or the merge setting. Its
+   driver command names its own `<path>`, as its hook scripts do.
 5. Print one line to standard error for each thing that changed (the lines
    of "The setup"). When nothing changed, print nothing. The line
    `hooks-installed` comes when at least one script was written, also an
@@ -368,7 +372,9 @@ working folder (D70). `map` then:
 3. writes the CI job file (`11c`), when no file with that path exists (a
    file with the same bytes is no action and no line; a write that fails
    is a warning with the code and the text of `write-failed`, and `map`
-   goes on);
+   goes on). A build from source writes no CI job file, and the first
+   release build that adopts its map does this step then (`11c`, "The
+   builds", D161);
 4. prints to standard error the lines below, one line each, in this
    order, for each thing that it did. `map` itself prints its file lines,
    its summary and the line that names the files to commit
@@ -415,6 +421,9 @@ the check of the hooks follow. When step 4 removes the keys, the line is
 `ikarita: removed the merge driver "ikarita" from the git setting of this clone, because the git hooks do not run ikarita.` When a different file has the path of the CI job file, the last
 line is
 `ikarita: did not write .github/workflows/ikarita.yml: a different file has this name.`
+For a build from source, the last line is
+`ikarita: did not write .github/workflows/ikarita.yml: this build of ikarita is not a release, and crates.io can lack its version. The first release build that runs here writes it.`
+with the same `action` `ci-job-not-written`.
 
 The setup never changes another file of the repository (D70): no
 `.gitignore`, no other workflow, no global or system git setting, no hook

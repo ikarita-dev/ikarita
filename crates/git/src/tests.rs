@@ -12,6 +12,14 @@ use super::{Git, GitError, GitVersion, OLDEST};
 
 static COUNTER: AtomicU64 = AtomicU64::new(0);
 
+/// Git 2.34, the first version that signs with SSH (`gpg.format ssh`);
+/// an older git rejects the setting, and each later call fails.
+pub(crate) const SSH_SIGNING: GitVersion = GitVersion {
+    major: 2,
+    minor: 34,
+    patch: 0,
+};
+
 /// A new temporary folder, deleted at the end of the test.
 pub(super) struct Folder(pub(super) PathBuf);
 
@@ -84,6 +92,31 @@ pub(super) fn setup_output(folder: &Path, args: &[&str]) -> String {
         String::from_utf8_lossy(&finished.stderr)
     );
     String::from_utf8_lossy(&finished.stdout).into_owned()
+}
+
+/// Writes an executable file that a test or git then runs. The tests start
+/// programs in many threads, and a program that another thread starts
+/// holds a copy of each open file of this process from its `fork` to its
+/// `exec`: if the executable is open for writing then, its start fails
+/// with "text file busy" (Linux), also when git starts it as a hook. A
+/// `rename` does not help (the copy belongs to the file, not to its
+/// name), and a retry does not help a start by git. So `cp`, a process
+/// that starts no program, writes the executable from a text file that is
+/// never run, and exits before the test goes on (as `write_program` of
+/// `ikarita-exec` and `tests/commands/executable.rs`).
+pub(crate) fn write_executable(path: &Path, text: &str) {
+    let source = path.with_extension("text");
+    fs::write(&source, text).expect("a text file");
+    let env_path = std::env::var_os("PATH").unwrap_or_default();
+    let copy = ikarita_exec::find_program("cp", Some(&env_path)).expect("cp");
+    let parent = path.parent().expect("a folder");
+    let copied = ikarita_exec::Call::new(copy, parent, Duration::from_secs(60))
+        .args([source.as_os_str(), path.as_os_str()])
+        .run()
+        .expect("cp runs");
+    assert!(copied.success(), "cp: {}", path.display());
+    fs::remove_file(&source).expect("no text file");
+    fs::set_permissions(path, fs::Permissions::from_mode(0o755)).expect("a mode");
 }
 
 fn git(folder: &Path) -> Git {
@@ -238,20 +271,10 @@ fn a_failed_call_gives_its_first_line_and_a_slow_call_its_limit() {
     let bin = folder.0.join("bin");
     fs::create_dir(&bin).expect("a folder");
     let script = bin.join("git");
-    fs::write(
-        folder.0.join("git.text"),
+    write_executable(
+        &script,
         "#!/bin/sh\n[ \"$1\" = -C ] && [ \"$3\" = ls-files ] && { echo 'fatal: one' >&2; echo two >&2; exit 128; }\nexec /bin/sleep 5\n",
-    )
-    .expect("a script");
-    // Another process writes the script, so that no thread of this process
-    // has it open while a program starts (text file busy).
-    let path = std::env::var_os("PATH").unwrap_or_default();
-    let copy = ikarita_exec::find_program("cp", Some(&path)).expect("cp");
-    ikarita_exec::Call::new(copy, &folder.0, Duration::from_secs(10))
-        .args([folder.0.join("git.text"), script.clone()])
-        .run()
-        .expect("cp runs");
-    fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).expect("a mode");
+    );
     let env = vec![("PATH".into(), bin.into_os_string())];
     let git = Git::find(&env, &folder.0).expect("the fake git");
     // The first start of a new program is slow on macOS: the call that

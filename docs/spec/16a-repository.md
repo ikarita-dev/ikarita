@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:57:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T13:37:42+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -153,6 +153,16 @@ matter as a large heading, so it is `README.md` without its front matter
 it), with no OKF front matter. `cargo xtask readme` fails when it is
 different or `README.md` has no front matter, and names the repair
 `cargo xtask readme --write`, which writes it.
+
+`build.rs` of the root package marks a release build: the `cfg`
+`release_build` when the folder of the package has `Cargo.toml.orig`
+(each package that cargo makes has it) or when
+`<NAME>_RELEASE_VERSION` is the version of the package; it is in
+`include` (D161, [Freshness: the CI job and the versions](/spec/11c-freshness-ci.md),
+"The builds"). `cargo xtask mark` fails when git tracks a file named
+`Cargo.toml.orig` outside `testdata/` (the examples copy registry
+packages, which have it), because such a file would make each build of a
+clone a release build.
 
 # The view
 
@@ -334,6 +344,7 @@ The libraries of the tool and of the service, the allowed licences and
 | D148 | The name in one place |
 | D152 | The crates (one crate for each reader; the names `ikarita-…`) |
 | D159 | The tree of folders (`crates-io.md`, `cargo xtask readme`) |
+| D161 | The tree of folders (`build.rs`, `cargo xtask mark`) |
 
 # Related
 

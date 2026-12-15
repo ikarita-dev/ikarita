@@ -3,6 +3,7 @@
 //! 16b, and a folder `bin/` first on the `PATH` with the built binary as
 //! `ikarita`, so that the hook scripts run this build.
 
+use std::cell::Cell;
 use std::ffi::OsString;
 use std::fs;
 use std::os::unix::fs::symlink;
@@ -10,12 +11,14 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use crate::harness::{BINARY, Ran, TestRepo, ran};
+use crate::harness::{BINARY, RELEASE_VARIABLE, Ran, TestRepo, ran};
 
 static WORKTREES: AtomicU64 = AtomicU64::new(0);
 
 pub struct Fresh {
     pub repo: TestRepo,
+    /// True when the tool and the hooks run as a build from source.
+    source: Cell<bool>,
 }
 
 impl Fresh {
@@ -25,7 +28,10 @@ impl Fresh {
         let bin = repo.folder().join("bin");
         fs::create_dir_all(&bin).expect("a folder");
         symlink(BINARY, bin.join("ikarita")).expect("a link");
-        Fresh { repo }
+        Fresh {
+            repo,
+            source: Cell::new(false),
+        }
     }
 
     /// The example with its first map committed: the hooks are installed.
@@ -50,13 +56,21 @@ impl Fresh {
         path
     }
 
-    /// The isolated environment of the harness.
+    /// From now on, the tool and the hooks run as a build from source
+    /// (`true`) or as a release build (11c, "The builds").
+    pub fn set_source(&self, source: bool) {
+        self.source.set(source);
+    }
+
+    /// The isolated environment of the harness, without the variable of a
+    /// release build when the tool runs as a build from source.
     fn env(&self) -> Vec<(OsString, OsString)> {
         self.repo
             .command(&[])
             .get_envs()
             .filter_map(|(key, value)| Some((key.to_owned(), value?.to_owned())))
             .filter(|(key, _)| key != "PATH")
+            .filter(|(key, _)| !(self.source.get() && key == RELEASE_VARIABLE))
             .collect()
     }
 
@@ -184,12 +198,11 @@ pub fn hook_file(fresh: &Fresh, event: &str) -> PathBuf {
     fresh.root().join(".git/hooks").join(event)
 }
 
-/// Writes an executable shell script.
+/// Writes an executable shell script, with no "text file busy" when
+/// git runs it (see `executable.rs`).
 pub fn write_script(path: &Path, body: &str) {
-    use std::os::unix::fs::PermissionsExt;
     fs::create_dir_all(path.parent().expect("a folder")).expect("a folder");
-    fs::write(path, format!("#!/bin/sh\n{body}\n")).expect("a script");
-    fs::set_permissions(path, fs::Permissions::from_mode(0o755)).expect("a mode");
+    crate::executable::write_executable(path, format!("#!/bin/sh\n{body}\n"));
 }
 
 /// The one line of standard error that has the text, or a panic.

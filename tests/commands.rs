@@ -8,6 +8,7 @@
 
 mod commands {
     pub mod check;
+    pub mod executable;
     pub mod fleet;
     pub mod folder;
     pub mod git_environment;
@@ -18,6 +19,8 @@ mod commands {
     pub mod map_folder_edges;
     pub mod messages;
     pub mod names;
+    pub mod open;
+    pub mod open_change;
     pub mod other_repository;
     pub mod process;
     pub mod readers;

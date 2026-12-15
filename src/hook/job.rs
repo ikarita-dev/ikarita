@@ -1,14 +1,19 @@
 //! The CI job file in an index, when the hook raises the version of the
 //! map (11c, "The versions", row `hook`): the hook changes the line of the
 //! version in the blob of the index and never runs `git add` on the file,
-//! so an unstaged edit of the person stays unstaged.
+//! so an unstaged edit of the person stays unstaged. And the CI job file
+//! that the hook of a release build writes when it adopts a map of a
+//! build from source ("The builds").
 
 use std::path::Path;
 
+use ikarita_model::Map;
+
 use crate::errors::ErrorMessage;
-use crate::messages::of_git;
+use crate::messages::{Notice, ci_job_not_written, ci_job_written_unstaged, of_git, write_failed};
+use crate::output::Output;
 use crate::repository::Repository;
-use crate::setup::ci_job::{job_path, raised_text};
+use crate::setup::ci_job::{JobFile, go_mod_of, job_path, job_text, raised_text, write_job};
 
 /// Changes the line of the version of the CI job file in the index (the
 /// index of the tool, or the index that git gave the hook) to the version
@@ -81,4 +86,26 @@ pub fn repair_job_index(repository: &Repository, version: &str) -> Result<(), Er
             .map_err(|error| of_git(&error))?;
     }
     Ok(())
+}
+
+/// The hook of a release build adopts a map of a build from source (11c,
+/// "The builds"): it writes the CI job file in the working folder when no
+/// file has its path, as the first map does, and never puts it into an
+/// index: the person commits it. A failure is a warning.
+pub fn adopt_job(repository: &Repository, version: &str, map: &Map, output: &mut Output) {
+    let root = &repository.root;
+    let path = job_path();
+    let text = job_text(version, go_mod_of(root, map).as_deref());
+    match write_job(root, &text, false) {
+        Ok(JobFile::Written) => output.note(ci_job_written_unstaged(&path)),
+        Ok(JobFile::NotWritten) => output.note(ci_job_not_written(&path)),
+        Ok(JobFile::Same) => {}
+        Err(error) => {
+            let failed = write_failed(&path, &error);
+            output.warning(Notice {
+                code: failed.code,
+                message: failed.message,
+            });
+        }
+    }
 }

@@ -31,7 +31,7 @@ None.
 ## Used by
 
 - [module `ikarita::commands`](../commands.md) · approximate · 2 relations of parts inside · [`src/commands/first_map.rs:17`](../../../../../src/commands/first_map.rs#L17)
-- [module `ikarita::hook`](../hook.md) · approximate · 2 relations of parts inside · [`src/hook/job.rs:11`](../../../../../src/hook/job.rs#L11)
+- [module `ikarita::hook`](../hook.md) · approximate · 2 relations of parts inside · [`src/hook/job.rs:16`](../../../../../src/hook/job.rs#L16)
 
 Indirect: 2 more parts, through the parts above.
 

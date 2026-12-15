@@ -1,0 +1,33 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en" data-ground="ink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{NAME}}</title>
+{{GROUND}}
+{{STYLE}}
+</head>
+<body>
+<noscript>This page needs JavaScript to draw the map.</noscript>
+<header class="bar">
+<a class="name" id="home" href="#" aria-label="{{NAME}}, home" title="Home: level 1 of the map"><span class="mark" aria-hidden="true"></span><span class="word">{{NAME}}</span></a>
+<nav class="path" id="path" aria-label="Path"></nav>
+<div class="segment views" id="views" role="tablist" aria-label="View"><button type="button" role="tab" data-view="structure" aria-selected="true" title="What the architecture is now">Structure</button><button type="button" role="tab" data-view="change" aria-selected="false" title="What changed">Change</button><button type="button" role="tab" data-view="impact" aria-selected="false" title="What a part uses and what uses it">Impact</button></div>
+<div class="segment ground" id="ground" role="group" aria-label="Ground" title="The colours of the page"><button type="button" data-ground="ink" aria-pressed="true">ink</button><button type="button" data-ground="paper" aria-pressed="false">paper</button></div>
+</header>
+<div class="note" id="note" hidden></div>
+<main class="main no-aside" id="main">
+<aside class="aside" id="aside" aria-label="Parts" hidden></aside>
+<div class="stage" id="stage">
+<svg class="map" id="map" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Map"></svg>
+<div class="title" id="title" hidden></div>
+<div class="facts" id="facts" hidden></div>
+<div class="size" id="size" role="group" aria-label="Size of the picture" hidden><button class="tool" id="smaller" type="button" title="Smaller">&minus;</button><span class="percent" id="percent">100%</span><button class="tool" id="larger" type="button" title="Larger">+</button><button class="tool" id="fit" type="button" title="Show the complete level">Fit</button></div>
+<div class="legend" id="legend" role="dialog" aria-label="Legend" hidden></div>
+</div>
+</main>
+{{DATA}}
+{{SCRIPT}}
+</body>
+</html>

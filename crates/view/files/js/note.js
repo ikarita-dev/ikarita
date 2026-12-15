@@ -1,0 +1,51 @@
+// The note under the bar (12a, "The note"): the line of a snapshot in
+// the mode `file`, the summary of the change view with the words of the
+// compared point, and the help of the impact view. It is hidden when it
+// has no item.
+
+// A date and time of a snapshot in UTC, to the minute.
+function utcMinute(text) {
+  return `${text.slice(0, 10)} ${text.slice(11, 16)} UTC`;
+}
+
+// The line of a snapshot (14e, D89).
+function snapshotLine(data) {
+  let commit = 'no commit yet';
+  if (data.commit) {
+    commit = `commit ${data.commit.id.slice(0, 7)}`;
+    if (data.uncommitted) commit += ', with changes that are not committed';
+  }
+  return element('span', 'snapshot', [
+    element('strong', null, 'Snapshot'),
+    ` · ${commit} · made ${utcMinute(data.made)}`,
+  ]);
+}
+
+// The summary of the change view (12c, D99): four counts of the level,
+// then the words of the compared point. With no change data, only the
+// words that say why.
+function changeSummary(data, levelChange) {
+  const words = element('span', 'compared', comparedWords(data.compared, data.uncommitted));
+  const title = comparedTitle(data.compared);
+  if (title) words.title = title;
+  if (!levelChange) return element('span', 'summary-line', words);
+  const counts = element('span', 'tallies', SUMMARY.map(([key, cls, sign, word]) => {
+    const n = levelChange.counts[key];
+    return element('span', n === 0 ? `tally ${cls} zero` : `tally ${cls}`, `${sign}${n} ${word}`);
+  }));
+  counts.title = 'The parts at this level, by mark';
+  return element('span', 'summary-line', [counts, words]);
+}
+
+// Draws the note for the view, the level and the selected part.
+function showNote(node, data, change, state) {
+  node.replaceChildren();
+  if (data.mode === 'file') append(node, snapshotLine(data));
+  if (state.view === 'change') {
+    append(node, changeSummary(data, change ? change.level(state.open) : null));
+  }
+  if (state.view === 'impact' && state.sel === null) {
+    append(node, element('span', 'help', 'Select a part to see what it uses and what uses it.'));
+  }
+  node.hidden = node.childNodes.length === 0;
+}

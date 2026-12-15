@@ -11,11 +11,7 @@ use ikarita_model::{EntryPoint, Page, Part, StableName};
 /// The change data as JSON, in the form of 02c, with one LF at the end.
 #[must_use]
 pub fn change_json(change: &Change) -> String {
-    let data = ChangeData {
-        parts: change.parts.iter().map(PartData::of).collect(),
-        removed_parts: &change.removed_parts,
-        levels: change.levels.iter().map(LevelData::of).collect(),
-    };
+    let data = ChangeData::of(change);
     // Only strings, integers, booleans, lists and objects with fixed keys:
     // serde_json cannot fail on them, so an error is a defect.
     let mut text = serde_json::to_string_pretty(&data).expect("the change data always serializes");
@@ -23,12 +19,25 @@ pub fn change_json(change: &Change) -> String {
     text
 }
 
+/// The JSON form of the change data; a snapshot holds it (14a).
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-struct ChangeData<'a> {
+pub struct ChangeData<'a> {
     parts: Vec<PartData<'a>>,
     removed_parts: &'a [Part],
     levels: Vec<LevelData<'a>>,
+}
+
+impl<'a> ChangeData<'a> {
+    /// The JSON form of the change data.
+    #[must_use]
+    pub fn of(change: &'a Change) -> Self {
+        ChangeData {
+            parts: change.parts.iter().map(PartData::of).collect(),
+            removed_parts: &change.removed_parts,
+            levels: change.levels.iter().map(LevelData::of).collect(),
+        }
+    }
 }
 
 #[derive(Serialize)]

@@ -14,15 +14,18 @@ pub mod errors;
 pub mod folder;
 pub mod history;
 pub mod hook;
+pub mod levels_json;
 pub mod merge_driver;
 pub mod messages;
 pub mod output;
 pub mod places_json;
+pub mod position;
 pub mod readers;
 pub mod repository;
 pub mod setup;
 pub mod shown;
 pub mod skill;
+pub mod snapshot;
 pub mod version;
 pub mod write;
 

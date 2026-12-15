@@ -6,6 +6,8 @@ use std::cmp::Ordering;
 
 use ikarita_model::NAME;
 
+pub mod stamp;
+
 /// A version `MAJOR.MINOR.PATCH[-<pre-release>][+<build>]` of SemVer 2.0
 /// (D157). The build part has no effect on the order, so it is not kept.
 #[derive(Clone, Debug, PartialEq, Eq)]

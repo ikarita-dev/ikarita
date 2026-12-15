@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T18:17:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:41:10+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -32,7 +32,9 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
    when `x-ikarita-version` of `docs/ikarita/README.md` is newer than the
    tool, stop with `tool-older`, exit 2. Nothing is written. When it is
    older, the map gets the version of the tool, and the CI job file too
-   (the note `version-raised`). The tool reads the version exactly only
+   (the note `version-raised`). A build from source never raises a
+   version and gives a new map the mark `+source`; a release build adopts
+   a map with the mark (`11c`, "The builds", D161). The tool reads the version exactly only
    from one header line `x-ikarita-version: "<version>"`. A header line
    **has the key** when it contains the text `x-ikarita-version`
    anywhere, with ASCII letters compared without case. When a header line
@@ -84,7 +86,10 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
    to standard error, in the order of `11b`. With `CI` or
    `GITHUB_ACTIONS` = `true`, the first map writes the map and the CI job
    file, installs no hook, sets no merge setting, and prints the one line
-   `hooks-skipped-ci` of `11b` that says so.
+   `hooks-skipped-ci` of `11b` that says so. A build from source writes
+   no CI job file. When a release build adopts a map with the mark, it
+   writes the CI job file as the setup does, when no file has its path
+   (`11c`, "The builds").
 9. When `git ls-files -u -z -- docs/ikarita` prints at least one path,
    put the map into the index with "The paths that ikarita adds" of
    [Freshness: the hooks](/spec/11a-freshness-hooks.md) (only files of
@@ -118,13 +123,15 @@ Commit docs/ikarita/ with the code.
    the counts of [The core](/spec/07a-core-map.md), only when n is not 0.
    The skill tells an agent to write these doc comments (D58).
 4. When the command wrote a file: `Commit docs/ikarita/ with the code.`
-   At the first map, when the setup wrote the CI job file, the line is
+   At the first map, or at the adoption of `11c`, when the CI job file
+   was written, the line is
    `Commit docs/ikarita/ and .github/workflows/ikarita.yml with the code.`
 
 With `--dry-run`, lines 1 and 3 are the same, line 2 is
 `Nothing was written (--dry-run): 1 new, 2 changed, 1 deleted, 30 unchanged.`,
 line 4 is not printed, and at a first map one more line comes last:
 `This repository has no map yet. Without --dry-run, the command also installs the git hooks and writes the CI job file.`
+(a build from source: `This repository has no map yet. Without --dry-run, the command also installs the git hooks.`).
 No line of the setup is printed.
 
 The texts of the setup come with step 14 of
@@ -239,7 +246,8 @@ group `missing`; the counts agree with `files`; `version.map` is null
 ([The commands: JSON and messages](/spec/10d-commands-output.md)).
 
 When the README is older than the tool, `check` prints the note
-`map-older` of `11c` to standard error, exits 1, and the README is in the
+`map-older` of `11c` to standard error (not for a build from source,
+which keeps the older version: `11c`, "The builds"), exits 1, and the README is in the
 group `different`. The other files are compared as usual.
 
 ## The help
