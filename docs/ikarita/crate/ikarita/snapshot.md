@@ -30,6 +30,7 @@ None.
 - [module `ikarita::history`](history.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:12`](../../../../src/snapshot.rs#L12)
 - [module `ikarita::levels_json`](levels_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:13`](../../../../src/snapshot.rs#L13)
 - [module `ikarita::places_json`](places_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:14`](../../../../src/snapshot.rs#L14)
+- [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:15`](../../../../src/snapshot.rs#L15)
 
 Indirect: 20 more parts, through the parts above.
 

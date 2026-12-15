@@ -16,8 +16,9 @@ x-ikarita-format: "1"
 
 > The JSON form of the places (08a, "The output"; 08b, "The text form"):
 > the names of the keys of 08a, in the form of the map data (02c), and
-> each number in the text form of 08b. The page data and a snapshot hold
-> it; the tests compare it with `expected/places.json` (03b).
+> each number in the text form of 08b. The tests compare it with
+> `expected/places.json` (03b); a snapshot holds it without the keys that
+> the page never reads (14a, D162).
 
 ## Entry points and pages
 
@@ -25,8 +26,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/places_json.rs:8`](../../../../src/places_json.rs#L8)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/places_json.rs:9`](../../../../src/places_json.rs#L9)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/places_json.rs:9`](../../../../src/places_json.rs#L9)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/places_json.rs:10`](../../../../src/places_json.rs#L10)
 
 ## Used by
 

@@ -71,4 +71,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-git::history::ancestry`](history/ancestry.md) · The commits of a list that are ancestors of a commit (13a, "The default rule"), with at most three git calls whatever the length of the list (audit of M3, finding 5): · uses 0, used by 0
-- [module `ikarita-git::history::links`](history/links.md) · The calls for the links to the code (12e, "A place in the code") and for the date of `HEAD` (14a, `commit.date`): the committer time of a commit, the address of the remote `origin`, and whether a branch of `origin` contains a commit. · uses 0, used by 0
+- [module `ikarita-git::history::links`](history/links.md) · The calls for the links to the code (12e, "A place in the code"): the address of the remote `origin`, and whether a branch of `origin` contains a commit. · uses 0, used by 0
