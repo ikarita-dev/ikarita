@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:58:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T01:14:35+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -330,9 +330,10 @@ succeeded:
    `development` and `main`. The CI of that commit of `main` passes, each
    job.
 4. **Tag.** The owner pushes the tag `v<version>` on that commit. The
-   workflow `.github/workflows/release.yml` starts. Its steps 5 to 9 run
-   in a GitHub environment `release` that the owner approves; it holds the
-   one secret `CLOUDFLARE_API_TOKEN`. No token of crates.io is stored
+   workflow `.github/workflows/release.yml` starts. Its jobs of steps 6–7
+   and of step 8 run in a GitHub environment `release` that the owner
+   approves ("The workflow file", below); it holds the one secret
+   `CLOUDFLARE_API_TOKEN`. No token of crates.io is stored
    (step 8, D158). The workflow
    starts on a tag `v*`, or by hand (`workflow_dispatch`) on a tag. It has
    one input, `service`: the address of the share service that step 7
@@ -383,6 +384,77 @@ The binary is published after the service has its view (steps 6–7 before
 8–9), as [The share service](/spec/14b-share-service.md) requires. The
 share service of a different operator (D87) deploys the same commit
 itself.
+
+## The workflow file
+
+How `release.yml` builds the steps 4 to 9 (step 21). Its jobs run in this
+order, each only after the one before it succeeded, and each has only
+the permissions that it needs (`permissions: {}` at the top):
+
+| Job | Steps | Permissions | Environment `release` |
+| --- | --- | --- | --- |
+| `prepare` | 4: the ref is the tag `v<version>` of the version of the package `ikarita`; the input `service` is `https://<host>` (lower case, no port, no path); `cargo xtask view --check <version>` | `contents: read` | no |
+| `build` | 5: the four binaries and their smoke test, one job for each target | `contents: read` | no |
+| `seal` | 5: `SHA256SUMS` and the attestation; it compiles nothing | `contents: read`, `id-token: write`, `attestations: write` | no |
+| `service` | 6 and 7 | `contents: read` | yes: the secret `CLOUDFLARE_API_TOKEN` |
+| `crates` | 8 | `contents: read`, `id-token: write` | yes: the trusted publisher names it |
+| `binaries` | 9 | `contents: write` | no |
+
+- **The approval.** Only the jobs that need the environment use it, so
+  the builds, which compile the code of the libraries, never run near
+  its secret. The owner approves two times in one run: the deploy of the
+  service (after the four smoke tests passed), and the publish of the
+  crates (after the check of the service passed). Each is a step that
+  cannot be undone.
+- **The environment** holds the one secret `CLOUDFLARE_API_TOKEN` and
+  two variables, which are not secret: `REPORT_ADDRESS` (for
+  `ikarita.dev`: `report@ikarita.dev`, `14f`; empty or not set: no
+  report line) and, optional, `CLOUDFLARE_ACCOUNT_ID` (needed only when
+  the token can reach more than one account).
+- **Step 5.** `cargo build --release --locked --package ikarita --target
+  <target>`. The Linux jobs install `musl-tools` and build the C code
+  with `musl-gcc` (`CC_<target>`), and the smoke test checks that the
+  binary is static (`file`). The smoke test copies
+  `testdata/examples/example-shop/repo` to a temporary folder, makes it a
+  git repository with one commit (an isolated git setting and a fixed
+  identity), and checks that `ikarita --version` prints
+  `ikarita <version>`, that `map --dry-run --json` has the action
+  `ci-job-written` in `map.setup`, and that `map --dry-run` succeeds. The
+  archive holds its four files at its top, with no folder. `seal` writes
+  `SHA256SUMS` of the four archives and makes one build provenance
+  attestation whose subjects are the four archives (from `SHA256SUMS`),
+  so each archive has its attestation
+  (`gh attestation verify <archive> --repo ikarita-dev/ikarita`); its
+  bundle is the file `ikarita-<version>.sigstore.jsonl`.
+- **Step 6.** The job builds the Worker (`worker-build --release`)
+  before the step that has the token. The step runs
+  `npx wrangler deploy --var REPORT_ADDRESS:<variable> --domain <host>`,
+  where `<host>` is the host of the input `service`; with a host on
+  `workers.dev` there is no `--domain` (a test service, as in the check
+  of a fork).
+- **Step 7.** The four files of the view are fetched and compared byte
+  for byte with `share-service/assets/v/<version>/`, up to 12 times, 10
+  seconds apart, because a new deploy can take some seconds to reach
+  each place. Then each folder of `assets/v/` answers `200` for its
+  `view.html`.
+- **Step 8.** Only the repository `ikarita-dev/ikarita` publishes. In
+  each other repository (a fork) the job runs `cargo publish --workspace
+  --dry-run --locked` in place of step 8, with no token and no
+  `crates-io-auth-action`. `cargo publish --workspace` needs cargo 1.90
+  or later (cargo 1.89 refuses the flag as unstable); the job uses the
+  stable Rust of `rust-toolchain.toml`. The sparse index path of a crate
+  name of 4 or more characters is `<first 2>/<next 2>/<name>`; an answer
+  that is not `200` or `404` stops the step.
+- **Step 9.** `gh release create v<version> --verify-tag`, with
+  `--prerelease` for a version with a pre-release part, and the files
+  `ikarita-<version>-<target>.tar.gz`, `SHA256SUMS` and
+  `ikarita-<version>.sigstore.jsonl`. When the release exists (a run
+  again after a failure), the job replaces its files.
+- `release.yml` follows the rules of `ci.yml`: each action pinned by its
+  full commit hash, `persist-credentials: false`, 30 minutes for each
+  job. A value of an input or of the environment reaches a script only
+  through a variable of the environment of the step, never inside the
+  text of the script.
 
 # Decisions covered
 
