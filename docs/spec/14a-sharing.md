@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T17:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T18:40:00+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -109,7 +109,7 @@ place of the relations: see "The lines of a level in the snapshot".
 | `mode` | `local` for `open`, `file` for `open --out`, `shared` for `share`; what it changes | [The interactive page](/spec/12a-interactive-page.md) |
 | `repository` | the name of the repository: the name of the folder of the main worktree, for example `example-shop` | [The core: the map data](/spec/07a-core-map.md) |
 | `commit.id` | the full object name of `HEAD`, lowercase hexadecimal (40 or 64 characters) | this file |
-| `commit.date` | the committer date of `HEAD` (`git show -s --format=%cI HEAD`), converted to UTC, in the form of `made` | this file |
+| `commit.date` | the committer date of `HEAD`, converted to UTC, in the form of `made`; the tool reads the same moment as seconds (`git log --no-show-signature --no-color -1 --format=%ct --end-of-options <commit> --`), so the setting of the person changes nothing | this file |
 | `uncommitted` | see below | this file |
 | `start` | the position text given to `open` or `share`, in its canonical text; `""` when none was given | [The position](/spec/12f-page-position-keys.md) |
 | `homeOpen` | the part that home has open, or null | [The core: levels](/spec/07b-core-levels.md) |

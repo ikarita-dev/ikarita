@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T18:40:00+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -35,8 +35,9 @@ part of `removedParts` of the change data
 ([The core: the change](/spec/07c-core-change.md)): the head (the kind
 word, the chips of its outputs, the label through a line), then "What it
 does" (its description, or its facts for a data store) with no age, then
-the line `Removed since <short>.`, where `<short>` is the first 7 digits
-of the commit of the compared point
+the line `Removed since <short>.` (12px, `--quiet`, the last paragraph of
+that section), where `<short>` is the first 7 digits of the commit of the
+compared point
 ([The compared point](/spec/13a-compared-point.md)). "Uses" and "Used by"
 each show `None at this level.` The card has no "Open" button, no "Entry
 points and pages", and "Code" shows the place of `code` in the map of the
@@ -61,7 +62,10 @@ after it (600, background `--panel-3`, a 1 px border `--line`, padding 0
 3. In the change view and in the impact view, the word of the mark of the
    part, and the word `description not updated` when the part has that
    mark ([The views](/spec/12c-page-views.md)); 6 px apart, 10 px of space
-   below.
+   below. They are the words of its box on the drawing (for the open
+   part, of the box of the open part), with the look that they have on
+   the box. The selected part of the impact view is the part of the walk,
+   which has no mark, so this line shows only in the change view.
 4. The buttons, 8 px apart:
    - `Open · <n> parts inside` (`Open · 1 part inside`), the main button,
      for a part of the level that has parts inside. It opens the part. n
@@ -137,13 +141,15 @@ then label, then place), then the pages (by label, then place)
 - in the change view, a chip `new` or `removed` when an `ItemChange` of
   `entryPoints` or `pages` of the `PartChange` of its owner marks the item
   so ([The core: the change](/spec/07c-core-change.md)): 600 11px, the
-  colour of the mark as text and border, the wash as fill;
+  colour of the mark as text and border, the wash as fill; an item is the
+  item of an `ItemChange` when all their fields are equal;
 - on its own line, 40 px from the left, its place in the code (below).
 
 In the change view, the list also has each removed item: the `item` of
-each `ItemChange` with `removed`, of the part and of the parts inside, in
-the same order, with its place in the map of the compared point. In the
-other views it has only the items of now.
+each `ItemChange` with `removed`, of the part and of the parts inside
+(also a removed part inside), in the same order, with its place in the
+map of the compared point. In the other views it has only the items of
+now.
 
 ## Uses, Used by
 
@@ -212,8 +218,10 @@ CodeLinks { now: string | null, before: string | null, notCommitted: [string] }
 
 The tool fills `codeLinks` with these steps. It uses no network.
 
-1. It reads the remote `origin` (`git remote get-url origin`). With no
-   such remote, `now` and `before` are null.
+1. It reads the remote `origin` (`git remote get-url origin`, the first
+   line of its output). With no such remote (git says `No such remote`),
+   `now` and `before` are null. A git call of these steps that fails gives
+   null too: the links never stop `open` or `share`.
 2. It accepts only these forms, with an optional `.git` and an optional
    `/` at the end: `https://github.com/<owner>/<name>`,
    `ssh://git@github.com/<owner>/<name>`, `git@github.com:<owner>/<name>`.
@@ -224,8 +232,9 @@ The tool fills `codeLinks` with these steps. It uses no network.
 3. `now` is `https://github.com/<owner>/<name>/blob/<commit>/`, where
    `<commit>` is the full commit of `HEAD` (40 hexadecimal digits), when a
    branch of the remote contains it:
-   `git for-each-ref --contains <commit> --count=1 refs/remotes/origin/`
-   prints at least one line. Else null, because
+   `git for-each-ref --count=1 --format=%(refname) --contains=<commit> refs/remotes/origin/`
+   prints at least one line (a remote `origin2` or a local branch does not
+   count). Else null, because
    the web does not have that commit yet. A commit of 64 digits gives
    null: GitHub has no such commit.
 4. `before` is the same, with the commit of the compared point, for the

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the position and the keys"
 description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Copy position, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T18:40:00+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -85,6 +85,10 @@ the bar, until the next change of the position.
 | 5 | `sel` names no part of the map | no part selected | `The position names a part that is not on this map: <name>.` |
 | 6 | `sel` names a part that has no box in that level and that view, and is not the open part | no part selected | `The position names a part that is not on this level: <name>.` |
 
+- "Home" in step 2 is home itself: the structure view, the open part of
+  home and no part selected. In a notice, a value that is not valid UTF-8
+  shows as it was written (with its `%XX`). Each notice is one item of the
+  note.
 - A removed part (only in the map of the compared point) is a part of the
   map for these rules, with no level. Its box shows only in the change
   view (step 6). Its **level of now** is the level that its box is on;
@@ -144,7 +148,10 @@ and a reload shows home and not the start position.
 
 So the Back key of the browser goes back one level or one view, and a
 series of selected parts does not fill the history. An action that does
-not change the position writes nothing.
+not change the position writes nothing. One move of the browser can give
+both `popstate` and `hashchange`; when the address already has the
+canonical text of what the page shows, the page reads nothing again, so
+the notice of the first event stays.
 
 # Copy position
 
@@ -169,7 +176,7 @@ words of [Sharing: the shared page](/spec/14e-shared-page.md). In the
 mode `file`, it copies the complete address of the page: the address
 without its part after `#`, then `#` and the canonical text; the tip is
 `Link copied. Each person who can open this page opens it at this
-position.` In both modes, when the browser does not copy, the tip says
+position.`, its first two words in bold. In both modes, when the browser does not copy, the tip says
 `The browser did not copy the link. Copy it from here.` and the address.
 
 # The keys
