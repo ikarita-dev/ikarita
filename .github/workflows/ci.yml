@@ -144,6 +144,21 @@ jobs:
       - run: cargo build --locked --package ikarita
       - run: target/debug/ikarita check
 
+  # The minimum Rust of the published crates (16a: rust-version 1.89, the
+  # first version with std::fs::File::lock). `+1.89` takes the place of
+  # rust-toolchain.toml; the share service is not built here, it builds
+  # with the Rust of rust-toolchain.toml.
+  msrv:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust 1.89
+        run: rustup toolchain install 1.89 --profile minimal
+      - run: cargo +1.89 build --locked --package ikarita
+
   # The tests of the page (16b, "The page"; 12g; 14e): the pages come from
   # the release build of this commit; Playwright, pinned in
   # tests/browser/package-lock.json, runs them in Chromium, Firefox and
