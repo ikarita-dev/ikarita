@@ -126,7 +126,8 @@ function makeCard(stage, covered, onSize) {
       setLarge(false);
       onSize(false);
     },
-    // The room of the small card for the fit (12b): its width and 12 px.
-    room: () => (card.hidden || large() ? 0 : card.offsetWidth + 12),
+    // The room of the small card (12b): the width of the stage at the
+    // right of its left side, 390 px; 0 with no small card.
+    room: () => (card.hidden || large() ? 0 : stage.clientWidth - card.offsetLeft),
   };
 }

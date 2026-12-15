@@ -298,3 +298,21 @@ fn only_a_new_size_of_the_window_fits_the_picture_again() {
     let camera = read("js/camera.js");
     assert!(camera.contains("function follow() {"));
 }
+
+/// 12b, "The fit" and "Showing a box": with the small card, the fit uses
+/// only the free width at the left of the card, for each level, and a
+/// box that must show comes into that free width, never under the card.
+#[test]
+fn the_fit_and_the_move_to_a_box_use_the_width_that_the_card_leaves() {
+    let camera = read("js/camera.js");
+    assert!(
+        !camera.contains("0.85"),
+        "a large level keeps the full width"
+    );
+    assert!(camera.contains("const free = cw - c;"));
+    assert!(camera.contains("const k = Math.max(fitOf(free - 16), 0.01);"));
+    assert!(camera.contains("function revealBox(stage, box, camera, room) {"));
+    let main = read("js/main.js");
+    assert!(main.contains("revealBox(stage, box, camera, card.room())"));
+    assert!(!main.contains("revealBox(stage, box, camera);"));
+}

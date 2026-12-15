@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T18:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:15:04+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -21,8 +21,13 @@ and its words come from [The age of a description](/spec/13b-description-age.md)
 - The small card lies over the right side of the stage, 10 px from the
   top and from the right, 42 px from the bottom (above the line of facts),
   380 px wide (D96). The parts of the map do not move when the card opens
-  or closes (D96); the page only moves the picture to show the selected
-  box ([The map of a level](/spec/12b-page-map.md)).
+  or closes, and the zoom stays (D96); the page only moves the picture to
+  show the selected box at the left of the card. While the small card
+  shows, a fit (`Fit`, a new level, a new size of the window) puts the
+  complete level in the free width at the left of the card; when the card
+  is closed, a fit uses the full width again
+  ([The map of a level](/spec/12b-page-map.md), "The fit" and "Showing a
+  box").
 - The card: background `--raise`, a 1 px border `--text`, no shadow,
   square corners (D98). Its body scrolls: padding 18 px 20 px 28 px. A new
   selected part starts at the top of the body.
