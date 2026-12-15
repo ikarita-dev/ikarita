@@ -6,7 +6,7 @@
 // `impact.spec.js`.
 
 const { test, expect } = require('@playwright/test');
-const { inPage } = require('../support/checks');
+const { inPage, afterFit } = require('../support/checks');
 const { pages, snapshot, canonical, watch, open, goTo, shown } = require('../support/page');
 
 const WINDOWS = [{ width: 1440, height: 900 }, { width: 1280, height: 800 }];
@@ -58,6 +58,14 @@ for (const [example, key, each] of [['example-shop', 'shop', true], ['example-fl
           const got = { view: now.view, open: now.open, sel: now.sel, hash: now.hash };
           if (JSON.stringify(got) !== JSON.stringify(expected)) problems.push(`${label} 7: shows ${JSON.stringify(got)}`);
           for (const problem of await page.evaluate(inPage)) problems.push(`${label} ${problem}`);
+          // 6. After a fit with the small card, no box is under the card
+          // or under the line of facts. The zoom of the fit stays for the
+          // next positions, as it does for a reader.
+          if (combo.sel !== null) {
+            await page.click('#fit');
+            await page.evaluate(() => new Promise((resolve) => { requestAnimationFrame(() => resolve()); }));
+            for (const problem of await page.evaluate(afterFit)) problems.push(`${label} fit ${problem}`);
+          }
           if (combo.legend) {
             await page.click('#facts .legend-button');
             for (const problem of await page.evaluate(inPage)) problems.push(`${label} legend ${problem}`);

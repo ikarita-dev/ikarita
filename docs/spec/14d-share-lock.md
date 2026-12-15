@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the lock"
 description: "Specifies the lock of a snapshot byte for byte: the compression, AES-256-GCM, the key, the nonce, the layout of the locked bytes, the limits of size, the libraries, the versions of the layout and a test vector."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:14:04+09:00" }
 ---
 
 This file specifies the lock of a snapshot: how the tool makes the locked
@@ -120,6 +120,14 @@ Each licence is in the allowed list of
 [The reader boundary](/spec/03a-reader-boundary.md). The builder checks
 the licence of the version that `Cargo.lock` holds.
 
+The versions of step 18: `flate2` 1.1.11 (`miniz_oxide` 0.9.1),
+`aes-gcm` 0.11.1 (with no default feature, and the features `aes` and
+`alloc`: the key and the nonce come from `getrandom`, not from the
+crate), `getrandom` 0.4.4 and `base64` 0.23.1. Each other crate that they
+bring has `MIT OR Apache-2.0` or `Apache-2.0 OR MIT`, except
+`adler2` (`0BSD OR MIT OR Apache-2.0`) and `simd-adler32` (`MIT`).
+`sha2` comes with the delete token (step 19).
+
 ## A new version of the layout
 
 The magic `IKS1` names version 1 of the layout. A new version (`IKS2`) is
@@ -148,6 +156,54 @@ libraries can give different bytes for the same plain text.
 | tag | `e34c6dd22a068da245e75c8d07c55334` |
 | locked bytes (49 bytes) | `494b5331` `a0a1a2a3a4a5a6a7a8a9aaab` `4d4e56e30ee72a71aa4ad66135d625dc70` `e34c6dd22a068da245e75c8d07c55334` |
 
+The file `crates/share/testdata/lock-vector.json` holds these values in
+hexadecimal (and the key in a link as text). It is the one copy that the
+tests read: the Rust tests of `ikarita-share` and the browser test of the
+unlock. A test checks that the vector of the file is the vector of this
+table: the parts of the locked bytes are the magic, the nonce, the
+ciphertext and the tag of the table.
+
+# The code
+
+- **The tool.** `ikarita-share` always has the layout: the magic, the
+  lengths and the two limits of size, and `has_magic`, which the service
+  uses. Its feature `lock` adds `lock` (the steps 1 to 6 of the tool),
+  `lock_compressed` (the steps 4 to 6 with a given key and nonce: only
+  `lock` and the test vector call it), `compress`, the type `Key` (its
+  `Debug` form never shows the bytes; `text` gives the key in a link) and
+  `unlock` (the steps 1 to 4 of the view in Rust, for the tests). The
+  errors of `lock` are `PlainTooLarge` and `LockedTooLarge` (both
+  `too-large`), and `Random` when the random source of the system fails.
+  `lock` checks the size of the plain text before the compression, and
+  the size of the locked bytes before the encryption, so a refused item
+  never makes a network request. The binary `ikarita` enables the
+  feature; the service never does.
+- **The view.** The script file `js/unlock.js` of the view crate has
+  `lockFeatures()` (the features of "What the browser needs": a check
+  of `crypto.subtle` with `importKey` and `decrypt`, so also of the
+  secure context, of `TextDecoder`, and one `new
+  DecompressionStream("deflate-raw")` in a `try`), `keyFromText(text)`
+  and `unlock(locked, key)` (both `Uint8Array`; it gives the bytes of the
+  plain text). Each failure of `unlock` (a short item, another magic, a
+  failed decryption, a failed or too large decompression) throws one
+  error, `wrong-key` (14e): the view cannot tell a wrong key from damaged
+  data. `keyFromText` gives the 32 bytes of a key in a link, or null when
+  the text is not exactly 43 characters of base64url, or when the two
+  unused bits of its last character are not zero (so each key has one
+  text only). The file is in the joined script of each page.
+- **The test page.** `crates/view/test-page/lock.html` loads the file
+  `js/unlock.js` of the view itself, calls `keyFromText` and `unlock`,
+  decodes the plain text, and reports it (or the error). It is only for
+  the tests: no page of the tool or of the service holds it, and the
+  package of the view crate leaves it out.
+- **Test 3, until `share` exists.** The lock of the tool is the example
+  `lock` of `ikarita-share` (`cargo run --package ikarita-share --features
+  lock --example lock`). The global setup of `tests/browser/` locks with
+  it the snapshot of the page of `example-fleet` (the text of its data
+  block with each `\u003c` written back as `<`, and the LF at the end),
+  and the test page unlocks it. When `share` exists, its snapshot is the
+  same text except `made` and `mode` (`14a`).
+
 # Tests
 
 1. The tool: the lock of the compressed text of the test vector, with its
@@ -168,7 +224,12 @@ libraries can give different bytes for the same plain text.
 5. Two runs of the lock on the same snapshot give two different keys and
    two different nonces.
 6. A plain text of 33554433 bytes, and locked bytes of 2097153 bytes, are
-   refused before any network request.
+   refused before any network request; 33554432 and 2097152 bytes are
+   accepted. In the browser, a decompression to 33554433 bytes fails and
+   one to 33554432 bytes does not.
+7. In the browser: a key text of 42 or 44 characters, with a character
+   out of base64url, or with an unused bit set is refused; with no
+   `DecompressionStream`, `lockFeatures()` is false.
 
 # Decisions covered
 

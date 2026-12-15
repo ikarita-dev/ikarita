@@ -38,7 +38,7 @@ None.
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency · [`Cargo.toml:52`](../../../Cargo.toml#L52)
 - [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency · [`Cargo.toml:51`](../../../Cargo.toml#L51)
 - [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency · [`Cargo.toml:53`](../../../Cargo.toml#L53)
-- [crate `ikarita-share`](ikarita-share.md) · exact · Cargo dependency · [`Cargo.toml:58`](../../../Cargo.toml#L58)
+- [crate `ikarita-share`](ikarita-share.md) · exact · Cargo dependency · [`Cargo.toml:59`](../../../Cargo.toml#L59)
 - [crate `ikarita-view`](ikarita-view.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:57`](../../../Cargo.toml#L57)
 
 ## Used by

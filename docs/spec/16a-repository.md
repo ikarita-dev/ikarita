@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:14:04+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -121,13 +121,17 @@ ikarita/
     browser/            the tests of the page and of the shared page
   crates/
     model/  reader-rust/  reader-go/  reader-wrangler/
-    core/  exec/  git/  share/
+    core/  exec/  git/
+    share/
+      testdata/lock-vector.json  the test vector of the lock (14d)
+      examples/lock.rs  the lock of the tool for the browser test (14d)
     view/
       src/lib.rs        the list of the view files, and their assembly
       files/view.html   the HTML of the page, with tokens
       files/ground.js   the script that sets the ground before the first paint
       files/css/        the style, in files of at most 350 lines
       files/js/         the script, in files of at most 350 lines
+      test-page/lock.html  the test page of the lock (14d), only for the tests
   share-service/
     Cargo.toml  wrangler.toml  package.json  package-lock.json
     .cargo/config.toml  the rustflags of getrandom for wasm_js (14b)

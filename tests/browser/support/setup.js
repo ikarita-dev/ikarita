@@ -7,6 +7,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { NAME, BINARY, ScratchRepo } = require('./repo');
+const { lockWithTool } = require('./lock');
 
 // The remote of the repository of the privacy tests (14a, "Tests", 1): its
 // strings must never be in a page.
@@ -39,6 +40,9 @@ module.exports = async function setup() {
   const fleet = ScratchRepo.withComparedPoint(scratch, 'fleet', 'example-fleet');
   pages.fleet = out(scratch, 'fleet.html');
   fleet.run(['open', '--out', pages.fleet, '--since', 'HEAD~1']);
+  // The snapshot of example-fleet, locked by the lock of the tool (14d,
+  // "Tests", 3).
+  const fleetLocked = lockWithTool(pages.fleet, scratch);
 
   // A remote of GitHub, and a branch of `origin` that contains HEAD: the
   // places in the code are links (12e, "A place in the code").
@@ -59,6 +63,7 @@ module.exports = async function setup() {
 
   process.env.PAGE_TESTS_SCRATCH = scratch;
   process.env.PAGE_TESTS_PAGES = JSON.stringify(pages);
+  process.env.PAGE_TESTS_LOCKED = JSON.stringify(fleetLocked);
   process.env.PAGE_TESTS_SECRETS = JSON.stringify({
     scratch,
     remote: SECRET_REMOTE,
