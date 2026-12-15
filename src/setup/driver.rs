@@ -5,7 +5,10 @@
 //! (audit of M2, findings 4 and 20). The driver is a command for `sh`:
 //! `<name> merge-driver` from the `PATH`, else from the path of the binary
 //! that set it, else the normal text merge of git (`git merge-file`), so
-//! a merge with no tool never loses a change (finding 5).
+//! a merge with no tool never loses a change (finding 5). `merge-driver`
+//! exits 0 (merged) or 1 (a conflict); each other exit (an older tool
+//! with no `merge-driver`: a usage error, exit 2) goes to the next one,
+//! so the result of a working driver is never merged again (audit of M3).
 
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
@@ -42,6 +45,17 @@ pub fn driver_value(program: &Path) -> String {
         .filter(|path| !path.contains(['%', '\n', '\r']))
         .unwrap_or_default();
     let path = String::from_utf8_lossy(&quoted(path.as_bytes())).into_owned();
+    let result = "2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi";
+    format!(
+        "if command -v {NAME} >/dev/null 2>&1; then {NAME} merge-driver %O %A %B %P {result}; \
+         if [ -x {path} ]; then {path} merge-driver %O %A %B %P {result}; \
+         git merge-file -L current -L base -L other %A %O %B"
+    )
+}
+
+/// The value of the driver that an earlier version set for the path: an
+/// older tool on the `PATH` made it a conflict.
+fn earlier_driver_value(path: &str) -> String {
     format!(
         "if command -v {NAME} >/dev/null 2>&1; then {NAME} merge-driver %O %A %B %P; \
          elif [ -x {path} ]; then {path} merge-driver %O %A %B %P; \
@@ -50,12 +64,24 @@ pub fn driver_value(program: &Path) -> String {
 }
 
 /// The path in a value of the driver of the tool, when the value is the
-/// text of `driver_value` for that path.
-fn stored_path(value: &str) -> Option<PathBuf> {
-    let (_, after) = value.split_once("; elif [ -x ")?;
+/// text of `driver_value` for that path (`earlier` false), or of
+/// `earlier_driver_value` (`earlier` true).
+fn stored_path(value: &str, earlier: bool) -> Option<PathBuf> {
+    let before = if earlier {
+        "; elif [ -x "
+    } else {
+        "; fi; if [ -x "
+    };
+    let (_, after) = value.split_once(before)?;
     let (path, _) = unquoted(after.as_bytes())?;
     let path = PathBuf::from(String::from_utf8(path).ok()?);
-    (driver_value(&path) == value).then_some(path)
+    let text = if earlier {
+        let quoted = quoted(path.to_str()?.as_bytes());
+        earlier_driver_value(&String::from_utf8_lossy(&quoted))
+    } else {
+        driver_value(&path)
+    };
+    (text == value).then_some(path)
 }
 
 /// True when the driver value needs no write: the value for this binary,
@@ -63,7 +89,7 @@ fn stored_path(value: &str) -> Option<PathBuf> {
 /// 11b, step 3.3).
 fn current_driver(value: &str, program: &Path) -> bool {
     value == driver_value(program)
-        || stored_path(value).is_some_and(|path| {
+        || stored_path(value, false).is_some_and(|path| {
             fs::metadata(&path)
                 .is_ok_and(|meta| meta.is_file() && meta.permissions().mode() & 0o111 != 0)
         })
@@ -72,7 +98,7 @@ fn current_driver(value: &str, program: &Path) -> bool {
 /// True when the value of the key is one that a version of the tool set.
 fn tool_value(driver: bool, value: &str) -> bool {
     if driver {
-        value == "true" || stored_path(value).is_some()
+        value == "true" || stored_path(value, false).is_some() || stored_path(value, true).is_some()
     } else {
         value == name_value() || earlier_names().iter().any(|name| name == value)
     }
@@ -160,15 +186,29 @@ mod tests {
         assert_eq!(
             value,
             format!(
-                "if command -v {NAME} >/dev/null 2>&1; then {NAME} merge-driver %O %A %B %P; elif [ -x '/opt/it'\\''s/tool' ]; then '/opt/it'\\''s/tool' merge-driver %O %A %B %P; else git merge-file -L current -L base -L other %A %O %B; fi"
+                "if command -v {NAME} >/dev/null 2>&1; then {NAME} merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; if [ -x '/opt/it'\\''s/tool' ]; then '/opt/it'\\''s/tool' merge-driver %O %A %B %P 2>/dev/null; s=$?; [ $s -le 1 ] && exit $s; fi; git merge-file -L current -L base -L other %A %O %B"
             )
         );
-        assert_eq!(stored_path(&value), Some(PathBuf::from("/opt/it's/tool")));
+        let tool = Some(PathBuf::from("/opt/it's/tool"));
+        assert_eq!(stored_path(&value, false), tool);
         assert!(tool_value(true, &value) && tool_value(true, "true"));
         assert!(!tool_value(true, "cat %A") && !tool_value(false, "mine"));
         // A path with `%` is left out.
         assert!(driver_value(Path::new("/a%Ab/tool")).contains("[ -x '' ]"));
         assert!(current_driver(&value, Path::new("/opt/it's/tool")));
         assert!(!current_driver(&value, Path::new("/elsewhere/tool")));
+    }
+
+    /// The value of an earlier version is one of the tool (it goes with
+    /// the hooks), and it is never current: it is written again.
+    #[test]
+    fn the_earlier_driver_value_is_of_the_tool_and_not_current() {
+        let earlier = format!(
+            "if command -v {NAME} >/dev/null 2>&1; then {NAME} merge-driver %O %A %B %P; elif [ -x '/bin/sh' ]; then '/bin/sh' merge-driver %O %A %B %P; else git merge-file -L current -L base -L other %A %O %B; fi"
+        );
+        assert_eq!(stored_path(&earlier, true), Some(PathBuf::from("/bin/sh")));
+        assert!(tool_value(true, &earlier));
+        assert!(!current_driver(&earlier, Path::new("/bin/sh")));
+        assert!(!current_driver(&earlier, Path::new("/elsewhere/tool")));
     }
 }

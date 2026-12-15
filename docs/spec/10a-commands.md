@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:57:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:29:33+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -36,7 +36,9 @@ The binary also has `ikarita merge-driver <base> <current> <other>
 merge. It is not in the help and not in the message of an unknown
 command, takes its four arguments as they are (no option, no `--json`),
 needs no repository, touches no hook, prints nothing, and exits 0 when
-the file is merged, else 1 (a conflict for git).
+the file is merged, else 1 (a conflict for git); never another code, so
+the driver command tells it from an older tool with no `merge-driver`
+(`11b`, "The driver command").
 
 `share` and `unshare` are the only commands that use the network (D59,
 D84). There is no MCP server in v0 (D57).

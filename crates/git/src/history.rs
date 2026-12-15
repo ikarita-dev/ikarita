@@ -1,8 +1,8 @@
 //! The calls of the git history for the change view (13a, 13b): the
-//! changes that are not committed, the ancestry of a look, a shallow
-//! clone, the author time of a commit, the hunks of a file against `HEAD`,
-//! the last change of the lines of a description, and the counts of the
-//! commits after it.
+//! changes that are not committed, the looks that are ancestors of
+//! `HEAD` (`ancestry`), a shallow clone, the author time of a commit, the
+//! hunks of a file against `HEAD`, the last change of the lines of a
+//! description, and the counts of the commits after it.
 //!
 //! Each call runs in `top`, the root of the worktree (13a). Each path
 //! that the tool gives is a literal path from that root, never an option
@@ -24,7 +24,9 @@
 use std::ffi::OsStr;
 use std::path::Path;
 
-use super::{Git, GitError, failed, succeeded};
+use super::{Git, GitError, succeeded};
+
+mod ancestry;
 
 /// The lines `first` to `last` (from 1, both included) of a file, from
 /// the root of the worktree.
@@ -134,23 +136,6 @@ impl Git {
             });
         }
         Ok(entries)
-    }
-
-    /// `git merge-base --is-ancestor <commit> <of>`: `true` for exit 0,
-    /// `false` for exit 1 (13a, "The default rule").
-    ///
-    /// # Errors
-    ///
-    /// `Failed` for each other exit (128: the commit does not exist).
-    pub fn is_ancestor(&self, top: &Path, commit: &str, of: &str) -> Result<bool, GitError> {
-        const COMMAND: &str = "git merge-base";
-        let args = ["merge-base", "--is-ancestor", commit, of];
-        let finished = self.call(top, &args, COMMAND)?;
-        match finished.code {
-            Some(0) => Ok(true),
-            Some(1) => Ok(false),
-            _ => Err(failed(COMMAND, &finished.stderr)),
-        }
     }
 
     /// `git rev-parse --is-shallow-repository`: `true` in a shallow clone.

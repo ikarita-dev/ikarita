@@ -7,7 +7,7 @@ use super::script::{is_script, script};
 
 /// The exact text of 11b for `pre-commit`: the kept hook first.
 const SPEC: &str = r#"#!/bin/sh
-# Written by ikarita (hook script 2). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 3). Do not edit: ikarita writes this file again.
 running="$(pwd -P):pre-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
@@ -16,11 +16,11 @@ kept="$(dirname "$0")/before-ikarita/pre-commit"
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
-if command -v ikarita >/dev/null 2>&1; then
-  ikarita hook pre-commit "$@" </dev/null || true
+if command -v ikarita >/dev/null 2>&1 && ikarita hook pre-commit "$@" </dev/null; then
+  :
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
   '/home/dev/.cargo/bin/ikarita' hook pre-commit "$@" </dev/null || true
-else
+elif ! command -v ikarita >/dev/null 2>&1; then
   echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
 fi
 exit 0
@@ -28,17 +28,17 @@ exit 0
 
 /// The exact text of 11b for `post-commit`: ikarita first.
 const SPEC_POST: &str = r#"#!/bin/sh
-# Written by ikarita (hook script 2). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 3). Do not edit: ikarita writes this file again.
 running="$(pwd -P):post-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
 export IKARITA_HOOK_RUNNING
 kept="$(dirname "$0")/before-ikarita/post-commit"
-if command -v ikarita >/dev/null 2>&1; then
-  ikarita hook post-commit "$@" </dev/null || true
+if command -v ikarita >/dev/null 2>&1 && ikarita hook post-commit "$@" </dev/null; then
+  :
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
   '/home/dev/.cargo/bin/ikarita' hook post-commit "$@" </dev/null || true
-else
+elif ! command -v ikarita >/dev/null 2>&1; then
   echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
 fi
 if [ -f "$kept" ] && [ -x "$kept" ]; then

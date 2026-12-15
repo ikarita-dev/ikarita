@@ -27,6 +27,7 @@ mod freshness {
     pub mod managers;
     pub mod merge_setting;
     pub mod merges;
+    pub mod old_tool;
     pub mod picks;
     pub mod review;
     pub mod setup;

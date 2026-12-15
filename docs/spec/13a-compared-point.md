@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:29:33+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -146,13 +146,30 @@ ikarita: could not record this look (<reason>). The next open compares as if thi
 ## The default rule
 
 1. When there is no `HEAD`: there is no compared point. Case "no commit".
-2. Read the looks. Take them from the newest to the oldest. Skip a look
-   whose commit is `HEAD`. For each other look, run
-   `git merge-base --is-ancestor <commit> HEAD`. Exit 0: this commit is
-   the compared point; stop. Exit 1 (not an ancestor, for example after a
-   rebase or on a different branch) and each other exit (128: the commit
-   no longer exists, for example after a rebase and a garbage collection):
-   take the next look. Case "look".
+2. Read the looks. Skip each look whose commit is `HEAD`. The compared
+   point is the commit of the newest other look that is an ancestor of
+   `HEAD`. Case "look". A look that is not an ancestor (for example after
+   a rebase or on a different branch), and a look whose commit no longer
+   exists (for example after a rebase and a garbage collection) or names
+   no commit, is skipped. The tool finds the ancestors with at most three
+   git calls, whatever the number of looks (audit of M3, finding 5):
+   1. `git rev-list --no-walk --ignore-missing <commit>…`, with the
+      commits of the looks: a look whose commit it does not print as
+      itself does not exist.
+   2. `git merge-base --octopus --all HEAD <commit>…`, with the commits
+      that exist: the bases, each a common ancestor of `HEAD` and of each
+      of these commits. Exit 1 with no output: there is no base.
+   3. `git rev-list HEAD --not <base>…`: the ancestors of `HEAD` that
+      are not ancestors of a base.
+
+   A commit of a look is an ancestor of `HEAD` exactly when step 3
+   prints it or it is a base: an ancestor of a base is also a descendant
+   of that base, so it is that base. When git ends the walk of step 3
+   late (commit dates out of order), it prints only more ancestors of
+   `HEAD`. So the result is the result of one
+   `git merge-base --is-ancestor <commit> HEAD` for each look, from the
+   newest, with no call for each look (tested with 200 looks).
+   With no look left after the skip of `HEAD`, there is no call.
 3. When no look is chosen: the first parent of `HEAD`,
    `git rev-parse --verify --quiet HEAD^1^{commit}`. Case "parent". In a
    merge commit, this is the commit of the branch that received the merge.
@@ -161,13 +178,15 @@ ikarita: could not record this look (<reason>). The next open compares as if thi
    `git rev-parse --is-shallow-repository` prints `true` (the parent is
    not in this clone).
 
-`git merge-base --is-ancestor X X` gives 0. Step 2 skips `HEAD` itself
-for this reason.
+`HEAD` is an ancestor of itself. Step 2 skips `HEAD` itself for this
+reason.
 
 When the call of `HEAD`, of the parent or of `--is-shallow-repository`
 fails (not exit 1 of `rev-parse --verify --quiet`, which means "no such
 commit"), the command stops with `git-failed`, as for each other git call
-of a command. A failure of `merge-base` only skips that look.
+of a command. A failure of a call of step 2 (each exit of
+`merge-base` other than 0 and 1, or a failure of `rev-list`) only skips
+the looks.
 
 These cases follow from the rule:
 
