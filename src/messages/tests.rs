@@ -99,10 +99,16 @@ fn the_repair_of_tool_older() {
         tool_older("0.1.0-alpha.2", "0.1.0-alpha.1").message,
         "the map was made by ikarita 0.1.0-alpha.2, and this is ikarita 0.1.0-alpha.1. Install ikarita 0.1.0-alpha.2 or later: cargo install ikarita --locked --version 0.1.0-alpha.2"
     );
-    // A build part alone is not a pre-release.
+    // A build part alone is not a pre-release, and the repair names the
+    // version without it.
     assert_eq!(
         tool_older("0.3.0+other", "0.2.1").message,
-        "the map was made by ikarita 0.3.0+other, and this is ikarita 0.2.1. Install ikarita 0.3.0+other or later: cargo install ikarita --locked"
+        "the map was made by ikarita 0.3.0+other, and this is ikarita 0.2.1. Install ikarita 0.3.0 or later: cargo install ikarita --locked"
+    );
+    // The map of a build from source says so (D161).
+    assert_eq!(
+        tool_older("0.3.0-rc.1+source", "0.2.1").message,
+        "the map was made by ikarita 0.3.0-rc.1+source, a build from source that crates.io can lack, and this is ikarita 0.2.1. Install ikarita 0.3.0-rc.1 or later: cargo install ikarita --locked --version 0.3.0-rc.1"
     );
     // A version that does not parse has no pre-release part.
     assert_eq!(

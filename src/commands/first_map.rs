@@ -9,8 +9,8 @@ use ikarita_model::Map;
 use super::{SetupAction, add_map};
 use crate::errors::ErrorMessage;
 use crate::messages::{
-    Notice, ci_job_not_written, ci_job_written, conflicts_resolved, hooks_skipped_ci, of_git,
-    version_raised, write_failed,
+    Notice, ci_job_not_release, ci_job_not_written, ci_job_written, conflicts_resolved,
+    hooks_skipped_ci, of_git, version_raised, write_failed,
 };
 use crate::output::Output;
 use crate::repository::Repository;
@@ -29,12 +29,13 @@ pub struct FirstSetup {
 
 /// The setup of the first map (11b, "The first map in a repository"):
 /// the hooks, the merge setting and the check of the hooks (in CI only the
-/// line `hooks-skipped-ci`), then the CI job file. With `dry_run`, the
+/// line `hooks-skipped-ci`), then the CI job file: a build from source
+/// (`release` false) writes none (11c, "The builds"). With `dry_run`, the
 /// actions with `done` false, no line and no write.
 pub fn first_setup(
     repository: &Repository,
     env: &[(OsString, OsString)],
-    version: &str,
+    (version, release): (&str, bool),
     map: &Map,
     output: &mut Output,
     dry_run: bool,
@@ -59,6 +60,39 @@ pub fn first_setup(
         };
         (actions, hooks)
     };
+    let job_written = if release {
+        job_setup(repository, version, map, output, dry_run, &mut actions)
+    } else {
+        let path = job_path();
+        if done {
+            output.note(ci_job_not_release(&path));
+        }
+        actions.push(SetupAction {
+            action: "ci-job-not-written",
+            path: Some(path),
+            done,
+        });
+        false
+    };
+    FirstSetup {
+        actions,
+        hooks,
+        job_written,
+    }
+}
+
+/// The CI job file of a setup: the first map, or the first map of a
+/// release build after a build from source (11c, "The builds"). It is
+/// written only when no file has its path. Its action goes into
+/// `actions`; true when it was written (or would be, with `dry_run`).
+pub fn job_setup(
+    repository: &Repository,
+    version: &str,
+    map: &Map,
+    output: &mut Output,
+    dry_run: bool,
+    actions: &mut Vec<SetupAction>,
+) -> bool {
     let root = &repository.root;
     let path = job_path();
     let text = job_text(version, go_mod_of(root, map).as_deref());
@@ -81,20 +115,16 @@ pub fn first_setup(
         }
     };
     if let Some((code, line)) = job {
-        if done {
+        if !dry_run {
             output.note(line);
         }
         actions.push(SetupAction {
             action: code,
             path: Some(path),
-            done,
+            done: !dry_run,
         });
     }
-    FirstSetup {
-        actions,
-        hooks,
-        job_written,
-    }
+    job_written
 }
 
 /// The map has a newer version (11c): the line of the version of the CI

@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — freshness: the CI job, the versions and the tests"
-description: "Specifies the CI job file for GitHub Actions, the versions of a map and the rule that a map never goes back to an older tool, the local files of the tool in a clone, and the tests of freshness."
+description: "Specifies the CI job file for GitHub Actions, the versions of a map and the rule that a map never goes back to an older tool, a release build and a build from source, the local files of the tool in a clone, and the tests of freshness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:41:10+09:00" }
 ---
 
 This file specifies the CI job file that the first map writes (D68, D70),
@@ -104,6 +104,8 @@ the first line above. Then it changes only the value of the line
 `IKARITA_VERSION` (versions, below); when that write fails, `map` stops
 with `write-failed`, exit 2, after it wrote the map. The tool writes the file only at
 the setup, so after a person deleted it the tool never writes it again.
+A build from source writes no file; the first release build that adopts
+its map does the setup of the file then (builds, below).
 The file is written also when the repository is not on GitHub (D70). A job
 file for other hosts is after v0 (D107).
 
@@ -148,13 +150,95 @@ line, and nothing else of the working folder (tested). After the commit,
 `post-commit` gives the real index the file of `HEAD` when the two differ
 only by that line (`11a`, post-commit, step 1).
 
-The messages `tool-older`, `version-raised` and `map-older` of `10d`:
+The messages `tool-older`, `version-raised`, `map-older` and
+`version-kept` of `10d`. The repair of `tool-older` names the version
+without its build part, which cargo cannot install; for a map with the
+mark (builds, below) the message says so:
 
 ```text
 ikarita: the map was made by ikarita 0.3.0, and this is ikarita 0.2.1. Install ikarita 0.3.0 or later: cargo install ikarita --locked
+ikarita: the map was made by ikarita 0.3.0-rc.1+source, a build from source that crates.io can lack, and this is ikarita 0.2.1. Install ikarita 0.3.0-rc.1 or later: cargo install ikarita --locked --version 0.3.0-rc.1
 ikarita: the map now has the version 0.3.0 (it had 0.2.1). The CI job file installs 0.3.0.
 ikarita: the map was made by ikarita 0.2.1, and this is ikarita 0.3.0. Run "ikarita map" and commit to update the map.
+ikarita: the map keeps the version 0.2.1: this build of ikarita (0.3.0) is not a release, so it raises no version.
 ```
+
+# The builds
+
+A **release build** is a build of the published package: `cargo install
+ikarita` from crates.io, a vendored copy of the package, and the binaries
+of the release workflow. Each other build is a **build from source**: a
+clone, `cargo install --path`, `cargo install --git` (D161). The
+version of a build from source can be missing from crates.io, so a CI job
+file or a `tool-older` repair with that version cannot work.
+
+How a build knows: the build script `build.rs` of the package `ikarita`
+sets the `cfg` `release_build` when the folder of the package has the file
+`Cargo.toml.orig`, or when the variable `IKARITA_RELEASE_VERSION` is the
+version of the package. Cargo writes `Cargo.toml.orig` into each package
+that `cargo package` and `cargo publish` make, with or without git
+(tested with cargo 1.99: `.cargo_vcs_info.json` is missing from a
+package made outside git, so it is not a mark). Git never tracks
+`Cargo.toml.orig` in this repository (`cargo xtask mark`, `16a`). The
+release workflow builds its binaries from the commit, not from the
+package, so step 5 sets `IKARITA_RELEASE_VERSION` (`16b`). The tests run
+the binary, a build from source, with `IKARITA_TEST_RELEASE_BUILD=1`,
+which makes it act as a release build; the variable can only give the
+behaviour of a release build. `ikarita --version` is the same for both
+builds.
+
+The version that a run gives the map (`map`, the hook, and the pages that
+`check` compares):
+
+| Map | Release build | Build from source |
+| --- | --- | --- |
+| no map, or no key | the version of the tool | the version of the tool without its build part, then `+source` (for example `0.1.0-alpha.2+source`) |
+| older than the tool | the version of the tool; `version-raised` (the table of versions) | the version of the map as written, no change to the CI job file; `map` prints `version-kept`, the hook prints nothing; `check` compares the pages with that version and does not print `map-older` |
+| same order as the tool | the version of the tool | the version of the map as written |
+| newer than the tool, or unreadable | `tool-older`, `version-unreadable` | the same |
+
+The mark is the build identifier `source` in the build part of the
+version. It has no effect on the order (D157), so `0.1.0+source` and
+`0.1.0` are the same version for `tool-older`, `map-older` and the
+table of versions. A build from source never writes a mark into a map
+that has a version: a map with the mark was made by a build from source,
+and no release build ran on it since.
+
+**The first release build after a build from source.** When a release
+build runs on a map whose version has the mark, and the map is not newer
+than the tool, it **adopts** the map: the map gets the version of the
+tool with no mark (also when the order is the same, so for this rule the
+build part counts), and the tool writes the CI job file as the first map
+does: only when no file has the path `.github/workflows/ikarita.yml`; a
+different file there gives `ci-job-not-written`. So a deleted file is
+written again only when the map has the mark: after a release build
+wrote the file, a build from source never puts the mark back. With an
+older map, the raise also happens (`version-raised`). The exact
+condition, for `map` and for the hook:
+
+1. the build is a release build;
+2. the version of the map is read exactly, has the mark, and is not newer
+   than the tool;
+3. no file, link or folder is at the path of the CI job file in the
+   working folder.
+
+`map` writes the file (with `--dry-run`, the action `ci-job-written`
+with `done` false), prints the line of the setup, and the last line of
+the text output names the file. The hook writes the file in the working
+folder only, never in an index, with the line
+`ikarita: wrote .github/workflows/ikarita.yml; commit it, and CI checks the map at each push and pull request.`
+(the code `setup`): the file stays untracked, and the person commits it.
+A failure of the write is the warning `write-failed`, and the command or
+the commit goes on.
+
+The first map of a build from source writes the map with the mark,
+installs the hooks and sets the merge setting as a release build, writes
+no CI job file, and prints
+`ikarita: did not write .github/workflows/ikarita.yml: this build of ikarita is not a release, and crates.io can lack its version. The first release build that runs here writes it.`
+with the action `ci-job-not-written`. The hook scripts do not depend on
+the build: they call `ikarita` from the `PATH` first, then the stored
+path (`11b`), so after the person installs a release build on the
+`PATH`, the hooks run it.
 
 # The local files of the tool in a clone
 
@@ -228,6 +312,17 @@ repositories that the tests make in a temporary folder:
   of the table of versions. A raise in the hook with an unstaged edit of
   the CI job file, for a commit, a commit of paths, a replaced merge and a
   replaced cherry-pick: the edit stays unstaged and out of the commit.
+- The builds (D161): the first map of a build from source (the mark, no
+  CI job file, the hooks, the text of `--dry-run`); a build from source
+  on an older map (no raise by `map` or the hook, `version-kept`, `check`
+  passes); a release build that adopts a map with the mark of the same
+  order (`check` exit 1 before, `--dry-run`, the file written, a later
+  delete stays) and of an older version (raise and file); the hook that
+  adopts (the file untracked, the commit with the version of the tool);
+  a deleted file after a build from source on a map of a release build
+  (not written); a different file at the path (not written over); a
+  newer map with the mark (`tool-older` with the version without the
+  build part). The rule of the stamp is tested on its own for each row.
 - The first `map` with `CI=true`: the map and the CI job file are
   written, no hook and no merge setting, and the one line
   `hooks-skipped-ci` (`11b`).
@@ -249,6 +344,7 @@ repositories that the tests make in a temporary folder:
 | D154 | The versions |
 | D155 | The CI job file |
 | D157 | The versions (SemVer 2.0 and its order) |
+| D161 | The builds |
 
 # Related
 

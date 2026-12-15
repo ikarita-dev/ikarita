@@ -28,7 +28,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:94`](../../../../src/commands.rs#L94)
+- [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:113`](../../../../src/commands.rs#L113)
 
 Indirect: 5 more parts, through the parts above.
 

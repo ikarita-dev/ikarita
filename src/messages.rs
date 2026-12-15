@@ -9,6 +9,7 @@ use ikarita_git::{GitError, GitVersion};
 use ikarita_model::NAME;
 
 use crate::errors::ErrorMessage;
+use crate::version::stamp::{from_source, without_build};
 use crate::version::{KeyLine, Version};
 
 mod open;
@@ -196,19 +197,27 @@ pub fn map_folder_blocked(blocked: &Blocked) -> ErrorMessage {
 /// pre-releases unless explicitly asked to install one", The Cargo Book,
 /// "Specifying Dependencies", "Pre-releases"), and a version with no
 /// requirement operator installs exactly that version (`cargo help
-/// install`, `--version`) (D157).
+/// install`, `--version`) (D157). A map of a build from source (the mark
+/// `+source`, D161) says so. The repair names the version without its
+/// build part, which cargo cannot install.
 #[must_use]
 pub fn tool_older(map: &str, tool: &str) -> ErrorMessage {
+    let wanted = without_build(map);
     let pre_release = Version::parse(map).is_some_and(|version| version.is_pre_release());
     let exact = if pre_release {
-        format!(" --version {map}")
+        format!(" --version {wanted}")
     } else {
         String::new()
+    };
+    let made = if from_source(map) {
+        ", a build from source that crates.io can lack,"
+    } else {
+        ","
     };
     whole(
         "tool-older",
         format!(
-            "the map was made by {NAME} {map}, and this is {NAME} {tool}. Install {NAME} {map} or later: cargo install {NAME} --locked{exact}"
+            "the map was made by {NAME} {map}{made} and this is {NAME} {tool}. Install {NAME} {wanted} or later: cargo install {NAME} --locked{exact}"
         ),
     )
 }
