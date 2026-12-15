@@ -26,9 +26,8 @@ None.
 
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 5 relations of parts inside · [`src/commands.rs:15`](../../../../src/commands.rs#L15)
 - [crate `ikarita-exec`](../ikarita-exec.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:16`](../../../../src/commands.rs#L16)
-- [crate `ikarita-git`](../ikarita-git.md) · approximate · 1 relation of a part inside · [`src/commands/open.rs:188`](../../../../src/commands/open.rs#L188)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`src/commands.rs:17`](../../../../src/commands.rs#L17)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/commands/open.rs:104`](../../../../src/commands/open.rs#L104)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/commands/open.rs:110`](../../../../src/commands/open.rs#L110)
 - [module `ikarita::cli`](cli.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:237`](../../../../src/commands/map.rs#L237)
 - [module `ikarita::compare`](compare.md) · approximate · 2 relations of parts inside · [`src/commands/check.rs:13`](../../../../src/commands/check.rs#L13)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`src/commands.rs:20`](../../../../src/commands.rs#L20)
@@ -46,7 +45,7 @@ None.
 - [module `ikarita::version`](version.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands.rs:26`](../../../../src/commands.rs#L26)
 - [module `ikarita::write`](write.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:26`](../../../../src/commands/map.rs#L26)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
@@ -63,7 +62,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 5 parts inside, 21 related parts outside and 58 relations.
+This level has 5 parts inside, 20 related parts outside and 57 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -73,7 +72,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita::commands::check`](commands/check.md) · `<name> check` (10b): compares the committed map with the map that the code gives, byte for byte, and writes nothing in the working folder. · uses 10, used by 1
 - [module `ikarita::commands::map`](commands/map.md) · `<name> map` (10b): writes the committed map of the working folder in `docs/<name>/`, or with `--dry-run` only says what it would write. · uses 14, used by 1
-- [module `ikarita::commands::open`](commands/open.md) · `<name> open` (10c): writes the interactive page of the working folder, with the changes that are not committed, as one file, and opens it in the browser (D61, D89). · uses 16, used by 1
+- [module `ikarita::commands::open`](commands/open.md) · `<name> open` (10c): writes the interactive page of the working folder, with the changes that are not committed, as one file, and opens it in the browser (D61, D89). · uses 15, used by 1
 - [module `ikarita::commands::skill`](commands/skill.md) · `<name> skill` (15, 10c): installs the skill text that is inside the binary in each target, or prints it with `--print`. · uses 6, used by 1
 
 ### Row 2

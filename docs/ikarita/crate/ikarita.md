@@ -63,15 +63,14 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita::commands`](ikarita/commands.md) · The commands `map` and `check` (10b), and what they share: the map of the working folder, the version rule of the README, and the shapes of their JSON results (10d). · uses 21, used by 4
+- [module `ikarita::commands`](ikarita/commands.md) · The commands `map` and `check` (10b), and what they share: the map of the working folder, the version rule of the README, and the shapes of their JSON results (10d). · uses 20, used by 4
 - [module `ikarita::hook`](ikarita/hook.md) · `<name> hook <event>` (10c, 11a): only for the hook scripts of the tool and the lines that a repository with its own folder of hooks adds (D121). · uses 13, used by 1
 
 ### Row 3
 
-- [module `ikarita::history`](ikarita/history.md) · The change view as a library (13a, 13b): what `open` and `share` read from the git history. · uses 7, used by 2
+- [module `ikarita::history`](ikarita/history.md) · The change view as a library (13a, 13b): what `open` and `share` read from the git history. · uses 8, used by 2
 - [module `ikarita::setup`](ikarita/setup.md) · The setup of freshness (11b, 11c): the hook scripts and their installation, the merge setting, the check of the hooks (D121), and the CI job file. · uses 7, used by 2
 - [module `ikarita::skill`](ikarita/skill.md) · The skill (15): the text that tells an agent how to use the tool. · uses 4, used by 1
-- [module `ikarita::snapshot`](ikarita/snapshot.md) · The snapshot (14a, "The snapshot"): the one JSON document that the interactive page draws. · uses 6, used by 1
 - [module `ikarita::write`](ikarita/write.md) · The writing of the map folder (09a, the steps 3, 4 and 6 of the safety rule; 10a, "No partial map"): the new bytes of each map file go to a temporary file in the same folder first; when each of them is written, the tool renames them, deletes the old files, and removes the empty folders. · uses 7, used by 3
 
 ### Row 4
@@ -86,6 +85,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::errors`](ikarita/errors.md) · The messages of the errors that stop the core (10d, "The errors of the readers" and `internal`; 10a, "Standard output and standard error"): the code, the line `<reason>. <repair>`, and the detail lines. · uses 4, used by 9
 - [module `ikarita::merge_driver`](ikarita/merge_driver.md) · `<name> merge-driver <base> <current> <other> <path>` (11d): the merge driver of the map folder, which git runs for each file of `docs/<name>/` that both branches changed. · uses 2, used by 1
 - [module `ikarita::messages`](ikarita/messages.md) · The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors. · uses 5, used by 11
+- [module `ikarita::snapshot`](ikarita/snapshot.md) · The snapshot (14a, "The snapshot"): the one JSON document that the interactive page draws. · uses 6, used by 2
 
 ### Row 6
 

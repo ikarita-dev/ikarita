@@ -40,7 +40,7 @@ None.
 - [module `ikarita::version`](../version.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:25`](../../../../../src/commands/map.rs#L25)
 - [module `ikarita::write`](../write.md) · approximate · `use` line · [`src/commands/map.rs:26`](../../../../../src/commands/map.rs#L26)
 
-Indirect: 10 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Used by
 
