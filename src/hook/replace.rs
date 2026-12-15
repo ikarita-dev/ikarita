@@ -9,7 +9,7 @@ use ikarita_model::{NAME, Tree};
 
 use super::events::{Failure, State, merge_record, version_rule};
 use super::folder::map_into_folder;
-use super::job::{raise_in_index, repair_job_index};
+use super::job::{adopt_job, raise_in_index, repair_job_index};
 use crate::commands::first_map::raise;
 use crate::commands::{Run, add_map};
 use crate::errors::ErrorMessage;
@@ -60,7 +60,7 @@ pub fn post_merge(
         && tree.as_deref() == Some(before)
         && !subject.contains("Fast-forward")
     {
-        version_rule(root, run.version)?;
+        version_rule(root, run)?;
         replace(run, repository, after, state)?;
     }
     Ok(())
@@ -90,7 +90,8 @@ pub fn post_commit(
     }
     // The version only when there is a commit to replace: a failure line
     // of pre-commit is not printed a second time.
-    let raised = version_rule(root, run.version)?;
+    let stamp = version_rule(root, run)?;
+    let raised = stamp.raised.clone();
     let export = git
         .export(root, Source::Commit("HEAD"))
         .map_err(git_error)?;
@@ -98,12 +99,15 @@ pub fn post_commit(
         root: export.tree.clone(),
         files: export.files.clone(),
     };
-    let (files, actions) = map_into_folder(run, repository, &tree)?;
+    let (files, actions, map) = map_into_folder(run, repository, &tree, &stamp.version)?;
     state.files = actions;
     add_map(repository, Some(&export.index), &files)?;
     if let Some(old) = &raised {
         raise(repository, run.version, old, run.output)?;
         raise_in_index(repository, Some(&export.index), run.version)?;
+    }
+    if stamp.adopted {
+        adopt_job(repository, run.version, &map, run.output);
     }
     let tree = git
         .write_tree(root, Some(&export.index))

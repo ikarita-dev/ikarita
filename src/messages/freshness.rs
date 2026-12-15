@@ -88,6 +88,43 @@ pub fn ci_job_not_written(path: &str) -> Notice {
     }
 }
 
+/// The note `setup` of a build from source that writes no CI job file
+/// (`ci-job-not-written`, 11b, 11c "The builds").
+#[must_use]
+pub fn ci_job_not_release(path: &str) -> Notice {
+    Notice {
+        code: "setup",
+        message: format!(
+            "did not write {path}: this build of {NAME} is not a release, and crates.io can lack its version. The first release build that runs here writes it."
+        ),
+    }
+}
+
+/// The note `setup` of the hook of a release build that adopts a map of
+/// a build from source: the file stays out of the commit (11c, "The
+/// builds").
+#[must_use]
+pub fn ci_job_written_unstaged(path: &str) -> Notice {
+    Notice {
+        code: "setup",
+        message: format!(
+            "wrote {path}; commit it, and CI checks the map at each push and pull request."
+        ),
+    }
+}
+
+/// The note `version-kept` (11c, "The builds"): a build from source does
+/// not raise the version of an older map.
+#[must_use]
+pub fn version_kept(map: &str, tool: &str) -> Notice {
+    Notice {
+        code: "version-kept",
+        message: format!(
+            "the map keeps the version {map}: this build of {NAME} ({tool}) is not a release, so it raises no version."
+        ),
+    }
+}
+
 /// The note `setup` of a first map in CI (`hooks-skipped-ci`, 11b).
 #[must_use]
 pub fn hooks_skipped_ci() -> Notice {

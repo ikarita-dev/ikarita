@@ -18,9 +18,10 @@ use serde::Serialize;
 
 use crate::errors::ErrorMessage;
 use crate::folder::{FolderFile, Kind, answerable_by_git, prefix};
-use crate::messages::{internal, map_folder_ignored, of_git};
+use crate::messages::{internal, map_folder_ignored, of_git, tool_older, version_unreadable};
 use crate::output::Output;
 use crate::repository::Repository;
+use crate::version::stamp::Stop;
 use crate::version::{MapVersion, readme_version};
 
 /// What a command gets from the run of the tool.
@@ -30,6 +31,8 @@ pub struct Run<'r, 'o> {
     pub env: &'r [(OsString, OsString)],
     /// The version of the tool.
     pub version: &'r str,
+    /// True for a release build (11c, "The builds").
+    pub release: bool,
     pub output: &'r mut Output<'o>,
 }
 
@@ -46,7 +49,8 @@ impl Run<'_, '_> {
 }
 
 /// The map of the working folder (10b, "Make the map of the working
-/// folder"), and its map files with the version of the tool.
+/// folder"), and its map files with the version `stamp` (11c, "The
+/// builds").
 ///
 /// # Errors
 ///
@@ -54,18 +58,33 @@ impl Run<'_, '_> {
 pub fn map_now(
     repository: &Repository,
     run: &Run,
+    stamp: &str,
 ) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
-    map_of_tree(&repository.tree(), run)
+    map_of_tree(&repository.tree(), run, stamp)
 }
 
 /// The map of a tree (the working folder, or a tree that the export of
-/// 13a wrote), and its map files with the version of the tool.
+/// 13a wrote), and its map files with the version `stamp`.
 ///
 /// # Errors
 ///
 /// The error of a reader or of the core.
-pub fn map_of_tree(tree: &Tree, run: &Run) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
-    map_of_tree_with(tree, run.var("PATH").cloned(), run.version)
+pub fn map_of_tree(
+    tree: &Tree,
+    run: &Run,
+    stamp: &str,
+) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
+    map_of_tree_with(tree, run.var("PATH").cloned(), stamp)
+}
+
+/// The error of a version of the map that stops the command (11c):
+/// `tool-older` or `version-unreadable`.
+#[must_use]
+pub fn stopped(stop: Stop, tool: &str) -> ErrorMessage {
+    match stop {
+        Stop::ToolOlder { map } => tool_older(&map, tool),
+        Stop::Unreadable { lines } => version_unreadable(&readme_path(), &lines),
+    }
 }
 
 /// The map of a tree, with the `PATH` of the readers and the version of

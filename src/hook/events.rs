@@ -11,17 +11,18 @@ use ikarita_git::{Replaced, Source};
 use ikarita_model::{NAME, Tree};
 
 use super::folder::map_into_folder;
-use super::job::raise_in_index;
+use super::job::{adopt_job, raise_in_index};
 use super::replace::{post_commit, post_merge};
 use crate::commands::first_map::raise;
-use crate::commands::{Run, add_map, readme_path};
+use crate::commands::{Run, add_map, readme_path, stopped};
 use crate::compare::Action;
 use crate::errors::ErrorMessage;
-use crate::messages::{of_git, tool_older, version_unreadable, write_failed};
+use crate::messages::{of_git, write_failed};
 use crate::repository::Repository;
 use crate::setup::safe_write::replace_in;
 use crate::setup::uses_tool;
-use crate::version::{Rule, readme_version, rule};
+use crate::version::readme_version;
+use crate::version::stamp::{Stamp, stamp};
 
 /// Why the hook did not do its work: the error of `map` in that case
 /// (`hook-failed`), the replacement of a commit (`commit-not-replaced`),
@@ -86,6 +87,7 @@ pub fn run_event(
         folder: run.folder,
         env: &env,
         version: run.version,
+        release: run.release,
         output: &mut *run.output,
     };
     let repository = Repository::open(run.folder, &env)?;
@@ -102,13 +104,13 @@ pub fn run_event(
     let git_error = |error| Failure::Map(of_git(&error));
     match event {
         "pre-commit" => {
-            let raised = version_rule(&root, run.version)?;
-            map_index(&mut run, &repository, raised.as_deref(), &env, state)
+            let stamp = version_rule(&root, &run)?;
+            map_index(&mut run, &repository, &stamp, &env, state)
         }
         "pre-merge-commit" => {
-            let raised = version_rule(&root, run.version)?;
+            let stamp = version_rule(&root, &run)?;
             let before = git.write_tree(&root, None).map_err(git_error)?;
-            map_index(&mut run, &repository, raised.as_deref(), &env, state)?;
+            map_index(&mut run, &repository, &stamp, &env, state)?;
             let after = git.write_tree(&root, None).map_err(git_error)?;
             let head = git.revision(&root, "HEAD").map_err(git_error)?;
             let record = merge_record(&repository)?;
@@ -124,20 +126,17 @@ pub fn run_event(
 }
 
 /// The version rule of the README of the working folder (11c): the
-/// version of an older map, which the hook raises.
+/// version that the map gets, and an older map that the hook raises or a
+/// map of a build from source that it adopts ("The builds").
 ///
 /// # Errors
 ///
 /// `tool-older` or `version-unreadable`.
-pub(super) fn version_rule(root: &Path, version: &str) -> Result<Option<String>, Failure> {
+pub(super) fn version_rule(root: &Path, run: &Run) -> Result<Stamp, Failure> {
     let readme = String::from_utf8_lossy(&fs::read(root.join(readme_path())).unwrap_or_default())
         .into_owned();
-    match rule(readme_version(&readme).as_ref(), version) {
-        Rule::ToolOlder { map } => Err(tool_older(&map, version).into()),
-        Rule::Unreadable { lines } => Err(version_unreadable(&readme_path(), &lines).into()),
-        Rule::MapOlder { map } => Ok(Some(map)),
-        Rule::Same => Ok(None),
-    }
+    stamp(readme_version(&readme).as_ref(), run.version, run.release)
+        .map_err(|stop| stopped(stop, run.version).into())
 }
 
 /// The path of the record of `pre-merge-commit`, in the git folder of
@@ -155,7 +154,7 @@ pub(super) fn merge_record(repository: &Repository) -> Result<PathBuf, Failure> 
 fn map_index(
     run: &mut Run,
     repository: &Repository,
-    raised: Option<&str>,
+    stamp: &Stamp,
     env: &[(OsString, OsString)],
     state: &mut State,
 ) -> Result<(), Failure> {
@@ -177,22 +176,22 @@ fn map_index(
             files: export.files.clone(),
         }
     };
-    let (files, actions) = map_into_folder(run, repository, &tree)?;
+    let (files, actions, map) = map_into_folder(run, repository, &tree, &stamp.version)?;
     state.files = actions;
     add_map(repository, None, &files)?;
-    raise_in_hook(run, repository, raised)
+    raise_in_hook(run, repository, stamp)?;
+    if stamp.adopted {
+        adopt_job(repository, run.version, &map, run.output);
+    }
+    Ok(())
 }
 
 /// A map of an older tool (11c): the CI job file of the working folder
 /// gets the version of the tool, as with `map`, and the hook changes the
 /// same line in the file of the index, so that the commit and its CI job
 /// agree. An unstaged edit of the file stays unstaged.
-fn raise_in_hook(
-    run: &mut Run,
-    repository: &Repository,
-    raised: Option<&str>,
-) -> Result<(), Failure> {
-    let Some(old) = raised else {
+fn raise_in_hook(run: &mut Run, repository: &Repository, stamp: &Stamp) -> Result<(), Failure> {
+    let Some(old) = &stamp.raised else {
         return Ok(());
     };
     raise(repository, run.version, old, run.output)?;

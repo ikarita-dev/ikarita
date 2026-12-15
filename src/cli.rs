@@ -29,6 +29,10 @@ pub struct Context<'a> {
     /// The version of the tool (the tests of the examples give `0.0.0`,
     /// 09e).
     pub version: String,
+    /// True for a release build: a build of the published package, or of
+    /// the release workflow (11c, "The builds"). A run with the variable
+    /// `<NAME>_TEST_RELEASE_BUILD` = `1` also acts as a release build.
+    pub release: bool,
     pub out: &'a mut dyn Write,
     pub err: &'a mut dyn Write,
     /// True when standard output is a terminal.
@@ -65,6 +69,7 @@ pub fn run(context: Context) -> i32 {
                 folder: &context.folder,
                 env: &context.env,
                 version: &context.version,
+                release: context.release || test_release(&context.env),
                 output: &mut output,
             };
             match command {
@@ -86,6 +91,17 @@ pub fn run(context: Context) -> i32 {
         }
     };
     if output.out_failed() { FAILED } else { code }
+}
+
+/// True when the variable `<NAME>_TEST_RELEASE_BUILD` is `1`: the tests
+/// run the binary, a build from source, as a release build (11c, "The
+/// builds"). It can only give the behaviour of a release build.
+fn test_release(env: &[(OsString, OsString)]) -> bool {
+    let name = format!("{}_TEST_RELEASE_BUILD", NAME.to_ascii_uppercase());
+    env.iter()
+        .rev()
+        .find(|(key, _)| key.as_os_str() == name.as_str())
+        .is_some_and(|(_, value)| value == "1")
 }
 
 /// The exact value of `--dir`, as the process got it: the parse of the

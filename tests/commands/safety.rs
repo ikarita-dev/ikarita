@@ -34,6 +34,7 @@ fn run_tool(repo: &TestRepo, args: &[&str]) -> (i32, String, String) {
         folder: repo.root.clone(),
         env,
         version: VERSION.to_owned(),
+        release: true,
         out: &mut out,
         err: &mut err,
         out_terminal: false,

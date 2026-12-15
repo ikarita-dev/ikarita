@@ -106,7 +106,7 @@ fn is_code(path: &[u8]) -> bool {
 }
 
 /// The paths that git tracks, from the root of the repository, as bytes.
-fn tracked_files(root: &Path, env: &GitEnv) -> Result<Vec<Vec<u8>>, Error> {
+pub fn tracked_files(root: &Path, env: &GitEnv) -> Result<Vec<Vec<u8>>, Error> {
     let output = env
         .command(root)
         .args(["ls-files", "-z", "--cached", "--full-name"])

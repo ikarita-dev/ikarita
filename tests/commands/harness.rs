@@ -16,6 +16,10 @@ static COUNTER: AtomicU64 = AtomicU64::new(0);
 /// The built binary of the tool.
 pub const BINARY: &str = env!("CARGO_BIN_EXE_ikarita");
 
+/// The variable that makes the test binary act as a release build (11c,
+/// "The builds").
+pub const RELEASE_VARIABLE: &str = "IKARITA_TEST_RELEASE_BUILD";
+
 /// The folder of an example repository.
 pub fn example(name: &str) -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -122,6 +126,9 @@ impl TestRepo {
             ("XDG_CACHE_HOME", home.join(".cache").into_os_string()),
             ("XDG_DATA_HOME", home.join(".local/share").into_os_string()),
             ("TMPDIR", self.folder.join("tmp").into_os_string()),
+            // The test binary is a build from source; the tests of the
+            // other rules run it as a release build (11c, "The builds").
+            (RELEASE_VARIABLE, OsString::from("1")),
         ]
         .into_iter()
         .map(|(key, value)| (OsString::from(key), value))
