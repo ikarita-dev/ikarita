@@ -239,8 +239,7 @@ fn ikarita_not_on_the_path_with_and_without_the_binary_at_its_path() {
         .output()
         .expect("the copy runs");
     assert!(output.status.success());
-    let path = std::env::var_os("PATH").unwrap_or_default();
-    let without = path.to_string_lossy().into_owned();
+    let without = crate::harness::path_without_tool();
     let commit = |message: &str| {
         fresh.git(&["add", "-A"]);
         let mut command = fresh.git_command(fresh.root(), &["commit", "-q", "-m", message]);

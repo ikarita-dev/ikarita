@@ -185,7 +185,7 @@ fn the_old_line_warns_and_the_guarded_line_says_when_ikarita_is_missing() {
     // A commit with no `ikarita` on the `PATH` says so, and passes.
     fresh.add_module("alpha");
     fresh.git(&["add", "-A"]);
-    let path = std::env::var_os("PATH").unwrap_or_default();
+    let path = crate::harness::path_without_tool();
     let output = fresh
         .git_command(fresh.root(), &["commit", "-q", "-m", "alpha"])
         .env("PATH", path)

@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use crate::harness::{BINARY, RELEASE_VARIABLE, Ran, TestRepo, ran};
+use crate::harness::{BINARY, RELEASE_VARIABLE, Ran, TestRepo, path_without_tool, ran};
 
 static WORKTREES: AtomicU64 = AtomicU64::new(0);
 
@@ -48,11 +48,12 @@ impl Fresh {
         &self.repo.root
     }
 
-    /// The `PATH` of the tests: `bin/`, then the `PATH` of the process.
+    /// The `PATH` of the tests: `bin/`, then the `PATH` of the process
+    /// with no `ikarita` of the computer.
     pub fn path(&self) -> OsString {
         let mut path = self.repo.folder().join("bin").into_os_string();
         path.push(":");
-        path.push(std::env::var_os("PATH").unwrap_or_default());
+        path.push(path_without_tool());
         path
     }
 
