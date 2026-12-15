@@ -1,7 +1,7 @@
 //! The address of a share service (14a, "The address of the service"):
 //! the default, the option and the variable, the check and the normalised
 //! form; and the argument of `unshare`: a shared link or an identifier
-//! (14c, "ikarita unshare").
+//! (14c, "unshare").
 
 use std::ffi::OsString;
 use std::net::Ipv6Addr;

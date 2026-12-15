@@ -1,4 +1,4 @@
-//! `<name> unshare <link or identifier>` (14c, "ikarita unshare"): deletes
+//! `<name> unshare <link or identifier>` (14c, "unshare"): deletes
 //! a share now with the delete token of the record. It needs no
 //! repository.
 
