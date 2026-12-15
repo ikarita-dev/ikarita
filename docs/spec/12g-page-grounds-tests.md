@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T18:55:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:15:04+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -204,7 +204,8 @@ and view. For each combination it checks:
    [The views](/spec/12c-page-views.md) on its real background (4.5 to 1
    or more).
 6. The card opens on the selected part, lies inside the stage, and the
-   selected box is not under it, when the level fits beside the card.
+   selected box is not under it; after a fit with the small card, no box
+   is under the card and no box is under the line of facts.
 7. The address after the steps is the canonical text of the position, and
    a reload shows the same position.
 8. The impact marks of the script are the marks of the reference walk of

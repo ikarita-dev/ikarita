@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each kind, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:15:04+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -257,26 +257,32 @@ The scale k is the width of the stage in px divided by the width of the
 ## The fit
 
 Let cw, ch be the width and the height of the stage in px, W, H the
-`width` and `height` of the places, and ah = ch − 26 − 14 (the room of the
-title at the top, 26 px, and 14 px at the bottom).
+`width` and `height` of the places, f the height of the line of facts
+(32 px), which lies over the bottom of the stage, and
+ah = ch − 26 − f − 8 (the room of the title at the top, 26 px, and 8 px
+above the line of facts).
 
-1. fit(a) = min(a / W, ah / H, 1.2).
-2. k = fit(cw − 16); free = cw.
-3. When the small card shows, let c = its width + 12 px (392 px). Let
-   ks = fit(cw − c − 16 − 16). When ks ≥ min(0.85 × k, 0.8): k = ks and
-   free = cw − c − 16. So a small level goes into the space at the left
-   of the card, and a large level keeps the full width (D96).
+1. c is the room of the small card: the width of the stage at the right
+   of the left side of the card (its 380 px and 10 px at its right:
+   390 px). With no card, or with the large card, c = 0.
+2. free = cw − c: the free width, at the left of the small card.
+3. fit(a) = min(a / W, ah / H, 1.2), and k = fit(free − 16).
 4. The `viewBox` is: width cw / k, height ch / k,
    x = (W − free / k) / 2, y = −26 / k − max(0, ah / k − H) × 0.35.
 
 So the level is centred in the free width, and a low level is a little
-above the middle.
+above the middle. When the small card shows, the complete level is at
+its left, for each level: no box is under the card after a fit (D96). In
+a narrow window a large level can then fit below 0.25 (example-fleet at
+1040 × 700 with the tree: 26 %); the reader can make it larger.
 
 The page fits the level: when a level is drawn for the first time after
 the open part changed (when the card is small); at the first layout of
 the page; when the window changes its size; when the tree is hidden or
 shown; and at a click on `Fit`. When the card is large, the fit waits
-until the card is small again.
+until the card is small again. The free width at that moment counts: a
+fit with the small card uses the width at its left, a fit with no card
+the full width.
 
 The page does not fit when only the stage changes its size, for example
 when the note under the bar shows, goes away or takes a second line. Then
@@ -285,19 +291,31 @@ takes the new size of the stage, and its y changes by the move of the top
 of the stage, divided by k. So the zoom and the move of the reader stay
 when a view or a selection changes the note.
 
-## Showing the selected box
+The page also does not fit when the card opens, closes, or shows another
+part on the same level: k stays, and the parts do not move (D96), except
+for the move of "Showing a box". After the card closes, the picture
+stays where it is; `Fit` then uses the full width.
 
-The card lies over the right side of the stage (D96). After the selected
-part changes, or after a fit with a selected part, when the card is small:
-let left and right be the sides of the selected box in px in the stage,
-and limit = cw − c − 16. When right > limit, the picture moves to the left
-by min(right − limit, max(0, left − 16)). When a box gets the focus of the
-keyboard and is not completely in the stage, the picture moves by the
-smallest amount that shows it, with 16 px of space.
+## Showing a box
+
+The free area of the stage is the stage less the room c of the small card
+at the right and the line of facts at the bottom. A box must show:
+
+- after the selected part changes, or after a fit with a selected part,
+  when the card is small: the selected box;
+- when a box gets the focus of the keyboard (`:focus-visible`): that box.
+
+When such a box is not completely in the free area, the picture moves by
+the smallest amount that shows it, with 16 px of space to the side that
+it passed; a box that is wider or higher than the free area less 32 px
+goes 16 px from its left or top side. k never changes, so opening the
+card on a box under it keeps the zoom of the reader and only moves the
+picture enough to show the box at the left of the card.
 
 ## The size and the move
 
-- The scale is between 0.25 and 3 (25 % and 300 %). A fit is at most 1.2.
+- The scale is between 0.25 and 3 (25 % and 300 %). A fit is at most 1.2,
+  and can be below 0.25 (see "The fit"); then `−` keeps k.
 - `+` multiplies k by 1.25 and `−` by 0.8, around the centre of the stage.
 - The wheel with Ctrl or Cmd (and a pinch on a trackpad) multiplies k by
   e^(−deltaY × 0.01), around the pointer.
@@ -329,7 +347,7 @@ browser asks for reduced motion, there is no such change.
 | D93, D115 | The line |
 | D94 | The pointer and the click on a box |
 | D95 | The box of an outside part; The box of the open part and the frame |
-| D96 | The fit; Showing the selected box |
+| D96 | The fit; Showing a box |
 
 # Related
 

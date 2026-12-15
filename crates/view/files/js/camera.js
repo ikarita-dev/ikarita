@@ -29,23 +29,20 @@ function makeCamera(stage, svg, percent, room) {
   }
 
   // The fit (12b): the level is centred in the free width, and a low
-  // level is a little above the middle. A small level goes into the space
-  // at the left of the small card; a large level keeps the full width.
+  // level is a little above the middle. With the small card, the free
+  // width is the space at the left of the card, for each level.
   function fit() {
     const { cw, ch } = size();
     const W = camera.width;
     const H = camera.height;
     if (cw === 0 || ch === 0 || W === 0 || H === 0) return;
-    const ah = ch - 26 - 14;
-    const fitOf = (a) => Math.min(a / W, ah / H, LARGEST_FIT);
-    let k = Math.max(fitOf(cw - 16), 0.01);
-    let free = cw;
+    // The line of facts lies over the bottom of the stage.
+    const facts = stage.querySelector('.facts');
+    const ah = ch - 26 - (facts ? facts.offsetHeight : 0) - 8;
     const c = room();
-    const ks = fitOf(cw - c - 32);
-    if (c > 0 && ks >= Math.min(0.85 * k, 0.8)) {
-      k = ks;
-      free = cw - c - 16;
-    }
+    const free = cw - c;
+    const fitOf = (a) => Math.min(a / W, ah / H, LARGEST_FIT);
+    const k = Math.max(fitOf(free - 16), 0.01);
     camera.k = k;
     camera.x = (W - free / k) / 2;
     camera.y = -26 / k - Math.max(0, ah / k - H) * 0.35;
@@ -69,7 +66,8 @@ function makeCamera(stage, svg, percent, room) {
 
   // Multiplies k by the factor around a point of the stage in px.
   function scaleAt(factor, px, py) {
-    const k = Math.min(LARGEST, Math.max(SMALLEST, camera.k * factor));
+    // A fit can be under SMALLEST: then `−` keeps k.
+    const k = Math.min(LARGEST, Math.max(Math.min(SMALLEST, camera.k), camera.k * factor));
     camera.x += px / camera.k - px / k;
     camera.y += py / camera.k - py / k;
     camera.k = k;
@@ -113,18 +111,22 @@ function makeCamera(stage, svg, percent, room) {
   };
 }
 
-// A box that gets the focus of the keyboard and is not completely in the
-// stage: the picture moves by the smallest amount that shows it, with
-// 16 px of space (12b).
-function revealBox(stage, box, camera) {
+// A box that must show (12b, "Showing a box"): when it is not completely
+// in the free area of the stage, the picture moves by the smallest amount
+// that shows it, with 16 px of space. The free area is the stage less the
+// room of the small card at the right (`room`, 0 with no small card) and
+// the line of facts at the bottom.
+function revealBox(stage, box, camera, room) {
   const s = stage.getBoundingClientRect();
   const r = box.querySelector('.shape').getBoundingClientRect();
+  const facts = stage.querySelector('.facts');
+  const bottom = s.bottom - (facts ? facts.offsetHeight : 0);
   const by = (low, high, start, end) => {
     if (low >= start && high <= end) return 0;
-    return low < start ? start + 16 - low : end - 16 - high;
+    return low < start || high - low > end - start - 32 ? start + 16 - low : end - 16 - high;
   };
-  const dx = by(r.left, r.right, s.left, s.right);
-  const dy = by(r.top, r.bottom, s.top, s.bottom);
+  const dx = by(r.left, r.right, s.left, s.right - room);
+  const dy = by(r.top, r.bottom, s.top, bottom);
   if (dx !== 0 || dy !== 0) camera.moveBy(dx, dy);
 }
 

@@ -126,14 +126,11 @@ function startMap(data) {
     if (hovered !== null) lightPart(svg, hovered, true);
   }
 
-  // The move that shows the selected box beside the small card (12b).
+  // The move that shows the selected box at the left of the small card
+  // (12b, "Showing a box").
   function showSelectedBox() {
     const box = state.sel === null || card.isLarge() ? null : boxesOf(svg, state.sel)[0];
-    if (!box) return;
-    const left = stage.getBoundingClientRect().left;
-    const shape = box.querySelector('.shape').getBoundingClientRect();
-    const over = shape.right - left - (stage.clientWidth - card.room() - 16);
-    if (over > 0) camera.moveBy(-Math.min(over, Math.max(0, shape.left - left - 16)), 0);
+    if (box) revealBox(stage, box, camera, card.room());
   }
   // The fit waits while the card is large (12b, 12e).
   function fit() {
@@ -211,7 +208,7 @@ function startMap(data) {
       lightPart(svg, box.dataset.part, on);
       tree.markFromMap(box.dataset.part, on);
       hovered = on ? box.dataset.part : null;
-      if (on && event.type === 'focusin' && box.matches(':focus-visible')) revealBox(stage, box, camera);
+      if (on && event.type === 'focusin' && box.matches(':focus-visible')) revealBox(stage, box, camera, card.room());
     }
   };
   for (const [type, on] of [['mouseover', true], ['mouseout', false], ['focusin', true], ['focusout', false]]) {
