@@ -1,0 +1,96 @@
+// The position (12f): the view, the open part and the selected part as
+// text after `#`; the steps that read a text, the canonical text, and the
+// address with the history of the browser.
+
+const VIEWS = ['structure', 'change', 'impact'];
+
+// Decodes each `%XX`, never `+` to a space; null for bytes that are not
+// UTF-8.
+function decodeValue(text) {
+  const bytes = text.split(/(%[0-9A-Fa-f]{2})/).flatMap((piece, at) => (at % 2
+    ? [parseInt(piece.slice(1), 16)] : [...new TextEncoder().encode(piece)]));
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes));
+  } catch (error) {
+    return null;
+  }
+}
+
+// The first item of each key: unknown keys (also `k` of a shared page),
+// items with no `=` and repeats are ignored.
+function readText(text) {
+  const found = {};
+  for (const item of text === '' ? [] : text.split('&')) {
+    const at = item.indexOf('=');
+    const key = item.slice(0, at);
+    if (at < 0 || !['view', 'open', 'sel'].includes(key) || key in found) continue;
+    const value = decodeValue(item.slice(at + 1));
+    found[key] = { value, shown: value === null ? item.slice(at + 1) : value };
+  }
+  return found;
+}
+
+// The keys in the order `view`, `open`, `sel`, each left out at its
+// default; `open=` is level 1 when home has an open part.
+function canonical(position, homeOpen) {
+  const value = (name) => percent(name, /[A-Za-z0-9\-._~:/@]/);
+  return [
+    position.view !== 'structure' && `view=${position.view}`,
+    position.open !== homeOpen && `open=${position.open === null ? '' : value(position.open)}`,
+    position.sel !== null && `sel=${value(position.sel)}`,
+  ].filter(Boolean).join('&');
+}
+
+// The steps of "From a position to what the page shows". `map` gives
+// homeOpen, isPart, isRemoved, hasLevel, levelOf (of a part: its parent),
+// removedPlace (its level of now and its box there) and onLevel (a box
+// on a level in a view, or the open part). Gives the position and the
+// notices.
+function resolvePosition(found, map) {
+  const notices = [];
+  const absent = (item) => `The position names a part that is not on this map: ${item.shown}.`;
+  let view = 'structure';
+  if (found.view && VIEWS.includes(found.view.value)) view = found.view.value;
+  else if (found.view) notices.push(`The position names a view that does not exist: ${found.view.shown}.`);
+  let open = map.homeOpen;
+  let sel = null;
+  const name = found.open ? found.open.value : undefined;
+  if (name === '') open = null;
+  else if (name !== undefined && map.isRemoved(name)) {
+    ({ open } = map.removedPlace(name));
+    if (view === 'change') sel = map.removedPlace(name).box;
+    else notices.push(`The position names a part that was removed: ${name}. The page shows the level that contained it.`);
+  } else if (name !== undefined && !map.isPart(name)) {
+    notices.push(`${absent(found.open)} The page shows home.`);
+    return { position: { view: 'structure', open: map.homeOpen, sel: null }, notices };
+  } else if (name !== undefined && !map.hasLevel(name)) {
+    open = map.levelOf(name);
+    sel = name;
+  } else if (name !== undefined) open = name;
+  const chosen = found.sel && (name === undefined || name === '' || (map.isPart(name) && map.hasLevel(name)))
+    ? found.sel.value : undefined;
+  if (chosen === null || (chosen !== undefined && !map.isPart(chosen) && !map.isRemoved(chosen))) {
+    notices.push(absent(found.sel));
+  } else if (chosen !== undefined) {
+    if (name === undefined && !map.onLevel(open, chosen, view)) {
+      open = map.isRemoved(chosen) ? map.removedPlace(chosen).open : map.levelOf(chosen);
+    }
+    if (map.onLevel(open, chosen, view)) sel = chosen;
+    else notices.push(`The position names a part that is not on this level: ${chosen}.`);
+  }
+  return { position: { view, open, sel }, notices };
+}
+
+// The text after the first `#` of the address, or null with no `#`
+// (`location.hash` is empty also for an address that ends with `#`).
+function addressText() {
+  const href = window.location.href;
+  return href.includes('#') ? href.slice(href.indexOf('#') + 1) : null;
+}
+
+// Writes the canonical text: a new entry of the history, or the same
+// entry; nothing when the address has it (12f).
+function writeAddress(text, push) {
+  if (addressText() === text) return;
+  window.history[push ? 'pushState' : 'replaceState'](null, '', `${window.location.href.split('#')[0]}#${text}`);
+}

@@ -27,7 +27,7 @@ function showError(message) {
   document.getElementById('main').classList.remove('no-aside');
   document.getElementById('aside').hidden = false;
   document.getElementById('note').hidden = true;
-  for (const id of ['map', 'title', 'facts', 'size']) {
+  for (const id of ['map', 'title', 'facts', 'size', 'parts', 'path', 'views', 'copy']) {
     document.getElementById(id).hidden = true;
   }
   const box = element('div', 'error', [

@@ -7,7 +7,9 @@ const SMALLEST = 0.25;
 const LARGEST = 3;
 const LARGEST_FIT = 1.2;
 
-function makeCamera(stage, svg, percent) {
+// `room` gives the room of the small card at the right of the stage, or
+// 0 with no small card.
+function makeCamera(stage, svg, percent, room) {
   const camera = { k: 1, x: 0, y: 0, width: 0, height: 0 };
   // The top of the stage in the window at the last view, and whether a
   // fit was ever applied (the first layout).
@@ -27,8 +29,8 @@ function makeCamera(stage, svg, percent) {
   }
 
   // The fit (12b): the level is centred in the free width, and a low
-  // level is a little above the middle. With no card, the free width is
-  // the stage.
+  // level is a little above the middle. A small level goes into the space
+  // at the left of the small card; a large level keeps the full width.
   function fit() {
     const { cw, ch } = size();
     const W = camera.width;
@@ -36,8 +38,14 @@ function makeCamera(stage, svg, percent) {
     if (cw === 0 || ch === 0 || W === 0 || H === 0) return;
     const ah = ch - 26 - 14;
     const fitOf = (a) => Math.min(a / W, ah / H, LARGEST_FIT);
-    const k = Math.max(fitOf(cw - 16), 0.01);
-    const free = cw;
+    let k = Math.max(fitOf(cw - 16), 0.01);
+    let free = cw;
+    const c = room();
+    const ks = fitOf(cw - c - 32);
+    if (c > 0 && ks >= Math.min(0.85 * k, 0.8)) {
+      k = ks;
+      free = cw - c - 16;
+    }
     camera.k = k;
     camera.x = (W - free / k) / 2;
     camera.y = -26 / k - Math.max(0, ah / k - H) * 0.35;
@@ -103,6 +111,21 @@ function makeCamera(stage, svg, percent) {
       camera.height = height;
     },
   };
+}
+
+// A box that gets the focus of the keyboard and is not completely in the
+// stage: the picture moves by the smallest amount that shows it, with
+// 16 px of space (12b).
+function revealBox(stage, box, camera) {
+  const s = stage.getBoundingClientRect();
+  const r = box.querySelector('.shape').getBoundingClientRect();
+  const by = (low, high, start, end) => {
+    if (low >= start && high <= end) return 0;
+    return low < start ? start + 16 - low : end - 16 - high;
+  };
+  const dx = by(r.left, r.right, s.left, s.right);
+  const dy = by(r.top, r.bottom, s.top, s.bottom);
+  if (dx !== 0 || dy !== 0) camera.moveBy(dx, dy);
 }
 
 // The move with the main button on the empty stage (12b). A press and a

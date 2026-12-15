@@ -1,0 +1,132 @@
+// The card of the selected part (12e): its head, its sections in order,
+// the card of a removed part, and the large card (D43, D96, D102).
+
+const LARGER = 'M9.5 6.5 13.5 2.5M9.5 2.5h4v4M6.5 9.5 2.5 13.5M2.5 9.5v4h4';
+const SMALLER = 'M13.5 2.5 9.5 6.5M9.5 2.5v4h4M2.5 13.5 6.5 9.5M2.5 9.5h4v4';
+
+function cardButton(text, primary, action) {
+  const button = element('button', primary ? 'card-button primary' : 'card-button', text, { type: 'button' });
+  button.addEventListener('click', (event) => action(event.detail === 0));
+  return button;
+}
+
+// The head. `box` is the box of the part on the drawing: it has the words
+// of the mark and says if the part is outside or open.
+function cardHead(part, removed, box, world) {
+  const head = element('div', 'card-head', [
+    element('div', 'card-kind', [element('span', 'kind', kindWord(part)), outputWords(part).map((word) => element('span', 'chip', word))]),
+    element('h2', removed ? 'card-label removed' : 'card-label', part.label),
+  ]);
+  const words = box && world.view !== 'structure'
+    ? [...box.querySelectorAll('.mark-word, .stale-word')].filter((word) => !word.hidden) : [];
+  if (words.length > 0) {
+    const marks = [...box.classList].filter((cls) => /^(m|i)-/.test(cls)).join(' ');
+    append(head, element('div', `card-marks ${marks}`, words.map((word) => element('span', word.className, word.textContent))));
+  }
+  const buttons = [];
+  const outside = box && box.classList.contains('outside');
+  const inside = box && !outside && !box.classList.contains('open-part') && !removed
+    ? insideOf(world.levels.get(part.name), world.view === 'change') : 0;
+  if (inside > 0) {
+    buttons.push(cardButton(`Open · ${plural(inside, 'part', 'parts')} inside`, true, (keyboard) => world.open(part.name, keyboard)));
+  }
+  if (outside) buttons.push(cardButton('Go to this part', true, () => world.show(part.name)));
+  buttons.push(cardButton('Close', false, () => world.close()));
+  append(head, element('div', 'card-buttons', buttons));
+  return head;
+}
+
+// "Facts" of a data store, or "What it does" of a code part with the age
+// of its description (12e, D52, D117, D147).
+function aboutSection(part, removed, world) {
+  if (isDataStore(part)) {
+    return section('about', 'Facts', null, element('ul', 'facts-list',
+      storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, element('code', null, value)]))));
+  }
+  const text = part.description;
+  const content = [];
+  if (!text) content.push(element('p', 'no-description', 'No description in the code. The description of a part is its doc comment.'));
+  else if (part.kind !== 'crate') content.push(text.docComment ? docText(text.docComment.text) : null);
+  else {
+    for (const [from, block] of [['From Cargo.toml', text.cargoDescription], ['From the doc comment', text.docComment]]) {
+      if (block) content.push(element('div', 'text-block', [element('div', 'text-from', from), docText(block.text)]));
+    }
+  }
+  const age = text && !removed ? world.ages.get(part.name) : null;
+  if (ageWords(age)) {
+    const changed = world.view === 'change' && world.change && world.change.part(part.name);
+    content.push(element('p', changed && changed.descriptionNotUpdated ? 'age earth' : 'age', ageWords(age),
+      age.commit ? { title: age.commit } : null));
+  }
+  if (removed) content.push(element('p', 'removed-since', `Removed since ${(world.compared.commit || '').slice(0, 7)}.`));
+  return section('about', 'What it does', null, content);
+}
+
+// The sections, in the order of the small card; the large card puts
+// "Uses" and "Used by" in the second column.
+function cardSections(part, removed, world) {
+  const left = [aboutSection(part, removed, world)];
+  if (part.tags.length > 0) {
+    left.push(section('tags', 'Tags', null, element('div', 'tag-list', part.tags.map((tag) => element('span', 'tag', tag)))));
+  }
+  if (!removed) left.push(entrySection(part, world));
+  left.push(section('code', 'Code', null, [
+    element('div', null, placeNode(world.links, part.code, removed)),
+    element('p', 'stable-name', ['Stable name: ', element('code', null, part.name)]),
+  ]));
+  // A removed part has no neighbours of now (12e).
+  const near = removed ? { uses: [], usedBy: [] } : neighboursOf(part, world.levels, world.relations);
+  return element('div', 'card-columns', [element('div', 'column-a', left), element('div', 'column-b', [
+    neighbourSection('uses', 'Uses', near.uses, near.indirectUses, world),
+    neighbourSection('used-by', 'Used by', near.usedBy, near.indirectUsedBy, world),
+  ])]);
+}
+
+// The card over the stage. The large card makes `covered` inert;
+// `onSize(large)` runs after the button of the size.
+function makeCard(stage, covered, onSize) {
+  const icon = svgElement('path', {});
+  const size = element('button', 'card-size', svgElement('svg', { width: 16, height: 16, 'aria-hidden': 'true' }, icon), { type: 'button' });
+  const content = element('div', 'card-content');
+  const body = element('div', 'card-body', content);
+  const card = element('section', 'card', [size, body], { role: 'region' });
+  card.hidden = true;
+  stage.appendChild(card);
+  let shown = null;
+  const large = () => !card.hidden && card.classList.contains('large');
+  function setLarge(on) {
+    card.classList.toggle('large', on);
+    for (const node of covered) node.inert = on;
+    const words = on ? 'Make the card smaller' : 'Make the card larger';
+    size.setAttribute('aria-label', words);
+    size.title = words;
+    icon.setAttribute('d', on ? SMALLER : LARGER);
+  }
+  size.addEventListener('click', () => {
+    setLarge(!large());
+    onSize(large());
+  });
+  setLarge(false);
+  return {
+    // The card of a part, or no card (null); the next card is small.
+    show(part, removed, box, world) {
+      card.hidden = part === null;
+      if (part === null) {
+        setLarge(false);
+        shown = null;
+        return;
+      }
+      card.setAttribute('aria-label', `Card of ${part.label}`);
+      content.replaceChildren(cardHead(part, removed, box, world), cardSections(part, removed, world));
+      if (shown !== part.name) body.scrollTop = 0;
+      shown = part.name;
+    },
+    isLarge: large,
+    makeSmall() {
+      setLarge(false);
+      onSize(false);
+    },
+    // The room of the small card for the fit (12b): its width and 12 px.
+    room: () => (card.hidden || large() ? 0 : card.offsetWidth + 12),
+  };
+}

@@ -1,0 +1,152 @@
+/* The button `Parts`, the path in the bar, the tree in the aside, the tip
+   of the copy and the live region (12a, 12d, 12f). */
+.parts { display: inline-flex; align-items: center; gap: 7px; }
+.parts-icon {
+  position: relative;
+  width: 13px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+}
+.parts-icon::after {
+  content: "";
+  position: absolute;
+  left: 1.5px;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: currentColor;
+}
+
+/* The path: each item but the open part becomes narrower when the path
+   is too long; the open part is never cut. */
+.path { display: flex; align-items: center; gap: 6px; overflow: hidden; }
+.path-root { padding: 4px 2px; font-size: 13px; font-weight: 500; white-space: nowrap; color: var(--quiet); }
+.crumb {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  padding: 3px 8px;
+  border: 1px solid var(--line-bright);
+  background: var(--panel);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--soft);
+  cursor: pointer;
+}
+.crumb:hover { border-color: var(--quiet); background: var(--panel-3); color: var(--text); text-decoration: underline; }
+.crumb-kind { font-size: 9.5px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--quiet); }
+.crumb.current, .crumb.current:hover {
+  flex-shrink: 0;
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+  cursor: default;
+}
+.crumb.current .crumb-kind { color: color-mix(in srgb, var(--bg) 72%, var(--text)); }
+.crumb-sign { flex-shrink: 0; font-size: 15px; color: var(--quiet); }
+.crumb.flash { animation: flash 450ms ease-out; }
+@keyframes flash {
+  from { outline: 2px solid var(--soft); outline-offset: 2px; }
+  to { outline: 2px solid transparent; outline-offset: 6px; }
+}
+
+/* The rows of the tree. */
+.tree { outline: none; }
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding-right: 8px;
+  font-size: 12.5px;
+  white-space: nowrap;
+  color: var(--soft);
+  cursor: pointer;
+  outline: none;
+}
+.row .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.row.repository .name { font-weight: 600; }
+.repo-icon { flex-shrink: 0; width: 14px; height: 14px; border: 2px solid var(--text); }
+.chev {
+  flex-shrink: 0;
+  width: 12px;
+  font-size: 14px;
+  line-height: 16px;
+  text-align: center;
+  color: var(--quiet);
+  transition: transform 0.12s;
+}
+.chev:not(.none):hover { background: var(--panel-3); color: var(--text); }
+.chev.turned { transform: rotate(90deg); }
+.icon { flex-shrink: 0; overflow: visible; }
+.icon path { fill: var(--box); stroke: var(--muted); stroke-width: 1.1; }
+.icon path.extra { fill: none; }
+.row.removed .name { text-decoration: line-through; color: var(--removed); }
+
+.row.open { background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); }
+.row.open .name { font-weight: 700; }
+.row.open::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  background: var(--text);
+}
+.row.selected { background: color-mix(in srgb, var(--text) 15%, transparent); color: var(--text); }
+.row.hint { outline: 1px dashed var(--line-bright); outline-offset: -1px; }
+.row:hover, .row.lit { outline: 1px solid var(--soft); outline-offset: -1px; color: var(--text); }
+.row:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+
+/* A mark in a row (12c, "The marks in the tree"). */
+.tmark {
+  flex-shrink: 0;
+  min-width: 17px;
+  height: 16px;
+  padding: 0 3px;
+  border: 1px solid var(--mk);
+  background: var(--mk);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  color: var(--bg);
+}
+.tmark.light { background: var(--mk-wash); color: var(--mk); }
+
+/* The tip of the copy, under the right end of the bar. */
+.tip {
+  position: fixed;
+  right: 14px;
+  top: 56px;
+  z-index: 10;
+  max-width: 640px;
+  padding: 8px 12px;
+  background: var(--raise);
+  border: 1px solid var(--text);
+  font-size: 12px;
+  color: var(--soft);
+}
+.tip strong { color: var(--text); }
+.tip-command { display: block; margin: 2px 0 6px; overflow-wrap: anywhere; color: var(--text); }
+.tip-command:last-child { margin-bottom: 0; }
+
+/* The live region: read, not seen. */
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chev { transition: none; }
+  .crumb.flash { animation: none; }
+}

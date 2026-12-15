@@ -57,8 +57,8 @@ function noDescriptionLine(data) {
 }
 
 // Each text of `notLookedFor` one time, in its order, with the places of
-// that text under it as places of the code (12e: `<path>:<line>`).
-function notLookedForList(data) {
+// that text under it as places of the code (12e).
+function notLookedForList(data, links) {
   const texts = [];
   const places = new Map();
   for (const item of data.now.notLookedFor) {
@@ -70,13 +70,13 @@ function notLookedForList(data) {
   }
   return element('ul', 'legend-list', texts.map((text) => element('li', null, [
     element('span', null, withCode(text)),
-    places.get(text).map((place) => element('span', 'place',
-      place.line === null ? place.path : `${place.path}:${place.line}`)),
+    places.get(text).map((place) => placeNode(links, place, false)),
   ])));
 }
 
 // Draws the panel for the view; `framed` is true when a part is open.
-function showLegend(node, data, view, framed) {
+// Each place of the code is a link when the links give one (12e).
+function showLegend(node, data, view, framed, links) {
   const entries = (framed ? FRAME_ENTRIES : []).concat(VIEW_ENTRIES[view]);
   node.replaceChildren(
     heading('Marks in this view'),
@@ -87,6 +87,6 @@ function showLegend(node, data, view, framed) {
     noDescriptionLine(data),
   );
   if (data.now.notLookedFor.length > 0) {
-    append(node, [heading('The map did not look for'), notLookedForList(data)]);
+    append(node, [heading('The map did not look for'), notLookedForList(data, links)]);
   }
 }
