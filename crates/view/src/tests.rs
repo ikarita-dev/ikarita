@@ -106,9 +106,10 @@ fn the_page_holds_everything_and_uses_no_network() {
         assert!(!lower.contains(forbidden), "the page has {forbidden}");
     }
     // The only addresses: the repository of the tool in the licence line,
-    // and the namespace of SVG, which is a name and is never loaded.
+    // and the namespace of SVG, which is a name and is never loaded. The
+    // word `http-equiv` of the content policy is not an address.
     let licence = page.lines().nth(1).expect("the licence line");
-    let rest = page.replacen(licence, "", 1);
+    let rest = page.replacen(licence, "", 1).replace("http-equiv=", "");
     let addresses: Vec<&str> = rest
         .match_indices("http")
         .map(|(at, _)| &rest[at..(at + 26).min(rest.len())])
@@ -279,4 +280,17 @@ fn the_words_of_a_mark_are_inside_the_box() {
     assert!(code.contains("lines.push(markWord('stale-word'));"));
     assert!(code.contains("svgElement('foreignObject', { x: 0, y: 0, width: w, height: h })"));
     assert!(!read("css/boxes.css").contains("margin: 13px"));
+}
+
+/// 12b, "The fit": the picture fits again when the window changes its
+/// size, never only because the stage changes (the note shows or goes
+/// away); then the camera keeps its scale and the place of the picture.
+#[test]
+fn only_a_new_size_of_the_window_fits_the_picture_again() {
+    let main = read("js/main.js");
+    assert!(main.contains("window.addEventListener('resize', () => camera.fit());"));
+    assert!(main.contains("new ResizeObserver(() => camera.follow()).observe(stage);"));
+    assert!(!main.contains("ResizeObserver(() => camera.fit())"));
+    let camera = read("js/camera.js");
+    assert!(camera.contains("function follow() {"));
 }

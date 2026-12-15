@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::levels_json"
-description: "The JSON form of the levels and of the neighbours (07b, \"The lines of a level\", \"The data of a level for the views\", \"The neighbours of a part\"): the names of the keys of 07b, in the form of the map data (02c)."
+description: "The JSON form of the levels (07b, \"The lines of a level\", \"The data of a level for the views\"): the names of the keys of 07b, in the form of the map data (02c)."
 x-ikarita-format: "1"
 ---
 
@@ -14,10 +14,10 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The JSON form of the levels and of the neighbours (07b, "The lines of
-> a level", "The data of a level for the views", "The neighbours of a
-> part"): the names of the keys of 07b, in the form of the map data
-> (02c). A snapshot holds them (14a).
+> The JSON form of the levels (07b, "The lines of a level", "The data of
+> a level for the views"): the names of the keys of 07b, in the form of
+> the map data (02c). A snapshot holds them (14a), with each direct
+> relation as its index in `now.relations`.
 
 ## Entry points and pages
 
@@ -30,7 +30,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:15`](../../../../src/snapshot.rs#L15)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:13`](../../../../src/snapshot.rs#L13)
 
 Indirect: 5 more parts, through the parts above.
 

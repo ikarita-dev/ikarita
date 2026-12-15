@@ -22,7 +22,7 @@ fn snapshot_of(page: &str) -> Value {
 /// A repository with the `-before` example committed, then the example
 /// itself: committed when `commit` is true, else left as changes that are
 /// not committed.
-fn before_and_after(name: &str, commit: bool) -> TestRepo {
+pub(super) fn before_and_after(name: &str, commit: bool) -> TestRepo {
     let repo = TestRepo::with_example(&format!("{name}-before"));
     repo.git(&["rm", "-r", "-q", "--", "."]);
     repo.copy(&example(name).join("repo"));

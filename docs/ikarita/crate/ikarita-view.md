@@ -25,7 +25,8 @@ The doc comment:
 > at each place where the local page and the view of the share service
 > differ, `ground.js`, and the style and the script in files of at most
 > 350 lines, joined here in one fixed order at build time. This crate
-> gives the local page of `open`: one file with everything inline (12a).
+> gives the local page of `open`: one file with everything inline (12a),
+> with a content policy that allows only its own inline blocks (12g).
 
 ## Entry points and pages
 
@@ -53,3 +54,20 @@ flowchart TB
   crate__xtask --> crate__ikarita_view
   classDef this stroke-width:3px
 ```
+
+## Inside
+
+This level has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph crate__ikarita_view ["crate ikarita-view · library"]
+    crate__ikarita_view__policy["module policy"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-view::policy`](ikarita-view/policy.md) · The content policy of the local page (12g, "The content policy"): a `<meta http-equiv="Content-Security-Policy">` that allows no outside source, and only the inline script and style blocks of the page, each by the SHA-256 hash of its exact text. · uses 0, used by 0

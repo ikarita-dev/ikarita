@@ -34,7 +34,7 @@ Indirect: 11 more parts, through the parts above.
 
 ## Used by
 
-- [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/snapshot.rs:8`](../../../../src/snapshot.rs#L8)
+- [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/snapshot.rs:7`](../../../../src/snapshot.rs#L7)
 
 ## Neighbours
 

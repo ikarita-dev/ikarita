@@ -24,12 +24,12 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 4 relations of parts inside · [`src/snapshot.rs:8`](../../../../src/snapshot.rs#L8)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/snapshot.rs:10`](../../../../src/snapshot.rs#L10)
-- [module `ikarita::change_json`](change_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:12`](../../../../src/snapshot.rs#L12)
-- [module `ikarita::history`](history.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:14`](../../../../src/snapshot.rs#L14)
-- [module `ikarita::levels_json`](levels_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:15`](../../../../src/snapshot.rs#L15)
-- [module `ikarita::places_json`](places_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:16`](../../../../src/snapshot.rs#L16)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 3 relations of parts inside · [`src/snapshot.rs:7`](../../../../src/snapshot.rs#L7)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/snapshot.rs:8`](../../../../src/snapshot.rs#L8)
+- [module `ikarita::change_json`](change_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:10`](../../../../src/snapshot.rs#L10)
+- [module `ikarita::history`](history.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:12`](../../../../src/snapshot.rs#L12)
+- [module `ikarita::levels_json`](levels_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:13`](../../../../src/snapshot.rs#L13)
+- [module `ikarita::places_json`](places_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:14`](../../../../src/snapshot.rs#L14)
 
 Indirect: 20 more parts, through the parts above.
 

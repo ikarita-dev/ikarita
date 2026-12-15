@@ -7,8 +7,14 @@ function lineKey(from, to) {
   return `${from}\n${to}`;
 }
 
+// The direct relation of a line of a level: `direct` is its index in
+// `now.relations`, or null (14a).
+function directOf(line, relations) {
+  return line && line.direct !== null ? relations[line.direct] : null;
+}
+
 // The lines of one line of the level, with its look.
-function lineGroup(place, line, parts) {
+function lineGroup(place, line, parts, relations) {
   const from = parts.get(place.from);
   const to = parts.get(place.to);
   const exact = line ? line.exact : true;
@@ -17,7 +23,7 @@ function lineGroup(place, line, parts) {
     title += ' — removed';
   } else {
     title += ` — ${exact ? 'exact' : 'approximate'}`;
-    const how = line ? foundWords(line).split('`').join('') : '';
+    const how = line ? foundWords(line, directOf(line, relations)).split('`').join('') : '';
     if (how) title += `, ${how}`;
   }
   return svgElement('g', {
@@ -51,18 +57,19 @@ function frameOf(places, all) {
 
 // Draws the level in the SVG. `view` gives: the level ({ places, data }),
 // the parts by name (with the removed parts), the levels by open part,
-// the view (`structure`, `change` or `impact`) and the action `open`.
+// the relations of now, the view (`structure`, `change` or `impact`) and
+// the action `open`.
 // Only the change view shows a box with `changeOnly` and a line with
 // `removed` (12b, "The SVG").
 function drawLevel(svg, view, entering) {
-  const { level, parts, levels } = view;
+  const { level, parts, levels, relations } = view;
   const { places, data } = level;
   const all = view.view === 'change';
   const linesData = new Map(data.lines.map((line) => [lineKey(line.from, line.to), line]));
   const lines = svgElement('g', { class: 'lines' });
   for (const place of places.lines) {
     if (place.removed && !all) continue;
-    lines.appendChild(lineGroup(place, linesData.get(lineKey(place.from, place.to)), parts));
+    lines.appendChild(lineGroup(place, linesData.get(lineKey(place.from, place.to)), parts, relations));
   }
   const shown = places.boxes.filter((place) => all || !place.changeOnly);
   const inFrame = shown.filter((place) => place.band === 'code' || place.band === 'store').length;

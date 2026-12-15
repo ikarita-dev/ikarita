@@ -284,6 +284,7 @@ name = "ikarita-view"
 version = "0.1.0-alpha.2"
 dependencies = [
  "ikarita-model",
+ "sha2",
 ]
 
 [[package]]
