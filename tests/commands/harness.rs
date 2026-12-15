@@ -11,6 +11,10 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 
+#[path = "tool_path.rs"]
+mod tool_path;
+pub use tool_path::path_without_tool;
+
 static COUNTER: AtomicU64 = AtomicU64::new(0);
 
 /// The built binary of the tool.
@@ -142,7 +146,7 @@ impl TestRepo {
         let output = Command::new("git")
             .env_clear()
             .envs(self.isolated())
-            .env("PATH", std::env::var_os("PATH").unwrap_or_default())
+            .env("PATH", path_without_tool())
             .arg("-C")
             .arg(&self.root)
             .args(args)
@@ -163,7 +167,7 @@ impl TestRepo {
         command
             .env_clear()
             .envs(self.isolated())
-            .env("PATH", std::env::var_os("PATH").unwrap_or_default())
+            .env("PATH", path_without_tool())
             .current_dir(&self.root)
             .args(args)
             .stdin(Stdio::null());
