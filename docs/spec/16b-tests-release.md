@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T01:14:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T05:19:03+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -165,7 +165,7 @@ it (lefthook 2.3.3 when the line was last checked).
 ## The share service
 
 `tests/share.rs` starts the service with `wrangler dev` (the local Workers
-runtime `workerd`, with a local bucket) on a free port of `localhost`,
+runtime `workerd`, with a local bucket) on a port of `localhost`,
 and stops it at the end (the whole process group, so that no `workerd`
 stays). It builds the Worker one time with `worker-build --release`,
 makes the assets with `cargo xtask view <version> --out <folder>` in the
@@ -176,8 +176,17 @@ folder, and there is no build command, so that services can start at the
 same time. The bucket of a test is a folder that the test removes at its
 end; a test that starts the service again (the time offset) keeps the
 same folder. The command is
-`wrangler dev --config <file> --env test --ip 127.0.0.1 --port <port> --inspector-port <port> --persist-to <folder> --var TEST_NOW_OFFSET:<seconds>`,
+`wrangler dev --config <file> --env test --ip 127.0.0.1 --port 0 --inspector-port 0 --persist-to <folder> --var TEST_NOW_OFFSET:<seconds>`,
 with `WRANGLER_SEND_METRICS=false`; it needs no account and no sign-in.
+The test chooses no port: with the port `0`, `workerd` binds each socket
+to a free port in the same call, so that services that start at the same
+time in parallel tests never take the same port (a port that the test
+chose and released before the start could be taken in between). The test
+reads the port from the line `Ready on http://127.0.0.1:<port>` of the
+log of wrangler. A start fails at once when wrangler stops or reports
+`Address already in use`; for the second, the test stops that process
+group and starts the service again, at most three starts, and the
+failure gives the log of each start.
 Each request sends its own `CF-Connecting-IP`, so the limits of one
 sender never stop a test. The scheduled handler runs through the path
 `/cdn-cgi/local/scheduled` of the local runtime. It runs the tests of
