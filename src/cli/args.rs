@@ -6,7 +6,8 @@
 use super::listing::topic_of;
 use crate::errors::ErrorMessage;
 use crate::messages::{
-    cannot_go_with, needs_value, option_two_times, too_many, unknown_command, unknown_option,
+    cannot_go_with, needs_value, option_two_times, too_many, too_many_positions, unknown_command,
+    unknown_option,
 };
 
 /// A command of this version of the tool, with its options.
@@ -16,6 +17,14 @@ pub enum Command {
     Map { dry_run: bool, json: bool },
     /// `check [--json]`.
     Check { json: bool },
+    /// `open [position] [--since <revision>] [--out <file>] [--json]`
+    /// (10c).
+    Open {
+        position: Option<String>,
+        since: Option<String>,
+        out: Option<String>,
+        json: bool,
+    },
     /// `skill [--dir <folder>] [--print] [--json]` (10c).
     Skill {
         dir: Option<String>,
@@ -33,6 +42,7 @@ pub enum Topic {
     Tool,
     Map,
     Check,
+    Open,
     Skill,
     Hook,
 }
@@ -55,7 +65,7 @@ pub enum Parsed {
 fn options(topic: Topic) -> &'static [&'static str] {
     match topic {
         Topic::Map => &["--dry-run", "--json"],
-        Topic::Check => &["--json"],
+        Topic::Check | Topic::Open => &["--json"],
         Topic::Skill => &["--print", "--json"],
         Topic::Tool | Topic::Hook => &[],
     }
@@ -66,6 +76,7 @@ fn options(topic: Topic) -> &'static [&'static str] {
 fn valued(topic: Topic) -> &'static [(&'static str, &'static str)] {
     match topic {
         Topic::Skill => &[("--dir", "~/.config/example-tool/skills")],
+        Topic::Open => &[("--since", "HEAD~1"), ("--out", "map.html")],
         Topic::Map | Topic::Check | Topic::Tool | Topic::Hook => &[],
     }
 }
@@ -132,6 +143,8 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
     let mut seen: Vec<&str> = Vec::new();
     let mut values: Vec<(&str, String)> = Vec::new();
     let mut end = false;
+    // The one position of `open` (10a, "The position text").
+    let mut position: Option<String> = None;
     let mut words = rest.iter().peekable();
     while let Some(word) = words.next() {
         if !end && word == "--" {
@@ -176,6 +189,13 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
             seen.push(option);
             continue;
         }
+        if topic == Topic::Open {
+            if position.is_some() {
+                return Err(too_many_positions(name, word));
+            }
+            position = Some(word.clone());
+            continue;
+        }
         return Err(too_many(name, word));
     }
     let has = |option: &str| seen.contains(&option);
@@ -197,6 +217,12 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
                 json: has("--json"),
             }
         }
+        Topic::Open => Command::Open {
+            position,
+            since: value("--since"),
+            out: value("--out"),
+            json: has("--json"),
+        },
         Topic::Map => Command::Map {
             dry_run: has("--dry-run"),
             json: has("--json"),

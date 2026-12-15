@@ -58,6 +58,7 @@ ikarita-view = { path = "crates/view", version = "=0.1.0-alpha.2" }
 ikarita-share = { path = "crates/share", version = "=0.1.0-alpha.2" }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
+sha2 = "0.11.3"
 getrandom = "0.4.4"
 signal-hook = "0.4.6"
 # The header of a SKILL.md that is there: the mark of the tool (15).

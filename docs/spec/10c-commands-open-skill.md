@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T23:26:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:55:00+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -91,6 +91,13 @@ repository:
 - The program is not found, or exits with a code that is not 0: the
   browser is not open. The command prints the path of the page and still
   exits 0. The look is still recorded (`13a`).
+- With `CI` or `GITHUB_ACTIONS` set to `true` (the rule of
+  [Freshness: the setup](/spec/11b-freshness-setup.md) for the hooks),
+  the tool starts no program: a CI machine has no person at a browser.
+  The browser is not open, as above: line 1 is
+  `The browser could not be opened. Open this file in a browser:`,
+  `browser` is false, the command exits 0, and the look is still
+  recorded.
 
 ## --out
 

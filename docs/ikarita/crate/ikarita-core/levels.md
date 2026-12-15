@@ -28,6 +28,7 @@ None.
 
 ## Used by
 
+- [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/snapshot.rs:8`](../../../../src/snapshot.rs#L8)
 - [module `ikarita-core::change`](change.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/change.rs:14`](../../../../crates/core/src/change.rs#L14)
 - [module `ikarita-core::impact`](impact.md) · approximate · `use` line · [`crates/core/src/impact.rs:10`](../../../../crates/core/src/impact.rs#L10)
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)
@@ -36,24 +37,7 @@ None.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_core__change["module change"]
-  crate__ikarita_core__impact["module impact"]
-  crate__ikarita_core__levels["module levels"]:::this
-  crate__ikarita_core__neighbours["module neighbours"]
-  crate__ikarita_core__pages["module pages"]
-  crate__ikarita_core__places["module places"]
-  crate__ikarita_core__change -.-> crate__ikarita_core__levels
-  crate__ikarita_core__impact -.-> crate__ikarita_core__levels
-  crate__ikarita_core__levels -.-> crate__ikarita_model
-  crate__ikarita_core__neighbours -.-> crate__ikarita_core__levels
-  crate__ikarita_core__pages -.-> crate__ikarita_core__levels
-  crate__ikarita_core__places -.-> crate__ikarita_core__levels
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 

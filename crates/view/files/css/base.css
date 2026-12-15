@@ -1,0 +1,57 @@
+/* The look (12g, "The look"): one monospace font, base text 13px, square
+   corners, 1 px borders, no shadow and no gradient (D98); and the
+   controls that each area uses (12a, "The bar"). */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  min-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  font: 13px/1.45 var(--mono);
+  color: var(--text);
+  background: var(--bg);
+}
+button { font: inherit; color: inherit; border-radius: 0; margin: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+code { font: 0.92em var(--mono); background: var(--code-bg); padding: 0 3px; }
+noscript { display: block; padding: 60px 16px; text-align: center; color: var(--soft); }
+
+/* A tool button. */
+.tool {
+  flex-shrink: 0;
+  border: 1px solid var(--line-bright);
+  background: var(--panel);
+  padding: 5px 10px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--soft);
+  cursor: pointer;
+}
+.tool:hover { border-color: var(--quiet); background: var(--panel-3); color: var(--text); }
+.tool[aria-pressed="true"] { border-color: var(--quiet); background: var(--panel-3); color: var(--text); }
+
+/* A segment: one border around its buttons. */
+.segment {
+  flex-shrink: 0;
+  display: inline-flex;
+  border: 1px solid var(--line-bright);
+  background: var(--panel);
+}
+.segment button {
+  border: 0;
+  border-left: 1px solid var(--line-bright);
+  background: none;
+  padding: 5px 11px;
+  font-weight: 600;
+  color: var(--quiet);
+  cursor: pointer;
+}
+.segment button:first-child { border-left: 0; }
+.segment button:hover { background: var(--panel-3); color: var(--text); }
+.segment button[aria-pressed="true"] { background: var(--accent-fill); color: var(--bg); }
+
+/* The switch of the ground: a light segment that does not compete with
+   the view tabs. */
+.ground button { padding: 5px 9px; font-weight: 500; }
+.ground button[aria-pressed="true"] { background: var(--accent-wash); color: var(--accent-strong); }

@@ -1,0 +1,99 @@
+// The box of a part (12b, "The box of a part", "The box of an outside
+// part", "The box of the open part and the frame"): its group, its shape,
+// its text in a foreignObject, and its title.
+
+// The text of a box of the level: the kind word with one chip for each
+// output, the label, the description or the facts, and the badges with
+// the count of the parts inside.
+function levelText(part, ending) {
+  const lines = [
+    element('div', 'l1', [
+      element('span', 'kind', kindWord(part)),
+      outputWords(part).map((word) => element('span', 'chip', word)),
+    ]),
+    element('div', 'label', part.label),
+  ];
+  if (isDataStore(part)) {
+    const facts = [];
+    storeFacts(part).forEach(([word, value], index) => {
+      if (index > 0) facts.push(' · ');
+      facts.push(`${word} `, element('code', null, value));
+    });
+    lines.push(element('div', 'summary', facts));
+    return lines;
+  }
+  if (part.description) {
+    lines.push(element('div', 'summary', withCode(part.description.summary)));
+  } else {
+    lines.push(element('div', 'summary none', 'no description in the code'));
+  }
+  lines.push(element('div', 'l4', [
+    element('span', 'badges', badgeWords(part).map((word) => element('span', 'badge', word))),
+    ending,
+  ]));
+  return lines;
+}
+
+// The text of an outside box: the kind word with the chip `outside`, and
+// the label.
+function outsideText(part) {
+  return [
+    element('div', 'l1', [
+      element('span', 'kind', kindWord(part)),
+      element('span', 'chip outside-word', 'outside'),
+    ]),
+    element('div', 'label', part.label),
+  ];
+}
+
+// The button `<n> inside ›`, which opens the part.
+function insideButton(count, open) {
+  const button = element('button', 'inside', [`${count} inside`, element('span', 'sign', '›')]);
+  button.type = 'button';
+  button.title = 'Open: show the parts inside';
+  button.addEventListener('click', (event) => {
+    event.stopPropagation();
+    open();
+  });
+  button.addEventListener('dblclick', (event) => event.stopPropagation());
+  return button;
+}
+
+// One box. `place` is its place; `look` says what it is:
+// { outside, openCount (the box of the open part), insideCount, open }.
+function boxGroup(place, part, look) {
+  const { width: w, height: h } = place;
+  const shape = shapeOf(part.kind, w, h);
+  const classes = ['box'];
+  if (look.outside) classes.push('outside');
+  if (isDataStore(part)) classes.push('store');
+  if (look.openCount !== null) classes.push('open-part');
+  let label = `${kindWord(part)} ${part.label}`;
+  if (look.openCount !== null) label += `, open, ${plural(look.openCount, 'part', 'parts')} inside`;
+  const group = svgElement('g', {
+    class: classes.join(' '),
+    transform: `translate(${place.x} ${place.y})`,
+    role: 'button',
+    tabindex: 0,
+    'aria-pressed': 'false',
+    'aria-label': label,
+    'data-part': part.name,
+  });
+  if (look.frame) group.appendChild(look.frame);
+  group.appendChild(svgElement('path', { class: 'shape', d: shape.path }));
+  if (shape.extra) group.appendChild(svgElement('path', { class: 'shape-extra', d: shape.extra }));
+  let ending = null;
+  if (look.openCount !== null) {
+    ending = element('span', 'count', plural(look.openCount, 'part', 'parts'));
+  } else if (look.insideCount > 0) {
+    ending = insideButton(look.insideCount, look.open);
+  }
+  const text = element('div', 'text', look.outside ? outsideText(part) : levelText(part, ending));
+  text.style.width = `${w}px`;
+  text.style.height = `${h}px`;
+  const holder = svgElement('foreignObject', { x: -6, y: -13, width: w + 12, height: h + 26 });
+  holder.appendChild(text);
+  group.appendChild(holder);
+  group.appendChild(svgElement('title', {}, `${kindWord(part)} ${part.label}`));
+  return group;
+}

@@ -110,6 +110,13 @@ impl<'a> History<'a> {
             .map_err(|error| of_git(&error))
     }
 
+    /// The author time of a commit, in seconds since 1970; none when git
+    /// does not give it.
+    #[must_use]
+    pub fn author_time(&self, commit: &str) -> Option<i64> {
+        self.git.author_time(self.top, commit).ok()
+    }
+
     /// The changes that are not committed (13a, "Now"), outside the map
     /// folder: the page says "includes changes that are not committed"
     /// when the list is not empty, and the ages read it.
