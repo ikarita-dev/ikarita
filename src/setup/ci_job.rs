@@ -192,8 +192,20 @@ pub fn raise_version(root: &Path, version: &str) -> io::Result<bool> {
         return Ok(false);
     }
     let text = String::from_utf8_lossy(&fs::read(&full)?).into_owned();
-    if text.split('\n').next() != Some(first_line().as_str()) {
+    let Some(changed) = raised_text(&text, version) else {
         return Ok(false);
+    };
+    write_file(root, &path, changed.as_bytes(), 0o644)?;
+    Ok(true)
+}
+
+/// The text of a CI job file with the value of the line of the version
+/// changed to the version (11c): None when the first line is not the
+/// first line of the tool, or when nothing changes.
+#[must_use]
+pub fn raised_text(text: &str, version: &str) -> Option<String> {
+    if text.split('\n').next() != Some(first_line().as_str()) {
+        return None;
     }
     let key = version_key();
     let changed: Vec<String> = text
@@ -204,9 +216,5 @@ pub fn raise_version(root: &Path, version: &str) -> io::Result<bool> {
         })
         .collect();
     let changed = changed.join("\n");
-    if changed == text {
-        return Ok(false);
-    }
-    write_file(root, &path, changed.as_bytes(), 0o644)?;
-    Ok(true)
+    (changed != text).then_some(changed)
 }

@@ -14,7 +14,7 @@ use super::{Git, GitError, failed, succeeded};
 impl Git {
     /// The variable of an index of the tool, or none for the index of the
     /// environment.
-    fn index_var(index: Option<&Path>) -> Vec<(&'static str, &OsStr)> {
+    pub(crate) fn index_var(index: Option<&Path>) -> Vec<(&'static str, &OsStr)> {
         index
             .map(|index| ("GIT_INDEX_FILE", index.as_os_str()))
             .into_iter()

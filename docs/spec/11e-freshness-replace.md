@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: replacing a commit"
 description: "Specifies how the hook replaces HEAD with a tree (D120, D160): the identities and the message copied from the commit object, the signature again with the same key, the check that the new commit differs only in its tree and its signature, the reflog message for an undo, and the git calls whose output the tool reads."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:18:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:24:58+09:00" }
 ---
 
 This file specifies the replacement of `HEAD` with a tree `T`. The steps
@@ -58,7 +58,11 @@ the same byte for byte:
    `ikarita: the map was added to the commit <short O>; it is now <short N>.`
 
 The commit was made in this run and exists in no other place, so the
-replacement changes no shared history.
+replacement changes no shared history. No other hook saw it: in
+`post-commit` and `post-merge` the hook script runs ikarita before the
+kept hook of the repository ([Freshness: the setup](/spec/11b-freshness-setup.md),
+"The order"), so a note, a tag or a push of the kept hook is of the
+replaced commit `N`.
 
 # The committer
 
@@ -145,6 +149,7 @@ before 2.34, which cannot sign with SSH.
 # Related
 
 - [Freshness: the hooks](/spec/11a-freshness-hooks.md)
+- [Freshness: the setup](/spec/11b-freshness-setup.md)
 - [Freshness: merges](/spec/11d-freshness-merges.md)
 - [The commands: JSON and messages](/spec/10d-commands-output.md)
 - [The tests, the CI and the release](/spec/16b-tests-release.md)

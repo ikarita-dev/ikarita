@@ -142,17 +142,4 @@ impl Git {
         let text = String::from_utf8_lossy(&finished.stdout);
         Ok(text.strip_suffix('\n').unwrap_or(&text).to_owned())
     }
-
-    /// `git add -- <path>`: one path outside the map folder that the hook
-    /// adds (the CI job file, 11c).
-    ///
-    /// # Errors
-    ///
-    /// `Failed` when the call fails.
-    pub fn add_one(&self, top: &Path, path: &str) -> Result<(), GitError> {
-        const COMMAND: &str = "git add";
-        let args = ["--literal-pathspecs", "add", "--", path];
-        succeeded(self.call(top, &args, COMMAND)?, COMMAND)?;
-        Ok(())
-    }
 }

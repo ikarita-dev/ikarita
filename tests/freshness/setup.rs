@@ -51,7 +51,7 @@ jobs:
     )
 }
 
-const JOB: &str = ".github/workflows/ikarita.yml";
+pub const JOB: &str = ".github/workflows/ikarita.yml";
 
 #[test]
 fn the_ci_job_file_of_a_rust_a_go_and_a_mixed_repository() {
@@ -142,7 +142,7 @@ fn the_first_map_in_ci_writes_the_job_and_no_hook() {
 }
 
 /// Writes the version of the README of the map.
-fn set_version(fresh: &Fresh, version: &str) {
+pub fn set_version(fresh: &Fresh, version: &str) {
     let readme = fresh.root().join("docs/ikarita/README.md");
     let text = fs::read_to_string(&readme).expect("README.md");
     let line = text
@@ -155,7 +155,7 @@ fn set_version(fresh: &Fresh, version: &str) {
 }
 
 /// The line of the version of the CI job file.
-fn job_version(text: &str) -> String {
+pub fn job_version(text: &str) -> String {
     line_with(text, "IKARITA_VERSION: \"").trim().to_owned()
 }
 

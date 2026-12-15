@@ -33,13 +33,19 @@ pub fn hooks_installed() -> Notice {
     }
 }
 
-/// The note `setup` of a kept hook (`hook-kept`, 11b).
+/// The note `setup` of a kept hook (`hook-kept`, 11b): it runs first,
+/// but after the tool in `post-commit` and `post-merge`.
 #[must_use]
 pub fn hook_kept(event: &str) -> Notice {
+    let when = if matches!(event, "post-commit" | "post-merge") {
+        format!("after {NAME}")
+    } else {
+        "first".to_owned()
+    };
     Notice {
         code: "setup",
         message: format!(
-            "kept the hook {event} that was there; it runs first, as before-{NAME}/{event}."
+            "kept the hook {event} that was there; it runs {when}, as before-{NAME}/{event}."
         ),
     }
 }
@@ -143,7 +149,7 @@ pub fn hook_failed(error: &ErrorMessage) -> Notice {
         code: "hook-failed",
         message: format!(
             "the map was not updated: {}. Run \"{NAME} map\" for the details, then commit.",
-            error.reason
+            no_period(&error.reason)
         ),
     }
 }
@@ -176,8 +182,31 @@ pub fn commit_not_replaced(commit: &str, reason: &str) -> Notice {
     Notice {
         code: "commit-not-replaced",
         message: format!(
-            "the commit {} has an old map: {reason}. Run \"{NAME} map\" and commit.",
-            short(commit)
+            "the commit {} has an old map: {}. Run \"{NAME} map\" and commit.",
+            short(commit),
+            no_period(reason)
         ),
     }
+}
+
+/// The warning `index-not-updated` (11a): the commit was replaced and has
+/// the map, but a later step on the real index failed; the repair resets
+/// the paths to the commit.
+#[must_use]
+pub fn index_not_updated(commit: &str, reason: &str, paths: &[String]) -> Notice {
+    Notice {
+        code: "index-not-updated",
+        message: format!(
+            "the commit {} has the map, but the index still has the old map: {}. Run \"git reset -q -- {}\".",
+            short(commit),
+            no_period(reason),
+            paths.join(" ")
+        ),
+    }
+}
+
+/// A reason with no final period (the message of git often has one), so
+/// that the template adds the only period.
+fn no_period(reason: &str) -> &str {
+    reason.strip_suffix('.').unwrap_or(reason)
 }

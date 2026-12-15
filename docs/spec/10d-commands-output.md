@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:18:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:24:58+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -142,7 +142,8 @@ replaced { old, new }              // full hashes; null when no commit was repla
   `action` `new`, `changed` or `deleted`, sorted by `path`; `[]` when it
   wrote nothing or stopped.
 - A failure of the hook is the item `hook-failed` (or
-  `commit-not-replaced`) of `warnings`, never the error object. The exit
+  `commit-not-replaced`, or `index-not-updated`) of `warnings`, never the
+  error object. The exit
   code stays 0 (D73).
 - `--json` can be at any place in the arguments; git never gives an
   argument `--json` to a hook, and the hook script never adds it.
@@ -262,10 +263,11 @@ always exits 0 (D73; [Freshness: the hooks](/spec/11a-freshness-hooks.md)).
 
 | Code | Kind | When | Text |
 | --- | --- | --- | --- |
-| `hook-failed` | warning | the hook cannot make or write the map: each error of this file that `map` gives in that case | `ikarita: the map was not updated: <reason>. Run "ikarita map" for the details, then commit.` `<reason>` is the reason of that error; for `tool-older`: `the map was made by ikarita <map version>, and this is ikarita <tool version>`; for `version-unreadable`: `the version in docs/ikarita/README.md cannot be read exactly: <places>`; for `map-folder-blocked`: its text up to the first `.` |
+| `hook-failed` | warning | the hook cannot make or write the map: each error of this file that `map` gives in that case | `ikarita: the map was not updated: <reason>. Run "ikarita map" for the details, then commit.` `<reason>` is the reason of that error; for `tool-older`: `the map was made by ikarita <map version>, and this is ikarita <tool version>`; for `version-unreadable`: `the version in docs/ikarita/README.md cannot be read exactly: <places>`; for `map-folder-blocked`: its text up to the first `.`. A final `.` of `<reason>` (the message of git often has one) is removed, so the line has one period |
 | `hook-no-tool` | warning | the hook script finds no `ikarita` (`11b`) | `ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.` |
 | `commit-replaced` | note | the hook replaced a commit (D120) | `ikarita: the map was added to the commit <short old>; it is now <short new>.` |
-| `commit-not-replaced` | warning | the replacement of a commit fails (D120) | `ikarita: the commit <short> has an old map: <reason>. Run "ikarita map" and commit.` `<reason>`: `it has an encoding header`, `HEAD changed during the hook`, `its author or committer cannot be copied exactly`, `it is signed with a key that is not the default key`, `it has a signature that is not OpenPGP or SSH`, `its signature cannot be read` (`11e`), or the reason of `git-failed` |
+| `commit-not-replaced` | warning | the replacement of a commit fails (D120) | `ikarita: the commit <short> has an old map: <reason>. Run "ikarita map" and commit.` `<reason>`: `it has an encoding header`, `HEAD changed during the hook`, `its author or committer cannot be copied exactly`, `it is signed with a key that is not the default key`, `it has a signature that is not OpenPGP or SSH`, `its signature cannot be read` (`11e`), or the reason of `git-failed`, with no final `.` |
+| `index-not-updated` | warning | the hook replaced the commit, then a step on the real index failed (`11a`, post-commit) | `ikarita: the commit <short new> has the map, but the index still has the old map: <reason>. Run "git reset -q -- <paths>".` `<reason>` is the reason of `git-failed`, with no final `.`; `<paths>` is `docs/ikarita`, and also `.github/workflows/ikarita.yml` when the hook raised the version |
 
 ## The messages of open
 

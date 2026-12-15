@@ -1,0 +1,77 @@
+---
+type: Part
+title: "module ikarita::history"
+description: "The change view as a library (13a, 13b): what `open` and `share` read from the git history."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita`](../ikarita.md) › module `ikarita::history`
+
+# module `ikarita::history`
+
+- Kind: module
+- Code: [`src/history.rs`](../../../../src/history.rs)
+
+## What it does
+
+> The change view as a library (13a, 13b): what `open` and `share` read
+> from the git history. `History` holds git, the root of the worktree
+> and the common git folder, and gives:
+>
+> - `uncommitted`: the changes that are not committed (13a, "Now");
+> - `compared_point`: `--since`, else the default rule (13a);
+> - `record_look`: the one function that records a look (13a);
+> - `old_map`: the map of the compared commit, from its exported tree or
+>   from the cache (13a);
+> - `ages`: the age of each description (13b);
+> - `remove_old_folders`: the cleanup of the temporary folders (13a).
+>
+> `open` reads the history only through this module; `map`, `check` and
+> the hook never read it (D69).
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 2 relations of parts inside · [`src/history.rs:28`](../../../../src/history.rs#L28)
+- [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, and 5 relations of parts inside · [`src/history.rs:29`](../../../../src/history.rs#L29)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 5 relations of parts inside · [`src/history.rs:30`](../../../../src/history.rs#L30)
+- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/history/old_map.rs:17`](../../../../src/history/old_map.rs#L17)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line, and 2 relations of parts inside · [`src/history.rs:32`](../../../../src/history.rs#L32)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`src/history.rs:33`](../../../../src/history.rs#L33)
+- [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/history.rs:34`](../../../../src/history.rs#L34)
+
+Indirect: 12 more parts, through the parts above.
+
+## Used by
+
+None at this level.
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This level has 6 parts inside, 6 related parts outside and 24 relations.
+
+This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita::history::ages`](history/ages.md) · The age of each description (13b): when the description of a part last changed, and how many commits changed the part after that; the words of the card, and the data of a snapshot. · uses 5, used by 0
+- [module `ikarita::history::point`](history/point.md) · The compared point (13a, "The compared point"): the default rule, `--since`, the words that the page shows, and the value `Compared` of a snapshot (14a). · uses 5, used by 0
+
+### Row 2
+
+- [module `ikarita::history::map_cache`](history/map_cache.md) · The cache of the map of a commit (13a, "The cache"): `<common>/<name>/cache/<tool version>/<commit>.json`, read only when it is valid and of this version, written with a rename, at most 50 files. · uses 4, used by 2
+
+### Row 3
+
+- [module `ikarita::history::looks`](history/looks.md) · The looks (13a, "The looks"): the file `<common>/<name>/looks`, which all worktrees of a clone share, its format, and the one function that records a look under a lock, so that two runs at the same time lose no look and never break the file. · uses 3, used by 2
+- [module `ikarita::history::old_map`](history/old_map.md) · The map of the compared point (13a, "The map of the compared point"): the export of the tree of the commit to a temporary folder, the readers of this tool on it, and the cache; and the cleanup of the temporary folders that a stopped process left. · uses 7, used by 1
+- [module `ikarita::history::time`](history/time.md) · The times of the change view: seconds since 1970 in UTC, written as `YYYY-MM-DDTHH:MM:SSZ`, and the calendar date `YYYY-MM-DD` (13a, 13b, D141). · uses 0, used by 3
