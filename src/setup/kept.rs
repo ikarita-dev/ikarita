@@ -13,6 +13,7 @@ use std::path::{Component, Path, PathBuf};
 
 use ikarita_model::NAME;
 
+use super::manager::read_file;
 use crate::messages::EVENTS;
 
 /// The folder of the kept hooks, in the folder of the hooks.
@@ -102,14 +103,29 @@ fn same(target: &Path, from: &Path, new_link: Option<&Path>) -> bool {
     };
     match new_link {
         Some(link) => t_meta.is_symlink() && fs::read_link(target).ok().as_deref() == Some(link),
+        // A file over the limit of the read is never the same.
         None => {
             t_meta.is_file()
                 && f_meta.is_file()
-                && fs::read(target)
-                    .ok()
-                    .is_some_and(|bytes| fs::read(from).ok() == Some(bytes))
+                && read_file(target).is_some_and(|bytes| read_file(from) == Some(bytes))
         }
     }
+}
+
+/// Moves the kept hook of the event to `<event>.<n>`, the first free `n`
+/// from 1, which does not run. Gives its new path.
+///
+/// # Errors
+///
+/// The error of the system.
+pub fn set_aside(hooks: &Path, event: &str) -> io::Result<PathBuf> {
+    let folder = kept_folder(hooks);
+    let free = (1u32..)
+        .map(|n| folder.join(format!("{event}.{n}")))
+        .find(|path| fs::symlink_metadata(path).is_err())
+        .unwrap_or_else(|| folder.join(event));
+    fs::rename(folder.join(event), &free)?;
+    Ok(free)
 }
 
 /// Moves the hook at `from` (an entry of the folder of the hooks) to the
@@ -139,12 +155,7 @@ pub fn keep(hooks: &Path, from: &Path, event: &str) -> io::Result<(Kept, Option<
     let exists = fs::symlink_metadata(&target).is_ok();
     let is_same = exists && same(&target, from, new_link.as_deref());
     if exists && !is_same {
-        let free = (1u32..)
-            .map(|n| folder.join(format!("{event}.{n}")))
-            .find(|path| fs::symlink_metadata(path).is_err())
-            .unwrap_or_else(|| folder.join(event));
-        fs::rename(&target, &free)?;
-        older = Some(free);
+        older = Some(set_aside(hooks, event)?);
     }
     if is_same {
         // The kept place holds this hook already.

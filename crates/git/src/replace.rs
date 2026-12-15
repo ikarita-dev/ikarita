@@ -1,12 +1,22 @@
-//! The replacement of `HEAD` with a tree (11a, "Replacing HEAD with a
-//! tree"; D120): the same parents, the same message byte for byte, the
-//! same author, and a signature again when the commit had one. It uses
-//! plumbing, so that no other hook runs.
+//! The replacement of `HEAD` with a tree (11e; D120, D160): the same
+//! parents, the same message byte for byte, the same author and
+//! committer, and a signature again with the same key when the commit had
+//! one. The new commit differs from the old one only in its tree and its
+//! signature. It uses plumbing, so that no other hook runs.
 
-use std::ffi::{OsStr, OsString};
+mod object;
+mod signature;
+#[cfg(test)]
+mod signing_tests;
+#[cfg(test)]
+mod tests;
+
+use std::ffi::OsStr;
 use std::fs;
-use std::os::unix::ffi::OsStringExt;
 use std::path::Path;
+
+use object::{Identity, Object};
+use signature::{Signer, Unknown, signer};
 
 use super::temp::write_error;
 use super::{Git, GitError, failed, succeeded};
@@ -26,6 +36,11 @@ pub enum ReplaceError {
     /// `parent`, `author`, `committer` and `gpgsig…`. `old` is the commit,
     /// `name` the first such header.
     Header { old: String, name: String },
+    /// The new commit would differ from `old` in more than its tree and
+    /// its signature (11e): `reason` is the text of the warning
+    /// `commit-not-replaced`, for example `it is signed with a key that is
+    /// not the default key`.
+    Refused { old: String, reason: String },
     /// `HEAD` is no longer the commit that the hook read.
     Moved { old: String },
     /// A git call failed; `old` is the commit, when the tool read it.
@@ -35,10 +50,18 @@ pub enum ReplaceError {
     },
 }
 
+/// The reasons of `Refused`.
+const OTHER_KEY: &str = "it is signed with a key that is not the default key";
+const OTHER_KIND: &str = "it has a signature that is not OpenPGP or SSH";
+const UNREADABLE: &str = "its signature cannot be read";
+const NOT_COPIED: &str = "its author or committer cannot be copied exactly";
+
 impl Git {
     /// Replaces `HEAD` with a commit of the tree, and gives the old and
     /// the new commit; `None` when the tree of `HEAD` is already the tree.
-    /// `reflog` is the message of the entry of the reflog.
+    /// `reflog` is the start of the message of the entry of the reflog;
+    /// the tool adds the old commit and the commit to reset to for an
+    /// undo (11e).
     ///
     /// # Errors
     ///
@@ -58,6 +81,10 @@ impl Git {
             old: Some(old.clone()),
             error,
         };
+        let refused = |reason: &str| ReplaceError::Refused {
+            old: old.clone(),
+            reason: reason.to_owned(),
+        };
         if self
             .revision(top, "HEAD^{tree}")
             .map_err(with_old)?
@@ -67,51 +94,46 @@ impl Git {
             return Ok(None);
         }
         let raw = self.commit_bytes(top, &old).map_err(with_old)?;
-        let (headers, message) = match raw.windows(2).position(|pair| pair == b"\n\n") {
-            Some(at) => (&raw[..at], &raw[at + 2..]),
-            None => (&raw[..], &b""[..]),
-        };
-        let header = |name: &[u8]| {
-            headers
-                .split(|byte| *byte == b'\n')
-                .any(|line| line.starts_with(name))
-        };
-        if let Some(name) = other_header(headers) {
+        let commit = Object::parse(&raw);
+        if let Some(name) = commit.other_header() {
             return Err(ReplaceError::Header { old, name });
         }
+        let author = commit
+            .identity(b"author")
+            .ok_or_else(|| refused(NOT_COPIED))?;
+        let committer = commit
+            .identity(b"committer")
+            .ok_or_else(|| refused(NOT_COPIED))?;
+        let signed = match commit.signature() {
+            Some(bytes) => Some(signer(&bytes).map_err(|unknown| refused(reason(unknown)))?),
+            None => None,
+        };
         let parents = self.head_parents(top).map_err(with_old)?;
-        let author = self.author(top).map_err(with_old)?;
-        let folder = self.temp_folder(top).map_err(with_old)?;
-        let file = folder.path().join("message");
-        fs::write(&file, message).map_err(|error| with_old(write_error(&file, &error)))?;
-        let file = file.display().to_string();
-        let mut args = vec!["commit-tree", tree];
-        for parent in &parents {
-            args.extend(["-p", parent.as_str()]);
-        }
-        args.extend(["-F", file.as_str()]);
-        if header(b"gpgsig") {
-            args.push("-S");
-        }
-        let more: Vec<(&str, &OsStr)> = ["GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_AUTHOR_DATE"]
-            .into_iter()
-            .zip(author.iter().map(OsString::as_os_str))
-            .collect();
-        const COMMAND: &str = "git commit-tree";
-        let finished = self
-            .call_with(top, &args, COMMAND, &more, None)
-            .and_then(|finished| succeeded(finished, COMMAND))
+        let new = self
+            .commit_tree(
+                top,
+                tree,
+                &parents,
+                commit.message,
+                signed.as_ref(),
+                [&author, &committer],
+            )
             .map_err(with_old)?;
-        let new = String::from_utf8_lossy(&finished.stdout).trim().to_owned();
+        let made = self.commit_bytes(top, &new).map_err(with_old)?;
+        let made = Object::parse(&made);
+        if made.without_tree_and_signature() != commit.without_tree_and_signature() {
+            return Err(refused(NOT_COPIED));
+        }
+        let again = made.signature().map(|bytes| signer(&bytes));
+        match (&signed, again) {
+            (None, None) => {}
+            (Some(old_key), Some(Ok(new_key))) if old_key.same_key(&new_key) => {}
+            (None, Some(_)) | (Some(_), None) => return Err(refused(NOT_COPIED)),
+            (Some(_), Some(_)) => return Err(refused(OTHER_KEY)),
+        }
+        let message = reflog_message(reflog, &old, parents.first());
         const UPDATE: &str = "git update-ref";
-        let args = [
-            "update-ref",
-            "-m",
-            reflog,
-            "HEAD",
-            new.as_str(),
-            old.as_str(),
-        ];
+        let args = ["update-ref", "-m", &message, "HEAD", &new, &old];
         let finished = self.call(top, &args, UPDATE).map_err(with_old)?;
         if !finished.success() {
             if self.revision(top, "HEAD").map_err(with_old)?.as_deref() != Some(old.as_str()) {
@@ -122,66 +144,75 @@ impl Git {
         Ok(Some(Replaced { old, new }))
     }
 
+    /// `git commit-tree`: the tree, the parents, the message from a file,
+    /// the author and the committer of the old commit, and `-S<key>`,
+    /// `-S` or `--no-gpg-sign` (`commit.gpgSign` must not sign a commit
+    /// that had no signature). Gives the new commit.
+    fn commit_tree(
+        &self,
+        top: &Path,
+        tree: &str,
+        parents: &[String],
+        message: &[u8],
+        signed: Option<&Signer>,
+        [author, committer]: [&Identity; 2],
+    ) -> Result<String, GitError> {
+        let folder = self.temp_folder(top)?;
+        let file = folder.path().join("message");
+        fs::write(&file, message).map_err(|error| write_error(&file, &error))?;
+        let file = file.display().to_string();
+        let sign = match signed {
+            Some(key) => key.key_argument().unwrap_or_else(|| "-S".to_owned()),
+            None => "--no-gpg-sign".to_owned(),
+        };
+        let mut args = vec!["commit-tree", tree];
+        for parent in parents {
+            args.extend(["-p", parent.as_str()]);
+        }
+        args.extend(["-F", file.as_str(), sign.as_str()]);
+        let more: [(&str, &OsStr); 6] = [
+            ("GIT_AUTHOR_NAME", &author.name),
+            ("GIT_AUTHOR_EMAIL", &author.email),
+            ("GIT_AUTHOR_DATE", &author.date),
+            ("GIT_COMMITTER_NAME", &committer.name),
+            ("GIT_COMMITTER_EMAIL", &committer.email),
+            ("GIT_COMMITTER_DATE", &committer.date),
+        ];
+        const COMMAND: &str = "git commit-tree";
+        let finished = self.call_with(top, &args, COMMAND, &more, None)?;
+        let finished = succeeded(finished, COMMAND)?;
+        Ok(String::from_utf8_lossy(&finished.stdout).trim().to_owned())
+    }
+
     /// The bytes of a commit object (`git cat-file commit <commit>`).
     fn commit_bytes(&self, top: &Path, commit: &str) -> Result<Vec<u8>, GitError> {
         const COMMAND: &str = "git cat-file";
         let args = ["cat-file", "commit", commit];
         Ok(succeeded(self.call(top, &args, COMMAND)?, COMMAND)?.stdout)
     }
+}
 
-    /// The name, the e-mail and the date of the author of `HEAD`:
-    /// `git log -1 --format=%an%x00%ae%x00%ad --date=raw HEAD`.
-    /// The bytes stay as they are, so a name that is not UTF-8 is kept.
-    fn author(&self, top: &Path) -> Result<Vec<OsString>, GitError> {
-        const COMMAND: &str = "git log";
-        let args = [
-            "log",
-            "-1",
-            "--format=%an%x00%ae%x00%ad",
-            "--date=raw",
-            "HEAD",
-        ];
-        let finished = succeeded(self.call(top, &args, COMMAND)?, COMMAND)?;
-        let mut bytes = finished.stdout;
-        if bytes.last() == Some(&b'\n') {
-            bytes.pop();
-        }
-        let fields: Vec<OsString> = bytes
-            .split(|byte| *byte == 0)
-            .map(|field| OsString::from_vec(field.to_vec()))
-            .collect();
-        if fields.len() == 3 {
-            Ok(fields)
-        } else {
-            Err(GitError::Failed {
-                command: COMMAND.to_owned(),
-                message: "its output has no author".to_owned(),
-                details: Vec::new(),
-            })
-        }
+/// The reason of a signature whose key is not known.
+fn reason(unknown: Unknown) -> &'static str {
+    match unknown {
+        Unknown::OtherKind => OTHER_KIND,
+        Unknown::Unreadable => UNREADABLE,
     }
 }
 
-/// The name of the first header that the replacement would lose: each
-/// header other than `tree`, `parent`, `author`, `committer` and those
-/// that start with `gpgsig`. A line that starts with a space goes on with
-/// the header above it.
-fn other_header(headers: &[u8]) -> Option<String> {
-    headers
-        .split(|byte| *byte == b'\n')
-        .filter(|line| !line.is_empty() && !line.starts_with(b" "))
-        .map(|line| {
-            let end = line
-                .iter()
-                .position(|byte| *byte == b' ')
-                .unwrap_or(line.len());
-            &line[..end]
-        })
-        .find(|name| {
-            !matches!(*name, b"tree" | b"parent" | b"author" | b"committer")
-                && !name.starts_with(b"gpgsig")
-        })
-        .map(|name| String::from_utf8_lossy(name).into_owned())
+/// The message of the entry of the reflog (11e): `HEAD@{1}` is then the
+/// replaced commit, so the message names it and the commit before it,
+/// which undoes the merge, the cherry-pick or the revert.
+fn reflog_message(start: &str, old: &str, parent: Option<&String>) -> String {
+    let short = |hash: &str| hash.get(..12).unwrap_or(hash).to_owned();
+    match parent {
+        Some(parent) => format!(
+            "{start} {}; to undo the commit, reset to {}",
+            short(old),
+            short(parent)
+        ),
+        None => format!("{start} {}", short(old)),
+    }
 }
 
 fn missing_head() -> GitError {

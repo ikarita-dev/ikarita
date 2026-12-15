@@ -121,30 +121,25 @@ impl Git {
     }
 
     /// The subject of the last entry of the reflog of `HEAD`
-    /// (`git reflog -1 --format=%gs HEAD`), for example
-    /// `cherry-pick: <subject>`; empty when there is none.
+    /// (`git reflog -1 --no-show-signature --format=%gs HEAD`), for
+    /// example `cherry-pick: <subject>`; empty when there is none. With
+    /// `--no-show-signature`, `log.showSignature` writes no text before
+    /// the subject (11e).
     ///
     /// # Errors
     ///
     /// `Failed` when the call fails.
     pub fn reflog_subject(&self, top: &Path) -> Result<String, GitError> {
         const COMMAND: &str = "git reflog";
-        let args = ["reflog", "-1", "--format=%gs", "HEAD"];
+        let args = [
+            "reflog",
+            "-1",
+            "--no-show-signature",
+            "--format=%gs",
+            "HEAD",
+        ];
         let finished = succeeded(self.call(top, &args, COMMAND)?, COMMAND)?;
         let text = String::from_utf8_lossy(&finished.stdout);
         Ok(text.strip_suffix('\n').unwrap_or(&text).to_owned())
-    }
-
-    /// `git add -- <path>`: one path outside the map folder that the hook
-    /// adds (the CI job file, 11c).
-    ///
-    /// # Errors
-    ///
-    /// `Failed` when the call fails.
-    pub fn add_one(&self, top: &Path, path: &str) -> Result<(), GitError> {
-        const COMMAND: &str = "git add";
-        let args = ["--literal-pathspecs", "add", "--", path];
-        succeeded(self.call(top, &args, COMMAND)?, COMMAND)?;
-        Ok(())
     }
 }

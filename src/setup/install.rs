@@ -1,16 +1,19 @@
 //! Installing the hooks and the merge setting (11b, "Installing the
-//! hooks"). With `core.hooksPath` the tool writes nothing (D121). A hook
+//! hooks"). With `core.hooksPath` the tool writes nothing (D121). The
+//! script of a known hook manager stays (see `manager`). Another hook
 //! that the tool did not write is kept as `before-<name>/<event>` (see
-//! `kept`), never deleted. With `--dry-run` it only says what it would do.
+//! `kept`), never deleted. One installation at a time (see `lock`). With
+//! `--dry-run` it only says what it would do.
 
 use std::fs;
 use std::path::{Path, PathBuf};
 
 use ikarita_model::NAME;
 
-use super::kept::{old_place, write_with_kept};
+use super::kept::{set_aside, write_with_kept};
+use super::lock::{lock_path, take};
+use super::plan::{Step, plan, program};
 use super::safe_write::replace_in;
-use super::script::{is_script, script};
 use crate::commands::SetupAction;
 use crate::messages::{
     EVENTS, hook_kept, hook_kept_older, hooks_installed, hooks_not_installed, merge_driver_set,
@@ -18,25 +21,6 @@ use crate::messages::{
 };
 use crate::output::Output;
 use crate::repository::Repository;
-
-/// What the installation does with the file of one event.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Step {
-    /// The script of the tool is there with the same bytes.
-    Nothing,
-    /// Write the script (no file, or an older script of the tool).
-    Write,
-    /// Rename the hook of the repository, then write the script.
-    Keep,
-}
-
-/// The absolute path of the binary that runs, for the script (11b). With
-/// no path, the script has an empty path, and only `PATH` finds the tool.
-fn program() -> PathBuf {
-    std::env::current_exe()
-        .and_then(fs::canonicalize)
-        .unwrap_or_default()
-}
 
 /// The path of a file of the hooks for a message: from the root when it
 /// is inside the worktree, else absolute (10a).
@@ -67,52 +51,75 @@ pub fn install(repository: &Repository, output: &mut Output, dry_run: bool) -> V
             return actions;
         }
     }
+    // The lock is held to the end of the installation (11b).
+    let _lock = if dry_run {
+        None
+    } else {
+        let path = match git.common_dir(root) {
+            Ok(common) => lock_path(&common),
+            Err(error) => {
+                warn(output, "git rev-parse", &error.to_string());
+                return actions;
+            }
+        };
+        match take(&path) {
+            Ok(Some(lock)) => Some(lock),
+            Ok(None) => {
+                let message = format!("another run of {NAME} holds this lock");
+                warn(output, &shown_path(root, &path), &message);
+                return actions;
+            }
+            Err(error) => {
+                warn(output, &shown_path(root, &path), &system_message(&error));
+                return actions;
+            }
+        }
+    };
     let Some(folder) = hooks_folder(repository, output, dry_run) else {
         return actions;
     };
     let program = program();
-    let mut steps = Vec::new();
-    for event in EVENTS {
-        let text = script(event, &program);
-        let file = folder.join(event);
-        let step = match fs::symlink_metadata(&file) {
-            Err(_) => Step::Write,
-            Ok(meta) if meta.is_file() => match fs::read(&file) {
-                Ok(bytes) if bytes == text => Step::Nothing,
-                Ok(bytes) if is_script(&bytes) => Step::Write,
-                _ => Step::Keep,
-            },
-            Ok(_) => Step::Keep,
-        };
-        // A hook that an earlier version kept as `<event>.before-<name>`.
-        let old = old_place(&folder, event);
-        let migrate = fs::symlink_metadata(&old).is_ok();
-        let step = if migrate && step == Step::Nothing {
-            Step::Write
-        } else {
-            step
-        };
-        steps.push((event, step, migrate, text, file));
-    }
     let mut installed = false;
     let mut kept = Vec::new();
     let mut older = Vec::new();
-    for (event, step, migrate, text, file) in &steps {
-        if *step == Step::Nothing {
-            continue;
-        }
-        if !dry_run {
-            match write_hook(&folder, file, event, text, *migrate, *step == Step::Keep) {
-                Ok(moved) => older.extend(moved.into_iter().map(|path| (*event, path))),
-                Err(error) => {
-                    warn(output, &shown_path(root, file), &system_message(&error));
-                    continue;
+    let mut older_planned = 0;
+    for planned in EVENTS.map(|event| plan(&folder, event, &program)) {
+        let event = planned.event;
+        match planned.step {
+            Step::Nothing | Step::Manager(false) => continue,
+            Step::Manager(true) if dry_run => older_planned += 1,
+            Step::Manager(true) => match set_aside(&folder, event) {
+                Ok(path) => older.push((event, path)),
+                Err(error) => warn(
+                    output,
+                    &shown_path(root, &planned.file),
+                    &system_message(&error),
+                ),
+            },
+            Step::Write | Step::Keep => {
+                let keep_it = planned.step == Step::Keep;
+                if !dry_run {
+                    let file = &planned.file;
+                    match write_hook(
+                        &folder,
+                        file,
+                        event,
+                        &planned.text,
+                        planned.migrate,
+                        keep_it,
+                    ) {
+                        Ok(moved) => older.extend(moved.into_iter().map(|path| (event, path))),
+                        Err(error) => {
+                            warn(output, &shown_path(root, file), &system_message(&error));
+                            continue;
+                        }
+                    }
+                }
+                installed = true;
+                if keep_it || planned.migrate {
+                    kept.push(event);
                 }
             }
-        }
-        installed = true;
-        if *step == Step::Keep || *migrate {
-            kept.push(*event);
         }
     }
     let done = !dry_run;
@@ -130,6 +137,9 @@ pub fn install(repository: &Repository, output: &mut Output, dry_run: bool) -> V
     }
     for (event, path) in older {
         output.note(hook_kept_older(event, &shown_path(root, &path)));
+        actions.push(action("hook-kept-older", done));
+    }
+    for _ in 0..older_planned {
         actions.push(action("hook-kept-older", done));
     }
     if merge_setting(repository, output, dry_run) {

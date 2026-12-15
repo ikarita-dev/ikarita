@@ -31,9 +31,15 @@ fn one_cherry_pick_is_replaced() {
     assert!(fresh.right("HEAD"));
     assert_eq!(fresh.status(), "");
     assert_eq!(fresh.git(&["log", "-1", "--format=%s"]), "alpha\n");
+    // The reflog names the replaced commit and the commit that undoes
+    // the pick (11e).
     assert_eq!(
         fresh.git(&["reflog", "-1", "--format=%gs"]),
-        "ikarita: add the map to the commit\n"
+        format!(
+            "ikarita: add the map to the commit {}; to undo the commit, reset to {}\n",
+            &fresh.rev("HEAD@{1}")[..12],
+            &fresh.rev("HEAD@{2}")[..12]
+        )
     );
 }
 
