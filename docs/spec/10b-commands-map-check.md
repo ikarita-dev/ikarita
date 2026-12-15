@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:31:54+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -65,9 +65,14 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
    `new` (no file at its path), `changed` (other bytes) or `unchanged`;
    each file of ikarita that is not a map file is `deleted` (also a hard
    link to a map file), except an **alias**: a path that differs from a
-   map file only in the letter case of its name, when the listing of
-   their folder lacks the exact name of one of them (on a disk that
-   ignores the case, `Readme.md` is `README.md`). An alias is never
+   map file only in the letter case of its name, when both are one entry
+   on the disk (the same device and inode; when neither is on the disk,
+   when the disk ignores the case, as for a gitlink in step 1 of `09a`)
+   and the listing of their folder lacks the exact name of one of them
+   (on a disk that ignores the case, `Readme.md` is `README.md`). On a
+   disk that keeps the case, `Readme.md` is a stale file, also when
+   `README.md` is not on the disk yet, and so is a hard link under
+   another case. An alias is never
    deleted; `map` and `check` give the warning `map-file-case` for it,
    with the `git mv -f` that repairs the index. The checks 1
    and 2 of the safety rule of `09a` stop the command with

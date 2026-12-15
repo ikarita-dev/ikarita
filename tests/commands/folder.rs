@@ -191,6 +191,58 @@ fn a_map_file_under_another_letter_case() {
     );
 }
 
+/// On a disk that keeps the letter case, `Readme.md` in the index is
+/// another file than `README.md` of the map, also when `README.md` is not
+/// on the disk yet: no warning `map-file-case`, and `map` deletes
+/// `Readme.md` as a stale file and writes `README.md` (10b step 5).
+#[test]
+fn a_map_file_under_another_letter_case_on_a_disk_that_keeps_it() {
+    let repo = mapped();
+    if repo.root.join("docs/ikarita/readme.md").is_file() {
+        super::harness::note("this disk ignores the letter case");
+        return;
+    }
+    let readme = repo.read("docs/ikarita/README.md");
+    repo.git(&["mv", "docs/ikarita/README.md", "docs/ikarita/Readme.md"]);
+    repo.commit_all();
+    let ran = repo.run(&["check"]);
+    assert_eq!(ran.code, Some(1), "{}", ran.stdout);
+    assert_eq!(ran.stderr, "");
+    let ran = repo.run(&["map"]);
+    assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), ""));
+    assert!(
+        ran.stdout.contains("deleted   docs/ikarita/Readme.md\n"),
+        "{}",
+        ran.stdout
+    );
+    assert!(!repo.root.join("docs/ikarita/Readme.md").exists());
+    assert_eq!(repo.read("docs/ikarita/README.md"), readme);
+    repo.commit_all();
+    let ran = repo.run(&["check"]);
+    assert_eq!(
+        (ran.code, ran.stderr.as_str()),
+        (Some(0), ""),
+        "{}",
+        ran.stdout
+    );
+    // A hard link under another letter case is one entry with two names
+    // in the listing: a stale file, not an alias.
+    fs::hard_link(
+        repo.root.join("docs/ikarita/README.md"),
+        repo.root.join("docs/ikarita/Readme.md"),
+    )
+    .expect("a hard link");
+    repo.commit_all();
+    let ran = repo.run(&["map"]);
+    assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), ""));
+    assert!(
+        ran.stdout.starts_with("deleted   docs/ikarita/Readme.md\n"),
+        "{}",
+        ran.stdout
+    );
+    assert_eq!(repo.read("docs/ikarita/README.md"), readme);
+}
+
 /// A hard link to a map file under another name is a stale file: `map`
 /// deletes it, and the map file stays (on each system).
 #[test]

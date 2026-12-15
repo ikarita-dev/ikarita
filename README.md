@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha: map and check are published; the hooks, the skill and the interactive page come in 0.1.0-alpha.2."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:31:54+09:00" }
 ---
 
 # ikarita
@@ -117,10 +117,13 @@ remove `docs/ikarita/` and `.github/workflows/ikarita.yml` in a commit.
 
 This alpha has these known limits:
 
-- On macOS, a hostile repository can make ikarita use some gigabytes of
-  memory.
-- A hostile Rust file with very many different paths makes the memory of
-  the Rust reader grow with the size of the file.
+- The Rust and Go readers parse in a child process. On macOS this child
+  has no memory limit, because macOS does not enforce one: a hostile
+  file can make it use some hundreds of megabytes. The child gives its
+  memory back when it ends.
+- The Rust reader keeps at most 10 000 different paths of one file.
+  Over this budget, the map does not show all the relations of that file
+  and says so. The largest real file that we measured has about 3 000.
 - The Rust reader does not read a file with one very large function:
   about 20 000 match arms or items inside the function, or about 6 666
   `else if` branches. The function does not need to be deeply nested.

@@ -13,7 +13,7 @@ use crate::messages::Blocked;
 
 mod same_folder;
 
-use same_folder::{inside, same_folder};
+use same_folder::{inside, same_entry, same_folder};
 
 /// What `map` does with one file.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -58,10 +58,12 @@ pub struct Plan {
 /// The files of the tree (`listed`) that are a map file (`map_paths`,
 /// from the root) with other letter case on a disk that ignores the
 /// letter case (10b, step 5), with that map file. A path is such an alias
-/// when it differs from the map file only in the case of its name, and
-/// the listing of their folder does not have the exact name of one of
-/// them: on such a disk the two names are one entry. On a disk that
-/// keeps the case, both names are in the listing, and they are two files.
+/// when it differs from the map file only in the case of its name, both
+/// are one entry on the disk (`same_entry`), and the listing of their
+/// folder does not have the exact name of one of them. On a disk that
+/// keeps the case, they are two files, also when the map file is not on
+/// the disk yet, and a hard link under another case has both names in
+/// the listing.
 #[must_use]
 pub fn case_aliases(
     root: &Path,
@@ -94,7 +96,10 @@ pub fn case_aliases(
         let Some(map_path) = by_case.get(&file.path.to_lowercase()) else {
             continue;
         };
-        if **map_path != file.path && (!exact(&file.path) || !exact(map_path)) {
+        if **map_path != file.path
+            && same_entry(root, &file.path, map_path)
+            && (!exact(&file.path) || !exact(map_path))
+        {
             aliases.push((file.path.clone(), (*map_path).clone()));
         }
     }

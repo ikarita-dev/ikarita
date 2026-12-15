@@ -44,12 +44,12 @@ open question of the wayfinder map.
 * [Audit of milestone M3 (to slice 17b) — 2026-12-15](/audit/2026-12-15-m3-audit.md) - The findings of the audit of the work from dddfa11 to 513693a: step 16 and slices 17a and 17b of milestone M3, and a verification of the repairs of the audit of M2. Two major and four minor findings in M3, one new minor point in M2, each with its proof and a proposal for the fix.
 * [Verification of the repairs of the audit of M2 — 2026-12-15](/audit/2026-12-15-m2-verification.md) - An independent verification at commit f75eb68 of the repairs of findings 3, 9, 10, 11, 12, 18, 19 and 22 of the audit of milestone M2, and of the place checks: seven findings repaired, one partly repaired with a new major point (the line for the pre-commit framework cannot run), and three new minor ways for a wrong route to pass the place checks.
 
-## Open issues
+## Issues
 
-The known defects and limits that are not fixed yet, each with the milestone in which to settle it. Read them at the start of that milestone.
+The known defects and limits, each with the milestone in which it was settled. All five are closed; each is kept so that nobody opens it again.
 
-* [The parse in a child process (D156)](/issues/01-parse-in-a-child-process.md) - On macOS, a hostile repository still makes the tool use some gigabytes of memory. The owner decided (D156) that the readers parse in a child process before the share service is built. Settle it in milestone M4.
-* [Many different paths in a hostile file make the facts add up](/issues/02-many-paths-in-a-hostile-file.md) - A hostile Rust file with a very large number of different paths makes the reader keep one fact for each path, so the memory grows with the input. Settle it in milestone M4, with the parse in a child process.
+* [The parse in a child process (D156)](/issues/01-parse-in-a-child-process.md) - On macOS, a hostile repository made the tool use some gigabytes of memory. The readers now parse in a child process (D156, D163, ticket 22). Closed on 2026-12-15.
+* [Many different paths in a hostile file make the facts add up](/issues/02-many-paths-in-a-hostile-file.md) - A hostile Rust file with a very large number of different paths made the reader keep one fact for each path. Settled with option 3: a budget of paths for each file and the child process (D163, ticket 22). Closed on 2026-12-15.
 * [A very large flat function is refused](/issues/03-large-flat-function-is-refused.md) - The guard of the Rust reader refuses a file with about 20,000 match arms, 20,000 functions inside one function or 6,666 else-if branches, although it is not deeply nested. Accepted as a known limit (D165, option 1). Closed on 2026-12-16.
 * [A submodule at Docs in another letter case is not seen](/issues/04-submodule-docs-in-another-letter-case.md) - On a disk that ignores the letter case, a submodule at Docs that is not checked out did not block the map: ikarita map wrote into its folder. Fixed with option 2 (D165): the gitlinks are compared with the map folders by the folder on the disk. Closed on 2026-12-16.
 * [The error root-not-utf8 has no test on macOS](/issues/05-root-not-utf8-on-macos.md) - The test of a repository root whose name is not UTF-8 runs only on Linux. Closed with no work: macOS refuses such a name, and the code is the same on each system.
