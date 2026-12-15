@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:55:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:12:30+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -323,7 +323,16 @@ Usage: ikarita hook <event> [arguments of git] [--json]
 Events: pre-commit, pre-merge-commit, post-commit, post-merge.
 It always exits 0, so it never stops a commit. To write the map yourself,
 run "ikarita map".
+
+After a merge, a cherry-pick or a revert, the hook can replace the new
+commit with the same commit plus the map. To undo that merge or pick,
+reset to ORIG_HEAD (after a merge) or, right after it, to HEAD@{2}.
+HEAD@{1} is the replaced commit, not the commit before. The reflog entry
+names the commit to reset to.
 ```
+
+The last paragraph is the undo of [Freshness: replacing a commit](/spec/11e-freshness-replace.md),
+"The undo" (audit of M2, finding 11).
 
 # Decisions covered
 

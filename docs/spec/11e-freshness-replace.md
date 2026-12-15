@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: replacing a commit"
 description: "Specifies how the hook replaces HEAD with a tree (D120, D160): the identities and the message copied from the commit object, the signature again with the same key, the check that the new commit differs only in its tree and its signature, the reflog message for an undo, and the git calls whose output the tool reads."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:24:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:12:30+09:00" }
 ---
 
 This file specifies the replacement of `HEAD` with a tree `T`. The steps
@@ -54,6 +54,9 @@ the same byte for byte:
 7. `git update-ref -m "<message>" HEAD <N> <O>`, with the message of
    "The undo". The old value makes the change safe against a second
    process.
+   Note: after this step `HEAD@{1}` is `O`, not the commit before the
+   merge or the pick. To undo, a person resets to `ORIG_HEAD` (after a
+   merge) or, right after the replacement, to `HEAD@{2}` ("The undo").
 8. Print to standard error the note `commit-replaced` (D120):
    `ikarita: the map was added to the commit <short O>; it is now <short N>.`
 
@@ -120,6 +123,14 @@ parent `P`. `P` is the commit before the merge, the cherry-pick or the
 revert; right after the replacement it is also `HEAD@{2}`, and after a
 merge `ORIG_HEAD`. A commit with no parent gives the message up to
 `<O>`.
+
+The same advice is in the help of `hook` ([The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md)),
+in the crate README and in the skill ([The skill](/spec/15-skill.md)):
+to undo a merge, a cherry-pick or a revert that ikarita replaced, reset
+to `ORIG_HEAD` (after a merge) or, right after the replacement, to
+`HEAD@{2}`; never to `HEAD@{1}`. A single cherry-pick or revert sets no
+`ORIG_HEAD`, and a later commit or reset moves `HEAD@{2}`; the reflog
+message always names `P` (audit of M2, finding 11).
 
 # Tests
 
