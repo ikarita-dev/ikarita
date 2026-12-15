@@ -1,0 +1,77 @@
+// The privacy tests 1, 2 and 4 of 14a ("Tests") on the pages of `open
+// --out` of the release build: the snapshot and the whole page hold no
+// absolute path, no value of the user and the computer of the test, no
+// remote address and no author; the snapshot has its encoding. Test 3
+// (`share`) and the tests of 14d and 14e come with the share service (M4).
+
+const os = require('node:os');
+const fs = require('node:fs');
+const { test, expect } = require('@playwright/test');
+const { AUTHOR, USER } = require('../support/repo');
+const { pages, secrets, snapshot, snapshotText } = require('../support/page');
+
+// Each string value of a JSON value.
+function strings(value, out = []) {
+  if (typeof value === 'string') out.push(value);
+  else if (Array.isArray(value)) value.forEach((item) => strings(item, out));
+  else if (value && typeof value === 'object') Object.values(value).forEach((item) => strings(item, out));
+  return out;
+}
+
+// The texts that must never be in a page (14a, "What a snapshot must
+// never hold", 2 to 6).
+function forbidden() {
+  const { scratch, remote } = secrets();
+  const list = [scratch, os.homedir(), os.tmpdir(), '/Users/', '/home/', USER, AUTHOR.name, AUTHOR.email,
+    'example.invalid', 'secret', remote];
+  if (os.hostname().length >= 3) list.push(os.hostname());
+  return list;
+}
+
+for (const key of ['shop', 'fleet', 'shopGithub']) {
+  test(`the page ${key} holds nothing of the user, the computer, the remote or the author (14a, 1 and 2)`, () => {
+    const file = pages()[key];
+    const page = fs.readFileSync(file, 'utf8');
+    for (const text of forbidden()) expect(page.includes(text), `the page holds ${text}`).toBe(false);
+    // 1. No string of the snapshot is an absolute path.
+    for (const text of strings(snapshot(file))) {
+      expect(/^(\/|[A-Za-z]:[\\/])/.test(text), `an absolute path: ${text}`).toBe(false);
+    }
+  });
+}
+
+test('with a remote of GitHub, only the form of codeLinks names it (14a, 1)', () => {
+  const data = snapshot(pages().shopGithub);
+  expect(data.codeLinks.now).toMatch(/^https:\/\/github\.com\/example-org\/example-shop\/blob\/[0-9a-f]{40}\/$/);
+  expect(data.codeLinks.before).toMatch(/^https:\/\/github\.com\/example-org\/example-shop\/blob\/[0-9a-f]{40}\/$/);
+  const rest = JSON.stringify({ ...data, codeLinks: null });
+  for (const text of ['github.com', 'example-org', 'git@']) expect(rest.includes(text), text).toBe(false);
+});
+
+test('the snapshot inside the page has its encoding and its keys (14a, 4)', () => {
+  for (const key of ['shop', 'fleet']) {
+    const text = snapshotText(pages()[key]);
+    const data = JSON.parse(text);
+    // No space and no line end between the tokens; each `<` as `<`.
+    expect(JSON.stringify(data).replace(/</g, '\\u003c')).toBe(text);
+    expect(Object.keys(data)).toEqual(['snapshot', 'made', 'mode', 'repository', 'commit', 'uncommitted', 'start',
+      'homeOpen', 'now', 'compared', 'change', 'levels', 'ages', 'codeLinks']);
+    expect(data.mode).toBe('file');
+    let direct = 0;
+    for (const level of data.levels) {
+      expect(level.data.lines.length).toBe(level.places.lines.length);
+      level.data.lines.forEach((line, at) => {
+        expect(Object.keys(line).sort()).toEqual(['direct', 'exact', 'insideCount']);
+        const place = level.places.lines[at];
+        if (place.removed) {
+          expect(line.direct).toBeNull();
+        } else if (line.direct !== null) {
+          const relation = data.now.relations[line.direct];
+          expect([relation.from, relation.to]).toEqual([place.from, place.to]);
+          direct += 1;
+        }
+      });
+    }
+    expect(direct).toBeGreaterThan(0);
+  }
+});

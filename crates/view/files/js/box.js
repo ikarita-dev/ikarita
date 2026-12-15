@@ -63,6 +63,10 @@ function outsideText(part) {
 function insideButton(count, open) {
   const button = element('button', 'inside', [`${count} inside`, element('span', 'sign', '›')]);
   button.type = 'button';
+  // Not a stop of Tab: the box is the stop (12f, "The order of Tab"); the
+  // keyboard opens the part with the button `Open` of the card, or Enter
+  // in the tree.
+  button.tabIndex = -1;
   button.title = 'Open: show the parts inside';
   button.addEventListener('click', (event) => {
     event.stopPropagation();

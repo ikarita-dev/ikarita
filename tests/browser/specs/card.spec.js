@@ -1,0 +1,162 @@
+// The card (12e), the links to the code, Copy position (12f) and the page
+// of a local file (12g, "Other tests of the page").
+
+const fs = require('node:fs');
+const path = require('node:path');
+const { test, expect } = require('@playwright/test');
+const { NAME } = require('../support/repo');
+const { pages, snapshot, fileUrl, watch, open, shown, selectBox } = require('../support/page');
+
+const headings = (page) => page.locator('.card .card-heading').evaluateAll((nodes) => nodes.map((node) => node.firstChild.textContent));
+
+test('the card shows the selected part, opens it, grows and closes', async ({ page }) => {
+  const file = pages().shop;
+  const watched = await watch(page, file);
+  await open(page, file, '');
+  await selectBox(page, 'crate:shop-api');
+  const card = page.locator('.card');
+  await expect(card).toBeVisible();
+  await expect(card).toHaveAttribute('role', 'region');
+  await expect(card).toHaveAttribute('aria-label', 'Card of shop-api');
+  expect(await headings(page)).toEqual(['What it does', 'Tags', 'Entry points and pages', 'Code', 'Uses', 'Used by']);
+  await expect(card.locator('.stable-name code')).toHaveText('crate:shop-api');
+  // The focus stays on the box; the button of the size makes it large.
+  expect(await page.evaluate(() => document.activeElement.dataset.part)).toBe('crate:shop-api');
+  await card.locator('.card-size').click();
+  await expect(card).toHaveClass(/large/);
+  await expect(card.locator('.card-size')).toHaveAttribute('aria-label', 'Make the card smaller');
+  await card.locator('.card-size').click();
+  await card.getByRole('button', { name: /^Open · \d+ parts inside$/ }).click();
+  expect(await shown(page)).toMatchObject({ open: 'crate:shop-api', sel: null, hash: 'open=crate:shop-api' });
+  await expect(card).toBeHidden();
+  // A related part in the card: its box is on the level, so it is selected.
+  await selectBox(page, 'module:shop-api::routes');
+  await card.locator('.uses .neighbour-part').first().click();
+  const now = await shown(page);
+  expect(now.open).toBe('crate:shop-api');
+  expect(now.sel).not.toBe('module:shop-api::routes');
+  await card.getByRole('button', { name: 'Close' }).click();
+  await expect(card).toBeHidden();
+  expect(await shown(page)).toMatchObject({ sel: null, hash: 'open=crate:shop-api' });
+  expect(await watched.all()).toEqual([]);
+});
+
+test('the card of a removed part in the change view', async ({ page }) => {
+  const file = pages().shop;
+  const data = snapshot(file);
+  const watched = await watch(page, file);
+  await open(page, file, 'view=change&sel=crate:shop-legacy-export');
+  const card = page.locator('.card');
+  await expect(card.locator('.card-label')).toHaveClass(/removed/);
+  await expect(card.locator('.removed-since')).toHaveText(`Removed since ${data.compared.commit.slice(0, 7)}.`);
+  await expect(card.locator('.uses')).toContainText('None at this level.');
+  await expect(card.locator('.used-by')).toContainText('None at this level.');
+  await expect(card.getByRole('button', { name: /^Open/ })).toHaveCount(0);
+  expect(await headings(page)).not.toContain('Entry points and pages');
+  // The structure view does not show it: it is no longer selected.
+  await page.click('#views [data-view="structure"]');
+  expect(await shown(page)).toMatchObject({ view: 'structure', sel: null });
+  expect(await watched.all()).toEqual([]);
+});
+
+for (const [key, linked] of [['shopGithub', true], ['shop', false]]) {
+  test(`a place in the code is ${linked ? 'a link with a remote of GitHub that has the commit' : 'text with another remote'}`, async ({ page }) => {
+    const file = pages()[key];
+    const data = snapshot(file);
+    const watched = await watch(page, file);
+    await open(page, file, 'sel=crate:shop-api');
+    const place = page.locator('.card .code .place');
+    if (linked) {
+      const href = `${data.codeLinks.now}${data.now.parts.find((part) => part.name === 'crate:shop-api').code.path}`;
+      expect(await place.getAttribute('href')).toMatch(new RegExp(`^${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(#L\\d+)?$`));
+      await expect(place).toHaveAttribute('target', '_blank');
+      await expect(place).toHaveAttribute('rel', 'noopener noreferrer');
+    } else {
+      expect(data.codeLinks.now).toBeNull();
+      expect(await place.evaluate((node) => node.tagName)).toBe('SPAN');
+    }
+    expect(await watched.all()).toEqual([]);
+  });
+}
+
+// A stand-in of the clipboard that keeps the text, or refuses it.
+async function clipboard(page, works) {
+  await page.addInitScript((ok) => {
+    const writeText = (text) => {
+      window.__copied = text;
+      return ok ? Promise.resolve() : Promise.reject(new Error('refused'));
+    };
+    Object.defineProperty(Navigator.prototype, 'clipboard', { configurable: true, get: () => ({ writeText }) });
+  }, works);
+}
+
+for (const works of [true, false]) {
+  test(`Copy position in the mode file ${works ? 'copies the link' : 'shows the link when the browser refuses'}`, async ({ page }) => {
+    const file = pages().shop;
+    const watched = await watch(page, file);
+    await clipboard(page, works);
+    await open(page, file, 'open=crate:shop-api');
+    await page.click('#copy');
+    const link = `${fileUrl(file)}#open=crate:shop-api`;
+    await expect(page.locator('#tip')).toBeVisible();
+    expect(await page.evaluate(() => window.__copied)).toBe(link);
+    if (works) await expect(page.locator('#tip')).toHaveText('Link copied. Each person who can open this page opens it at this position.');
+    else await expect(page.locator('#tip')).toHaveText(`The browser did not copy the link. Copy it from here.${link}`);
+    expect(await watched.all()).toEqual([]);
+  });
+
+  test(`Copy position in the mode local ${works ? 'copies the position' : 'shows the position when the browser refuses'}`, async ({ page }) => {
+    const file = pages().shopLocal;
+    const watched = await watch(page, file);
+    await clipboard(page, works);
+    await open(page, file, '');
+    await page.click('#copy');
+    // At home the text is empty: it copies `view=structure`.
+    expect(await page.evaluate(() => window.__copied)).toBe('view=structure');
+    const first = works ? 'Position copied.' : 'The browser did not copy the position. Copy it from here.';
+    await expect(page.locator('#tip')).toHaveText(`${first}To share this place:${NAME} share 'view=structure'To open this place again:${NAME} open 'view=structure'`);
+    expect(await watched.all()).toEqual([]);
+  });
+}
+
+test('the page opens from a file with no network and a localStorage that throws', async ({ page }) => {
+  const file = pages().shop;
+  const watched = await watch(page, file);
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { configurable: true, get: () => { throw new Error('no storage'); } });
+  });
+  await open(page, file, '');
+  await page.click('#ground [data-ground="paper"]');
+  await expect(page.locator('html')).toHaveAttribute('data-ground', 'paper');
+  await page.click('#parts');
+  await expect(page.locator('#aside')).toBeHidden();
+  expect(page.url().startsWith('file:')).toBe(true);
+  expect(await watched.all()).toEqual([]);
+});
+
+test('the ground and the tree are kept in localStorage', async ({ page }) => {
+  const file = pages().shop;
+  const watched = await watch(page, file);
+  await open(page, file, '');
+  await page.click('#ground [data-ground="paper"]');
+  await page.click('#parts');
+  await page.reload();
+  await page.locator('#map .box').first().waitFor();
+  await expect(page.locator('html')).toHaveAttribute('data-ground', 'paper');
+  await expect(page.locator('#aside')).toBeHidden();
+  await expect(page.locator('#parts')).toHaveAttribute('aria-pressed', 'false');
+  expect(await watched.all()).toEqual([]);
+});
+
+test('a page whose data cannot be read shows the page of an error', async ({ page }, info) => {
+  const broken = path.join(info.outputDir, 'broken.html');
+  fs.mkdirSync(info.outputDir, { recursive: true });
+  fs.writeFileSync(broken, fs.readFileSync(pages().shop, 'utf8').replace('"snapshot":2', '"snapshot":99'));
+  const watched = await watch(page, broken);
+  await page.goto(`${fileUrl(broken)}#`);
+  await expect(page.locator('.error h1')).toHaveText('The map cannot be opened');
+  await expect(page.locator('.error p')).toHaveText(`The data in this page cannot be read. Run "${NAME} open" again.`);
+  await expect(page.locator('#map')).toBeHidden();
+  await expect(page.locator('#ground')).toBeVisible();
+  expect(await watched.all()).toEqual([]);
+});

@@ -27,8 +27,9 @@ function showError(message) {
   document.getElementById('main').classList.remove('no-aside');
   document.getElementById('aside').hidden = false;
   document.getElementById('note').hidden = true;
+  // The attribute, not the property: an SVG element has no `hidden`.
   for (const id of ['map', 'title', 'facts', 'size', 'parts', 'path', 'views', 'copy']) {
-    document.getElementById(id).hidden = true;
+    document.getElementById(id).setAttribute('hidden', '');
   }
   const box = element('div', 'error', [
     element('h1', null, 'The map cannot be opened'),

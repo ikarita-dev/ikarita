@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each kind, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:15:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T20:10:00+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -104,7 +104,8 @@ the box: each line has its rule for a long text.
   background `--box`, `--soft`; the sign `›` is 13px. Under the pointer:
   background `--text`, border `--text`, text `--bg`. Its tooltip is
   `Open: show the parts inside`. A click opens the part; it does not
-  select the box.
+  select the box. It is not a stop of Tab ([The position and the
+  keys](/spec/12f-page-position-keys.md)).
 - A part of now can have a level only because of the map of the compared
   point: each part inside it is removed. In the structure view and the
   impact view, n counts only the parts of now inside it; with n = 0 the
