@@ -112,7 +112,10 @@ fn the_server_counts_the_tokens_and_refuses_a_request_that_is_not_valid() {
     let unknown = br#"{"path":"src/lib.rs","patterns":["none"],"file":true}"#;
     let reply: Result<Reply, String> =
         serde_json::from_slice(&serve_request(&root(), unknown).reply).expect("JSON");
-    assert_eq!(reply.err().as_deref(), Some("a pattern that does not exist: none"));
+    assert_eq!(
+        reply.err().as_deref(),
+        Some("a pattern that does not exist: none")
+    );
 }
 
 /// A file with `count` different paths in one function, and as many in
@@ -132,7 +135,14 @@ fn a_file_keeps_at_most_the_budget_of_paths() {
     let file = reply.file.expect("the facts");
     assert!(file.over_paths);
     assert_eq!(file.code.paths.len(), PATHS);
-    assert_eq!(file.code.paths.first().map(|path| path.segments.join("::")).as_deref(), Some("a0::b"));
+    assert_eq!(
+        file.code
+            .paths
+            .first()
+            .map(|path| path.segments.join("::"))
+            .as_deref(),
+        Some("a0::b")
+    );
     // A test module keeps no code.
     let tests = file.items.first().and_then(|item| item.body.as_ref());
     assert!(tests.is_some_and(|body| body.code.paths.is_empty()));

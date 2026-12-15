@@ -3,8 +3,8 @@
 //! The runner itself is in the exec crate (03e).
 
 use crate::map::Place;
-use crate::stable_name::{Folder, StableName};
 use crate::parse::ParseChannel;
+use crate::stable_name::{Folder, StableName};
 use crate::values::{Program, ReaderId};
 
 /// Runs `cargo` or `go` for a reader, in a folder of the tree (03a, 03e).

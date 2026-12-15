@@ -11,8 +11,7 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use ikarita_model::{
-    EntryPoint, NotLookedFor, ParseChannel, ParseServer, ParseStop, ReaderError, Served,
-    time_limit,
+    EntryPoint, NotLookedFor, ParseChannel, ParseServer, ParseStop, ReaderError, Served, time_limit,
 };
 use serde::{Deserialize, Serialize};
 
@@ -107,7 +106,9 @@ impl GoPackages {
                 stopping.insert(path.clone());
             }
         }
-        Ok(self.ask(name, built, &stopping)?.unwrap_or_else(all_refused))
+        Ok(self
+            .ask(name, built, &stopping)?
+            .unwrap_or_else(all_refused))
     }
 
     /// One request; `None` when its child stopped.
@@ -138,11 +139,12 @@ impl GoPackages {
                 }
             }
         };
-        let reply: Result<PackageFiles, Failure> = serde_json::from_slice(&reply).map_err(|error| {
-            internal(format!(
-                "the parse child of the Go reader gave a reply that is not valid: {error}"
-            ))
-        })?;
+        let reply: Result<PackageFiles, Failure> =
+            serde_json::from_slice(&reply).map_err(|error| {
+                internal(format!(
+                    "the parse child of the Go reader gave a reply that is not valid: {error}"
+                ))
+            })?;
         reply.map(Some).map_err(ReaderError::from)
     }
 }

@@ -19,7 +19,9 @@ fn map_with_test(repo: &TestRepo, act: &str) -> String {
 
 /// The lines of the entry with this text in the README of the map.
 fn entry_lines(readme: &str, text: &str) -> Vec<String> {
-    let mut lines = readme.lines().skip_while(|line| *line != format!("- {text}"));
+    let mut lines = readme
+        .lines()
+        .skip_while(|line| *line != format!("- {text}"));
     lines.next();
     lines
         .take_while(|line| line.starts_with("  "))
@@ -117,7 +119,10 @@ fn the_child_writes_its_first_line_and_refuses_a_reader_with_no_parse() {
         .expect("the child runs");
     assert_eq!(output.status.code(), Some(0));
     let first = ikarita_exec::first_line(env!("CARGO_PKG_VERSION"));
-    assert_eq!(String::from_utf8_lossy(&output.stdout), format!("{first}\n"));
+    assert_eq!(
+        String::from_utf8_lossy(&output.stdout),
+        format!("{first}\n")
+    );
     let output = std::process::Command::new(BINARY)
         .args(["__parse-child", "wrangler"])
         .stdin(Stdio::null())

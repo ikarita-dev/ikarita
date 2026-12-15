@@ -121,7 +121,11 @@ fn extern_crate_with_as_only_at_the_top_of_a_file() {
         vec![("shop_core".to_owned(), "core_old".to_owned())]
     );
     let file = syn::parse_file("extern crate a as b;").expect("parses");
-    assert!(scope_code(&file.items, false, &crate::code::PathBudget::new()).externs.is_empty());
+    assert!(
+        scope_code(&file.items, false, &crate::code::PathBudget::new())
+            .externs
+            .is_empty()
+    );
 }
 
 #[test]

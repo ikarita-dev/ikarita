@@ -9,9 +9,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
-use ikarita_model::{
-    CommandRunner, Folder, ParseChannel, Program, ReaderId, RunError, RunOutput,
-};
+use ikarita_model::{CommandRunner, Folder, ParseChannel, Program, ReaderId, RunError, RunOutput};
 
 use crate::arguments;
 use crate::call::{Call, CallError, absolute_folders, find_program};
@@ -181,7 +179,11 @@ impl LanguageRunner {
 impl CommandRunner for LanguageRunner {
     fn parse_channel(&self, reader: ReaderId) -> Option<Box<dyn ParseChannel>> {
         let children = self.children.clone()?;
-        Some(Box::new(ParseChild::new(children, reader, self.root.clone())))
+        Some(Box::new(ParseChild::new(
+            children,
+            reader,
+            self.root.clone(),
+        )))
     }
 
     fn run(&self, program: Program, args: &[&str], folder: &Folder) -> Result<RunOutput, RunError> {

@@ -30,9 +30,7 @@ pub use entries::not_looked_for_texts;
 
 use std::collections::BTreeSet;
 
-use ikarita_model::{
-    CommandRunner, Facts, NameError, ParseServer, ReaderError, ReaderId, Tree,
-};
+use ikarita_model::{CommandRunner, Facts, NameError, ParseServer, ReaderError, ReaderId, Tree};
 
 use crate::child::{Parser, RustServer};
 use crate::dependencies::dependency_facts;

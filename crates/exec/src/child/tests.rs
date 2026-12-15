@@ -53,7 +53,11 @@ const SECOND: Duration = Duration::from_secs(10);
 #[test]
 fn a_child_serves_many_requests_and_is_recorded_while_it_runs() {
     let folder = TempDir::new();
-    let mut channel = child(folder.path(), &first_line(VERSION), "printf '+%s\\n' \"$line\"");
+    let mut channel = child(
+        folder.path(),
+        &first_line(VERSION),
+        "printf '+%s\\n' \"$line\"",
+    );
     assert_eq!(channel.ask(b"{\"a\":1}", SECOND), Ok(b"{\"a\":1}".to_vec()));
     assert_eq!(channel.ask(b"two", SECOND), Ok(b"two".to_vec()));
     assert_eq!(starts(folder.path()), 1);
@@ -80,7 +84,8 @@ fn a_child_that_ends_after_its_work_is_started_again() {
 #[test]
 fn a_child_that_stops_one_time_is_started_again_for_the_same_request() {
     let folder = TempDir::new();
-    let body = "if [ ! -f stopped ]; then echo > stopped; kill -9 $$; fi\nprintf '+%s\\n' \"$line\"";
+    let body =
+        "if [ ! -f stopped ]; then echo > stopped; kill -9 $$; fi\nprintf '+%s\\n' \"$line\"";
     let mut channel = child(folder.path(), &first_line(VERSION), body);
     assert_eq!(channel.ask(b"one", SECOND), Ok(b"one".to_vec()));
     assert_eq!(starts(folder.path()), 2);
@@ -94,7 +99,11 @@ fn a_child_that_stops_two_times_stops_the_request() {
     assert_eq!(starts(folder.path()), 2);
     // A half reply is a stop too.
     let folder = TempDir::new();
-    let mut channel = child(folder.path(), &first_line(VERSION), "printf '+half'; exit 0");
+    let mut channel = child(
+        folder.path(),
+        &first_line(VERSION),
+        "printf '+half'; exit 0",
+    );
     assert_eq!(channel.ask(b"one", SECOND), Err(ParseStop::Stopped));
 }
 

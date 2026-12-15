@@ -143,7 +143,6 @@ fn the_server_counts_the_tokens_of_the_files() {
     assert!(served.work > 20);
     let served = server.serve(br#"{"name":"api","files":[["api/api.go",true]]}"#);
     assert_eq!(served.work, 0);
-    let reply: Result<PackageFiles, Failure> =
-        serde_json::from_slice(&served.reply).expect("JSON");
+    let reply: Result<PackageFiles, Failure> = serde_json::from_slice(&served.reply).expect("JSON");
     assert_eq!(reply.expect("files").refused, api());
 }
