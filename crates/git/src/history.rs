@@ -61,16 +61,19 @@ const LITERAL: [(&str, &str); 4] = [
     ("GIT_ICASE_PATHSPECS", "0"),
 ];
 
-/// The pathspec variables of `status`: no global magic, so that its own
-/// magic (`:/`, `exclude`, `literal`) is the only one.
-const NO_GLOBAL_MAGIC: [(&str, &str); 4] = [
+/// The pathspec variables of `status` and of the gitlinks: no global
+/// magic, so that the magic of the call (`:/`, `top`, `exclude`,
+/// `literal`, `icase`) is the only one.
+pub(crate) const NO_GLOBAL_MAGIC: [(&str, &str); 4] = [
     ("GIT_LITERAL_PATHSPECS", "0"),
     ("GIT_GLOB_PATHSPECS", "0"),
     ("GIT_NOGLOB_PATHSPECS", "0"),
     ("GIT_ICASE_PATHSPECS", "0"),
 ];
 
-fn variables(pairs: &[(&'static str, &'static str)]) -> Vec<(&'static str, &'static OsStr)> {
+pub(crate) fn variables(
+    pairs: &[(&'static str, &'static str)],
+) -> Vec<(&'static str, &'static OsStr)> {
     pairs
         .iter()
         .map(|(key, value)| (*key, OsStr::new(*value)))

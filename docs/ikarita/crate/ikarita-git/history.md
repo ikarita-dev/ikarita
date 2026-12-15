@@ -48,11 +48,17 @@ None at this level.
 
 ## Used by
 
-None at this level.
+- [module `ikarita-git::gitlinks`](gitlinks.md) · approximate · `use` line · [`crates/git/src/gitlinks.rs:7`](../../../../crates/git/src/gitlinks.rs#L7)
 
 ## Neighbours
 
-None at this level.
+```mermaid
+flowchart TB
+  crate__ikarita_git__gitlinks["module gitlinks"]
+  crate__ikarita_git__history["module history"]:::this
+  crate__ikarita_git__gitlinks -.-> crate__ikarita_git__history
+  classDef this stroke-width:3px
+```
 
 ## Inside
 

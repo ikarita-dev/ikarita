@@ -1,18 +1,39 @@
 ---
 type: Issue
 title: "A submodule at Docs in another letter case is not seen"
-description: "On a disk that ignores the letter case, a submodule at Docs that is not checked out does not block the map: ikarita map writes into its folder. Rare. Decide before the release (milestone M5): fix or accept."
-x-ikarita-issue-status: open
+description: "On a disk that ignores the letter case, a submodule at Docs that is not checked out did not block the map: ikarita map wrote into its folder. Fixed with option 2 (D165): the gitlinks are compared with the map folders by the folder on the disk. Closed on 2026-12-16."
+x-ikarita-issue-status: closed
 x-ikarita-milestone: "M5"
 tags: [ikarita, issue, m5, commands, git]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-14T21:03:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
 ---
 
 Found on 2026-12-14 in the verification of the fix that makes another
 git repository at `docs` block the map
 ([The committed map](/spec/09a-committed-map.md), the safety rule,
-step 1). **Decide before step 21,
-[the release](/build/tickets/21-release.md): fix it or accept it.**
+step 1). **Closed on 2026-12-16 by D165** of
+[the decisions](/decisions.md), before step 21,
+[the release](/build/tickets/21-release.md). It is kept here so that
+nobody opens it again.
+
+## How it is settled
+
+Option 2: **fix**, test first. The tool asks git for each gitlink at
+`docs` or below it in any letter case (`git ls-files -z --stage --
+:(top,literal,icase)docs`, with no global pathspec magic), and compares
+each with `docs`, `docs/ikarita` and the folders inside it by the
+folder on the disk (the same device and inode), not by the bytes
+([the committed map](/spec/09a-committed-map.md), the safety rule,
+step 1). When the folder of the submodule was deleted, the tool asks the
+disk whether it ignores the letter case (`.GIT` and `.git` of the root
+are one entry). So on macOS a submodule at `Docs`, `DOCS`,
+`Docs/Ikarita` or inside `DOCS/IKARITA/`, checked out or not, stops
+`map` with `map-folder-blocked`, and the message names its path in the
+index. On a disk that keeps the letter case (Linux), `Docs` and `docs`
+are two folders, and a submodule at `Docs` does not block a map at
+`docs`. The tests are in `tests/commands/other_repository_case.rs`
+(one test for each kind of disk) and in the gitlinks tests of the git
+crate.
 
 ## What happens
 

@@ -7,7 +7,7 @@ x-wayfinder-status: open
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-14T21:03:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
 ---
 
 ## Question
@@ -49,10 +49,10 @@ milestone M5 of [the build map](/build/map.md).
 
 ## Open issues to settle first
 
-Not tickets, so not in `x-wayfinder-blocked-by`. The lead takes each one to the owner before this step starts.
+Not tickets, so not in `x-wayfinder-blocked-by`. Both are settled by D165 (closed on 2026-12-16).
 
-- [A very large flat function is refused](/issues/03-large-flat-function-is-refused.md)
-- [A submodule at Docs in another letter case is not seen](/issues/04-submodule-docs-in-another-letter-case.md)
+- [A very large flat function is refused](/issues/03-large-flat-function-is-refused.md): accepted as a known limit, in the README.
+- [A submodule at Docs in another letter case is not seen](/issues/04-submodule-docs-in-another-letter-case.md): fixed.
 
 ## Acceptance
 

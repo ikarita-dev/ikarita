@@ -18,7 +18,7 @@ use super::messages::assert_error;
 const PACKAGE: &str = "[package]\nname = \"victim\"\nversion = \"0.1.0\"\nedition = \"2021\"\n";
 
 /// A repository with one crate, committed.
-fn package() -> TestRepo {
+pub(super) fn package() -> TestRepo {
     let repo = TestRepo::new();
     repo.write("Cargo.toml", PACKAGE);
     repo.write("src/lib.rs", "pub fn f() {}\n");
@@ -40,7 +40,7 @@ fn other(repo: &TestRepo, name: &str) -> String {
 }
 
 /// Adds the repository `other/` as a submodule at the path, and commits.
-fn submodule(repo: &TestRepo, path: &str) {
+pub(super) fn submodule(repo: &TestRepo, path: &str) {
     let other = other(repo, &format!("other-{}", path.replace('/', "-")));
     let add = ["-c", "protocol.file.allow=always", "submodule", "add", "-q"];
     repo.git(&[&add[..], &[other.as_str(), path]].concat());
@@ -49,7 +49,7 @@ fn submodule(repo: &TestRepo, path: &str) {
 
 /// A submodule at the path that is not checked out: the gitlink is in the
 /// index, and the folder is empty.
-fn submodule_not_checked_out(repo: &TestRepo, path: &str) {
+pub(super) fn submodule_not_checked_out(repo: &TestRepo, path: &str) {
     submodule(repo, path);
     repo.git(&["submodule", "deinit", "-q", "-f", "--", path]);
 }
@@ -95,7 +95,7 @@ fn disk(folder: &Path) -> BTreeMap<String, String> {
 /// `map`, `map --dry-run` and `map --json` stop with the message, and no
 /// entry of the disk changes; `check` gives its result, exit 1, with no
 /// error, as for a symbolic link at the same path.
-fn assert_blocked(repo: &TestRepo, case: &str, message: &str) {
+pub(super) fn assert_blocked(repo: &TestRepo, case: &str, message: &str) {
     let before = disk(repo.folder());
     for args in [&["map"][..], &["map", "--dry-run"]] {
         let text = repo.run(args);
@@ -119,13 +119,13 @@ fn assert_blocked(repo: &TestRepo, case: &str, message: &str) {
     );
 }
 
-fn at_the_folder(path: &str) -> String {
+pub(super) fn at_the_folder(path: &str) -> String {
     format!(
         "{path} is another git repository (a submodule or a nested repository), and the map of this repository cannot be committed there. Move it away (with \"git mv\" for a submodule), then run \"ikarita map\" again."
     )
 }
 
-fn inside_the_folder(path: &str) -> String {
+pub(super) fn inside_the_folder(path: &str) -> String {
     format!(
         "{path} is another git repository (a submodule or a nested repository), and ikarita writes no file in it. Move it out of docs/ikarita/ (with \"git mv\" for a submodule), then run \"ikarita map\" again."
     )
@@ -240,7 +240,7 @@ fn another_repository_inside_the_map_folder_blocks_the_map() {
 }
 
 /// `map` and then `check` pass in the folder.
-fn assert_maps(repo: &TestRepo, folder: &Path, case: &str) {
+pub(super) fn assert_maps(repo: &TestRepo, folder: &Path, case: &str) {
     let run = |args: &[&str]| -> Ran {
         ran(repo
             .command(args)

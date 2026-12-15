@@ -73,8 +73,8 @@ impl Repository {
     }
 
     /// The gitlinks of the index (submodules, also those that are not
-    /// checked out) at `docs` or below it, from the root, sorted (09a,
-    /// the safety rule, step 1).
+    /// checked out) at `docs` or below it, in any letter case, from the
+    /// root, sorted (09a, the safety rule, step 1).
     ///
     /// # Errors
     ///

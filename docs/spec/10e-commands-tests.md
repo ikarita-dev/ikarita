@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:35:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -64,7 +64,14 @@ folder, and deletes the folder at the end.
    `map-folder-blocked`, no entry of the disk changes in either
    repository, and `check` exits 1 with no error. A repository that is
    itself a submodule or a linked worktree, and a submodule at another
-   path, are mapped as usual. After a merge with a conflict in
+   path, are mapped as usual. A submodule in another letter case (`Docs`,
+   `DOCS`, `Docs/Ikarita`, inside `DOCS/IKARITA/`; checked out, not
+   checked out, or with its folder deleted; D165): on a disk that ignores
+   the letter case it blocks as above, with its path in the index in the
+   message; on a disk that keeps it, `map` and `check` pass. Each of the
+   two tests runs on its kind of disk and gives a note on the other kind;
+   a case-sensitive APFS disk image (`TMPDIR` on it) runs the second on
+   macOS. After a merge with a conflict in
    `docs/ikarita/`, `map` marks it resolved, and a foreign file there stays
    out of the index.
 6. **No partial map.** With a reader error, and with a write that fails
