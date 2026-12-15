@@ -125,7 +125,7 @@ pub fn post_commit(
     })
 }
 
-/// The real index after the replacement: the paths that ikarita adds, and
+/// The real index after the replacement: the paths that the tool adds, and
 /// the CI job file of `HEAD` when the hook raised the version.
 fn after_replace(
     run: &Run,
