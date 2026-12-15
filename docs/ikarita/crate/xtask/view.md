@@ -1,0 +1,57 @@
+---
+type: Part
+title: "module xtask::view"
+description: "The task `view` (16a, 16b): writes the view of a version and the pages of the service for the share service, or checks a written view."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `xtask`](../xtask.md) › module `xtask::view`
+
+# module `xtask::view`
+
+- Kind: module
+- Code: [`xtask/src/view.rs`](../../../../xtask/src/view.rs)
+
+## What it does
+
+> The task `view` (16a, 16b): writes the view of a version and the pages
+> of the service for the share service, or checks a written view.
+>
+> - `cargo xtask view <version> [--out <folder>]` writes `v/<version>/`
+>   (the four files of the view) and `site/` (the home page, the pages of
+>   an error, `site.css` and `site.js`) under `share-service/assets/`, or
+>   under `<folder>` (the tests make their assets there, so that no test
+>   writes into the repository). It refuses each version that is not the
+>   version of this build: the view of an older version is never changed.
+> - `cargo xtask view --check <version>` fails when the files of
+>   `share-service/assets/v/<version>/` are not the bytes that the view
+>   crate makes (the job `view`).
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/view.rs:20`](../../../../xtask/src/view.rs#L20)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/view.rs:21`](../../../../xtask/src/view.rs#L21)
+- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/view.rs:23`](../../../../xtask/src/view.rs#L23)
+
+## Used by
+
+None at this level.
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_view("crate ikarita-view · library"):::outside
+  crate__xtask__error["module error"]
+  crate__xtask__view["module view"]:::this
+  crate__xtask__view -.-> crate__ikarita_model
+  crate__xtask__view -.-> crate__ikarita_view
+  crate__xtask__view -.-> crate__xtask__error
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

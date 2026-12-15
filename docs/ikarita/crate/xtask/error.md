@@ -34,6 +34,7 @@ None at this level.
 - [module `xtask::mark`](mark.md) · approximate · `use` line · [`xtask/src/mark.rs:12`](../../../../xtask/src/mark.rs#L12)
 - [module `xtask::name`](name.md) · approximate · `use` line · [`xtask/src/name.rs:19`](../../../../xtask/src/name.rs#L19)
 - [module `xtask::readme`](readme.md) · approximate · `use` line, path in the code · [`xtask/src/readme.rs:16`](../../../../xtask/src/readme.rs#L16)
+- [module `xtask::view`](view.md) · approximate · `use` line, path in the code · [`xtask/src/view.rs:23`](../../../../xtask/src/view.rs#L23)
 
 ## Neighbours
 
