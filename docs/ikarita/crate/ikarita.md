@@ -20,7 +20,8 @@ The `description` in `Cargo.toml`: The map of your code: an always-current graph
 The doc comment:
 
 > The tool as a library: the fixed list of readers, the messages, the
-> commands `map`, `check` and `skill`, the skill and the writing of the
+> commands `map`, `check` and `skill`, the skill, the change view (the
+> history of git that `open` reads) and the writing of the
 > committed map. The
 > binary `src/main.rs` calls it, and the tests of the repository use it.
 
@@ -30,10 +31,10 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 13 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 16 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 3 relations of parts inside · [`Cargo.toml:55`](../../../Cargo.toml#L55)
-- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 4 relations of parts inside · [`Cargo.toml:56`](../../../Cargo.toml#L56)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 31 relations of parts inside · [`Cargo.toml:50`](../../../Cargo.toml#L50)
+- [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 10 relations of parts inside · [`Cargo.toml:56`](../../../Cargo.toml#L56)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 37 relations of parts inside · [`Cargo.toml:50`](../../../Cargo.toml#L50)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency · [`Cargo.toml:52`](../../../Cargo.toml#L52)
 - [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency · [`Cargo.toml:51`](../../../Cargo.toml#L51)
 - [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency · [`Cargo.toml:53`](../../../Cargo.toml#L53)
@@ -50,7 +51,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 17 parts inside, 4 related parts outside and 80 relations.
+This level has 18 parts inside, 4 related parts outside and 87 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -60,11 +61,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita::change_json`](ikarita/change_json.md) · The JSON form of the change data (07c, "The data of the change"): the names of the JSON keys of 07c, in the form of the map data (02c). · uses 2, used by 0
 - [module `ikarita::cli`](ikarita/cli.md) · The run of the tool (10a): the arguments, the help and the version, the command, its exit code, and the error on both streams. · uses 6, used by 1
+- [module `ikarita::history`](ikarita/history.md) · The change view as a library (13a, 13b): what `open` and `share` read from the git history. · uses 7, used by 0
 - [module `ikarita::places_json`](ikarita/places_json.md) · The JSON form of the places (08a, "The output"; 08b, "The text form"): the names of the keys of 08a, in the form of the map data (02c), and each number in the text form of 08b. · uses 2, used by 0
 
 ### Row 2
 
-- [module `ikarita::commands`](ikarita/commands.md) · The commands `map` and `check` (10b), and what they share: the map of the working folder, the version rule of the README, and the shapes of their JSON results (10d). · uses 16, used by 3
+- [module `ikarita::commands`](ikarita/commands.md) · The commands `map` and `check` (10b), and what they share: the map of the working folder, the version rule of the README, and the shapes of their JSON results (10d). · uses 16, used by 4
 - [module `ikarita::hook`](ikarita/hook.md) · `<name> hook <event>` (10c, 11a): only for the hook scripts of the tool and the lines that a repository with its own folder of hooks adds (D121). · uses 13, used by 1
 
 ### Row 3
@@ -76,13 +78,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 4
 
 - [module `ikarita::compare`](ikarita/compare.md) · The map files against the folder (09a, "The safety rule"; 10b): the action of each file for `map`, with the checks 1 and 2 of the safety rule, and the group of each file for `check`. · uses 3, used by 3
-- [module `ikarita::messages`](ikarita/messages.md) · The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors. · uses 5, used by 9
+- [module `ikarita::messages`](ikarita/messages.md) · The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors. · uses 5, used by 10
 - [module `ikarita::output`](ikarita/output.md) · Standard output and standard error (10a): the result on standard output, each error, warning and note on standard error with the prefix `<name>: `, colour only where it is allowed, and the items of `warnings` of the JSON result. · uses 4, used by 4
-- [module `ikarita::repository`](ikarita/repository.md) · The repository of a command (10a, "The repository"; 03a): git and its version, the root of the working folder, and the list of its files. · uses 4, used by 3
+- [module `ikarita::repository`](ikarita/repository.md) · The repository of a command (10a, "The repository"; 03a): git and its version, the root of the working folder, and the list of its files. · uses 4, used by 4
 
 ### Row 5
 
-- [module `ikarita::errors`](ikarita/errors.md) · The messages of the errors that stop the core (10d, "The errors of the readers" and `internal`; 10a, "Standard output and standard error"): the code, the line `<reason>. <repair>`, and the detail lines. · uses 4, used by 7
+- [module `ikarita::errors`](ikarita/errors.md) · The messages of the errors that stop the core (10d, "The errors of the readers" and `internal`; 10a, "Standard output and standard error"): the code, the line `<reason>. <repair>`, and the detail lines. · uses 4, used by 8
 - [module `ikarita::folder`](ikarita/folder.md) · The files of the map folder `docs/<name>/` (09a, which files are files of the tool): each file of the tree in the folder is a file of the tool, a foreign file, or a temporary file that a run left. · uses 2, used by 5
 - [module `ikarita::readers`](ikarita/readers.md) · The fixed list of readers (16a, 03a, D75): the core gets it as an argument, so it does not depend on a reader. · uses 1, used by 1
 - [module `ikarita::shown`](ikarita/shown.md) · The rule of the characters that cannot be printed (10a, "Standard output and standard error"): in a line of text, each control character and each other character that cannot be printed is its escape, so that a file name cannot add a line, move the cursor or change a colour. · uses 0, used by 3

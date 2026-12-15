@@ -3,11 +3,11 @@ type: Ticket
 title: "The compared point and the age of a description"
 description: "Builds the looks, the compared point of the change view and the age of each description."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["14"]
 x-ikarita-milestone: "M3"
 tags: [ikarita, build, m3]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T11:04:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:10:53+09:00" }
 ---
 
 ## Question
@@ -46,7 +46,25 @@ None named in `16c`.
 
 ## Answer
 
-Not resolved yet.
+Built on `feat/step-16-compared-point`. The module `history` of the
+crate `ikarita` is the library that `open` and `share` call: `History`
+gives the changes that are not committed, the compared point (`--since`,
+else the default rule), the record of a look (the one function that
+`open` calls, and that the tests call), the map of a commit from its
+exported tree or from the cache, the age of each description, both made
+at the same time, and the cleanup of the temporary folders. It gives the
+words of `13a` and `13b`, and the values `compared` and `ages` of a
+snapshot. The new git calls are typed functions of `ikarita-git` in
+`history.rs` (decision of the lead: an addition only, for the audit of
+M2): each path is literal, never an option and never pathspec magic, and
+no git setting of the person (`log.showSignature`, `color.ui`,
+`diff.interHunkContext`, `status.renames` and others) changes the output
+that the tool reads. The tests use real git repositories: the looks, the
+default rule after a commit, a merge and a rebase, `--since`, the export
+with a filter and with Git LFS, the cache, an old tree that cannot be
+read, the ages, a description that is not committed, the time limit, and
+hostile file names. The rules where the spec was silent are in `13a`
+and `13b`.
 
 ## Related
 

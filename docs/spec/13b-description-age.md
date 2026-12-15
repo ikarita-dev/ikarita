@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: the age of a description, and the s
 description: "Specifies how the tool finds when the description of a part last changed and how many commits changed the part after that, the words of the card, how the tool keeps this fast, and what a snapshot holds of the change view."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:10:18+09:00" }
 ---
 
 This file specifies the age of a description: when the description of a
@@ -34,6 +34,7 @@ The description of a part has one or two texts: `docComment` and
 `cargoDescription` ([The content of a part](/spec/02b-part-content.md)).
 Each text that is not null has a range: its file (`place.path`), its first
 line (`place.line`) and its last line (`lastLine`), in the working folder.
+A text with no `place.line` gives the state `unknown`.
 The reader gives `lastLine` (`Text.lastLine` of
 [The content of a part](/spec/02b-part-content.md)): the last line of the
 doc comment, or of the value of `description` in `Cargo.toml`.
@@ -48,12 +49,14 @@ has the list of `git status` of the working folder (`13a`).
    "changed, not committed".
 3. The file is the new path of a rename (`R` in the index; the entry of
    `git status -z` also gives the old path): run
-   `git diff -M -U0 --no-color --no-ext-diff --no-textconv HEAD -- <old path> <new path>`.
+   `git diff -M -U0 --inter-hunk-context=0 --no-relative --no-color --no-ext-diff --no-textconv HEAD -- <old path> <new path>`.
    When git shows the pair as a rename, read its hunks as in step 4, and
    the range at `HEAD` is in the old path. When git shows the old path as
    deleted and the new path as new, the text of the description can
-   differ: the description is "changed, not committed".
-4. Else run `git diff -U0 --no-color --no-ext-diff --no-textconv HEAD -- <path>`.
+   differ: the description is "changed, not committed". An old path that
+   is not UTF-8 is read as a new file.
+4. Else (also a copy `C`, a type change `T` and a conflict `U`) run
+   `git diff --no-renames -U0 --inter-hunk-context=0 --no-relative --no-color --no-ext-diff --no-textconv HEAD -- <path>`.
    Read each hunk header `@@ -a[,b] +c[,d] @@` (a missing count is 1).
    For the range [f, l] of now:
    - A hunk with d > 0 whose lines c to c + d − 1 overlap [f, l], or a
@@ -64,14 +67,16 @@ has the list of `git status` of the working folder (`13a`).
      c < f when d = 0).
 
 When one range of a part is "changed, not committed", the whole
-description is. Else the tool uses the ranges at `HEAD` below.
+description is. Else the tool uses the ranges at `HEAD` below. When a
+`git diff` of this section fails, the state is `unknown`. The options of
+each call that this file names are in the introduction of `13a`.
 
 # When the description last changed
 
 One call for each part, with one `-L` for each range at `HEAD`:
 
 ```text
-git log -n 1 --no-patch --format=%H%x20%at -L <f>,<l>:<path> [-L <f>,<l>:<path>] HEAD --
+git log --no-show-signature --no-color -n 1 --no-patch --format=%H%x20%at -L<f>,<l>:<path> [-L<f>,<l>:<path>] HEAD --
 ```
 
 - It prints one line: the full commit and the author time in seconds
@@ -100,7 +105,7 @@ For a commit C of the step above:
   `HEAD` as the ranges above (each end by the hunks before it):
 
   ```text
-  git log --no-patch --format=%H -L <first>,<last>:<path> C..HEAD --
+  git log --no-show-signature --no-color --no-patch --format=%H -L<first>,<last>:<path> C..HEAD --
   ```
 
   The count is the number of output lines that match
@@ -115,7 +120,10 @@ For a commit C of the step above:
   ```
 
   The count is the printed number. A file of the part that is not in
-  `HEAD` does not count. A merge counts as `git rev-list` counts it with
+  `HEAD` does not count: a new file (`A` in the index, or `??`) is left
+  out, and the new path of a rename that git shows as a rename counts by
+  its old path at `HEAD`. A span whose file is new, or whose `git diff`
+  failed, gives the state `unknown`. A merge counts as `git rev-list` counts it with
   its default history simplification.
 
 The commit C itself never counts. A change inside a part inside it does
@@ -158,8 +166,10 @@ The tool:
    reading of the compared map.
 2. Runs at most as many git calls at the same time as the computer has
    cores, and at most 8.
-3. Stops a git call after 10 seconds. The age of that part is then "not
-   known". A failure of a call never stops `open` or `share`.
+3. Stops a git call after 10 seconds: each call of this file, also
+   `git diff` and the call of `HEAD`. The age of that part is then "not
+   known". A failure of a call never stops `open` or `share`; when the
+   call of `HEAD` fails, each age is "not known".
 4. Keeps the results for one `HEAD` in
    `<common>/ikarita/cache/<tool version>/ages-<HEAD>.json`:
 
@@ -187,8 +197,12 @@ The tool:
    equal to those of the part. So a second `open` at the same `HEAD` runs
    only `git diff` for the files with changes that are not committed. The
    tool keeps at most 5 files `ages-*.json`; it deletes the oldest by
-   modification time. The rules of a cache file of `13a` apply: an invalid
-   file is ignored and made again, a write is a rename.
+   modification time, in all version folders. The rules of a cache file of
+   `13a` apply: an invalid file is ignored and made again, a write is a
+   rename, a read sets the modification time to the time of the read.
+   Two parts with the same `ranges` and `files` (or `span`) have one
+   entry (for example a Rust module that names its own file again with
+   `#[path]`).
 
 # The data of the ages
 

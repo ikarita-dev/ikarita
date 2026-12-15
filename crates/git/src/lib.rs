@@ -13,6 +13,7 @@
 
 mod export;
 mod gitlinks;
+mod history;
 mod hooks;
 mod ignore;
 mod index;
@@ -29,6 +30,7 @@ use std::time::Duration;
 use ikarita_exec::{Call, CallError, Finished, find_program};
 
 pub use export::{Export, Source};
+pub use history::{Lines, StatusEntry};
 pub use replace::{ReplaceError, Replaced};
 pub use temp::{TempFolder, remove_temporary_folders};
 pub use version::{GitVersion, OLDEST};
@@ -338,6 +340,8 @@ mod environment_tests;
 mod freshness_tests;
 #[cfg(test)]
 mod gitlinks_tests;
+#[cfg(test)]
+mod history_tests;
 #[cfg(test)]
 mod paths_tests;
 #[cfg(test)]
