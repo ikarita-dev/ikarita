@@ -33,14 +33,17 @@ None at this level.
 
 ## Used by
 
-- [module `ikarita-exec::language`](language.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:15`](../../../../crates/exec/src/language.rs#L15)
+- [module `ikarita-exec::child`](child.md) · approximate · `use` line · [`crates/exec/src/child.rs:22`](../../../../crates/exec/src/child.rs#L22)
+- [module `ikarita-exec::language`](language.md) · approximate · `use` line, path in the code · [`crates/exec/src/language.rs:17`](../../../../crates/exec/src/language.rs#L17)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_exec__call["module call"]:::this
+  crate__ikarita_exec__child["module child"]
   crate__ikarita_exec__language["module language"]
+  crate__ikarita_exec__child -.-> crate__ikarita_exec__call
   crate__ikarita_exec__language -.-> crate__ikarita_exec__call
   classDef this stroke-width:3px
 ```
