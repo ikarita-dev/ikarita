@@ -279,8 +279,10 @@ pub fn foreign_file(path: &str) -> Notice {
 }
 
 mod freshness;
+mod history;
 
 pub use freshness::*;
+pub use history::{compared_map_failed, look_not_recorded, since_not_commit};
 
 #[cfg(test)]
 mod tests;

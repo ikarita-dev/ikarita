@@ -65,7 +65,21 @@ pub fn map_now(
 ///
 /// The error of a reader or of the core.
 pub fn map_of_tree(tree: &Tree, run: &Run) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
-    let runner = LanguageRunner::with_path(&tree.root, run.var("PATH").cloned())
+    map_of_tree_with(tree, run.var("PATH").cloned(), run.version)
+}
+
+/// The map of a tree, with the `PATH` of the readers and the version of
+/// the tool (the change view makes the map of a commit with no `Run`).
+///
+/// # Errors
+///
+/// The error of a reader or of the core.
+pub fn map_of_tree_with(
+    tree: &Tree,
+    path: Option<OsString>,
+    version: &str,
+) -> Result<(CoreMap, Vec<MapFile>), ErrorMessage> {
+    let runner = LanguageRunner::with_path(&tree.root, path)
         .map(|runner| runner.with_files(&tree.files))
         .map_err(|error| match error {
             RunError::Internal { message } => internal(&message),
@@ -79,7 +93,7 @@ pub fn map_of_tree(tree: &Tree, run: &Run) -> Result<(CoreMap, Vec<MapFile>), Er
     let readers = crate::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
     let made = map_tree(tree, &readers, &runner).map_err(|error| ErrorMessage::of_core(&error))?;
-    let files = map_files(&made.map, run.version);
+    let files = map_files(&made.map, version);
     Ok((made, files))
 }
 

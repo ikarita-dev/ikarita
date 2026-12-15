@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:23:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:10:00+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -24,6 +24,17 @@ reads git only with the `git` command. It needs git 2.31 or later
 (`--path-format=absolute`); the commands check the version (see
 [The commands: the common rules](/spec/10a-commands.md)).
 
+The output that the tool reads never depends on the git setting of the
+person. Each call of this file and of `13b` names the options that its
+output needs: `git log` gets `--no-show-signature --no-color`; `git diff`
+gets `--no-renames` (or `-M`), `--inter-hunk-context=0` and
+`--no-relative`; `git status` gets `--renames`. Each call that takes a
+path runs with `GIT_LITERAL_PATHSPECS=1` and `GIT_GLOB_PATHSPECS`,
+`GIT_NOGLOB_PATHSPECS` and `GIT_ICASE_PATHSPECS` set to `0`, so that a
+path is never an option and never pathspec magic, and never matches
+another file; `git status` sets the four to `0` and writes its own magic.
+The calls are the functions of `ikarita-git` in `history.rs`.
+
 # Now
 
 - "Now" is the map of the tree that the command reads
@@ -39,8 +50,12 @@ reads git only with the `git` command. It needs git 2.31 or later
   this call prints at least one entry:
 
   ```text
-  git status --porcelain=v1 -z --untracked-files=all --ignore-submodules=all -- ':/' ':/!docs/ikarita'
+  git status --porcelain=v1 -z --untracked-files=all --renames --ignore-submodules=all -- ':/' ':(top,exclude,literal)docs/ikarita'
   ```
+
+  `:(top,exclude,literal)docs/ikarita` is the long form of
+  `:/!docs/ikarita`; `literal` keeps the name of the folder from being a
+  pattern.
 
   It reports changes in the index and in the working folder, and the
   files that git does not track and does not ignore, in the whole
@@ -76,7 +91,9 @@ ikarita looks 1
 - The newest look is last. Each commit is in at most one line.
 - At most 200 looks.
 - A line that does not have this form is ignored, and is not written
-  again. When the first line is not the header, the tool reads no look.
+  again. When the first line is not the header, the tool reads no look,
+  and the next record writes a new file with the header. A commit in
+  more than one line keeps its last line.
 - The file holds no path, no name of a branch and no name of a person.
 
 ## When a look is recorded
@@ -113,8 +130,12 @@ the same time in two worktrees.
    one step, so a reader sees the old file or the new file, never a part.
 5. Release the lock. The lock file stays.
 
-A failure of any step never stops `open`. The tool writes one line to
-standard error, and `open` exits as if the look was recorded:
+A failure of any step never stops `open`. When the lock is still taken
+after 2 seconds, the reason is `the file of the looks is locked by
+another run`; when a file or a folder cannot be written, it is
+`<path> cannot be written (<message of the system>)`, with no
+`(os error <n>)`. The tool writes one line to standard error, and `open`
+exits as if the look was recorded:
 
 ```text
 ikarita: could not record this look (<reason>). The next open compares as if this look did not happen.
@@ -142,6 +163,11 @@ ikarita: could not record this look (<reason>). The next open compares as if thi
 
 `git merge-base --is-ancestor X X` gives 0. Step 2 skips `HEAD` itself
 for this reason.
+
+When the call of `HEAD`, of the parent or of `--is-shallow-repository`
+fails (not exit 1 of `rev-parse --verify --quiet`, which means "no such
+commit"), the command stops with `git-failed`, as for each other git call
+of a command. A failure of `merge-base` only skips that look.
 
 These cases follow from the rule:
 
@@ -172,7 +198,8 @@ compared point. Case "since".
 2. Exit 0: the printed commit is the compared point. It can be any commit:
    `HEAD` itself (then only the changes that are not committed show), an
    ancestor, or a commit of a different branch.
-3. Else the command stops with exit 2, writes no page and records no look:
+3. Else (each exit that is not 0, also 128) the command stops with
+   exit 2, writes no page and records no look:
 
    ```text
    ikarita: --since "<revision>" is not a commit of this repository.
@@ -188,6 +215,9 @@ in UTC, `YYYY-MM-DD`, of the time of the case: for look, the time of the
 look; for parent and since, the author date of that commit
 (`git log -1 --format=%at <commit>`). The page shows the full commit and
 this time, as `YYYY-MM-DDTHH:MM:SSZ`, when the pointer is on the line.
+When that `git log` fails, the time is null (`time` of the snapshot):
+the words of parent and since have no date, and the page shows only the
+full commit on the pointer.
 
 | Case | Words |
 | --- | --- |
@@ -269,7 +299,12 @@ file shows as changed.
   stops.
 - When `open` or `share` starts, it deletes each folder `ikarita-*` in the
   temporary folder of the system that the user owns and whose modification
-  time is older than 24 hours: a folder that a stopped process left.
+  time is older than 24 hours: a folder that a stopped process left. Only
+  a name `ikarita-<16 lowercase hexadecimal digits>` counts, and only a
+  real folder (a symbolic link is never followed). The temporary folder
+  of the system and the user are those of a new temporary folder that the
+  tool makes for this check (the rule of step 1 of "The export"), and
+  deletes again.
 
 ## The cache
 
@@ -295,8 +330,8 @@ The core keeps the map of a commit in
   `<commit>.json` (in all version folders), the tool deletes the oldest of
   them by modification time. The files `ages-*.json` do not count: they
   have their own limit of 5 (`13b`). An empty version folder is deleted.
-- Only a map that was made with no error is kept. The map of now is never
-  kept.
+- Only a map that was made with no error is kept. The empty map of a
+  commit with nothing to map is not kept. The map of now is never kept.
 - A failure to read or to write the cache never stops the command.
 
 ## When the old tree cannot be read

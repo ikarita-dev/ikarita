@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:30:00+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -142,7 +142,8 @@ replaced { old, new }              // full hashes; null when no commit was repla
   `action` `new`, `changed` or `deleted`, sorted by `path`; `[]` when it
   wrote nothing or stopped.
 - A failure of the hook is the item `hook-failed` (or
-  `commit-not-replaced`) of `warnings`, never the error object. The exit
+  `commit-not-replaced`, or `index-not-updated`) of `warnings`, never the
+  error object. The exit
   code stays 0 (D73).
 - `--json` can be at any place in the arguments; git never gives an
   argument `--json` to a hook, and the hook script never adds it.
@@ -252,7 +253,7 @@ ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the fil
 | `map-file-case` | warning (`map`, `check`) | a file of the tree is an alias of a map file (`10b`, step 5) | `ikarita: <alias> is the map file <path> with other letter case. Run "git mv -f <alias> <path>", then commit.` |
 | `conflicts-resolved` | note | `map` put the map of unmerged paths into the index (`11d`) | `ikarita: the conflicts in docs/ikarita/ are resolved with the new map.` |
 | `hooks-not-installed` | warning | a write of the setup fails, or another run of ikarita holds the lock of the installation for 5 seconds (`11b`; the path of the lock file and `another run of ikarita holds this lock`) | `ikarita: the git hooks were not installed: <path>: <system message>.` |
-| `hooks-missing` | warning, at each run | a hook does not call `ikarita hook` (`11b`, D121); one line for each such event | `ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" \|\| true; else echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2; fi` (the line ends the message, with no period; it prints `hook-no-tool` when `ikarita` is not on the `PATH`) |
+| `hooks-missing` | warning, at each run | a hook does not call `ikarita hook` (`11b`, D121); one line for each such event | `ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null \|\| true; else echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2; fi` (the line ends the message, with no period; it prints `hook-no-tool` when `ikarita` is not on the `PATH`) |
 | `setup` | note | each line of the setup and of the repair (`11b`) | the lines of `11b`, "The setup" |
 
 ## The messages of the hook
@@ -262,10 +263,11 @@ always exits 0 (D73; [Freshness: the hooks](/spec/11a-freshness-hooks.md)).
 
 | Code | Kind | When | Text |
 | --- | --- | --- | --- |
-| `hook-failed` | warning | the hook cannot make or write the map: each error of this file that `map` gives in that case | `ikarita: the map was not updated: <reason>. Run "ikarita map" for the details, then commit.` `<reason>` is the reason of that error; for `tool-older`: `the map was made by ikarita <map version>, and this is ikarita <tool version>`; for `version-unreadable`: `the version in docs/ikarita/README.md cannot be read exactly: <places>`; for `map-folder-blocked`: its text up to the first `.` |
+| `hook-failed` | warning | the hook cannot make or write the map: each error of this file that `map` gives in that case | `ikarita: the map was not updated: <reason>. Run "ikarita map" for the details, then commit.` `<reason>` is the reason of that error; for `tool-older`: `the map was made by ikarita <map version>, and this is ikarita <tool version>`; for `version-unreadable`: `the version in docs/ikarita/README.md cannot be read exactly: <places>`; for `map-folder-blocked`: its text up to the first `.`. A final `.` of `<reason>` (the message of git often has one) is removed, so the line has one period |
 | `hook-no-tool` | warning | the hook script finds no `ikarita` (`11b`) | `ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.` |
 | `commit-replaced` | note | the hook replaced a commit (D120) | `ikarita: the map was added to the commit <short old>; it is now <short new>.` |
-| `commit-not-replaced` | warning | the replacement of a commit fails (D120) | `ikarita: the commit <short> has an old map: <reason>. Run "ikarita map" and commit.` `<reason>`: `it has an encoding header`, `HEAD changed during the hook`, or the reason of `git-failed` |
+| `commit-not-replaced` | warning | the replacement of a commit fails (D120) | `ikarita: the commit <short> has an old map: <reason>. Run "ikarita map" and commit.` `<reason>`: `it has an encoding header`, `HEAD changed during the hook`, or the reason of `git-failed`, with no final `.` |
+| `index-not-updated` | warning | the hook replaced the commit, then a step on the real index failed (`11a`, post-commit) | `ikarita: the commit <short new> has the map, but the index still has the old map: <reason>. Run "git reset -q -- <paths>".` `<reason>` is the reason of `git-failed`, with no final `.`; `<paths>` is `docs/ikarita`, and also `.github/workflows/ikarita.yml` when the hook raised the version |
 
 ## The messages of open
 

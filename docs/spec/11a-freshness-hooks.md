@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:30:00+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -216,6 +216,12 @@ The replacement after one cherry-pick or one revert (D120):
    and `git ls-files --others --exclude-standard` show nothing under
    `docs/ikarita` that is in `HEAD` or in the real index (a new page
    counts; an untracked file does not), run `git reset -q HEAD -- <it>`.
+   Then the CI job file: when the file of the real index differs from the
+   file of `HEAD` only by the line `IKARITA_VERSION` that `pre-commit`
+   raised (the line of the real index changed to the version of the tool
+   gives the bytes of `HEAD`), the real index gets the file of `HEAD`
+   (`git update-index --cacheinfo`). Each other staged change stays
+   (`11c`, "The CI job file in the index").
 2. `R` = `git reflog -1 --format=%gs HEAD`. Continue only when `R` starts
    with `cherry-pick: ` or `revert: `, and none of
    `git rev-parse --git-path <name>` exists for `rebase-merge`,
@@ -224,9 +230,13 @@ The replacement after one cherry-pick or one revert (D120):
    [The compared point](/spec/13a-compared-point.md) for `HEAD`, the map,
    the map files written into `docs/ikarita/`. Then, on the temporary
    index of that export (`GIT_INDEX_FILE` set to it), "The paths that
-   ikarita adds", and `T` = `git write-tree`.
+   ikarita adds", the raised line of the CI job file when the map is of
+   an older tool (`11c`), and `T` = `git write-tree`.
 4. Replace `HEAD` with tree `T`, then "The paths that ikarita adds" on the
-   real index.
+   real index, and the CI job file of step 1 when the hook raised the
+   version. When one of these steps on the real index fails, the commit
+   already has the map: the hook prints `index-not-updated` (below), not
+   `hook-failed`.
 
 ## Replacing HEAD with a tree
 
@@ -252,7 +262,11 @@ the same byte for byte:
    `ikarita: the map was added to the commit <short O>; it is now <short N>.`
 
 The commit was made in this run and exists in no other place, so the
-replacement changes no shared history.
+replacement changes no shared history. No other hook saw it: in
+`post-commit` and `post-merge` the hook script runs ikarita before the
+kept hook of the repository ([Freshness: the setup](/spec/11b-freshness-setup.md),
+"The order"), so a note, a tag or a push of the kept hook is of the
+replaced commit `N`.
 
 # Speed
 
@@ -278,7 +292,8 @@ ikarita: the map was not updated: <reason>. Run "ikarita map" for the details, t
 `<reason>` is the reason of the error that `map` gives in the same case
 (the tables of `10d`; for a message that is one whole text, the text up
 to the first `. `). `ikarita map` then prints the whole message, with
-its repair and its detail lines. Examples:
+its repair and its detail lines. A final `.` of `<reason>` (the message
+of git often has one) is removed, so the line has one period. Examples:
 
 | Failure | The line |
 | --- | --- |
@@ -287,6 +302,7 @@ its repair and its detail lines. Examples:
 | The tool is older than the map | `ikarita: the map was not updated: the map was made by ikarita 0.3.0, and this is ikarita 0.2.1. Run "ikarita map" for the details, then commit.` |
 | No write access | `ikarita: the map was not updated: docs/ikarita/README.md cannot be written (<system message>). Run "ikarita map" for the details, then commit.` |
 | The replacement of a commit fails (`commit-not-replaced`) | `ikarita: the commit <short> has an old map: <reason>. Run "ikarita map" and commit.` |
+| The commit was replaced, then a step on the real index fails (`index-not-updated`, for example a lock of the index) | `ikarita: the commit <short new> has the map, but the index still has the old map: <reason>. Run "git reset -q -- docs/ikarita".` (with `.github/workflows/ikarita.yml` after `docs/ikarita` when the hook raised the version) |
 | `ikarita` is not found (the script, `11b`) | `ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.` |
 
 A file in `docs/ikarita/` that ikarita did not make does not stop the

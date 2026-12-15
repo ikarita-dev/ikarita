@@ -25,7 +25,7 @@ const HUSKY_4: &str =
 /// The guarded line that `hooks-missing` asks for (11b).
 fn line(event: &str) -> String {
     format!(
-        "if command -v ikarita >/dev/null 2>&1; then ikarita hook {event} \"$@\" || true; else echo 'ikarita: the map was not updated: the command \"ikarita\" was not found. Install it, then run \"ikarita map\" and commit.' >&2; fi"
+        "if command -v ikarita >/dev/null 2>&1; then ikarita hook {event} \"$@\" </dev/null || true; else echo 'ikarita: the map was not updated: the command \"ikarita\" was not found. Install it, then run \"ikarita map\" and commit.' >&2; fi"
     )
 }
 

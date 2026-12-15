@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:30:00+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -29,22 +29,25 @@ text of each message.
 # The hook scripts
 
 The tool installs four hooks: `pre-commit`, `pre-merge-commit`,
-`post-commit` and `post-merge`. The script is the same for each event;
-only `<event>` and `<path>` change. `<path>` is the absolute path of the
-binary that wrote the script, in single quotes, with each `'` written as
-`'\''`: the first entry `<folder>/ikarita` of the `PATH` (an absolute
-folder) whose real path is the real path of the running binary, else the
-path that the system gives for the running binary, with no symbolic link
-resolved. So a link of a package manager (for example
-`/opt/homebrew/bin/ikarita`) stays a link, and an upgrade does not break
-it. It serves when a program starts git with a `PATH` that does not
-have `ikarita` (for example an editor). The exact text for `pre-commit`:
+`post-commit` and `post-merge`. The script has two orders: the kept
+hook first for `pre-commit` and `pre-merge-commit`, and ikarita first
+for `post-commit` and `post-merge`. Else only `<event>` and `<path>`
+change. `<path>` is the absolute path of the binary that wrote the
+script, in single quotes, with each `'` written as `'\''`: the first
+entry `<folder>/ikarita` of the `PATH` (an absolute folder) whose real
+path is the real path of the running binary, else the path that the
+system gives for the running binary, with no symbolic link resolved. So
+a link of a package manager (for example `/opt/homebrew/bin/ikarita`)
+stays a link, and an upgrade does not break it. It serves when a
+program starts git with a `PATH` that does not have `ikarita` (for
+example an editor). The exact text for `pre-commit`:
 
 ```sh
 #!/bin/sh
-# Written by ikarita (hook script 1). Do not edit: ikarita writes this file again.
-[ -n "$IKARITA_HOOK_RUNNING" ] && exit 0
-IKARITA_HOOK_RUNNING=1
+# Written by ikarita (hook script 2). Do not edit: ikarita writes this file again.
+running="$(pwd -P):pre-commit"
+[ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
+IKARITA_HOOK_RUNNING="$running"
 export IKARITA_HOOK_RUNNING
 kept="$(dirname "$0")/before-ikarita/pre-commit"
 if [ -f "$kept" ] && [ -x "$kept" ]; then
@@ -60,21 +63,58 @@ fi
 exit 0
 ```
 
+The exact text for `post-commit` (the same lines; the lines of `kept`
+come after the lines of ikarita):
+
+```sh
+#!/bin/sh
+# Written by ikarita (hook script 2). Do not edit: ikarita writes this file again.
+running="$(pwd -P):post-commit"
+[ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
+IKARITA_HOOK_RUNNING="$running"
+export IKARITA_HOOK_RUNNING
+kept="$(dirname "$0")/before-ikarita/post-commit"
+if command -v ikarita >/dev/null 2>&1; then
+  ikarita hook post-commit "$@" </dev/null || true
+elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
+  '/home/dev/.cargo/bin/ikarita' hook post-commit "$@" </dev/null || true
+else
+  echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
+fi
+if [ -f "$kept" ] && [ -x "$kept" ]; then
+  "$kept" "$@" || exit $?
+fi
+exit 0
+```
+
 - A file is "the ikarita script" when its second line starts with
   `# Written by ikarita`.
 - The script contains the text `ikarita hook <event>`, so the check of
   the hooks (below) finds it.
-- The kept hook of the repository runs first, with the same arguments and
+- The kept hook of the repository runs with the same arguments and
   standard input, from `<hooks>/before-ikarita/<event>`: its file name is
   still the name of its event, so a hook that dispatches on
-  `basename "$0"` (a dispatcher linked as several hooks) still works. When it fails, the script stops with its exit code, so
-  the hook of the repository still decides (D70). ikarita runs last, so it
-  maps the files after a formatter changed and added them (tested).
+  `basename "$0"` (a dispatcher linked as several hooks) still works.
+  When it fails, the script stops with its exit code, so the hook of the
+  repository still decides (D70).
+- **The order.** In `pre-commit` and `pre-merge-commit` the kept hook runs
+  first and ikarita last, so ikarita maps the files after a formatter
+  changed and added them (tested). In `post-commit` and `post-merge`
+  ikarita runs first and the kept hook after it: ikarita can replace the
+  commit there (D120, `11a`), so the kept hook sees the commit that stays
+  on the branch, and a note that it adds, or a push that it makes, is of
+  that commit (tested). Git ignores the exit code of these two hooks, so
+  the order does not change what git does.
 - The ikarita part never fails (D73).
 - `IKARITA_HOOK_RUNNING` stops a loop: a hook manager that saved the
   ikarita script under a different name and runs it from its own hook
-  gets an immediate exit 0 there (tested).
-- With no kept hook, the lines of `kept` do nothing. So there is one text.
+  gets an immediate exit 0 there (tested). Its value is the folder of the
+  hook (the top of the worktree, `11a` fact 8, with no symbolic link) and
+  the event, and the script stops only when the value is the same. So a
+  kept hook that commits in another repository, or a commit of another
+  event, still runs the hook of ikarita there (tested).
+- With no kept hook, the lines of `kept` do nothing. So there are two
+  texts, one for each order.
 
 # When the tool touches the hooks
 
@@ -228,12 +268,13 @@ checks, after the installation, that the hooks of the repository call
    to standard error, at each run, until the hooks call the tool (D121):
 
 ```text
-ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" || true; else echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2; fi
+ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null || true; else echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2; fi
 ```
 
-The line runs the tool when it is on the `PATH`, and else prints the
-line `hook-no-tool` of `10d`, as the ikarita script does; it never fails
-(D73). In a YAML file it goes in a quoted or a block scalar, because it
+The line runs the tool as the ikarita script does: when it is on the
+`PATH`, with the arguments of git and no standard input
+(`</dev/null`), and else it prints the line `hook-no-tool` of `10d`; it
+never fails (D73). In a YAML file it goes in a quoted or a block scalar, because it
 holds `: `.
 `<file>` is the configuration file of the manager of `F`, from the root;
 with no manager, `F`, from the root when it is inside the worktree, else
@@ -297,6 +338,11 @@ ikarita: kept the older hook pre-commit as .git/hooks/before-ikarita/pre-commit.
 ikarita: set the merge driver "ikarita" in the git setting of this clone.
 ikarita: wrote .github/workflows/ikarita.yml; CI checks the map at each push and pull request.
 ```
+
+The line of a kept hook says `it runs first` for `pre-commit` and
+`pre-merge-commit`, and `it runs after ikarita` for `post-commit` and
+`post-merge` ("The order", above):
+`ikarita: kept the hook post-merge that was there; it runs after ikarita, as before-ikarita/post-merge.`
 
 Each line is one action of the setup, with a code for the JSON result
 `setup` of `10d` (`path` from the root, or null):

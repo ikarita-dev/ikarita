@@ -29,7 +29,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::hook`](../hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:23`](../../../../../src/hook/events.rs#L23)
+- [module `ikarita::hook`](../hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:22`](../../../../../src/hook/events.rs#L22)
 - [module `ikarita::setup::ci_job`](ci_job.md) · approximate · `use` line · [`src/setup/ci_job.rs:13`](../../../../../src/setup/ci_job.rs#L13)
 - [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/install.rs:16`](../../../../../src/setup/install.rs#L16)
 
