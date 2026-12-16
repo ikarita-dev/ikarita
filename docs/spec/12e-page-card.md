@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
-description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, how a place in the code shows and when it is a link, and the large card."
+description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:27:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:35:23+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -45,7 +45,7 @@ that section), where `<short>` is the first 7 digits of the commit of the
 compared point
 ([The compared point](/spec/13a-compared-point.md)). "Uses" and "Used by"
 each show `None at this level.` The card has no "Open" button, no "Entry
-points and pages", and "Code" shows the place of `code` in the map of the
+points and pages", no "Not looked for here", and "Code" shows the place of `code` in the map of the
 compared point (the rule of `before`, below).
 
 # The sections, in order
@@ -206,6 +206,31 @@ After the rows, when the number of indirect parts is not 0:
 The heading is `Code`. The place of `code` of the part (D28), then a line
 `Stable name: ` and the stable name in the code style (12px, `--quiet`).
 
+## Not looked for here
+
+The entries of `notLookedFor` with a place that belong to the part
+(D186). It is the last section of the small card, after "Code", and the
+last of the left column of the large card. It shows only when the part
+has an entry. The heading is `Not looked for here`. Each text
+shows one time, in the order of `notLookedFor` (12px, `--soft`), with each
+of its places under it as a place in the code (below).
+
+An entry belongs to one code part, never to a data store: the part whose
+`code` is the file of the place with a null line; else the part with the
+deepest folder that holds the file. The folder of a crate, a Go module and
+a Go package is the folder of the tree
+([The tree and the path](/spec/12d-page-tree-path.md)); a Rust module
+`a/b.rs` or `a/b/mod.rs` holds the folder `a/b`; an inline module holds
+no folder. An entry that no part holds shows on no card. An entry with no
+place is general: the guide of the site lists the general entries of the
+core (page "Read the map", "What is not on the map"), and a test checks
+that list. The README page of the committed map lists each entry (D46).
+
+For example, in a crate `shop-parse` with `src/lexer.rs` and
+`src/bin/repair.rs` that do not parse, the card of the module `lexer`
+shows `files with a syntax error` with `src/lexer.rs`, and the card of the
+crate shows it with `src/bin/repair.rs`.
+
 # A place in the code
 
 The card shows the place in the code of each part, each relation and
@@ -300,7 +325,8 @@ The card can become large (D102).
   12 px) from the right. It does not scroll.
 - When the content is 760 px wide or more, it has two columns (D102), with
   56 px between them: the head over both columns; at the left, "What it
-  does" (or "Facts"), "Tags", "Entry points and pages" and "Code"; at the
+  does" (or "Facts"), "Tags", "Entry points and pages", "Code" and "Not
+  looked for here"; at the
   right, "Uses" and "Used by". When it is narrower, one column in the
   order of the small card.
 - While the card is large, a click on a related part in the card, or on a
@@ -320,6 +346,7 @@ The card can become large (D102).
 | D28 | Uses, Used by; Code |
 | D33, D111 | Entry points and pages (also of the parts inside) |
 | D43 | When the card shows; The sections |
+| D46, D186 | Not looked for here |
 | D48 | Uses, Used by |
 | D49 | Uses, Used by (indirect) |
 | D52 | What it does; Facts |

@@ -1,6 +1,5 @@
-// The legend panel (12c, "The legend panel", "The legend of each view"):
-// the marks of the view, the parts of the map with no description, and
-// what the map did not look for.
+// The legend panel (12c, "The legend panel", "The legend of each view";
+// D184): only the marks and the signs of the view.
 
 // The entries of each view: the sample (its classes and its text) and
 // the words. Words between backticks are in the code style.
@@ -32,9 +31,10 @@ const VIEW_ENTRIES = {
 };
 
 // The sample of an entry: a box, a line (with its sign when it is new or
-// removed), the frame, or the word "description not updated".
+// removed), the frame, or a word on a box.
 function sample(classes) {
-  if (classes === 'stale') return element('span', 'sample stale-sample', NOT_UPDATED);
+  if (classes === 'stale') return element('span', 'sample word-sample', NOT_UPDATED);
+  if (classes === 'none') return element('span', 'sample word-sample none', 'no description in the code');
   const node = element('span', `sample ${classes}`);
   node.setAttribute('aria-hidden', 'true');
   if (classes === 'line m-new') append(node, element('span', 'sign-sample', '+'));
@@ -42,51 +42,22 @@ function sample(classes) {
   return node;
 }
 
-function heading(text) {
-  return element('h2', 'legend-heading', text);
-}
-
-// `<n> of <m> parts have no description in the code`, for the whole map.
-function noDescriptionLine(data) {
+// The words of a part with no description, when the map has one (D184).
+function noDescriptionEntry(data) {
   const code = data.now.parts.filter((part) => !isDataStore(part));
   const n = code.filter((part) => !part.description).length;
-  const text = code.length === 1
-    ? `${n} of 1 part has no description in the code`
-    : `${n} of ${code.length} parts have no description in the code`;
-  return element('p', n === 0 ? 'legend-line' : 'legend-line earth', text);
-}
-
-// Each text of `notLookedFor` one time, in its order, with the places of
-// that text under it as places of the code (12e).
-function notLookedForList(data, links) {
-  const texts = [];
-  const places = new Map();
-  for (const item of data.now.notLookedFor) {
-    if (!places.has(item.text)) {
-      texts.push(item.text);
-      places.set(item.text, []);
-    }
-    if (item.place) places.get(item.text).push(item.place);
-  }
-  return element('ul', 'legend-list', texts.map((text) => element('li', null, [
-    element('span', null, withCode(text)),
-    places.get(text).map((place) => placeNode(links, place, false)),
-  ])));
+  if (n === 0) return [];
+  const many = code.length === 1 ? 'part' : 'parts';
+  return [['none', `The part has no doc comment. This map has ${n} of ${code.length} ${many} with no description.`]];
 }
 
 // Draws the panel for the view; `framed` is true when a part is open.
-// Each place of the code is a link when the links give one (12e).
-function showLegend(node, data, view, framed, links) {
-  const entries = (framed ? FRAME_ENTRIES : []).concat(VIEW_ENTRIES[view]);
+function showLegend(node, data, view, framed) {
+  const entries = (framed ? FRAME_ENTRIES : []).concat(VIEW_ENTRIES[view], noDescriptionEntry(data));
   node.replaceChildren(
-    heading('Marks in this view'),
+    element('h2', 'legend-heading', 'Marks in this view'),
     element('ul', 'legend-entries', entries.map(([classes, words]) => element('li',
-      classes === 'stale' ? 'stale-entry' : null,
+      classes === 'stale' || classes === 'none' ? 'word-entry' : null,
       [sample(classes), element('span', 'words', withCode(words))]))),
-    heading('This map'),
-    noDescriptionLine(data),
   );
-  if (data.now.notLookedFor.length > 0) {
-    append(node, [heading('The map did not look for'), notLookedForList(data, links)]);
-  }
 }

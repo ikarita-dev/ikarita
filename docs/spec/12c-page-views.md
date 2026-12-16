@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the interactive page: the views and the marks"
-description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view, the legend panel and the legend of each view, and the rule of contrast."
+description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:27:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:35:23+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -166,9 +166,30 @@ that the script and the core give the same marks (see
 - The lines of the part under the pointer take `--accent` at strength 1,
   with their width of this view (D93, D115).
 - With no selected part, the impact view shows no mark, and the note says
-  `Select a part to see what it uses and what uses it.`
+  `Select a part to see what can break if you change it.`
 - A box that the change view only shows is never selected in the impact
   view (see [The position](/spec/12f-page-position-keys.md)).
+
+## The sentence of the impact view
+
+With a selected part, the note under the bar says the message of the
+view in one item (D187): "If I change this part, what can break?" It is
+in the note, so it covers no part of the map. X is the label of the
+selected part, in bold (`--text`); n is the number of parts of the walk
+"used by" and m of the walk "uses", direct and indirect
+([The core: the impact](/spec/07d-core-impact.md)).
+
+| Case | Words |
+| --- | --- |
+| n > 0 | `▲ If you change X, <n> parts that use it may break.` (n = 1: `1 part that uses it`) |
+| n = 0 | `Nothing on the map uses X.` |
+| m > 0 | then ` ▼ It needs <m> parts.` (m = 1: `1 part`) |
+| m = 0 | then ` It needs no other part on the map.` |
+
+The text is `--soft`. The signs `▲` and `▼` are 700, in `--usedby` and
+`--uses`, and hidden from a screen reader (`aria-hidden`): the words say
+the same. For example: `▲ If you change shop-core, 5 parts that use it
+may break. It needs no other part on the map.`
 
 # The marks in the tree
 
@@ -203,18 +224,11 @@ The panel lies over the stage: 12 px from the left, 40 px from the bottom,
 scroll, background `--raise`, a 1 px border `--text`, padding 14 px 16 px.
 The button `Legend` of the line of facts
 ([The interactive page](/spec/12a-interactive-page.md)) shows it. It has
-the role `dialog` and the label `Legend`. Its content, in order:
-
-1. The heading `Marks in this view` (700 10.5px, capitals, letter spacing
-   0.05em, `--quiet`), then the entries of the view ("The legend of each
-   view").
-2. The heading `This map`, then one line:
-   `<n> of <m> parts have no description in the code` for the whole map
-   ([The core: the map data](/spec/07a-core-map.md)), in `--earth` when n
-   is not 0.
-3. The heading `The map did not look for`, then one item for each text of
-   `notLookedFor`, and under it each place of that text as a place of the
-   code (see [The card](/spec/12e-page-card.md)).
+the role `dialog` and the label `Legend`. It shows only the marks and the
+signs of the current view (D184): the heading `Marks in this view` (700
+10.5px, capitals, letter spacing 0.05em, `--quiet`), then the entries of
+the view ("The legend of each view"). What the map did not look for is not
+in the panel: see [The card](/spec/12e-page-card.md) (D186).
 
 A change of the view or of the level draws the panel again and keeps it
 open. Escape, the button `Legend` and a large card close it.
@@ -223,7 +237,8 @@ open. Escape, the button `Legend` and a large card close it.
 
 The legend panel lists the entries of the view, each as a sample (30 px wide) and its words
 (12px, `--soft`). When a part is open, the list starts with the frame and
-the outside box.
+the outside box. Each entry has a word or a sign with its colour, so that
+the legend never relies on a colour only (D99).
 
 | View | Sample | Words |
 | --- | --- | --- |
@@ -243,6 +258,11 @@ the outside box.
 | impact | a box, used by, indirect | `▲ used by, indirect: through other parts` |
 | impact | a box, uses, direct | `▼ uses, direct: the selected part uses it` |
 | impact | a box, uses, indirect | `▼ uses, indirect: through other parts` |
+| each, last, only when n is not 0 | the words `no description in the code` | `The part has no doc comment. This map has <n> of <m> parts with no description.` (m = 1: `1 part`) |
+
+In the last entry, n is the number of code parts of the whole map with no
+description, and m the number of code parts
+([The core: the map data](/spec/07a-core-map.md), D52).
 
 The samples: a box is 26 × 16 px with a 2 px border in the mark colour and
 the wash (dashed for removed, dotted for may be affected; 1 px and
@@ -251,8 +271,11 @@ box). A line is 26 px wide, 2 px, `--accent` at strength 0.55 (dashed when
 approximate; `--new` or `--removed` at strength 1 with the sign in a
 12 × 12 px square for a new or a removed line; strength 0.32 for a quiet
 line). The frame is 26 × 18 px with a 1 px border `--line-bright` and a
-small box of 11 × 6 px at 2, 2 with a 1 px border `--box-line`. Words
-between backticks are in the code style.
+small box of 11 × 6 px at 2, 2 with a 1 px border `--box-line`. The word
+`description not updated` has the look of the word on a box; the words
+`no description in the code` are italic 11px in `--earth`, as on a box.
+A word entry puts its sample over its words. Words between backticks are
+in the code style.
 
 # Contrast
 
@@ -302,8 +325,6 @@ These rules complete the sections above (slice 17b):
   null.
 - A selected part that the new view does not show (a removed part, after
   a change from the change view) is no longer selected.
-- In the legend panel, a place of the code of `notLookedFor` is text
-  (`<path>:<line>`); its link to the code comes with the card.
 
 # Decisions covered
 
@@ -312,13 +333,15 @@ These rules complete the sections above (slice 17b):
 | D38 | The three views |
 | D43 | The three views |
 | D44 | The marks; The change view |
-| D46, D52 | The legend panel |
+| D52, D184 | The legend panel; The legend of each view |
+| D186 | The legend panel |
+| D187 | The sentence of the impact view |
 | D47, D49 | The impact view |
 | D48 | A mark on a line (dash of an approximate line) |
 | D51 | The marks (may be affected) |
 | D53 | The mark "description not updated" |
 | D93, D115 | The marks (the accent); The impact view (the lines under the pointer) |
-| D99 | The marks; A mark on a line; The change view (summary) |
+| D99 | The marks; A mark on a line; The change view (summary); The legend of each view |
 | D107 | The marks in the tree |
 | D145 | A mark on a line in the change view; The impact view |
 | D167 | The marks in the tree (folder rows) |

@@ -116,10 +116,11 @@ test('the zoom and the place of the picture stay when the note goes away', async
   await page.click('#larger');
   await page.click('#larger');
   const before = await camera(page);
-  await page.mouse.click(before.box.x, before.box.y);
+  // With a selected part the note of the impact view says what can break
+  // (D187); the structure view has no note in the mode `local`.
+  await page.click('#views [data-view="structure"]');
   await expect(page.locator('#note')).toBeHidden();
   const after = await camera(page, before.box.part);
-  expect((await shown(page)).sel).toBe(before.box.part);
   expect(after.stageTop).toBeLessThan(before.stageTop);
   expect(after.percent).toBe(before.percent);
   expect(Math.abs(after.box.top - before.box.top)).toBeLessThan(1);

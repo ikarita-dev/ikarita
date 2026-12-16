@@ -37,7 +37,7 @@ pub use levels::{
     home_open, levels,
 };
 pub use neighbours::{Neighbour, Neighbours, neighbours};
-pub use not_looked_for::not_looked_for_texts;
+pub use not_looked_for::{GENERAL as GENERAL_NOT_LOOKED_FOR, not_looked_for_texts};
 pub use pages::{MapFile, PAGE_FORMAT, map_files, map_folder, page_paths, part_summary};
 /// The rules of the places that the tests check (08b): only the tests use
 /// them.

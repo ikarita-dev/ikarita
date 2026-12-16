@@ -124,6 +124,14 @@ class ScratchRepo {
     return repo;
   }
 
+  // The example in one commit, with no compared point.
+  static ofExample(scratch, folder, example, name = 'repo') {
+    const repo = new ScratchRepo(scratch, folder, name);
+    copyFiles(path.join(EXAMPLES, example, 'repo'), repo.root);
+    repo.commitAll();
+    return repo;
+  }
+
   // Runs the tool in the repository; gives its standard output and error.
   run(args) {
     const ran = spawnSync(BINARY, args, { cwd: this.root, env: this.env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });

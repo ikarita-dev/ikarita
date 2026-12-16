@@ -24,7 +24,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/core/src/not_looked_for.rs:4`](../../../../crates/core/src/not_looked_for.rs#L4)
-- [module `ikarita-core::join`](join.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:48`](../../../../crates/core/src/not_looked_for.rs#L48)
+- [module `ikarita-core::join`](join.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:49`](../../../../crates/core/src/not_looked_for.rs#L49)
 - [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/not_looked_for.rs:6`](../../../../crates/core/src/not_looked_for.rs#L6)
 
 Indirect: 2 more parts, through the parts above.

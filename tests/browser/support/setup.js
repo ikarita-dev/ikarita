@@ -78,6 +78,11 @@ module.exports = async function setup() {
   pages.shopLocal = out(scratch, 'shop-local.html');
   fs.copyFileSync(printed.trim(), pages.shopLocal);
 
+  // Files with a syntax error: limits of the map at a place in the code,
+  // each on the card of its part (12e, "Not looked for here"; D186).
+  pages.limits = out(scratch, 'limits.html');
+  ScratchRepo.ofExample(scratch, 'limits', 'rust-syntax-error').run(['open', '--out', pages.limits]);
+
   // The folder rows of the tree (12d, D167): a crate in the root folder
   // with crates in `crates/`, and Go modules with nested packages.
   Object.assign(pages, folderPages(scratch, out));

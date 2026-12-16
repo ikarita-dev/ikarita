@@ -44,7 +44,7 @@
 </section>
 <section aria-labelledby="impact">
 <h2 id="impact"><a href="#impact">See what uses what</a></h2>
-<p>Choose <code>Impact</code>, then select a part. The map marks the parts that use it and the parts that it uses: a strong mark for a direct relation, a light mark for an indirect one. Look here before you change a part.</p>
+<p>Choose <code>Impact</code>, then select a part. Look here before you change a part. The line under the bar says what can break: ▲ the parts that use it may break. ▼ The parts that it uses are the parts that it needs. A strong mark is a direct relation, a light mark an indirect one.</p>
 </section>
 <section aria-labelledby="pages">
 <h2 id="pages"><a href="#pages">Read it without the browser</a></h2>
@@ -52,7 +52,19 @@
 </section>
 <section aria-labelledby="not-there">
 <h2 id="not-there"><a href="#not-there">What is not on the map</a></h2>
-<p>The map shows only what it looks for. Calls over the network, databases outside Cloudflare, outside services and the cron jobs of a server are not on it yet. Two parts with no line between them can still be related. The first page of the map lists what it did not look for.</p>
+<p>The map shows only what it looks for. So two parts with no line between them can still be related. The map does not look for:</p>
+<ul class="g-list">
+<li>calls over the network</li>
+<li>calls through a trait</li>
+<li>SQL tables</li>
+<li>the difference between a read and a write</li>
+<li>UTCP entry points</li>
+<li>entry points of frameworks with no pattern</li>
+<li>external services and databases outside Cloudflare</li>
+<li>tests, examples, benchmarks and build scripts</li>
+</ul>
+<p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
+<p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/{{NAME}}/README.md</code>, lists each limit of your map.</p>
 </section>
 {{GUIDE_NEXT}}
 </main>
