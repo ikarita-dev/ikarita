@@ -42,6 +42,17 @@
   -webkit-user-select: none;
 }
 .map.moving { cursor: grabbing; }
+/* The map in a frame that takes the wheel (12b, "The map in a frame";
+   D170): a border of 2 px in the accent colour inside the stage, over
+   each thing on it, that takes no pointer. */
+.stage.active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
 
 .title {
   position: absolute;

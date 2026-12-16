@@ -85,9 +85,25 @@ function makeCamera(stage, svg, percent, room) {
     scaleAt(factor, cw / 2, ch / 2);
   }
 
+  // In a frame the map is first not active: the wheel belongs to the page
+  // around it. A press in the stage makes it active (the press keeps its
+  // own effect); a press outside the stage, the loss of the focus of the
+  // frame, or Escape as its last step make it not active (12b, "The map
+  // in a frame"; D170). In the top window it is always active.
+  const framed = inFrame();
+  let active = !framed;
+  const activate = (on) => {
+    if (!framed) return;
+    active = on;
+    stage.classList.toggle('active', on);
+  };
+  document.addEventListener('pointerdown', (event) => activate(stage.contains(event.target)), true);
+  window.addEventListener('blur', () => activate(false));
+
   // The wheel: with Ctrl or Cmd (and a pinch), the size around the
-  // pointer; without a key, the move.
+  // pointer; without a key, the move. Not active: nothing, not prevented.
   stage.addEventListener('wheel', (event) => {
+    if (!active) return;
     event.preventDefault();
     const box = stage.getBoundingClientRect();
     if (event.ctrlKey || event.metaKey) {
@@ -100,6 +116,9 @@ function makeCamera(stage, svg, percent, room) {
   return {
     fit,
     follow,
+    // The map in a frame takes the wheel; `release` ends it (Escape).
+    isActive: () => framed && active,
+    release: () => activate(false),
     scaleAtCentre,
     moveBy,
     // The size of the picture of the level: the width and the height of

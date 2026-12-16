@@ -189,7 +189,7 @@ function startMap(data) {
       const parent = parts.get(before) ? parts.get(before).parent : null;
       go({ ...state, open: levelOf(parent) && parent !== null ? parent : null, sel: null });
       focusBox(before);
-    }
+    } else if (camera.isActive()) camera.release();
   }
 
   const toggle = (box) => select(state.sel === box.dataset.part ? null : box.dataset.part);

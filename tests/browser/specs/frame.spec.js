@@ -3,7 +3,7 @@
 // does not jump to the frame when the map starts or goes home.
 
 const { test, expect } = require('@playwright/test');
-const { pages } = require('../support/page');
+const { pages, watch, open } = require('../support/page');
 const { openFramed, outerScroll } = require('../support/frame');
 
 // The outer page comes from a route; each other request is aborted.
@@ -29,4 +29,105 @@ test('the page around a framed map does not scroll when the map goes to a level 
   await expect(frame.locator('#map .box.open-part')).toHaveCount(0);
   expect(await body.evaluate(() => window.location.href.includes('#'))).toBe(false);
   expect(await outerScroll(page)).toBe(0);
+});
+
+// The wheel in a frame (12b, "The map in a frame"; D170).
+
+const viewBox = (frame) => frame.locator('#map').getAttribute('viewBox');
+const active = (frame) => frame.locator('#stage').evaluate((node) => node.classList.contains('active'));
+// The colour of the border of the active map, or 'none'.
+const border = (frame) => frame.locator('#stage').evaluate((node) => {
+  const style = getComputedStyle(node, '::after');
+  return style.content === 'none' ? 'none' : style.borderTopColor;
+});
+// Records whether the map prevented each wheel event.
+const recordWheel = (frame) => frame.locator('body').evaluate(() => {
+  window.__wheels = [];
+  window.addEventListener('wheel', (event) => window.__wheels.push(event.defaultPrevented));
+});
+const wheels = (frame) => frame.locator('body').evaluate(() => window.__wheels);
+// The middle of the empty stage of the map, in the outer page.
+async function stagePoint(page) {
+  const box = await page.locator('#frame').boundingBox();
+  return { x: box.x + 300, y: box.y + 560 };
+}
+
+test('in a frame the map is first not active: the wheel scrolls the page around it', async ({ page }) => {
+  const frame = await openFramed(page, pages().shop, 100);
+  await recordWheel(frame);
+  const before = await viewBox(frame);
+  const point = await stagePoint(page);
+  await page.mouse.move(point.x, point.y);
+  await page.mouse.wheel(0, 200);
+  await expect.poll(() => outerScroll(page)).toBeGreaterThan(0);
+  // With Ctrl too (the pinch of a touchpad): nothing in the map.
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0, 100);
+  await page.keyboard.up('Control');
+  expect(await viewBox(frame)).toBe(before);
+  expect(await wheels(frame)).not.toContain(true);
+  expect(await active(frame)).toBe(false);
+  expect(await border(frame)).toBe('none');
+});
+
+test('a click in the map makes it active: the wheel moves the picture, a border shows, the click keeps its effect', async ({ page }) => {
+  const frame = await openFramed(page, pages().shop, 100);
+  const box = await frame.locator('#map .box[data-part="crate:shop-api"]').boundingBox();
+  await page.mouse.click(box.x + 40, box.y + 20);
+  expect(await active(frame)).toBe(true);
+  await expect(frame.locator('#map .box.selected')).toHaveAttribute('data-part', 'crate:shop-api');
+  const accent = await frame.locator('body').evaluate(() => {
+    const probe = document.createElement('div');
+    probe.style.color = 'var(--accent)';
+    document.body.appendChild(probe);
+    const colour = getComputedStyle(probe).color;
+    probe.remove();
+    return colour;
+  });
+  expect(await border(frame)).toBe(accent);
+  await recordWheel(frame);
+  const before = await viewBox(frame);
+  const scroll = await outerScroll(page);
+  const point = await stagePoint(page);
+  await page.mouse.move(point.x, point.y);
+  await page.mouse.wheel(0, 200);
+  await expect.poll(() => viewBox(frame)).not.toBe(before);
+  expect(await wheels(frame)).toEqual([true]);
+  expect(await outerScroll(page)).toBe(scroll);
+});
+
+test('the map stops being active at a click outside it, when the frame loses the focus, and with Escape as its last step', async ({ page }) => {
+  const frame = await openFramed(page, pages().shop, 100);
+  const point = await stagePoint(page);
+  // A click in the tree, outside the stage.
+  await page.mouse.click(point.x, point.y);
+  expect(await active(frame)).toBe(true);
+  await frame.locator('#aside .row[data-key="dir:crates"] .name').click();
+  expect(await active(frame)).toBe(false);
+  // A click in the page around the frame.
+  await page.mouse.click(point.x, point.y);
+  expect(await active(frame)).toBe(true);
+  await page.mouse.click(20, 20);
+  await expect.poll(() => active(frame)).toBe(false);
+  // Escape: first its other steps (the selection), then the wheel.
+  const box = await frame.locator('#map .box[data-part="crate:shop-api"]').boundingBox();
+  await page.mouse.click(box.x + 40, box.y + 20);
+  expect(await active(frame)).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(frame.locator('#map .box.selected')).toHaveCount(0);
+  expect(await active(frame)).toBe(true);
+  await page.keyboard.press('Escape');
+  expect(await active(frame)).toBe(false);
+});
+
+test('in the top window the wheel moves the picture at once, with no border', async ({ page }) => {
+  const file = pages().shop;
+  const watched = await watch(page, file);
+  await open(page, file, '');
+  const before = await page.locator('#map').getAttribute('viewBox');
+  await page.mouse.move(300, 700);
+  await page.mouse.wheel(0, 200);
+  await expect.poll(() => page.locator('#map').getAttribute('viewBox')).not.toBe(before);
+  expect(await page.locator('#stage').evaluate((node) => node.classList.contains('active') || getComputedStyle(node, '::after').content !== 'none')).toBe(false);
+  expect(await watched.all()).toEqual([]);
 });

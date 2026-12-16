@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:07:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -262,6 +262,15 @@ and view. For each combination it checks:
   navigation in it) and aborts each request that it does not serve. With
   a short window, the row of the selected part scrolls into the aside,
   and the page does not scroll.
+- The wheel of a map in a frame (D170), in the same frame: not active,
+  the wheel (also with Ctrl) does not change the `viewBox`, is not
+  prevented and scrolls the page around it, and there is no border; a
+  click on a box makes the map active and selects the box, the border has
+  the colour of `--accent`, and the wheel changes the `viewBox`, is
+  prevented and does not scroll the page around it; a click in the tree,
+  a click in the page around the frame, and Escape after its other steps
+  make it not active. In the top window the wheel moves the picture at
+  once, with no border.
 - Share position (D168): in the mode `local` the copied text and the tip
   (`ikarita share` at home, `ikarita share '<text>'` elsewhere), when the
   browser copies and when it refuses; in the modes `file` and `shared`
@@ -321,6 +330,7 @@ the test waits 110 ms after each change.
 | D167 | Other tests of the page (the rows of the tree) |
 | D168 | Other tests of the page (Share position) |
 | D169 | Other tests of the page (the map in a frame) |
+| D170 | Other tests of the page (the wheel of a map in a frame) |
 
 # Related
 

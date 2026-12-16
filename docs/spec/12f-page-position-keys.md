@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the position and the keys"
 description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:07:00+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -200,7 +200,7 @@ from here.` and the address.
 
 | Key | Where | Result |
 | --- | --- | --- |
-| Escape | anywhere | one step, the first that applies: the legend panel shows: close it; the card is large: make it small (D102); a part is selected: remove the selection (D94); a part is open: go up one level, to its parent, or to level 1 with `open=` (D94, D109) |
+| Escape | anywhere | one step, the first that applies: the legend panel shows: close it; the card is large: make it small (D102); a part is selected: remove the selection (D94); a part is open: go up one level, to its parent, or to level 1 with `open=` (D94, D109); the map in a frame is active: make it not active (D170) |
 | Tab, Shift+Tab | anywhere | the next or the previous control, in the order below |
 | Enter, Space | a box | select it, or remove its selection |
 | Enter, Space | a button or a link | its action |
@@ -208,6 +208,12 @@ from here.` and the address.
 
 - Escape does nothing when no step applies, and when an element of the
   page already handled the key.
+- The step of the map in a frame is the last one, so it never takes the
+  place of the other steps: with a selected part at an open level, the
+  first Escape removes the selection, the next ones go up to level 1, and
+  only then Escape makes the map not active
+  ([The map in a frame](/spec/12b-page-map.md)). A press outside the
+  stage also makes it not active at once.
 - The order of Tab: the bar (the name, `Parts`, the items of the path, the
   three view tabs, `Share position`, `ink`, `paper`); the tree (one stop);
   the boxes of the map, row by row from the left; `Legend`; `−`, `+`,
@@ -263,6 +269,7 @@ from here.` and the address.
 | D104, D109 | Home and the start; The text |
 | D168 | Share position |
 | D169 | The address and the history (home in a frame) |
+| D170 | The keys (Escape) |
 
 # Related
 

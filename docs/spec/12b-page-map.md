@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each kind, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T20:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:07:00+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -322,11 +322,43 @@ picture enough to show the box at the left of the card.
   e^(−deltaY × 0.01), around the pointer.
 - The wheel without a key moves the picture by deltaX and deltaY px (a
   trackpad moves it in two directions). The page takes the wheel from the
-  browser on the stage.
+  browser on the stage, when the map is active (below).
 - A press of the main button on the empty stage, then a move, moves the
   picture with the pointer. The pointer is `grab`, and `grabbing` during
   the move. A press and a release less than 3 px apart is a click.
 - The size and the move are not part of the position (D81).
+
+## The map in a frame
+
+When the page is in a frame (it is not the top window), the map is first
+**not active** (D170): the wheel, also with Ctrl or Cmd and the pinch of a
+trackpad, does nothing on the map and the page does not prevent it, so
+the page around the frame scrolls (or zooms) as on any other place.
+
+- A press of a pointer in the stage (a box, the empty stage, the card,
+  the legend, the controls of the size) makes the map **active**: from
+  then on the wheel sizes and moves the picture as above. The same press
+  keeps its effect: it selects a box, starts a move, presses a button.
+- The map stops being active at a press of a pointer outside the stage
+  (the bar, the tree), when the window of the frame loses the focus (for
+  example at a click in the page around the frame), and with Escape as
+  its last step ([The keys](/spec/12f-page-position-keys.md)).
+- While the map is active, a border of 2 px in `--accent` lies inside
+  the stage, over each thing on it, and takes no pointer. The same token
+  on both grounds; there is no text and no hint.
+- In the top window (a page of `ikarita open`, a file, a shared link)
+  the map is always active and has no border: the wheel moves the
+  picture at once, as before.
+- The page knows that it is in a frame by `window.self !== window.top`.
+  This comparison is allowed with a frame of another origin; the page
+  takes a refusal as "in a frame". It reads nothing of the page around
+  it.
+- Touch, the keys and the buttons do not change. A move of one finger on
+  a map that is not active scrolls the page around the frame: the page
+  sets no `touch-action`, so the browser takes the move as a scroll and
+  cancels the pointer. The first pointer moves can still move the
+  picture a little before the browser cancels them. A touch in the stage
+  also makes the map active, which changes nothing for touch.
 
 ## A new level
 
@@ -349,6 +381,7 @@ browser asks for reduced motion, there is no such change.
 | D94 | The pointer and the click on a box |
 | D95 | The box of an outside part; The box of the open part and the frame |
 | D96 | The fit; Showing a box |
+| D170 | The size and the move; The map in a frame |
 
 # Related
 
