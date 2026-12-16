@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:23:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:33:15+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -157,12 +157,20 @@ hooks of the manager; each passes, and each commit has the right map
 ([Freshness: the setup](/spec/11b-freshness-setup.md)). The test of the
 pre-commit framework needs `pre-commit` on the `PATH`, and the test of
 lefthook needs `lefthook`; with no such program, the test returns with
-a note. The job `test` on Linux x86-64 installs the pre-commit framework
-4.7.0 with `pipx install pre-commit==4.7.0` (pipx is on each runner; a
-few seconds; only the version of `pre-commit` is pinned, not its Python
-dependencies). No job installs lefthook: it needs Node.js or a download
-of a binary, so the test of lefthook runs only on a computer that has
-it (lefthook 2.3.3 when the line was last checked).
+a note. The job `test` on Linux x86-64 installs both (D200): the
+pre-commit framework 4.7.0 with `pipx install pre-commit==4.7.0`, and
+lefthook 2.3.3 with `pipx install lefthook==2.3.3` (pipx is on each
+runner; a few seconds each; the package of lefthook on PyPI holds its
+binary; only the version of each program is pinned, not the Python
+dependencies of `pre-commit`). So a change that breaks the text that a
+person adds to either manager fails in CI.
+
+The debug build, and so each test, optimizes `tree-sitter`,
+`tree-sitter-go`, `tree-sitter-language` and the Go reader
+(`opt-level = 3` in the profile of each package in `Cargo.toml`; `cc`
+builds their C code with the same level). Unoptimized, a parse of a
+large Go file takes about four times longer, and on a slow runner a
+test can pass the time limit of the parse child (D163, D200).
 
 ## The share service
 
@@ -317,7 +325,7 @@ jobs:
 | Job | Runner | Steps |
 | --- | --- | --- |
 | `lint` | Linux x86-64 | `cargo fmt --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo xtask lines`; `cargo xtask name`; `cargo xtask readme`; `cargo xtask mark`; `cargo deny --workspace check`; `cargo package --workspace --exclude ikarita-share-service --exclude xtask --locked --target-dir target/package-check` (each published package builds from its published form, so each `include_str!` path is inside its package; cargo takes the packaged crates for registry crates of the same version, so after a crate changes it reuses their old build in the target folder and their old unpacked source in `$CARGO_HOME/registry/src/`, in a folder named after the path of the target folder; the CI job uses `target/package-check`, because a fresh runner has neither; `cargo xtask ci` removes `target/package-check` before the step and uses a new subfolder `target/package-check/<unix-nanos>` at each run, so that cargo never reuses an old unpacked source, and it does not touch the cargo cache of the person) |
-| `test` | Linux x86-64, Linux arm64, macOS arm64, macOS x86-64 | `cargo test --locked`, with the Rust of `rust-toolchain.toml`, the Go of `.go-version` and the git of the runner; on Linux x86-64 also `pipx install pre-commit==4.7.0` before the tests (the test of the real pre-commit framework) |
+| `test` | Linux x86-64, Linux arm64, macOS arm64, macOS x86-64 | `cargo test --locked`, with the Rust of `rust-toolchain.toml`, the Go of `.go-version` and the git of the runner; on Linux x86-64 also `pipx install pre-commit==4.7.0` and `pipx install lefthook==2.3.3` before the tests (the tests of the real hook managers, D200) |
 | `git-2.31` | Linux x86-64 | builds git 2.31.8 from source (kept in the cache of the job), puts it first on the `PATH`, and runs the tests of the commands, freshness and history, and the tests of `ikarita-git` (`-p ikarita-git`) |
 | `map` | Linux x86-64 | `cargo build --locked --package ikarita`, then `target/debug/ikarita check`: the committed map of the repository of ikarita is the map of its code, checked with the tool of the same commit (D151) |
 | `msrv` | Linux x86-64 | `cargo +1.89 build --locked --package ikarita` |
