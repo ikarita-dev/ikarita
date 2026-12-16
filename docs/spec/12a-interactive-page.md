@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:35:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -33,8 +33,12 @@ or the snapshot, the lock and the share service (see
 - `ikarita open` writes the interactive page as one HTML file that
   contains everything: the HTML, the style, the script and the data (D61).
   There is no server process and no account (D61).
-- The page uses no network. It loads no file, no font, no image and no
-  script from outside the file (D61, D98). It has no outside library (D91).
+- The page loads no file, no font, no image and no script from outside
+  the file (D61, D98). It has no outside library (D91). It uses the
+  network only after a click on `Share` in the mode `local`, and then
+  only to send the locked map to its share service (D192): its content
+  policy allows only that address
+  ([The grounds, the look and the tests](/spec/12g-page-grounds-tests.md)).
 - ikarita draws the page itself: SVG shapes, text and style, with a small
   script. The tool calculates the place of each box and the route of each
   line. The script only shows them and answers the reader (D91).
@@ -71,6 +75,8 @@ or the snapshot, the lock and the share service (see
    `<meta charset="utf-8">`, the content policy (only in the local page:
    `<meta http-equiv="Content-Security-Policy" …>`, see
    [The grounds](/spec/12g-page-grounds-tests.md), "The content policy"),
+   only in a page of the mode `local` the share service
+   (`<meta name="ikarita-share-service" content="<service>">`, D192),
    `<meta name="viewport" content="width=device-width, initial-scale=1">`,
    `<title>ikarita</title>`, the script of the ground (see
    [The grounds](/spec/12g-page-grounds-tests.md)), then the style. In the
@@ -93,11 +99,11 @@ data is read.
 The page has one mode, the value `mode` of the snapshot
 ([Sharing](/spec/14a-sharing.md)):
 
-| Mode | The page | Start position | "Share position" copies | Line of a snapshot |
+| Mode | The page | Start position | The share button | Line of a snapshot |
 | --- | --- | --- | --- | --- |
-| `local` | of `ikarita open`, in the cache folder of the developer | the address after `#`, else `start` ([The position](/spec/12f-page-position-keys.md)) | the position text; the tip gives the command `ikarita share` that makes a link (D168) | none |
-| `file` | of `ikarita open --out` (D82) | the same as `local` | the complete address of the page | yes, with no stop date |
-| `shared` | the view of the share service (D84) | the address only | the complete link, with the key | yes |
+| `local` | of `ikarita open`, in the cache folder of the developer | the address after `#`, else `start` ([The position](/spec/12f-page-position-keys.md)) | `Share`: locks the map, sends it to the share service, copies the link (D192) | none |
+| `file` | of `ikarita open --out` (D82) | the same as `local` | `Share position`: copies the complete address of the page | yes, with no stop date |
+| `shared` | the view of the share service (D84) | the address only | `Share position`: copies the complete link, with the key | yes |
 
 - The view of the share service always uses the mode `shared`, whatever
   the snapshot says.
@@ -196,7 +202,7 @@ From the left to the right (D103):
 | 2 | the button of the tree | an icon and `Parts` | a tool button (below); the icon: a rectangle 13 × 11 px with a 1.5 px border in the colour of the text, and a vertical line 1.5 px at 3 px from its left side |
 | 3 | the path | the names of the open part and its parents | it takes the free width; see [The tree and the path](/spec/12d-page-tree-path.md) |
 | 4 | the view tabs | `Structure`, `Change`, `Impact` | one segment (below) |
-| 5 | the share of the position | a share icon and `Share position` | a tool button; the icon and the rest: see [The position](/spec/12f-page-position-keys.md) (D168) |
+| 5 | the share of the position | a share icon and `Share position`; `Share` in the mode `local` | a tool button; the icon and the rest: see [The position](/spec/12f-page-position-keys.md) (D168, D192) |
 | 6 | the switch of the ground | `ink`, `paper` | one segment, light (below) |
 
 - The name "ikarita" is always at the left end and the switch of the
@@ -342,6 +348,7 @@ speed of the page are in [The tests](/spec/12g-page-grounds-tests.md).
 | D108 | What the page is |
 | D147 | The bar (the tooltip of the name); The size of the picture |
 | D168 | The three modes; The bar (`Share position`) |
+| D192 | What the page is (the network after a click); The order of the file; The three modes; The bar (`Share`) |
 | D185 | The line of facts (the button `Legend`) |
 | D187 | The note |
 

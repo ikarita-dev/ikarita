@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the interactive page: the position and the keys"
-description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position, and the keys and the rules of accessibility."
+description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position and the button Share of a local page, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:07:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -164,37 +164,79 @@ both `popstate` and `hashchange`; when the address already has the
 canonical text of what the page shows, the page reads nothing again, so
 the notice of the first event stays.
 
-# Share position
+# Share position and Share
 
 The button `Share position` (D81, D168) is in the bar of each page. It has
 a share icon at the left of its words: an inline SVG of 13 × 13 px, a tray
 open at the top with an arrow up out of it, 1.5 px lines with square ends
 in the colour of the text, no fill, hidden from assistive technology; a
 gap of 7 px. Its tooltip is `Share this position: the view, the open part
-and the selected part`. In the mode `local`:
+and the selected part`.
 
-- It copies the canonical text of the position with
-  `navigator.clipboard.writeText`. At home, where the text is empty, it
-  copies `view=structure`, which is the same position.
-- Then it shows the tip under the bar: `Position copied.` (bold) and
-  `This is not a link: only this position is copied.`, then on a new line
-  `To send a link, run:` and the command `ikarita share '<text>'` in the
-  code style on its own line. At home the command is `ikarita share`, with
-  no position. The single quotes keep the `&` from the shell.
-- When the browser does not copy (no clipboard, or a refusal), the tip
-  says `The browser did not copy the position. Copy it from here.`, then
-  the text that it copies (`view=structure` at home) in the code style,
-  then the same two lines.
+In the mode `shared`, it copies the complete link: the address of the
+page, with the key and the position, and the tip has the words of
+[Sharing: the shared page](/spec/14e-shared-page.md). In the mode `file`,
+it copies the complete address of the page: the address without its part
+after `#`, then `#` and the canonical text; the tip is `Link copied. Each
+person who can open this page opens it at this position.`, its first two
+words in bold. In both modes, when the browser does not copy, the tip
+says `The browser did not copy the link. Copy it from here.` and the
+address. The tip hides after 6 seconds.
 
-In the mode `shared`, the same button copies the complete link: the
-address of the page, with the key and the position, and the tip has the
-words of [Sharing: the shared page](/spec/14e-shared-page.md). In the
-mode `file`, it copies the complete address of the page: the address
-without its part after `#`, then `#` and the canonical text; the tip is
-`Link copied. Each person who can open this page opens it at this
-position.`, its first two words in bold. In both modes, when the browser
-does not copy, the tip says `The browser did not copy the link. Copy it
-from here.` and the address.
+## Share, in the mode local
+
+In a page of the mode `local`, the script names the button `Share` (the
+same icon), with the tooltip `Share a link to this map at this position:
+the page locks the map and sends only the locked map to <service>`
+(D192). `<service>` is the address of the share service that `open`
+wrote in the page ([Sharing: the commands](/spec/14c-share-commands.md),
+"Share from the page"). One click:
+
+1. Makes the link in the browser: the lock of the snapshot of the page,
+   the request to the service, and the kept delete token (14c, "Share
+   from the page"). While it waits, the tip says `Locking the map and
+   sending it to <service>…`, and a second click does nothing.
+2. Copies the link in the click itself: `navigator.clipboard.write` with a
+   `ClipboardItem` whose `text/plain` is a promise of the link, so that
+   the browser keeps the activation of the click while the page waits;
+   without `write` or `ClipboardItem`, `writeText` when the link is there
+   (D194).
+3. Shows the message under the bar. It does not hide by itself:
+   - copied: `Link copied.` (bold) and `Each person who has this link can
+     open the map.`;
+   - not copied: `The browser did not copy the link. Copy it from here.`,
+     then the link in a read-only field, which takes the focus with its
+     text selected;
+   - then, on a new line, `The link stops on <YYYY-MM-DD HH:MM> UTC.`
+     (the `expires` of the answer, to the minute);
+   - when the browser kept no delete token (a private window): `This
+     browser did not keep the delete key: only this message can delete
+     the link.`;
+   - the buttons `Delete link` and `Close`.
+4. `Delete link` sends the delete with the token. An answer `204`, `404`
+   or `410` is a success: the message becomes `Link deleted.` (bold)
+   `Nobody can open the map with it now.` and `Close`, and the kept token
+   goes. Else it says `The link was not deleted.` (bold) and the reason,
+   with `Delete link` again.
+5. When the share fails, the message is `The map was not shared.` (bold),
+   one short line with the reason, `To share it, run:` and the command in
+   the code style: `ikarita share '<text>'`, or `ikarita share` at home,
+   with ` --service <service>` when the service is not
+   `https://ikarita.dev`; then `Close`. The reasons:
+
+| Reason | The line |
+| --- | --- |
+| no connection, or a refusal of the browser | `The page could not reach the share service at <service>.` |
+| no answer in 60 seconds | `The share service at <service> did not answer in 60 seconds.` |
+| `429` | `The share service got too many requests from this address. Wait 60 seconds, then try again.` |
+| another error of the API with a message | `The share service refused it: <message>` (at most 300 characters, as text) |
+| an answer that is not one of the API | `The share service at <service> did not give a correct answer.` |
+| more than 32 MiB of plain text, or more than 2 MiB locked | `The map is too large to share: the locked map is larger than 2 MiB.` |
+| no Web Crypto API or no `CompressionStream` | `This browser cannot lock the map: it needs the Web Crypto API and CompressionStream.` |
+| any other failure | `The page could not read its map.` |
+
+The page of `open --out` and the shared page have no share service, so
+their button stays `Share position` and sends nothing.
 
 # The keys
 
@@ -215,8 +257,8 @@ from here.` and the address.
   ([The map in a frame](/spec/12b-page-map.md)). A press outside the
   stage also makes it not active at once.
 - The order of Tab: the bar (the name, `Parts`, the items of the path, the
-  three view tabs, `Share position`, `ink`, `paper`); the tree (one stop);
-  the boxes of the map, row by row from the left; `Legend`; `−`, `+`,
+  three view tabs, `Share position` or `Share`, `ink`, `paper`); the tree
+  (one stop); the boxes of the map, row by row from the left; `Legend`; `−`, `+`,
   `Fit`; the legend panel when it shows; the card when it shows. The
   button `<n> inside ›` of a box and the SVG of the map are not stops
   (`tabindex="-1"`): the box is the stop, and the keyboard opens a part
@@ -262,14 +304,15 @@ from here.` and the address.
 | Decision | Where in this file |
 | --- | --- |
 | D80 | From a position to what the page shows |
-| D81 | The position; Home and the start; Share position |
+| D81 | The position; Home and the start; Share position and Share |
 | D94 | The keys (Escape) |
 | D99 | Accessibility |
 | D102 | The keys (Escape) |
 | D104, D109 | Home and the start; The text |
-| D168 | Share position |
+| D168 | Share position and Share |
 | D169 | The address and the history (home in a frame) |
 | D170 | The keys (Escape) |
+| D192, D194 | Share position and Share (Share, in the mode local) |
 
 # Related
 

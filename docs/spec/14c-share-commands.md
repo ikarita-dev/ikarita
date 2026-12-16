@@ -4,12 +4,13 @@ title: "ikarita v0 spec — sharing: the commands"
 description: "Specifies ikarita share as far as sharing goes, its request, output and errors, the local record of shares, ikarita unshare and share --list."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:55:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
 ---
 
 This file is the third of six files on sharing. It specifies the steps
 of `ikarita share`, its output and its errors, the local record of the
-shares that a computer made, `ikarita unshare` and `ikarita share --list`.
+shares that a computer made, `ikarita unshare`, `ikarita share --list`,
+and the same share made by the button `Share` of the local page.
 
 The snapshot and the link are in [Sharing: the snapshot and the link](/spec/14a-sharing.md). The lock
 is in [Sharing: the lock](/spec/14d-share-lock.md). What the browser does with a link
@@ -30,7 +31,8 @@ ikarita share --list [--json]
 ```
 
 `share` and `unshare` are the only commands that use the network (D84).
-`share --list` uses no network.
+`share --list` uses no network. The page of `open` uses the network only
+after a click on its button `Share` ("Share from the page", D192).
 
 ## The steps
 
@@ -331,6 +333,62 @@ the record removes it after its date.
 A page that a browser already shows stays on that screen until it is
 loaded again.
 
+# Share from the page
+
+The button `Share` of a page of the mode `local` makes the same share in
+the browser, after a click and never before (D192). The page that `open`
+wrote names its share service (the option `--service` of `open`, the
+variable, or the default; [Sharing: the snapshot and the link](/spec/14a-sharing.md))
+and its content policy allows requests only to it. The words of the
+button and of its message are in
+[The position](/spec/12f-page-position-keys.md), "Share, in the mode
+local". The steps:
+
+1. The snapshot: the text of the data block of the page, with each
+   `\u003c` of the embedding written back as `<` (a `\\` stays), with
+   `mode` = `shared` and `start` = the canonical text of the position.
+   Only the head of the text changes; the page checks that the head that
+   it writes again from the parsed values is the head of the text, else
+   it stops with the reason "could not read its map". `made` stays the
+   time of `open`: the time of the map that the person sees (D80).
+2. The lock, with the steps of the tool in
+   [Sharing: the lock](/spec/14d-share-lock.md), in WebCrypto: a new key
+   of 32 bytes and a new nonce of 12 bytes from `crypto.getRandomValues`,
+   raw DEFLATE with `CompressionStream("deflate-raw")`, AES-256-GCM with
+   the additional data `IKS1`, and the layout `IKS1` + nonce + ciphertext
+   + tag. The compression can differ from the one of the tool; the
+   locked bytes open with each unlock. The limits of 32 MiB of plain text
+   and of 2 MiB of locked bytes are checked before the request.
+3. The delete token and its hash, as in step 5 of `share`.
+4. The request of "The request", with the same three headers of the API,
+   `--days` 30, `credentials: "omit"`, `cache: "no-store"`,
+   `redirect: "error"`, `referrerPolicy: "no-referrer"`, and a time limit
+   of 60 seconds. The page sends only the locked bytes and the headers.
+   The browser adds `Origin: null` and a preflight; the service answers
+   them ([The share service](/spec/14b-share-service.md), "A share from a
+   local page").
+5. The answer, with the checks of step 7 of `share`.
+6. The kept token (D194): in memory, for the button `Delete link` of the
+   message, and in `localStorage` under `ikarita.shares`, a JSON list of
+   `{ "id", "service", "token", "expires" }`. Never the key, never the
+   map. Each write drops the items whose `expires` is past; each read
+   keeps only the items with a valid form, because another local file
+   can write the same storage. A browser that keeps nothing (a private
+   window) does not stop the share: the message says it.
+7. The link: `url` + `#k=` + the key + (`&` + the position, when it is not
+   empty), copied (12f). The key stays in the memory of the page and in
+   the link only.
+
+`Delete link` sends `DELETE /api/v1/shares/<id>` with
+`Ikarita-Delete-Token`, as `unshare` does; `204`, `404` and `410` are a
+success, and the kept token goes.
+
+The command and the page do not share one record: `share --list` and
+`unshare` do not see a share of the page (the page cannot write the
+record of the computer), and the page does not see a share of the
+command. A share of the page can be deleted from its message, or waits
+for its expiry.
+
 # Tests
 
 1. `share` against the local service (`wrangler dev`): the printed link
@@ -352,6 +410,11 @@ loaded again.
    written (the warning, no offer of `unshare`, exit 0).
 7. A position with an unknown part stops with `bad-position` and the
    local service receives no request.
+8. Share from the page, in the three browsers against the local service
+   (`tests/browser/specs/send.spec.js`, 12g): no request before the
+   click; one `POST` with only locked bytes; the copied link opens the
+   map at its position; the kept token; `Delete link`; the fallback with
+   the service down.
 
 Where the tests are (step 20): 1 in the browser specs
 (`tests/browser/specs/shared.spec.js`: the global setup runs `share` of
@@ -377,6 +440,7 @@ listens.
 | D70, D121 | The steps (2) |
 | D85 | The steps (1); The local record; ikarita unshare |
 | D89 | The steps (3) |
+| D192, D194 | ikarita share (the network of the page); Share from the page |
 
 # Related
 

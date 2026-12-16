@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T21:17:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -115,6 +115,16 @@ file"):
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-<ground>' 'sha256-<script>'; style-src 'sha256-<style>'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 ```
 
+A page of the mode `local` (of `open` without `--out`) also allows its
+share service, and nothing else, for the button `Share` (D192):
+`connect-src <service>;` comes right after `default-src 'none';`, where
+`<service>` is the normal form of the address of 14a
+(`<scheme>://<host>[:<port>]`, for example `https://ikarita.dev`). Then
+the page names the same address in
+`<meta name="ikarita-share-service" content="<service>">`, right after
+the policy, for the script. The address is never in the snapshot. The
+page of `open --out` has neither: it sends nothing.
+
 - `<ground>`, `<script>` and `<style>` are the SHA-256 of the exact text
   of the inline block (the bytes between `<script>` and `</script>`, or
   `<style>` and `</style>`), in standard base64 with `=` padding. The view
@@ -126,15 +136,17 @@ file"):
   be of the same bytes.
 - The data block (`type="application/json"`) is not a script that runs,
   so it needs no hash.
-- So the page loads nothing from outside, and runs no other script: no
+- So the page loads nothing from outside, sends a request only to its
+  share service after a click on `Share`, and runs no other script: no
   inline event handler (`onclick=` and the like), no `javascript:`
   address, no `eval`, no other inline block. It applies no `style`
   attribute; a size set through the CSSOM is not a `style` attribute and
   is allowed ([The interactive page](/spec/12a-interactive-page.md)).
   `require-trusted-types-for` makes each HTML sink fail in a browser that
   supports it, as in the policy of the service.
-- `'unsafe-inline'`, `'unsafe-eval'`, `'unsafe-hashes'`, a nonce, a host
-  and `'self'` are never in the policy.
+- `'unsafe-inline'`, `'unsafe-eval'`, `'unsafe-hashes'`, a nonce and
+  `'self'` are never in the policy; the one host is the share service in
+  `connect-src` of a page of the mode `local`.
 - A `<meta>` policy cannot hold `frame-ancestors`; the local page does
   not need it.
 - The view of the share service has no `<meta>` policy: the service
@@ -163,11 +175,14 @@ file"):
 - The page of `example-fleet` (154 parts, 140 relations on level 1) must
   be at most 450 KB (450000 bytes). The accepted prototype was 293 KB.
 - The style and the script together, without the data, must be at most
-  150 KB (150000 bytes), with no minification. The script has no outside
+  170 KB (170000 bytes), with no minification. The script has no outside
   library (D91).
 - These two limits were set again after the full page existed (slice 17c
   of step 17), and the snapshot then left out the keys that the page
-  never reads (D162).
+  never reads (D162). The limit of the style and the script went from
+  150 KB to 170 KB for the button `Share` (D195): its code (about 12 KB:
+  the lock, the request, the copy, the kept token, the message and its
+  style) runs only after a click, so the first picture does not change.
 - The first picture of `example-fleet` must show in less than 300 ms.
   The measure: in CI on `ubuntu-latest`, with Playwright and Chromium,
   from the moment the file is read (`responseEnd` of the navigation) to
@@ -178,7 +193,8 @@ file"):
   level or of the selected part must draw again in less than 100 ms: from
   the click to the next animation frame, the median of 5 runs.
 - The page has no timer and does no work in the background, except the
-  tip of the copy and the short entry of a new level.
+  tip of the copy, the short entry of a new level, and the time limit of
+  60 seconds of a request of `Share`.
 
 # The tests
 
@@ -290,10 +306,20 @@ and view. For each combination it checks:
   and a selected removed part shows the box at the left of the card and
   above the line of facts; after a selection and a switch to the impact
   view, the selected box is still at the left of the card.
-- Share position (D168): in the mode `local` the copied text and the tip
-  (`ikarita share` at home, `ikarita share '<text>'` elsewhere), when the
-  browser copies and when it refuses; in the modes `file` and `shared`
-  the link.
+- Share position (D168): in the modes `file` and `shared` the link, when
+  the browser copies and when it refuses.
+- Share in the mode `local` (D192 to D194), against the local share
+  service, in the three browsers (`specs/send.spec.js`): no request
+  before the click; after it, one `POST` to the service, whose body
+  starts with `IKS1` and holds no name of the map and no key; the copied
+  link (a stand-in of the clipboard with `ClipboardItem`, one with
+  `writeText` only, and the real clipboard of Chromium) opens the map at
+  its position; the kept token has only `id`, `service`, `token` and
+  `expires`; `Delete link` deletes the share (the link then gives the
+  page `not-found`) and its token; a refused copy shows the link in a
+  selected read-only field; a browser with no storage says so; a service
+  that is down, and the default service with no network, give the reason
+  and the command. The page of `open --out` sends nothing.
 - The history: open a level, select two parts, change the view; then Back
   goes to the view before, then to the level before.
 - The links to the code: each form of `origin` and the result (accepted,
@@ -312,11 +338,14 @@ and view. For each combination it checks:
   drawing (above). The size test makes the page with `open --out`, with
   `example-fleet-before` as the compared point, and fails when the file
   has more than 450000 bytes. A test of the view fails when the style and
-  the script together have more than 150000 bytes.
+  the script together have more than 170000 bytes.
 - The content policy: the page has one policy, before each script and
   style; it has only the directives above; each inline script and style
   block of the page matches one hash of it, and each hash matches a
-  block; the page has no inline event handler. In the automatic check of
+  block; the page has no inline event handler. A page of the mode
+  `local` has `connect-src` with only its share service and the `<meta>`
+  of the service; the page of `open --out` has neither (also the tests of
+  `open --service` in `tests/commands/open_service.rs`). In the automatic check of
   the page, the console has no report of a violation of the policy.
 
 The test goes from one combination to the next by a new text after `#`,
@@ -351,6 +380,9 @@ the test waits 110 ms after each change.
 | D169 | Other tests of the page (the map in a frame) |
 | D170 | Other tests of the page (the wheel of a map in a frame) |
 | D171 | Other tests of the page (the fit) |
+| D192 | The content policy (`connect-src` of a page of the mode `local`); Other tests of the page (Share) |
+| D193, D194 | Other tests of the page (Share) |
+| D195 | The size and the speed (the limit of the script) |
 
 # Related
 

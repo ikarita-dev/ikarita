@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T01:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -21,8 +21,13 @@ The JSON result of each command and the text of each message are in
 Writes the interactive page of the working folder, with the changes that
 are not committed, as one file, and opens it in the browser (D61, D89).
 
-1. Check the arguments, and the position text with the steps 1 to 3 of
-   "The position text" ([the common rules](/spec/10a-commands.md)).
+1. Check the arguments. Without `--out`, check the address of the share
+   service: `--service`, else the variable `IKARITA_SHARE_SERVICE`, else
+   the default, with the checks of
+   [Sharing: the snapshot and the link](/spec/14a-sharing.md) ("The
+   address of the service"); a bad address stops with `bad-service`,
+   before the repository (D192). Then the position text with the steps 1
+   to 3 of "The position text" ([the common rules](/spec/10a-commands.md)).
 2. Check the repository and git. Do the repair of the setup and the
    check of the hooks (D70, D121;
    [Freshness: the setup](/spec/11b-freshness-setup.md)).
@@ -41,13 +46,18 @@ are not committed, as one file, and opens it in the browser (D61, D89).
 7. Make the snapshot ([Sharing](/spec/14a-sharing.md)), with `start` = the
    canonical text of the position.
 8. Write the page ([The interactive page](/spec/12a-interactive-page.md)):
-   in the mode `local` to the page file below, or in the mode `file` to
-   the file of `--out`.
+   in the mode `local` to the page file below, with the share service in
+   its content policy and its `<meta>` (12g, D192), or in the mode `file`
+   to the file of `--out`, with no share service.
 9. Without `--out`: record the look (`13a`), then open the browser.
 10. Print the result, and the note of `15` when the installed skill is for
     a different version of the tool.
 
-`open` uses no network. It never writes in the repository.
+`open` uses no network. It never writes in the repository. Its page in
+the mode `local` uses the network only after a click on `Share`, and only
+to send the locked map to the share service of step 1 (D192;
+[Sharing: the commands](/spec/14c-share-commands.md), "Share from the
+page").
 
 ## The page file
 
@@ -111,6 +121,19 @@ no browser and records no look (`13a`).
 - A path that is a folder: the error `out-is-folder`. A path inside
   `docs/ikarita/` of this repository: the error `out-in-map-folder`. A
   write that fails: `write-failed`. Each exits 2.
+- The page of `--out` has no share service and no button `Share`: the
+  variable `IKARITA_SHARE_SERVICE` does not apply, and `--service` cannot
+  go with `--out` (the usage error `--service cannot go with --out`,
+  exit 2; D192).
+
+## --service
+
+`--service <address>` names the share service of the button `Share` of
+the page; without it, the variable `IKARITA_SHARE_SERVICE` (when it is
+not empty), else `https://ikarita.dev`. The checks and the normal form
+are those of `share`. The address goes into the content policy and the
+`<meta>` of the page, never into the snapshot, and not into the text or
+the JSON output. `open` sends no request to it.
 
 ## The text output
 
@@ -402,6 +425,7 @@ The last paragraph is the undo of [Freshness: replacing a commit](/spec/11e-fres
 | D89 | ikarita open |
 | D108 | ikarita open (the browser on macOS and Linux) |
 | D168 | ikarita open, ikarita share (the help names `Share position`) |
+| D192 | ikarita open (step 1, step 8, `--out`, `--service`, the help); ikarita share (the help names the text after `#`) |
 | D188, D189, D190 | ikarita hooks |
 
 # Related
