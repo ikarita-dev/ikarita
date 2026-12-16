@@ -119,7 +119,8 @@
   .frame, .caption { display: none; }
   .small { display: block; margin-top: 28px; }
   .small.pan { overflow-x: auto; overscroll-behavior-x: contain; }
-  .small.pan img { width: 1000px; max-width: none; }
+  .small.pan img { width: 1040px; max-width: none; }
+  .small.pan.small-close img { width: 768px; }
   .small.card img { width: 100%; max-width: 390px; }
 }
 

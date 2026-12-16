@@ -29,6 +29,10 @@ const { startService, stop } = require('../support/service');
 
 const SITE = path.join(ROOT, 'share-service', 'site');
 const IMG = path.join(SITE, 'img');
+// The width of a close picture of the guide in CSS pixels: the width of the
+// text column, so that the page shows it at its own size and the text of
+// a box (11 px at 100 %) can be read.
+const CLOSE = 768;
 const DATA_START = `<script type="application/json" id="${NAME}-data">`;
 
 // The snapshot in the data block of a page of `open --out`.
@@ -122,30 +126,54 @@ async function scaleTo(page, percent) {
 }
 
 async function pictures(browser, origin, link) {
-  // The four tabs of the home page on a phone: the live map in a window
-  // of the width of the map (D107), under the bar.
-  const tab = { width: 1040, height: 560 };
-  const views = [
-    ['structure.webp', 'view=structure'],
-    ['change.webp', 'view=change'],
-    ['impact.webp', 'view=impact&sel=crate:shop-store'],
-  ];
-  for (const [name, position] of views) {
+  // Two tabs of the home page on a phone: the live map in a window of the
+  // width of the map (D107), under the bar.
+  const tab = { width: 1040, height: 640 };
+  for (const [name, position] of [['structure.webp', 'view=structure'], ['impact.webp', 'view=impact&sel=crate:shop-store']]) {
     const page = await mapPage(browser, origin, tab, false);
     await openMap(page, `${origin}/example#${position}`);
     await save(browser, name, await underBar(page));
     await page.context().close();
   }
+
+  // The change view, close: the three lower rows of level 1, from
+  // shop-store to shop-core, with each mark. No bar and no cut box.
+  const change = await mapPage(browser, origin, { width: 1440, height: 900 }, false);
+  await openMap(change, `${origin}/example#view=change`);
+  await scaleTo(change, 108);
+  await moveTo(change, 'crate:shop-store', 60, 250);
+  const first = await change.locator('#map .box[data-part="crate:shop-store"]').boundingBox();
+  const right = await change.locator('#map .box[data-part="crate:shop-core"]').boundingBox();
+  const last = await change.locator('#map .box[data-part="crate:shop-legacy-export"]').boundingBox();
+  const side = (CLOSE - (right.x + right.width - first.x)) / 2;
+  if (side < 8) throw new Error('shop-core does not fit in the picture of the change view');
+  await save(browser, 'change.webp', await change.screenshot({ clip: {
+    x: Math.round(first.x - side), y: Math.round(first.y - 34), width: CLOSE, height: Math.round(last.y + last.height + 18 - (first.y - 34)),
+  } }));
+  await change.context().close();
+
   const cardPage = await mapPage(browser, origin, { width: 1040, height: 700 }, false);
   await openMap(cardPage, `${origin}/example#sel=crate:shop-core`);
   await save(browser, 'card.webp', await cardPage.locator('section.card').screenshot());
   await cardPage.context().close();
 
-  // The guide: the whole page, with the tree and the card.
-  const whole = await mapPage(browser, origin, { width: 1280, height: 720, scale: 1.5 }, true);
-  await openMap(whole, `${origin}/example#sel=crate:shop-core`);
-  await save(browser, 'map.webp', await whole.screenshot());
-  await whole.context().close();
+  // The guide, after `open`: the left part of the page, with the bar, the
+  // tree and the first boxes, at the size of the window.
+  const start = await mapPage(browser, origin, { width: 1440, height: 720 }, true);
+  await openMap(start, `${origin}/example`);
+  await scaleTo(start, 110);
+  await moveTo(start, 'crate:shop-admin', 280, 175);
+  await save(browser, 'start.webp', await start.screenshot({ clip: { x: 0, y: 0, width: CLOSE, height: 505 } }));
+  await start.context().close();
+
+  // The guide, for a shared link: the left part of the shared page, with
+  // the line of a shared page and shop-store selected.
+  const part = await mapPage(browser, origin, { width: 1440, height: 720 }, false);
+  await openMap(part, link);
+  await scaleTo(part, 108);
+  await moveTo(part, 'crate:shop-admin', 24, 160);
+  await save(browser, 'link.webp', await part.screenshot({ clip: { x: 0, y: 0, width: CLOSE, height: 610 } }));
+  await part.context().close();
 
   // The shared page of the teammate: at 125 %, with shop-admin at the top
   // left, so that shop-store, what uses it and what it uses show

@@ -103,6 +103,34 @@ test('the tabs move the live map, and the page does not jump', async ({ page }) 
   expect(problems).toEqual([]);
 });
 
+test('each tab shows its view completely, whatever tab was before it', async ({ page }) => {
+  await page.goto(at('/'), { waitUntil: 'networkidle' });
+  const map = page.frameLocator('.frame iframe');
+  await expect(map.locator('#map .box')).toHaveCount(9);
+  // The boxes of the live map that are not complete between the note, the
+  // line of facts and the sides of the stage.
+  const cut = () => map.locator('#stage').evaluate((stage) => {
+    const area = stage.getBoundingClientRect();
+    const bottom = document.getElementById('facts').getBoundingClientRect().top;
+    return [...document.querySelectorAll('#map .box')].filter((box) => {
+      const at = box.getBoundingClientRect();
+      return at.left < area.left || at.right > area.right || at.top < area.top || at.bottom > bottom;
+    }).map((box) => box.dataset.part);
+  });
+  for (const before of [2, 4, 1]) {
+    await page.locator(`#tab-${before}`).click();
+    await page.waitForTimeout(300);
+    await page.locator('#tab-3').click();
+    // The removed part shows only in the change view.
+    await expect(map.locator('#map .box')).toHaveCount(10);
+    await expect(map.locator('#map .box[data-part="crate:shop-legacy-export"]')).toBeVisible();
+    await expect.poll(cut, { message: `tab 3 after tab ${before}` }).toEqual([]);
+    await page.locator('#tab-1').click();
+    await expect(map.locator('#map .box')).toHaveCount(9);
+    await expect.poll(cut, { message: 'tab 1 after tab 3' }).toEqual([]);
+  }
+});
+
 test('no other site can frame a shared map, and the home page frames only the live map', async ({ page }) => {
   const { origin, shares } = service();
   const shared = await page.request.get(`${origin}/s/${shares.fleet.id}`);
@@ -149,6 +177,22 @@ for (const width of WIDTHS) {
     }
   });
 }
+
+test('a close picture of the guide shows at its own size, so its text can be read', async ({ page }) => {
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 900 });
+    let count = 0;
+    for (const path of GUIDE) {
+      await page.goto(at(path));
+      for (const image of await page.locator('.close img').all()) {
+        const size = await image.evaluate((img) => img.getBoundingClientRect().width / Number(img.getAttribute('width')));
+        expect(size, `${path} at ${width}`).toBeGreaterThan(0.95);
+        count += 1;
+      }
+    }
+    expect(count).toBe(3);
+  }
+});
 
 test('each text has the contrast of AA', async ({ page }) => {
   for (const width of [390, 1440]) {

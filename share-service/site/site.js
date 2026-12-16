@@ -63,6 +63,16 @@ function wireCopy() {
   }
 }
 
+// Shows a position in the live map. The map moves to show a selected box
+// beside its card, and then it does not fit the next view by itself (D171).
+// So each tab first fits the map, and shows what a new load shows.
+function showPosition(frame, position) {
+  if (!frame || !frame.contentWindow) return;
+  const fit = frame.contentDocument && frame.contentDocument.getElementById('fit');
+  if (fit) fit.click();
+  frame.contentWindow.location.hash = position;
+}
+
 // The tabs of the home page: each sets the position of the live map, and
 // on a phone shows the picture of the same view. The arrow keys move
 // between the tabs.
@@ -78,7 +88,7 @@ function wireTabs() {
       document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
     }
     panStart(document.getElementById(tab.getAttribute('aria-controls')));
-    if (frame && frame.contentWindow) frame.contentWindow.location.hash = tab.dataset.position;
+    showPosition(frame, tab.dataset.position);
     if (focus) tab.focus();
   };
   tabs.forEach((tab, at) => {

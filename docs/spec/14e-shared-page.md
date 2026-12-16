@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T18:14:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T18:18:02+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -208,6 +208,10 @@ the `Copy` buttons, which show only with the script.
   it. In a frame the map follows D169 and D170. In a window of 860 px or
   less, the home page shows a picture of each view in place of the frame,
   because a page of a map has a minimum width (D107).
+- A tab first fits the live map (its button `Fit`), then sets the
+  position. A selected part can move the picture and end the automatic fit
+  (D171); so each tab shows what a new load of its position shows, and the
+  change view always shows the removed part.
 - The live map starts on the ink ground with its tree hidden. The view
   reads both from `localStorage`, which the shared maps of the same origin
   also read. So `site.js` sets the two keys before the frame is read, and
@@ -231,6 +235,10 @@ the `Copy` buttons, which show only with the script.
   (D182): `node tests/browser/pictures/make.js`. It writes
   `site/example/shop.json` and the files of `site/img/`. The preview of a
   link (`preview.png`, 1200 × 630) is the top of the home page.
+  In the guide, a picture of the map is close (768 px wide, the width of
+  the text column): it shows at its own size, so the text of a box is at
+  least 11 px. In a narrower column it keeps its size and moves sideways
+  in its frame.
 - The sources are in `share-service/site/`. `cargo xtask view` writes
   `assets/site/` (`xtask/src/site.rs`): each page with the parts of
   `parts/` (the head, the bar, the footer), the menu of the guide and the
@@ -267,7 +275,8 @@ the `Copy` buttons, which show only with the script.
 6. The site, in the three browsers (`tests/browser/specs/site.spec.js`):
    each route with its headers, no error, no violation and no request to
    another origin; each link inside the site and its fragment; the tabs,
-   with the live map at their position and no jump of the page; `Copy`;
+   with the live map at their position and no jump of the page, each view complete after each other tab; the
+   close pictures at their own size; `Copy`;
    the menu of the guide with the keyboard, and without JavaScript; no
    sideways scroll and nothing cut off at 360, 390, 768, 1024 and 1440 px;
    the contrast of AA (4.5, or 3 for a large text) of each text.

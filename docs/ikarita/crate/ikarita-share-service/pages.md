@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-share-service::pages"
-description: "The pages and the files of the service (14b, 14e): `GET /s/<id>`, the files of a view at `/v/<version>/<file>`, and the pages `not-found`, `stopped` and `service-error`."
+description: "The pages and the files of the service (14b, 14e): `GET /s/<id>`, the files of a view at `/v/<version>/<file>`, and the pages `not-found`, `no-page`, `stopped` and `service-error`."
 x-ikarita-format: "1"
 ---
 
@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > The pages and the files of the service (14b, 14e): `GET /s/<id>`, the
 > files of a view at `/v/<version>/<file>`, and the pages `not-found`,
-> `stopped` and `service-error`. The pages and the files of the site are
+> `no-page`, `stopped` and `service-error`. The pages and the files of the site are
 > in `site.rs`.
 
 ## Entry points and pages

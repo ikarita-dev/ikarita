@@ -62,6 +62,10 @@
 .g-list { display: grid; gap: 8px; padding-left: 1.2em; }
 .g-list li::marker { color: var(--muted); }
 .g-shot { margin-top: var(--s-3); }
+/* A close picture has the width of the text. In a narrower column it keeps
+   its size and moves sideways in its frame, so that its text can be read. */
+.close { overflow-x: auto; overscroll-behavior-x: contain; }
+.close.pan img { width: max(100%, 740px); max-width: none; }
 .g-card img { max-width: 380px; }
 .g-key { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.35em; border-radius: 2px; vertical-align: -0.05em; }
 .g-key-new { background: #9ece6a; }
