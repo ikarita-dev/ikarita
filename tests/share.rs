@@ -20,6 +20,7 @@ mod share {
     pub mod expiry;
     pub mod fake;
     pub mod http;
+    pub mod pages;
     pub mod prepared;
     pub mod service;
     pub mod share_errors;

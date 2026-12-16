@@ -1,11 +1,11 @@
 //! The pages and the files of the service (14b, 14e): `GET /s/<id>`, the
-//! files of a view at `/v/<version>/<file>`, the home page `/`, the files
-//! of the site at `/site/<file>`, and the pages `not-found`, `stopped` and
-//! `service-error`.
+//! files of a view at `/v/<version>/<file>`, and the pages `not-found`,
+//! `no-page`, `stopped` and `service-error`. The pages and the files of the site are
+//! in `site.rs`.
 
 use ikarita_share::api;
 
-use crate::answer::{self, Answer, HTML, IMMUTABLE, NO_STORE, ONE_HOUR};
+use crate::answer::{self, Answer, HTML, IMMUTABLE, NO_STORE, SITE_POLICY};
 use crate::platform::{Incoming, Limit, Platform, log_failure};
 use crate::sender::sender;
 use crate::share::{Share, key};
@@ -15,13 +15,8 @@ const PAGE_ROUTE: &str = "GET /s/<id>";
 /// The files of a view (14b, "The views").
 pub const VIEW_FILES: [&str; 4] = ["view.html", "ground.js", "view.css", "view.js"];
 
-/// The files of the site that `/site/<file>` serves.
-pub const SITE_FILES: [&str; 2] = ["site.css", "site.js"];
-
 /// The token of the date in `stopped.html` (14b).
 const DATE_TOKEN: &str = "{{DATE}}";
-/// The token of the report line in `home.html` (14f).
-const REPORT_TOKEN: &str = "{{REPORT}}";
 
 /// The page of a failure when the page `service-error` itself is
 /// missing.
@@ -37,8 +32,10 @@ fn content_type(file: &str) -> &'static str {
     }
 }
 
-/// A page of an error: `not-found`, `stopped` or `service-error`, from
-/// `assets/site/<name>.html`, with `Cache-Control: no-store`.
+/// A page of an error: `not-found` (a shared map that does not exist),
+/// `no-page` (each other address), `stopped` or `service-error`, from
+/// `assets/site/<name>.html`, with `Cache-Control: no-store` and the
+/// content policy of the site (its fonts).
 pub async fn error_page(
     platform: &impl Platform,
     name: &str,
@@ -57,7 +54,7 @@ pub async fn error_page(
     if let Some(date) = date {
         text = text.replace(DATE_TOKEN, &answer::escape(date));
     }
-    Answer::new(status, Some(HTML), NO_STORE, text.into_bytes())
+    Answer::new(status, Some(HTML), NO_STORE, text.into_bytes()).with_policy(SITE_POLICY)
 }
 
 /// `GET /s/<id>`: the view of the version of the share (14b).
@@ -123,11 +120,11 @@ pub async fn shared(
 }
 
 /// A file of the assets with its `Cache-Control`, or the page
-/// `not-found`.
+/// `no-page`.
 async fn file(platform: &impl Platform, path: &str, name: &str, cache: &str) -> Answer {
     match platform.asset(path).await {
         Ok(Some(asset)) => Answer::new(200, Some(content_type(name)), cache, asset.bytes),
-        Ok(None) => error_page(platform, "not-found", 404, None).await,
+        Ok(None) => error_page(platform, "no-page", 404, None).await,
         Err(error) => {
             log_failure(platform, "GET of a file", &error, None);
             error_page(platform, "service-error", 500, None).await
@@ -138,44 +135,7 @@ async fn file(platform: &impl Platform, path: &str, name: &str, cache: &str) -> 
 /// `GET /v/<version>/<file>`: one of the four files of a view.
 pub async fn view_file(platform: &impl Platform, version: &str, name: &str) -> Answer {
     if !api::is_version(version) || !VIEW_FILES.contains(&name) {
-        return error_page(platform, "not-found", 404, None).await;
+        return error_page(platform, "no-page", 404, None).await;
     }
     file(platform, &format!("/v/{version}/{name}"), name, IMMUTABLE).await
-}
-
-/// `GET /site/<file>`: the style and the script of the site.
-pub async fn site_file(platform: &impl Platform, name: &str) -> Answer {
-    if !SITE_FILES.contains(&name) {
-        return error_page(platform, "not-found", 404, None).await;
-    }
-    file(platform, &format!("/site/{name}"), name, ONE_HOUR).await
-}
-
-/// The report line of the home page (14f, "Abuse"), or nothing with an
-/// empty `REPORT_ADDRESS`.
-fn report_line(address: &str) -> String {
-    let address = address.trim();
-    if address.is_empty() {
-        return String::new();
-    }
-    let address = answer::escape(address);
-    format!(
-        "<p class=\"report\">To report a shared map, write to <a href=\"mailto:{address}\">{address}</a> with its complete link.</p>"
-    )
-}
-
-/// `GET /`: the home page, with the report line.
-pub async fn home(platform: &impl Platform, report_address: &str) -> Answer {
-    match platform.asset("/site/home.html").await {
-        Ok(Some(asset)) => {
-            let text = String::from_utf8_lossy(&asset.bytes)
-                .replace(REPORT_TOKEN, &report_line(report_address));
-            Answer::new(200, Some(HTML), ONE_HOUR, text.into_bytes())
-        }
-        Ok(None) => error_page(platform, "service-error", 500, None).await,
-        Err(error) => {
-            log_failure(platform, "GET /", &error, None);
-            error_page(platform, "service-error", 500, None).await
-        }
-    }
 }

@@ -11,6 +11,7 @@ mod lines;
 mod mark;
 mod name;
 mod readme;
+mod site;
 #[cfg(test)]
 mod test_repo;
 mod view;

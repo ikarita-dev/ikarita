@@ -2,8 +2,9 @@
 //! of the service for the share service, or checks a written view.
 //!
 //! - `cargo xtask view <version> [--out <folder>]` writes `v/<version>/`
-//!   (the four files of the view) and `site/` (the home page, the pages of
-//!   an error, `site.css` and `site.js`) under `share-service/assets/`, or
+//!   (the four files of the view) and `site/` (the pages, the style, the
+//!   script, the fonts and the pictures of the site, `site.rs`) under
+//!   `share-service/assets/`, or
 //!   under `<folder>` (the tests make their assets there, so that no test
 //!   writes into the repository). It refuses each version that is not the
 //!   version of this build: the view of an older version is never changed.
@@ -20,65 +21,23 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use ikarita_model::NAME;
-use ikarita_view::{licence_line, named, service};
+use ikarita_view::service;
 
 use crate::error::Error;
+pub use crate::site::site_files;
 
 /// The folder of the assets of the service, from the root.
 pub const ASSETS: &str = "share-service/assets";
-
-/// The folder of the sources of the pages of the service, from the root.
-const SITE: &str = "share-service/site";
-
-/// The pages of the service: the home page and the pages of an error.
-const PAGES: [&str; 4] = [
-    "home.html",
-    "not-found.html",
-    "stopped.html",
-    "service-error.html",
-];
 
 /// The version of this build: the version of the workspace.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// The files of the view of `version`, by their path under the assets.
-pub fn view_files(version: &str) -> Vec<(String, String)> {
+pub fn view_files(version: &str) -> Vec<(String, Vec<u8>)> {
     service::files(version)
         .into_iter()
-        .map(|(name, text)| (format!("v/{version}/{name}"), text))
+        .map(|(name, text)| (format!("v/{version}/{name}"), text.into_bytes()))
         .collect()
-}
-
-fn read(path: &Path) -> Result<String, Error> {
-    fs::read_to_string(path).map_err(|source| Error::Read {
-        path: path.to_path_buf(),
-        source,
-    })
-}
-
-/// The files of `site/` from the sources of `share-service/site/`: the
-/// pages with the licence line and the name; `site.css` is the style of
-/// the view, then the rules of the site; `site.js` is the licence comment,
-/// the script of the ground, then the switch of the ground (14b, 14e).
-pub fn site_files(root: &Path, version: &str) -> Result<Vec<(String, String)>, Error> {
-    let source = |name: &str| -> Result<String, Error> {
-        Ok(named(&read(&root.join(SITE).join(name))?, version))
-    };
-    let mut files = Vec::new();
-    for page in PAGES {
-        let text = source(page)?.replace("{{LICENCE}}", &licence_line(version));
-        files.push((format!("site/{page}"), text));
-    }
-    let style = format!("{}\n{}", ikarita_view::style(version), source("site.css")?);
-    files.push(("site/site.css".to_owned(), style));
-    let script = format!(
-        "{}\n{}\n{}",
-        service::licence_comment(version),
-        service::ground(version),
-        source("site.js")?
-    );
-    files.push(("site/site.js".to_owned(), script));
-    Ok(files)
 }
 
 /// The finding for a version that is not the version of this build.
@@ -97,7 +56,7 @@ pub fn write(root: &Path, version: &str, out: Option<&Path>) -> Result<Vec<Strin
     let out: PathBuf = out.map_or_else(|| root.join(ASSETS), Path::to_path_buf);
     let mut files = view_files(version);
     files.extend(site_files(root, version)?);
-    for (path, text) in files {
+    for (path, bytes) in files {
         let path = out.join(path);
         if let Some(folder) = path.parent() {
             fs::create_dir_all(folder).map_err(|source| Error::Write {
@@ -105,7 +64,7 @@ pub fn write(root: &Path, version: &str, out: Option<&Path>) -> Result<Vec<Strin
                 source,
             })?;
         }
-        fs::write(&path, text).map_err(|source| Error::Write { path, source })?;
+        fs::write(&path, bytes).map_err(|source| Error::Write { path, source })?;
     }
     Ok(Vec::new())
 }
@@ -134,31 +93,46 @@ pub fn check(root: &Path, version: &str) -> Result<Vec<String>, Error> {
 fn compare(
     root: &Path,
     (folder, words): (&str, &str),
-    expected: &[(String, String)],
+    expected: &[(String, Vec<u8>)],
 ) -> Result<Vec<String>, Error> {
     let mut findings = Vec::new();
-    for (path, text) in expected {
+    for (path, want) in expected {
         match fs::read(root.join(ASSETS).join(path)) {
-            Ok(bytes) if bytes == text.as_bytes() => {}
+            Ok(bytes) if &bytes == want => {}
             Ok(_) => findings.push(format!(
                 "{ASSETS}/{path}: not the bytes of {words} of this build"
             )),
             Err(_) => findings.push(format!("{ASSETS}/{path}: missing")),
         }
     }
-    let full = root.join(ASSETS).join(folder);
-    let entries = match fs::read_dir(&full) {
-        Ok(entries) => entries,
-        Err(source) if source.kind() == std::io::ErrorKind::NotFound => return Ok(findings),
-        Err(source) => return Err(Error::Read { path: full, source }),
-    };
-    let mut extra: Vec<String> = entries
-        .flatten()
-        .map(|entry| format!("{folder}/{}", entry.file_name().to_string_lossy()))
+    let mut found = Vec::new();
+    files_under(&root.join(ASSETS), folder, &mut found)?;
+    let mut extra: Vec<String> = found
+        .into_iter()
         .filter(|path| !expected.iter().any(|(known, _)| known == path))
         .map(|path| format!("{ASSETS}/{path}: not a file of {words}"))
         .collect();
     extra.sort();
     findings.extend(extra);
     Ok(findings)
+}
+
+/// Each file under `folder` of `assets`, at any depth, by its path under
+/// `assets`. A missing folder has no file.
+fn files_under(assets: &Path, folder: &str, found: &mut Vec<String>) -> Result<(), Error> {
+    let full = assets.join(folder);
+    let entries = match fs::read_dir(&full) {
+        Ok(entries) => entries,
+        Err(source) if source.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+        Err(source) => return Err(Error::Read { path: full, source }),
+    };
+    for entry in entries.flatten() {
+        let path = format!("{folder}/{}", entry.file_name().to_string_lossy());
+        if entry.path().is_dir() {
+            files_under(assets, &path, found)?;
+        } else {
+            found.push(path);
+        }
+    }
+    Ok(())
 }

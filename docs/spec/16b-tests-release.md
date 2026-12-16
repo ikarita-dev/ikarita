@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:59:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -283,6 +283,11 @@ How it is built (step 17):
   a page of an error, only its own status at its own address; for the
   view, only lines that name the address of the API, also the request
   that the test aborts for `no-network`).
+- The tests of the site (`specs/site.spec.js`, `support/site.js`; D180) run
+  against the same local service: [Sharing: the shared page](/spec/14e-shared-page.md),
+  "Tests", 6. `tests/site.rs` compares the page `Commands` of the guide with
+  the help of the program (D183). `pictures/make.js` is not a test: it makes
+  the pictures of the site again (D182).
 - The tool's own `share` (step 20): the global setup runs `share` of the
   release build on the scratch copy of `example-fleet`, with a position,
   against the first service (its two `POST`s come from `127.0.0.1`), and
@@ -401,6 +406,26 @@ The binary is published after the service has its view (steps 6–7 before
 8–9), as [The share service](/spec/14b-share-service.md) requires. The
 share service of a different operator (D87) deploys the same commit
 itself.
+
+## The version of the site
+
+The site names its version in the install command and in the link of the
+binaries (14e). So the site goes live only with the release of the same
+version:
+
+- `assets/site/` is written only at step 2, for the version that the
+  release publishes. Between two releases it keeps the site of the last
+  release, so a change of a source in `site/` is not live before a release.
+- Between step 6 and the end of step 9 the site names a version that is
+  not published yet. Step 6 must stay first (D84). When step 8 or 9 fails,
+  run the release again at once, or deploy the commit of the last release.
+- **Nothing stops a deploy by hand** (`npx wrangler deploy`) of a commit
+  after step 2 and before step 8. The check that would stop it, not built
+  yet: the `[build]` command of `wrangler.toml` first runs a script that
+  reads the version from the licence line of `assets/site/home.html` and
+  stops when the index of crates.io does not list it. The job `service` of
+  the release gives the script its version in a variable, because there the
+  version is not published yet by design.
 
 ## The workflow file
 

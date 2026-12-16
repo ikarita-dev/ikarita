@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:12:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -154,7 +154,7 @@ committed, writes it in the cache folder of the user and opens it. The
 change view compares with your last look, or with --since.
 
 Arguments:
-  position             Where the page starts, as "Copy position" gives it,
+  position             Where the page starts, as "Share position" gives it,
                        for example 'view=impact&open=crate:shop-api'
 
 Options:
@@ -264,7 +264,7 @@ computer, and the key is only in the link. Each person who has the
 complete link can open the map until the link stops.
 
 Arguments:
-  position              Where the link opens, as "Copy position" gives it
+  position              Where the link opens, as "Share position" gives it
 
 Options:
   --days <n>            The link stops after n days, 1 to 90 (default: 30)
@@ -347,6 +347,7 @@ The last paragraph is the undo of [Freshness: replacing a commit](/spec/11e-fres
 | D85, D87, D88 | ikarita share and ikarita unshare |
 | D89 | ikarita open |
 | D108 | ikarita open (the browser on macOS and Linux) |
+| D168 | ikarita open, ikarita share (the help names `Share position`) |
 
 # Related
 

@@ -1,29 +1,21 @@
 <!doctype html>
 {{LICENCE}}
-<html lang="en" data-ground="ink">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{NAME}}</title>
-<script src="/site/site.js"></script>
-<link rel="stylesheet" href="/site/site.css">
+<title>The map cannot be opened: {{NAME}}</title>
+<meta name="description" content="This shared link stopped on {{DATE}} UTC. The person who shared it can share the map again.">
+<meta name="robots" content="noindex">
+{{HEAD}}
 </head>
 <body>
-<header class="bar">
-<a class="name" href="/" aria-label="{{NAME}}, home" title="What is {{NAME}}?"><span class="mark" aria-hidden="true"></span><span class="word">{{NAME}}</span></a>
-<div class="site-gap"></div>
-<div class="segment ground" id="ground" role="group" aria-label="Ground" title="The colours of the page"><button type="button" data-ground="ink" aria-pressed="true">ink</button><button type="button" data-ground="paper" aria-pressed="false">paper</button></div>
-</header>
-<main class="main" id="main">
-<aside class="aside" aria-label="Pages">
-<nav class="site-nav"><a href="/">What is {{NAME}}?</a></nav>
-</aside>
-<div class="stage">
-<div class="error" role="alert">
+{{BAR}}
+<main id="main" class="page">
+<div class="in" role="alert">
 <h1>The map cannot be opened</h1>
-<p>This shared link stopped on {{DATE}} UTC. The person who shared it can share the map again.</p>
-</div>
+<p class="message">This shared link stopped on {{DATE}} UTC. The person who shared it can share the map again.</p>
+<a class="back" href="/">What is {{NAME}}? <span class="arrow" aria-hidden="true">&rarr;</span></a>
 </div>
 </main>
+{{FOOT}}
 </body>
 </html>

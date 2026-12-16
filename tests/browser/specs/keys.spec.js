@@ -51,14 +51,16 @@ test('the keys of the tree move the focus, expand, open and show', async ({ page
   await page.locator('#aside .row[tabindex="0"]').focus();
   expect(await focused(page)).toBe('');
   const top = await rows();
-  expect(top.slice(1)).toEqual(['crate:shop-admin', 'crate:shop-api', 'crate:shop-cli', 'crate:shop-core', 'crate:shop-notify', 'crate:shop-store', 'go-module:tools/sync', 'r2:shop-files', 'd1:shop-production']);
+  // The folders of level 1 are open: first the crates with parts inside,
+  // then the others, then the data stores (D167).
+  expect(top.slice(1)).toEqual(['dir:crates', 'crate:shop-api', 'crate:shop-core', 'crate:shop-store', 'crate:shop-admin', 'crate:shop-cli', 'crate:shop-notify', 'dir:tools', 'go-module:tools/sync', 'r2:shop-files', 'd1:shop-production']);
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
   expect(await focused(page)).toBe('crate:shop-api');
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#aside .row[data-key="crate:shop-api"]')).toHaveAttribute('aria-expanded', 'true');
   await page.keyboard.press('ArrowRight');
-  expect(await focused(page)).toBe('module:shop-api::auth');
+  expect(await focused(page)).toBe('module:shop-api::routes');
   await page.keyboard.press('ArrowLeft');
   expect(await focused(page)).toBe('crate:shop-api');
   await page.keyboard.press('ArrowLeft');
@@ -106,6 +108,6 @@ test('Tab goes through the bar, the tree, the boxes and the size controls in ord
     }));
   }
   const boxes = await page.locator('#map .box').evaluateAll((nodes) => nodes.map((node) => `box ${node.dataset.part}`));
-  expect(stops).toEqual(['home', 'parts', 'Structure', 'Change', 'Impact', 'copy', 'ink', 'paper', 'tree', ...boxes, 'Legend', 'smaller', 'larger', 'fit'].slice(0, 22));
+  expect(stops).toEqual(['home', 'parts', 'Structure', 'Change', 'Impact', 'share', 'ink', 'paper', 'tree', ...boxes, 'Legend', 'smaller', 'larger', 'fit'].slice(0, 22));
   expect(await watched.all()).toEqual([]);
 });

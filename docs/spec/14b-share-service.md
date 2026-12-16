@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the share service"
 description: "Specifies the share service of ikarita v0: the Worker and its bucket, the API version 1, the time of the service, the stored object, expiry, limits, the view of each released version, the licence notice, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:05:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T18:14:40+09:00" }
 ---
 
 This file is the second of six files on sharing. It specifies the share
@@ -81,8 +81,10 @@ The routes, with no other route:
 | `DELETE /api/v1/shares/<id>` | deletes a share |
 | `GET /s/<id>` | the view of the version of that share |
 | `GET /v/<version>/<file>` | a file of a view |
-| `GET /` | the home page of the service |
-| `GET /site/<file>` | a file of the home page and of the error pages |
+| `GET /`, `/privacy`, `/guide/`, `/guide/<page>` | a page of the site (D180) |
+| `GET /guide` | `301` to `/guide/` |
+| `GET /example` | the live map of the home page |
+| `GET /site/<path>`, `/robots.txt` | a file of the site |
 
 - `<id>` is 22 characters of `A`–`Z`, `a`–`z`, `0`–`9`, `-`, `_`. Another
   form is `400` with the code `bad-id` (on `/s/`, the page `not-found`
@@ -91,21 +93,27 @@ The routes, with no other route:
 - `HEAD` is answered as `GET` with no body. Another method on a route is
   `405` with the code `method`, and `Allow` names the methods of the route
   (`POST`; `GET, HEAD, DELETE`; or `GET, HEAD`). Another path under `/api/` is `404` with
-  the code `api-unknown`; another path elsewhere is the page `not-found`.
-- The pages `not-found`, `stopped` and `service-error` are HTML pages with
+  the code `api-unknown`; another path under `/s/` is
+  the page `not-found`, and another path elsewhere is the page `no-page`
+  with `404` (`This page does not exist`, 14e).
+- The pages `not-found`, `no-page`, `stopped` and `service-error` are HTML pages with
   the words of [Sharing: the shared page](/spec/14e-shared-page.md).
   `cargo xtask view` writes each one to `assets/site/<name>.html`. The
   file `stopped.html` holds the token `{{DATE}}` in place of `<date>`.
   The Worker replaces it with the date of `expires` as `YYYY-MM-DD`
   (UTC), escaped as text (`&`, `<`, `>`, `"` and `'` as entities). The
-  home page `home.html` holds the token `{{REPORT}}`: the Worker replaces
-  it with the report line of `REPORT_ADDRESS`, escaped in the same way, or
-  with nothing when the variable is empty
+  privacy page `privacy.html` holds the token `{{REPORT}}`: the Worker
+  replaces it with the report line of `REPORT_ADDRESS`, escaped in the same
+  way, or with a line that says that there is no address
   ([The share service: safety and own hosting](/spec/14f-share-service-safety.md)).
   No other page has a token.
-- `GET /` answers `assets/site/home.html`. `GET /site/<file>` answers only
-  `site.css` and `site.js`; each other file, also a page of an error, is
-  the page `not-found`. `GET /v/<v>/<file>` answers only the four files of
+- A page of the site is a file of `assets/site/`: `home.html`,
+  `privacy.html`, `guide/<page>.html` (`/guide/` is `start.html`) and
+  `example.html`. `<page>` is 1 to 40 characters of `a`–`z` and `-`.
+  `GET /site/<path>` answers only the types of a file of a page (`css`,
+  `js`, `woff2`, `webp`, `png`, `svg`, `txt`), with no segment that starts
+  with a dot; each other path, also the `.html` file of a page, is the page
+  `no-page`. `GET /v/<v>/<file>` answers only the four files of
   a view, for a `<v>` of the form of `Ikarita-Version`.
 - When the file of a page of an error is missing, the Worker answers a
   minimal HTML page with the words of `service-error`.

@@ -32,7 +32,7 @@ function showError(message) {
   document.getElementById('aside').hidden = false;
   document.getElementById('note').hidden = true;
   // The attribute, not the property: an SVG element has no `hidden`.
-  for (const id of ['map', 'title', 'facts', 'size', 'parts', 'path', 'views', 'copy']) {
+  for (const id of ['map', 'title', 'facts', 'size', 'parts', 'path', 'views', 'share']) {
     document.getElementById(id).setAttribute('hidden', '');
   }
   const box = element('div', 'error', [

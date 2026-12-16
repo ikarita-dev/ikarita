@@ -31,7 +31,8 @@ fn the_bar_has_its_controls_in_the_order_of_12a() {
         "id=\"parts\" type=\"button\" aria-controls=\"aside\" aria-pressed=\"true\" title=\"Show or hide the tree of parts\"",
         "<nav class=\"path\" id=\"path\" aria-label=\"Path\">",
         "role=\"tablist\" aria-label=\"View\"",
-        "id=\"copy\" type=\"button\" title=\"Copy the position: the view, the open part and the selected part\">Copy position</button>",
+        "id=\"share\" type=\"button\" title=\"Share this position: the view, the open part and the selected part\"><svg class=\"share-icon\"",
+        "</svg>Share position</button>",
         "id=\"ground\"",
         "</header>",
     ];
@@ -49,6 +50,10 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
     for words in [
         // 12d.
         "'Parts of the repository'",
+        "`folder ${pathText}/`",
+        ": its code is in ",
+        " · inside this folder`",
+        "`${CHANGED_INSIDE} this folder`",
         "'Level 1 of the repository'",
         "'Go to level 1'",
         "'Go to this level'",
@@ -82,10 +87,10 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
         " The page shows the level that contained it.",
         "The position names a part that is not on this level: ",
         "'Position copied.'",
-        "'To share this place:'",
-        "'To open this place again:'",
-        &format!("`{NAME} share '${{copied}}'`"),
-        &format!("`{NAME} open '${{copied}}'`"),
+        "' This is not a link: only this position is copied.'",
+        "'To send a link, run:'",
+        &format!("`{NAME} share '${{text}}'`"),
+        &format!("'{NAME} share'"),
         "'The browser did not copy the position. Copy it from here.'",
         "'Link copied.'",
         "' Each person who can open this page opens it at this position.'",
@@ -144,7 +149,7 @@ fn the_style_and_the_script_are_at_most_150_kb() {
 #[test]
 fn the_keys_leave_the_keys_of_the_browser() {
     let tree = read("js/tree.js");
-    assert!(tree.contains("if (!node || event.ctrlKey || event.metaKey || event.altKey) return;"));
+    assert!(tree.contains("if (!item || event.ctrlKey || event.metaKey || event.altKey) return;"));
     let main = read("js/main.js");
     assert!(main.contains("if (event.key === 'Escape' && !event.defaultPrevented) escape();"));
 }

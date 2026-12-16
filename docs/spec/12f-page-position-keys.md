@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the interactive page: the position and the keys"
-description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Copy position, and the keys and the rules of accessibility."
+description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T20:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:07:00+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -139,6 +139,17 @@ in a shared page, `k=<key>`, then `&` when the position is not empty, then
 the canonical text. So the address of home in a local page ends with `#`,
 and a reload shows home and not the start position.
 
+In a frame (the page is not the top window), the address of home has no
+`#`: the page writes the address of the page without its part after `#`
+(D169). The reason: when a page in a frame of the same origin writes an
+address with an empty fragment (`…#`), Chromium and WebKit scroll the page
+around the frame to the frame, also with `history.replaceState`; a
+fragment that is not empty does not do it. So a reload or Back to home in
+a frame with a start position that is not home shows the start position;
+the view of the share service always has `k=<key>` after `#`, so it does
+not change. The test of the frame checks that the page around the frame
+does not scroll (12g).
+
 | Action | History of the browser |
 | --- | --- |
 | an action that changes `view` or `open` (a view tab, Open, a level of the path, the tree, Escape up one level, home, a link of the card to a part on a different level) | a new entry (`history.pushState`) |
@@ -153,22 +164,27 @@ both `popstate` and `hashchange`; when the address already has the
 canonical text of what the page shows, the page reads nothing again, so
 the notice of the first event stays.
 
-# Copy position
+# Share position
 
-The button `Copy position` (D81) is in the bar of each page. In the mode
-`local`:
+The button `Share position` (D81, D168) is in the bar of each page. It has
+a share icon at the left of its words: an inline SVG of 13 × 13 px, a tray
+open at the top with an arrow up out of it, 1.5 px lines with square ends
+in the colour of the text, no fill, hidden from assistive technology; a
+gap of 7 px. Its tooltip is `Share this position: the view, the open part
+and the selected part`. In the mode `local`:
 
 - It copies the canonical text of the position with
   `navigator.clipboard.writeText`. At home, where the text is empty, it
   copies `view=structure`, which is the same position.
-- Then it shows the tip under the bar: `Position copied.` (bold), then
-  `To share this place:` and `ikarita share '<text>'`, then
-  `To open this place again:` and `ikarita open '<text>'`, each command
-  in the code style on its own line. The single quotes keep the `&` from
-  the shell.
+- Then it shows the tip under the bar: `Position copied.` (bold) and
+  `This is not a link: only this position is copied.`, then on a new line
+  `To send a link, run:` and the command `ikarita share '<text>'` in the
+  code style on its own line. At home the command is `ikarita share`, with
+  no position. The single quotes keep the `&` from the shell.
 - When the browser does not copy (no clipboard, or a refusal), the tip
   says `The browser did not copy the position. Copy it from here.`, then
-  the same lines.
+  the text that it copies (`view=structure` at home) in the code style,
+  then the same two lines.
 
 In the mode `shared`, the same button copies the complete link: the
 address of the page, with the key and the position, and the tip has the
@@ -176,14 +192,15 @@ words of [Sharing: the shared page](/spec/14e-shared-page.md). In the
 mode `file`, it copies the complete address of the page: the address
 without its part after `#`, then `#` and the canonical text; the tip is
 `Link copied. Each person who can open this page opens it at this
-position.`, its first two words in bold. In both modes, when the browser does not copy, the tip says
-`The browser did not copy the link. Copy it from here.` and the address.
+position.`, its first two words in bold. In both modes, when the browser
+does not copy, the tip says `The browser did not copy the link. Copy it
+from here.` and the address.
 
 # The keys
 
 | Key | Where | Result |
 | --- | --- | --- |
-| Escape | anywhere | one step, the first that applies: the legend panel shows: close it; the card is large: make it small (D102); a part is selected: remove the selection (D94); a part is open: go up one level, to its parent, or to level 1 with `open=` (D94, D109) |
+| Escape | anywhere | one step, the first that applies: the legend panel shows: close it; the card is large: make it small (D102); a part is selected: remove the selection (D94); a part is open: go up one level, to its parent, or to level 1 with `open=` (D94, D109); the map in a frame is active: make it not active (D170) |
 | Tab, Shift+Tab | anywhere | the next or the previous control, in the order below |
 | Enter, Space | a box | select it, or remove its selection |
 | Enter, Space | a button or a link | its action |
@@ -191,8 +208,14 @@ position.`, its first two words in bold. In both modes, when the browser does no
 
 - Escape does nothing when no step applies, and when an element of the
   page already handled the key.
+- The step of the map in a frame is the last one, so it never takes the
+  place of the other steps: with a selected part at an open level, the
+  first Escape removes the selection, the next ones go up to level 1, and
+  only then Escape makes the map not active
+  ([The map in a frame](/spec/12b-page-map.md)). A press outside the
+  stage also makes it not active at once.
 - The order of Tab: the bar (the name, `Parts`, the items of the path, the
-  three view tabs, `Copy position`, `ink`, `paper`); the tree (one stop);
+  three view tabs, `Share position`, `ink`, `paper`); the tree (one stop);
   the boxes of the map, row by row from the left; `Legend`; `−`, `+`,
   `Fit`; the legend panel when it shows; the card when it shows. The
   button `<n> inside ›` of a box and the SVG of the map are not stops
@@ -239,11 +262,14 @@ position.`, its first two words in bold. In both modes, when the browser does no
 | Decision | Where in this file |
 | --- | --- |
 | D80 | From a position to what the page shows |
-| D81 | The position; Home and the start; Copy position |
+| D81 | The position; Home and the start; Share position |
 | D94 | The keys (Escape) |
 | D99 | Accessibility |
 | D102 | The keys (Escape) |
 | D104, D109 | Home and the start; The text |
+| D168 | Share position |
+| D169 | The address and the history (home in a frame) |
+| D170 | The keys (Escape) |
 
 # Related
 

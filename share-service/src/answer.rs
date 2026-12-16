@@ -21,9 +21,22 @@ const EACH: [(&str, &str); 6] = [
     ("Cross-Origin-Resource-Policy", "same-origin"),
 ];
 
-/// The content policy of the view, the home page and the error pages
-/// (14e). The service sends it with each answer: one rule for all.
+/// The content policy of the view of a share, of the files of a view and
+/// of each answer of the API (14e). Each other answer starts with it.
 pub const POLICY: &str = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
+
+/// The content policy of a page of the site and of a file of the site
+/// (D180, 14e): the fonts of the same origin, and no `fetch`.
+pub const SITE_POLICY: &str = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
+
+/// The content policy of the home page: the policy of the site, and the
+/// live map of the same origin in a frame.
+pub const HOME_POLICY: &str = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
+
+/// The content policy of the live map (`/example`): the policy of the
+/// view, with no `fetch`, and a frame only in a page of the same origin.
+/// A shared map keeps `frame-ancestors 'none'`: no site can frame it.
+pub const EXAMPLE_POLICY: &str = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'; trusted-types 'none'";
 
 /// `Cache-Control` of `/s/<id>`, of each page of an error and of each
 /// answer of `/api/`.
@@ -64,6 +77,17 @@ impl Answer {
             headers,
             body,
         }
+    }
+
+    /// Gives the answer another content policy.
+    #[must_use]
+    pub fn with_policy(mut self, policy: &str) -> Answer {
+        for (name, value) in &mut self.headers {
+            if name == "Content-Security-Policy" {
+                policy.clone_into(value);
+            }
+        }
+        self
     }
 
     /// Adds a header.
@@ -181,6 +205,13 @@ pub fn method(method: &str, allowed: &str) -> Answer {
         &format!("The method {method} is not allowed on this path."),
     )
     .with("Allow", allowed)
+}
+
+/// `301`: the address of a page that moved (`/guide` to `/guide/`).
+pub fn moved(to: &str) -> Answer {
+    Answer::new(301, None, ONE_HOUR, Vec::new())
+        .with_policy(SITE_POLICY)
+        .with("Location", to)
 }
 
 /// Escapes a text for HTML (14b, the token `{{DATE}}`).

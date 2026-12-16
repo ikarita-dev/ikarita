@@ -1,4 +1,4 @@
-// The card (12e), the links to the code, Copy position (12f) and the page
+// The card (12e), the links to the code, Share position (12f) and the page
 // of a local file (12g, "Other tests of the page").
 
 const fs = require('node:fs');
@@ -91,12 +91,12 @@ async function clipboard(page, works) {
 }
 
 for (const works of [true, false]) {
-  test(`Copy position in the mode file ${works ? 'copies the link' : 'shows the link when the browser refuses'}`, async ({ page }) => {
+  test(`Share position in the mode file ${works ? 'copies the link' : 'shows the link when the browser refuses'}`, async ({ page }) => {
     const file = pages().shop;
     const watched = await watch(page, file);
     await clipboard(page, works);
     await open(page, file, 'open=crate:shop-api');
-    await page.click('#copy');
+    await page.click('#share');
     const link = `${fileUrl(file)}#open=crate:shop-api`;
     await expect(page.locator('#tip')).toBeVisible();
     expect(await page.evaluate(() => window.__copied)).toBe(link);
@@ -105,16 +105,22 @@ for (const works of [true, false]) {
     expect(await watched.all()).toEqual([]);
   });
 
-  test(`Copy position in the mode local ${works ? 'copies the position' : 'shows the position when the browser refuses'}`, async ({ page }) => {
+  test(`Share position in the mode local ${works ? 'copies the position' : 'shows the position when the browser refuses'}`, async ({ page }) => {
     const file = pages().shopLocal;
     const watched = await watch(page, file);
     await clipboard(page, works);
     await open(page, file, '');
-    await page.click('#copy');
-    // At home the text is empty: it copies `view=structure`.
+    await page.click('#share');
+    // At home the text is empty: it copies `view=structure`, and the
+    // command to send a link has no position.
     expect(await page.evaluate(() => window.__copied)).toBe('view=structure');
-    const first = works ? 'Position copied.' : 'The browser did not copy the position. Copy it from here.';
-    await expect(page.locator('#tip')).toHaveText(`${first}To share this place:${NAME} share 'view=structure'To open this place again:${NAME} open 'view=structure'`);
+    if (works) await expect(page.locator('#tip')).toHaveText(`Position copied. This is not a link: only this position is copied.To send a link, run:${NAME} share`);
+    else await expect(page.locator('#tip')).toHaveText(`The browser did not copy the position. Copy it from here.view=structureTo send a link, run:${NAME} share`);
+    // At another position, the command names it, in single quotes.
+    await page.locator('#aside .row[data-key="crate:shop-api"]').click();
+    await page.click('#share');
+    expect(await page.evaluate(() => window.__copied)).toBe('sel=crate:shop-api');
+    await expect(page.locator('#tip code').last()).toHaveText(`${NAME} share 'sel=crate:shop-api'`);
     expect(await watched.all()).toEqual([]);
   });
 }

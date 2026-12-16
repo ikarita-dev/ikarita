@@ -16,6 +16,7 @@ mod platform;
 mod route;
 mod sender;
 mod share;
+mod site;
 mod sweep;
 mod time;
 
@@ -49,3 +50,5 @@ mod api_tests;
 mod fake;
 #[cfg(test)]
 mod pages_tests;
+#[cfg(test)]
+mod site_tests;

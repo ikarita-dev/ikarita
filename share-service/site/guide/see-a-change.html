@@ -1,0 +1,53 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>See a change: the guide of {{NAME}}</title>
+<meta name="description" content="The change view of {{NAME}}: what is new, changed or removed since your last look or since a commit, and what the change may affect.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{GUIDE_MENU}}
+<main id="main" class="g-text">
+<h1>See a change</h1>
+<p class="g-lede">The change view compares the code of now with an older commit, and marks each part that changed.</p>
+<section aria-labelledby="last-look">
+<h2 id="last-look"><a href="#last-look">Since your last look</a></h2>
+<p>Open the map at the change view:</p>
+<div class="command"><code>{{NAME}} open 'view=change'</code><button type="button" class="copy" data-copy="{{NAME}} open &#x27;view=change&#x27;" hidden>Copy</button></div>
+<p>The map of now has your changes that are not committed too. It is compared with the commit of your last look: the last time that you opened the map at an older commit of this branch. With no earlier look, it is compared with the commit before the last one.</p>
+</section>
+<section aria-labelledby="since">
+<h2 id="since"><a href="#since">Since a commit</a></h2>
+<p>Give a branch, a tag or a commit to <code>--since</code>:</p>
+<div class="command"><code>{{NAME}} open 'view=change' <span class="nw">--since</span> main</code><button type="button" class="copy" data-copy="{{NAME}} open &#x27;view=change&#x27; --since main" hidden>Copy</button></div>
+<p class="g-see"><code>{{NAME}} open --since HEAD</code> shows only the changes that are not committed.</p>
+</section>
+<section aria-labelledby="marks">
+<h2 id="marks"><a href="#marks">Read the marks</a></h2>
+<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/change.webp" width="768" height="488" loading="lazy" alt="A part of the change view of example-shop: shop-notify is new, shop-core and shop-production changed, shop-store changed inside, shop-files may be affected, and shop-legacy-export is removed."></figure>
+<p>The line at the top of the page counts the marks and names the commit that the map is compared with.</p>
+<ul class="g-list">
+<li><span class="g-key g-key-new"></span><strong>new</strong>: the part was not there.</li>
+<li><span class="g-key g-key-changed"></span><strong>changed</strong>: its code changed. <strong>changed inside</strong>: a part inside it changed.</li>
+<li><span class="g-key g-key-removed"></span><strong>removed</strong>: the part is gone. The map still shows it, with a dashed border.</li>
+<li><span class="g-key g-key-affected"></span><strong>may be affected</strong>: it did not change, but it uses a part that changed, or it is a data store that a changed part uses. Check it.</li>
+<li><strong>description not updated</strong>: the code of the part changed, and its doc comment did not. Read whether the comment is still true.</li>
+</ul>
+<p>A line can be new or removed too. Open a part that changed to see which part inside it changed.</p>
+</section>
+<section aria-labelledby="review">
+<h2 id="review"><a href="#review">Use it in a review</a></h2>
+<p>Go to the branch of the pull request, and compare it with the branch that will get it:</p>
+<div class="command"><code>{{NAME}} open 'view=change' <span class="nw">--since</span> origin/main</code><button type="button" class="copy" data-copy="{{NAME}} open &#x27;view=change&#x27; --since origin/main" hidden>Copy</button></div>
+<p>When that branch has newer commits, merge them into yours first. Else they also show as changes.</p>
+<p>Start with the marks, then read the diff of the parts that matter. The pages in <code>docs/{{NAME}}/</code> change with the code, so the diff of the pull request also shows each new relation.</p>
+</section>
+{{GUIDE_NEXT}}
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

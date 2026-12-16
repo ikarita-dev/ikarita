@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:59:21+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -138,9 +138,9 @@ ikarita/
   share-service/
     Cargo.toml  wrangler.toml  package.json  package-lock.json
     src/                the Worker, and its unit tests (*_tests.rs)
-    site/               the sources of the home page and the error pages
+    site/               the sources of the site: the pages, the guide, the fonts, the pictures
     assets/v/<version>/ the view of each released version, never changed
-    assets/site/        the files of the home page and the error pages
+    assets/site/        the files of the site
   xtask/                the tasks of the repository
   testdata/examples/    the example repositories (03b, 03d)
   docs/                 the design record and this spec
@@ -229,8 +229,9 @@ which writes the four files to `share-service/assets/v/<version>/`, as
   `[env.test]`, because Wrangler gives an environment the assets and the
   triggers but not the bindings and the variables. It names no account,
   no route and no domain.
-- `site/` holds the sources of the home page and the error pages, with the
-  token `{{NAME}}`. `cargo xtask view` writes them to `assets/site/`
+- `site/` holds the sources of the site (D180), with the token `{{NAME}}`;
+  its pictures and `example/shop.json` come from
+  `tests/browser/pictures/make.js` (D182). `cargo xtask view` writes them to `assets/site/`
   ([Sharing: the shared page](/spec/14e-shared-page.md), "The pages of the
   service").
 - The task `view`: `cargo xtask view <version> [--out <folder>]` writes

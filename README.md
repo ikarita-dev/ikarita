@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-16T13:55:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
 ---
 
 # ikarita
@@ -59,6 +59,8 @@ of a release and a `cargo install` from crates.io are release builds;
 a build from a clone is not ("Known limits").
 
 ## Use
+
+The [guide](https://ikarita.dev/guide/) shows each step with its output.
 
 Run the commands inside a git repository:
 

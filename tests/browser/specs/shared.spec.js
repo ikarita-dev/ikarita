@@ -2,7 +2,7 @@
 // share service (`wrangler dev`), in Chromium, Firefox and WebKit: a link
 // opens at its position, the line with the dates of the answer, each
 // message, the HTML of a snapshot drawn as text, the content policy, the
-// headers and the requests of each page, and Copy position.
+// headers and the requests of each page, and Share position.
 
 const fs = require('node:fs');
 const { test, expect } = require('@playwright/test');
@@ -130,7 +130,7 @@ test('the link that share printed opens at its position, with the dates of the a
 });
 
 for (const works of [true, false]) {
-  test(`Copy position in a shared page ${works ? 'copies the full link' : 'shows it when the browser refuses'}`, async ({ page }) => {
+  test(`Share position in a shared page ${works ? 'copies the full link' : 'shows it when the browser refuses'}`, async ({ page }) => {
     const problems = await watch(page);
     await page.addInitScript((ok) => {
       const writeText = (text) => {
@@ -141,7 +141,7 @@ for (const works of [true, false]) {
     }, works);
     const full = link('fleet', `k=${share('fleet').key}&view=change`);
     await openMap(page, full);
-    await page.click('#copy');
+    await page.click('#share');
     expect(await page.evaluate(() => window.__copied)).toBe(full);
     if (works) await expect(page.locator('#tip')).toHaveText('Link copied. Each person who has this link can open the map.');
     else await expect(page.locator('#tip')).toHaveText(`The browser did not copy the link. Copy it from here.${full}`);
@@ -211,9 +211,11 @@ test('a browser with no DecompressionStream shows no-feature', async ({ page }) 
 // Each page of the service: its status, its headers, no cookie, no request
 // to another origin and no violation of the content policy (14e, "Tests",
 // 3 and 4); the pages of an error have the words of the view.
+// The pages of the site are in site.spec.js.
+const VIEW_POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
+const SITE_POLICY = VIEW_POLICY.replace("connect-src 'self'", "font-src 'self'");
 const PAGES = [
   ['the view', () => link('fleet'), 200, null],
-  ['the home page', () => `${service().origin}/`, 200, null],
   ['the page not-found', () => `${service().origin}/s/AAAAAAAAAAAAAAAAAAAAAA`, 404, () => MESSAGES['not-found']],
   // A share of one day for each browser: the first read of an expired
   // share deletes it.
@@ -226,17 +228,22 @@ for (const [name, url, status, message] of PAGES) {
     const answer = await page.goto(url(browserName));
     expect(answer.status()).toBe(status);
     const headers = answer.headers();
-    expect(headers['content-security-policy']).toBe("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'");
+    expect(headers['content-security-policy']).toBe(message ? SITE_POLICY : VIEW_POLICY);
     expect(headers['referrer-policy']).toBe('no-referrer');
     expect(headers['x-content-type-options']).toBe('nosniff');
     expect(headers['cross-origin-opener-policy']).toBe('same-origin');
     expect(headers['cross-origin-embedder-policy']).toBe('require-corp');
     expect(headers['set-cookie']).toBeUndefined();
-    if (status === 200 && name === 'the view') await page.locator('#map .box').first().waitFor();
-    if (message) await expectMessage(page, message(browserName));
-    // The switch of the ground works on each page.
-    await page.click('#ground [data-ground="paper"]');
-    await expect(page.locator('html')).toHaveAttribute('data-ground', 'paper');
+    if (message) {
+      // A page of an error has the look of the site (D180) and the words
+      // of the view.
+      await expect(page.locator('main h1')).toHaveText('The map cannot be opened');
+      await expect(page.locator('main .message')).toHaveText(message(browserName));
+    } else {
+      await page.locator('#map .box').first().waitFor();
+      await page.click('#ground [data-ground="paper"]');
+      await expect(page.locator('html')).toHaveAttribute('data-ground', 'paper');
+    }
     // A page of an error has its status by design (14b); the one line of
     // the browser about that status of this page is not a defect.
     const note = (text) => status !== 200 && text.startsWith('console error: Failed to load resource: ')

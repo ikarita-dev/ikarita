@@ -1,5 +1,6 @@
-/* The button `Parts`, the path in the bar, the tree in the aside, the tip
-   of the copy and the live region (12a, 12d, 12f). */
+/* The button `Parts`, the button `Share position`, the path in the bar,
+   the tree in the aside, the tip of the copy and the live region (12a,
+   12d, 12f). */
 .parts { display: inline-flex; align-items: center; gap: 7px; }
 .parts-icon {
   position: relative;
@@ -16,6 +17,11 @@
   width: 1.5px;
   background: currentColor;
 }
+
+/* The button `Share position` (D168): a share icon of thin square lines
+   in the colour of the text. */
+.share { display: inline-flex; align-items: center; gap: 7px; }
+.share-icon { flex-shrink: 0; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; }
 
 /* The path: each item but the open part becomes narrower when the path
    is too long; the open part is never cut. */
@@ -61,14 +67,16 @@
   align-items: center;
   gap: 5px;
   height: 24px;
-  padding-right: 8px;
+  padding-right: 6px;
   font-size: 12.5px;
   white-space: nowrap;
   color: var(--soft);
   cursor: pointer;
   outline: none;
 }
-.row .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* `display: block`, not the flex box of `.name` in the bar: the name is
+   one line of text, cut with `…`. */
+.row .name { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .row.repository .name { font-weight: 600; }
 .repo-icon { flex-shrink: 0; width: 14px; height: 14px; border: 2px solid var(--text); }
 .chev {
@@ -85,6 +93,10 @@
 .icon { flex-shrink: 0; overflow: visible; }
 .icon path { fill: var(--box); stroke: var(--muted); stroke-width: 1.1; }
 .icon path.extra { fill: none; }
+/* A folder row (D167): the outline of a folder, not filled, and the final
+   `/` of its name in the quiet colour. */
+.folder-icon path { fill: none; stroke: var(--quiet); }
+.row .slash { color: var(--quiet); }
 .row.removed .name { text-decoration: line-through; color: var(--removed); }
 
 .row.open { background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); }
@@ -135,6 +147,7 @@
 .tip strong { color: var(--text); }
 .tip-command { display: block; margin: 2px 0 6px; overflow-wrap: anywhere; color: var(--text); }
 .tip-command:last-child { margin-bottom: 0; }
+.tip-line { margin-top: 6px; }
 
 /* The live region: read, not seen. */
 .live {

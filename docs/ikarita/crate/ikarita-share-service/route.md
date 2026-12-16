@@ -29,6 +29,7 @@ None.
 - [module `ikarita-share-service::api`](api.md) · approximate · `use` line, path in the code · [`share-service/src/route.rs:9`](../../../../share-service/src/route.rs#L9)
 - [module `ikarita-share-service::pages`](pages.md) · approximate · `use` line, path in the code · [`share-service/src/route.rs:9`](../../../../share-service/src/route.rs#L9)
 - [module `ikarita-share-service::platform`](platform.md) · approximate · `use` line · [`share-service/src/route.rs:8`](../../../../share-service/src/route.rs#L8)
+- [module `ikarita-share-service::site`](site.md) · approximate · `use` line, path in the code · [`share-service/src/route.rs:9`](../../../../share-service/src/route.rs#L9)
 
 Indirect: 3 more parts, through the parts above.
 
@@ -38,19 +39,4 @@ None at this level.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_share("crate ikarita-share · library"):::outside
-  crate__ikarita_share_service__answer["module answer"]
-  crate__ikarita_share_service__api["module api"]
-  crate__ikarita_share_service__pages["module pages"]
-  crate__ikarita_share_service__platform["module platform"]
-  crate__ikarita_share_service__route["module route"]:::this
-  crate__ikarita_share_service__route -.-> crate__ikarita_share
-  crate__ikarita_share_service__route -.-> crate__ikarita_share_service__answer
-  crate__ikarita_share_service__route -.-> crate__ikarita_share_service__api
-  crate__ikarita_share_service__route -.-> crate__ikarita_share_service__pages
-  crate__ikarita_share_service__route -.-> crate__ikarita_share_service__platform
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

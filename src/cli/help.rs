@@ -136,7 +136,7 @@ committed, writes it in the cache folder of the user and opens it. The
 change view compares with your last look, or with --since.
 
 Arguments:
-  position             Where the page starts, as \"Copy position\" gives it,
+  position             Where the page starts, as \"Share position\" gives it,
                        for example 'view=impact&open=crate:shop-api'
 
 Options:
@@ -171,7 +171,7 @@ computer, and the key is only in the link. Each person who has the
 complete link can open the map until the link stops.
 
 Arguments:
-  position              Where the link opens, as \"Copy position\" gives it
+  position              Where the link opens, as \"Share position\" gives it
 
 Options:
   --days <n>            The link stops after n days, 1 to 90 (default: 30)

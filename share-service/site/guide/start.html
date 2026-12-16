@@ -1,0 +1,63 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Start: the guide of {{NAME}}</title>
+<meta name="description" content="Install {{NAME}}, make the first map of a repository, commit it and open it.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{GUIDE_MENU}}
+<main id="main" class="g-text">
+<h1>Start</h1>
+<p class="g-lede">Install {{NAME}}, make the first map of a repository, and open it. It takes a few minutes.</p>
+<section aria-labelledby="install">
+<h2 id="install"><a href="#install">Install</a></h2>
+<p>{{NAME}} needs git 2.31 or later. For a Rust repository it needs <code>cargo</code>; for a Go repository it needs <code>go</code>.</p>
+<div class="command"><code><span class="nw">cargo install {{NAME}} --locked</span> <span class="nw">--version {{VERSION}}</span></code><button type="button" class="copy" data-copy="cargo install {{NAME}} --locked --version {{VERSION}}" hidden>Copy</button></div>
+<p><code>cargo install</code> needs Rust 1.89 or later and a C compiler. You can also download a binary for macOS or Linux from the <a href="https://github.com/{{NAME}}-dev/{{NAME}}/releases/tag/v{{VERSION}}">release v{{VERSION}}</a>.</p>
+<p class="g-see">You see: <code>{{NAME}} --version</code> prints <code>{{NAME}} {{VERSION}}</code>.</p>
+</section>
+<section aria-labelledby="map">
+<h2 id="map"><a href="#map">Make the first map</a></h2>
+<p>Go to the folder of a git repository, and run:</p>
+<div class="command"><code>{{NAME}} map</code><button type="button" class="copy" data-copy="{{NAME}} map" hidden>Copy</button></div>
+<p class="g-see">You see, for the example repository (the list of new pages is shortened):</p>
+<pre class="g-out"><code>{{NAME}}: installed the git hooks pre-commit, pre-merge-commit, post-commit and post-merge; they keep the map current at each commit and merge.
+{{NAME}}: set the merge driver "{{NAME}}" in the git setting of this clone.
+{{NAME}}: wrote .github/workflows/{{NAME}}.yml; CI checks the map at each push and pull request.
+new       docs/{{NAME}}/README.md
+new       docs/{{NAME}}/crate/shop-admin.md
+…
+Wrote the map in docs/{{NAME}}/: 33 new, 0 changed, 0 deleted, 0 unchanged.
+5 of 29 parts have no description in the code.
+Commit docs/{{NAME}}/ and .github/workflows/{{NAME}}.yml with the code.</code></pre>
+<p>The first map does four things:</p>
+<ul class="g-list">
+<li><code>docs/{{NAME}}/</code>: one page for each part of the code.</li>
+<li>Four git hooks. They write the map again at each commit and merge.</li>
+<li>The merge driver <code>{{NAME}}</code>. At a merge, the hook makes the map of the merge.</li>
+<li><code>.github/workflows/{{NAME}}.yml</code>: a CI job that runs <code>{{NAME}} check</code>.</li>
+</ul>
+</section>
+<section aria-labelledby="commit">
+<h2 id="commit"><a href="#commit">Commit it</a></h2>
+<p>Commit the map and the CI job with the code. Do not edit <code>docs/{{NAME}}/</code> by hand.</p>
+<div class="command"><code>git add docs/{{NAME}} .github/workflows/{{NAME}}.yml &amp;&amp; git commit -m "Add the map"</code><button type="button" class="copy" data-copy="git add docs/{{NAME}} .github/workflows/{{NAME}}.yml &amp;&amp; git commit -m &quot;Add the map&quot;" hidden>Copy</button></div>
+<p class="g-see">From now on, the hooks keep the map current. You do not run <code>{{NAME}} map</code> before a commit.</p>
+</section>
+<section aria-labelledby="open">
+<h2 id="open"><a href="#open">Open it</a></h2>
+<p>Open the interactive map in the browser. It is one page on your computer, with no network.</p>
+<div class="command"><code>{{NAME}} open</code><button type="button" class="copy" data-copy="{{NAME}} open" hidden>Copy</button></div>
+<p class="g-see">You see <code>Opened the map of shop in the browser.</code> and the map. This is the left part of the page:</p>
+<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/start.webp" width="768" height="505" loading="lazy" alt="The left part of the map of example-shop: the bar, the tree of parts with the folders of the repository, and the first boxes of level 1."></figure>
+</section>
+{{GUIDE_NEXT}}
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

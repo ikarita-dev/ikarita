@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:45:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:30:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -240,6 +240,58 @@ and view. For each combination it checks:
   button in the change view).
 - The keys: Escape in each of its steps; Enter and the arrow keys in the
   tree; the order of Tab.
+- The rows of the tree (D167): `treeModel` runs in Node, with no browser,
+  on small lists of parts: the root crate with its modules under `src/`
+  and crates in `crates/`, the root crate with no module, one crate in the
+  root folder, crates with no folder row, a root file at another path,
+  the order of the rows, a Go module of the root folder with nested
+  packages and a second Go module, a crate and a Go module both in the
+  root folder, and the rows open at the start (at most 5 code parts or
+  more). In the browser, two small repositories that the setup writes (a
+  root crate with `crates/`, and Go modules with nested packages): the
+  rows, their names, `aria-level` and `aria-expanded`, the folder icon
+  and the quiet `/`, a click and a double click on the source folder row
+  and on a folder row, the keys on a folder row, the dashed line on a
+  closed folder, a removed part in its folder and the mark of a closed
+  folder in the change view and in the impact view.
+- The map in a frame (D169): the browser of the test serves a page with
+  the map in a frame of the same origin, below the first screen; when the
+  map starts, opens a level and goes home, the page around it stays at
+  the scroll position 0, and the address of home in the frame has no `#`.
+  The spec turns off the offline mode (Firefox refuses a routed
+  navigation in it) and aborts each request that it does not serve. With
+  a short window, the row of the selected part scrolls into the aside,
+  and the page does not scroll.
+- The wheel of a map in a frame (D170), in the same frame: not active,
+  the wheel (also with Ctrl) does not change the `viewBox`, is not
+  prevented and scrolls the page around it, and there is no border; a
+  click on a box makes the map active and selects the box, the border has
+  the colour of `--accent`, and the wheel changes the `viewBox`, is
+  prevented and does not scroll the page around it; a click in the tree,
+  a click in the page around the frame, and Escape after its other steps
+  make it not active. In the top window the wheel moves the picture at
+  once, with no border. With a touch screen (pointer events of the type
+  `touch`): in the frame a move of one finger does not change the
+  `viewBox`, the map does not become active, and a tap selects a box; in
+  the top window a move of one finger changes the `viewBox`.
+- The fit (D171): on the page of `example-shop` with its removed part, in
+  a window of 1600 × 640, after `Fit` the space between the lowest box and
+  the line of facts is less than 50 px in the structure view and the
+  impact view (it was 153 px), and also in the change view, which shows
+  the removed part; a box keeps its place in the picture. In a window of
+  1100 × 600: at the automatic fit, a switch to the change view fits
+  again and shows each box, and back to the structure view and to the
+  impact view gives the first `viewBox`; after a wheel, `−` or a move with
+  the pointer, a switch of the view keeps the scale and the place of a
+  box in the window (0.5 px), and so does a new size of the window; after
+  `Fit`, a new size of the window fits again. A start with `view=change`
+  and a selected removed part shows the box at the left of the card and
+  above the line of facts; after a selection and a switch to the impact
+  view, the selected box is still at the left of the card.
+- Share position (D168): in the mode `local` the copied text and the tip
+  (`ikarita share` at home, `ikarita share '<text>'` elsewhere), when the
+  browser copies and when it refuses; in the modes `file` and `shared`
+  the link.
 - The history: open a level, select two parts, change the view; then Back
   goes to the view before, then to the level before.
 - The links to the code: each form of `origin` and the result (accepted,
@@ -292,6 +344,11 @@ the test waits 110 ms after each change.
 | D103 | The switch and the start on the kept ground |
 | D107 | The look (the font file) |
 | D162 | The size and the speed (the limits of the page and of the script) |
+| D167 | Other tests of the page (the rows of the tree) |
+| D168 | Other tests of the page (Share position) |
+| D169 | Other tests of the page (the map in a frame) |
+| D170 | Other tests of the page (the wheel of a map in a frame) |
+| D171 | Other tests of the page (the fit) |
 
 # Related
 

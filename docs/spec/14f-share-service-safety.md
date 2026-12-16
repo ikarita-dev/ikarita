@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the share service: safety and own hosting"
 description: "Specifies the log of the share service, what an operator can and cannot see, the tools against abuse, how a company hosts its own share service, what stays stable for each service, and the door for the private link."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:06:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
 ---
 
 This file is the sixth of six files on sharing. It specifies the safety
@@ -29,7 +29,7 @@ of its own (a failure of the bucket), with the route and the error:
 the text of the error is written `<id>`. The
 Workers logs of Cloudflare (`observability`) are off in the configuration
 of the service. What Cloudflare itself records about a request is outside
-the tool, and the home page says so.
+the tool, and the privacy page says so.
 
 ## What an operator can and cannot see
 
@@ -45,11 +45,13 @@ answer for a company that does not accept it (D87, D90).
 ## Abuse
 
 A locked item is opaque bytes. The tools against abuse are the size limit,
-the limits of requests, the expiry and `unshare`. The home page gives the
+the limits of requests, the expiry and `unshare`. The privacy page gives the
 address of `REPORT_ADDRESS` (for `ikarita.dev`: `report@ikarita.dev`) and
 asks for the complete link. The operator deletes a share with
 `wrangler r2 object delete <bucket>/shares/<id> --remote`. With an empty
-`REPORT_ADDRESS`, the home page shows no report line. The report line is
+`REPORT_ADDRESS`, the privacy page shows no report line, and says
+`The operator of this share service gave no address to report a shared map.`
+The report line is
 `To report a shared map, write to <a href="mailto:<address>"><address></a> with its complete link.`,
 with the address escaped as text.
 
@@ -91,7 +93,7 @@ tool. v0 designs nothing more ([After v0](/spec/17-after-v0.md)).
    failure of the bucket it writes one line with the route and the error,
    and no identifier, no address and no header. A unit test with the
    stand-in of the bucket: the local runtime cannot make the bucket fail.
-2. With an empty `REPORT_ADDRESS`, the home page has no report line: a
+2. With an empty `REPORT_ADDRESS`, the privacy page has no report line: a
    unit test, and `tests/share.rs` with `wrangler dev --var
    REPORT_ADDRESS:` (empty).
 

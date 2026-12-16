@@ -30,8 +30,8 @@ The doc comment:
 
 ## Entry points and pages
 
-- Worker `fetch` · [`share-service/src/lib.rs:28`](../../../share-service/src/lib.rs#L28)
-- Worker `scheduled` · [`share-service/src/lib.rs:39`](../../../share-service/src/lib.rs#L39)
+- Worker `fetch` · [`share-service/src/lib.rs:29`](../../../share-service/src/lib.rs#L29)
+- Worker `scheduled` · [`share-service/src/lib.rs:40`](../../../share-service/src/lib.rs#L40)
 
 ## Uses
 
@@ -58,7 +58,7 @@ flowchart TB
 
 ## Inside
 
-This level has 10 parts inside, 2 related parts outside and 25 relations.
+This level has 11 parts inside, 2 related parts outside and 29 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -67,18 +67,19 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-share-service::cloudflare`](ikarita-share-service/cloudflare.md) · The real platform: the bindings of `wrangler.toml` in the Workers runtime (14b, "The parts of the service"), and the request and the answer of the runtime. · uses 3, used by 0
-- [module `ikarita-share-service::route`](ikarita-share-service/route.md) · The routes of the service (14b, "The API, version 1"), with no other route: each request goes through `answer`, which gives each header of the answer in one place (14e). · uses 5, used by 0
+- [module `ikarita-share-service::route`](ikarita-share-service/route.md) · The routes of the service (14b, "The API, version 1"), with no other route: each request goes through `answer`, which gives each header of the answer in one place (14e). · uses 6, used by 0
 - [module `ikarita-share-service::sweep`](ikarita-share-service/sweep.md) · The scheduled handler (14b, "Expiry", guard 2): it lists `shares/` page by page and deletes each share whose `expires` is not after the time of the run, with at most 40 calls to the bucket in one run. · uses 2, used by 0
 
 ### Row 2
 
 - [module `ikarita-share-service::api`](ikarita-share-service/api.md) · The API version 1 (14b): `POST /api/v1/shares`, and `GET` and `DELETE` of `/api/v1/shares/<id>`. · uses 6, used by 1
-- [module `ikarita-share-service::pages`](ikarita-share-service/pages.md) · The pages and the files of the service (14b, 14e): `GET /s/<id>`, the files of a view at `/v/<version>/<file>`, the home page `/`, the files of the site at `/site/<file>`, and the pages `not-found`, `stopped` and `service-error`. · uses 5, used by 1
+- [module `ikarita-share-service::pages`](ikarita-share-service/pages.md) · The pages and the files of the service (14b, 14e): `GET /s/<id>`, the files of a view at `/v/<version>/<file>`, and the pages `not-found`, `no-page`, `stopped` and `service-error`. · uses 5, used by 2
+- [module `ikarita-share-service::site`](ikarita-share-service/site.md) · The pages and the files of the site (D180, 14e "The pages of the service"): `/`, `/privacy`, the guide at `/guide/` and `/guide/<page>`, the live map at `/example`, `/robots.txt`, and the files at `/site/<path>`. · uses 3, used by 1
 
 ### Row 3
 
-- [module `ikarita-share-service::answer`](ikarita-share-service/answer.md) · The answers of the service and their headers (14e, "The headers"): the headers of each answer, the content policy, the `Cache-Control` of each route, and the JSON errors of the API (14b). · uses 1, used by 4
-- [module `ikarita-share-service::platform`](ikarita-share-service/platform.md) · The seam between the rules of the service and the Workers runtime: the bucket `SHARES`, the three rate limiting bindings, the assets `ASSETS`, the random source and the log. · uses 0, used by 6
+- [module `ikarita-share-service::answer`](ikarita-share-service/answer.md) · The answers of the service and their headers (14e, "The headers"): the headers of each answer, the content policy, the `Cache-Control` of each route, and the JSON errors of the API (14b). · uses 1, used by 5
+- [module `ikarita-share-service::platform`](ikarita-share-service/platform.md) · The seam between the rules of the service and the Workers runtime: the bucket `SHARES`, the three rate limiting bindings, the assets `ASSETS`, the random source and the log. · uses 0, used by 7
 - [module `ikarita-share-service::sender`](ikarita-share-service/sender.md) · The sender of a request, as the key of a rate limit (14b, "The limit of requests"), and the check of a delete token. · uses 0, used by 2
 - [module `ikarita-share-service::share`](ikarita-share-service/share.md) · A stored share: its key in the bucket and its metadata (14b, "The stored object"). · uses 3, used by 3
 - [module `ikarita-share-service::time`](ikarita-share-service/time.md) · The dates of the service: RFC 3339 in UTC to the second (`2026-12-13T08:15:42Z`), with its own code (16d: the tool formats a date with its own code, and the service does the same). · uses 0, used by 2

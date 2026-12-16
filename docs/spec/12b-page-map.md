@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each kind, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T20:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:30:00+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -257,8 +257,8 @@ The scale k is the width of the stage in px divided by the width of the
 
 ## The fit
 
-Let cw, ch be the width and the height of the stage in px, W, H the
-`width` and `height` of the places, f the height of the line of facts
+Let cw, ch be the width and the height of the stage in px, W, H the size
+of the picture that the view shows, f the height of the line of facts
 (32 px), which lies over the bottom of the stage, and
 ah = ch − 26 − f − 8 (the room of the title at the top, 26 px, and 8 px
 above the line of facts).
@@ -271,6 +271,26 @@ above the line of facts).
 4. The `viewBox` is: width cw / k, height ch / k,
    x = (W − free / k) / 2, y = −26 / k − max(0, ah / k − H) × 0.35.
 
+W, H (D171): in the change view, the `width` and `height` of the places.
+In the structure view and the impact view, the same less the room at the
+right and at the bottom that only the change view takes: the room of the
+boxes with `changeOnly` and of the frame with `frame.height`, measured
+against the boxes of now, the box of the open part and the frame with
+`frame.heightNow`. A removed part has a place of its own after the other
+parts (D92), so without this the fit of these two views left an empty
+band of the size of that row under the boxes. The places do not change,
+so the boxes keep their places relative to each other in the three views
+(D38); only the scale and the place of the picture in the stage can
+change.
+
+**Automatic.** The picture is automatic after each fit (the fit of a
+level, of the first layout, of `Fit`, of the tree, of a new window) and
+the move of "Showing a box" that comes with that fit. It stops being
+automatic when the reader moves or sizes it: the wheel, a move with the
+pointer, `+`, `−`, and a move that shows a box after a new selection or a
+focus of the keyboard. A new size of the stage alone (the note) does not
+change it.
+
 So the level is centred in the free width, and a low level is a little
 above the middle. When the small card shows, the complete level is at
 its left, for each level: no box is under the card after a fit (D96). In
@@ -279,8 +299,13 @@ a narrow window a large level can then fit below 0.25 (example-fleet at
 
 The page fits the level: when a level is drawn for the first time after
 the open part changed (when the card is small); at the first layout of
-the page; when the window changes its size; when the tree is hidden or
-shown; and at a click on `Fit`. When the card is large, the fit waits
+the page; when the tree is hidden or shown; at a click on `Fit`; and,
+while the picture is automatic, when the view changes (in each direction,
+so the change view shows its removed parts, and the other views have no
+empty band) and when the window changes its size (D171). After the reader
+moved or sized the picture, a new view or a new window moves nothing: k
+stays, and the picture stays at its place in the window, as for a new
+size of the stage alone. When the card is large, the fit waits
 until the card is small again. The free width at that moment counts: a
 fit with the small card uses the width at its left, a fit with no card
 the full width.
@@ -322,11 +347,46 @@ picture enough to show the box at the left of the card.
   e^(−deltaY × 0.01), around the pointer.
 - The wheel without a key moves the picture by deltaX and deltaY px (a
   trackpad moves it in two directions). The page takes the wheel from the
-  browser on the stage.
+  browser on the stage, when the map is active (below).
 - A press of the main button on the empty stage, then a move, moves the
   picture with the pointer. The pointer is `grab`, and `grabbing` during
   the move. A press and a release less than 3 px apart is a click.
 - The size and the move are not part of the position (D81).
+
+## The map in a frame
+
+When the page is in a frame (it is not the top window), the map is first
+**not active** (D170): the wheel, also with Ctrl or Cmd and the pinch of a
+trackpad, does nothing on the map and the page does not prevent it, so
+the page around the frame scrolls (or zooms) as on any other place.
+
+- A press of a pointer in the stage (a box, the empty stage, the card,
+  the legend, the controls of the size) makes the map **active**: from
+  then on the wheel sizes and moves the picture as above. The same press
+  keeps its effect: it selects a box, starts a move, presses a button.
+- The map stops being active at a press of a pointer outside the stage
+  (the bar, the tree), when the window of the frame loses the focus (for
+  example at a click in the page around the frame), and with Escape as
+  its last step ([The keys](/spec/12f-page-position-keys.md)).
+- While the map is active, a border of 2 px in `--accent` lies inside
+  the stage, over each thing on it, and takes no pointer. The same token
+  on both grounds; there is no text and no hint.
+- In the top window (a page of `ikarita open`, a file, a shared link)
+  the map is always active and has no border: the wheel moves the
+  picture at once, as before.
+- The page knows that it is in a frame by `window.self !== window.top`.
+  This comparison is allowed with a frame of another origin; the page
+  takes a refusal as "in a frame". It reads nothing of the page around
+  it.
+- The keys and the buttons do not change. Touch in a frame: a touch
+  does not make the map active, and a move of one finger never moves the
+  picture: the page takes no pointer move of the type `touch` for the
+  move with the pointer, and sets no `touch-action`, so the browser
+  scrolls the page around the frame. A tap still selects a box, or
+  removes the selection on the empty stage. So a reader of a phone in a
+  frame cannot move the picture with a finger; `+`, `−`, `Fit`, the tap
+  and the keys stay. In the top window a move of one finger still moves
+  the picture.
 
 ## A new level
 
@@ -349,6 +409,8 @@ browser asks for reduced motion, there is no such change.
 | D94 | The pointer and the click on a box |
 | D95 | The box of an outside part; The box of the open part and the frame |
 | D96 | The fit; Showing a box |
+| D170 | The size and the move; The map in a frame |
+| D171 | The fit |
 
 # Related
 

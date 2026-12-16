@@ -6,7 +6,7 @@ use ikarita_share::api::{PAGE_PREFIX, SHARES_ROUTE};
 
 use crate::answer::{self, Answer};
 use crate::platform::{Incoming, Platform, Settings};
-use crate::{api, pages};
+use crate::{api, pages, site};
 
 /// The methods of a route that reads.
 const READ: &str = "GET, HEAD";
@@ -51,11 +51,17 @@ pub async fn answer(
         }
         return pages::shared(platform, request, id, now).await;
     }
-    if path == "/" {
+    if let Some(page) = site::page_of(&path) {
         if !reads {
             return answer::method(&method, READ);
         }
-        return pages::home(platform, &settings.report_address).await;
+        return site::page(platform, &page, &settings.report_address).await;
+    }
+    if path == "/guide" {
+        if !reads {
+            return answer::method(&method, READ);
+        }
+        return answer::moved("/guide/");
     }
     if let Some((version, name)) = path
         .strip_prefix("/v/")
@@ -66,11 +72,14 @@ pub async fn answer(
         }
         return pages::view_file(platform, version, name).await;
     }
-    if let Some(name) = path.strip_prefix("/site/") {
+    let file = path
+        .strip_prefix("/site/")
+        .or((path == "/robots.txt").then_some("robots.txt"));
+    if let Some(name) = file {
         if !reads {
             return answer::method(&method, READ);
         }
-        return pages::site_file(platform, name).await;
+        return site::file(platform, name).await;
     }
-    pages::error_page(platform, "not-found", 404, None).await
+    pages::error_page(platform, "no-page", 404, None).await
 }
