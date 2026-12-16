@@ -208,10 +208,32 @@ fn open_takes_one_position_and_its_options() {
             position: position.map(str::to_owned),
             since: since.map(str::to_owned),
             out: out.map(str::to_owned),
+            service: None,
             json,
         })
     };
     assert_eq!(parsed(&["open"]), open(None, None, None, false));
+    assert_eq!(
+        parsed(&["open", "--service", "http://localhost:8787"]),
+        Parsed::Run(Command::Open {
+            position: None,
+            since: None,
+            out: None,
+            service: Some("http://localhost:8787".to_owned()),
+            json: false,
+        })
+    );
+    assert_eq!(
+        usage(&[
+            "open",
+            "--out",
+            "map.html",
+            "--service",
+            "https://a.example"
+        ])
+        .0,
+        "--service cannot go with --out. Run \"ikarita open --help\"."
+    );
     assert_eq!(
         parsed(&["open", "view=change", "--since", "main", "--json"]),
         open(Some("view=change"), Some("main"), None, true)

@@ -19,12 +19,14 @@ pub enum Command {
     Map { dry_run: bool, json: bool },
     /// `check [--json]`.
     Check { json: bool },
-    /// `open [position] [--since <revision>] [--out <file>] [--json]`
-    /// (10c).
+    /// `open [position] [--since <revision>] [--out <file>] [--service
+    /// <address>] [--json]` (10c). The value of `--service` is checked by
+    /// the command.
     Open {
         position: Option<String>,
         since: Option<String>,
         out: Option<String>,
+        service: Option<String>,
         json: bool,
     },
     /// `share [position] [--days <n>] [--service <address>] [--since
@@ -98,7 +100,11 @@ fn options(topic: Topic) -> &'static [&'static str] {
 fn valued(topic: Topic) -> &'static [(&'static str, &'static str)] {
     match topic {
         Topic::Skill => &[("--dir", "~/.config/example-tool/skills")],
-        Topic::Open => &[("--since", "HEAD~1"), ("--out", "map.html")],
+        Topic::Open => &[
+            ("--since", "HEAD~1"),
+            ("--out", "map.html"),
+            ("--service", "https://{name}.dev"),
+        ],
         Topic::Share => &[
             ("--days", "7"),
             ("--service", "https://{name}.dev"),
@@ -252,12 +258,19 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
                 json: has("--json"),
             }
         }
-        Topic::Open => Command::Open {
-            position,
-            since: value("--since"),
-            out: value("--out"),
-            json: has("--json"),
-        },
+        Topic::Open => {
+            // The page of `--out` sends nothing to a service (D192).
+            if value("--out").is_some() && value("--service").is_some() {
+                return Err(cannot_go_with(name, "--service", "--out"));
+            }
+            Command::Open {
+                position,
+                since: value("--since"),
+                out: value("--out"),
+                service: value("--service"),
+                json: has("--json"),
+            }
+        }
         Topic::Share => {
             let list = has("--list");
             if list {

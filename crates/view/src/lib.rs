@@ -133,17 +133,30 @@ pub fn data_block(snapshot: &str) -> String {
 /// The local page (12a, 16a): one HTML file with the licence line, the
 /// content policy, the script of the ground, the style, the data block and
 /// the script inline. `snapshot` is the text of the snapshot (14a).
+///
+/// `service` is the share service of a page of the mode `local`, in the
+/// normalised form of 14a (`<scheme>://<host>[:<port>]`, which holds no
+/// character that HTML or a policy reads): the policy allows requests to
+/// it, and a `<meta>` names it for the button `Share` (D192). It is never
+/// in the snapshot (14a, rule 6). The page of `open --out` has none.
 #[must_use]
-pub fn local_page(version: &str, snapshot: &str) -> String {
+pub fn local_page(version: &str, snapshot: &str, service: Option<&str>) -> String {
+    debug_assert!(service.is_none_or(|text| {
+        text.bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b".:/-[]".contains(&b))
+    }));
     let ground = policy::inline_text(named(GROUND, version).trim_end());
     let style = policy::inline_text(&format!("\n{}", style(version)));
     let script = policy::inline_text(&format!("\n{}", script(version)));
+    let mut head = policy::policy_meta(&[&ground, &script], &[&style], service);
+    if let Some(service) = service {
+        head.push_str(&format!(
+            "\n<meta name=\"{NAME}-share-service\" content=\"{service}\">"
+        ));
+    }
     let view = named(HTML, version)
         .replace("{{LICENCE}}", &licence_line(version))
-        .replace(
-            "{{POLICY}}",
-            &policy::policy_meta(&[&ground, &script], &[&style]),
-        )
+        .replace("{{POLICY}}", &head)
         .replace("{{GROUND}}", &format!("<script>{ground}</script>"))
         .replace("{{STYLE}}", &format!("<style>{style}</style>"))
         .replace("{{SCRIPT}}", &format!("<script>{script}</script>"));

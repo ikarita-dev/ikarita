@@ -20,9 +20,11 @@ pub fn hash_source(text: &str) -> String {
     format!("'sha256-{}'", base64(&Sha256::digest(text.as_bytes())))
 }
 
-/// The policy for the texts of the inline scripts and styles of a page.
+/// The policy for the texts of the inline scripts and styles of a page;
+/// with a share service, the page may also send requests to it, and to
+/// nothing else (`connect-src`, D192).
 #[must_use]
-pub fn policy(scripts: &[&str], styles: &[&str]) -> String {
+pub fn policy(scripts: &[&str], styles: &[&str], service: Option<&str>) -> String {
     let sources = |texts: &[&str]| -> String {
         texts
             .iter()
@@ -30,8 +32,9 @@ pub fn policy(scripts: &[&str], styles: &[&str]) -> String {
             .collect::<Vec<_>>()
             .join(" ")
     };
+    let connect = service.map_or_else(String::new, |service| format!(" connect-src {service};"));
     format!(
-        "default-src 'none'; script-src {}; style-src {}; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'",
+        "default-src 'none';{connect} script-src {}; style-src {}; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'",
         sources(scripts),
         sources(styles)
     )
@@ -39,10 +42,10 @@ pub fn policy(scripts: &[&str], styles: &[&str]) -> String {
 
 /// The `<meta>` element of the policy.
 #[must_use]
-pub fn policy_meta(scripts: &[&str], styles: &[&str]) -> String {
+pub fn policy_meta(scripts: &[&str], styles: &[&str], service: Option<&str>) -> String {
     format!(
         "<meta http-equiv=\"Content-Security-Policy\" content=\"{}\">",
-        policy(scripts, styles)
+        policy(scripts, styles, service)
     )
 }
 

@@ -63,7 +63,7 @@ fn page() -> String {
     let snapshot = format!(
         "{{\n  \"snapshot\": 1,\n  \"label\": \"</script><script>alert(1)</script> {{{{NAME}}}}\",\n  \"format\": {FORMAT}\n}}\n"
     );
-    local_page("0.1.0", &snapshot)
+    local_page("0.1.0", &snapshot, None)
 }
 
 #[test]

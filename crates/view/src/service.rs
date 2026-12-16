@@ -69,6 +69,10 @@ mod tests {
         assert!(!html.contains("{{"), "no token is left");
         assert!(!html.contains("<style"));
         assert!(!html.contains("Content-Security-Policy"));
+        assert!(
+            !html.contains("share-service"),
+            "no Share to a service (D192)"
+        );
         assert!(!html.contains(&format!("{NAME}-data")));
         // Each script has a src: no inline script.
         assert_eq!(html.matches("<script").count(), 2);

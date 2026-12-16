@@ -91,12 +91,14 @@ pub fn run(context: Context) -> i32 {
                     position,
                     since,
                     out,
+                    service,
                     json,
                 } => {
                     let options = Options {
                         position: position.as_deref(),
                         since: since.as_deref(),
                         out: out.as_deref(),
+                        service: service.as_deref(),
                         json,
                     };
                     (open(&mut run, &options), json)
