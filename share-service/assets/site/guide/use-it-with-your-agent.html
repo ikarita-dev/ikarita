@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.3 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>Use it with your agent: the guide of ikarita</title>
+<meta name="description" content="Give a coding agent the ikarita map: install the skill, then ask what a change can break before the agent writes code.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css">
+<script src="/site/site.js"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: See the architecture of your code as it is now.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Use it with your agent: the guide of ikarita">
+<meta property="og:description" content="Give a coding agent the ikarita map: install the skill, then ask what a change can break before the agent writes code.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a href="/guide/" aria-current="page">Guide</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<div class="in g-layout">
+<details class="g-menu-small">
+<summary>Guide <span>6. Use it with your agent</span></summary>
+<ol class="g-pages">
+<li><a href="/guide/">Start</a></li>
+<li><a href="/guide/read-the-map">Read the map</a></li>
+<li><a href="/guide/see-a-change">See a change</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/share-with-your-team">Share with your team</a></li>
+<li><a href="/guide/use-it-with-your-agent" aria-current="page">Use it with your agent</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ol>
+</details>
+<nav class="g-menu" aria-label="Guide">
+<p class="g-menu-title">Guide</p>
+<ol class="g-pages">
+<li><a href="/guide/">Start</a></li>
+<li><a href="/guide/read-the-map">Read the map</a></li>
+<li><a href="/guide/see-a-change">See a change</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/share-with-your-team">Share with your team</a></li>
+<li><a href="/guide/use-it-with-your-agent" aria-current="page">Use it with your agent</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ol>
+</nav>
+<main id="main" class="g-text">
+<h1>Use it with your agent</h1>
+<p class="g-lede">The map is text in the repository, so a coding agent can read it before it changes the code.</p>
+<section aria-labelledby="skill">
+<h2 id="skill"><a href="#skill">Install the skill</a></h2>
+<p>The skill tells an agent how to read the map and how to keep it. Install it one time for you, not for each repository:</p>
+<div class="command"><code>ikarita skill</code><button type="button" class="copy" data-copy="ikarita skill" hidden>Copy</button></div>
+<p>It writes <code>~/.claude/skills/ikarita/SKILL.md</code> when you have <code>~/.claude</code>, and <code>~/.agents/skills/ikarita/SKILL.md</code>, which other agent tools read. For another folder, use <code>ikarita skill --dir &lt;folder&gt;</code>. After an update of ikarita, run it again.</p>
+<p>An agent with no skill can still read the map: tell it to start at <code>docs/ikarita/README.md</code>.</p>
+</section>
+<section aria-labelledby="before">
+<h2 id="before"><a href="#before">Ask before a change</a></h2>
+<p>Use the names of your own parts. The agent reads the page of the part, with “Used by” and “Uses”.</p>
+<div class="command ask"><code>Read the map in docs/ikarita/ and explain the architecture of this repository in ten lines.</code><button type="button" class="copy" data-copy="Read the map in docs/ikarita/ and explain the architecture of this repository in ten lines." hidden>Copy</button></div>
+<div class="command ask"><code>I want to change shop-store. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change shop-store. Which parts use it, and what can my change break?" hidden>Copy</button></div>
+<div class="command ask"><code>I want to add a discount code to an order. Which parts must change? Use the map, then check the code.</code><button type="button" class="copy" data-copy="I want to add a discount code to an order. Which parts must change? Use the map, then check the code." hidden>Copy</button></div>
+<div class="command ask"><code>Which parts use the database shop-production, and where in the code?</code><button type="button" class="copy" data-copy="Which parts use the database shop-production, and where in the code?" hidden>Copy</button></div>
+</section>
+<section aria-labelledby="after">
+<h2 id="after"><a href="#after">Ask after a change</a></h2>
+<div class="command ask"><code>Check each part that uses the parts you changed. Tell me which ones you read and what you found.</code><button type="button" class="copy" data-copy="Check each part that uses the parts you changed. Tell me which ones you read and what you found." hidden>Copy</button></div>
+<div class="command ask"><code>Look at the diff of docs/ikarita/. Which relations between parts are new, and do we want them?</code><button type="button" class="copy" data-copy="Look at the diff of docs/ikarita/. Which relations between parts are new, and do we want them?" hidden>Copy</button></div>
+</section>
+<section aria-labelledby="describe">
+<h2 id="describe"><a href="#describe">Ask for the missing descriptions</a></h2>
+<p>The description of a part is its doc comment. An agent can write the missing ones in the code, and you review them as a normal change.</p>
+<div class="command ask"><code>Find the parts with no description in docs/ikarita/README.md. Read their code, and write a doc comment for each one.</code><button type="button" class="copy" data-copy="Find the parts with no description in docs/ikarita/README.md. Read their code, and write a doc comment for each one." hidden>Copy</button></div>
+</section>
+<section aria-labelledby="json">
+<h2 id="json"><a href="#json">Give it data</a></h2>
+<p>This prints the parts and the relations as JSON, also for changes that are not committed. It writes no file:</p>
+<div class="command"><code>ikarita map <span class="nw">--json</span> <span class="nw">--dry-run</span></code><button type="button" class="copy" data-copy="ikarita map --json --dry-run" hidden>Copy</button></div>
+</section>
+<section aria-labelledby="limits">
+<h2 id="limits"><a href="#limits">What to tell your agent</a></h2>
+<p>The map shows only the relations that it looks for. A call over the network, for example, is not on it. So the map says where to look first, and the code has the last word.</p>
+</section>
+<a class="g-next" href="/guide/commands"><span class="g-next-label">Next</span><span class="g-next-name">Commands <span class="arrow" aria-hidden="true">&rarr;</span></span></a>
+</main>
+</div>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>

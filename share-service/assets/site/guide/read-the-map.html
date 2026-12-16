@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.3 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>Read the map: the guide of ikarita</title>
+<meta name="description" content="Boxes, lines, levels, the card and the impact view of an ikarita map, and the same map as pages in the repository.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css">
+<script src="/site/site.js"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: See the architecture of your code as it is now.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Read the map: the guide of ikarita">
+<meta property="og:description" content="Boxes, lines, levels, the card and the impact view of an ikarita map, and the same map as pages in the repository.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a href="/guide/" aria-current="page">Guide</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<div class="in g-layout">
+<details class="g-menu-small">
+<summary>Guide <span>2. Read the map</span></summary>
+<ol class="g-pages">
+<li><a href="/guide/">Start</a></li>
+<li><a href="/guide/read-the-map" aria-current="page">Read the map</a></li>
+<li><a href="/guide/see-a-change">See a change</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/share-with-your-team">Share with your team</a></li>
+<li><a href="/guide/use-it-with-your-agent">Use it with your agent</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ol>
+</details>
+<nav class="g-menu" aria-label="Guide">
+<p class="g-menu-title">Guide</p>
+<ol class="g-pages">
+<li><a href="/guide/">Start</a></li>
+<li><a href="/guide/read-the-map" aria-current="page">Read the map</a></li>
+<li><a href="/guide/see-a-change">See a change</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/share-with-your-team">Share with your team</a></li>
+<li><a href="/guide/use-it-with-your-agent">Use it with your agent</a></li>
+<li><a href="/guide/commands">Commands</a></li>
+</ol>
+</nav>
+<main id="main" class="g-text">
+<h1>Read the map</h1>
+<p class="g-lede">A box is a part of the code. A line says that one part uses another. Open a box to go one level deeper.</p>
+<section aria-labelledby="boxes">
+<h2 id="boxes"><a href="#boxes">Boxes and lines</a></h2>
+<p>Level 1 shows the top parts of the repository: the crates, the Go modules, and the databases, buckets and queues of Cloudflare that the code uses.</p>
+<ul class="g-list">
+<li>The shape says the kind: a round box is a crate, a box with cut corners is a Go module, a cylinder is a data store.</li>
+<li>The text on a box is the first sentence of its doc comment. ikarita never writes a description itself: with no doc comment, the box says so.</li>
+<li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle.</li>
+</ul>
+<p><code>Legend</code>, at the bottom, explains each sign of the view.</p>
+</section>
+<section aria-labelledby="levels">
+<h2 id="levels"><a href="#levels">Go deeper, and back</a></h2>
+<ul class="g-list">
+<li>Click <code>5 inside ›</code> on a box, or double-click the box, to see the parts inside it.</li>
+<li>Press Escape to go up one level. Click the name ikarita to go back to level 1.</li>
+<li>The tree at the left shows the parts in the folders of your repository. <code>Parts</code> hides it.</li>
+<li>Move the map with the wheel. With Ctrl or Cmd, the wheel changes the size. <code>Fit</code> shows the complete level again.</li>
+</ul>
+</section>
+<section aria-labelledby="card">
+<h2 id="card"><a href="#card">Read what a part does</a></h2>
+<p>Click a box. Its card shows what the part does, from its code, and where its code is.</p>
+<figure class="shot g-shot g-card"><img src="/site/img/card.webp" width="380" height="564" loading="lazy" alt="The card of shop-core: its doc comment, when the description last changed, and the parts that use it."></figure>
+<ul class="g-list">
+<li><strong>What it does</strong>: the doc comment, and when it last changed.</li>
+<li><strong>Uses</strong> and <strong>Used by</strong>: the relations, each with its place in the code.</li>
+<li><code>exact</code>: the relation comes from a Cargo dependency, a Go import or a binding name. <code>approximate</code>: it comes from the text of the code, with no type-check.</li>
+</ul>
+</section>
+<section aria-labelledby="impact">
+<h2 id="impact"><a href="#impact">See what uses what</a></h2>
+<p>Choose <code>Impact</code>, then select a part. The map marks the parts that use it and the parts that it uses: a strong mark for a direct relation, a light mark for an indirect one. Look here before you change a part.</p>
+</section>
+<section aria-labelledby="pages">
+<h2 id="pages"><a href="#pages">Read it without the browser</a></h2>
+<p><code>docs/ikarita/README.md</code> is the same map as pages with pictures, in the repository. GitHub shows them. Each part has a page with its description, its files, what it uses and what uses it.</p>
+</section>
+<section aria-labelledby="not-there">
+<h2 id="not-there"><a href="#not-there">What is not on the map</a></h2>
+<p>The map shows only what it looks for. Calls over the network, databases outside Cloudflare, outside services and the cron jobs of a server are not on it yet. Two parts with no line between them can still be related. The first page of the map lists what it did not look for.</p>
+</section>
+<a class="g-next" href="/guide/see-a-change"><span class="g-next-label">Next</span><span class="g-next-name">See a change <span class="arrow" aria-hidden="true">&rarr;</span></span></a>
+</main>
+</div>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>
