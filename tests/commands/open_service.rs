@@ -57,6 +57,7 @@ fn assert_service(page: &str, address: &str) {
     assert_eq!(service.as_deref(), Some(address));
     // Never in the snapshot.
     let data = &page[page.find("id=\"ikarita-data\"").expect("the data block")..];
+    let data = &data[..data.find("</script>").expect("its end")];
     let host = address.split("://").nth(1).expect("a host");
     assert!(!data.contains(host), "the snapshot names {host}");
 }
