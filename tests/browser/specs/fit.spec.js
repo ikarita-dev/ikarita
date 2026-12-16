@@ -155,3 +155,44 @@ test('a start in the change view with a selected part fits and shows the box; a 
   expect(place.y).toBeGreaterThanOrEqual((await page.locator('#stage').boundingBox()).y);
   expect(await watched.all()).toEqual([]);
 });
+
+// A move that the page makes itself (the move that shows a selected box)
+// does not end the automatic fit: only the reader does (12b, "The fit";
+// D191). So after a selection moved the picture, a change of the view
+// fits again, as `Fit` does.
+const rightmost = (page) => page.evaluate(() => {
+  const boxes = [...document.querySelectorAll('#map .box')];
+  const right = (box) => box.querySelector('.shape').getBoundingClientRect().right;
+  return boxes.reduce((a, b) => (right(b) > right(a) ? b : a)).dataset.part;
+});
+
+test('after a selection moved the picture, a change of the view fits again', async ({ page }) => {
+  const file = pages().shop;
+  const watched = await watch(page, file);
+  await page.setViewportSize({ width: 1100, height: 600 });
+  for (const [from, to] of [['', 'change'], ['', 'impact'], ['view=change', 'structure']]) {
+    await open(page, file, from);
+    // The rightmost box is under the card when it opens: the page moves
+    // the picture to show it.
+    const part = await rightmost(page);
+    const before = await viewBox(page);
+    await page.locator(`#map .box[data-part="${part}"] .shape`).click({ position: { x: 20, y: 10 } });
+    await expect(page.locator('.card')).toBeVisible();
+    expect(await viewBox(page), `${from} → ${to}: the selection moves the picture`).not.toBe(before);
+    await tab(page, to);
+    const shown = await viewBox(page);
+    await page.click('#fit');
+    expect(await viewBox(page), `${from} → ${to}`).toBe(shown);
+  }
+  // After a move of the reader, the move of a selection does not make the
+  // picture automatic: a change of the view moves nothing.
+  await open(page, file, '');
+  await page.mouse.move(500, 520);
+  await page.mouse.wheel(0, 60);
+  await page.locator(`#map .box[data-part="${await rightmost(page)}"] .shape`).click({ position: { x: 20, y: 10 } });
+  await expect(page.locator('.card')).toBeVisible();
+  const moved = await screenPlace(page);
+  await tab(page, 'change');
+  expectSame(await screenPlace(page), moved, 'after the wheel and a selection');
+  expect(await watched.all()).toEqual([]);
+});

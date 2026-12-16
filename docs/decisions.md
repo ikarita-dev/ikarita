@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:27:44+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -186,6 +186,7 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D181 | 2026-12-16 | **The site has two font files: DM Sans and Inconsolata, with the licence `OFL-1.1`.** They come from the origin of the site, each with its licence text next to it. This is the one exception of D63 and of the list of 16d, and only for font files of the site: no library, no crate and no page of a map gets it. |
 | D182 | 2026-12-16 | **One script makes the data of the live map and each picture of the map on the site** (`tests/browser/pictures/make.js`), from real runs of the tool and a real share to the local service. After a change of the look of the map, a person runs it again and commits the result. |
 | D183 | 2026-12-16 | **The page `Commands` of the guide shows the help of each command exactly as the program prints it**, and a test compares them: it fails when the help changes and the page does not. |
+| D191 | 2026-12-17 | **Only a move or a size of the reader ends the automatic fit; a move of the page itself does not.** The wheel, a pinch, a move with the pointer, `+` and `−` end it. The move that shows a box (after a fit, a new selection in the map or in the tree, or a focus of the keyboard) keeps it as it was. So after a selection moved the picture, a click on `Change`, `Structure` or `Impact` fits again, and after a move of the reader a selection does not make the picture automatic again. This changes D171, which counted the move that shows a box as a move of the reader. The position in the address has no zoom and no move, so it does not change. Proposed by the lead while the owner was away; the owner has not confirmed it. |
 
 # Notes
 
