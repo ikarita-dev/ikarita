@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T20:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -177,6 +177,13 @@ v0):
 | change | new, changed, removed | `+`, `~`, `−`, filled |
 | change | changed inside | `~`, light |
 | impact | a box of the level with a mark | `▲` (used by) or `▼` (uses); filled when direct, light when indirect |
+| change | a closed folder row with a part inside that has a mark | `~`, light; tooltip `~ changed inside this folder` (D167) |
+| impact | a closed folder row with a part inside that has a mark | `▲`, `▼` or `▲▼` (the marks inside), light; tooltip for example `▲ used by, ▼ uses · inside this folder` (D167) |
+
+A folder row has no mark when it is expanded (its rows show their marks)
+and in the structure view. The source folder row of the root crate and
+the row of the repository that carries the part of the root folder have
+the mark of that part ([The tree](/spec/12d-page-tree-path.md)).
 
 A mark in the tree: at least 17 px wide, 16 px high, padding 0 3 px, a
 1 px border in the colour of the mark, 700 12px, line height 14 px,
@@ -310,6 +317,7 @@ These rules complete the sections above (slice 17b):
 | D99 | The marks; A mark on a line; The change view (summary) |
 | D107 | The marks in the tree |
 | D145 | A mark on a line in the change view; The impact view |
+| D167 | The marks in the tree (folder rows) |
 
 # Related
 

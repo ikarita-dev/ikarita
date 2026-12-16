@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:45:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -240,6 +240,20 @@ and view. For each combination it checks:
   button in the change view).
 - The keys: Escape in each of its steps; Enter and the arrow keys in the
   tree; the order of Tab.
+- The rows of the tree (D167): `treeModel` runs in Node, with no browser,
+  on small lists of parts: the root crate with its modules under `src/`
+  and crates in `crates/`, the root crate with no module, one crate in the
+  root folder, crates with no folder row, a root file at another path,
+  the order of the rows, a Go module of the root folder with nested
+  packages and a second Go module, a crate and a Go module both in the
+  root folder, and the rows open at the start (at most 5 code parts or
+  more). In the browser, two small repositories that the setup writes (a
+  root crate with `crates/`, and Go modules with nested packages): the
+  rows, their names, `aria-level` and `aria-expanded`, the folder icon
+  and the quiet `/`, a click and a double click on the source folder row
+  and on a folder row, the keys on a folder row, the dashed line on a
+  closed folder, a removed part in its folder and the mark of a closed
+  folder in the change view and in the impact view.
 - The history: open a level, select two parts, change the view; then Back
   goes to the view before, then to the level before.
 - The links to the code: each form of `origin` and the result (accepted,
@@ -292,6 +306,7 @@ the test waits 110 ms after each change.
 | D103 | The switch and the start on the kept ground |
 | D107 | The look (the font file) |
 | D162 | The size and the speed (the limits of the page and of the script) |
+| D167 | Other tests of the page (the rows of the tree) |
 
 # Related
 

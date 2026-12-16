@@ -49,6 +49,10 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
     for words in [
         // 12d.
         "'Parts of the repository'",
+        "`folder ${pathText}/`",
+        ": its code is in ",
+        " · inside this folder`",
+        "`${CHANGED_INSIDE} this folder`",
         "'Level 1 of the repository'",
         "'Go to level 1'",
         "'Go to this level'",
@@ -144,7 +148,7 @@ fn the_style_and_the_script_are_at_most_150_kb() {
 #[test]
 fn the_keys_leave_the_keys_of_the_browser() {
     let tree = read("js/tree.js");
-    assert!(tree.contains("if (!node || event.ctrlKey || event.metaKey || event.altKey) return;"));
+    assert!(tree.contains("if (!item || event.ctrlKey || event.metaKey || event.altKey) return;"));
     let main = read("js/main.js");
     assert!(main.contains("if (event.key === 'Escape' && !event.defaultPrevented) escape();"));
 }

@@ -68,7 +68,9 @@
   cursor: pointer;
   outline: none;
 }
-.row .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* `display: block`, not the flex box of `.name` in the bar: the name is
+   one line of text, cut with `…`. */
+.row .name { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .row.repository .name { font-weight: 600; }
 .repo-icon { flex-shrink: 0; width: 14px; height: 14px; border: 2px solid var(--text); }
 .chev {
@@ -85,6 +87,10 @@
 .icon { flex-shrink: 0; overflow: visible; }
 .icon path { fill: var(--box); stroke: var(--muted); stroke-width: 1.1; }
 .icon path.extra { fill: none; }
+/* A folder row (D167): the outline of a folder, not filled, and the final
+   `/` of its name in the quiet colour. */
+.folder-icon path { fill: none; stroke: var(--quiet); }
+.row .slash { color: var(--quiet); }
 .row.removed .name { text-decoration: line-through; color: var(--removed); }
 
 .row.open { background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); }

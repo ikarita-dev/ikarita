@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:45:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -208,7 +208,8 @@ _Avoid_: Layer, depth, zoom level
 
 **Tree**:
 The list of all parts of the repository at the left of the interactive
-page. A part is under the part that contains it.
+page. A part is under the part that contains it, and the parts of level 1
+are under the folders of the repository that hold them (D167).
 _Avoid_: Sidebar, explorer, outline, navigation
 
 **Path**:

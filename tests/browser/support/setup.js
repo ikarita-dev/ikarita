@@ -10,6 +10,7 @@ const { NAME, BINARY, ScratchRepo } = require('./repo');
 const { lockWithTool, lockPlain } = require('./lock');
 const { startService, stop } = require('./service');
 const { hostileSnapshot } = require('./hostile');
+const { folderPages } = require('./folders');
 
 // The remote of the repository of the privacy tests (14a, "Tests", 1): its
 // strings must never be in a page.
@@ -76,6 +77,10 @@ module.exports = async function setup() {
   if (!printed) throw new Error(`${NAME} open printed no page: ${ran.stdout}${ran.stderr}`);
   pages.shopLocal = out(scratch, 'shop-local.html');
   fs.copyFileSync(printed.trim(), pages.shopLocal);
+
+  // The folder rows of the tree (12d, D167): a crate in the root folder
+  // with crates in `crates/`, and Go modules with nested packages.
+  Object.assign(pages, folderPages(scratch, out));
 
   // The share service with the shares of the tests of the shared page
   // (14e, "Tests").
