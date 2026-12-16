@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:07:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:30:13+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -237,8 +237,13 @@ which writes the four files to `share-service/assets/v/<version>/`, as
   the repository. It refuses each version that is not the version of the
   build (the version of the workspace): the view of an older version is
   never changed (D84). `cargo xtask view --check <version>` fails when a
-  file of `share-service/assets/v/<version>/` is missing, has other bytes
-  than the view of the build, or is not a file of a view (the job `view`).
+  file of `share-service/assets/v/<version>/` or of
+  `share-service/assets/site/` is missing, has other bytes than the task
+  writes from the view crate and from the sources of `site/`, or is not a
+  file that the task writes there (the job `view`, and the job `prepare`
+  of the release). A missing folder gives a finding for each of its
+  files. So the check also finds a site that is missing, or that is older
+  than a change of a source in `site/`.
   Until the release of a version, no folder of `assets/v/` and no
   `assets/site/` is committed.
 - `package.json` pins the version of `wrangler`, the only Node.js tool of

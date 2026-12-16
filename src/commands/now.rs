@@ -82,6 +82,7 @@ impl<'a> Now<'a> {
             commit.as_ref().map(|commit| commit.id.as_str()),
             point.commit.as_deref(),
             &status,
+            &now.map,
         );
         let words = match &failure {
             Some(message) => first_sentence(&point.failed_words(message)),

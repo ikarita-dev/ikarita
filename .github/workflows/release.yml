@@ -232,27 +232,28 @@ jobs:
       - name: Check the service
         run: |
           set -euo pipefail
-          views=share-service/assets/v
-          fetched="$RUNNER_TEMP/view"
-          mkdir "$fetched"
+          assets=share-service/assets
+          fetched=$(mktemp -d -p "$RUNNER_TEMP")
           # A new deploy can take some seconds to reach each place.
           for attempt in $(seq 1 12); do
             failed=0
-            for file in view.html ground.js view.css view.js; do
-              if ! curl -fsS -o "$fetched/$file" "$SERVICE/v/$VERSION/$file" \
-                || ! cmp -s "$fetched/$file" "$views/$VERSION/$file"; then
+            for file in "v/$VERSION"/{view.html,ground.js,view.css,view.js} site/site.{css,js}; do
+              if ! curl -fsS -o "$fetched/${file##*/}" "$SERVICE/$file" \
+                || ! cmp -s "$fetched/${file##*/}" "$assets/$file"; then
                 failed=1
               fi
             done
+            # The home page: its body differs (the service puts in the report line).
+            [ "$(curl -sS -o /dev/null -w '%{http_code}' "$SERVICE/" || true)" = 200 ] || failed=1
             [ "$failed" -eq 0 ] && break
-            echo "attempt $attempt: the view of $VERSION is not served yet"
+            echo "attempt $attempt: the view of $VERSION or the site is not served yet"
             sleep 10
           done
           if [ "$failed" -ne 0 ]; then
-            echo "::error::$SERVICE does not serve the view of $VERSION of this commit"
+            echo "::error::$SERVICE does not serve the view of $VERSION and the site of this commit"
             exit 1
           fi
-          for folder in "$views"/*/; do
+          for folder in "$assets"/v/*/; do
             old=$(basename "$folder")
             status=$(curl -sS -o /dev/null -w '%{http_code}' "$SERVICE/v/$old/view.html")
             if [ "$status" != 200 ]; then

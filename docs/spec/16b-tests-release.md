@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T05:19:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:30:13+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -309,7 +309,7 @@ jobs:
 | `msrv` | Linux x86-64 | `cargo +1.89 build --locked --package ikarita` |
 | `service` | Linux x86-64 | the Rust of `rust-toolchain.toml` and the Node.js of `.node-version`; `cargo install worker-build --version 0.9.0 --locked`; `npm ci` in `share-service/`; `cargo test --locked -p ikarita-share-service` (the unit tests, natively); builds the Worker with `worker-build --release`; `cargo test --locked --test share` |
 | `browser` | Linux x86-64 (`ubuntu-24.04`, the `ubuntu-latest` of now, pinned as the other jobs) | the Rust of `rust-toolchain.toml`, the Go of `.go-version` and the Node.js of `.node-version`; `cargo build --release --locked`; `cargo install worker-build --version 0.9.0 --locked` and `npm ci` in `share-service/` (the shared page, `14e`); `npm ci` and `npx playwright install --with-deps chromium firefox webkit` in a step of its own; `npm test` in `tests/browser/` |
-| `view` | Linux x86-64 | For each folder of `share-service/assets/v/` that the commits of the push or the pull request add: `cargo xtask view --check <version>` (its bytes are the bytes that the view crate makes). For each folder that existed before: its bytes are the bytes of the commit that added it (`git log --diff-filter=A --format=%H -- <folder>`, the oldest); a change or a removal fails. The commits of the push are those after `github.event.before`, of a pull request those after its base; for a new branch each folder counts as one that existed before. The checkout has the whole history (`fetch-depth: 0`) |
+| `view` | Linux x86-64 | For each folder of `share-service/assets/v/` that the commits of the push or the pull request add: `cargo xtask view --check <version>` (the files of `v/<version>/` and of `assets/site/` are exactly the files and the bytes that the task writes; a missing, changed or extra file fails, also a missing folder). For each folder that existed before: its bytes are the bytes of the commit that added it (`git log --diff-filter=A --format=%H -- <folder>`, the oldest); a change or a removal fails. The commits of the push are those after `github.event.before`, of a pull request those after its base; for a new branch each folder counts as one that existed before. The checkout has the whole history (`fetch-depth: 0`) |
 
 The job `lint` uses the network for `cargo deny` (the database of
 advisories); that is a check of the repository, not a test.
@@ -365,7 +365,12 @@ succeeded:
 6. **Deploy the service.** `npx wrangler deploy` from `share-service/`.
 7. **Check the service.** `GET <service>/v/<version>/view.html`
    answers `200`, and the bytes of the four files of the view are the
-   bytes of the commit. `GET /v/<v>/view.html` answers `200` for each
+   bytes of the commit. The bytes of `GET <service>/site/site.css` and
+   `GET <service>/site/site.js` are the bytes of `assets/site/` of the
+   commit, and `GET <service>/` answers `200` (its body is not compared:
+   the service puts in the report line). The step tries again for some
+   time, because a new deploy needs some seconds to reach each place.
+   `GET /v/<v>/view.html` answers `200` for each
    older version in `assets/v/`, so the old links still open. On a
    failure the workflow stops: no tool of this version is published, and
    no person can send a share that the service cannot show (D84).
@@ -402,7 +407,7 @@ the permissions that it needs (`permissions: {}` at the top):
 
 | Job | Steps | Permissions | Environment `release` |
 | --- | --- | --- | --- |
-| `prepare` | 4: the ref is the tag `v<version>` of the version of the package `ikarita`; the input `service` is `https://<host>` (lower case, no port, no path); `cargo xtask view --check <version>` | `contents: read` | no |
+| `prepare` | 4: the ref is the tag `v<version>` of the version of the package `ikarita`; the input `service` is `https://<host>` (lower case, no port, no path); `cargo xtask view --check <version>` (the view of the version and `assets/site/`) | `contents: read` | no |
 | `build` | 5: the four binaries and their smoke test, one job for each target | `contents: read` | no |
 | `seal` | 5: `SHA256SUMS` and the attestation; it compiles nothing | `contents: read`, `id-token: write`, `attestations: write` | no |
 | `service` | 6 and 7 | `contents: read` | yes: the secret `CLOUDFLARE_API_TOKEN` |
@@ -442,7 +447,9 @@ the permissions that it needs (`permissions: {}` at the top):
   `workers.dev` there is no `--domain` (a test service, as in the check
   of a fork).
 - **Step 7.** The four files of the view are fetched and compared byte
-  for byte with `share-service/assets/v/<version>/`, up to 12 times, 10
+  for byte with `share-service/assets/v/<version>/`, and `site/site.css`
+  and `site/site.js` with `share-service/assets/site/`; `/` must answer
+  `200`. One try does all of these. The step tries up to 12 times, 10
   seconds apart, because a new deploy can take some seconds to reach
   each place. Then each folder of `assets/v/` answers `200` for its
   `view.html`.

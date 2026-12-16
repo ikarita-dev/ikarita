@@ -106,14 +106,29 @@ fn an_address_with_a_user_or_another_host_gives_no_link_and_is_never_copied() {
 }
 
 #[test]
-fn a_changed_file_is_not_committed() {
+fn a_changed_file_of_the_map_is_not_committed_and_has_no_link() {
     let repo = TestRepo::with_example("example-shop");
+    let commit = head(&repo);
+    repo.git(&[
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/example-org/example-shop.git",
+    ]);
+    on_origin(&repo, "main", &commit);
     repo.write("crates/shop-core/src/lib.rs", "//! Changed.\n");
-    let (_, snapshot) = page(&repo, &[]);
+    let (page, snapshot) = page(&repo, &[]);
     assert_eq!(
         snapshot["codeLinks"]["notCommitted"],
         serde_json::json!(["crates/shop-core/src/lib.rs"])
     );
+    // The page makes no link to the changed file (12e): the snapshot
+    // names it in `notCommitted`, and the page script tests that list.
+    assert_eq!(
+        snapshot["codeLinks"]["now"],
+        format!("https://github.com/example-org/example-shop/blob/{commit}/").as_str()
+    );
+    assert!(page.contains("links.notCommitted.has(place.path)"));
     // D162: the commit is its full name only.
     let commit = snapshot["commit"].as_object().expect("the commit");
     assert_eq!(commit.keys().collect::<Vec<_>>(), ["id"]);
@@ -137,4 +152,57 @@ fn the_start_position_is_the_canonical_text_of_the_argument() {
         let (_, snapshot) = page(&repo, &[given]);
         assert_eq!(snapshot["start"], start, "{given}");
     }
+}
+
+/// 14a, "What a snapshot must never hold", 7: a file that the map does
+/// not name is nowhere in the page, even when it is not committed.
+#[test]
+fn an_untracked_file_that_the_map_does_not_name_is_nowhere_in_the_page() {
+    let repo = TestRepo::with_example("example-shop");
+    repo.write("hr/salary-of-a-person.xlsx", "x\n");
+    repo.write("acquisition-plan.txt", "x\n");
+    repo.write("crates/shop-core/src/lib.rs.new", "x\n");
+    let (page, snapshot) = page(&repo, &[]);
+    assert_eq!(snapshot["uncommitted"], true);
+    assert_eq!(snapshot["codeLinks"]["notCommitted"], serde_json::json!([]));
+    for text in ["salary-of-a-person", "acquisition-plan", "lib.rs.new"] {
+        assert!(!page.contains(text), "the page holds {text}");
+    }
+}
+
+/// 12e, step 5: a file that only a place of a relation or only an entry
+/// point names is in `notCommitted`; an unrelated file and a renamed
+/// file that the map does not name are not.
+#[test]
+fn a_changed_file_that_only_a_relation_or_an_entry_point_names_is_not_committed() {
+    let repo = TestRepo::with_example("example-shop");
+    // Only the place of a relation names `crates/shop-api/Cargo.toml`.
+    let manifest = repo.read("crates/shop-api/Cargo.toml");
+    repo.write(
+        "crates/shop-api/Cargo.toml",
+        &format!("{manifest}# changed\n"),
+    );
+    // Only an entry point names `crates/shop-admin/src/main.rs`.
+    let main = repo.read("crates/shop-admin/src/main.rs");
+    repo.write(
+        "crates/shop-admin/src/main.rs",
+        &format!("{main}// changed\n"),
+    );
+    // A rename: the new path is a place of the map, the old one is not.
+    std::fs::create_dir(repo.root.join("crates/shop-core/src/stock")).expect("a folder");
+    repo.git(&[
+        "mv",
+        "crates/shop-core/src/stock.rs",
+        "crates/shop-core/src/stock/mod.rs",
+    ]);
+    repo.write("notes.txt", "x\n");
+    let (_, snapshot) = page(&repo, &[]);
+    assert_eq!(
+        snapshot["codeLinks"]["notCommitted"],
+        serde_json::json!([
+            "crates/shop-admin/src/main.rs",
+            "crates/shop-api/Cargo.toml",
+            "crates/shop-core/src/stock/mod.rs"
+        ])
+    );
 }

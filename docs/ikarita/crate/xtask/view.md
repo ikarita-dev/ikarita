@@ -24,8 +24,10 @@ x-ikarita-format: "1"
 >   writes into the repository). It refuses each version that is not the
 >   version of this build: the view of an older version is never changed.
 > - `cargo xtask view --check <version>` fails when the files of
->   `share-service/assets/v/<version>/` are not the bytes that the view
->   crate makes (the job `view`).
+>   `share-service/assets/v/<version>/` and of `share-service/assets/site/`
+>   are not exactly the files and the bytes that the task writes: a
+>   missing file, other bytes, or an extra file (the job `view` and the
+>   job `prepare` of the release).
 
 ## Entry points and pages
 
@@ -33,9 +35,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/view.rs:20`](../../../../xtask/src/view.rs#L20)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/view.rs:21`](../../../../xtask/src/view.rs#L21)
-- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/view.rs:23`](../../../../xtask/src/view.rs#L23)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/view.rs:22`](../../../../xtask/src/view.rs#L22)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/view.rs:23`](../../../../xtask/src/view.rs#L23)
+- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/view.rs:25`](../../../../xtask/src/view.rs#L25)
 
 ## Used by
 

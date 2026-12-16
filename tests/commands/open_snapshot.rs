@@ -43,6 +43,11 @@ fn top_keys(text: &str) -> Vec<String> {
 fn the_snapshot_follows_14a() {
     let repo = TestRepo::with_example("example-shop");
     repo.write("crates/shop-core/src/lib.rs.new", "x\n");
+    let money = repo.read("crates/shop-core/src/money.rs");
+    repo.write(
+        "crates/shop-core/src/money.rs",
+        &format!("{money}// changed\n"),
+    );
     let ran = repo.run(&["open", "--out", "../tmp/map.html", "open=crate:shop-api"]);
     assert_eq!(ran.code, Some(0), "{}", ran.stderr);
     let page = fs::read_to_string(repo.folder().join("tmp/map.html")).expect("the page");
@@ -73,10 +78,14 @@ fn the_snapshot_follows_14a() {
     assert_eq!(snapshot["snapshot"], 2);
     assert_eq!(snapshot["start"], "open=crate:shop-api");
     assert_eq!(snapshot["uncommitted"], true);
+    // 12e, step 5: only the changed file that the map names; the new file
+    // that it does not name is nowhere in the page (14a, "What a snapshot
+    // must never hold", 7).
     assert_eq!(
-        snapshot["codeLinks"]["notCommitted"][0],
-        "crates/shop-core/src/lib.rs.new"
+        snapshot["codeLinks"]["notCommitted"],
+        serde_json::json!(["crates/shop-core/src/money.rs"])
     );
+    assert!(!page.contains("lib.rs.new"));
     assert_eq!(snapshot["levels"].as_array().map(Vec::len), Some(6));
     assert_eq!(snapshot["levels"][0]["open"], Value::Null);
     assert_eq!(snapshot["levels"][0]["data"]["facts"]["parts"], 9);

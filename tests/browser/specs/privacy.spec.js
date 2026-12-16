@@ -1,7 +1,8 @@
 // The privacy tests 1, 2 and 4 of 14a ("Tests") on the pages of `open
 // --out` of the release build: the snapshot and the whole page hold no
 // absolute path, no value of the user and the computer of the test, no
-// remote address and no author; the snapshot has its encoding. Test 3
+// remote address, no author and no name of an untracked file that the map
+// does not name; the snapshot has its encoding. Test 3
 // (`share` and `open --out` make the same snapshot) is in the tests of
 // `share` against the local service (`tests/share/share_link.rs`).
 
@@ -20,16 +21,16 @@ function strings(value, out = []) {
 }
 
 // The texts that must never be in a page (14a, "What a snapshot must
-// never hold", 2 to 6).
+// never hold", 2 to 7).
 function forbidden() {
-  const { scratch, remote } = secrets();
+  const { scratch, remote, untracked } = secrets();
   const list = [scratch, os.homedir(), os.tmpdir(), '/Users/', '/home/', USER, AUTHOR.name, AUTHOR.email,
-    'example.invalid', 'secret', remote];
+    'example.invalid', 'secret', remote, untracked, 'salary-of-a-person'];
   if (os.hostname().length >= 3) list.push(os.hostname());
   return list;
 }
 
-for (const key of ['shop', 'fleet', 'shopGithub']) {
+for (const key of ['shop', 'fleet', 'shopGithub', 'shopUntracked']) {
   test(`the page ${key} holds nothing of the user, the computer, the remote or the author (14a, 1 and 2)`, () => {
     const file = pages()[key];
     const page = fs.readFileSync(file, 'utf8');
@@ -47,6 +48,12 @@ test('with a remote of GitHub, only the form of codeLinks names it (14a, 1)', ()
   expect(data.codeLinks.before).toMatch(/^https:\/\/github\.com\/example-org\/example-shop\/blob\/[0-9a-f]{40}\/$/);
   const rest = JSON.stringify({ ...data, codeLinks: null });
   for (const text of ['github.com', 'example-org', 'git@']) expect(rest.includes(text), text).toBe(false);
+});
+
+test('notCommitted holds only the changed file that the map names (14a, 7; 12e, step 5)', () => {
+  const data = snapshot(pages().shopUntracked);
+  expect(data.uncommitted).toBe(true);
+  expect(data.codeLinks.notCommitted).toEqual(['crates/shop-core/src/money.rs']);
 });
 
 test('the snapshot inside the page has its encoding and its keys (14a, 4)', () => {

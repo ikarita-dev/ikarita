@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T19:15:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:27:19+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -244,11 +244,13 @@ The tool fills `codeLinks` with these steps. It uses no network.
    null: GitHub has no such commit.
 4. `before` is the same, with the commit of the compared point, for the
    places of the map of the compared point. Null with no compared point.
-5. `notCommitted` lists, sorted in byte order, each path that the
-   `git status` call of "Now" in
+5. `notCommitted` lists, sorted in byte order, each one time, each path
+   that the `git status` call of "Now" in
    [The compared point](/spec/13a-compared-point.md) prints (both paths of
-   a rename): the files of the working folder that are not the files of
-   `HEAD`.
+   a rename) and that is the path of a place of the map of now: the code
+   of a part, an entry point, a page, a place of a relation, or a place of
+   `notLookedFor`. Each other path is left out, because it is never a
+   place on the page and its name can be private.
 
 The page makes a link from a place with these rules:
 

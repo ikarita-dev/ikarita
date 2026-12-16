@@ -73,23 +73,83 @@ fn the_task_refuses_another_version() {
     fs::remove_dir_all(out).ok();
 }
 
-#[test]
-fn the_check_finds_a_changed_a_missing_and_an_extra_file() {
-    let repo = scratch("check");
-    fs::create_dir_all(repo.join("share-service")).expect("a folder");
-    let assets = repo.join("share-service/assets");
-    for (path, text) in view_files(VERSION) {
-        let file = assets.join(path);
-        fs::create_dir_all(file.parent().expect("a parent")).expect("a folder");
-        fs::write(file, text).expect("written");
+/// A scratch repository with the sources of the site of this repository
+/// and the view and the site that the task writes from them.
+fn written_repo(name: &str) -> PathBuf {
+    let repo = scratch(name);
+    let site = repo.join("share-service/site");
+    fs::create_dir_all(&site).expect("a folder");
+    for entry in fs::read_dir(root().join("share-service/site")).expect("the sources") {
+        let entry = entry.expect("an entry");
+        fs::copy(entry.path(), site.join(entry.file_name())).expect("copied");
     }
-    assert!(check(&repo, VERSION).expect("checked").is_empty());
-    let folder = assets.join("v").join(VERSION);
+    assert!(write(&repo, VERSION, None).expect("written").is_empty());
+    repo
+}
+
+#[test]
+fn the_check_passes_on_the_written_view_and_site() {
+    let repo = written_repo("check-good");
+    assert_eq!(
+        check(&repo, VERSION).expect("checked"),
+        Vec::<String>::new()
+    );
+    assert_eq!(check(&repo, "0.0.1").expect("checked").len(), 1);
+    fs::remove_dir_all(repo).ok();
+}
+
+#[test]
+fn the_check_finds_a_changed_a_missing_and_an_extra_file_of_the_view() {
+    let repo = written_repo("check-view");
+    let folder = repo.join("share-service/assets/v").join(VERSION);
     fs::write(folder.join("view.css"), "changed").expect("written");
     fs::remove_file(folder.join("view.js")).expect("removed");
     fs::write(folder.join("extra.js"), "").expect("written");
     let findings = check(&repo, VERSION).expect("checked");
-    assert_eq!(findings.len(), 3, "{findings:?}");
-    assert_eq!(check(&repo, "0.0.1").expect("checked").len(), 1);
+    let view = format!("share-service/assets/v/{VERSION}");
+    assert_eq!(
+        findings,
+        [
+            format!("{view}/view.css: not the bytes of the view of this build"),
+            format!("{view}/view.js: missing"),
+            format!("{view}/extra.js: not a file of the view"),
+        ]
+    );
+    fs::remove_dir_all(repo).ok();
+}
+
+#[test]
+fn a_missing_folder_gives_findings_not_an_error() {
+    let repo = written_repo("check-missing");
+    let assets = repo.join("share-service/assets");
+    fs::remove_dir_all(assets.join("site")).expect("removed");
+    let findings = check(&repo, VERSION).expect("checked");
+    let site = site_files(&repo, VERSION).expect("site");
+    assert_eq!(findings.len(), site.len(), "{findings:?}");
+    for (path, _) in &site {
+        let missing = format!("share-service/assets/{path}: missing");
+        assert!(findings.contains(&missing), "{findings:?}");
+    }
+    fs::remove_dir_all(assets.join("v")).expect("removed");
+    let findings = check(&repo, VERSION).expect("checked");
+    assert_eq!(findings.len(), site.len() + view_files(VERSION).len());
+    fs::remove_dir_all(repo).ok();
+}
+
+#[test]
+fn the_check_finds_a_changed_source_and_an_extra_file_of_the_site() {
+    let repo = written_repo("check-site");
+    // A source of the site that changed after the task wrote the site.
+    let home = repo.join("share-service/site/home.html");
+    let text = fs::read_to_string(&home).expect("the home page");
+    fs::write(&home, format!("{text}<!-- changed -->\n")).expect("written");
+    fs::write(repo.join("share-service/assets/site/old.html"), "").expect("written");
+    assert_eq!(
+        check(&repo, VERSION).expect("checked"),
+        [
+            "share-service/assets/site/home.html: not the bytes of the site of this build",
+            "share-service/assets/site/old.html: not a file of the site",
+        ]
+    );
     fs::remove_dir_all(repo).ok();
 }
