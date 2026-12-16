@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.2 (https://github.com/ikarita-dev/ikarita) wrote this page. Its script and its style have the licence MIT OR Apache-2.0. The map in it belongs to the owner of the repository. -->
+<html lang="en" data-ground="ink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ikarita: the map of your code</title>
+<script src="/site/site.js"></script>
+<link rel="stylesheet" href="/site/site.css">
+</head>
+<body>
+<header class="bar">
+<a class="name" href="/" aria-label="ikarita, home" title="What is ikarita?"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<div class="site-gap"></div>
+<div class="segment ground" id="ground" role="group" aria-label="Ground" title="The colours of the page"><button type="button" data-ground="ink" aria-pressed="true">ink</button><button type="button" data-ground="paper" aria-pressed="false">paper</button></div>
+</header>
+<main class="main" id="main">
+<aside class="aside" aria-label="Contents">
+<div class="aside-label">Contents</div>
+<nav class="site-nav">
+<a href="#what">What ikarita is</a>
+<a href="#install">Install</a>
+<a href="#locked">This service cannot read a shared map</a>
+<a href="#cloudflare">What Cloudflare records</a>
+<a href="#time">How long a link lives</a>
+<a href="#licence">The licence</a>
+</nav>
+</aside>
+<div class="stage">
+<article class="site-text">
+<h1>ikarita: the map of your code</h1>
+<section id="what">
+<h2>What ikarita is</h2>
+<p>ikarita draws an always-current map of the architecture of a Rust or Go repository: its parts, what each part does, what uses what, and what a change touches. A developer can share a snapshot of the map with a link. This service keeps those shared snapshots and shows them.</p>
+</section>
+<section id="install">
+<h2>Install</h2>
+<p>Install the tool with Rust:</p>
+<p><code>cargo install ikarita</code></p>
+<p>The code, the documentation and the issues are at <a href="https://github.com/ikarita-dev/ikarita">github.com/ikarita-dev/ikarita</a>.</p>
+</section>
+<section id="locked">
+<h2>This service cannot read a shared map</h2>
+<p>The tool locks each snapshot on the computer of the developer before it sends it. The key is only in the link, after <code>#</code>, and a browser never sends that part of a link to a server. So this service stores only locked bytes, and it cannot read a map, the name of its repository or its key. Each person who has the complete link can open the map.</p>
+{{REPORT}}
+</section>
+<section id="cloudflare">
+<h2>What Cloudflare records</h2>
+<p>This service runs on Cloudflare Workers. Cloudflare can record the address and the headers of each request, as for each site on its network. The service itself writes no log line with an address, a header or the identifier of a share.</p>
+</section>
+<section id="time">
+<h2>How long a link lives</h2>
+<p>A link stops after 30 days, or after 1 to 90 days as the developer chooses. The developer can stop it earlier with <code>ikarita unshare</code>. After its time, the service deletes the locked snapshot.</p>
+</section>
+<section id="licence">
+<h2>The licence</h2>
+<p>The code of ikarita and of this service has the licence MIT OR Apache-2.0. A shared map belongs to the owner of its repository: the licence of ikarita does not apply to it.</p>
+</section>
+</article>
+</div>
+</main>
+</body>
+</html>

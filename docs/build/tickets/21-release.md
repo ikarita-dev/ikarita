@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:59:11+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-16T13:55:20+09:00" }
 ---
 
 ## Question
@@ -73,8 +73,19 @@ None named in `16c`.
 
 ## Answer
 
-Not resolved yet: the build is done, and the check in a fork waits for
-the owner. The ticket stays `claimed` until that run passes.
+**The check in a fork passed on 2026-12-16**, with the version
+`0.1.0-test.1` in the fork `adusingi/ikarita` (run 49714719815): the four
+builds with their smoke tests, `SHA256SUMS` and the attestation, the
+deploy to a `workers.dev` address and its check, the dry run of the
+publish of the ten crates, and the GitHub Release of the fork. The
+downloaded archives matched `SHA256SUMS` and the attestation, a changed
+file was refused, and a share made with the deployed service opened in a
+browser and was deleted. The first attempt stopped before the deploy:
+GitHub had no free macOS arm64 runner for 15 minutes. "Re-run failed
+jobs" was enough, and kept the good builds.
+
+The default branch of the fork must have `release.yml`, or GitHub shows
+no "Run workflow". The ticket stays `claimed` until the real release.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

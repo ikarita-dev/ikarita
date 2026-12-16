@@ -12,38 +12,33 @@ of the code.
 
 ## Status
 
-**Alpha.** The published version, `0.1.0-alpha.1`, has the commands
-`map` and `check`. The next version, `0.1.0-alpha.2`, is not published
-yet. It adds what this README marks with "alpha.2": the git hooks that
-keep the map current, the replacement of a merge, cherry-pick or revert
-commit, the CI job file, the merge driver, `ikarita skill`,
-`ikarita open`, the interactive page, and sharing: `ikarita share` and
-`ikarita unshare`. Sharing is in development: the share service at
-`https://ikarita.dev` is not deployed yet, so a share needs a service of
-your own (`--service`).
+**Alpha.** The published version is `0.1.0-alpha.2`. It writes and checks
+the map, keeps it current with git hooks and a CI job, opens it as an
+interactive page (`ikarita open`), shares it as a locked link
+(`ikarita share`), and installs a skill for agents (`ikarita skill`).
+The commands and the format of the map can still change before `0.1.0`.
 
 ## Install
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.1
+cargo install ikarita --locked --version 0.1.0-alpha.2
 ```
 
 ikarita needs git 2.31 or later. For a Rust repository it needs `cargo`;
 for a Go repository it needs `go`. `cargo install` needs Rust 1.89 or
 later and a C compiler.
 
-### Binaries (from alpha.2)
+### Binaries
 
-From `0.1.0-alpha.2` on, each release on
+Each release on
 [GitHub Releases](https://github.com/ikarita-dev/ikarita/releases) also
 has a binary for macOS and Linux, on arm64 and on x86-64:
 `ikarita-<version>-<target>.tar.gz` for the targets
 `aarch64-apple-darwin`, `x86_64-apple-darwin`,
 `aarch64-unknown-linux-musl` and `x86_64-unknown-linux-musl`. The Linux
-binaries are static, so they run on each distribution. `0.1.0-alpha.1`
-has no binaries. Each archive holds the binary `ikarita`, the two
-licences and this README. Check an archive before you use it, then put
-`ikarita` in a folder on your `PATH`:
+binaries are static, so they run on each distribution. Each archive holds
+the binary `ikarita`, the two licences and this README. Check an archive
+before you use it, then put `ikarita` in a folder on your `PATH`:
 
 ```sh
 sha256sum -c SHA256SUMS --ignore-missing
@@ -64,11 +59,11 @@ ikarita map                     # write the map to docs/ikarita/
 ikarita map --dry-run           # see which pages would change; write nothing
 ikarita map --json --dry-run    # the map data as JSON, for an agent
 ikarita check                   # exit 1 when docs/ikarita/ is not current
-ikarita open                    # alpha.2: the interactive map in the browser
-ikarita open --out map.html     # alpha.2: the same page as a file to send
-ikarita share --days 7          # alpha.2: a locked link that stops in 7 days
-ikarita unshare <link>          # alpha.2: delete that link now
-ikarita skill                   # alpha.2: install the skill for an agent
+ikarita open                    # the interactive map in the browser
+ikarita open --out map.html     # the same page as a file to send
+ikarita share --days 7          # a locked link that stops in 7 days
+ikarita unshare <link>          # delete that link now
+ikarita skill                   # install the skill for an agent
 ```
 
 Commit `docs/ikarita/` with the code. Do not edit it by hand. In CI, run
@@ -87,7 +82,7 @@ only commands that use the network.
 `ikarita skill` writes a skill that tells an agent how to read and keep
 the map, one time for each user.
 
-### The first map sets up the repository (alpha.2)
+### The first map sets up the repository
 
 The first `ikarita map` in a repository also does these steps:
 
@@ -107,7 +102,7 @@ The first `ikarita map` in a repository also does these steps:
 - It writes `.github/workflows/ikarita.yml`, a CI job that runs
   `ikarita check` at each push and pull request. Commit it.
 
-### When a hook replaces a commit (alpha.2)
+### When a hook replaces a commit
 
 At a merge, a cherry-pick or a revert, git makes the commit before the
 hook can add the map. So the hook replaces that new commit with the same
@@ -124,7 +119,7 @@ To undo a merge or a pick that ikarita replaced, reset to `ORIG_HEAD`
 replaced commit, not the commit before. The entry of `git reflog` names
 the commit to reset to.
 
-### Remove the hooks (alpha.2)
+### Remove the hooks
 
 ikarita has no command for this. In each clone:
 
@@ -155,14 +150,14 @@ can never disagree.
 
 The map has no date and nothing of your computer: the same code gives
 the same bytes on each computer. That is why `ikarita check` can compare
-the committed map with the map of the code. The git hooks (alpha.2)
+the committed map with the map of the code. The git hooks
 write the map again at each commit, and the CI job runs `ikarita check`
 at each push and pull request.
 
 `ikarita map`, `check`, `open` and `skill` never use the network. Only
 `share` and `unshare` do.
 
-## The share service (alpha.2)
+## The share service
 
 `ikarita share` locks the snapshot on your computer (AES-256-GCM, with a
 new key for each share) and sends only the locked bytes to a share
@@ -173,7 +168,7 @@ released version at `/v/<version>/`, so an old link still opens.
 
 The service of the project is `https://ikarita.dev`. Each release deploys
 it before the tool of that version is published, so the service can
-always show a share of a published version. It is not deployed yet.
+always show a share of a published version.
 
 ### Host your own service
 
@@ -219,7 +214,13 @@ This alpha has these known limits:
 Each limit has an issue in
 [docs/issues](https://github.com/ikarita-dev/ikarita/tree/main/docs/issues).
 
-The hooks (alpha.2) do not update the map at a rebase, at a cherry-pick
+The map shows the databases, queues and buckets of Cloudflare only. Other
+databases (for example PostgreSQL), outside services (for example a
+payment or an email service) and the cron jobs of a server are not on
+the map yet. The first page of the map lists what the map did not look
+for.
+
+The hooks do not update the map at a rebase, at a cherry-pick
 or a revert of several commits, at `git commit --no-verify`, or at a
 merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 
