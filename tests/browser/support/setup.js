@@ -16,6 +16,10 @@ const { hostileSnapshot } = require('./hostile');
 const SECRET_REMOTE = 'https://user:secret@example.invalid/x.git';
 const GITHUB_REMOTE = 'git@github.com:example-org/example-shop.git';
 
+// An untracked file that the map does not name (14a, "What a snapshot
+// must never hold", 7): its name must never be in a page.
+const UNTRACKED = 'hr/salary-of-a-person.xlsx';
+
 // The position of the page with a start position (12f, "Home and the
 // start").
 const START = 'view=change&open=crate:shop-api';
@@ -54,6 +58,15 @@ module.exports = async function setup() {
   github.git(['update-ref', 'refs/remotes/origin/main', 'HEAD']);
   pages.shopGithub = out(scratch, 'shop-github.html');
   github.run(['open', '--out', pages.shopGithub, '--since', 'HEAD~1']);
+
+  // An untracked file that the map does not name, next to a changed file
+  // that it names (12e, step 5).
+  const untracked = ScratchRepo.withComparedPoint(scratch, 'untracked', 'example-shop');
+  fs.mkdirSync(path.join(untracked.root, path.dirname(UNTRACKED)), { recursive: true });
+  fs.writeFileSync(path.join(untracked.root, UNTRACKED), 'x\n');
+  fs.appendFileSync(path.join(untracked.root, 'crates/shop-core/src/money.rs'), '// changed\n');
+  pages.shopUntracked = out(scratch, 'shop-untracked.html');
+  untracked.run(['open', '--out', pages.shopUntracked, '--since', 'HEAD~1']);
 
   // The page of the mode `local`: `open` with `CI=true` opens no browser
   // and prints the path of the page in its cache folder.
@@ -97,6 +110,7 @@ module.exports = async function setup() {
   process.env.PAGE_TESTS_SECRETS = JSON.stringify({
     scratch,
     remote: SECRET_REMOTE,
+    untracked: UNTRACKED,
     start: START,
   });
   return async () => {

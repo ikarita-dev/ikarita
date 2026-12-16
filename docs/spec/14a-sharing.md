@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:58:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:27:19+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -270,6 +270,12 @@ The snapshot holds the values above and nothing else. It must never hold:
    branch of `origin` contains the commit
    ([The card](/spec/12e-page-card.md) owns the rule).
 6. The key of a link, a delete token, or the address of a share service.
+7. The path of a file that the map of now does not name. The one list of
+   files of the working folder, `codeLinks.notCommitted`, holds only the
+   paths of the places of the map
+   ([The card](/spec/12e-page-card.md), step 5). So the name of an
+   unrelated file that is not committed never leaves the computer, and a
+   large folder that is not ignored does not make the snapshot large.
 
 A test checks these rules on the snapshot of each example repository
 ("Tests").
@@ -340,8 +346,9 @@ with the message
    `https://user:secret@example.invalid/x.git`; the strings `example.invalid`
    and `secret` must not appear; with a remote
    `git@github.com:example-org/example-shop.git` and a branch of `origin`
-   that contains `HEAD`, only the form of `codeLinks` appears), and no
-   author name or e-mail.
+   that contains `HEAD`, only the form of `codeLinks` appears), no
+   author name or e-mail, and no name of a file that is not committed and
+   that the map does not name (rule 7).
 2. The same test on the whole page that `open --out` writes.
 3. `open --out <file>` and `share` on the same repository at the same
    moment make the same snapshot, except `made` and `mode` (in
