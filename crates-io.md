@@ -87,15 +87,20 @@ Commit `docs/ikarita/` with the code. Do not edit it by hand. In CI, run
 `ikarita check`: it fails when the map is not the map of the code. Run
 `ikarita --help` and `ikarita <command> --help` for each option.
 
-`ikarita open` writes one page that holds everything (no network) in
-the cache folder of the user and opens it in the browser.
+`ikarita open` writes one page that holds everything in the cache folder
+of the user and opens it in the browser. The page contacts nothing until
+you click its button `Share`. One click locks the map in the browser,
+sends only the locked map to the share service, copies the link and
+shows when the link stops, with a button to delete it. With no network,
+the page shows the command to run instead.
 `ikarita share` sends the same snapshot to a share service, locked on
-your computer, and prints a link; the key is only in the part of the link
-after `#`, so the service cannot read the map. Each person who has the
-complete link can open the map until the link stops (30 days by default,
-at most 90). Only the computer that made a share can delete it early:
-`ikarita share --list` shows its shares. `share` and `unshare` are the
-only commands that use the network.
+your computer, and prints a link. In both ways the key is only in the
+part of the link after `#`, so the service cannot read the map. Each
+person who has the complete link can open the map until the link stops
+(30 days by default, at most 90). Only the computer that made a share
+can delete it early: `ikarita share --list` shows the shares of the
+command, and the message of the page deletes a share of the page.
+`share` and `unshare` are the only commands that use the network.
 `ikarita skill` writes a skill that tells an agent how to read and keep
 the map, one time for each user.
 
@@ -184,13 +189,15 @@ write the map again at each commit, and the CI job runs `ikarita check`
 at each push and pull request.
 
 `ikarita map`, `check`, `open` and `skill` never use the network. Only
-`share` and `unshare` do.
+`share` and `unshare` do, and the page of `open` after a click on
+`Share`, only to its share service: the content policy of the page
+allows no other address.
 
 ## The share service
 
-`ikarita share` locks the snapshot on your computer (AES-256-GCM, with a
-new key for each share) and sends only the locked bytes to a share
-service. The key is in the part of the link after `#`, which a browser
+`ikarita share`, and the button `Share` of the page of `ikarita open`,
+lock the snapshot on your computer (AES-256-GCM, with a new key for each
+share) and send only the locked bytes to a share service. The key is in the part of the link after `#`, which a browser
 never sends, so the service cannot read the map. The service keeps each
 share until it stops (at most 90 days) and serves the view of each
 released version at `/v/<version>/`, so an old link still opens.
@@ -215,7 +222,14 @@ can host its own:
    open to the network of the company: the tool sends no sign-in header,
    and they carry only locked bytes.
 3. Set `IKARITA_SHARE_SERVICE=https://<domain>` on the computers of the
-   developers, or use `ikarita share --service https://<domain>`.
+   developers, or use `ikarita share --service https://<domain>` and
+   `ikarita open --service https://<domain>`.
+4. The button `Share` of the local page posts from a page of a file
+   (`Origin: null`), so the service answers it with CORS on its two write
+   routes while its variable `LOCAL_PAGES` is `on`. Any web page can send
+   the same requests, so a service whose upload is open to the network
+   of the company can set `LOCAL_PAGES` to `off`: then the page shows the
+   `ikarita share` command.
 
 The details are in
 [the spec of the service](https://github.com/ikarita-dev/ikarita/blob/main/docs/spec/14f-share-service-safety.md).
