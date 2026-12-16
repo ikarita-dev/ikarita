@@ -70,7 +70,13 @@ test('in a frame the map is first not active: the wheel scrolls the page around 
   expect(await border(frame)).toBe('none');
 });
 
-test('a click in the map makes it active: the wheel moves the picture, a border shows, the click keeps its effect', async ({ page }) => {
+test('a click in the map makes it active: the wheel moves the picture, a border shows, the click keeps its effect', async ({ page, browserName }) => {
+  // In CI, in Firefox on Linux, the wheel did not move the framed map after
+  // the click (2 runs of 2). The probable cause is in this file: the page
+  // zoom that Ctrl and the wheel of the test before leave behind. It is not
+  // confirmed on Linux. The owner accepted the skip for 0.1.0-alpha.3 on
+  // 2026-12-16 (docs/issues/06).
+  test.skip(browserName === 'firefox' && process.platform === 'linux', 'In CI the wheel did not move a framed map after a click in Firefox on Linux (issue 06)');
   const frame = await openFramed(page, pages().shop, 100);
   const box = await frame.locator('#map .box[data-part="crate:shop-api"]').boundingBox();
   await page.mouse.click(box.x + 40, box.y + 20);

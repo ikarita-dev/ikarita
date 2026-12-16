@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T20:51:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -273,7 +273,10 @@ and view. For each combination it checks:
   once, with no border. With a touch screen (pointer events of the type
   `touch`): in the frame a move of one finger does not change the
   `viewBox`, the map does not become active, and a tap selects a box; in
-  the top window a move of one finger changes the `viewBox`.
+  the top window a move of one finger changes the `viewBox`. The test of
+  the click and the wheel after it does not run in Firefox on Linux
+  ([issue 06](/issues/06-firefox-wheel-in-a-frame.md)); it runs in Firefox
+  on macOS, and in Chromium and WebKit.
 - The fit (D171): on the page of `example-shop` with its removed part, in
   a window of 1600 × 640, after `Fit` the space between the lowest box and
   the line of facts is less than 50 px in the structure view and the
