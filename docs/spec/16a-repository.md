@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:30:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:57:10+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -115,6 +115,7 @@ ikarita/
   .go-version           the Go of the tests and of CI
   .node-version         the Node.js of the tests of the page and the service
   LICENSE-MIT  LICENSE-APACHE  README.md  crates-io.md
+  SECURITY.md           how to report a vulnerability privately
   src/                  lib.rs (the library) and main.rs (the binary)
   skill/SKILL.md        the skill text, with the tokens of "The name"
   tests/                the tests of the binary (16b)
@@ -146,9 +147,10 @@ ikarita/
   .github/workflows/    ci.yml and release.yml (16b)
 ```
 
-The files `LICENSE-MIT`, `LICENSE-APACHE` and `README.md` exist. The last
-step of the build order adds to `README.md` the sections Install, Use,
-How it works, Contribute and Licence.
+The files `LICENSE-MIT`, `LICENSE-APACHE`, `README.md` and
+`SECURITY.md` exist. `SECURITY.md` is not in a package: the README links
+to it on GitHub. The last step of the build order adds to `README.md`
+the sections Install, Use, How it works, Contribute and Licence.
 
 `crates-io.md` is the page of the crate `ikarita` on crates.io (D159):
 `readme` and `include` of the root `Cargo.toml`. crates.io shows a front

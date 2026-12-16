@@ -263,6 +263,9 @@ CI job file `.github/workflows/ci.yml` gives their commands. ikarita
 maps its own repository: commit `docs/ikarita/` with your change. A
 reader of a new language is one new crate with its example repositories.
 
+To report a vulnerability, do not open a public issue: follow
+[SECURITY.md](https://github.com/ikarita-dev/ikarita/blob/main/SECURITY.md).
+
 Unless you explicitly state otherwise, any contribution intentionally
 submitted for inclusion in the work by you, as defined in the Apache-2.0
 license, shall be dual licensed as above, without any additional terms or

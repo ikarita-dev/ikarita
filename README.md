@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha: map and check are published; the hooks, the skill, the interactive page and sharing come in 0.1.0-alpha.2."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T01:14:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:57:10+09:00" }
 ---
 
 # ikarita
@@ -270,6 +270,9 @@ and of the page also need Node.js (the version of `.node-version`); the
 CI job file `.github/workflows/ci.yml` gives their commands. ikarita
 maps its own repository: commit `docs/ikarita/` with your change. A
 reader of a new language is one new crate with its example repositories.
+
+To report a vulnerability, do not open a public issue: follow
+[SECURITY.md](https://github.com/ikarita-dev/ikarita/blob/main/SECURITY.md).
 
 Unless you explicitly state otherwise, any contribution intentionally
 submitted for inclusion in the work by you, as defined in the Apache-2.0
