@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use super::script::{is_script, script};
+use super::script::{is_script, script, shared_script};
 
 /// The exact text of 11b for `pre-commit`: the kept hook first.
 const SPEC: &str = r#"#!/bin/sh
@@ -68,6 +68,68 @@ fn the_script_of_the_spec() {
     assert!(!is_script(b"#!/bin/sh\nnpx lint-staged\n"));
 }
 
+/// The exact text of 11b for `pre-commit` in a shared folder of hooks
+/// (D189): the part of ikarita runs only in a repository with the map.
+const SPEC_SHARED: &str = r#"#!/bin/sh
+# Written by ikarita (shared hook script 1). Do not edit: ikarita writes this file again.
+# In a repository with no docs/ikarita/README.md, only the kept hook runs.
+running="$(pwd -P):pre-commit"
+[ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
+IKARITA_HOOK_RUNNING="$running"
+export IKARITA_HOOK_RUNNING
+kept="$(dirname "$0")/before-ikarita/pre-commit"
+if [ -f "$kept" ] && [ -x "$kept" ]; then
+  "$kept" "$@" || exit $?
+fi
+if [ -f docs/ikarita/README.md ]; then
+if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
+  ikarita hook pre-commit "$@" </dev/null || true
+elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
+  '/home/dev/.cargo/bin/ikarita' hook pre-commit "$@" </dev/null || true
+elif command -v ikarita >/dev/null 2>&1; then
+  ikarita hook pre-commit "$@" </dev/null || true
+else
+  echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
+fi
+fi
+exit 0
+"#;
+
+/// The exact text of 11b for `post-commit` in a shared folder of hooks.
+const SPEC_SHARED_POST: &str = r#"#!/bin/sh
+# Written by ikarita (shared hook script 1). Do not edit: ikarita writes this file again.
+# In a repository with no docs/ikarita/README.md, only the kept hook runs.
+running="$(pwd -P):post-commit"
+[ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
+IKARITA_HOOK_RUNNING="$running"
+export IKARITA_HOOK_RUNNING
+kept="$(dirname "$0")/before-ikarita/post-commit"
+if [ -f docs/ikarita/README.md ]; then
+if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
+  ikarita hook post-commit "$@" </dev/null || true
+elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
+  '/home/dev/.cargo/bin/ikarita' hook post-commit "$@" </dev/null || true
+fi
+fi
+if [ -f "$kept" ] && [ -x "$kept" ]; then
+  "$kept" "$@" || exit $?
+fi
+exit 0
+"#;
+
+#[test]
+fn the_shared_script_of_the_spec() {
+    let program = Path::new("/home/dev/.cargo/bin/ikarita");
+    let text = shared_script("pre-commit", program);
+    assert_eq!(String::from_utf8_lossy(&text), SPEC_SHARED);
+    assert_eq!(
+        String::from_utf8_lossy(&shared_script("post-merge", program)),
+        SPEC_SHARED_POST.replace("post-commit", "post-merge")
+    );
+    assert!(is_script(&text));
+    assert!(super::manager::calls(&text, "pre-commit"));
+}
+
 /// Hook script 4 for `post-commit` (before the probe of 11b): a script of
 /// an earlier version, for a binary that still exists, is written again.
 const VERSION_4: &str = r#"#!/bin/sh
@@ -90,7 +152,7 @@ exit 0
 
 #[test]
 fn a_script_of_an_earlier_version_is_written_again() {
-    use super::plan::{Step, plan};
+    use super::plan::{Step, plan_with};
     use std::os::unix::fs::PermissionsExt;
     let folder = std::env::temp_dir().join(format!("setup-older-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&folder);
@@ -101,10 +163,10 @@ fn a_script_of_an_earlier_version_is_written_again() {
     let older = VERSION_4.replace("BINARY", &binary.display().to_string());
     std::fs::write(folder.join("post-commit"), &older).expect("a script");
     assert!(is_script(older.as_bytes()));
-    let planned = plan(&folder, "post-commit", Path::new("/other/ikarita"));
+    let planned = plan_with(&folder, "post-commit", Path::new("/other/ikarita"), script);
     assert_eq!(planned.step, Step::Write);
     std::fs::write(folder.join("post-commit"), script("post-commit", &binary)).expect("a script");
-    let planned = plan(&folder, "post-commit", Path::new("/other/ikarita"));
+    let planned = plan_with(&folder, "post-commit", Path::new("/other/ikarita"), script);
     assert_eq!(planned.step, Step::Nothing);
     let _ = std::fs::remove_dir_all(&folder);
 }

@@ -30,13 +30,15 @@ None.
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/manager.rs:13`](../../../../../src/setup/manager.rs#L13)
 - [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/manager.rs:12`](../../../../../src/setup/manager.rs#L12)
 
+Indirect: 13 more parts, through the parts above.
+
 ## Used by
 
 - [module `ikarita::setup::kept`](kept.md) · approximate · `use` line · [`src/setup/kept.rs:16`](../../../../../src/setup/kept.rs#L16)
 - [module `ikarita::setup::plan`](plan.md) · approximate · `use` line · [`src/setup/plan.rs:14`](../../../../../src/setup/plan.rs#L14)
-- [module `ikarita::setup::probe`](probe.md) · approximate · `use` line, path in the code · [`src/setup/probe.rs:12`](../../../../../src/setup/probe.rs#L12)
+- [module `ikarita::setup::probe`](probe.md) · approximate · `use` line, path in the code · [`src/setup/probe.rs:15`](../../../../../src/setup/probe.rs#L15)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

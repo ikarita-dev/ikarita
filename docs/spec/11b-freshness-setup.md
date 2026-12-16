@@ -1,15 +1,17 @@
 ---
 type: Spec
 title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
-description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, the removal of the hooks by hand, and what the tool owns in docs/ikarita/."
+description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its short line, the command ikarita hooks and the shared hook script (D188 to D190), the setup at the first map and in each other clone, the removal of the hooks by hand, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:55:27+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:45:00+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
 remember (D70), the exact text of each hook script, the check that the
-hooks of a repository call the tool (D121), and the setup.
+hooks of a repository call the tool (D121), the command `ikarita hooks`
+that adds the hooks to a shared folder of hooks (D188, D189), and the
+setup.
 
 [Freshness: the hooks](/spec/11a-freshness-hooks.md) specifies what the
 hooks do. [Freshness: the CI job and the versions](/spec/11c-freshness-ci.md)
@@ -189,8 +191,12 @@ the others when the hooks no longer call the tool (step 4).
 - When the environment variable `CI` or `GITHUB_ACTIONS` is `true`, no
   command does either step: the clone of a CI job is thrown away, and CI
   is the guard (D68, D121).
-- The warning `hooks-missing` is printed at each run until the hooks call
-  the tool (D121); it is never a note that is printed only one time.
+- `map` and `check` print the one short line `hooks-missing` at each run
+  until the hooks call the tool (D121, D188); it is never a note that is
+  printed only one time. `open` and `share` do the two steps, but print
+  no line of the check (D188): the line helps where the map is written
+  or checked. Only `ikarita hooks` prints the line to add for each event
+  ("The command hooks", below).
 - A failure of a step is a warning; the command goes on.
 
 # Installing the hooks
@@ -211,7 +217,9 @@ the lock).
 
 1. When `git config --get core.hooksPath` gives a value, in any scope,
    write no hook (D121) and go to step 4. The check of the hooks (below)
-   then warns until the hooks of the repository call the tool.
+   then warns until the hooks of the repository call the tool. Only the
+   command `ikarita hooks`, which a person runs, writes into a folder of
+   `core.hooksPath` outside the worktree (D189, "The command hooks").
 2. `H` = `<git common dir>/hooks`, the one folder of all worktrees of the
    clone (tested), where `<git common dir>` is
    `git rev-parse --git-common-dir` made absolute against the top, with no
@@ -325,7 +333,8 @@ renames is a change of the repository that nobody reviewed. A hook manager
 such as husky finds the job of its hook by the name of the file, so a
 renamed hook silently does nothing (tested). A folder in the global
 setting is shared by other repositories. So a person adds the line, in a
-normal commit that a person reviews (D121).
+normal commit that a person reviews (D121), or, for a folder outside the
+worktree, runs `ikarita hooks` (D189).
 
 # The check of the hooks
 
@@ -357,15 +366,37 @@ checks, after the installation, that the hooks of the repository call
    as in "The hook managers"; a file that cannot be read (also a FIFO, a
    device or a file over the limit) counts as a file that does not call
    the tool.
-4. For each event that is not installed, print the warning `hooks-missing`
-   to standard error, at each run, until the hooks call the tool (D121).
-   For a hook file, husky and lefthook it gives the line; for the
-   pre-commit framework it gives an item of `repos:`:
+4. When an event is not installed, the command reports it (D121, D188):
+   - `map` and `check` print ONE line to standard error, at each run,
+     for all the events, the warning `hooks-missing`. An event is
+     **writable** when `ikarita hooks` can write its hook: there is no
+     `core.hooksPath`, or its folder is outside the worktree and is not
+     the folder of husky, and `F` is not the script of a known hook
+     manager. When the first event that is not installed is writable,
+     the line names the folder `H` (from the root inside the worktree,
+     `~/<path>` inside the home folder (`HOME`), else absolute):
 
-```text
-ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: <line>
-ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this item to "repos:" in .pre-commit-config.yaml: <item>
-```
+     ```text
+     ikarita: the map does not update at each commit: the git hooks in <folder> do not run ikarita. Run "ikarita hooks" to add them.
+     ```
+
+     Else:
+
+     ```text
+     ikarita: the map does not update at each commit: the git hooks of this repository do not run ikarita. Run "ikarita hooks" to see the lines to add.
+     ```
+
+   - `ikarita hooks` prints the warning `hook-line-needed` for each event
+     that is not installed after its writes. For a hook file, husky and
+     lefthook it gives the line; for the pre-commit framework it gives an
+     item of `repos:`:
+
+     ```text
+     ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: <line>
+     ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this item to "repos:" in .pre-commit-config.yaml: <item>
+     ```
+
+   - `open` and `share` print nothing.
 
 `<line>` for `pre-commit` and `pre-merge-commit`:
 
@@ -463,9 +494,105 @@ regular file, and stops after 1 MiB. A FIFO, a socket, a device and a
 larger file are not read (audit of M2, finding 14). The installation
 reads the files of `H` with no symbolic link resolved.
 
-The skill tells an agent to add the line or the item of `hooks-missing` in a normal commit that a
-person reviews ([The skill](/spec/15-skill.md), D121). The tool never
-changes a configuration file of a hook manager.
+The skill tells an agent to add the line or the item of
+`hook-line-needed` in a normal commit that a person reviews
+([The skill](/spec/15-skill.md), D121), and to run `ikarita hooks` only
+when the person agrees (D189). The tool never changes a configuration
+file of a hook manager.
+
+# The command hooks
+
+`ikarita hooks` makes the hooks that git uses in this repository call the
+tool (D188, D189). A person runs it; no other command and no hook runs
+it. It needs a repository, and runs also in a repository that does not
+use ikarita yet and in CI, because a person asked for it. Its help is in
+[The commands: open, skill, share, hook](/spec/10c-commands-open-skill.md).
+Its steps:
+
+1. `H` = `git rev-parse --path-format=absolute --git-path hooks` (it
+   follows `core.hooksPath` of any scope, with `~` expanded by git).
+   When a git call fails: the error `git-failed`, exit 2.
+2. The kind of `H`:
+   - **the folder of the clone**: `core.hooksPath` has no value;
+   - **a repository folder**: the value ends with `.husky/_` or
+     `.husky`, or `H` is inside the worktree (after symbolic links);
+   - **a shared folder**: each other value, for example `~/.githooks`.
+3. For a shared folder only: under the lock of "Installing the hooks",
+   make `H` when it does not exist (with its parent folders), then do
+   step 3 of "Installing the hooks" in `H`, with the shared hook script
+   (below) in place of the script of the clone: a hook of the person
+   moves to `H/before-ikarita/<event>` and still runs; the script of a
+   known hook manager gets no write; nothing is deleted; each write is
+   a temporary file in `H`, mode 755, renamed onto `F`. A symbolic link
+   `H` is followed: the files go into its target. A failure is the
+   warning `hooks-not-installed`, with `<path>` absolute.
+4. "Installing the hooks", as for `map` (with the lock): in the folder
+   of the clone it writes the scripts; with `core.hooksPath` it writes
+   nothing, and sets or removes the merge setting (step 4).
+5. "The check of the hooks", with the warning `hook-line-needed` for each
+   event that is not installed. So a repository folder and a hook
+   manager get the line to add, and no write (D121).
+6. The result on standard output, with `<folder>` as in the short line
+   (`~/<path>` in the home folder):
+   `The git hooks in <folder> run ikarita. The map updates at each commit.`
+   when each event is installed, exit 0; else
+   `The git hooks in <folder> do not all run ikarita. Add the lines above, then run "ikarita hooks" again.`,
+   exit 1. With `--json`, the result `hooks` of
+   [The commands: JSON and messages](/spec/10d-commands-output.md).
+
+A second run finds each script of the tool in place ("Installing the
+hooks", step 3.3) and changes nothing: it prints only its result. The
+next `map` and `check` in a repository that uses ikarita find the hooks,
+print no line, and set the merge setting (step 4).
+
+## The shared hook script
+
+The script of a shared folder is the script of "The hook scripts", with
+two changes: the second line says `shared hook script 1`, a third line
+says why, and the part of the tool runs only when
+`docs/ikarita/README.md` is a file at the top of the worktree (the
+current folder of a hook, `11a` fact 8). The kept hook always runs. The
+exact text for `pre-commit`:
+
+```sh
+#!/bin/sh
+# Written by ikarita (shared hook script 1). Do not edit: ikarita writes this file again.
+# In a repository with no docs/ikarita/README.md, only the kept hook runs.
+running="$(pwd -P):pre-commit"
+[ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
+IKARITA_HOOK_RUNNING="$running"
+export IKARITA_HOOK_RUNNING
+kept="$(dirname "$0")/before-ikarita/pre-commit"
+if [ -f "$kept" ] && [ -x "$kept" ]; then
+  "$kept" "$@" || exit $?
+fi
+if [ -f docs/ikarita/README.md ]; then
+if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
+  ikarita hook pre-commit "$@" </dev/null || true
+elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
+  '/home/dev/.cargo/bin/ikarita' hook pre-commit "$@" </dev/null || true
+elif command -v ikarita >/dev/null 2>&1; then
+  ikarita hook pre-commit "$@" </dev/null || true
+else
+  echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
+fi
+fi
+exit 0
+```
+
+For `post-commit` and `post-merge`, the guarded part of the tool comes
+before the lines of `kept`, as in the script of the clone.
+
+The reason: a folder of `core.hooksPath` in the global setting runs in
+each repository of the person. In a repository with no map, and in a
+folder that is not a git repository, the script only runs the kept
+hook: it starts no program of ikarita, writes no file and prints no
+line, and it also prints no line of a missing tool (tested). The
+command `ikarita hook` itself also does nothing there (`11a`, step 3),
+so the guard only saves the start of a program at each commit. It is a
+script of the tool (its second line), and it holds `ikarita hook
+<event>` on a line with `command -v ikarita`, so the check of the hooks
+counts it.
 
 # The setup
 
@@ -523,8 +650,8 @@ with the `action` `hooks-skipped-ci` (`path` null).
 
 The second line is there once for each kept hook. With `core.hooksPath`,
 lines 1 to 3 are not printed, the line of the merge driver comes only
-when the hooks of the person already call the tool, and the warnings of
-the check of the hooks follow. When step 4 removes the keys, the line is
+when the hooks of the person already call the tool, and the short line
+of the check of the hooks follows. When step 4 removes the keys, the line is
 `ikarita: removed the merge driver "ikarita" from the git setting of this clone, because the git hooks do not run ikarita.` When a different file has the path of the CI job file, the last
 line is
 `ikarita: did not write .github/workflows/ikarita.yml: a different file has this name.`
@@ -570,7 +697,16 @@ The next command of "When the tool touches the hooks" (`map`, `check`,
 the repository uses ikarita. No setting of the tool stops this (D70,
 D121). Only two cases install nothing: `CI` or `GITHUB_ACTIONS` is
 `true` for the command, or `core.hooksPath` has a value (step 1); then
-the check of the hooks prints `hooks-missing` at each run. To stop using
+`map` and `check` print `hooks-missing` at each run.
+
+The hooks that `ikarita hooks` wrote into a shared folder (D189) are
+removed in the same way, with `H` = that folder: delete each of the four
+files whose second line starts with `# Written by ikarita`, move each
+`H/before-ikarita/<event>` back to `H/<event>`, and delete the empty
+folder `H/before-ikarita` (D190). No command writes them again: only
+`ikarita hooks` writes there. The merge setting of each clone goes at
+the next command of that clone, because its hooks no longer call the
+tool (step 4). To stop using
 ikarita in a repository, remove the hooks and the folder `docs/ikarita/`
 in a commit, and remove `.github/workflows/ikarita.yml`.
 
@@ -601,6 +737,9 @@ none.
 | D73 | The hook scripts |
 | D108 | Requirements |
 | D121 | When the tool touches the hooks; Installing the hooks (step 1); The check of the hooks |
+| D188 | When the tool touches the hooks; The check of the hooks (step 4); The command hooks |
+| D189 | Installing the hooks (step 1); The command hooks; The shared hook script |
+| D190 | Removing the hooks; The check of the hooks (the folder as `~/<path>`) |
 
 # Related
 

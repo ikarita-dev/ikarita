@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T01:00:00+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -302,6 +302,52 @@ Examples:
   ikarita unshare 'https://ikarita.dev/s/3q2-7wAAAAC-ASNFZ4mrzQ#k=...'
 ```
 
+# ikarita hooks
+
+`ikarita hooks` makes the git hooks that git uses in this repository run
+ikarita. It is the one command that writes into a shared folder of hooks
+(D188, D189). [Freshness: the setup](/spec/11b-freshness-setup.md),
+"The command hooks", owns what it does; the JSON result and the messages
+are in [The commands: JSON and messages](/spec/10d-commands-output.md).
+It needs a repository, uses no network and asks no question. It exits 0
+when each event calls `ikarita hook` after the run, 1 when a person must
+add a line that it printed, 2 on an error. Its help:
+
+```text
+Add the git hooks of ikarita where git looks for hooks, so that the map
+updates at each commit.
+
+Usage: ikarita hooks [--json]
+
+Without core.hooksPath, git uses .git/hooks of this clone, and ikarita
+writes its hooks there by itself. With core.hooksPath, git uses the
+folder that the setting names, and ikarita writes there only when you run
+this command:
+
+- A folder outside this repository, for example ~/.githooks for all your
+  repositories: it writes the four hooks of ikarita there. A hook that is
+  already there moves to before-ikarita/ in that folder and still runs.
+  In a repository with no map of ikarita, the hooks do nothing.
+- A folder inside this repository, or a hook manager (husky, lefthook,
+  the pre-commit framework): it writes nothing. It prints the line to add
+  to each hook. Add it in a commit that a person reviews.
+
+A second run changes nothing. To remove the hooks, delete each hook file
+whose second line starts with "# Written by ikarita", then move each file
+of before-ikarita/ back to its place.
+
+Options:
+  --json      Print the result as one JSON document
+  -h, --help  Show this help
+
+Exit codes: 0 each hook runs ikarita, 1 add the lines that it printed,
+2 an error.
+
+Examples:
+  ikarita hooks
+  ikarita hooks --json
+```
+
 # ikarita hook
 
 `ikarita hook <event>` is only for the hook scripts that ikarita installs,
@@ -348,6 +394,7 @@ The last paragraph is the undo of [Freshness: replacing a commit](/spec/11e-fres
 | D89 | ikarita open |
 | D108 | ikarita open (the browser on macOS and Linux) |
 | D168 | ikarita open, ikarita share (the help names `Share position`) |
+| D188, D189, D190 | ikarita hooks |
 
 # Related
 

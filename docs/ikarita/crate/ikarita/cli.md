@@ -25,7 +25,7 @@ None.
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`src/cli.rs:12`](../../../../src/cli.rs#L12)
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:13`](../../../../src/cli/args.rs#L13)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 7 relations of parts inside · [`src/cli.rs:16`](../../../../src/cli.rs#L16)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 8 relations of parts inside · [`src/cli.rs:16`](../../../../src/cli.rs#L16)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line, and 1 relation of a part inside · [`src/cli.rs:17`](../../../../src/cli.rs#L17)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line · [`src/cli.rs:18`](../../../../src/cli.rs#L18)
 - [module `ikarita::merge_driver`](merge_driver.md) · approximate · `use` line · [`src/cli.rs:19`](../../../../src/cli.rs#L19)

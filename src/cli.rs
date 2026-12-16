@@ -13,7 +13,7 @@ use ikarita_model::NAME;
 
 use crate::commands::open::{Options, open};
 use crate::commands::share::{self, list, share};
-use crate::commands::{Run, check::check, map::map, skill::skill, unshare::unshare};
+use crate::commands::{Run, check::check, hooks::hooks, map::map, skill::skill, unshare::unshare};
 use crate::errors::ErrorMessage;
 use crate::hook::hook;
 use crate::merge_driver::merge_driver;
@@ -126,6 +126,7 @@ pub fn run(context: Context) -> i32 {
                     let dir = dir.map(|_| skill_dir(&context.args));
                     (skill(&mut run, dir.as_deref(), print, json), json)
                 }
+                Command::Hooks { json } => (hooks(&mut run, json), json),
                 Command::Hook { words, json } => (Ok(hook(&mut run, &words, json)), json),
             }
         }

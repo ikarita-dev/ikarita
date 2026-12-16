@@ -15,7 +15,7 @@ use crate::history::time;
 use crate::messages::look_not_recorded;
 use crate::position::Position;
 use crate::repository::Repository;
-use crate::setup::repair;
+use crate::setup::{Report, repair};
 use crate::snapshot::Mode;
 use browser::open_browser;
 use page_file::{out_file, page_name, pages_folder, write_out, write_page};
@@ -47,7 +47,7 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     let position = Position::parse(options.position.unwrap_or(""))?;
     // 2. The repository and git, the repair of the setup and the hooks.
     let repository = Repository::open(run.folder, run.env)?;
-    let (setup, _) = repair(&repository, run.env, run.output, true);
+    let (setup, _) = repair(&repository, run.env, run.output, true, Report::Silent);
     let target = match options.out {
         Some(given) => Target::Out {
             path: out_file(run.folder, given, &repository.root)?,

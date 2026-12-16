@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::messages::hook_line"
-description: "The text that a hook of the repository needs (11b, \"The check of the hooks\"): the line for a hook file and for lefthook and husky, the item of `repos:` for the pre-commit framework, and the warning `hooks-missing` that gives them."
+description: "The text that a hook of the repository needs (11b, \"The check of the hooks\"): the line for a hook file and for lefthook and husky, the item of `repos:` for the pre-commit framework, the warning `hook-line-needed` of `hooks` that gives them, and the one short line `hooks-missing` of `map` and `check` (D188)."
 x-ikarita-format: "1"
 ---
 
@@ -16,8 +16,9 @@ x-ikarita-format: "1"
 
 > The text that a hook of the repository needs (11b, "The check of the
 > hooks"): the line for a hook file and for lefthook and husky, the item
-> of `repos:` for the pre-commit framework, and the warning
-> `hooks-missing` that gives them.
+> of `repos:` for the pre-commit framework, the warning
+> `hook-line-needed` of `hooks` that gives them, and the one short line
+> `hooks-missing` of `map` and `check` (D188).
 
 ## Entry points and pages
 
@@ -25,7 +26,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/messages/hook_line.rs:6`](../../../../../src/messages/hook_line.rs#L6)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/messages/hook_line.rs:7`](../../../../../src/messages/hook_line.rs#L7)
 
 ## Used by
 

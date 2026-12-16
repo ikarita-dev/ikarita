@@ -30,13 +30,14 @@ None.
 - [module `ikarita::setup::manager`](manager.md) · approximate · `use` line · [`src/setup/plan.rs:14`](../../../../../src/setup/plan.rs#L14)
 - [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/plan.rs:15`](../../../../../src/setup/plan.rs#L15)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::setup::install`](install.md) · approximate · `use` line, path in the code · [`src/setup/install.rs:17`](../../../../../src/setup/install.rs#L17)
+- [module `ikarita::setup::shared`](shared.md) · approximate · `use` line · [`src/setup/shared.rs:17`](../../../../../src/setup/shared.rs#L17)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 
@@ -48,11 +49,13 @@ flowchart TB
   crate__ikarita__setup__manager["module manager"]
   crate__ikarita__setup__plan["module plan"]:::this
   crate__ikarita__setup__script["module script"]
+  crate__ikarita__setup__shared["module shared"]
   crate__ikarita__setup__install -.-> crate__ikarita__setup__plan
   crate__ikarita__setup__plan -.-> crate__ikarita_model
   crate__ikarita__setup__plan -.-> crate__ikarita__setup__kept
   crate__ikarita__setup__plan -.-> crate__ikarita__setup__manager
   crate__ikarita__setup__plan -.-> crate__ikarita__setup__script
+  crate__ikarita__setup__shared -.-> crate__ikarita__setup__plan
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

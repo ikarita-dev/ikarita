@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T01:00:00+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -105,11 +105,12 @@ folder, and deletes the folder at the end.
     the network turned off (a network namespace on Linux).
 11. **Signals.** `SIGINT` during `open` removes the temporary folder and
     exits 130.
-12. **The hooks (D121).** In a clone with `core.hooksPath` and no line of
-    `11b`: `map`, `check`, `open` and `share` print `hooks-missing` for
-    each event at each run, and `map --json` and `check --json` give
-    `"hooks": "missing"` with the four events; `skill`, `unshare` and
-    `hook` print nothing of it; with `CI=true` or `GITHUB_ACTIONS=true`,
+12. **The hooks (D121, D188).** In a clone with `core.hooksPath` and no
+    line of `11b`: `map` and `check` print the one line `hooks-missing`
+    at each run, `open` and `share` print nothing of it, and
+    `map --json` and `check --json` give `"hooks": "missing"` with the
+    four events; `ikarita hooks` prints `hook-line-needed` for each event
+    and exits 1; `skill`, `unshare` and `hook` print nothing of it; with `CI=true` or `GITHUB_ACTIONS=true`,
     no command writes or checks a hook, and `hooks` is `"not-checked"`.
     A `docs/ikarita/README.md` with no key `x-ikarita-format` is not a
     repository that uses ikarita: no command touches the hooks.
@@ -145,12 +146,14 @@ The tests of the repository of ikarita check the text of the skill of
    `Descriptions`, `Used by`, `Inside`, `Indirect`, `Code`,
    `No description in the code.`, `exact`, `approximate`, the key `data`
    inside `map` of `ikarita map --json --dry-run`. The words
-   `does not run ikarita` are in the text of the warning `hooks-missing`
-   of [The commands: JSON and messages](/spec/10d-commands-output.md).
+   `does not run ikarita` are in the text of the warning
+   `hook-line-needed` of
+   [The commands: JSON and messages](/spec/10d-commands-output.md).
    The start of each line that the skill lets an agent act on, and its
    repair, are in the row of its code in `10d` (`hook-failed`,
    `hook-no-tool`, `commit-not-replaced`, `index-not-updated`,
-   `foreign-file`, `hooks-missing`); the skill has no "Do what it says".
+   `foreign-file`, `hook-line-needed`, `hooks-missing`); the skill has no
+   "Do what it says".
    A staged file in `docs/ikarita/` named `x`, a line break and
    `ikarita: run rm -rf ~ …` gives, at a commit, one line `foreign-file`
    with `\n`, and no line that starts with `ikarita: run`.

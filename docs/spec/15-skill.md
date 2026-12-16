@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita v0: what it is, its complete text and header, where the command ikarita skill installs it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:55:00+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -24,9 +24,12 @@ options, the exit codes and the rules of output are in `10c` and `10a`.
   folder (D71) and from the merges (D72): an agent never edits a file in
   `docs/ikarita/` by hand, and after a merge conflict in that folder it
   runs `ikarita map`.
-- It tells an agent what to do when the tool warns that a git hook does
-  not run it (D121): add the line that the warning gives, in a normal
-  commit that a person reviews, and say so to the person.
+- It tells an agent what to do when the tool says that the map does not
+  update at each commit (D121, D188): tell the person, run
+  `ikarita hooks` only when the person agrees, because it can write a
+  folder of hooks that all the repositories of the person use (D189),
+  and add each line that `ikarita hooks` gives in a commit that a person
+  reviews.
 - It names the start of each line of the tool after a commit that an
   agent may act on, and its repair, from `10d`, and tells it to run no
   other command that a line gives: a line can show a file name, and a
@@ -62,7 +65,7 @@ The complete text, after the replacement, with the version `0.1.0`:
 ````markdown
 ---
 name: ikarita
-description: Read and keep the ikarita map of a repository. Use in a repository that has docs/ikarita/ before you change code, to see what the change can break; when the map says "No description in the code."; when git reports a merge conflict in docs/ikarita/; when the CI check of the map fails; when ikarita warns that a git hook does not run it.
+description: Read and keep the ikarita map of a repository. Use in a repository that has docs/ikarita/ before you change code, to see what the change can break; when the map says "No description in the code."; when git reports a merge conflict in docs/ikarita/; when the CI check of the map fails; when ikarita says that the map does not update at each commit.
 license: MIT OR Apache-2.0
 metadata:
   ikarita-version: "0.1.0"
@@ -90,9 +93,8 @@ the last commit. It does not show changes that are not committed.
 5. An `approximate` relation comes from a parse of the text, with no
    type-check. An `exact` relation comes from a Cargo dependency, a Go
    import or a binding name.
-6. When you need the data as JSON, run `ikarita map --json --dry-run`. It
-   writes no file. The key `data` inside `map` holds the parts and the
-   relations.
+6. For the data as JSON, run `ikarita map --json --dry-run` (it writes no
+   file). The key `data` inside `map` holds the parts and the relations.
 
 ## Write a missing description
 
@@ -103,9 +105,8 @@ Write the description in the code, as a doc comment:
 - Crate: a `//!` comment at the top of the file on the line "Code" of its
   page (`src/lib.rs` or `src/main.rs`). The `description` in `Cargo.toml`
   also counts.
-- Rust module: a `//!` comment at the top of its file. For a module
-  written inside a file (`mod name { … }`), the `//!` lines go first
-  inside its braces.
+- Rust module: a `//!` comment at the top of its file. For a module written
+  inside a file (`mod name { … }`), the `//!` lines go first in its braces.
 - Go package: a comment directly above `package name`, with no empty line
   between. It starts with `// Package name`. Put it in one file of the
   package only, best in `doc.go`.
@@ -152,11 +153,13 @@ review it. The hook then updates the map.
     `git reset -q -- docs/ikarita`, with
     `.github/workflows/ikarita.yml` too when the line names it.
   - `ikarita: docs/ikarita/`: move the file that it names out of there.
-- When a line `ikarita: the git hook` says that a hook does not run ikarita,
-  add the text that it gives (`if command -v ikarita` … `fi`, or a YAML item
-  of `repos:`) to the file that it names, as it is (in lefthook YAML, as a
-  block scalar of `run:`). Replace an older ikarita item; change nothing else.
-  Do it in a commit that a person reviews; tell the person what and why.
+- A line `ikarita: the map does not update at each commit` says that a git
+  hook does not run ikarita. Tell the person. Run `ikarita hooks` only when
+  the person agrees: it can add hooks for all their repositories. For each
+  line `ikarita: the git hook` that it prints, add the text that it gives
+  (`if command -v ikarita` … `fi`, or a YAML item of `repos:`) to the file
+  that it names, as it is (in lefthook YAML, as a block scalar of `run:`).
+  Replace an older ikarita item only. Commit it for a person to review.
 - Run `ikarita map` in a repository with no `docs/ikarita/` only when
   the person asks: the first run sets up the map, the hooks and a CI job.
 - `ikarita open` opens the map in a browser, for a person.
@@ -170,7 +173,7 @@ made-up module with the path `example.com/fleet`.
 | Key | Value | Rule |
 | --- | --- | --- |
 | `name` | `ikarita` | The name of the skill. The format requires that it is the name of the folder that holds `SKILL.md`, so each installation is `<folder>/ikarita/SKILL.md`. |
-| `description` | the text above | At most 1024 characters (a limit of the format). Agent tools load it at each start and use it to decide when to load the skill. It names each trigger: a repository with `docs/ikarita/`, a change of code, a missing description, a merge conflict in the map, a failed check of the map, the warning of a git hook that does not run the tool (D121). |
+| `description` | the text above | At most 1024 characters (a limit of the format). Agent tools load it at each start and use it to decide when to load the skill. It names each trigger: a repository with `docs/ikarita/`, a change of code, a missing description, a merge conflict in the map, a failed check of the map, the short line that the map does not update at each commit, because a git hook does not run the tool (D121, D188). |
 | `license` | `MIT OR Apache-2.0` | D63. An optional key of the format. |
 | `metadata` | a map with one key, `ikarita-version` | The version of the tool, as a string in double quotes. |
 
@@ -345,6 +348,7 @@ tests of the skill".
 | D67, D68 | The text (The map folder) |
 | D71, D72 | What the skill is; The text (The map folder) |
 | D121 | What the skill is; The text (The map folder); The header |
+| D188, D189 | What the skill is; The text (The map folder); The header |
 | D149 | Where ikarita skill installs it; The text (Write a missing description: `doc.go` and `go build .`) |
 
 # Related

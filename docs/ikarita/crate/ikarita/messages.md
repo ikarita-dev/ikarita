@@ -37,14 +37,14 @@ Indirect: 2 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita::cli`](cli.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 10 relations of parts inside · [`src/commands.rs:25`](../../../../src/commands.rs#L25)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 11 relations of parts inside · [`src/commands.rs:26`](../../../../src/commands.rs#L26)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:12`](../../../../src/compare.rs#L12)
 - [module `ikarita::history`](history.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`src/history.rs:35`](../../../../src/history.rs#L35)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 4 relations of parts inside · [`src/hook.rs:16`](../../../../src/hook.rs#L16)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:13`](../../../../src/output.rs#L13)
 - [module `ikarita::position`](position.md) · approximate · `use` line · [`src/position.rs:6`](../../../../src/position.rs#L6)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/repository.rs:12`](../../../../src/repository.rs#L12)
-- [module `ikarita::setup`](setup.md) · approximate · 6 relations of parts inside · [`src/setup/driver.rs:20`](../../../../src/setup/driver.rs#L20)
+- [module `ikarita::setup`](setup.md) · approximate · 7 relations of parts inside · [`src/setup/driver.rs:20`](../../../../src/setup/driver.rs#L20)
 - [module `ikarita::sharing`](sharing.md) · approximate · 3 relations of parts inside · [`src/sharing/answer.rs:11`](../../../../src/sharing/answer.rs#L11)
 - [module `ikarita::skill`](skill.md) · approximate · `use` line, path in the code · [`src/skill.rs:15`](../../../../src/skill.rs#L15)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
@@ -67,7 +67,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita::messages::freshness`](messages/freshness.md) · The messages of freshness (10d, "The messages of map and check" for the setup, "The messages of the hook"; 11a, 11b, 11c), with the name of the tool from its one definition. · uses 2, used by 0
 - [module `ikarita::messages::history`](messages/history.md) · The messages of the change view (10d; 13a): `since-not-commit`, `look-not-recorded` and `compared-map-failed`. · uses 1, used by 0
-- [module `ikarita::messages::hook_line`](messages/hook_line.md) · The text that a hook of the repository needs (11b, "The check of the hooks"): the line for a hook file and for lefthook and husky, the item of `repos:` for the pre-commit framework, and the warning `hooks-missing` that gives them. · uses 1, used by 0
+- [module `ikarita::messages::hook_line`](messages/hook_line.md) · The text that a hook of the repository needs (11b, "The check of the hooks"): the line for a hook file and for lefthook and husky, the item of `repos:` for the pre-commit framework, the warning `hook-line-needed` of `hooks` that gives them, and the one short line `hooks-missing` of `map` and `check` (D188). · uses 1, used by 0
 - [module `ikarita::messages::open`](messages/open.md) · The messages of `open` (10d, "The messages of open"): `bad-position`, `no-cache-folder`, `out-is-folder` and `out-in-map-folder`. · uses 3, used by 0
 - [module `ikarita::messages::share`](messages/share.md) · The messages of `share` and `unshare` (10d, "The messages of share and unshare"; 14c owns when each one happens). · uses 3, used by 0
 - [module `ikarita::messages::skill`](messages/skill.md) · The messages of `skill` (10d, "The messages of skill"), and the note `skill-outdated` of `map` and `open`. · uses 2, used by 0

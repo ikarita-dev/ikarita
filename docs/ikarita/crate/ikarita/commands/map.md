@@ -35,12 +35,12 @@ None.
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/commands/map.rs:19`](../../../../../src/commands/map.rs#L19)
 - [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/commands/map.rs:21`](../../../../../src/commands/map.rs#L21)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line, path in the code · [`src/commands/map.rs:22`](../../../../../src/commands/map.rs#L22)
-- [module `ikarita::setup`](../setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands/map.rs:24`](../../../../../src/commands/map.rs#L24)
+- [module `ikarita::setup`](../setup.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/map.rs:24`](../../../../../src/commands/map.rs#L24)
 - [module `ikarita::skill`](../skill.md) · approximate · path in the code · [`src/commands/map.rs:146`](../../../../../src/commands/map.rs#L146)
 - [module `ikarita::version`](../version.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:25`](../../../../../src/commands/map.rs#L25)
 - [module `ikarita::write`](../write.md) · approximate · `use` line · [`src/commands/map.rs:26`](../../../../../src/commands/map.rs#L26)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Used by
 

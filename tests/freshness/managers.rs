@@ -1,7 +1,8 @@
 //! A hook manager that writes `.git/hooks` (11b, "Installing the hooks",
 //! step 3.1; audit of M2, finding 3): the script of the pre-commit
 //! framework, of lefthook and of husky 4 stays where it is, the tool
-//! writes nothing for that event and warns `hooks-missing`. The scripts
+//! writes nothing for that event, `map` and `check` print the short line
+//! `hooks-missing`, and `hooks` gives the line to add (D188). The scripts
 //! here are simulated, with the real markers of each tool. Also the
 //! lock of the installation (finding 13) and the path of the binary in
 //! the scripts (finding 18).
@@ -12,6 +13,7 @@ use std::path::Path;
 
 use crate::executable::{copy_executable, write_executable};
 
+use super::shared::SHORT_LINES;
 use super::support::{Fresh, hook_file, line_with, missing, write_script};
 
 /// The first lines of the hook of the pre-commit framework (its template).
@@ -43,11 +45,7 @@ fn the_script_of_a_known_manager_is_never_moved() {
         let ran = fresh.tool(&["map"]);
         assert_eq!(ran.code, Some(0), "{ran:?}");
         assert!(!ran.stderr.contains("kept the hook"), "{}", ran.stderr);
-        assert!(
-            ran.stderr.contains(&missing("pre-commit", file)),
-            "{}",
-            ran.stderr
-        );
+        assert!(ran.stderr.contains(SHORT_LINES), "{}", ran.stderr);
         assert_eq!(fs::read(&hook).expect("the hook"), before, "{file}");
         assert!(!fresh.root().join(".git/hooks/before-ikarita").exists());
         // The other events have the script of the tool.
@@ -55,7 +53,13 @@ fn the_script_of_a_known_manager_is_never_moved() {
         let merge = fs::read_to_string(hook_file(&fresh, "post-merge")).expect("a script");
         assert!(merge.contains("# Written by ikarita"), "{merge}");
         // Each run warns again, and the commit passes with the manager.
-        assert_eq!(fresh.tool(&["check"]).stderr, missing("pre-commit", file));
+        assert_eq!(fresh.tool(&["check"]).stderr, SHORT_LINES);
+        let ran = fresh.tool(&["hooks"]);
+        assert_eq!(
+            (ran.code, ran.stderr),
+            (Some(1), missing("pre-commit", file))
+        );
+        assert_eq!(fs::read(&hook).expect("the hook"), before, "{file}");
         fresh.commit("map");
         assert_eq!(fs::read_to_string(&log).expect("a log"), "manager\n");
         assert_eq!(fs::read(&hook).expect("the hook"), before);

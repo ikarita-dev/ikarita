@@ -47,8 +47,13 @@ Run "{{NAME}} map" and commit the result.</code></pre>
 <p>After a merge, the hook can replace the new commit with the same commit plus the map. It prints both commits. To undo that merge, reset to <code>ORIG_HEAD</code>, not to <code>HEAD@{1}</code>.</p>
 </section>
 <section aria-labelledby="hooks">
-<h2 id="hooks"><a href="#hooks">With a hook manager, or without the hooks</a></h2>
-<p>With husky, lefthook, the pre-commit framework or <code>core.hooksPath</code>, {{NAME}} writes no hook. It prints the line to add to your own hook.</p>
+<h2 id="hooks"><a href="#hooks">With your own folder of hooks</a></h2>
+<p>When the git setting <code>core.hooksPath</code> names a folder of hooks, or a hook manager writes the hooks, {{NAME}} writes no hook by itself. Then the map does not update at each commit, and <code>{{NAME}} map</code> and <code>{{NAME}} check</code> print one line:</p>
+<pre class="g-out"><code>{{NAME}}: the map does not update at each commit: the git hooks in ~/.githooks do not run {{NAME}}. Run "{{NAME}} hooks" to add them.</code></pre>
+<p>Run the command that it names one time:</p>
+<div class="command"><code>{{NAME}} hooks</code><button type="button" class="copy" data-copy="{{NAME}} hooks" hidden>Copy</button></div>
+<p>In a folder outside the repository, such as <code>~/.githooks</code> for all your repositories, it adds the four hooks of {{NAME}}. A hook that was there moves to <code>before-{{NAME}}/</code> in that folder and still runs. In a repository with no map, the hooks do nothing. A second run changes nothing.</p>
+<p>With husky, lefthook, the pre-commit framework, or a folder of hooks inside the repository, it writes nothing. It prints the line to add to each hook. Add it in a commit that a person reviews.</p>
 <p>To remove the hooks, follow the steps in the <a href="https://github.com/{{NAME}}-dev/{{NAME}}#remove-the-hooks">README</a>.</p>
 </section>
 {{GUIDE_NEXT}}

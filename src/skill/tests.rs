@@ -90,6 +90,7 @@ fn each_command_of_the_text_is_accepted() {
         spans,
         [
             "ikarita check",
+            "ikarita hooks",
             "ikarita map",
             "ikarita map --json --dry-run",
             "ikarita open",

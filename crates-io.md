@@ -110,9 +110,15 @@ The first `ikarita map` in a repository also does these steps:
   `.git/hooks/before-ikarita/` and still runs. Each other clone gets the
   hooks at its first `map`, `check` or `open`. With `core.hooksPath`, or
   with the script of a hook manager (husky, lefthook, the pre-commit
-  framework), ikarita writes no hook: at each run it prints the line to
-  add to the hook of the repository (for the pre-commit framework, an
-  item of `repos:` in `.pre-commit-config.yaml`).
+  framework), ikarita writes no hook by itself: `map` and `check` print
+  one line, `ikarita: the map does not update at each commit: …`, which
+  names `ikarita hooks`. Run it one time. For a folder of hooks outside
+  the repository, such as `~/.githooks` for all your repositories, it
+  adds the four hooks of ikarita there. A hook that was there moves to
+  `before-ikarita/` in that folder and still runs, and in a repository
+  with no map the hooks do nothing. For a hook manager or a folder inside
+  the repository, it prints the line to add to each hook (for the
+  pre-commit framework, an item of `repos:` in `.pre-commit-config.yaml`).
 - It sets the merge driver `ikarita` in the git setting of the clone. At
   a merge, a map page keeps the version of the current branch, and the
   hook makes the map of the merge.
@@ -138,7 +144,7 @@ the commit to reset to.
 
 ### Remove the hooks
 
-ikarita has no command for this. In each clone:
+ikarita has no command that removes the hooks. In each clone:
 
 1. Delete the four scripts that ikarita wrote: `.git/hooks/pre-commit`,
    `pre-merge-commit`, `post-commit` and `post-merge`, each only when its
@@ -150,7 +156,13 @@ ikarita has no command for this. In each clone:
 
 The next `ikarita map`, `check` or `open` installs the hooks and the
 merge driver again while the repository has `docs/ikarita/`. No option
-of ikarita stops this. To stop using ikarita in a repository, also
+of ikarita stops this.
+
+The hooks that `ikarita hooks` added to a shared folder, such as
+`~/.githooks`, go in the same way: in that folder, delete each of the
+four files whose second line starts with `# Written by ikarita`, and
+move each `before-ikarita/<event>` back. Only `ikarita hooks` writes
+there, so they do not come back. To stop using ikarita in a repository, also
 remove `docs/ikarita/` and `.github/workflows/ikarita.yml` in a commit.
 
 ## How it works

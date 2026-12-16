@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T21:17:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T01:00:00+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -149,7 +149,7 @@ A fake program on the `PATH` replaces a program that a test must control:
 waits.
 
 Two tests run a real hook manager (`tests/freshness/real_managers.rs`):
-they add the text of `hooks-missing` as a person does, then a commit, a
+they add the text of `hook-line-needed` as a person does, then a commit, a
 commit with no `ikarita` on the `PATH` and a true merge go through the
 hooks of the manager; each passes, and each commit has the right map
 ([Freshness: the setup](/spec/11b-freshness-setup.md)). The test of the

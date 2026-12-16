@@ -29,23 +29,27 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/setup/install.rs:12`](../../../../../src/setup/install.rs#L12)
-- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/setup/install.rs:20`](../../../../../src/setup/install.rs#L20)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/install.rs:22`](../../../../../src/setup/install.rs#L22)
-- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/setup/install.rs:24`](../../../../../src/setup/install.rs#L24)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/setup/install.rs:25`](../../../../../src/setup/install.rs#L25)
+- [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/setup/install.rs:21`](../../../../../src/setup/install.rs#L21)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/install.rs:23`](../../../../../src/setup/install.rs#L23)
+- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/setup/install.rs:25`](../../../../../src/setup/install.rs#L25)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/setup/install.rs:26`](../../../../../src/setup/install.rs#L26)
 - [module `ikarita::setup::driver`](driver.md) · approximate · `use` line · [`src/setup/install.rs:14`](../../../../../src/setup/install.rs#L14)
 - [module `ikarita::setup::kept`](kept.md) · approximate · `use` line · [`src/setup/install.rs:15`](../../../../../src/setup/install.rs#L15)
 - [module `ikarita::setup::lock`](lock.md) · approximate · `use` line · [`src/setup/install.rs:16`](../../../../../src/setup/install.rs#L16)
 - [module `ikarita::setup::plan`](plan.md) · approximate · `use` line, path in the code · [`src/setup/install.rs:17`](../../../../../src/setup/install.rs#L17)
 - [module `ikarita::setup::probe`](probe.md) · approximate · `use` line · [`src/setup/install.rs:18`](../../../../../src/setup/install.rs#L18)
 - [module `ikarita::setup::safe_write`](safe_write.md) · approximate · `use` line · [`src/setup/install.rs:19`](../../../../../src/setup/install.rs#L19)
+- [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/install.rs:20`](../../../../../src/setup/install.rs#L20)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/first_map.rs:18`](../../../../../src/commands/first_map.rs#L18)
-- [module `ikarita::setup::probe`](probe.md) · approximate · `use` line · [`src/setup/probe.rs:11`](../../../../../src/setup/probe.rs#L11)
+- [module `ikarita::commands`](../commands.md) · approximate · 2 relations of parts inside · [`src/commands/first_map.rs:18`](../../../../../src/commands/first_map.rs#L18)
+- [module `ikarita::setup::probe`](probe.md) · approximate · `use` line · [`src/setup/probe.rs:14`](../../../../../src/setup/probe.rs#L14)
+- [module `ikarita::setup::shared`](shared.md) · approximate · `use` line · [`src/setup/shared.rs:15`](../../../../../src/setup/shared.rs#L15)
+
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

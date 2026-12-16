@@ -46,6 +46,17 @@ fn husky() -> Fresh {
 
 /// Runs `ikarita check`; a run longer than 20 seconds is killed and fails.
 fn check_limited(fresh: &Fresh) -> Ran {
+    limited(fresh, "check")
+}
+
+/// Runs `ikarita hooks`, which prints the line to add for each event
+/// (D188), with the same limit.
+fn hooks_limited(fresh: &Fresh) -> Ran {
+    limited(fresh, "hooks")
+}
+
+/// Runs the command; a run longer than 20 seconds is killed and fails.
+fn limited(fresh: &Fresh, command: &str) -> Ran {
     let mut child = Command::new(crate::harness::BINARY)
         .env_clear()
         .envs(
@@ -55,7 +66,7 @@ fn check_limited(fresh: &Fresh) -> Ran {
                 .filter_map(|(k, v)| Some((k.to_owned(), v?.to_owned()))),
         )
         .current_dir(fresh.root())
-        .arg("check")
+        .arg(command)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -84,7 +95,7 @@ fn mkfifo(path: &std::path::Path) {
 fn a_fifo_as_a_hook_or_a_file_of_a_manager_makes_no_wait() {
     let fresh = husky();
     mkfifo(&fresh.root().join(".husky/pre-commit"));
-    let ran = check_limited(&fresh);
+    let ran = hooks_limited(&fresh);
     assert!(
         ran.stderr
             .contains("git hook pre-commit does not run ikarita"),
@@ -93,7 +104,7 @@ fn a_fifo_as_a_hook_or_a_file_of_a_manager_makes_no_wait() {
     );
     let fresh = with_hooks_path(".githooks");
     mkfifo(&fresh.root().join(".githooks/pre-commit"));
-    let ran = check_limited(&fresh);
+    let ran = hooks_limited(&fresh);
     assert!(
         ran.stderr
             .contains("Add this line to .githooks/pre-commit:"),
@@ -112,7 +123,7 @@ fn a_comment_is_not_the_line() {
         );
     }
     assert_eq!(
-        check_limited(&fresh)
+        hooks_limited(&fresh)
             .stderr
             .matches("does not run ikarita")
             .count(),
@@ -166,7 +177,7 @@ fn the_old_line_warns_and_the_guarded_line_says_when_ikarita_is_missing() {
             &format!("ikarita hook {event} \"$@\" || true\n"),
         );
     }
-    let ran = check_limited(&fresh);
+    let ran = hooks_limited(&fresh);
     assert_eq!(ran.stderr.matches("does not run ikarita").count(), 4);
     for event in EVENTS {
         fresh

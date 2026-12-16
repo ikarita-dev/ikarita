@@ -73,6 +73,13 @@ pub const COMMANDS: &[Listed] = &[
         examples: &[],
     },
     Listed {
+        name: "hooks",
+        topic: Topic::Hooks,
+        usage: "",
+        summary: "Add the git hooks of {name} where git looks for hooks",
+        examples: &[],
+    },
+    Listed {
         name: "hook",
         topic: Topic::Hook,
         usage: "<event>",
@@ -152,7 +159,7 @@ mod tests {
         assert_eq!(
             command_lines(),
             format!(
-                "  map                Write the map of the code to docs/{NAME}/\n  check              Fail when docs/{NAME}/ is not the map of the code\n  open [position]    Open the interactive map in the browser\n  share [position]   Send a locked snapshot to a share service; print a link\n  unshare <link>     Delete a shared link now\n  skill              Install the skill that tells an agent how to use {NAME}\n  hook <event>       Only for the git hooks that {NAME} installs\n"
+                "  map                Write the map of the code to docs/{NAME}/\n  check              Fail when docs/{NAME}/ is not the map of the code\n  open [position]    Open the interactive map in the browser\n  share [position]   Send a locked snapshot to a share service; print a link\n  unshare <link>     Delete a shared link now\n  skill              Install the skill that tells an agent how to use {NAME}\n  hooks              Add the git hooks of {NAME} where git looks for hooks\n  hook <event>       Only for the git hooks that {NAME} installs\n"
             )
         );
         assert!(example_lines().starts_with(&format!(
@@ -164,8 +171,9 @@ mod tests {
     fn the_names_in_words() {
         assert_eq!(
             names_in_words(),
-            "map, check, open, share, unshare and skill"
+            "map, check, open, share, unshare, skill and hooks"
         );
+        assert_eq!(topic_of("hooks"), Some(Topic::Hooks));
         assert!(has_setup());
         assert_eq!(topic_of("hook"), Some(Topic::Hook));
         assert_eq!(topic_of("check"), Some(Topic::Check));

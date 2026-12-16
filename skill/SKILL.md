@@ -1,6 +1,6 @@
 ---
 name: {{NAME}}
-description: Read and keep the {{NAME}} map of a repository. Use in a repository that has docs/{{NAME}}/ before you change code, to see what the change can break; when the map says "No description in the code."; when git reports a merge conflict in docs/{{NAME}}/; when the CI check of the map fails; when {{NAME}} warns that a git hook does not run it.
+description: Read and keep the {{NAME}} map of a repository. Use in a repository that has docs/{{NAME}}/ before you change code, to see what the change can break; when the map says "No description in the code."; when git reports a merge conflict in docs/{{NAME}}/; when the CI check of the map fails; when {{NAME}} says that the map does not update at each commit.
 license: MIT OR Apache-2.0
 metadata:
   {{NAME}}-version: "{{VERSION}}"
@@ -28,9 +28,8 @@ the last commit. It does not show changes that are not committed.
 5. An `approximate` relation comes from a parse of the text, with no
    type-check. An `exact` relation comes from a Cargo dependency, a Go
    import or a binding name.
-6. When you need the data as JSON, run `{{NAME}} map --json --dry-run`. It
-   writes no file. The key `data` inside `map` holds the parts and the
-   relations.
+6. For the data as JSON, run `{{NAME}} map --json --dry-run` (it writes no
+   file). The key `data` inside `map` holds the parts and the relations.
 
 ## Write a missing description
 
@@ -41,9 +40,8 @@ Write the description in the code, as a doc comment:
 - Crate: a `//!` comment at the top of the file on the line "Code" of its
   page (`src/lib.rs` or `src/main.rs`). The `description` in `Cargo.toml`
   also counts.
-- Rust module: a `//!` comment at the top of its file. For a module
-  written inside a file (`mod name { … }`), the `//!` lines go first
-  inside its braces.
+- Rust module: a `//!` comment at the top of its file. For a module written
+  inside a file (`mod name { … }`), the `//!` lines go first in its braces.
 - Go package: a comment directly above `package name`, with no empty line
   between. It starts with `// Package name`. Put it in one file of the
   package only, best in `doc.go`.
@@ -90,11 +88,13 @@ review it. The hook then updates the map.
     `git reset -q -- docs/{{NAME}}`, with
     `.github/workflows/{{NAME}}.yml` too when the line names it.
   - `{{NAME}}: docs/{{NAME}}/`: move the file that it names out of there.
-- When a line `{{NAME}}: the git hook` says that a hook does not run {{NAME}},
-  add the text that it gives (`if command -v {{NAME}}` … `fi`, or a YAML item
-  of `repos:`) to the file that it names, as it is (in lefthook YAML, as a
-  block scalar of `run:`). Replace an older {{NAME}} item; change nothing else.
-  Do it in a commit that a person reviews; tell the person what and why.
+- A line `{{NAME}}: the map does not update at each commit` says that a git
+  hook does not run {{NAME}}. Tell the person. Run `{{NAME}} hooks` only when
+  the person agrees: it can add hooks for all their repositories. For each
+  line `{{NAME}}: the git hook` that it prints, add the text that it gives
+  (`if command -v {{NAME}}` … `fi`, or a YAML item of `repos:`) to the file
+  that it names, as it is (in lefthook YAML, as a block scalar of `run:`).
+  Replace an older {{NAME}} item only. Commit it for a person to review.
 - Run `{{NAME}} map` in a repository with no `docs/{{NAME}}/` only when
   the person asks: the first run sets up the map, the hooks and a CI job.
 - `{{NAME}} open` opens the map in a browser, for a person.

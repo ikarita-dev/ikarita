@@ -15,7 +15,8 @@ use crate::messages::{
 use crate::output::Output;
 use crate::repository::Repository;
 use crate::setup::ci_job::{JobFile, go_mod_of, job_path, job_text, raise_version, write_job};
-use crate::setup::{HookState, check_hooks, in_ci, install};
+use crate::setup::{HookState, Report, check_hooks, in_ci, install};
+use crate::skill::home;
 use std::ffi::OsString;
 
 /// What the setup of the first map did.
@@ -56,7 +57,8 @@ pub fn first_setup(
         let hooks = if dry_run {
             HookState::not_checked()
         } else {
-            check_hooks(repository, output)
+            let home = home(env, &repository.root);
+            check_hooks(repository, output, Report::Short, home.as_deref())
         };
         (actions, hooks)
     };

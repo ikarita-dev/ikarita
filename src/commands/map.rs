@@ -21,7 +21,7 @@ use crate::messages::{
 use crate::output::{Warning, json_document};
 use crate::repository::Repository;
 use crate::setup::ci_job::job_path;
-use crate::setup::repair;
+use crate::setup::{Report, repair};
 use crate::version::stamp::stamp;
 use crate::write::write;
 
@@ -72,7 +72,7 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
     let map_version = readme_version_of_tree(root, &listed);
     let stamp = stamp(map_version.as_ref(), run.version, run.release)
         .map_err(|stop| stopped(stop, run.version))?;
-    let (mut setup, mut hooks) = repair(&repository, run.env, run.output, !dry_run);
+    let (mut setup, mut hooks) = repair(&repository, run.env, run.output, !dry_run, Report::Short);
     let (made, files) = map_now(&repository, run, &stamp.version)?;
     let first = std::fs::symlink_metadata(root.join(readme_path())).is_err();
     let folder = map_folder();

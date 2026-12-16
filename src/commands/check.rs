@@ -16,7 +16,7 @@ use crate::folder::{Kind, listed};
 use crate::messages::{map_file_case, map_older};
 use crate::output::{Output, Warning, json_document};
 use crate::repository::Repository;
-use crate::setup::repair;
+use crate::setup::{Report, repair};
 use crate::version::MapVersion;
 use crate::version::stamp::stamp;
 
@@ -64,7 +64,7 @@ struct CheckResult<'a> {
 /// is current (exit 2).
 pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
     let repository = Repository::open(run.folder, run.env)?;
-    let (setup, hooks) = repair(&repository, run.env, run.output, true);
+    let (setup, hooks) = repair(&repository, run.env, run.output, true, Report::Short);
     let root = &repository.root;
     let listed = listed(root, &repository.paths);
     let readme = readme_path();

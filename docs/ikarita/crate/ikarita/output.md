@@ -35,9 +35,9 @@ Indirect: 5 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita::cli`](cli.md) · approximate · `use` line, path in the code · [`src/cli.rs:20`](../../../../src/cli.rs#L20)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 8 relations of parts inside · [`src/commands.rs:26`](../../../../src/commands.rs#L26)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 9 relations of parts inside · [`src/commands.rs:27`](../../../../src/commands.rs#L27)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook.rs:17`](../../../../src/hook.rs#L17)
-- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 3 relations of parts inside · [`src/setup.rs:27`](../../../../src/setup.rs#L27)
+- [module `ikarita::setup`](setup.md) · approximate · `use` line, and 4 relations of parts inside · [`src/setup.rs:29`](../../../../src/setup.rs#L29)
 
 Indirect: 3 more parts, through the parts above.
 

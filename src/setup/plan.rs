@@ -12,7 +12,7 @@ use ikarita_model::NAME;
 
 use super::kept::{kept_folder, old_place};
 use super::manager::{read_file, recognise};
-use super::script::{is_script, script, unquoted};
+use super::script::{ScriptOf, is_script, unquoted};
 
 /// What the installation does with the file of one event.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -75,9 +75,9 @@ fn stored_path(bytes: &[u8]) -> Option<PathBuf> {
 /// True when the bytes are the script that this tool writes for the event
 /// with another path, and a file that the user can run is at that path:
 /// the script is not written again only because the path differs.
-fn current_for_other_binary(bytes: &[u8], event: &str) -> bool {
+fn current_for_other_binary(bytes: &[u8], event: &str, text_of: ScriptOf) -> bool {
     stored_path(bytes).is_some_and(|path| {
-        script(event, &path) == bytes
+        text_of(event, &path) == bytes
             && fs::metadata(&path)
                 .is_ok_and(|meta| meta.is_file() && meta.permissions().mode() & 0o111 != 0)
     })
@@ -90,16 +90,18 @@ fn manager_kept(folder: &Path, event: &str) -> bool {
         && read_file(&kept).is_some_and(|bytes| recognise(&bytes).is_some())
 }
 
-/// The plan of the event, from the files in the folder of the hooks now.
+/// The plan of the event, from the files in the folder of the hooks now,
+/// with the script that `text_of` gives: the script of the clone, or the
+/// script of a shared folder of hooks.
 #[must_use]
-pub fn plan(folder: &Path, event: &'static str, program: &Path) -> Planned {
-    let text = script(event, program);
+pub fn plan_with(folder: &Path, event: &'static str, program: &Path, text_of: ScriptOf) -> Planned {
+    let text = text_of(event, program);
     let file = folder.join(event);
     let step = match fs::symlink_metadata(&file) {
         Err(_) => Step::Write,
         Ok(meta) if meta.is_file() => match read_file(&file) {
             Some(bytes) if bytes == text => Step::Nothing,
-            Some(bytes) if current_for_other_binary(&bytes, event) => Step::Nothing,
+            Some(bytes) if current_for_other_binary(&bytes, event, text_of) => Step::Nothing,
             Some(bytes) if is_script(&bytes) => Step::Write,
             Some(bytes) if recognise(&bytes).is_some() => {
                 Step::Manager(manager_kept(folder, event))
