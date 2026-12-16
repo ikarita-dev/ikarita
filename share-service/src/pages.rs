@@ -1,6 +1,6 @@
 //! The pages and the files of the service (14b, 14e): `GET /s/<id>`, the
 //! files of a view at `/v/<version>/<file>`, and the pages `not-found`,
-//! `stopped` and `service-error`. The pages and the files of the site are
+//! `no-page`, `stopped` and `service-error`. The pages and the files of the site are
 //! in `site.rs`.
 
 use ikarita_share::api;
@@ -32,7 +32,8 @@ fn content_type(file: &str) -> &'static str {
     }
 }
 
-/// A page of an error: `not-found`, `stopped` or `service-error`, from
+/// A page of an error: `not-found` (a shared map that does not exist),
+/// `no-page` (each other address), `stopped` or `service-error`, from
 /// `assets/site/<name>.html`, with `Cache-Control: no-store` and the
 /// content policy of the site (its fonts).
 pub async fn error_page(
@@ -119,11 +120,11 @@ pub async fn shared(
 }
 
 /// A file of the assets with its `Cache-Control`, or the page
-/// `not-found`.
+/// `no-page`.
 async fn file(platform: &impl Platform, path: &str, name: &str, cache: &str) -> Answer {
     match platform.asset(path).await {
         Ok(Some(asset)) => Answer::new(200, Some(content_type(name)), cache, asset.bytes),
-        Ok(None) => error_page(platform, "not-found", 404, None).await,
+        Ok(None) => error_page(platform, "no-page", 404, None).await,
         Err(error) => {
             log_failure(platform, "GET of a file", &error, None);
             error_page(platform, "service-error", 500, None).await
@@ -134,7 +135,7 @@ async fn file(platform: &impl Platform, path: &str, name: &str, cache: &str) -> 
 /// `GET /v/<version>/<file>`: one of the four files of a view.
 pub async fn view_file(platform: &impl Platform, version: &str, name: &str) -> Answer {
     if !api::is_version(version) || !VIEW_FILES.contains(&name) {
-        return error_page(platform, "not-found", 404, None).await;
+        return error_page(platform, "no-page", 404, None).await;
     }
     file(platform, &format!("/v/{version}/{name}"), name, IMMUTABLE).await
 }

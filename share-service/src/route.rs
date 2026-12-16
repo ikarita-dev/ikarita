@@ -81,5 +81,5 @@ pub async fn answer(
         }
         return site::file(platform, name).await;
     }
-    pages::error_page(platform, "not-found", 404, None).await
+    pages::error_page(platform, "no-page", 404, None).await
 }

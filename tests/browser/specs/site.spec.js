@@ -42,11 +42,20 @@ for (const path of [...PAGES, '/example']) {
   });
 }
 
-test('an address that is not a page is the page not-found, and /guide goes to /guide/', async ({ page }) => {
+test('an address that is not a page says so, with the ways on, and /guide goes to /guide/', async ({ page }) => {
   for (const path of ['/guide/none', '/privacy/', '/docs', '/guide/start']) {
     const answer = await page.goto(at(path));
     expect(answer.status(), path).toBe(404);
+    await expect(page.locator('main h1')).toHaveText('This page does not exist');
+    expect(await page.locator('main a').evaluateAll((all) => all.map((a) => a.getAttribute('href')))).toEqual(['/', '/guide/']);
+    await expect(page.locator('main')).not.toContainText('map cannot be opened');
+  }
+  // An address of a shared map keeps the words of the shared map.
+  for (const path of ['/s/AAAAAAAAAAAAAAAAAAAAAA', '/s/short', '/s/']) {
+    const answer = await page.goto(at(path));
+    expect(answer.status(), path).toBe(404);
     await expect(page.locator('main h1')).toHaveText('The map cannot be opened');
+    await expect(page.locator('main .message')).toContainText('This shared map does not exist.');
   }
   await page.goto(at('/guide'));
   expect(new URL(page.url()).pathname).toBe('/guide/');
@@ -128,7 +137,7 @@ test('the install command names the version of the site', async ({ page }) => {
 for (const width of WIDTHS) {
   test(`no page scrolls sideways at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of [...PAGES, '/nothing']) {
+    for (const path of [...PAGES, '/nothing', '/s/short']) {
       await page.goto(at(path));
       const wide = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth));
       expect(wide, path).toBeLessThanOrEqual(width);
@@ -144,7 +153,7 @@ for (const width of WIDTHS) {
 test('each text has the contrast of AA', async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of [...PAGES, '/nothing']) {
+    for (const path of [...PAGES, '/nothing', '/s/short']) {
       await page.goto(at(path));
       const { count, low } = await page.evaluate(lowContrast);
       expect(count).toBeGreaterThan(15);

@@ -68,7 +68,7 @@ fn the_pages_and_the_files_of_the_site_have_their_routes() {
         let answer = send(&fake, Sent::new("GET", path), NOW);
         assert_eq!(
             (answer.status, body(&answer)),
-            (404, "not-found page".to_owned()),
+            (404, "no-page page".to_owned()),
             "{path}"
         );
     }

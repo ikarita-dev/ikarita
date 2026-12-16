@@ -60,17 +60,18 @@ fn a_share_of_each_view_opens_and_each_route_has_its_headers() {
         assert_eq!(answer.status, 200, "{path}");
         assert_policy(&answer, "public, max-age=3600", SITE_POLICY);
     }
-    for path in [
-        "/s/AAAAAAAAAAAAAAAAAAAAAA",
-        "/s/short",
-        "/nothing",
-        "/v/9.9.9/view.html",
-        "/site/home.html",
-        "/guide/none",
+    for (path, file) in [
+        ("/s/AAAAAAAAAAAAAAAAAAAAAA", "not-found"),
+        ("/s/short", "not-found"),
+        ("/nothing", "no-page"),
+        ("/v/9.9.9/view.html", "no-page"),
+        ("/site/home.html", "no-page"),
+        ("/guide/none", "no-page"),
     ] {
         let answer = Request::new("GET", path).send(port);
         assert_eq!(answer.status, 404, "{path}");
-        let page = std::fs::read(Service::assets().join("site/not-found.html")).expect("the page");
+        let page =
+            std::fs::read(Service::assets().join(format!("site/{file}.html"))).expect("the page");
         assert_eq!(answer.body, page, "{path}");
         assert_policy(&answer, "no-store", SITE_POLICY);
     }

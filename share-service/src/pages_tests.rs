@@ -20,6 +20,7 @@ pub fn site() -> Fake {
         ("fonts/dm-sans.woff2", "font"),
         ("robots.txt", "robots"),
         ("not-found.html", "not-found page"),
+        ("no-page.html", "no-page page"),
         ("stopped.html", "stopped on {{DATE}} UTC"),
         ("service-error.html", "service-error page"),
         ("site.css", "css"),
@@ -162,7 +163,7 @@ fn the_routes_give_their_files_and_pages() {
         let answer = send(&fake, Sent::new("GET", path), NOW);
         assert_eq!(
             (answer.status, body(&answer)),
-            (404, "not-found page".to_owned()),
+            (404, "no-page page".to_owned()),
             "{path}"
         );
     }

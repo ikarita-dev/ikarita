@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T18:14:40+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -199,7 +199,8 @@ the `Copy` buttons, which show only with the script.
 | `/guide/<page>` | `read-the-map`, `see-a-change`, `keep-it-current`, `share-with-your-team`, `use-it-with-your-agent`, `commands` |
 | `/example` | the live map: the view of this version with the snapshot of `example-shop` in its data block, in the mode `file` |
 | `/robots.txt` | no search engine reads `/s/`, `/api/` and `/example` |
-| each other address | the page `not-found`, with `404` |
+| `/s/<id>` with no share | the page `not-found`, with `404` |
+| each other address | the page `no-page`, with `404` |
 
 - **The live map** is a page of a map: it has the look and the script of
   the view, from `/v/<v>/`. The home page shows it in a frame. The data
@@ -213,7 +214,10 @@ the `Copy` buttons, which show only with the script.
   gives back the values of the visitor when the frame has loaded.
 - **The error pages** `not-found`, `stopped` and `service-error` have the
   heading `The map cannot be opened`, the message of "The messages", and
-  the link `What is ikarita?` to `/`.
+  the link `What is ikarita?` to `/`. They are about a shared map.
+- **The page `no-page`** is for an unknown address outside `/s/` and
+  `/api/`: the heading `This page does not exist`, the line `No page of
+  ikarita has this address.`, and links to the home page and to the guide.
 - The install command of the home page and of `Start` is
   `cargo install ikarita --locked --version <version>`, with the version of
   the site: cargo finds a pre-release only by its exact version. So the

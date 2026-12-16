@@ -30,10 +30,11 @@ use crate::error::Error;
 pub const SITE: &str = "share-service/site";
 
 /// The pages that are not in the guide.
-const PAGES: [&str; 5] = [
+const PAGES: [&str; 6] = [
     "home.html",
     "privacy.html",
     "not-found.html",
+    "no-page.html",
     "stopped.html",
     "service-error.html",
 ];

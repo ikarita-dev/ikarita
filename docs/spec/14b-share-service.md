@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the share service"
 description: "Specifies the share service of ikarita v0: the Worker and its bucket, the API version 1, the time of the service, the stored object, expiry, limits, the view of each released version, the licence notice, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T18:14:40+09:00" }
 ---
 
 This file is the second of six files on sharing. It specifies the share
@@ -93,8 +93,10 @@ The routes, with no other route:
 - `HEAD` is answered as `GET` with no body. Another method on a route is
   `405` with the code `method`, and `Allow` names the methods of the route
   (`POST`; `GET, HEAD, DELETE`; or `GET, HEAD`). Another path under `/api/` is `404` with
-  the code `api-unknown`; another path elsewhere is the page `not-found`.
-- The pages `not-found`, `stopped` and `service-error` are HTML pages with
+  the code `api-unknown`; another path under `/s/` is
+  the page `not-found`, and another path elsewhere is the page `no-page`
+  with `404` (`This page does not exist`, 14e).
+- The pages `not-found`, `no-page`, `stopped` and `service-error` are HTML pages with
   the words of [Sharing: the shared page](/spec/14e-shared-page.md).
   `cargo xtask view` writes each one to `assets/site/<name>.html`. The
   file `stopped.html` holds the token `{{DATE}}` in place of `<date>`.
@@ -111,7 +113,7 @@ The routes, with no other route:
   `GET /site/<path>` answers only the types of a file of a page (`css`,
   `js`, `woff2`, `webp`, `png`, `svg`, `txt`), with no segment that starts
   with a dot; each other path, also the `.html` file of a page, is the page
-  `not-found`. `GET /v/<v>/<file>` answers only the four files of
+  `no-page`. `GET /v/<v>/<file>` answers only the four files of
   a view, for a `<v>` of the form of `Ikarita-Version`.
 - When the file of a page of an error is missing, the Worker answers a
   minimal HTML page with the words of `service-error`.

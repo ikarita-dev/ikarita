@@ -61,7 +61,7 @@ fn report_line(address: &str) -> String {
 }
 
 /// A page of the site, with the report section in place of its token.
-/// A missing page is the page `not-found`.
+/// A missing page is the page `no-page`.
 pub async fn page(platform: &impl Platform, page: &Page, report_address: &str) -> Answer {
     match platform.asset(&format!("/site/{}", page.file)).await {
         Ok(Some(asset)) => {
@@ -69,7 +69,7 @@ pub async fn page(platform: &impl Platform, page: &Page, report_address: &str) -
                 .replace(REPORT_TOKEN, &report_line(report_address));
             Answer::new(200, Some(HTML), ONE_HOUR, text.into_bytes()).with_policy(page.policy)
         }
-        Ok(None) => error_page(platform, "not-found", 404, None).await,
+        Ok(None) => error_page(platform, "no-page", 404, None).await,
         Err(error) => {
             log_failure(platform, "GET of a page of the site", &error, None);
             error_page(platform, "service-error", 500, None).await
@@ -109,13 +109,13 @@ fn is_site_path(path: &str) -> bool {
 /// texts, the pictures and the icon), and `GET /robots.txt`.
 pub async fn file(platform: &impl Platform, path: &str) -> Answer {
     let Some(kind) = file_type(path).filter(|_| is_site_path(path)) else {
-        return error_page(platform, "not-found", 404, None).await;
+        return error_page(platform, "no-page", 404, None).await;
     };
     match platform.asset(&format!("/site/{path}")).await {
         Ok(Some(asset)) => {
             Answer::new(200, Some(kind), ONE_HOUR, asset.bytes).with_policy(SITE_POLICY)
         }
-        Ok(None) => error_page(platform, "not-found", 404, None).await,
+        Ok(None) => error_page(platform, "no-page", 404, None).await,
         Err(error) => {
             log_failure(platform, "GET of a file", &error, None);
             error_page(platform, "service-error", 500, None).await
