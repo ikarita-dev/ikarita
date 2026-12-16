@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T19:38:31+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -373,10 +373,11 @@ succeeded:
 6. **Deploy the service.** `npx wrangler deploy` from `share-service/`.
 7. **Check the service.** `GET <service>/v/<version>/view.html`
    answers `200`, and the bytes of the four files of the view are the
-   bytes of the commit. The bytes of `GET <service>/site/site.css` and
-   `GET <service>/site/site.js` are the bytes of `assets/site/` of the
-   commit, and `GET <service>/` answers `200` (its body is not compared:
-   the service puts in the report line). The step tries again for some
+   bytes of the commit. Each file of `assets/site/` that is not a page
+   (the style, the script, the fonts, the pictures) has the bytes of the
+   commit at `GET <service>/site/<path>`, and each page of the site
+   answers `200` (its body is not compared: the service puts in the
+   report line). The step tries again for some
    time, because a new deploy needs some seconds to reach each place.
    `GET /v/<v>/view.html` answers `200` for each
    older version in `assets/v/`, so the old links still open. On a
@@ -489,10 +490,13 @@ the permissions that it needs (`permissions: {}` at the top):
   where `<host>` is the host of the input `service`; with a host on
   `workers.dev` there is no `--domain` (a test service, as in the check
   of a fork).
-- **Step 7.** The four files of the view are fetched and compared byte
-  for byte with `share-service/assets/v/<version>/`, and `site/site.css`
-  and `site/site.js` with `share-service/assets/site/`; `/` must answer
-  `200`. One try does all of these. The step tries up to 12 times, 10
+- **Step 7.** The job runs `.github/release/check-service.sh`, which also
+  runs on a computer against a local service (`SERVICE` and `VERSION`).
+  The four files of the view are fetched and compared byte for byte with
+  `share-service/assets/v/<version>/`, and each file of the site that is
+  not a page with `share-service/assets/site/`; `/`, `/privacy`,
+  `/example` and each page of the guide must answer `200`. One try does
+  all of these. The step tries up to 12 times, 10
   seconds apart, because a new deploy can take some seconds to reach
   each place. Then each folder of `assets/v/` answers `200` for its
   `view.html`.

@@ -9,7 +9,8 @@ license: MIT OR Apache-2.0
 
 The design record for ikarita: an open-source tool that keeps a graphic,
 always-current view of a codebase's architecture. This bundle is updated as the
-design progresses. Nothing is built yet.
+design progresses. The tool is built and published as an alpha; the README of the
+repository names the published version.
 
 ## Start here
 

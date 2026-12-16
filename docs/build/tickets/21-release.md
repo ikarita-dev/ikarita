@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-16T13:55:20+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T19:38:31+09:00" }
 ---
 
 ## Question
@@ -85,7 +85,14 @@ GitHub had no free macOS arm64 runner for 15 minutes. "Re-run failed
 jobs" was enough, and kept the good builds.
 
 The default branch of the fork must have `release.yml`, or GitHub shows
-no "Run workflow". The ticket stays `claimed` until the real release.
+no "Run workflow".
+
+**The first real release is `0.1.0-alpha.2`, on 2026-12-16** (run
+49725274420 in `ikarita-dev/ikarita`): each job passed, the ten crates are
+on crates.io, and the GitHub Release has the four archives, `SHA256SUMS`
+and the attestation. From the deploy of the service to the GitHub Release
+it took 14 minutes; 12 of them were the wait for the second approval. The
+next release, `0.1.0-alpha.3`, is prepared and not published.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
@@ -97,8 +104,7 @@ deploy and the check of the service), `crates` (Trusted Publishing; in a
 fork, `cargo publish --workspace --dry-run --locked`) and `binaries`
 (the GitHub Release). The README has the sections Install (with the
 binaries), Use, How it works, The share service (with Host your own
-service), Known limits, The spec, Licence and Contribute. The install
-line still names `0.1.0-alpha.1`.
+service), Known limits, The spec, Licence and Contribute.
 
 **What was checked here, with no network publish and no deploy.**
 `actionlint` 1.7 with `shellcheck` passes on `release.yml` and

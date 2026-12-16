@@ -172,7 +172,8 @@ jobs:
           if-no-files-found: error
 
   # Steps 6 and 7: deploy the share service of this commit, then check
-  # that it serves the view of this version and of each older version.
+  # that it serves the view of this version and of each older version, and
+  # the site.
   service:
     needs: [prepare, seal]
     runs-on: ubuntu-24.04
@@ -222,37 +223,7 @@ jobs:
           npx wrangler deploy --var "REPORT_ADDRESS:$REPORT_ADDRESS" \
             --message "release v$VERSION" "${domain[@]}"
       - name: Check the service
-        run: |
-          set -euo pipefail
-          assets=share-service/assets
-          fetched=$(mktemp -d -p "$RUNNER_TEMP")
-          # A new deploy can take some seconds to reach each place.
-          for attempt in $(seq 1 12); do
-            failed=0
-            for file in "v/$VERSION"/{view.html,ground.js,view.css,view.js} site/site.{css,js}; do
-              if ! curl -fsS -o "$fetched/${file##*/}" "$SERVICE/$file" \
-                || ! cmp -s "$fetched/${file##*/}" "$assets/$file"; then
-                failed=1
-              fi
-            done
-            # The home page: its body differs (the service puts in the report line).
-            [ "$(curl -sS -o /dev/null -w '%{http_code}' "$SERVICE/" || true)" = 200 ] || failed=1
-            [ "$failed" -eq 0 ] && break
-            echo "attempt $attempt: the view of $VERSION or the site is not served yet"
-            sleep 10
-          done
-          if [ "$failed" -ne 0 ]; then
-            echo "::error::$SERVICE does not serve the view of $VERSION and the site of this commit"
-            exit 1
-          fi
-          for folder in "$assets"/v/*/; do
-            old=$(basename "$folder")
-            status=$(curl -sS -o /dev/null -w '%{http_code}' "$SERVICE/v/$old/view.html")
-            if [ "$status" != 200 ]; then
-              echo "::error::$SERVICE/v/$old/view.html answers $status, not 200"
-              exit 1
-            fi
-          done
+        run: .github/release/check-service.sh
 
   # Step 8: the crates, in the order of their dependencies, with Trusted
   # Publishing (D158). A version that the sparse index lists is skipped, so
