@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its warning, the setup at the first map and in each other clone, the removal of the hooks by hand, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:55:27+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -44,7 +44,7 @@ example an editor). The exact text for `pre-commit`:
 
 ```sh
 #!/bin/sh
-# Written by ikarita (hook script 4). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 5). Do not edit: ikarita writes this file again.
 running="$(pwd -P):pre-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
@@ -53,29 +53,32 @@ kept="$(dirname "$0")/before-ikarita/pre-commit"
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
-if command -v ikarita >/dev/null 2>&1 && ikarita hook pre-commit "$@" </dev/null; then
-  :
+if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
+  ikarita hook pre-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
   '/home/dev/.cargo/bin/ikarita' hook pre-commit "$@" </dev/null || true
-elif ! command -v ikarita >/dev/null 2>&1; then
+elif command -v ikarita >/dev/null 2>&1; then
+  ikarita hook pre-commit "$@" </dev/null || true
+else
   echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
 fi
 exit 0
 ```
 
-The exact text for `post-commit` (the same lines, with no line of a
-missing tool; the lines of `kept` come after the lines of ikarita):
+The exact text for `post-commit` (the same lines, with no line for an
+older or a missing tool; the lines of `kept` come after the lines of
+ikarita):
 
 ```sh
 #!/bin/sh
-# Written by ikarita (hook script 4). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 5). Do not edit: ikarita writes this file again.
 running="$(pwd -P):post-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
 export IKARITA_HOOK_RUNNING
 kept="$(dirname "$0")/before-ikarita/post-commit"
-if command -v ikarita >/dev/null 2>&1 && ikarita hook post-commit "$@" </dev/null; then
-  :
+if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
+  ikarita hook post-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
   '/home/dev/.cargo/bin/ikarita' hook post-commit "$@" </dev/null || true
 fi
@@ -104,16 +107,28 @@ exit 0
   that commit (tested). Git ignores the exit code of these two hooks, so
   the order does not change what git does.
 - The ikarita part never fails (D73).
-- **An older tool on the `PATH`.** `ikarita hook` always exits 0
-  (`10a`). So an `ikarita` of the `PATH` that exits with another code
-  did not run the hook: for example 0.1.0-alpha.1, which has no `hook`
-  and gives a usage error (exit 2). Then the script runs `<path>`, the
-  binary that wrote it, so the map stays current (tested; audit of M3).
-  The usage error of the older tool still shows: it tells the developer
-  to update it. With no `ikarita` on the `PATH` and none at `<path>`,
-  the script of `pre-commit` or `pre-merge-commit` prints
-  `hook-no-tool`; with only the older tool, its usage error is the only
-  line.
+- **An older tool on the `PATH`.** The script runs `ikarita hook` from
+  the `PATH` only when the probe `ikarita help hook` exits 0. A tool
+  with `hook` gives its help there (exit 0). An older tool with no
+  `hook`, for example 0.1.0-alpha.1, gives a usage error (exit 2):
+  `help hook` is not `hook --help`, which alpha.1 takes as the help of
+  the tool (exit 0). The probe sends both streams to `/dev/null`, needs
+  no repository and writes nothing; it takes about 4 ms (measured with
+  0.1.0-alpha.2 on macOS; alpha.1 about 2 ms). When the probe fails, the
+  script runs `<path>`, the binary that wrote it, so the map stays
+  current, and the older tool prints nothing (tested with a fake older
+  tool and with a real build of alpha.1; audit before the release).
+  Standard error of the hook is not redirected, so the lines of a
+  working hook reach the person as they come (tested). The exit code of
+  the hook itself chooses nothing: `ikarita hook` always exits 0
+  (`10a`), and a hook that ran is never run a second time. Each version
+  of the tool with `hook` must keep `help hook` with exit 0 (`10a`).
+- **With no tool that can run the hook.** With an older tool on the
+  `PATH` and no file at `<path>`, the script of `pre-commit` or
+  `pre-merge-commit` runs `ikarita hook` of the `PATH`, so its usage
+  error tells the developer to update it. With no `ikarita` on the
+  `PATH` and none at `<path>`, it prints `hook-no-tool`. In each case
+  that is one line for each commit (tested).
 - **One line of a missing tool for each commit.** Only `pre-commit` and
   `pre-merge-commit` print `hook-no-tool`. A commit runs `pre-commit` and
   `post-commit`, and a merge runs `pre-merge-commit` and `post-merge`, so
