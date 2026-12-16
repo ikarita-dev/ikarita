@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::history::links"
-description: "The links to the code (12e, \"A place in the code\"): the two checked names of the remote `origin`, the base addresses `now` and `before`, and the files that are not committed."
+description: "The links to the code (12e, \"A place in the code\"): the two checked names of the remote `origin`, the base addresses `now` and `before`, and the files of the map of now that are not committed."
 x-ikarita-format: "1"
 ---
 
@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > The links to the code (12e, "A place in the code"): the two checked
 > names of the remote `origin`, the base addresses `now` and `before`,
-> and the files that are not committed. No network.
+> and the files of the map of now that are not committed. No network.
 >
 > The tool never copies the address of the remote: it keeps only the
 > owner and the name of an address of one of the three forms of GitHub,
@@ -30,8 +30,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line · [`src/history/links.rs:11`](../../../../../src/history/links.rs#L11)
-- [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line · [`src/history/links.rs:14`](../../../../../src/history/links.rs#L14)
+- [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line · [`src/history/links.rs:13`](../../../../../src/history/links.rs#L13)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/history/links.rs:14`](../../../../../src/history/links.rs#L14)
+- [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line · [`src/history/links.rs:17`](../../../../../src/history/links.rs#L17)
 
 Indirect: 1 more part, through the parts above.
 
@@ -44,9 +45,11 @@ None at this level.
 ```mermaid
 flowchart TB
   crate__ikarita_git("crate ikarita-git · library"):::outside
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__history__links["module links"]:::this
   crate__ikarita__snapshot["module snapshot"]:::outside
   crate__ikarita__history__links -.-> crate__ikarita_git
+  crate__ikarita__history__links -.-> crate__ikarita_model
   crate__ikarita__history__links -.-> crate__ikarita__snapshot
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
