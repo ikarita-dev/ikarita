@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:29:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:55:40+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -39,6 +39,12 @@ needs no repository, touches no hook, prints nothing, and exits 0 when
 the file is merged, else 1 (a conflict for git); never another code, so
 the driver command tells it from an older tool with no `merge-driver`
 (`11b`, "The driver command").
+
+`ikarita help hook` prints the help of `hook` and exits 0. The hook
+scripts use it as a silent probe: an older tool with no `hook`
+(0.1.0-alpha.1) gives a usage error there (exit 2), so the script runs
+its own binary instead (`11b`, "The hook scripts"). Each version with
+`hook` keeps this exit 0.
 
 `share` and `unshare` are the only commands that use the network (D59,
 D84). There is no MCP server in v0 (D57).

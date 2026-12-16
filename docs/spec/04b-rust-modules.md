@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T10:01:48+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -243,10 +243,12 @@ come from the first target, in the order of the targets, that gives one.
   the child loses the file, as the guard does, but only after a crash, a
   second try and two new children, and its depth differs between
   builds and versions of `syn`, so the guard keeps the result the same
-  on each computer. So one long function that is not deep (about 20 000
-  arms of one `match`, or 6 666 branches `else if`) is refused: a known
-  limit (D165; [the Rust reader](/spec/04a-rust-reader.md), "Known limit:
-  one very large function").
+  on each computer. So one long function that is not deep is refused
+  when its arms or items hold tokens that count and have no `,` or `;`
+  (about 20 000 arms `1 | 7 => { x }`, or about 6 660 branches
+  `else if x == 1 { }`; plain arms are read): a known limit (D165;
+  [the Rust reader](/spec/04a-rust-reader.md), "Known limit: one very
+  large function").
 - **A module deeper than 64 levels:** see "The module tree".
 
 ## A file with a syntax error

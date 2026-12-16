@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha: map and check are published; the hooks, the skill, the interactive page and sharing come in 0.1.0-alpha.2."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T01:14:01+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-16T10:07:28+09:00" }
 ---
 
 # ikarita
@@ -215,11 +215,14 @@ This alpha has these known limits:
 - The Rust reader keeps at most 10 000 different paths of one file.
   Over this budget, the map does not show all the relations of that file
   and says so. The largest real file that we measured has about 3 000.
-- The Rust reader does not read a file with one very large function:
-  about 20 000 match arms or items inside the function, or about 6 666
-  `else if` branches. The function does not need to be deeply nested.
-  The map says that it did not read the file, and maps the other files.
-  People do not write such code, but generated code can reach it.
+- The Rust reader does not read a file when one function has a very long
+  list of some forms: about 20 000 `match` arms such as `1 | 7 => { x }`,
+  or about 6 600 arms with an `if` or branches `else if`. A long list of
+  plain arms (`1 => "one",`) is read. The map says that it did not read
+  the file, and maps the other files. People do not write such code, but
+  generated code can reach it. The
+  [spec of the reader](https://github.com/ikarita-dev/ikarita/blob/main/docs/spec/04a-rust-reader.md)
+  has the measured numbers.
 
 Each limit has an issue in
 [docs/issues](https://github.com/ikarita-dev/ikarita/tree/main/docs/issues).
@@ -233,9 +236,10 @@ a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
 with `+source` (for example `0.1.0-alpha.2+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
-gives it its own version and writes the CI job file. A map that a build from source made with a newer
-version than this alpha still needs that build until the version is
-published, because this alpha does not write over it.
+gives it its own version and writes the CI job file. A map that a build
+from source made with a newer version than this alpha still needs that
+build until the version is published, because this alpha does not write
+over it.
 
 ## The spec
 
@@ -270,6 +274,9 @@ and of the page also need Node.js (the version of `.node-version`); the
 CI job file `.github/workflows/ci.yml` gives their commands. ikarita
 maps its own repository: commit `docs/ikarita/` with your change. A
 reader of a new language is one new crate with its example repositories.
+
+To report a vulnerability, do not open a public issue: follow
+[SECURITY.md](https://github.com/ikarita-dev/ikarita/blob/main/SECURITY.md).
 
 Unless you explicitly state otherwise, any contribution intentionally
 submitted for inclusion in the work by you, as defined in the Apache-2.0

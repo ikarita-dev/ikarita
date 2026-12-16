@@ -7,7 +7,7 @@ use super::script::{is_script, script};
 
 /// The exact text of 11b for `pre-commit`: the kept hook first.
 const SPEC: &str = r#"#!/bin/sh
-# Written by ikarita (hook script 4). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 5). Do not edit: ikarita writes this file again.
 running="$(pwd -P):pre-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
@@ -16,11 +16,13 @@ kept="$(dirname "$0")/before-ikarita/pre-commit"
 if [ -f "$kept" ] && [ -x "$kept" ]; then
   "$kept" "$@" || exit $?
 fi
-if command -v ikarita >/dev/null 2>&1 && ikarita hook pre-commit "$@" </dev/null; then
-  :
+if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
+  ikarita hook pre-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
   '/home/dev/.cargo/bin/ikarita' hook pre-commit "$@" </dev/null || true
-elif ! command -v ikarita >/dev/null 2>&1; then
+elif command -v ikarita >/dev/null 2>&1; then
+  ikarita hook pre-commit "$@" </dev/null || true
+else
   echo 'ikarita: the map was not updated: the command "ikarita" was not found. Install it, then run "ikarita map" and commit.' >&2
 fi
 exit 0
@@ -28,14 +30,14 @@ exit 0
 
 /// The exact text of 11b for `post-commit`: ikarita first.
 const SPEC_POST: &str = r#"#!/bin/sh
-# Written by ikarita (hook script 4). Do not edit: ikarita writes this file again.
+# Written by ikarita (hook script 5). Do not edit: ikarita writes this file again.
 running="$(pwd -P):post-commit"
 [ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
 IKARITA_HOOK_RUNNING="$running"
 export IKARITA_HOOK_RUNNING
 kept="$(dirname "$0")/before-ikarita/post-commit"
-if command -v ikarita >/dev/null 2>&1 && ikarita hook post-commit "$@" </dev/null; then
-  :
+if command -v ikarita >/dev/null 2>&1 && ikarita help hook >/dev/null 2>&1; then
+  ikarita hook post-commit "$@" </dev/null || true
 elif [ -x '/home/dev/.cargo/bin/ikarita' ]; then
   '/home/dev/.cargo/bin/ikarita' hook post-commit "$@" </dev/null || true
 fi
@@ -64,6 +66,47 @@ fn the_script_of_the_spec() {
     );
     assert!(is_script(&text));
     assert!(!is_script(b"#!/bin/sh\nnpx lint-staged\n"));
+}
+
+/// Hook script 4 for `post-commit` (before the probe of 11b): a script of
+/// an earlier version, for a binary that still exists, is written again.
+const VERSION_4: &str = r#"#!/bin/sh
+# Written by ikarita (hook script 4). Do not edit: ikarita writes this file again.
+running="$(pwd -P):post-commit"
+[ "$IKARITA_HOOK_RUNNING" = "$running" ] && exit 0
+IKARITA_HOOK_RUNNING="$running"
+export IKARITA_HOOK_RUNNING
+kept="$(dirname "$0")/before-ikarita/post-commit"
+if command -v ikarita >/dev/null 2>&1 && ikarita hook post-commit "$@" </dev/null; then
+  :
+elif [ -x 'BINARY' ]; then
+  'BINARY' hook post-commit "$@" </dev/null || true
+fi
+if [ -f "$kept" ] && [ -x "$kept" ]; then
+  "$kept" "$@" || exit $?
+fi
+exit 0
+"#;
+
+#[test]
+fn a_script_of_an_earlier_version_is_written_again() {
+    use super::plan::{Step, plan};
+    use std::os::unix::fs::PermissionsExt;
+    let folder = std::env::temp_dir().join(format!("setup-older-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&folder);
+    std::fs::create_dir_all(&folder).expect("a folder");
+    let binary = folder.join("ikarita");
+    std::fs::write(&binary, "#!/bin/sh\n").expect("a binary");
+    std::fs::set_permissions(&binary, std::fs::Permissions::from_mode(0o755)).expect("a mode");
+    let older = VERSION_4.replace("BINARY", &binary.display().to_string());
+    std::fs::write(folder.join("post-commit"), &older).expect("a script");
+    assert!(is_script(older.as_bytes()));
+    let planned = plan(&folder, "post-commit", Path::new("/other/ikarita"));
+    assert_eq!(planned.step, Step::Write);
+    std::fs::write(folder.join("post-commit"), script("post-commit", &binary)).expect("a script");
+    let planned = plan(&folder, "post-commit", Path::new("/other/ikarita"));
+    assert_eq!(planned.step, Step::Nothing);
+    let _ = std::fs::remove_dir_all(&folder);
 }
 
 #[test]

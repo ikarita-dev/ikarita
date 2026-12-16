@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:30:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:59:11+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -347,7 +347,10 @@ succeeded:
    starts on a tag `v*`, or by hand (`workflow_dispatch`) on a tag. It has
    one input, `service`: the address of the share service that step 7
    checks, default `https://ikarita.dev`. On a push of a tag, the input
-   has its default.
+   has its default. The workflow stops when the workflow `ci` has no
+   successful run for a push of the commit of the tag (step 3), and
+   says why: no run, a run that still runs, or a run that failed. It
+   does not wait: the owner runs the release again after the CI passed.
 5. **Build the binaries.** For the four targets of
    [The repository of ikarita](/spec/16a-repository.md), with
    `cargo build --release --locked`, on a native runner of each system
@@ -407,7 +410,7 @@ the permissions that it needs (`permissions: {}` at the top):
 
 | Job | Steps | Permissions | Environment `release` |
 | --- | --- | --- | --- |
-| `prepare` | 4: the ref is the tag `v<version>` of the version of the package `ikarita`; the input `service` is `https://<host>` (lower case, no port, no path); `cargo xtask view --check <version>` (the view of the version and `assets/site/`) | `contents: read` | no |
+| `prepare` | 4: the ref is the tag `v<version>` of the version of the package `ikarita`; the input `service` is `https://<host>` (lower case, no port, no path); `cargo xtask view --check <version>` (the view of the version and `assets/site/`); the workflow `ci` passed on the commit | `contents: read`, `actions: read` | no |
 | `build` | 5: the four binaries and their smoke test, one job for each target | `contents: read` | no |
 | `seal` | 5: `SHA256SUMS` and the attestation; it compiles nothing | `contents: read`, `id-token: write`, `attestations: write` | no |
 | `service` | 6 and 7 | `contents: read` | yes: the secret `CLOUDFLARE_API_TOKEN` |
@@ -425,6 +428,21 @@ the permissions that it needs (`permissions: {}` at the top):
   `ikarita.dev`: `report@ikarita.dev`, `14f`; empty or not set: no
   report line) and, optional, `CLOUDFLARE_ACCOUNT_ID` (needed only when
   the token can reach more than one account).
+- **Step 4.** The two checks of `prepare` are scripts in
+  `.github/release/`, which the job runs after its checkout.
+  `check-tag.sh` checks the tag, the input `service` and the view, and
+  gives the version to the other jobs. `ci-passed.sh` asks the API of
+  GitHub (`gh api`, with `GH_TOKEN` = the token of the run, only in its
+  step) for the runs of `ci.yml` with `head_sha` = `HEAD` of the
+  checkout (the commit of the tag, also for an annotated tag) and the
+  event `push`. It passes when one run has the conclusion `success`.
+  Else it stops with one `::error::` line: the CI still runs, the CI
+  did not pass (with the conclusions), or the CI has no run for a push
+  of the commit; each line says to run the release again after the CI
+  passed. Only `ikarita-dev/ikarita` (`PUBLISHER`) checks the CI: in a
+  fork, the branch of the check of ticket 21 starts no CI, so the step
+  prints one `::notice::` line and passes. `actions: read` lets the
+  token read the runs.
 - **Step 5.** `cargo build --release --locked --package ikarita --target
   <target>`. The Linux jobs install `musl-tools` and build the C code
   with `musl-gcc` (`CC_<target>`), and the smoke test checks that the
