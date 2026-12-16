@@ -1,5 +1,6 @@
-/* The button `Parts`, the path in the bar, the tree in the aside, the tip
-   of the copy and the live region (12a, 12d, 12f). */
+/* The button `Parts`, the button `Share position`, the path in the bar,
+   the tree in the aside, the tip of the copy and the live region (12a,
+   12d, 12f). */
 .parts { display: inline-flex; align-items: center; gap: 7px; }
 .parts-icon {
   position: relative;
@@ -16,6 +17,11 @@
   width: 1.5px;
   background: currentColor;
 }
+
+/* The button `Share position` (D168): a share icon of thin square lines
+   in the colour of the text. */
+.share { display: inline-flex; align-items: center; gap: 7px; }
+.share-icon { flex-shrink: 0; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; }
 
 /* The path: each item but the open part becomes narrower when the path
    is too long; the open part is never cut. */
@@ -141,6 +147,7 @@
 .tip strong { color: var(--text); }
 .tip-command { display: block; margin: 2px 0 6px; overflow-wrap: anywhere; color: var(--text); }
 .tip-command:last-child { margin-bottom: 0; }
+.tip-line { margin-top: 6px; }
 
 /* The live region: read, not seen. */
 .live {

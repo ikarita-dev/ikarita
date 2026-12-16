@@ -236,7 +236,7 @@ function startMap(data) {
 
   startTabs((view) => go({ ...state, view }));
   startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
-  startCopy(byId('copy'), byId('tip'), data.mode, () => canonical(state, data.homeOpen));
+  startCopy(byId('share'), byId('tip'), data.mode, () => canonical(state, data.homeOpen));
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — coverage of the decisions"
 description: "Gives, for each decision D1 to D160, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
 ---
 
 This file is the last file of the spec (D105). It gives one row for each
@@ -108,7 +108,7 @@ reviewer see that no decision is missing.
 | D78 | A relation to a part of a different reader | [03a](/spec/03a-reader-boundary.md): The boundary; [07e](/spec/07e-core-join.md): the whole file; [06b](/spec/06b-wrangler-stores.md): Shared names |
 | D79 | Patterns are small units with examples | [03c](/spec/03c-patterns.md): Patterns; [04d](/spec/04d-rust-patterns.md): Entry points and pages; [05c](/spec/05c-go-patterns.md): Rules for each Go pattern |
 | D80 | A shared link opens a fixed snapshot | [14a](/spec/14a-sharing.md): The two ways to share, The snapshot; [13b](/spec/13b-description-age.md): What a snapshot holds of the change view; after v0: [17](/spec/17-after-v0.md): Sharing |
-| D81 | The position is in the link | [12f](/spec/12f-page-position-keys.md): The position, The address and the history, Copy position; [10a](/spec/10a-commands.md): The position text |
+| D81 | The position is in the link | [12f](/spec/12f-page-position-keys.md): The position, The address and the history, Share position; [10a](/spec/10a-commands.md): The position text |
 | D82 | Two ways to share: the file and the link | [14a](/spec/14a-sharing.md): The two ways to share; [10c](/spec/10c-commands-open-skill.md): ikarita open (`--out`) |
 | D83 | The share service cannot read the map | [14d](/spec/14d-share-lock.md): The lock; [14a](/spec/14a-sharing.md): The link; [14b](/spec/14b-share-service.md): The stored object; [14f](/spec/14f-share-service-safety.md): What an operator can and cannot see |
 | D84 | `share` sends only data; views of each version | [14b](/spec/14b-share-service.md): The views; [14c](/spec/14c-share-commands.md): ikarita share; [16a](/spec/16a-repository.md): The view |

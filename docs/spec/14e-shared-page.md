@@ -1,15 +1,15 @@
 ---
 type: Spec
 title: "ikarita v0 spec — sharing: the shared page"
-description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Copy position in a shared page, the safety rules of the view and the headers, and the home page and error pages of the share service."
+description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the home page and error pages of the share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-16T15:09:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
 link to the map, each message when it cannot open the map, the line that
-says what the page is (D89), "Copy position" in a shared page, the safety
+says what the page is (D89), "Share position" in a shared page, the safety
 rules of the view and the headers of each page, and the home page and the
 error pages of the share service (D103).
 
@@ -98,9 +98,9 @@ Shared snapshot · commit 3f2a9c1, with changes that are not committed · made 2
   the stop date:
   `Snapshot · commit 3f2a9c1 · made 2026-12-13 08:15 UTC`.
 
-# Copy position
+# Share position
 
-In a shared page, "Copy position" copies the full link: the address of
+In a shared page, "Share position" copies the full link: the address of
 the page with `#k=<key>&<position>`. The tip says
 `Link copied. Each person who has this link can open the map.` In the
 other modes, see [The position](/spec/12f-page-position-keys.md).
@@ -226,7 +226,7 @@ links to `/`. In the view of a share, "ikarita" goes home in the map
    `require-trusted-types-for` reports none in Chrome.
 4. The headers of each route, and no `Set-Cookie` and no request to a
    third party (the test records each request of the browser).
-5. "Copy position" in a shared page copies the full link, with the key.
+5. "Share position" in a shared page copies the full link, with the key.
 
 # Decisions covered
 
@@ -234,11 +234,12 @@ links to `/`. In the view of a share, "ikarita" goes home in the map
 | --- | --- |
 | D64 | The pages of the service |
 | D80, D89 | The line of a shared page |
-| D81 | What the browser does (6); Copy position |
+| D81 | What the browser does (6); Share position |
 | D83 | What the browser does |
 | D84 | What the browser does; Safety |
 | D103, D104 | The messages; The pages of the service |
 | D144 | The pages of the service |
+| D168 | Share position |
 
 # Related
 

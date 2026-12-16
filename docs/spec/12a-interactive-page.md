@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T18:55:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -93,9 +93,9 @@ data is read.
 The page has one mode, the value `mode` of the snapshot
 ([Sharing](/spec/14a-sharing.md)):
 
-| Mode | The page | Start position | "Copy position" copies | Line of a snapshot |
+| Mode | The page | Start position | "Share position" copies | Line of a snapshot |
 | --- | --- | --- | --- | --- |
-| `local` | of `ikarita open`, in the cache folder of the developer | the address after `#`, else `start` ([The position](/spec/12f-page-position-keys.md)) | the position text | none |
+| `local` | of `ikarita open`, in the cache folder of the developer | the address after `#`, else `start` ([The position](/spec/12f-page-position-keys.md)) | the position text; the tip gives the command `ikarita share` that makes a link (D168) | none |
 | `file` | of `ikarita open --out` (D82) | the same as `local` | the complete address of the page | yes, with no stop date |
 | `shared` | the view of the share service (D84) | the address only | the complete link, with the key | yes |
 
@@ -196,7 +196,7 @@ From the left to the right (D103):
 | 2 | the button of the tree | an icon and `Parts` | a tool button (below); the icon: a rectangle 13 × 11 px with a 1.5 px border in the colour of the text, and a vertical line 1.5 px at 3 px from its left side |
 | 3 | the path | the names of the open part and its parents | it takes the free width; see [The tree and the path](/spec/12d-page-tree-path.md) |
 | 4 | the view tabs | `Structure`, `Change`, `Impact` | one segment (below) |
-| 5 | the copy of the position | `Copy position` | a tool button; see [The position](/spec/12f-page-position-keys.md) |
+| 5 | the share of the position | a share icon and `Share position` | a tool button; the icon and the rest: see [The position](/spec/12f-page-position-keys.md) (D168) |
 | 6 | the switch of the ground | `ink`, `paper` | one segment, light (below) |
 
 - The name "ikarita" is always at the left end and the switch of the
@@ -205,9 +205,9 @@ From the left to the right (D103):
   D109, D147). Its `href` is `#`, and the script handles the click.
 - The tooltips (`title`) of the controls: `Parts`: `Show or hide the
   tree of parts`; `Structure`: `What the architecture is now`; `Change`:
-  `What changed`; `Impact`: `What a part uses and what uses it`; `Copy
-  position`: `Copy the position: the view, the open part and the selected
-  part`; the switch: `The colours of the page`.
+  `What changed`; `Impact`: `What a part uses and what uses it`; `Share
+  position`: `Share this position: the view, the open part and the
+  selected part`; the switch: `The colours of the page`.
 - A **tool button**: a 1 px border `--line-bright`, background `--panel`,
   padding 5 px 10 px, 600 13px, `--soft`. Under the pointer: border
   `--quiet`, background `--panel-3`, text `--text`. The button of the tree
@@ -333,6 +333,7 @@ speed of the page are in [The tests](/spec/12g-page-grounds-tests.md).
 | D107 | A narrow window |
 | D108 | What the page is |
 | D147 | The bar (the tooltip of the name); The size of the picture |
+| D168 | The three modes; The bar (`Share position`) |
 
 # Related
 

@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the interactive page: the position and the keys"
-description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Copy position, and the keys and the rules of accessibility."
+description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T20:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -153,22 +153,27 @@ both `popstate` and `hashchange`; when the address already has the
 canonical text of what the page shows, the page reads nothing again, so
 the notice of the first event stays.
 
-# Copy position
+# Share position
 
-The button `Copy position` (D81) is in the bar of each page. In the mode
-`local`:
+The button `Share position` (D81, D168) is in the bar of each page. It has
+a share icon at the left of its words: an inline SVG of 13 × 13 px, a tray
+open at the top with an arrow up out of it, 1.5 px lines with square ends
+in the colour of the text, no fill, hidden from assistive technology; a
+gap of 7 px. Its tooltip is `Share this position: the view, the open part
+and the selected part`. In the mode `local`:
 
 - It copies the canonical text of the position with
   `navigator.clipboard.writeText`. At home, where the text is empty, it
   copies `view=structure`, which is the same position.
-- Then it shows the tip under the bar: `Position copied.` (bold), then
-  `To share this place:` and `ikarita share '<text>'`, then
-  `To open this place again:` and `ikarita open '<text>'`, each command
-  in the code style on its own line. The single quotes keep the `&` from
-  the shell.
+- Then it shows the tip under the bar: `Position copied.` (bold) and
+  `This is not a link: only this position is copied.`, then on a new line
+  `To send a link, run:` and the command `ikarita share '<text>'` in the
+  code style on its own line. At home the command is `ikarita share`, with
+  no position. The single quotes keep the `&` from the shell.
 - When the browser does not copy (no clipboard, or a refusal), the tip
   says `The browser did not copy the position. Copy it from here.`, then
-  the same lines.
+  the text that it copies (`view=structure` at home) in the code style,
+  then the same two lines.
 
 In the mode `shared`, the same button copies the complete link: the
 address of the page, with the key and the position, and the tip has the
@@ -176,8 +181,9 @@ words of [Sharing: the shared page](/spec/14e-shared-page.md). In the
 mode `file`, it copies the complete address of the page: the address
 without its part after `#`, then `#` and the canonical text; the tip is
 `Link copied. Each person who can open this page opens it at this
-position.`, its first two words in bold. In both modes, when the browser does not copy, the tip says
-`The browser did not copy the link. Copy it from here.` and the address.
+position.`, its first two words in bold. In both modes, when the browser
+does not copy, the tip says `The browser did not copy the link. Copy it
+from here.` and the address.
 
 # The keys
 
@@ -192,7 +198,7 @@ position.`, its first two words in bold. In both modes, when the browser does no
 - Escape does nothing when no step applies, and when an element of the
   page already handled the key.
 - The order of Tab: the bar (the name, `Parts`, the items of the path, the
-  three view tabs, `Copy position`, `ink`, `paper`); the tree (one stop);
+  three view tabs, `Share position`, `ink`, `paper`); the tree (one stop);
   the boxes of the map, row by row from the left; `Legend`; `−`, `+`,
   `Fit`; the legend panel when it shows; the card when it shows. The
   button `<n> inside ›` of a box and the SVG of the map are not stops
@@ -239,11 +245,12 @@ position.`, its first two words in bold. In both modes, when the browser does no
 | Decision | Where in this file |
 | --- | --- |
 | D80 | From a position to what the page shows |
-| D81 | The position; Home and the start; Copy position |
+| D81 | The position; Home and the start; Share position |
 | D94 | The keys (Escape) |
 | D99 | Accessibility |
 | D102 | The keys (Escape) |
 | D104, D109 | Home and the start; The text |
+| D168 | Share position |
 
 # Related
 

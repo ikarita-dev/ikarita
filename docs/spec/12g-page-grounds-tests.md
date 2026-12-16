@@ -254,6 +254,10 @@ and view. For each combination it checks:
   and on a folder row, the keys on a folder row, the dashed line on a
   closed folder, a removed part in its folder and the mark of a closed
   folder in the change view and in the impact view.
+- Share position (D168): in the mode `local` the copied text and the tip
+  (`ikarita share` at home, `ikarita share '<text>'` elsewhere), when the
+  browser copies and when it refuses; in the modes `file` and `shared`
+  the link.
 - The history: open a level, select two parts, change the view; then Back
   goes to the view before, then to the level before.
 - The links to the code: each form of `origin` and the result (accepted,
@@ -307,6 +311,7 @@ the test waits 110 ms after each change.
 | D107 | The look (the font file) |
 | D162 | The size and the speed (the limits of the page and of the script) |
 | D167 | Other tests of the page (the rows of the tree) |
+| D168 | Other tests of the page (Share position) |
 
 # Related
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:55:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -284,7 +284,7 @@ Examples:
 
 `open [position]` and `share [position]` take the position text of
 [The position](/spec/12f-page-position-keys.md) (D81): the text that
-"Copy position" copies, for example
+"Share position" copies in a local page (D168), for example
 `view=impact&open=crate:shop-api&sel=module:shop-api::auth`. A person
 puts it in single quotes, because of `&`.
 
@@ -353,6 +353,7 @@ No command leaves a partial map (D59):
 | D68, D73 | Exit codes (D73: `hook`) |
 | D68, D70, D87, D121 | Configuration and input (the hooks, the repair of the setup; CI; `IKARITA_SHARE_SERVICE`) |
 | D81 | The position text |
+| D168 | The position text (the word `Share position`) |
 
 # Related
 

@@ -108,6 +108,6 @@ test('Tab goes through the bar, the tree, the boxes and the size controls in ord
     }));
   }
   const boxes = await page.locator('#map .box').evaluateAll((nodes) => nodes.map((node) => `box ${node.dataset.part}`));
-  expect(stops).toEqual(['home', 'parts', 'Structure', 'Change', 'Impact', 'copy', 'ink', 'paper', 'tree', ...boxes, 'Legend', 'smaller', 'larger', 'fit'].slice(0, 22));
+  expect(stops).toEqual(['home', 'parts', 'Structure', 'Change', 'Impact', 'share', 'ink', 'paper', 'tree', ...boxes, 'Legend', 'smaller', 'larger', 'fit'].slice(0, 22));
   expect(await watched.all()).toEqual([]);
 });

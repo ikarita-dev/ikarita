@@ -2,7 +2,7 @@
 // share service (`wrangler dev`), in Chromium, Firefox and WebKit: a link
 // opens at its position, the line with the dates of the answer, each
 // message, the HTML of a snapshot drawn as text, the content policy, the
-// headers and the requests of each page, and Copy position.
+// headers and the requests of each page, and Share position.
 
 const fs = require('node:fs');
 const { test, expect } = require('@playwright/test');
@@ -130,7 +130,7 @@ test('the link that share printed opens at its position, with the dates of the a
 });
 
 for (const works of [true, false]) {
-  test(`Copy position in a shared page ${works ? 'copies the full link' : 'shows it when the browser refuses'}`, async ({ page }) => {
+  test(`Share position in a shared page ${works ? 'copies the full link' : 'shows it when the browser refuses'}`, async ({ page }) => {
     const problems = await watch(page);
     await page.addInitScript((ok) => {
       const writeText = (text) => {
@@ -141,7 +141,7 @@ for (const works of [true, false]) {
     }, works);
     const full = link('fleet', `k=${share('fleet').key}&view=change`);
     await openMap(page, full);
-    await page.click('#copy');
+    await page.click('#share');
     expect(await page.evaluate(() => window.__copied)).toBe(full);
     if (works) await expect(page.locator('#tip')).toHaveText('Link copied. Each person who has this link can open the map.');
     else await expect(page.locator('#tip')).toHaveText(`The browser did not copy the link. Copy it from here.${full}`);
