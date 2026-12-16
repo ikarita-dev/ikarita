@@ -35,8 +35,14 @@ pub(crate) fn go_file_bytes(
         return Ok(None);
     }
     let bytes = std::fs::read(&full).map_err(failed)?;
+    Ok(within_tokens(bytes))
+}
+
+/// The bytes of a Go file and the count of its tokens, or `None` when it
+/// has more than `tokens::TOKENS` tokens.
+fn within_tokens(bytes: Vec<u8>) -> Option<(Vec<u8>, usize)> {
     let count = crate::tokens::count(&bytes);
-    Ok((count <= crate::tokens::TOKENS).then_some((bytes, count)))
+    (count <= crate::tokens::TOKENS).then_some((bytes, count))
 }
 
 /// A Go package that is a part, with the files that give facts from

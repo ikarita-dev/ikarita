@@ -95,3 +95,21 @@ opt-level = 3
 
 [profile.dev.package.ikarita-reader-rust]
 opt-level = 3
+
+# The Go reader parses with tree-sitter, whose parser and grammar are C
+# code that `cc` builds with the opt-level of the package. Unoptimized,
+# a parse of a large file in the tests takes several times longer than
+# in the release build, and on a slow runner it can pass the time limit
+# of the parse child (D163, D200). The debug build (and the tests)
+# optimize tree-sitter, its grammar of Go and the reader.
+[profile.dev.package.tree-sitter]
+opt-level = 3
+
+[profile.dev.package.tree-sitter-go]
+opt-level = 3
+
+[profile.dev.package.tree-sitter-language]
+opt-level = 3
+
+[profile.dev.package.ikarita-reader-go]
+opt-level = 3

@@ -2,7 +2,7 @@ use ikarita_model::{Folder, Kind, PartFact, Place, StableName, Text};
 
 use std::path::PathBuf;
 
-use super::{Files, ReadPackage, module_part, package_doc};
+use super::{Files, LIMIT, ReadPackage, module_part, package_doc, within_tokens};
 use crate::doc::FileDoc;
 use crate::modules::Module;
 use crate::parse::GoFile;
@@ -174,4 +174,29 @@ fn a_file_that_a_limit_refuses_is_not_a_broken_file() {
     files.add(&mut parser, "a", "a/broken.go", read, PathBuf::new());
     assert_eq!(files.refused, ["a/big.go"]);
     assert_eq!(files.broken, ["a/broken.go"]);
+}
+
+/// A Go file of short tokens with `count` tokens: 10 tokens around
+/// `1,` pairs, and a `;` when `count` is odd.
+fn go_tokens(count: usize) -> String {
+    let pairs = "1,".repeat((count - 10) / 2);
+    let end = if count % 2 == 1 { ";" } else { "" };
+    format!("package g\n\nvar x = []int{{{pairs}}}\n{end}")
+}
+
+#[test]
+fn a_file_of_the_most_tokens_is_read_and_one_more_token_is_refused() {
+    // The edge of the limit with no parse, so no time limit of a parse
+    // child is involved: the test of the commands parses a file well
+    // under the limit and refuses one well over it (05a).
+    for (count, read) in [
+        (crate::tokens::TOKENS, true),
+        (crate::tokens::TOKENS + 1, false),
+    ] {
+        let text = go_tokens(count);
+        assert_eq!(crate::tokens::count(text.as_bytes()), count);
+        assert!((text.len() as u64) < LIMIT);
+        let got = within_tokens(text.into_bytes()).map(|(_, tokens)| tokens);
+        assert_eq!(got, read.then_some(count), "{count}");
+    }
 }

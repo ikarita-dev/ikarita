@@ -73,11 +73,14 @@ jobs:
           if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
             sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           fi
-      # The test of the real pre-commit framework (16b); on the other
-      # runners it returns with a note.
+      # The tests of the real pre-commit framework and the real lefthook
+      # (16b, D200); on the other runners they return with a note.
       - name: Install the pre-commit framework 4.7.0
         if: matrix.runner == 'ubuntu-24.04'
         run: pipx install pre-commit==4.7.0
+      - name: Install lefthook 2.3.3
+        if: matrix.runner == 'ubuntu-24.04'
+        run: pipx install lefthook==2.3.3
       - run: cargo test --locked
 
   # The tests of the commands with the oldest git that the tool supports
