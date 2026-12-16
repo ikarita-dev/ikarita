@@ -49,3 +49,109 @@ test('the fit of the structure view and the impact view leaves no band for the p
   expect(await boxPlace(page, 'crate:shop-api')).toBe(place);
   expect(await watched.all()).toEqual([]);
 });
+
+// While the picture is at the size and place of an automatic fit, a change
+// of the view fits again for the new view; after the reader moved or sized
+// it, nothing moves; `Fit` makes it automatic again (12b, "The fit"; D171).
+
+const viewBox = (page) => page.locator('#map').getAttribute('viewBox');
+// The place of a box in the window, rounded to 0.1 px, and the scale.
+// It waits two frames: the stage follows a new note in the next frame.
+const screenPlace = (page) => page.evaluate(() => new Promise((resolve) => {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const matrix = document.querySelector('#map .box[data-part="crate:shop-api"]').getScreenCTM();
+    resolve({ x: Math.round(matrix.e * 10) / 10, y: Math.round(matrix.f * 10) / 10, percent: document.getElementById('percent').textContent });
+  }));
+}));
+const expectSame = (now, before, label) => {
+  expect(now.percent, label).toBe(before.percent);
+  expect(Math.abs(now.x - before.x), label).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(now.y - before.y), label).toBeLessThanOrEqual(0.5);
+};
+const tab = (page, view) => page.click(`#views [data-view="${view}"]`);
+// Each box that shows is in the stage, above the line of facts.
+async function allShown(page) {
+  const { below, right, left } = await gaps(page);
+  return below >= 0 && right >= 0 && left >= 0;
+}
+
+test('a change of the view fits again while the picture is at its automatic fit, in both directions', async ({ page }) => {
+  const file = pages().shop;
+  const watched = await watch(page, file);
+  await page.setViewportSize({ width: 1100, height: 600 });
+  await open(page, file, '');
+  const structure = await viewBox(page);
+  await tab(page, 'change');
+  await expect(page.locator('#map .box[data-part="crate:shop-legacy-export"]')).toHaveCount(1);
+  expect(await allShown(page)).toBe(true);
+  expect((await gaps(page)).below).toBeLessThan(50);
+  await tab(page, 'structure');
+  expect(await viewBox(page)).toBe(structure);
+  await tab(page, 'impact');
+  expect(await viewBox(page)).toBe(structure);
+  expect(await watched.all()).toEqual([]);
+});
+
+test('after the reader moved or sized the picture, a change of the view and a new size of the window move nothing; Fit makes it automatic again', async ({ page }) => {
+  const file = pages().shop;
+  const watched = await watch(page, file);
+  await page.setViewportSize({ width: 1100, height: 600 });
+  await open(page, file, '');
+  for (const action of ['wheel', 'button', 'drag']) {
+    await page.click('#fit');
+    if (action === 'wheel') {
+      await page.mouse.move(500, 520);
+      await page.mouse.wheel(0, 60);
+    } else if (action === 'button') {
+      await page.click('#smaller');
+    } else {
+      await page.mouse.move(500, 520);
+      await page.mouse.down();
+      await page.mouse.move(540, 500, { steps: 4 });
+      await page.mouse.up();
+    }
+    // The note of the change view changes the stage, not the place of a
+    // box in the window, nor the scale.
+    const moved = await screenPlace(page);
+    await tab(page, 'change');
+    expectSame(await screenPlace(page), moved, action);
+    await tab(page, 'structure');
+    expectSame(await screenPlace(page), moved, action);
+  }
+  // A new size of the window keeps the scale and the place of the reader.
+  const percent = await page.locator('#percent').textContent();
+  await page.setViewportSize({ width: 1200, height: 640 });
+  await page.evaluate(() => new Promise((resolve) => { requestAnimationFrame(() => requestAnimationFrame(resolve)); }));
+  expect(await page.locator('#percent').textContent()).toBe(percent);
+  // Fit: automatic again.
+  await page.click('#fit');
+  await tab(page, 'change');
+  expect(await allShown(page)).toBe(true);
+  // At the automatic fit, a new size of the window fits again.
+  const fitted = await page.locator('#percent').textContent();
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await expect(page.locator('#percent')).not.toHaveText(fitted);
+  expect(await allShown(page)).toBe(true);
+  expect(await watched.all()).toEqual([]);
+});
+
+test('a start in the change view with a selected part fits and shows the box; a change of the view fits again and shows it at the left of the card', async ({ page }) => {
+  const file = pages().shop;
+  const watched = await watch(page, file);
+  await page.setViewportSize({ width: 1100, height: 600 });
+  await open(page, file, 'view=change&sel=crate:shop-legacy-export');
+  const box = page.locator('#map .box[data-part="crate:shop-legacy-export"] .shape');
+  const cardLeft = async () => (await page.locator('.card').boundingBox()).x;
+  const facts = async () => (await page.locator('#facts').boundingBox()).y;
+  let place = await box.boundingBox();
+  expect(place.x + place.width).toBeLessThanOrEqual(await cardLeft());
+  expect(place.y + place.height).toBeLessThanOrEqual(await facts());
+  // The selected part of now stays selected in the other view.
+  await page.locator('#map .box[data-part="crate:shop-cli"] .shape').click({ position: { x: 40, y: 20 } });
+  await tab(page, 'impact');
+  await expect(page.locator('#map .box.selected')).toHaveAttribute('data-part', 'crate:shop-cli');
+  place = await page.locator('#map .box[data-part="crate:shop-cli"] .shape').boundingBox();
+  expect(place.x + place.width).toBeLessThanOrEqual(await cardLeft());
+  expect(place.y).toBeGreaterThanOrEqual((await page.locator('#stage').boundingBox()).y);
+  expect(await watched.all()).toEqual([]);
+});

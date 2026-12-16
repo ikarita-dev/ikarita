@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:30:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -270,12 +270,24 @@ and view. For each combination it checks:
   prevented and does not scroll the page around it; a click in the tree,
   a click in the page around the frame, and Escape after its other steps
   make it not active. In the top window the wheel moves the picture at
-  once, with no border.
+  once, with no border. With a touch screen (pointer events of the type
+  `touch`): in the frame a move of one finger does not change the
+  `viewBox`, the map does not become active, and a tap selects a box; in
+  the top window a move of one finger changes the `viewBox`.
 - The fit (D171): on the page of `example-shop` with its removed part, in
   a window of 1600 × 640, after `Fit` the space between the lowest box and
   the line of facts is less than 50 px in the structure view and the
   impact view (it was 153 px), and also in the change view, which shows
-  the removed part; a box keeps its place in the picture.
+  the removed part; a box keeps its place in the picture. In a window of
+  1100 × 600: at the automatic fit, a switch to the change view fits
+  again and shows each box, and back to the structure view and to the
+  impact view gives the first `viewBox`; after a wheel, `−` or a move with
+  the pointer, a switch of the view keeps the scale and the place of a
+  box in the window (0.5 px), and so does a new size of the window; after
+  `Fit`, a new size of the window fits again. A start with `view=change`
+  and a selected removed part shows the box at the left of the card and
+  above the line of facts; after a selection and a switch to the impact
+  view, the selected box is still at the left of the card.
 - Share position (D168): in the mode `local` the copied text and the tip
   (`ikarita share` at home, `ikarita share '<text>'` elsewhere), when the
   browser copies and when it refuses; in the modes `file` and `shared`
