@@ -8,8 +8,10 @@
 //!   writes into the repository). It refuses each version that is not the
 //!   version of this build: the view of an older version is never changed.
 //! - `cargo xtask view --check <version>` fails when the files of
-//!   `share-service/assets/v/<version>/` are not the bytes that the view
-//!   crate makes (the job `view`).
+//!   `share-service/assets/v/<version>/` and of `share-service/assets/site/`
+//!   are not exactly the files and the bytes that the task writes: a
+//!   missing file, other bytes, or an extra file (the job `view` and the
+//!   job `prepare` of the release).
 
 #[cfg(test)]
 mod tests;
@@ -108,34 +110,55 @@ pub fn write(root: &Path, version: &str, out: Option<&Path>) -> Result<Vec<Strin
     Ok(Vec::new())
 }
 
-/// Checks that the folder of the view of `version` has exactly the files
-/// and the bytes that this build makes.
+/// Checks that the folder of the view of `version` and the folder `site/`
+/// have exactly the files and the bytes that this build makes from the
+/// view crate and from the sources of `share-service/site/`.
 pub fn check(root: &Path, version: &str) -> Result<Vec<String>, Error> {
     if version != VERSION {
         return Ok(vec![other_version(version)]);
     }
-    let folder = root.join(ASSETS).join("v").join(version);
+    let view = format!("v/{version}");
+    let mut findings = compare(root, (&view, "the view"), &view_files(version))?;
+    findings.extend(compare(
+        root,
+        ("site", "the site"),
+        &site_files(root, version)?,
+    )?);
+    Ok(findings)
+}
+
+/// The findings of one folder under the assets, with the words of what it
+/// holds: each expected file that is missing or does not have its bytes,
+/// and each other file in the folder. A missing folder gives the findings
+/// of its missing files, not an error.
+fn compare(
+    root: &Path,
+    (folder, words): (&str, &str),
+    expected: &[(String, String)],
+) -> Result<Vec<String>, Error> {
     let mut findings = Vec::new();
-    let expected = view_files(version);
-    for (path, text) in &expected {
-        let file = root.join(ASSETS).join(path);
-        match fs::read(&file) {
+    for (path, text) in expected {
+        match fs::read(root.join(ASSETS).join(path)) {
             Ok(bytes) if bytes == text.as_bytes() => {}
             Ok(_) => findings.push(format!(
-                "{ASSETS}/{path}: not the bytes of the view of this build"
+                "{ASSETS}/{path}: not the bytes of {words} of this build"
             )),
             Err(_) => findings.push(format!("{ASSETS}/{path}: missing")),
         }
     }
-    let entries = fs::read_dir(&folder).map_err(|source| Error::Read {
-        path: folder.clone(),
-        source,
-    })?;
-    for entry in entries.flatten() {
-        let name = entry.file_name().to_string_lossy().into_owned();
-        if !service::VIEW_FILES.contains(&name.as_str()) {
-            findings.push(format!("{ASSETS}/v/{version}/{name}: not a file of a view"));
-        }
-    }
+    let full = root.join(ASSETS).join(folder);
+    let entries = match fs::read_dir(&full) {
+        Ok(entries) => entries,
+        Err(source) if source.kind() == std::io::ErrorKind::NotFound => return Ok(findings),
+        Err(source) => return Err(Error::Read { path: full, source }),
+    };
+    let mut extra: Vec<String> = entries
+        .flatten()
+        .map(|entry| format!("{folder}/{}", entry.file_name().to_string_lossy()))
+        .filter(|path| !expected.iter().any(|(known, _)| known == path))
+        .map(|path| format!("{ASSETS}/{path}: not a file of {words}"))
+        .collect();
+    extra.sort();
+    findings.extend(extra);
     Ok(findings)
 }
