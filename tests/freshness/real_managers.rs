@@ -1,5 +1,6 @@
-//! The text of `hooks-missing` in the real hook managers (11b, 16b): what
-//! the tool prints is added as the person adds it, then a commit, a
+//! The text of `hook-line-needed` in the real hook managers (11b, 16b,
+//! D188): `map` prints the one short line `hooks-missing`, what
+//! `ikarita hooks` prints is added as the person adds it, then a commit, a
 //! commit with no `ikarita` on the `PATH` and a true merge run through the
 //! real pre-commit framework and the real lefthook. Each commit and merge
 //! passes (D73), and each commit has the right map. A test returns with a
@@ -8,6 +9,7 @@
 
 use crate::harness::{note, path_without_tool};
 
+use super::shared::SHORT_LINES;
 use super::support::Fresh;
 
 const EVENTS: [&str; 4] = [
@@ -34,9 +36,18 @@ fn run(fresh: &Fresh, program: &str, args: &[&str]) {
     assert!(output.status.success(), "{program} {args:?}: {output:?}");
 }
 
-/// The texts that `map` asks to add to the file, one for each event, in
-/// the order of the events: the part of each warning after `<file>: `.
-fn asked(stderr: &str, file: &str) -> Vec<String> {
+/// The texts that `ikarita hooks` asks to add to the file, one for each
+/// event, in the order of the events, as a person gets them (D188):
+/// `map` prints only the one short line `hooks-missing`, and `hooks`
+/// gives the part of each warning `hook-line-needed` after `<file>: `.
+fn asked(fresh: &Fresh, file: &str) -> Vec<String> {
+    let ran = fresh.tool(&["map"]);
+    assert_eq!(ran.code, Some(0), "{ran:?}");
+    assert_eq!(ran.stderr.matches(SHORT_LINES).count(), 1, "{ran:?}");
+    assert!(!ran.stderr.contains("ikarita: the git hook "), "{ran:?}");
+    let ran = fresh.tool(&["hooks"]);
+    assert_eq!(ran.code, Some(1), "{ran:?}");
+    let stderr = ran.stderr;
     let texts: Vec<String> = stderr
         .lines()
         .filter(|line| line.starts_with("ikarita: the git hook "))
@@ -49,6 +60,17 @@ fn asked(stderr: &str, file: &str) -> Vec<String> {
         .collect();
     assert_eq!(texts.len(), 4, "{stderr}");
     texts
+}
+
+/// After the person adds the texts: `hooks` asks for nothing more, and
+/// `map` and `check` print no line about the hooks.
+fn nothing_asked(fresh: &Fresh) {
+    let ran = fresh.tool(&["hooks"]);
+    assert_eq!(ran.code, Some(0), "{ran:?}");
+    for command in ["map", "check"] {
+        let ran = fresh.tool(&[command]);
+        assert!(!ran.stderr.contains("does not run"), "{ran:?}");
+    }
 }
 
 /// A commit, a commit with no `ikarita` on the `PATH`, and a true merge,
@@ -103,9 +125,7 @@ fn the_item_runs_in_the_real_pre_commit_framework() {
         "default_install_hook_types: [pre-commit, pre-merge-commit, post-commit, post-merge]\n";
     fresh.repo.write(file, &format!("{types}repos: []\n"));
     run(&fresh, "pre-commit", &["install"]);
-    let ran = fresh.tool(&["map"]);
-    assert_eq!(ran.code, Some(0), "{ran:?}");
-    let items = asked(&ran.stderr, file);
+    let items = asked(&fresh, file);
     for (item, event) in items.iter().zip(EVENTS) {
         assert!(item.contains(&format!("stages: [{event}]")), "{item}");
     }
@@ -114,7 +134,7 @@ fn the_item_runs_in_the_real_pre_commit_framework() {
         .write(file, &format!("{types}repos:\n{}\n", items.join("\n")));
     fresh.commit("map");
     assert!(fresh.right("HEAD"));
-    assert!(!fresh.tool(&["check"]).stderr.contains("does not run"));
+    nothing_asked(&fresh);
     commits_and_merges(&fresh);
 }
 
@@ -140,13 +160,11 @@ fn the_line_runs_in_real_lefthook() {
     };
     fresh.repo.write(file, &config(&[]));
     run(&fresh, "lefthook", &["install"]);
-    let ran = fresh.tool(&["map"]);
-    assert_eq!(ran.code, Some(0), "{ran:?}");
-    let lines = asked(&ran.stderr, file);
+    let lines = asked(&fresh, file);
     fresh.repo.write(file, &config(&lines));
     fresh.commit("map");
     assert!(fresh.right("HEAD"));
-    assert!(!fresh.tool(&["check"]).stderr.contains("does not run"));
+    nothing_asked(&fresh);
     assert!(fresh.root().join(".git/hooks/post-merge").is_file());
     commits_and_merges(&fresh);
 }
