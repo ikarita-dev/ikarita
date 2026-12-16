@@ -112,10 +112,28 @@ function fullAddress(text) {
   return `${window.location.href.split('#')[0]}#${addressOf(text)}`;
 }
 
+// True when the page is in a frame (12b, "The map in a frame"). The
+// comparison of the two windows is allowed also with a frame of another
+// origin; the `try` keeps the page safe if a browser refuses it.
+function inFrame() {
+  try {
+    return window.self !== window.top;
+  } catch (error) {
+    return true;
+  }
+}
+
 // Writes the canonical text: a new entry of the history, or the same
-// entry; nothing when the address has it (12f).
+// entry; nothing when the address has it (12f). In a frame the address of
+// home has no `#`: Chromium and WebKit scroll the page around the frame to
+// it when the address gets an empty fragment (D169).
 function writeAddress(text, push) {
   const href = window.location.href;
+  const write = (address) => window.history[push ? 'pushState' : 'replaceState'](null, '', address);
+  if (addressOf(text) === '' && inFrame()) {
+    if (href.includes('#')) write(href.split('#')[0]);
+    return;
+  }
   if (href.includes('#') && href.slice(href.indexOf('#') + 1) === addressOf(text)) return;
-  window.history[push ? 'pushState' : 'replaceState'](null, '', fullAddress(text));
+  write(fullAddress(text));
 }

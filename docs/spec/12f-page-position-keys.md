@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the position and the keys"
 description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:05:00+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -139,6 +139,17 @@ in a shared page, `k=<key>`, then `&` when the position is not empty, then
 the canonical text. So the address of home in a local page ends with `#`,
 and a reload shows home and not the start position.
 
+In a frame (the page is not the top window), the address of home has no
+`#`: the page writes the address of the page without its part after `#`
+(D169). The reason: when a page in a frame of the same origin writes an
+address with an empty fragment (`…#`), Chromium and WebKit scroll the page
+around the frame to the frame, also with `history.replaceState`; a
+fragment that is not empty does not do it. So a reload or Back to home in
+a frame with a start position that is not home shows the start position;
+the view of the share service always has `k=<key>` after `#`, so it does
+not change. The test of the frame checks that the page around the frame
+does not scroll (12g).
+
 | Action | History of the browser |
 | --- | --- |
 | an action that changes `view` or `open` (a view tab, Open, a level of the path, the tree, Escape up one level, home, a link of the card to a part on a different level) | a new entry (`history.pushState`) |
@@ -251,6 +262,7 @@ from here.` and the address.
 | D102 | The keys (Escape) |
 | D104, D109 | Home and the start; The text |
 | D168 | Share position |
+| D169 | The address and the history (home in a frame) |
 
 # Related
 

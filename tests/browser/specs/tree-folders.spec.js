@@ -152,3 +152,18 @@ test('the packages of a Go module follow their folders, with names that do not r
   await expect(row(page, '')).toHaveClass(/open/);
   expect(await watched.all()).toEqual([]);
 });
+
+test('the row of the selected part scrolls into the aside, and only the aside scrolls', async ({ page }) => {
+  const file = pages().shop;
+  const watched = await watch(page, file);
+  await page.setViewportSize({ width: 1440, height: 320 });
+  await open(page, file, '');
+  await goTo(page, 'sel=d1:shop-production');
+  const area = await page.locator('#aside').boundingBox();
+  const box = await row(page, 'd1:shop-production').boundingBox();
+  expect(box.y).toBeGreaterThanOrEqual(area.y);
+  expect(box.y + box.height).toBeLessThanOrEqual(area.y + area.height + 0.5);
+  expect(await page.locator('#aside').evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => [window.scrollX, window.scrollY])).toEqual([0, 0]);
+  expect(await watched.all()).toEqual([]);
+});

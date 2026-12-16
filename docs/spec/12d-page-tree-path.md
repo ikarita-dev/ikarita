@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows, the folder rows, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:05:00+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -150,7 +150,9 @@ shelf
   row above the open part and above the selected part is expanded, also
   the folder rows, and the row of the selected part (else of the open
   part, else the repository) scrolls into the aside when it is not
-  visible.
+  visible. Only the aside scrolls, by the smallest amount: never the page
+  or a page around a frame (no `scrollIntoView`, which scrolls each
+  container and each frame above the row) (D169).
 - A click on the chevron expands or closes that row in the tree only. It
   changes no position.
 - The expanded rows are not part of the position and the browser does not
@@ -264,6 +266,7 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 | D81 | Expanded rows; The mark between the tree and the map; The button "Parts" |
 | D94 | The tree; The mark between the tree and the map; The path |
 | D167 | The tree; The folder of a part; The rows; Expanded rows; A click, a double click and the keys |
+| D169 | Expanded rows (only the aside scrolls) |
 | D102 | A click, a double click and the keys |
 | D107 | The rows (no search) |
 | D109 | A click, a double click and the keys; The path |

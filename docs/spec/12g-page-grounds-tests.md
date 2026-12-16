@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:05:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -254,6 +254,14 @@ and view. For each combination it checks:
   and on a folder row, the keys on a folder row, the dashed line on a
   closed folder, a removed part in its folder and the mark of a closed
   folder in the change view and in the impact view.
+- The map in a frame (D169): the browser of the test serves a page with
+  the map in a frame of the same origin, below the first screen; when the
+  map starts, opens a level and goes home, the page around it stays at
+  the scroll position 0, and the address of home in the frame has no `#`.
+  The spec turns off the offline mode (Firefox refuses a routed
+  navigation in it) and aborts each request that it does not serve. With
+  a short window, the row of the selected part scrolls into the aside,
+  and the page does not scroll.
 - Share position (D168): in the mode `local` the copied text and the tip
   (`ikarita share` at home, `ikarita share '<text>'` elsewhere), when the
   browser copies and when it refuses; in the modes `file` and `shared`
@@ -312,6 +320,7 @@ the test waits 110 ms after each change.
 | D162 | The size and the speed (the limits of the page and of the script) |
 | D167 | Other tests of the page (the rows of the tree) |
 | D168 | Other tests of the page (Share position) |
+| D169 | Other tests of the page (the map in a frame) |
 
 # Related
 

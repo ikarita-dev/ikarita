@@ -139,6 +139,15 @@ function makeTree(aside, world) {
     }
   }
 
+  // A row shows in the aside: only the aside scrolls, never the page or a
+  // page around a frame, as `scrollIntoView` would (D169).
+  function reveal(item) {
+    const area = aside.getBoundingClientRect();
+    const box = item.getBoundingClientRect();
+    if (box.top < area.top) aside.scrollTop -= Math.ceil(area.top - box.top);
+    else if (box.bottom > area.bottom) aside.scrollTop += Math.ceil(box.bottom - area.bottom);
+  }
+
   // A new position: the rows above the open and the selected part expand,
   // and the row of the selected part (else the open part, else the
   // repository) scrolls into the aside.
@@ -150,7 +159,7 @@ function makeTree(aside, world) {
       if (!tree.contains(document.activeElement)) focusKey = null;
     }
     render();
-    if (moved) rowOf([keyOf(state.sel), keyOf(state.open), ''].find((key) => key !== null && rowOf(key))).scrollIntoView({ block: 'nearest' });
+    if (moved) reveal(rowOf([keyOf(state.sel), keyOf(state.open), ''].find((key) => key !== null && rowOf(key))));
   }
 
   function toggle(key) {
