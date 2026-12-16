@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:07:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:10:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -271,6 +271,11 @@ and view. For each combination it checks:
   a click in the page around the frame, and Escape after its other steps
   make it not active. In the top window the wheel moves the picture at
   once, with no border.
+- The fit (D171): on the page of `example-shop` with its removed part, in
+  a window of 1600 × 640, after `Fit` the space between the lowest box and
+  the line of facts is less than 50 px in the structure view and the
+  impact view (it was 153 px), and also in the change view, which shows
+  the removed part; a box keeps its place in the picture.
 - Share position (D168): in the mode `local` the copied text and the tip
   (`ikarita share` at home, `ikarita share '<text>'` elsewhere), when the
   browser copies and when it refuses; in the modes `file` and `shared`
@@ -331,6 +336,7 @@ the test waits 110 ms after each change.
 | D168 | Other tests of the page (Share position) |
 | D169 | Other tests of the page (the map in a frame) |
 | D170 | Other tests of the page (the wheel of a map in a frame) |
+| D171 | Other tests of the page (the fit) |
 
 # Related
 

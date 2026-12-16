@@ -55,6 +55,31 @@ function frameOf(places, all) {
   return { x: frame.x, y: frame.y, width: frame.width, height: all ? frame.height : frame.heightNow };
 }
 
+// The size of the picture that a view fits (12b, "The fit"; D171): the
+// change view fits the whole picture; the structure view and the impact
+// view leave out the room at the right and at the bottom that only the
+// boxes of the change view and the frame of the change view take, so the
+// fit leaves no empty band. The places do not change (D38, D92).
+function pictureOf(places, all) {
+  if (all) return { width: places.width, height: places.height };
+  const extent = (only) => {
+    const rects = places.boxes.filter((place) => !only || !place.changeOnly);
+    if (places.openPart) rects.push(places.openPart);
+    const frame = frameOf(places, !only);
+    if (frame) rects.push(frame);
+    return {
+      right: Math.max(0, ...rects.map((rect) => rect.x + rect.width)),
+      bottom: Math.max(0, ...rects.map((rect) => rect.y + rect.height)),
+    };
+  };
+  const whole = extent(false);
+  const now = extent(true);
+  return {
+    width: places.width - Math.max(0, whole.right - now.right),
+    height: places.height - Math.max(0, whole.bottom - now.bottom),
+  };
+}
+
 // Draws the level in the SVG. `view` gives: the level ({ places, data }),
 // the parts by name (with the removed parts), the levels by open part,
 // the relations of now, the view (`structure`, `change` or `impact`) and

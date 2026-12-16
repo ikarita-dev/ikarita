@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each kind, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:07:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:10:00+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -257,8 +257,8 @@ The scale k is the width of the stage in px divided by the width of the
 
 ## The fit
 
-Let cw, ch be the width and the height of the stage in px, W, H the
-`width` and `height` of the places, f the height of the line of facts
+Let cw, ch be the width and the height of the stage in px, W, H the size
+of the picture that the view shows, f the height of the line of facts
 (32 px), which lies over the bottom of the stage, and
 ah = ch − 26 − f − 8 (the room of the title at the top, 26 px, and 8 px
 above the line of facts).
@@ -270,6 +270,19 @@ above the line of facts).
 3. fit(a) = min(a / W, ah / H, 1.2), and k = fit(free − 16).
 4. The `viewBox` is: width cw / k, height ch / k,
    x = (W − free / k) / 2, y = −26 / k − max(0, ah / k − H) × 0.35.
+
+W, H (D171): in the change view, the `width` and `height` of the places.
+In the structure view and the impact view, the same less the room at the
+right and at the bottom that only the change view takes: the room of the
+boxes with `changeOnly` and of the frame with `frame.height`, measured
+against the boxes of now, the box of the open part and the frame with
+`frame.heightNow`. A removed part has a place of its own after the other
+parts (D92), so without this the fit of these two views left an empty
+band of the size of that row under the boxes. The places do not change,
+so each part stays in its place in the three views (D38). The page does
+not fit again when the view changes (see below), so after a fit in the
+structure view the change view can show its removed parts below the
+visible area until the reader clicks `Fit`.
 
 So the level is centred in the free width, and a low level is a little
 above the middle. When the small card shows, the complete level is at
@@ -382,6 +395,7 @@ browser asks for reduced motion, there is no such change.
 | D95 | The box of an outside part; The box of the open part and the frame |
 | D96 | The fit; Showing a box |
 | D170 | The size and the move; The map in a frame |
+| D171 | The fit |
 
 # Related
 

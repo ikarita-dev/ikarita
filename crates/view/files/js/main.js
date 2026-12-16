@@ -121,7 +121,8 @@ function startMap(data) {
     showTitle(byId('title'), data, level);
     showFacts(byId('facts'), data, level, parts, legendButton);
     showLegendFor();
-    camera.setPicture(level.places.width, level.places.height);
+    const picture = pictureOf(level.places, state.view === 'change');
+    camera.setPicture(picture.width, picture.height);
     if (focused) focusBox(focused.dataset.part);
     if (hovered !== null) lightPart(svg, hovered, true);
   }
