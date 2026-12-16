@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each kind, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:27:44+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -284,12 +284,15 @@ so the boxes keep their places relative to each other in the three views
 change.
 
 **Automatic.** The picture is automatic after each fit (the fit of a
-level, of the first layout, of `Fit`, of the tree, of a new window) and
-the move of "Showing a box" that comes with that fit. It stops being
-automatic when the reader moves or sizes it: the wheel, a move with the
-pointer, `+`, `−`, and a move that shows a box after a new selection or a
-focus of the keyboard. A new size of the stage alone (the note) does not
-change it.
+level, of the first layout, of `Fit`, of the tree, of a new window). It
+stops being automatic only when the reader moves or sizes it: the wheel,
+a pinch, a move with the pointer, `+` and `−` (D191). A move that the
+page makes itself does not change it: the move of "Showing a box" (after
+a fit, a new selection in the map or in the tree, or a focus of the
+keyboard) and a new size of the stage alone (the note). So after a
+selection moved the picture, a new view still fits again; after the
+reader moved or sized the picture, a selection does not make it
+automatic again.
 
 So the level is centred in the free width, and a low level is a little
 above the middle. When the small card shows, the complete level is at
@@ -410,7 +413,7 @@ browser asks for reduced motion, there is no such change.
 | D95 | The box of an outside part; The box of the open part and the frame |
 | D96 | The fit; Showing a box |
 | D170 | The size and the move; The map in a frame |
-| D171 | The fit |
+| D171, D191 | The fit |
 
 # Related
 

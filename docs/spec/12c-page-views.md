@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:27:44+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -19,7 +19,11 @@ drawing of a box and of a line at rest is in
 # The three views
 
 v0 has three views of one map: the structure view, the change view and the
-impact view (D38). The reader chooses one with the view tabs of the bar. A
+impact view (D38). The reader chooses one with the view tabs of the bar.
+While the picture is automatic, a new view fits the picture again, also
+after a selection moved it; after a move or a size of the reader, a new
+view moves nothing ([The map of a level](/spec/12b-page-map.md), "The
+fit"; D171, D191). A
 part stays in the same place in the three views (D38): the places of a
 level are the same, and only the marks, the strength of the lines and the
 boxes and lines that only the change view shows are different.
@@ -318,6 +322,7 @@ These rules complete the sections above (slice 17b):
 | D107 | The marks in the tree |
 | D145 | A mark on a line in the change view; The impact view |
 | D167 | The marks in the tree (folder rows) |
+| D191 | The three views (a new view fits again) |
 
 # Related
 

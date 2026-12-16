@@ -16,8 +16,8 @@ function makeCamera(stage, svg, percent, room) {
   let top = stage.getBoundingClientRect().top;
   let fitted = false;
   // Whether the picture is still at the size and place of the last fit:
-  // a move or a size of the reader ends it, a fit starts it again (12b,
-  // "The fit"; D171).
+  // a move or a size of the reader ends it, a fit starts it again; a move
+  // of the page itself does not change it (12b, "The fit"; D171, D191).
   let automatic = false;
 
   function size() {
@@ -82,11 +82,18 @@ function makeCamera(stage, svg, percent, room) {
     apply();
   }
 
-  function moveBy(dx, dy) {
+  // A move of the page itself (12b, "Showing a box"): it keeps whether
+  // the picture is automatic (D191).
+  function shift(dx, dy) {
     camera.x -= dx / camera.k;
     camera.y -= dy / camera.k;
-    automatic = false;
     apply();
+  }
+
+  // A move of the reader: the picture is no longer automatic.
+  function moveBy(dx, dy) {
+    automatic = false;
+    shift(dx, dy);
   }
 
   function scaleAtCentre(factor) {
@@ -135,6 +142,7 @@ function makeCamera(stage, svg, percent, room) {
     release: () => activate(false),
     scaleAtCentre,
     moveBy,
+    shift,
     // The size of the picture of the level: the width and the height of
     // its places.
     setPicture(width, height) {
@@ -160,7 +168,7 @@ function revealBox(stage, box, camera, room) {
   };
   const dx = by(r.left, r.right, s.left, s.right - room);
   const dy = by(r.top, r.bottom, s.top, bottom);
-  if (dx !== 0 || dy !== 0) camera.moveBy(dx, dy);
+  if (dx !== 0 || dy !== 0) camera.shift(dx, dy);
 }
 
 // The move with the main button on the empty stage (12b). A press and a
