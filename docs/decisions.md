@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:35:23+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -186,6 +186,10 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D181 | 2026-12-16 | **The site has two font files: DM Sans and Inconsolata, with the licence `OFL-1.1`.** They come from the origin of the site, each with its licence text next to it. This is the one exception of D63 and of the list of 16d, and only for font files of the site: no library, no crate and no page of a map gets it. |
 | D182 | 2026-12-16 | **One script makes the data of the live map and each picture of the map on the site** (`tests/browser/pictures/make.js`), from real runs of the tool and a real share to the local service. After a change of the look of the map, a person runs it again and commits the result. |
 | D183 | 2026-12-16 | **The page `Commands` of the guide shows the help of each command exactly as the program prints it**, and a test compares them: it fails when the help changes and the page does not. |
+| D184 | 2026-12-17 | **The legend panel shows only the marks and the signs of the view.** Each entry keeps a word or a sign with its colour (D99). The heading `This map` and the list of what the map did not look for leave the panel, and the list leaves the line of facts too (D186). The words `no description in the code` of a box are an entry of the legend only when a code part of the map has no description; the entry gives the number for the map. The line of facts gives the number of the level only when it is not 0 (D52). This amends the legend panel of 12c and the line of facts of 12a. Proposed by the lead while the owner was away; the owner has not confirmed it. |
+| D185 | 2026-12-17 | **The button `Legend` is always highlighted**, so that a reader finds it: when the panel is closed, its background is the colour of a chosen view tab (`--accent-fill`, text `--bg`); when the panel shows, its background is `--text`. `aria-expanded` still says if the panel shows. Proposed by the lead while the owner was away; the owner has not confirmed it. |
+| D186 | 2026-12-17 | **What the map did not look for is on the card of its part and in the guide**, not on the map page as a list. An entry of `notLookedFor` with a place belongs to one code part: the part whose file it is, else the part with the deepest folder that holds the file. Its card has the section `Not looked for here` with the text and the place. An entry with no place is general: the page "Read the map" of the guide lists each general entry of the core, and a test checks it. The README page of the committed map still lists each entry (D46). Proposed by the lead while the owner was away; the owner has not confirmed it. |
+| D187 | 2026-12-17 | **The impact view says its message in one sentence**, in the note under the bar, so that it covers no part of the map: for the selected part X, `▲ If you change X, <n> parts that use it may break.` (or `Nothing on the map uses X.`), then `▼ It needs <m> parts.` (or `It needs no other part on the map.`), with `1 part` in the singular. n and m are the parts of the two walks of 07d, direct and indirect. With no selected part, the note says `Select a part to see what can break if you change it.` Proposed by the lead while the owner was away; the owner has not confirmed it. |
 
 # Notes
 

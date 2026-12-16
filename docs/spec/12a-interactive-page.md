@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:35:23+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -242,7 +242,8 @@ summary of the change view at 1440 px).
 | --- | --- | --- |
 | The line of a snapshot | in the modes `file` and `shared` | the words of [Sharing: the shared page](/spec/14e-shared-page.md) (D89); in a box with a 1 px border `--line-bright`, padding 1 px 8 px, `--soft`; its first words in bold |
 | The summary of the change view | in the change view | the count of each mark (see [The views](/spec/12c-page-views.md), D99), then the words of the compared point of [The compared point](/spec/13a-compared-point.md) |
-| The help of the impact view | in the impact view, no part selected | `Select a part to see what it uses and what uses it.` |
+| The help of the impact view | in the impact view, no part selected | `Select a part to see what can break if you change it.` |
+| The sentence of the impact view | in the impact view, a part selected | what can break if the reader changes the part (see [The views](/spec/12c-page-views.md), "The sentence of the impact view", D187) |
 | The notice of a position | after the page changed a position that it read | see [The position](/spec/12f-page-position-keys.md) |
 
 # The title of the level
@@ -274,15 +275,22 @@ tooltip is the whole text. Its items, joined with ` · `:
    the code`, where `n` is `noDescription` of the facts and `m` the
    number of code parts of the level (D52). With m = 1:
    `1 of 1 part has no description in the code`.
-5. `The map did not look for ` and the texts of `notLookedFor` of the map
-   data, each text one time, in their order, joined with `, ` (D46).
+
+The line of facts does not list what the map did not look for (D186):
+an entry with a place is on the card of its part
+([The card](/spec/12e-page-card.md)), and the general entries are in the
+guide of the site.
 
 The counts are those of now ([The core: levels](/spec/07b-core-levels.md)),
 in each view.
 
 The button `Legend`: a tool button with padding 2 px 10 px, 12px, and
-`aria-expanded`, `aria-controls` = the legend panel. When the panel shows:
-background `--text`, border `--text`, text `--bg`. A click shows or hides
+`aria-expanded`, `aria-controls` = the legend panel. It is always
+highlighted, so that a reader finds it (D185): when the panel is closed,
+background and border `--accent-fill`, text `--bg` (the look of a chosen
+view tab), and under the pointer the border `--text`; when the panel
+shows, background `--text`, border `--text`, text `--bg`.
+`aria-expanded` says if the panel shows. A click shows or hides
 the panel ([The views and the marks](/spec/12c-page-views.md), "The
 legend panel").
 
@@ -318,7 +326,7 @@ speed of the page are in [The tests](/spec/12g-page-grounds-tests.md).
 
 | Decision | Where in this file |
 | --- | --- |
-| D46 | The line of facts |
+| D46, D186 | The line of facts |
 | D52 | The line of facts |
 | D61 | What the page is |
 | D64 | The order of the file |
@@ -334,6 +342,8 @@ speed of the page are in [The tests](/spec/12g-page-grounds-tests.md).
 | D108 | What the page is |
 | D147 | The bar (the tooltip of the name); The size of the picture |
 | D168 | The three modes; The bar (`Share position`) |
+| D185 | The line of facts (the button `Legend`) |
+| D187 | The note |
 
 # Related
 
