@@ -11,6 +11,7 @@
 mod answer;
 mod api;
 mod cloudflare;
+mod cors;
 mod pages;
 mod platform;
 mod route;
@@ -46,6 +47,8 @@ async fn scheduled(_event: ScheduledEvent, env: Env, _context: ScheduleContext) 
 
 #[cfg(test)]
 mod api_tests;
+#[cfg(test)]
+mod cors_tests;
 #[cfg(test)]
 mod fake;
 #[cfg(test)]

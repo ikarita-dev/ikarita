@@ -83,7 +83,7 @@ impl Service {
     /// A service with no view of this version, and a new bucket.
     pub fn without_view() -> Service {
         let state = new_state();
-        let mut service = Service::configured(without_view(), &state, 0, None);
+        let mut service = Service::configured(without_view(), &state, 0, &[]);
         service.own_state = Some(state);
         service
     }
@@ -91,15 +91,25 @@ impl Service {
     /// A service with its bucket in `state`, the time offset `offset`
     /// (`TEST_NOW_OFFSET`) and, when given, its `REPORT_ADDRESS`.
     pub fn with(state: &State, offset: i64, report: Option<&str>) -> Service {
-        Service::configured(&prepared().config, state, offset, report)
+        let vars: Vec<(&str, &str)> = report
+            .map(|report| ("REPORT_ADDRESS", report))
+            .into_iter()
+            .collect();
+        Service::with_vars(state, offset, &vars)
+    }
+
+    /// A service with its bucket in `state`, the time offset `offset` and
+    /// the values of other variables (`--var <name>:<value>`).
+    pub fn with_vars(state: &State, offset: i64, vars: &[(&str, &str)]) -> Service {
+        Service::configured(&prepared().config, state, offset, vars)
     }
 
     /// Starts the service, and starts it again when a socket is in use
     /// (at most `TRIES` starts); the panic gives the log of each start.
-    fn configured(config: &Path, state: &State, offset: i64, report: Option<&str>) -> Service {
+    fn configured(config: &Path, state: &State, offset: i64, vars: &[(&str, &str)]) -> Service {
         let mut logs = String::new();
         for _ in 0..TRIES {
-            let mut service = Service::spawn(config, state, offset, report);
+            let mut service = Service::spawn(config, state, offset, vars);
             let failure = match service.wait_ready() {
                 Ok(()) => return service,
                 Err(failure) => failure,
@@ -116,7 +126,7 @@ impl Service {
     }
 
     /// Starts `wrangler dev`; it writes its output to a new log in `state`.
-    fn spawn(config: &Path, state: &State, offset: i64, report: Option<&str>) -> Service {
+    fn spawn(config: &Path, state: &State, offset: i64, vars: &[(&str, &str)]) -> Service {
         let number = COUNTER.fetch_add(1, Ordering::SeqCst);
         let log = state.path().join(format!("wrangler-{number}.log"));
         let mut args: Vec<String> = [
@@ -138,8 +148,8 @@ impl Service {
         .map(|arg| (*arg).to_owned())
         .collect();
         args.extend(["--var".to_owned(), format!("TEST_NOW_OFFSET:{offset}")]);
-        if let Some(report) = report {
-            args.extend(["--var".to_owned(), format!("REPORT_ADDRESS:{report}")]);
+        for (name, value) in vars {
+            args.extend(["--var".to_owned(), format!("{name}:{value}")]);
         }
         let output = fs::File::create(&log).expect("the log of wrangler");
         let child = Command::new(service_folder().join("node_modules/.bin/wrangler"))

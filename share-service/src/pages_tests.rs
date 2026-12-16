@@ -238,6 +238,7 @@ fn the_time_of_the_service_adds_the_offset() {
     let broken = Settings {
         now: None,
         report_address: String::new(),
+        local_pages: true,
     };
     let answer = run(answer(&fake, &mut Sent::new("GET", "/"), &broken));
     assert_eq!(

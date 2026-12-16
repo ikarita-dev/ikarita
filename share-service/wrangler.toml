@@ -51,8 +51,15 @@ enabled = false
 # The address of the report line of the home page (14f, "Abuse"). Empty
 # here, so the home page shows no report line: the operator of a service
 # sets its own address for its own deploy, as it adds its own domain.
+#
+# LOCAL_PAGES = "on": the routes POST /api/v1/shares and DELETE
+# /api/v1/shares/<id> answer a local page of `ikarita open` (Origin: null)
+# with CORS, so that its button Share works (14b, D193). Any other value
+# turns this off, for example for a company service whose upload is open
+# to its network (14f, D143).
 [vars]
 REPORT_ADDRESS = ""
+LOCAL_PAGES = "on"
 
 # The tests (16b): the same service with the time offset TEST_NOW_OFFSET,
 # which only this section sets. Wrangler does not give the bindings and the
@@ -62,6 +69,7 @@ REPORT_ADDRESS = ""
 [env.test.vars]
 REPORT_ADDRESS = "report@share.example"
 TEST_NOW_OFFSET = "0"
+LOCAL_PAGES = "on"
 
 [[env.test.r2_buckets]]
 binding = "SHARES"

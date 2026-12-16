@@ -17,6 +17,7 @@ pub fn settings(now: i64) -> Settings {
     Settings {
         now: Some(now),
         report_address: "report@share.example".to_owned(),
+        local_pages: true,
     }
 }
 

@@ -30,7 +30,8 @@ impl Cloudflare {
         self.env.assets("ASSETS").map_err(|error| error.to_string())
     }
 
-    /// The time of the service and the report address (14b, 14f).
+    /// The time of the service, the report address and the answers to a
+    /// local page (14b, 14f).
     pub fn settings(&self) -> Settings {
         let runtime = i64::try_from(worker::Date::now().as_millis() / 1000).unwrap_or(i64::MAX);
         let offset = self
@@ -43,9 +44,14 @@ impl Cloudflare {
             .var("REPORT_ADDRESS")
             .map(|var| var.to_string())
             .unwrap_or_default();
+        let local_pages = self
+            .env
+            .var("LOCAL_PAGES")
+            .is_ok_and(|var| var.to_string() == "on");
         Settings {
             now: service_now(runtime, offset.as_deref()),
             report_address,
+            local_pages,
         }
     }
 }

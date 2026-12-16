@@ -17,6 +17,7 @@ mod harness;
 
 mod share {
     pub mod api;
+    pub mod cors;
     pub mod expiry;
     pub mod fake;
     pub mod http;

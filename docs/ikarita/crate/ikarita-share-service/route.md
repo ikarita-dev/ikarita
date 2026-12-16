@@ -27,6 +27,7 @@ None.
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`share-service/src/route.rs:5`](../../../../share-service/src/route.rs#L5)
 - [module `ikarita-share-service::answer`](answer.md) · approximate · `use` line, path in the code · [`share-service/src/route.rs:7`](../../../../share-service/src/route.rs#L7)
 - [module `ikarita-share-service::api`](api.md) · approximate · `use` line, path in the code · [`share-service/src/route.rs:9`](../../../../share-service/src/route.rs#L9)
+- [module `ikarita-share-service::cors`](cors.md) · approximate · `use` line, path in the code · [`share-service/src/route.rs:9`](../../../../share-service/src/route.rs#L9)
 - [module `ikarita-share-service::pages`](pages.md) · approximate · `use` line, path in the code · [`share-service/src/route.rs:9`](../../../../share-service/src/route.rs#L9)
 - [module `ikarita-share-service::platform`](platform.md) · approximate · `use` line · [`share-service/src/route.rs:8`](../../../../share-service/src/route.rs#L8)
 - [module `ikarita-share-service::site`](site.md) · approximate · `use` line, path in the code · [`share-service/src/route.rs:9`](../../../../share-service/src/route.rs#L9)
