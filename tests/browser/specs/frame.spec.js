@@ -40,10 +40,13 @@ const border = (frame) => frame.locator('#stage').evaluate((node) => {
   const style = getComputedStyle(node, '::after');
   return style.content === 'none' ? 'none' : style.borderTopColor;
 });
-// Records whether the map prevented each wheel event.
+// Records each wheel event that reaches the frame, after the map had it:
+// whether the map prevented it, and the `viewBox` at that moment.
 const recordWheel = (frame) => frame.locator('body').evaluate(() => {
   window.__wheels = [];
-  window.addEventListener('wheel', (event) => window.__wheels.push(event.defaultPrevented));
+  window.addEventListener('wheel', (event) => window.__wheels.push({
+    ctrl: event.ctrlKey, prevented: event.defaultPrevented, viewBox: document.getElementById('map').getAttribute('viewBox'),
+  }));
 });
 const wheels = (frame) => frame.locator('body').evaluate(() => window.__wheels);
 // The middle of the empty stage of the map, in the outer page.
@@ -56,27 +59,27 @@ test('in a frame the map is first not active: the wheel scrolls the page around 
   const frame = await openFramed(page, pages().shop, 100);
   await recordWheel(frame);
   const before = await viewBox(frame);
-  const point = await stagePoint(page);
-  await page.mouse.move(point.x, point.y);
+  // The middle of the frame: it stays under the pointer when the page
+  // scrolls by 200 px.
+  const box = await page.locator('#frame').boundingBox();
+  await page.mouse.move(box.x + 300, box.y + 300);
   await page.mouse.wheel(0, 200);
   await expect.poll(() => outerScroll(page)).toBeGreaterThan(0);
-  // With Ctrl too (the pinch of a touchpad): nothing in the map.
+  // With Ctrl too (the pinch of a touchpad): nothing in the map. The page
+  // can zoom then (Firefox on Linux), which changes the size of the frame,
+  // so the `viewBox` counts at the moment of each event, not later.
   await page.keyboard.down('Control');
   await page.mouse.wheel(0, 100);
   await page.keyboard.up('Control');
-  expect(await viewBox(frame)).toBe(before);
-  expect(await wheels(frame)).not.toContain(true);
+  await expect.poll(() => wheels(frame)).toEqual([
+    { ctrl: false, prevented: false, viewBox: before },
+    { ctrl: true, prevented: false, viewBox: before },
+  ]);
   expect(await active(frame)).toBe(false);
   expect(await border(frame)).toBe('none');
 });
 
-test('a click in the map makes it active: the wheel moves the picture, a border shows, the click keeps its effect', async ({ page, browserName }) => {
-  // In CI, in Firefox on Linux, the wheel did not move the framed map after
-  // the click (2 runs of 2). The probable cause is in this file: the page
-  // zoom that Ctrl and the wheel of the test before leave behind. It is not
-  // confirmed on Linux. The owner accepted the skip for 0.1.0-alpha.3 on
-  // 2026-12-16 (docs/issues/06).
-  test.skip(browserName === 'firefox' && process.platform === 'linux', 'In CI the wheel did not move a framed map after a click in Firefox on Linux (issue 06)');
+test('a click in the map makes it active: the wheel moves the picture, a border shows, the click keeps its effect', async ({ page }) => {
   const frame = await openFramed(page, pages().shop, 100);
   const box = await frame.locator('#map .box[data-part="crate:shop-api"]').boundingBox();
   await page.mouse.click(box.x + 40, box.y + 20);
@@ -98,7 +101,7 @@ test('a click in the map makes it active: the wheel moves the picture, a border 
   await page.mouse.move(point.x, point.y);
   await page.mouse.wheel(0, 200);
   await expect.poll(() => viewBox(frame)).not.toBe(before);
-  expect(await wheels(frame)).toEqual([true]);
+  expect((await wheels(frame)).map((wheel) => wheel.prevented)).toEqual([true]);
   expect(await outerScroll(page)).toBe(scroll);
 });
 
