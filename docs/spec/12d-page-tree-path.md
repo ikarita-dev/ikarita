@@ -96,7 +96,7 @@ code.
   parts and their parents). A click on the row of a removed part whose
   parent is also removed shows the level of now that contains its
   highest removed ancestor, with that ancestor selected.
-- Each row: 24 px high, padding 0 8 px 0 (8 + 13 × depth) px, where the
+- Each row: 24 px high, padding 0 6 px 0 (8 + 13 × depth) px, where the
   depth of the row of the repository is 0, the rows under it have depth
   1, and so on. 12.5px, `--soft`. In one line, with a gap of 5 px: the
   chevron, the icon, the name, the mark.
