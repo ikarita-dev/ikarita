@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T19:38:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T20:51:00+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -231,6 +231,11 @@ Each runs in Chromium, Firefox and WebKit, the three engines of
 Playwright. The CI installs the browsers in a step before the tests, so
 no test downloads a browser. Safari itself is tested by hand before each
 release.
+
+One test of the page does not run in one place of the CI: the click and
+the wheel after it on a map in a frame, in Firefox on Linux
+([issue 06](/issues/06-firefox-wheel-in-a-frame.md)). The owner accepted
+it for `0.1.0-alpha.3` on 2026-12-16; it is open for `0.1.0-alpha.4`.
 
 How it is built (step 17):
 

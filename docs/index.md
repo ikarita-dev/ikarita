@@ -54,6 +54,7 @@ The known defects and limits, each with the milestone in which it was settled. A
 * [A very large flat function is refused](/issues/03-large-flat-function-is-refused.md) - The guard of the Rust reader refuses a file with about 20,000 match arms, 20,000 functions inside one function or 6,666 else-if branches, although it is not deeply nested. Accepted as a known limit (D165, option 1). Closed on 2026-12-16.
 * [A submodule at Docs in another letter case is not seen](/issues/04-submodule-docs-in-another-letter-case.md) - On a disk that ignores the letter case, a submodule at Docs that is not checked out did not block the map: ikarita map wrote into its folder. Fixed with option 2 (D165): the gitlinks are compared with the map folders by the folder on the disk. Closed on 2026-12-16.
 * [The error root-not-utf8 has no test on macOS](/issues/05-root-not-utf8-on-macos.md) - The test of a repository root whose name is not UTF-8 runs only on Linux. Closed with no work: macOS refuses such a name, and the code is the same on each system.
+* [In CI, the wheel does not move a framed map after a click in Firefox on Linux](/issues/06-firefox-wheel-in-a-frame.md) - One browser test is skipped in Firefox on Linux. The fault is probably in the tests and not in the map. Open for 0.1.0-alpha.4.
 
 ## History
 
