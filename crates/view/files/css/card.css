@@ -169,6 +169,7 @@
 .uses { order: 4; }
 .used-by { order: 5; }
 .code { order: 6; }
+.limits { order: 7; }
 
 .card.large { inset: 0; z-index: 5; width: auto; border: 0; }
 .card.large .card-body { padding: 26px 40px 48px; }

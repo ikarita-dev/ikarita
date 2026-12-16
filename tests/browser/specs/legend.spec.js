@@ -94,6 +94,10 @@ test('the card of a part shows the limits of the map in its code, and only there
   await goTo(page, 'sel=crate:shop-parse');
   await expect(limits.locator('.card-heading')).toHaveText('Not looked for here');
   expect(await items()).toEqual([['files with a syntax error', 'src/bin/repair.rs']]);
+  // It is the last section of the small card, after "Code" (12e).
+  const top = (selector) => page.locator(selector).evaluate((node) => node.getBoundingClientRect().top);
+  expect(await top('.card .card-section.limits')).toBeGreaterThan(await top('.card .card-section.code'));
+  expect(await top('.card .card-section.code')).toBeGreaterThan(await top('.card .card-section.used-by'));
   await goTo(page, 'open=crate:shop-parse&sel=module:shop-parse::lexer');
   expect(await items()).toEqual([['files with a syntax error', 'src/lexer.rs']]);
   // The file of `parser`, not of the inline module `rules` in it.

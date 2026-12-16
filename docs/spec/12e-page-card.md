@@ -209,8 +209,9 @@ The heading is `Code`. The place of `code` of the part (D28), then a line
 ## Not looked for here
 
 The entries of `notLookedFor` with a place that belong to the part
-(D186). It is the last section of the left column, and it shows only when
-the part has an entry. The heading is `Not looked for here`. Each text
+(D186). It is the last section of the small card, after "Code", and the
+last of the left column of the large card. It shows only when the part
+has an entry. The heading is `Not looked for here`. Each text
 shows one time, in the order of `notLookedFor` (12px, `--soft`), with each
 of its places under it as a place in the code (below).
 
