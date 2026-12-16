@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:57:16+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -447,6 +447,11 @@ version:
 - Between step 6 and the end of step 9 the site names a version that is
   not published yet. Step 6 must stay first (D84). When step 8 or 9 fails,
   run the release again at once, or deploy the commit of the last release.
+- The pages name the version in the address of their style and their
+  script (`/site/site.css?v=<version>`, `/site/site.js?v=<version>`,
+  D201). These files have one hour of cache, and a release changes the
+  address, so a page of a new release never gets the style or the script
+  of the release before it from the cache of a browser.
 - **Nothing stops a deploy by hand** (`npx wrangler deploy`) of a commit
   after step 2 and before step 8. The check that would stop it, not built
   yet: the `[build]` command of `wrangler.toml` first runs a script that
@@ -563,6 +568,7 @@ the permissions that it needs (`permissions: {}` at the top):
 | D159 | The release (step 8); The CI (`lint`: `cargo xtask readme`) |
 | D161 | The release (step 5); The CI (`lint`: `cargo xtask mark`) |
 | D192 | The page (the tests of the button `Share`) |
+| D201 | The release (the version of the site: the address of the style and the script) |
 
 # Related
 

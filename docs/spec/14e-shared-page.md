@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:57:16+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -177,6 +177,12 @@ page"; D193). No page loads anything from a third party.
 | `/v/<v>/<file>` | `public, max-age=31536000, immutable` |
 | the pages of the site, `/example`, `/site/<path>`, `/robots.txt` | `public, max-age=3600` |
 
+Each page of the site loads its style and its script with the version in
+the address: `/site/site.css?v=<version>` and `/site/site.js?v=<version>`
+(D201). The service serves the file of the path and does not read the
+query. So after a release a browser fetches the new style and script,
+and does not use the files of the release before it from its cache.
+
 # The script of the view in a shared page
 
 The view of the service has no data block, so the joined script of the
@@ -303,6 +309,7 @@ the `Copy` buttons, which show only with the script.
 | D144, D180 to D183 | The headers; The pages of the service; Tests (6) |
 | D168 | Share position |
 | D192, D193 | Share position; The headers (`Access-Control-Allow-Origin`); The script of the view in a shared page |
+| D201 | The headers (the version in the address of the style and the script) |
 
 # Related
 
