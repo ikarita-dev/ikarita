@@ -1,0 +1,177 @@
+//! The pages and the files of the site (D180, 14e "The pages of the
+//! service"): `/`, `/privacy`, the guide at `/guide/` and
+//! `/guide/<page>`, the live map at `/example`, `/robots.txt`, and the
+//! files at `/site/<path>`. A page of the site is a file of
+//! `assets/site/`; its route is its only address.
+
+use crate::answer::{self, Answer, EXAMPLE_POLICY, HOME_POLICY, HTML, ONE_HOUR, SITE_POLICY};
+use crate::pages::error_page;
+use crate::platform::{Platform, log_failure};
+
+/// The token of the report section of the privacy page (14f, "Abuse").
+const REPORT_TOKEN: &str = "{{REPORT}}";
+
+/// A page of the site: the file under `assets/site/` and its content
+/// policy.
+#[derive(Debug, PartialEq, Eq)]
+pub struct Page {
+    pub file: String,
+    pub policy: &'static str,
+}
+
+/// The page of a path, or `None` when the path is not a page of the site.
+#[must_use]
+pub fn page_of(path: &str) -> Option<Page> {
+    let page = |file: &str, policy| {
+        Some(Page {
+            file: file.to_owned(),
+            policy,
+        })
+    };
+    match path {
+        "/" => page("home.html", HOME_POLICY),
+        "/privacy" => page("privacy.html", SITE_POLICY),
+        "/guide/" => page("guide/start.html", SITE_POLICY),
+        "/example" => page("example.html", EXAMPLE_POLICY),
+        _ => {
+            let name = path.strip_prefix("/guide/")?;
+            (is_slug(name) && name != "start")
+                .then(|| page(&format!("guide/{name}.html"), SITE_POLICY))
+                .flatten()
+        }
+    }
+}
+
+/// A name of a page of the guide: 1 to 40 characters of `a-z` and `-`.
+fn is_slug(name: &str) -> bool {
+    (1..=40).contains(&name.len()) && name.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
+}
+
+/// The report section of the privacy page, from `REPORT_ADDRESS`.
+fn report_line(address: &str) -> String {
+    let address = address.trim();
+    if address.is_empty() {
+        return "<p>The operator of this share service gave no address to report a shared map.</p>"
+            .to_owned();
+    }
+    let address = answer::escape(address);
+    format!(
+        "<p class=\"report\">To report a shared map, write to <a href=\"mailto:{address}\">{address}</a> with its complete link.</p>"
+    )
+}
+
+/// A page of the site, with the report section in place of its token.
+/// A missing page is the page `not-found`.
+pub async fn page(platform: &impl Platform, page: &Page, report_address: &str) -> Answer {
+    match platform.asset(&format!("/site/{}", page.file)).await {
+        Ok(Some(asset)) => {
+            let text = String::from_utf8_lossy(&asset.bytes)
+                .replace(REPORT_TOKEN, &report_line(report_address));
+            Answer::new(200, Some(HTML), ONE_HOUR, text.into_bytes()).with_policy(page.policy)
+        }
+        Ok(None) => error_page(platform, "not-found", 404, None).await,
+        Err(error) => {
+            log_failure(platform, "GET of a page of the site", &error, None);
+            error_page(platform, "service-error", 500, None).await
+        }
+    }
+}
+
+/// The content type of a file of the site by its extension, or `None`
+/// for a file that `/site/` does not serve (a page has only its route).
+fn file_type(name: &str) -> Option<&'static str> {
+    match name.rsplit('.').next()? {
+        "css" => Some("text/css; charset=utf-8"),
+        "js" => Some("text/javascript; charset=utf-8"),
+        "woff2" => Some("font/woff2"),
+        "webp" => Some("image/webp"),
+        "png" => Some("image/png"),
+        "svg" => Some("image/svg+xml"),
+        "txt" => Some("text/plain; charset=utf-8"),
+        _ => None,
+    }
+}
+
+/// A path under `/site/`: segments of `a-z`, `A-Z`, `0-9`, `-`, `_` and
+/// `.`, none empty and none that starts with a dot.
+fn is_site_path(path: &str) -> bool {
+    path.len() <= 80
+        && path.split('/').all(|segment| {
+            !segment.is_empty()
+                && !segment.starts_with('.')
+                && segment
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_' || b == b'.')
+        })
+}
+
+/// `GET /site/<path>` (the style, the script, the fonts, their licence
+/// texts, the pictures and the icon), and `GET /robots.txt`.
+pub async fn file(platform: &impl Platform, path: &str) -> Answer {
+    let Some(kind) = file_type(path).filter(|_| is_site_path(path)) else {
+        return error_page(platform, "not-found", 404, None).await;
+    };
+    match platform.asset(&format!("/site/{path}")).await {
+        Ok(Some(asset)) => {
+            Answer::new(200, Some(kind), ONE_HOUR, asset.bytes).with_policy(SITE_POLICY)
+        }
+        Ok(None) => error_page(platform, "not-found", 404, None).await,
+        Err(error) => {
+            log_failure(platform, "GET of a file", &error, None);
+            error_page(platform, "service-error", 500, None).await
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Page, is_site_path, page_of};
+    use crate::answer::{EXAMPLE_POLICY, HOME_POLICY, SITE_POLICY};
+
+    #[test]
+    fn each_route_of_the_site_has_its_page_and_its_policy() {
+        let page = |file: &str, policy| {
+            Some(Page {
+                file: file.to_owned(),
+                policy,
+            })
+        };
+        assert_eq!(page_of("/"), page("home.html", HOME_POLICY));
+        assert_eq!(page_of("/privacy"), page("privacy.html", SITE_POLICY));
+        assert_eq!(page_of("/guide/"), page("guide/start.html", SITE_POLICY));
+        assert_eq!(
+            page_of("/guide/read-the-map"),
+            page("guide/read-the-map.html", SITE_POLICY)
+        );
+        assert_eq!(page_of("/example"), page("example.html", EXAMPLE_POLICY));
+        for other in [
+            "/guide",
+            "/guide/start",
+            "/guide/Read",
+            "/guide/a/b",
+            "/guide/../home",
+            "/guide/x.html",
+            "/privacy/",
+            "/home.html",
+            "/example/",
+        ] {
+            assert_eq!(page_of(other), None, "{other}");
+        }
+    }
+
+    #[test]
+    fn a_path_of_the_site_has_no_dot_segment() {
+        assert!(is_site_path("fonts/dm-sans.woff2"));
+        assert!(is_site_path("site.css"));
+        for bad in [
+            "",
+            "../x.css",
+            "fonts/../x.css",
+            "a//b.css",
+            ".x.css",
+            "a b.css",
+        ] {
+            assert!(!is_site_path(bad), "{bad}");
+        }
+    }
+}

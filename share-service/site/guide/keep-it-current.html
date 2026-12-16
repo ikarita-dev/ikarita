@@ -1,0 +1,59 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Keep it current: the guide of {{NAME}}</title>
+<meta name="description" content="Git hooks write the {{NAME}} map again at each commit and merge, and a CI job fails when the map is not the map of the code.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{GUIDE_MENU}}
+<main id="main" class="g-text">
+<h1>Keep it current</h1>
+<p class="g-lede">The git hooks write the map again at each commit and merge. CI checks it. Most days you do nothing.</p>
+<section aria-labelledby="commit">
+<h2 id="commit"><a href="#commit">At a commit</a></h2>
+<p>Change the code and commit it as always. The hook writes the map and adds it to the same commit. It never stops a commit.</p>
+<p>Each other clone gets the hooks at its first <code>{{NAME}} map</code>, <code>check</code> or <code>open</code>.</p>
+</section>
+<section aria-labelledby="check">
+<h2 id="check"><a href="#check">Check it</a></h2>
+<p>This compares the map in the repository with the map of the code, and writes nothing:</p>
+<div class="command"><code>{{NAME}} check</code><button type="button" class="copy" data-copy="{{NAME}} check" hidden>Copy</button></div>
+<p class="g-see">You see, when the map is current:</p>
+<pre class="g-out"><code>The map in docs/{{NAME}}/ is current: 33 files.</code></pre>
+<p class="g-see">And when the code changed and the map did not:</p>
+<pre class="g-out"><code>different docs/{{NAME}}/README.md
+different docs/{{NAME}}/crate/shop-notify.md
+The map in docs/{{NAME}}/ is not the map of the code: 2 different, 0 missing, 0 extra, 0 foreign.
+Run "{{NAME}} map" and commit the result.</code></pre>
+<p>The exit code is 0 when the map is current, 1 when it is not, and 2 when the check could not run.</p>
+</section>
+<section aria-labelledby="ci">
+<h2 id="ci"><a href="#ci">In CI</a></h2>
+<p>The first map writes <code>.github/workflows/{{NAME}}.yml</code>. This job runs <code>{{NAME}} check</code> at each push and pull request. For another CI, install {{NAME}} in the job and run the same command.</p>
+</section>
+<section aria-labelledby="repair">
+<h2 id="repair"><a href="#repair">When CI says that the map is old</a></h2>
+<p>The hooks do not run at a rebase, at a cherry-pick or a revert of several commits, at <code>git commit --no-verify</code>, or at a merge on GitHub. Then write the map yourself, and commit it:</p>
+<div class="command"><code>{{NAME}} map</code><button type="button" class="copy" data-copy="{{NAME}} map" hidden>Copy</button></div>
+<div class="command"><code>git add docs/{{NAME}} &amp;&amp; git commit -m "Update the map"</code><button type="button" class="copy" data-copy="git add docs/{{NAME}} &amp;&amp; git commit -m &quot;Update the map&quot;" hidden>Copy</button></div>
+</section>
+<section aria-labelledby="conflict">
+<h2 id="conflict"><a href="#conflict">At a merge conflict</a></h2>
+<p>Resolve the conflicts in the code. Then run <code>{{NAME}} map</code>, which resolves <code>docs/{{NAME}}/</code>, and finish with <code>git commit</code>.</p>
+<p>After a merge, the hook can replace the new commit with the same commit plus the map. It prints both commits. To undo that merge, reset to <code>ORIG_HEAD</code>, not to <code>HEAD@{1}</code>.</p>
+</section>
+<section aria-labelledby="hooks">
+<h2 id="hooks"><a href="#hooks">With a hook manager, or without the hooks</a></h2>
+<p>With husky, lefthook, the pre-commit framework or <code>core.hooksPath</code>, {{NAME}} writes no hook. It prints the line to add to your own hook.</p>
+<p>To remove the hooks, follow the steps in the <a href="https://github.com/{{NAME}}-dev/{{NAME}}#remove-the-hooks">README</a>.</p>
+</section>
+{{GUIDE_NEXT}}
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

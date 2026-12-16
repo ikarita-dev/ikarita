@@ -1,0 +1,55 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Use it with your agent: the guide of {{NAME}}</title>
+<meta name="description" content="Give a coding agent the {{NAME}} map: install the skill, then ask what a change can break before the agent writes code.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{GUIDE_MENU}}
+<main id="main" class="g-text">
+<h1>Use it with your agent</h1>
+<p class="g-lede">The map is text in the repository, so a coding agent can read it before it changes the code.</p>
+<section aria-labelledby="skill">
+<h2 id="skill"><a href="#skill">Install the skill</a></h2>
+<p>The skill tells an agent how to read the map and how to keep it. Install it one time for you, not for each repository:</p>
+<div class="command"><code>{{NAME}} skill</code><button type="button" class="copy" data-copy="{{NAME}} skill" hidden>Copy</button></div>
+<p>It writes <code>~/.claude/skills/{{NAME}}/SKILL.md</code> when you have <code>~/.claude</code>, and <code>~/.agents/skills/{{NAME}}/SKILL.md</code>, which other agent tools read. For another folder, use <code>{{NAME}} skill --dir &lt;folder&gt;</code>. After an update of {{NAME}}, run it again.</p>
+<p>An agent with no skill can still read the map: tell it to start at <code>docs/{{NAME}}/README.md</code>.</p>
+</section>
+<section aria-labelledby="before">
+<h2 id="before"><a href="#before">Ask before a change</a></h2>
+<p>Use the names of your own parts. The agent reads the page of the part, with “Used by” and “Uses”.</p>
+<div class="command ask"><code>Read the map in docs/{{NAME}}/ and explain the architecture of this repository in ten lines.</code><button type="button" class="copy" data-copy="Read the map in docs/{{NAME}}/ and explain the architecture of this repository in ten lines." hidden>Copy</button></div>
+<div class="command ask"><code>I want to change shop-store. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change shop-store. Which parts use it, and what can my change break?" hidden>Copy</button></div>
+<div class="command ask"><code>I want to add a discount code to an order. Which parts must change? Use the map, then check the code.</code><button type="button" class="copy" data-copy="I want to add a discount code to an order. Which parts must change? Use the map, then check the code." hidden>Copy</button></div>
+<div class="command ask"><code>Which parts use the database shop-production, and where in the code?</code><button type="button" class="copy" data-copy="Which parts use the database shop-production, and where in the code?" hidden>Copy</button></div>
+</section>
+<section aria-labelledby="after">
+<h2 id="after"><a href="#after">Ask after a change</a></h2>
+<div class="command ask"><code>Check each part that uses the parts you changed. Tell me which ones you read and what you found.</code><button type="button" class="copy" data-copy="Check each part that uses the parts you changed. Tell me which ones you read and what you found." hidden>Copy</button></div>
+<div class="command ask"><code>Look at the diff of docs/{{NAME}}/. Which relations between parts are new, and do we want them?</code><button type="button" class="copy" data-copy="Look at the diff of docs/{{NAME}}/. Which relations between parts are new, and do we want them?" hidden>Copy</button></div>
+</section>
+<section aria-labelledby="describe">
+<h2 id="describe"><a href="#describe">Ask for the missing descriptions</a></h2>
+<p>The description of a part is its doc comment. An agent can write the missing ones in the code, and you review them as a normal change.</p>
+<div class="command ask"><code>Find the parts with no description in docs/{{NAME}}/README.md. Read their code, and write a doc comment for each one.</code><button type="button" class="copy" data-copy="Find the parts with no description in docs/{{NAME}}/README.md. Read their code, and write a doc comment for each one." hidden>Copy</button></div>
+</section>
+<section aria-labelledby="json">
+<h2 id="json"><a href="#json">Give it data</a></h2>
+<p>This prints the parts and the relations as JSON, also for changes that are not committed. It writes no file:</p>
+<div class="command"><code>{{NAME}} map <span class="nw">--json</span> <span class="nw">--dry-run</span></code><button type="button" class="copy" data-copy="{{NAME}} map --json --dry-run" hidden>Copy</button></div>
+</section>
+<section aria-labelledby="limits">
+<h2 id="limits"><a href="#limits">What to tell your agent</a></h2>
+<p>The map shows only the relations that it looks for. A call over the network, for example, is not on it. So the map says where to look first, and the code has the last word.</p>
+</section>
+{{GUIDE_NEXT}}
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

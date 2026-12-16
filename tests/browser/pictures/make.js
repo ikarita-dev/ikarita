@@ -1,0 +1,202 @@
+// Makes again the data of the live map and each picture of the map on the
+// site (D182): run it after a change of the map, then commit what it
+// writes. It needs what the browser tests need: the release build of the
+// same commit (`cargo build --release --locked`), `npm ci` here and in
+// share-service/, and worker-build.
+//
+//   node tests/browser/pictures/make.js
+//
+// 1. A scratch copy of example-shop, with example-shop-before as the
+//    compared point, gives the snapshot of the live map of the home page:
+//    `open --out --since HEAD~1`, its data block written to
+//    share-service/site/example/shop.json (the name of the tool as
+//    {{NAME}}, as in each file of the code).
+// 2. The local share service (`wrangler dev`, as in the browser tests)
+//    serves the site with that map; `share` of the tool sends a real
+//    share to it, so the picture of a shared page is a real one. No share
+//    goes to another service.
+// 3. Chromium takes the pictures from the live map, the shared page and
+//    the home page, and writes them to share-service/site/img/ as WebP
+//    (the preview of a link as PNG). It prints the output of `share`, for
+//    the text of the home page.
+
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { chromium } = require('@playwright/test');
+const { NAME, BINARY, ROOT, ScratchRepo } = require('../support/repo');
+const { startService, stop } = require('../support/service');
+
+const SITE = path.join(ROOT, 'share-service', 'site');
+const IMG = path.join(SITE, 'img');
+const DATA_START = `<script type="application/json" id="${NAME}-data">`;
+
+// The snapshot in the data block of a page of `open --out`.
+function snapshotOf(page) {
+  const text = fs.readFileSync(page, 'utf8');
+  const start = text.indexOf(DATA_START);
+  if (start < 0) throw new Error(`no data block in ${page}`);
+  const rest = text.slice(start + DATA_START.length);
+  return rest.slice(0, rest.indexOf('</script>'));
+}
+
+// A PNG of the browser as WebP, made by the canvas of Chromium.
+async function webp(browser, png, quality) {
+  const page = await browser.newPage();
+  const data = await page.evaluate(async ({ source, q }) => {
+    const image = new Image();
+    image.src = source;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    canvas.getContext('2d').drawImage(image, 0, 0);
+    return canvas.toDataURL('image/webp', q);
+  }, { source: `data:image/png;base64,${png.toString('base64')}`, q: quality });
+  await page.close();
+  return Buffer.from(data.slice(data.indexOf(',') + 1), 'base64');
+}
+
+async function save(browser, name, png, quality = 0.82) {
+  const file = path.join(IMG, name);
+  const bytes = name.endsWith('.png') ? png : await webp(browser, png, quality);
+  fs.writeFileSync(file, bytes);
+  console.log(`${path.relative(ROOT, file)}: ${bytes.length} bytes`);
+}
+
+// A page of the service with the map on the dark ground, and its tree
+// hidden or shown, as a new visitor of the home page sees it.
+async function mapPage(browser, origin, size, tree) {
+  const context = await browser.newContext({ viewport: size, deviceScaleFactor: size.scale || 2 });
+  await context.addInitScript(({ name, shown }) => {
+    localStorage.setItem(`${name}.ground`, 'ink');
+    localStorage.setItem(`${name}.tree`, shown ? 'shown' : 'hidden');
+  }, { name: NAME, shown: tree });
+  const page = await context.newPage();
+  page.on('pageerror', (error) => { throw error; });
+  return page;
+}
+
+async function openMap(page, address) {
+  await page.goto(address);
+  await page.locator('#map .box').first().waitFor();
+  await page.mouse.move(2, 2);
+  await page.waitForTimeout(400);
+}
+
+// The area under the bar: the note and the stage.
+async function underBar(page) {
+  const bar = await page.locator('header.bar').boundingBox();
+  const size = page.viewportSize();
+  const top = Math.ceil(bar.y + bar.height);
+  return page.screenshot({ clip: { x: 0, y: top, width: size.width, height: size.height - top } });
+}
+
+// Moves the picture of the map so that the box of `part` has its top left
+// corner at (x, y) of the window. Chromium can divide the steps of the
+// wheel by the device scale factor, so it measures again after each move.
+async function moveTo(page, part, x, y) {
+  const box = page.locator(`#map .box[data-part="${part}"]`);
+  await page.mouse.move(600, 400);
+  for (let tries = 0; tries < 12; tries += 1) {
+    const at = await box.boundingBox();
+    if (Math.abs(at.x - x) < 2 && Math.abs(at.y - y) < 2) break;
+    await page.mouse.wheel(at.x - x, at.y - y);
+    await page.waitForTimeout(150);
+  }
+  await page.mouse.move(2, 2);
+  await page.waitForTimeout(200);
+}
+
+// Sets the size of the picture, in percent, with the wheel and Ctrl.
+async function scaleTo(page, percent) {
+  await page.mouse.move(600, 400);
+  for (let tries = 0; tries < 20; tries += 1) {
+    const now = Number.parseInt(await page.locator('#percent').innerText(), 10);
+    if (now === percent) break;
+    await page.keyboard.down('Control');
+    await page.mouse.wheel(0, -100 * Math.log(percent / now));
+    await page.keyboard.up('Control');
+    await page.waitForTimeout(150);
+  }
+}
+
+async function pictures(browser, origin, link) {
+  // The four tabs of the home page on a phone: the live map in a window
+  // of the width of the map (D107), under the bar.
+  const tab = { width: 1040, height: 560 };
+  const views = [
+    ['structure.webp', 'view=structure'],
+    ['change.webp', 'view=change'],
+    ['impact.webp', 'view=impact&sel=crate:shop-store'],
+  ];
+  for (const [name, position] of views) {
+    const page = await mapPage(browser, origin, tab, false);
+    await openMap(page, `${origin}/example#${position}`);
+    await save(browser, name, await underBar(page));
+    await page.context().close();
+  }
+  const cardPage = await mapPage(browser, origin, { width: 1040, height: 700 }, false);
+  await openMap(cardPage, `${origin}/example#sel=crate:shop-core`);
+  await save(browser, 'card.webp', await cardPage.locator('section.card').screenshot());
+  await cardPage.context().close();
+
+  // The guide: the whole page, with the tree and the card.
+  const whole = await mapPage(browser, origin, { width: 1280, height: 720, scale: 1.5 }, true);
+  await openMap(whole, `${origin}/example#sel=crate:shop-core`);
+  await save(browser, 'map.webp', await whole.screenshot());
+  await whole.context().close();
+
+  // The shared page of the teammate: at 125 %, with shop-admin at the top
+  // left, so that shop-store, what uses it and what it uses show
+  // beside the card.
+  const shared = await mapPage(browser, origin, { width: 1440, height: 760 }, false);
+  await openMap(shared, link);
+  await scaleTo(shared, 125);
+  await moveTo(shared, 'crate:shop-admin', 40, 205);
+  await save(browser, 'shared.webp', await shared.screenshot({ clip: { x: 0, y: 0, width: 1440, height: 720 } }));
+  await shared.context().close();
+
+  // The preview of a link to the site: the top of the home page.
+  const context = await browser.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+  const home = await context.newPage();
+  await home.goto(`${origin}/`);
+  await home.evaluate(() => document.fonts.ready);
+  await save(browser, 'preview.png', await home.screenshot());
+  await context.close();
+}
+
+async function main() {
+  if (!fs.existsSync(BINARY)) throw new Error(`No release build at ${BINARY}. Run "cargo build --release --locked" first.`);
+  const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'site-pictures-')));
+  let service = null;
+  let browser = null;
+  try {
+    const shop = ScratchRepo.withComparedPoint(scratch, 'shop', 'example-shop', 'shop');
+    const page = path.join(scratch, 'shop.html');
+    shop.run(['open', '--out', page, '--since', 'HEAD~1']);
+    const snapshot = snapshotOf(page).split(NAME).join('{{NAME}}');
+    fs.mkdirSync(path.join(SITE, 'example'), { recursive: true });
+    fs.writeFileSync(path.join(SITE, 'example', 'shop.json'), `${snapshot}\n`);
+    console.log(`share-service/site/example/shop.json: ${snapshot.length + 1} bytes`);
+
+    fs.mkdirSync(path.join(scratch, 'service'));
+    service = await startService(path.join(scratch, 'service'), {}, {}, (origin) => shop.run(['share', 'sel=crate:shop-store', '--service', origin]).stdout);
+    const printed = service.tool;
+    console.log(`\nThe output of share:\n${printed}`);
+    const link = printed.split('\n').find((line) => line.startsWith('http'));
+    // The service runs again two days later on the same port: the link
+    // still opens.
+    browser = await chromium.launch();
+    await pictures(browser, service.origin, link.trim());
+  } finally {
+    if (browser) await browser.close();
+    if (service) await stop(service.child);
+    fs.rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

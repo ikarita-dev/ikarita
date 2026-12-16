@@ -93,11 +93,13 @@ function copyFiles(from, to) {
 
 // A scratch repository: `<name>-before` committed, then `<name>` committed
 // over it, as the tests of the commands make the compared point.
+// The name of the folder of the repository is the name that the page
+// shows (`repo`, or the name that the pictures of the site use).
 class ScratchRepo {
-  constructor(scratch, folder) {
+  constructor(scratch, folder, name = 'repo') {
     this.folder = path.join(scratch, folder);
-    this.root = path.join(this.folder, 'repo');
-    for (const sub of ['home', 'tmp', 'repo']) fs.mkdirSync(path.join(this.folder, sub), { recursive: true });
+    this.root = path.join(this.folder, name);
+    for (const sub of ['home', 'tmp', name]) fs.mkdirSync(path.join(this.folder, sub), { recursive: true });
     this.env = isolated(this.folder, pathWithoutTool(this.folder));
     this.git(['-c', 'init.defaultBranch=main', 'init', '-q']);
   }
@@ -112,8 +114,8 @@ class ScratchRepo {
   }
 
   // The example and its `-before` example as the compared point.
-  static withComparedPoint(scratch, folder, example) {
-    const repo = new ScratchRepo(scratch, folder);
+  static withComparedPoint(scratch, folder, example, name = 'repo') {
+    const repo = new ScratchRepo(scratch, folder, name);
     copyFiles(path.join(EXAMPLES, `${example}-before`, 'repo'), repo.root);
     repo.commitAll();
     repo.git(['rm', '-r', '-q', '--', '.']);

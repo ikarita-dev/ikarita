@@ -30,22 +30,22 @@ fn the_task_writes_the_view_and_the_site() {
             .expect("written")
             .is_empty()
     );
-    for (path, text) in view_files(VERSION)
+    for (path, bytes) in view_files(VERSION)
         .into_iter()
         .chain(site_files(&root(), VERSION).expect("site"))
     {
-        assert_eq!(
-            fs::read_to_string(out.join(&path)).expect("a file"),
-            text,
-            "{path}"
-        );
+        assert_eq!(fs::read(out.join(&path)).expect("a file"), bytes, "{path}");
     }
     let stopped = fs::read_to_string(out.join("site/stopped.html")).expect("stopped");
     // Only the tokens of the service stay: the date and the report line.
     assert!(stopped.contains("{{DATE}}"));
-    let home = fs::read_to_string(out.join("site/home.html")).expect("home");
-    assert!(home.contains("{{REPORT}}"));
-    for (path, text) in site_files(&root(), VERSION).expect("site") {
+    let privacy = fs::read_to_string(out.join("site/privacy.html")).expect("privacy");
+    assert!(privacy.contains("{{REPORT}}"));
+    for (path, bytes) in site_files(&root(), VERSION).expect("site") {
+        let Ok(text) = String::from_utf8(bytes) else {
+            // A font or a picture.
+            continue;
+        };
         let rest = text.replace("{{DATE}}", "").replace("{{REPORT}}", "");
         assert!(!rest.contains("{{"), "{path} has a token");
         // No inline script and no inline style (14e).
@@ -54,7 +54,10 @@ fn the_task_writes_the_view_and_the_site() {
             "{path}"
         );
         assert!(
-            rest.matches("<script").count() == rest.matches("<script src=").count(),
+            rest.matches("<script").count()
+                == rest.matches("<script src=").count()
+                    // The data block of the live map is not a script that runs.
+                    + rest.matches("<script type=\"application/json\"").count(),
             "{path}"
         );
     }
@@ -73,16 +76,27 @@ fn the_task_refuses_another_version() {
     fs::remove_dir_all(out).ok();
 }
 
+fn copy_folder(from: &Path, to: &Path) {
+    fs::create_dir_all(to).expect("a folder");
+    for entry in fs::read_dir(from).expect("the sources") {
+        let entry = entry.expect("an entry");
+        let target = to.join(entry.file_name());
+        if entry.path().is_dir() {
+            copy_folder(&entry.path(), &target);
+        } else {
+            fs::copy(entry.path(), target).expect("copied");
+        }
+    }
+}
+
 /// A scratch repository with the sources of the site of this repository
 /// and the view and the site that the task writes from them.
 fn written_repo(name: &str) -> PathBuf {
     let repo = scratch(name);
-    let site = repo.join("share-service/site");
-    fs::create_dir_all(&site).expect("a folder");
-    for entry in fs::read_dir(root().join("share-service/site")).expect("the sources") {
-        let entry = entry.expect("an entry");
-        fs::copy(entry.path(), site.join(entry.file_name())).expect("copied");
-    }
+    copy_folder(
+        &root().join("share-service/site"),
+        &repo.join("share-service/site"),
+    );
     assert!(write(&repo, VERSION, None).expect("written").is_empty());
     repo
 }
@@ -144,10 +158,12 @@ fn the_check_finds_a_changed_source_and_an_extra_file_of_the_site() {
     let text = fs::read_to_string(&home).expect("the home page");
     fs::write(&home, format!("{text}<!-- changed -->\n")).expect("written");
     fs::write(repo.join("share-service/assets/site/old.html"), "").expect("written");
+    fs::write(repo.join("share-service/assets/site/img/old.webp"), "").expect("written");
     assert_eq!(
         check(&repo, VERSION).expect("checked"),
         [
             "share-service/assets/site/home.html: not the bytes of the site of this build",
+            "share-service/assets/site/img/old.webp: not a file of the site",
             "share-service/assets/site/old.html: not a file of the site",
         ]
     );

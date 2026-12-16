@@ -1,0 +1,151 @@
+/* The base of each page of the site: the reset, the text, the name and
+   the mark, a command with its Copy button, and the pictures of the map. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ol, ul, figure, dl, dd { margin: 0; }
+h1, h2, h3 { color: var(--strong); text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+
+a { color: var(--accent-strong); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+code, kbd, pre { font-family: var(--mono); font-size: 0.94em; }
+:not(pre) > code {
+  padding: 0 0.2em;
+  background: var(--code-bg);
+  color: var(--strong);
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button { font: inherit; color: inherit; }
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 50;
+  padding: 8px 14px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.skip:focus { top: 12px; }
+
+/* The name and the mark, as in the bar of the map. */
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--strong);
+  text-decoration: none;
+}
+.mark {
+  position: relative;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  background: var(--accent);
+}
+.mark::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: var(--bg);
+}
+.name .word {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* A command with its Copy button. The button shows only with the script:
+   without it the command is text that can be selected. */
+.command {
+  display: flex;
+  align-items: stretch;
+  min-height: 52px;
+  overflow: hidden;
+  border: 1px solid var(--line-bright);
+  border-radius: 10px;
+  background: var(--panel);
+  font-family: var(--mono);
+}
+.command code {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  padding: 12px 14px;
+  background: none;
+  color: var(--strong);
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: normal;
+}
+.command code::before { content: "$ "; color: var(--muted); }
+.copy {
+  flex-shrink: 0;
+  min-width: 72px;
+  padding: 0 14px;
+  border: 0;
+  border-left: 1px solid var(--line-bright);
+  background: transparent;
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: 14px;
+  cursor: pointer;
+}
+.copy:hover { background: var(--panel-3); color: var(--strong); }
+.copy[data-done] { color: var(--accent-strong); }
+
+.shot img {
+  width: 100%;
+  border: 1px solid var(--line-bright);
+  border-radius: 10px;
+  background: var(--chrome);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.nw { white-space: nowrap; }
+
+/* On a phone a picture of the map keeps a size that can be read and
+   moves sideways inside its own frame; the page itself never does. */
+@media (max-width: 640px) {
+  .pan { overflow-x: auto; overscroll-behavior-x: contain; }
+  .pan img { width: 1000px; max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

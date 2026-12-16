@@ -44,6 +44,16 @@ pub fn store(service: &Service, version: &str, days: &str) -> serde_json::Value 
 
 /// The headers of each answer (14e).
 pub fn assert_headers(answer: &Answer, cache: &str) {
+    assert_policy(answer, cache, VIEW_POLICY);
+}
+
+/// The content policy of the view, of the files of a view and of the API.
+const VIEW_POLICY: &str = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
+/// The content policy of the pages and the files of the site (D180).
+const SITE_POLICY: &str = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
+
+/// The headers of 14e with the content policy of the route.
+fn assert_policy(answer: &Answer, cache: &str, policy: &str) {
     for (name, value) in [
         ("Referrer-Policy", "no-referrer"),
         ("X-Content-Type-Options", "nosniff"),
@@ -55,10 +65,7 @@ pub fn assert_headers(answer: &Answer, cache: &str) {
         ("Cross-Origin-Embedder-Policy", "require-corp"),
         ("Cross-Origin-Resource-Policy", "same-origin"),
         ("Cache-Control", cache),
-        (
-            "Content-Security-Policy",
-            "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'",
-        ),
+        ("Content-Security-Policy", policy),
     ] {
         assert_eq!(answer.all(name), [value], "{name} of {answer:?}");
     }
@@ -296,11 +303,26 @@ fn a_share_of_each_view_opens_and_each_route_has_its_headers() {
     }
     let home = Request::new("GET", "/").send(port);
     assert_eq!(home.status, 200);
-    assert_headers(&home, "public, max-age=3600");
-    for name in ["site.css", "site.js"] {
-        let answer = Request::new("GET", &format!("/site/{name}")).send(port);
-        assert_eq!(answer.status, 200);
-        assert_headers(&answer, "public, max-age=3600");
+    let framing = SITE_POLICY.replace("font-src 'self';", "font-src 'self'; frame-src 'self';");
+    assert_policy(&home, "public, max-age=3600", &framing);
+    let example = Request::new("GET", "/example").send(port);
+    assert_eq!(example.status, 200);
+    let framed = SITE_POLICY
+        .replace(" font-src 'self';", "")
+        .replace("frame-ancestors 'none'", "frame-ancestors 'self'");
+    assert_policy(&example, "public, max-age=3600", &framed);
+    for path in [
+        "/privacy",
+        "/guide/",
+        "/guide/commands",
+        "/site/site.css",
+        "/site/site.js",
+        "/site/fonts/dm-sans.woff2",
+        "/robots.txt",
+    ] {
+        let answer = Request::new("GET", path).send(port);
+        assert_eq!(answer.status, 200, "{path}");
+        assert_policy(&answer, "public, max-age=3600", SITE_POLICY);
     }
     for path in [
         "/s/AAAAAAAAAAAAAAAAAAAAAA",
@@ -308,20 +330,21 @@ fn a_share_of_each_view_opens_and_each_route_has_its_headers() {
         "/nothing",
         "/v/9.9.9/view.html",
         "/site/home.html",
+        "/guide/none",
     ] {
         let answer = Request::new("GET", path).send(port);
         assert_eq!(answer.status, 404, "{path}");
         let page = std::fs::read(Service::assets().join("site/not-found.html")).expect("the page");
         assert_eq!(answer.body, page, "{path}");
-        assert_headers(&answer, "no-store");
+        assert_policy(&answer, "no-store", SITE_POLICY);
     }
 }
 
 #[test]
-fn the_home_page_has_the_report_line_only_with_an_address() {
+fn the_privacy_page_has_the_report_line_only_with_an_address() {
     let line = "To report a shared map, write to";
     let service = Service::start();
-    let home = Request::new("GET", "/").send(service.port);
+    let home = Request::new("GET", "/privacy").send(service.port);
     assert!(
         home.text()
             .contains("<a href=\"mailto:report@share.example\">report@share.example</a>")
@@ -330,7 +353,7 @@ fn the_home_page_has_the_report_line_only_with_an_address() {
     drop(service);
     let state = super::service::new_state();
     let empty = Service::with(&state, 0, Some(""));
-    let home = Request::new("GET", "/").send(empty.port);
+    let home = Request::new("GET", "/privacy").send(empty.port);
     assert_eq!(home.status, 200);
     assert!(!home.text().contains(line));
     assert!(!home.text().contains("{{REPORT}}"));

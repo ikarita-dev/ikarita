@@ -1,0 +1,111 @@
+/* The guide: the menu at the left on the page grid, one column of text
+   of about 70 characters at the right. On a phone the menu is a details
+   element above the text, which opens without the script. */
+
+.g-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+  padding-block: clamp(40px, 5vw, 72px) var(--s-section);
+}
+.g-menu { position: sticky; top: 24px; }
+.g-menu-title { margin-bottom: 12px; color: var(--muted); font-size: 13px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; }
+.g-pages { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; counter-reset: page; }
+.g-pages li { counter-increment: page; }
+.g-pages a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 12px;
+  border-left: 2px solid var(--line);
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.g-pages a::before { content: counter(page); min-width: 1ch; color: var(--muted); font-family: var(--mono); font-size: 13px; }
+.g-pages a:hover { color: var(--strong); border-left-color: var(--muted); }
+.g-pages a[aria-current="page"] { border-left-color: var(--accent); background: var(--accent-wash); color: var(--strong); font-weight: 600; }
+.g-pages a[aria-current="page"]::before { color: var(--accent); }
+
+.g-menu-small { display: none; }
+
+.g-text { max-width: 70ch; min-width: 0; }
+.g-text h1 { font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
+.g-lede { margin-top: var(--s-2); color: var(--soft); font-size: 19px; }
+.g-text section { margin-top: 64px; }
+.g-text h2 { font-size: 1.6rem; font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; scroll-margin-top: 24px; }
+.g-text h2 a { color: var(--strong); text-decoration: none; }
+.g-text h2 a::after { content: " #"; color: var(--line-bright); font-weight: 500; }
+.g-text h2 a:hover::after, .g-text h2 a:focus-visible::after { color: var(--accent); }
+.g-text h3 { margin-top: var(--s-4); font-size: 1.15rem; font-weight: 650; }
+.g-text p, .g-list { margin-top: var(--s-2); color: var(--soft); }
+.g-text .command { margin-top: var(--s-3); }
+/* A short piece of code stays on one line; on a phone it can break. */
+.g-text p code, .g-list code { white-space: nowrap; }
+.g-see { color: var(--muted); }
+.g-out {
+  margin: var(--s-2) 0 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--term);
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.g-out code { padding: 0; background: none; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.g-help code { white-space: pre; overflow-wrap: normal; }
+.g-list { display: grid; gap: 8px; padding-left: 1.2em; }
+.g-list li::marker { color: var(--muted); }
+.g-shot { margin-top: var(--s-3); }
+.g-card img { max-width: 380px; }
+.g-key { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.35em; border-radius: 2px; vertical-align: -0.05em; }
+.g-key-new { background: #9ece6a; }
+.g-key-changed { background: #e0af68; }
+.g-key-removed { background: #f7768e; }
+.g-key-affected { background: #bb9af7; }
+.g-key-usedby { background: #7dcfff; }
+.g-key-uses { background: #ff77c6; }
+
+.g-next {
+  display: grid;
+  gap: 2px;
+  margin-top: 80px;
+  padding: 18px 20px;
+  border: 1px solid var(--line-bright);
+  border-radius: 12px;
+  color: var(--strong);
+  text-decoration: none;
+  transition: border-color 0.12s, background-color 0.12s;
+}
+.g-next:hover { border-color: var(--accent); background: var(--panel); }
+.g-next-label { color: var(--muted); font-size: 14px; }
+.g-next-name { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 650; }
+.g-next:hover .arrow { transform: translateX(3px); }
+
+/* A question for an agent: text, not a command. */
+.ask code { font-family: var(--sans); font-size: 16px; }
+.ask code::before { content: none; }
+
+@media (max-width: 860px) {
+  .g-layout { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); padding-top: 24px; }
+  .g-menu { display: none; }
+  .g-menu-small { display: block; border: 1px solid var(--line-bright); border-radius: 12px; background: var(--chrome); }
+  .g-menu-small summary { display: flex; gap: 10px; align-items: center; min-height: 52px; padding: 0 16px; color: var(--strong); font-weight: 650; list-style: none; cursor: pointer; }
+  .g-menu-small summary::-webkit-details-marker { display: none; }
+  .g-menu-small summary span { color: var(--muted); font-weight: 500; }
+  .g-menu-small summary::after { content: ""; width: 8px; height: 8px; margin-left: auto; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-3px); }
+  .g-menu-small[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
+  .g-menu-small .g-pages { padding: 4px 8px 12px; }
+}
+@media (max-width: 560px) {
+  .g-text section { margin-top: 48px; }
+  .g-lede { font-size: 17.5px; }
+  .g-text p code, .g-list code { white-space: normal; }
+  .g-text .command:not(.ask) code { font-size: 14px; }
+  .g-out { padding: 14px; font-size: 12.5px; }
+}

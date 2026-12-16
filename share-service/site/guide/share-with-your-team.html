@@ -1,0 +1,61 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Share with your team: the guide of {{NAME}}</title>
+<meta name="description" content="Share an {{NAME}} map with a locked link: make it, choose how long it lives, list your links, and delete one early.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{GUIDE_MENU}}
+<main id="main" class="g-text">
+<h1>Share with your team</h1>
+<p class="g-lede">One command makes a link. Your teammate opens the same map in the browser, with nothing to install.</p>
+<section aria-labelledby="share">
+<h2 id="share"><a href="#share">Make a link</a></h2>
+<div class="command"><code>{{NAME}} share</code><button type="button" class="copy" data-copy="{{NAME}} share" hidden>Copy</button></div>
+<p class="g-see">You see (the line with the size is left out):</p>
+<pre class="g-out"><code>Shared the map of shop at commit b9a67ee.
+https://{{NAME}}.dev/s/&lt;id&gt;#k=&lt;key&gt;
+The link stops on &lt;date&gt; (UTC). To delete it before: {{NAME}} unshare &lt;id&gt;
+Each person who has the complete link can open the map.</code></pre>
+<p>Send the complete link. The part after <code>#</code> is the key: without it, the map does not open.</p>
+</section>
+<section aria-labelledby="position">
+<h2 id="position"><a href="#position">Share what you look at</a></h2>
+<p>A link can open at a view and a part. In the map, choose both, then click <code>Share position</code>. On your own computer it copies the position, and shows the command that makes the link:</p>
+<div class="command"><code>{{NAME}} share 'view=impact&amp;sel=crate:shop-store'</code><button type="button" class="copy" data-copy="{{NAME}} share &#x27;view=impact&amp;sel=crate:shop-store&#x27;" hidden>Copy</button></div>
+<p>In a map that somebody shared with you, the same button copies a complete link to the place that you see.</p>
+<figure class="shot pan g-shot" data-pan-start="0.1"><img src="/site/img/shared.webp" width="1440" height="720" loading="lazy" alt="A shared map of example-shop in the browser, opened with shop-store selected. The line under the bar shows the commit, the date of the snapshot and the date when the link stops."></figure>
+</section>
+<section aria-labelledby="snapshot">
+<h2 id="snapshot"><a href="#snapshot">What your teammate sees</a></h2>
+<p>The map as it was when you ran the command, also with your changes that are not committed. A line at the top gives the commit and the dates. The link does not follow the code: share again to show a newer map.</p>
+<p>The page needs Chrome or Edge 103, Firefox 113, Safari 16.4, or a newer version.</p>
+</section>
+<section aria-labelledby="time">
+<h2 id="time"><a href="#time">How long a link lives</a></h2>
+<p>A link stops after 30 days. Choose 1 to 90 days:</p>
+<div class="command"><code>{{NAME}} share <span class="nw">--days</span> 7</code><button type="button" class="copy" data-copy="{{NAME}} share --days 7" hidden>Copy</button></div>
+<p>See the links of this computer:</p>
+<div class="command"><code>{{NAME}} share <span class="nw">--list</span></code><button type="button" class="copy" data-copy="{{NAME}} share --list" hidden>Copy</button></div>
+<p>Delete one now with <code>{{NAME}} unshare &lt;id&gt;</code>, or with its complete link in quotes. Only the computer that made a link can delete it early.</p>
+</section>
+<section aria-labelledby="private">
+<h2 id="private"><a href="#private">Who can read it</a></h2>
+<p>{{NAME}} locks the map on your computer. The key is only in the link, and a browser never sends that part to a server. So the share service cannot read the map. Each person who has the complete link can. <a href="/privacy">Read more on the privacy page</a>.</p>
+<p>A company can host its own service: see the <a href="https://github.com/{{NAME}}-dev/{{NAME}}#host-your-own-service">README</a>.</p>
+</section>
+<section aria-labelledby="file">
+<h2 id="file"><a href="#file">Send a file in place of a link</a></h2>
+<p>This writes the map as one page, with no network. The page is not locked: each person who has the file can read it.</p>
+<div class="command"><code>{{NAME}} open <span class="nw">--out</span> map.html</code><button type="button" class="copy" data-copy="{{NAME}} open --out map.html" hidden>Copy</button></div>
+</section>
+{{GUIDE_NEXT}}
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

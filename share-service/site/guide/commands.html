@@ -1,0 +1,207 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Commands: the guide of {{NAME}}</title>
+<meta name="description" content="Each command of {{NAME}} with its options and examples: map, check, open, share, unshare and skill.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{GUIDE_MENU}}
+<main id="main" class="g-text">
+<h1>Commands</h1>
+<p class="g-lede">Each command with its options, as <code>{{NAME}} &lt;command&gt; --help</code> prints them.</p>
+<section aria-labelledby="all">
+<h2 id="all"><a href="#all">{{NAME}}</a></h2>
+<p>The commands, the exit codes and some examples.</p>
+<pre class="g-out g-help" tabindex="0" aria-label="The help of {{NAME}}"><code>{{NAME}} {{VERSION}}: an always-current map of the architecture of a repository.
+
+Usage: {{NAME}} &lt;command&gt; [options]
+
+Commands:
+  map                Write the map of the code to docs/{{NAME}}/
+  check              Fail when docs/{{NAME}}/ is not the map of the code
+  open [position]    Open the interactive map in the browser
+  share [position]   Send a locked snapshot to a share service; print a link
+  unshare &lt;link&gt;     Delete a shared link now
+  skill              Install the skill that tells an agent how to use {{NAME}}
+  hook &lt;event&gt;       Only for the git hooks that {{NAME}} installs
+
+Options:
+  -h, --help         Show this help; "{{NAME}} &lt;command&gt; --help" for a command
+  --version          Show the version
+
+Each command takes --json: one JSON document on standard output.
+Exit codes: 0 success, 1 check found an old map, 2 an error.
+
+Examples:
+  {{NAME}} map                      write the map; commit docs/{{NAME}}/
+  {{NAME}} map --json --dry-run     print the map data; write nothing
+  {{NAME}} check                    in CI: fail when the map is old
+  {{NAME}} open 'view=change'       see what changed since your last look
+  {{NAME}} share --days 7           make a link that stops after 7 days</code></pre>
+</section>
+<section aria-labelledby="map">
+<h2 id="map"><a href="#map">{{NAME}} map</a></h2>
+<p>Writes the map into the repository.</p>
+<pre class="g-out g-help" tabindex="0" aria-label="The help of {{NAME}} map"><code>Write the map of the code to docs/{{NAME}}/.
+
+Usage: {{NAME}} map [--dry-run] [--json]
+
+Reads the working folder of this git repository, also the changes that
+are not committed. Writes one markdown page for each part and deletes the
+pages of parts that no longer exist. Commit docs/{{NAME}}/ with the code.
+Never edit docs/{{NAME}}/ by hand.
+
+The first map of a repository also installs the git hooks of {{NAME}} and
+writes .github/workflows/{{NAME}}.yml.
+
+Options:
+  --dry-run   Write nothing; print what would change
+  --json      Print the result and the map data as one JSON document
+  -h, --help  Show this help
+
+Exit codes: 0 the map is written or already current, 2 an error.
+
+Examples:
+  {{NAME}} map                      write the map
+  {{NAME}} map --dry-run            see which pages would change
+  {{NAME}} map --json --dry-run     the map data for an agent; writes nothing</code></pre>
+</section>
+<section aria-labelledby="check">
+<h2 id="check"><a href="#check">{{NAME}} check</a></h2>
+<p>Fails when the map is old.</p>
+<pre class="g-out g-help" tabindex="0" aria-label="The help of {{NAME}} check"><code>Fail when docs/{{NAME}}/ is not the map of the code.
+
+Usage: {{NAME}} check [--json]
+
+Makes the map of the working folder in memory and compares it with the
+files in docs/{{NAME}}/, byte for byte. Writes nothing. Run it in CI at
+each push and each pull request.
+
+Options:
+  --json      Print the result as one JSON document
+  -h, --help  Show this help
+
+Exit codes: 0 the map is current, 1 the map is not current, 2 the check
+could not run.
+
+Examples:
+  {{NAME}} check
+  {{NAME}} check --json</code></pre>
+</section>
+<section aria-labelledby="open">
+<h2 id="open"><a href="#open">{{NAME}} open</a></h2>
+<p>Opens the interactive map, or writes it to a file.</p>
+<pre class="g-out g-help" tabindex="0" aria-label="The help of {{NAME}} open"><code>Open the interactive map of the working folder in the browser.
+
+Usage: {{NAME}} open [position] [--since &lt;revision&gt;] [--out &lt;file&gt;] [--json]
+
+Makes one page that holds everything, also the changes that are not
+committed, writes it in the cache folder of the user and opens it. The
+change view compares with your last look, or with --since.
+
+Arguments:
+  position             Where the page starts, as "Share position" gives it,
+                       for example 'view=impact&amp;open=crate:shop-api'
+
+Options:
+  --since &lt;revision&gt;   Compare with this commit (a branch, a tag, HEAD~3)
+  --out &lt;file&gt;         Write the page to this file to share it; no browser.
+                       The page in the file is not locked.
+  --json               Print the result as one JSON document
+  -h, --help           Show this help
+
+Exit codes: 0 the page is written (also when no browser opens), 2 an error.
+
+Examples:
+  {{NAME}} open
+  {{NAME}} open 'view=change' --since main
+  {{NAME}} open --since HEAD        only the changes that are not committed
+  {{NAME}} open --out map.html      a file to put on a host or to send</code></pre>
+</section>
+<section aria-labelledby="share">
+<h2 id="share"><a href="#share">{{NAME}} share</a></h2>
+<p>Makes a locked link.</p>
+<pre class="g-out g-help" tabindex="0" aria-label="The help of {{NAME}} share"><code>Send a locked snapshot of the map to a share service and print a link.
+
+Usage: {{NAME}} share [position] [--days &lt;n&gt;] [--service &lt;address&gt;]
+                     [--since &lt;revision&gt;] [--json]
+       {{NAME}} share --list [--json]
+
+The snapshot is what "{{NAME}} open" shows now. It is locked on this
+computer, and the key is only in the link. Each person who has the
+complete link can open the map until the link stops.
+
+Arguments:
+  position              Where the link opens, as "Share position" gives it
+
+Options:
+  --days &lt;n&gt;            The link stops after n days, 1 to 90 (default: 30)
+  --service &lt;address&gt;   The share service (default: https://{{NAME}}.dev,
+                        or the variable IKARITA_SHARE_SERVICE)
+  --since &lt;revision&gt;    Compare with this commit in the change view
+  --list                List the shares of this computer that did not stop
+  --json                Print the result as one JSON document
+  -h, --help            Show this help
+
+Exit codes: 0 the link is made, 2 an error (nothing was shared).
+
+Examples:
+  {{NAME}} share
+  {{NAME}} share 'view=impact&amp;open=crate:shop-api' --days 7
+  {{NAME}} share --list</code></pre>
+</section>
+<section aria-labelledby="unshare">
+<h2 id="unshare"><a href="#unshare">{{NAME}} unshare</a></h2>
+<p>Deletes a link early.</p>
+<pre class="g-out g-help" tabindex="0" aria-label="The help of {{NAME}} unshare"><code>Delete a shared link now.
+
+Usage: {{NAME}} unshare &lt;link or identifier&gt; [--json]
+
+Only the computer that made a share has its delete key. It needs no git
+repository.
+
+Options:
+  --json      Print the result as one JSON document
+  -h, --help  Show this help
+
+Exit codes: 0 the share is deleted or already stopped, 2 an error.
+
+Examples:
+  {{NAME}} unshare 3q2-7wAAAAC-ASNFZ4mrzQ
+  {{NAME}} unshare 'https://{{NAME}}.dev/s/3q2-7wAAAAC-ASNFZ4mrzQ#k=...'</code></pre>
+</section>
+<section aria-labelledby="skill">
+<h2 id="skill"><a href="#skill">{{NAME}} skill</a></h2>
+<p>Installs the skill for your agent.</p>
+<pre class="g-out g-help" tabindex="0" aria-label="The help of {{NAME}} skill"><code>Install the skill that tells an agent how to use {{NAME}}.
+
+Usage: {{NAME}} skill [--dir &lt;folder&gt;] [--print] [--json]
+
+Writes the skill text inside this binary, one time for you, not for each
+repository: to ~/.claude/skills/{{NAME}}/SKILL.md when ~/.claude exists,
+and to ~/.agents/skills/{{NAME}}/SKILL.md. It replaces only a skill that
+{{NAME}} installed. It needs no git repository.
+
+Options:
+  --dir &lt;folder&gt;   Write only &lt;folder&gt;/{{NAME}}/SKILL.md
+  --print          Print the skill text; install nothing
+  --json           Print the result as one JSON document
+  -h, --help       Show this help
+
+Exit codes: 0 the skill is installed or already current, 2 an error.
+
+Examples:
+  {{NAME}} skill
+  {{NAME}} skill --dir ~/.config/example-tool/skills
+  {{NAME}} skill --print</code></pre>
+</section>
+{{GUIDE_NEXT}}
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>
