@@ -2,6 +2,7 @@
 
 ## 2026-12-16
 
+- The workspace is now `0.1.0-alpha.3`, so a build from source does not carry the number of the published alpha, and its map does not claim it (D154, D157). The committed map says `0.1.0-alpha.3`; the README, `crates-io.md`, the view in `share-service/assets/v/0.1.0-alpha.2/` and the site in `share-service/assets/site/` stay at the published `0.1.0-alpha.2` (D84). Nothing is published.
 - The home page of the share service names the version in its install command (`cargo install ikarita --locked --version 0.1.0-alpha.2`). Found at the deploy of 0.1.0-alpha.2: `cargo install ikarita` fails while crates.io has only pre-releases. The version is the token `{{VERSION}}`, so each release writes its own (`14e`).
 - The owner confirmed D163, D164, D165 and D166, which a lead had decided under delegation.
 - The release `0.1.0-alpha.2` is prepared. The check in a fork passed (ticket 21 has the results). `share-service/assets/` holds the view of `0.1.0-alpha.2` and the site (`cargo xtask view`). The README names the new version, drops the marks "alpha.2", and says in "Known limits" that databases outside Cloudflare, outside services and the cron jobs of a server are not on the map yet.
