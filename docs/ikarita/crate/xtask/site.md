@@ -21,7 +21,8 @@ x-ikarita-format: "1"
 >
 > - Each page gets the parts `{{HEAD}}`, `{{BAR}}` and `{{FOOT}}` of
 >   `parts/`, the licence line of the site, and `{{NAME}}` and
->   `{{VERSION}}`. Only the tokens of the service stay: `{{DATE}}` (the
+>   `{{VERSION}}` (and `{{NAME_UPPER}}`, for a variable of the
+>   environment). Only the tokens of the service stay: `{{DATE}}` (the
 >   page `stopped`) and `{{REPORT}}` (the privacy page).
 > - Each page of the guide also gets its menu (`{{GUIDE_MENU}}`) and the
 >   link to the next page (`{{GUIDE_NEXT}}`), from `GUIDE`.
@@ -39,9 +40,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:23`](../../../../xtask/src/site.rs#L23)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:24`](../../../../xtask/src/site.rs#L24)
-- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:26`](../../../../xtask/src/site.rs#L26)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:24`](../../../../xtask/src/site.rs#L24)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:25`](../../../../xtask/src/site.rs#L25)
+- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:27`](../../../../xtask/src/site.rs#L27)
 
 ## Used by
 

@@ -5,7 +5,8 @@
 //!
 //! - Each page gets the parts `{{HEAD}}`, `{{BAR}}` and `{{FOOT}}` of
 //!   `parts/`, the licence line of the site, and `{{NAME}}` and
-//!   `{{VERSION}}`. Only the tokens of the service stay: `{{DATE}}` (the
+//!   `{{VERSION}}` (and `{{NAME_UPPER}}`, for a variable of the
+//!   environment). Only the tokens of the service stay: `{{DATE}}` (the
 //!   page `stopped`) and `{{REPORT}}` (the privacy page).
 //! - Each page of the guide also gets its menu (`{{GUIDE_MENU}}`) and the
 //!   link to the next page (`{{GUIDE_NEXT}}`), from `GUIDE`.
@@ -174,6 +175,7 @@ fn page(root: &Path, version: &str, source: &str, guide: Option<usize>) -> Resul
             .replace("{{GUIDE_MENU}}", &guide_menu(at))
             .replace("{{GUIDE_NEXT}}", &guide_next(at));
     }
+    let text = text.replace("{{NAME_UPPER}}", &NAME.to_ascii_uppercase());
     Ok(named(&text, version))
 }
 

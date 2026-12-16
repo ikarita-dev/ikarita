@@ -2,14 +2,14 @@
 //! handler (14b "Tests" 2, 6 and 7; 14e "The headers"; 14f "Tests").
 
 use crate::answer::{EXAMPLE_POLICY, HOME_POLICY, POLICY, SITE_POLICY};
-use crate::api_tests::{NOW, VERSION, code, send, settings, stored};
+use crate::api_tests::{NOW, VERSION, code, send, stored};
 use crate::fake::{Fake, Sent, run};
 use crate::platform::{Settings, service_now};
 use crate::route::answer;
 use crate::sweep::sweep;
 
 /// A stand-in with a view and the pages of the site.
-fn site() -> Fake {
+pub fn site() -> Fake {
     let fake = Fake::new().with_view(VERSION);
     for (name, text) in [
         ("home.html", "home page"),
@@ -32,7 +32,7 @@ fn site() -> Fake {
     fake
 }
 
-fn body(answer: &crate::answer::Answer) -> String {
+pub fn body(answer: &crate::answer::Answer) -> String {
     String::from_utf8_lossy(&answer.body).into_owned()
 }
 
@@ -223,75 +223,6 @@ fn a_share_of_a_version_with_no_view_is_the_page_service_error() {
         (page.status, body(&page)),
         (500, "service-error page".to_owned())
     );
-}
-
-#[test]
-fn the_privacy_page_has_the_report_line_of_the_address() {
-    let fake = site();
-    let page = run(answer(
-        &fake,
-        &mut Sent::new("GET", "/privacy"),
-        &settings(NOW),
-    ));
-    assert_eq!(
-        body(&page),
-        "<p>privacy</p><p class=\"report\">To report a shared map, write to <a href=\"mailto:report@share.example\">report@share.example</a> with its complete link.</p><p>end</p>"
-    );
-    let empty = Settings {
-        now: Some(NOW),
-        report_address: String::new(),
-    };
-    let page = run(answer(&fake, &mut Sent::new("GET", "/privacy"), &empty));
-    assert_eq!(
-        body(&page),
-        "<p>privacy</p><p>The operator of this share service gave no address to report a shared map.</p><p>end</p>"
-    );
-}
-
-#[test]
-fn the_pages_and_the_files_of_the_site_have_their_routes() {
-    let fake = site();
-    for (path, text, kind) in [
-        ("/", "home page", "text/html; charset=utf-8"),
-        ("/guide/", "start page", "text/html; charset=utf-8"),
-        (
-            "/guide/commands",
-            "commands page",
-            "text/html; charset=utf-8",
-        ),
-        ("/example", "example page", "text/html; charset=utf-8"),
-        ("/site/fonts/dm-sans.woff2", "font", "font/woff2"),
-        ("/robots.txt", "robots", "text/plain; charset=utf-8"),
-    ] {
-        let answer = send(&fake, Sent::new("GET", path), NOW);
-        assert_eq!(
-            (answer.status, body(&answer)),
-            (200, text.to_owned()),
-            "{path}"
-        );
-        assert_eq!(answer.header("Content-Type"), Some(kind), "{path}");
-    }
-    let moved = send(&fake, Sent::new("GET", "/guide"), NOW);
-    assert_eq!(moved.status, 301);
-    assert_eq!(moved.header("Location"), Some("/guide/"));
-    for path in [
-        "/guide/read-the-map",
-        "/guide/start",
-        "/site/guide/start.html",
-        "/site/example.html",
-        "/site/fonts/../site.css",
-        "/site/fonts/none.woff2",
-        "/robots",
-    ] {
-        let answer = send(&fake, Sent::new("GET", path), NOW);
-        assert_eq!(
-            (answer.status, body(&answer)),
-            (404, "not-found page".to_owned()),
-            "{path}"
-        );
-    }
-    let post = send(&fake, Sent::new("POST", "/privacy"), NOW);
-    assert_eq!(post.status, 405);
 }
 
 #[test]

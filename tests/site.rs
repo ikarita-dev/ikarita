@@ -2,6 +2,9 @@
 //! of each command exactly as the program prints it, so this test fails
 //! when the help changes and the page does not.
 
+// The test runs the program itself, as the other tests of the commands.
+#![allow(clippy::disallowed_types)]
+
 use std::path::Path;
 use std::process::Command;
 
@@ -20,6 +23,7 @@ fn the_page_commands_of_the_guide_is_the_help_of_the_program() {
         Path::new(env!("CARGO_MANIFEST_DIR")).join("share-service/site/guide/commands.html");
     let page = std::fs::read_to_string(source)
         .expect("the page")
+        .replace("{{NAME_UPPER}}", &NAME.to_ascii_uppercase())
         .replace("{{NAME}}", NAME)
         .replace("{{VERSION}}", env!("CARGO_PKG_VERSION"));
     let help = |arguments: &[&str]| {

@@ -50,3 +50,5 @@ mod api_tests;
 mod fake;
 #[cfg(test)]
 mod pages_tests;
+#[cfg(test)]
+mod site_tests;
