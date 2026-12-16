@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the libraries"
 description: "Specifies the libraries of the tool and of the share service, the licences that deny.toml allows, the content of deny.toml, and the rule for a new library."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T01:14:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
 ---
 
 This file is the fourth of four files on the repository of ikarita. It
@@ -28,6 +28,16 @@ tool, of the readers and of the service:
 for a library of a reader. An expression with `OR` is allowed when one
 of its licences is in the list; an expression with `AND` is allowed when
 each of its licences is in the list.
+
+**One exception, only for font files of the site (D181):** `OFL-1.1`, for
+`dm-sans.woff2` and `inconsolata.woff2` in `share-service/site/fonts/`.
+Both come from Fontsource 5.3.1 (`@fontsource-variable/dm-sans` and
+`@fontsource-variable/inconsolata`: Latin, the weight axis). The licence
+text of each font is next to it (`OFL-dm-sans.txt`,
+`OFL-inconsolata.txt`), and the site serves it at `/site/fonts/`. The
+fonts are in no published crate and in no page of a map. `OFL-1.1` is not
+in `deny.toml`: `cargo deny` reads only the libraries, so a library with
+this licence still fails.
 
 # deny.toml
 

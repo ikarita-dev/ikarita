@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -159,7 +159,7 @@ which owns this layout.
 
 # The three areas
 
-Each page of ikarita has the same three areas: the bar at the top, the
+Each page of a map (D180) has the same three areas: the bar at the top, the
 aside at the left for the navigation of the page, and the stage for the
 content (D103). The page is one column of these, from the top:
 

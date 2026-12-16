@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-share-service::pages"
-description: "The pages and the files of the service (14b, 14e): `GET /s/<id>`, the files of a view at `/v/<version>/<file>`, the home page `/`, the files of the site at `/site/<file>`, and the pages `not-found`, `stopped` and `service-error`."
+description: "The pages and the files of the service (14b, 14e): `GET /s/<id>`, the files of a view at `/v/<version>/<file>`, and the pages `not-found`, `stopped` and `service-error`."
 x-ikarita-format: "1"
 ---
 
@@ -15,9 +15,9 @@ x-ikarita-format: "1"
 ## What it does
 
 > The pages and the files of the service (14b, 14e): `GET /s/<id>`, the
-> files of a view at `/v/<version>/<file>`, the home page `/`, the files
-> of the site at `/site/<file>`, and the pages `not-found`, `stopped` and
-> `service-error`.
+> files of a view at `/v/<version>/<file>`, and the pages `not-found`,
+> `stopped` and `service-error`. The pages and the files of the site are
+> in `site.rs`.
 
 ## Entry points and pages
 
@@ -36,6 +36,7 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [module `ikarita-share-service::route`](route.md) · approximate · `use` line, path in the code · [`share-service/src/route.rs:9`](../../../../share-service/src/route.rs#L9)
+- [module `ikarita-share-service::site`](site.md) · approximate · `use` line · [`share-service/src/site.rs:8`](../../../../share-service/src/site.rs#L8)
 
 ## Neighbours
 
@@ -48,12 +49,14 @@ flowchart TB
   crate__ikarita_share_service__route["module route"]
   crate__ikarita_share_service__sender["module sender"]
   crate__ikarita_share_service__share["module share"]
+  crate__ikarita_share_service__site["module site"]
   crate__ikarita_share_service__pages -.-> crate__ikarita_share
   crate__ikarita_share_service__pages -.-> crate__ikarita_share_service__answer
   crate__ikarita_share_service__pages -.-> crate__ikarita_share_service__platform
   crate__ikarita_share_service__pages -.-> crate__ikarita_share_service__sender
   crate__ikarita_share_service__pages -.-> crate__ikarita_share_service__share
   crate__ikarita_share_service__route -.-> crate__ikarita_share_service__pages
+  crate__ikarita_share_service__site -.-> crate__ikarita_share_service__pages
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

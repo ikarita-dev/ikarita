@@ -31,7 +31,7 @@ None at this level.
 - [module `ikarita-share-service::api`](api.md) · approximate · `use` line · [`share-service/src/api.rs:14`](../../../../share-service/src/api.rs#L14)
 - [module `ikarita-share-service::share`](share.md) · approximate · `use` line · [`share-service/src/share.rs:7`](../../../../share-service/src/share.rs#L7)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

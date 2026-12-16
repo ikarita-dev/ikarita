@@ -1,17 +1,17 @@
 ---
 type: Spec
 title: "ikarita v0 spec — sharing: the shared page"
-description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the home page and error pages of the share service."
+description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
 link to the map, each message when it cannot open the map, the line that
 says what the page is (D89), "Share position" in a shared page, the safety
 rules of the view and the headers of each page, and the home page and the
-error pages of the share service (D103).
+error pages of the share service (D180).
 
 The view is the view code of the local page (D84). Its areas, its views
 and the position are in
@@ -134,13 +134,26 @@ Cross-Origin-Resource-Policy: same-origin
 each file of a page is of the same origin, so the page is isolated, and
 WebKit writes no console note that it is not (found at step 19).
 
-The view, the home page and the error pages also have the content policy
-below. The service sends it with each answer, so that one rule sets it in
-one place:
+The view of a share, the files of a view and each answer of the API have
+the content policy below:
 
 ```text
 Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'
 ```
+
+The other answers have this policy with these differences only (D180):
+
+| Answer | Difference | Why |
+| --- | --- | --- |
+| a page of the site, an error page, `/site/<path>`, `/robots.txt` | `font-src 'self'` is added; `connect-src` is left out | the two fonts of the site; the site has no `fetch` |
+| `/` | as a page of the site, and `frame-src 'self'` | the live map in a frame |
+| `/example` | `frame-ancestors 'self'` in place of `'none'`; `connect-src` is left out | only a page of the same origin can show the live map in a frame |
+
+A shared map keeps `frame-ancestors 'none'`: no page, also of the same
+origin, can show it in a frame. `/example` holds only the made-up
+repository `example-shop`. The frame needs no other header: both pages
+have `Cross-Origin-Embedder-Policy: require-corp` and
+`Cross-Origin-Resource-Policy: same-origin`.
 
 So the page runs only its own scripts and style from the same origin, and
 fetches only from the same origin. The view has no inline script and no
@@ -156,7 +169,7 @@ third party.
 | --- | --- |
 | `/s/<id>`, each page of an error, each answer of `/api/` | `no-store` |
 | `/v/<v>/<file>` | `public, max-age=31536000, immutable` |
-| `/`, `/site/<file>` | `public, max-age=3600` |
+| the pages of the site, `/example`, `/site/<path>`, `/robots.txt` | `public, max-age=3600` |
 
 # The script of the view in a shared page
 
@@ -171,38 +184,57 @@ so the one `fetch` of the view never runs in a local page.
 
 # The pages of the service
 
-Each page of the service has the bar, the aside and the stage (D103):
-"ikarita" at the left end of the bar, the switch of the ground at the
-right end. The page `/` and the error pages use `/site/site.css` and
-`/site/site.js` (only the switch of the ground, and the ground before the
-first paint). `site.js` loads in `<head>`, with no `defer`, before
-`site.css`, so the ground is set before the first paint. On these pages "ikarita"
-links to `/`. In the view of a share, "ikarita" goes home in the map
-(D104).
+The site of the service (D180) has its own look: one dark ground, the
+fonts DM Sans and Inconsolata as files of the same origin (D181), a bar
+with the name and the links, and a footer. D98, D103 and D107 apply to the
+pages of a map only. Each page fits a window from 360 px with no sideways
+scroll, and works without JavaScript, except the tabs of the live map and
+the `Copy` buttons, which show only with the script.
 
-- **`/`** is one plain page: its stage says what ikarita is (one
-  paragraph), how to install it (`cargo install ikarita --locked --version
-  <version>`, with the version of the site: cargo finds a pre-release only
-  by its exact version), that the
-  service cannot read a shared map, what Cloudflare records, how long a
-  link lives, and the report address. It links to
-  `https://github.com/ikarita-dev/ikarita` (D144). The aside lists the headings
-  of the stage.
+| Address | Page |
+| --- | --- |
+| `/` | the home page: what ikarita is, the live map with four questions as tabs, the sharing of a map, the install, and what is not on the map yet |
+| `/privacy` | that the service cannot read a shared map, what Cloudflare records, how long a link lives, how to report a shared map, the licence |
+| `/guide/` | the guide, page 1 `Start`; `/guide` goes there with `301` |
+| `/guide/<page>` | `read-the-map`, `see-a-change`, `keep-it-current`, `share-with-your-team`, `use-it-with-your-agent`, `commands` |
+| `/example` | the live map: the view of this version with the snapshot of `example-shop` in its data block, in the mode `file` |
+| `/robots.txt` | no search engine reads `/s/`, `/api/` and `/example` |
+| each other address | the page `not-found`, with `404` |
+
+- **The live map** is a page of a map: it has the look and the script of
+  the view, from `/v/<v>/`. The home page shows it in a frame. The data
+  block is not a script that runs, so the content policy needs no hash for
+  it. In a frame the map follows D169 and D170. In a window of 860 px or
+  less, the home page shows a picture of each view in place of the frame,
+  because a page of a map has a minimum width (D107).
+- The live map starts on the ink ground with its tree hidden. The view
+  reads both from `localStorage`, which the shared maps of the same origin
+  also read. So `site.js` sets the two keys before the frame is read, and
+  gives back the values of the visitor when the frame has loaded.
 - **The error pages** `not-found`, `stopped` and `service-error` have the
-  heading `The map cannot be opened` and the message of "The messages".
-  The aside has one link: `What is ikarita?` to `/`.
-- The sources are in `share-service/site/` with the token `{{NAME}}` and
-  the token `{{LICENCE}}` (the licence line of the page, as in the view).
-  `cargo xtask view` writes `assets/site/`: each page; `site.css`, which
-  is the joined style of the view and then the rules of
-  `share-service/site/site.css` (so the bar, the aside, the stage and the
-  page of an error look the same as in the view); and `site.js`, which is
-  the licence comment line, the line of the ground of
-  [The grounds](/spec/12g-page-grounds-tests.md) and the switch of the
-  ground, which waits for `DOMContentLoaded`.
-- The home page has the sections `What ikarita is`, `Install`, `This
-  service cannot read a shared map` (with the report line), `What
-  Cloudflare records`, `How long a link lives` and `The licence`.
+  heading `The map cannot be opened`, the message of "The messages", and
+  the link `What is ikarita?` to `/`.
+- The install command of the home page and of `Start` is
+  `cargo install ikarita --locked --version <version>`, with the version of
+  the site: cargo finds a pre-release only by its exact version. So the
+  site goes live only with the release of its version
+  ([The tests and the release](/spec/16b-tests-release.md), "The version of
+  the site").
+- **The page `Commands`** shows the help of each command exactly as the
+  program prints it, except `hook` (D183). The test `tests/site.rs` fails
+  when the help changes and the page does not.
+- **The pictures** and the snapshot of the live map come from one script
+  (D182): `node tests/browser/pictures/make.js`. It writes
+  `site/example/shop.json` and the files of `site/img/`. The preview of a
+  link (`preview.png`, 1200 × 630) is the top of the home page.
+- The sources are in `share-service/site/`. `cargo xtask view` writes
+  `assets/site/` (`xtask/src/site.rs`): each page with the parts of
+  `parts/` (the head, the bar, the footer), the menu of the guide and the
+  link to its next page; `site.css`, the files of `css/` joined in a fixed
+  order; `site.js`; the fonts with their licence texts, the pictures, the
+  icon and `robots.txt` as they are; and `example.html`. Only the tokens
+  `{{DATE}}` and `{{REPORT}}` stay for the Worker
+  ([The share service](/spec/14b-share-service.md)).
 
 # Tests
 
@@ -228,6 +260,14 @@ links to `/`. In the view of a share, "ikarita" goes home in the map
    third party (the test records each request of the browser).
 5. "Share position" in a shared page copies the full link, with the key.
 
+6. The site, in the three browsers (`tests/browser/specs/site.spec.js`):
+   each route with its headers, no error, no violation and no request to
+   another origin; each link inside the site and its fragment; the tabs,
+   with the live map at their position and no jump of the page; `Copy`;
+   the menu of the guide with the keyboard, and without JavaScript; no
+   sideways scroll and nothing cut off at 360, 390, 768, 1024 and 1440 px;
+   the contrast of AA (4.5, or 3 for a large text) of each text.
+
 # Decisions covered
 
 | Decision | Where in this file |
@@ -237,8 +277,8 @@ links to `/`. In the view of a share, "ikarita" goes home in the map
 | D81 | What the browser does (6); Share position |
 | D83 | What the browser does |
 | D84 | What the browser does; Safety |
-| D103, D104 | The messages; The pages of the service |
-| D144 | The pages of the service |
+| D103, D104 | The messages; The pages of the service (the pages of a map only) |
+| D144, D180 to D183 | The headers; The pages of the service; Tests (6) |
 | D168 | Share position |
 
 # Related

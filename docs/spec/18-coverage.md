@@ -4,7 +4,7 @@ title: "ikarita v0 spec — coverage of the decisions"
 description: "Gives, for each decision D1 to D160, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
 ---
 
 This file is the last file of the spec (D105). It gives one row for each
@@ -171,7 +171,7 @@ reviewer see that no decision is missing.
 | D141 | Dates on the page | [13b](/spec/13b-description-age.md): When the description last changed, The words of the card |
 | D142 | The limits of the share service | [14b](/spec/14b-share-service.md): Limits; [14d](/spec/14d-share-lock.md): What the browser needs |
 | D143 | Own hosting behind a sign-in | [14f](/spec/14f-share-service-safety.md): Hosting your own service |
-| D144 | The home page of the share service | [14e](/spec/14e-shared-page.md): The pages of the service |
+| D144 | The home page of the share service (replaced by D180) | [14e](/spec/14e-shared-page.md): The pages of the service |
 | D145 | The quiet lines of the change view and the impact view | [12c](/spec/12c-page-views.md): A mark on a line in the change view, The impact view |
 | D146 | Links to the code go to GitHub only | [12e](/spec/12e-page-card.md): A place in the code |
 | D147 | Words of the interface | [12a](/spec/12a-interactive-page.md): The bar, The size of the picture; [12e](/spec/12e-page-card.md): What it does |
@@ -188,6 +188,10 @@ reviewer see that no decision is missing.
 | D158 | The release publishes to crates.io with Trusted Publishing | [16b](/spec/16b-tests-release.md): The release (steps 4 and 8) |
 | D159 | The page of the crate on crates.io is `crates-io.md` | [16a](/spec/16a-repository.md): The tree of folders; [16b](/spec/16b-tests-release.md): The CI (`lint`), The release (step 8) |
 | D160 | A replaced commit copies the committer of the old commit | [11e](/spec/11e-freshness-replace.md): Replacing HEAD with a tree, The committer |
+| D180 | The site: its look, its pages, and D98, D103 and D107 only for a map | [14e](/spec/14e-shared-page.md): The headers, The pages of the service; [14b](/spec/14b-share-service.md): The API, version 1; [12a](/spec/12a-interactive-page.md): The three areas; [16b](/spec/16b-tests-release.md): The version of the site |
+| D181 | The two fonts of the site, with `OFL-1.1` | [16d](/spec/16d-libraries.md): The allowed licences; [14e](/spec/14e-shared-page.md): The pages of the service |
+| D182 | One script makes the pictures of the site | [14e](/spec/14e-shared-page.md): The pages of the service; [16a](/spec/16a-repository.md): The share service |
+| D183 | The page `Commands` is the help of the program | [14e](/spec/14e-shared-page.md): The pages of the service; [16b](/spec/16b-tests-release.md): The page |
 
 # Decisions covered
 

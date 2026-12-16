@@ -33,7 +33,7 @@ None.
 - [module `ikarita-share-service::pages`](pages.md) · approximate · `use` line, path in the code · [`share-service/src/pages.rs:11`](../../../../share-service/src/pages.rs#L11)
 - [module `ikarita-share-service::sweep`](sweep.md) · approximate · `use` line · [`share-service/src/sweep.rs:6`](../../../../share-service/src/sweep.rs#L6)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

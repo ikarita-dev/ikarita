@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -182,8 +182,16 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D169 | 2026-12-16 | **The map in a frame does not make the page around it jump.** Two causes were found and fixed. (1) At the start, and at each move to home, the page wrote its address with an empty fragment (`…#`); in a frame of the same origin, Chromium and WebKit then scroll the page around the frame to the frame. In a frame, the address of home now has no `#`; in the top window it keeps its `#` (a reload still shows home and not the start position). (2) The tree showed the row of a new position with `scrollIntoView`, which also scrolls each page around a frame; only the aside scrolls now. The focus of a box after an action of the keyboard is not changed: it shows the box, as for each focus. |
 | D170 | 2026-12-16 | **In a frame the map takes the wheel only after a click in it.** When the page is in a frame (`window.self !== window.top`, safe with a frame of another origin), the map is first not active: the wheel, also with Ctrl or Cmd and the pinch, does nothing on the map and is not prevented, so the page around it scrolls. A press of a pointer in the stage makes it active and keeps its own effect (it selects the box, starts a move); a press outside the stage, the loss of the focus of the frame, and Escape as its last step (after the legend, the large card, the selection and the levels) make it not active. While it is active, a border of 2 px in the accent colour lies inside the stage, on both grounds, with no text. In the top window nothing changes: the wheel moves the picture at once, with no border. Touch, the keys and the buttons do not change. |
 | D171 | 2026-12-16 | **The fit counts only what the view shows.** The structure view and the impact view fit to the size of the picture less the room at the right and at the bottom that only the boxes and the frame of the change view take. A removed part keeps its place of its own after the other parts (D92), and each part keeps its place in the three views (D38): only the fit changes. The page still does not fit again when the view changes, so after a fit in the structure view the change view can show a removed part below the visible area until `Fit`; a fit at each change of the view would move the boxes, and is not done. |
+| D180 | 2026-12-16 | **The site `https://ikarita.dev/` has its own look, and it replaces the one plain page of D144.** Its pages are the home page `/`, the privacy page `/privacy`, the guide (`/guide/` and six more pages) and the pages of an error. They have one dark ground, the text font DM Sans, round corners, a bar with links and a footer, and they fit each window from 360 px. The home page shows the live map of `example-shop` (`/example`). So **D98 (the look), D103 (the three areas and the switch of the ground) and D107 (no layout for a narrow window, no font file) apply only to the pages of a map**: the local page, a shared map, a page of `open --out` and `/example`. Each page of the site works without JavaScript, except the tabs of the live map and `Copy`. |
+| D181 | 2026-12-16 | **The site has two font files: DM Sans and Inconsolata, with the licence `OFL-1.1`.** They come from the origin of the site, each with its licence text next to it. This is the one exception of D63 and of the list of 16d, and only for font files of the site: no library, no crate and no page of a map gets it. |
+| D182 | 2026-12-16 | **One script makes the data of the live map and each picture of the map on the site** (`tests/browser/pictures/make.js`), from real runs of the tool and a real share to the local service. After a change of the look of the map, a person runs it again and commits the result. |
+| D183 | 2026-12-16 | **The page `Commands` of the guide shows the help of each command exactly as the program prints it**, and a test compares them: it fails when the help changes and the page does not. |
 
 # Notes
+
+- D182 and D183 are decisions of the lead on 2026-12-16, for the build of
+  the site that the owner accepted as a prototype (D180, D181). The numbers
+  D172 to D179 are left free for the work on the map of the same day.
 
 - D166 is a decision of the lead on 2026-12-16, under the delegation of
   the owner. It records three choices that the worker of step 20 made

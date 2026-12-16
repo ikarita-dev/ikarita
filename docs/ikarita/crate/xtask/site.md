@@ -1,0 +1,65 @@
+---
+type: Part
+title: "module xtask::site"
+description: "The files of the site of the share service (D180, 14e \"The pages of the service\"): `cargo xtask view` writes them into `share-service/assets/site/` from the sources in `share-service/site/`."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `xtask`](../xtask.md) › module `xtask::site`
+
+# module `xtask::site`
+
+- Kind: module
+- Code: [`xtask/src/site.rs`](../../../../xtask/src/site.rs)
+
+## What it does
+
+> The files of the site of the share service (D180, 14e "The pages of
+> the service"): `cargo xtask view` writes them into
+> `share-service/assets/site/` from the sources in
+> `share-service/site/`.
+>
+> - Each page gets the parts `{{HEAD}}`, `{{BAR}}` and `{{FOOT}}` of
+>   `parts/`, the licence line of the site, and `{{NAME}}` and
+>   `{{VERSION}}`. Only the tokens of the service stay: `{{DATE}}` (the
+>   page `stopped`) and `{{REPORT}}` (the privacy page).
+> - Each page of the guide also gets its menu (`{{GUIDE_MENU}}`) and the
+>   link to the next page (`{{GUIDE_NEXT}}`), from `GUIDE`.
+> - `site.css` is the style files of `css/` in the order of `STYLES`;
+>   `site.js` is the licence comment and `site.js`.
+> - The fonts with their licence texts, the pictures, the icon and
+>   `robots.txt` are copied as they are.
+> - `example.html` is the view of this version with the snapshot of
+>   example-shop in its data block (`example/shop.json`), for the live
+>   map of the home page.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:23`](../../../../xtask/src/site.rs#L23)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:24`](../../../../xtask/src/site.rs#L24)
+- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:26`](../../../../xtask/src/site.rs#L26)
+
+## Used by
+
+- [module `xtask::view`](view.md) · approximate · `use` line · [`xtask/src/view.rs:27`](../../../../xtask/src/view.rs#L27)
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_view("crate ikarita-view · library"):::outside
+  crate__xtask__error["module error"]
+  crate__xtask__site["module site"]:::this
+  crate__xtask__view["module view"]
+  crate__xtask__site -.-> crate__ikarita_model
+  crate__xtask__site -.-> crate__ikarita_view
+  crate__xtask__site -.-> crate__xtask__error
+  crate__xtask__view -.-> crate__xtask__site
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

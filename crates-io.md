@@ -52,6 +52,8 @@ a build from a clone is not ("Known limits").
 
 ## Use
 
+The [guide](https://ikarita.dev/guide/) shows each step with its output.
+
 Run the commands inside a git repository:
 
 ```sh
