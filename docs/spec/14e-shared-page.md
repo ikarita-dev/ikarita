@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Copy position in a shared page, the safety rules of the view and the headers, and the home page and error pages of the share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:06:15+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-16T15:09:48+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -181,7 +181,9 @@ links to `/`. In the view of a share, "ikarita" goes home in the map
 (D104).
 
 - **`/`** is one plain page: its stage says what ikarita is (one
-  paragraph), how to install it (`cargo install ikarita`), that the
+  paragraph), how to install it (`cargo install ikarita --locked --version
+  <version>`, with the version of the site: cargo finds a pre-release only
+  by its exact version), that the
   service cannot read a shared map, what Cloudflare records, how long a
   link lives, and the report address. It links to
   `https://github.com/ikarita-dev/ikarita` (D144). The aside lists the headings
