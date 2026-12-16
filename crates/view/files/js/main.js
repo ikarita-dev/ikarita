@@ -137,8 +137,7 @@ function startMap(data) {
   function fit() {
     pendingFit = card.isLarge();
     if (pendingFit) return;
-    camera.fit();
-    showSelectedBox();
+    camera.fit(showSelectedBox);
   }
   function cardSized(large) {
     if (large && !legend.hidden) legendButton.click();
@@ -163,7 +162,9 @@ function startMap(data) {
     showPath(byId('path'), data, parts, state.open, pathActions, level && !how.first);
     card.show(state.sel === null ? null : drawn.get(state.sel), removed.has(state.sel), boxesOf(svg, state.sel)[0], world);
     if (level && !how.first) byId('live').textContent = levelWords(data, parts, levelOf(state.open), state.open);
-    if (level) fit();
+    // A new view fits again while the picture is at its automatic fit
+    // (12b, "The fit"; D171).
+    if (level || (view && camera.isAutomatic())) fit();
     else if (chosen) showSelectedBox();
     writeAddress(canonical(state, data.homeOpen), !how.replace && (level || view));
   }
@@ -228,9 +229,12 @@ function startMap(data) {
   byId('smaller').addEventListener('click', () => camera.scaleAtCentre(0.8));
   byId('larger').addEventListener('click', () => camera.scaleAtCentre(1.25));
   byId('fit').addEventListener('click', fit);
-  // A new size of the window fits the picture again; a new size of the
-  // stage alone keeps the scale and the place of the picture (12b).
-  window.addEventListener('resize', () => fit());
+  // A new size of the window fits the picture again while it is at its
+  // automatic fit; else, as a new size of the stage alone, it keeps the
+  // scale and the place of the picture (12b, "The fit"; D171).
+  window.addEventListener('resize', () => {
+    if (camera.isAutomatic() || pendingFit) fit();
+  });
   new ResizeObserver(() => camera.follow()).observe(stage);
   window.addEventListener('popstate', () => readAddress(false));
   window.addEventListener('hashchange', () => readAddress(false));

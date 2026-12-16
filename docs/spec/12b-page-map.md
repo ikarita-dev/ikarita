@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each kind, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:30:00+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -279,10 +279,17 @@ against the boxes of now, the box of the open part and the frame with
 `frame.heightNow`. A removed part has a place of its own after the other
 parts (D92), so without this the fit of these two views left an empty
 band of the size of that row under the boxes. The places do not change,
-so each part stays in its place in the three views (D38). The page does
-not fit again when the view changes (see below), so after a fit in the
-structure view the change view can show its removed parts below the
-visible area until the reader clicks `Fit`.
+so the boxes keep their places relative to each other in the three views
+(D38); only the scale and the place of the picture in the stage can
+change.
+
+**Automatic.** The picture is automatic after each fit (the fit of a
+level, of the first layout, of `Fit`, of the tree, of a new window) and
+the move of "Showing a box" that comes with that fit. It stops being
+automatic when the reader moves or sizes it: the wheel, a move with the
+pointer, `+`, `−`, and a move that shows a box after a new selection or a
+focus of the keyboard. A new size of the stage alone (the note) does not
+change it.
 
 So the level is centred in the free width, and a low level is a little
 above the middle. When the small card shows, the complete level is at
@@ -292,8 +299,13 @@ a narrow window a large level can then fit below 0.25 (example-fleet at
 
 The page fits the level: when a level is drawn for the first time after
 the open part changed (when the card is small); at the first layout of
-the page; when the window changes its size; when the tree is hidden or
-shown; and at a click on `Fit`. When the card is large, the fit waits
+the page; when the tree is hidden or shown; at a click on `Fit`; and,
+while the picture is automatic, when the view changes (in each direction,
+so the change view shows its removed parts, and the other views have no
+empty band) and when the window changes its size (D171). After the reader
+moved or sized the picture, a new view or a new window moves nothing: k
+stays, and the picture stays at its place in the window, as for a new
+size of the stage alone. When the card is large, the fit waits
 until the card is small again. The free width at that moment counts: a
 fit with the small card uses the width at its left, a fit with no card
 the full width.
@@ -366,12 +378,15 @@ the page around the frame scrolls (or zooms) as on any other place.
   This comparison is allowed with a frame of another origin; the page
   takes a refusal as "in a frame". It reads nothing of the page around
   it.
-- Touch, the keys and the buttons do not change. A move of one finger on
-  a map that is not active scrolls the page around the frame: the page
-  sets no `touch-action`, so the browser takes the move as a scroll and
-  cancels the pointer. The first pointer moves can still move the
-  picture a little before the browser cancels them. A touch in the stage
-  also makes the map active, which changes nothing for touch.
+- The keys and the buttons do not change. Touch in a frame: a touch
+  does not make the map active, and a move of one finger never moves the
+  picture: the page takes no pointer move of the type `touch` for the
+  move with the pointer, and sets no `touch-action`, so the browser
+  scrolls the page around the frame. A tap still selects a box, or
+  removes the selection on the empty stage. So a reader of a phone in a
+  frame cannot move the picture with a finger; `+`, `−`, `Fit`, the tap
+  and the keys stay. In the top window a move of one finger still moves
+  the picture.
 
 ## A new level
 

@@ -131,3 +131,49 @@ test('in the top window the wheel moves the picture at once, with no border', as
   expect(await page.locator('#stage').evaluate((node) => node.classList.contains('active') || getComputedStyle(node, '::after').content !== 'none')).toBe(false);
   expect(await watched.all()).toEqual([]);
 });
+
+// Touch on a map in a frame (12b, "The map in a frame"; D170): a touch
+// does not make the map active, a move of one finger does not move the
+// picture (the browser scrolls the page around it), and a tap still
+// selects. In the top window a move of one finger still moves it.
+
+// A move of one finger of 60 px up on the empty stage, as the pointer
+// events of a touch screen.
+const touchMove = (target) => target.locator('#map').evaluate((svg) => {
+  const box = svg.getBoundingClientRect();
+  const x = box.left + 300;
+  const y = box.top + Math.min(560, box.height - 60);
+  const send = (type, dy) => svg.dispatchEvent(new PointerEvent(type, {
+    pointerId: 7, pointerType: 'touch', isPrimary: true, button: type === 'pointermove' ? -1 : 0,
+    buttons: type === 'pointerup' ? 0 : 1, clientX: x, clientY: y - dy, bubbles: true, cancelable: true, composed: true,
+  }));
+  send('pointerdown', 0);
+  for (let dy = 10; dy <= 60; dy += 10) send('pointermove', dy);
+  send('pointerup', 60);
+});
+
+test.describe('touch', () => {
+  test.use({ hasTouch: true });
+
+  test('in a frame a touch does not make the map active, a move of one finger does not move the picture, and a tap selects', async ({ page }) => {
+    const frame = await openFramed(page, pages().shop, 100);
+    const before = await viewBox(frame);
+    await touchMove(frame);
+    expect(await viewBox(frame)).toBe(before);
+    expect(await active(frame)).toBe(false);
+    await frame.locator('#map .box[data-part="crate:shop-cli"] .shape').tap({ position: { x: 40, y: 20 } });
+    await expect(frame.locator('#map .box.selected')).toHaveAttribute('data-part', 'crate:shop-cli');
+    expect(await active(frame)).toBe(false);
+    expect(await border(frame)).toBe('none');
+  });
+
+  test('in the top window a move of one finger moves the picture', async ({ page }) => {
+    const file = pages().shop;
+    const watched = await watch(page, file);
+    await open(page, file, '');
+    const before = await page.locator('#map').getAttribute('viewBox');
+    await touchMove(page);
+    expect(await page.locator('#map').getAttribute('viewBox')).not.toBe(before);
+    expect(await watched.all()).toEqual([]);
+  });
+});
