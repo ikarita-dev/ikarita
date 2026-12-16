@@ -207,19 +207,14 @@ This alpha has these known limits:
 - The Rust reader keeps at most 10 000 different paths of one file.
   Over this budget, the map does not show all the relations of that file
   and says so. The largest real file that we measured has about 3 000.
-- The Rust reader does not read a file with one very long function of
-  some forms, also when it is not deeply nested. In the body of a
-  function, the reader counts each token that can make the parser go
-  deeper: `|`, `if`, `as`, `return`, each operator (`-`, `->`, `==`,
-  `..=` and the others) and more. The count goes back to 0 only at a `;`
-  or a `,` of the body. Over 20 000, the file is not read. So about
-  20 000 arms `1 | 7 => { x }` with no `,`, about 20 000 items
-  `fn g() -> u32 { 1 }`, or about 6 660 arms `y if y == 1 => { x }` or
-  branches `else if x == 1 { }` reach the limit. Plain arms
-  (`1 => 2,` or `1 => { x }`), arms with a `,`, items with no such token
-  and statements do not: 100 000 of them are read. The map says that it
-  did not read the file, and maps the other files. People do not write
-  such code, but generated code can reach it.
+- The Rust reader does not read a file when one function has a very long
+  list of some forms: about 20 000 `match` arms such as `1 | 7 => { x }`,
+  or about 6 600 arms with an `if` or branches `else if`. A long list of
+  plain arms (`1 => "one",`) is read. The map says that it did not read
+  the file, and maps the other files. People do not write such code, but
+  generated code can reach it. The
+  [spec of the reader](https://github.com/ikarita-dev/ikarita/blob/main/docs/spec/04a-rust-reader.md)
+  has the measured numbers.
 
 Each limit has an issue in
 [docs/issues](https://github.com/ikarita-dev/ikarita/tree/main/docs/issues).
