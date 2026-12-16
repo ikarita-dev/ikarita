@@ -108,8 +108,9 @@ function walkFrom(seeds, lines, forward) {
 }
 
 // The marks of the impact view on one level for the selected part (07d):
-// { seeds, boxes, lines }, or null when the part is not a box of now of
-// the level and not the open part. A mark is { uses, direct }.
+// { seeds, boxes, lines, usedBy, uses }, or null when the part is not a
+// box of now of the level and not the open part. A mark is { uses,
+// direct }; `usedBy` and `uses` count the parts of each walk (12c).
 function impactMarks(level, selected) {
   const places = level.places;
   const now = places.boxes.filter((place) => !place.changeOnly);
@@ -144,7 +145,7 @@ function impactMarks(level, selected) {
     else if (uses.has(line.from) && uses.has(line.to)) mark = { uses: true, direct: false };
     if (mark) marks.set(lineKey(line.from, line.to), mark);
   }
-  return { seeds: own, boxes, lines: marks };
+  return { seeds: own, boxes, lines: marks, usedBy: usedBy.size, uses: uses.size };
 }
 
 // The word of an impact mark on a box: `▲ used by · direct`.

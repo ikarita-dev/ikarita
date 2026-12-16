@@ -60,7 +60,7 @@ function startMap(data) {
   };
 
   function showLegendFor() {
-    if (!legend.hidden) showLegend(legend, data, state.view, state.open !== null, links);
+    if (!legend.hidden) showLegend(legend, data, state.view, state.open !== null);
   }
 
   // The mark of a row of the tree (12c, "The marks in the tree").
@@ -94,6 +94,7 @@ function startMap(data) {
     get view() { return state.view; },
     parts, removed, levels, change, links, relations: data.now.relations, compared: data.compared,
     ages: new Map(data.ages.map((age) => [age.part, age])),
+    limits: limitsOf(data.now.notLookedFor, parts),
     // A related part in the card: its box in the view, else the part (12e).
     go: (name) => (boxesOf(svg, name).length > 0 ? select(name) : showPart(name)),
     open: openLevel,
@@ -119,7 +120,7 @@ function startMap(data) {
     if (state.sel !== null && boxesOf(svg, state.sel).length === 0) state.sel = null;
     if (state.view === 'change') paintChange(svg, changeMarks(change, level, parts, levels), frameOf(level.places, true));
     showTitle(byId('title'), data, level);
-    showFacts(byId('facts'), data, level, parts, legendButton);
+    showFacts(byId('facts'), level, parts, legendButton);
     showLegendFor();
     const picture = pictureOf(level.places, state.view === 'change');
     camera.setPicture(picture.width, picture.height);
@@ -157,7 +158,7 @@ function startMap(data) {
     impact = state.view === 'impact' && state.sel !== null ? impactMarks(levelOf(state.open), state.sel) : null;
     if (state.view === 'impact') paintImpact(svg, impact);
     showSelection(svg, state.sel, state.view !== 'impact');
-    showNote(note, data, change, state, how.notices || []);
+    showNote(note, data, change, state, how.notices || [], impact, state.sel === null ? '' : drawn.get(state.sel).label);
     tree.show({ ...state });
     showPath(byId('path'), data, parts, state.open, pathActions, level && !how.first);
     card.show(state.sel === null ? null : drawn.get(state.sel), removed.has(state.sel), boxesOf(svg, state.sel)[0], world);

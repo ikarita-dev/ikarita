@@ -1,5 +1,6 @@
-/* The view tabs, the summary of the change view in the note, the button
-   `Legend` and the legend panel (12a, 12c). */
+/* The view tabs, the summary of the change view and the sentence of the
+   impact view in the note, the button `Legend` and the legend panel (12a,
+   12c). */
 .views button[aria-selected="true"] { background: var(--accent-fill); color: var(--bg); }
 
 .note .tallies { display: inline-flex; gap: 6px; margin-right: 10px; }
@@ -11,10 +12,14 @@
   white-space: nowrap;
   color: var(--mk);
 }
+.note .impact-line { color: var(--soft); }
+.note .impact-sign { font-weight: 700; color: var(--mk); }
 .note .tally.zero { border-color: var(--line-bright); background: none; font-weight: 500; color: var(--quiet); }
 
-.facts .legend-button { padding: 2px 10px; font-size: 12px; }
-.facts .legend-button[aria-expanded="true"] { border-color: var(--text); background: var(--text); color: var(--bg); }
+/* `Legend` is always highlighted (D185). */
+.facts .legend-button, .facts .legend-button:hover { padding: 2px 10px; border-color: var(--accent-fill); background: var(--accent-fill); font-size: 12px; color: var(--bg); }
+.facts .legend-button:hover, .facts .legend-button[aria-expanded="true"] { border-color: var(--text); }
+.facts .legend-button[aria-expanded="true"] { background: var(--text); }
 
 .legend {
   position: absolute;
@@ -35,8 +40,7 @@
   text-transform: uppercase;
   color: var(--quiet);
 }
-.legend-heading:not(:first-child) { margin-top: 14px; }
-.legend-entries, .legend-list { margin: 0; padding: 0; list-style: none; }
+.legend-entries { margin: 0; padding: 0; list-style: none; }
 .legend-entries li {
   display: grid;
   grid-template-columns: 30px 1fr;
@@ -46,11 +50,7 @@
   font-size: 12px;
   color: var(--soft);
 }
-.legend-entries li.stale-entry { grid-template-columns: 1fr; gap: 2px; }
-.legend-line { margin: 0; font-size: 12px; color: var(--soft); }
-.legend-line.earth { color: var(--earth); }
-.legend-list li { padding: 2px 0; font-size: 12px; color: var(--soft); }
-.legend-list .place { display: block; font-size: 11px; overflow-wrap: anywhere; }
+.legend-entries li.word-entry { grid-template-columns: 1fr; gap: 2px; }
 
 /* The samples of the legend. */
 .sample { display: inline-block; margin-top: 2px; }
@@ -86,7 +86,7 @@
   height: 6px;
   border: 1px solid var(--box-line);
 }
-.stale-sample {
+.word-sample {
   justify-self: start;
   padding: 0 6px;
   border: 1px solid var(--earth);
@@ -94,3 +94,4 @@
   font: 600 10px/14px var(--mono);
   color: var(--earth);
 }
+.word-sample.none { padding: 0; border: 0; background: none; font: italic 400 11px/14px var(--mono); }

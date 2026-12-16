@@ -74,6 +74,7 @@ function cardSections(part, removed, world) {
     element('div', null, placeNode(world.links, part.code, removed)),
     element('p', 'stable-name', ['Stable name: ', element('code', null, part.name)]),
   ]));
+  if (!removed) left.push(limitSection(world.limits.get(part.name), world.links));
   // A removed part has no neighbours of now (12e).
   const near = removed ? { uses: [], usedBy: [] } : neighboursOf(part, world.levels, world.relations);
   return element('div', 'card-columns', [element('div', 'column-a', left), element('div', 'column-b', [

@@ -64,6 +64,7 @@ const SCRIPT: (&[&str], &str) = joined!(
     "js/treerows.js",
     "js/tree.js",
     "js/cardlists.js",
+    "js/limits.js",
     "js/card.js",
     "js/copy.js",
     "js/shared.js",
@@ -161,3 +162,5 @@ mod page_tests;
 mod policy_tests;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod words_tests;

@@ -13,9 +13,10 @@ function showTitle(node, data, level) {
   ]);
 }
 
-// The line of facts: the counts of now of the level, and what the map did
-// not look for (D46, D52).
-function showFacts(node, data, level, parts, button) {
+// The line of facts: the counts of now of the level, and the parts with no
+// description when there is one (D52). What the map did not look for is
+// on the card of a part and in the guide (D186).
+function showFacts(node, level, parts, button) {
   const facts = level.data.facts;
   const items = [
     plural(facts.parts, 'part', 'parts'),
@@ -34,12 +35,7 @@ function showFacts(node, data, level, parts, button) {
       ? '1 of 1 part has no description in the code'
       : `${facts.noDescription} of ${code} parts have no description in the code`;
   }
-  const texts = [];
-  for (const item of data.now.notLookedFor) {
-    if (!texts.includes(item.text)) texts.push(item.text);
-  }
-  const notLooked = texts.length > 0 ? `The map did not look for ${texts.join(', ')}` : null;
-  const all = [...items, earth, notLooked].filter((item) => item !== null);
+  const all = [...items, earth].filter((item) => item !== null);
   const text = element('span', 'facts-text');
   all.forEach((item, index) => {
     if (index > 0) append(text, ' · ');
