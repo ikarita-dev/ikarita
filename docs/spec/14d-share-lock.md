@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the lock"
 description: "Specifies the lock of a snapshot byte for byte: the compression, AES-256-GCM, the key, the nonce, the layout of the locked bytes, the limits of size, the libraries, the versions of the layout and a test vector."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:14:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
 ---
 
 This file specifies the lock of a snapshot: how the tool makes the locked
@@ -79,6 +79,28 @@ the check of the tag.
 The messages of each failure are in
 [Sharing: the shared page](/spec/14e-shared-page.md).
 
+## The lock in the browser
+
+The button `Share` of the local page locks in the browser (D192;
+[Sharing: the commands](/spec/14c-share-commands.md), "Share from the
+page"), with the steps 1 to 7 of the tool and the same layout:
+
+1. The UTF-8 bytes of the snapshot.
+2. Raw DEFLATE with `new CompressionStream("deflate-raw")`, read with the
+   same small code as the decompression. The compressed bytes can differ
+   from those of `flate2`; each unlock opens both.
+3. A new key of 32 bytes and a new nonce of 12 bytes from
+   `crypto.getRandomValues`.
+4. `crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce, additionalData:
+   IKS1, tagLength: 128 }, key, compressed)`. WebCrypto gives the
+   ciphertext with the tag after it, the order of the layout.
+5. The layout: `IKS1`, the nonce, then the ciphertext and the tag.
+6. The limits: more than 33554432 bytes of plain text, or more than
+   2097152 locked bytes, stop the share before any request.
+7. The key stays in the memory of the page and in the link only. The key
+   text is base64url with no padding, written by the small code of the
+   page (no `Uint8Array.toBase64`).
+
 ## What the browser needs
 
 The view needs these features of the browser. Each is in Chrome and Edge
@@ -90,12 +112,17 @@ compatibility data of MDN, December 2026; D142):
 | `crypto.subtle.importKey`, `crypto.subtle.decrypt` with AES-GCM | 37 | 34 | 7 |
 | `DecompressionStream` | 80 | 113 | 16.4 |
 | `DecompressionStream("deflate-raw")` | 103 | 113 | 16.4 |
+| `CompressionStream("deflate-raw")`, `crypto.subtle.encrypt` with AES-GCM (the button `Share`) | 103 | 113 | 16.4 |
 
 `crypto.subtle` exists only in a secure context (an `https` page, or
 `http://localhost`). The view uses no newer feature, for example not
 `Uint8Array.fromBase64` (Chrome 140) and not `Response.bytes()` (Chrome
 132): it decodes base64url and reads a stream with its own small code.
-Without a feature, the view shows the message `no-feature`.
+Without a feature, the view shows the message `no-feature`, and the
+button `Share` shows its reason and the command `ikarita share`. For the
+copy of the link, `ClipboardItem` with a promise is in Chrome 98,
+Firefox 127 and Safari 13.1; an older browser copies with `writeText`
+(12f).
 
 ## Why raw DEFLATE
 
@@ -230,6 +257,12 @@ ciphertext and the tag of the table.
 7. In the browser: a key text of 42 or 44 characters, with a character
    out of base64url, or with an unused bit set is refused; with no
    `DecompressionStream`, `lockFeatures()` is false.
+8. The lock of the button `Share`, through the test page in the three
+   browsers: the seal of the compressed text of the test vector with its
+   key and its nonce gives exactly its locked bytes and its key text; the
+   lock of the snapshot of `example-fleet` opens with the unlock of the
+   view and with the unlock of the tool (the example `unlock` of the
+   share crate), and two locks have two keys and two nonces.
 
 # Decisions covered
 
@@ -240,6 +273,7 @@ ciphertext and the tag of the table.
 | D85 | The steps of the tool (step 7) |
 | D86 | The steps of the tool (step 6) |
 | D142 | What the browser needs |
+| D192 | The lock in the browser; Tests (8) |
 
 # Related
 

@@ -26,6 +26,12 @@ lock = ["dep:flate2", "dep:aes-gcm", "dep:getrandom", "dep:base64"]
 name = "lock"
 required-features = ["lock"]
 
+[[example]]
+# Unlocks a file, for the test of the lock in the browser (14d, "Tests",
+# 8).
+name = "unlock"
+required-features = ["lock"]
+
 [dev-dependencies]
 # The test vector of the lock is a JSON file, shared with the browser test.
 serde_json = "1.0.157"

@@ -22,6 +22,7 @@ mod commands {
     pub mod open;
     pub mod open_change;
     pub mod open_links;
+    pub mod open_service;
     pub mod open_snapshot;
     pub mod other_repository;
     pub mod other_repository_case;

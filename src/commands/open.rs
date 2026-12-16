@@ -12,10 +12,11 @@ use super::Run;
 use super::now::Now;
 use crate::errors::ErrorMessage;
 use crate::history::time;
-use crate::messages::look_not_recorded;
+use crate::messages::{bad_service, look_not_recorded};
 use crate::position::Position;
 use crate::repository::Repository;
 use crate::setup::{Report, repair};
+use crate::sharing::address::{Address, given_service};
 use crate::snapshot::Mode;
 use browser::open_browser;
 use page_file::{out_file, page_name, pages_folder, write_out, write_page};
@@ -26,6 +27,8 @@ pub struct Options<'a> {
     pub position: Option<&'a str>,
     pub since: Option<&'a str>,
     pub out: Option<&'a str>,
+    /// `--service`: the share service of the button `Share` (D192).
+    pub service: Option<&'a str>,
     pub json: bool,
 }
 
@@ -43,7 +46,16 @@ enum Target<'a> {
 /// Each error of 10d that stops `open`; then no page is written and no
 /// look is recorded.
 pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
-    // 1. The arguments and the position text, steps 1 to 3.
+    // 1. The arguments and the position text, steps 1 to 3; the share
+    // service of the button `Share`, only for a page of the mode `local`
+    // (D192), with the checks of `share`.
+    let service = match options.out {
+        Some(_) => None,
+        None => {
+            let given = given_service(options.service, run.env);
+            Some(Address::parse(&given).ok_or_else(|| bad_service(&given))?)
+        }
+    };
     let position = Position::parse(options.position.unwrap_or(""))?;
     // 2. The repository and git, the repair of the setup and the hooks.
     let repository = Repository::open(run.folder, run.env)?;
@@ -65,7 +77,8 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     };
     let header = now.header(time::now(), mode);
     let snapshot = now.json(&header);
-    let page = ikarita_view::local_page(run.version, &snapshot);
+    let service = service.map(|address| address.text());
+    let page = ikarita_view::local_page(run.version, &snapshot, service.as_deref());
     // 8. The page; 9. the look and the browser.
     let (path, browser, look_recorded) = match &target {
         Target::Pages(pages) => {

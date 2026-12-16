@@ -31,6 +31,7 @@ None at this level.
 
 - [module `ikarita-share-service::api`](api.md) · approximate · `use` line, path in the code · [`share-service/src/api.rs:11`](../../../../share-service/src/api.rs#L11)
 - [module `ikarita-share-service::cloudflare`](cloudflare.md) · approximate · `use` line · [`share-service/src/cloudflare.rs:10`](../../../../share-service/src/cloudflare.rs#L10)
+- [module `ikarita-share-service::cors`](cors.md) · approximate · `use` line · [`share-service/src/cors.rs:14`](../../../../share-service/src/cors.rs#L14)
 - [module `ikarita-share-service::pages`](pages.md) · approximate · `use` line, path in the code · [`share-service/src/pages.rs:9`](../../../../share-service/src/pages.rs#L9)
 - [module `ikarita-share-service::route`](route.md) · approximate · `use` line · [`share-service/src/route.rs:8`](../../../../share-service/src/route.rs#L8)
 - [module `ikarita-share-service::share`](share.md) · approximate · `use` line · [`share-service/src/share.rs:6`](../../../../share-service/src/share.rs#L6)

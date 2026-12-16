@@ -6,7 +6,7 @@ use ikarita_share::api::{PAGE_PREFIX, SHARES_ROUTE};
 
 use crate::answer::{self, Answer};
 use crate::platform::{Incoming, Platform, Settings};
-use crate::{api, pages, site};
+use crate::{api, cors, pages, site};
 
 /// The methods of a route that reads.
 const READ: &str = "GET, HEAD";
@@ -26,9 +26,12 @@ pub async fn answer(
     let path = request.path().to_owned();
     let reads = method == "GET" || method == "HEAD";
 
+    // A local page may write: `POST` and `DELETE` (D193).
+    let local = cors::from_local_page(request, settings.local_pages);
     if path == SHARES_ROUTE {
         return match method.as_str() {
-            "POST" => api::post(platform, request, now).await,
+            "POST" => cors::allowed(api::post(platform, request, now).await, local),
+            "OPTIONS" if local => cors::preflight("POST"),
             _ => answer::method(&method, "POST"),
         };
     }
@@ -38,7 +41,8 @@ pub async fn answer(
     {
         return match method.as_str() {
             "GET" | "HEAD" => api::get(platform, request, id, now).await,
-            "DELETE" => api::delete(platform, request, id, now).await,
+            "DELETE" => cors::allowed(api::delete(platform, request, id, now).await, local),
+            "OPTIONS" if local => cors::preflight("DELETE"),
             _ => answer::method(&method, "GET, HEAD, DELETE"),
         };
     }

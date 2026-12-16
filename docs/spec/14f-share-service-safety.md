@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the share service: safety and own hosting"
 description: "Specifies the log of the share service, what an operator can and cannot see, the tools against abuse, how a company hosts its own share service, what stays stable for each service, and the door for the private link."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
 ---
 
 This file is the sixth of six files on sharing. It specifies the safety
@@ -55,6 +55,36 @@ The report line is
 `To report a shared map, write to <a href="mailto:<address>"><address></a> with its complete link.`,
 with the address escaped as text.
 
+## A share from a page
+
+The service answers the button `Share` of a local page with CORS on its
+two write routes (D193; [The share service](/spec/14b-share-service.md),
+"A share from a local page"). This is the honest risk:
+
+- `Origin: null` is not a guard. A page of any web site can send it from
+  a sandboxed frame, and so can a local file. So **any web page can make
+  the browser of its visitor store a share** on the service, with the
+  address of that visitor. It could do the same with a form or with
+  `curl` before; CORS only lets it read the answer.
+- CORS gives no access that `curl` does not already have: the service has
+  no cookie, no sign-in and no account, and no answer allows credentials.
+  A page cannot read a share with CORS: `GET` of a share gets no header
+  of CORS, and its bytes are locked.
+- A hostile page cannot delete a share without its delete token, and the
+  service keeps only the hash of the token.
+- What a hostile page can do is store locked-looking bytes. The guards
+  are those of each share: the size limit of 2 MiB, the limits of
+  requests (5 a minute for each sender; 300 a minute in each location,
+  `ALL_POSTS`, which stops a hostile site with many visitors), the
+  expiry (at most 90 days, then the share is deleted), and the key (no
+  one reads a share without it). A preflight is not counted, and it does
+  not read the bucket.
+- On a company service whose upload is open to the network of the
+  company (D143), CORS lets each web page that an employee opens post to
+  it. Such a service sets `LOCAL_PAGES` to another value than `on`; its
+  developers then share with `ikarita share`, and the button of the page
+  shows the command.
+
 `share-service/wrangler.toml` holds no account, no route, no domain and
 no report address: its `REPORT_ADDRESS` is empty, and the operator of a
 service sets its own address with its own domain for its own deploy (for
@@ -74,7 +104,11 @@ A company can host its own share service (D87, D90):
    `DELETE /api/v1/shares/*` stay open to the network of the company,
    because the tool sends no sign-in header; they carry only locked bytes (D143).
 3. Set `IKARITA_SHARE_SERVICE=https://<its domain>` on the computers of
-   the developers.
+   the developers. The local page of `ikarita open` then sends to that
+   service, and its content policy allows only it.
+4. Decide on `LOCAL_PAGES` ("A share from a page"): `on` lets the button
+   `Share` of the local page work; with the upload open to the network of
+   the company, another value is safer.
 
 The spec keeps these stable for each service: the API version 1, the
 layout `IKS1` of the locked bytes, and the form of the link
@@ -96,6 +130,9 @@ tool. v0 designs nothing more ([After v0](/spec/17-after-v0.md)).
 2. With an empty `REPORT_ADDRESS`, the privacy page has no report line: a
    unit test, and `tests/share.rs` with `wrangler dev --var
    REPORT_ADDRESS:` (empty).
+3. A share from a page: the headers of CORS only on the two write routes,
+   only for `Origin: null`, and none with `LOCAL_PAGES` `off` (the tests
+   8 of [The share service](/spec/14b-share-service.md)).
 
 # Decisions covered
 
@@ -105,7 +142,8 @@ tool. v0 designs nothing more ([After v0](/spec/17-after-v0.md)).
 | D86 | Abuse |
 | D87 | What an operator can and cannot see; Hosting your own service |
 | D90 | Hosting your own service (the door for the private link) |
-| D143 | Hosting your own service |
+| D143 | Hosting your own service; A share from a page |
+| D193 | A share from a page; Hosting your own service (4) |
 
 # Related
 

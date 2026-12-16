@@ -1,20 +1,35 @@
 //! The content policy of the local page (12g, "The content policy"): it
 //! is in the page before each script and style, it allows no outside
 //! source and nothing inline but the blocks of the page, and each inline
-//! script and style block of the page matches one hash of it.
+//! script and style block of the page matches one hash of it. A page of
+//! the mode `local` also allows the share service in `connect-src`, and
+//! names it in one `<meta>` that the script reads (D192).
 
 use std::collections::BTreeSet;
+
+use ikarita_model::NAME;
 
 use super::local_page;
 use super::policy::hash_source;
 
 const META: &str = "<meta http-equiv=\"Content-Security-Policy\" content=\"";
 
+const SNAPSHOT: &str = "{\"snapshot\":1,\"label\":\"</script><script>alert(1)</script>\"}\n";
+const SERVICE: &str = "http://127.0.0.1:8787";
+
+/// The start of the `<meta>` of the share service.
+fn service_meta() -> String {
+    format!("<meta name=\"{NAME}-share-service\" content=\"")
+}
+
+/// The page of `open --out`: no share service.
 fn page() -> String {
-    local_page(
-        "0.1.0",
-        "{\"snapshot\":1,\"label\":\"</script><script>alert(1)</script>\"}\n",
-    )
+    local_page("0.1.0", SNAPSHOT, None)
+}
+
+/// The page of the mode `local`, with its share service.
+fn local() -> String {
+    local_page("0.1.0", SNAPSHOT, Some(SERVICE))
 }
 
 /// The directives of the policy of the page, by name.
@@ -121,4 +136,46 @@ fn the_page_has_no_inline_event_handler() {
             "an inline event handler: on{name}"
         );
     }
+}
+
+#[test]
+fn a_page_of_the_mode_local_may_connect_only_to_its_share_service() {
+    let page = local();
+    let all = directives(&page);
+    let names: Vec<&str> = all.iter().map(|(name, _)| name.as_str()).collect();
+    assert_eq!(
+        names,
+        [
+            "default-src",
+            "connect-src",
+            "script-src",
+            "style-src",
+            "base-uri",
+            "form-action",
+            "require-trusted-types-for",
+            "trusted-types"
+        ]
+    );
+    assert_eq!(
+        sources(&all, "connect-src"),
+        BTreeSet::from([SERVICE.to_owned()])
+    );
+    assert_eq!(
+        sources(&all, "default-src"),
+        BTreeSet::from(["'none'".to_owned()])
+    );
+    // The one value that the script reads: after the policy, before each
+    // script.
+    assert_eq!(page.matches(&service_meta()).count(), 1);
+    assert!(page.contains(&format!("{}{SERVICE}\">", service_meta())));
+    let at = page.find(&service_meta()).expect("the service");
+    assert!(at > page.find(META).expect("the policy"));
+    assert!(at < page.find("<script").expect("a script"));
+    // The address is never in the snapshot (14a, rule 6).
+    let data = &page[page.find("-data\">").expect("the data block")..];
+    assert!(!data.contains("127.0.0.1"));
+    // The page of `open --out` has neither.
+    let out = super::local_page("0.1.0", SNAPSHOT, None);
+    assert!(!out.contains("connect-src"));
+    assert!(!out.contains(&service_meta()));
 }

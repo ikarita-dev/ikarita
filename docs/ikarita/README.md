@@ -25,18 +25,18 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - other Wrangler bindings
   - [`share-service/wrangler.toml:16`](../../share-service/wrangler.toml#L16)
   - [`share-service/wrangler.toml:28`](../../share-service/wrangler.toml#L28)
-  - [`share-service/wrangler.toml:70`](../../share-service/wrangler.toml#L70)
+  - [`share-service/wrangler.toml:78`](../../share-service/wrangler.toml#L78)
 - routes of worker::Router
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - variables and secrets of a Worker
-  - [`share-service/wrangler.toml:54`](../../share-service/wrangler.toml#L54)
-  - [`share-service/wrangler.toml:62`](../../share-service/wrangler.toml#L62)
+  - [`share-service/wrangler.toml:60`](../../share-service/wrangler.toml#L60)
+  - [`share-service/wrangler.toml:69`](../../share-service/wrangler.toml#L69)
 - which Rust code a cfg condition or a feature turns off
 
 ## Descriptions
 
-0 of 285 parts have no description in the code.
+0 of 286 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 

@@ -30,7 +30,7 @@ None.
 ## Used by
 
 - [crate `ikarita`](../ikarita.md) · approximate · 7 relations of parts inside · [`src/cli/args.rs:13`](../../../../src/cli/args.rs#L13)
-- [crate `ikarita-share-service`](../ikarita-share-service.md) · approximate · 5 relations of parts inside · [`share-service/src/answer.rs:5`](../../../../share-service/src/answer.rs#L5)
+- [crate `ikarita-share-service`](../ikarita-share-service.md) · approximate · 6 relations of parts inside · [`share-service/src/answer.rs:5`](../../../../share-service/src/answer.rs#L5)
 
 ## Neighbours
 

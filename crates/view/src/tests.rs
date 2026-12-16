@@ -63,7 +63,7 @@ fn page() -> String {
     let snapshot = format!(
         "{{\n  \"snapshot\": 1,\n  \"label\": \"</script><script>alert(1)</script> {{{{NAME}}}}\",\n  \"format\": {FORMAT}\n}}\n"
     );
-    local_page("0.1.0", &snapshot)
+    local_page("0.1.0", &snapshot, None)
 }
 
 #[test]
@@ -88,14 +88,18 @@ fn the_script_never_writes_html_and_never_sets_a_style_attribute() {
 #[test]
 fn the_page_holds_everything_and_uses_no_network() {
     let page = page();
-    // The one fetch of the view is the one of a shared page (14e, step 4):
-    // it runs only in the view of the share service, which has no data
-    // block, and the content policy of the local page has no
-    // `connect-src`, so a local page can never send it.
+    // The view has two fetches. The one of a shared page (14e, step 4)
+    // runs only in the view of the share service, which has no data block.
+    // The one of the button Share (D192) runs only after a click, only in
+    // a page of the mode `local`, whose content policy allows only its
+    // share service; this page of `open --out` has no `connect-src`, so it
+    // can never send either.
     let shared_fetch = "await fetch(`${SHARES_ROUTE}${id}`";
-    assert_eq!(page.matches("fetch(").count(), 1);
-    assert!(page.contains(shared_fetch));
-    let page = page.replace(shared_fetch, "");
+    let send_fetch = "await fetch(`${service}${path}`";
+    assert_eq!(page.matches("fetch(").count(), 2);
+    assert!(page.contains(shared_fetch) && page.contains(send_fetch));
+    assert!(!page.contains("connect-src"));
+    let page = page.replace(shared_fetch, "").replace(send_fetch, "");
     let lower = page.to_ascii_lowercase();
     for forbidden in [
         " src=",
@@ -129,6 +133,9 @@ fn the_page_holds_everything_and_uses_no_network() {
         addresses.iter().all(|text| {
             text.starts_with("http://www.w3.org/2000/svg")
                 || text.starts_with("https:\\/\\/github\\.com")
+                // The default service, compared in the command of the
+                // fallback of Share (D192); never loaded.
+                || text.starts_with(&format!("https://{NAME}.dev' ?"))
         }),
         "{addresses:?}"
     );

@@ -242,7 +242,11 @@ function startMap(data) {
 
   startTabs((view) => go({ ...state, view }));
   startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
-  startCopy(byId('share'), byId('tip'), data.mode, () => canonical(state, data.homeOpen));
+  // A local page shares to its service; the other pages copy the link.
+  const service = data.mode === 'local' ? sendService() : null;
+  const here = () => canonical(state, data.homeOpen);
+  if (service) startSend(byId('share'), byId('tip'), service, here);
+  else startCopy(byId('share'), byId('tip'), data.mode, here);
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);

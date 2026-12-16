@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:33:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -300,6 +300,16 @@ How it is built (step 17):
   a page of an error, only its own status at its own address; for the
   view, only lines that name the address of the API, also the request
   that the test aborts for `no-network`).
+- The tests of the button `Share` (`specs/send.spec.js`; D192) run
+  against the same local service, from pages of the mode `local` that
+  `open --service <origin of the service>` wrote, and from one that names
+  a port where nothing listens. The service of the browser tests allows
+  1000 `POST` a minute for one sender (`POST_LIMIT`), because the pages
+  of the three browsers send from one address of localhost and a page
+  cannot set `CF-Connecting-IP`; `tests/share` tests the limit of 5. With
+  the refused connection, the console lines of the browser about it are
+  allowed. No test clicks `Share` in a page that names the real service
+  without a stand-in of `fetch`.
 - The tests of the site (`specs/site.spec.js`, `support/site.js`; D180) run
   against the same local service: [Sharing: the shared page](/spec/14e-shared-page.md),
   "Tests", 6. `tests/site.rs` compares the page `Commands` of the guide with
@@ -552,6 +562,7 @@ the permissions that it needs (`permissions: {}` at the top):
 | D158 | The release (steps 4 and 8: Trusted Publishing) |
 | D159 | The release (step 8); The CI (`lint`: `cargo xtask readme`) |
 | D161 | The release (step 5); The CI (`lint`: `cargo xtask mark`) |
+| D192 | The page (the tests of the button `Share`) |
 
 # Related
 

@@ -22,6 +22,7 @@ fn the_privacy_page_has_the_report_line_of_the_address() {
     let empty = Settings {
         now: Some(NOW),
         report_address: String::new(),
+        local_pages: true,
     };
     let page = run(answer(&fake, &mut Sent::new("GET", "/privacy"), &empty));
     assert_eq!(

@@ -86,13 +86,21 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
         "The position names a part that was removed: ",
         " The page shows the level that contained it.",
         "The position names a part that is not on this level: ",
-        "'Position copied.'",
-        "' This is not a link: only this position is copied.'",
-        "'To send a link, run:'",
-        &format!("`{NAME} share '${{text}}'`"),
-        &format!("'{NAME} share'"),
-        "'The browser did not copy the position. Copy it from here.'",
+        // The button Share of a local page (D192 to D195).
         "'Link copied.'",
+        "' Each person who has this link can open the map.'",
+        "`The link stops on ${shared.expires.slice(0, 10)} ${shared.expires.slice(11, 16)} UTC.`",
+        "'This browser did not keep the delete key: only this message can delete the link.'",
+        "'Link deleted.'",
+        "' Nobody can open the map with it now.'",
+        "'The link was not deleted.'",
+        "'The map was not shared.'",
+        "'To share it, run:'",
+        "`The page could not reach the share service at ${service}.`",
+        &format!(
+            "`{NAME} share${{where}}${{service === 'https://{NAME}.dev' ? '' : ` --service ${{service}}`}}`"
+        ),
+        "'Delete link'",
         "' Each person who can open this page opens it at this position.'",
         "'The browser did not copy the link. Copy it from here.'",
         "`Level 1 of ${data.repository}, ${count}`",
@@ -134,12 +142,12 @@ fn a_link_to_the_code_has_the_one_form_of_12e() {
 }
 
 /// 12g, "The size and the speed": the style and the script together, with
-/// no minification, are at most 150 KB (D162).
+/// no minification, are at most 170 KB (D162, D195).
 #[test]
-fn the_style_and_the_script_are_at_most_150_kb() {
+fn the_style_and_the_script_are_at_most_170_kb() {
     let size = style("0.1.0").len() + script("0.1.0").len();
     assert!(
-        size <= 150_000,
+        size <= 170_000,
         "the style and the script have {size} bytes"
     );
 }

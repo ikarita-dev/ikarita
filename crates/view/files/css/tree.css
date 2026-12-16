@@ -148,6 +148,24 @@
 .tip-command { display: block; margin: 2px 0 6px; overflow-wrap: anywhere; color: var(--text); }
 .tip-command:last-child { margin-bottom: 0; }
 .tip-line { margin-top: 6px; }
+/* The message of Share in a local page (D192): the link in a field when
+   the browser did not copy it, and the buttons Delete link and Close. */
+.tip-field {
+  display: block;
+  width: 100%;
+  min-width: 480px;
+  margin: 4px 0 0;
+  padding: 3px 6px;
+  border: 1px solid var(--line-bright);
+  border-radius: 0;
+  background: var(--code-bg);
+  font: 12px var(--mono);
+  color: var(--text);
+}
+.tip-actions { display: flex; gap: 6px; margin-top: 8px; }
+.tip .tool { padding: 2px 9px; font-size: 12px; }
+.tip .tool:disabled { cursor: progress; opacity: 0.6; }
+.tool[aria-busy="true"] { cursor: progress; }
 
 /* The live region: read, not seen. */
 .live {

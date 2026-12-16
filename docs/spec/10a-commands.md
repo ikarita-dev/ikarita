@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T01:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -48,7 +48,9 @@ its own binary instead (`11b`, "The hook scripts"). Each version with
 `hook` keeps this exit 0.
 
 `share` and `unshare` are the only commands that use the network (D59,
-D84). There is no MCP server in v0 (D57).
+D84). The page of `open` (the mode `local`) uses it only after a click on
+its button `Share`, and only to send the locked map to its share service
+(D192). There is no MCP server in v0 (D57).
 
 # The repository
 
@@ -292,8 +294,9 @@ Examples:
 # The position text
 
 `open [position]` and `share [position]` take the position text of
-[The position](/spec/12f-page-position-keys.md) (D81): the text that
-"Share position" copies in a local page (D168), for example
+[The position](/spec/12f-page-position-keys.md) (D81): the text after `#`
+in the address of the map (D192), which "Share position" also puts in the
+link that it copies (D168), for example
 `view=impact&open=crate:shop-api&sel=module:shop-api::auth`. A person
 puts it in single quotes, because of `&`.
 
@@ -363,6 +366,7 @@ No command leaves a partial map (D59):
 | D68, D70, D87, D121 | Configuration and input (the hooks, the repair of the setup; CI; `IKARITA_SHARE_SERVICE`) |
 | D81 | The position text |
 | D168 | The position text (the word `Share position`) |
+| D192 | The commands (the network of the page of `open`); The position text |
 | D188, D189, D190 | The commands (`hooks`); The repository (the folder as `~/<path>`); Configuration and input (the one short line); Exit codes (`hooks`) |
 
 # Related

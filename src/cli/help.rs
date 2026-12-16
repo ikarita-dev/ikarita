@@ -170,20 +170,27 @@ fn open() -> String {
         "\
 Open the interactive map of the working folder in the browser.
 
-Usage: {NAME} open [position] [--since <revision>] [--out <file>] [--json]
+Usage: {NAME} open [position] [--since <revision>] [--out <file>]
+                    [--service <address>] [--json]
 
 Makes one page that holds everything, also the changes that are not
 committed, writes it in the cache folder of the user and opens it. The
-change view compares with your last look, or with --since.
+change view compares with your last look, or with --since. The page uses
+the network only after a click on Share: then it locks the map and sends
+only the locked map to the share service.
 
 Arguments:
-  position             Where the page starts, as \"Share position\" gives it,
-                       for example 'view=impact&open=crate:shop-api'
+  position             Where the page starts: the text after # in the
+                       address of the map, for example
+                       'view=impact&open=crate:shop-api'
 
 Options:
   --since <revision>   Compare with this commit (a branch, a tag, HEAD~3)
   --out <file>         Write the page to this file to share it; no browser.
-                       The page in the file is not locked.
+                       The page in the file is not locked and has no Share.
+  --service <address>  The share service of Share (default:
+                       https://{NAME}.dev, or the variable
+                       {variable})
   --json               Print the result as one JSON document
   -h, --help           Show this help
 
@@ -194,7 +201,8 @@ Examples:
   {NAME} open 'view=change' --since main
   {NAME} open --since HEAD        only the changes that are not committed
   {NAME} open --out map.html      a file to put on a host or to send
-"
+",
+        variable = crate::sharing::address::service_variable()
     )
 }
 
@@ -212,7 +220,8 @@ computer, and the key is only in the link. Each person who has the
 complete link can open the map until the link stops.
 
 Arguments:
-  position              Where the link opens, as \"Share position\" gives it
+  position              Where the link opens: the text after # in the
+                        address of the map
 
 Options:
   --days <n>            The link stops after n days, 1 to 90 (default: 30)

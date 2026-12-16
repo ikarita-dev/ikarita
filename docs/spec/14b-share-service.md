@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the share service"
 description: "Specifies the share service of ikarita v0: the Worker and its bucket, the API version 1, the time of the service, the stored object, expiry, limits, the view of each released version, the licence notice, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T18:14:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
 ---
 
 This file is the second of six files on sharing. It specifies the share
@@ -37,10 +37,11 @@ release are in [The tests and the release](/spec/16b-tests-release.md).
   ("Limits").
 - One cron trigger: `17 3 * * *` (each day at 03:17 UTC; cron triggers run
   in UTC).
-- One variable, `REPORT_ADDRESS`
-  ([The share service: safety and own hosting](/spec/14f-share-service-safety.md)).
-  Only `[env.test]` sets a second variable, `TEST_NOW_OFFSET` ("The time
-  of the service").
+- Two variables: `REPORT_ADDRESS`
+  ([The share service: safety and own hosting](/spec/14f-share-service-safety.md)),
+  and `LOCAL_PAGES` ("A share from a local page"; `on` in
+  `wrangler.toml`). Only `[env.test]` sets a third variable,
+  `TEST_NOW_OFFSET` ("The time of the service").
 - The code is in the repository of ikarita, with its licence (D63, D87).
 
 The identifier needs random bytes in the Worker: `getrandom` with its
@@ -79,6 +80,7 @@ The routes, with no other route:
 | `POST /api/v1/shares` | stores a share |
 | `GET /api/v1/shares/<id>` | the locked bytes |
 | `DELETE /api/v1/shares/<id>` | deletes a share |
+| `OPTIONS /api/v1/shares`, `OPTIONS /api/v1/shares/<id>` | only the preflight of a local page ("A share from a local page") |
 | `GET /s/<id>` | the view of the version of that share |
 | `GET /v/<version>/<file>` | a file of a view |
 | `GET /`, `/privacy`, `/guide/`, `/guide/<page>` | a page of the site (D180) |
@@ -90,8 +92,10 @@ The routes, with no other route:
   form is `400` with the code `bad-id` (on `/s/`, the page `not-found`
   with `404`). The service checks the form first, before a limit counts
   the request and before the bucket.
-- `HEAD` is answered as `GET` with no body. Another method on a route is
-  `405` with the code `method`, and `Allow` names the methods of the route
+- `HEAD` is answered as `GET` with no body. `OPTIONS` with
+  `Origin: null` on the two write routes is a preflight, when
+  `LOCAL_PAGES` is `on`. Another method on a route (also each other
+  `OPTIONS`) is `405` with the code `method`, and `Allow` names the methods of the route
   (`POST`; `GET, HEAD, DELETE`; or `GET, HEAD`). Another path under `/api/` is `404` with
   the code `api-unknown`; another path under `/s/` is
   the page `not-found`, and another path elsewhere is the page `no-page`
@@ -207,6 +211,41 @@ So a service on a different domain needs no setting.
    in constant time. Different: `403`, `wrong-delete-token`.
 5. Delete the object. `expires` in the past: `410`, `stopped`. Else `204`.
 
+## A share from a local page
+
+The button `Share` of the local page sends `POST /api/v1/shares` and
+`DELETE /api/v1/shares/<id>` from a page of a file
+([Sharing: the commands](/spec/14c-share-commands.md), "Share from the
+page"). Its browser sends `Origin: null`, and a preflight first, because
+the request has the headers `Ikarita-*` and the content type
+`application/octet-stream`. When the variable `LOCAL_PAGES` is `on`
+(D193), and only for a request with `Origin: null`:
+
+- `OPTIONS /api/v1/shares` answers `204` with no body, the headers of
+  each answer (14e), `Cache-Control: no-store`, and
+  `Access-Control-Allow-Origin: null`,
+  `Access-Control-Allow-Methods: POST`,
+  `Access-Control-Allow-Headers: Content-Type, Ikarita-Version, Ikarita-Days, Ikarita-Delete-Hash`,
+  `Access-Control-Max-Age: 600` and `Vary: Origin`.
+- `OPTIONS /api/v1/shares/<id>` answers the same with
+  `Access-Control-Allow-Methods: DELETE` and
+  `Access-Control-Allow-Headers: Ikarita-Delete-Token`.
+- Each answer of `POST /api/v1/shares` and of
+  `DELETE /api/v1/shares/<id>`, also an error, gets
+  `Access-Control-Allow-Origin: null` and `Vary: Origin`, so that the
+  page can read it.
+- A preflight is not counted in a limit, and it does not read the bucket.
+- No answer has `Access-Control-Allow-Credentials`. No other route, no
+  `GET` of a share, and no other origin gets a header of CORS. With
+  another value of `LOCAL_PAGES` (or none), no answer has one, and
+  `OPTIONS` is `405`.
+
+`Origin: null` is not a guard: a page of any site can send it from a
+sandboxed frame. It only says that the request comes from a page. The
+guards of a share stay the size limit, the limits of requests, the
+expiry and the key
+([The share service: safety and own hosting](/spec/14f-share-service-safety.md)).
+
 ## GET /s/<id>
 
 1. `READ_LIMIT` allows the request, else the page `service-error` with
@@ -298,6 +337,7 @@ bindings (D142):
   `127.0.0.1` when the client sends none, and keeps the value that a
   client sends; so each test sends its own address.
 - The key is given to the binding only. It is never stored or logged.
+- A preflight (`OPTIONS`) is not counted ("A share from a local page").
 - `ALL_POSTS` protects the bucket: it limits all new shares in one
   location. A strict limit over all locations needs a Durable Object; v0
   does not have one.
@@ -383,6 +423,14 @@ Only the unit test checks that case. The tests:
 6. No answer has `Set-Cookie`.
 7. The headers of each route are those of
    [Sharing: the shared page](/spec/14e-shared-page.md) ("The headers").
+8. A share from a local page (`tests/share/cors.rs`, and the unit tests
+   of `cors_tests.rs`): the two preflights with their exact headers; ten
+   preflights and then five `POST` from one sender all pass (a preflight
+   is not counted); `POST` and `DELETE` with `Origin: null` get
+   `Access-Control-Allow-Origin: null`, also an error `429`; a `GET` of
+   a share, an `OPTIONS` of `/s/<id>`, a request with no `Origin` and one
+   with another origin get none; with `LOCAL_PAGES` `off` the preflight
+   is `405` and no answer has the header.
 
 # Decisions covered
 
@@ -395,6 +443,7 @@ Only the unit test checks that case. The tests:
 | D86 | The parts of the service; Limits |
 | D87 | The parts of the service |
 | D142 | Limits |
+| D193 | The parts of the service (`LOCAL_PAGES`); The API, version 1; A share from a local page; Limits |
 
 # Related
 

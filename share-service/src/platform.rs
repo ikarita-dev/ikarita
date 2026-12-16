@@ -72,14 +72,17 @@ pub(crate) trait Incoming {
     async fn body(&mut self) -> Result<Vec<u8>, String>;
 }
 
-/// The settings of one request: the time of the service, and the report
-/// address.
+/// The settings of one request: the time of the service, the report
+/// address, and whether the service answers a local page.
 pub struct Settings {
     /// The time of the service in whole seconds since the Unix epoch, or
     /// `None` when `TEST_NOW_OFFSET` is not a whole number (14b, "The time
     /// of the service").
     pub now: Option<i64>,
     pub report_address: String,
+    /// True when the variable `LOCAL_PAGES` is `on`: the write routes of
+    /// the API answer a page of a file (D193).
+    pub local_pages: bool,
 }
 
 /// The time of the service: the time of the runtime plus the offset of

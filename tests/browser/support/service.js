@@ -31,15 +31,21 @@ function run(program, args, cwd) {
 }
 
 // The `wrangler.toml` of the service with the built Worker, the assets of
-// the tests and no build command (the same three changes as tests/share).
+// the tests and no build command (the same three changes as tests/share),
+// and a limit of 1000 `POST` a minute for one sender: the button `Share`
+// of the three browsers sends from one address of localhost, and the
+// limit of 5 is tested in tests/share.
 function testConfig(assets) {
   const lines = [];
   let inBuild = false;
+  let postLimit = false;
   for (const line of fs.readFileSync(path.join(SERVICE, 'wrangler.toml'), 'utf8').split('\n')) {
     if (line.startsWith('[')) inBuild = line === '[build]';
     if (inBuild) continue;
+    if (line.startsWith('name = ')) postLimit = line === 'name = "POST_LIMIT"';
     if (line.startsWith('main = ')) lines.push(`main = ${JSON.stringify(path.join(SERVICE, 'build', 'worker', 'shim.mjs'))}`);
     else if (line.startsWith('directory = ')) lines.push(`directory = ${JSON.stringify(assets)}`);
+    else if (postLimit && line.startsWith('simple = ')) lines.push('simple = { limit = 1000, period = 60 }');
     else lines.push(line);
   }
   return lines.join('\n');

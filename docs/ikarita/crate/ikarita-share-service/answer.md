@@ -30,27 +30,11 @@ None.
 
 - [module `ikarita-share-service::api`](api.md) · approximate · `use` line, path in the code · [`share-service/src/api.rs:10`](../../../../share-service/src/api.rs#L10)
 - [module `ikarita-share-service::cloudflare`](cloudflare.md) · approximate · `use` line · [`share-service/src/cloudflare.rs:9`](../../../../share-service/src/cloudflare.rs#L9)
+- [module `ikarita-share-service::cors`](cors.md) · approximate · `use` line, path in the code · [`share-service/src/cors.rs:13`](../../../../share-service/src/cors.rs#L13)
 - [module `ikarita-share-service::pages`](pages.md) · approximate · `use` line, path in the code · [`share-service/src/pages.rs:8`](../../../../share-service/src/pages.rs#L8)
 - [module `ikarita-share-service::route`](route.md) · approximate · `use` line, path in the code · [`share-service/src/route.rs:7`](../../../../share-service/src/route.rs#L7)
 - [module `ikarita-share-service::site`](site.md) · approximate · `use` line, path in the code · [`share-service/src/site.rs:7`](../../../../share-service/src/site.rs#L7)
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_share("crate ikarita-share · library"):::outside
-  crate__ikarita_share_service__answer["module answer"]:::this
-  crate__ikarita_share_service__api["module api"]
-  crate__ikarita_share_service__cloudflare["module cloudflare"]
-  crate__ikarita_share_service__pages["module pages"]
-  crate__ikarita_share_service__route["module route"]
-  crate__ikarita_share_service__site["module site"]
-  crate__ikarita_share_service__answer -.-> crate__ikarita_share
-  crate__ikarita_share_service__api -.-> crate__ikarita_share_service__answer
-  crate__ikarita_share_service__cloudflare -.-> crate__ikarita_share_service__answer
-  crate__ikarita_share_service__pages -.-> crate__ikarita_share_service__answer
-  crate__ikarita_share_service__route -.-> crate__ikarita_share_service__answer
-  crate__ikarita_share_service__site -.-> crate__ikarita_share_service__answer
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

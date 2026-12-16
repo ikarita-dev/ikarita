@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T18:18:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -102,8 +102,10 @@ Shared snapshot · commit 3f2a9c1, with changes that are not committed · made 2
 
 In a shared page, "Share position" copies the full link: the address of
 the page with `#k=<key>&<position>`. The tip says
-`Link copied. Each person who has this link can open the map.` In the
-other modes, see [The position](/spec/12f-page-position-keys.md).
+`Link copied. Each person who has this link can open the map.` A shared
+page has no share service, so it never has the button `Share` of a local
+page. In the other modes, see
+[The position](/spec/12f-page-position-keys.md).
 
 # Safety
 
@@ -161,9 +163,13 @@ inline style, so the policy needs no hash: the script of the ground is
 the file `ground.js` ([The grounds](/spec/12g-page-grounds-tests.md)),
 and the script sets sizes only through the CSSOM
 ([The interactive page](/spec/12a-interactive-page.md)). `require-trusted-types-for` makes each
-HTML sink fail in a browser that supports it. No answer has `Set-Cookie`
-or an `Access-Control-Allow-Origin` header. No page loads anything from a
-third party.
+HTML sink fail in a browser that supports it. No answer has `Set-Cookie`.
+No answer has an `Access-Control-Allow-Origin` header, except the answers
+of `POST /api/v1/shares` and `DELETE /api/v1/shares/<id>` (and their
+preflights) to a request with `Origin: null`, which get
+`Access-Control-Allow-Origin: null` for the button `Share` of a local page
+([The share service](/spec/14b-share-service.md), "A share from a local
+page"; D193). No page loads anything from a third party.
 
 | Route | `Cache-Control` |
 | --- | --- |
@@ -179,8 +185,11 @@ page has no data block (`js/shared.js`). It keeps the item `k=<key>` and
 writes it first after `#` at each move
 ([The position](/spec/12f-page-position-keys.md)); the line of the page
 uses the header `Ikarita-Expires` of the answer of step 4. A local page
-always has its data block, and its content policy has no `connect-src`,
-so the one `fetch` of the view never runs in a local page.
+always has its data block, so this `fetch` never runs in a local page.
+The other `fetch` of the view, of the button `Share`
+(`js/sendshare.js`), runs only after a click in a page of the mode
+`local` that names its share service; the view of the service names
+none, so it never runs there (D192).
 
 # The pages of the service
 
@@ -293,6 +302,7 @@ the `Copy` buttons, which show only with the script.
 | D103, D104 | The messages; The pages of the service (the pages of a map only) |
 | D144, D180 to D183 | The headers; The pages of the service; Tests (6) |
 | D168 | Share position |
+| D192, D193 | Share position; The headers (`Access-Control-Allow-Origin`); The script of the view in a shared page |
 
 # Related
 

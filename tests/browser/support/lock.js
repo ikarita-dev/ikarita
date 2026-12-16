@@ -52,9 +52,18 @@ function lockWithTool(page, scratch) {
   return lockPlain(plainOfPage(page), scratch, 'lock');
 }
 
+// The plain text of locked bytes, with the unlock of the tool (the share
+// crate with its feature `lock`, through its example `unlock`).
+function unlockWithTool(file, keyText) {
+  const ran = spawnSync('cargo', ['run', '--locked', '-q', '--package', `${NAME}-share`, '--features', 'lock',
+    '--example', 'unlock', '--', file, keyText], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (ran.status !== 0) throw new Error(`the unlock of the tool failed: ${ran.stderr}`);
+  return ran.stdout;
+}
+
 // The snapshot of example-fleet that the global setup locked.
 function fleetLocked() {
   return JSON.parse(process.env.PAGE_TESTS_LOCKED);
 }
 
-module.exports = { testPageUrl, vector, hexBytes, plainOfPage, lockPlain, lockWithTool, fleetLocked };
+module.exports = { testPageUrl, vector, hexBytes, plainOfPage, lockPlain, lockWithTool, unlockWithTool, fleetLocked };

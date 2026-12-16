@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-16T09:44:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -38,7 +38,7 @@ snapshot: exactly what the developer saw at that moment (D80).
 | Way | Command | What it needs | Who can read the map |
 | --- | --- | --- | --- |
 | The file | `ikarita open --out <file>` | nothing: no network, no service | each person who has the file |
-| The link | `ikarita share [position]` | the network and a share service | each person who has the complete link, until it stops (D83, D85) |
+| The link | `ikarita share [position]`, or the button `Share` of the page of `ikarita open` | the network and a share service | each person who has the complete link, until it stops (D83, D85) |
 
 - **The file.** `ikarita open --out <file>` writes the normal interactive
   page to `<file>` and opens no browser (D82). The page is not locked. The
@@ -48,7 +48,11 @@ snapshot: exactly what the developer saw at that moment (D80).
   `The page is not locked: each person who has this file can read the map.`
 - **The link.** `ikarita share` locks the snapshot on the computer of the
   developer, sends the locked bytes to the share service, and prints a
-  short link (D82, D83). The key is only in the link.
+  short link (D82, D83). The key is only in the link. The button `Share`
+  of the local page does the same in the browser, after a click, and
+  copies the link (D192;
+  [Sharing: the commands](/spec/14c-share-commands.md), "Share from the
+  page").
 
 [The commands: open, skill, share and hook](/spec/10c-commands-open-skill.md)
 has the full reference of `open` and `share`.
@@ -316,6 +320,13 @@ https://ikarita.dev/s/<identifier>#k=<key>&<position>
 - `ikarita share --service <address>` or the environment variable
   `IKARITA_SHARE_SERVICE` gives a different service (D87). The option wins
   over the variable. An empty variable counts as not set.
+- `ikarita open --service <address>` and the same variable give the
+  service of the button `Share` of the local page, with the same checks
+  and the same normal form (D192). `open` writes the normal form in the
+  content policy and in one `<meta>` of a page of the mode `local`, never
+  in the snapshot (rule 6 of "What a snapshot must never hold"). With
+  `--out`, `open` reads no service: the variable does not apply, and
+  `--service` cannot go with `--out`.
 - The link has the address of the service that stored the share. The tool
   takes the link from the answer of the service and checks that it starts
   with `<address>/s/` ([Sharing: the commands](/spec/14c-share-commands.md)).
@@ -332,7 +343,9 @@ The tool normalises a valid address: the host is written in lowercase,
 and the default port is removed (`:443` with `https`, `:80` with `http`).
 So `https://IKARITA.dev:443/` is `https://ikarita.dev`. The tool uses the
 normalised address everywhere: in the request, in the check of `url`, in
-the local record and in the output. Each other address stops the command
+the local record, in the output and in the local page. A normalised
+address has only letters, digits, `.`, `-`, `:`, `/`, `[` and `]`, so it is
+safe in HTML and in a content policy. Each other address stops the command
 with the message
 `ikarita: the address of the share service is not valid: <address>. Use https://<host>, or http://localhost:<port> for a local test.`
 
@@ -370,7 +383,11 @@ with the message
 6. Each form of address of "The address of the service": the valid ones
    and the refused ones (`http://example.com`, a path, a user); the
    normalised form of `https://IKARITA.dev:443/` and of
-   `http://localhost:80` (`https://ikarita.dev`, `http://localhost`).
+   `http://localhost:80` (`https://ikarita.dev`, `http://localhost`). The
+   same for `open --service` and the variable, which `open` checks before
+   the repository; the address is in the policy and the `<meta>` of the
+   local page and not in its snapshot; the page of `open --out` has no
+   service (`tests/commands/open_service.rs`).
 
 # Decisions covered
 
@@ -388,6 +405,7 @@ with the message
 | D89 | The snapshot; The top level |
 | D90 | The two ways to share; The link |
 | D162 | The top level; The lines of a level in the snapshot; The map data in the snapshot |
+| D192 | The two ways to share (the button `Share`); The address of the service (`open --service`) |
 
 # Related
 

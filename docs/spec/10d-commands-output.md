@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open, hooks and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T01:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -334,7 +334,7 @@ happens; this table owns the codes and the texts, and `14c` copies them.
 | `share-refused` | error | `ikarita: the share service refused the map: <message of the service> (<code of the service>).` |
 | `share-answer` | error | `ikarita: the answer of <address> (HTTP <status>) is not an answer of an ikarita share service. Check the address.` |
 | `bad-days` | error | `ikarita: --days must be a whole number from 1 to 90, not '<value>'.` |
-| `bad-service` | error | `ikarita: the address of the share service is not valid: <address>. Use https://<host>, or http://localhost:<port> for a local test.` ([Sharing](/spec/14a-sharing.md)) |
+| `bad-service` | error | `ikarita: the address of the share service is not valid: <address>. Use https://<host>, or http://localhost:<port> for a local test.` ([Sharing](/spec/14a-sharing.md)); also of `open` without `--out` (D192) |
 | `shares-damaged` | error | `ikarita: the record of shares <path> is damaged. Move it away, then run the command again.` |
 | `bad-share-argument` | error | `ikarita: '<argument>' is not a shared link or an identifier.` |
 | `share-unknown` | error | `ikarita: this computer did not make the share <id>, so it has no delete key for it. Only the computer that made a share can delete it. It stops by itself on its date.` |
@@ -356,6 +356,7 @@ happens; this table owns the codes and the texts, and `14c` copies them.
 | D73, D120 | The messages of the hook |
 | D121 | map (`hooks`); The messages of map and check (`hooks-missing`) |
 | D188, D189 | hooks; The messages of map and check (`hooks-missing`, `hook-line-needed`) |
+| D192 | The messages of share and unshare (`bad-service` of `open`) |
 | D71 | The messages of map and check |
 | D82 | open (`mode`) |
 | D84, D85 | The messages of share and unshare |
