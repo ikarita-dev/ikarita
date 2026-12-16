@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha: map and check are published; the hooks, the skill, the interactive page and sharing come in 0.1.0-alpha.2."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:57:10+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T10:01:48+09:00" }
 ---
 
 # ikarita
@@ -215,11 +215,19 @@ This alpha has these known limits:
 - The Rust reader keeps at most 10 000 different paths of one file.
   Over this budget, the map does not show all the relations of that file
   and says so. The largest real file that we measured has about 3 000.
-- The Rust reader does not read a file with one very large function:
-  about 20 000 match arms or items inside the function, or about 6 666
-  `else if` branches. The function does not need to be deeply nested.
-  The map says that it did not read the file, and maps the other files.
-  People do not write such code, but generated code can reach it.
+- The Rust reader does not read a file with one very long function of
+  some forms, also when it is not deeply nested. In the body of a
+  function, the reader counts each token that can make the parser go
+  deeper: `|`, `if`, `as`, `return`, each operator (`-`, `->`, `==`,
+  `..=` and the others) and more. The count goes back to 0 only at a `;`
+  or a `,` of the body. Over 20 000, the file is not read. So about
+  20 000 arms `1 | 7 => { x }` with no `,`, about 20 000 items
+  `fn g() -> u32 { 1 }`, or about 6 660 arms `y if y == 1 => { x }` or
+  branches `else if x == 1 { }` reach the limit. Plain arms
+  (`1 => 2,` or `1 => { x }`), arms with a `,`, items with no such token
+  and statements do not: 100 000 of them are read. The map says that it
+  did not read the file, and maps the other files. People do not write
+  such code, but generated code can reach it.
 
 Each limit has an issue in
 [docs/issues](https://github.com/ikarita-dev/ikarita/tree/main/docs/issues).
@@ -233,9 +241,10 @@ a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
 with `+source` (for example `0.1.0-alpha.2+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
-gives it its own version and writes the CI job file. A map that a build from source made with a newer
-version than this alpha still needs that build until the version is
-published, because this alpha does not write over it.
+gives it its own version and writes the CI job file. A map that a build
+from source made with a newer version than this alpha still needs that
+build until the version is published, because this alpha does not write
+over it.
 
 ## The spec
 

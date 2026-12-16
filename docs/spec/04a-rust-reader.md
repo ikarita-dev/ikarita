@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: files, cargo, crates and tags"
 description: "How the Rust reader of ikarita v0 finds the Cargo packages, runs cargo, makes the crate parts with their outputs and tags, keeps its output the same on each computer, and which example repositories it needs."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T10:01:48+09:00" }
 ---
 
 This file is the first of four files on the Rust reader. It specifies the
@@ -278,14 +278,30 @@ Each crate is one part (D31, D33).
 
 The guard of the parse ([the modules](/spec/04b-rust-modules.md), "A
 file that a limit refuses") counts the tokens that can make the parser
-go deeper, and the count goes back to 0 only at the end of an item at an
-item level. Inside the body of one function it never goes back. So the
-reader does not read a file with one function that is long but not deep:
-about 20 000 arms of one `match` (19 994 pass), about 20 000 items inside
-the function (19 998 pass), or about 6 666 branches `else if` (6 666
-pass). The file gets the entry `files too large or too deeply nested to
+go deeper: `|`, the words `if`, `match`, `as`, `return` and the others
+of the guard, and each operator (`==` adds 2, `..=` adds 3, the `-` of
+`->` or of `-1` adds 1). In the body of a function the count goes back
+only at a `;`, and at a `,` when no mark of the guard is open, never at
+the end of an arm `=> { }` or of an item. So the reader does not read a
+file with one function that is long but not deep, when its arms or
+items hold such tokens and have no `,` or `;`. Measured with the release
+build on 2026-12-16 (the largest number that is read; the exact number
+depends on the code around it):
+
+| Code inside one function | Largest number read |
+| --- | --- |
+| arms `1 => 2,`, `1 => { x }` or `"a1" => { x }` | over 100 000 |
+| arms `1 \| 7 => 2,` or `y if y == 1 => 2,` (with a `,`) | over 100 000 |
+| items `fn g1() {}` or `const C1: i32 = 1;`, statements `let a1 = x + 1;` | over 100 000 |
+| arms `1 \| 7 => { x }` or `-1 => { x }` (1 for each arm) | 19 994 |
+| items `fn g1() -> i32 { 1 }` (1 for each item) | 19 996 |
+| arms `y if y == 1 => { x }` or `1..=2 => { x }` (3 for each arm) | 6 664 |
+| branches `else if x == 1 { }` (3 for each branch) | 6 664 |
+
+The file gets the entry `files too large or too deeply nested to
 read`, and the other files are mapped. People do not write such code;
-generated code (a large table as one `match`) can reach it.
+generated code (a large table as one `match` with guards or `|`) can
+reach it.
 
 This is a known limit (D165, issue 03): the parse child does not make a
 weaker guard safe by itself, because the depth of a stack overflow

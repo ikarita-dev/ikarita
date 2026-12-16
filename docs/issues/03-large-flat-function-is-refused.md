@@ -1,11 +1,11 @@
 ---
 type: Issue
 title: "A very large flat function is refused"
-description: "The guard of the Rust reader refuses a file with about 20,000 match arms, 20,000 functions inside one function or 6,666 else-if branches, although it is not deeply nested. Accepted as a known limit (D165, option 1). Closed on 2026-12-16."
+description: "The guard of the Rust reader refuses a file with one long function that is not deeply nested, when its arms or items hold tokens that count and have no comma or semicolon: about 20,000 arms 1 | 7 => { x }, or about 6,660 else-if branches. Plain match arms are read. Accepted as a known limit (D165, option 1). Closed on 2026-12-16."
 x-ikarita-issue-status: closed
 x-ikarita-milestone: "M5"
 tags: [ikarita, issue, m5, rust-reader, guard]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T10:01:48+09:00" }
 ---
 
 A leftover of the second verification of the audit of milestone M1.
@@ -44,6 +44,26 @@ So a function that is long but not deep is refused. Measured on
 
 A flat file is not affected: a file with 60,000 items at the item level
 is accepted.
+
+**Correction (2026-12-16, audit before the release).** The text above
+is too wide. The count also goes back at a `;`, and at a `,` when no
+mark of the guard is open; only the tokens that can make the parser go
+deeper add to it (`|`, `if`, `as`, `return`, the operators, ...). So
+only arms or items that hold such tokens and have no `,` or `;` reach
+the limit. The numbers above were of such forms: arms with one counting
+token each (for example `1 | 7 => { x }` or `-1 => { x }`: 19,994), and
+items with a return type (`fn g1() -> i32 { 1 }`: 19,996 to 19,998,
+by the code around them). Measured with the release build:
+
+| Code inside one function | Largest number read |
+| --- | --- |
+| Arms `1 => 2,`, `1 => { x }` or `"a1" => { x }` | over 100,000 |
+| Arms with a `,`: `1 \| 7 => 2,` or `y if y == 1 => 2,` | over 100,000 |
+| Items `fn g1() {}` or `const C1: i32 = 1;`, statements `let a1 = x + 1;` | over 100,000 |
+| Arms `1 \| 7 => { x }` or `-1 => { x }` | 19,994 |
+| Items `fn g1() -> i32 { 1 }` | 19,996 |
+| Arms `y if y == 1 => { x }` or `1..=2 => { x }` | 6,664 |
+| Branches `else if x == 1 { }` | 6,664 |
 
 The tool does not give a wrong result. The file gets the entry "files
 too large or too deeply nested to read" in the map, and the other files
