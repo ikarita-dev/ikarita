@@ -32,6 +32,7 @@ None.
 - [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/commands/first_map.rs:15`](../../../../../src/commands/first_map.rs#L15)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/commands/first_map.rs:16`](../../../../../src/commands/first_map.rs#L16)
 - [module `ikarita::setup`](../setup.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands/first_map.rs:18`](../../../../../src/commands/first_map.rs#L18)
+- [module `ikarita::skill`](../skill.md) · approximate · `use` line · [`src/commands/first_map.rs:19`](../../../../../src/commands/first_map.rs#L19)
 
 ## Used by
 

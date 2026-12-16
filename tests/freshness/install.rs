@@ -174,9 +174,12 @@ fn a_hooks_path_relative_absolute_or_global_gets_no_write() {
         let ran = fresh.tool_in(fresh.root(), &["map"], &more);
         assert_eq!(ran.code, Some(0), "{case}: {ran:?}");
         assert!(!ran.stderr.contains("installed the git hooks"), "{case}");
+        // One short line names the command that adds the hooks (D188).
         assert_eq!(
-            ran.stderr.matches("does not run ikarita").count(),
-            4,
+            ran.stderr
+                .matches("the map does not update at each commit")
+                .count(),
+            1,
             "{case}"
         );
         assert!(fresh.hooks().is_empty(), "{case}");

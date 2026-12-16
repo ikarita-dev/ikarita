@@ -19,7 +19,7 @@ use crate::messages::{
 };
 use crate::position::Position;
 use crate::repository::Repository;
-use crate::setup::repair;
+use crate::setup::{Report, repair};
 use crate::sharing::address::{Address, given_service};
 use crate::sharing::answer::{created, failed};
 use crate::sharing::client::Client;
@@ -61,7 +61,7 @@ pub fn share(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     }
     // 2. The repository, the setup and the hooks; 3. the snapshot.
     let repository = Repository::open(run.folder, run.env)?;
-    let _ = repair(&repository, run.env, run.output, true);
+    let _ = repair(&repository, run.env, run.output, true, Report::Silent);
     let now = Now::make(run, &repository, &position, options.since)?;
     let header = now.header(time::now(), Mode::Shared);
     let plain = now.json(&header);

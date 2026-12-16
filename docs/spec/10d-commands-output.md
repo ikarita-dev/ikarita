@@ -1,15 +1,15 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the commands: JSON and messages"
-description: "Specifies the JSON result of ikarita map, check, open and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
+description: "Specifies the JSON result of ikarita map, check, open, hooks and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T01:14:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T01:00:00+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
-result of `map`, `check`, `open` and `skill`, and the table of all
-messages. The tests are in [The commands: tests](/spec/10e-commands-tests.md).
+result of `map`, `check`, `open`, `hooks` and `skill`, and the table of
+all messages. The tests are in [The commands: tests](/spec/10e-commands-tests.md).
 The form of each JSON document (one object with one key, the error
 object, `warnings`, the bytes) is in [The commands: the common rules](/spec/10a-commands.md).
 The results of `share`, `share --list` and `unshare` are in
@@ -128,6 +128,25 @@ open { mode, page, bytes, browser, repository, commit, uncommitted, start,
 | `repository`, `commit`, `uncommitted`, `start`, `compared` | the values of the snapshot, with their shapes ([Sharing](/spec/14a-sharing.md)); `commit` is `{ id }` or null (D162, D166) |
 | `comparedWords` | the words of the compared point ([The compared point](/spec/13a-compared-point.md)), as line 3 of the text output |
 | `lookRecorded` | true when the look was recorded; false with `--out` and when the record failed |
+
+## hooks
+
+```text
+hooks { folder, shared, setup: [SetupAction], hooks, hooksMissing: [string],
+        warnings: [Warning] }
+```
+
+- `folder` is the folder of the hooks that git uses (`git rev-parse
+  --git-path hooks`): from the root when it is inside the worktree (for
+  example `.git/hooks` or `.githooks`), else absolute (`10a`).
+- `shared` is true when it is a folder of `core.hooksPath` outside the
+  worktree, which `hooks` writes (D189).
+- `setup` holds the actions of this run, in the order of `11b`, "The
+  command hooks": the writes into the shared folder, then those of the
+  installation; `[]` when nothing changed.
+- `hooks` and `hooksMissing` are those of `map`, after the writes:
+  `hooks` is never `"not-checked"`. The exit code is 0 when `hooks` is
+  `"installed"`, else 1.
 
 ## hook
 
@@ -259,7 +278,8 @@ ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the fil
 | `map-file-case` | warning (`map`, `check`) | a file of the tree is an alias of a map file (`10b`, step 5) | `ikarita: <alias> is the map file <path> with other letter case. Run "git mv -f <alias> <path>", then commit.` |
 | `conflicts-resolved` | note | `map` put the map of unmerged paths into the index (`11d`) | `ikarita: the conflicts in docs/ikarita/ are resolved with the new map.` |
 | `hooks-not-installed` | warning | a write of the setup fails, or another run of ikarita holds the lock of the installation for 5 seconds (`11b`; the path of the lock file and `another run of ikarita holds this lock`) | `ikarita: the git hooks were not installed: <path>: <system message>.` |
-| `hooks-missing` | warning, at each run | a hook does not call `ikarita hook` (`11b`, D121); one line for each such event | `ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null \|\| true; … fi`, and for the file of the pre-commit framework `… Add this item to "repos:" in .pre-commit-config.yaml: - {repo: local, hooks: [{id: ikarita-<event>, … stages: [<event>]}]}` (the text ends the message, with no period; the full line and item are in `11b`; the line of `pre-commit` and `pre-merge-commit` prints `hook-no-tool` when `ikarita` is not on the `PATH`) |
+| `hooks-missing` | warning (`map`, `check`), at each run | a hook does not call `ikarita hook` (`11b`, D121, D188); one line for all the events; `open` and `share` print none. `<folder>` is the folder of the hooks: from the root inside the worktree, `~/<path>` inside the home folder, else absolute | `ikarita: the map does not update at each commit: the git hooks in <folder> do not run ikarita. Run "ikarita hooks" to add them.` when `ikarita hooks` can write the hook of the first such event (no `core.hooksPath`, or a folder outside the worktree that is not of husky, and no script of a hook manager); else `ikarita: the map does not update at each commit: the git hooks of this repository do not run ikarita. Run "ikarita hooks" to see the lines to add.` |
+| `hook-line-needed` | warning (`hooks`) | after its writes, a hook still does not call `ikarita hook` (`11b`, D121, D188); one line for each such event | `ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null \|\| true; … fi`, and for the file of the pre-commit framework `… Add this item to "repos:" in .pre-commit-config.yaml: - {repo: local, hooks: [{id: ikarita-<event>, … stages: [<event>]}]}` (the text ends the message, with no period; the full line and item are in `11b`; the line of `pre-commit` and `pre-merge-commit` prints `hook-no-tool` when `ikarita` is not on the `PATH`) |
 | `setup` | note | each line of the setup and of the repair (`11b`) | the lines of `11b`, "The setup" |
 
 ## The messages of the hook
@@ -335,6 +355,7 @@ happens; this table owns the codes and the texts, and `14c` copies them.
 | D57, D73 | hook |
 | D73, D120 | The messages of the hook |
 | D121 | map (`hooks`); The messages of map and check (`hooks-missing`) |
+| D188, D189 | hooks; The messages of map and check (`hooks-missing`, `hook-line-needed`) |
 | D71 | The messages of map and check |
 | D82 | open (`mode`) |
 | D84, D85 | The messages of share and unshare |

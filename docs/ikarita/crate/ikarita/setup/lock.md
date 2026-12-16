@@ -33,7 +33,7 @@ None.
 
 - [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/install.rs:16`](../../../../../src/setup/install.rs#L16)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 

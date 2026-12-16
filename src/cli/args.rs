@@ -46,6 +46,8 @@ pub enum Command {
         print: bool,
         json: bool,
     },
+    /// `hooks [--json]` (11b, D188).
+    Hooks { json: bool },
     /// `hook <event> [arguments of git] [--json]`: `words` are the event
     /// and the arguments of git, without `--json` (10c, 11a).
     Hook { words: Vec<String>, json: bool },
@@ -61,6 +63,7 @@ pub enum Topic {
     Share,
     Unshare,
     Skill,
+    Hooks,
     Hook,
 }
 
@@ -82,7 +85,7 @@ pub enum Parsed {
 fn options(topic: Topic) -> &'static [&'static str] {
     match topic {
         Topic::Map => &["--dry-run", "--json"],
-        Topic::Check | Topic::Open | Topic::Unshare => &["--json"],
+        Topic::Check | Topic::Open | Topic::Unshare | Topic::Hooks => &["--json"],
         Topic::Share => &["--list", "--json"],
         Topic::Skill => &["--print", "--json"],
         Topic::Tool | Topic::Hook => &[],
@@ -101,7 +104,9 @@ fn valued(topic: Topic) -> &'static [(&'static str, &'static str)] {
             ("--service", "https://{name}.dev"),
             ("--since", "HEAD~1"),
         ],
-        Topic::Map | Topic::Check | Topic::Tool | Topic::Hook | Topic::Unshare => &[],
+        Topic::Map | Topic::Check | Topic::Tool | Topic::Hook | Topic::Hooks | Topic::Unshare => {
+            &[]
+        }
     }
 }
 
@@ -281,6 +286,9 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
         },
         Topic::Map => Command::Map {
             dry_run: has("--dry-run"),
+            json: has("--json"),
+        },
+        Topic::Hooks => Command::Hooks {
             json: has("--json"),
         },
         Topic::Check | Topic::Tool | Topic::Hook => Command::Check {

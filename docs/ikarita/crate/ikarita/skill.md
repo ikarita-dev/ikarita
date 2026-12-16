@@ -34,10 +34,11 @@ Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 5 relations of parts inside · [`src/commands/map.rs:146`](../../../../src/commands/map.rs#L146)
+- [module `ikarita::commands`](commands.md) · approximate · 7 relations of parts inside · [`src/commands/first_map.rs:19`](../../../../src/commands/first_map.rs#L19)
+- [module `ikarita::setup`](setup.md) · approximate · `use` line · [`src/setup.rs:31`](../../../../src/setup.rs#L31)
 - [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/sharing/record.rs:20`](../../../../src/sharing/record.rs#L20)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 
@@ -47,10 +48,12 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__commands["module commands"]
   crate__ikarita__messages["module messages"]
+  crate__ikarita__setup["module setup"]
   crate__ikarita__sharing["module sharing"]
   crate__ikarita__skill["module skill"]:::this
   crate__ikarita__write["module write"]
   crate__ikarita__commands -.-> crate__ikarita__skill
+  crate__ikarita__setup -.-> crate__ikarita__skill
   crate__ikarita__sharing -.-> crate__ikarita__skill
   crate__ikarita__skill -.-> crate__ikarita_exec
   crate__ikarita__skill -.-> crate__ikarita_model

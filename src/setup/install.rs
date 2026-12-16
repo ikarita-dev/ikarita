@@ -13,10 +13,11 @@ use ikarita_model::NAME;
 
 use super::driver::merge_setting;
 use super::kept::{set_aside, write_with_kept};
-use super::lock::{lock_path, take};
-use super::plan::{Step, plan, program};
+use super::lock::{InstallLock, lock_path, take};
+use super::plan::{Step, plan_with, program};
 use super::probe::calls_tool;
 use super::safe_write::replace_in;
+use super::script::{ScriptOf, script};
 use crate::commands::SetupAction;
 use crate::messages::{
     EVENTS, hook_kept, hook_kept_older, hooks_installed, hooks_not_installed, system_message,
@@ -49,24 +50,9 @@ pub fn install(repository: &Repository, output: &mut Output, dry_run: bool) -> V
     let _lock = if dry_run {
         None
     } else {
-        let path = match git.common_dir(root) {
-            Ok(common) => lock_path(&common),
-            Err(error) => {
-                warn(output, "git rev-parse", &error.to_string());
-                return actions;
-            }
-        };
-        match take(&path) {
-            Ok(Some(lock)) => Some(lock),
-            Ok(None) => {
-                let message = format!("another run of {NAME} holds this lock");
-                warn(output, &shown_path(root, &path), &message);
-                return actions;
-            }
-            Err(error) => {
-                warn(output, &shown_path(root, &path), &system_message(&error));
-                return actions;
-            }
+        match take_lock(repository, output) {
+            Some(lock) => Some(lock),
+            None => return actions,
         }
     };
     let hooks_path = match git.config_get(root, "core.hooksPath", false) {
@@ -83,7 +69,12 @@ pub fn install(repository: &Repository, output: &mut Output, dry_run: bool) -> V
         Some(_) => None,
     };
     let planned = folder.map_or([false; 4], |folder| {
-        write_hooks(repository, output, dry_run, &folder, &program, &mut actions)
+        let to = Target {
+            folder: &folder,
+            program: &program,
+            text_of: script,
+        };
+        write_hooks(repository, output, dry_run, &to, &mut actions)
     });
     // Step 4: the merge setting when each hook calls the tool. With
     // `--dry-run`, a script that would be written counts.
@@ -95,16 +86,52 @@ pub fn install(repository: &Repository, output: &mut Output, dry_run: bool) -> V
     actions
 }
 
+/// The lock of the installation (11b): `None` after the warning
+/// `hooks-not-installed` when it cannot be taken.
+pub(super) fn take_lock(repository: &Repository, output: &mut Output) -> Option<InstallLock> {
+    let root = &repository.root;
+    let warn = |output: &mut Output, path: &str, message: &str| {
+        output.warning(hooks_not_installed(path, message));
+    };
+    let path = match repository.git().common_dir(root) {
+        Ok(common) => lock_path(&common),
+        Err(error) => {
+            warn(output, "git rev-parse", &error.to_string());
+            return None;
+        }
+    };
+    match take(&path) {
+        Ok(Some(lock)) => Some(lock),
+        Ok(None) => {
+            let message = format!("another run of {NAME} holds this lock");
+            warn(output, &shown_path(root, &path), &message);
+            None
+        }
+        Err(error) => {
+            warn(output, &shown_path(root, &path), &system_message(&error));
+            None
+        }
+    }
+}
+
+/// Where step 3 writes: the folder of the hooks, the binary that the
+/// scripts name, and the script of each event for it.
+pub(super) struct Target<'a> {
+    pub folder: &'a Path,
+    pub program: &'a Path,
+    pub text_of: ScriptOf,
+}
+
 /// Step 3 and its lines: the script of each event. Gives, for each event
 /// of `EVENTS`, true when its script is there or written (or would be).
-fn write_hooks(
+pub(super) fn write_hooks(
     repository: &Repository,
     output: &mut Output,
     dry_run: bool,
-    folder: &Path,
-    program: &Path,
+    to: &Target,
     actions: &mut Vec<SetupAction>,
 ) -> [bool; 4] {
+    let (folder, program) = (to.folder, to.program);
     let root = &repository.root;
     let warn = |output: &mut Output, path: &str, message: &str| {
         output.warning(hooks_not_installed(path, message));
@@ -115,7 +142,7 @@ fn write_hooks(
     let mut older = Vec::new();
     let mut older_planned = 0;
     for (index, planned) in EVENTS
-        .map(|event| plan(folder, event, program))
+        .map(|event| plan_with(folder, event, program, to.text_of))
         .into_iter()
         .enumerate()
     {

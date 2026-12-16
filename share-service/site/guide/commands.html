@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <title>Commands: the guide of {{NAME}}</title>
-<meta name="description" content="Each command of {{NAME}} with its options and examples: map, check, open, share, unshare and skill.">
+<meta name="description" content="Each command of {{NAME}} with its options and examples: map, check, open, share, unshare, skill and hooks.">
 {{HEAD}}
 </head>
 <body>
@@ -27,6 +27,7 @@ Commands:
   share [position]   Send a locked snapshot to a share service; print a link
   unshare &lt;link&gt;     Delete a shared link now
   skill              Install the skill that tells an agent how to use {{NAME}}
+  hooks              Add the git hooks of {{NAME}} where git looks for hooks
   hook &lt;event&gt;       Only for the git hooks that {{NAME}} installs
 
 Options:
@@ -34,7 +35,8 @@ Options:
   --version          Show the version
 
 Each command takes --json: one JSON document on standard output.
-Exit codes: 0 success, 1 check found an old map, 2 an error.
+Exit codes: 0 success, 1 check found an old map or hooks found a hook
+that you must change, 2 an error.
 
 Examples:
   {{NAME}} map                      write the map; commit docs/{{NAME}}/
@@ -198,6 +200,42 @@ Examples:
   {{NAME}} skill
   {{NAME}} skill --dir ~/.config/example-tool/skills
   {{NAME}} skill --print</code></pre>
+</section>
+<section aria-labelledby="hooks">
+<h2 id="hooks"><a href="#hooks">{{NAME}} hooks</a></h2>
+<p>Adds the git hooks of {{NAME}} where git looks for hooks, also in a folder that all your repositories use.</p>
+<pre class="g-out g-help" tabindex="0" aria-label="The help of {{NAME}} hooks"><code>Add the git hooks of {{NAME}} where git looks for hooks, so that the map
+updates at each commit.
+
+Usage: {{NAME}} hooks [--json]
+
+Without core.hooksPath, git uses .git/hooks of this clone, and {{NAME}}
+writes its hooks there by itself. With core.hooksPath, git uses the
+folder that the setting names, and {{NAME}} writes there only when you run
+this command:
+
+- A folder outside this repository, for example ~/.githooks for all your
+  repositories: it writes the four hooks of {{NAME}} there. A hook that is
+  already there moves to before-{{NAME}}/ in that folder and still runs.
+  In a repository with no map of {{NAME}}, the hooks do nothing.
+- A folder inside this repository, or a hook manager (husky, lefthook,
+  the pre-commit framework): it writes nothing. It prints the line to add
+  to each hook. Add it in a commit that a person reviews.
+
+A second run changes nothing. To remove the hooks, delete each hook file
+whose second line starts with "# Written by {{NAME}}", then move each file
+of before-{{NAME}}/ back to its place.
+
+Options:
+  --json      Print the result as one JSON document
+  -h, --help  Show this help
+
+Exit codes: 0 each hook runs {{NAME}}, 1 add the lines that it printed,
+2 an error.
+
+Examples:
+  {{NAME}} hooks
+  {{NAME}} hooks --json</code></pre>
 </section>
 {{GUIDE_NEXT}}
 </main>

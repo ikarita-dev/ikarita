@@ -6,6 +6,7 @@ use std::path::Path;
 
 use ikarita_model::NAME;
 
+use crate::commands::readme_path;
 use crate::messages::hook_no_tool;
 
 /// The start of the second line of a hook script of the tool: a file is
@@ -93,11 +94,37 @@ fn tool_part(event: &str, program: &Path) -> Vec<u8> {
 /// The bytes of the hook script of the event, for the binary at the path.
 #[must_use]
 pub fn script(event: &str, program: &Path) -> Vec<u8> {
+    text(event, program, false)
+}
+
+/// The bytes of the hook script of the event for a shared folder of hooks
+/// (11b, "The command hooks", D189): the part of the tool runs only in a
+/// repository with the README of the map, so the script starts no
+/// program in each other repository of the person.
+#[must_use]
+pub fn shared_script(event: &str, program: &Path) -> Vec<u8> {
+    text(event, program, true)
+}
+
+/// The function that gives the script of an event for a binary: `script`
+/// or `shared_script`.
+pub type ScriptOf = fn(&str, &Path) -> Vec<u8>;
+
+fn text(event: &str, program: &Path, shared: bool) -> Vec<u8> {
     let running = format!("{}_HOOK_RUNNING", NAME.to_ascii_uppercase());
     let kept =
         b"if [ -f \"$kept\" ] && [ -x \"$kept\" ]; then\n  \"$kept\" \"$@\" || exit $?\nfi\n";
+    let readme = readme_path();
+    let (version, note) = if shared {
+        (
+            "shared hook script 1",
+            format!("# In a repository with no {readme}, only the kept hook runs.\n"),
+        )
+    } else {
+        ("hook script 5", String::new())
+    };
     let mut text = format!(
-        "#!/bin/sh\n{} (hook script 5). Do not edit: {NAME} writes this file again.\n\
+        "#!/bin/sh\n{} ({version}). Do not edit: {NAME} writes this file again.\n{note}\
          running=\"$(pwd -P):{event}\"\n\
          [ \"${running}\" = \"$running\" ] && exit 0\n\
          {running}=\"$running\"\n\
@@ -106,12 +133,19 @@ pub fn script(event: &str, program: &Path) -> Vec<u8> {
         mark()
     )
     .into_bytes();
+    let mut tool = tool_part(event, program);
+    if shared {
+        let mut guarded = format!("if [ -f {readme} ]; then\n").into_bytes();
+        guarded.append(&mut tool);
+        guarded.extend_from_slice(b"fi\n");
+        tool = guarded;
+    }
     if tool_first(event) {
-        text.extend_from_slice(&tool_part(event, program));
+        text.extend_from_slice(&tool);
         text.extend_from_slice(kept);
     } else {
         text.extend_from_slice(kept);
-        text.extend_from_slice(&tool_part(event, program));
+        text.extend_from_slice(&tool);
     }
     text.extend_from_slice(b"exit 0\n");
     text

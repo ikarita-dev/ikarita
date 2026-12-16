@@ -35,7 +35,7 @@ None.
 - [module `ikarita::output`](../output.md) · approximate · 1 relation of a part inside · [`src/commands/open/result.rs:10`](../../../../../src/commands/open/result.rs#L10)
 - [module `ikarita::position`](../position.md) · approximate · `use` line, path in the code · [`src/commands/open.rs:16`](../../../../../src/commands/open.rs#L16)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line, path in the code · [`src/commands/open.rs:17`](../../../../../src/commands/open.rs#L17)
-- [module `ikarita::setup`](../setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands/open.rs:18`](../../../../../src/commands/open.rs#L18)
+- [module `ikarita::setup`](../setup.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/open.rs:18`](../../../../../src/commands/open.rs#L18)
 - [module `ikarita::shown`](../shown.md) · approximate · 1 relation of a part inside · [`src/commands/open/result.rs:11`](../../../../../src/commands/open/result.rs#L11)
 - [module `ikarita::skill`](../skill.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open.rs:89`](../../../../../src/commands/open.rs#L89)
 - [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/open.rs:19`](../../../../../src/commands/open.rs#L19)

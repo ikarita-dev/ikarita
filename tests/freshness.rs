@@ -32,6 +32,7 @@ mod freshness {
     pub mod real_managers;
     pub mod review;
     pub mod setup;
+    pub mod shared;
     pub mod signed;
     pub mod source_build;
     pub mod support;

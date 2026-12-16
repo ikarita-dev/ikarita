@@ -4,6 +4,7 @@
 
 pub mod check;
 pub mod first_map;
+pub mod hooks;
 pub mod map;
 pub mod now;
 pub mod open;

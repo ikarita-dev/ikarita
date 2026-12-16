@@ -33,7 +33,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:107`](../../../../src/commands.rs#L107)
+- [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:108`](../../../../src/commands.rs#L108)
 
 Indirect: 6 more parts, through the parts above.
 

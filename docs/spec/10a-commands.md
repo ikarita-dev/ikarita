@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T01:00:00+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -29,6 +29,7 @@ is made from that one value (D30, D62).
 | `ikarita skill` | Installs the skill for the developer (D60) | no | no |
 | `ikarita share [position]` | Sends a locked snapshot and prints a link (D82) | yes (not with `--list`) | yes (not with `--list`) |
 | `ikarita unshare <link or identifier>` | Deletes a share now (D85) | no | yes |
+| `ikarita hooks` | Makes the git hooks that git uses run ikarita; the only command that writes into a shared folder of hooks (D188, D189) | yes | no |
 | `ikarita hook <event>` | Only for the hook scripts of ikarita | yes | no |
 
 The binary also has `ikarita merge-driver <base> <current> <other>
@@ -72,8 +73,12 @@ D84). There is no MCP server in v0 (D57).
    absolute: the page of `open`; the file of `open --out` in JSON; each
    path of `skill` and of its messages (`skill-foreign`, `skill-not-file`,
    `skill-write-failed`, `skill-outdated`); the record of shares
-   (`shares-damaged`); a hook file outside the worktree (`hooks-missing`,
-   `hooks-not-installed`).
+   (`shares-damaged`); a hook file outside the worktree
+   (`hook-line-needed`, `hooks-not-installed`); the folder of the hooks
+   in the JSON result of `hooks` when it is outside the worktree. In a
+   line of text, a folder of hooks outside the worktree and inside the
+   home folder is written `~/<path>` (`hooks-missing`, the result of
+   `hooks`, D188).
 4. Outside the working folder of a git repository (also in a bare
    repository and inside the `.git` folder), the command stops with the
    error `not-a-repository`, exit 2.
@@ -112,11 +117,13 @@ Before its first other git call, a command that needs a repository runs
 - A repository **uses ikarita** when `docs/ikarita/README.md` exists and
   has the key `x-ikarita-format`. In it, `map`, `check`, `open` and
   `share` first repair the setup (the git hooks of ikarita and the merge
-  setting, D70), then check that the hooks call `ikarita hook`: for each
-  event whose hook does not, the warning `hooks-missing` with the exact
-  line to add, at each run (D121). `map --dry-run` does only the check;
-  `hook`, `skill`, `unshare` and `share --list` do neither. A failure of
-  the repair is a warning. The steps and the lines are in
+  setting, D70), then check that the hooks call `ikarita hook`. When a
+  hook does not, `map` and `check` print the one short line
+  `hooks-missing` at each run, which names `ikarita hooks` (D121, D188);
+  `open` and `share` print nothing about it. `ikarita hooks` prints the
+  exact line to add for each event (`hook-line-needed`). `map --dry-run`
+  does only the check; `hook`, `skill`, `unshare` and `share --list` do
+  neither. A failure of the repair is a warning. The steps and the lines are in
   [Freshness: the setup](/spec/11b-freshness-setup.md).
 - When `CI` or `GITHUB_ACTIONS` is `true`, no command repairs or checks
   the hooks: a CI clone is thrown away, and CI is the guard (D68, D121).
@@ -161,8 +168,8 @@ Before its first other git call, a command that needs a repository runs
 
 | Code | Meaning |
 | --- | --- |
-| 0 | The command did its work. `check`: the map is current. `open`: also when the browser could not be opened. `unshare`: also when the share already stopped. Each `--help` and `--version`. |
-| 1 | Only `check`: the committed map is not the map of the code (D68). |
+| 0 | The command did its work. `check`: the map is current. `hooks`: each hook calls `ikarita hook`. `open`: also when the browser could not be opened. `unshare`: also when the share already stopped. Each `--help` and `--version`. |
+| 1 | `check`: the committed map is not the map of the code (D68). `hooks`: a hook still does not call `ikarita hook`, and the command printed the line to add (D188). No other command. |
 | 2 | The command could not do its work: a wrong argument, not a git repository, git missing or too old, a reader error, a file that cannot be written, a network error of `share` or `unshare`. |
 | 128 + n | The command was stopped by the signal n (130 for `SIGINT`, 143 for `SIGTERM`). It prints nothing more and no JSON. |
 
@@ -263,6 +270,7 @@ Commands:
   share [position]   Send a locked snapshot to a share service; print a link
   unshare <link>     Delete a shared link now
   skill              Install the skill that tells an agent how to use ikarita
+  hooks              Add the git hooks of ikarita where git looks for hooks
   hook <event>       Only for the git hooks that ikarita installs
 
 Options:
@@ -270,7 +278,8 @@ Options:
   --version          Show the version
 
 Each command takes --json: one JSON document on standard output.
-Exit codes: 0 success, 1 check found an old map, 2 an error.
+Exit codes: 0 success, 1 check found an old map or hooks found a hook
+that you must change, 2 an error.
 
 Examples:
   ikarita map                      write the map; commit docs/ikarita/
@@ -354,6 +363,7 @@ No command leaves a partial map (D59):
 | D68, D70, D87, D121 | Configuration and input (the hooks, the repair of the setup; CI; `IKARITA_SHARE_SERVICE`) |
 | D81 | The position text |
 | D168 | The position text (the word `Share position`) |
+| D188, D189, D190 | The commands (`hooks`); The repository (the folder as `~/<path>`); Configuration and input (the one short line); Exit codes (`hooks`) |
 
 # Related
 

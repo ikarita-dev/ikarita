@@ -1,14 +1,16 @@
-//! The check of the hooks (11b, D121; 10e "The hooks"): with
-//! `core.hooksPath` and no line, one warning for each event at each run of
-//! `map` and `check`, none of `hook`, none in CI; the line in a plain
-//! hook, in the file of husky, of lefthook and of the pre-commit framework
-//! ends the warning; a hook that the user cannot run still warns.
+//! The check of the hooks (11b, D121, D188; 10e "The hooks"): with
+//! `core.hooksPath` and no line, one short line at each run of `map` and
+//! `check`, none of `hook`, none in CI, and the line to add for each event
+//! from `ikarita hooks`; the line in a plain hook, in the file of husky,
+//! of lefthook and of the pre-commit framework ends the warning; a hook
+//! that the user cannot run still warns.
 
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 
 use serde_json::Value;
 
+use super::shared::{SHORT_LINES, short_line};
 use super::support::{Fresh, hook_line as line, missing, pre_commit_item, write_script};
 
 const EVENTS: [&str; 4] = [
@@ -44,9 +46,26 @@ fn each_run_of_map_and_check_warns_and_hook_and_ci_do_not() {
     let fresh = with_hooks_path(".githooks");
     let expected = all_missing(|event| format!(".githooks/{event}"));
     for _ in 0..2 {
-        assert_eq!(fresh.tool(&["map"]).stderr, expected);
-        assert_eq!(fresh.tool(&["check"]).stderr, expected);
+        assert_eq!(fresh.tool(&["map"]).stderr, SHORT_LINES);
+        assert_eq!(fresh.tool(&["check"]).stderr, SHORT_LINES);
+        let ran = fresh.tool(&["hooks"]);
+        assert_eq!(
+            (ran.code, ran.stderr.as_str()),
+            (Some(1), expected.as_str())
+        );
     }
+    let ran = fresh.tool(&["hooks", "--json"]);
+    let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+    assert_eq!(document["hooks"]["hooksMissing"], serde_json::json!(EVENTS));
+    assert_eq!(document["hooks"]["shared"], false);
+    assert_eq!(document["hooks"]["folder"], ".githooks");
+    assert_eq!(document["hooks"]["warnings"][0]["code"], "hook-line-needed");
+    assert!(
+        fs::read_dir(fresh.root().join(".githooks"))
+            .expect("a folder")
+            .next()
+            .is_none()
+    );
     for args in [&["map", "--json"][..], &["check", "--json"]] {
         let ran = fresh.tool(args);
         let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
@@ -73,8 +92,19 @@ fn an_absolute_hooks_folder_outside_the_worktree_is_named_absolute() {
     let folder = folder.canonicalize().expect("a real folder");
     fresh.git(&["config", "core.hooksPath", &folder.to_string_lossy()]);
     let ran = fresh.tool(&["map"]);
-    let expected = all_missing(|event| folder.join(event).to_string_lossy().into_owned());
-    assert!(ran.stderr.contains(&expected), "{}", ran.stderr);
+    let shown = folder.to_string_lossy().into_owned();
+    assert!(ran.stderr.contains(&short_line(&shown)), "{}", ran.stderr);
+    // A hook manager there: `hooks` names each file absolute.
+    for event in EVENTS {
+        write_script(
+            &folder.join(event),
+            &format!("call_lefthook()\n{{\n  true\n}}\ncall_lefthook run \"{event}\""),
+        );
+    }
+    assert_eq!(fresh.tool(&["map"]).stderr, SHORT_LINES);
+    let ran = fresh.tool(&["hooks"]);
+    let expected = all_missing(|_| "lefthook.yml".to_owned());
+    assert_eq!((ran.code, ran.stderr), (Some(1), expected));
 }
 
 #[test]
@@ -97,12 +127,12 @@ fn the_line_in_a_plain_hook_ends_the_warning_and_a_hook_that_cannot_run_warns() 
     assert_eq!(
         fresh.tool(&["check"]).stderr,
         format!(
-            "ikarita: removed the merge driver \"ikarita\" from the git setting of this clone, because the git hooks do not run ikarita.\n{}",
-            missing("post-merge", ".githooks/post-merge")
+            "ikarita: removed the merge driver \"ikarita\" from the git setting of this clone, because the git hooks do not run ikarita.\n{SHORT_LINES}"
         )
     );
+    assert_eq!(fresh.tool(&["check"]).stderr, SHORT_LINES);
     assert_eq!(
-        fresh.tool(&["check"]).stderr,
+        fresh.tool(&["hooks"]).stderr,
         missing("post-merge", ".githooks/post-merge")
     );
 }
@@ -116,8 +146,9 @@ fn the_line_in_the_file_of_husky() {
             ". \"$(dirname \"$0\")/h\"",
         );
     }
+    assert_eq!(fresh.tool(&["check"]).stderr, SHORT_LINES);
     assert_eq!(
-        fresh.tool(&["check"]).stderr,
+        fresh.tool(&["hooks"]).stderr,
         all_missing(|event| format!(".husky/{event}"))
     );
     for event in EVENTS {
@@ -147,7 +178,7 @@ fn the_line_in_each_file_of_lefthook() {
         }
         // No configuration file: the warning names lefthook.yml.
         assert_eq!(
-            fresh.tool(&["check"]).stderr,
+            fresh.tool(&["hooks"]).stderr,
             all_missing(|_| "lefthook.yml".to_owned())
         );
         // A later file of the order, and this one with the line: the
@@ -160,7 +191,7 @@ fn the_line_in_each_file_of_lefthook() {
             .find(|candidate| **candidate == *name || **candidate == later)
             .expect("a name");
         assert_eq!(
-            fresh.tool(&["check"]).stderr,
+            fresh.tool(&["hooks"]).stderr,
             all_missing(|_| (*first).to_owned()),
             "{name}"
         );
@@ -193,7 +224,8 @@ fn the_item_in_the_file_of_the_pre_commit_framework() {
         );
     }
     let expected = all_missing(|_| ".pre-commit-config.yaml".to_owned());
-    assert_eq!(fresh.tool(&["check"]).stderr, expected);
+    assert_eq!(fresh.tool(&["check"]).stderr, SHORT_LINES);
+    assert_eq!(fresh.tool(&["hooks"]).stderr, expected);
     let older: String = EVENTS
         .iter()
         .map(|event| {
@@ -207,7 +239,7 @@ fn the_item_in_the_file_of_the_pre_commit_framework() {
         ".pre-commit-config.yaml",
         &format!("repos:\n- repo: local\n  hooks:\n{older}"),
     );
-    assert_eq!(fresh.tool(&["check"]).stderr, expected);
+    assert_eq!(fresh.tool(&["hooks"]).stderr, expected);
     // The item, at any indentation, ends the warning; a comment does not.
     let items: String = EVENTS
         .iter()

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the CI job, the versions and the tests"
 description: "Specifies the CI job file for GitHub Actions, the versions of a map and the rule that a map never goes back to an older tool, a release build and a build from source, the local files of the tool in a clone, and the tests of freshness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T01:00:00+09:00" }
 ---
 
 This file specifies the CI job file that the first map writes (D68, D70),
@@ -283,7 +283,7 @@ repositories that the tests make in a temporary folder:
   sub-folder; `ikarita` not on the `PATH`, with and without the binary at
   `<path>`; the script of the pre-commit framework, of lefthook and of
   husky 4 in `.git/hooks` (simulated with their real markers: never
-  moved, no write, `hooks-missing` at each run, the commit passes), a
+  moved, no write, the line `hooks-missing` at each run, the commit passes), a
   hook that only names a manager (kept), the state that an earlier
   version left with the pre-commit framework in migration mode (the
   kept script of the framework moves to `<event>.1`, and the commit
@@ -291,10 +291,11 @@ repositories that the tests make in a temporary folder:
   the warning, and the next run installs and removes the lock file);
   two binaries in turn (no write again; the script names the entry of
   the `PATH`), and a script whose binary is gone (written again).
-- The check of the hooks (D121): with `core.hooksPath` and no line, one
-  warning for each event at each run of `map`, `check`, `open` and
-  `share`, none of `hook`, `skill` and `unshare`, and none with `CI=true`
-  or `GITHUB_ACTIONS=true`; the line added to a plain hook, to
+- The check of the hooks (D121, D188): with `core.hooksPath` and no
+  line, one short line `hooks-missing` at each run of `map` and `check`,
+  none of `open`, `share`, `hook`, `skill` and `unshare`, and none with
+  `CI=true` or `GITHUB_ACTIONS=true`; `ikarita hooks` gives the line to
+  add for each event (`hook-line-needed`) and exits 1; the line added to a plain hook, to
   `.husky/<event>`, to each of `lefthook.yml`, `lefthook.yaml`,
   `.lefthook.yml` and `.lefthook.yaml`, and the item of `repos:` added
   to `.pre-commit-config.yaml`, ends the warning; the line of an earlier
@@ -304,13 +305,23 @@ repositories that the tests make in a temporary folder:
   `.config/lefthook.yml`, `.lefthook.toml` and `lefthook.json` ends the
   warning; a FIFO as a hook or as a file of husky makes no wait; with no
   `ikarita` on the `PATH`, a commit through the guarded line prints
-  `hook-no-tool` one time and passes; the text of `hooks-missing` added
+  `hook-no-tool` one time and passes; the text of `hook-line-needed` added
   as a person does in the real pre-commit framework and the real
   lefthook (when the program is on the `PATH`, `16b`): a commit, a
   commit with no `ikarita` on the `PATH` (one line `hook-no-tool`) and a
   true merge pass, and each commit has the right map; a hook that the
   user cannot run still warns;
   `map --json` and `check --json` report `hooks` and `hooksMissing`.
+- The command `hooks` with a shared folder (D189, `tests/freshness/shared.rs`):
+  `~/.githooks` of `core.hooksPath` gets the four shared scripts, the
+  hook of the person moves to `before-ikarita/` and still runs at each
+  commit, a second run changes no byte and prints only its result, and
+  `map` and `check` then print nothing; no other command writes there.
+  In a git repository with no map (a commit and a true merge) and in a
+  folder that is not a git repository (each script run by hand), the
+  scripts exit 0, print nothing, write no file and start no program of
+  ikarita (a fake `ikarita` on the `PATH` and at `<path>` records each
+  start). Without `core.hooksPath`, `hooks` installs into `.git/hooks`.
 - The hook adds only files of ikarita: a foreign file in
   `docs/ikarita/` stays out of the commit, and a page that is in the
   working folder but not in the index goes into the commit.

@@ -1,7 +1,8 @@
 //! The text that a hook of the repository needs (11b, "The check of the
 //! hooks"): the line for a hook file and for lefthook and husky, the item
-//! of `repos:` for the pre-commit framework, and the warning
-//! `hooks-missing` that gives them.
+//! of `repos:` for the pre-commit framework, the warning
+//! `hook-line-needed` of `hooks` that gives them, and the one short line
+//! `hooks-missing` of `map` and `check` (D188).
 
 use ikarita_model::NAME;
 
@@ -41,10 +42,11 @@ pub fn pre_commit_item(event: &str) -> String {
     )
 }
 
-/// The warning `hooks-missing` (11b, D121): the event, the file where the
-/// text goes, and whether it is the file of the pre-commit framework.
+/// The warning `hook-line-needed` of `hooks` (11b, D121, D188): the
+/// event, the file where the text goes, and whether it is the file of the
+/// pre-commit framework.
 #[must_use]
-pub fn hooks_missing(event: &str, file: &str, pre_commit: bool) -> Notice {
+pub fn hook_line_needed(event: &str, file: &str, pre_commit: bool) -> Notice {
     let what = if pre_commit {
         format!(
             "this item to \"repos:\" in {file}: {}",
@@ -54,10 +56,29 @@ pub fn hooks_missing(event: &str, file: &str, pre_commit: bool) -> Notice {
         format!("this line to {file}: {}", hook_line(event))
     };
     Notice {
-        code: "hooks-missing",
+        code: "hook-line-needed",
         message: format!(
             "the git hook {event} does not run {NAME}, so the map does not stay current. Add {what}"
         ),
+    }
+}
+
+/// The one short line `hooks-missing` of `map` and `check` (11b, D188):
+/// with the folder of the hooks when `hooks` can add the hooks there,
+/// else for the hooks of the repository, where a person adds the lines.
+#[must_use]
+pub fn hooks_missing(folder: Option<&str>) -> Notice {
+    let message = match folder {
+        Some(folder) => format!(
+            "the map does not update at each commit: the git hooks in {folder} do not run {NAME}. Run \"{NAME} hooks\" to add them."
+        ),
+        None => format!(
+            "the map does not update at each commit: the git hooks of this repository do not run {NAME}. Run \"{NAME} hooks\" to see the lines to add."
+        ),
+    };
+    Notice {
+        code: "hooks-missing",
+        message,
     }
 }
 

@@ -18,8 +18,48 @@ pub fn help(topic: Topic, version: &str) -> String {
         Topic::Share => share(),
         Topic::Unshare => unshare(),
         Topic::Skill => skill(),
+        Topic::Hooks => hooks(),
         Topic::Hook => hook(),
     }
+}
+
+fn hooks() -> String {
+    format!(
+        "\
+Add the git hooks of {NAME} where git looks for hooks, so that the map
+updates at each commit.
+
+Usage: {NAME} hooks [--json]
+
+Without core.hooksPath, git uses .git/hooks of this clone, and {NAME}
+writes its hooks there by itself. With core.hooksPath, git uses the
+folder that the setting names, and {NAME} writes there only when you run
+this command:
+
+- A folder outside this repository, for example ~/.githooks for all your
+  repositories: it writes the four hooks of {NAME} there. A hook that is
+  already there moves to before-{NAME}/ in that folder and still runs.
+  In a repository with no map of {NAME}, the hooks do nothing.
+- A folder inside this repository, or a hook manager (husky, lefthook,
+  the pre-commit framework): it writes nothing. It prints the line to add
+  to each hook. Add it in a commit that a person reviews.
+
+A second run changes nothing. To remove the hooks, delete each hook file
+whose second line starts with \"# Written by {NAME}\", then move each file
+of before-{NAME}/ back to its place.
+
+Options:
+  --json      Print the result as one JSON document
+  -h, --help  Show this help
+
+Exit codes: 0 each hook runs {NAME}, 1 add the lines that it printed,
+2 an error.
+
+Examples:
+  {NAME} hooks
+  {NAME} hooks --json
+"
+    )
 }
 
 fn hook() -> String {
@@ -58,7 +98,8 @@ Options:
   --version          Show the version
 
 Each command takes --json: one JSON document on standard output.
-Exit codes: 0 success, 1 check found an old map, 2 an error.
+Exit codes: 0 success, 1 check found an old map or hooks found a hook
+that you must change, 2 an error.
 
 Examples:
 {examples}"

@@ -45,8 +45,8 @@ fn the_words_that_the_skill_quotes_are_in_the_output_of_the_tool() {
     let spec = fs::read_to_string(spec).expect("the spec file");
     let row = spec
         .lines()
-        .find(|line| line.starts_with("| `hooks-missing` |"))
-        .expect("the row of hooks-missing");
+        .find(|line| line.starts_with("| `hook-line-needed` |"))
+        .expect("the row of hook-line-needed");
     assert!(row.contains("does not run ikarita"));
     assert!(text.contains("does not run ikarita"));
 }
@@ -93,9 +93,14 @@ fn the_skill_acts_only_on_the_lines_and_repairs_of_the_tool() {
             "Move it out of",
         ),
         (
-            "hooks-missing",
+            "hook-line-needed",
             "ikarita: the git hook",
             "if command -v ikarita",
+        ),
+        (
+            "hooks-missing",
+            "ikarita: the map does not update at each commit",
+            "Run \"ikarita hooks\"",
         ),
     ] {
         let row = row(code);
@@ -111,6 +116,8 @@ fn the_skill_acts_only_on_the_lines_and_repairs_of_the_tool() {
         "`.github/workflows/ikarita.yml`",
         "`ikarita: docs/ikarita/`",
         "`ikarita: the git hook`",
+        "`ikarita: the map does not update at each commit`",
+        "`ikarita hooks`",
         "`if command -v ikarita`",
         "block scalar",
     ] {

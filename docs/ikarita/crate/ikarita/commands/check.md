@@ -32,7 +32,7 @@ None.
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/commands/check.rs:16`](../../../../../src/commands/check.rs#L16)
 - [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/commands/check.rs:17`](../../../../../src/commands/check.rs#L17)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line, path in the code · [`src/commands/check.rs:18`](../../../../../src/commands/check.rs#L18)
-- [module `ikarita::setup`](../setup.md) · approximate · `use` line · [`src/commands/check.rs:19`](../../../../../src/commands/check.rs#L19)
+- [module `ikarita::setup`](../setup.md) · approximate · `use` line, path in the code · [`src/commands/check.rs:19`](../../../../../src/commands/check.rs#L19)
 - [module `ikarita::version`](../version.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/check.rs:20`](../../../../../src/commands/check.rs#L20)
 
 ## Used by

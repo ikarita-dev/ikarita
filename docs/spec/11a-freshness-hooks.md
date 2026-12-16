@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120, specified in 11e), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T12:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T01:00:00+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -42,10 +42,14 @@ tests of the repository of ikarita repeat them (`11c`).
   can add the map, and a cherry-pick or a revert runs no `pre-commit`
   hook (D120).
 - The hook must be used: it is the normal path that keeps the map current.
-  When a repository sends git to its own folder of hooks, the tool writes
-  no hook there, and each command warns until the hooks call
-  `ikarita hook` (D121, [Freshness: the setup](/spec/11b-freshness-setup.md)).
-  CI still guards `development` and `main` (D121).
+  When a repository sends git to its own folder of hooks, no command
+  writes a hook there by itself, and `map` and `check` print one short
+  line until the hooks call `ikarita hook` (D121, D188). The line names
+  `ikarita hooks`: a person runs it to add the hooks to a shared folder
+  of hooks outside the repository, such as `~/.githooks`, or to see the
+  line to add to the hooks of the repository (D189,
+  [Freshness: the setup](/spec/11b-freshness-setup.md)). CI still guards
+  `development` and `main` (D121).
 - One case still gives a conflict in `docs/ikarita/`: one branch removed
   a part and the other branch changed the same part. The repair is
   `ikarita map` and then `git commit` (D122,
@@ -101,8 +105,9 @@ Each fact was seen in a real run. A builder must not design against them.
 
 # The command `ikarita hook <event>`
 
-Only two things call it (`11b`): the hook scripts of ikarita, and the
-line of the warning `hooks-missing` (`11b`) that a repository with its own
+Only two things call it (`11b`): the hook scripts of ikarita (also the
+shared hook scripts that `ikarita hooks` writes, D189), and the line of
+the warning `hook-line-needed` (`11b`) that a repository with its own
 folder of hooks (`core.hooksPath`) or a hook manager adds to its hooks. `<event>` is
 `pre-commit`, `pre-merge-commit`, `post-commit` or `post-merge`; the
 arguments of git follow it. It reads no standard input, uses no network
@@ -316,7 +321,8 @@ the warning `foreign-file` of `10d`:
 | `git rebase`, `git rebase -i`, `git pull --rebase` | post-commit (skips: rebase, D120) | no (D107) | The guard; repair: `ikarita map` and a commit (D68) |
 | `git stash`, `git stash pop` | none | no commit on a branch | — |
 | A merge on GitHub | none | not known | The guard (D68) |
-| Any commit in a clone with `core.hooksPath` whose hooks do not call `ikarita hook` | none of ikarita | no | The warning `hooks-missing` at each command; the guard (D121) |
+| Any commit in a clone with `core.hooksPath` whose hooks do not call `ikarita hook` | none of ikarita | no | The line `hooks-missing` at each `map` and `check`, which names `ikarita hooks` (D188); the guard (D121) |
+| A commit in a repository with no map, with the shared hooks of ikarita in its `core.hooksPath` (D189) | the shared scripts; their part of ikarita does not run | no map to update | — |
 
 # Decisions covered
 
@@ -330,6 +336,7 @@ the warning `foreign-file` of `10d`:
 | D120 | The rule; post-merge; post-commit; Replacing HEAD with a tree (`11e`); Which git events give a right map |
 | D160 | Replacing HEAD with a tree (`11e`) |
 | D121 | The rule; Which git events give a right map |
+| D188, D189 | The rule; The command `ikarita hook <event>`; Which git events give a right map |
 | D122 | The paths that ikarita adds (the repair of [Freshness: merges](/spec/11d-freshness-merges.md)) |
 | D68 | The rule; Which git events give a right map |
 | D73 | Failures of a hook |
