@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:27:19+09:00" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-16T09:44:26+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -270,7 +270,8 @@ The snapshot holds the values above and nothing else. It must never hold:
    branch of `origin` contains the commit
    ([The card](/spec/12e-page-card.md) owns the rule).
 6. The key of a link, a delete token, or the address of a share service.
-7. The path of a file that the map of now does not name. The one list of
+7. The path of a file that neither the map of now nor the map of the
+   compared point names. The one list of
    files of the working folder, `codeLinks.notCommitted`, holds only the
    paths of the places of the map
    ([The card](/spec/12e-page-card.md), step 5). So the name of an
