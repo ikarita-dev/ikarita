@@ -28,13 +28,14 @@ env:
   PUBLISHER: ikarita-dev/ikarita
 
 jobs:
-  # The ref is the tag v<version> of the version of the workspace, and the
-  # view of that version is committed (steps 2 and 4).
+  # Step 4: the ref is the tag v<version> of the version of the workspace,
+  # the view of that version is committed, and the CI passed on the commit.
   prepare:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: read
+      actions: read
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -45,20 +46,11 @@ jobs:
         run: rustup toolchain install
       - id: version
         name: Check the tag, the input service and the view
-        run: |
-          set -euo pipefail
-          version=$(cargo metadata --no-deps --format-version 1 --locked \
-            | jq -r '.packages[] | select(.name == "ikarita") | .version')
-          if [ "$GITHUB_REF_TYPE" != tag ] || [ "$GITHUB_REF_NAME" != "v$version" ]; then
-            echo "::error::the release runs on the tag v$version, not on $GITHUB_REF"
-            exit 1
-          fi
-          if ! printf '%s' "$SERVICE" | grep -Eq '^https://[a-z0-9]([a-z0-9.-]*[a-z0-9])?$'; then
-            echo "::error::the input service is https://<host>, with no port and no path: $SERVICE"
-            exit 1
-          fi
-          cargo xtask view --check "$version"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
+        run: .github/release/check-tag.sh
+      - name: Check that the workflow ci passed on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/release/ci-passed.sh
 
   # Step 5: the four binaries, release builds of this commit (D161), each
   # with its smoke test, in an archive.

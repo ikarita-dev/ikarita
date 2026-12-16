@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T01:15:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T09:59:11+09:00" }
 ---
 
 ## Question
@@ -78,7 +78,9 @@ the owner. The ticket stays `claimed` until that run passes.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
-file"): the jobs `prepare`, `build` (the four targets, each with its
+file"): the jobs `prepare` (the tag, the input `service`, the view, and
+in `ikarita-dev/ikarita` a successful run of the workflow `ci` for a
+push of the commit), `build` (the four targets, each with its
 smoke test), `seal` (`SHA256SUMS` and the attestation), `service` (the
 deploy and the check of the service), `crates` (Trusted Publishing; in a
 fork, `cargo publish --workspace --dry-run --locked`) and `binaries`
@@ -99,7 +101,12 @@ on macOS arm64 with a release build of this commit
 of the view: it passes with the bytes of the view, and fails with one
 changed byte and with an older version that the service does not serve.
 The lookup of the sparse index found `0.1.0-alpha.1` of `ikarita` and
-`ikarita-model`, and not `0.1.0-alpha.2`.
+`ikarita-model`, and not `0.1.0-alpha.2`. The check of the CI
+(`.github/release/ci-passed.sh`) ran read-only against the API of
+GitHub: it passes for a commit with a successful run of `ci.yml`
+(`05da77a`), and stops for a commit whose run still runs (`0b5b083` at
+that time), whose run failed (`79b752d`) and that has no run
+(`6d1b23e`); with another repository it prints its notice and passes.
 
 **The check in a fork (the owner).** Use a version that is never
 released, for example `0.1.0-test.1` (a pre-release, so the release of
@@ -131,8 +138,9 @@ the fork is marked as one):
    approve nothing. Then in the fork, Actions, `release`, "Run
    workflow": choose the tag `v<version>`, and give the input `service`
    the address of step 2.
-6. Approve the job `service`, then the job `crates`. The run passes when
-   each job is green: the four smoke tests, `SHA256SUMS` and the
+6. Approve the job `service`, then the job `crates`. In the fork, the
+   job `prepare` prints a notice that it does not check the CI. The run
+   passes when each job is green: the four smoke tests, `SHA256SUMS` and the
    attestation, the deploy, the check of the view, the dry run of the
    publish, and the GitHub Release `v<version>` of the fork with the four
    archives, `SHA256SUMS` and `ikarita-<version>.sigstore.jsonl`.
@@ -158,7 +166,9 @@ the fork is marked as one):
    `report@ikarita.dev` (and `CLOUDFLARE_ACCOUNT_ID` if needed).
 4. Steps 1 to 4 of 16b: set the version, `cargo xtask view <version>`,
    commit and merge into `development` and `main`, CI green, push the tag
-   `v<version>`. Approve the deploy, then the publish of the crates.
+   `v<version>`. The job `prepare` stops when the CI of that commit has
+   not passed yet; then run the release again by hand on the tag after
+   it passed. Approve the deploy, then the publish of the crates.
 5. In the same commit as step 1 of 16b, the README changes for the
    published version: the install line names the new version; "Status"
    and the description of the front matter no longer say that alpha.2 is
