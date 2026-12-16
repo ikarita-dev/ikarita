@@ -1,0 +1,186 @@
+// The tests of the site (14e, "Tests", 6) against the local share service
+// in Chromium, Firefox and WebKit: each route with its headers, no error
+// and no other origin, the links, the live map with its tabs, Copy, the
+// menu of the guide, the width on a phone, the contrast, and the pages
+// without JavaScript.
+
+const { test, expect } = require('@playwright/test');
+const { service, PAGES, GUIDE, watch, lowContrast } = require('../support/site');
+
+// The service runs on localhost: the page needs its network.
+test.use({ offline: false });
+
+const at = (path) => `${service().origin}${path}`;
+const WIDTHS = [360, 390, 768, 1024, 1440];
+
+const SITE = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
+const POLICIES = {
+  '/': SITE.replace("font-src 'self';", "font-src 'self'; frame-src 'self';"),
+  '/example': SITE.replace(" font-src 'self';", '').replace("frame-ancestors 'none'", "frame-ancestors 'self'"),
+};
+
+for (const path of [...PAGES, '/example']) {
+  test(`${path} has its headers, no error and no other origin`, async ({ page }) => {
+    const problems = await watch(page);
+    const answer = await page.goto(at(path), { waitUntil: 'networkidle' });
+    expect(answer.status()).toBe(200);
+    const headers = answer.headers();
+    expect(headers['content-security-policy']).toBe(POLICIES[path] || SITE);
+    expect(headers['cache-control']).toBe('public, max-age=3600');
+    expect(headers['referrer-policy']).toBe('no-referrer');
+    expect(headers['set-cookie']).toBeUndefined();
+    if (path !== '/example') {
+      await expect(page.locator('h1')).toHaveCount(1);
+      // The two fonts of the site are loaded from this origin.
+      const fonts = await page.evaluate(async () => {
+        await document.fonts.ready;
+        return [...document.fonts].filter((font) => font.status === 'loaded').map((font) => font.family.replaceAll('"', '')).sort();
+      });
+      expect(fonts).toEqual(['DM Sans', 'Inconsolata']);
+    }
+    expect(problems).toEqual([]);
+  });
+}
+
+test('an address that is not a page is the page not-found, and /guide goes to /guide/', async ({ page }) => {
+  for (const path of ['/guide/none', '/privacy/', '/docs', '/guide/start']) {
+    const answer = await page.goto(at(path));
+    expect(answer.status(), path).toBe(404);
+    await expect(page.locator('main h1')).toHaveText('The map cannot be opened');
+  }
+  await page.goto(at('/guide'));
+  expect(new URL(page.url()).pathname).toBe('/guide/');
+});
+
+test('each link inside the site opens, and its fragment exists', async ({ page, request }) => {
+  const links = new Set();
+  for (const path of PAGES) {
+    await page.goto(at(path));
+    for (const href of await page.locator('a[href]').evaluateAll((all) => all.map((a) => a.href))) {
+      if (href.startsWith(`${service().origin}/`)) links.add(href);
+    }
+  }
+  expect(links.size).toBeGreaterThan(PAGES.length);
+  for (const link of links) {
+    const { hash } = new URL(link);
+    const answer = await request.get(link);
+    expect(answer.status(), link).toBe(200);
+    if (hash) expect(await answer.text(), link).toContain(`id="${hash.slice(1)}"`);
+  }
+});
+
+test('the tabs move the live map, and the page does not jump', async ({ page }) => {
+  await page.addInitScript(() => { if (window === window.top && !sessionStorage.seen) { sessionStorage.seen = '1'; localStorage.setItem('kept', '1'); } });
+  const problems = await watch(page);
+  await page.goto(at('/'), { waitUntil: 'networkidle' });
+  const map = page.frameLocator('.frame iframe');
+  await expect(map.locator('#map .box').first()).toBeVisible();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  // The map starts with its tree hidden, and the choice of the visitor
+  // for the shared maps is not changed.
+  await expect(map.locator('#aside')).toBeHidden();
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['kept']);
+
+  await page.locator('#tab-3').click();
+  await expect(map.locator('#views [data-view="change"]')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#panel-3')).toBeVisible();
+  await expect(page.locator('#panel-1')).toBeHidden();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#tab-4')).toBeFocused();
+  await expect(map.locator('#views [data-view="impact"]')).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#tab-1')).toHaveAttribute('aria-selected', 'true');
+  await expect(map.locator('#views [data-view="structure"]')).toHaveAttribute('aria-selected', 'true');
+  expect(problems).toEqual([]);
+});
+
+test('no other site can frame a shared map, and the home page frames only the live map', async ({ page }) => {
+  const { origin, shares } = service();
+  const shared = await page.request.get(`${origin}/s/${shares.fleet.id}`);
+  expect(shared.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
+  await page.goto(at('/'));
+  expect(await page.locator('iframe').evaluateAll((all) => all.map((frame) => new URL(frame.src).pathname))).toEqual(['/example']);
+});
+
+test('Copy copies the command, and a Copy button shows only with the script', async ({ page, browserName }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: (text) => { window.copied = text; return Promise.resolve(); } } });
+  });
+  for (const path of ['/', ...GUIDE]) {
+    await page.goto(at(path));
+    for (const button of await page.locator('.copy').all()) {
+      const text = await button.getAttribute('data-copy');
+      const shown = await button.locator('xpath=preceding-sibling::code').innerText();
+      expect(shown.replace(/\s+/g, ' ').trim(), `${browserName} ${path}`).toBe(text);
+      await button.click();
+      await expect(button).toHaveText('Copied');
+      expect(await page.evaluate(() => window.copied)).toBe(text);
+    }
+  }
+});
+
+test('the install command names the version of the site', async ({ page }) => {
+  await page.goto(at('/'));
+  const command = await page.locator('#install .copy').getAttribute('data-copy');
+  expect(command).toMatch(/^cargo install [a-z]+ --locked --version \d+\.\d+\.\d+/);
+});
+
+for (const width of WIDTHS) {
+  test(`no page scrolls sideways at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of [...PAGES, '/nothing']) {
+      await page.goto(at(path));
+      const wide = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth));
+      expect(wide, path).toBeLessThanOrEqual(width);
+      // Nothing is cut off either: the body clips what is too wide.
+      const cut = await page.evaluate((limit) => [...document.querySelectorAll('main *, header *, footer *')]
+        .filter((e) => e.checkVisibility() && !e.closest('.pan, .g-help, .skip, .sr-only, .browser-top') && e.getBoundingClientRect().right > limit + 0.5)
+        .map((e) => `${e.tagName} ${e.className}`), width);
+      expect(cut, path).toEqual([]);
+    }
+  });
+}
+
+test('each text has the contrast of AA', async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of [...PAGES, '/nothing']) {
+      await page.goto(at(path));
+      const { count, low } = await page.evaluate(lowContrast);
+      expect(count).toBeGreaterThan(15);
+      expect(low, `${path} at ${width}`).toEqual([]);
+    }
+  }
+});
+
+test('the menu of the guide marks its page and works with the keyboard', async ({ page }) => {
+  for (const path of GUIDE) {
+    await page.goto(at(path));
+    const menu = page.locator('nav.g-menu a');
+    await expect(menu).toHaveCount(GUIDE.length);
+    await expect(page.locator('nav.g-menu a[aria-current="page"]')).toHaveAttribute('href', path);
+  }
+  await page.goto(at('/guide/'));
+  await page.locator('nav.g-menu a').nth(1).focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL(at('/guide/read-the-map'));
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 800 } });
+
+  test('the pages show their text, and the menu of the guide opens with the keyboard', async ({ page }) => {
+    await page.goto(at('/'));
+    await expect(page.locator('#panel-1 img')).toBeVisible();
+    await expect(page.locator('.copy').first()).toBeHidden();
+    await expect(page.locator('#install .command code')).toContainText('cargo install');
+    await page.goto(at('/guide/'));
+    const menu = page.locator('.g-menu-small');
+    await expect(menu.locator('a').first()).toBeHidden();
+    await menu.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(menu.locator('a').first()).toBeVisible();
+    await menu.locator('a').nth(6).click();
+    await page.waitForURL(at('/guide/commands'));
+  });
+});
