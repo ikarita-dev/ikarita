@@ -104,26 +104,29 @@ for (const works of [true, false]) {
     else await expect(page.locator('#tip')).toHaveText(`The browser did not copy the link. Copy it from here.${link}`);
     expect(await watched.all()).toEqual([]);
   });
-
-  test(`Share position in the mode local ${works ? 'copies the position' : 'shows the position when the browser refuses'}`, async ({ page }) => {
-    const file = pages().shopLocal;
-    const watched = await watch(page, file);
-    await clipboard(page, works);
-    await open(page, file, '');
-    await page.click('#share');
-    // At home the text is empty: it copies `view=structure`, and the
-    // command to send a link has no position.
-    expect(await page.evaluate(() => window.__copied)).toBe('view=structure');
-    if (works) await expect(page.locator('#tip')).toHaveText(`Position copied. This is not a link: only this position is copied.To send a link, run:${NAME} share`);
-    else await expect(page.locator('#tip')).toHaveText(`The browser did not copy the position. Copy it from here.view=structureTo send a link, run:${NAME} share`);
-    // At another position, the command names it, in single quotes.
-    await page.locator('#aside .row[data-key="crate:shop-api"]').click();
-    await page.click('#share');
-    expect(await page.evaluate(() => window.__copied)).toBe('sel=crate:shop-api');
-    await expect(page.locator('#tip code').last()).toHaveText(`${NAME} share 'sel=crate:shop-api'`);
-    expect(await watched.all()).toEqual([]);
-  });
 }
+
+// With no network, the button `Share` of a local page with the default
+// service shows the reason and the command (D192). No test reaches the
+// real service: `fetch` of the page fails as with no network.
+test('Share in the mode local with no network shows the reason and the command', async ({ page, browserName }) => {
+  const file = pages().shopLocal;
+  const watched = await watch(page, file);
+  await clipboard(page, true);
+  await page.addInitScript(() => {
+    window.fetch = () => Promise.reject(new TypeError('no network'));
+  });
+  await open(page, file, '');
+  await expect(page.locator('#share')).toHaveText('Share');
+  await page.click('#share');
+  await expect(page.locator('#tip')).toHaveText(
+    `The map was not shared. The page could not reach the share service at https://${NAME}.dev.To share it, run:${NAME} shareClose`,
+  );
+  expect(await page.evaluate(() => window.__copied)).toBeUndefined();
+  // In Firefox, the stream of the lock gives its one allowed note (16b).
+  const note = /^1: console warning: \[JavaScript Warning: "The execution of microtasks on this page was reordered to avoid unsafe execution\."/;
+  expect((await watched.all()).filter((text) => !(browserName === 'firefox' && note.test(text)))).toEqual([]);
+});
 
 test('the page opens from a file with no network and a localStorage that throws', async ({ page }) => {
   const file = pages().shop;

@@ -68,6 +68,7 @@ const SCRIPT: (&[&str], &str) = joined!(
     "js/card.js",
     "js/copy.js",
     "js/shared.js",
+    "js/sendshare.js",
     "js/main.js",
 );
 

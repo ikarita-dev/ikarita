@@ -4,6 +4,7 @@
 // point. No page is committed.
 
 const fs = require('node:fs');
+const net = require('node:net');
 const os = require('node:os');
 const path = require('node:path');
 const { NAME, BINARY, ScratchRepo } = require('./repo');
@@ -27,6 +28,29 @@ const START = 'view=change&open=crate:shop-api';
 
 function out(scratch, name) {
   return path.join(scratch, 'pages', name);
+}
+
+// A page of the mode `local`: `open` with `CI=true` opens no browser and
+// prints the path of the page in its cache folder; the page is copied to
+// `file`.
+function localPage(repo, args, file) {
+  const ran = repo.run(args);
+  const printed = `${ran.stdout}\n${ran.stderr}`.split('\n').find((line) => line.trim().endsWith('.html'));
+  if (!printed) throw new Error(`${NAME} open printed no page: ${ran.stdout}${ran.stderr}`);
+  fs.copyFileSync(printed.trim(), file);
+  return file;
+}
+
+// A port of localhost where nothing listens.
+function closedPort() {
+  return new Promise((resolve, reject) => {
+    const server = net.createServer();
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', () => {
+      const { port } = server.address();
+      server.close(() => resolve(port));
+    });
+  });
 }
 
 module.exports = async function setup() {
@@ -69,14 +93,9 @@ module.exports = async function setup() {
   pages.shopUntracked = out(scratch, 'shop-untracked.html');
   untracked.run(['open', '--out', pages.shopUntracked, '--since', 'HEAD~1']);
 
-  // The page of the mode `local`: `open` with `CI=true` opens no browser
-  // and prints the path of the page in its cache folder.
+  // The page of the mode `local`, with the default share service.
   const local = ScratchRepo.withComparedPoint(scratch, 'local', 'example-shop');
-  const ran = local.run(['open']);
-  const printed = `${ran.stdout}\n${ran.stderr}`.split('\n').find((line) => line.trim().endsWith('.html'));
-  if (!printed) throw new Error(`${NAME} open printed no page: ${ran.stdout}${ran.stderr}`);
-  pages.shopLocal = out(scratch, 'shop-local.html');
-  fs.copyFileSync(printed.trim(), pages.shopLocal);
+  pages.shopLocal = localPage(local, ['open'], out(scratch, 'shop-local.html'));
 
   // Files with a syntax error: limits of the map at a place in the code,
   // each on the card of its part (12e, "Not looked for here"; D186).
@@ -113,6 +132,13 @@ module.exports = async function setup() {
     return { text, json, position };
   });
   process.env.PAGE_TESTS_SERVICE = JSON.stringify({ origin: service.origin, shares: service.shares, tool: service.tool });
+
+  // The pages of the mode `local` whose button `Share` sends to the local
+  // service, and to a port where nothing listens (D192).
+  pages.shopSend = localPage(local, ['open', '--service', service.origin], out(scratch, 'shop-send.html'));
+  const closed = `http://127.0.0.1:${await closedPort()}`;
+  pages.shopDown = localPage(local, ['open', '--service', closed], out(scratch, 'shop-down.html'));
+  process.env.PAGE_TESTS_CLOSED = closed;
 
   process.env.PAGE_TESTS_SCRATCH = scratch;
   process.env.PAGE_TESTS_PAGES = JSON.stringify(pages);

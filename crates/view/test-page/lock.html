@@ -1,14 +1,16 @@
 <!doctype html>
-<!-- The test page of the lock (14d, "Tests", 2 and 3). It exists only in
-the tests: no page of the tool or of the service holds it, and the package
-of the view crate leaves it out. It loads the unlock file of the view
-itself, calls the unlock function with locked bytes and a key, stops after
-the decompression, and reports the plain text. -->
+<!-- The test page of the lock (14d, "Tests", 2, 3 and 8). It exists only
+in the tests: no page of the tool or of the service holds it, and the
+package of the view crate leaves it out. It loads the unlock file and the
+file of the button Share of the view itself, calls the unlock function
+with locked bytes and a key, stops after the decompression, and reports
+the plain text; and it calls the lock of the button Share. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>The test page of the lock</title>
 <script src="../files/js/unlock.js"></script>
+<script src="../files/js/sendshare.js"></script>
 <script>
 "use strict";
 // The bytes of a text of standard base64 (only the test sends them).
@@ -31,6 +33,24 @@ window.lockTest = async function lockTest(lockedBase64, keyText) {
   }
   output.textContent = JSON.stringify(result);
   return result;
+};
+
+// The bytes of hexadecimal text, and the hexadecimal text of bytes.
+const fromHex = (text) => Uint8Array.from(text.match(/../g) || [], (pair) => parseInt(pair, 16));
+const toHex = (bytes) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+
+// The seal of the button Share for compressed bytes, a key and a nonce
+// (hexadecimal), and the key as in a link.
+window.sealTest = async function sealTest(compressedHex, keyHex, nonceHex) {
+  const locked = await sealShare(fromHex(compressedHex), fromHex(keyHex), fromHex(nonceHex));
+  return { locked: toHex(locked), keyText: base64urlText(fromHex(keyHex)) };
+};
+
+// The whole lock of the button Share for a plain text: the locked bytes
+// (standard base64) and the key text.
+window.lockShareTest = async function lockShareTest(text) {
+  const { key, locked } = await lockShare(new TextEncoder().encode(text));
+  return { locked: btoa(Array.from(locked, (byte) => String.fromCharCode(byte)).join('')), keyText: base64urlText(key) };
 };
 
 window.lockReady = { features: lockFeatures(), secure: window.isSecureContext };

@@ -1,10 +1,11 @@
-// The tests of the unlock in the browser (14d, "Tests", 2, 3 and 4),
-// through the test page of the lock of the view crate, with the one test
-// vector of the share crate, in Chromium, Firefox and WebKit.
+// The tests of the unlock in the browser (14d, "Tests", 2, 3 and 4), and
+// of the lock of the button Share (14d, "Tests", 8), through the test page
+// of the lock of the view crate, with the one test vector of the share
+// crate, in Chromium, Firefox and WebKit.
 
 const fs = require('node:fs');
 const { test, expect } = require('@playwright/test');
-const { testPageUrl, vector, hexBytes, fleetLocked } = require('../support/lock');
+const { testPageUrl, vector, hexBytes, fleetLocked, unlockWithTool } = require('../support/lock');
 const { pages, snapshot } = require('../support/page');
 
 // The one message of the console that is allowed: Firefox writes this
@@ -137,5 +138,29 @@ test('a browser with no DecompressionStream has not the features of the unlock',
   await page.addInitScript(() => { delete window.DecompressionStream; });
   const problems = await openTestPage(page);
   expect(await page.evaluate(() => window.lockReady.features)).toBe(false);
+  expect(problems).toEqual([]);
+});
+
+test('the seal of the button Share gives the bytes of the test vector (8)', async ({ page }) => {
+  const problems = await openTestPage(page);
+  const v = vector();
+  const result = await page.evaluate(([c, k, n]) => window.sealTest(c, k, n), [v.compressed, v.key, v.nonce]);
+  expect(result).toEqual({ locked: v.locked, keyText: v.keyText });
+  expect(problems).toEqual([]);
+});
+
+test('the lock of the button Share opens with the unlock of the view and of the tool (8)', async ({ page }, testInfo) => {
+  const problems = await openTestPage(page);
+  const plain = fs.readFileSync(fleetLocked().plain, 'utf8');
+  const first = await page.evaluate((text) => window.lockShareTest(text), plain);
+  const second = await page.evaluate((text) => window.lockShareTest(text), plain);
+  // A new key and a new nonce each time.
+  expect(first.keyText).not.toBe(second.keyText);
+  expect(Buffer.from(first.locked, 'base64').subarray(4, 16)).not.toEqual(Buffer.from(second.locked, 'base64').subarray(4, 16));
+  const viewed = await page.evaluate(([bytes, key]) => window.lockTest(bytes, key), [first.locked, first.keyText]);
+  expect(viewed.plain === plain).toBe(true);
+  const file = testInfo.outputPath('share.locked');
+  fs.writeFileSync(file, Buffer.from(first.locked, 'base64'));
+  expect(unlockWithTool(file, first.keyText) === plain).toBe(true);
   expect(problems).toEqual([]);
 });

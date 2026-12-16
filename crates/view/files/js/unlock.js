@@ -61,15 +61,14 @@ function keyFromText(text) {
   return base64urlBytes(text);
 }
 
-// Decompresses raw DEFLATE with `DecompressionStream("deflate-raw")`, and
-// stops when the output becomes larger than 32 MiB (14d, step 4). It
-// reads the stream with its own code: no `Response.bytes()` (14d).
-async function inflateRaw(compressed) {
-  const stream = new DecompressionStream('deflate-raw');
+// The output of a stream of compression or decompression for its input,
+// read with its own code: no `Response.bytes()` (14d). It stops with
+// `wrong-key` when the output becomes larger than `largest` bytes.
+async function throughStream(stream, input, largest) {
   const writer = stream.writable.getWriter();
   // A damaged input makes the write and the close fail; the read below
   // gives that failure.
-  writer.write(compressed).catch(() => {});
+  writer.write(input).catch(() => {});
   writer.close().catch(() => {});
   const reader = stream.readable.getReader();
   const chunks = [];
@@ -78,19 +77,25 @@ async function inflateRaw(compressed) {
     const { done, value } = await reader.read();
     if (done) break;
     size += value.length;
-    if (size > LOCK_LARGEST_PLAIN) {
+    if (size > largest) {
       reader.cancel().catch(() => {});
       throw lockFailure();
     }
     chunks.push(value);
   }
-  const plain = new Uint8Array(size);
+  const output = new Uint8Array(size);
   let at = 0;
   for (const chunk of chunks) {
-    plain.set(chunk, at);
+    output.set(chunk, at);
     at += chunk.length;
   }
-  return plain;
+  return output;
+}
+
+// Decompresses raw DEFLATE with `DecompressionStream("deflate-raw")`, and
+// stops when the output becomes larger than 32 MiB (14d, step 4).
+function inflateRaw(compressed) {
+  return throughStream(new DecompressionStream('deflate-raw'), compressed, LOCK_LARGEST_PLAIN);
 }
 
 // The plain text of locked bytes with a key of 32 bytes (both
