@@ -135,8 +135,12 @@ fn go_tokens(count: usize) -> String {
 
 #[test]
 fn a_go_file_with_too_many_tokens_does_not_parse() {
-    // 2 100 000 short tokens are less than 8 MiB.
-    for (count, parses) in [(1_900_000, true), (2_100_000, false)] {
+    // 2 100 000 short tokens are less than 8 MiB, so only the limit of
+    // the tokens refuses the file, before a parse. The file that parses
+    // is well under the limit: a parse of 1 900 000 tokens took more than
+    // the 60 seconds of a parse child (D163) on a busy, slow runner. The
+    // reader tests the exact edge of the limit with no parse (package).
+    for (count, parses) in [(200_000, true), (2_100_000, false)] {
         let repo = TestRepo::new();
         repo.write("go.mod", "module example.com/g\n\ngo 1.22\n");
         let text = go_tokens(count);
