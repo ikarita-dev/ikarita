@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: data stores"
 description: "How the Wrangler reader of ikarita v0 decides which entries are one data store, gives each data store its stable name, label, code, facts and shared names, and one complete example."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T14:43:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file is the second of two files on the Wrangler reader. It specifies
@@ -208,7 +208,7 @@ PartSharedName { type: "binding", kind, name, place }
   uses a resource of a different Worker (step 3.1).
 - A consumer has no binding and gives no shared name.
 
-Order: by `kind`, then `name`, then `place.path`, then `place.line`. The
+Order: by `kind` (byte order), then `name`, then `place.path`, then `place.line`. The
 parts are in byte order of stable name; `notLookedFor` has the order of
 the model.
 

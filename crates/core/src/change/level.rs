@@ -3,7 +3,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use ikarita_model::{Map, StableName};
+use ikarita_model::{Map, Role, StableName};
 
 use super::{BoxMark, Counts, LevelChange, LineChange, Mark, NewOrRemoved};
 use crate::levels::Level;
@@ -36,7 +36,7 @@ impl<'a> Stores<'a> {
             now.parts
                 .iter()
                 .chain(&before.parts)
-                .filter(|part| part.kind.is_data_store())
+                .filter(|part| part.role == Role::Data)
                 .map(|part| &part.name)
                 .collect(),
         )

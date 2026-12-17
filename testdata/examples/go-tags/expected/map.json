@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "go-module:.",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "example.com/tagged",
       "parent": null,
       "outputs": [],
@@ -24,6 +27,9 @@
     {
       "name": "go-package:agents",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "agents",
       "parent": "go-module:.",
       "outputs": [
@@ -62,6 +68,9 @@
     {
       "name": "go-package:cli",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "cli",
       "parent": "go-module:.",
       "outputs": [
@@ -100,6 +109,9 @@
     {
       "name": "go-package:helpers",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "helpers",
       "parent": "go-module:.",
       "outputs": [
@@ -133,6 +145,9 @@
     {
       "name": "go-package:router",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "router",
       "parent": "go-module:.",
       "outputs": [
@@ -168,6 +183,9 @@
     {
       "name": "go-package:store",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "store",
       "parent": "go-module:.",
       "outputs": [
@@ -213,6 +231,9 @@
     {
       "name": "go-package:web",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "web",
       "parent": "go-module:.",
       "outputs": [

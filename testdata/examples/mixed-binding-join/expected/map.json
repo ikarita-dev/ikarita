@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:lonely",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "lonely",
       "parent": null,
       "outputs": [
@@ -40,6 +43,9 @@
     {
       "name": "crate:shared-a",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shared-a",
       "parent": null,
       "outputs": [
@@ -76,6 +82,9 @@
     {
       "name": "crate:shared-both",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shared-both",
       "parent": null,
       "outputs": [
@@ -112,6 +121,9 @@
     {
       "name": "crate:worker-a",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "worker-a",
       "parent": null,
       "outputs": [
@@ -149,6 +161,9 @@
     {
       "name": "crate:worker-b",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "worker-b",
       "parent": null,
       "outputs": [
@@ -186,6 +201,9 @@
     {
       "name": "d1:db-a",
       "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
       "label": "db-a",
       "parent": null,
       "outputs": [],
@@ -221,6 +239,9 @@
     {
       "name": "d1:db-b",
       "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
       "label": "db-b",
       "parent": null,
       "outputs": [],

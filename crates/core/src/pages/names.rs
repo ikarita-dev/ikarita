@@ -1,11 +1,11 @@
 //! The path of the page of each part (09a, "The file of each part", D150):
 //! the encoding `E` of a name, the encoding `F` of a folder, the path of
-//! each kind, and the two rules of each segment.
+//! each role, and the two rules of each segment.
 
 use std::collections::HashMap;
 use std::fmt::Write as _;
 
-use ikarita_model::{Kind, Part, StableName};
+use ikarita_model::{Part, Role, StableName};
 
 use crate::hash::sha256_hex;
 
@@ -93,12 +93,6 @@ fn segment(text: String) -> String {
     format!("{}~~{}", &text[..keep], &hash[..LONG_HASH])
 }
 
-/// The text of the stable name after its first `:`.
-fn after_kind(name: &StableName) -> &str {
-    let text = name.as_str();
-    text.split_once(':').map_or(text, |(_, rest)| rest)
-}
-
 /// The segments of the folder of the page of each part (the path of the
 /// page without `.md`), by part. A part whose parent is not in the map
 /// (never the case in a map of the core) is placed as if it had no
@@ -154,84 +148,69 @@ impl<'a> PagePaths<'a> {
 }
 
 /// The segments of the folder of the page of one part, from the segments
-/// of the folder of the page of its parent (09a, "The path of each kind").
+/// of the folder of the page of its parent (09a, "The path of each role").
 fn own_segments(part: &Part, parent: Option<&[String]>) -> Vec<String> {
-    // The segments of the parent already had the two rules.
-    let mut inherited = 0;
-    let mut pieces: Vec<String> = match (part.kind, parent) {
-        (Kind::Crate, _) | (Kind::Module, None) => {
-            let key = after_kind(&part.name);
-            let key = match part.kind {
-                // A module with no parent: its crate key is before `::`.
-                Kind::Module => key.split("::").next().unwrap_or(key),
-                _ => key,
-            };
-            let piece = match key.split_once('@') {
-                Some((package, folder)) => {
-                    format!("{}@{}", encode(package), encode_folder(folder))
-                }
-                None => encode(key),
-            };
-            vec!["crate".to_owned(), piece]
-        }
-        (Kind::GoModule, _) | (Kind::GoPackage, None) => {
-            vec![
-                "go-module".to_owned(),
-                encode_folder(after_kind(&part.name)),
-            ]
-        }
-        (Kind::Module | Kind::GoPackage, Some(parent)) => {
-            inherited = parent.len();
-            parent.to_vec()
-        }
-        (Kind::D1 | Kind::R2 | Kind::Kv | Kind::Queue | Kind::DurableObject, _) => {
-            return vec!["data-store".to_owned(), segment(store_piece(part))];
-        }
+    let own = match part.role {
+        Role::App => vec![part.kind.to_string(), app_piece(&part.name)],
+        Role::Inside => inside_pieces(part),
+        Role::Data => vec!["data-store".to_owned(), fact_piece(part)],
+        Role::Outside => vec!["outside-service".to_owned(), fact_piece(part)],
+        Role::Job => vec!["job".to_owned(), fact_piece(part)],
     };
-    match part.kind {
-        Kind::Module => {
-            if let Some(target) = later_target(part) {
-                pieces.push(format!("@{}", encode(target)));
-            }
-            pieces.push(encode(&part.label));
-        }
-        Kind::GoPackage => pieces.push(encode_folder(&part.label)),
-        _ => {}
-    }
-    let mut tail = pieces.split_off(inherited);
-    pieces.extend(tail.drain(..).map(segment));
+    // The segments of the parent already had the two rules.
+    let mut pieces: Vec<String> = match (part.role, parent) {
+        (Role::Inside, Some(parent)) => parent.to_vec(),
+        _ => Vec::new(),
+    };
+    pieces.extend(own.into_iter().map(segment));
     pieces
 }
 
-/// The target of a top module of a later target: the text between `~`
-/// and the next `::`, after `module:` and the crate key of the parent.
-fn later_target(part: &Part) -> Option<&str> {
-    let parent = part.parent.as_ref()?;
-    if !parent.as_str().starts_with("crate:") {
-        return None;
+/// The segment of an app: `F` of the path in its stable name; for a crate,
+/// `E` of the package name, with `@` and `F` of its folder when the name
+/// has one.
+fn app_piece(name: &StableName) -> String {
+    let key = name.key();
+    if name.key_is_path() {
+        return encode_folder(key);
     }
-    let key = after_kind(parent);
-    let rest = after_kind(&part.name).strip_prefix(key)?;
+    match key.split_once('@') {
+        Some((package, folder)) => format!("{}@{}", encode(package), encode_folder(folder)),
+        None => encode(key),
+    }
+}
+
+/// The segments of a part inside an app, below its parent: its label, and
+/// before it the target of a module of a later target.
+fn inside_pieces(part: &Part) -> Vec<String> {
+    if part.name.key_is_path() {
+        return vec![encode_folder(&part.label)];
+    }
+    let target = later_target(part).map(|target| format!("@{}", encode(target)));
+    target.into_iter().chain([encode(&part.label)]).collect()
+}
+
+/// The target of a top module of a later target: the text between `~`
+/// and the next `::`, after the key of the parent.
+fn later_target(part: &Part) -> Option<&str> {
+    let key = part.parent.as_ref()?.key();
+    let rest = part.name.key().strip_prefix(key)?;
     let rest = rest.strip_prefix('~')?;
     rest.split_once("::").map(|(target, _)| target)
 }
 
-/// The segment of a data store: kind `-` E(label) [`@` F(qualifier)].
-fn store_piece(part: &Part) -> String {
-    let kind = part.kind.as_str();
-    let mut piece = format!("{kind}-{}", encode(&part.label));
-    let rest = part
-        .name
-        .as_str()
-        .strip_prefix(kind)
-        .and_then(|rest| rest.strip_prefix(':'))
-        .and_then(|rest| rest.strip_prefix(part.label.as_str()))
-        .and_then(|rest| rest.strip_prefix('@'));
-    if let Some(qualifier) = rest {
-        piece.push('@');
-        piece.push_str(&encode_folder(qualifier));
+/// The segment of a part that is not code: the kind, `-` and `E(label)`,
+/// with `@` and `F(qualifier)` when the stable name has a qualifier; or
+/// the kind, `-@` and `F` of the key, when the key does not start with the
+/// label.
+fn fact_piece(part: &Part) -> String {
+    let (kind, key) = (&part.kind, part.name.key());
+    let piece = format!("{kind}-{}", encode(&part.label));
+    match key.strip_prefix(part.label.as_str()) {
+        Some("") => piece,
+        Some(rest) if rest.starts_with('@') => format!("{piece}@{}", encode_folder(&rest[1..])),
+        _ => format!("{kind}-@{}", encode_folder(key)),
     }
-    piece
 }
 
 #[cfg(test)]

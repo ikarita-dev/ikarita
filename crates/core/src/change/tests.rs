@@ -14,7 +14,7 @@ pub(super) fn core(map: Map) -> CoreMap {
         .iter()
         .map(|part| PartContent {
             part: part.name.clone(),
-            files: if part.kind.is_data_store() {
+            files: if !part.role.is_code() {
                 Vec::new()
             } else {
                 vec![FileHash {

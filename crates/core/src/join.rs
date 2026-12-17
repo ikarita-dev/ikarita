@@ -6,7 +6,7 @@
 use std::collections::{BTreeSet, HashMap, VecDeque};
 
 use ikarita_model::{
-    FactKind, NotLookedFor, PartFact, SharedName, SharedNameType, StableName, StoreKind, UsesTarget,
+    FactKind, Kind, NotLookedFor, PartFact, SharedName, SharedNameType, StableName, UsesTarget,
 };
 
 use crate::merge::Use;
@@ -75,8 +75,8 @@ struct Candidate<'a> {
 struct Join<'a> {
     parts: HashMap<&'a StableName, &'a PartFact>,
     /// The candidates of each (type, kind, name).
-    candidates: HashMap<(SharedNameType, StoreKind, &'a str), Vec<Candidate<'a>>>,
-    /// The crates that use each crate in the Cargo graph, directly.
+    candidates: HashMap<(SharedNameType, &'a Kind, &'a str), Vec<Candidate<'a>>>,
+    /// The apps that depend on each app by a manifest, directly.
     users: HashMap<&'a StableName, Vec<&'a StableName>>,
 }
 
@@ -111,7 +111,7 @@ impl<'a> Join<'a> {
             parts.insert(&part.name, part);
             for shared in &part.shared_names {
                 candidates
-                    .entry((shared.name_type, shared.kind, shared.name.as_str()))
+                    .entry((shared.name_type, &shared.kind, shared.name.as_str()))
                     .or_default()
                     .push(Candidate {
                         part: &part.name,
@@ -121,7 +121,7 @@ impl<'a> Join<'a> {
         }
         let mut users: HashMap<&StableName, Vec<&StableName>> = HashMap::new();
         for fact in all.iter().flat_map(|facts| &facts.facts.uses) {
-            if let (FactKind::CargoDependency, UsesTarget::Part(to)) = (fact.fact, &fact.target) {
+            if let (true, UsesTarget::Part(to)) = (fact.fact.is_dependency(), &fact.target) {
                 users.entry(to).or_default().push(&fact.from);
             }
         }
@@ -146,8 +146,8 @@ impl<'a> Join<'a> {
     }
 
     /// The top parts that run the code of the top part `top`: it, and each
-    /// crate that uses it in the Cargo graph, directly or through other
-    /// crates (D136).
+    /// app that depends on it by a manifest, directly or through other
+    /// apps (D136).
     fn runners(&self, top: &'a StableName) -> BTreeSet<&'a StableName> {
         let mut found = BTreeSet::from([top]);
         let mut queue = VecDeque::from([top]);
@@ -171,7 +171,7 @@ impl<'a> Join<'a> {
     ) -> BTreeSet<StableName> {
         #[cfg(test)]
         TARGETS_COMPUTED.with(|count| count.set(count.get() + 1));
-        let key = (shared.name_type, shared.kind, shared.name.as_str());
+        let key = (shared.name_type, &shared.kind, shared.name.as_str());
         let Some(candidates) = self.candidates.get(&key) else {
             return BTreeSet::new();
         };

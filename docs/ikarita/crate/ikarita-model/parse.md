@@ -30,7 +30,7 @@ None at this level.
 
 ## Used by
 
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:16`](../../../../crates/model/src/boundary.rs#L16)
+- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:17`](../../../../crates/model/src/boundary.rs#L17)
 - [module `ikarita-model::runner`](runner.md) · approximate · `use` line · [`crates/model/src/runner.rs:6`](../../../../crates/model/src/runner.rs#L6)
 
 Indirect: 1 more part, through the parts above.

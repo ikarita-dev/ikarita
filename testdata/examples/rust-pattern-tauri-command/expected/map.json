@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:orders-desk",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "orders-desk",
       "parent": null,
       "outputs": [
@@ -50,6 +53,9 @@
     {
       "name": "module:orders-desk::commands",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "commands",
       "parent": "crate:orders-desk",
       "outputs": [],

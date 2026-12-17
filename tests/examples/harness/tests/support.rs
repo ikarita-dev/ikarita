@@ -6,11 +6,13 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use ikarita_model::{
-    CommandRunner, Facts, Folder, Kind, Output, PartFact, Place, Program, Reader, ReaderError,
-    ReaderId, StableName, Tree,
+    CommandRunner, Facts, Folder, Output, PartFact, PartKind, Place, Program, Reader, ReaderError,
+    ReaderId, Role, StableName, Tree,
 };
 
 use super::super::{Run, Update, check_example};
+
+const CRATE: PartKind = PartKind::new("crate", Role::App, "crate");
 
 /// A temporary folder, deleted at the end of the test.
 pub struct Temporary(pub PathBuf);
@@ -58,6 +60,10 @@ impl Reader for OneCrate {
         ReaderId::Rust
     }
 
+    fn kinds(&self) -> &'static [PartKind] {
+        &[CRATE]
+    }
+
     fn recognises(&self, files: &[String]) -> bool {
         files.iter().any(|file| file == "Cargo.toml")
     }
@@ -96,7 +102,7 @@ impl Reader for OneCrate {
         };
         let mut part = PartFact::new(
             StableName::from_text(&format!("crate:{label}")),
-            Kind::Crate,
+            &CRATE,
             label,
             Place::file("Cargo.toml"),
         );

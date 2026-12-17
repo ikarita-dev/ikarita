@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:mixed-tools",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "mixed-tools",
       "parent": null,
       "outputs": [
@@ -45,6 +48,9 @@
     {
       "name": "go-module:.",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "example.com/mixed",
       "parent": null,
       "outputs": [],
@@ -76,6 +82,9 @@
     {
       "name": "go-package:.",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": ".",
       "parent": "go-module:.",
       "outputs": [
@@ -112,6 +121,9 @@
     {
       "name": "module:mixed-tools::util",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "util",
       "parent": "crate:mixed-tools",
       "outputs": [],

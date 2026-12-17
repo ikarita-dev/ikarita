@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -109,24 +109,29 @@ implementation. The shapes of `Place`, `Span`, `Text`, `Fact`,
 ```text
 Reader
   id() -> ReaderId                       // "rust" | "go" | "wrangler"
+  kinds() -> [PartKind]                  // each kind of its parts (02a)
   recognises(files: [Path]) -> bool      // true when the list has a file that it reads
   read(tree: Tree, run: CommandRunner) -> Facts | ReaderError
   parseServer() -> ParseServer | null    // its side in the parse child (03e); null: it parses no file
 
 Tree           { root: AbsoluteFolder, files: [Path] }
+PartKind       { value: string, role: Role, form: Form, word: string }
 Facts          { parts: [PartFact], uses: [UsesFact],
                  notOwned: [Path], notLookedFor: [NotLookedFor] }
-PartFact       { name, kind, label, parent: StableName | null, outputs: [string],
+PartFact       { name, kind, role, form, word, label, parent: StableName | null, outputs: [string],
                  docComment: Text | null, cargoDescription: Text | null,
                  facts: [Fact], tags: [string], entryPoints: [EntryPoint], pages: [Page],
                  code: Place, span: Span | null, ownFiles: [Path], folder: Path | null,
+                 folderIsDeclared: bool,
                  sharedNames: [PartSharedName] }
 UsesFact       { from: StableName, to: StableName | null, toName: SharedName | null,
                  fact: FactKind, place: Place }      // exactly one of to and toName
-SharedName     { type: "binding", kind: StoreKind, name: string }          // in toName
-PartSharedName { type: "binding", kind: StoreKind, name: string, place: Place }  // on a part
-StoreKind      = "d1" | "r2" | "kv" | "queue" | "durable-object"
-FactKind       = "cargo-dependency" | "go-import" | "binding" | "use-line" | "path"
+SharedName     { type: "binding", kind: string, name: string }          // in toName
+PartSharedName { type: "binding", kind: string, name: string, place: Place }  // on a part
+Role           = "app" | "inside" | "data" | "outside" | "job"
+Form           = "plain" | "cut"
+FactKind       = "cargo-dependency" | "go-import" | "package-dependency" | "import"
+               | "binding" | "use-line" | "path"
 
 CommandRunner
   run(command: "cargo" | "go", args: [string], folder: Path) -> Output | RunError
@@ -166,16 +171,17 @@ Each fact that a reader gives has its field:
 | --- | --- |
 | How it recognises its files, with no configuration (D18, D57) | `recognises` |
 | The parts, and which part contains which (D31, D33) | `PartFact.name`, `PartFact.parent` |
-| For each part: the word of its language, the stable name, the output, the description, its place in the code (D32, D34, D36, D52, D28) | `kind`, `name`, `outputs`, `docComment`, `cargoDescription`, `code`, `span` |
+| For each part: the role, the word of its language, the stable name, the output, the description, its place in the code (D32, D34, D36, D52, D28) | `kind`, `role`, `form`, `word`, `name`, `outputs`, `docComment`, `cargoDescription`, `code`, `span` |
 | The relations "A uses B", with exact or approximate, how found, and the place (D45, D48, D28) | `UsesFact`; exact or approximate follows from `fact`; the core merges them (see the model) |
 | The entry points and pages of a part, with the interface type (D33) | `entryPoints`, `pages` |
 | The tags of a part (D35) | `tags` |
 | What the reader did not look for (D46) | `notLookedFor` |
 
-Three more facts let the core compute `files`: `ownFiles` (the files that
+Four more facts let the core compute `files`: `ownFiles` (the files that
 the part claims for itself), `folder` (the folder of the part, `.` for a
 crate or a Go module in the root folder, or null for a part with no
-folder) and `notOwned` (each file of a test, an example, a benchmark,
+folder), `folderIsDeclared` (true when the code names the folder, as a `mod`
+line does, so that the folder is read also with a skipped name; D217) and `notOwned` (each file of a test, an example, a benchmark,
 a build script or a copy of a published crate that the reader knows).
 [The content of a part](/spec/02b-part-content.md) gives their rules, and
 the files that no part owns.
@@ -188,7 +194,7 @@ the path of `place`, then its line (null first), where a fact with
 by the `kind`, then the `name` of `toName`; `notOwned` in byte order;
 `notLookedFor` in the order of the model. In a part, `tags` and `ownFiles`
 are in byte order, `entryPoints`, `pages` and `facts` in the order of the
-model, and `sharedNames` by `kind`, `name`, place path, place line. The
+model, and `sharedNames` by `kind` (byte order), `name`, place path, place line. The
 core sorts each list again; the order of the reader is a second guard.
 
 A reader gives the raw text of a description, without the comment markers,
@@ -301,17 +307,16 @@ is a defect of the reader, and the tool stops with an internal error that
 names the reader:
 
 - a stable name that two readers give;
-- a kind that is not a kind of that reader;
-- a parent that is not a part, or a parent of a kind that cannot contain
+- a kind that the reader does not declare in `kinds`, or a role or a form
+  that is not the one of that kind (D217);
+- a parent that is not a part, or a parent of a role that cannot contain
   the part (see the tree of parts in [The parts](/spec/02a-parts.md));
 - a `UsesFact` whose `from` or `to` is not a part, or that has both or
   neither of `to` and `toName`;
-- a `span` on a part that is not a module written inside a file;
+- a `span` on a part that is not a part inside an app, written inside a file;
 - a shared name on a part that is not a data store, or a shared name whose
   `kind` is not the kind of its part;
-- a `fact` that the reader cannot give (`cargo-dependency`, `use-line` and
-  `path` come only from the Rust reader, `go-import` only from the Go
-  reader; `binding` with `toName` only);
+- the fact `binding` without `toName`, or `toName` with another fact;
 - a path that is not in the list of files, in `code`, in `span`, in
   `ownFiles`, in `notOwned`, or in any `Place` (of a text, an entry point,
   a page, a `UsesFact`, a shared name or an entry of `notLookedFor`). The
@@ -352,6 +357,7 @@ gives the rules.
 | D74, D76 | Readers and the core; The files that a reader sees |
 | D75 | Readers and the core; Outside commands |
 | D78 | A relation to a part of a different reader |
+| D204, D214, D217 | The boundary (`kinds`); The facts; The core checks the facts |
 | D79, D106 | Readers and the core (the patterns; the rules are in the patterns file) |
 | D156, D163 | The boundary (`parseChannel`, `parseServer`); Outside commands |
 

@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:shop-docs",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-docs",
       "parent": null,
       "outputs": [
@@ -45,6 +48,9 @@
     {
       "name": "crate:shop-inherit",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-inherit",
       "parent": null,
       "outputs": [
@@ -79,6 +85,9 @@
     {
       "name": "crate:shop-silent",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-silent",
       "parent": null,
       "outputs": [
@@ -102,6 +111,9 @@
     {
       "name": "crate:shop-text",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-text",
       "parent": null,
       "outputs": [
@@ -136,6 +148,9 @@
     {
       "name": "module:shop-text::block_inner",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "block_inner",
       "parent": "crate:shop-text",
       "outputs": [],
@@ -167,6 +182,9 @@
     {
       "name": "module:shop-text::block_outer",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "block_outer",
       "parent": "crate:shop-text",
       "outputs": [],
@@ -198,6 +216,9 @@
     {
       "name": "module:shop-text::both",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "both",
       "parent": "crate:shop-text",
       "outputs": [],
@@ -229,6 +250,9 @@
     {
       "name": "module:shop-text::codes",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "codes",
       "parent": "crate:shop-text",
       "outputs": [],
@@ -260,6 +284,9 @@
     {
       "name": "module:shop-text::empty_first",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "empty_first",
       "parent": "crate:shop-text",
       "outputs": [],
@@ -291,6 +318,9 @@
     {
       "name": "module:shop-text::explicit",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "explicit",
       "parent": "crate:shop-text",
       "outputs": [],
@@ -322,6 +352,9 @@
     {
       "name": "module:shop-text::included",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "included",
       "parent": "crate:shop-text",
       "outputs": [],
@@ -342,6 +375,9 @@
     {
       "name": "module:shop-text::links",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "links",
       "parent": "crate:shop-text",
       "outputs": [],
@@ -373,6 +409,9 @@
     {
       "name": "module:shop-text::list",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "list",
       "parent": "crate:shop-text",
       "outputs": [],
@@ -404,6 +443,9 @@
     {
       "name": "module:shop-text::missing",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "missing",
       "parent": "crate:shop-text",
       "outputs": [],
@@ -424,6 +466,9 @@
     {
       "name": "module:shop-text::no_end",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "no_end",
       "parent": "crate:shop-text",
       "outputs": [],
@@ -455,6 +500,9 @@
     {
       "name": "module:shop-text::prices",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "prices",
       "parent": "crate:shop-text",
       "outputs": [],

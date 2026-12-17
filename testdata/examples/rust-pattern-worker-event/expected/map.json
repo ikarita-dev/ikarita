@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:stock-worker",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "stock-worker",
       "parent": null,
       "outputs": [
@@ -69,6 +72,9 @@
     {
       "name": "kv:STOCK",
       "kind": "kv",
+      "role": "data",
+      "form": "plain",
+      "word": "KV namespace",
       "label": "STOCK",
       "parent": null,
       "outputs": [],
@@ -100,6 +106,9 @@
     {
       "name": "queue:stock-updates",
       "kind": "queue",
+      "role": "data",
+      "form": "plain",
+      "word": "queue",
       "label": "stock-updates",
       "parent": null,
       "outputs": [],

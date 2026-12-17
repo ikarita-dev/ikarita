@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:app",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "app",
       "parent": null,
       "outputs": [
@@ -62,6 +65,9 @@
     {
       "name": "crate:data",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "data",
       "parent": null,
       "outputs": [
@@ -98,6 +104,9 @@
     {
       "name": "crate:legacy",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "legacy",
       "parent": null,
       "outputs": [
@@ -132,6 +141,9 @@
     {
       "name": "d1:app-db",
       "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
       "label": "app-db",
       "parent": null,
       "outputs": [],
@@ -167,6 +179,9 @@
     {
       "name": "go-module:tools",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "tools",
       "parent": null,
       "outputs": [],
@@ -187,6 +202,9 @@
     {
       "name": "go-package:tools/a/b/c",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "a/b/c",
       "parent": "go-module:tools",
       "outputs": [
@@ -220,6 +238,9 @@
     {
       "name": "kv:SESSIONS",
       "kind": "kv",
+      "role": "data",
+      "form": "plain",
+      "word": "KV namespace",
       "label": "SESSIONS",
       "parent": null,
       "outputs": [],
@@ -251,6 +272,9 @@
     {
       "name": "module:app::jobs",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "jobs",
       "parent": "crate:app",
       "outputs": [],
@@ -282,6 +306,9 @@
     {
       "name": "module:app::pages",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "pages",
       "parent": "crate:app",
       "outputs": [],
@@ -313,6 +340,9 @@
     {
       "name": "module:data::cache",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "cache",
       "parent": "crate:data",
       "outputs": [],
@@ -344,6 +374,9 @@
     {
       "name": "module:data::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:data",
       "outputs": [],
@@ -375,6 +408,9 @@
     {
       "name": "module:data::store::memory",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "memory",
       "parent": "module:data::store",
       "outputs": [],
@@ -408,6 +444,9 @@
     {
       "name": "module:legacy::export",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "export",
       "parent": "crate:legacy",
       "outputs": [],

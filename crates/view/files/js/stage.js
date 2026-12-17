@@ -29,7 +29,7 @@ function showFacts(node, level, parts, button) {
   if (facts.noDescription > 0) {
     const code = level.data.parts.filter((name) => {
       const part = parts.get(name);
-      return part && !isDataStore(part);
+      return part && isCode(part);
     }).length;
     earth = code === 1
       ? '1 of 1 part has no description in the code'

@@ -32,7 +32,7 @@ None.
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/kept.rs:17`](../../../../../src/setup/kept.rs#L17)
 - [module `ikarita::setup::manager`](manager.md) · approximate · `use` line · [`src/setup/kept.rs:16`](../../../../../src/setup/kept.rs#L16)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Used by
 

@@ -2,13 +2,14 @@
 //! internal error.
 
 use ikarita_model::{
-    EntryPoint, FactKind, Facts, Interface, Kind, NotLookedFor, Page, PartSharedName, Place,
-    ReaderId, SharedName, SharedNameType, Span, StoreKind, Text, UsesFact, UsesTarget,
+    EntryPoint, FactKind, Facts, Interface, NotLookedFor, Page, PartSharedName, Place, ReaderId,
+    SharedName, SharedNameType, Span, StoreKind, Text, UsesFact, UsesTarget,
 };
 
 use super::check_facts;
 use crate::error::CoreError;
 use crate::run::ReaderFacts;
+use crate::tests::kinds::{CRATE, D1, GO_MODULE, GO_PACKAGE, MODULE};
 use crate::tests::{name, part, tree};
 
 const FILES: &[&str] = &[
@@ -22,9 +23,9 @@ const FILES: &[&str] = &[
 
 /// Valid facts of the three readers.
 fn valid() -> Vec<ReaderFacts> {
-    let mut module = part("module:a::a", Kind::Module, "src/a.rs");
+    let mut module = part("module:a::a", &MODULE, "src/a.rs");
     module.parent = Some(name("crate:a"));
-    let mut inside = part("module:a::a::b", Kind::Module, "src/a.rs");
+    let mut inside = part("module:a::a::b", &MODULE, "src/a.rs");
     inside.parent = Some(name("module:a::a"));
     inside.code = Place::line("src/a.rs", 3);
     inside.span = Some(Span {
@@ -32,17 +33,17 @@ fn valid() -> Vec<ReaderFacts> {
         first_line: 3,
         last_line: 5,
     });
-    let mut package = part("go-package:x", Kind::GoPackage, "x/x.go");
+    let mut package = part("go-package:x", &GO_PACKAGE, "x/x.go");
     package.parent = Some(name("go-module:."));
-    let mut store = part("d1:db", Kind::D1, "wrangler.toml");
+    let mut store = part("d1:db", &D1, "wrangler.toml");
     store.shared_names.push(PartSharedName {
         name_type: SharedNameType::Binding,
-        kind: StoreKind::D1,
+        kind: StoreKind::D1.into(),
         name: "DB".to_owned(),
         place: Place::line("wrangler.toml", 3),
     });
     let rust = Facts {
-        parts: vec![part("crate:a", Kind::Crate, "Cargo.toml"), module, inside],
+        parts: vec![part("crate:a", &CRATE, "Cargo.toml"), module, inside],
         uses: vec![
             uses(
                 "module:a::a",
@@ -58,7 +59,7 @@ fn valid() -> Vec<ReaderFacts> {
         }],
     };
     let go = Facts {
-        parts: vec![part("go-module:.", Kind::GoModule, "go.mod"), package],
+        parts: vec![part("go-module:.", &GO_MODULE, "go.mod"), package],
         ..Facts::default()
     };
     let wrangler = Facts {
@@ -93,7 +94,7 @@ fn uses(from: &str, target: UsesTarget, fact: FactKind) -> UsesFact {
 fn binding(text: &str) -> UsesTarget {
     UsesTarget::Shared(SharedName {
         name_type: SharedNameType::Binding,
-        kind: StoreKind::D1,
+        kind: StoreKind::D1.into(),
         name: text.to_owned(),
     })
 }
@@ -121,7 +122,7 @@ fn valid_facts_pass() {
 #[test]
 fn a_stable_name_that_two_readers_give() {
     let message = defect(GO, |facts| {
-        facts.parts.push(part("crate:a", Kind::Crate, "go.mod"));
+        facts.parts.push(part("crate:a", &CRATE, "go.mod"));
     });
     assert!(message.starts_with("the reader go gave "), "{message}");
     assert!(message.contains("crate:a"), "{message}");
@@ -130,21 +131,12 @@ fn a_stable_name_that_two_readers_give() {
 #[test]
 fn a_stable_name_that_one_reader_gives_two_times() {
     let message = defect(RUST, |facts| {
-        facts.parts.push(part("crate:a", Kind::Crate, "Cargo.toml"));
+        facts.parts.push(part("crate:a", &CRATE, "Cargo.toml"));
     });
     assert_eq!(
         message,
         "the reader rust gave the stable name crate:a two times"
     );
-}
-
-#[test]
-fn a_kind_that_is_not_a_kind_of_the_reader() {
-    let message = defect(GO, |facts| {
-        facts.parts.push(part("crate:b", Kind::Crate, "go.mod"));
-    });
-    assert!(message.starts_with("the reader go gave "), "{message}");
-    assert!(message.contains("crate"), "{message}");
 }
 
 #[test]
@@ -161,7 +153,7 @@ fn a_parent_that_cannot_contain_the_part() {
         facts.parts[0].parent = Some(name("module:a::a"))
     });
     defect(GO, |facts| {
-        facts.parts[1].parent = Some(name("go-package:x"))
+        facts.parts[0].parent = Some(name("go-package:x"))
     });
 }
 
@@ -204,23 +196,12 @@ fn a_shared_name_on_a_part_that_is_not_a_data_store() {
 #[test]
 fn a_shared_name_whose_kind_is_not_the_kind_of_its_part() {
     defect(WRANGLER, |facts| {
-        facts.parts[0].shared_names[0].kind = StoreKind::Kv;
+        facts.parts[0].shared_names[0].kind = StoreKind::Kv.into();
     });
 }
 
 #[test]
-fn a_fact_that_the_reader_cannot_give() {
-    for fact in [FactKind::CargoDependency, FactKind::UseLine, FactKind::Path] {
-        defect(GO, |facts| {
-            facts.uses.push(uses(
-                "go-package:x",
-                UsesTarget::Part(name("go-module:.")),
-                fact,
-            ));
-        });
-    }
-    defect(RUST, |facts| facts.uses[0].fact = FactKind::GoImport);
-    // binding only with toName, and toName only with binding.
+fn the_fact_binding_has_a_shared_name_and_no_other_fact_has_one() {
     defect(RUST, |facts| facts.uses[0].fact = FactKind::Binding);
     defect(RUST, |facts| facts.uses[1].fact = FactKind::Path);
 }

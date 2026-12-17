@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:api",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "api",
       "parent": null,
       "outputs": [
@@ -40,6 +43,9 @@
     {
       "name": "module:api::routes",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "routes",
       "parent": "crate:api",
       "outputs": [],
@@ -99,6 +105,9 @@
     {
       "name": "module:api::routes::admin",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "admin",
       "parent": "module:api::routes",
       "outputs": [],
@@ -167,6 +176,9 @@
     {
       "name": "module:api::routes::orders",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "orders",
       "parent": "module:api::routes",
       "outputs": [],
@@ -198,6 +210,9 @@
     {
       "name": "module:api::routes::products",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "products",
       "parent": "module:api::routes",
       "outputs": [],

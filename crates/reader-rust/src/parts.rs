@@ -3,12 +3,13 @@
 
 use std::collections::{BTreeSet, HashMap};
 
-use ikarita_model::{CrateKey, Facts, Kind, NameError, NotLookedFor, PartFact, Place, StableName};
+use ikarita_model::{CrateKey, Facts, NameError, NotLookedFor, PartFact, Place, StableName};
 
 use crate::candidates::NOT_PARTS;
 use crate::code::OVER_PATHS;
 use crate::crates::Crate;
 use crate::docs::inner_description;
+use crate::kinds::CRATE;
 use crate::manifest::cargo_description;
 use crate::merge::{TargetModules, folder_of, module_parts};
 use crate::module_ids::ModuleIds;
@@ -136,7 +137,7 @@ fn crate_part(
         .main_target()
         .map(|target| target.root.clone())
         .unwrap_or_default();
-    let mut part = PartFact::new(name, Kind::Crate, &item.package, Place::file(&main));
+    let mut part = PartFact::new(name, &CRATE, &item.package, Place::file(&main));
     part.outputs = item.outputs();
     part.tags = item.tags();
     part.own_files = std::iter::once(item.manifest.clone())

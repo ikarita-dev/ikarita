@@ -27,7 +27,7 @@ None.
 - [module `ikarita::commands`](../commands.md) · approximate · `use` line · [`src/setup/script.rs:9`](../../../../../src/setup/script.rs#L9)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/setup/script.rs:10`](../../../../../src/setup/script.rs#L10)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Used by
 

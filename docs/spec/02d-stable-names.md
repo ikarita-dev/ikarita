@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the stable names"
 description: "Specifies the stable name of each part: the grammar, the crate key, the modules of a crate with several targets, the Go modules and packages, the data stores, and the error when two parts get the same stable name."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:23:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file is the fourth of five files on the model of ikarita v0. It
@@ -22,7 +22,7 @@ The stable name contains no name of the product.
 ## Grammar
 
 ```text
-stable-name   = crate-name / module-name / go-module-name / go-package-name / store-name
+stable-name   = crate-name / module-name / go-module-name / go-package-name / store-name / later-name
 crate-name    = "crate:" crate-key
 crate-key     = package-name [ "@" folder ]
 module-name   = "module:" crate-key [ "~" target-name ] "::" segment *( "::" segment )
@@ -31,6 +31,7 @@ go-package-name = "go-package:" folder
 store-name    = store-kind ":" label [ "@" qualifier ]
 store-kind    = "d1" / "r2" / "kv" / "queue" / "durable-object"
 qualifier     = folder / script-name
+later-name    = kind ":" ( folder / file )
 folder        = "." / relative-path
 ```
 
@@ -46,6 +47,10 @@ folder        = "." / relative-path
   `/` between the names. It has no `.` or `..` name, no `/` at the start or
   at the end. A `\` is a byte of a name (02a). The root folder of the
   repository is `.`.
+- `later-name` is the form for each kind of a later reader: the kind, then
+  the path of the folder or the file of the part (D218). `file` has the
+  form of `folder`. The text after the first `:` is the **key** of the name.
+  The key is a path, except for a crate, a module and a data store.
 - `label`, `qualifier` and `script-name` of a data store are defined under
   "Data stores" below.
 - The characters are kept as in the code or in the file system. The map
@@ -53,7 +58,9 @@ folder        = "." / relative-path
   position (see [The interactive page](/spec/12a-interactive-page.md)).
 - Package names, target names and Rust identifiers cannot contain `:`,
   `@` or `~`, so these characters separate the pieces.
-- The tool never takes a stable name apart. It only compares two stable
+- The tool takes a stable name apart only for the path of a page
+  ([The committed map](/spec/09a-committed-map.md)), for the name in a title
+  and for the rows of the tree. Else it only compares two stable
   names for equality and sorts them. The parent and the kind of a part are
   separate fields.
 
@@ -177,6 +184,7 @@ data store, it is possible only with a folder name that is equal to a
 | D35 | Crates with a library and binaries |
 | D116 | Data stores |
 | D130 | Crates with a library and binaries |
+| D218 | Grammar |
 
 # Related
 

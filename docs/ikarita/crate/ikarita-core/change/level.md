@@ -23,7 +23,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/change/level.rs:6`](../../../../../crates/core/src/change/level.rs#L6)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/change/level.rs:6`](../../../../../crates/core/src/change/level.rs#L6)
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/change/level.rs:9`](../../../../../crates/core/src/change/level.rs#L9)
 
 ## Used by

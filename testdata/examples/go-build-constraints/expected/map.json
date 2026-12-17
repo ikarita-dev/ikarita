@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "go-module:.",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "example.com/sensors",
       "parent": null,
       "outputs": [],
@@ -35,6 +38,9 @@
     {
       "name": "go-package:.",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": ".",
       "parent": "go-module:.",
       "outputs": [
@@ -72,6 +78,9 @@
     {
       "name": "go-package:clib",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "clib",
       "parent": "go-module:.",
       "outputs": [
@@ -105,6 +114,9 @@
     {
       "name": "go-package:internal/mac",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "internal/mac",
       "parent": "go-module:.",
       "outputs": [
@@ -138,6 +150,9 @@
     {
       "name": "go-package:internal/units",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "internal/units",
       "parent": "go-module:.",
       "outputs": [
@@ -171,6 +186,9 @@
     {
       "name": "go-package:probe",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "probe",
       "parent": "go-module:.",
       "outputs": [

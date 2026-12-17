@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T10:51:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -105,9 +105,10 @@ Text        { text, place, lastLine }
   [The change view: the age of a description](/spec/13b-description-age.md)).
 - The description is null when both texts are null. A null description
   shows as "no description in the code" (D52).
-- A data store always has a null description. Its facts describe it (D52).
+- A part that is not code, for example a data store, always has a null
+  description. Its facts describe it (D52).
 - The number of parts without a description counts the code parts with a
-  null description. Data stores are not in the count. The core shows the
+  null description. The other parts are not in the count. The core shows the
   number as "N of M parts have no description in the code", where M is the
   number of code parts (D52).
 
@@ -176,6 +177,8 @@ v0 has one relation: A uses B (D45). It comes only from these facts:
 | --- | --- | --- | --- |
 | `cargo-dependency` | a normal Cargo dependency on a crate of the repository | crate → crate | yes |
 | `go-import` | a Go import of a package of the repository | Go package → Go package | yes |
+| `package-dependency` | a dependency of a manifest on a package of the repository, for a later reader (D217) | app → app | yes |
+| `import` | an import that names a part of the repository, for a later reader (D217) | code part → code part | yes |
 | `binding` | a binding name written as text in the code | code part → data store | yes |
 | `use-line` | a `use` line in Rust code | module or crate → module or crate | no |
 | `path` | a path in Rust code, outside a `use` line | module or crate → module or crate | no |
@@ -284,8 +287,10 @@ The core computes `files`. A reader gives only three facts for it (see
    - each file in a skipped path: a path with a folder of the list of
      skipped folders in [The reader boundary](/spec/03a-reader-boundary.md)
      (`testdata`, `node_modules`, `target`, `vendor`, or a name that
-     starts with `.`) below the deepest module folder that holds the
-     file (below the root when none holds it). So a module folder with
+     starts with `.`) below the deepest declared folder that holds the
+     file (below the root when none holds it). A declared folder is the
+     `folder` of a part with `folderIsDeclared` (03a): the module folder
+     of a Rust module. So a module folder with
      such a name is read normally (`src/target/` of the module `target`),
      and `src/routes/node_modules/x.js` is skipped;
    - each file whose name starts with `.`;
@@ -307,8 +312,9 @@ The core computes `files`. A reader gives only three facts for it (see
    files. The folder of a module in its own file is its module folder: the
    folder where the files of its child modules are (`src/routes/` for the
    module `routes`). A module written inside a file and a data store have
-   no folder. When two parts have the same folder, the order is: Go
-   package, module, crate, Go module (D126).
+   no folder. When two parts have the same folder, the order is: a part
+   inside an app, an app, each other part; then by stable name in byte
+   order. So it is: Go package, module, crate, Go module (D126).
 4. A file in no folder of a part belongs to no part.
 
 The list is sorted in byte order. A data store has an empty list; it

@@ -1,14 +1,14 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the parts"
-description: "Specifies the tree of parts, the kinds, the labels, the outputs, the tags, the link to the code, the span of a module written inside a file, the facts of a data store, and the rules of sameness."
+description: "Specifies the tree of parts, the roles, the kinds, the labels, the outputs, the tags, the link to the code, the span of a module written inside a file, the facts of a data store, and the rules of sameness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:23:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file is the first of five files on the model of ikarita v0. It
-specifies the tree of parts, the kinds, the labels, the outputs, the tags,
+specifies the tree of parts, the roles, the kinds, the labels, the outputs, the tags,
 the link to the code, the span of a module written inside a file, and the
 facts of a data store. It also gives the rules of sameness that apply to
 the whole map data. [The stable names](/spec/02d-stable-names.md)
@@ -31,15 +31,14 @@ interactive page and for a snapshot. They are never in the map data.
 The map is a tree of parts (D31). Each part has at most one parent. A part
 with no parent is on level 1.
 
-| Kind | Parent | Can contain |
+| Role | Parent | Can contain |
 | --- | --- | --- |
-| crate | none (level 1) | modules |
-| module | a crate or a module | modules |
-| Go module | none (level 1) | Go packages |
-| Go package | a Go module | nothing |
-| data store | none (level 1) | nothing |
+| app | none (level 1) | parts inside an app |
+| inside | an app, or a part inside an app | parts inside an app |
+| data, outside, job | none (level 1) | nothing |
 
-- Level 1 holds all crates, all Go modules and all data stores (D31). A crate
+- Level 1 holds all apps, all data, all outside services and all jobs
+  (D31, D204): today all crates, all Go modules and all data stores. A crate
   in a folder inside the folder of a different crate is still on level 1. A
   Go module in a folder inside a different Go module is still on level 1.
 - The modules of a crate form a tree, as deep as the code goes (D31).
@@ -49,25 +48,56 @@ with no parent is on level 1.
 - A level is the set of parts with the same parent. Level 1 is the set of
   parts with no parent.
 
+# Roles
+
+Each part has one role (D204). The five roles are the same in each
+language, and the list is closed.
+
+| Machine value | Role | What it is |
+| --- | --- | --- |
+| `app` | App | A unit that runs or is built: it has its own manifest or entry. A library is an app too. |
+| `inside` | Inside an app | A unit of code inside an app: a module, a package, a folder or a file of code. |
+| `data` | Data | A place that keeps data. |
+| `outside` | Outside service | A service of another owner that the code calls (D207). |
+| `job` | Job | Code that runs on a time or on a message, which the configuration declares (D206). |
+
+- A **code part** is a part with the role `app` or `inside`. Each other part
+  has facts in place of a description, and it has no output, no tag and no
+  file.
+- A **data store** is a part with the role `data`.
+- The core, the committed pages and the interactive page use only the role,
+  the form and the word of a part. They have no rule for one kind (D204,
+  D214). The one exception is the grammar of the stable names of v0
+  ([The stable names](/spec/02d-stable-names.md)).
+- No reader gives the roles `outside` and `job` yet.
+
 # Kinds
 
-Each part has one kind (D32, D33). The machine value is in the map data. The
-word is on the box and on the card (D32).
+Each part has one kind (D32, D33). A kind is a machine value with lowercase
+letters, digits and `-`, and a letter first. The list of kinds is open: each reader declares its
+kinds, each with its role, its form and its word
+([The reader boundary](/spec/03a-reader-boundary.md)). The word is in the
+map data too, and it is on the box and on the card (D32).
 
-| Machine value | Word on a box | Data store | Reader |
-| --- | --- | --- | --- |
-| `crate` | crate | no | Rust |
-| `module` | module | no | Rust |
-| `go-module` | Go module | no | Go |
-| `go-package` | Go package | no | Go |
-| `d1` | D1 database | yes | Wrangler |
-| `r2` | R2 bucket | yes | Wrangler |
-| `kv` | KV namespace | yes | Wrangler |
-| `queue` | queue | yes | Wrangler |
-| `durable-object` | Durable Object | yes | Wrangler |
+| `kind` | `role` | `form` | `word` | Reader |
+| --- | --- | --- | --- | --- |
+| `crate` | `app` | `plain` | crate | Rust |
+| `module` | `inside` | `plain` | module | Rust |
+| `go-module` | `app` | `cut` | Go module | Go |
+| `go-package` | `inside` | `cut` | Go package | Go |
+| `d1` | `data` | `plain` | D1 database | Wrangler |
+| `r2` | `data` | `plain` | R2 bucket | Wrangler |
+| `kv` | `data` | `plain` | KV namespace | Wrangler |
+| `queue` | `data` | `plain` | queue | Wrangler |
+| `durable-object` | `data` | `plain` | Durable Object | Wrangler |
 
-The five last kinds are the data stores (D33). The other four kinds are the
-code parts. v0 has no other kind.
+- **The form.** `form` is `plain` or `cut`. `cut` is the second form of the
+  shape of an app and of a part inside an app, with cut corners. It keeps
+  two languages of one repository apart. Each other role has only `plain`
+  (D215).
+- **The word.** A reader can give one part a more exact word than the word of its
+  kind, for example the framework of a website. The word is a fixed text of
+  the reader, not a text of the repository.
 
 ## What is not a part
 
@@ -116,7 +146,7 @@ The output of a part says what it produces (D36).
 | `worker` | Worker | It runs as a Cloudflare Worker. |
 | `desktop-app` | desktop app | It is a desktop app. |
 
-- A crate has one or more outputs. A Go package has exactly one: `binary`
+- Only a code part has outputs. A crate has one or more outputs. A Go package has exactly one: `binary`
   for a package `main`, else `library`. A module, a Go module and a data
   store have no output (an empty list).
 - A part has each output at most once. The list is in the order of the
@@ -139,7 +169,7 @@ to lowercase.
 - Each reader has its own fixed list of important libraries, and the tag of
   each. The lists are in the reader files. A library that is not in the list
   gives no tag.
-- In v0 a tag is on a crate (from its normal Cargo dependencies) or on a Go
+- Only a code part has tags. In v0 a tag is on a crate (from its normal Cargo dependencies) or on a Go
   package (from its imports). Other parts have no tags.
 - The tags of a part are unique and sorted in byte order.
 
@@ -185,7 +215,7 @@ file of its own (D118).
 Fact { name, value }
 ```
 
-A code part has no facts (an empty list). The facts of a data store
+Only a part that is not code has facts; a code part has an empty list. The facts of a data store
 describe it (D52). They have these names, in this order. Each value is a string.
 [The Wrangler reader: data stores](/spec/06b-wrangler-stores.md) says when
 each fact is present and how each value is read.
@@ -232,6 +262,7 @@ other folder. The pages encode it as each other byte (09a, 09c).
 | D28 | The link to the code |
 | D31 | The tree of parts; Stable names; Labels |
 | D32 | Kinds |
+| D204, D206, D207, D214, D215 | Roles; Kinds |
 | D33 | Kinds; What is not a part |
 | D34 | Stable names (the rules are in the stable names file) |
 | D35 | What is not a part; Tags |

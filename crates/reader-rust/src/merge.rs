@@ -5,8 +5,9 @@
 
 use std::collections::{BTreeSet, HashMap};
 
-use ikarita_model::{CrateKey, Folder, Kind, NameError, PartFact, Place, Span, StableName, Text};
+use ikarita_model::{CrateKey, Folder, NameError, PartFact, Place, Span, StableName, Text};
 
+use crate::kinds::MODULE;
 use crate::module_ids::ModuleIds;
 use crate::walk::Occurrence;
 
@@ -123,7 +124,7 @@ pub(crate) fn module_parts(
         .zip(names.iter())
         .map(|(module, name)| {
             let label = ids.name(module.module).to_owned();
-            let mut part = PartFact::new(name.clone(), Kind::Module, &label, module.code);
+            let mut part = PartFact::new(name.clone(), &MODULE, &label, module.code);
             part.parent = Some(match module.parent {
                 Some(at) => names[at].clone(),
                 None => crate_name.clone(),
@@ -132,6 +133,7 @@ pub(crate) fn module_parts(
             part.span = module.span;
             part.own_files = module.files.into_iter().collect();
             part.folder = module.folder.map(|folder| folder_of(&folder)).transpose()?;
+            part.folder_is_declared = part.folder.is_some();
             Ok(part)
         })
         .collect::<Result<Vec<PartFact>, NameError>>()?;

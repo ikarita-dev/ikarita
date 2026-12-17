@@ -1,7 +1,8 @@
 //! Each case of the grammar of the stable names (02d).
 
 use super::{CrateKey, Folder, NameError, Qualifier, StableName};
-use crate::values::StoreKind;
+use crate::kind::PartKind;
+use crate::values::{Role, StoreKind};
 
 fn folder(text: &str) -> Folder {
     Folder::new(text).expect("a valid folder")
@@ -234,4 +235,21 @@ fn a_stable_name_is_a_json_string() {
     );
     let read: StableName = serde_json::from_str("\"crate:shop-api\"").expect("read");
     assert_eq!(read, name);
+}
+
+#[test]
+fn a_part_of_a_later_kind_is_named_by_its_path() {
+    const CLASS: PartKind = PartKind::new("ruby-class", Role::Inside, "class");
+    let name = StableName::of_path(&CLASS, "app/models/order.rb").expect("a path");
+    assert_eq!(name.as_str(), "ruby-class:app/models/order.rb");
+    assert_eq!(name.key(), "app/models/order.rb");
+    assert!(name.key_is_path());
+    assert!(StableName::of_go_module(&Folder::root()).key_is_path());
+    assert!(!StableName::of_crate(&CrateKey::new("shop")).key_is_path());
+    assert!(!StableName::of_store(StoreKind::Kv, "CACHE", None).key_is_path());
+    assert_eq!(
+        StableName::of_path(&CLASS, ".").expect("the root").key(),
+        "."
+    );
+    assert!(StableName::of_path(&CLASS, "../a").is_err());
 }

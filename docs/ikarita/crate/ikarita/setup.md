@@ -30,6 +30,7 @@ None.
 - [crate `ikarita-exec`](../ikarita-exec.md) · approximate · 1 relation of a part inside · [`src/setup/manager.rs:9`](../../../../src/setup/manager.rs#L9)
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · 1 relation of a part inside · [`src/setup/shared.rs:13`](../../../../src/setup/shared.rs#L13)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · 9 relations of parts inside · [`src/setup/ci_job.rs:11`](../../../../src/setup/ci_job.rs#L11)
+- [crate `ikarita-reader-go`](../ikarita-reader-go.md) · approximate · 1 relation of a part inside · [`src/setup/ci_job.rs:12`](../../../../src/setup/ci_job.rs#L12)
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, and 3 relations of parts inside · [`src/setup.rs:27`](../../../../src/setup.rs#L27)
 - [module `ikarita::folder`](folder.md) · approximate · `use` line · [`src/setup.rs:28`](../../../../src/setup.rs#L28)
 - [module `ikarita::messages`](messages.md) · approximate · 7 relations of parts inside · [`src/setup/driver.rs:20`](../../../../src/setup/driver.rs#L20)
@@ -52,7 +53,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 11 parts inside, 8 related parts outside and 54 relations.
+This level has 11 parts inside, 9 related parts outside and 55 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -60,7 +61,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::setup::ci_job`](setup/ci_job.md) · The CI job file (11c, "The CI job file"): its exact text for a repository with and without a Go module, the choice of the `go.mod`, its writing at the first map, and the change of its line `<NAME>_VERSION` when the map gets a newer version. · uses 2, used by 2
+- [module `ikarita::setup::ci_job`](setup/ci_job.md) · The CI job file (11c, "The CI job file"): its exact text for a repository with and without a Go module, the choice of the `go.mod`, its writing at the first map, and the change of its line `<NAME>_VERSION` when the map gets a newer version. · uses 3, used by 2
 - [module `ikarita::setup::install`](setup/install.md) · Installing the hooks and the merge setting (11b, "Installing the hooks"). · uses 12, used by 3
 
 ### Row 2

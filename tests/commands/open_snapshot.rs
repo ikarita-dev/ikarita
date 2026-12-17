@@ -75,7 +75,7 @@ fn the_snapshot_follows_14a() {
             "codeLinks"
         ]
     );
-    assert_eq!(snapshot["snapshot"], 2);
+    assert_eq!(snapshot["snapshot"], 3);
     assert_eq!(snapshot["start"], "open=crate:shop-api");
     assert_eq!(snapshot["uncommitted"], true);
     // 12e, step 5: only the changed file that the map names; the new file
@@ -172,7 +172,9 @@ fn the_snapshot_holds_no_key_that_the_page_never_reads() {
     for part in parts.iter().chain(removed) {
         let expected = [
             "name",
-            "kind",
+            "role",
+            "form",
+            "word",
             "label",
             "parent",
             "outputs",

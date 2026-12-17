@@ -26,6 +26,10 @@
 .store > foreignObject .text { padding-top: 17px; }
 .outside .text { padding: 11px 10px 6px; }
 .outside.store .text { padding-top: 13px; }
+/* An outside service leans, and a job points to the right (D216): the text
+   stays inside the shape. */
+.outside-service > foreignObject .text { padding-left: 17px; padding-right: 17px; }
+.job > foreignObject .text { padding-right: 17px; }
 .l1 {
   flex-shrink: 0;
   display: flex;
@@ -42,6 +46,10 @@
   text-transform: uppercase;
   color: var(--quiet);
 }
+/* A word too long for the room beside the chip `outside` is cut with `…`.
+   Only such a word gets the class, so each other word keeps its layout. */
+.outside .kind.long { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.role-sign { flex-shrink: 0; fill: none; stroke: var(--quiet); stroke-width: 1.2; }
 .chip {
   flex-shrink: 0;
   padding: 0 5px;

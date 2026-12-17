@@ -128,6 +128,13 @@ async function store(origin, lockedFile, version, days) {
   return body;
 }
 
+// The versions of the views that the service keeps forever (D84): a share of
+// an older version opens with the view of its version.
+const VIEWS = path.join(SERVICE, 'assets', 'v');
+function olderVersions() {
+  return fs.readdirSync(VIEWS).filter((version) => version !== VERSION).sort();
+}
+
 // Builds and starts the service with the shares of the tests. `locks`
 // names each locked snapshot ({ locked, key }); `plan` gives, for each
 // share, its lock, version and days. `withTool` runs `share` of the tool
@@ -138,6 +145,9 @@ async function startService(scratch, locks, plan, withTool) {
   const assets = path.join(scratch, 'assets');
   run('cargo', ['run', '--locked', '-q', '--package', 'xtask', '--', 'view', VERSION, '--out', assets], ROOT);
   fs.cpSync(path.join(assets, 'v', VERSION), path.join(assets, 'v', GONE_VERSION), { recursive: true });
+  for (const version of olderVersions()) {
+    fs.cpSync(path.join(VIEWS, version), path.join(assets, 'v', version), { recursive: true });
+  }
   const config = path.join(scratch, 'wrangler.toml');
   fs.writeFileSync(config, testConfig(assets));
   const state = path.join(scratch, 'state');
@@ -147,7 +157,7 @@ async function startService(scratch, locks, plan, withTool) {
   let tool = null;
   try {
     for (const [name, { lock, version, days }] of Object.entries(plan)) {
-      const answer = await store(first.origin, locks[lock].locked, version === 'gone' ? GONE_VERSION : VERSION, days);
+      const answer = await store(first.origin, locks[lock].locked, { gone: GONE_VERSION, this: VERSION }[version] || version, days);
       shares[name] = { id: answer.id, key: locks[lock].key, expires: answer.expires, plain: locks[lock].plain };
     }
     tool = await withTool(first.origin);
@@ -159,4 +169,4 @@ async function startService(scratch, locks, plan, withTool) {
   return { child: later.child, origin: later.origin, shares, assets, tool };
 }
 
-module.exports = { startService, stop, VERSION };
+module.exports = { startService, stop, olderVersions, VERSION };

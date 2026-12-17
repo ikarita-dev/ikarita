@@ -1,4 +1,4 @@
-//! The closed lists of machine values of the model: kinds, outputs,
+//! The closed lists of machine values of the model: roles, outputs,
 //! interface types, the names of the facts of a data store, the facts of
 //! the relation "uses" (02a, 02b), and the values of the reader boundary
 //! (03a). The order of each list is the order of its table in the spec,
@@ -68,22 +68,36 @@ macro_rules! machine_values {
 }
 
 machine_values! {
-    /// The kind of a part (02a, D32, D33).
-    Kind {
-        Crate = "crate",
-        Module = "module",
-        GoModule = "go-module",
-        GoPackage = "go-package",
-        D1 = "d1",
-        R2 = "r2",
-        Kv = "kv",
-        Queue = "queue",
-        DurableObject = "durable-object",
+    /// The role of a part (02a, D204): the same five in each language.
+    /// The core and the views know a part by its role only.
+    Role {
+        /// A unit that runs or is built: it has its own manifest or entry.
+        App = "app",
+        /// A unit of code inside an app.
+        Inside = "inside",
+        /// A place that keeps data.
+        Data = "data",
+        /// A service of another owner that the code calls.
+        Outside = "outside",
+        /// Code that runs on a time or on a message.
+        Job = "job",
     }
 }
 
 machine_values! {
-    /// The kind of a data store (03a): the five last kinds of `Kind`.
+    /// The form of the shape of a part (02a, D215): `cut` is the second
+    /// form of the shape of an app and of a part inside an app, with cut
+    /// corners. It keeps two languages of one repository apart.
+    Form {
+        Plain = "plain",
+        Cut = "cut",
+    }
+}
+
+machine_values! {
+    /// The kinds of the data stores that a binding of a Wrangler file
+    /// names (03a): the values that the Wrangler reader and the Rust
+    /// reader share.
     StoreKind {
         D1 = "d1",
         R2 = "r2",
@@ -138,6 +152,8 @@ machine_values! {
     FactKind {
         CargoDependency = "cargo-dependency",
         GoImport = "go-import",
+        PackageDependency = "package-dependency",
+        Import = "import",
         Binding = "binding",
         UseLine = "use-line",
         Path = "path",
@@ -168,64 +184,25 @@ machine_values! {
     }
 }
 
-impl Kind {
-    /// True for the five kinds of a data store (02a).
+impl Role {
+    /// True for a code part: an app, or a part inside an app (02a). The
+    /// other roles are on level 1, with facts in place of a description.
     #[must_use]
-    pub const fn is_data_store(self) -> bool {
-        self.store_kind().is_some()
+    pub const fn is_code(self) -> bool {
+        matches!(self, Role::App | Role::Inside)
     }
 
-    /// The kind of a data store, or `None` for a code part.
-    #[must_use]
-    pub const fn store_kind(self) -> Option<StoreKind> {
-        match self {
-            Kind::D1 => Some(StoreKind::D1),
-            Kind::R2 => Some(StoreKind::R2),
-            Kind::Kv => Some(StoreKind::Kv),
-            Kind::Queue => Some(StoreKind::Queue),
-            Kind::DurableObject => Some(StoreKind::DurableObject),
-            Kind::Crate | Kind::Module | Kind::GoModule | Kind::GoPackage => None,
-        }
-    }
-
-    /// True when a part of this kind is on level 1, with no parent (02a).
+    /// True when a part of this role is on level 1, with no parent (02a).
     #[must_use]
     pub const fn is_level_one(self) -> bool {
-        !matches!(self, Kind::Module | Kind::GoPackage)
+        !matches!(self, Role::Inside)
     }
 
-    /// True when a part of this kind can contain a part of the kind
+    /// True when a part of this role can contain a part of the role
     /// `child`: the tree of parts of 02a.
     #[must_use]
-    pub const fn can_contain(self, child: Kind) -> bool {
-        matches!(
-            (self, child),
-            (Kind::Crate | Kind::Module, Kind::Module) | (Kind::GoModule, Kind::GoPackage)
-        )
-    }
-
-    /// The reader whose parts have this kind (03a).
-    #[must_use]
-    pub const fn reader(self) -> ReaderId {
-        match self {
-            Kind::Crate | Kind::Module => ReaderId::Rust,
-            Kind::GoModule | Kind::GoPackage => ReaderId::Go,
-            Kind::D1 | Kind::R2 | Kind::Kv | Kind::Queue | Kind::DurableObject => {
-                ReaderId::Wrangler
-            }
-        }
-    }
-}
-
-impl From<StoreKind> for Kind {
-    fn from(kind: StoreKind) -> Self {
-        match kind {
-            StoreKind::D1 => Kind::D1,
-            StoreKind::R2 => Kind::R2,
-            StoreKind::Kv => Kind::Kv,
-            StoreKind::Queue => Kind::Queue,
-            StoreKind::DurableObject => Kind::DurableObject,
-        }
+    pub const fn can_contain(self, child: Role) -> bool {
+        self.is_code() && matches!(child, Role::Inside)
     }
 }
 
@@ -235,7 +212,21 @@ impl FactKind {
     pub const fn is_exact(self) -> bool {
         matches!(
             self,
-            FactKind::CargoDependency | FactKind::GoImport | FactKind::Binding
+            FactKind::CargoDependency
+                | FactKind::GoImport
+                | FactKind::PackageDependency
+                | FactKind::Import
+                | FactKind::Binding
+        )
+    }
+
+    /// True when the fact is a dependency in a manifest: the code of the
+    /// used app runs in the app that names it (07e, D136).
+    #[must_use]
+    pub const fn is_dependency(self) -> bool {
+        matches!(
+            self,
+            FactKind::CargoDependency | FactKind::PackageDependency
         )
     }
 }

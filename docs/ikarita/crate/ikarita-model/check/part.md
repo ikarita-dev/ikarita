@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-model::check::part"
-description: "The rules of one part of the map data (02a, 02b, 02c): its tree, its outputs, its description, its lists, its span and its files."
+description: "The rules of one part of the map data (02a, 02b, 02c): its tree, its role, its description, its lists, its span and its files."
 x-ikarita-format: "1"
 ---
 
@@ -15,7 +15,7 @@ x-ikarita-format: "1"
 ## What it does
 
 > The rules of one part of the map data (02a, 02b, 02c): its tree, its
-> outputs, its description, its lists, its span and its files.
+> role, its description, its lists, its span and its files.
 
 ## Entry points and pages
 

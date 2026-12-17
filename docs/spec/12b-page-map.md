@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the interactive page: the map of a level"
-description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each kind, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
+description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:27:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:49:43+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -48,9 +48,9 @@ A box is a group `<g>` with `transform="translate(x y)"` of its
 points for a part of the level, 172 × 54 for an outside part. Inside the
 group, in this order:
 
-1. The shape of its kind (below), filled `--box`, with a 1 point border
+1. The shape of its role (below), filled `--box`, with a 1 point border
    `--box-line`.
-2. The extra line of the shape, when the kind has one, with no fill and
+2. The extra line of the shape, when it has one, with no fill and
    the same border.
 3. A `foreignObject` at (0, 0), of the size of the box. It holds the text
    of the box (below), built with DOM calls, with the words of its marks
@@ -58,13 +58,15 @@ group, in this order:
    its shape, so nothing of a box covers a line (see "Where a line meets a
    box").
 4. An SVG `<title>`: the kind word and the label, for example
-   `crate shop-api`.
+   `crate shop-api`; for an outside service and a job, then `, outside service` or
+   `, job`.
 
 ## The text of a box of the level
 
 The text area is exactly the size of the box, with a padding of 8 px at
 the top, 11 px at the sides and 6 px at the bottom; 17 px at the top for a
-data store (below the rim of its shape). The font is the monospace font
+data store (below the rim of its shape); 17 px at both sides for an outside
+service and at the right side for a job (inside the shape). The font is the monospace font
 of the page, 11px with a line height of 1.3, `--text`. Nothing goes out of
 the box: each line has its rule for a long text.
 
@@ -75,7 +77,9 @@ the box: each line has its rule for a long text.
 | 3 | the description (a code part) or the facts (a data store) | 11px, line height 1.3, `--soft`, margin 1 px at the top | two lines at most, cut with `…` at the end of the second |
 | 4 | the badges, then the count of the parts inside | at the bottom of the box, 17 px high; only for a code part | the badges are cut at the right; the count is never cut |
 
-- The kind word and the output words are those of
+- The kind word is `word` of the part in the map data (D204, D214). An outside
+  service and a job have the **sign of the role** before it (below). The kind
+  words of today and the output words are those of
   [The parts](/spec/02a-parts.md): `crate`, `module`, `Go module`,
   `Go package`, `D1 database`, `R2 bucket`, `KV namespace`, `queue`,
   `Durable Object`; `library`, `binary`, `Worker`, `desktop app`.
@@ -86,7 +90,7 @@ the box: each line has its rule for a long text.
   the code style (0.95em, background `--code-bg`, padding 0 3 px), without
   the backticks. A part with a null description shows
   `no description in the code` in italic, `--earth` (D52).
-- Line 3 of a data store is its facts, in the order of
+- Line 3 of a part that is not code, for example a data store, is its facts, in the order of
   [The parts](/spec/02a-parts.md), each as `<word> <value>` with the value
   in the code style, joined with ` · `; for example
   `binding DB · database name shop-production`. A data store has no line 4
@@ -113,24 +117,36 @@ the box: each line has its rule for a long text.
   change view the box has the button, and n is the number of boxes of the
   bands `code` and `store` that the change view shows on that level.
 
-## The shape of each kind
+## The shape of each role
 
-The shape says the kind of the part (D29, D98). It is a path in the coordinates
+The shape says the role of the part (D29, D98, D204). An app and a part inside an
+app have a second form (`form` is `cut`, D215). It is a path in the coordinates
 of the box, in points, with w and h the size of the box. A shape is a symbol of the
-kind, so it keeps its round or cut corners; the square corners of D98 are
+role, so it keeps its round or cut corners; the square corners of D98 are
 for the bars, the buttons, the tree and the card.
 
-| Kind | Shape | Path | Extra line |
+| Role, form (today) | Shape | Path | Extra line |
 | --- | --- | --- | --- |
-| crate | rectangle with round corners, radius 11 | a rounded rectangle 0, 0, w, h, r = 11 | none |
-| module | rectangle with small round corners, radius 2.5 | a rounded rectangle, r = 2.5 | none |
-| Go module | octagon: each corner cut by 12 | `M12 0H(w−12)L(w) 12V(h−12)L(w−12) (h)H12L0 (h−12)V12Z` | none |
-| Go package | rectangle with a folded top-right corner of 15 | `M0 0H(w−15)L(w) 15V(h)H0Z` | `M(w−15) 0V15H(w)` |
-| each data store | cylinder; r = 8, or 5 when h < 70 | `M0 rA(w/2) r 0 0 1 (w) rV(h−r)A(w/2) r 0 0 1 0 (h−r)Z` | `M0 rA(w/2) r 0 0 0 (w) r` |
+| app, `plain` (crate) | rectangle with round corners, radius 11 | a rounded rectangle 0, 0, w, h, r = 11 | none |
+| inside, `plain` (module) | rectangle with small round corners, radius 2.5 | a rounded rectangle, r = 2.5 | none |
+| app, `cut` (Go module) | octagon: each corner cut by 12 | `M12 0H(w−12)L(w) 12V(h−12)L(w−12) (h)H12L0 (h−12)V12Z` | none |
+| inside, `cut` (Go package) | rectangle with a folded top-right corner of 15 | `M0 0H(w−15)L(w) 15V(h)H0Z` | `M(w−15) 0V15H(w)` |
+| data (each data store) | cylinder; r = 8, or 5 when h < 70 | `M0 rA(w/2) r 0 0 1 (w) rV(h−r)A(w/2) r 0 0 1 0 (h−r)Z` | `M0 rA(w/2) r 0 0 0 (w) r` |
 
 The five kinds of data store share the cylinder; the kind word tells
-them apart. A rounded rectangle with radius r is
+them apart. An outside service is a box that leans by 12:
+`M12 0H(w)L(w−12) (h)H0Z`. A job is a box with a point at its right side:
+`M0 0H(w−12)L(w) (h/2)L(w−12) (h)H0Z` (D216). A rounded rectangle with radius r is
 `M r 0 H(w−r) A r r 0 0 1 w r V(h−r) A r r 0 0 1 (w−r) h H r A r r 0 0 1 0 (h−r) V r A r r 0 0 1 r 0 Z`.
+
+## The sign of a role
+
+The word of an outside service or of a job does not always say its role. So
+the two roles have a sign of 11 × 11 px before the kind word, on the box and on
+the card: lines of 1.2 px in `--quiet`, not filled (D216). An outside service
+has a square that an arrow leaves at the top right; a job has a clock. The
+sign has the name `outside service` or `job` for a screen reader, and the
+legend explains it ([The views](/spec/12c-page-views.md)).
 
 ## The box of an outside part
 
@@ -141,7 +157,10 @@ of 11 px at the top (13 px for a data store), 10 px at the sides and 6 px
 at the bottom (with the word `description not updated`: see
 [The views](/spec/12c-page-views.md)), and two lines only: line 1 with the kind word and the chip
 `outside` (a 1 px dashed border `--faint`, `--quiet`, weight 500; no
-output chip), and line 2 with the label in 12.5px. It has no description,
+output chip; a kind word that is too long for its room is cut with `…`, so the
+chip shows whole: the room is 91 px, 67 px for a job and 60 px for an
+outside service, and a character of the monospace font is 6.2 px; each
+other word keeps its layout), and line 2 with the label in 12.5px. It has no description,
 no badges and no count.
 
 # The box of the open part and the frame
@@ -401,7 +420,7 @@ browser asks for reduced motion, there is no such change.
 
 | Decision | Where in this file |
 | --- | --- |
-| D29, D98 | The shape of each kind |
+| D29, D98, D204, D215, D216 | The shape of each role; The sign of a role |
 | D33, D111 | The text of a box of the level (badges) |
 | D38 | The SVG |
 | D48 | The line |

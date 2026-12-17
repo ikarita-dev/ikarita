@@ -4,7 +4,7 @@ title: "ikarita v0 spec — adding a reader and the example repositories"
 description: "Specifies how a contributor adds a reader after v0, and the example repositories that test each reader, each pattern and the core."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:43:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file specifies how a contributor adds a reader after v0, and the
@@ -27,8 +27,10 @@ A contributor adds a reader in these steps:
 1. Write the reader as Rust code inside the tool, with the boundary of
    [The reader boundary](/spec/03a-reader-boundary.md). Give it a new
    identifier.
-2. Add its kinds and the grammar of their stable names to the model. A new
-   kind changes the map data, so `format` goes up by 1.
+2. Declare its kinds in the reader, each with its role and its word (02a).
+   Their stable names are `<kind>:<path>` (02d). Nothing changes in the core or
+   in the page, and `format` stays (D204). The test `tests/roles.rs` proves it with a throwaway reader, and fails
+   when a kind of a reader is in the code of the core or of the view.
 3. Add the reader to the fixed list of readers, after the readers of v0.
 4. Add a reader file to the spec, with its patterns, its descriptions, its
    tags and its entries of `notLookedFor`.

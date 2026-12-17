@@ -12,6 +12,7 @@ mod entry;
 mod fields;
 mod files;
 mod json;
+mod kinds;
 mod parts;
 mod stores;
 mod toml;
@@ -20,7 +21,7 @@ mod tree;
 pub use entry::not_looked_for_texts;
 
 use ikarita_model::{
-    CommandRunner, Facts, NotLookedFor, Place, Reader, ReaderError, ReaderId, Tree,
+    CommandRunner, Facts, NotLookedFor, PartKind, Place, Reader, ReaderError, ReaderId, Tree,
 };
 
 use crate::entry::REPLACED;
@@ -38,6 +39,10 @@ pub struct WranglerReader;
 impl Reader for WranglerReader {
     fn id(&self) -> ReaderId {
         ReaderId::Wrangler
+    }
+
+    fn kinds(&self) -> &'static [PartKind] {
+        kinds::KINDS
     }
 
     fn recognises(&self, files: &[String]) -> bool {

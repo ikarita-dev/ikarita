@@ -3,7 +3,7 @@
 use crate::map::{Description, EntryPoint, Fact, Found, Map, NotLookedFor, Page, Place, Text};
 use crate::stable_name::StableName;
 use crate::tests::example;
-use crate::values::{FactKind, FactName, Interface, Kind, Output};
+use crate::values::{FactKind, FactName, Interface, Output};
 
 /// Changes the example of 02e, and gives the problem that `check` finds.
 fn problem(change: impl FnOnce(&mut Map)) -> String {
@@ -29,8 +29,8 @@ fn the_example_of_02e_passes() {
 }
 
 #[test]
-fn the_format_is_1() {
-    assert!(problem(|map| map.format = 2).contains("format"));
+fn the_format_is_2() {
+    assert!(problem(|map| map.format = 1).contains("format"));
 }
 
 #[test]
@@ -58,7 +58,7 @@ fn a_name_and_a_label_are_never_empty() {
 }
 
 #[test]
-fn a_parent_is_a_part_of_a_kind_that_can_contain_the_part() {
+fn a_parent_is_a_part_of_a_role_that_can_contain_the_part() {
     problem(|map| map.parts[ORDERS].parent = Some(name("crate:shop-api")));
     problem(|map| map.parts[ORDERS].parent = Some(name("d1:shop-production")));
     problem(|map| map.parts[ORDERS].parent = None);
@@ -141,22 +141,15 @@ fn only_the_fact_binding_has_a_name() {
 }
 
 #[test]
-fn the_outputs_follow_the_kind() {
-    problem(|map| map.parts[CORE].outputs.clear());
-    problem(|map| map.parts[ORDERS].outputs = vec![Output::Library]);
+fn only_a_code_part_has_outputs_and_they_are_sorted() {
     problem(|map| map.parts[D1].outputs = vec![Output::Worker]);
     problem(|map| map.parts[CORE].outputs = vec![Output::Binary, Output::Library]);
     problem(|map| map.parts[CORE].outputs = vec![Output::Library, Output::Library]);
 }
 
 #[test]
-fn a_go_package_has_exactly_one_output_library_or_binary() {
-    let mut map = go_map();
-    assert_eq!(map.check(), Ok(()));
-    map.parts[1].outputs = vec![Output::Library, Output::Binary];
-    assert!(map.check().is_err());
-    map.parts[1].outputs = vec![Output::Worker];
-    assert!(map.check().is_err());
+fn the_second_form_of_an_app_and_of_a_part_inside_passes() {
+    assert_eq!(go_map().check(), Ok(()));
 }
 
 fn description_of(map: &mut Map, index: usize) -> &mut Description {
@@ -192,7 +185,7 @@ fn text_of(map: &mut Map) -> &mut Text {
 }
 
 #[test]
-fn only_a_crate_has_a_cargo_description_and_a_data_store_has_none() {
+fn only_an_app_has_a_cargo_description_and_a_data_store_has_none() {
     problem(|map| {
         let text = text_of(map).clone();
         if let Some(description) = map.parts[ORDERS].description.as_mut() {
@@ -209,7 +202,7 @@ fn only_a_crate_has_a_cargo_description_and_a_data_store_has_none() {
 }
 
 #[test]
-fn facts_are_on_data_stores_only_and_are_sorted() {
+fn facts_are_never_on_a_code_part_and_are_sorted() {
     problem(|map| map.parts[D1].facts.swap(0, 1));
     problem(|map| {
         map.parts[CORE].facts = vec![Fact {
@@ -220,8 +213,8 @@ fn facts_are_on_data_stores_only_and_are_sorted() {
 }
 
 #[test]
-fn tags_are_on_crates_and_go_packages_only_and_are_sorted() {
-    problem(|map| map.parts[ORDERS].tags = vec!["worker".to_owned()]);
+fn tags_are_on_code_parts_only_and_are_sorted() {
+    problem(|map| map.parts[D1].tags = vec!["worker".to_owned()]);
     problem(|map| map.parts[STORE].tags = vec!["worker".to_owned(), "axum".to_owned()]);
     problem(|map| map.parts[STORE].tags = vec![String::new()]);
 }
@@ -293,7 +286,7 @@ fn not_looked_for_is_sorted_with_no_duplicate_and_has_text() {
 fn go_map() -> Map {
     let mut module = example::map().parts[CORE].clone();
     module.name = name("go-module:.");
-    module.kind = Kind::GoModule;
+    example::set_kind(&mut module, &example::GO_MODULE);
     module.label = "example.com/fleet".to_owned();
     module.outputs.clear();
     module.description = None;
@@ -301,14 +294,14 @@ fn go_map() -> Map {
     module.files = vec!["go.mod".to_owned()];
     let mut package = module.clone();
     package.name = name("go-package:.");
-    package.kind = Kind::GoPackage;
+    example::set_kind(&mut package, &example::GO_PACKAGE);
     package.label = ".".to_owned();
     package.parent = Some(name("go-module:."));
     package.outputs = vec![Output::Binary];
     package.code = Place::file("main.go");
     package.files = vec!["main.go".to_owned()];
     Map {
-        format: 1,
+        format: 2,
         parts: vec![module, package],
         relations: Vec::new(),
         not_looked_for: example::map().not_looked_for,

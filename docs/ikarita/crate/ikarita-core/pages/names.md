@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::pages::names"
-description: "The path of the page of each part (09a, \"The file of each part\", D150): the encoding `E` of a name, the encoding `F` of a folder, the path of each kind, and the two rules of each segment."
+description: "The path of the page of each part (09a, \"The file of each part\", D150): the encoding `E` of a name, the encoding `F` of a folder, the path of each role, and the two rules of each segment."
 x-ikarita-format: "1"
 ---
 
@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > The path of the page of each part (09a, "The file of each part", D150):
 > the encoding `E` of a name, the encoding `F` of a folder, the path of
-> each kind, and the two rules of each segment.
+> each role, and the two rules of each segment.
 
 ## Entry points and pages
 

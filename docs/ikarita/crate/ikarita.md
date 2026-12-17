@@ -34,7 +34,7 @@ None.
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 7 relations of parts inside · [`Cargo.toml:55`](../../../Cargo.toml#L55)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 14 relations of parts inside · [`Cargo.toml:56`](../../../Cargo.toml#L56)
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 57 relations of parts inside · [`Cargo.toml:50`](../../../Cargo.toml#L50)
-- [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency · [`Cargo.toml:52`](../../../Cargo.toml#L52)
+- [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:52`](../../../Cargo.toml#L52)
 - [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency · [`Cargo.toml:51`](../../../Cargo.toml#L51)
 - [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency · [`Cargo.toml:53`](../../../Cargo.toml#L53)
 - [crate `ikarita-share`](ikarita-share.md) · exact · Cargo dependency, and 10 relations of parts inside · [`Cargo.toml:59`](../../../Cargo.toml#L59)
@@ -50,7 +50,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 25 parts inside, 6 related parts outside and 126 relations.
+This level has 25 parts inside, 7 related parts outside and 127 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -67,7 +67,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `ikarita::setup`](ikarita/setup.md) · The setup of freshness (11b, 11c): the hook scripts and their installation, the merge setting, the check of the hooks (D121), and the CI job file. · uses 9, used by 2
+- [module `ikarita::setup`](ikarita/setup.md) · The setup of freshness (11b, 11c): the hook scripts and their installation, the merge setting, the check of the hooks (D121), and the CI job file. · uses 10, used by 2
 - [module `ikarita::sharing`](ikarita/sharing.md) · What `share` and `unshare` need besides the snapshot and the lock (14a, 14c): the address of the service and the argument of `unshare`, the requests to the service, the local record of the shares, and the delete token. · uses 7, used by 1
 - [module `ikarita::skill`](ikarita/skill.md) · The skill (15): the text that tells an agent how to use the tool. · uses 4, used by 3
 
@@ -96,7 +96,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::places_json`](ikarita/places_json.md) · The JSON form of the places (08a, "The output"; 08b, "The text form"): the names of the keys of 08a, in the form of the map data (02c), and each number in the text form of 08b. · uses 2, used by 1
 - [module `ikarita::readers`](ikarita/readers.md) · The fixed list of readers (16a, 03a, D75): the core gets it as an argument, so it does not depend on a reader. · uses 1, used by 2
 - [module `ikarita::shown`](ikarita/shown.md) · The rule of the characters that cannot be printed (10a, "Standard output and standard error"): in a line of text, each control character and each other character that cannot be printed is its escape, so that a file name cannot add a line, move the cursor or change a colour. · uses 0, used by 3
-- [module `ikarita::snapshot_map`](ikarita/snapshot_map.md) · The map data in a snapshot (14a, "The map data in the snapshot"; D162): the map data of 02c, in its key order, without the keys that the page never reads: `span` and `files` of a part, `place` and `lastLine` of a text of a description, and `pattern` of an entry point and of a page. · uses 1, used by 2
+- [module `ikarita::snapshot_map`](ikarita/snapshot_map.md) · The map data in a snapshot (14a, "The map data in the snapshot"; D162): the map data of 02c, in its key order, without the keys that the page never reads: `kind`, `span` and `files` of a part, `place` and `lastLine` of a text of a description, and `pattern` of an entry point and of a page. · uses 1, used by 2
 
 ### Row 7
 

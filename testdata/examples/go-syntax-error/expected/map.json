@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "go-module:.",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "example.com/scanner",
       "parent": null,
       "outputs": [],
@@ -35,6 +38,9 @@
     {
       "name": "go-package:.",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": ".",
       "parent": "go-module:.",
       "outputs": [
@@ -68,6 +74,9 @@
     {
       "name": "go-package:afterimports",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "afterimports",
       "parent": "go-module:.",
       "outputs": [
@@ -102,6 +111,9 @@
     {
       "name": "go-package:inclause",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "inclause",
       "parent": "go-module:.",
       "outputs": [
@@ -124,6 +136,9 @@
     {
       "name": "go-package:inimports",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "inimports",
       "parent": "go-module:.",
       "outputs": [
@@ -146,6 +161,9 @@
     {
       "name": "go-package:notutf8",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "notutf8",
       "parent": "go-module:.",
       "outputs": [
@@ -168,6 +186,9 @@
     {
       "name": "go-package:tokens",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "tokens",
       "parent": "go-module:.",
       "outputs": [

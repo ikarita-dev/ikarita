@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T16:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -24,8 +24,14 @@ _Avoid_: Diagram (a diagram is one drawing of the map), architecture document
 One box on the map. A part can contain other parts.
 _Avoid_: Component, node, element, block
 
+**Role**:
+What a part is for, the same in each language: an app, a part inside an app,
+data, an outside service or a job. The core and the views know only the role
+of a part. A library is an app too.
+_Avoid_: Type, category, layer
+
 **Kind**:
-What sort of thing a part is. The box shows the word of its language: crate,
+What sort of thing a part is in its language. The box shows its word: crate,
 module, Go module, Go package, or the type of a data store.
 _Avoid_: Type, category, level name
 

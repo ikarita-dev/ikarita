@@ -2,8 +2,7 @@
 //! test (07a).
 
 use ikarita_model::{
-    FactKind, Facts, Found, Kind, Output, Place, ReaderId, Relation, Span, Text, UsesFact,
-    UsesTarget,
+    FactKind, Facts, Found, Output, Place, ReaderId, Relation, Span, Text, UsesFact, UsesTarget,
 };
 
 use super::build_map;
@@ -11,6 +10,7 @@ use crate::content::{FileHash, PartContent};
 use crate::error::CoreError;
 use crate::hash::sha256_hex;
 use crate::run::ReaderFacts;
+use crate::tests::kinds::{CRATE, D1, MODULE};
 use crate::tests::{MemoryFiles, folder, name, part, strings, tree};
 
 const API: &[u8] = b"//! The api.\npub fn f() {}\nmod inner {\n    fn g() {}\n}\n";
@@ -37,7 +37,7 @@ fn files() -> MemoryFiles {
 }
 
 fn facts() -> Vec<ReaderFacts> {
-    let mut shop = part("crate:shop", Kind::Crate, "Cargo.toml");
+    let mut shop = part("crate:shop", &CRATE, "Cargo.toml");
     shop.outputs = vec![Output::Library];
     shop.folder = Some(folder("."));
     shop.own_files = strings(&["Cargo.toml", "src/lib.rs"]);
@@ -46,11 +46,11 @@ fn facts() -> Vec<ReaderFacts> {
         place: Place::line("src/lib.rs", 1),
         last_line: 2,
     });
-    let mut api = part("module:shop::api", Kind::Module, "src/api.rs");
+    let mut api = part("module:shop::api", &MODULE, "src/api.rs");
     api.parent = Some(name("crate:shop"));
     api.folder = Some(folder("src/api"));
     api.own_files = strings(&["src/api.rs"]);
-    let mut inner = part("module:shop::api::inner", Kind::Module, "src/api.rs");
+    let mut inner = part("module:shop::api::inner", &MODULE, "src/api.rs");
     inner.parent = Some(name("module:shop::api"));
     inner.code = Place::line("src/api.rs", 3);
     inner.span = Some(Span {
@@ -58,7 +58,7 @@ fn facts() -> Vec<ReaderFacts> {
         first_line: 3,
         last_line: 5,
     });
-    let mut tools = part("crate:tools", Kind::Crate, "tools/Cargo.toml");
+    let mut tools = part("crate:tools", &CRATE, "tools/Cargo.toml");
     tools.outputs = vec![Output::Binary];
     tools.folder = Some(folder("tools"));
     tools.own_files = strings(&["tools/Cargo.toml", "tools/src/main.rs"]);
@@ -94,7 +94,7 @@ fn facts() -> Vec<ReaderFacts> {
         not_looked_for: Vec::new(),
     };
     let wrangler = Facts {
-        parts: vec![part("d1:db", Kind::D1, "wrangler.toml")],
+        parts: vec![part("d1:db", &D1, "wrangler.toml")],
         ..Facts::default()
     };
     vec![

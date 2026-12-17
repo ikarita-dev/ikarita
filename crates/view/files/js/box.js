@@ -18,12 +18,12 @@ function levelText(part, ending) {
   const lines = [
     element('div', 'l1', [
       markWord('mark-word'),
-      element('span', 'kind', kindWord(part)),
+      kindNodes(part),
       outputWords(part).map((word) => element('span', 'chip', word)),
     ]),
     element('div', 'label', part.label),
   ];
-  if (isDataStore(part)) {
+  if (!isCode(part)) {
     const facts = [];
     storeFacts(part).forEach(([word, value], index) => {
       if (index > 0) facts.push(' · ');
@@ -45,13 +45,20 @@ function levelText(part, ending) {
   return lines;
 }
 
+// The room of the kind word of an outside box, beside the chip `outside`,
+// in px: a sign and the slanted sides of a shape take room. The font is
+// monospace, so a word of n characters is n × 6.2 px wide.
+const OUTSIDE_ROOM = { outside: 60, job: 67 };
+
 // The text of an outside box: the kind word with the chip `outside`, and
 // the label.
 function outsideText(part) {
+  const kind = kindNodes(part);
+  if (part.word.length * 6.2 > (OUTSIDE_ROOM[part.role] || 91)) kind.at(-1).classList.add('long');
   return [
     element('div', 'l1', [
       markWord('mark-word'),
-      element('span', 'kind', kindWord(part)),
+      kind,
       element('span', 'chip outside-word', 'outside'),
     ]),
     element('div', 'label', part.label),
@@ -80,12 +87,12 @@ function insideButton(count, open) {
 // { outside, openCount (the box of the open part), insideCount, open }.
 function boxGroup(place, part, look) {
   const { width: w, height: h } = place;
-  const shape = shapeOf(part.kind, w, h);
+  const shape = shapeOf(part, w, h);
   const classes = ['box'];
   if (look.outside) classes.push('outside');
-  if (isDataStore(part)) classes.push('store');
+  if (!isCode(part)) classes.push({ data: 'store', outside: 'outside-service' }[part.role] || part.role);
   if (look.openCount !== null) classes.push('open-part');
-  let label = `${kindWord(part)} ${part.label}`;
+  let label = partName(part);
   if (look.openCount !== null) label += `, open, ${plural(look.openCount, 'part', 'parts')} inside`;
   const group = svgElement('g', {
     class: classes.join(' '),
@@ -112,6 +119,6 @@ function boxGroup(place, part, look) {
   const holder = svgElement('foreignObject', { x: 0, y: 0, width: w, height: h });
   holder.appendChild(text);
   group.appendChild(holder);
-  group.appendChild(svgElement('title', {}, `${kindWord(part)} ${part.label}`));
+  group.appendChild(svgElement('title', {}, partName(part)));
   return group;
 }

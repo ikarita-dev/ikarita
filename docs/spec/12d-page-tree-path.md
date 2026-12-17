@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows, the folder rows, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -30,14 +30,18 @@ code.
 
 ## The folder of a part
 
-- A crate: the folder above the last folder `src` of the path of its root
+The rules use the role and the stable name, not the kind (D204):
+
+- An app or a part inside an app whose stable name names the folder of its code
+  (`<kind>:<folder>`, 02d) has that folder: today a Go module (the folder of
+  its `go.mod`) and a Go package (the folder of its file).
+- Another app, today a crate: the folder above the last folder `src` of the path of its root
   file (`crates/mail-links/src/lib.rs` gives `crates/mail-links`), else
   the folder of its root file (a root file at another path, 04a). The map
   data has no folder of the `Cargo.toml`, so this is the rule.
-- A Go module: the folder of its `go.mod`. A Go package: the folder of its
-  file (`code.path`).
-- A data store has no folder: it is under the row of the repository, as
-  before.
+- Another part inside an app, today a module, has no folder: it is under the
+  row of its parent.
+- A data store, an outside service and a job have no folder: each is it under the row of the repository.
 
 ## The rows
 
@@ -88,8 +92,8 @@ code.
   parts of level 1 whose folder is inside its folder.
 - **The order under one row:** first the rows that have rows inside
   (folder rows and parts together), then the rows with nothing inside,
-  each group by name in byte order, then by key; then the data stores, by
-  name in byte order (D167). "Rows inside" counts the rows of the view.
+  each group by name in byte order, then by key; then the parts that are not code (data
+  stores, outside services, jobs), by name in byte order (D167). "Rows inside" counts the rows of the view.
 - A removed part (in the map of the compared point only) has a row only
   in the change view, in its folder
   ([The core: the change](/spec/07c-core-change.md) gives the removed
@@ -104,13 +108,15 @@ code.
   expanded (0.12 s; no motion when the browser asks for reduced motion).
   Under the pointer: background `--panel-3`, text `--text`. A row with no
   row under it has an empty space in place of the chevron.
-- The icon of the kind: a small shape of 14 × 11 px, filled `--box`, with
+- The icon of the role: a small shape of 14 × 11 px, filled `--box`, with
   a 1.1 px border `--muted`: a crate has round corners of 3.2; a module
   of 0.6; a Go module has its corners cut by 3; a Go package has a
-  folded corner of 4; a data store is a cylinder with a rim of 2.4. These
+  folded corner of 4; a data store is a cylinder with a rim of 2.4; an outside service leans by
+  4; a job has a point of 4.5 at its right side. These
   are the shapes of [The map of a level](/spec/12b-page-map.md), small.
 - The name: one line, cut with `…`. The tooltip of a part is the kind
-  word and the label, for example `module routes`.
+  word and the label, for example `module routes`; for an outside service and
+  a job, then `, outside service` or `, job`.
 - The mark, at the right end (see [The views](/spec/12c-page-views.md)).
 - The tree has no search: a search in the tree is after v0 (D107).
 

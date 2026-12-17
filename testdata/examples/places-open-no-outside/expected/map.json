@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:garden",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "garden",
       "parent": null,
       "outputs": [
@@ -38,6 +41,9 @@
     {
       "name": "module:garden::beds",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "beds",
       "parent": "crate:garden",
       "outputs": [],
@@ -69,6 +75,9 @@
     {
       "name": "module:garden::seeds",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "seeds",
       "parent": "crate:garden",
       "outputs": [],
@@ -100,6 +109,9 @@
     {
       "name": "module:garden::water",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "water",
       "parent": "crate:garden",
       "outputs": [],

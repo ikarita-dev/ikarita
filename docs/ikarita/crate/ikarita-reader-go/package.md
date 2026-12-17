@@ -26,11 +26,12 @@ None.
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/package.rs:7`](../../../../crates/reader-go/src/package.rs#L7)
 - [module `ikarita-reader-go::child`](child.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:9`](../../../../crates/reader-go/src/package.rs#L9)
-- [module `ikarita-reader-go::modules`](modules.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:10`](../../../../crates/reader-go/src/package.rs#L10)
-- [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:11`](../../../../crates/reader-go/src/package.rs#L11)
-- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/package.rs:12`](../../../../crates/reader-go/src/package.rs#L12)
-- [module `ikarita-reader-go::tags`](tags.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:13`](../../../../crates/reader-go/src/package.rs#L13)
-- [module `ikarita-reader-go::tokens`](tokens.md) · approximate · path in the code · [`crates/reader-go/src/package.rs:44`](../../../../crates/reader-go/src/package.rs#L44)
+- [module `ikarita-reader-go::kinds`](kinds.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:10`](../../../../crates/reader-go/src/package.rs#L10)
+- [module `ikarita-reader-go::modules`](modules.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:11`](../../../../crates/reader-go/src/package.rs#L11)
+- [module `ikarita-reader-go::parse`](parse.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:12`](../../../../crates/reader-go/src/package.rs#L12)
+- [module `ikarita-reader-go::patterns`](patterns.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/package.rs:13`](../../../../crates/reader-go/src/package.rs#L13)
+- [module `ikarita-reader-go::tags`](tags.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:14`](../../../../crates/reader-go/src/package.rs#L14)
+- [module `ikarita-reader-go::tokens`](tokens.md) · approximate · path in the code · [`crates/reader-go/src/package.rs:45`](../../../../crates/reader-go/src/package.rs#L45)
 
 Indirect: 5 more parts, through the parts above.
 

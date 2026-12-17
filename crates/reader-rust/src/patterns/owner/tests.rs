@@ -1,11 +1,11 @@
-use ikarita_model::{Kind, Span, StableName};
+use ikarita_model::{Span, StableName};
 
 use super::*;
 
 fn part(name: &str, files: &[&str], span: Option<(&str, u32, u32)>) -> PartFact {
     let mut part = PartFact::new(
         StableName::from_text(name),
-        Kind::Module,
+        &crate::kinds::MODULE,
         name,
         Place::file("x"),
     );

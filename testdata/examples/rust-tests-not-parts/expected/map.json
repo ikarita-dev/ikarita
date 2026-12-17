@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:shop-checks",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-checks",
       "parent": null,
       "outputs": [
@@ -38,6 +41,9 @@
     {
       "name": "module:shop-checks::live",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "live",
       "parent": "crate:shop-checks",
       "outputs": [],
@@ -60,6 +66,9 @@
     {
       "name": "module:shop-checks::probe",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "probe",
       "parent": "crate:shop-checks",
       "outputs": [],
@@ -91,6 +100,9 @@
     {
       "name": "module:shop-checks::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:shop-checks",
       "outputs": [],
@@ -122,6 +134,9 @@
     {
       "name": "module:shop-checks::tests",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "tests",
       "parent": "crate:shop-checks",
       "outputs": [],

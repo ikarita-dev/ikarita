@@ -4,6 +4,7 @@
 use crate::map::{Map, Place, Span};
 use crate::stable_name::StableName;
 use crate::tests::example;
+use crate::values::{Form, Role};
 
 const CORE: usize = 0;
 const STORE: usize = 1;
@@ -52,9 +53,35 @@ fn a_stable_name_starts_with_its_kind() {
 }
 
 #[test]
+fn a_kind_and_a_word_are_never_empty_and_a_store_has_the_plain_form() {
+    let found = problem(|map| map.parts[CORE].word.clear());
+    assert!(found.contains("word"), "{found}");
+    let found = problem(|map| map.parts[D1].form = Form::Cut);
+    assert!(found.contains("form"), "{found}");
+    let found = problem(|map| {
+        map.parts[D1].kind = serde_json::from_str("\"d 1\"").expect("a text");
+        map.parts[D1].name = StableName::from_text("d 1:shop-production");
+    });
+    assert!(found.contains("machine value"), "{found}");
+}
+
+#[test]
+fn an_outside_service_and_a_job_are_on_level_1_with_or_with_no_line() {
+    for role in [Role::Outside, Role::Job] {
+        let mut map = example::map();
+        map.parts[D1].role = role;
+        assert_eq!(map.check(), Ok(()));
+        map.parts[D1].code.line = None;
+        assert_eq!(map.check(), Ok(()));
+        map.parts[D1].parent = Some(StableName::from_text("crate:shop-store"));
+        assert!(map.check().is_err());
+    }
+}
+
+#[test]
 fn a_span_is_only_on_a_module() {
     let found = problem(|map| map.parts[CORE].span = Some(span(1, 2)));
-    assert!(found.contains("only a module"), "{found}");
+    assert!(found.contains("only a part inside"), "{found}");
 }
 
 #[test]
@@ -92,7 +119,7 @@ fn a_go_module_and_a_go_package_have_no_line() {
     let mut map = example::map();
     let module = &mut map.parts[CORE];
     module.name = StableName::from_text("go-module:.");
-    module.kind = crate::values::Kind::GoModule;
+    example::set_kind(module, &example::GO_MODULE);
     module.outputs.clear();
     module.description = None;
     module.code = Place::file("go.mod");

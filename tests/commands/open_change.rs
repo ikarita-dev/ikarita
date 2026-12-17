@@ -54,7 +54,7 @@ fn expected_change(name: &str) -> Value {
     let each = |value: &mut Value| value.as_array_mut().expect("a list").clone();
     let mut parts = each(&mut change["removedParts"]);
     for part in &mut parts {
-        remove(part, &["span", "files"]);
+        remove(part, &["kind", "span", "files"]);
         for text in ["docComment", "cargoDescription"] {
             if part["description"][text].is_object() {
                 remove(&mut part["description"][text], &["place", "lastLine"]);

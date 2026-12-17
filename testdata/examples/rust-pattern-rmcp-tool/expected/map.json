@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:shop-mcp",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-mcp",
       "parent": null,
       "outputs": [
@@ -40,6 +43,9 @@
     {
       "name": "module:shop-mcp::tools",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "tools",
       "parent": "crate:shop-mcp",
       "outputs": [],

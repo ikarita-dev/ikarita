@@ -1,6 +1,4 @@
-use ikarita_model::{
-    FactKind, Kind, NotLookedFor, PartFact, Place, StableName, UsesFact, UsesTarget,
-};
+use ikarita_model::{FactKind, NotLookedFor, PartFact, Place, StableName, UsesFact, UsesTarget};
 
 use super::{AMBIGUOUS, relations};
 use crate::package::ReadPackage;
@@ -28,7 +26,7 @@ fn package(name: &str, import_path: &str, files: &[(&str, &[(&str, u32)])]) -> R
     ReadPackage {
         part: PartFact::new(
             StableName::from_text(name),
-            Kind::GoPackage,
+            &crate::kinds::GO_PACKAGE,
             ".",
             Place::file("x.go"),
         ),

@@ -74,10 +74,13 @@ pub fn build_map(
 
 /// The `Part` of a `PartFact`: its fields, without `ownFiles`, `folder`
 /// and `sharedNames`, with its description and its files.
-fn map_part(part: &PartFact, owned: &BTreeMap<StableName, Vec<String>>) -> Part {
+pub(crate) fn map_part(part: &PartFact, owned: &BTreeMap<StableName, Vec<String>>) -> Part {
     Part {
         name: part.name.clone(),
-        kind: part.kind,
+        kind: part.kind.clone(),
+        role: part.role,
+        form: part.form,
+        word: part.word.clone(),
         label: part.label.clone(),
         parent: part.parent.clone(),
         outputs: part.outputs.clone(),

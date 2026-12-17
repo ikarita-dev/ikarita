@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T10:52:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:10:29+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -288,8 +288,10 @@ the `Copy` buttons, which show only with the script.
    service (or aborts). The pages `not-found`, `stopped` and
    `service-error` of the service come from the real service: the global
    setup stores the shares with the time offset 0, removes the view of
-   one version, and starts the service again two days later.
-2. The page draws a snapshot whose labels, descriptions and facts hold
+   one version, and starts the service again two days later. A share of each
+   older version in `assets/v/`, with map data of format 1, opens with the
+   view of its version (D84, D214).
+2. The page draws a snapshot whose words, labels, descriptions and facts hold
    `<img src=x onerror=alert(1)>` and `<script>` as text, and no element
    other than those of the view is made.
 3. The Content-Security-Policy reports no violation on each page, and

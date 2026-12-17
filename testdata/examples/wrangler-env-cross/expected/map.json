@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:worker-a",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "worker-a",
       "parent": null,
       "outputs": [
@@ -51,6 +54,9 @@
     {
       "name": "d1:db-a",
       "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
       "label": "db-a",
       "parent": null,
       "outputs": [],
@@ -86,6 +92,9 @@
     {
       "name": "d1:db-b",
       "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
       "label": "db-b",
       "parent": null,
       "outputs": [],
@@ -137,6 +146,9 @@
     {
       "name": "queue:events",
       "kind": "queue",
+      "role": "data",
+      "form": "plain",
+      "word": "queue",
       "label": "events",
       "parent": null,
       "outputs": [],

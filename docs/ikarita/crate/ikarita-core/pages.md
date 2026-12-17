@@ -64,7 +64,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-core::pages::index`](pages/~69ndex.md) · The index of one level for its pages: each line by its pair, the lines of each box, and the outside boxes. · uses 2, used by 0
-- [module `ikarita-core::pages::names`](pages/names.md) · The path of the page of each part (09a, "The file of each part", D150): the encoding `E` of a name, the encoding `F` of a folder, the path of each kind, and the two rules of each segment. · uses 2, used by 0
+- [module `ikarita-core::pages::names`](pages/names.md) · The path of the page of each part (09a, "The file of each part", D150): the encoding `E` of a name, the encoding `F` of a folder, the path of each role, and the two rules of each segment. · uses 2, used by 0
 - [module `ikarita-core::pages::part_page`](pages/part_page.md) · The page of a part (09c, "The page of a part", D110, D113): the header, the path, the heading and the facts, what it does, the entry points and pages, Uses, Used by, Neighbours and Inside. · uses 6, used by 0
 
 ### Row 2

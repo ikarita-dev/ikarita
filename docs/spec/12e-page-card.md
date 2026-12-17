@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:35:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -60,7 +60,7 @@ after it (600, background `--panel-3`, a 1 px border `--line`, padding 0
 
 ## The head of the card
 
-1. The kind word (as on the box), then one chip for each output.
+1. The sign of the role when it has one and the kind word (as on the box), then one chip for each output.
 2. The label: 700 18px, line height 1.3, letter spacing −0.02em, wrapped
    at any character. In the change view, the label of a removed part has a
    line through it.
@@ -91,9 +91,10 @@ The head has 34 px of space at its right for the button of the size.
 
 The heading is `What it does`. Its content:
 
-- A module, a Go package, a Go module: the text of its doc comment, 13px,
+- A part inside an app, and an app with no output (today a module, a Go
+  package and a Go module): the text of its doc comment, 13px,
   `--soft` (D52).
-- A crate: both texts (D117), each as a block with a small label (12px,
+- An app with an output (today a crate): both texts (D117), each as a block with a small label (12px,
   `--quiet`): `From Cargo.toml`, then the `description` of `Cargo.toml`;
   `From the doc comment`, then the doc comment (D147). A block whose text is null
   is not shown.
@@ -113,12 +114,13 @@ code style, with its line ends; a text between two backticks shows in the
 code style without the backticks. No other markdown is read: a `#`, a `*`
 or a link shows as written.
 
-## Facts (a data store)
+## Facts (a part that is not code)
 
-The heading is `Facts`. One line for each fact of the data store, in the
+The heading is `Facts`. One line for each fact of a data store, an outside
+service or a job, or `None.` in italic when it has no fact, in the
 order of [The parts](/spec/02a-parts.md), as `<word> <value>`, the value
-in the code style, `--soft`, 2 px of padding above and below. A data
-store has no section "What it does": its facts describe it (D52).
+in the code style, `--soft`, 2 px of padding above and below. Such a
+part has no section "What it does": its facts describe it (D52).
 
 ## Tags
 

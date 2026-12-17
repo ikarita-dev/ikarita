@@ -4,9 +4,9 @@
 
 use std::fmt::Write as _;
 
-use ikarita_model::{Kind, Part};
+use ikarita_model::{Form, Part, Role};
 
-use super::words::{kind_word, outputs};
+use super::words::{name, outputs};
 use crate::levels::LevelLine;
 
 /// The most boxes of the picture of a level (D123).
@@ -85,40 +85,39 @@ fn escape_label(text: &str) -> String {
     out
 }
 
-/// The label of a part, in double quotes, escaped.
+/// The label of a part, in double quotes, escaped: its word, its name (a
+/// part inside an app: its label), and its outputs.
 pub(crate) fn label(part: &Part) -> String {
-    let word = kind_word(part.kind);
-    let with_outputs = |text: String| {
-        let outputs = outputs(part);
-        if outputs.is_empty() {
-            text
-        } else {
-            format!("{text} · {outputs}")
-        }
+    let text = match part.role {
+        Role::Inside => part.label.as_str(),
+        _ => name(part),
     };
-    let text = match part.kind {
-        Kind::Crate => with_outputs(format!("{word} {}", super::words::name(part))),
-        Kind::Module => format!("{word} {}", part.label),
-        Kind::GoPackage => with_outputs(format!("{word} {}", part.label)),
-        _ => format!("{word} {}", super::words::name(part)),
-    };
+    let mut text = format!("{} {text}", part.word);
+    let outputs = outputs(part);
+    if !outputs.is_empty() {
+        text.push_str(" · ");
+        text.push_str(&outputs);
+    }
     format!("\"{}\"", escape_label(&text))
 }
 
-/// The open and the close of the shape of a kind (D29, D98).
-const fn shape(kind: Kind) -> (&'static str, &'static str) {
-    match kind {
-        Kind::Crate => ("(", ")"),
-        Kind::Module => ("[", "]"),
-        Kind::GoModule => ("{{", "}}"),
-        Kind::GoPackage => ("[[", "]]"),
-        Kind::D1 | Kind::R2 | Kind::Kv | Kind::Queue | Kind::DurableObject => ("[(", ")]"),
+/// The open and the close of the shape of a role, with its form (D98,
+/// D204, D215).
+const fn shape(role: Role, form: Form) -> (&'static str, &'static str) {
+    match (role, form) {
+        (Role::App, Form::Plain) => ("(", ")"),
+        (Role::App, Form::Cut) => ("{{", "}}"),
+        (Role::Inside, Form::Plain) => ("[", "]"),
+        (Role::Inside, Form::Cut) => ("[[", "]]"),
+        (Role::Data, _) => ("[(", ")]"),
+        (Role::Outside, _) => ("[/", "/]"),
+        (Role::Job, _) => (">", "]"),
     }
 }
 
 /// The line of one box, with its indent.
 fn box_line(item: &PictureBox, indent: &str) -> String {
-    let (open, close) = shape(item.part.kind);
+    let (open, close) = shape(item.part.role, item.part.form);
     let class = match item.class {
         Some(Class::This) => ":::this",
         Some(Class::Outside) => ":::outside",

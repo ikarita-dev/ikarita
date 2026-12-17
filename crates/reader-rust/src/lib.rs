@@ -12,6 +12,7 @@ mod dependencies;
 mod docs;
 mod entries;
 mod guard;
+mod kinds;
 mod lookup;
 mod manifest;
 mod merge;
@@ -30,7 +31,9 @@ pub use entries::not_looked_for_texts;
 
 use std::collections::BTreeSet;
 
-use ikarita_model::{CommandRunner, Facts, NameError, ParseServer, ReaderError, ReaderId, Tree};
+use ikarita_model::{
+    CommandRunner, Facts, NameError, ParseServer, PartKind, ReaderError, ReaderId, Tree,
+};
 
 use crate::child::{Parser, RustServer};
 use crate::dependencies::dependency_facts;
@@ -50,6 +53,10 @@ pub struct RustReader;
 impl ikarita_model::Reader for RustReader {
     fn id(&self) -> ReaderId {
         ReaderId::Rust
+    }
+
+    fn kinds(&self) -> &'static [PartKind] {
+        kinds::KINDS
     }
 
     fn recognises(&self, files: &[String]) -> bool {

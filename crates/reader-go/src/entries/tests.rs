@@ -1,4 +1,4 @@
-use ikarita_model::{Folder, Kind, NotLookedFor, PartFact, Place, StableName};
+use ikarita_model::{Folder, NotLookedFor, PartFact, Place, StableName};
 
 use super::{OVER_A_LIMIT, SYNTAX_ERROR, entries, not_looked_for_texts};
 use crate::modules::Module;
@@ -20,7 +20,7 @@ fn package(folder: &str, imports: &[&str], broken: &[&str], second: &[&str]) -> 
     let folder = Folder::new(folder).expect("folder");
     let mut part = PartFact::new(
         StableName::of_go_package(&folder),
-        Kind::GoPackage,
+        &crate::kinds::GO_PACKAGE,
         ".",
         Place::file("x.go"),
     );

@@ -7,11 +7,13 @@ use std::collections::HashSet;
 
 use serde::{Deserialize, Deserializer, Serialize};
 
+use crate::kind::Kind;
 use crate::stable_name::StableName;
-use crate::values::{FactKind, FactName, Interface, Kind, Output};
+use crate::values::{FactKind, FactName, Form, Interface, Output, Role};
 
-/// The value of `format` in v0 (02c).
-pub const FORMAT: u32 = 1;
+/// The value of `format` (02c). Format 2 has the role, the form and the
+/// word of each part (D204, D214).
+pub const FORMAT: u32 = 2;
 
 /// Reads a value that can be null, but refuses a missing key: each key of
 /// the map data is always present (02c).
@@ -39,6 +41,9 @@ pub struct Map {
 pub struct Part {
     pub name: StableName,
     pub kind: Kind,
+    pub role: Role,
+    pub form: Form,
+    pub word: String,
     pub label: String,
     #[serde(deserialize_with = "required")]
     pub parent: Option<StableName>,
@@ -73,7 +78,7 @@ pub struct Span {
     pub last_line: u32,
 }
 
-/// One fact of a data store (02a, D52). The order is by name in the order
+/// One fact of a part that is not code (02a, D52). The order is by name in the order
 /// of the table of 02a, then by value.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]

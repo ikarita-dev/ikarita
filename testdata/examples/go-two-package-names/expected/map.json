@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "go-module:.",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "example.com/zoo",
       "parent": null,
       "outputs": [],
@@ -24,6 +27,9 @@
     {
       "name": "go-package:animals",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "animals",
       "parent": "go-module:.",
       "outputs": [
@@ -58,6 +64,9 @@
     {
       "name": "go-package:food",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "food",
       "parent": "go-module:.",
       "outputs": [
@@ -91,6 +100,9 @@
     {
       "name": "go-package:keepers",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "keepers",
       "parent": "go-module:.",
       "outputs": [

@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "go-module:.",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "example.com/cobracmds",
       "parent": null,
       "outputs": [],
@@ -24,6 +27,9 @@
     {
       "name": "go-package:cmd/shop",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "cmd/shop",
       "parent": "go-module:.",
       "outputs": [
@@ -79,6 +85,9 @@
     {
       "name": "go-package:cmd/tools",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "cmd/tools",
       "parent": "go-module:.",
       "outputs": [
@@ -160,6 +169,9 @@
     {
       "name": "go-package:internal/report",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "internal/report",
       "parent": "go-module:.",
       "outputs": [

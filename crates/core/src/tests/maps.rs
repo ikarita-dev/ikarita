@@ -2,25 +2,19 @@
 //! and the map of `example-shop` (03f) as far as these tests need it.
 
 use ikarita_model::{
-    Description, FactKind, Found, Kind, Map, NotLookedFor, Part, Place, Relation, StableName,
+    Description, FactKind, Found, Map, NotLookedFor, Part, PartKind, Place, Relation, StableName,
 };
 
+use super::kinds::{self, CRATE, GO_PACKAGE, map_part};
 use super::name;
 
 /// The kind of a stable name, from its prefix.
-fn kind_of(stable_name: &str) -> Kind {
+fn kind_of(stable_name: &str) -> &'static PartKind {
     let prefix = stable_name.split(':').next().unwrap_or_default();
-    match prefix {
-        "crate" => Kind::Crate,
-        "module" => Kind::Module,
-        "go-module" => Kind::GoModule,
-        "go-package" => Kind::GoPackage,
-        "d1" => Kind::D1,
-        "r2" => Kind::R2,
-        "kv" => Kind::Kv,
-        "queue" => Kind::Queue,
-        _ => Kind::DurableObject,
-    }
+    kinds::KINDS
+        .iter()
+        .find(|kind| kind.value == prefix)
+        .expect("a kind of the tests")
 }
 
 /// A description with one doc comment.
@@ -62,33 +56,19 @@ impl MapMaker {
     pub(crate) fn part(mut self, stable_name: &str, parent: Option<&str>) -> Self {
         let kind = kind_of(stable_name);
         let label = stable_name.rsplit([':', '/']).next().unwrap_or(stable_name);
-        self.map.parts.push(Part {
-            name: name(stable_name),
-            kind,
-            label: label.to_owned(),
-            parent: parent.map(name),
-            outputs: if matches!(kind, Kind::Crate | Kind::GoPackage) {
-                vec![ikarita_model::Output::Library]
-            } else {
-                Vec::new()
-            },
-            description: if kind.is_data_store() {
-                None
-            } else {
-                described(&format!("The part {label}."))
-            },
-            facts: Vec::new(),
-            tags: Vec::new(),
-            entry_points: Vec::new(),
-            pages: Vec::new(),
-            code: if kind.is_data_store() {
-                Place::line("wrangler.toml", 1)
-            } else {
-                Place::file(&format!("{label}.rs"))
-            },
-            span: None,
-            files: Vec::new(),
-        });
+        let code = if kind.role.is_code() {
+            Place::file(&format!("{label}.rs"))
+        } else {
+            Place::line("wrangler.toml", 1)
+        };
+        let mut part = map_part(stable_name, kind, label, parent, code);
+        if [CRATE, GO_PACKAGE].contains(kind) {
+            part.outputs = vec![ikarita_model::Output::Library];
+        }
+        if kind.role.is_code() {
+            part.description = described(&format!("The part {label}."));
+        }
+        self.map.parts.push(part);
         self
     }
 

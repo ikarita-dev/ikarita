@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:core",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "core",
       "parent": null,
       "outputs": [
@@ -38,6 +41,9 @@
     {
       "name": "crate:tool-1",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "tool-1",
       "parent": null,
       "outputs": [
@@ -72,6 +78,9 @@
     {
       "name": "crate:tool-2",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "tool-2",
       "parent": null,
       "outputs": [
@@ -106,6 +115,9 @@
     {
       "name": "crate:tool-3",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "tool-3",
       "parent": null,
       "outputs": [
@@ -140,6 +152,9 @@
     {
       "name": "crate:tool-4",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "tool-4",
       "parent": null,
       "outputs": [
@@ -174,6 +189,9 @@
     {
       "name": "crate:tool-5",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "tool-5",
       "parent": null,
       "outputs": [
@@ -208,6 +226,9 @@
     {
       "name": "crate:tool-6",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "tool-6",
       "parent": null,
       "outputs": [
@@ -242,6 +263,9 @@
     {
       "name": "module:core::alpha",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "alpha",
       "parent": "crate:core",
       "outputs": [],
@@ -273,6 +297,9 @@
     {
       "name": "module:core::beta",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "beta",
       "parent": "crate:core",
       "outputs": [],

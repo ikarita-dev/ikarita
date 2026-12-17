@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "durable-object:Cart@workers/admin",
       "kind": "durable-object",
+      "role": "data",
+      "form": "plain",
+      "word": "Durable Object",
       "label": "Cart",
       "parent": null,
       "outputs": [],
@@ -43,6 +46,9 @@
     {
       "name": "durable-object:Cart@workers/cart",
       "kind": "durable-object",
+      "role": "data",
+      "form": "plain",
+      "word": "Durable Object",
       "label": "Cart",
       "parent": null,
       "outputs": [],
@@ -94,6 +100,9 @@
     {
       "name": "durable-object:Invoice",
       "kind": "durable-object",
+      "role": "data",
+      "form": "plain",
+      "word": "Durable Object",
       "label": "Invoice",
       "parent": null,
       "outputs": [],
@@ -133,6 +142,9 @@
     {
       "name": "durable-object:Session",
       "kind": "durable-object",
+      "role": "data",
+      "form": "plain",
+      "word": "Durable Object",
       "label": "Session",
       "parent": null,
       "outputs": [],

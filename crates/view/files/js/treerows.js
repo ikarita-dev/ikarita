@@ -8,37 +8,45 @@
 // name starts with `dir:` (02d).
 const FOLDER_KEY = 'dir:';
 
-// The source folder of the root crate, and the folders of the packages of
-// a root Go module, are open at the start when level 1 has at most this
+// The source folder of the root app, and the folders inside a root app,
+// are open at the start when level 1 has at most this
 // many code parts (12d, "Expanded rows").
 const FEW_PARTS = 5;
 
 // The names of the folders of a path of a file.
 const folderOf = (file) => file.split('/').slice(0, -1);
 
-// The folder of a code part of level 1, as a list of names (empty: the
-// root folder). A Go module: the folder of its `go.mod`. A crate: the
-// folder above the last `src` folder of its root file, else the folder of
-// its root file (a root file at another path, 04a).
+// True when the stable name of a part is the folder of its code (`.` for
+// the root folder): a part that is a folder, as a Go module or a Go
+// package, and not a part with a name of its own, as a crate (02d).
+function isFolderPart(part) {
+  const key = part.name.slice(part.name.indexOf(':') + 1);
+  return key === (folderOf(part.code.path).join('/') || '.');
+}
+
+// The folder of an app, as a list of names (empty: the root folder): the
+// folder that its stable name gives, else the folder above the last `src`
+// folder of its code, else the folder of its code (a root file at another
+// path, 04a).
 function partFolder(part) {
   const folder = folderOf(part.code.path);
-  if (part.kind !== 'crate') return folder;
+  if (isFolderPart(part)) return folder;
   const src = folder.lastIndexOf('src');
   return src === -1 ? folder : folder.slice(0, src);
 }
 
 // The order of the rows under one row: the rows with rows inside, then the
-// rows with nothing inside, then the data stores; each group by name in
+// rows with nothing inside, then the parts that are not code; each group by name in
 // byte order, then by key.
 function rowOrder(a, b) {
-  const group = (node) => (node.part && isDataStore(node.part) ? 2 : (node.children.length > 0 ? 0 : 1));
+  const group = (node) => (node.part && !isCode(node.part) ? 2 : (node.children.length > 0 ? 0 : 1));
   return (group(a) - group(b)) || codeOrder(a.label, b.label) || codeOrder(a.key, b.key);
 }
 
 // The rows of the tree for these parts (the parts of one view). Gives
 // { nodes, opened }: `nodes` by key, each { key, type ('repository',
 // 'folder' or 'part'), part, source (the row of the source folder of the
-// root crate), label, title, path, parent, children, carries (the row of
+// root app), label, title, path, parent, children, carries (the row of
 // the repository: the part of the root folder that has no row of its
 // own) }; `opened`: the rows that are open at the start, in tree order.
 function treeModel(repository, parts) {
@@ -50,7 +58,7 @@ function treeModel(repository, parts) {
   };
   const top = add('', { type: 'repository', label: repository, path: '' });
   const byName = new Map(parts.map((item) => [item.name, item]));
-  const code = parts.filter((item) => item.parent === null && !isDataStore(item));
+  const code = parts.filter((item) => item.parent === null && isCode(item));
   const roots = code.filter((item) => partFolder(item).length === 0);
   // The part of the root folder is one row with the repository, when it
   // is the only one (D167).
@@ -69,8 +77,8 @@ function treeModel(repository, parts) {
 
   if (root) {
     const file = folderOf(root.code.path);
-    if (root.kind === 'crate' && file.length > 0 && hasInside(root.name)) {
-      add(root.name, { part: root, source: true, parent: '', label: `${file[0]}/`, path: file[0], title: `crate ${root.label}: its code is in ${file[0]}/` });
+    if (file.length > 0 && hasInside(root.name)) {
+      add(root.name, { part: root, source: true, parent: '', label: `${file[0]}/`, path: file[0], title: `${root.word} ${root.label}: its code is in ${file[0]}/` });
       own(file[0], root.name);
     } else {
       top.carries = root.name;
@@ -86,22 +94,22 @@ function treeModel(repository, parts) {
   }
   for (const item of parts) {
     if (item.parent === null) {
-      if (isDataStore(item)) add(item.name, { part: item, parent: '' });
+      if (!isCode(item)) add(item.name, { part: item, parent: '' });
       continue;
     }
-    const module = byName.get(item.parent);
-    if (item.kind !== 'go-package' || !module || module.parent !== null || (roots.length > 1 && roots.includes(module))) {
+    const app = byName.get(item.parent);
+    if (!isFolderPart(item) || !app || app.parent !== null || (roots.length > 1 && roots.includes(app))) {
       add(item.name, { part: item });
       under.push([item.name, item.parent]);
       continue;
     }
-    const base = partFolder(module);
+    const base = partFolder(app);
     const folder = folderOf(item.code.path);
     add(item.name, { part: item, path: folder.join('/') });
-    if (folder.length === base.length) under.push([item.name, module.name]);
+    if (folder.length === base.length) under.push([item.name, app.name]);
     else {
       own(folder.join('/'), item.name);
-      placed.push([item.name, folder, base.length, module.name]);
+      placed.push([item.name, folder, base.length, app.name]);
     }
   }
   const rowOf = (name) => (nodes.has(name) ? name : '');
@@ -144,13 +152,12 @@ function treeModel(repository, parts) {
 
   for (const node of nodes.values()) {
     if (node.type !== 'part' || node.source) continue;
-    node.title = `${kindWord(node.part)} ${node.part.label}`;
+    node.title = partName(node.part);
     node.label = node.part.label;
-    // The name of a Go module or a Go package does not repeat the folder
-    // of the row above it (D167).
+    // The name of a part that is a folder does not repeat the folder of the
+    // row above it (D167).
     const parentPath = nodes.get(node.parent).path;
-    const go = node.part.kind === 'go-module' || node.part.kind === 'go-package';
-    if (go && node.path !== null && parentPath !== null && node.path !== parentPath
+    if (isCode(node.part) && isFolderPart(node.part) && node.path !== null && parentPath !== null && node.path !== parentPath
       && (parentPath === '' || node.path.startsWith(`${parentPath}/`))) {
       node.label = parentPath === '' ? node.path : node.path.slice(parentPath.length + 1);
     }
@@ -158,13 +165,13 @@ function treeModel(repository, parts) {
   for (const node of nodes.values()) node.children.sort((a, b) => rowOrder(nodes.get(a), nodes.get(b)));
 
   // Open at the start: each folder row that is not inside a part; the
-  // folders inside the root Go module and the source folder of the root
-  // crate only when level 1 has few code parts (12d).
+  // folders inside the root app and its source folder only when level 1
+  // has few code parts (12d).
   const few = code.length <= FEW_PARTS;
   const opened = [];
   const walk = (key, free) => {
     const node = nodes.get(key);
-    const leads = (inner) => inner.part && inner.part.parent === null && !isDataStore(inner.part) && !inner.source;
+    const leads = (inner) => inner.part && inner.part.parent === null && isCode(inner.part) && !inner.source;
     const holdsTop = (inner) => leads(inner) || inner.children.some((child) => holdsTop(nodes.get(child)));
     if (free && node.type === 'folder' && (few || holdsTop(node))) opened.push(key);
     if (node.source && few) opened.push(key);

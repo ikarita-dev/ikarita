@@ -1,6 +1,6 @@
-//! The machine values, their order and the tree of kinds (02a, 02b, 03a).
+//! The machine values, their order and the tree of roles (02a, 02b, 03a).
 
-use super::{FactKind, FactName, Interface, Kind, Output, ReaderId, StoreKind};
+use super::{FactKind, FactName, Form, Interface, Output, ReaderId, Role, StoreKind};
 
 fn texts<T: Copy>(all: &[T], text: fn(T) -> &'static str) -> Vec<&'static str> {
     all.iter().map(|value| text(*value)).collect()
@@ -9,18 +9,13 @@ fn texts<T: Copy>(all: &[T], text: fn(T) -> &'static str) -> Vec<&'static str> {
 #[test]
 fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
     assert_eq!(
-        texts(Kind::ALL, Kind::as_str),
-        [
-            "crate",
-            "module",
-            "go-module",
-            "go-package",
-            "d1",
-            "r2",
-            "kv",
-            "queue",
-            "durable-object"
-        ]
+        texts(Role::ALL, Role::as_str),
+        ["app", "inside", "data", "outside", "job"]
+    );
+    assert_eq!(texts(Form::ALL, Form::as_str), ["plain", "cut"]);
+    assert_eq!(
+        texts(StoreKind::ALL, StoreKind::as_str),
+        ["d1", "r2", "kv", "queue", "durable-object"]
     );
     assert_eq!(
         texts(Output::ALL, Output::as_str),
@@ -35,6 +30,8 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
         [
             "cargo-dependency",
             "go-import",
+            "package-dependency",
+            "import",
             "binding",
             "use-line",
             "path"
@@ -65,7 +62,7 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
 
 #[test]
 fn the_derived_order_is_the_order_of_the_spec() {
-    assert!(Kind::ALL.windows(2).all(|pair| pair[0] < pair[1]));
+    assert!(Role::ALL.windows(2).all(|pair| pair[0] < pair[1]));
     assert!(Output::ALL.windows(2).all(|pair| pair[0] < pair[1]));
     assert!(Interface::ALL.windows(2).all(|pair| pair[0] < pair[1]));
     assert!(FactKind::ALL.windows(2).all(|pair| pair[0] < pair[1]));
@@ -74,74 +71,52 @@ fn the_derived_order_is_the_order_of_the_spec() {
 
 #[test]
 fn each_text_is_read_back_and_an_unknown_text_is_refused() {
-    for kind in Kind::ALL {
-        assert_eq!(Kind::from_text(kind.as_str()), Some(*kind));
-        let json = serde_json::to_string(kind).expect("written");
-        assert_eq!(json, format!("\"{kind}\""));
-        assert_eq!(serde_json::from_str::<Kind>(&json).expect("read"), *kind);
+    for role in Role::ALL {
+        assert_eq!(Role::from_text(role.as_str()), Some(*role));
+        let json = serde_json::to_string(role).expect("written");
+        assert_eq!(json, format!("\"{role}\""));
+        assert_eq!(serde_json::from_str::<Role>(&json).expect("read"), *role);
     }
-    assert_eq!(Kind::from_text("Crate"), None);
-    assert!(serde_json::from_str::<Kind>("\"package\"").is_err());
-}
-
-#[test]
-fn the_data_stores_are_the_five_last_kinds() {
-    let stores: Vec<Kind> = Kind::ALL
-        .iter()
-        .copied()
-        .filter(|kind| kind.is_data_store())
-        .collect();
-    let from_store: Vec<Kind> = StoreKind::ALL.iter().copied().map(Kind::from).collect();
-    assert_eq!(stores, from_store);
-    for store in StoreKind::ALL {
-        assert_eq!(Kind::from(*store).store_kind(), Some(*store));
-        assert_eq!(Kind::from(*store).as_str(), store.as_str());
-    }
+    assert_eq!(Role::from_text("App"), None);
+    assert!(serde_json::from_str::<Role>("\"library\"").is_err());
 }
 
 #[test]
 fn the_tree_of_parts() {
-    let containers: Vec<(Kind, Kind)> = Kind::ALL
+    let containers: Vec<(Role, Role)> = Role::ALL
         .iter()
-        .flat_map(|parent| Kind::ALL.iter().map(move |child| (*parent, *child)))
+        .flat_map(|parent| Role::ALL.iter().map(move |child| (*parent, *child)))
         .filter(|(parent, child)| parent.can_contain(*child))
         .collect();
     assert_eq!(
         containers,
-        [
-            (Kind::Crate, Kind::Module),
-            (Kind::Module, Kind::Module),
-            (Kind::GoModule, Kind::GoPackage)
-        ]
+        [(Role::App, Role::Inside), (Role::Inside, Role::Inside)]
     );
-    let level_one: Vec<Kind> = Kind::ALL
+    let select = |keep: fn(Role) -> bool| -> Vec<Role> {
+        Role::ALL.iter().copied().filter(|r| keep(*r)).collect()
+    };
+    assert_eq!(
+        select(Role::is_level_one),
+        [Role::App, Role::Data, Role::Outside, Role::Job]
+    );
+    assert_eq!(select(Role::is_code), [Role::App, Role::Inside]);
+}
+
+#[test]
+fn only_a_dependency_in_a_manifest_runs_the_code_of_the_used_app() {
+    let dependencies: Vec<FactKind> = FactKind::ALL
         .iter()
         .copied()
-        .filter(|kind| kind.is_level_one())
+        .filter(|fact| fact.is_dependency())
         .collect();
     assert_eq!(
-        level_one,
-        [
-            Kind::Crate,
-            Kind::GoModule,
-            Kind::D1,
-            Kind::R2,
-            Kind::Kv,
-            Kind::Queue,
-            Kind::DurableObject
-        ]
+        dependencies,
+        [FactKind::CargoDependency, FactKind::PackageDependency]
     );
 }
 
 #[test]
-fn each_kind_belongs_to_one_reader() {
-    assert_eq!(Kind::Module.reader(), ReaderId::Rust);
-    assert_eq!(Kind::GoPackage.reader(), ReaderId::Go);
-    assert_eq!(Kind::DurableObject.reader(), ReaderId::Wrangler);
-}
-
-#[test]
-fn only_cargo_go_import_and_binding_are_exact() {
+fn a_manifest_an_import_and_a_binding_are_exact() {
     let exact: Vec<FactKind> = FactKind::ALL
         .iter()
         .copied()
@@ -152,6 +127,8 @@ fn only_cargo_go_import_and_binding_are_exact() {
         [
             FactKind::CargoDependency,
             FactKind::GoImport,
+            FactKind::PackageDependency,
+            FactKind::Import,
             FactKind::Binding
         ]
     );

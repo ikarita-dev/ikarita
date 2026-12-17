@@ -1,14 +1,14 @@
 //! The map data in a snapshot (14a, "The map data in the snapshot"; D162):
 //! the map data of 02c, in its key order, without the keys that the page
-//! never reads: `span` and `files` of a part, `place` and `lastLine` of a
+//! never reads: `kind`, `span` and `files` of a part, `place` and `lastLine` of a
 //! text of a description, and `pattern` of an entry point and of a page.
 //! `now` and the removed parts of the change data have this form.
 
 use serde::Serialize;
 
 use ikarita_model::{
-    Description, EntryPoint, Fact, Interface, Kind, Map, NotLookedFor, Output, Page, Part, Place,
-    Relation, StableName, Text,
+    Description, EntryPoint, Fact, Form, Interface, Map, NotLookedFor, Output, Page, Part, Place,
+    Relation, Role, StableName, Text,
 };
 
 /// `Map` without the keys that the page never reads.
@@ -34,12 +34,14 @@ impl<'a> MapData<'a> {
     }
 }
 
-/// `Part` without `span` and `files`.
+/// `Part` without `kind`, `span` and `files`.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PartData<'a> {
     name: &'a StableName,
-    kind: &'a Kind,
+    role: Role,
+    form: Form,
+    word: &'a str,
     label: &'a str,
     parent: Option<&'a StableName>,
     outputs: &'a [Output],
@@ -57,7 +59,9 @@ impl<'a> PartData<'a> {
     pub fn of(part: &'a Part) -> Self {
         PartData {
             name: &part.name,
-            kind: &part.kind,
+            role: part.role,
+            form: part.form,
+            word: &part.word,
             label: &part.label,
             parent: part.parent.as_ref(),
             outputs: &part.outputs,

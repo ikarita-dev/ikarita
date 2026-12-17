@@ -154,6 +154,9 @@
     {
       "name": "crate:legacy",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "legacy",
       "parent": null,
       "outputs": [
@@ -188,6 +191,9 @@
     {
       "name": "kv:SESSIONS",
       "kind": "kv",
+      "role": "data",
+      "form": "plain",
+      "word": "KV namespace",
       "label": "SESSIONS",
       "parent": null,
       "outputs": [],
@@ -219,6 +225,9 @@
     {
       "name": "module:legacy::export",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "export",
       "parent": "crate:legacy",
       "outputs": [],

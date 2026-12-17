@@ -36,7 +36,7 @@ None.
 - [module `ikarita::setup::manager`](manager.md) · approximate · `use` line, path in the code · [`src/setup/probe.rs:15`](../../../../../src/setup/probe.rs#L15)
 - [module `ikarita::setup::shared`](shared.md) · approximate · `use` line · [`src/setup/probe.rs:16`](../../../../../src/setup/probe.rs#L16)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Used by
 

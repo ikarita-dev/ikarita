@@ -26,7 +26,8 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/parts.rs:7`](../../../../crates/reader-wrangler/src/parts.rs#L7)
 - [module `ikarita-reader-wrangler::entry`](entry.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/parts.rs:11`](../../../../crates/reader-wrangler/src/parts.rs#L11)
 - [module `ikarita-reader-wrangler::files`](files.md) · approximate · `use` line · [`crates/reader-wrangler/src/parts.rs:12`](../../../../crates/reader-wrangler/src/parts.rs#L12)
-- [module `ikarita-reader-wrangler::stores`](stores.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/parts.rs:13`](../../../../crates/reader-wrangler/src/parts.rs#L13)
+- [module `ikarita-reader-wrangler::kinds`](kinds.md) · approximate · `use` line · [`crates/reader-wrangler/src/parts.rs:13`](../../../../crates/reader-wrangler/src/parts.rs#L13)
+- [module `ikarita-reader-wrangler::stores`](stores.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/parts.rs:14`](../../../../crates/reader-wrangler/src/parts.rs#L14)
 
 ## Used by
 
@@ -39,11 +40,13 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_wrangler__entry["module entry"]
   crate__ikarita_reader_wrangler__files["module files"]
+  crate__ikarita_reader_wrangler__kinds["module kinds"]
   crate__ikarita_reader_wrangler__parts["module parts"]:::this
   crate__ikarita_reader_wrangler__stores["module stores"]
   crate__ikarita_reader_wrangler__parts -.-> crate__ikarita_model
   crate__ikarita_reader_wrangler__parts -.-> crate__ikarita_reader_wrangler__entry
   crate__ikarita_reader_wrangler__parts -.-> crate__ikarita_reader_wrangler__files
+  crate__ikarita_reader_wrangler__parts -.-> crate__ikarita_reader_wrangler__kinds
   crate__ikarita_reader_wrangler__parts -.-> crate__ikarita_reader_wrangler__stores
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

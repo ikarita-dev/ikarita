@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the words"
 description: "Gives each word that the spec uses for the things on the map and for the things that a developer installs, with its exact meaning, the words to avoid, and the other words that one spec file defines."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file gives the words of the spec. Each spec file uses these words
@@ -22,7 +22,8 @@ a "Mermaid node", a CSS property, a field name of the map data.
 | --- | --- | --- |
 | Map | The picture of one repository that ikarita draws from the code. | diagram (a diagram is one drawing of the map), architecture document |
 | Part | One box on the map. A part can contain other parts. | component, node, element, block |
-| Kind | What sort of thing a part is. The box shows the word of its language: crate, module, Go module, Go package, or the type of a data store. | type, category, level name |
+| Role | What a part is for, the same in each language: an app, a part inside an app, data, an outside service or a job. The core and the views know only the role of a part. A library is an app too. | type, category, layer |
+| Kind | What sort of thing a part is in its language. The box shows its word: crate, module, Go module, Go package, or the type of a data store. | type, category, level name |
 | Open | To go from a part to the parts inside it. | zoom, drill down, expand |
 | Stable name | The permanent name of a part, made from its kind and its path in the code. Two points in time show the same part when the stable name is the same. | id, key, identifier |
 | Output | What a crate or a Go package produces: a library, a binary, a Worker or a desktop app. | target, artefact, role |
@@ -107,6 +108,7 @@ with that meaning:
 | Decision | Where in this file |
 | --- | --- |
 | D32 | The words (part, kind) |
+| D204 | The words (role) |
 | D30, D62 | The introduction (the name of the product) |
 
 # Related

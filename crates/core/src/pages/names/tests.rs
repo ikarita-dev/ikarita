@@ -1,26 +1,13 @@
 use std::collections::HashMap;
 
-use ikarita_model::{Kind, Part, Place, StableName};
+use ikarita_model::{Part, PartKind, Place, StableName};
 
 use super::{PagePaths, encode, encode_folder};
+use crate::tests::kinds::{CRATE, D1, DURABLE_OBJECT, GO_MODULE, GO_PACKAGE, KV, MODULE, map_part};
 
 /// A part with its kind, label and parent.
-fn part(name: &str, kind: Kind, label: &str, parent: Option<&str>) -> Part {
-    Part {
-        name: StableName::from_text(name),
-        kind,
-        label: label.to_owned(),
-        parent: parent.map(StableName::from_text),
-        outputs: Vec::new(),
-        description: None,
-        facts: Vec::new(),
-        tags: Vec::new(),
-        entry_points: Vec::new(),
-        pages: Vec::new(),
-        code: Place::file("a.rs"),
-        span: None,
-        files: Vec::new(),
-    }
+fn part(name: &str, kind: &PartKind, label: &str, parent: Option<&str>) -> Part {
+    map_part(name, kind, label, parent, Place::file("a.rs"))
 }
 
 /// The paths of the pages of the parts.
@@ -63,92 +50,92 @@ fn the_paths_of_09e() {
     let long = "x".repeat(120);
     let long_name = format!("module:shop-api::{long}");
     let parts = vec![
-        part("crate:shop-api", Kind::Crate, "shop-api", None),
+        part("crate:shop-api", &CRATE, "shop-api", None),
         part(
             "module:shop-api::routes",
-            Kind::Module,
+            &MODULE,
             "routes",
             Some("crate:shop-api"),
         ),
         part(
             "module:shop-api::routes::orders",
-            Kind::Module,
+            &MODULE,
             "orders",
             Some("module:shop-api::routes"),
         ),
-        part("crate:xtask@tools/release", Kind::Crate, "xtask", None),
+        part("crate:xtask@tools/release", &CRATE, "xtask", None),
         part(
             "module:xtask@tools/release::cli",
-            Kind::Module,
+            &MODULE,
             "cli",
             Some("crate:xtask@tools/release"),
         ),
-        part("crate:xtask@.", Kind::Crate, "xtask", None),
-        part("crate:shop-cli", Kind::Crate, "shop-cli", None),
+        part("crate:xtask@.", &CRATE, "xtask", None),
+        part("crate:shop-cli", &CRATE, "shop-cli", None),
         part(
             "module:shop-cli~shop-migrate::plan",
-            Kind::Module,
+            &MODULE,
             "plan",
             Some("crate:shop-cli"),
         ),
         part(
             "module:shop-api::Cart",
-            Kind::Module,
+            &MODULE,
             "Cart",
             Some("crate:shop-api"),
         ),
         part(
             "module:shop-api::cart",
-            Kind::Module,
+            &MODULE,
             "cart",
             Some("crate:shop-api"),
         ),
         part(
             "module:shop-api::con",
-            Kind::Module,
+            &MODULE,
             "con",
             Some("crate:shop-api"),
         ),
         part(
             "module:shop-api::café",
-            Kind::Module,
+            &MODULE,
             "café",
             Some("crate:shop-api"),
         ),
-        part(&long_name, Kind::Module, &long, Some("crate:shop-api")),
-        part("go-module:tools/sync", Kind::GoModule, "tools/sync", None),
-        part("go-module:tools-sync", Kind::GoModule, "tools-sync", None),
-        part("go-module:.", Kind::GoModule, "example.com/names", None),
+        part(&long_name, &MODULE, &long, Some("crate:shop-api")),
+        part("go-module:tools/sync", &GO_MODULE, "tools/sync", None),
+        part("go-module:tools-sync", &GO_MODULE, "tools-sync", None),
+        part("go-module:.", &GO_MODULE, "example.com/names", None),
         part(
             "go-package:tools/sync/internal/supplier",
-            Kind::GoPackage,
+            &GO_PACKAGE,
             "internal/supplier",
             Some("go-module:tools/sync"),
         ),
         part(
             "go-package:tools/sync",
-            Kind::GoPackage,
+            &GO_PACKAGE,
             ".",
             Some("go-module:tools/sync"),
         ),
         part(
             "go-package:tools/sync/cmd/shop-sync",
-            Kind::GoPackage,
+            &GO_PACKAGE,
             "cmd/shop-sync",
             Some("go-module:tools/sync"),
         ),
         part(
             "go-package:api.v2",
-            Kind::GoPackage,
+            &GO_PACKAGE,
             "api.v2",
             Some("go-module:."),
         ),
-        part("d1:shop-production", Kind::D1, "shop-production", None),
-        part("kv:CACHE", Kind::Kv, "CACHE", None),
-        part("kv:CACHE@workers/a", Kind::Kv, "CACHE", None),
+        part("d1:shop-production", &D1, "shop-production", None),
+        part("kv:CACHE", &KV, "CACHE", None),
+        part("kv:CACHE@workers/a", &KV, "CACHE", None),
         part(
             "durable-object:Cart@shop-api",
-            Kind::DurableObject,
+            &DURABLE_OBJECT,
             "Cart",
             None,
         ),
@@ -207,7 +194,7 @@ fn the_paths_of_09e() {
 
 #[test]
 fn each_reserved_name_is_escaped() {
-    let mut parts = vec![part("crate:a", Kind::Crate, "a", None)];
+    let mut parts = vec![part("crate:a", &CRATE, "a", None)];
     let names: Vec<String> = ["con", "prn", "aux", "nul"]
         .iter()
         .map(|name| (*name).to_owned())
@@ -216,18 +203,13 @@ fn each_reserved_name_is_escaped() {
     for name in &names {
         parts.push(part(
             &format!("module:a::{name}"),
-            Kind::Module,
+            &MODULE,
             name,
             Some("crate:a"),
         ));
     }
-    parts.push(part(
-        "module:a::cons",
-        Kind::Module,
-        "cons",
-        Some("crate:a"),
-    ));
-    parts.push(part("module:a::com", Kind::Module, "com", Some("crate:a")));
+    parts.push(part("module:a::cons", &MODULE, "cons", Some("crate:a")));
+    parts.push(part("module:a::com", &MODULE, "com", Some("crate:a")));
     let all = paths(&parts);
     for (stable_name, path) in &all[1..=names.len()] {
         let name = stable_name.rsplit("::").next().unwrap_or_default();
@@ -243,10 +225,10 @@ fn a_long_segment_never_ends_inside_an_escape() {
     // 79 letters, then `é`: the escape `~c3` would start at byte 79.
     let label = format!("{}é{}", "x".repeat(79), "y".repeat(30));
     let one = vec![
-        part("crate:a", Kind::Crate, "a", None),
+        part("crate:a", &CRATE, "a", None),
         part(
             &format!("module:a::{label}"),
-            Kind::Module,
+            &MODULE,
             &label,
             Some("crate:a"),
         ),
@@ -258,10 +240,10 @@ fn a_long_segment_never_ends_inside_an_escape() {
     // 78 letters, then `é`: `~c` would end the first 80 bytes.
     let label = format!("{}é{}", "x".repeat(78), "y".repeat(30));
     let two = vec![
-        part("crate:a", Kind::Crate, "a", None),
+        part("crate:a", &CRATE, "a", None),
         part(
             &format!("module:a::{label}"),
-            Kind::Module,
+            &MODULE,
             &label,
             Some("crate:a"),
         ),
@@ -277,16 +259,16 @@ fn a_long_segment_never_ends_inside_an_escape() {
 fn the_modules_inside_a_long_module_are_in_its_folder() {
     let long = "x".repeat(120);
     let parts = vec![
-        part("crate:a", Kind::Crate, "a", None),
+        part("crate:a", &CRATE, "a", None),
         part(
             &format!("module:a::{long}"),
-            Kind::Module,
+            &MODULE,
             &long,
             Some("crate:a"),
         ),
         part(
             &format!("module:a::{long}::b"),
-            Kind::Module,
+            &MODULE,
             "b",
             Some(&format!("module:a::{long}")),
         ),
@@ -301,25 +283,26 @@ fn the_modules_inside_a_long_module_are_in_its_folder() {
 #[test]
 fn index_and_log_are_escaped() {
     let parts = vec![
-        part("crate:a", Kind::Crate, "a", None),
-        part("module:a::index", Kind::Module, "index", Some("crate:a")),
-        part("module:a::log", Kind::Module, "log", Some("crate:a")),
-        part("module:a::Index", Kind::Module, "Index", Some("crate:a")),
-        part("module:a::LOG", Kind::Module, "LOG", Some("crate:a")),
+        part("crate:a", &CRATE, "a", None),
+        part("module:a::index", &MODULE, "index", Some("crate:a")),
+        part("module:a::log", &MODULE, "log", Some("crate:a")),
+        part("module:a::Index", &MODULE, "Index", Some("crate:a")),
+        part("module:a::LOG", &MODULE, "LOG", Some("crate:a")),
         part(
             "module:a::index::log",
-            Kind::Module,
+            &MODULE,
             "log",
             Some("module:a::index"),
         ),
+        part("module:a::indexes", &MODULE, "indexes", Some("crate:a")),
+        part("crate:index", &CRATE, "index", None),
+        part("go-module:log", &GO_MODULE, "log", None),
         part(
-            "module:a::indexes",
-            Kind::Module,
-            "indexes",
-            Some("crate:a"),
+            "go-package:log/log",
+            &GO_PACKAGE,
+            "log",
+            Some("go-module:log"),
         ),
-        part("crate:index", Kind::Crate, "index", None),
-        part("go-package:log", Kind::GoPackage, "log", None),
     ];
     let expected = [
         ("crate:a", "crate/a.md"),
@@ -331,8 +314,8 @@ fn index_and_log_are_escaped() {
         ("module:a::index::log", "crate/a/~69ndex/~6cog.md"),
         ("module:a::indexes", "crate/a/indexes.md"),
         ("crate:index", "crate/~69ndex.md"),
-        // With no parent: the folder of its Go module, then its label (F).
-        ("go-package:log", "go-module/~6cog/~6cog.md"),
+        ("go-module:log", "go-module/~6cog.md"),
+        ("go-package:log/log", "go-module/~6cog/~6cog.md"),
     ];
     let expected: Vec<(String, String)> = expected
         .iter()
@@ -340,3 +323,5 @@ fn index_and_log_are_escaped() {
         .collect();
     assert_eq!(paths(&parts), expected);
 }
+
+mod later_reader;

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the join by a shared name"
 description: "Specifies how the core joins a binding name that a reader gives in the code to the data stores that carry that name: the candidates, the top parts that run the code, the Wrangler folders, the scope, the relations, and the examples."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file specifies the third step of the core of
@@ -35,7 +35,8 @@ binding names of each data store.
 - A folder F is **at or above** a folder G when F is G, or F is `.`, or G
   starts with F followed by `/`.
 - The **Cargo graph** is the set of `UsesFact`s with the fact
-  `cargo-dependency`. Each goes from a crate to a crate.
+  `cargo-dependency`. Each goes from a crate to a crate. The fact
+  `package-dependency` of a later reader counts in the same way (D217).
 
 # The rule
 

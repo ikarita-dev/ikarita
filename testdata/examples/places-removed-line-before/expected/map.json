@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:catalog",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "catalog",
       "parent": null,
       "outputs": [
@@ -38,6 +41,9 @@
     {
       "name": "crate:checkout",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "checkout",
       "parent": null,
       "outputs": [
@@ -72,6 +78,9 @@
     {
       "name": "crate:pricing",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "pricing",
       "parent": null,
       "outputs": [

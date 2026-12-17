@@ -6,7 +6,8 @@ use std::fmt;
 
 use serde::{Deserialize, Serialize};
 
-use crate::values::{Kind, StoreKind};
+use crate::kind::PartKind;
+use crate::values::StoreKind;
 
 /// The stable name of a part. The order is the byte order of its text.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -85,7 +86,7 @@ impl StableName {
     /// `crate:<crate key>`.
     #[must_use]
     pub fn of_crate(key: &CrateKey) -> Self {
-        StableName(format!("{}:{key}", Kind::Crate))
+        StableName(format!("crate:{key}"))
     }
 
     /// `module:<crate key>[~<target>]::<segment>(::<segment>)*`. A
@@ -103,7 +104,7 @@ impl StableName {
         if path.is_empty() {
             return Err(NameError::EmptyModulePath);
         }
-        let mut text = format!("{}:{key}", Kind::Module);
+        let mut text = format!("module:{key}");
         if let Some(target) = target {
             text.push('~');
             text.push_str(target);
@@ -122,13 +123,39 @@ impl StableName {
     /// `go-module:<folder of go.mod>`.
     #[must_use]
     pub fn of_go_module(folder: &Folder) -> Self {
-        StableName(format!("{}:{folder}", Kind::GoModule))
+        StableName(format!("go-module:{folder}"))
     }
 
     /// `go-package:<folder of the package>`.
     #[must_use]
     pub fn of_go_package(folder: &Folder) -> Self {
-        StableName(format!("{}:{folder}", Kind::GoPackage))
+        StableName(format!("go-package:{folder}"))
+    }
+
+    /// `<kind>:<path>`: the stable name of a part of each later kind
+    /// (02d). `path` is a folder or a file of the repository.
+    ///
+    /// # Errors
+    ///
+    /// `BadFolder` when the path is not in the form of 02d.
+    pub fn of_path(kind: &PartKind, path: &str) -> Result<Self, NameError> {
+        let path = Folder::new(path)?;
+        Ok(StableName(format!("{}:{path}", kind.value)))
+    }
+
+    /// The text after the first `:`, the key of the part in its kind.
+    #[must_use]
+    pub fn key(&self) -> &str {
+        self.0.split_once(':').map_or(&self.0, |(_, key)| key)
+    }
+
+    /// True when the key is a path of the repository, as in each stable
+    /// name but the names of v0 that hold a name: a crate, a module and a
+    /// data store of a Wrangler file (02d).
+    #[must_use]
+    pub fn key_is_path(&self) -> bool {
+        let kind = self.0.split_once(':').map_or("", |(kind, _)| kind);
+        !matches!(kind, "crate" | "module") && StoreKind::from_text(kind).is_none()
     }
 
     /// `<kind>:<label>`, or `<kind>:<label>@<qualifier>` (02d, 06b).

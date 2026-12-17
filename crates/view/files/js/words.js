@@ -1,19 +1,6 @@
 // The words of the page (02a, 02b, 12b, 12e): the machine values of the
-// map data become words only in the views.
-
-const KIND_WORDS = {
-  crate: 'crate',
-  module: 'module',
-  'go-module': 'Go module',
-  'go-package': 'Go package',
-  d1: 'D1 database',
-  r2: 'R2 bucket',
-  kv: 'KV namespace',
-  queue: 'queue',
-  'durable-object': 'Durable Object',
-};
-
-const DATA_STORES = new Set(['d1', 'r2', 'kv', 'queue', 'durable-object']);
+// map data become words only in the views. The word of a part is in the
+// map data (`word`): its reader gives it (D204).
 
 const OUTPUT_WORDS = {
   library: 'library',
@@ -50,16 +37,16 @@ const FACT_WORDS = {
 const FOUND_WORDS = {
   'cargo-dependency': 'Cargo dependency',
   'go-import': 'Go import',
+  'package-dependency': 'package dependency',
+  import: 'import',
   'use-line': '`use` line',
   path: 'path in the code',
 };
 
-function kindWord(part) {
-  return KIND_WORDS[part.kind] || part.kind;
-}
-
-function isDataStore(part) {
-  return DATA_STORES.has(part.kind);
+// True for a code part: an app, or a part inside an app. The other roles
+// (data, outside service, job) show facts in place of a description (02a).
+function isCode(part) {
+  return part.role === 'app' || part.role === 'inside';
 }
 
 function outputWords(part) {
@@ -75,7 +62,7 @@ function badgeWords(part) {
   return words;
 }
 
-// The facts of a data store, each as a word and a value.
+// The facts of a part that is not code, each as a word and a value.
 function storeFacts(part) {
   return part.facts.map((fact) => [FACT_WORDS[fact.name] || fact.name, fact.value]);
 }

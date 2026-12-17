@@ -19,7 +19,7 @@ function showPath(node, data, parts, open, actions, flash) {
   };
   node.replaceChildren(item(data.repository, 'Go to level 1', (keyboard) => actions.go(null, keyboard)));
   for (const part of chain) {
-    const content = [element('span', 'crumb-kind', kindWord(part)), ' ', part.label];
+    const content = [element('span', 'crumb-kind', part.word), ' ', part.label];
     const last = part.name === open;
     const button = last ? item(content, null, actions.keep) : item(content, 'Go to this level', (keyboard) => actions.go(part.name, keyboard));
     if (last) {
@@ -60,5 +60,5 @@ function startPartsButton(button, main, aside, changed) {
 function levelWords(data, parts, level, open) {
   const count = plural(level.data.facts.parts, 'part', 'parts');
   if (open === null) return `Level 1 of ${data.repository}, ${count}`;
-  return `${kindWord(parts.get(open))} ${parts.get(open).label}, ${count} inside`;
+  return `${parts.get(open).word} ${parts.get(open).label}, ${count} inside`;
 }

@@ -34,7 +34,7 @@ None.
 - [module `ikarita-model::check`](check.md) · approximate · `use` line · [`crates/model/src/json.rs:16`](../../../../crates/model/src/json.rs#L16)
 - [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/json.rs:17`](../../../../crates/model/src/json.rs#L17)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 

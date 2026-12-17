@@ -145,7 +145,7 @@ impl ModuleFacts<'_, '_> {
                 Some(name) => {
                     let shared = SharedName {
                         name_type: SharedNameType::Binding,
-                        kind: call.kind,
+                        kind: call.kind.into(),
                         name: name.clone(),
                     };
                     let to = UsesTarget::Shared(shared);

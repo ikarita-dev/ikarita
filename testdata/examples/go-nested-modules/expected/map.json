@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "go-module:.",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "example.com/garden",
       "parent": null,
       "outputs": [],
@@ -35,6 +38,9 @@
     {
       "name": "go-module:tools/planner",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "tools/planner",
       "parent": null,
       "outputs": [],
@@ -66,6 +72,9 @@
     {
       "name": "go-package:.",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": ".",
       "parent": "go-module:.",
       "outputs": [
@@ -100,6 +109,9 @@
     {
       "name": "go-package:internal/soil",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "internal/soil",
       "parent": "go-module:.",
       "outputs": [
@@ -133,6 +145,9 @@
     {
       "name": "go-package:tools/planner",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": ".",
       "parent": "go-module:tools/planner",
       "outputs": [
@@ -167,6 +182,9 @@
     {
       "name": "go-package:tools/planner/layout",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "layout",
       "parent": "go-module:tools/planner",
       "outputs": [

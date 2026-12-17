@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:shop-core",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-core",
       "parent": null,
       "outputs": [
@@ -38,6 +41,9 @@
     {
       "name": "crate:xtask@tools/release",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "xtask",
       "parent": null,
       "outputs": [
@@ -72,6 +78,9 @@
     {
       "name": "crate:xtask@xtask",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "xtask",
       "parent": null,
       "outputs": [
@@ -106,6 +115,9 @@
     {
       "name": "module:xtask@tools/release::cli",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "cli",
       "parent": "crate:xtask@tools/release",
       "outputs": [],
@@ -137,6 +149,9 @@
     {
       "name": "module:xtask@xtask::lint",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "lint",
       "parent": "crate:xtask@xtask",
       "outputs": [],

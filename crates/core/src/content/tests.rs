@@ -6,11 +6,12 @@ use std::io;
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
-use ikarita_model::{Kind, PartFact, Place, Span, StableName};
+use ikarita_model::{PartFact, Place, Span, StableName};
 
 use super::contents;
 use crate::hash::sha256_hex;
 use crate::source::FileBytes;
+use crate::tests::kinds::{CRATE, MODULE};
 use crate::tests::{MemoryFiles, name, part};
 
 /// Files in memory that count the reads of each path.
@@ -46,7 +47,7 @@ impl FileBytes for Counted {
 
 /// A module written inside `src/lib.rs`, with its span and parent.
 fn inline(stable_name: &str, parent: &str, first_line: u32, last_line: u32) -> PartFact {
-    let mut module = part(stable_name, Kind::Module, "src/lib.rs");
+    let mut module = part(stable_name, &MODULE, "src/lib.rs");
     module.code = Place::line("src/lib.rs", first_line);
     module.parent = Some(name(parent));
     module.span = Some(Span {
@@ -79,7 +80,7 @@ fn span_hashes(parts: &[PartFact], bytes: &[u8]) -> BTreeMap<String, String> {
 fn two_modules_on_one_line_do_not_hide_each_other() {
     let bytes = b"//! A.\nmod a { } mod b { }\n";
     let parts = [
-        part("crate:a", Kind::Crate, "Cargo.toml"),
+        part("crate:a", &CRATE, "Cargo.toml"),
         inline("module:a::a", "crate:a", 2, 2),
         inline("module:a::b", "crate:a", 2, 2),
     ];
@@ -93,7 +94,7 @@ fn two_modules_on_one_line_do_not_hide_each_other() {
 fn a_module_inside_a_module_on_one_line_is_left_out_of_its_span() {
     let bytes = b"//! A.\nmod a { mod b { } }\n";
     let parts = [
-        part("crate:a", Kind::Crate, "Cargo.toml"),
+        part("crate:a", &CRATE, "Cargo.toml"),
         inline("module:a::a", "crate:a", 2, 2),
         inline("module:a::a::b", "module:a::a", 2, 2),
     ];
@@ -109,7 +110,7 @@ fn a_module_inside_a_module_on_one_line_is_left_out_of_its_span() {
 fn only_the_descendants_are_left_out_at_any_depth() {
     let bytes = b"1\nmod a {\nmod b {\nmod c {\n}\n}\n}\nmod d {\n}\n";
     let parts = [
-        part("crate:a", Kind::Crate, "Cargo.toml"),
+        part("crate:a", &CRATE, "Cargo.toml"),
         inline("module:a::a", "crate:a", 2, 7),
         inline("module:a::a::b", "module:a::a", 3, 6),
         inline("module:a::a::b::c", "module:a::a::b", 4, 5),
@@ -126,7 +127,7 @@ fn only_the_descendants_are_left_out_at_any_depth() {
 fn each_file_is_read_one_time() {
     let bytes = b"1\nmod a {\n}\nmod b {\n}\n";
     let parts = [
-        part("crate:a", Kind::Crate, "Cargo.toml"),
+        part("crate:a", &CRATE, "Cargo.toml"),
         inline("module:a::a", "crate:a", 2, 3),
         inline("module:a::b", "crate:a", 4, 5),
     ];
@@ -160,7 +161,7 @@ fn many_modules_written_inside_one_file_are_fast() {
     for _ in 0..COUNT {
         text.push_str("}\n");
     }
-    let mut parts = vec![part("crate:a", Kind::Crate, "Cargo.toml")];
+    let mut parts = vec![part("crate:a", &CRATE, "Cargo.toml")];
     for n in 0..COUNT {
         parts.push(inline(&format!("module:a::s{n}"), "crate:a", 2 + n, 2 + n));
     }
@@ -201,7 +202,7 @@ fn a_file_with_no_span_is_hashed_as_a_stream() {
     // 5 MiB that is not code, in a part with no span.
     let large: Vec<u8> = (0..5u32 << 20).map(|n| (n % 251) as u8).collect();
     let files = StreamOnly(MemoryFiles::default().with("data/blob.bin", &large));
-    let parts = [part("crate:a", Kind::Crate, "Cargo.toml")];
+    let parts = [part("crate:a", &CRATE, "Cargo.toml")];
     let refs: Vec<&PartFact> = parts.iter().collect();
     let made =
         contents(&refs, &owned(&[("crate:a", &["data/blob.bin"])]), &files).expect("the contents");

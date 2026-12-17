@@ -1,23 +1,12 @@
-use ikarita_model::{Kind, Output, Part, Place, StableName};
+use ikarita_model::{Form, Output, Part, PartKind, Place, Role};
 
-use super::{escape_label, identifier, label};
+use super::{escape_label, identifier, label, shape};
+use crate::tests::kinds::{CRATE, GO_MODULE, GO_PACKAGE, KV, MODULE, map_part};
 
-fn part(name: &str, kind: Kind, label: &str, outputs: Vec<Output>) -> Part {
-    Part {
-        name: StableName::from_text(name),
-        kind,
-        label: label.to_owned(),
-        parent: None,
-        outputs,
-        description: None,
-        facts: Vec::new(),
-        tags: Vec::new(),
-        entry_points: Vec::new(),
-        pages: Vec::new(),
-        code: Place::file("a.rs"),
-        span: None,
-        files: Vec::new(),
-    }
+fn part(name: &str, kind: &PartKind, label: &str, outputs: Vec<Output>) -> Part {
+    let mut part = map_part(name, kind, label, None, Place::file("a.rs"));
+    part.outputs = outputs;
+    part
 }
 
 #[test]
@@ -42,18 +31,18 @@ fn the_identifiers_of_09b() {
 fn the_label_of_each_kind() {
     let cli = part(
         "crate:shop-cli",
-        Kind::Crate,
+        &CRATE,
         "shop-cli",
         vec![Output::Library, Output::Binary],
     );
     assert_eq!(label(&cli), "\"crate shop-cli · library, binary\"");
-    let module = part("module:shop-api::routes", Kind::Module, "routes", vec![]);
+    let module = part("module:shop-api::routes", &MODULE, "routes", vec![]);
     assert_eq!(label(&module), "\"module routes\"");
-    let go = part("go-module:tools/sync", Kind::GoModule, "tools/sync", vec![]);
+    let go = part("go-module:tools/sync", &GO_MODULE, "tools/sync", vec![]);
     assert_eq!(label(&go), "\"Go module tools/sync\"");
     let package = part(
         "go-package:tools/sync/internal/supplier",
-        Kind::GoPackage,
+        &GO_PACKAGE,
         "internal/supplier",
         vec![Output::Library],
     );
@@ -61,7 +50,7 @@ fn the_label_of_each_kind() {
         label(&package),
         "\"Go package internal/supplier · library\""
     );
-    let store = part("kv:CACHE@workers/a", Kind::Kv, "CACHE", vec![]);
+    let store = part("kv:CACHE@workers/a", &KV, "CACHE", vec![]);
     assert_eq!(label(&store), "\"KV namespace CACHE@workers/a\"");
 }
 
@@ -71,4 +60,19 @@ fn the_escape_of_a_label() {
         escape_label("a\"#&<>`\u{1}\u{7f}é·"),
         "a#34;#35;#38;#60;#62;#96;#1;#127;é·"
     );
+}
+
+#[test]
+fn each_role_has_its_own_shape_and_the_form_cut_is_the_second_shape_of_code() {
+    let all = [
+        shape(Role::App, Form::Plain),
+        shape(Role::App, Form::Cut),
+        shape(Role::Inside, Form::Plain),
+        shape(Role::Inside, Form::Cut),
+        shape(Role::Data, Form::Plain),
+        shape(Role::Outside, Form::Plain),
+        shape(Role::Job, Form::Plain),
+    ];
+    let different: std::collections::HashSet<_> = all.iter().collect();
+    assert_eq!(different.len(), all.len());
 }

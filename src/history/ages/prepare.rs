@@ -139,7 +139,7 @@ impl<'a> Prepare<'a> {
     /// a part with no age (no description, or a data store).
     pub(crate) fn prepare(&self, part: &Part) -> Option<Prepared> {
         let description = part.description.as_ref()?;
-        if part.kind.is_data_store() {
+        if !part.role.is_code() {
             return None;
         }
         let texts = [&description.doc_comment, &description.cargo_description];
