@@ -44,6 +44,7 @@ const INTERFACE_BADGES = [
   ['desktop', 'Desktop'],
 ];
 
+// A fact whose word is its name, as `queue`, has no entry.
 const FACT_WORDS = {
   binding: 'binding',
   'database-name': 'database name',
@@ -57,13 +58,10 @@ const FACT_WORDS = {
   consumer: 'consumer',
   worker: 'Worker',
   'wrangler-file': 'Wrangler file',
-  package: 'package',
   schema: 'Prisma schema',
   variable: 'variable that these files read',
   'variable-by-name': 'variable with its name',
   schedule: 'schedule (UTC)',
-  queue: 'queue',
-  route: 'route',
   'vercel-file': 'vercel.json',
 };
 
