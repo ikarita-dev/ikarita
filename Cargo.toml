@@ -33,7 +33,7 @@ exclude = ["testdata"]
 resolver = "3"
 
 [workspace.package]
-version = "0.1.0-alpha.4"
+version = "0.1.0-alpha.5"
 edition = "2024"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
@@ -51,17 +51,17 @@ readme = "crates-io.md"
 include = ["/build.rs", "/src/", "/skill/SKILL.md", "/LICENSE-MIT", "/LICENSE-APACHE", "/README.md", "/crates-io.md"]
 
 [dependencies]
-ikarita-model = { path = "crates/model", version = "=0.1.0-alpha.4" }
-ikarita-reader-rust = { path = "crates/reader-rust", version = "=0.1.0-alpha.4" }
-ikarita-reader-go = { path = "crates/reader-go", version = "=0.1.0-alpha.4" }
-ikarita-reader-wrangler = { path = "crates/reader-wrangler", version = "=0.1.0-alpha.4" }
-ikarita-reader-js = { path = "crates/reader-js", version = "=0.1.0-alpha.4" }
-ikarita-core = { path = "crates/core", version = "=0.1.0-alpha.4" }
-ikarita-exec = { path = "crates/exec", version = "=0.1.0-alpha.4" }
-ikarita-git = { path = "crates/git", version = "=0.1.0-alpha.4" }
-ikarita-view = { path = "crates/view", version = "=0.1.0-alpha.4" }
+ikarita-model = { path = "crates/model", version = "=0.1.0-alpha.5" }
+ikarita-reader-rust = { path = "crates/reader-rust", version = "=0.1.0-alpha.5" }
+ikarita-reader-go = { path = "crates/reader-go", version = "=0.1.0-alpha.5" }
+ikarita-reader-wrangler = { path = "crates/reader-wrangler", version = "=0.1.0-alpha.5" }
+ikarita-reader-js = { path = "crates/reader-js", version = "=0.1.0-alpha.5" }
+ikarita-core = { path = "crates/core", version = "=0.1.0-alpha.5" }
+ikarita-exec = { path = "crates/exec", version = "=0.1.0-alpha.5" }
+ikarita-git = { path = "crates/git", version = "=0.1.0-alpha.5" }
+ikarita-view = { path = "crates/view", version = "=0.1.0-alpha.5" }
 # The tool locks a snapshot (14d); the share service never enables `lock`.
-ikarita-share = { path = "crates/share", version = "=0.1.0-alpha.4", features = ["lock"] }
+ikarita-share = { path = "crates/share", version = "=0.1.0-alpha.5", features = ["lock"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 sha2 = "0.11.3"
@@ -86,7 +86,7 @@ test = false
 
 [dev-dependencies]
 # The reference walk of the impact view (07d), only for the tests.
-ikarita-core = { path = "crates/core", version = "=0.1.0-alpha.4", features = ["reference"] }
+ikarita-core = { path = "crates/core", version = "=0.1.0-alpha.5", features = ["reference"] }
 
 # The names of the functions are not in the release binary: it is 15 %
 # smaller, and the build takes the same time. No link-time optimization:
