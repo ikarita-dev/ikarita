@@ -188,6 +188,7 @@ function startMap(data) {
     const level = next.open !== state.open || how.first;
     const view = next.view !== state.view;
     const chosen = next.sel !== state.sel;
+    const before = level || view ? motionBefore(svg) : null;
     Object.assign(state, next);
     if (level) clicked = how.clicked || null;
     if (level || view) drawMap(level && !how.first);
@@ -205,6 +206,7 @@ function startMap(data) {
     if (level || (view && camera.isAutomatic())) fit();
     else if (chosen) showSelectedBox();
     writeAddress(canonical(state, data.homeOpen), !how.replace && (level || view));
+    if (view && !level) motionAfter(svg, before);
   }
 
   // The start, Back and Forward, and a new text after `#`: the position of

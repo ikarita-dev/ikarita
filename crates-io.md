@@ -50,6 +50,8 @@ In the next version, `0.1.0-alpha.7` (not published yet):
 - The card of a service, a database and a job has the section
   `Not known from the code`: what the code cannot prove, for example
   whether a key is set in production.
+- When you change the view, the boxes move to their new places in 0.2 s,
+  so the eye can follow them. With reduced motion, they jump.
 - The committed map changes on purpose: the pages of the services, the
   databases and the jobs, and the section `Not known from the code` on
   each page of a data store.
