@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: the age of a description, and the s
 description: "Specifies how the tool finds when the description of a part last changed and how many commits changed the part after that, the words of the card, how the tool keeps this fast, and what a snapshot holds of the change view."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:10:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file specifies the age of a description: when the description of a

@@ -58,9 +58,9 @@ impl ErrorMessage {
             CoreError::NothingToMap => ErrorMessage::new(
                 "nothing-to-map",
                 &format!(
-                    "found no Cargo.toml, go.mod or Wrangler file in this repository, outside the folders that {NAME} skips (testdata, node_modules, target, vendor, and names that start with \".\")"
+                    "found no Cargo.toml, go.mod or Wrangler file and no TypeScript or JavaScript app in this repository, outside the folders that {NAME} skips (testdata, node_modules, target, vendor, and names that start with \".\")"
                 ),
-                &format!("{NAME} v0 maps Rust and Go code."),
+                &format!("{NAME} v0 maps Rust, Go, TypeScript and JavaScript code."),
                 Vec::new(),
             ),
             CoreError::Reader { error, .. } => ErrorMessage::of_reader(error),

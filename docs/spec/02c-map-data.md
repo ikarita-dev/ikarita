@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the map data"
 description: "Specifies the exact JSON format of the map data: each object and field, the order of keys and lists, the encoding, the version field, and one complete example."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the third of five files on the model of ikarita v0. It
@@ -64,7 +64,7 @@ Part { name, kind, role, form, word, label, parent, outputs,
 | Relation | `found` | list of Found | never empty |
 | Found | `fact` | string | never |
 | Found | `place` | Place | never |
-| Found | `name` | string, a binding name | null, except for the fact `binding` |
+| Found | `name` | string, a binding name or a served folder | null, except for the facts `binding`, `served-folder` and `served-folder-above` |
 | Place | `path`; `line` | string; integer from 1 | never; `line` is null for a whole file |
 | Span | `path`; `firstLine`, `lastLine` | string; integers from 1 | never |
 | NotLookedFor | `text`; `place` | string; Place | never; `place` is null when not about one place |

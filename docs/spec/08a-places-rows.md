@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -155,7 +155,10 @@ part has rank 0.
    moves on by 1. Two thin ranks next to each other share one row; this
    keeps the picture low.
 3. Cut each group into rows of at most 6 boxes, in the order of the group:
-   the first 6, the next 6, and so on.
+   the first 6, the next 6, and so on. A group of more than 40 boxes has
+   wider rows: the square root of its number of boxes, rounded up (13 for
+   150 boxes). Reason: a folder of a website can have 150 files, and rows
+   of 6 make one tall column in which nothing can be read (D239).
 4. Remove the empty rows.
 
 So a part is above the parts that it uses, the data stores are in the last

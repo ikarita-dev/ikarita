@@ -4,7 +4,7 @@ title: "ikarita v0 spec — after v0, and the doors that stay open"
 description: "Names each thing that comes after v0, so that a builder does not build it, and the door that the design of v0 keeps open for each; lists what is out of scope of ikarita and the rules that protect the doors."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file names each thing that is after v0. A builder of v0 must not

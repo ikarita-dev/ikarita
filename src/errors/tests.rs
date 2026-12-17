@@ -26,11 +26,9 @@ fn nothing_to_map() {
     let message = ErrorMessage::of_core(&CoreError::NothingToMap);
     assert_eq!(message.code, "nothing-to-map");
     assert!(message.details.is_empty());
-    assert!(
-        message
-            .message
-            .ends_with(&format!(". {NAME} v0 maps Rust and Go code."))
-    );
+    assert!(message.message.ends_with(&format!(
+        ". {NAME} v0 maps Rust, Go, TypeScript and JavaScript code."
+    )));
 }
 
 #[test]

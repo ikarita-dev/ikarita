@@ -35,11 +35,8 @@ pub(crate) fn facts(
     unreadable: &BTreeSet<String>,
 ) -> Result<Facts, ReaderError> {
     let mut entries: Vec<NotLookedFor> = Vec::new();
-    let mut kept: BTreeSet<String> = run.status.kept.iter().cloned().collect();
-    if let Some(first) = kept.iter().nth(FILES).cloned() {
-        entries.push(entry(OVER_FILES, Some(Place::file(&first))));
-        kept = kept.into_iter().take(FILES).collect();
-    }
+    let (kept, over) = within(run.status.kept.iter().cloned().collect(), FILES);
+    entries.extend(over.map(|first| entry(OVER_FILES, Some(Place::file(&first)))));
     let names: HashSet<&str> = run
         .apps
         .list
@@ -172,6 +169,12 @@ pub(crate) fn facts(
     facts.sort();
     facts.check_unique_names()?;
     Ok(facts)
+}
+
+/// The first `limit` files in byte order, and the first file over it.
+fn within(kept: BTreeSet<String>, limit: usize) -> (BTreeSet<String>, Option<String>) {
+    let over = kept.iter().nth(limit).cloned();
+    (kept.into_iter().take(limit).collect(), over)
 }
 
 fn internal(error: ikarita_model::NameError) -> ReaderError {
@@ -322,4 +325,18 @@ fn not_owned(repo: &Repo<'_>, run: &Run) -> Vec<String> {
         }
     }
     list
+}
+
+#[cfg(test)]
+mod tests {
+    use super::within;
+
+    #[test]
+    fn the_files_over_the_limit_are_no_boxes_and_the_first_is_named() {
+        let files = ["c.ts", "a.ts", "b.ts"].map(str::to_owned);
+        let (kept, over) = within(files.clone().into_iter().collect(), 2);
+        assert_eq!(kept.into_iter().collect::<Vec<_>>(), ["a.ts", "b.ts"]);
+        assert_eq!(over.as_deref(), Some("c.ts"));
+        assert_eq!(within(files.into_iter().collect(), 3).1, None);
+    }
 }

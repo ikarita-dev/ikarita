@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -117,13 +117,16 @@ Reader
 Tree           { root: AbsoluteFolder, files: [Path] }
 PartKind       { value: string, role: Role, form: Form, word: string }
 Facts          { parts: [PartFact], uses: [UsesFact],
-                 notOwned: [Path], notLookedFor: [NotLookedFor] }
+                 notOwned: [Path], notLookedFor: [NotLookedFor],
+                 served: [ServedFact] }
+ServedFact     { fromPath: Path, toPath: Path, place: Place, name: string }  // served-folder (19d)
 PartFact       { name, kind, role, form, word, label, parent: StableName | null, outputs: [string],
                  docComment: Text | null, manifestDescription: Text | null,
                  facts: [Fact], tags: [string], entryPoints: [EntryPoint], pages: [Page],
                  code: Place, span: Span | null, ownFiles: [Path], folder: Path | null,
                  folderIsDeclared: bool,
-                 sharedNames: [PartSharedName] }
+                 sharedNames: [PartSharedName],
+                 leftOut: [(reason, int)] }          // for an app (19b)
 UsesFact       { from: StableName, to: StableName | null, toName: SharedName | null,
                  fact: FactKind, place: Place }      // exactly one of to and toName
 SharedName     { type: "binding", kind: string, name: string }          // in toName
@@ -131,7 +134,7 @@ PartSharedName { type: "binding", kind: string, name: string, place: Place }  //
 Role           = "app" | "inside" | "data" | "outside" | "job"
 Form           = "plain" | "cut"
 FactKind       = "cargo-dependency" | "go-import" | "package-dependency" | "import"
-               | "binding" | "use-line" | "path"
+               | "binding" | "served-folder" | "served-folder-above" | "use-line" | "path"
 
 CommandRunner
   run(command: "cargo" | "go", args: [string], folder: Path) -> Output | RunError
@@ -213,10 +216,12 @@ skips (see "Skipped folders"):
 | `rust` | `Cargo.toml` |
 | `go` | `go.mod` |
 | `wrangler` | `wrangler.toml`, `wrangler.json` or `wrangler.jsonc` |
+| `js` | `package.json`, `index.html`, or a code file or a component file of [19a](/spec/19a-js-reader.md) |
 
 The core calls `read` only on a reader that recognises files. So a
 repository with no Go code needs no `go` command (D59). When no reader
-recognises a file, the core stops with `NothingToMap`.
+recognises a file, or no reader gives a part or an entry, the core stops
+with `NothingToMap` (D236).
 
 ## A relation to a part of a different reader
 
@@ -263,7 +268,7 @@ prints one line and lets the commit pass with the old map (D73).
 | `CommandFailed` | `cargo` or `go` fails for a different reason: its output is not valid JSON, it does not stop in 60 seconds, it cannot start or be waited for, or a call after the first fails. `command` is exactly `cargo metadata`, `go list -m` or `go list`. `folder` is the folder of the run, relative to the root (`.` for the root). |
 | `SameStableName` | Two parts get the same stable name (see [The stable names](/spec/02d-stable-names.md)). `places` holds the `code` place of each of these parts, sorted. |
 | `Internal` | A defect of the tool: for example a reader asks the runner for a forbidden argument. The tool stops with the error `internal` of [The commands: output and messages](/spec/10d-commands-output.md). |
-| `NothingToMap` | No reader recognises a file. The core gives this error, not a reader; it has no field. |
+| `NothingToMap` | No reader recognises a file, or none gives a part or an entry. The core gives this error, not a reader; it has no field. |
 
 `message` is the text that the reader file gives. When it holds the
 standard error of a command, the root is already out of it: the runner

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: data stores"
 description: "How the Wrangler reader of ikarita v0 decides which entries are one data store, gives each data store its stable name, label, code, facts and shared names, and one complete example."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the second of two files on the Wrangler reader. It specifies

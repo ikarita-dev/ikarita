@@ -4,7 +4,7 @@ title: "ikarita spec — the website that a Worker serves"
 description: "How the map gets the line from a Cloudflare Worker to the website that it serves, from assets.directory of the Wrangler file and with no build, and what the TypeScript and JavaScript reader needs from the model, the core and the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:07:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the fourth of five files on the TypeScript and JavaScript
@@ -50,10 +50,11 @@ it. For each scope of a Wrangler file (the top level and each environment,
 - A Wrangler file with no `main` has only files to serve. There is no code
   of a Worker, so there is no line.
 
-For each pair (main M, served folder Y) the reader gives one `UsesFact`
-with the fact `served-folder`, the place of the key of the folder, and two
-**paths** in place of stable names, because it does not know the parts of
-the other readers.
+For each pair (main M, served folder Y) the reader gives one `ServedFact`:
+the two **paths**, the place of the key of the folder, and the folder as
+the file writes it. It is a list of its own in the facts, not a
+`UsesFact` with a stable name, because the reader does not know the parts
+of the other readers (D234).
 
 # The join
 
@@ -124,6 +125,10 @@ Each relation is exact, except where the table says it.
 
 # What the reader needs
 
+Each need is built in `0.1.0-alpha.5`, except need 13: the click that goes
+through a folder with only one folder comes with the folder map (D210,
+`0.1.0-alpha.6`).
+
 From the model and the boundary (`02a` to `02d`, `03a`):
 
 | # | Need |
@@ -132,7 +137,7 @@ From the model and the boundary (`02a` to `02d`, `03a`):
 | 2 | The word on each part, not only on each kind: one kind `js-app` has many words ("The word" of [19a](/spec/19a-js-reader.md)). |
 | 3 | The output `website`. |
 | 4 | The facts `package-dependency`, `import` and `served-folder`, all exact, and `served-folder-above`, approximate. Only the core gives the last one, in the join. |
-| 5 | A `UsesFact` with two paths, `fromPath` and `toPath`, for `served-folder`. |
+| 5 | A `ServedFact` with two paths, `fromPath` and `toPath`, for `served-folder` (D234). |
 | 6 | A list `leftOut` of `{ app, reason, files }`, for the quiet line of D203 ([19b](/spec/19b-js-inside.md)). |
 | 7 | The number of Vue, Svelte and Astro files in the list of languages that no reader reads (D209). The core can count by extension; `ts`, `js` and their forms then have a reader. |
 | 8 | The text of a manifest for a `package.json`: the field `manifestDescription` gets a general meaning or name. |

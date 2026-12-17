@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the parts"
 description: "Specifies the tree of parts, the roles, the kinds, the labels, the outputs, the tags, the link to the code, the span of a module written inside a file, the facts of a data store, and the rules of sameness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the first of five files on the model of ikarita v0. It
@@ -145,6 +145,7 @@ The output of a part says what it produces (D36).
 | `binary` | binary | It is a program that a person or a machine runs. |
 | `worker` | Worker | It runs as a Cloudflare Worker. |
 | `desktop-app` | desktop app | It is a desktop app. |
+| `website` | website | It gives pages that a browser shows (D227). |
 
 - Only a code part has outputs. A crate has one or more outputs. A Go package has exactly one: `binary`
   for a package `main`, else `library`. A module, a Go module and a data

@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: files, Apps, word
 description: "How the TypeScript and JavaScript reader finds its files and its Apps (packages, plain websites, Worker projects), gives their word, outputs and tags, which configuration it reads as data, its parser, its limits and its speed."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the first of five files on the TypeScript and JavaScript
@@ -199,7 +199,11 @@ no value of a JavaScript configuration file.
 ## The word
 
 The first row that is true gives the word of the App (D32, D204). "Names
-X" means that one of the four lists of dependencies has X.
+X" means that one of the four lists of dependencies has X. But in a
+package with `main`, `module` or `exports`, only `dependencies` and
+`optionalDependencies` count, except for `electron`: a library for Next.js
+names `next` in `peerDependencies`, and it is a `library`, not a
+`Next.js app` (D237).
 
 | Sign | Word |
 | --- | --- |
@@ -212,7 +216,8 @@ X" means that one of the four lists of dependencies has X.
 | names `expo` or `react-native` | `React Native app` |
 | names `electron` | `Electron app` |
 | its code is the `main` of a Wrangler file | `Worker` |
-| has `vite.config.*` and an `index.html` in its folder or in a folder directly in it | `Vite website` |
+| has `vite.config.*`, and an `index.html` in its folder or in a folder directly in it, or a Wrangler file serves its folder or a folder in it | `Vite website` |
+| a Wrangler file serves its folder or a folder in it, and it has no `bin` (D238) | `website` |
 | has `bin` | `command-line program` |
 | has `main`, `module` or `exports`, and neither an `index.html` nor sign 5 | `library` |
 | has an `index.html` in its folder | `website` |
@@ -231,7 +236,7 @@ its tests has no `index.html`, so it stays a `library`.
 | `binary` | `bin`, or the words `Node.js program` and `JavaScript program` |
 | `worker` | its code is the `main` of a Wrangler file |
 | `desktop-app` | the word `Electron app` |
-| `website` (new) | each word that ends in `website` or `app`, except `Electron app` and `React Native app`; also each other App with an `index.html` in its folder |
+| `website` (new) | each word that ends in `website` or `app`, except `Electron app` and `React Native app`; also each other App with an `index.html` in its folder, but not these two |
 
 An App can have several outputs. A React Native app has none in this
 release.
@@ -281,7 +286,9 @@ LTO and `strip`:
 | TypeScript and TSX | 3 277 KB | 2.9 MB |
 | all three | 3 690 KB | 3.3 MB |
 
-The binary of ikarita has 10.5 MB, so it grows by about one third. The C
+The binary of ikarita had 10.48 MB and has 14.53 MB with the reader: 4.05 MB
+more. The release build of ikarita has no LTO and no `strip`, so this is more
+than the 3.3 MB of the small program. The C
 code needs about 4 seconds of processor time; the time of a full build
 does not change in a way that can be measured. TSX alone cannot replace
 TypeScript: it refuses `<string>value`.
@@ -358,6 +365,9 @@ path with more `..` than folders has no result.
 
 # The speed
 
+**Measured** in `0.1.0-alpha.5`: 1.04 seconds for 1 000 files of 5 KB, and
+0.48 seconds for 1 000 files of 1 KB ([ticket 23](/build/tickets/23-js-reader.md)).
+
 The goal: 1 000 code files (about 5 MB) in at most 1 second for the whole
 command `ikarita map`, on the computer of the measures of
 [ticket 22](/build/tickets/22-parse-in-a-child-process.md). There, 1 030
@@ -382,7 +392,7 @@ Each entry has the place of the file, and the line when one applies.
 | `imports whose module is not a fixed text` | each file, at its first line |
 | `files that JavaScript loads with new URL or import.meta.glob` | each file, at its first line |
 | `imports in Vue, Svelte and Astro files` | the repository, place null, when it has such a file |
-| `JavaScript and TypeScript files outside a package and a website` | each crate, each Go module, and each folder of the root with loose files: the first file |
+| `JavaScript and TypeScript files outside a package and a website` | each crate, each Go module, and each folder of the root with loose files: the first file. A file that `19b` leaves out, and a file of a package with nothing left, do not count (D235) |
 | `JavaScript and TypeScript files that the map reads only in part` | each file |
 | `JavaScript and TypeScript files with imports over the limit of the map` | each file |
 | `configuration files of JavaScript that cannot be read` | each file |
