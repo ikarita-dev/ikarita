@@ -172,12 +172,14 @@ fn the_snapshot_holds_no_key_that_the_page_never_reads() {
     for part in parts.iter().chain(removed) {
         let expected = [
             "name",
+            "role",
+            "form",
+            "word",
             "label",
             "parent",
             "outputs",
             "description",
             "facts",
-            "form",
             "tags",
             "entryPoints",
             "pages",
