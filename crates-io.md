@@ -12,31 +12,36 @@ of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.3`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.4`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.2`:
+New since `0.1.0-alpha.3`:
 
-- In the interactive page, the tree follows the folders of the
-  repository.
-- The button `Share position` takes the place of `Copy position`. In a
-  shared map it copies the complete link. In a local page it copies the
-  position, and its tip gives the `ikarita share` command that makes the
-  link.
-- The structure view and the impact view fit the window with no empty
-  band, and the picture fits again when the view or the size of the
-  window changes, until you move it.
-- A map in a frame of a different page takes the wheel only after a click
-  in it, so the page around it scrolls.
-- The site [ikarita.dev](https://ikarita.dev/) has a live map and a guide.
+- In the page of `ikarita open`, one click on `Share` gives a link. The
+  page locks the map in the browser, sends only the locked map to the
+  share service, and copies the link. The key never leaves your computer.
+  The message can delete the link. `open --service <address>` chooses the
+  share service.
+- When the git hooks of a repository do not run ikarita (for example with
+  `core.hooksPath`), `map` and `check` print one short line in place of
+  four warnings. The new command `ikarita hooks` adds the hooks to a
+  shared folder such as `~/.githooks`, or prints the lines to add.
+- The legend shows only the marks of the view. The button `Legend` is
+  always easy to see. What the map did not look for is on the card of
+  its part and in the guide.
+- The impact view says its message in one sentence above the map: how
+  many parts may break if you change the selected part, and how many
+  parts it needs.
+- After a selection moved the picture, a click on a view fits the picture
+  again.
 
 ## Install
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.3
+cargo install ikarita --locked --version 0.1.0-alpha.4
 ```
 
 ikarita needs git 2.31 or later. For a Rust repository it needs `cargo`;
@@ -270,7 +275,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.3+source`). The first release
+with `+source` (for example `0.1.0-alpha.4+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

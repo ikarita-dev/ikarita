@@ -47,14 +47,14 @@ open question of the wayfinder map.
 
 ## Issues
 
-The known defects and limits, each with the milestone in which it was settled. All five are closed; each is kept so that nobody opens it again.
+The known defects and limits, each with the milestone in which it was settled. All six are closed; each is kept so that nobody opens it again.
 
 * [The parse in a child process (D156)](/issues/01-parse-in-a-child-process.md) - On macOS, a hostile repository made the tool use some gigabytes of memory. The readers now parse in a child process (D156, D163, ticket 22). Closed on 2026-12-15.
 * [Many different paths in a hostile file make the facts add up](/issues/02-many-paths-in-a-hostile-file.md) - A hostile Rust file with a very large number of different paths made the reader keep one fact for each path. Settled with option 3: a budget of paths for each file and the child process (D163, ticket 22). Closed on 2026-12-15.
 * [A very large flat function is refused](/issues/03-large-flat-function-is-refused.md) - The guard of the Rust reader refuses a file with about 20,000 match arms, 20,000 functions inside one function or 6,666 else-if branches, although it is not deeply nested. Accepted as a known limit (D165, option 1). Closed on 2026-12-16.
 * [A submodule at Docs in another letter case is not seen](/issues/04-submodule-docs-in-another-letter-case.md) - On a disk that ignores the letter case, a submodule at Docs that is not checked out did not block the map: ikarita map wrote into its folder. Fixed with option 2 (D165): the gitlinks are compared with the map folders by the folder on the disk. Closed on 2026-12-16.
 * [The error root-not-utf8 has no test on macOS](/issues/05-root-not-utf8-on-macos.md) - The test of a repository root whose name is not UTF-8 runs only on Linux. Closed with no work: macOS refuses such a name, and the code is the same on each system.
-* [In CI, tests of the framed map fail in Firefox on Linux](/issues/06-firefox-wheel-in-a-frame.md) - The page zoom that Ctrl and the wheel change in one browser test passed to the next test. The fault was in the tests, not in the map. Corrected; open until the CI passes on Linux.
+* [In CI, tests of the framed map fail in Firefox on Linux](/issues/06-firefox-wheel-in-a-frame.md) - The page zoom that Ctrl and the wheel change in one browser test passed to the next test. The fault was in the tests, not in the map. Each test now has a host name of its own. Closed on 2026-12-17, after the CI passed on Linux.
 
 ## History
 
