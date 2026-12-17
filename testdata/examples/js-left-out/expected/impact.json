@@ -1,0 +1,225 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:scripts",
+        "boxes": [
+          {
+            "part": "js-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src",
+            "to": "js-folder:scripts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [
+          {
+            "part": "js-folder:scripts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src",
+            "to": "js-folder:scripts",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:scripts",
+    "selected": [
+      {
+        "part": "js-file:scripts/plan.ts",
+        "boxes": [
+          {
+            "part": "js-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src",
+            "to": "js-file:scripts/plan.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:scripts",
+        "boxes": [
+          {
+            "part": "js-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src",
+            "to": "js-file:scripts/plan.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [
+          {
+            "part": "js-file:scripts/plan.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src",
+            "to": "js-file:scripts/plan.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src",
+    "selected": [
+      {
+        "part": "js-file:src/main.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/routes.gen.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:scripts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-file:src/routes.gen.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-folder:scripts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/routes.gen.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-file:src/routes.gen.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:scripts",
+        "boxes": [
+          {
+            "part": "js-file:src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-folder:scripts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [
+          {
+            "part": "js-folder:scripts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-folder:scripts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/build",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/scripts",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/build",
+    "selected": [
+      {
+        "part": "js-file:src/build/plan.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/build",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/scripts",
+    "selected": [
+      {
+        "part": "js-file:src/scripts/menu.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/scripts",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

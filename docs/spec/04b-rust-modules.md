@@ -419,7 +419,7 @@ on its `mod` item. Else no description.
 - the **root doc comment**: the inner doc attributes at the top of the
   root file of its main target.
 
-The reader gives them in `cargoDescription` and `docComment`. The box
+The reader gives them in `manifestDescription` and `docComment`. The box
 shows the Cargo description, or the first sentence of the root doc comment
 when there is no Cargo description. The card shows both (D117). The core
 cuts the first sentence (see

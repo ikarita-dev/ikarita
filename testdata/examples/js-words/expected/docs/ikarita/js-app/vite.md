@@ -18,6 +18,8 @@ x-ikarita-format: "1"
 
 No description in the code.
 
+Not on the map: 1 configuration file.
+
 ## Entry points and pages
 
 - Page `app/index.html` · [`vite/app/index.html`](../../../vite/app/index.html)

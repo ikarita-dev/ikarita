@@ -316,5 +316,7 @@
       "text": "the difference between a read and a write",
       "place": null
     }
-  ]
+  ],
+  "leftOut": [],
+  "notRead": []
 }

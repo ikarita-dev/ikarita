@@ -15,7 +15,7 @@
       "description": {
         "summary": "The web shop.",
         "docComment": null,
-        "cargoDescription": {
+        "manifestDescription": {
           "text": "The web shop.",
           "place": {
             "path": "package.json",
@@ -70,7 +70,7 @@
           },
           "lastLine": 1
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -187,5 +187,13 @@
       "text": "the difference between a read and a write",
       "place": null
     }
-  ]
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:.",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
 }

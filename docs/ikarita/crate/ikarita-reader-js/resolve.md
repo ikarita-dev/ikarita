@@ -25,7 +25,7 @@ None.
 ## Uses
 
 - [module `ikarita-reader-js::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/resolve.rs:7`](../../../../crates/reader-js/src/resolve.rs#L7)
-- [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:8`](../../../../crates/reader-js/src/resolve.rs#L8)
+- [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-js/src/resolve.rs:8`](../../../../crates/reader-js/src/resolve.rs#L8)
 - [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:9`](../../../../crates/reader-js/src/resolve.rs#L9)
 - [module `ikarita-reader-js::tsconfig`](tsconfig.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:10`](../../../../crates/reader-js/src/resolve.rs#L10)
 
@@ -61,3 +61,23 @@ flowchart TB
   crate__ikarita_reader_js__run -.-> crate__ikarita_reader_js__resolve
   classDef this stroke-width:3px
 ```
+
+## Inside
+
+This level has 1 part inside, 1 related part outside and 1 relation.
+
+```mermaid
+flowchart TB
+  crate__ikarita_reader_js__paths["module paths"]:::outside
+  subgraph crate__ikarita_reader_js__resolve ["module resolve"]
+    crate__ikarita_reader_js__resolve__package["module package"]
+  end
+  crate__ikarita_reader_js__resolve__package -.-> crate__ikarita_reader_js__paths
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-reader-js::resolve::package`](resolve/package.md) · The steps of the resolution that read a `package.json` (19c, steps 4 and 6): a key of `imports`, and a package of the repository with its `exports`, its fields and its `outDir`. · uses 1, used by 0

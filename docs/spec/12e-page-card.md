@@ -94,13 +94,24 @@ The heading is `What it does`. Its content:
 - A part inside an app, and an app with no output (today a module, a Go
   package and a Go module): the text of its doc comment, 13px,
   `--soft` (D52).
-- An app with an output (today a crate): both texts (D117), each as a block with a small label (12px,
-  `--quiet`): `From Cargo.toml`, then the `description` of `Cargo.toml`;
+- An app with an output (a crate, a package of JavaScript): both texts (D117), each as a block with a small label (12px,
+  `--quiet`): `From <manifest>`, then the `description` of the manifest,
+  where `<manifest>` is `file` of `manifestDescription`, for example
+  `From Cargo.toml` or `From package.json` (D231);
   `From the doc comment`, then the doc comment (D147). A block whose text is null
   is not shown.
 - A part with a null description: in italic, `--earth`:
   `No description in the code. The description of a part is its doc comment.`
   (D52).
+- After the texts, for an App with an item in `leftOut`, the quiet line
+  (12px, `--quiet`; D203, D232): `Not on the map: ` and each reason of
+  the App with its number of files, joined with `, `, and a `.`, for
+  example `Not on the map: 50 tests, 26 scripts, 4 helpers, 4
+  configuration files.` The words of a reason, for one file and for more:
+  `test`/`tests`, `benchmark`/`benchmarks`, `example`/`examples`,
+  `story`/`stories`, `script`/`scripts`, `helper`/`helpers`, then
+  `configuration file`, `generated file`, `built file`, `file of types`,
+  `minified file`, `third-party file` and their plural.
 - After the texts, the age of the description, in one paragraph (12px,
   `--quiet`; `--earth` when the part has the mark "description not
   updated" in the change view). The words and the values are those of

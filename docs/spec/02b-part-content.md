@@ -77,11 +77,11 @@ The description of a part is its doc comment in the code (D52). No text
 from a language model goes into the map data (D54).
 
 ```text
-Description { summary, docComment: Text | null, cargoDescription: Text | null }
+Description { summary, docComment: Text | null, manifestDescription: Text | null }
 Text        { text, place, lastLine }
 ```
 
-| Kind | `docComment` | `cargoDescription` |
+| Kind | `docComment` | `manifestDescription` |
 | --- | --- | --- |
 | module | the inner doc comment (`//!`) at the top of its file, or inside its braces for a module written inside a file; when it has none, the outer doc comment (`///`) on its `mod` item | null |
 | crate | the doc comment at the top of the root file of its main target | the `description` in `Cargo.toml` |
@@ -93,7 +93,7 @@ Text        { text, place, lastLine }
   makes the text the same way for each reader: it changes each CR LF and
   each CR to LF, removes the spaces and tabs at the end of each line, and
   removes the empty lines at the start and at the end. An empty result is null.
-- `summary` is the text on the box. It is the `cargoDescription` text when
+- `summary` is the text on the box. It is the `manifestDescription` text when
   that is not null. Else it is the first sentence of the `docComment` text
   (D117). The card shows both texts (D117).
 - `place` is the first line of the doc comment that gives text (not a

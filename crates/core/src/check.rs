@@ -128,7 +128,7 @@ fn check_part_paths(part: &PartFact, paths: &Paths) -> Result<(), CoreError> {
     for path in &part.own_files {
         paths.file(path, &owner)?;
     }
-    for text in [&part.doc_comment, &part.cargo_description]
+    for text in [&part.doc_comment, &part.manifest_description]
         .into_iter()
         .flatten()
     {

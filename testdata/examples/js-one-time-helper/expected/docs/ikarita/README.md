@@ -1,0 +1,51 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- SQL tables
+- UTCP entry points
+- calls over the network
+- calls through a trait
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+7 of 7 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+- [Next.js app `shop`](js-app/@root.md) · [`package.json`](../../package.json)
+- [TypeScript file `app/page.tsx`](js-app/@root/app/page~2etsx.md) · [`app/page.tsx`](../../app/page.tsx)
+- [TypeScript file `lib/alone.ts`](js-app/@root/lib/alone~2ets.md) · [`lib/alone.ts`](../../lib/alone.ts)
+- [TypeScript file `lib/mail.ts`](js-app/@root/lib/mail~2ets.md) · [`lib/mail.ts`](../../lib/mail.ts)
+- [TypeScript file `lib/only-tested.ts`](js-app/@root/lib/only~2dtested~2ets.md) · [`lib/only-tested.ts`](../../lib/only-tested.ts)
+- [folder `app`](js-app/@root/app.md) · [`app/page.tsx`](../../app/page.tsx)
+- [folder `lib`](js-app/@root/lib.md) · [`lib/alone.ts`](../../lib/alone.ts)
+
+## Level 1
+
+Level 1 has 1 part and 0 relations.
+
+```mermaid
+flowchart TB
+  js_app___Aroot("Next.js app shop · website")
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [Next.js app `shop`](js-app/@root.md) · website · No description in the code. · uses 0, used by 0

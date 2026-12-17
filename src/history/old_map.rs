@@ -36,6 +36,8 @@ fn empty() -> OldMap {
             parts: Vec::new(),
             relations: Vec::new(),
             not_looked_for: Vec::new(),
+            left_out: Vec::new(),
+            not_read: Vec::new(),
         },
         contents: Vec::new(),
     }

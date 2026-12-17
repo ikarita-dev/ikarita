@@ -18,6 +18,8 @@ x-ikarita-format: "1"
 
 No description in the code.
 
+Not on the map: 1 file of types.
+
 ## Entry points and pages
 
 None.

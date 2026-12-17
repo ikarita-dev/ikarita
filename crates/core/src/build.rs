@@ -14,6 +14,7 @@ use crate::files::owned_files;
 use crate::join::joined_uses;
 use crate::merge::merge;
 use crate::not_looked_for::not_looked_for;
+use crate::not_read::{left_out, not_read};
 use crate::run::ReaderFacts;
 use crate::source::FileBytes;
 
@@ -64,6 +65,8 @@ pub fn build_map(
         parts: parts.iter().map(|part| map_part(part, &owned)).collect(),
         relations,
         not_looked_for: not_looked_for(&all, joined),
+        left_out: left_out(&parts),
+        not_read: not_read(&tree.files),
     };
     map.sort();
     map.check().map_err(|problem| CoreError::Internal {

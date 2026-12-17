@@ -73,7 +73,7 @@ fn shop_core() -> Part {
             1,
             2,
         )),
-        cargo_description: None,
+        manifest_description: None,
     });
     part.files = files(&["crates/shop-core/Cargo.toml", "crates/shop-core/src/lib.rs"]);
     part
@@ -95,7 +95,7 @@ fn shop_store() -> Part {
             1,
             2,
         )),
-        cargo_description: Some(text(
+        manifest_description: Some(text(
             "Reads and writes orders, products and files.",
             "crates/shop-store/Cargo.toml",
             5,
@@ -147,7 +147,7 @@ fn orders() -> Part {
             1,
             1,
         )),
-        cargo_description: None,
+        manifest_description: None,
     });
     part.files = files(&["crates/shop-store/src/orders.rs"]);
     part
@@ -222,5 +222,7 @@ pub fn map() -> Map {
                 place: None,
             })
             .collect(),
+        left_out: Vec::new(),
+        not_read: Vec::new(),
     }
 }

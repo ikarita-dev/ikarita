@@ -81,10 +81,17 @@ pub(crate) fn facts(
             })
             .map(|(path, _)| path.clone())
             .collect();
+        let mut left_out: BTreeMap<LeftOutReason, u32> = BTreeMap::new();
+        for (path, reason) in &run.status.left {
+            if mine(path) {
+                *left_out.entry(*reason).or_default() += 1;
+            }
+        }
         app_facts.push(AppFacts {
             words: words(repo, app, &found),
             entries: &run.entries[at].first,
             configuration,
+            left_out: left_out.into_iter().collect(),
         });
     }
     let parts = parts(repo, &run.apps, &kept, &app_facts, &run.reads)?;

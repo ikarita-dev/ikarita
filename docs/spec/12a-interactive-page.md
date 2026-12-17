@@ -281,6 +281,10 @@ tooltip is the whole text. Its items, joined with ` · `:
    the code`, where `n` is `noDescription` of the facts and `m` the
    number of code parts of the level (D52). With m = 1:
    `1 of 1 part has no description in the code`.
+5. Only on the first picture (level 1), when `notRead` of the map data
+   has an item: `not read: <language> <n> files`, each language in the
+   order of `notRead`, joined with `, `, for example
+   `not read: Astro 1 file, Vue 1 file` (D209, D230). It is before item 4.
 
 The line of facts does not list what the map did not look for (D186):
 an entry with a place is on the card of its part

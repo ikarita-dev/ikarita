@@ -7,8 +7,8 @@
 use serde::Serialize;
 
 use ikarita_model::{
-    Description, EntryPoint, Fact, Form, Interface, Map, NotLookedFor, Output, Page, Part, Place,
-    Relation, Role, StableName, Text,
+    Description, EntryPoint, Fact, Form, Interface, LeftOut, Map, NotLookedFor, NotRead, Output,
+    Page, Part, Place, Relation, Role, StableName, Text,
 };
 
 /// `Map` without the keys that the page never reads.
@@ -19,6 +19,8 @@ pub struct MapData<'a> {
     parts: Vec<PartData<'a>>,
     relations: &'a [Relation],
     not_looked_for: &'a [NotLookedFor],
+    left_out: &'a [LeftOut],
+    not_read: &'a [NotRead],
 }
 
 impl<'a> MapData<'a> {
@@ -30,6 +32,8 @@ impl<'a> MapData<'a> {
             parts: map.parts.iter().map(PartData::of).collect(),
             relations: &map.relations,
             not_looked_for: &map.not_looked_for,
+            left_out: &map.left_out,
+            not_read: &map.not_read,
         }
     }
 }
@@ -80,7 +84,7 @@ impl<'a> PartData<'a> {
 struct DescriptionData<'a> {
     summary: &'a str,
     doc_comment: Option<TextData<'a>>,
-    cargo_description: Option<TextData<'a>>,
+    manifest_description: Option<ManifestData<'a>>,
 }
 
 impl<'a> DescriptionData<'a> {
@@ -88,7 +92,10 @@ impl<'a> DescriptionData<'a> {
         DescriptionData {
             summary: &description.summary,
             doc_comment: description.doc_comment.as_ref().map(TextData::of),
-            cargo_description: description.cargo_description.as_ref().map(TextData::of),
+            manifest_description: description
+                .manifest_description
+                .as_ref()
+                .map(ManifestData::of),
         }
     }
 }
@@ -102,6 +109,24 @@ struct TextData<'a> {
 impl<'a> TextData<'a> {
     fn of(text: &'a Text) -> Self {
         TextData { text: &text.text }
+    }
+}
+
+/// The text of a manifest without `place` and `lastLine`, with the name
+/// of the manifest file, which the card shows (`From package.json`; D231):
+/// `{ text, file }`.
+#[derive(Serialize)]
+struct ManifestData<'a> {
+    text: &'a str,
+    file: &'a str,
+}
+
+impl<'a> ManifestData<'a> {
+    fn of(text: &'a Text) -> Self {
+        ManifestData {
+            text: &text.text,
+            file: text.place.path.rsplit('/').next().unwrap_or_default(),
+        }
     }
 }
 

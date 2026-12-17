@@ -23,7 +23,7 @@
           },
           "lastLine": 1
         },
-        "cargoDescription": {
+        "manifestDescription": {
           "text": "Keeps the notes of the shop staff.",
           "place": {
             "path": "Cargo.toml",
@@ -94,5 +94,7 @@
       "text": "which Rust code a cfg condition or a feature turns off",
       "place": null
     }
-  ]
+  ],
+  "leftOut": [],
+  "notRead": []
 }

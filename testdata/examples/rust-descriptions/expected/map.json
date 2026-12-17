@@ -22,7 +22,7 @@
           },
           "lastLine": 1
         },
-        "cargoDescription": {
+        "manifestDescription": {
           "text": "Writes the documents of the shop.\nEach document has one owner.",
           "place": {
             "path": "crates/shop-docs/Cargo.toml",
@@ -59,7 +59,7 @@
       "description": {
         "summary": "The words of the whole shop.",
         "docComment": null,
-        "cargoDescription": {
+        "manifestDescription": {
           "text": "The words of the whole shop.",
           "place": {
             "path": "Cargo.toml",
@@ -129,7 +129,7 @@
           },
           "lastLine": 3
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -164,7 +164,7 @@
           },
           "lastLine": 5
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -198,7 +198,7 @@
           },
           "lastLine": 14
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -232,7 +232,7 @@
           },
           "lastLine": 1
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -266,7 +266,7 @@
           },
           "lastLine": 1
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -300,7 +300,7 @@
           },
           "lastLine": 2
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -334,7 +334,7 @@
           },
           "lastLine": 1
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -391,7 +391,7 @@
           },
           "lastLine": 1
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -425,7 +425,7 @@
           },
           "lastLine": 2
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -482,7 +482,7 @@
           },
           "lastLine": 1
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -516,7 +516,7 @@
           },
           "lastLine": 5
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -578,5 +578,7 @@
       "text": "which Rust code a cfg condition or a feature turns off",
       "place": null
     }
-  ]
+  ],
+  "leftOut": [],
+  "notRead": []
 }

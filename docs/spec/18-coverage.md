@@ -201,7 +201,7 @@ reviewer see that no decision is missing.
 | D216 | The shape and the sign of an outside service and a job | [12b](/spec/12b-page-map.md): The sign of a role; [12c](/spec/12c-page-views.md): The legend of each view; [12d](/spec/12d-page-tree-path.md): The rows; [09c](/spec/09c-committed-map-pages.md): The heading and the facts |
 | D217 | The core has no rule for one reader | [03a](/spec/03a-reader-boundary.md): The facts, The core checks the facts; [02b](/spec/02b-part-content.md): The relation "uses", The files of a part; [07e](/spec/07e-core-join.md): Words of this file |
 | D218 | The path of a page comes from the role | [09a](/spec/09a-committed-map.md): The path of each role; [02d](/spec/02d-stable-names.md): Grammar |
-| D219 | Three things that wait, before the release of format 2 | [02c](/spec/02c-map-data.md): the version field; not in a spec file yet: the list `notRead`, the neutral name of `cargoDescription` |
+| D219 | Three things that wait, before the release of format 2 | [02c](/spec/02c-map-data.md): the version field; not in a spec file yet: the list `notRead`, the neutral name of `manifestDescription` |
 | D220 | The parts of TypeScript and JavaScript | [19a](/spec/19a-js-reader.md): The Apps; [19b](/spec/19b-js-inside.md): Folders and files |
 | D221 | What is an App, and when a `package.json` only holds tools | [19a](/spec/19a-js-reader.md): The Apps |
 | D222 | True folders, and the index file is a box | [19b](/spec/19b-js-inside.md): Folders and files |

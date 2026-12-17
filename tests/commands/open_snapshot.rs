@@ -186,10 +186,13 @@ fn the_snapshot_holds_no_key_that_the_page_never_reads() {
             "code",
         ];
         assert_eq!(keys(part), sorted(&expected));
-        for text in ["docComment", "cargoDescription"] {
+        for (text, expected) in [
+            ("docComment", &["text"][..]),
+            ("manifestDescription", &["text", "file"][..]),
+        ] {
             let text = &part["description"][text];
             if text.is_object() {
-                assert_eq!(keys(text), sorted(&["text"]));
+                assert_eq!(keys(text), sorted(expected));
             }
         }
         for entry in part["entryPoints"].as_array().expect("a list") {

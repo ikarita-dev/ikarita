@@ -22,7 +22,7 @@
           },
           "lastLine": 18
         },
-        "cargoDescription": {
+        "manifestDescription": {
           "text": "Keeps the notes of a team:\twhat each note says, who wrote it, and when.",
           "place": {
             "path": "Cargo.toml",
@@ -64,7 +64,7 @@
           },
           "lastLine": 6
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -100,7 +100,7 @@
           },
           "lastLine": 6
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -134,7 +134,7 @@
           },
           "lastLine": 16
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -168,7 +168,7 @@
           },
           "lastLine": 12
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -202,7 +202,7 @@
           },
           "lastLine": 6
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -236,7 +236,7 @@
           },
           "lastLine": 3
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -310,5 +310,7 @@
       "text": "which Rust code a cfg condition or a feature turns off",
       "place": null
     }
-  ]
+  ],
+  "leftOut": [],
+  "notRead": []
 }

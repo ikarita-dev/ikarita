@@ -22,7 +22,7 @@
           },
           "lastLine": 1
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [
@@ -305,5 +305,7 @@
       "text": "which Rust code a cfg condition or a feature turns off",
       "place": null
     }
-  ]
+  ],
+  "leftOut": [],
+  "notRead": []
 }

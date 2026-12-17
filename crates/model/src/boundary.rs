@@ -17,7 +17,7 @@ use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span, Text};
 use crate::parse::ParseServer;
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
-use crate::values::{FactKind, Form, Output, ReaderId, Role, SharedNameType};
+use crate::values::{FactKind, Form, LeftOutReason, Output, ReaderId, Role, SharedNameType};
 
 /// A reader: the code that reads one type of thing in a repository and
 /// gives facts to the core (03a, D74, D76). The core runs the readers at
@@ -84,7 +84,7 @@ pub struct PartFact {
     /// The raw text, without the comment markers; the core makes it
     /// uniform and cuts the first sentence.
     pub doc_comment: Option<Text>,
-    pub cargo_description: Option<Text>,
+    pub manifest_description: Option<Text>,
     pub facts: Vec<Fact>,
     pub tags: Vec<String>,
     pub entry_points: Vec<EntryPoint>,
@@ -100,6 +100,9 @@ pub struct PartFact {
     /// folder (03a).
     pub folder_is_declared: bool,
     pub shared_names: Vec<PartSharedName>,
+    /// For an App: the number of its files that the map leaves out, for
+    /// each reason (19b, D203).
+    pub left_out: Vec<(LeftOutReason, u32)>,
 }
 
 /// One fact "uses" (02b, 03a). The core merges the facts into relations.
@@ -154,7 +157,7 @@ impl PartFact {
             parent: None,
             outputs: Vec::new(),
             doc_comment: None,
-            cargo_description: None,
+            manifest_description: None,
             facts: Vec::new(),
             tags: Vec::new(),
             entry_points: Vec::new(),
@@ -165,6 +168,7 @@ impl PartFact {
             folder: None,
             folder_is_declared: false,
             shared_names: Vec::new(),
+            left_out: Vec::new(),
         }
     }
 
@@ -178,6 +182,7 @@ impl PartFact {
         sort_unique(&mut self.pages);
         sort_unique(&mut self.own_files);
         sort_unique(&mut self.shared_names);
+        sort_unique(&mut self.left_out);
     }
 }
 

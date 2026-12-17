@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::describe"
-description: "The descriptions (07a, \"The descriptions\"; 02b, D52, D117): the uniform text, and the description of a part from its `docComment` and its `cargoDescription`."
+description: "The descriptions (07a, \"The descriptions\"; 02b, D52, D117): the uniform text, and the description of a part from its `docComment` and its `manifestDescription`."
 x-ikarita-format: "1"
 ---
 
@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > The descriptions (07a, "The descriptions"; 02b, D52, D117): the
 > uniform text, and the description of a part from its `docComment` and
-> its `cargoDescription`.
+> its `manifestDescription`.
 
 ## Entry points and pages
 

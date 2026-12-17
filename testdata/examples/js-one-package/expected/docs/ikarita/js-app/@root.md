@@ -16,7 +16,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-The `description` in `Cargo.toml`: The web shop.
+The `description` in `package.json`: The web shop.
+
+Not on the map: 1 configuration file.
 
 ## Entry points and pages
 

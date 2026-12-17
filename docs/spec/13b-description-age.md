@@ -31,7 +31,7 @@ also gives the form `git -C <top> …` of each git call.
 # The lines of a description
 
 The description of a part has one or two texts: `docComment` and
-`cargoDescription` ([The content of a part](/spec/02b-part-content.md)).
+`manifestDescription` ([The content of a part](/spec/02b-part-content.md)).
 Each text that is not null has a range: its file (`place.path`), its first
 line (`place.line`) and its last line (`lastLine`), in the working folder.
 A text with no `place.line` gives the state `unknown`.

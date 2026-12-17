@@ -148,7 +148,7 @@ appears gets a new stable name: one part removed, one part added (D34).
 | `label` | the label above |
 | `parent` | null: a data store is on level 1 (D31) |
 | `outputs`, `tags`, `entryPoints`, `pages` | empty |
-| `docComment`, `cargoDescription` | null: the facts describe a data store (D52) |
+| `docComment`, `manifestDescription` | null: the facts describe a data store (D52) |
 | `code` | the first Wrangler file in byte order that has an entry of the data store, and in it the lowest line of an entry of the data store (D28) |
 | `span`, `ownFiles`, `folder` | null, `[]`, null |
 | `facts` | the next section |

@@ -20,7 +20,8 @@ by byte. The meaning of each value and the rules of sameness are in
 The map data is one JSON document.
 
 ```text
-Map  { format, parts: [Part], relations: [Relation], notLookedFor: [NotLookedFor] }
+Map  { format, parts: [Part], relations: [Relation], notLookedFor: [NotLookedFor],
+       leftOut: [LeftOut], notRead: [NotRead] }
 Part { name, kind, role, form, word, label, parent, outputs,
        description, facts, tags, entryPoints, pages, code, span, files }
 ```
@@ -31,6 +32,8 @@ Part { name, kind, role, form, word, label, parent, outputs,
 | Map | `parts` | list of Part | can be empty |
 | Map | `relations` | list of Relation | can be empty |
 | Map | `notLookedFor` | list of NotLookedFor | never empty |
+| Map | `leftOut` | list of LeftOut | can be empty |
+| Map | `notRead` | list of NotRead | can be empty |
 | Part | `name` | string, the stable name | never |
 | Part | `kind` | string, a machine value of a kind | never |
 | Part | `role` | string: `app`, `inside`, `data`, `outside` or `job` | never |
@@ -48,7 +51,7 @@ Part { name, kind, role, form, word, label, parent, outputs,
 | Part | `span` | Span | null, except for a module written inside a file (D118) |
 | Part | `files` | list of strings (paths) | can be empty |
 | Description | `summary` | string | never |
-| Description | `docComment`, `cargoDescription` | Text | null when none; not both null |
+| Description | `docComment`, `manifestDescription` | Text | null when none; not both null. `manifestDescription` is the `description` of a manifest (`Cargo.toml`, `package.json`); `place.path` names the file (D231) |
 | Text | `text` | string | never empty |
 | Text | `place` | Place | never |
 | Text | `lastLine` | integer from 1, not less than `place.line` | never |
@@ -65,6 +68,21 @@ Part { name, kind, role, form, word, label, parent, outputs,
 | Place | `path`; `line` | string; integer from 1 | never; `line` is null for a whole file |
 | Span | `path`; `firstLine`, `lastLine` | string; integers from 1 | never |
 | NotLookedFor | `text`; `place` | string; Place | never; `place` is null when not about one place |
+| LeftOut | `app`; `reason`; `files` | a stable name of a part with the role `app`; string: `tests`, `benchmarks`, `examples`, `stories`, `scripts`, `helpers`, `configuration`, `generated`, `built`, `types`, `minified` or `third-party`; integer from 1 | never |
+| NotRead | `language`; `files` | string; integer from 1 | never |
+
+## The files left out and the languages not read
+
+- `leftOut` gives, for each App and each reason, the number of its files
+  that the map leaves out (19b, "The quiet line"; D203, D232). A reader
+  gives the numbers of its Apps. A file of no App is not counted.
+- `notRead` gives each language that the tool found and no reader reads,
+  with its number of files (D209, D230). The core counts the files of the
+  tree by their extension with one fixed table, and leaves out each file
+  in a skipped path (03a). Shell, Python, Vue, Svelte and Astro are
+  examples. The page shows the list on the first picture, and the README
+  of the committed map in the section `Languages that the map cannot
+  read`, only when the list has an item.
 
 ## Order and form
 
@@ -72,9 +90,12 @@ Part { name, kind, role, form, word, label, parent, outputs,
   `Part` above; `Place`, `Span` and `Fact` in
   [The parts](/spec/02a-parts.md); `EntryPoint`, `Page`, `Description`,
   `Text`, `Relation`, `Found` and `NotLookedFor` in
-  [The content of a part](/spec/02b-part-content.md). Each key is always
+  [The content of a part](/spec/02b-part-content.md); `LeftOut` and
+  `NotRead` in the listing above. Each key is always
   present, also when its value is null or an empty list.
-- `parts` is sorted by `name`, `relations` by `from` then `to`. The other
+- `parts` is sorted by `name`, `relations` by `from` then `to`, `leftOut`
+  by `app` then by `reason` in the order of its values, `notRead` by
+  `language` in byte order. The other
   lists have the order that their section gives. "Byte order" is the order
   of the UTF-8 bytes. Each name in `parent`, `from` and `to` is the name of
   a part in `parts`.

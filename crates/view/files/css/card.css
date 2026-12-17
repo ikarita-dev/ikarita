@@ -93,7 +93,7 @@
 .text-block + .text-block { margin-top: 10px; }
 .text-from { margin-bottom: 2px; font-size: 12px; color: var(--quiet); }
 .no-description { font-style: italic; color: var(--earth); }
-.age, .removed-since { font-size: 12px; color: var(--quiet); }
+.age, .removed-since, .left-out { font-size: 12px; color: var(--quiet); }
 .age.earth { color: var(--earth); }
 .facts-list, .neighbours, .entry-list, .limit-list { margin: 0; padding: 0; list-style: none; }
 .limit { padding: 3px 0; font-size: 12px; color: var(--soft); }

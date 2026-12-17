@@ -1119,5 +1119,23 @@
       "text": "the difference between a read and a write",
       "place": null
     }
-  ]
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:astro",
+      "reason": "configuration",
+      "files": 1
+    },
+    {
+      "app": "js-app:sveltekit",
+      "reason": "configuration",
+      "files": 1
+    },
+    {
+      "app": "js-app:vite",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
 }

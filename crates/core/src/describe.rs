@@ -1,6 +1,6 @@
 //! The descriptions (07a, "The descriptions"; 02b, D52, D117): the
 //! uniform text, and the description of a part from its `docComment` and
-//! its `cargoDescription`.
+//! its `manifestDescription`.
 
 use ikarita_model::{Description, PartFact, Text};
 
@@ -38,8 +38,8 @@ pub(crate) fn description(part: &PartFact) -> Option<Description> {
     if sentence.is_none() {
         doc_comment = None;
     }
-    let cargo_description = part.cargo_description.as_ref().and_then(uniform);
-    let summary = match (&cargo_description, sentence) {
+    let manifest_description = part.manifest_description.as_ref().and_then(uniform);
+    let summary = match (&manifest_description, sentence) {
         (Some(cargo), _) => cargo.text.clone(),
         (None, Some(sentence)) => sentence,
         (None, None) => return None,
@@ -47,7 +47,7 @@ pub(crate) fn description(part: &PartFact) -> Option<Description> {
     Some(Description {
         summary,
         doc_comment,
-        cargo_description,
+        manifest_description,
     })
 }
 

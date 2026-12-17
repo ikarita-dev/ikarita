@@ -50,7 +50,8 @@ function aboutSection(part, removed, world) {
   if (!text) content.push(element('p', 'no-description', 'No description in the code. The description of a part is its doc comment.'));
   else if (part.role !== 'app' || part.outputs.length === 0) content.push(text.docComment ? docText(text.docComment.text) : null);
   else {
-    for (const [from, block] of [['From Cargo.toml', text.cargoDescription], ['From the doc comment', text.docComment]]) {
+    const manifest = text.manifestDescription;
+    for (const [from, block] of [[manifest && `From ${manifest.file}`, manifest], ['From the doc comment', text.docComment]]) {
       if (block) content.push(element('div', 'text-block', [element('div', 'text-from', from), docText(block.text)]));
     }
   }
@@ -60,6 +61,8 @@ function aboutSection(part, removed, world) {
     content.push(element('p', changed && changed.descriptionNotUpdated ? 'age earth' : 'age', ageWords(age),
       age.commit ? { title: age.commit } : null));
   }
+  const quiet = removed ? null : leftOutLine(world.leftOut.get(part.name) || []);
+  if (quiet) content.push(element('p', 'left-out', quiet));
   if (removed) content.push(element('p', 'removed-since', `Removed since ${(world.compared.commit || '').slice(0, 7)}.`));
   return section('about', 'What it does', null, content);
 }

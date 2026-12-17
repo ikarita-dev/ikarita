@@ -45,7 +45,7 @@
           },
           "lastLine": 1
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -82,7 +82,7 @@
           },
           "lastLine": 1
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -118,7 +118,7 @@
           },
           "lastLine": 1
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -203,5 +203,7 @@
       "text": "the difference between a read and a write",
       "place": null
     }
-  ]
+  ],
+  "leftOut": [],
+  "notRead": []
 }

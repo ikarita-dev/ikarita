@@ -403,5 +403,13 @@
       "text": "the difference between a read and a write",
       "place": null
     }
-  ]
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:.",
+      "reason": "types",
+      "files": 1
+    }
+  ],
+  "notRead": []
 }

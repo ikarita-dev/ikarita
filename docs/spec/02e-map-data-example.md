@@ -54,7 +54,7 @@ the same texts.
           },
           "lastLine": 2
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -91,7 +91,7 @@ the same texts.
           },
           "lastLine": 2
         },
-        "cargoDescription": {
+        "manifestDescription": {
           "text": "Reads and writes orders, products and files.",
           "place": {
             "path": "crates/shop-store/Cargo.toml",
@@ -177,7 +177,7 @@ the same texts.
           },
           "lastLine": 1
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -289,7 +289,9 @@ the same texts.
       "text": "which Rust code a cfg condition or a feature turns off",
       "place": null
     }
-  ]
+  ],
+  "leftOut": [],
+  "notRead": []
 }
 ```
 

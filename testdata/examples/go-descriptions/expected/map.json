@@ -20,7 +20,7 @@
           },
           "lastLine": 4
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -79,7 +79,7 @@
           },
           "lastLine": 4
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -141,7 +141,7 @@
           },
           "lastLine": 4
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -177,7 +177,7 @@
           },
           "lastLine": 3
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -213,7 +213,7 @@
           },
           "lastLine": 2
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -249,7 +249,7 @@
           },
           "lastLine": 1
         },
-        "cargoDescription": null
+        "manifestDescription": null
       },
       "facts": [],
       "tags": [],
@@ -311,5 +311,7 @@
       "text": "the difference between a read and a write",
       "place": null
     }
-  ]
+  ],
+  "leftOut": [],
+  "notRead": []
 }

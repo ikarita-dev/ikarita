@@ -135,7 +135,7 @@ From the model and the boundary (`02a` to `02d`, `03a`):
 | 5 | A `UsesFact` with two paths, `fromPath` and `toPath`, for `served-folder`. |
 | 6 | A list `leftOut` of `{ app, reason, files }`, for the quiet line of D203 ([19b](/spec/19b-js-inside.md)). |
 | 7 | The number of Vue, Svelte and Astro files in the list of languages that no reader reads (D209). The core can count by extension; `ts`, `js` and their forms then have a reader. |
-| 8 | The text of a manifest for a `package.json`: the field `cargoDescription` gets a general meaning or name. |
+| 8 | The text of a manifest for a `package.json`: the field `manifestDescription` gets a general meaning or name. |
 | 9 | The pattern `html-page` for a page. |
 | 10 | The order of ownership for parts with the same folder: the JavaScript parts come after the Rust and Go parts (D126), so that the files of a crate stay with the crate. |
 

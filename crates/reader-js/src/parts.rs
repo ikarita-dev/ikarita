@@ -33,6 +33,8 @@ pub(crate) struct AppFacts<'a> {
     pub entries: &'a [String],
     /// Its configuration files in the App folder: own files of the App.
     pub configuration: Vec<String>,
+    /// The number of its left-out files for each reason (19b).
+    pub left_out: Vec<(ikarita_model::LeftOutReason, u32)>,
 }
 
 /// The stable name of a part of a path, or an internal error.
@@ -237,7 +239,8 @@ fn app_part(
     part.own_files.extend(manifest);
     part.own_files.extend(wrangler);
     part.own_files.extend(facts.configuration.iter().cloned());
-    part.cargo_description = package
+    part.left_out.clone_from(&facts.left_out);
+    part.manifest_description = package
         .and_then(|package| package.description.as_ref())
         .map(|(text, line)| Text {
             text: text.clone(),

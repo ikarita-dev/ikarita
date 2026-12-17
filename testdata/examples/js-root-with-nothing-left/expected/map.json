@@ -116,5 +116,13 @@
       "text": "the difference between a read and a write",
       "place": null
     }
-  ]
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:web",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
 }

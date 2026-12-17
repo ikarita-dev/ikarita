@@ -10,7 +10,7 @@ fn files(manifest: &'static str, root: &'static str) -> impl Fn(&str) -> Option<
 
 fn place(manifest: &'static str, root: &'static str) -> Option<(String, Option<u32>, u32)> {
     let read = files(manifest, root);
-    let text = cargo_description("Text.", "crates/a/Cargo.toml", "Cargo.toml", &read);
+    let text = manifest_description("Text.", "crates/a/Cargo.toml", "Cargo.toml", &read);
     Some((text.place.path, text.place.line, text.last_line))
 }
 

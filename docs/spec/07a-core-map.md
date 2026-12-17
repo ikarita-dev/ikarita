@@ -91,7 +91,7 @@ After the join, each `UsesFact` has `from`, `to`, `fact` and `place`.
 # The descriptions
 
 For each code part, the core makes `description` from `docComment` and
-`cargoDescription` of its `PartFact`, with the rules of
+`manifestDescription` of its `PartFact`, with the rules of
 [The content of a part](/spec/02b-part-content.md) ("Descriptions" and
 "The first sentence"), in this order:
 
@@ -100,7 +100,7 @@ For each code part, the core makes `description` from `docComment` and
 2. Cut the first sentence of the `docComment` text. When the cut finds no
    paragraph text, `docComment` becomes null.
 3. When both texts are null, `description` is null.
-4. Else `summary` is the `cargoDescription` text when it is not null, and
+4. Else `summary` is the `manifestDescription` text when it is not null, and
    else the first sentence of the `docComment` text (D117). The `place` of
    each `Text` stays as the reader gave it.
 

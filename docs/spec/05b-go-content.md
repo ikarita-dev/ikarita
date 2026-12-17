@@ -57,7 +57,7 @@ itself, with these steps:
 The line `// Package sync copies …` stays as written: the description is
 the doc comment as the code writes it (D52). The core makes the text
 uniform and cuts the first sentence (see
-[The content of a part](/spec/02b-part-content.md)). `cargoDescription` is
+[The content of a part](/spec/02b-part-content.md)). `manifestDescription` is
 null for each Go part.
 
 The description of a Go module is the doc comment of its root package

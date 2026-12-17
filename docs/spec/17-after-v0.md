@@ -28,7 +28,7 @@ and the rules of v0 that protect the doors.
   the description, from a language model (D21, D10). In v0 no text from a
   language model goes directly into the map (D54).
 - **The door for a second source.** `Description` holds each source in its
-  own field (`docComment`, `cargoDescription`), and `summary` is derived
+  own field (`docComment`, `manifestDescription`), and `summary` is derived
   from them ([The content of a part](/spec/02b-part-content.md)). A new
   source is a new field, with a new value of `format`
   ([The map data](/spec/02c-map-data.md)). The committed map depends only

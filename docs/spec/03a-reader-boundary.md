@@ -119,7 +119,7 @@ PartKind       { value: string, role: Role, form: Form, word: string }
 Facts          { parts: [PartFact], uses: [UsesFact],
                  notOwned: [Path], notLookedFor: [NotLookedFor] }
 PartFact       { name, kind, role, form, word, label, parent: StableName | null, outputs: [string],
-                 docComment: Text | null, cargoDescription: Text | null,
+                 docComment: Text | null, manifestDescription: Text | null,
                  facts: [Fact], tags: [string], entryPoints: [EntryPoint], pages: [Page],
                  code: Place, span: Span | null, ownFiles: [Path], folder: Path | null,
                  folderIsDeclared: bool,
@@ -171,7 +171,7 @@ Each fact that a reader gives has its field:
 | --- | --- |
 | How it recognises its files, with no configuration (D18, D57) | `recognises` |
 | The parts, and which part contains which (D31, D33) | `PartFact.name`, `PartFact.parent` |
-| For each part: the role, the word of its language, the stable name, the output, the description, its place in the code (D32, D34, D36, D52, D28) | `kind`, `role`, `form`, `word`, `name`, `outputs`, `docComment`, `cargoDescription`, `code`, `span` |
+| For each part: the role, the word of its language, the stable name, the output, the description, its place in the code (D32, D34, D36, D52, D28) | `kind`, `role`, `form`, `word`, `name`, `outputs`, `docComment`, `manifestDescription`, `code`, `span` |
 | The relations "A uses B", with exact or approximate, how found, and the place (D45, D48, D28) | `UsesFact`; exact or approximate follows from `fact`; the core merges them (see the model) |
 | The entry points and pages of a part, with the interface type (D33) | `entryPoints`, `pages` |
 | The tags of a part (D35) | `tags` |

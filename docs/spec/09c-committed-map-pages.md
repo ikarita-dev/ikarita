@@ -87,6 +87,9 @@ blocks, in order:
 3. One fixed paragraph, on one line:
    ``ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.``
 4. `## What the map did not look for` and its list (D46, below).
+   Then, only when `notRead` has an item, `## Languages that the map
+   cannot read` and one line `- <language>: <n> files` (`1 file`) for
+   each item, in its order (D209, D230).
 5. `## Descriptions` and its lines (D52, below).
 6. `## Level 1`, then the line `Level 1 has <parts> and <relations>.`, with
    `parts` and `relations` of `LevelFacts` of level 1 (`9 parts`,
@@ -193,12 +196,16 @@ a link. The separator is ` › ` (U+203A with a space at each side).
 
 `## What it does`, then (D43, D52):
 
-- **A crate** with a `cargoDescription`: the line
-  ``The `description` in `Cargo.toml`: <text>`` (the text as a summary,
+- **An app** with a `manifestDescription`: the line
+  ``The `description` in `<manifest>`: <text>``, where `<manifest>` is the
+  name of the file of its place, `Cargo.toml` or `package.json` (D231) (the text as a summary,
   on one line). When the crate also has a `docComment`, then the line
   `The doc comment:`, then the quote of its text. With only a
   `docComment`: the quote only. The page shows both texts (D117).
 - **Another code part** with a `docComment`: the quote of its text.
+- **An app with an item in `leftOut`**: after its texts, the quiet line
+  of [The card](/spec/12e-page-card.md), for example
+  `Not on the map: 3 tests, 1 script.` (D203, D232).
 - **A code part with no description**: the line
   `No description in the code.` (D52).
 - **A data store**: one line for each fact, in the order of its facts

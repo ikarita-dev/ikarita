@@ -142,7 +142,7 @@ impl<'a> Prepare<'a> {
         if !part.role.is_code() {
             return None;
         }
-        let texts = [&description.doc_comment, &description.cargo_description];
+        let texts = [&description.doc_comment, &description.manifest_description];
         let mut ranges = Vec::new();
         let mut range_files = Vec::new();
         for text in texts.into_iter().flatten() {

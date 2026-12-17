@@ -245,7 +245,7 @@ the legend never relies on a colour only (D99).
 | each, when a part is open | the frame | `The open part: a frame around its parts, with its box at the top-left corner. Its related parts outside are outside the frame.` |
 | each, when a part is open | an outside box | `A related part that is outside the open part.` |
 | structure | a solid line | `An exact relation: "A uses B". The arrow is at the part that is used.` |
-| structure | a dashed line | ``An approximate relation, from a parse of a `use` line or a path in Rust code.`` |
+| structure | a dashed line | `An approximate relation: the map found it by a name, and it can be wrong.` (D233: the words name no language, because a `use` line, a path in the code and a folder that two websites can build each give an approximate relation) |
 | change | a box, new | `+ new` |
 | change | a box, changed | `~ changed, or a part inside it changed` |
 | change | a box, removed | `− removed` |

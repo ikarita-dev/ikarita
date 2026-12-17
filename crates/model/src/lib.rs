@@ -24,8 +24,8 @@ pub use check::MapProblem;
 pub use json::ReadError;
 pub use kind::{Kind, PartKind};
 pub use map::{
-    Description, EntryPoint, FORMAT, Fact, Found, Map, NotLookedFor, Page, Part, Place, Relation,
-    Span, Text,
+    Description, EntryPoint, FORMAT, Fact, Found, LeftOut, Map, NotLookedFor, NotRead, Page, Part,
+    Place, Relation, Span, Text,
 };
 pub use name::NAME;
 pub use parse::{

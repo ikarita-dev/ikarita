@@ -10,7 +10,7 @@ const FRAME_ENTRIES = [
 const VIEW_ENTRIES = {
   structure: [
     ['line', 'An exact relation: "A uses B". The arrow is at the part that is used.'],
-    ['line dashed', 'An approximate relation, from a parse of a `use` line or a path in Rust code.'],
+    ['line dashed', 'An approximate relation: the map found it by a name, and it can be wrong.'],
   ],
   change: [
     ['box m-new', '+ new'],

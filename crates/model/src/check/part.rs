@@ -128,20 +128,20 @@ fn check_description(part: &Part, description: &Description) -> Result<(), MapPr
         "{name}: the summary is empty"
     );
     ensure!(
-        description.doc_comment.is_some() || description.cargo_description.is_some(),
+        description.doc_comment.is_some() || description.manifest_description.is_some(),
         "{name}: a description has no text"
     );
     ensure!(
-        part.role == Role::App || description.cargo_description.is_none(),
+        part.role == Role::App || description.manifest_description.is_none(),
         "{name}: only an app has a description in its manifest"
     );
-    if let Some(cargo) = &description.cargo_description {
+    if let Some(cargo) = &description.manifest_description {
         ensure!(
             description.summary == cargo.text,
             "{name}: the summary is not the description in Cargo.toml"
         );
     }
-    for text in [&description.doc_comment, &description.cargo_description]
+    for text in [&description.doc_comment, &description.manifest_description]
         .into_iter()
         .flatten()
     {

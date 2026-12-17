@@ -26,6 +26,28 @@ pub(crate) fn readme(pages: &Pages, version: &str) -> String {
     ));
     blocks.push("## What the map did not look for");
     blocks.lines(&not_looked_for(&pages.map.not_looked_for));
+    // The languages that no reader reads (D209): only when there is one,
+    // so that the README of a map with none stays the same.
+    if !pages.map.not_read.is_empty() {
+        blocks.push("## Languages that the map cannot read");
+        let lines: Vec<String> = pages
+            .map
+            .not_read
+            .iter()
+            .map(|item| {
+                format!(
+                    "- {}: {}",
+                    item.language,
+                    count(
+                        usize::try_from(item.files).unwrap_or(usize::MAX),
+                        "file",
+                        "files"
+                    )
+                )
+            })
+            .collect();
+        blocks.lines(&lines);
+    }
     descriptions(pages, &mut blocks);
     blocks.push("## Level 1");
     if let Some(level) = pages.levels.first() {

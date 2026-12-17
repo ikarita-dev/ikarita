@@ -22,6 +22,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 
+## Languages that the map cannot read
+
+- Astro: 1 file
+- Vue: 1 file
+
 ## Descriptions
 
 3 of 3 parts have no description in the code.
