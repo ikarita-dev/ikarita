@@ -63,7 +63,7 @@ test('the snapshot inside the page has its encoding and its keys (14a, 4)', () =
     // No space and no line end between the tokens; each `<` as `<`.
     expect(JSON.stringify(data).replace(/</g, '\\u003c')).toBe(text);
     expect(Object.keys(data)).toEqual(['snapshot', 'made', 'mode', 'repository', 'commit', 'uncommitted', 'start',
-      'homeOpen', 'now', 'compared', 'change', 'levels', 'ages', 'codeLinks']);
+      'homeOpen', 'folders', 'now', 'compared', 'change', 'levels', 'ages', 'codeLinks']);
     expect(data.mode).toBe('file');
     let direct = 0;
     for (const level of data.levels) {

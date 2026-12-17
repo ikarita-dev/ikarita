@@ -3,6 +3,11 @@
     "open": null,
     "selected": [
       {
+        "part": "dir:dup",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "go-module:.",
         "boxes": [
           {
@@ -19,16 +24,6 @@
         ]
       },
       {
-        "part": "go-module:dup/a",
-        "boxes": [],
-        "lines": []
-      },
-      {
-        "part": "go-module:dup/b",
-        "boxes": [],
-        "lines": []
-      },
-      {
         "part": "go-module:tools/feed",
         "boxes": [
           {
@@ -43,6 +38,26 @@
             "mark": "used-by-direct"
           }
         ]
+      }
+    ]
+  },
+  {
+    "open": "dir:dup",
+    "selected": [
+      {
+        "part": "dir:dup",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:dup/a",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:dup/b",
+        "boxes": [],
+        "lines": []
       }
     ]
   },

@@ -262,24 +262,12 @@
       "open": null,
       "boxes": [
         {
-          "part": "crate:app",
-          "mark": "changed"
-        },
-        {
-          "part": "crate:data",
-          "mark": "changed"
-        },
-        {
-          "part": "crate:legacy",
-          "mark": "removed"
-        },
-        {
-          "part": "crate:notes",
-          "mark": "new"
-        },
-        {
           "part": "d1:app-db",
           "mark": "may-be-affected"
+        },
+        {
+          "part": "dir:crates",
+          "mark": "changed"
         },
         {
           "part": "go-module:tools",
@@ -296,20 +284,15 @@
       ],
       "lines": [
         {
-          "from": "crate:data",
+          "from": "dir:crates",
           "to": "kv:SESSIONS",
-          "change": "removed"
-        },
-        {
-          "from": "crate:legacy",
-          "to": "crate:data",
           "change": "removed"
         }
       ],
       "counts": {
-        "new": 2,
-        "changed": 3,
-        "removed": 2,
+        "new": 1,
+        "changed": 2,
+        "removed": 1,
         "mayBeAffected": 1
       }
     },
@@ -384,6 +367,53 @@
       }
     },
     {
+      "open": "dir:crates",
+      "boxes": [
+        {
+          "part": "crate:app",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:data",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:legacy",
+          "mark": "removed"
+        },
+        {
+          "part": "crate:notes",
+          "mark": "new"
+        },
+        {
+          "part": "d1:app-db",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "kv:SESSIONS",
+          "mark": "removed"
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:data",
+          "to": "kv:SESSIONS",
+          "change": "removed"
+        },
+        {
+          "from": "crate:legacy",
+          "to": "crate:data",
+          "change": "removed"
+        }
+      ],
+      "counts": {
+        "new": 1,
+        "changed": 2,
+        "removed": 2,
+        "mayBeAffected": 1
+      }
+    },
+    {
       "open": "go-module:tools",
       "boxes": [
         {
@@ -451,6 +481,14 @@
         "removed": 0,
         "mayBeAffected": 0
       }
+    }
+  ],
+  "folders": [
+    {
+      "folder": "dir:crates",
+      "new": 1,
+      "changed": 2,
+      "removed": 1
     }
   ]
 }

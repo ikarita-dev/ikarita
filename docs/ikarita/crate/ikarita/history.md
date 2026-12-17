@@ -51,7 +51,7 @@ Indirect: 23 more parts, through the parts above.
 
 - [module `ikarita::commands`](commands.md) · approximate · 6 relations of parts inside · [`src/commands/now.rs:11`](../../../../src/commands/now.rs#L11)
 - [module `ikarita::sharing`](sharing.md) · approximate · 2 relations of parts inside · [`src/sharing/answer.rs:9`](../../../../src/sharing/answer.rs#L9)
-- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:12`](../../../../src/snapshot.rs#L12)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:15`](../../../../src/snapshot.rs#L15)
 
 Indirect: 3 more parts, through the parts above.
 

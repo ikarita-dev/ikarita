@@ -28,7 +28,6 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/snapshot.rs:7`](../../../../src/snapshot.rs#L7)
 - [module `ikarita-core::change`](change.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/change.rs:15`](../../../../crates/core/src/change.rs#L15)
 - [module `ikarita-core::impact`](impact.md) · approximate · `use` line · [`crates/core/src/impact.rs:10`](../../../../crates/core/src/impact.rs#L10)
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)
@@ -36,7 +35,7 @@ None.
 - [module `ikarita-core::places`](places.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:23`](../../../../crates/core/src/places.rs#L23)
 - [module `ikarita-core::run`](run.md) · approximate · path in the code · [`crates/core/src/run.rs:92`](../../../../crates/core/src/run.rs#L92)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 

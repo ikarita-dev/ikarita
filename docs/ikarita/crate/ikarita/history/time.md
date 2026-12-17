@@ -33,7 +33,7 @@ None.
 - [module `ikarita::history::looks`](looks.md) · approximate · `use` line · [`src/history/looks.rs:14`](../../../../../src/history/looks.rs#L14)
 - [module `ikarita::history::point`](point.md) · approximate · `use` line · [`src/history/point.rs:11`](../../../../../src/history/point.rs#L11)
 - [module `ikarita::sharing`](../sharing.md) · approximate · 2 relations of parts inside · [`src/sharing/answer.rs:9`](../../../../../src/sharing/answer.rs#L9)
-- [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line · [`src/snapshot.rs:11`](../../../../../src/snapshot.rs#L11)
+- [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line · [`src/snapshot.rs:14`](../../../../../src/snapshot.rs#L14)
 
 Indirect: 3 more parts, through the parts above.
 

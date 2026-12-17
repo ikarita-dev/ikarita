@@ -51,10 +51,12 @@ function partIcon(part) {
 
 // The sign and the name of the two roles that the word of a part does not
 // always make clear (D216): an arrow that leaves a square for an outside
-// service, a clock for a job.
+// service, a clock for a job; and the sign of a folder, whose word says it
+// (20b).
 const ROLE_SIGNS = {
   outside: ['outside service', ['M4.5 1.5H1V10H9.5V6.5', 'M6.5 1H10V4.5', 'M10 1L5 6']],
   job: ['job', ['M5.5 1A4.5 4.5 0 0 1 5.5 10A4.5 4.5 0 0 1 5.5 1Z', 'M5.5 3V5.5L7.5 7']],
+  folder: [null, ['M0.5 1.5H4L5.5 3H10.5V9.5H0.5Z']],
 };
 
 // The word of a part, with the sign of its role before it when it has one.
@@ -74,7 +76,7 @@ function roleSign(role, name) {
 // label, and the name of its role when it has a sign.
 function partName(part) {
   const sign = ROLE_SIGNS[part.role];
-  return `${part.word} ${part.label}${sign ? `, ${sign[0]}` : ''}`;
+  return `${part.word} ${part.label}${sign && sign[0] ? `, ${sign[0]}` : ''}`;
 }
 
 // The arrow head: a triangle with its tip at the arrow point (12b).

@@ -67,6 +67,7 @@ fn the_snapshot_follows_14a() {
             "uncommitted",
             "start",
             "homeOpen",
+            "folders",
             "now",
             "compared",
             "change",
@@ -86,9 +87,23 @@ fn the_snapshot_follows_14a() {
         serde_json::json!(["crates/shop-core/src/money.rs"])
     );
     assert!(!page.contains("lib.rs.new"));
-    assert_eq!(snapshot["levels"].as_array().map(Vec::len), Some(6));
+    // Level 1, the parts with parts inside, and the folder `crates/` (20a).
+    assert_eq!(snapshot["levels"].as_array().map(Vec::len), Some(7));
     assert_eq!(snapshot["levels"][0]["open"], Value::Null);
-    assert_eq!(snapshot["levels"][0]["data"]["facts"]["parts"], 9);
+    assert_eq!(snapshot["levels"][0]["data"]["facts"]["parts"], 4);
+    assert_eq!(
+        snapshot["folders"],
+        serde_json::json!([{
+            "name": "dir:crates",
+            "path": "crates",
+            "label": "crates/",
+            "holder": null,
+            "items": ["crate:shop-admin", "crate:shop-api", "crate:shop-cli",
+                "crate:shop-core", "crate:shop-notify", "crate:shop-store"],
+            "relations": snapshot["folders"][0]["relations"].clone(),
+        }])
+    );
+    assert!(snapshot["folders"][0]["relations"].as_u64() > Some(0));
     check_lines(&snapshot);
     // 14a, "What a snapshot must never hold", 2 and 3: no absolute path,
     // no home folder.

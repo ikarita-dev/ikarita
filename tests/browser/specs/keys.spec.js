@@ -28,11 +28,15 @@ test('Escape takes one step at a time: the legend, the large card, the selection
   await page.keyboard.press('Escape');
   expect(await shown(page)).toMatchObject({ open: 'crate:shop-api', sel: null, hash: 'open=crate:shop-api' });
   await expect(page.locator('.card')).toBeHidden();
-  // 4. A part is open: Escape goes up one level.
+  // 4. A part is open: Escape goes to the picture that holds it, the
+  // folder `crates/` (20a), then to the first picture.
   await page.keyboard.press('Escape');
-  expect(await shown(page)).toMatchObject({ open: null, sel: null, hash: '' });
+  expect(await shown(page)).toMatchObject({ open: 'dir:crates', sel: null, hash: 'open=dir:crates' });
   // The focus goes to the box of the part that was open.
   expect(await page.evaluate(() => document.activeElement.dataset.part)).toBe('crate:shop-api');
+  await page.keyboard.press('Escape');
+  expect(await shown(page)).toMatchObject({ open: null, sel: null, hash: '' });
+  expect(await page.evaluate(() => document.activeElement.dataset.part)).toBe('dir:crates');
   // No step applies: nothing changes.
   await page.keyboard.press('Escape');
   expect(await shown(page)).toMatchObject({ open: null, sel: null, hash: '' });
@@ -96,9 +100,11 @@ test('Tab goes through the bar, the tree, the boxes and the size controls in ord
   const file = pages().shop;
   const watched = await watch(page, file);
   await open(page, file, '');
+  const boxes = await page.locator('#map .box').evaluateAll((nodes) => nodes.map((node) => `box ${node.dataset.part}`));
+  const expected = ['home', 'parts', 'Structure', 'Change', 'Impact', 'share', 'ink', 'paper', 'tree', ...boxes, 'Legend', 'smaller', 'larger', 'fit'].slice(0, 22);
   const stops = [];
   await page.locator('body').focus();
-  for (let at = 0; at < 22; at += 1) {
+  for (let at = 0; at < expected.length; at += 1) {
     await page.keyboard.press('Tab');
     stops.push(await page.evaluate(() => {
       const node = document.activeElement;
@@ -107,7 +113,6 @@ test('Tab goes through the bar, the tree, the boxes and the size controls in ord
       return node.id || node.textContent.trim();
     }));
   }
-  const boxes = await page.locator('#map .box').evaluateAll((nodes) => nodes.map((node) => `box ${node.dataset.part}`));
-  expect(stops).toEqual(['home', 'parts', 'Structure', 'Change', 'Impact', 'share', 'ink', 'paper', 'tree', ...boxes, 'Legend', 'smaller', 'larger', 'fit'].slice(0, 22));
+  expect(stops).toEqual(expected);
   expect(await watched.all()).toEqual([]);
 });

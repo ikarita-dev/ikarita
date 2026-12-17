@@ -31,7 +31,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 24 relations of parts inside · [`Cargo.toml:59`](../../../Cargo.toml#L59)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 22 relations of parts inside · [`Cargo.toml:59`](../../../Cargo.toml#L59)
 
 ## Neighbours
 
@@ -47,7 +47,7 @@ flowchart TB
 
 ## Inside
 
-This part has 21 parts inside, 2 related parts outside and 59 relations.
+This part has 21 parts inside, 2 related parts outside and 57 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -55,7 +55,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::change`](ikarita-core/change.md) · The change between the compared map and now (07c, D44, D50, D51, D53, D99): the change of each part, of its entry points and pages, the marks and lines of each level, and the counts. · uses 4, used by 1
+- [module `ikarita-core::change`](ikarita-core/change.md) · The change between the compared map and now (07c, D44, D50, D51, D53, D99): the change of each part, of its entry points and pages, the marks and lines of each level, and the counts. · uses 4, used by 0
 - [module `ikarita-core::impact`](ikarita-core/impact.md) · The reference walk of the impact view (07d, D47, D49, D140). · uses 3, used by 0
 - [module `ikarita-core::pages`](ikarita-core/pages.md) · The committed map (09a–09e, D71, D101, D110, D113): the bytes of each file of the folder `docs/<name>/`, made in memory from the map data. · uses 5, used by 0
 
@@ -83,7 +83,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-core::error`](ikarita-core/error.md) · The errors that stop the core (03a, 07a). · uses 1, used by 4
 - [module `ikarita-core::files`](ikarita-core/files.md) · The files of each part (07a, "The files"; 02b, "The files of a part"; D126): the files that are never owned, the own files, the other files by the deepest folder, and the order. · uses 1, used by 1
 - [module `ikarita-core::hash`](ikarita-core/hash.md) · The hashes of the content of a part (07a, D34, D44): the lines of a file, the hash of a file, the oid of a Git LFS pointer and the hash of a span. · uses 0, used by 2
-- [module `ikarita-core::levels`](ikarita-core/levels.md) · The levels of the map (07b, D31, D41, D50): the parts of each level, its boxes and lines, the picture that the places need (08a), its counts, and where the page starts. · uses 1, used by 7
+- [module `ikarita-core::levels`](ikarita-core/levels.md) · The levels of the map (07b, D31, D41, D50): the parts of each level, its boxes and lines, the picture that the places need (08a), its counts, and where the page starts. · uses 1, used by 6
 - [module `ikarita-core::merge`](ikarita-core/merge.md) · The merge of the relations (07a, "The merge of the relations"; 02b, D48): drop, group, `found`, `exact` and the order. · uses 1, used by 3
 - [module `ikarita-core::not_read`](ikarita-core/not_read.md) · The languages that no reader reads (D209, D230): the core counts the files of the tree by their extension, with a fixed table, and leaves out the files in a skipped path (03a). · uses 1, used by 1
 

@@ -144,12 +144,12 @@ fn a_link_to_the_code_has_the_one_form_of_12e() {
 }
 
 /// 12g, "The size and the speed": the style and the script together, with
-/// no minification, are at most 170 KB (D162, D195).
+/// no minification, are at most 176 KB (D162, D195, D262).
 #[test]
-fn the_style_and_the_script_are_at_most_170_kb() {
+fn the_style_and_the_script_are_at_most_176_kb() {
     let size = style("0.1.0").len() + script("0.1.0").len();
     assert!(
-        size <= 170_000,
+        size <= 176_000,
         "the style and the script have {size} bytes"
     );
 }

@@ -9,7 +9,7 @@ const MARK_CLASSES = ['marked', 'm-new', 'm-changed', 'm-removed', 'm-affected',
 // Removes each mark of the drawing.
 function clearMarks(svg) {
   svg.classList.remove('has-focus');
-  for (const node of svg.querySelectorAll('.box, .line')) node.classList.remove(...MARK_CLASSES);
+  for (const node of svg.querySelectorAll('.box, .line, .frame')) node.classList.remove(...MARK_CLASSES);
   for (const word of svg.querySelectorAll('.mark-word, .stale-word')) {
     word.hidden = true;
     word.textContent = '';
@@ -24,7 +24,11 @@ function clearMarks(svg) {
 function markBox(box, mark) {
   box.classList.add('marked', ...mark.classes);
   const word = box.querySelector('.mark-word');
-  word.textContent = mark.word;
+  // The last path box shows the sign of the mark (20b); the frame takes
+  // its colour and its pattern.
+  const path = box.classList.contains('path-box');
+  word.textContent = path ? mark.word[0] : mark.word;
+  if (path) box.ownerSVGElement.querySelector('.frame').classList.add('marked', ...mark.classes);
   word.hidden = false;
   if (mark.stale) {
     box.classList.add('stale');

@@ -44,8 +44,6 @@ Indirect: 3 more parts, through the parts above.
 
 - [module `ikarita-core::change`](change.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/change.rs:14`](../../../../crates/core/src/change.rs#L14)
 
-Indirect: 1 more part, through the parts above.
-
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

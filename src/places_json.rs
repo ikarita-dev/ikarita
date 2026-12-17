@@ -76,7 +76,7 @@ pub struct SnapshotPlaces<'a> {
     height: u64,
     frame: Option<FrameData>,
     head: Option<HeadData<'a>>,
-    path: Vec<PathData<'a>>,
+    path: Vec<SnapshotPath<'a>>,
     contains: Option<&'a str>,
     boxes: Vec<SnapshotBox<'a>>,
     lines: Vec<LineData<'a>>,
@@ -91,10 +91,31 @@ impl<'a> SnapshotPlaces<'a> {
             height: placed.height,
             frame: placed.frame.as_ref().map(FrameData::of),
             head: placed.head.as_ref().map(HeadData::of),
-            path: placed.path.iter().map(PathData::of).collect(),
+            path: placed.path.iter().map(SnapshotPath::of).collect(),
             contains: placed.contains.as_deref(),
             boxes: placed.boxes.iter().map(SnapshotBox::of).collect(),
             lines: placed.lines.iter().map(LineData::of).collect(),
+        }
+    }
+}
+
+/// A path box in a snapshot: `{ name, x, y, width }` (20b); the page
+/// knows the text from the name and the height of a path box.
+#[derive(Serialize)]
+struct SnapshotPath<'a> {
+    name: Option<&'a StableName>,
+    x: Number,
+    y: Number,
+    width: Number,
+}
+
+impl<'a> SnapshotPath<'a> {
+    fn of(item: &'a PathPlace) -> Self {
+        SnapshotPath {
+            name: item.name.as_ref(),
+            x: Number(item.x),
+            y: Number(item.y),
+            width: Number(item.width),
         }
     }
 }

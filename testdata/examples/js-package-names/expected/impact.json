@@ -3,6 +3,59 @@
     "open": null,
     "selected": [
       {
+        "part": "dir:packages",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "dir:packages",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "dir:packages",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "dir:packages",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "dir:packages",
+    "selected": [
+      {
+        "part": "dir:packages",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-app:packages/a",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "js-app:.",
         "boxes": [
           {

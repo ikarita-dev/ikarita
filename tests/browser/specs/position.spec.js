@@ -8,6 +8,7 @@ const { test, expect } = require('@playwright/test');
 const { pages, watch, open, shown, selectBox } = require('../support/page');
 
 const REMOVED = 'crate:shop-legacy-export';
+const CRATES = 'dir:crates';
 const NOT_ON_MAP = 'The position names a part that is not on this map:';
 
 // [text, view, open, sel, canonical text, notices] on `example-shop`,
@@ -31,11 +32,21 @@ const CASES = [
   ['sel=module:shop-api::auth', 'structure', 'crate:shop-api', 'module:shop-api::auth', 'open=crate:shop-api&sel=module:shop-api::auth', []],
   ['open=crate:shop-core&sel=module:shop-api::auth', 'structure', 'crate:shop-core', null, 'open=crate:shop-core', ['The position names a part that is not in this picture: module:shop-api::auth.']],
   ['k=key&x=1&junk&view=change&view=impact', 'change', null, null, 'view=change', []],
-  [`view=change&open=${REMOVED}`, 'change', null, REMOVED, `view=change&sel=${REMOVED}`, []],
-  [`open=${REMOVED}`, 'structure', null, null, '', [`The position names a part that was removed: ${REMOVED}. The page shows the place that contained it.`]],
-  [`view=impact&open=${REMOVED}`, 'impact', null, null, 'view=impact', [`The position names a part that was removed: ${REMOVED}. The page shows the place that contained it.`]],
-  [`sel=${REMOVED}`, 'structure', null, null, '', [`The position names a part that is not in this picture: ${REMOVED}.`]],
-  [`view=change&sel=${REMOVED}`, 'change', null, REMOVED, `view=change&sel=${REMOVED}`, []],
+  // The removed crate was in the folder `crates/` of now (20a).
+  [`view=change&open=${REMOVED}`, 'change', CRATES, REMOVED, `view=change&open=${CRATES}&sel=${REMOVED}`, []],
+  [`open=${REMOVED}`, 'structure', CRATES, null, `open=${CRATES}`, [`The position names a part that was removed: ${REMOVED}. The page shows the place that contained it.`]],
+  [`view=impact&open=${REMOVED}`, 'impact', CRATES, null, `view=impact&open=${CRATES}`, [`The position names a part that was removed: ${REMOVED}. The page shows the place that contained it.`]],
+  [`sel=${REMOVED}`, 'structure', CRATES, null, `open=${CRATES}`, [`The position names a part that is not in this picture: ${REMOVED}.`]],
+  [`view=change&sel=${REMOVED}`, 'change', CRATES, REMOVED, `view=change&open=${CRATES}&sel=${REMOVED}`, []],
+  // The name of a folder, and the old links of a crate that is now in a
+  // folder: no notice (20a, "The position and the links"; D256).
+  [`open=${CRATES}`, 'structure', CRATES, null, `open=${CRATES}`, []],
+  [`sel=${CRATES}`, 'structure', null, CRATES, `sel=${CRATES}`, []],
+  ['sel=crate:shop-api', 'structure', CRATES, 'crate:shop-api', `open=${CRATES}&sel=crate:shop-api`, []],
+  ['open=&sel=crate:shop-api', 'structure', CRATES, 'crate:shop-api', `open=${CRATES}&sel=crate:shop-api`, []],
+  [`open=${CRATES}&sel=crate:shop-api`, 'structure', CRATES, 'crate:shop-api', `open=${CRATES}&sel=crate:shop-api`, []],
+  ['open=dir:nope', 'structure', null, null, '', [`${NOT_ON_MAP} dir:nope. The page shows home.`]],
+  ['open=&sel=module:shop-api::auth', 'structure', null, null, '', ['The position names a part that is not in this picture: module:shop-api::auth.']],
 ];
 
 test('each position text gives its position, its canonical text and its notice', async ({ page }) => {
@@ -70,7 +81,7 @@ test('the start position is read only when the address has no #', async ({ page 
 test('Back goes to the view before, then to the level before; Forward comes back', async ({ page }) => {
   const file = pages().shop;
   const watched = await watch(page, file);
-  await open(page, file, '');
+  await open(page, file, `open=${CRATES}`);
   await page.click('#map .box[data-part="crate:shop-api"] .inside');
   await selectBox(page, 'module:shop-api::auth');
   await selectBox(page, 'module:shop-api::state');
@@ -79,7 +90,7 @@ test('Back goes to the view before, then to the level before; Forward comes back
   await page.goBack();
   expect(await shown(page)).toMatchObject({ view: 'structure', open: 'crate:shop-api', sel: 'module:shop-api::state', hash: 'open=crate:shop-api&sel=module:shop-api::state' });
   await page.goBack();
-  expect(await shown(page)).toMatchObject({ view: 'structure', open: null, sel: null, hash: '' });
+  expect(await shown(page)).toMatchObject({ view: 'structure', open: CRATES, sel: null, hash: `open=${CRATES}` });
   await page.goForward();
   await page.goForward();
   expect(await shown(page)).toMatchObject({ view: 'impact', open: 'crate:shop-api', sel: 'module:shop-api::state' });

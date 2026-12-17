@@ -3,27 +3,17 @@
     "open": null,
     "selected": [
       {
-        "part": "crate:shop-api",
-        "boxes": [],
-        "lines": []
-      },
-      {
-        "part": "crate:shop-cli",
-        "boxes": [],
-        "lines": []
-      },
-      {
         "part": "crate:xtask@.",
         "boxes": [],
         "lines": []
       },
       {
-        "part": "crate:xtask@tools/my tools",
+        "part": "dir:crates",
         "boxes": [],
         "lines": []
       },
       {
-        "part": "crate:xtask@tools/release",
+        "part": "dir:tools",
         "boxes": [],
         "lines": []
       },
@@ -44,11 +34,6 @@
       },
       {
         "part": "go-module:tools-sync",
-        "boxes": [],
-        "lines": []
-      },
-      {
-        "part": "go-module:tools/sync",
         "boxes": [],
         "lines": []
       },
@@ -259,6 +244,51 @@
       },
       {
         "part": "module:xtask@tools/release::cli",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "dir:crates",
+    "selected": [
+      {
+        "part": "crate:shop-api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:shop-cli",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "dir:crates",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "dir:tools",
+    "selected": [
+      {
+        "part": "crate:xtask@tools/my tools",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:xtask@tools/release",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "dir:tools",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:tools/sync",
         "boxes": [],
         "lines": []
       }

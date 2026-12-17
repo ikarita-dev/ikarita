@@ -152,8 +152,9 @@ for (const works of [true, false]) {
 
 test('the HTML of a snapshot is drawn as text', async ({ page }) => {
   const problems = await watch(page);
-  await openMap(page, link('hostile'));
-  const box = page.locator('#map .box').first();
+  // The crates, with their descriptions, are in the folder `crates/`.
+  await openMap(page, link('hostile', `k=${share('hostile').key}&open=dir:crates`));
+  const box = page.locator('#map .box:not(.path-box)').first();
   await box.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#map .box.selected')).toHaveCount(1);

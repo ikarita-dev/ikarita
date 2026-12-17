@@ -262,3 +262,20 @@ fn the_messages_of_open() {
     let document: Value = serde_json::from_str(&json.stdout).expect("JSON");
     assert_eq!(document["error"]["code"], "bad-position");
 }
+
+/// 20a, "The position and the links" (D256): `open` takes the name of a
+/// folder of now, and each other name with `dir:` is not a part of the map.
+#[test]
+fn open_takes_the_name_of_a_folder() {
+    let repo = TestRepo::with_example("example-shop");
+    let ran = repo.run(&["open", "--out", "../tmp/map.html", "open=dir:crates"]);
+    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+    let page = std::fs::read_to_string(repo.folder().join("tmp/map.html")).expect("the page");
+    assert!(page.contains("\"start\":\"open=dir:crates\""));
+    let ran = repo.run(&["open", "--out", "../tmp/map.html", "sel=dir:tools"]);
+    assert_eq!(ran.code, Some(2));
+    assert_eq!(
+        ran.stderr,
+        "ikarita: the position 'sel=dir:tools' is not valid: dir:tools is not a part of this map.\n"
+    );
+}

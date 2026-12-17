@@ -12,7 +12,8 @@ const headings = (page) => page.locator('.card .card-heading').evaluateAll((node
 test('the card shows the selected part, opens it, grows and closes', async ({ page }) => {
   const file = pages().shop;
   const watched = await watch(page, file);
-  await open(page, file, '');
+  // The crates are in the folder `crates/` (20a).
+  await open(page, file, 'open=dir:crates');
   await selectBox(page, 'crate:shop-api');
   const card = page.locator('.card');
   await expect(card).toBeVisible();

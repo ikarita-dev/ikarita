@@ -34,19 +34,17 @@ Indirect: 13 more parts, through the parts above.
 
 ## Used by
 
-- [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/snapshot.rs:7`](../../../../src/snapshot.rs#L7)
+None.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
-  crate__ikarita("crate ikarita · library, binary"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__build["module build"]
   crate__ikarita_core__change["module change"]:::this
   crate__ikarita_core__content["module content"]
   crate__ikarita_core__levels["module levels"]
-  crate__ikarita -.-> crate__ikarita_core__change
   crate__ikarita_core__change -.-> crate__ikarita_model
   crate__ikarita_core__change -.-> crate__ikarita_core__build
   crate__ikarita_core__change -.-> crate__ikarita_core__content

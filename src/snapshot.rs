@@ -4,8 +4,11 @@
 
 use serde::Serialize;
 
-use ikarita_core::{Change, CoreMap, Level, LevelPlaces, change, home_open, levels, places};
-use ikarita_model::{Map, StableName};
+use ikarita_core::{
+    Change, CoreMap, Folder, Folders, Level, LevelPlaces, folders, home_open, page_change,
+    page_levels, part_folder, places,
+};
+use ikarita_model::{Map, Part, Role, StableName};
 
 use crate::change_json::ChangeData;
 use crate::history::time::utc_time;
@@ -63,6 +66,8 @@ pub struct Views {
     /// The places of each level, in the order of `levels`.
     pub places: Vec<LevelPlaces>,
     pub home_open: Option<StableName>,
+    /// The folders of the map of now (20a).
+    pub folders: Folders,
 }
 
 impl Views {
@@ -71,25 +76,32 @@ impl Views {
     /// the repository, the first box of the path row (20b).
     #[must_use]
     pub fn of(now: &CoreMap, before: Option<&CoreMap>, repository: &str) -> Views {
-        let mut all = levels(&now.map, before.map(|before| &before.map));
+        let mut all = page_levels(&now.map, before.map(|before| &before.map));
         all.sort_by(|a, b| a.open.cmp(&b.open));
         let placed = all
             .iter()
             .map(|level| places(&level.page_picture(&now.map, repository)))
             .collect();
         Views {
-            change: before.map(|before| change(now, before)),
+            change: before.map(|before| page_change(now, before)),
             levels: all,
             places: placed,
             home_open: home_open(&now.map),
+            folders: folders(&now.map),
         }
     }
 
-    /// True when the name is a part of the map of now or a part that the
-    /// change data shows as removed (10a, "The position text", step 4).
+    /// True when the name is a part of the map of now, a folder of now
+    /// (20a, D256) or a part that the change data shows as removed (10a,
+    /// "The position text", step 4).
     #[must_use]
     pub fn knows(&self, map: &Map, name: &str) -> bool {
         map.parts.iter().any(|part| part.name.as_str() == name)
+            || self
+                .folders
+                .list
+                .iter()
+                .any(|folder| folder.name.as_str() == name)
             || self.change.as_ref().is_some_and(|change| {
                 change
                     .removed_parts
@@ -124,12 +136,67 @@ struct Snapshot<'a> {
     uncommitted: bool,
     start: &'a str,
     home_open: Option<&'a StableName>,
+    folders: Vec<FolderData<'a>>,
     now: MapData<'a>,
     compared: &'a Compared,
     change: Option<ChangeData<'a>>,
     levels: Vec<SnapshotLevel<'a>>,
     ages: &'a [DescriptionAge],
     code_links: &'a CodeLinks,
+}
+
+/// `{ name, path, label, holder, items, relations }` (20a, "The data"):
+/// `relations` is the number of relations between the parts inside.
+#[derive(Serialize)]
+struct FolderData<'a> {
+    name: &'a StableName,
+    path: &'a str,
+    label: &'a str,
+    holder: Option<&'a StableName>,
+    items: &'a [StableName],
+    relations: usize,
+}
+
+impl<'a> FolderData<'a> {
+    fn of(folder: &'a Folder, now: &Map) -> Self {
+        let inside = |name: &StableName| {
+            let top = top_of(now, name);
+            let path = top.map(part_folder).unwrap_or_default().join("/");
+            top.is_some_and(|part| part.role == Role::App)
+                && path.starts_with(&folder.path)
+                && path[folder.path.len()..].starts_with('/')
+        };
+        FolderData {
+            name: &folder.name,
+            path: &folder.path,
+            label: &folder.label,
+            holder: folder.holder.as_ref(),
+            items: &folder.items,
+            relations: now
+                .relations
+                .iter()
+                .filter(|relation| inside(&relation.from) && inside(&relation.to))
+                .count(),
+        }
+    }
+}
+
+/// The part of level 1 that contains a part, or the part itself.
+fn top_of<'m>(map: &'m Map, name: &StableName) -> Option<&'m Part> {
+    let find = |name: &StableName| {
+        map.parts
+            .binary_search_by(|part| part.name.cmp(name))
+            .ok()
+            .map(|at| &map.parts[at])
+    };
+    let mut part = find(name)?;
+    for _ in 0..map.parts.len() {
+        match &part.parent {
+            Some(parent) => part = find(parent)?,
+            None => return Some(part),
+        }
+    }
+    None
 }
 
 /// `SnapshotLevel { open, places, data }`.
@@ -154,6 +221,12 @@ pub fn snapshot_json(header: &Header, now: &Map, views: &Views) -> String {
         uncommitted: header.uncommitted,
         start: &header.start,
         home_open: views.home_open.as_ref(),
+        folders: views
+            .folders
+            .list
+            .iter()
+            .map(|folder| FolderData::of(folder, now))
+            .collect(),
         now: MapData::of(now),
         compared: &header.compared,
         change: views.change.as_ref().map(ChangeData::snapshot),

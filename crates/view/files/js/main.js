@@ -24,9 +24,24 @@ function startGround() {
 
 function startMap(data) {
   const byId = (id) => document.getElementById(id);
-  const parts = new Map(data.now.parts.map((part) => [part.name, part]));
+  // The folders as parts of the page (20a): a folder has the role
+  // `folder`, and a part of level 1 in a folder has the folder as its
+  // parent here; the tree keeps the parts of the map data (12d).
+  const held = new Map(data.folders.flatMap((folder) => folder.items.map((item) => [item, folder.name])));
+  for (const level of data.levels) {
+    for (const place of level.open && level.open.startsWith('dir:') ? level.places.boxes : []) {
+      if (place.removed && place.band === 'code' && !held.has(place.part)) held.set(place.part, level.open);
+    }
+  }
+  const lift = (part) => [part.name, held.has(part.name) ? { ...part, parent: held.get(part.name) } : part];
+  const folders = data.folders.map((folder) => [folder.name, {
+    name: folder.name, role: 'folder', word: 'folder', label: folder.label, parent: folder.holder, folder,
+    outputs: [], tags: [], entryPoints: [], pages: [], code: { path: folder.path, line: null },
+  }]);
+  const parts = new Map([...data.now.parts.map(lift), ...folders]);
   const change = readChange(data);
-  const removed = new Map((change ? change.removedParts : []).map((part) => [part.name, part]));
+  const removed = new Map((change ? change.removedParts : []).map(lift));
+  const counts = new Map(data.change ? data.change.folders.map((item) => [item.folder, item]) : []);
   const drawn = new Map([...parts, ...removed]);
   const levels = new Map(data.levels.map((level) => [level.open === null ? '' : level.open, level]));
   const [stage, svg, legend, note] = ['stage', 'map', 'legend', 'note'].map(byId);
@@ -56,12 +71,17 @@ function startMap(data) {
     hasLevel: (name) => levels.has(name),
     levelOf: (name) => parts.get(name).parent,
     removedPlace,
+    inFolder: (open, name) => {
+      if (!held.has(name)) return false;
+      for (let up = drawn.get(name).parent; up !== null; up = parts.get(up).parent) if (up === open) return true;
+      return open === null;
+    },
     onLevel: (open, name, view) => Boolean(levelOf(open)) && (name === open
       || levelOf(open).places.boxes.some((place) => place.part === name && (view === 'change' || !place.changeOnly))),
   };
 
   function showLegendFor() {
-    if (!legend.hidden) showLegend(legend, data, state.view, state.open !== null);
+    if (!legend.hidden) showLegend(legend, data, state.view, levelOf(state.open).places);
   }
 
   // The mark of a row of the tree (12c, "The marks in the tree").
@@ -117,8 +137,10 @@ function startMap(data) {
     show: showPart,
     close: () => select(null),
   };
+  const plain = (all) => new Map(all.map((part) => [part.name, part]));
   const tree = makeTree(byId('aside'), {
-    repository: data.repository, parts, removed, open: openLevel, markOf: treeMark,
+    repository: data.repository, parts: plain(data.now.parts), removed: plain(change ? change.removedParts : []), open: openLevel, markOf: treeMark,
+    isBox: (key) => levels.has(key) && key.startsWith('dir:'),
     show: (name) => (name === null ? levelOne() : showPart(name)),
     canOpen: (name) => name !== '' && insideOf(levelOf(name), state.view === 'change') > 0,
     light: (name, on) => {
@@ -131,8 +153,9 @@ function startMap(data) {
   function drawMap(entering) {
     const level = levelOf(state.open);
     const focused = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.box') : null;
-    drawLevel(svg, { level, parts: drawn, levels, relations: data.now.relations, view: state.view, open: openLevel, go: pathActions.go }, entering);
-    document.title = `{{NAME}} — ${level.places.path.map((item) => item.text).join(' › ')}`;
+    const texts = level.places.path.map((item) => pathLabel(item, drawn, data.repository));
+    drawLevel(svg, { level, parts: drawn, levels, relations: data.now.relations, view: state.view, counts, texts, open: openLevel, go: pathActions.go }, entering);
+    document.title = `{{NAME}} — ${texts.join(' › ')}`;
     // A part that the view does not show is not selected (12f).
     if (state.sel !== null && boxesOf(svg, state.sel).length === 0) state.sel = null;
     if (state.view === 'change') paintChange(svg, changeMarks(change, level, parts, levels), frameOf(level.places, true));

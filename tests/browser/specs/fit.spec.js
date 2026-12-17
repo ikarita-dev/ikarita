@@ -21,6 +21,9 @@ const gaps = (page) => page.evaluate(() => {
     left: Math.min(...boxes.map((box) => box.left)) - stage.left,
   };
 });
+// The picture of the folder `crates/` of example-shop: the crates and the
+// removed crate (20a).
+const CRATES = 'open=dir:crates';
 const boxPlace = (page, part) => page.locator(`#map .box[data-part="${part}"]`).evaluate((node) => node.getAttribute('transform'));
 
 test('the fit of the structure view and the impact view leaves no band for the parts of the change view', async ({ page }) => {
@@ -28,11 +31,11 @@ test('the fit of the structure view and the impact view leaves no band for the p
   const watched = await watch(page, file);
   // A stage that is low and wide: the height of the level sets the scale.
   await page.setViewportSize({ width: 1600, height: 640 });
-  await open(page, file, '');
+  await open(page, file, CRATES);
   // The level has a removed part (`example-shop-before`), drawn only in
   // the change view.
-  for (const view of ['', 'view=impact']) {
-    if (view) await goTo(page, view);
+  for (const view of [CRATES, `view=impact&${CRATES}`]) {
+    if (view !== CRATES) await goTo(page, view);
     await page.click('#fit');
     const { below } = await gaps(page);
     expect(below, `the space under the boxes in "${view}"`).toBeLessThan(50);
@@ -40,7 +43,7 @@ test('the fit of the structure view and the impact view leaves no band for the p
   const place = await boxPlace(page, 'crate:shop-api');
   // The change view after its own fit shows its removed part too, and the
   // boxes keep their places in the picture.
-  await goTo(page, 'view=change');
+  await goTo(page, `view=change&${CRATES}`);
   await page.click('#fit');
   await expect(page.locator('#map .box[data-part="crate:shop-legacy-export"]')).toHaveCount(1);
   const { below } = await gaps(page);
@@ -79,7 +82,7 @@ test('a change of the view fits again while the picture is at its automatic fit,
   const file = pages().shop;
   const watched = await watch(page, file);
   await page.setViewportSize({ width: 1100, height: 600 });
-  await open(page, file, '');
+  await open(page, file, CRATES);
   const structure = await viewBox(page);
   await tab(page, 'change');
   await expect(page.locator('#map .box[data-part="crate:shop-legacy-export"]')).toHaveCount(1);
@@ -96,7 +99,7 @@ test('after the reader moved or sized the picture, a change of the view and a ne
   const file = pages().shop;
   const watched = await watch(page, file);
   await page.setViewportSize({ width: 1100, height: 600 });
-  await open(page, file, '');
+  await open(page, file, CRATES);
   for (const action of ['wheel', 'button', 'drag']) {
     await page.click('#fit');
     if (action === 'wheel') {
@@ -170,7 +173,7 @@ test('after a selection moved the picture, a change of the view fits again', asy
   const file = pages().shop;
   const watched = await watch(page, file);
   await page.setViewportSize({ width: 1100, height: 600 });
-  for (const [from, to] of [['', 'change'], ['', 'impact'], ['view=change', 'structure']]) {
+  for (const [from, to] of [[CRATES, 'change'], [CRATES, 'impact'], [`view=change&${CRATES}`, 'structure']]) {
     await open(page, file, from);
     // The rightmost box is under the card when it opens: the page moves
     // the picture to show it.
@@ -186,7 +189,7 @@ test('after a selection moved the picture, a change of the view fits again', asy
   }
   // After a move of the reader, the move of a selection does not make the
   // picture automatic: a change of the view moves nothing.
-  await open(page, file, '');
+  await open(page, file, CRATES);
   await page.mouse.move(500, 520);
   await page.mouse.wheel(0, 60);
   await page.locator(`#map .box[data-part="${await rightmost(page)}"] .shape`).click({ position: { x: 20, y: 10 } });

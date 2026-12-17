@@ -53,6 +53,7 @@ const SCRIPT: (&[&str], &str) = joined!(
     "js/code.js",
     "js/position.js",
     "js/box.js",
+    "js/folder.js",
     "js/level.js",
     "js/paint.js",
     "js/camera.js",

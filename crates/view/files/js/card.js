@@ -70,14 +70,14 @@ function aboutSection(part, removed, world) {
 // The sections, in the order of the small card; the large card puts
 // "Uses" and "Used by" in the second column.
 function cardSections(part, removed, world) {
-  const left = [aboutSection(part, removed, world)];
+  const left = [part.folder ? insideSection(part, world) : aboutSection(part, removed, world)];
   if (part.tags.length > 0) {
     left.push(section('tags', 'Tags', null, element('div', 'tag-list', part.tags.map((tag) => element('span', 'tag', tag)))));
   }
   if (!removed) left.push(entrySection(part, world));
   left.push(section('code', 'Code', null, [
     element('div', null, placeNode(world.links, part.code, removed)),
-    element('p', 'stable-name', ['Stable name: ', element('code', null, part.name)]),
+    element('p', 'stable-name', [part.folder ? 'Name: ' : 'Stable name: ', element('code', null, part.name)]),
   ]));
   if (!removed) left.push(limitSection(world.limits.get(part.name), world.links));
   // A removed part has no neighbours of now (12e).

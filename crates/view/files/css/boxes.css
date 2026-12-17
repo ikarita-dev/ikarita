@@ -34,6 +34,7 @@
   color: var(--text);
 }
 .store > foreignObject .text { padding-top: 17px; }
+.folder > foreignObject .text { padding-top: 13px; }
 .outside .text { padding: 11px 10px 6px; }
 .outside.store .text { padding-top: 13px; }
 /* An outside service leans, and a job points to the right (D216): the text
@@ -130,7 +131,6 @@
 }
 .inside:hover { border-color: var(--text); background: var(--text); color: var(--bg); }
 .inside .sign { font-size: 13px; line-height: 13px; margin-top: -1px; }
-.count { flex-shrink: 0; margin-left: auto; padding: 0 7px; font-size: 10px; font-weight: 600; line-height: 15px; white-space: nowrap; color: var(--soft); }
 
 /* The lines: the accent at rest, at the strength --rest (D93, D115).
    --lc is the colour of a line and --lw its width; a mark changes them. */

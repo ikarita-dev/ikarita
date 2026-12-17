@@ -72,7 +72,7 @@ function frameOf(places, all) {
 function pictureOf(places, all) {
   if (all) return { width: places.width, height: places.height };
   const extent = (only) => {
-    const rects = [...places.path, ...places.boxes.filter((place) => !only || !place.changeOnly)];
+    const rects = [...places.path.map((item) => ({ ...item, height: PATH_HEIGHT })), ...places.boxes.filter((place) => !only || !place.changeOnly)];
     const frame = frameOf(places, !only);
     if (frame) rects.push(frame);
     return {
@@ -101,7 +101,16 @@ function placedText(place, cls, content) {
 // open part: a click selects it. Each other path box goes to its picture;
 // the path in the bar has the same actions for the keyboard and a screen
 // reader (D94).
-function pathGroup(places, all, open, go) {
+// The height of a path box (20b).
+const PATH_HEIGHT = 34;
+
+// The text of a path box: the repository, the label of a folder without
+// its `/`, or the label of a part (20b).
+function pathLabel(item, parts, repository) {
+  return item.name === null ? repository : parts.get(item.name).label.replace(/\/$/, '');
+}
+
+function pathGroup(places, all, open, go, texts) {
   const frame = frameOf(places, all);
   const head = places.head;
   const at = head.text.lastIndexOf(' · ');
@@ -114,18 +123,19 @@ function pathGroup(places, all, open, go) {
   places.path.forEach((item, index) => {
     const last = index === places.path.length - 1;
     const next = places.path[index + 1];
-    const middle = item.y + item.height / 2;
+    const middle = item.y + PATH_HEIGHT / 2;
+    const text = texts[index];
     if (next) nodes.push(svgElement('path', { class: 'contains', d: `M${item.x + item.width} ${middle}H${next.x}` }));
     const attributes = { class: 'path-box', transform: `translate(${item.x} ${item.y})` };
     if (last && open !== null) {
-      Object.assign(attributes, { class: 'box open-part path-box', role: 'button', tabindex: 0, 'aria-pressed': 'false', 'aria-label': item.text, 'data-label': item.text, 'data-part': open });
+      Object.assign(attributes, { class: 'box open-part path-box', role: 'button', tabindex: 0, 'aria-pressed': 'false', 'aria-label': text, 'data-label': text, 'data-part': open });
     } else if (!last) {
       Object.assign(attributes, { class: 'path-box crumb', 'aria-hidden': 'true' });
     }
     const group = svgElement('g', attributes, [
-      svgElement('rect', { class: 'shape', width: item.width, height: item.height, rx: 2.5 }),
-      placedText(item, '', [element('div', 'l1', [markWord('mark-word'), element('span', 'label', item.text)]), markWord('stale-word')]),
-      svgElement('title', {}, item.text),
+      svgElement('rect', { class: 'shape', width: item.width, height: PATH_HEIGHT, rx: 2.5 }),
+      placedText({ ...item, height: PATH_HEIGHT }, '', [element('div', 'l1', [markWord('mark-word'), element('span', 'label', text)]), markWord('stale-word')]),
+      svgElement('title', {}, text),
     ]);
     if (!last) group.addEventListener('click', () => go(item.name));
     nodes.push(group);
@@ -136,7 +146,8 @@ function pathGroup(places, all, open, go) {
 // Draws the level in the SVG. `view` gives: the level ({ places, data }),
 // the parts by name (with the removed parts), the levels by open part,
 // the relations of now, the view (`structure`, `change` or `impact`), the
-// action `open` and the action `go` of a path box.
+// inside counts of the folders, the action `open` and the action `go` of
+// a path box.
 // Only the change view shows a box with `changeOnly` and a line with
 // `removed` (12b, "The SVG").
 function drawLevel(svg, view, entering) {
@@ -161,13 +172,17 @@ function drawLevel(svg, view, entering) {
       insideCount: insideOf(levels.get(place.part), all),
       open: () => view.open(place.part),
     };
-    const group = boxGroup(place, part, look);
+    const group = part.folder ? folderGroup(place, part, {
+      ...look,
+      items: part.folder.items.map((name) => parts.get(name).label).join(', '),
+      counts: all && view.counts.get(part.name),
+    }) : boxGroup(place, part, look);
     if (look.insideCount > 0) {
       group.addEventListener('dblclick', () => view.open(place.part));
     }
     boxes.appendChild(group);
   }
-  const path = pathGroup(places, all, data.open, view.go);
+  const path = pathGroup(places, all, data.open, view.go, view.texts);
   if (entering) {
     lines.classList.add('entering');
     boxes.classList.add('entering');

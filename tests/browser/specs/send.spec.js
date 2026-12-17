@@ -90,7 +90,8 @@ test('Share sends only the locked map, after the click, copies the link, and Del
   const link = await page.evaluate(() => window.__copied);
   const [, service, id, key, position] = LINK.exec(link) || [];
   expect(service, link).toBe(origin());
-  expect(position).toBe('&sel=crate:shop-api');
+  // The canonical position names the folder of the crate (20a).
+  expect(position).toBe('&open=dir:crates&sel=crate:shop-api');
   // The kept delete token: never the key.
   const list = JSON.parse(await kept(page));
   expect(list.map((item) => Object.keys(item))).toEqual([['id', 'service', 'token', 'expires']]);
@@ -176,7 +177,7 @@ test('with the share service down, Share shows the reason and the command', asyn
   await page.click('#share');
   await expect(page.locator('#tip strong')).toHaveText('The map was not shared.');
   await expect(page.locator('#tip')).toHaveText(
-    `The map was not shared. The page could not reach the share service at ${closed}.To share it, run:${NAME} share 'sel=crate:shop-api' --service ${closed}Close`,
+    `The map was not shared. The page could not reach the share service at ${closed}.To share it, run:${NAME} share 'open=dir:crates&sel=crate:shop-api' --service ${closed}Close`,
   );
   expect(await page.evaluate(() => window.__copied)).toBeUndefined();
   expect(watched.requests.every((r) => r.url.startsWith(`${closed}/`))).toBe(true);
