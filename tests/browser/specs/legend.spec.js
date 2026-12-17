@@ -26,7 +26,7 @@ test('the legend says how many parts have no description only when the number is
   // example-shop: 5 of its 29 code parts have no doc comment.
   const shop = pages().shop;
   const data = snapshot(shop);
-  const code = data.now.parts.filter((part) => !['d1', 'r2', 'kv', 'queue', 'durable-object'].includes(part.kind));
+  const code = data.now.parts.filter((part) => part.role === 'app' || part.role === 'inside');
   const none = code.filter((part) => !part.description).length;
   expect(none).toBeGreaterThan(0);
   await open(page, shop, '');

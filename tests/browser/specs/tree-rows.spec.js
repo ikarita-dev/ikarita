@@ -11,26 +11,27 @@ const { ROOT } = require('../support/repo');
 
 // `treeModel` from the files of the view, in the order of the page.
 function load() {
-  const files = ['dom.js', 'words.js', 'treerows.js']
+  const files = ['dom.js', 'words.js', 'shapes.js', 'treerows.js']
     .map((file) => fs.readFileSync(path.join(ROOT, 'crates/view/files/js', file), 'utf8'));
   return vm.runInNewContext(`${files.join('\n')}\n({ treeModel });`, {});
 }
 const { treeModel } = load();
 
-// A part of the map data, with only the keys that the tree reads.
-function part(name, kind, label, parent, file) {
-  return { name, kind, label, parent, code: { path: file, line: null } };
+// A part of the map data, with only the keys that the tree reads: the role
+// and the word, never a kind (D204).
+function part(name, role, word, label, parent, file) {
+  return { name, role, form: 'plain', word, label, parent, code: { path: file, line: null } };
 }
-const crate = (label, file) => part(`crate:${label}`, 'crate', label, null, file);
+const crate = (label, file) => part(`crate:${label}`, 'app', 'crate', label, null, file);
 const mod = (crateLabel, pathText, file) => {
   const segments = pathText.split('::');
   const parent = segments.length === 1 ? `crate:${crateLabel}` : `module:${crateLabel}::${segments.slice(0, -1).join('::')}`;
-  return part(`module:${crateLabel}::${pathText}`, 'module', segments[segments.length - 1], parent, file);
+  return part(`module:${crateLabel}::${pathText}`, 'inside', 'module', segments[segments.length - 1], parent, file);
 };
-const goModule = (folder, label) => part(`go-module:${folder}`, 'go-module', label, null, folder === '.' ? 'go.mod' : `${folder}/go.mod`);
+const goModule = (folder, label) => part(`go-module:${folder}`, 'app', 'Go module', label, null, folder === '.' ? 'go.mod' : `${folder}/go.mod`);
 const goPackage = (moduleFolder, label, file) => {
   const full = moduleFolder === '.' ? label : (label === '.' ? moduleFolder : `${moduleFolder}/${label}`);
-  return part(`go-package:${full}`, 'go-package', label, `go-module:${moduleFolder}`, file);
+  return part(`go-package:${full}`, 'inside', 'Go package', label, `go-module:${moduleFolder}`, file);
 };
 
 // The tree as text: one line for each row, two spaces for each depth, the
@@ -121,8 +122,8 @@ test('the order: rows with rows inside, then rows with nothing inside, each by n
     mod('zeta', 'inner', 'zeta/src/inner.rs'),
     crate('alpha', 'alpha/src/lib.rs'),
     crate('Beta', 'Beta/src/lib.rs'),
-    part('d1:shop-db', 'd1', 'shop-db', null, 'zeta/wrangler.toml'),
-    part('kv:CACHE', 'kv', 'CACHE', null, 'zeta/wrangler.toml'),
+    part('d1:shop-db', 'data', 'D1 database', 'shop-db', null, 'zeta/wrangler.toml'),
+    part('kv:CACHE', 'data', 'KV namespace', 'CACHE', null, 'zeta/wrangler.toml'),
     crate('omega', 'libs/omega/src/lib.rs'),
   ]);
   expect(outline(model).slice(1)).toEqual([
@@ -185,4 +186,27 @@ test('a crate and a Go module both in the root folder keep their own rows and to
   ]);
   expect(model.opened).toEqual([]);
   expect(model.nodes.get('').carries).toBe(null);
+});
+
+test('the folders and the files of a language that the page does not know follow the same rules', () => {
+  const app = (folder, file) => part(`ruby-app:${folder}`, 'app', 'Rails app', folder, null, file);
+  const inside = (word, pathText, parent, file) => part(`ruby-${word}:${pathText}`, 'inside', word, pathText.split('/').pop(), parent, file);
+  const model = treeModel('later', [
+    app('web/shop', 'web/shop/Gemfile'),
+    inside('folder', 'web/shop/app/models', 'ruby-app:web/shop', 'web/shop/app/models/models.rb'),
+    inside('class', 'web/shop/app/models/cart.rb', 'ruby-folder:web/shop/app/models', 'web/shop/app/models/cart.rb'),
+    part('gem-service:stripe', 'outside', 'payment API', 'stripe', null, 'web/shop/Gemfile'),
+    part('ruby-cron:nightly', 'job', 'scheduled task', 'nightly', null, 'web/shop/recurring.yml'),
+  ]);
+  expect(outline(model)).toEqual([
+    'later []',
+    '  web/ + [dir:web]',
+    '    shop [ruby-app:web/shop]',
+    '      app/ [dir:web/shop/app]',
+    '        models [ruby-folder:web/shop/app/models]',
+    '          cart.rb [ruby-class:web/shop/app/models/cart.rb]',
+    '  nightly [ruby-cron:nightly]',
+    '  stripe [gem-service:stripe]',
+  ]);
+  expect(model.nodes.get('gem-service:stripe').title).toBe('payment API stripe, outside service');
 });

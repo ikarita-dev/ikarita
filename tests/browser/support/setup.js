@@ -9,9 +9,11 @@ const os = require('node:os');
 const path = require('node:path');
 const { NAME, BINARY, ScratchRepo } = require('./repo');
 const { lockWithTool, lockPlain } = require('./lock');
-const { startService, stop } = require('./service');
+const { startService, stop, olderVersions } = require('./service');
 const { hostileSnapshot } = require('./hostile');
 const { folderPages } = require('./folders');
+const { laterPage } = require('./later');
+const { formatOne } = require('./older');
 
 // The remote of the repository of the privacy tests (14a, "Tests", 1): its
 // strings must never be in a page.
@@ -106,18 +108,23 @@ module.exports = async function setup() {
   // with crates in `crates/`, and Go modules with nested packages.
   Object.assign(pages, folderPages(scratch, out));
 
+  // A map with the five roles, of a language that the tool does not read.
+  pages.later = laterPage(out(scratch, 'later.html'));
+
   // The share service with the shares of the tests of the shared page
   // (14e, "Tests").
   const fleetPlain = fs.readFileSync(fleetLocked.plain, 'utf8');
   const locks = {
     fleet: fleetLocked,
     hostile: lockPlain(hostileSnapshot(fleetPlain), scratch, 'hostile'),
+    older: lockPlain(formatOne(fleetPlain), scratch, 'older'),
     unknown: lockPlain(`${JSON.stringify({ ...JSON.parse(fleetPlain), snapshot: 99 })}\n`, scratch, 'unknown'),
   };
   const service = await startService(path.join(scratch, 'service'), locks, {
     fleet: { lock: 'fleet', version: 'this', days: 30 },
     hostile: { lock: 'hostile', version: 'this', days: 30 },
     unknown: { lock: 'unknown', version: 'this', days: 30 },
+    ...Object.fromEntries(olderVersions().map((version) => [`older-${version}`, { lock: 'older', version, days: 30 }])),
     'expired-chromium': { lock: 'fleet', version: 'this', days: 1 },
     'expired-firefox': { lock: 'fleet', version: 'this', days: 1 },
     'expired-webkit': { lock: 'fleet', version: 'this', days: 1 },
