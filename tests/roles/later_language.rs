@@ -112,7 +112,7 @@ fn the_committed_pages_show_the_word_the_role_and_the_shape() {
         "[(\"PostgreSQL database shop\")]",
         "[/\"payment API stripe\"/]",
         ">\"scheduled task shop/nightly\"]",
-        "The data stores, the outside services and the jobs are in the last rows.",
+        "The data stores and the outside services are in the last rows. The jobs are in the first rows.",
     ] {
         assert!(readme.contains(shape), "{shape}\n{readme}");
     }

@@ -32,11 +32,11 @@ None.
 - [module `ikarita-core::pages::text`](text.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:9`](../../../../../crates/core/src/pages/relations.rs#L9)
 - [module `ikarita-core::pages::words`](words.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:10`](../../../../../crates/core/src/pages/relations.rs#L10)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::pages::part_page`](part_page.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:9`](../../../../../crates/core/src/pages/part_page.rs#L9)
+- [module `ikarita-core::pages::part_page`](part_page.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:10`](../../../../../crates/core/src/pages/part_page.rs#L10)
 
 ## Neighbours
 

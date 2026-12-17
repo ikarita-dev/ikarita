@@ -21,14 +21,15 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - calls over the network
 - calls through a trait
-- cron triggers
-  - [`share-service/wrangler.toml:44`](../../share-service/wrangler.toml#L44)
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
+- environment variables with a name that is not a fixed text
+  - [`src/main.rs:11`](../../src/main.rs#L11)
 - other Wrangler bindings
   - [`share-service/wrangler.toml:28`](../../share-service/wrangler.toml#L28)
   - [`share-service/wrangler.toml:78`](../../share-service/wrangler.toml#L78)
+- outside services and databases that no package of the catalog names
 - routes of worker::Router
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - variables and secrets of a Worker
@@ -38,29 +39,33 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 326 parts have no description in the code.
+0 of 342 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 15 parts and 25 relations.
+The top of the repository has 16 parts and 26 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
-The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows. The jobs are in the first rows.
 
 ### Row 1
 
-- [crate `ikarita`](crate/ikarita.md) · library, binary · The map of your code: an always-current graphic view of the architecture of a Rust, Go, TypeScript or JavaScript repository. · uses 10, used by 0
-- [crate `ikarita-share-service`](crate/ikarita-share-service.md) · Worker · The share service: one Cloudflare Worker that stores and serves locked snapshots. · uses 2, used by 0
-- [crate `xtask`](crate/xtask.md) · binary · The tasks of the repository. · uses 2, used by 0
+- [cron trigger `ikarita-share`](job/cron-trigger-ikarita-share.md) · Cron trigger. · uses 1, used by 0
 
 ### Row 2
 
-- [crate `ikarita-git`](crate/ikarita-git.md) · library · Each call of git, as a typed function. · uses 1, used by 1
+- [crate `ikarita`](crate/ikarita.md) · library, binary · The map of your code: an always-current graphic view of the architecture of a Rust, Go, TypeScript or JavaScript repository. · uses 10, used by 0
+- [crate `ikarita-share-service`](crate/ikarita-share-service.md) · Worker · The share service: one Cloudflare Worker that stores and serves locked snapshots. · uses 2, used by 1
+- [crate `xtask`](crate/xtask.md) · binary · The tasks of the repository. · uses 2, used by 0
 
 ### Row 3
+
+- [crate `ikarita-git`](crate/ikarita-git.md) · library · Each call of git, as a typed function. · uses 1, used by 1
+
+### Row 4
 
 - [crate `ikarita-core`](crate/ikarita-core.md) · library · From the facts of the readers to the map data, the levels, the change, the impact, the places and the pages of the committed map. · uses 1, used by 1
 - [crate `ikarita-exec`](crate/ikarita-exec.md) · library · The only code that starts an outside program, with its time limit and its environment. · uses 1, used by 2
@@ -69,16 +74,16 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [crate `ikarita-reader-rust`](crate/ikarita-reader-rust.md) · library · The Rust reader: crates, modules, relations and patterns of a Rust repository. · uses 1, used by 1
 - [crate `ikarita-reader-wrangler`](crate/ikarita-reader-wrangler.md) · library · The Wrangler reader: the data stores of a Wrangler file. · uses 2, used by 1
 
-### Row 4
+### Row 5
 
 - [crate `ikarita-share`](crate/ikarita-share.md) · library · The share format: the API version 1 and the layout of the locked bytes, with the lock as an option. · uses 1, used by 2
 - [crate `ikarita-view`](crate/ikarita-view.md) · library · The view: the HTML, the style and the script of the interactive page, without data. · uses 1, used by 2
 
-### Row 5
+### Row 6
 
 - [crate `ikarita-jsonc`](crate/ikarita-jsonc.md) · library · The parser of JSON and JSONC of the readers: comments, a trailing comma, the line of each key, and no recursion. · uses 0, used by 2
 - [crate `ikarita-model`](crate/ikarita-model.md) · library · The map data, its JSON form, the stable names and the types of the reader boundary. · uses 0, used by 10
 
-### Row 6
+### Row 7
 
 - [R2 bucket `ikarita-shares`](data-store/r2-ikarita-shares.md) · R2 bucket: binding `SHARES`, bucket name `ikarita-shares`. · uses 0, used by 1

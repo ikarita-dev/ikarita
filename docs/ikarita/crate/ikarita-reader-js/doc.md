@@ -24,14 +24,16 @@ None.
 
 ## Uses
 
-None.
+- [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/doc.rs:8`](../../../../crates/reader-js/src/doc.rs#L8)
+
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/parse.rs:9`](../../../../crates/reader-js/src/parse.rs#L9)
-- [module `ikarita-reader-js::parts`](parts.md) · approximate · `use` line · [`crates/reader-js/src/parts.rs:11`](../../../../crates/reader-js/src/parts.rs#L11)
+- [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line · [`crates/reader-js/src/parse.rs:9`](../../../../crates/reader-js/src/parse.rs#L9)
+- [module `ikarita-reader-js::parts`](parts.md) · approximate · `use` line · [`crates/reader-js/src/parts.rs:13`](../../../../crates/reader-js/src/parts.rs#L13)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Neighbours
 
@@ -40,6 +42,7 @@ flowchart TB
   crate__ikarita_reader_js__doc["module doc"]:::this
   crate__ikarita_reader_js__parse["module parse"]
   crate__ikarita_reader_js__parts["module parts"]
+  crate__ikarita_reader_js__doc -.-> crate__ikarita_reader_js__parse
   crate__ikarita_reader_js__parse -.-> crate__ikarita_reader_js__doc
   crate__ikarita_reader_js__parts -.-> crate__ikarita_reader_js__doc
   classDef this stroke-width:3px

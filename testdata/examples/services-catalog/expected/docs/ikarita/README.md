@@ -58,7 +58,7 @@ flowchart TB
   js_app__web --> outside_service__service_stripe
 ```
 
-The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores, the outside services and the jobs are in the last rows.
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores and the outside services are in the last rows.
 
 ### Row 1
 

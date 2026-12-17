@@ -50,7 +50,7 @@ flowchart TB
   job__queue_consumer_orders --> data_store__queue_orders
 ```
 
-The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores, the outside services and the jobs are in the last rows.
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows. The jobs are in the first rows.
 
 ### Row 1
 

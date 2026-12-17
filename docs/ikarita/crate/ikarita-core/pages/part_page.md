@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::pages::part_page"
-description: "The page of a part (09c, \"The page of a part\", D110, D113): the header, the path, the heading and the facts, what it does, the entry points and pages, Uses, Used by, Neighbours and Inside."
+description: "The page of a part (09c, \"The page of a part\", D110, D113): the header, the path, the heading and the facts, what it does, what is not known from the code, the entry points and pages, Uses, Used by, Neighbours and Inside."
 x-ikarita-format: "1"
 ---
 
@@ -15,8 +15,9 @@ x-ikarita-format: "1"
 ## What it does
 
 > The page of a part (09c, "The page of a part", D110, D113): the
-> header, the path, the heading and the facts, what it does, the entry
-> points and pages, Uses, Used by, Neighbours and Inside.
+> header, the path, the heading and the facts, what it does, what is not
+> known from the code, the entry points and pages, Uses, Used by,
+> Neighbours and Inside.
 
 ## Entry points and pages
 
@@ -24,14 +25,14 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/pages/part_page.rs:5`](../../../../../crates/core/src/pages/part_page.rs#L5)
-- [module `ikarita-core::pages::levels`](levels.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:7`](../../../../../crates/core/src/pages/part_page.rs#L7)
-- [module `ikarita-core::pages::readme`](readme.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:8`](../../../../../crates/core/src/pages/part_page.rs#L8)
-- [module `ikarita-core::pages::relations`](relations.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:9`](../../../../../crates/core/src/pages/part_page.rs#L9)
-- [module `ikarita-core::pages::text`](text.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:10`](../../../../../crates/core/src/pages/part_page.rs#L10)
-- [module `ikarita-core::pages::words`](words.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:11`](../../../../../crates/core/src/pages/part_page.rs#L11)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/pages/part_page.rs:6`](../../../../../crates/core/src/pages/part_page.rs#L6)
+- [module `ikarita-core::pages::levels`](levels.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:8`](../../../../../crates/core/src/pages/part_page.rs#L8)
+- [module `ikarita-core::pages::readme`](readme.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:9`](../../../../../crates/core/src/pages/part_page.rs#L9)
+- [module `ikarita-core::pages::relations`](relations.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:10`](../../../../../crates/core/src/pages/part_page.rs#L10)
+- [module `ikarita-core::pages::text`](text.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:11`](../../../../../crates/core/src/pages/part_page.rs#L11)
+- [module `ikarita-core::pages::words`](words.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:13`](../../../../../crates/core/src/pages/part_page.rs#L13)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 

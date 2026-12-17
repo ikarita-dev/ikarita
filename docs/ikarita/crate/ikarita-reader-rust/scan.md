@@ -35,7 +35,7 @@ Indirect: 16 more parts, through the parts above.
 
 - [module `ikarita-reader-rust::source`](source.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/source/parse.rs:14`](../../../../crates/reader-rust/src/source/parse.rs#L14)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Neighbours
 

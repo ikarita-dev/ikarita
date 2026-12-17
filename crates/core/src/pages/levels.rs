@@ -16,8 +16,10 @@ use crate::places::{code_rows, ranks};
 
 /// The paragraph above the rows of level 1.
 const ROWS_LEVEL_ONE: &str = "The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.";
-/// The same paragraph, when level 1 has an outside service or a job.
-const ROWS_LEVEL_ONE_MORE: &str = "The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores, the outside services and the jobs are in the last rows.";
+/// The same paragraph, when level 1 has an outside service.
+const ROWS_LEVEL_ONE_OUTSIDE: &str = "The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores and the outside services are in the last rows.";
+/// The sentence after the paragraph of level 1 when it has a job (21d).
+const ROWS_JOBS: &str = " The jobs are in the first rows.";
 /// The paragraph above the rows of the inside of a part.
 const ROWS_INSIDE: &str = "The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.";
 
@@ -32,17 +34,22 @@ pub(crate) fn level_blocks(pages: &Pages, level: &Level, from: &str, blocks: &mu
     } else {
         blocks.push(level_too_large());
     }
-    let only_data = |name: &StableName| {
-        pages
-            .part(name)
-            .is_none_or(|part| part.role.is_code() || part.role == Role::Data)
+    let has = |role: Role| {
+        level
+            .parts
+            .iter()
+            .any(|name| pages.part(name).is_some_and(|part| part.role == role))
     };
     blocks.push(if level.open.is_some() {
-        ROWS_INSIDE
-    } else if level.parts.iter().all(only_data) {
-        ROWS_LEVEL_ONE
+        ROWS_INSIDE.to_owned()
     } else {
-        ROWS_LEVEL_ONE_MORE
+        let rows = if has(Role::Outside) {
+            ROWS_LEVEL_ONE_OUTSIDE
+        } else {
+            ROWS_LEVEL_ONE
+        };
+        let jobs = if has(Role::Job) { ROWS_JOBS } else { "" };
+        format!("{rows}{jobs}")
     });
     for (number, row) in rows(level).iter().enumerate() {
         blocks.push(format!("### Row {}", number + 1));

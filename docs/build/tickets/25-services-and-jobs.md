@@ -7,7 +7,7 @@ x-wayfinder-status: open
 x-wayfinder-blocked-by: ["24"]
 x-ikarita-milestone: "0.1.0-alpha.7"
 tags: [ikarita, build, alpha-7]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:25:55+09:00" }
 ---
 
 ## Question
@@ -99,7 +99,27 @@ commit. Test first.
 
 ## Result
 
-Not built yet.
+Built in slices 1 to 7 on the branch `feat/alpha-7`; not released.
+
+- The catalog: 58 targets (51 outside services, 7 database engines) and
+  177 package rows (173 with a target).
+- The new examples: `services-catalog`, `services-prisma`,
+  `services-no-engine`, `variables-forms`, `jobs-wrangler` and
+  `jobs-vercel`.
+- The first picture of ikarita has 6 boxes: the new job
+  `cron trigger ikarita-share` in the first row of the frame, with one
+  line to `ikarita-share-service` (21d).
+- The style and the script of the page: 169 099 bytes of 180 000 (D286),
+  after shorter comments in the script (8 474 bytes less).
+
+The speed (21d, "The speed"), on a laptop of the build (Apple silicon),
+release build, `ikarita map --json --dry-run`, the median of 5 runs:
+
+| Measure | Before (the commit of the spec) | After (slice 7) | Goal |
+| --- | --- | --- | --- |
+| 1 000 TypeScript files with 5 imports each | 0.16 s | 0.17 s | at most 1 s |
+| 1 000 TypeScript files, each with `stripe` and `process.env.STRIPE_SECRET_KEY` | 0.13 s | 0.14 s | at most 1 s |
+| The first picture of `example-fleet` (Chromium, median of 5) | — | 15.2 ms | less than 300 ms |
 
 ## Related
 

@@ -54,7 +54,7 @@ flowchart TB
   job__vercel_cron__T2fapi_T2fcron_T2fweekly --> js_app__apps_web
 ```
 
-The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores, the outside services and the jobs are in the last rows.
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows. The jobs are in the first rows.
 
 ### Row 1
 
