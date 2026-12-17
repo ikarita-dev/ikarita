@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the ikarita spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [ikarita, wayfinder, map]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-14T22:24:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T09:28:23+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -158,6 +158,12 @@ readers who know software but do not write code daily.
   better over time (D20). The skill is inside the binary (D60), so one new
   version of the tool improves both. What the loop is that finds the
   improvements.
+- **Roles instead of fixed kinds (0.1.0-alpha.5).** The core and the page
+  know each kind by its name, so each new language changes them. Five roles
+  the same in each language (App, Inside an app, Data, Outside service,
+  Job), one method to connect two languages (a shared name), and the parser
+  of the new readers. Open on
+  [ticket 16](/wayfinder/tickets/16-what-role-does-each-part-have.md).
 - **The parts after v0.** A first list is on
   [ticket 06](/wayfinder/tickets/06-what-is-a-part-on-the-map.md). The cut
   for v0 and the shape of the spec are decided (D105–D110).
