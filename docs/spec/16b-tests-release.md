@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T10:52:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:18:15+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -358,6 +358,26 @@ versions by the rules of SemVer 2.0 §11 (D157,
 [Freshness: the CI job, the versions and the tests](/spec/11c-freshness-ci.md)).
 The first publish is `0.1.0-alpha.1` (D157); the first release is `0.1.0`.
 
+**The release profile** (D248) is in the `Cargo.toml` of the root, so the
+binaries of a release, a `cargo install` and the Worker use the same one:
+`strip = "symbols"`, and no other change of the defaults of cargo. A panic
+still unwinds, because the core catches the panic of a reader (`07a`) and a
+stopped parse child loses only its files (`03e`). Measured on macOS
+(Apple silicon, 10 cores) with Rust 1.99.1, from an empty target folder,
+and `map --dry-run` on the repository of ikarita (the median of 20 runs).
+Other programs used the computer too, so the times are approximate:
+
+| Profile | Binary | `.gz` | Build | Processor time of the build | `map` |
+| --- | --- | --- | --- | --- | --- |
+| the defaults | 14.53 MB | 4.40 MB | 31 s | 242 s | 640 ms |
+| **`strip`** | 12.36 MB | 4.02 MB | 31 s | 217 s | 633 ms |
+| `strip`, thin LTO | 12.33 MB | 4.06 MB | 29 s | 209 s | 626 ms |
+| `strip`, thin LTO, one codegen unit | 10.83 MB | 3.74 MB | 57 s | 237 s | 659 ms |
+| `strip`, fat LTO, one codegen unit | 10.20 MB | 3.57 MB | 113 s | 206 s | 575 ms |
+
+Fat LTO saves 0.45 MB of a download, and a person who runs `cargo install`
+waits about 4 times longer. So the profile has only `strip`.
+
 The steps, in this order. A step starts only when the step before it
 succeeded:
 
@@ -570,6 +590,7 @@ the permissions that it needs (`permissions: {}` at the top):
 | D161 | The release (step 5); The CI (`lint`: `cargo xtask mark`) |
 | D192 | The page (the tests of the button `Share`) |
 | D201 | The release (the version of the site: the address of the style and the script) |
+| D248 | The release (the release profile) |
 
 # Related
 

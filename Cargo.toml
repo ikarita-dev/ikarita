@@ -88,6 +88,12 @@ test = false
 # The reference walk of the impact view (07d), only for the tests.
 ikarita-core = { path = "crates/core", version = "=0.1.0-alpha.4", features = ["reference"] }
 
+# The names of the functions are not in the release binary: it is 15 %
+# smaller, and the build takes the same time. No link-time optimization:
+# it makes a `cargo install` several times longer (D248, 16b).
+[profile.release]
+strip = "symbols"
+
 # The Rust reader parses and walks by recursion: the debug build (and the
 # tests) optimize `syn`, `proc-macro2` and the reader, so that each level
 # of a syntax tree takes the same stack as in the release build, and one
