@@ -12,6 +12,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
+- JavaScript and TypeScript files outside a package and a website
+  - [`crates/view/files/ground.js`](../../crates/view/files/ground.js)
+  - [`share-service/assets/site/site.js`](../../share-service/assets/site/site.js)
 - Rust code inside macro calls
 - Rust relations through a re-export, a glob import or a method call
 - SQL tables
@@ -23,7 +26,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - entry points of frameworks with no pattern
 - external services and databases outside Cloudflare
 - other Wrangler bindings
-  - [`share-service/wrangler.toml:16`](../../share-service/wrangler.toml#L16)
   - [`share-service/wrangler.toml:28`](../../share-service/wrangler.toml#L28)
   - [`share-service/wrangler.toml:78`](../../share-service/wrangler.toml#L78)
 - routes of worker::Router

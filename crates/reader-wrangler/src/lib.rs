@@ -2,9 +2,10 @@
 //!
 //! It finds the Wrangler files itself (06a), parses each one into a tree
 //! of values with the line of each key (TOML with `toml_edit`, JSON and
-//! JSONC with the parser of `ikarita-jsonc`), reads the entries of each kind, and
-//! gives one part for each data store with its facts and its shared names
-//! (06b). It runs no command and gives no relation.
+//! JSONC with the parser of the crate `jsonc`), reads the entries of each
+//! kind, and gives one part for each data store with its facts and its
+//! shared names (06b). It also gives each folder that a Worker serves
+//! (19d). It runs no command.
 
 #![forbid(unsafe_code)]
 
