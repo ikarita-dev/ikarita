@@ -80,3 +80,26 @@ fn the_page_read_the_map_lists_each_general_limit() {
         );
     }
 }
+
+/// Each place where a reader decides to install says the platforms (D108):
+/// macOS and Linux, and not Windows. On the home page and the page "Start"
+/// it comes before the install command, so nobody misses it.
+#[test]
+fn the_install_text_says_that_windows_is_not_supported() {
+    const PLATFORMS: &str =
+        "runs on macOS and Linux, on arm64 and x86-64. Windows is not supported yet.";
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    for (file, section) in [
+        ("share-service/site/home.html", "id=\"install\""),
+        ("share-service/site/guide/start.html", "id=\"install\""),
+        ("README.md", "## Install"),
+    ] {
+        let text = std::fs::read_to_string(root.join(file)).expect("the file");
+        let start = text.find(section).expect("the install section");
+        let said = text[start..]
+            .find(PLATFORMS)
+            .unwrap_or_else(|| panic!("{file} does not say: {PLATFORMS}"));
+        let command = text[start..].find("cargo install").expect("the command");
+        assert!(said < command, "{file} says the platforms after the command");
+    }
+}
