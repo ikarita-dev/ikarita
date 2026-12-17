@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T14:35:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:18:15+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -246,9 +246,15 @@ the `Copy` buttons, which show only with the script.
 - **The hero of the home page** (D240) has the title `Understand any
   codebase at a glance.` (the one `<h1>`). Under it, the subtitle `The map
   of your code` is a paragraph, not a heading: smaller, in the accent
-  colour. The lede and the line of the platforms follow, then the buttons
+  colour. The lede names the languages that ikarita reads (D246):
+  `ikarita reads Rust, Go, TypeScript and JavaScript code and draws a map
+  of its parts. Git hooks and CI keep it current.` The description of the
+  page has the same text. The line of the platforms follows, then the buttons
   `Install` and `GitHub`. At 1440 x 900, the buttons and the commands are
   in the first screen. The `og:image:alt` of each page names the title.
+- **What ikarita needs** (D247) is under the platforms at Install, and in
+  the page `Start`: git 2.31 or later; `cargo` to read Rust code; `go` to
+  read Go code; nothing more for TypeScript and JavaScript.
 - **Where ikarita runs** (D108, D202) is in two places of the home page.
   Under the main sentence of the hero: `For macOS and Linux. Windows is
   not supported yet.` At Install, one row with no card: `macOS`,

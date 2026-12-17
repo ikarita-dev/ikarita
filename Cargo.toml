@@ -41,7 +41,7 @@ repository = "https://github.com/ikarita-dev/ikarita"
 
 [package]
 name = "ikarita"
-description = "The map of your code: an always-current graphic view of the architecture of a Rust or Go repository."
+description = "The map of your code: an always-current graphic view of the architecture of a Rust, Go, TypeScript or JavaScript repository."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -87,6 +87,12 @@ test = false
 [dev-dependencies]
 # The reference walk of the impact view (07d), only for the tests.
 ikarita-core = { path = "crates/core", version = "=0.1.0-alpha.4", features = ["reference"] }
+
+# The names of the functions are not in the release binary: it is 15 %
+# smaller, and the build takes the same time. No link-time optimization:
+# it makes a `cargo install` several times longer (D248, 16b).
+[profile.release]
+strip = "symbols"
 
 # The Rust reader parses and walks by recursion: the debug build (and the
 # tests) optimize `syn`, `proc-macro2` and the reader, so that each level

@@ -15,9 +15,9 @@
 <p class="g-lede">A box is a part of the code. A line says that one part uses another. Open a box to go one level deeper.</p>
 <section aria-labelledby="boxes">
 <h2 id="boxes"><a href="#boxes">Boxes and lines</a></h2>
-<p>Level 1 shows the top parts of the repository: the crates, the Go modules, and the databases, buckets and queues of Cloudflare that the code uses.</p>
+<p>Level 1 shows the top parts of the repository: the crates, the Go modules, the TypeScript and JavaScript apps, and the databases, buckets and queues of Cloudflare that the code uses.</p>
 <ul class="g-list">
-<li>The shape says the kind: a round box is a crate, a box with cut corners is a Go module, a cylinder is a data store.</li>
+<li>The shape says the kind: a round box is a crate or a TypeScript or JavaScript app, a box with cut corners is a Go module, a cylinder is a data store.</li>
 <li>The text on a box is the first sentence of its doc comment. {{NAME}} never writes a description itself: with no doc comment, the box says so.</li>
 <li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle.</li>
 </ul>
@@ -39,7 +39,7 @@
 <ul class="g-list">
 <li><strong>What it does</strong>: the doc comment, and when it last changed.</li>
 <li><strong>Uses</strong> and <strong>Used by</strong>: the relations, each with its place in the code.</li>
-<li><code>exact</code>: the relation comes from a Cargo dependency, a Go import or a binding name. <code>approximate</code>: it comes from the text of the code, with no type-check.</li>
+<li><code>exact</code>: the relation comes from a Cargo dependency, an import in Go, TypeScript or JavaScript, or a binding name. <code>approximate</code>: it comes from the text of the code, with no type-check.</li>
 </ul>
 </section>
 <section aria-labelledby="impact">
@@ -49,6 +49,16 @@
 <section aria-labelledby="pages">
 <h2 id="pages"><a href="#pages">Read it without the browser</a></h2>
 <p><code>docs/{{NAME}}/README.md</code> is the same map as pages with pictures, in the repository. GitHub shows them. Each part has a page with its description, its files, what it uses and what uses it.</p>
+</section>
+<section aria-labelledby="typescript">
+<h2 id="typescript"><a href="#typescript">TypeScript and JavaScript</a></h2>
+<ul class="g-list">
+<li>Each package that runs or is built, and each website, is an app with its own box. A <code>package.json</code> that only holds tools, such as a linter, gives no box.</li>
+<li>Open an app to see a box for each folder and each code file. A line between two files is an import.</li>
+<li>The description of an app comes from its <code>package.json</code> or from the comment at the start of its first file. The description of a file is the comment at its start.</li>
+<li>Tests, scripts, configuration files and one-time helpers that only a script uses have no box. The card of the app gives their numbers, for example <code>Not on the map: 50 tests, 4 helpers.</code></li>
+<li>When a Cloudflare Worker serves a website, a line goes from the Worker to the website. It comes from the Wrangler file. The line is dashed when another website could have made the served folder.</li>
+</ul>
 </section>
 <section aria-labelledby="not-there">
 <h2 id="not-there"><a href="#not-there">What is not on the map</a></h2>
@@ -64,6 +74,8 @@
 <li>tests, examples, benchmarks and build scripts</li>
 </ul>
 <p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
+<p>For TypeScript and JavaScript, it does not find yet the routes of a framework, a call to a web address, the code that uses a database (also one of Cloudflare), and the imports in Vue, Svelte and Astro files.</p>
+<p>The line at the bottom of the first picture names the languages that {{NAME}} cannot read, for example <code>not read: Shell 10 files</code>.</p>
 <p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/{{NAME}}/README.md</code>, lists each limit of your map.</p>
 </section>
 {{GUIDE_NEXT}}

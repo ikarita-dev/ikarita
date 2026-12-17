@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: files, Apps, word
 description: "How the TypeScript and JavaScript reader finds its files and its Apps (packages, plain websites, Worker projects), gives their word, outputs and tags, which configuration it reads as data, its parser, its limits and its speed."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:18:15+09:00" }
 ---
 
 This file is the first of five files on the TypeScript and JavaScript
@@ -287,8 +287,8 @@ LTO and `strip`:
 | all three | 3 690 KB | 3.3 MB |
 
 The binary of ikarita had 10.48 MB and has 14.53 MB with the reader: 4.05 MB
-more. The release build of ikarita has no LTO and no `strip`, so this is more
-than the 3.3 MB of the small program. The C
+more. That build had no LTO and no `strip`, so this is more than the 3.3 MB
+of the small program. With the `strip` of D248, the binary has 12.36 MB. The C
 code needs about 4 seconds of processor time; the time of a full build
 does not change in a way that can be measured. TSX alone cannot replace
 TypeScript: it refuses `<string>value`.

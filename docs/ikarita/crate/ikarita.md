@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "crate ikarita"
-description: "The map of your code: an always-current graphic view of the architecture of a Rust or Go repository."
+description: "The map of your code: an always-current graphic view of the architecture of a Rust, Go, TypeScript or JavaScript repository."
 x-ikarita-format: "1"
 ---
 
@@ -15,7 +15,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-The `description` in `Cargo.toml`: The map of your code: an always-current graphic view of the architecture of a Rust or Go repository.
+The `description` in `Cargo.toml`: The map of your code: an always-current graphic view of the architecture of a Rust, Go, TypeScript or JavaScript repository.
 
 The doc comment:
 
@@ -89,7 +89,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::errors`](ikarita/errors.md) · The messages of the errors that stop the core (10d, "The errors of the readers" and `internal`; 10a, "Standard output and standard error"): the code, the line `<reason>. <repair>`, and the detail lines. · uses 4, used by 10
 - [module `ikarita::merge_driver`](ikarita/merge_driver.md) · `<name> merge-driver <base> <current> <other> <path>` (11d): the merge driver of the map folder, which git runs for each file of `docs/<name>/` that both branches changed. · uses 2, used by 1
 - [module `ikarita::messages`](ikarita/messages.md) · The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors. · uses 6, used by 12
-- [module `ikarita::parse_child`](ikarita/parse_child.md) · The parse child of the tool (03e, "The parse child"; D156, D163): the binary turns it on with the path of its own executable, and the runner of `cargo` and `go` then starts the tool again as a child for the parse of the Rust and Go files. · uses 3, used by 1
+- [module `ikarita::parse_child`](ikarita/parse_child.md) · The parse child of the tool (03e, "The parse child"; D156, D163): the binary turns it on with the path of its own executable, and the runner of `cargo` and `go` then starts the tool again as a child for the parse of the files of a language. · uses 3, used by 1
 - [module `ikarita::snapshot`](ikarita/snapshot.md) · The snapshot (14a, "The snapshot"): the one JSON document that the interactive page draws. · uses 7, used by 2
 
 ### Row 6

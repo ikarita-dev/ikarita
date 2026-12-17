@@ -4,7 +4,7 @@ title: "ikarita v0 spec — coverage of the decisions"
 description: "Gives, for each decision D1 to D160, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:18:15+09:00" }
 ---
 
 This file is the last file of the spec of v0 (D105); the files `19a` to
@@ -223,6 +223,9 @@ reviewer see that no decision is missing.
 | D238 | A website with no `index.html`, and no page in `docs/` | [19a](/spec/19a-js-reader.md): The word; [19b](/spec/19b-js-inside.md): Folders and files |
 | D239 | Wider rows for a group of more than 40 boxes | [08a](/spec/08a-places-rows.md): The order of the rows |
 | D240 | The words of the hero: the title and the subtitle | [14e](/spec/14e-shared-page.md): The pages of the service, Tests (6) |
+| D246 | The texts name the four languages | [14e](/spec/14e-shared-page.md): The pages of the service |
+| D247 | What ikarita needs for each language | [14e](/spec/14e-shared-page.md): The pages of the service |
+| D248 | The release profile: `strip`, no link-time optimization | [16b](/spec/16b-tests-release.md): The release |
 
 # Decisions covered
 
