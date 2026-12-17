@@ -93,7 +93,7 @@ is the whole command `ikarita map`, the upper median of 6 runs.
 | 4 000 files of 2 KB, 5 imports each | 2.11 s |
 | The largest process for the 1 000 files of 5 KB | 37 MB |
 | The largest process for a hostile file just under the limit of tokens (`a<` on each line) | 492 MB, in the parse child |
-| The level of 150 files, from the click to the next frame (Chromium) | median 10 ms |
+| The level of 150 files, from the click to the next frame (Chromium; Firefox; WebKit) | median 7.5 ms; 29 ms; 16 ms |
 | The binary, before and after | 10 477 504 and 14 530 896 bytes |
 
 The release build has no LTO and no `strip`. So the binary grows by 4.05 MB,

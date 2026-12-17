@@ -37,16 +37,19 @@ test('a folder with 150 code files draws its level fast, with legible boxes', as
   }));
   const overlaps = boxes.some((a, i) => boxes.some((b, j) => i < j && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h));
   expect(overlaps).toBe(false);
-  for (const ground of ['ink', 'paper']) {
-    if (ground === 'paper') await page.click('#ground [data-ground="paper"]');
-    await info.attach(`large-folder-${ground}`, { body: await page.screenshot(), contentType: 'image/png' });
-  }
   for (let step = 0; step < 30 && parseInt(await page.locator('#percent').textContent(), 10) < 100; step += 1) {
     await page.click('#larger');
   }
   const label = await page.locator('#map .box[data-part^="js-file:src/parts/"] .label').first().evaluate((node) => node.getBoundingClientRect().height);
   expect(label).toBeGreaterThanOrEqual(12);
   expect(await watched.all()).toEqual([]);
+  // The pictures come last: for a screenshot Playwright adds a style of its
+  // own, which WebKit reports as refused by the content policy of the page.
+  await page.click('#fit');
+  for (const ground of ['ink', 'paper']) {
+    if (ground === 'paper') await page.click('#ground [data-ground="paper"]');
+    await info.attach(`large-folder-${ground}`, { body: await page.screenshot(), contentType: 'image/png' });
+  }
 });
 
 test('the card of an App names the files that are not on the map', async ({ page }) => {
