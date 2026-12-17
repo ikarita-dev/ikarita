@@ -73,9 +73,10 @@ is one folder shows the content of that folder, with each name in the path
 
 # What is left out
 
-The map shows what runs the App (D203). A left-out file is no box, gives
-no relation, and is in `notOwned`, so a change of a test does not mark a
-part as changed (D126).
+The map shows what runs the App (D203). A left-out file is no box and
+gives no relation. It is in `notOwned`, so a change of a test does not mark
+a part as changed (D126). Only a configuration file in the App folder is in
+`ownFiles` of the App, as its `package.json` is.
 
 ## By a name of a folder
 
