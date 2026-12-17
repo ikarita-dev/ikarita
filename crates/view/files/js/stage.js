@@ -4,7 +4,7 @@
 // The line of facts: the counts of now of the level, and the parts with no
 // description when there is one (D52). What the map did not look for is
 // on the card of a part and in the guide (D186).
-function showFacts(node, level, parts, button, notRead) {
+function showFacts(node, level, button, notRead) {
   const facts = level.data.facts;
   const items = [
     plural(facts.parts, 'part', 'parts'),
@@ -14,14 +14,12 @@ function showFacts(node, level, parts, button, notRead) {
     items.push(plural(facts.outside, 'related part outside', 'related parts outside'));
   }
   let earth = null;
+  // The same count as the head and as `N parts`: each box of the frame,
+  // a folder and a data store too (D269).
   if (facts.noDescription > 0) {
-    const code = level.data.parts.filter((name) => {
-      const part = parts.get(name);
-      return part && isCode(part);
-    }).length;
-    earth = code === 1
+    earth = facts.parts === 1
       ? '1 of 1 part has no description in the code'
-      : `${facts.noDescription} of ${code} parts have no description in the code`;
+      : `${facts.noDescription} of ${facts.parts} parts have no description in the code`;
   }
   // The languages that no reader reads, on the first picture (D209).
   if (level.data.open === null && notRead.length > 0) {

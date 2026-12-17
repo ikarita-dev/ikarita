@@ -159,7 +159,7 @@ function startMap(data) {
     // A part that the view does not show is not selected (12f).
     if (state.sel !== null && boxesOf(svg, state.sel).length === 0) state.sel = null;
     if (state.view === 'change') paintChange(svg, changeMarks(change, level, parts, levels), frameOf(level.places, true));
-    showFacts(byId('facts'), level, parts, legendButton, data.now.notRead || []);
+    showFacts(byId('facts'), level, legendButton, data.now.notRead || []);
     showLegendFor();
     const picture = pictureOf(level.places, state.view === 'change');
     camera.setPicture(picture.width, picture.height);

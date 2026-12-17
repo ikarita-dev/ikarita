@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T21:36:47+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -105,7 +105,10 @@ the box: each line has its rule for a long text.
 - Line 4 starts with one badge for each interface type of its entry
   points, in the order of [The content of a part](/spec/02b-part-content.md)
   (`REST`, `MCP`, `UTCP`, `CLI`, `Worker`, `Desktop`), then the badge
-  `Page` when the part has pages (D33, D111). A badge: 700 9px, line
+  `Page` when the part has pages (D33, D111). A badge that line 1
+  already says, as the kind word or a chip, is left out: a `Worker` with
+  an entry point of the type `Worker` has the chip and no badge (D242,
+  D268). A badge: 700 9px, line
   height 13 px, letter spacing 0.02em, padding 0 4 px, 1 px border
   `--line-bright`, `--soft`, 4 px apart.
 - At the right end of line 4, a part with parts inside has the button
