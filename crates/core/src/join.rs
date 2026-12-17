@@ -32,7 +32,7 @@ pub(crate) fn joined_uses(all: &[ReaderFacts]) -> (Vec<Use>, Vec<NotLookedFor>) 
                 to: to.clone(),
                 fact: fact.fact,
                 place: fact.place.clone(),
-                name: None,
+                name: fact.name.clone(),
             }),
             UsesTarget::Shared(shared) => {
                 let top = join.top(&fact.from);

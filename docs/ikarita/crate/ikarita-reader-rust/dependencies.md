@@ -32,6 +32,7 @@ Indirect: 18 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-rust::packages`](packages.md) · approximate · `use` line · [`crates/reader-rust/src/packages.rs:13`](../../../../crates/reader-rust/src/packages.rs#L13)
 - [module `ikarita-reader-rust::uses`](uses.md) · approximate · `use` line · [`crates/reader-rust/src/uses.rs:15`](../../../../crates/reader-rust/src/uses.rs#L15)
 
 Indirect: 1 more part, through the parts above.
@@ -43,9 +44,11 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_rust__crates["module crates"]
   crate__ikarita_reader_rust__dependencies["module dependencies"]:::this
+  crate__ikarita_reader_rust__packages["module packages"]
   crate__ikarita_reader_rust__uses["module uses"]
   crate__ikarita_reader_rust__dependencies -.-> crate__ikarita_model
   crate__ikarita_reader_rust__dependencies -.-> crate__ikarita_reader_rust__crates
+  crate__ikarita_reader_rust__packages -.-> crate__ikarita_reader_rust__dependencies
   crate__ikarita_reader_rust__uses -.-> crate__ikarita_reader_rust__dependencies
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

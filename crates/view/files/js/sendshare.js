@@ -1,10 +1,7 @@
-// The button `Share` of a local page (12f, "Share"; 14c, "Share from the
-// page"; D192 to D195). One click locks the snapshot of the page with the
-// lock of 14d, sends only the locked bytes to the share service that
-// `open` wrote in the page, copies the link and says when it stops, with
-// a button that deletes it. The key is only in the link. The page sends
-// no request before the click, and its content policy allows only that
-// service (12g).
+// The button `Share` of a local page (12f, 14c; D192 to D195): one click
+// locks the snapshot (14d), sends only the locked bytes, copies the link
+// and offers the delete. The key is only in the link. No request before
+// the click (12g).
 
 // The largest locked share (14b), the days of a share (14c), the time
 // that the page waits for the service, and the key of the kept tokens.
@@ -41,9 +38,8 @@ function base64urlText(bytes) {
   return text;
 }
 
-// The snapshot of the page as a share holds it (14c, step 3): the text of
-// the data block with each `<` written back, with the mode `shared` and
-// the start of the position. Only the head changes, and it is checked.
+// The snapshot of a share (14c, step 3): the data block with the mode
+// `shared`. Only the head changes, and it is checked.
 function sharedSnapshot(position) {
   const block = document.getElementById('{{NAME}}-data').textContent;
   const text = block.replace(/\\\\|\\u003c/g, (found) => (found === '\\u003c' ? '<' : found));
@@ -57,9 +53,8 @@ function sharedSnapshot(position) {
   return `${head('shared', position)}${text.slice(local.length)}`;
 }
 
-// The steps 4 and 5 of the lock (14d): AES-256-GCM with the additional
-// data `IKS1`, then the layout magic + nonce + ciphertext + tag. WebCrypto
-// gives the ciphertext with the tag after it: the order of the layout.
+// The steps 4 and 5 of the lock (14d): AES-256-GCM with the data `IKS1`,
+// then magic + nonce + ciphertext + tag.
 async function sealShare(compressed, key, nonce) {
   const magic = new Uint8Array(LOCK_MAGIC);
   const aesKey = await crypto.subtle.importKey('raw', key, 'AES-GCM', false, ['encrypt']);
@@ -85,9 +80,8 @@ async function lockShare(plain) {
   return { key, locked };
 }
 
-// A request to the share service: no cookie, no cache, no redirect, no
-// referrer, and a stop after 60 seconds. Gives the status and the JSON
-// body (null when there is none).
+// A request to the share service: no cookie, cache, redirect or
+// referrer; a stop after 60 s. Gives the status and the JSON or null.
 async function askService(service, path, init) {
   const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(SEND_WAIT) : undefined;
   let response;
@@ -136,9 +130,8 @@ async function shareMap(service, position) {
   return { link: `${body.url}#k=${base64urlText(key)}${position === '' ? '' : `&${position}`}`, ...body, token, kept };
 }
 
-// The kept delete tokens (D194): `id`, `service`, `token` and `expires`
-// of each share of this browser that did not stop; never the key. Another
-// local file can write this list, so each item is checked.
+// The kept delete tokens (D194), never the key. Another local file can
+// write this list, so each item is checked.
 function keptTokens() {
   let list;
   try {
@@ -165,10 +158,8 @@ function keepToken(added, removedId) {
   }
 }
 
-// Copies the link in the click itself, so that the browser keeps the
-// activation of the click while the page waits for the service (Safari,
-// Firefox): a `ClipboardItem` with a promise; else `writeText` when the
-// link is there.
+// Copies the link in the click itself (a `ClipboardItem` with a
+// promise), so Safari and Firefox keep its activation; else `writeText`.
 function copyLater(linkPromise) {
   const clipboard = navigator.clipboard;
   try {

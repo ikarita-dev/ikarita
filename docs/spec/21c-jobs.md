@@ -190,7 +190,7 @@ small change of the committed map of such a user, on purpose.
 | ikarita | `cron-trigger:ikarita-share` (`share-service/wrangler.toml`, `17 3 * * *`, `environment: test`) | → `crate ikarita-share-service`, `runs scheduled` (`#[event(scheduled)]` at `share-service/src/lib.rs:41`) |
 | `rust-pattern-worker-event` | `queue-consumer:stock-worker` (`stock-updates`); its `scheduled` handler has no cron, so no cron job | → the crate (`queue` at `src/lib.rs:34`); → `queue:stock-updates` |
 | `wrangler-all-kinds` | `queue-consumer:all-kinds` (`kinds-jobs`) | → `queue:kinds-jobs`; no code part: the entry `jobs whose code is not on the map` |
-| `wrangler-env-cross` | `queue-consumer:b` (`events-staging`) | → `queue:events-staging`; no code part (the example has only Wrangler files): the entry `jobs whose code is not on the map` |
+| `wrangler-env-cross` | `queue-consumer:b` (`events-staging`) | → `queue:events`, the data store of the queue `events-staging` (06b, step 4); no code part (the example has only Wrangler files): the entry `jobs whose code is not on the map` |
 | `example-shop`, `example-fleet` | none | — |
 | The other examples | none | — |
 

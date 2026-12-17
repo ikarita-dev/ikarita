@@ -1,0 +1,4 @@
+datasource other {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}

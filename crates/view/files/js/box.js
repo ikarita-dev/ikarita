@@ -1,19 +1,15 @@
-// The box of a part (12b, "The box of a part", "The box of an outside
-// part"): its group, its shape, its text in a foreignObject, and its
-// title.
+// The box of a part (12b): its group, shape, text and title.
 
-// A word of a mark (12c), hidden with no mark: the word of the mark is the
-// first item of line 1, and the word "description not updated" is a line
-// under the description. Both are inside the box, where no line goes.
+// A word of a mark (12c), hidden with no mark: first on line 1, or under
+// the description ("description not updated").
 function markWord(cls) {
   const word = element('span', cls);
   word.hidden = true;
   return word;
 }
 
-// The text of a box of the level: the kind word with one chip for each
-// output, the label, the description or the facts, and the badges with
-// the count of the parts inside.
+// The text of a box: the kind word and chips, the label, the description
+// or the facts, and the badges.
 function levelText(part, ending) {
   const lines = [
     element('div', 'l1', [
@@ -45,9 +41,8 @@ function levelText(part, ending) {
   return lines;
 }
 
-// The room of the kind word of an outside box, beside the chip `outside`,
-// in px: a sign and the slanted sides of a shape take room. The font is
-// monospace, so a word of n characters is n × 6.2 px wide.
+// The room of the kind word of an outside box in px, beside the chip
+// `outside`: a word of n characters is n × 6.2 px wide (monospace).
 const OUTSIDE_ROOM = { outside: 60, job: 67 };
 
 // The text of an outside box: the kind word with the chip `outside`, and
@@ -70,9 +65,7 @@ function outsideText(part) {
 function insideButton(count, open) {
   const button = element('button', 'inside', [`${count} inside`, element('span', 'sign', '›')]);
   button.type = 'button';
-  // Not a stop of Tab: the box is the stop (12f, "The order of Tab"); the
-  // keyboard opens the part with the button `Open` of the card, or Enter
-  // in the tree.
+  // Not a stop of Tab: the box is the stop (12f).
   button.tabIndex = -1;
   button.title = 'Open: show the parts inside';
   button.addEventListener('click', (event) => {

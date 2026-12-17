@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the Rust, Go, TypeScript and JavaScript code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T23:24:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:21:45+09:00" }
 ---
 
 # ikarita
@@ -43,6 +43,26 @@ New since `0.1.0-alpha.5`:
 - The committed map in `docs/ikarita/` does not change. A link that you
   shared with an older version still opens, with the view of that
   version.
+
+In the next version, `0.1.0-alpha.7` (not published yet):
+
+- Outside services and databases. A package of a reviewed catalog of 58
+  services and database engines, for example `stripe` or `pg`, gives a
+  box such as `payment service Stripe` or `PostgreSQL database`, with a
+  line from each part that uses it. A package that is not in the catalog
+  never makes a service. The card shows the packages and the names of
+  the environment variables that the code reads, never their values.
+- Jobs. A cron of a Wrangler file or of `vercel.json`, and a consumer of
+  a queue, is a box above the code that it runs, with a line to its
+  handler.
+- The card of a service, a database and a job has the section
+  `Not known from the code`: what the code cannot prove, for example
+  whether a key is set in production.
+- When you change the view, the boxes move to their new places in 0.2 s,
+  so the eye can follow them. With reduced motion, they jump.
+- The committed map changes on purpose: the pages of the services, the
+  databases and the jobs, and the section `Not known from the code` on
+  each page of a data store.
 - The release stops before it publishes a crate when one of its crates is
   new on crates.io, so a release is never published in part.
 
@@ -278,11 +298,12 @@ This alpha has these known limits:
 Each limit has an issue in
 [docs/issues](https://github.com/ikarita-dev/ikarita/tree/main/docs/issues).
 
-The map shows the databases, queues and buckets of Cloudflare only. Other
-databases (for example PostgreSQL), outside services (for example a
-payment or an email service) and the cron jobs of a server are not on
-the map yet. The first page of the map lists what the map did not look
-for.
+The map shows the databases, queues and buckets of Cloudflare. From
+`0.1.0-alpha.7` it also shows the outside services and the databases
+that a package of its catalog names, and the jobs of Wrangler and
+`vercel.json`. A service that the code reaches only by an address, and
+the cron jobs of a server, are not on the map yet. The first page of the
+map lists what the map did not look for.
 
 For TypeScript and JavaScript, the map shows the apps, their folders and
 code files, and the imports between them. It does not find yet:

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: levels"
 description: "Specifies the levels of the map, how a relation shows on a level, the boxes and the lines of each level, the picture that the places need, the data of a level for the views, where the page starts, and the neighbours of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:55:10+09:00" }
 ---
 
 This file specifies the levels of the map and what the core gives for each
@@ -149,7 +149,7 @@ The places get one `LevelPicture` for each level. This interface is fixed:
 LevelPicture { open: StableName | null, boxes: [Box], lines: [Line] }
 Box  { part, band, removed: bool }
 Line { from, to, removed: bool }          // "from uses to"
-band = "code" | "store" | "uses-level" | "used-by-level"
+band = "code" | "store" | "job" | "uses-level" | "used-by-level"
 ```
 
 ## The boxes and lines of one map
@@ -157,7 +157,8 @@ band = "code" | "store" | "uses-level" | "used-by-level"
 For one map data and one level P:
 
 1. Each part of the level is a box: band `code` for a code part, `store`
-   for a part that is not code (data, an outside service, a job). On level 1
+   for a part that is not code (data, an outside service, a job; from
+   `0.1.0-alpha.7` a job has the band `job`, 21d). On level 1
    each such part is such a box.
 2. Each part that is box(x) outside the level for an end of a line is a
    box. Its band is `uses-level` when it is `from` of at least one line,

@@ -24,9 +24,10 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - clap commands made with the builder API
 - cobra command trees across Go packages
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
 - net/http routes on a mux that the map does not know by its type or its constructor
+- outside services and databases that no package of the catalog names
 - routes of worker::Router
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - whether a Tauri command is registered

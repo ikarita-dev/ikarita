@@ -95,16 +95,7 @@ fn each_kind_gives_its_entries_and_the_worker_names() {
     };
     let mut found = read.not_looked_for.clone();
     found.sort();
-    assert_eq!(
-        found,
-        [
-            entry("dead-letter queues", 21),
-            entry(
-                "relations between a Worker and the queue that it consumes",
-                20
-            ),
-        ]
-    );
+    assert_eq!(found, [entry("dead-letter queues", 21)]);
 }
 
 #[test]
@@ -133,7 +124,6 @@ fn each_key_that_is_not_read_gives_its_entry_in_each_scope() {
     texts.sort();
     let expected: Vec<(String, Option<u32>)> = [
         ("Worker routes and custom domains", 3),
-        ("cron triggers", 2),
         ("migrations of Durable Objects", 7),
         ("other Wrangler bindings", 5),
         ("other Wrangler bindings", 8),

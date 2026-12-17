@@ -1,21 +1,21 @@
 // The size of the page (12g, "The size and the speed"; D162): the page of
 // `example-fleet` with `example-fleet-before` as the compared point is at
 // most 460 KB (D261), and its style and its script together, without the data,
-// are at most 176 KB (D195, D262). 1 KB is 1000 bytes.
+// are at most 180 KB (D195, D262, D286). 1 KB is 1000 bytes.
 
 const fs = require('node:fs');
 const { test, expect } = require('@playwright/test');
 const { pages } = require('../support/page');
 
 const PAGE_LIMIT = 460_000;
-const CODE_LIMIT = 176_000;
+const CODE_LIMIT = 180_000;
 
 test('the page of example-fleet is at most 460 KB', () => {
   const size = fs.statSync(pages().fleet).size;
   expect(size, `the page has ${size} bytes`).toBeLessThanOrEqual(PAGE_LIMIT);
 });
 
-test('the style and the script of the page are at most 176 KB together', () => {
+test('the style and the script of the page are at most 180 KB together', () => {
   const page = fs.readFileSync(pages().fleet);
   const text = page.toString('utf8');
   let bytes = 0;

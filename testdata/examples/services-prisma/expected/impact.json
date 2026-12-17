@@ -1,0 +1,311 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-app:a",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:c",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:a",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:c",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:a",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:a",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:b",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:c",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:c",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:a",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-folder:a/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:a/src",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:a",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:a/src",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:a/src",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:a/src",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:b",
+    "selected": [
+      {
+        "part": "js-app:b",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:b/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:c",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-folder:c/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:c/src",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:c",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:c/src",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:c/src",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:c/src",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:a/src",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:a/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:a/src/index.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:a/src/index.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:a/src/index.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:a/src",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:a/src/index.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:b/src",
+    "selected": [
+      {
+        "part": "js-file:b/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:b/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:c/src",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:c/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:c/src/index.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:c/src/index.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:c/src/index.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:c/src",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:c/src/index.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

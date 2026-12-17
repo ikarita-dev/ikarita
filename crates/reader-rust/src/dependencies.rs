@@ -50,6 +50,7 @@ pub(crate) fn dependency_facts(
                 from: from.clone(),
                 target: UsesTarget::Part(to.clone()),
                 fact: FactKind::CargoDependency,
+                name: None,
                 place: Place {
                     path: item.manifest.clone(),
                     line,
@@ -72,7 +73,7 @@ pub(crate) fn crate_folders(crates: &[Crate]) -> HashMap<&str, usize> {
 /// The lowest line of each key in a table of normal dependencies:
 /// `[dependencies]` (also `[dependencies.x]` and `dependencies.x = …`)
 /// and each `[target.*.dependencies]` table (rule 7).
-fn key_lines(text: &str) -> HashMap<String, u32> {
+pub(crate) fn key_lines(text: &str) -> HashMap<String, u32> {
     let mut lines: HashMap<String, u32> = HashMap::new();
     let Ok(document) = Document::parse(text) else {
         return lines;

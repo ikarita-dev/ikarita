@@ -1,8 +1,5 @@
-// The shared page (14e, "What the browser does"): the view of the share
-// service has no data block. It checks the features, reads the key after
-// `#`, fetches the locked bytes of the identifier of its path, unlocks
-// them and draws the snapshot in the mode `shared`; else it shows one of
-// the messages of 14e.
+// The shared page (14e): it reads the key after `#`, fetches and unlocks
+// the bytes, and draws the snapshot; else one message of 14e.
 
 // The messages of a shared page (14e, "The messages"). The service writes
 // `not-found` and `stopped` with the same words on its own pages.

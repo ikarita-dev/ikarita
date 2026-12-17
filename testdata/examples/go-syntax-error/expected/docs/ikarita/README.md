@@ -19,13 +19,14 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls over the network
 - calls through a trait
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
 - files with a syntax error
   - [`afterimports/after.go`](../../afterimports/after.go)
   - [`inclause/clause.go`](../../inclause/clause.go)
   - [`inimports/in.go`](../../inimports/in.go)
   - [`notutf8/bytes.go`](../../notutf8/bytes.go)
 - net/http routes on a mux that the map does not know by its type or its constructor
+- outside services and databases that no package of the catalog names
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

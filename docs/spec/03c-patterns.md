@@ -75,6 +75,7 @@ the interface type, or `page`:
 | --- | --- | --- | --- |
 | `axum-route` | `rust` | `rest` | `axum` |
 | `worker-event` | `rust` | `worker` | `worker` |
+| `js-worker-handler` | `js` | `worker` | none (the `main` of a Wrangler file; from `0.1.0-alpha.7`, [21c](/spec/21c-jobs.md), D282) |
 | `rmcp-tool` | `rust` | `mcp` | `rmcp` |
 | `clap-command` | `rust` | `cli` | `clap` |
 | `tauri-command` | `rust` | `desktop` | `tauri` |

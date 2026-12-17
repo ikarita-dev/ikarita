@@ -21,6 +21,8 @@ pub(crate) use one_map::MapLevels;
 pub enum Band {
     Code,
     Store,
+    /// A job: above the code that it runs (21d, D284).
+    Job,
     UsesLevel,
     UsedByLevel,
 }
@@ -32,6 +34,7 @@ impl Band {
         match self {
             Band::Code => "code",
             Band::Store => "store",
+            Band::Job => "job",
             Band::UsesLevel => "uses-level",
             Band::UsedByLevel => "used-by-level",
         }
@@ -75,6 +78,9 @@ pub struct PictureBox {
     pub part: StableName,
     pub band: Band,
     pub removed: bool,
+    /// A part with the role `outside`: in the band `store`, its group is
+    /// after the data (21d, "Where the boxes are").
+    pub outside: bool,
 }
 
 /// One line of a picture: `Line` of 07b and 08a. "from uses to".

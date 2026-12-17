@@ -1,6 +1,5 @@
-// The DOM helpers (12a, "What the page is"). Each text of the data enters
-// the page as a text node or as the value of an attribute; the script
-// never writes HTML, and it sets a size only through the CSSOM.
+// The DOM helpers (12a): a text of the data is a text node or an
+// attribute value; the script never writes HTML.
 
 // The namespace of SVG elements: a name, not an address to load.
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';

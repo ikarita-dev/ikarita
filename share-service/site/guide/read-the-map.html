@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <title>Read the map: the guide of {{NAME}}</title>
-<meta name="description" content="Boxes, lines, the path, the card and the impact view of an {{NAME}} map, and the same map as pages in the repository.">
+<meta name="description" content="Boxes, lines, the path, the card and the impact view of an {{NAME}} map, the outside services, databases and jobs, and the same map as pages in the repository.">
 {{HEAD}}
 </head>
 <body>
@@ -15,7 +15,7 @@
 <p class="g-lede">A box is a part of the code. A line says that one part uses another. Open a box to see the parts inside it.</p>
 <section aria-labelledby="boxes">
 <h2 id="boxes"><a href="#boxes">Boxes and lines</a></h2>
-<p>The first picture shows the top of the repository. A frame holds its parts, and the head of the frame gives the name and the number of parts, for example <code>shop · 4 parts</code>. The parts are the crates, the Go modules, the TypeScript and JavaScript apps, and the databases, buckets and queues of Cloudflare that the code uses.</p>
+<p>The first picture shows the top of the repository. A frame holds its parts, and the head of the frame gives the name and the number of parts, for example <code>shop · 4 parts</code>. The parts are the crates, the Go modules, the TypeScript and JavaScript apps, the databases, buckets and queues of Cloudflare that the code uses, and the outside services, databases and jobs below.</p>
 <p>A folder of the repository that holds two or more apps is one box on the first picture, for example <code>crates/</code>. It lists the names of its parts and has the button <code>6 inside ›</code>. Open it to see its parts and the lines between them.</p>
 <ul class="g-list">
 <li>The shape says the kind: a round box is a crate or a TypeScript or JavaScript app, a box with cut corners is a Go module, a cylinder is a data store, and a box with a tab is a folder.</li>
@@ -63,6 +63,24 @@
 <li>When a Cloudflare Worker serves a website, a line goes from the Worker to the website. It comes from the Wrangler file. The line is dashed when another website could have made the served folder.</li>
 </ul>
 </section>
+<section aria-labelledby="services">
+<h2 id="services"><a href="#services">Outside services, databases and jobs</a></h2>
+<p>The map shows the outside services, the databases and the jobs that your code proves. It shows them on the first picture, in the frame.</p>
+<ul class="g-list">
+<li>An outside service, for example <code>Stripe</code>, has its own box when a package of the catalog of {{NAME}} names it: a dependency, an import or a crate. A package that is not in the catalog never makes a service.</li>
+<li>A database, for example <code>PostgreSQL</code>, has one box for each engine that a package of the catalog names. The data and the outside services are in the last rows of the frame.</li>
+<li>A job runs on a schedule or on a message: a cron of a Wrangler file or of <code>vercel.json</code>, or a consumer of a queue. Its box is in the first row of the frame, above the code that it runs, with a line to that code.</li>
+<li>The card of each of these parts gives its facts, for example the package, the names of the variables that the code reads, or the schedule. The map reads the names of variables, never their values.</li>
+<li>The card also has the section <strong>Not known from the code</strong>. It lists what the code cannot prove, for example whether a key is set in production, or what the app does when the service fails.</li>
+</ul>
+<p>To add a package to the catalog, change the two text files in <a href="https://github.com/{{NAME}}-dev/{{NAME}}/tree/main/crates/model/catalog"><code>crates/model/catalog/</code></a>:</p>
+<ol class="g-list">
+<li>Find the exact name of the package on its registry.</li>
+<li>Add one line to <code>packages.txt</code>, in its place in the order. When the service is new, add one line to <code>targets.txt</code>.</li>
+<li>Run <code>cargo xtask ci</code>. The test of the catalog says what is wrong.</li>
+<li>In the pull request, give the address of the package and one sentence: what the package talks to.</li>
+</ol>
+</section>
 <section aria-labelledby="not-there">
 <h2 id="not-there"><a href="#not-there">What is not on the map</a></h2>
 <p>The map shows only what it looks for. So two parts with no line between them can still be related. The map does not look for:</p>
@@ -73,11 +91,12 @@
 <li>the difference between a read and a write</li>
 <li>UTCP entry points</li>
 <li>entry points of frameworks with no pattern</li>
-<li>external services and databases outside Cloudflare</li>
+<li>outside services and databases that no package of the catalog names</li>
+<li>services that the code reaches by an address</li>
 <li>tests, examples, benchmarks and build scripts</li>
 </ul>
 <p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
-<p>For TypeScript and JavaScript, it does not find yet the routes of a framework, a call to a web address, the code that uses a database (also one of Cloudflare), and the imports in Vue, Svelte and Astro files.</p>
+<p>For TypeScript and JavaScript, it does not find yet the routes of a framework, a call to a web address, the code that uses a database of Cloudflare, and the imports in Vue, Svelte and Astro files.</p>
 <p>The line at the bottom of the first picture names the languages that {{NAME}} cannot read, for example <code>not read: Shell 10 files</code>.</p>
 <p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/{{NAME}}/README.md</code>, lists each limit of your map.</p>
 </section>

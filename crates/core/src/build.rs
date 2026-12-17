@@ -1,5 +1,6 @@
 //! The map data of one tree from the facts of the readers (07a): the
-//! check, the join (07e), the merge, the descriptions, the files and their hashes, what
+//! check, the join (07e), the catalog join (21a), the join of the jobs
+//! (21c), the merge, the descriptions, the files and their hashes, what
 //! the map did not look for, and the final sort.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -16,7 +17,9 @@ use crate::merge::merge;
 use crate::not_looked_for::not_looked_for;
 use crate::not_read::{left_out, not_read};
 use crate::run::ReaderFacts;
+use crate::runs::runs_uses;
 use crate::served::served_uses;
+use crate::services::catalog_join;
 use crate::source::FileBytes;
 
 /// The map data of a tree, and the content of each part, which the core
@@ -47,7 +50,13 @@ pub fn build_map(
         facts.facts.sort();
     }
     check_facts(tree, &all)?;
-    let parts: Vec<&PartFact> = all.iter().flat_map(|facts| &facts.facts.parts).collect();
+    // The catalog join (21a): the services and the databases.
+    let (services, packages) = catalog_join(&all);
+    let parts: Vec<&PartFact> = all
+        .iter()
+        .flat_map(|facts| &facts.facts.parts)
+        .chain(&services)
+        .collect();
     let parents: HashMap<StableName, Option<StableName>> = parts
         .iter()
         .map(|part| (part.name.clone(), part.parent.clone()))
@@ -55,6 +64,11 @@ pub fn build_map(
     let (mut uses, mut joined) = joined_uses(&all);
     let (served, entries) = served_uses(&all, &tree.files);
     uses.extend(served);
+    joined.extend(entries);
+    // The join of the jobs (21c).
+    let (runs, entries) = runs_uses(&all, &tree.files);
+    uses.extend(runs);
+    uses.extend(packages);
     joined.extend(entries);
     let relations = merge(uses, &parents);
     let not_owned: HashSet<&str> = all

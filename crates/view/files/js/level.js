@@ -1,6 +1,5 @@
-// The drawing of one level (12b): the SVG with the group of the lines and
-// the group of the boxes, from the places that the tool calculated. The
-// page calculates no place and no route (D91).
+// The drawing of one level (12b) from the places of the tool: the page
+// calculates no place and no route (D91).
 
 // The key of a line: its two ends.
 function lineKey(from, to) {
@@ -38,20 +37,19 @@ function lineGroup(place, line, parts, relations) {
   ]);
 }
 
-// The number of parts inside a part, for its button `<n> inside ›`: the
-// parts of now of its level, and in the change view the boxes of the
-// bands `code` and `store` that the change view shows there (12b).
+// The number for `<n> inside ›`: the parts of now of its level, or the
+// inside boxes that the change view shows (12b).
 function insideOf(inner, all) {
   if (!inner) return 0;
   if (!all) return inner.data.facts.parts;
-  return inner.places.boxes.filter((place) => place.band === 'code' || place.band === 'store').length;
+  return inner.places.boxes.filter((place) => !place.band.endsWith('level')).length;
 }
 
 // The folder that is the only content of a part, or null (D243): a click
 // that opens the part goes through it.
 function onlyFolder(name, levels, parts, all) {
   const inner = levels.get(name);
-  const inside = inner ? inner.places.boxes.filter((place) => (place.band === 'code' || place.band === 'store') && (all || !place.changeOnly)) : [];
+  const inside = inner ? inner.places.boxes.filter((place) => !place.band.endsWith('level') && (all || !place.changeOnly)) : [];
   const part = inside.length === 1 ? parts.get(inside[0].part) : null;
   return part && part.word === 'folder' && levels.has(part.name) ? part.name : null;
 }
@@ -74,9 +72,8 @@ function placesOf({ places }, all) {
   } : places;
 }
 
-// The size of the picture that a view fits (12b, "The fit"; D171): the
-// structure view and the impact view leave out the room at the right and
-// at the bottom that only the change view takes.
+// The size that a view fits (D171): only the change view takes the room
+// of its removed boxes.
 function pictureOf(places, all) {
   if (all) return { width: places.width, height: places.height };
   const extent = (only) => {
@@ -113,9 +110,8 @@ function pathLabel(item, parts, repository) {
   return item.name === null ? repository : parts.get(item.name).label;
 }
 
-// The frame, its head and the path boxes joined by the line "contains"
-// (20b). The last path box selects the open part; each other goes to its
-// picture, as the path in the bar does (D94).
+// The frame, its head and the path boxes with the line "contains" (20b);
+// a path box goes to its picture (D94).
 function pathGroup(places, all, open, go, texts) {
   const frame = frameOf(places, all);
   const head = places.head;
@@ -149,11 +145,8 @@ function pathGroup(places, all, open, go, texts) {
   return svgElement('g', { class: 'path-row' }, nodes);
 }
 
-// Draws the level in the SVG. `view` gives: the level, the parts by name
-// (with the removed parts), the levels by open part, the relations of
-// now, the view, the inside counts of the folders, and the actions `open`
-// and `go`. Only the change view shows a box with `changeOnly` and a line
-// with `removed` (12b, "The SVG").
+// Draws the level in the SVG. Only the change view shows a box with
+// `changeOnly` and a line with `removed` (12b).
 function drawLevel(svg, view, entering) {
   const { level, parts, levels, relations } = view;
   const { data } = level;
@@ -173,7 +166,7 @@ function drawLevel(svg, view, entering) {
     const part = parts.get(place.part);
     if (!part) continue;
     const look = {
-      outside: place.band === 'uses-level' || place.band === 'used-by-level',
+      outside: place.band.endsWith('level'),
       insideCount: insideOf(levels.get(place.part), all),
       open: () => view.open(place.part),
     };

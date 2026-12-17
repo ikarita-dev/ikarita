@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: words, pictures, rows and bytes"
 description: "Specifies the words of a page, the Mermaid pictures of the committed map, the limit above which a picture is not drawn, the list of the parts of a level by row, and the byte rules of each file of docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:46:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:19:17+09:00" }
 ---
 
 This file is the second of five files on the committed map. It specifies
@@ -232,7 +232,10 @@ does not change its form when a level crosses the limit.
 1. A fixed paragraph, on one line. In the README:
    `The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.`
    In `## Inside`, the same without its last sentence (only level 1 has
-   data stores).
+   data stores). From `0.1.0-alpha.7`, when level 1 has an outside
+   service, the last sentence is `The data stores and the outside services are in the last rows.`;
+   when it has a job, the sentence `The jobs are in the first rows.`
+   follows (21d).
 2. For each row: an empty line, the heading `### Row <n>`, an empty line,
    then one line for each part of the row.
 

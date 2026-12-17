@@ -66,6 +66,7 @@ fn facts() -> Vec<ReaderFacts> {
         from: name(from),
         target: UsesTarget::Part(name(to)),
         fact,
+        name: None,
         place,
     };
     let rust = Facts {
@@ -93,6 +94,7 @@ fn facts() -> Vec<ReaderFacts> {
         not_owned: strings(&["build.rs"]),
         not_looked_for: Vec::new(),
         served: Vec::new(),
+        ..Facts::default()
     };
     let wrangler = Facts {
         parts: vec![part("d1:db", &D1, "wrangler.toml")],
@@ -181,7 +183,7 @@ fn the_map_data_of_the_facts() {
             ],
         }]
     );
-    assert_eq!(map.not_looked_for.len(), 8);
+    assert_eq!(map.not_looked_for.len(), 9);
     assert_eq!(map.check(), Ok(()));
 }
 

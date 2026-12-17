@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: more examples and the tests"
 description: "Gives examples of the paths of the pages, the page of a module with no parts inside and the page of a data store of example-shop, written exactly by the rules of the committed map, and the tests of the committed map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:29:43+09:00" }
 ---
 
 This file is the fifth of five files on the committed map. It gives
@@ -137,6 +137,13 @@ x-ikarita-format: "1"
 - Environment: `staging: shop-staging`
 - Worker: `shop-api`
 - Wrangler file: [`crates/shop-api/wrangler.toml`](../../../crates/shop-api/wrangler.toml)
+
+## Not known from the code
+
+- Where the data is kept in production, and whether these parts use one place or several.
+- What data it keeps.
+- What the app does when it is not available.
+- How important it is for the people who use the app.
 
 ## Uses
 

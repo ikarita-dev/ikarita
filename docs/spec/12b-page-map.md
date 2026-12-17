@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T23:15:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:29:35+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -442,6 +442,21 @@ When the open part changes, the boxes and the lines of the new level come
 in with a change of opacity from 0.15 to 1 in 250 ms (ease-out). When the
 browser asks for reduced motion, there is no such change.
 
+## The motion between two views
+
+From `0.1.0-alpha.7`, when the view changes and the open part stays, the
+picture moves from the drawing of the last view to the drawing of the new
+view in 200 ms, ease-out (D292, issue #6). The boxes, the frame, the
+`viewBox` of the fit, the routes of the lines and their arrow heads move
+together; a route that changes goes through the forms between its old and
+its new points. A box or a line that only the new view has comes in
+during the second half. The tool calculated both drawings (D91): the page
+only goes between them, and at the end each element has exactly the
+attributes of the new view. A new view during a motion stops it. A move
+or a size of the reader during the motion keeps its `viewBox`. When the
+browser asks for reduced motion, the picture jumps, as in
+`0.1.0-alpha.6`.
+
 # Decisions covered
 
 | Decision | Where in this file |
@@ -459,6 +474,7 @@ browser asks for reduced motion, there is no such change.
 | D96 | The fit; Showing a box |
 | D170 | The size and the move; The map in a frame |
 | D171, D191, D271 | The fit |
+| D292 | The motion between two views |
 
 # Related
 

@@ -27,12 +27,12 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/levels/index.rs:10`](../../../../../crates/core/src/levels/index.rs#L10)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/levels/index.rs:10`](../../../../../crates/core/src/levels/index.rs#L10)
 - [module `ikarita-core::levels::folders`](folders.md) · approximate · `use` line · [`crates/core/src/levels/index.rs:12`](../../../../../crates/core/src/levels/index.rs#L12)
 
 ## Used by
 
-- [module `ikarita-core::levels::lines`](lines.md) · approximate · `use` line · [`crates/core/src/levels/lines.rs:12`](../../../../../crates/core/src/levels/lines.rs#L12)
+- [module `ikarita-core::levels::lines`](lines.md) · approximate · `use` line · [`crates/core/src/levels/lines.rs:14`](../../../../../crates/core/src/levels/lines.rs#L14)
 - [module `ikarita-core::levels::one_map`](one_map.md) · approximate · `use` line, path in the code · [`crates/core/src/levels/one_map.rs:9`](../../../../../crates/core/src/levels/one_map.rs#L9)
 
 ## Neighbours

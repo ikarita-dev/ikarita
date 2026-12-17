@@ -36,13 +36,12 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`wrangler.toml:44`](../../wrangler.toml#L44)
 - calls over the network
 - calls through a trait
-- cron triggers
-  - [`wrangler.toml:5`](../../wrangler.toml#L5)
-  - [`wrangler.toml:39`](../../wrangler.toml#L39)
 - dead-letter queues
   - [`wrangler.toml:35`](../../wrangler.toml#L35)
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
+- jobs whose code is not on the map
+  - [`wrangler.toml:5`](../../wrangler.toml#L5)
+  - [`wrangler.toml:34`](../../wrangler.toml#L34)
 - migrations of Durable Objects
   - [`wrangler.toml:16`](../../wrangler.toml#L16)
   - [`wrangler.toml:50`](../../wrangler.toml#L50)
@@ -75,11 +74,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`wrangler.toml:63`](../../wrangler.toml#L63)
   - [`wrangler.toml:64`](../../wrangler.toml#L64)
   - [`wrangler.toml:65`](../../wrangler.toml#L65)
-- relations between a Worker and the queue that it consumes
-  - [`wrangler.toml:34`](../../wrangler.toml#L34)
+- outside services and databases that no package of the catalog names
 - service bindings between Workers
   - [`wrangler.toml:4`](../../wrangler.toml#L4)
   - [`wrangler.toml:38`](../../wrangler.toml#L38)
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - variables and secrets of a Worker
@@ -98,15 +97,23 @@ The description of a part is its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 1 part and 0 relations.
+The top of the repository has 3 parts and 1 relation.
 
 ```mermaid
 flowchart TB
+  job__cron_trigger_not_read>"cron trigger not-read"]
+  job__queue_consumer_not_read>"queue consumer not-read"]
   data_store__queue_letters[("queue letters")]
+  job__queue_consumer_not_read --> data_store__queue_letters
 ```
 
-The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows. The jobs are in the first rows.
 
 ### Row 1
 
-- [queue `letters`](data-store/queue-letters.md) · Queue: queue name `letters`. · uses 0, used by 0
+- [cron trigger `not-read`](job/cron-trigger-not-read.md) · Cron trigger. · uses 0, used by 0
+- [queue consumer `not-read`](job/queue-consumer-not-read.md) · Queue consumer. · uses 1, used by 0
+
+### Row 2
+
+- [queue `letters`](data-store/queue-letters.md) · Queue: queue name `letters`. · uses 0, used by 1

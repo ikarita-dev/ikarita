@@ -32,7 +32,7 @@ None.
 
 - [module `ikarita-reader-go::child`](child.md) · approximate · `use` line · [`crates/reader-go/src/child.rs:21`](../../../../crates/reader-go/src/child.rs#L21)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Neighbours
 

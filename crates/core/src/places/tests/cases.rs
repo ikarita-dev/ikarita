@@ -222,6 +222,7 @@ fn a_level_with_500_parts_is_placed_fast() {
                 Band::Code
             },
             removed: false,
+            outside: false,
         })
         .collect();
     let mut lines = Vec::new();
@@ -302,6 +303,7 @@ fn a_duplicate_box_or_line_gives_the_same_places_in_each_order() {
         part: stable(part),
         band,
         removed,
+        outside: false,
     };
     let line = |removed: bool| PictureLine {
         from: stable("crate:a"),

@@ -3,21 +3,21 @@
     {
       "open": null,
       "width": 582,
-      "height": 478,
-      "rowCount": 4,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 342,
-        "heightNow": 342
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
         "y": 148,
         "width": 272,
         "height": 28,
-        "text": "rust-pattern-worker-event · 3 parts"
+        "text": "rust-pattern-worker-event · 4 parts"
       },
       "path": [
         {
@@ -32,8 +32,8 @@
       "contains": "M291 64C291 95 180 95 180 126L180 142L180 148",
       "boxes": [
         {
-          "part": "crate:stock-worker",
-          "band": "code",
+          "part": "queue-consumer:stock-worker",
+          "band": "job",
           "removed": false,
           "changeOnly": false,
           "row": 2,
@@ -43,13 +43,24 @@
           "height": 96
         },
         {
+          "part": "crate:stock-worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
           "part": "kv:STOCK",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 70,
-          "y": 352,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -58,9 +69,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 308,
-          "y": 352,
+          "y": 502,
           "width": 204,
           "height": 96
         }
@@ -70,10 +81,32 @@
           "from": "crate:stock-worker",
           "to": "kv:STOCK",
           "removed": false,
-          "path": "M291 298C291 321.5 172 321.5 172 345",
+          "path": "M291 448C291 471.5 172 471.5 172 495",
           "arrow": {
             "x": 172,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "queue-consumer:stock-worker",
+          "to": "crate:stock-worker",
+          "removed": false,
+          "path": "M252.2 298C252.2 321.5 291 321.5 291 345",
+          "arrow": {
+            "x": 291,
             "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "queue-consumer:stock-worker",
+          "to": "queue:stock-updates",
+          "removed": false,
+          "path": "M329.8 298C329.8 321 410 321 410 344L410 456L410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
             "direction": "down"
           }
         }

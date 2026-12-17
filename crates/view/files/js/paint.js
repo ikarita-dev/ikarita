@@ -1,7 +1,5 @@
-// The marks on the drawing (12c, "A mark on a box", "A mark on a line in
-// the change view", "The impact view"): each mark sets classes on the
-// group of a box or of a line, the word of the mark on a box, and the
-// sign of a new or a removed line. The style gives the colours.
+// The marks on the drawing (12c): classes on a box or a line, the word
+// of a box, the sign of a new or removed line. The style has the colours.
 
 const MARK_CLASSES = ['marked', 'm-new', 'm-changed', 'm-removed', 'm-affected',
   'i-usedby', 'i-uses', 'direct', 'indirect', 'dim', 'seed', 'stale'];
@@ -39,9 +37,8 @@ function markBox(box, mark) {
   box.setAttribute('aria-label', `${box.dataset.label}, ${mark.word}${mark.stale ? `, ${NOT_UPDATED}` : ''}`);
 }
 
-// The point of a path where the sign of its line goes: the half of its
-// length, or the first of 0.4, 0.6, 0.3 and 0.7 that is not within 12
-// points of the top or of the bottom of the frame (12c).
+// The point of the sign of a line: the first of 0.5, 0.4, 0.6, 0.3, 0.7
+// of its length not within 12 points of the frame top or bottom (12c).
 function signPoint(path, frame) {
   const length = path.getTotalLength();
   const near = (point) => frame !== null

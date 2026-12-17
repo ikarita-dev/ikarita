@@ -172,7 +172,7 @@ fn relation(
     }
 }
 
-const NOT_LOOKED_FOR: [&str; 12] = [
+const NOT_LOOKED_FOR: [&str; 13] = [
     "Rust code inside macro calls",
     "Rust relations through a re-export, a glob import or a method call",
     "SQL tables",
@@ -180,8 +180,9 @@ const NOT_LOOKED_FOR: [&str; 12] = [
     "calls over the network",
     "calls through a trait",
     "entry points of frameworks with no pattern",
-    "external services and databases outside Cloudflare",
+    "outside services and databases that no package of the catalog names",
     "routes of worker::Router",
+    "services that the code reaches by an address",
     "tests, examples, benchmarks and build scripts",
     "the difference between a read and a write",
     "which Rust code a cfg condition or a feature turns off",
@@ -190,7 +191,7 @@ const NOT_LOOKED_FOR: [&str; 12] = [
 /// The map data of 02e.
 pub fn map() -> Map {
     Map {
-        format: 2,
+        format: crate::map::FORMAT,
         parts: vec![shop_core(), shop_store(), shop_production(), orders()],
         relations: vec![
             relation(

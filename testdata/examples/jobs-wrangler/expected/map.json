@@ -1,0 +1,452 @@
+{
+  "format": 3,
+  "parts": [
+    {
+      "name": "crate:nightly",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "nightly",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "The Worker that cleans the old orders each night.",
+        "docComment": {
+          "text": "The Worker that cleans the old orders each night.",
+          "place": {
+            "path": "crates/nightly/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "The Worker that cleans the old orders each night.",
+          "place": {
+            "path": "crates/nightly/Cargo.toml",
+            "line": 6
+          },
+          "lastLine": 6
+        }
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [
+        {
+          "interface": "worker",
+          "label": "fetch",
+          "pattern": "worker-event",
+          "place": {
+            "path": "crates/nightly/src/lib.rs",
+            "line": 6
+          }
+        },
+        {
+          "interface": "worker",
+          "label": "scheduled",
+          "pattern": "worker-event",
+          "place": {
+            "path": "crates/nightly/src/lib.rs",
+            "line": 12
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "crates/nightly/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/nightly/Cargo.toml",
+        "crates/nightly/src/lib.rs",
+        "crates/nightly/wrangler.toml"
+      ]
+    },
+    {
+      "name": "cron-trigger:nightly",
+      "kind": "cron-trigger",
+      "role": "job",
+      "form": "plain",
+      "word": "cron trigger",
+      "label": "nightly",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "schedule",
+          "value": "*/15 * * * *"
+        },
+        {
+          "name": "schedule",
+          "value": "0 3 * * *"
+        },
+        {
+          "name": "environment",
+          "value": "staging: none"
+        },
+        {
+          "name": "environment",
+          "value": "test"
+        },
+        {
+          "name": "worker",
+          "value": "nightly"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "crates/nightly/wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/nightly/wrangler.toml",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-app:workers/orders",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Worker",
+      "label": "orders",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "The Worker that takes the orders and sends them to the queue.",
+        "docComment": {
+          "text": "The Worker of the orders: it takes each order and handles the queue.",
+          "place": {
+            "path": "workers/orders/src/index.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "The Worker that takes the orders and sends them to the queue.",
+          "place": {
+            "path": "workers/orders/package.json",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/orders/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "workers/orders/package.json",
+        "workers/orders/wrangler.jsonc"
+      ]
+    },
+    {
+      "name": "js-file:workers/orders/src/format.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "format.ts",
+      "parent": "js-folder:workers/orders/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/orders/src/format.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "workers/orders/src/format.ts"
+      ]
+    },
+    {
+      "name": "js-file:workers/orders/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:workers/orders/src",
+      "outputs": [],
+      "description": {
+        "summary": "The Worker of the orders: it takes each order and handles the queue.",
+        "docComment": {
+          "text": "The Worker of the orders: it takes each order and handles the queue.",
+          "place": {
+            "path": "workers/orders/src/index.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "worker",
+          "label": "fetch",
+          "pattern": "js-worker-handler",
+          "place": {
+            "path": "workers/orders/src/index.ts",
+            "line": 8
+          }
+        },
+        {
+          "interface": "worker",
+          "label": "queue",
+          "pattern": "js-worker-handler",
+          "place": {
+            "path": "workers/orders/src/index.ts",
+            "line": 13
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "workers/orders/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "workers/orders/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-folder:workers/orders/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:workers/orders",
+      "outputs": [],
+      "description": {
+        "summary": "The Worker of the orders: it takes each order and handles the queue.",
+        "docComment": {
+          "text": "The Worker of the orders: it takes each order and handles the queue.",
+          "place": {
+            "path": "workers/orders/src/index.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/orders/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "queue-consumer:orders",
+      "kind": "queue-consumer",
+      "role": "job",
+      "form": "plain",
+      "word": "queue consumer",
+      "label": "orders",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "queue",
+          "value": "orders"
+        },
+        {
+          "name": "worker",
+          "value": "orders"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "workers/orders/wrangler.jsonc"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/orders/wrangler.jsonc",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "queue:orders",
+      "kind": "queue",
+      "role": "data",
+      "form": "plain",
+      "word": "queue",
+      "label": "orders",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "ORDERS"
+        },
+        {
+          "name": "queue-name",
+          "value": "orders"
+        },
+        {
+          "name": "producer",
+          "value": "orders"
+        },
+        {
+          "name": "consumer",
+          "value": "orders"
+        },
+        {
+          "name": "worker",
+          "value": "orders"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "workers/orders/wrangler.jsonc"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/orders/wrangler.jsonc",
+        "line": 8
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "cron-trigger:nightly",
+      "to": "crate:nightly",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "crates/nightly/wrangler.toml",
+            "line": 6
+          },
+          "name": "scheduled"
+        }
+      ]
+    },
+    {
+      "from": "queue-consumer:orders",
+      "to": "js-file:workers/orders/src/index.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "workers/orders/wrangler.jsonc",
+            "line": 9
+          },
+          "name": "queue"
+        }
+      ]
+    },
+    {
+      "from": "queue-consumer:orders",
+      "to": "queue:orders",
+      "exact": true,
+      "found": [
+        {
+          "fact": "consumes",
+          "place": {
+            "path": "workers/orders/wrangler.jsonc",
+            "line": 9
+          },
+          "name": "orders"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "routes of worker::Router",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

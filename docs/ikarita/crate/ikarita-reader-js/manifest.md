@@ -31,10 +31,11 @@ None.
 
 - [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/scan.rs:11`](../../../../crates/reader-js/src/scan.rs#L11)
 - [module `ikarita-reader-js::tsconfig`](tsconfig.md) · approximate · `use` line · [`crates/reader-js/src/tsconfig.rs:12`](../../../../crates/reader-js/src/tsconfig.rs#L12)
+- [module `ikarita-reader-js::vercel`](vercel.md) · approximate · `use` line · [`crates/reader-js/src/vercel.rs:16`](../../../../crates/reader-js/src/vercel.rs#L16)
 - [module `ikarita-reader-js::word`](word.md) · approximate · `use` line · [`crates/reader-js/src/word.rs:10`](../../../../crates/reader-js/src/word.rs#L10)
 - [module `ikarita-reader-js::workers`](workers.md) · approximate · `use` line · [`crates/reader-js/src/workers.rs:10`](../../../../crates/reader-js/src/workers.rs#L10)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Neighbours
 
@@ -45,12 +46,14 @@ flowchart TB
   crate__ikarita_reader_js__manifest["module manifest"]:::this
   crate__ikarita_reader_js__scan["module scan"]
   crate__ikarita_reader_js__tsconfig["module tsconfig"]
+  crate__ikarita_reader_js__vercel["module vercel"]
   crate__ikarita_reader_js__word["module word"]
   crate__ikarita_reader_js__workers["module workers"]
   crate__ikarita_reader_js__manifest -.-> crate__ikarita_jsonc
   crate__ikarita_reader_js__manifest -.-> crate__ikarita_reader_js__exports
   crate__ikarita_reader_js__scan -.-> crate__ikarita_reader_js__manifest
   crate__ikarita_reader_js__tsconfig -.-> crate__ikarita_reader_js__manifest
+  crate__ikarita_reader_js__vercel -.-> crate__ikarita_reader_js__manifest
   crate__ikarita_reader_js__word -.-> crate__ikarita_reader_js__manifest
   crate__ikarita_reader_js__workers -.-> crate__ikarita_reader_js__manifest
   classDef this stroke-width:3px

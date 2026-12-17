@@ -1,0 +1,1 @@
+{ "name": "b", "description": "An App with two Prisma schemas of two providers.", "main": "src/index.ts", "dependencies": { "@prisma/client": "^5.18.0" } }

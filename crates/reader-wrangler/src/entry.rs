@@ -129,9 +129,8 @@ pub(crate) const LISTS: [List; 6] = [
 
 /// The keys of a scope that the reader does not read, with the text of
 /// their entry of `notLookedFor` (06a, "What the reader does not read").
-pub(crate) const NOT_READ: [(&str, &str); 28] = [
+pub(crate) const NOT_READ: [(&str, &str); 27] = [
     ("services", "service bindings between Workers"),
-    ("triggers", "cron triggers"),
     ("routes", "Worker routes and custom domains"),
     ("route", "Worker routes and custom domains"),
     ("hyperdrive", "Hyperdrive configurations"),
@@ -165,9 +164,6 @@ const OTHER: &str = "other Wrangler bindings";
 /// The entry of a consumer with `dead_letter_queue`.
 pub(crate) const DEAD_LETTER: &str = "dead-letter queues";
 
-/// The entry of each consumer.
-pub(crate) const CONSUMES: &str = "relations between a Worker and the queue that it consumes";
-
 /// The entry of a second candidate of a folder.
 pub(crate) const REPLACED: &str =
     "Wrangler files that a different Wrangler file in the same folder replaces";
@@ -179,7 +175,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
     let mut texts: Vec<String> = NOT_READ
         .iter()
         .map(|(_, text)| *text)
-        .chain([OTHER, DEAD_LETTER, CONSUMES, REPLACED])
+        .chain([OTHER, DEAD_LETTER, REPLACED])
         .map(str::to_owned)
         .collect();
     texts.sort();

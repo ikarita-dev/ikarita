@@ -199,12 +199,18 @@ fn later_target(part: &Part) -> Option<&str> {
     rest.split_once("::").map(|(target, _)| target)
 }
 
-/// The segment of a part that is not code: the kind, `-` and `E(label)`,
+/// The segment of a part that is not code: for a service and a database,
+/// the kind, `-` and `E(key)`; else the kind, `-` and `E(label)`,
 /// with `@` and `F(qualifier)` when the stable name has a qualifier; or
 /// the kind, `-@` and `F` of the key, when the key does not start with the
 /// label.
 fn fact_piece(part: &Part) -> String {
     let (kind, key) = (&part.kind, part.name.key());
+    // A service and a database: the id of the catalog, not the label,
+    // which has capitals and spaces (21d, "The pages").
+    if crate::services::KINDS.contains(&kind.as_str()) {
+        return format!("{kind}-{}", encode(key));
+    }
     let piece = format!("{kind}-{}", encode(&part.label));
     match key.strip_prefix(part.label.as_str()) {
         Some("") => piece,
@@ -213,5 +219,7 @@ fn fact_piece(part: &Part) -> String {
     }
 }
 
+#[cfg(test)]
+mod service_tests;
 #[cfg(test)]
 mod tests;

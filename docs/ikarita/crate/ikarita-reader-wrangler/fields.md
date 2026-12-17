@@ -30,7 +30,7 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita-reader-wrangler::jobs`](jobs.md) · approximate · `use` line · [`crates/reader-wrangler/src/jobs.rs:14`](../../../../crates/reader-wrangler/src/jobs.rs#L14)
 
 ## Neighbours
 
@@ -40,9 +40,11 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_wrangler__entry["module entry"]
   crate__ikarita_reader_wrangler__fields["module fields"]:::this
+  crate__ikarita_reader_wrangler__jobs["module jobs"]
   crate__ikarita_reader_wrangler__fields -.-> crate__ikarita_jsonc
   crate__ikarita_reader_wrangler__fields -.-> crate__ikarita_model
   crate__ikarita_reader_wrangler__fields -.-> crate__ikarita_reader_wrangler__entry
+  crate__ikarita_reader_wrangler__jobs -.-> crate__ikarita_reader_wrangler__fields
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

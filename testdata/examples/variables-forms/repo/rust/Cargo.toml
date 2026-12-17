@@ -1,0 +1,10 @@
+[package]
+name = "forms"
+version = "0.1.0"
+edition = "2021"
+description = "Each form of a variable in Rust."
+
+[dependencies]
+async-stripe = "0.39"
+dotenvy = "0.15"
+worker = "0.4"

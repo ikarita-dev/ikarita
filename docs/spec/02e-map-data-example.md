@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the map data: an example"
 description: "Gives one complete example of valid map data, an excerpt of example-shop, in the exact byte form of the map data."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:29:43+09:00" }
 ---
 
 This file is the fifth of five files on the model of ikarita v0. It gives
@@ -31,7 +31,7 @@ the same texts.
 
 ```json
 {
-  "format": 2,
+  "format": 3,
   "parts": [
     {
       "name": "crate:shop-core",
@@ -270,11 +270,15 @@ the same texts.
       "place": null
     },
     {
-      "text": "external services and databases outside Cloudflare",
+      "text": "outside services and databases that no package of the catalog names",
       "place": null
     },
     {
       "text": "routes of worker::Router",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address",
       "place": null
     },
     {

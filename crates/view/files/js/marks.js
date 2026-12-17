@@ -1,7 +1,5 @@
-// The marks of the views (12c): which box and which line of a level has
-// which mark. The change view takes its marks from the change data that
-// the tool calculated (07c); the impact view runs the walk of 07d when the
-// reader selects a part. This file holds no DOM code.
+// The marks of the views (12c): the change data of the tool (07c), and
+// the walk of 07d in the impact view. No DOM code.
 
 // The change marks: the class, the sign and the word (12c, "The marks").
 const CHANGE_MARKS = {
@@ -51,9 +49,8 @@ function changeMark(change, levelChange, name) {
   return mark;
 }
 
-// The level on which the open part is a box: the level of its parent,
-// else of the parent of its parent, up to level 1 (12c: the box of the
-// open part has the mark of its box on the level above).
+// The level on which the open part is a box: of its parent, else up to
+// level 1 (12c).
 function levelAbove(name, parts, levels) {
   const self = parts.get(name);
   let parent = self ? self.parent : null;
@@ -108,16 +105,14 @@ function walkFrom(seeds, lines, forward) {
   return depth;
 }
 
-// The marks of the impact view on one level for the selected part (07d):
-// { seeds, boxes, lines, usedBy, uses }, or null when the part is not a
-// box of now of the level and not the open part. A mark is { uses,
-// direct }; `usedBy` and `uses` count the parts of each walk (12c).
+// The marks of the impact view on one level (07d): { seeds, boxes, lines,
+// usedBy, uses }, or null; a mark is { uses, direct } (12c).
 function impactMarks(level, selected) {
   const places = level.places;
   const now = places.boxes.filter((place) => !place.changeOnly);
   let seeds;
   if (selected !== null && selected === level.data.open) {
-    seeds = now.filter((place) => place.band === 'code' || place.band === 'store')
+    seeds = now.filter((place) => !place.band.endsWith('level'))
       .map((place) => place.part);
   } else if (now.some((place) => place.part === selected)) {
     seeds = [selected];

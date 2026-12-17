@@ -42,7 +42,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-None.
+- [cron trigger `ikarita-share`](../job/cron-trigger-ikarita-share.md) · exact · runs `scheduled` · [`share-service/wrangler.toml:45`](../../../share-service/wrangler.toml#L45)
 
 ## Neighbours
 
@@ -50,9 +50,11 @@ None.
 flowchart TB
   crate__ikarita_share("crate ikarita-share · library")
   crate__ikarita_share_service("crate ikarita-share-service · Worker"):::this
+  job__cron_trigger_ikarita_share>"cron trigger ikarita-share"]
   data_store__r2_ikarita_shares[("R2 bucket ikarita-shares")]
   crate__ikarita_share_service --> crate__ikarita_share
   crate__ikarita_share_service --> data_store__r2_ikarita_shares
+  job__cron_trigger_ikarita_share --> crate__ikarita_share_service
   classDef this stroke-width:3px
 ```
 

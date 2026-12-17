@@ -1,8 +1,6 @@
-// The button `Share position` and its tip in the modes `file` and
-// `shared` (12f, "Share position"; D168): it copies the complete address,
-// which in a shared page has the key (14e, "Share position"). A local page
-// has the button `Share` (sendshare.js). The tip hides after 6 seconds:
-// the one timer of the page.
+// The button `Share position` of the modes `file` and `shared` (12f,
+// D168): it copies the address (with the key in a shared page, 14e). The
+// tip hides after 6 seconds.
 
 function startCopy(button, tip, mode, position) {
   let timer = null;

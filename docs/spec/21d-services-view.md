@@ -254,8 +254,8 @@ of `example-fleet` in less than 300 ms; `ikarita map --dry-run` on
 # What the owner asked for, and what this release does not give
 
 The owner asked for this information on each outside service (17 Dec
-2026): the services grouped by what the user does (sign-in, saving a
-bookmark); one plain sentence for each service; a key or not; optional or
+2026): the services grouped by what the user does (sign-in, saving an
+item); one plain sentence for each service; a key or not; optional or
 necessary, and when; the fallback; which services matter for daily use;
 and what is not known, said openly.
 

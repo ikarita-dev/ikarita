@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "parts": [
     {
       "name": "go-module:.",
@@ -296,11 +296,15 @@
       "place": null
     },
     {
-      "text": "external services and databases outside Cloudflare",
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
       "place": null
     },
     {
-      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address",
       "place": null
     },
     {

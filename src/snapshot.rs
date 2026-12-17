@@ -17,9 +17,10 @@ use crate::levels_json::LevelData;
 use crate::places_json::SnapshotPlaces;
 use crate::snapshot_map::MapData;
 
-/// The version of the snapshot document (14a): 4 since the path row, the
-/// head and the folders of 0.1.0-alpha.6 (20a, D251).
-pub const SNAPSHOT: u32 = 4;
+/// The version of the snapshot document (14a): 5 since the map data of
+/// format 3 of 0.1.0-alpha.7, with the services, the databases and the
+/// jobs (21d, "The data").
+pub const SNAPSHOT: u32 = 5;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

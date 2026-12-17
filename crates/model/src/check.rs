@@ -10,7 +10,7 @@ use std::fmt;
 use crate::map::{FORMAT, Map, Part, Place, Relation};
 use crate::path::is_relative_path;
 use crate::stable_name::StableName;
-use crate::values::{FactKind, Role};
+use crate::values::Role;
 
 /// The first rule of the model that the map data breaks.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -202,10 +202,10 @@ fn check_relation(
         );
         check_place(&found.place, from.as_str())?;
         let named = found.name.as_ref().is_some_and(|name| !name.is_empty());
-        let binding = found.fact == FactKind::Binding || found.fact.is_served();
+        let binding = found.fact.has_name();
         ensure!(
             named == binding && (binding || found.name.is_none()),
-            "the relation {from} -> {to}: only the facts binding, served-folder and served-folder-above have a name"
+            "the relation {from} -> {to}: only the facts binding, served-folder, served-folder-above, package, consumes and runs have a name"
         );
     }
     Ok(())

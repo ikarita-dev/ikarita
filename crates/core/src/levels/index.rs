@@ -7,7 +7,7 @@
 
 use std::collections::HashMap;
 
-use ikarita_model::{Map, Part, StableName};
+use ikarita_model::{Map, Part, Role, StableName};
 
 use super::folders::Folders;
 
@@ -97,6 +97,11 @@ impl<'a> Index<'a> {
     /// True for a box of the band `code`: a code part or a folder.
     pub(crate) fn is_code(&self, at: usize) -> bool {
         self.is_folder(at) || self.part(at).role.is_code()
+    }
+
+    /// True for a part with the role `outside` (21d).
+    pub(crate) fn is_outside_role(&self, at: usize) -> bool {
+        !self.is_folder(at) && self.part(at).role == Role::Outside
     }
 
     /// The number of the part with this stable name.

@@ -1,0 +1,6 @@
+{
+  "name": "forms-web",
+  "description": "Each form of a variable in JavaScript.",
+  "main": "src/index.ts",
+  "dependencies": { "stripe": "^14.2.0" }
+}

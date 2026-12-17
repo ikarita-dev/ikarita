@@ -29,7 +29,7 @@ fn the_example_of_02e_passes() {
 }
 
 #[test]
-fn the_format_is_2() {
+fn the_format_is_3() {
     assert!(problem(|map| map.format = 1).contains("format"));
 }
 
@@ -301,7 +301,7 @@ fn go_map() -> Map {
     package.code = Place::file("main.go");
     package.files = vec!["main.go".to_owned()];
     Map {
-        format: 2,
+        format: crate::map::FORMAT,
         parts: vec![module, package],
         relations: Vec::new(),
         not_looked_for: example::map().not_looked_for,

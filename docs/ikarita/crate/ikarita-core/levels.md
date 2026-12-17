@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/levels.rs:13`](../../../../crates/core/src/levels.rs#L13)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 5 relations of parts inside · [`crates/core/src/levels.rs:13`](../../../../crates/core/src/levels.rs#L13)
 
 ## Used by
 
@@ -35,7 +35,7 @@ None.
 - [module `ikarita-core::places`](places.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:25`](../../../../crates/core/src/places.rs#L25)
 - [module `ikarita-core::run`](run.md) · approximate · path in the code · [`crates/core/src/run.rs:92`](../../../../crates/core/src/run.rs#L92)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 
@@ -43,7 +43,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 5 parts inside, 2 related parts outside and 11 relations.
+This part has 5 parts inside, 2 related parts outside and 12 relations.
 
 ```mermaid
 flowchart TB
@@ -60,6 +60,7 @@ flowchart TB
   crate__ikarita_core__levels__folders -.-> crate__ikarita_model
   crate__ikarita_core__levels___T69ndex -.-> crate__ikarita_model
   crate__ikarita_core__levels___T69ndex -.-> crate__ikarita_core__levels__folders
+  crate__ikarita_core__levels__lines -.-> crate__ikarita_model
   crate__ikarita_core__levels__lines -.-> crate__ikarita_core__levels___T69ndex
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_model
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels__folders
@@ -79,7 +80,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-core::levels::lines`](levels/lines.md) · The lines of each level of one map (07b, "How a relation shows on a level", D50), and the boxes that they need. · uses 1, used by 1
+- [module `ikarita-core::levels::lines`](levels/lines.md) · The lines of each level of one map (07b, "How a relation shows on a level", D50), and the boxes that they need. · uses 2, used by 1
 
 ### Row 3
 

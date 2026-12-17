@@ -6,7 +6,7 @@ use std::collections::HashSet;
 
 use ikarita_model::{NotLookedFor, Place, ReaderError};
 
-use crate::entry::{CONSUMES, DEAD_LETTER, Entry, LISTS, List, NOT_READ, Role, Slot};
+use crate::entry::{DEAD_LETTER, Entry, LISTS, List, NOT_READ, Role, Slot};
 use ikarita_jsonc::{Member, Node, Value};
 
 /// What the reader takes from one Wrangler file.
@@ -19,6 +19,21 @@ pub(crate) struct FileFields {
     pub worker_names: Vec<String>,
     pub entries: Vec<Entry>,
     pub not_looked_for: Vec<NotLookedFor>,
+    /// The `triggers.crons` of each scope that has the key, the top level
+    /// first (21c).
+    pub crons: Vec<Crons>,
+    /// The name of each environment, in byte order.
+    pub environments: Vec<String>,
+}
+
+/// The `triggers.crons` of one scope: the line of the key and each cron
+/// expression as written.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub(crate) struct Crons {
+    /// `None` for the top level.
+    pub scope: Option<String>,
+    pub line: u32,
+    pub list: Vec<String>,
 }
 
 /// The fields of the tree of the Wrangler file at `path`, with the index
@@ -51,6 +66,7 @@ pub(crate) fn fields(path: &str, file: usize, top: &Node) -> Result<FileFields, 
                 let message = format!("env.{} must be a table", environment.key);
                 return Err(reader.broken(Some(environment.line), message));
             }
+            reader.out.environments.push(environment.key.clone());
             let own = reader.scope(&environment.node, Some(&environment.key))?;
             let worker = own.or_else(|| {
                 name.as_ref()
@@ -114,6 +130,7 @@ impl Fields<'_> {
         for list in &LISTS {
             self.list(table, env, &prefix, list)?;
         }
+        self.crons(table, env, &prefix)?;
         for member in table.members().unwrap_or_default() {
             // From 0.1.0-alpha.5, `assets` with a `directory` is read (19d).
             if member.key == "assets" && member.node.member("directory").is_some() {
@@ -124,6 +141,37 @@ impl Fields<'_> {
             }
         }
         Ok(name)
+    }
+
+    /// `triggers.crons` of a scope (21c): a table with a list of strings.
+    fn crons(&mut self, table: &Node, env: Option<&str>, prefix: &str) -> Result<(), ReaderError> {
+        let Some(triggers) = table.member("triggers") else {
+            return Ok(());
+        };
+        if triggers.node.members().is_none() {
+            let message = format!("{prefix}triggers must be a table");
+            return Err(self.broken(Some(triggers.line), message));
+        }
+        let Some(crons) = triggers.node.member("crons") else {
+            return Ok(());
+        };
+        let wrong = || format!("{prefix}triggers.crons must be a list of strings");
+        let Value::List(items) = &crons.node.value else {
+            return Err(self.broken(Some(crons.line), wrong()));
+        };
+        let mut list = Vec::with_capacity(items.len());
+        for item in items {
+            match &item.value {
+                Value::Text(text) => list.push(text.clone()),
+                _ => return Err(self.broken(Some(item.line), wrong())),
+            }
+        }
+        self.out.crons.push(Crons {
+            scope: env.map(str::to_owned),
+            line: crons.line,
+            list,
+        });
+        Ok(())
     }
 
     /// The node of a list, or `None` when the scope has no such list.
@@ -175,11 +223,10 @@ impl Fields<'_> {
                 let message = format!("the binding name {binding} is two times in {key}");
                 return Err(self.broken(Some(entry.line), message));
             }
-            if list.role == Role::Consumer {
-                if let Some(dead) = item.member("dead_letter_queue") {
-                    self.not_looked_for(DEAD_LETTER, dead.line);
-                }
-                self.not_looked_for(CONSUMES, entry.line);
+            if list.role == Role::Consumer
+                && let Some(dead) = item.member("dead_letter_queue")
+            {
+                self.not_looked_for(DEAD_LETTER, dead.line);
             }
             self.out.entries.push(entry);
         }

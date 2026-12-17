@@ -222,3 +222,30 @@ fn a_thousand_javascript_files_have_their_map_in_time() {
     assert_eq!(ran.code, Some(0), "{}", ran.stderr);
     assert!(time.as_secs() < 30, "the map took {time:?}");
 }
+
+/// 21d, "The speed" (D289): 1 000 files, each with an import of a package
+/// of the catalog and a read of a variable, in the time of the test above.
+#[test]
+fn a_thousand_javascript_files_with_packages_of_the_catalog_have_their_map_in_time() {
+    let repo = TestRepo::new();
+    repo.write(
+        "package.json",
+        r#"{ "name": "large", "dependencies": { "stripe": "^14.2.0" } }"#,
+    );
+    for n in 0..1_000 {
+        let to = (n + 1) % 1_000;
+        repo.write(
+            &format!("src/d{}/f{n}.ts", n % 20),
+            &format!(
+                "// File {n}.\n\nimport Stripe from \"stripe\";\nimport {{ f{to} }} from \"../d{}/f{to}\";\n\nexport const f{n} = new Stripe(process.env.STRIPE_SECRET_KEY ?? \"\");\n",
+                to % 20
+            ),
+        );
+    }
+    repo.commit_all();
+    let start = std::time::Instant::now();
+    let ran = repo.run(&["map", "--json", "--dry-run"]);
+    let time = start.elapsed();
+    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+    assert!(time.as_secs() < 30, "the map took {time:?}");
+}

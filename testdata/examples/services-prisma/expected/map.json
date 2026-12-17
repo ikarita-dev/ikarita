@@ -1,0 +1,495 @@
+{
+  "format": 3,
+  "parts": [
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "@prisma/client ^5.18.0 in a/package.json"
+        },
+        {
+          "name": "package",
+          "value": "pg ^8.12.0 in c/package.json"
+        },
+        {
+          "name": "schema",
+          "value": "a/prisma/schema.prisma"
+        },
+        {
+          "name": "variable",
+          "value": "DATABASE_URL"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "a/package.json",
+        "line": 1
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-app:a",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "library",
+      "label": "a",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "An App with one Prisma schema.",
+        "docComment": {
+          "text": "Reads the orders.",
+          "place": {
+            "path": "a/src/index.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "An App with one Prisma schema.",
+          "place": {
+            "path": "a/package.json",
+            "line": 1
+          },
+          "lastLine": 1
+        }
+      },
+      "facts": [],
+      "tags": [
+        "@prisma/client"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "a/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "a/package.json",
+        "a/prisma/schema.prisma"
+      ]
+    },
+    {
+      "name": "js-app:b",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "library",
+      "label": "b",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "An App with two Prisma schemas of two providers.",
+        "docComment": {
+          "text": "Reads the users.",
+          "place": {
+            "path": "b/src/index.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "An App with two Prisma schemas of two providers.",
+          "place": {
+            "path": "b/package.json",
+            "line": 1
+          },
+          "lastLine": 1
+        }
+      },
+      "facts": [],
+      "tags": [
+        "@prisma/client"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "b/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "b/package.json",
+        "b/prisma/schema/one.prisma",
+        "b/prisma/schema/two.prisma"
+      ]
+    },
+    {
+      "name": "js-app:c",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "library",
+      "label": "c",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "An App with a driver of PostgreSQL.",
+        "docComment": {
+          "text": "Reads the stock.",
+          "place": {
+            "path": "c/src/index.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "An App with a driver of PostgreSQL.",
+          "place": {
+            "path": "c/package.json",
+            "line": 1
+          },
+          "lastLine": 1
+        }
+      },
+      "facts": [],
+      "tags": [
+        "pg"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "c/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "c/package.json"
+      ]
+    },
+    {
+      "name": "js-file:a/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:a/src",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the orders.",
+        "docComment": {
+          "text": "Reads the orders.",
+          "place": {
+            "path": "a/src/index.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "a/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "a/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:b/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:b/src",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the users.",
+        "docComment": {
+          "text": "Reads the users.",
+          "place": {
+            "path": "b/src/index.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "b/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "b/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:c/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:c/src",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the stock.",
+        "docComment": {
+          "text": "Reads the stock.",
+          "place": {
+            "path": "c/src/index.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "c/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "c/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-folder:a/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:a",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the orders.",
+        "docComment": {
+          "text": "Reads the orders.",
+          "place": {
+            "path": "a/src/index.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "a/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:b/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:b",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the users.",
+        "docComment": {
+          "text": "Reads the users.",
+          "place": {
+            "path": "b/src/index.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "b/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:c/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:c",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the stock.",
+        "docComment": {
+          "text": "Reads the stock.",
+          "place": {
+            "path": "c/src/index.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "c/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-app:a",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "a/package.json",
+            "line": 1
+          },
+          "name": "@prisma/client"
+        }
+      ]
+    },
+    {
+      "from": "js-app:c",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "c/package.json",
+            "line": 1
+          },
+          "name": "pg"
+        }
+      ]
+    },
+    {
+      "from": "js-file:a/src/index.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "a/src/index.ts",
+            "line": 2
+          },
+          "name": "@prisma/client"
+        }
+      ]
+    },
+    {
+      "from": "js-file:c/src/index.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "c/src/index.ts",
+            "line": 2
+          },
+          "name": "pg"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Prisma schemas with no single provider",
+      "place": {
+        "path": "b/prisma/schema/one.prisma",
+        "line": null
+      }
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "database packages that do not name their engine",
+      "place": {
+        "path": "b/package.json",
+        "line": 1
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: data stores"
 description: "How the Wrangler reader of ikarita v0 decides which entries are one data store, gives each data store its stable name, label, code, facts and shared names, and one complete example."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:54:44+09:00" }
 ---
 
 This file is the second of two files on the Wrangler reader. It specifies
@@ -329,6 +329,10 @@ queue and no Durable Object, so it has none (no inheritance).
 `notLookedFor` from this reader, in the order of the model:
 `cron triggers` (J, 19), `migrations of Durable Objects` (A, 25),
 `relations between a Worker and the queue that it consumes` (J, 13).
+From `0.1.0-alpha.7` only `migrations of Durable Objects` (A, 25) stays:
+the reader gives the jobs `cron-trigger:shop-jobs` (J, 19) and
+`queue-consumer:shop-jobs` (J, 13) in place of the two other entries
+([21c](/spec/21c-jobs.md)).
 
 # Decisions covered
 

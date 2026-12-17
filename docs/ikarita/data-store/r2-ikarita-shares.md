@@ -20,6 +20,13 @@ x-ikarita-format: "1"
 - Worker: `ikarita-share`
 - Wrangler file: [`share-service/wrangler.toml`](../../../share-service/wrangler.toml)
 
+## Not known from the code
+
+- Where the data is kept in production, and whether these parts use one place or several.
+- What data it keeps.
+- What the app does when it is not available.
+- How important it is for the people who use the app.
+
 ## Uses
 
 None.
@@ -27,6 +34,8 @@ None.
 ## Used by
 
 - [crate `ikarita-share-service`](../crate/ikarita-share-service.md) · exact · 1 relation of a part inside · [`share-service/src/cloudflare.rs:26`](../../../share-service/src/cloudflare.rs#L26)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 

@@ -28,15 +28,16 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/code.rs:17`](../../../../crates/reader-rust/src/code.rs#L17)
-- [module `ikarita-reader-rust::attrs`](attrs.md) · approximate · `use` line · [`crates/reader-rust/src/code.rs:19`](../../../../crates/reader-rust/src/code.rs#L19)
-- [module `ikarita-reader-rust::source`](source.md) · approximate · `use` line · [`crates/reader-rust/src/code.rs:20`](../../../../crates/reader-rust/src/code.rs#L20)
+- [module `ikarita-reader-rust::attrs`](attrs.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-rust/src/code.rs:19`](../../../../crates/reader-rust/src/code.rs#L19)
+- [module `ikarita-reader-rust::source`](source.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-rust/src/code.rs:20`](../../../../crates/reader-rust/src/code.rs#L20)
 
 Indirect: 16 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-rust::entries`](entries.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:59`](../../../../crates/reader-rust/src/entries.rs#L59)
+- [module `ikarita-reader-rust::entries`](entries.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:61`](../../../../crates/reader-rust/src/entries.rs#L61)
 - [module `ikarita-reader-rust::lookup`](lookup.md) · approximate · `use` line · [`crates/reader-rust/src/lookup.rs:14`](../../../../crates/reader-rust/src/lookup.rs#L14)
+- [module `ikarita-reader-rust::packages`](packages.md) · approximate · `use` line · [`crates/reader-rust/src/packages.rs:11`](../../../../crates/reader-rust/src/packages.rs#L11)
 - [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line · [`crates/reader-rust/src/parts.rs:9`](../../../../crates/reader-rust/src/parts.rs#L9)
 - [module `ikarita-reader-rust::patterns`](patterns.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/patterns/tauri.rs:12`](../../../../crates/reader-rust/src/patterns/tauri.rs#L12)
 - [module `ikarita-reader-rust::source`](source.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-rust/src/source.rs:14`](../../../../crates/reader-rust/src/source.rs#L14)
@@ -51,13 +52,23 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 3 parts inside, 3 related parts outside and 4 relations.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_rust__attrs["module attrs"]:::outside
+  crate__ikarita_reader_rust__patterns["module patterns"]:::outside
+  crate__ikarita_reader_rust__source["module source"]:::outside
   subgraph crate__ikarita_reader_rust__code ["module code"]
     crate__ikarita_reader_rust__code__budget["module budget"]
+    crate__ikarita_reader_rust__code__env["module env"]
+    crate__ikarita_reader_rust__code__expand["module expand"]
   end
+  crate__ikarita_reader_rust__code__env -.-> crate__ikarita_reader_rust__attrs
+  crate__ikarita_reader_rust__code__expand -.-> crate__ikarita_reader_rust__attrs
+  crate__ikarita_reader_rust__code__expand -.-> crate__ikarita_reader_rust__source
+  crate__ikarita_reader_rust__patterns -.-> crate__ikarita_reader_rust__code__expand
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
@@ -65,3 +76,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-rust::code::budget`](code/budget.md) · The budget of paths of one file (04c, "The budget of paths"): the reader keeps at most `PATHS` code facts of one file, over all its scopes. · uses 0, used by 0
+- [module `ikarita-reader-rust::code::env`](code/env.md) · The environment variables that the code reads with a fixed name (21a, "VariableFact"): a call of `env::var`, `env::var_os` or `dotenvy::var`, the macros `env!` and `option_env!`, and the methods `secret` and `var` of the `Env` of the `worker` crate. · uses 1, used by 0
+- [module `ikarita-reader-rust::code::expand`](code/expand.md) · The expansion of a `use` tree into its paths (04c). · uses 2, used by 1

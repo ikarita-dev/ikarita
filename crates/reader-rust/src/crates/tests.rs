@@ -21,6 +21,7 @@ fn a_crate(targets: Vec<CrateTarget>, normal: &[&str]) -> Crate {
         other_files: Vec::new(),
         normal: normal.iter().map(|name| (*name).to_owned()).collect(),
         path_dependencies: Vec::new(),
+        catalog: Vec::new(),
     }
 }
 
@@ -126,4 +127,50 @@ fn two_crates_with_one_name_take_their_folder() {
             ),
         ]
     );
+}
+
+fn dependency(
+    name: &str,
+    rename: Option<&str>,
+    kind: Option<&str>,
+) -> crate::workspaces::Dependency {
+    crate::workspaces::Dependency {
+        name: name.to_owned(),
+        kind: kind.map(str::to_owned),
+        rename: rename.map(str::to_owned),
+        path: None,
+        req: "*".to_owned(),
+        features: vec!["sqlite".to_owned(), "postgres".to_owned()],
+    }
+}
+
+#[test]
+fn the_extern_name_of_a_dependency_of_the_catalog() {
+    let found = catalog_dependencies(&[
+        dependency("async-stripe", None, None),
+        dependency("sqlx", Some("db"), None),
+        dependency("tokio-postgres", None, None),
+        dependency("rusqlite", None, Some("dev")),
+        dependency("serde", None, None),
+    ]);
+    let names: Vec<(&str, &str, &str)> = found
+        .iter()
+        .map(|dep| {
+            (
+                dep.package.as_str(),
+                dep.key.as_str(),
+                dep.extern_name.as_str(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        names,
+        [
+            ("async-stripe", "async-stripe", "stripe"),
+            ("sqlx", "db", "db"),
+            ("tokio-postgres", "tokio-postgres", "tokio_postgres"),
+        ]
+    );
+    assert_eq!(found[0].version, None);
+    assert_eq!(found[1].features, ["postgres", "sqlite"]);
 }

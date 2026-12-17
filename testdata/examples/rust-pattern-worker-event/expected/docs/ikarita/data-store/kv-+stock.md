@@ -18,6 +18,13 @@ x-ikarita-format: "1"
 - Worker: `stock-worker`
 - Wrangler file: [`wrangler.toml`](../../../wrangler.toml)
 
+## Not known from the code
+
+- Where the data is kept in production, and whether these parts use one place or several.
+- What data it keeps.
+- What the app does when it is not available.
+- How important it is for the people who use the app.
+
 ## Uses
 
 None.
@@ -25,6 +32,8 @@ None.
 ## Used by
 
 - [crate `stock-worker`](../crate/stock-worker.md) · exact · binding `STOCK` · [`src/lib.rs:22`](../../../src/lib.rs#L22)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 

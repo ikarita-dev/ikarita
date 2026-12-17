@@ -19,6 +19,7 @@ fn package(name: &str, import_path: &str, files: &[(&str, &[(&str, u32)])]) -> R
                 package: "x".to_owned(),
                 imports,
                 doc: None,
+                variables: Vec::new(),
             };
             ((*path).to_owned(), file)
         })
@@ -44,6 +45,7 @@ fn uses(from: &str, to: &str, path: &str, line: u32) -> UsesFact {
         from: StableName::from_text(from),
         target: UsesTarget::Part(StableName::from_text(to)),
         fact: FactKind::GoImport,
+        name: None,
         place: Place::line(path, line),
     }
 }

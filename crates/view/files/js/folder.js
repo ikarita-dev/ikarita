@@ -1,6 +1,5 @@
-// The folder box and the section `Inside` of its card (20b, "The folder
-// box", "The card of a folder"; D255). A folder is not a part: the page
-// gives it the role `folder`, and the map gives it no description (D52).
+// The folder box and the section `Inside` of its card (20b, D255). The
+// page gives a folder the role `folder`; it has no description (D52).
 
 // The inside counts of a folder with a mark in the change view (20a): each
 // count that is not 0, with its sign and its colour.

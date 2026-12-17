@@ -1,0 +1,61 @@
+---
+type: Part
+title: "Next.js app apps/web"
+description: "The website of the shop, with its cron routes."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › Next.js app `apps/web`
+
+# Next.js app `apps/web`
+
+- Kind: Next.js app
+- Output: website
+- Code: [`apps/web/package.json`](../../../apps/web/package.json)
+- Tags: `next`
+
+## What it does
+
+The `description` in `package.json`: The website of the shop, with its cron routes.
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+None.
+
+## Used by
+
+- [Vercel cron job `/api/cron/daily@apps/web`](../job/vercel-cron-~2fapi~2fcron~2fdaily@apps-web.md) · exact · runs `/api/cron/daily` · [`apps/web/vercel.json:3`](../../../apps/web/vercel.json#L3)
+- [Vercel cron job `/api/cron/weekly`](../job/vercel-cron-~2fapi~2fcron~2fweekly.md) · exact · runs `/api/cron/weekly` · [`apps/web/vercel.json:5`](../../../apps/web/vercel.json#L5)
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  js_app__apps_web("Next.js app apps/web · website"):::this
+  job__vercel_cron__T2fapi_T2fcron_T2fdaily_Aapps_web>"Vercel cron job /api/cron/daily@apps/web"]
+  job__vercel_cron__T2fapi_T2fcron_T2fweekly>"Vercel cron job /api/cron/weekly"]
+  job__vercel_cron__T2fapi_T2fcron_T2fdaily_Aapps_web --> js_app__apps_web
+  job__vercel_cron__T2fapi_T2fcron_T2fweekly --> js_app__apps_web
+  classDef this stroke-width:3px
+```
+
+## Inside
+
+This part has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph js_app__apps_web ["Next.js app apps/web · website"]
+    js_app__apps_web__app["folder app"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [folder `apps/web/app`](apps-web/app.md) · No description in the code. · uses 0, used by 0

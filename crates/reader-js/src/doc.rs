@@ -3,6 +3,12 @@
 //! import or nothing comes after it, or when it has a tag of a file.
 
 use serde::{Deserialize, Serialize};
+use tree_sitter::Node;
+
+use crate::parse::line_of;
+
+/// The most nodes at the top of a file that the description looks at.
+const TOP_ITEMS: usize = 64;
 
 /// One node at the top of a file, in its order, as the description needs
 /// it.
@@ -173,6 +179,38 @@ fn text_of(lines: Vec<(u32, String)>) -> Option<FileDoc> {
         first_line: kept[0].0,
         last_line: kept[kept.len() - 1].0,
     })
+}
+
+/// The nodes at the top of the file, for the description.
+pub(crate) fn items<'a>(top: &[Node<'_>], source: &'a str) -> Vec<Item<'a>> {
+    let mut items = Vec::new();
+    let mut code = false;
+    for node in top.iter().take(TOP_ITEMS) {
+        let item = match node.kind() {
+            "comment" => Item::Comment {
+                text: crate::parse::text(*node, source),
+                first_line: line_of(*node),
+                last_line: u32::try_from(node.end_position().row)
+                    .map_or(u32::MAX, |row| row.saturating_add(1)),
+                end: node.end_byte(),
+            },
+            "hash_bang_line" => Item::Skipped,
+            "expression_statement"
+                if !code && node.named_child(0).is_some_and(|c| c.kind() == "string") =>
+            {
+                Item::Skipped
+            }
+            "import_statement" => Item::Import {
+                line: line_of(*node),
+            },
+            _ => Item::Other {
+                line: line_of(*node),
+            },
+        };
+        code |= matches!(item, Item::Import { .. } | Item::Other { .. });
+        items.push(item);
+    }
+    items
 }
 
 #[cfg(test)]

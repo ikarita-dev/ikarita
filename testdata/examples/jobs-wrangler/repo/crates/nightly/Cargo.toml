@@ -1,0 +1,12 @@
+[package]
+name = "nightly"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The Worker that cleans the old orders each night."
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+worker = "0.6"

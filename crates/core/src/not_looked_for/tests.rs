@@ -31,7 +31,8 @@ fn the_general_entries_are_always_present() {
             "calls over the network",
             "calls through a trait",
             "entry points of frameworks with no pattern",
-            "external services and databases outside Cloudflare",
+            "outside services and databases that no package of the catalog names",
+            "services that the code reaches by an address",
             "tests, examples, benchmarks and build scripts",
             "the difference between a read and a write",
         ]

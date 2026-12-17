@@ -26,12 +26,13 @@ None.
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/pages/words.rs:5`](../../../../../crates/core/src/pages/words.rs#L5)
 - [module `ikarita-core::pages::text`](text.md) · approximate · `use` line · [`crates/core/src/pages/words.rs:7`](../../../../../crates/core/src/pages/words.rs#L7)
+- [module `ikarita-core::services`](../services.md) · approximate · path in the code · [`crates/core/src/pages/words.rs:155`](../../../../../crates/core/src/pages/words.rs#L155)
 
 ## Used by
 
 - [module `ikarita-core::pages::levels`](levels.md) · approximate · `use` line · [`crates/core/src/pages/levels.rs:12`](../../../../../crates/core/src/pages/levels.rs#L12)
 - [module `ikarita-core::pages::mermaid`](mermaid.md) · approximate · `use` line · [`crates/core/src/pages/mermaid.rs:9`](../../../../../crates/core/src/pages/mermaid.rs#L9)
-- [module `ikarita-core::pages::part_page`](part_page.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:11`](../../../../../crates/core/src/pages/part_page.rs#L11)
+- [module `ikarita-core::pages::part_page`](part_page.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:13`](../../../../../crates/core/src/pages/part_page.rs#L13)
 - [module `ikarita-core::pages::relations`](relations.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:10`](../../../../../crates/core/src/pages/relations.rs#L10)
 
 Indirect: 1 more part, through the parts above.
@@ -47,12 +48,14 @@ flowchart TB
   crate__ikarita_core__pages__relations["module relations"]
   crate__ikarita_core__pages__text["module text"]
   crate__ikarita_core__pages__words["module words"]:::this
+  crate__ikarita_core__services["module services"]:::outside
   crate__ikarita_core__pages__levels -.-> crate__ikarita_core__pages__words
   crate__ikarita_core__pages__mermaid -.-> crate__ikarita_core__pages__words
   crate__ikarita_core__pages__part_Upage -.-> crate__ikarita_core__pages__words
   crate__ikarita_core__pages__relations -.-> crate__ikarita_core__pages__words
   crate__ikarita_core__pages__words -.-> crate__ikarita_model
   crate__ikarita_core__pages__words -.-> crate__ikarita_core__pages__text
+  crate__ikarita_core__pages__words -.-> crate__ikarita_core__services
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

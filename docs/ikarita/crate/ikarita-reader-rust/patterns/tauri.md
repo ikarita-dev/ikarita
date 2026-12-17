@@ -25,7 +25,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/patterns/tauri.rs:8`](../../../../../crates/reader-rust/src/patterns/tauri.rs#L8)
-- [module `ikarita-reader-rust::code`](../code.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/tauri.rs:12`](../../../../../crates/reader-rust/src/patterns/tauri.rs#L12)
+- [module `ikarita-reader-rust::code`](../code.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/patterns/tauri.rs:12`](../../../../../crates/reader-rust/src/patterns/tauri.rs#L12)
 - [module `ikarita-reader-rust::patterns::syntax`](syntax.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/tauri.rs:10`](../../../../../crates/reader-rust/src/patterns/tauri.rs#L10)
 - [module `ikarita-reader-rust::source`](../source.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/tauri.rs:13`](../../../../../crates/reader-rust/src/patterns/tauri.rs#L13)
 
