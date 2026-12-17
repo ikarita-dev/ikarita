@@ -4,9 +4,10 @@
 
 use std::path::{Path, PathBuf};
 
-use ikarita_model::{Kind, NotLookedFor, Output, PartFact, Place, ReaderError, StableName, Text};
+use ikarita_model::{NotLookedFor, Output, PartFact, Place, ReaderError, StableName, Text};
 
 use crate::child::{GoPackages, PackageFiles};
+use crate::kinds::{GO_MODULE, GO_PACKAGE};
 use crate::modules::{Module, Package};
 use crate::parse::{GoFile, GoParser};
 use crate::patterns::{self, GoSource, Searches};
@@ -152,7 +153,7 @@ pub(crate) fn read_package(
         .unwrap_or_default();
     let mut part = PartFact::new(
         StableName::of_go_package(&package.folder),
-        Kind::GoPackage,
+        &GO_PACKAGE,
         &package.short,
         Place::file(&code),
     );
@@ -224,7 +225,7 @@ pub(crate) fn module_part(module: &Module, packages: &[ReadPackage]) -> PartFact
     };
     let mut part = PartFact::new(
         module.name.clone(),
-        Kind::GoModule,
+        &GO_MODULE,
         label,
         Place::file(&module.go_mod),
     );

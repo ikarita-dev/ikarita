@@ -225,12 +225,12 @@ fn the_go_mod_with_the_highest_version() {
         .iter()
         .map(|(path, _)| {
             format!(
-                r#"{{"name":"go-module:{path}","kind":"go-module","label":"x","parent":null,"outputs":[],"description":null,"facts":[],"tags":[],"entryPoints":[],"pages":[],"code":{{"path":"{path}","line":null}},"span":null,"files":[]}}"#
+                r#"{{"name":"go-module:{path}","kind":"go-module","role":"app","form":"cut","word":"Go module","label":"x","parent":null,"outputs":[],"description":null,"facts":[],"tags":[],"entryPoints":[],"pages":[],"code":{{"path":"{path}","line":null}},"span":null,"files":[]}}"#
             )
         })
         .collect();
     let map: Map = serde_json::from_str(&format!(
-        r#"{{"format":1,"parts":[{}],"relations":[],"notLookedFor":[]}}"#,
+        r#"{{"format":2,"parts":[{}],"relations":[],"notLookedFor":[]}}"#,
         parts.join(",")
     ))
     .expect("a map");

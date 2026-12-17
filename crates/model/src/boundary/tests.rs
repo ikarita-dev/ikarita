@@ -4,17 +4,19 @@
 use std::path::PathBuf;
 
 use super::{Facts, PartFact, PartSharedName, Reader, SharedName, Tree, UsesFact, UsesTarget};
+use crate::kind::PartKind;
 use crate::map::{NotLookedFor, Place};
 use crate::runner::{CommandRunner, ReaderError, RunError, RunOutput};
 use crate::stable_name::{Folder, StableName};
-use crate::values::{FactKind, Kind, Program, ReaderId, SharedNameType, StoreKind};
+use crate::tests::example::{CRATE, KV};
+use crate::values::{FactKind, Program, ReaderId, SharedNameType, StoreKind};
 
 fn name(text: &str) -> StableName {
     StableName::from_text(text)
 }
 
 fn part(stable_name: &str, code: &str) -> PartFact {
-    PartFact::new(name(stable_name), Kind::Crate, "a", Place::file(code))
+    PartFact::new(name(stable_name), &CRATE, "a", Place::file(code))
 }
 
 fn uses_part(from: &str, to: &str, fact: FactKind, path: &str, line: Option<u32>) -> UsesFact {
@@ -34,7 +36,7 @@ fn uses_name(from: &str, kind: StoreKind, binding: &str, line: u32) -> UsesFact 
         from: name(from),
         target: UsesTarget::Shared(SharedName {
             name_type: SharedNameType::Binding,
-            kind,
+            kind: kind.into(),
             name: binding.to_owned(),
         }),
         fact: FactKind::Binding,
@@ -43,8 +45,8 @@ fn uses_name(from: &str, kind: StoreKind, binding: &str, line: u32) -> UsesFact 
 }
 
 #[test]
-/// A machine value sorts in the order of its table in the spec; a text
-/// sorts in byte order.
+/// A fact sorts in the order of its table in the spec; a kind and a text
+/// sort in byte order.
 fn uses_sort_by_from_to_fact_and_place_then_the_shared_names() {
     let list = vec![
         uses_name("crate:b", StoreKind::Kv, "CACHE", 1),
@@ -99,8 +101,8 @@ fn uses_sort_by_from_to_fact_and_place_then_the_shared_names() {
             uses_part("crate:a", "crate:c", FactKind::Path, "src/lib.rs", Some(1)),
             uses_name("crate:a", StoreKind::D1, "DB", 2),
             uses_name("crate:a", StoreKind::D1, "DB", 9),
-            uses_name("crate:a", StoreKind::R2, "FILES", 1),
             uses_name("crate:a", StoreKind::DurableObject, "COUNTER", 1),
+            uses_name("crate:a", StoreKind::R2, "FILES", 1),
             uses_name("crate:b", StoreKind::Kv, "CACHE", 1),
         ]
     );
@@ -108,18 +110,13 @@ fn uses_sort_by_from_to_fact_and_place_then_the_shared_names() {
 
 #[test]
 fn facts_sort_each_list_and_each_list_of_a_part() {
-    let shared = |kind, binding: &str, path: &str, line| PartSharedName {
+    let shared = |kind: StoreKind, binding: &str, path: &str, line| PartSharedName {
         name_type: SharedNameType::Binding,
-        kind,
+        kind: kind.into(),
         name: binding.to_owned(),
         place: Place::line(path, line),
     };
-    let mut store = PartFact::new(
-        name("kv:CACHE"),
-        Kind::Kv,
-        "CACHE",
-        Place::line("w.toml", 3),
-    );
+    let mut store = PartFact::new(name("kv:CACHE"), &KV, "CACHE", Place::line("w.toml", 3));
     store.shared_names = vec![
         shared(StoreKind::Kv, "CACHE", "w.toml", 3),
         shared(StoreKind::Kv, "CACHE", "a/w.toml", 8),
@@ -258,6 +255,10 @@ struct OneCrateReader;
 impl Reader for OneCrateReader {
     fn id(&self) -> ReaderId {
         ReaderId::Rust
+    }
+
+    fn kinds(&self) -> &'static [PartKind] {
+        &[CRATE]
     }
 
     fn recognises(&self, files: &[String]) -> bool {

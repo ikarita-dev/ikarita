@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "kv:CACHE@workers/a",
       "kind": "kv",
+      "role": "data",
+      "form": "plain",
+      "word": "KV namespace",
       "label": "CACHE",
       "parent": null,
       "outputs": [],
@@ -39,6 +42,9 @@
     {
       "name": "kv:CACHE@workers/b",
       "kind": "kv",
+      "role": "data",
+      "form": "plain",
+      "word": "KV namespace",
       "label": "CACHE",
       "parent": null,
       "outputs": [],
@@ -70,6 +76,9 @@
     {
       "name": "kv:SESSIONS",
       "kind": "kv",
+      "role": "data",
+      "form": "plain",
+      "word": "KV namespace",
       "label": "SESSIONS",
       "parent": null,
       "outputs": [],

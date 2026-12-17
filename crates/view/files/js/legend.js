@@ -35,6 +35,7 @@ const VIEW_ENTRIES = {
 function sample(classes) {
   if (classes === 'stale') return element('span', 'sample word-sample', NOT_UPDATED);
   if (classes === 'none') return element('span', 'sample word-sample none', 'no description in the code');
+  if (classes.startsWith('role ')) return roleSign(classes.slice(5), null);
   const node = element('span', `sample ${classes}`);
   node.setAttribute('aria-hidden', 'true');
   if (classes === 'line m-new') append(node, element('span', 'sign-sample', '+'));
@@ -44,16 +45,26 @@ function sample(classes) {
 
 // The words of a part with no description, when the map has one (D184).
 function noDescriptionEntry(data) {
-  const code = data.now.parts.filter((part) => !isDataStore(part));
+  const code = data.now.parts.filter((part) => isCode(part));
   const n = code.filter((part) => !part.description).length;
   if (n === 0) return [];
   const many = code.length === 1 ? 'part' : 'parts';
   return [['none', `The part has no doc comment. This map has ${n} of ${code.length} ${many} with no description.`]];
 }
 
+// The shapes of the roles with a sign, when the map has such a part (D216).
+function roleEntries(data) {
+  const entries = {
+    outside: 'An outside service: a service of another owner that the code calls.',
+    job: 'A job: code that runs on a time or on a message, not on a request.',
+  };
+  return Object.keys(ROLE_SIGNS).filter((role) => data.now.parts.some((part) => part.role === role))
+    .map((role) => [`role ${role}`, entries[role]]);
+}
+
 // Draws the panel for the view; `framed` is true when a part is open.
 function showLegend(node, data, view, framed) {
-  const entries = (framed ? FRAME_ENTRIES : []).concat(VIEW_ENTRIES[view], noDescriptionEntry(data));
+  const entries = (framed ? FRAME_ENTRIES : []).concat(VIEW_ENTRIES[view], roleEntries(data), noDescriptionEntry(data));
   node.replaceChildren(
     element('h2', 'legend-heading', 'Marks in this view'),
     element('ul', 'legend-entries', entries.map(([classes, words]) => element('li',

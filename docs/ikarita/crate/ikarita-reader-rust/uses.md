@@ -34,7 +34,7 @@ None.
 - [module `ikarita-reader-rust::parts`](parts.md) · approximate · `use` line · [`crates/reader-rust/src/uses.rs:18`](../../../../crates/reader-rust/src/uses.rs#L18)
 - [module `ikarita-reader-rust::walk`](walk.md) · approximate · `use` line · [`crates/reader-rust/src/uses.rs:19`](../../../../crates/reader-rust/src/uses.rs#L19)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Used by
 

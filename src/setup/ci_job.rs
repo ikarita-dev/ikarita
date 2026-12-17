@@ -8,7 +8,8 @@ use std::fs;
 use std::io;
 use std::path::Path;
 
-use ikarita_model::{Kind, Map, NAME};
+use ikarita_model::{Map, NAME};
+use ikarita_reader_go::GO_MODULE;
 
 use super::safe_write::{writable_place, write_file};
 
@@ -88,7 +89,7 @@ pub fn go_mod_of(root: &Path, map: &Map) -> Option<String> {
     let mut modules: Vec<(String, String)> = map
         .parts
         .iter()
-        .filter(|part| part.kind == Kind::GoModule)
+        .filter(|part| part.kind.as_str() == GO_MODULE.value)
         .map(|part| {
             let text = fs::read(root.join(&part.code.path)).unwrap_or_default();
             (

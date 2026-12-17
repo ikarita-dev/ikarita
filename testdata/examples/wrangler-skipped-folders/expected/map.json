@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "kv:MAIN",
       "kind": "kv",
+      "role": "data",
+      "form": "plain",
+      "word": "KV namespace",
       "label": "MAIN",
       "parent": null,
       "outputs": [],

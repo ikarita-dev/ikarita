@@ -18,12 +18,12 @@ function levelText(part, ending) {
   const lines = [
     element('div', 'l1', [
       markWord('mark-word'),
-      element('span', 'kind', kindWord(part)),
+      kindNodes(part),
       outputWords(part).map((word) => element('span', 'chip', word)),
     ]),
     element('div', 'label', part.label),
   ];
-  if (isDataStore(part)) {
+  if (!isCode(part)) {
     const facts = [];
     storeFacts(part).forEach(([word, value], index) => {
       if (index > 0) facts.push(' · ');
@@ -51,7 +51,7 @@ function outsideText(part) {
   return [
     element('div', 'l1', [
       markWord('mark-word'),
-      element('span', 'kind', kindWord(part)),
+      kindNodes(part),
       element('span', 'chip outside-word', 'outside'),
     ]),
     element('div', 'label', part.label),
@@ -80,12 +80,12 @@ function insideButton(count, open) {
 // { outside, openCount (the box of the open part), insideCount, open }.
 function boxGroup(place, part, look) {
   const { width: w, height: h } = place;
-  const shape = shapeOf(part.kind, w, h);
+  const shape = shapeOf(part, w, h);
   const classes = ['box'];
   if (look.outside) classes.push('outside');
-  if (isDataStore(part)) classes.push('store');
+  if (!isCode(part)) classes.push({ data: 'store', outside: 'outside-service' }[part.role] || part.role);
   if (look.openCount !== null) classes.push('open-part');
-  let label = `${kindWord(part)} ${part.label}`;
+  let label = partName(part);
   if (look.openCount !== null) label += `, open, ${plural(look.openCount, 'part', 'parts')} inside`;
   const group = svgElement('g', {
     class: classes.join(' '),
@@ -112,6 +112,6 @@ function boxGroup(place, part, look) {
   const holder = svgElement('foreignObject', { x: 0, y: 0, width: w, height: h });
   holder.appendChild(text);
   group.appendChild(holder);
-  group.appendChild(svgElement('title', {}, `${kindWord(part)} ${part.label}`));
+  group.appendChild(svgElement('title', {}, partName(part)));
   return group;
 }

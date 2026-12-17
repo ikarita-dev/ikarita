@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:shop-cli",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-cli",
       "parent": null,
       "outputs": [
@@ -48,6 +51,9 @@
     {
       "name": "module:shop-cli::args",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "args",
       "parent": "crate:shop-cli",
       "outputs": [],
@@ -79,6 +85,9 @@
     {
       "name": "module:shop-cli::cli",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "cli",
       "parent": "crate:shop-cli",
       "outputs": [],
@@ -110,6 +119,9 @@
     {
       "name": "module:shop-cli::commands",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "commands",
       "parent": "crate:shop-cli",
       "outputs": [],
@@ -141,6 +153,9 @@
     {
       "name": "module:shop-cli::plan",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "plan",
       "parent": "crate:shop-cli",
       "outputs": [],
@@ -172,6 +187,9 @@
     {
       "name": "module:shop-cli~shop-migrate::plan",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "plan",
       "parent": "crate:shop-cli",
       "outputs": [],

@@ -11,6 +11,7 @@ mod child;
 mod doc;
 mod entries;
 mod golist;
+mod kinds;
 mod literal;
 mod modules;
 mod package;
@@ -23,11 +24,14 @@ mod tags;
 mod tokens;
 
 pub use entries::not_looked_for_texts;
+pub use kinds::GO_MODULE;
 
 #[cfg(test)]
 mod support;
 
-use ikarita_model::{CommandRunner, Facts, ParseServer, Reader, ReaderError, ReaderId, Tree};
+use ikarita_model::{
+    CommandRunner, Facts, ParseServer, PartKind, Reader, ReaderError, ReaderId, Tree,
+};
 
 use crate::child::GoPackages;
 use crate::package::{module_part, read_package};
@@ -41,6 +45,10 @@ pub struct GoReader;
 impl Reader for GoReader {
     fn id(&self) -> ReaderId {
         ReaderId::Go
+    }
+
+    fn kinds(&self) -> &'static [PartKind] {
+        kinds::KINDS
     }
 
     fn recognises(&self, files: &[String]) -> bool {

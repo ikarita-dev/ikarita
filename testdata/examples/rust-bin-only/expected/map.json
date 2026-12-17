@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:shop-tasks",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-tasks",
       "parent": null,
       "outputs": [
@@ -39,6 +42,9 @@
     {
       "name": "crate:shop-worker",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-worker",
       "parent": null,
       "outputs": [
@@ -74,6 +80,9 @@
     {
       "name": "module:shop-tasks::schedule",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "schedule",
       "parent": "crate:shop-tasks",
       "outputs": [],
@@ -105,6 +114,9 @@
     {
       "name": "module:shop-worker::queue",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "queue",
       "parent": "crate:shop-worker",
       "outputs": [],

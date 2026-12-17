@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the map data: an example"
 description: "Gives one complete example of valid map data, an excerpt of example-shop, in the exact byte form of the map data."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file is the fifth of five files on the model of ikarita v0. It gives
@@ -31,11 +31,14 @@ the same texts.
 
 ```json
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:shop-core",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-core",
       "parent": null,
       "outputs": [
@@ -70,6 +73,9 @@ the same texts.
     {
       "name": "crate:shop-store",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-store",
       "parent": null,
       "outputs": [
@@ -113,6 +119,9 @@ the same texts.
     {
       "name": "d1:shop-production",
       "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
       "label": "shop-production",
       "parent": null,
       "outputs": [],
@@ -152,6 +161,9 @@ the same texts.
     {
       "name": "module:shop-store::orders",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "orders",
       "parent": "crate:shop-store",
       "outputs": [],

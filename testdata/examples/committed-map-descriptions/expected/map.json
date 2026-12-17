@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:notes",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "notes",
       "parent": null,
       "outputs": [
@@ -45,6 +48,9 @@
     {
       "name": "go-module:tools/fmt",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "tools/fmt",
       "parent": null,
       "outputs": [],
@@ -76,6 +82,9 @@
     {
       "name": "go-package:tools/fmt",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": ".",
       "parent": "go-module:tools/fmt",
       "outputs": [
@@ -109,6 +118,9 @@
     {
       "name": "module:notes::fence",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "fence",
       "parent": "crate:notes",
       "outputs": [],
@@ -140,6 +152,9 @@
     {
       "name": "module:notes::html",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "html",
       "parent": "crate:notes",
       "outputs": [],
@@ -171,6 +186,9 @@
     {
       "name": "module:notes::open_fence",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "open_fence",
       "parent": "crate:notes",
       "outputs": [],
@@ -202,6 +220,9 @@
     {
       "name": "module:notes::yaml",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "yaml",
       "parent": "crate:notes",
       "outputs": [],

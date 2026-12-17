@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "d1:store-db",
       "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
       "label": "store-db",
       "parent": null,
       "outputs": [],

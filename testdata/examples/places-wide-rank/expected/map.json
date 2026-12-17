@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:sheet-a",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "sheet-a",
       "parent": null,
       "outputs": [
@@ -38,6 +41,9 @@
     {
       "name": "crate:sheet-b",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "sheet-b",
       "parent": null,
       "outputs": [
@@ -72,6 +78,9 @@
     {
       "name": "crate:sheet-c",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "sheet-c",
       "parent": null,
       "outputs": [
@@ -106,6 +115,9 @@
     {
       "name": "crate:sheet-d",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "sheet-d",
       "parent": null,
       "outputs": [
@@ -140,6 +152,9 @@
     {
       "name": "crate:sheet-e",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "sheet-e",
       "parent": null,
       "outputs": [
@@ -174,6 +189,9 @@
     {
       "name": "crate:sheet-f",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "sheet-f",
       "parent": null,
       "outputs": [
@@ -208,6 +226,9 @@
     {
       "name": "crate:sheet-g",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "sheet-g",
       "parent": null,
       "outputs": [
@@ -242,6 +263,9 @@
     {
       "name": "crate:sheet-h",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "sheet-h",
       "parent": null,
       "outputs": [

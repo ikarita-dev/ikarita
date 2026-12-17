@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "d1:app-production",
       "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
       "label": "app-production",
       "parent": null,
       "outputs": [],
@@ -43,6 +46,9 @@
     {
       "name": "d1:reports-preview",
       "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
       "label": "reports-preview",
       "parent": null,
       "outputs": [],
@@ -86,6 +92,9 @@
     {
       "name": "r2:app-files",
       "kind": "r2",
+      "role": "data",
+      "form": "plain",
+      "word": "R2 bucket",
       "label": "app-files",
       "parent": null,
       "outputs": [],

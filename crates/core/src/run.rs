@@ -3,9 +3,9 @@
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
-use ikarita_model::{CommandRunner, Facts, Reader, ReaderId, Tree};
+use ikarita_model::{CommandRunner, Facts, PartKind, Reader, ReaderId, Tree};
 
-use crate::error::CoreError;
+use crate::error::{CoreError, defect};
 
 /// The facts of one reader that ran.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -22,7 +22,7 @@ pub struct ReaderFacts {
 ///
 /// `NothingToMap` when no reader recognises a file; else the error of the
 /// first reader in reader order that gave one (`Internal` for a reader
-/// that stopped with a panic).
+/// that stopped with a panic, or that gave a kind that it does not declare).
 pub fn run_readers(
     tree: &Tree,
     readers: &[&dyn Reader],
@@ -47,23 +47,47 @@ pub fn run_readers(
             .iter()
             .map(|reader| {
                 let read = move || catch_unwind(AssertUnwindSafe(|| reader.read(tree, runner)));
-                (reader.id(), scope.spawn(read))
+                (*reader, scope.spawn(read))
             })
             .collect();
         handles
             .into_iter()
-            .map(|(id, handle)| (id, handle.join().ok().and_then(Result::ok)))
+            .map(|(reader, handle)| (reader, handle.join().ok().and_then(Result::ok)))
             .collect::<Vec<_>>()
     });
     let mut all = Vec::with_capacity(results.len());
     for (reader, result) in results {
+        let (reader, kinds) = (reader.id(), reader.kinds());
         match result {
-            Some(Ok(facts)) => all.push(ReaderFacts { reader, facts }),
+            Some(Ok(facts)) => {
+                check_kinds(reader, kinds, &facts)?;
+                all.push(ReaderFacts { reader, facts });
+            }
             Some(Err(error)) => return Err(CoreError::Reader { reader, error }),
             None => return Err(panicked(reader)),
         }
     }
     Ok(all)
+}
+
+/// Checks that each part has a kind that its reader declares, with the
+/// role and the form of that kind (03a, "The core checks the facts").
+fn check_kinds(reader: ReaderId, kinds: &[PartKind], facts: &Facts) -> Result<(), CoreError> {
+    for part in &facts.parts {
+        let declared = kinds.iter().any(|kind| {
+            kind.value == part.kind.as_str() && kind.role == part.role && kind.form == part.form
+        });
+        if !declared {
+            return Err(defect(
+                reader,
+                format!(
+                    "the part {} of the kind {} with the role {}, which the reader does not declare",
+                    part.name, part.kind, part.role
+                ),
+            ));
+        }
+    }
+    Ok(())
 }
 
 /// The internal error of a reader that stopped with a panic. The panic

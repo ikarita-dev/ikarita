@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "queue:letters",
       "kind": "queue",
+      "role": "data",
+      "form": "plain",
+      "word": "queue",
       "label": "letters",
       "parent": null,
       "outputs": [],

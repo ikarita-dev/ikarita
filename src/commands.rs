@@ -212,7 +212,7 @@ pub fn part_counts(map: &Map) -> (usize, usize, usize) {
     let code: Vec<_> = map
         .parts
         .iter()
-        .filter(|part| !part.kind.is_data_store())
+        .filter(|part| part.role.is_code())
         .collect();
     let none = code
         .iter()

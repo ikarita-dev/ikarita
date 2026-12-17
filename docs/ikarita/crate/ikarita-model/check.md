@@ -31,6 +31,8 @@ None.
 - [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/check.rs:12`](../../../../crates/model/src/check.rs#L12)
 - [module `ikarita-model::values`](values.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/model/src/check.rs:13`](../../../../crates/model/src/check.rs#L13)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [module `ikarita-model::json`](json.md) · approximate · `use` line · [`crates/model/src/json.rs:16`](../../../../crates/model/src/json.rs#L16)
@@ -77,4 +79,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-model::check::part`](check/part.md) · The rules of one part of the map data (02a, 02b, 02c): its tree, its outputs, its description, its lists, its span and its files. · uses 4, used by 0
+- [module `ikarita-model::check::part`](check/part.md) · The rules of one part of the map data (02a, 02b, 02c): its tree, its role, its description, its lists, its span and its files. · uses 4, used by 0

@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:fleet-admin",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-admin",
       "parent": null,
       "outputs": [
@@ -40,6 +43,9 @@
     {
       "name": "crate:fleet-api",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-api",
       "parent": null,
       "outputs": [
@@ -87,6 +93,9 @@
     {
       "name": "crate:fleet-auth",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-auth",
       "parent": null,
       "outputs": [
@@ -123,6 +132,9 @@
     {
       "name": "crate:fleet-billing",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-billing",
       "parent": null,
       "outputs": [
@@ -159,6 +171,9 @@
     {
       "name": "crate:fleet-cli",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-cli",
       "parent": null,
       "outputs": [
@@ -195,6 +210,9 @@
     {
       "name": "crate:fleet-config",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-config",
       "parent": null,
       "outputs": [
@@ -229,6 +247,9 @@
     {
       "name": "crate:fleet-dispatch",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-dispatch",
       "parent": null,
       "outputs": [
@@ -276,6 +297,9 @@
     {
       "name": "crate:fleet-domain",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-domain",
       "parent": null,
       "outputs": [
@@ -310,6 +334,9 @@
     {
       "name": "crate:fleet-drivers",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-drivers",
       "parent": null,
       "outputs": [
@@ -344,6 +371,9 @@
     {
       "name": "crate:fleet-errors",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-errors",
       "parent": null,
       "outputs": [
@@ -378,6 +408,9 @@
     {
       "name": "crate:fleet-events",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-events",
       "parent": null,
       "outputs": [
@@ -414,6 +447,9 @@
     {
       "name": "crate:fleet-geo",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-geo",
       "parent": null,
       "outputs": [
@@ -448,6 +484,9 @@
     {
       "name": "crate:fleet-http-kit",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-http-kit",
       "parent": null,
       "outputs": [
@@ -482,6 +521,9 @@
     {
       "name": "crate:fleet-notifications",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-notifications",
       "parent": null,
       "outputs": [
@@ -516,6 +558,9 @@
     {
       "name": "crate:fleet-orders",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-orders",
       "parent": null,
       "outputs": [
@@ -550,6 +595,9 @@
     {
       "name": "crate:fleet-reports",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-reports",
       "parent": null,
       "outputs": [
@@ -586,6 +634,9 @@
     {
       "name": "crate:fleet-routing",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-routing",
       "parent": null,
       "outputs": [
@@ -620,6 +671,9 @@
     {
       "name": "crate:fleet-simulator",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-simulator",
       "parent": null,
       "outputs": [
@@ -643,6 +697,9 @@
     {
       "name": "crate:fleet-storage",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-storage",
       "parent": null,
       "outputs": [
@@ -679,6 +736,9 @@
     {
       "name": "crate:fleet-telemetry",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-telemetry",
       "parent": null,
       "outputs": [
@@ -702,6 +762,9 @@
     {
       "name": "crate:fleet-tracking",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-tracking",
       "parent": null,
       "outputs": [
@@ -738,6 +801,9 @@
     {
       "name": "crate:fleet-types",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-types",
       "parent": null,
       "outputs": [
@@ -772,6 +838,9 @@
     {
       "name": "crate:fleet-vehicles",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-vehicles",
       "parent": null,
       "outputs": [
@@ -806,6 +875,9 @@
     {
       "name": "crate:fleet-webhooks",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "fleet-webhooks",
       "parent": null,
       "outputs": [
@@ -853,6 +925,9 @@
     {
       "name": "d1:fleet-audit",
       "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
       "label": "fleet-audit",
       "parent": null,
       "outputs": [],
@@ -904,6 +979,9 @@
     {
       "name": "d1:fleet-production",
       "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
       "label": "fleet-production",
       "parent": null,
       "outputs": [],
@@ -955,6 +1033,9 @@
     {
       "name": "go-module:tools/importer",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "tools/importer",
       "parent": null,
       "outputs": [],
@@ -975,6 +1056,9 @@
     {
       "name": "go-module:tools/loadgen",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "tools/loadgen",
       "parent": null,
       "outputs": [],
@@ -995,6 +1079,9 @@
     {
       "name": "go-package:tools/importer/cmd/importer",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "cmd/importer",
       "parent": "go-module:tools/importer",
       "outputs": [
@@ -1028,6 +1115,9 @@
     {
       "name": "go-package:tools/importer/internal/parse",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "internal/parse",
       "parent": "go-module:tools/importer",
       "outputs": [
@@ -1050,6 +1140,9 @@
     {
       "name": "go-package:tools/importer/internal/send",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "internal/send",
       "parent": "go-module:tools/importer",
       "outputs": [
@@ -1083,6 +1176,9 @@
     {
       "name": "go-package:tools/loadgen/cmd/loadgen",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "cmd/loadgen",
       "parent": "go-module:tools/loadgen",
       "outputs": [
@@ -1116,6 +1212,9 @@
     {
       "name": "go-package:tools/loadgen/internal/plan",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "internal/plan",
       "parent": "go-module:tools/loadgen",
       "outputs": [
@@ -1138,6 +1237,9 @@
     {
       "name": "kv:CACHE",
       "kind": "kv",
+      "role": "data",
+      "form": "plain",
+      "word": "KV namespace",
       "label": "CACHE",
       "parent": null,
       "outputs": [],
@@ -1185,6 +1287,9 @@
     {
       "name": "kv:SESSIONS",
       "kind": "kv",
+      "role": "data",
+      "form": "plain",
+      "word": "KV namespace",
       "label": "SESSIONS",
       "parent": null,
       "outputs": [],
@@ -1236,6 +1341,9 @@
     {
       "name": "module:fleet-admin::auth",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "auth",
       "parent": "crate:fleet-admin",
       "outputs": [],
@@ -1267,6 +1375,9 @@
     {
       "name": "module:fleet-admin::handlers",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "handlers",
       "parent": "crate:fleet-admin",
       "outputs": [],
@@ -1306,6 +1417,9 @@
     {
       "name": "module:fleet-admin::routes",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "routes",
       "parent": "crate:fleet-admin",
       "outputs": [],
@@ -1326,6 +1440,9 @@
     {
       "name": "module:fleet-admin::state",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "state",
       "parent": "crate:fleet-admin",
       "outputs": [],
@@ -1357,6 +1474,9 @@
     {
       "name": "module:fleet-api::auth",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "auth",
       "parent": "crate:fleet-api",
       "outputs": [],
@@ -1388,6 +1508,9 @@
     {
       "name": "module:fleet-api::handlers",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "handlers",
       "parent": "crate:fleet-api",
       "outputs": [],
@@ -1419,6 +1542,9 @@
     {
       "name": "module:fleet-api::routes",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "routes",
       "parent": "crate:fleet-api",
       "outputs": [],
@@ -1450,6 +1576,9 @@
     {
       "name": "module:fleet-api::state",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "state",
       "parent": "crate:fleet-api",
       "outputs": [],
@@ -1481,6 +1610,9 @@
     {
       "name": "module:fleet-auth::convert",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "convert",
       "parent": "crate:fleet-auth",
       "outputs": [],
@@ -1512,6 +1644,9 @@
     {
       "name": "module:fleet-auth::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-auth",
       "outputs": [],
@@ -1532,6 +1667,9 @@
     {
       "name": "module:fleet-auth::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-auth",
       "outputs": [],
@@ -1563,6 +1701,9 @@
     {
       "name": "module:fleet-auth::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-auth",
       "outputs": [],
@@ -1583,6 +1724,9 @@
     {
       "name": "module:fleet-auth::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-auth",
       "outputs": [],
@@ -1603,6 +1747,9 @@
     {
       "name": "module:fleet-auth::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-auth",
       "outputs": [],
@@ -1634,6 +1781,9 @@
     {
       "name": "module:fleet-billing::convert",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "convert",
       "parent": "crate:fleet-billing",
       "outputs": [],
@@ -1665,6 +1815,9 @@
     {
       "name": "module:fleet-billing::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-billing",
       "outputs": [],
@@ -1696,6 +1849,9 @@
     {
       "name": "module:fleet-billing::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-billing",
       "outputs": [],
@@ -1727,6 +1883,9 @@
     {
       "name": "module:fleet-billing::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-billing",
       "outputs": [],
@@ -1758,6 +1917,9 @@
     {
       "name": "module:fleet-billing::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-billing",
       "outputs": [],
@@ -1789,6 +1951,9 @@
     {
       "name": "module:fleet-billing::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-billing",
       "outputs": [],
@@ -1820,6 +1985,9 @@
     {
       "name": "module:fleet-cli::auth",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "auth",
       "parent": "crate:fleet-cli",
       "outputs": [],
@@ -1840,6 +2008,9 @@
     {
       "name": "module:fleet-cli::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-cli",
       "outputs": [],
@@ -1871,6 +2042,9 @@
     {
       "name": "module:fleet-cli::handlers",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "handlers",
       "parent": "crate:fleet-cli",
       "outputs": [],
@@ -1902,6 +2076,9 @@
     {
       "name": "module:fleet-cli::routes",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "routes",
       "parent": "crate:fleet-cli",
       "outputs": [],
@@ -1952,6 +2129,9 @@
     {
       "name": "module:fleet-cli::state",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "state",
       "parent": "crate:fleet-cli",
       "outputs": [],
@@ -1983,6 +2163,9 @@
     {
       "name": "module:fleet-config::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-config",
       "outputs": [],
@@ -2014,6 +2197,9 @@
     {
       "name": "module:fleet-config::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-config",
       "outputs": [],
@@ -2034,6 +2220,9 @@
     {
       "name": "module:fleet-config::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-config",
       "outputs": [],
@@ -2054,6 +2243,9 @@
     {
       "name": "module:fleet-config::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-config",
       "outputs": [],
@@ -2074,6 +2266,9 @@
     {
       "name": "module:fleet-dispatch::auth",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "auth",
       "parent": "crate:fleet-dispatch",
       "outputs": [],
@@ -2094,6 +2289,9 @@
     {
       "name": "module:fleet-dispatch::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-dispatch",
       "outputs": [],
@@ -2125,6 +2323,9 @@
     {
       "name": "module:fleet-dispatch::handlers",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "handlers",
       "parent": "crate:fleet-dispatch",
       "outputs": [],
@@ -2156,6 +2357,9 @@
     {
       "name": "module:fleet-dispatch::jobs",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "jobs",
       "parent": "crate:fleet-dispatch",
       "outputs": [],
@@ -2187,6 +2391,9 @@
     {
       "name": "module:fleet-dispatch::routes",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "routes",
       "parent": "crate:fleet-dispatch",
       "outputs": [],
@@ -2218,6 +2425,9 @@
     {
       "name": "module:fleet-dispatch::state",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "state",
       "parent": "crate:fleet-dispatch",
       "outputs": [],
@@ -2249,6 +2459,9 @@
     {
       "name": "module:fleet-domain::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-domain",
       "outputs": [],
@@ -2269,6 +2482,9 @@
     {
       "name": "module:fleet-domain::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-domain",
       "outputs": [],
@@ -2300,6 +2516,9 @@
     {
       "name": "module:fleet-domain::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-domain",
       "outputs": [],
@@ -2331,6 +2550,9 @@
     {
       "name": "module:fleet-domain::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-domain",
       "outputs": [],
@@ -2362,6 +2584,9 @@
     {
       "name": "module:fleet-drivers::convert",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "convert",
       "parent": "crate:fleet-drivers",
       "outputs": [],
@@ -2393,6 +2618,9 @@
     {
       "name": "module:fleet-drivers::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-drivers",
       "outputs": [],
@@ -2424,6 +2652,9 @@
     {
       "name": "module:fleet-drivers::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-drivers",
       "outputs": [],
@@ -2455,6 +2686,9 @@
     {
       "name": "module:fleet-drivers::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-drivers",
       "outputs": [],
@@ -2486,6 +2720,9 @@
     {
       "name": "module:fleet-drivers::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-drivers",
       "outputs": [],
@@ -2517,6 +2754,9 @@
     {
       "name": "module:fleet-drivers::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-drivers",
       "outputs": [],
@@ -2537,6 +2777,9 @@
     {
       "name": "module:fleet-errors::convert",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "convert",
       "parent": "crate:fleet-errors",
       "outputs": [],
@@ -2557,6 +2800,9 @@
     {
       "name": "module:fleet-errors::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-errors",
       "outputs": [],
@@ -2588,6 +2834,9 @@
     {
       "name": "module:fleet-errors::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-errors",
       "outputs": [],
@@ -2619,6 +2868,9 @@
     {
       "name": "module:fleet-errors::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-errors",
       "outputs": [],
@@ -2650,6 +2902,9 @@
     {
       "name": "module:fleet-errors::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-errors",
       "outputs": [],
@@ -2681,6 +2936,9 @@
     {
       "name": "module:fleet-errors::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-errors",
       "outputs": [],
@@ -2701,6 +2959,9 @@
     {
       "name": "module:fleet-events::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-events",
       "outputs": [],
@@ -2732,6 +2993,9 @@
     {
       "name": "module:fleet-events::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-events",
       "outputs": [],
@@ -2763,6 +3027,9 @@
     {
       "name": "module:fleet-events::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-events",
       "outputs": [],
@@ -2794,6 +3061,9 @@
     {
       "name": "module:fleet-events::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-events",
       "outputs": [],
@@ -2825,6 +3095,9 @@
     {
       "name": "module:fleet-events::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-events",
       "outputs": [],
@@ -2856,6 +3129,9 @@
     {
       "name": "module:fleet-geo::convert",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "convert",
       "parent": "crate:fleet-geo",
       "outputs": [],
@@ -2876,6 +3152,9 @@
     {
       "name": "module:fleet-geo::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-geo",
       "outputs": [],
@@ -2907,6 +3186,9 @@
     {
       "name": "module:fleet-geo::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-geo",
       "outputs": [],
@@ -2927,6 +3209,9 @@
     {
       "name": "module:fleet-geo::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-geo",
       "outputs": [],
@@ -2958,6 +3243,9 @@
     {
       "name": "module:fleet-geo::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-geo",
       "outputs": [],
@@ -2978,6 +3266,9 @@
     {
       "name": "module:fleet-geo::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-geo",
       "outputs": [],
@@ -3009,6 +3300,9 @@
     {
       "name": "module:fleet-http-kit::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-http-kit",
       "outputs": [],
@@ -3040,6 +3334,9 @@
     {
       "name": "module:fleet-http-kit::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-http-kit",
       "outputs": [],
@@ -3071,6 +3368,9 @@
     {
       "name": "module:fleet-http-kit::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-http-kit",
       "outputs": [],
@@ -3102,6 +3402,9 @@
     {
       "name": "module:fleet-http-kit::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-http-kit",
       "outputs": [],
@@ -3133,6 +3436,9 @@
     {
       "name": "module:fleet-http-kit::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-http-kit",
       "outputs": [],
@@ -3164,6 +3470,9 @@
     {
       "name": "module:fleet-notifications::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-notifications",
       "outputs": [],
@@ -3195,6 +3504,9 @@
     {
       "name": "module:fleet-notifications::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-notifications",
       "outputs": [],
@@ -3215,6 +3527,9 @@
     {
       "name": "module:fleet-notifications::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-notifications",
       "outputs": [],
@@ -3246,6 +3561,9 @@
     {
       "name": "module:fleet-notifications::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-notifications",
       "outputs": [],
@@ -3277,6 +3595,9 @@
     {
       "name": "module:fleet-notifications::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-notifications",
       "outputs": [],
@@ -3308,6 +3629,9 @@
     {
       "name": "module:fleet-orders::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-orders",
       "outputs": [],
@@ -3339,6 +3663,9 @@
     {
       "name": "module:fleet-orders::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-orders",
       "outputs": [],
@@ -3370,6 +3697,9 @@
     {
       "name": "module:fleet-orders::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-orders",
       "outputs": [],
@@ -3401,6 +3731,9 @@
     {
       "name": "module:fleet-orders::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-orders",
       "outputs": [],
@@ -3421,6 +3754,9 @@
     {
       "name": "module:fleet-reports::auth",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "auth",
       "parent": "crate:fleet-reports",
       "outputs": [],
@@ -3452,6 +3788,9 @@
     {
       "name": "module:fleet-reports::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-reports",
       "outputs": [],
@@ -3483,6 +3822,9 @@
     {
       "name": "module:fleet-reports::handlers",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "handlers",
       "parent": "crate:fleet-reports",
       "outputs": [],
@@ -3514,6 +3856,9 @@
     {
       "name": "module:fleet-reports::routes",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "routes",
       "parent": "crate:fleet-reports",
       "outputs": [],
@@ -3545,6 +3890,9 @@
     {
       "name": "module:fleet-reports::state",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "state",
       "parent": "crate:fleet-reports",
       "outputs": [],
@@ -3576,6 +3924,9 @@
     {
       "name": "module:fleet-routing::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-routing",
       "outputs": [],
@@ -3607,6 +3958,9 @@
     {
       "name": "module:fleet-routing::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-routing",
       "outputs": [],
@@ -3638,6 +3992,9 @@
     {
       "name": "module:fleet-routing::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-routing",
       "outputs": [],
@@ -3669,6 +4026,9 @@
     {
       "name": "module:fleet-routing::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-routing",
       "outputs": [],
@@ -3700,6 +4060,9 @@
     {
       "name": "module:fleet-simulator::auth",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "auth",
       "parent": "crate:fleet-simulator",
       "outputs": [],
@@ -3731,6 +4094,9 @@
     {
       "name": "module:fleet-simulator::handlers",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "handlers",
       "parent": "crate:fleet-simulator",
       "outputs": [],
@@ -3762,6 +4128,9 @@
     {
       "name": "module:fleet-simulator::routes",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "routes",
       "parent": "crate:fleet-simulator",
       "outputs": [],
@@ -3793,6 +4162,9 @@
     {
       "name": "module:fleet-simulator::state",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "state",
       "parent": "crate:fleet-simulator",
       "outputs": [],
@@ -3824,6 +4196,9 @@
     {
       "name": "module:fleet-storage::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-storage",
       "outputs": [],
@@ -3844,6 +4219,9 @@
     {
       "name": "module:fleet-storage::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-storage",
       "outputs": [],
@@ -3864,6 +4242,9 @@
     {
       "name": "module:fleet-storage::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-storage",
       "outputs": [],
@@ -3884,6 +4265,9 @@
     {
       "name": "module:fleet-storage::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-storage",
       "outputs": [],
@@ -3915,6 +4299,9 @@
     {
       "name": "module:fleet-telemetry::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-telemetry",
       "outputs": [],
@@ -3946,6 +4333,9 @@
     {
       "name": "module:fleet-telemetry::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-telemetry",
       "outputs": [],
@@ -3977,6 +4367,9 @@
     {
       "name": "module:fleet-telemetry::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-telemetry",
       "outputs": [],
@@ -4008,6 +4401,9 @@
     {
       "name": "module:fleet-telemetry::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-telemetry",
       "outputs": [],
@@ -4039,6 +4435,9 @@
     {
       "name": "module:fleet-tracking::convert",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "convert",
       "parent": "crate:fleet-tracking",
       "outputs": [],
@@ -4070,6 +4469,9 @@
     {
       "name": "module:fleet-tracking::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-tracking",
       "outputs": [],
@@ -4090,6 +4492,9 @@
     {
       "name": "module:fleet-tracking::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-tracking",
       "outputs": [],
@@ -4121,6 +4526,9 @@
     {
       "name": "module:fleet-tracking::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-tracking",
       "outputs": [],
@@ -4152,6 +4560,9 @@
     {
       "name": "module:fleet-tracking::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-tracking",
       "outputs": [],
@@ -4183,6 +4594,9 @@
     {
       "name": "module:fleet-tracking::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-tracking",
       "outputs": [],
@@ -4214,6 +4628,9 @@
     {
       "name": "module:fleet-types::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-types",
       "outputs": [],
@@ -4234,6 +4651,9 @@
     {
       "name": "module:fleet-types::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-types",
       "outputs": [],
@@ -4265,6 +4685,9 @@
     {
       "name": "module:fleet-types::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-types",
       "outputs": [],
@@ -4296,6 +4719,9 @@
     {
       "name": "module:fleet-types::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-types",
       "outputs": [],
@@ -4316,6 +4742,9 @@
     {
       "name": "module:fleet-types::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-types",
       "outputs": [],
@@ -4347,6 +4776,9 @@
     {
       "name": "module:fleet-vehicles::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-vehicles",
       "outputs": [],
@@ -4367,6 +4799,9 @@
     {
       "name": "module:fleet-vehicles::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:fleet-vehicles",
       "outputs": [],
@@ -4398,6 +4833,9 @@
     {
       "name": "module:fleet-vehicles::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "crate:fleet-vehicles",
       "outputs": [],
@@ -4429,6 +4867,9 @@
     {
       "name": "module:fleet-vehicles::service",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "service",
       "parent": "crate:fleet-vehicles",
       "outputs": [],
@@ -4460,6 +4901,9 @@
     {
       "name": "module:fleet-vehicles::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:fleet-vehicles",
       "outputs": [],
@@ -4491,6 +4935,9 @@
     {
       "name": "module:fleet-webhooks::auth",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "auth",
       "parent": "crate:fleet-webhooks",
       "outputs": [],
@@ -4511,6 +4958,9 @@
     {
       "name": "module:fleet-webhooks::error",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "error",
       "parent": "crate:fleet-webhooks",
       "outputs": [],
@@ -4542,6 +4992,9 @@
     {
       "name": "module:fleet-webhooks::handlers",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "handlers",
       "parent": "crate:fleet-webhooks",
       "outputs": [],
@@ -4573,6 +5026,9 @@
     {
       "name": "module:fleet-webhooks::routes",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "routes",
       "parent": "crate:fleet-webhooks",
       "outputs": [],
@@ -4604,6 +5060,9 @@
     {
       "name": "module:fleet-webhooks::state",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "state",
       "parent": "crate:fleet-webhooks",
       "outputs": [],
@@ -4635,6 +5094,9 @@
     {
       "name": "r2:fleet-files",
       "kind": "r2",
+      "role": "data",
+      "form": "plain",
+      "word": "R2 bucket",
       "label": "fleet-files",
       "parent": null,
       "outputs": [],

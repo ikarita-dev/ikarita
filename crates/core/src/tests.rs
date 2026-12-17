@@ -7,8 +7,8 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use ikarita_model::{
-    CommandRunner, Facts, Folder, Kind, Place, Program, Reader, ReaderError, ReaderId, RunError,
-    RunOutput, StableName, Tree,
+    CommandRunner, Facts, Folder, PartKind, Place, Program, Reader, ReaderError, ReaderId,
+    RunError, RunOutput, StableName, Tree,
 };
 
 use crate::source::FileBytes;
@@ -35,11 +35,11 @@ pub(crate) fn tree(files: &[&str]) -> Tree {
 }
 
 /// A part of the kind, with its code in `path` (a line for a data store).
-pub(crate) fn part(stable_name: &str, kind: Kind, path: &str) -> ikarita_model::PartFact {
-    let code = if kind.is_data_store() {
-        Place::line(path, 1)
-    } else {
+pub(crate) fn part(stable_name: &str, kind: &PartKind, path: &str) -> ikarita_model::PartFact {
+    let code = if kind.role.is_code() {
         Place::file(path)
+    } else {
+        Place::line(path, 1)
     };
     let label = stable_name.rsplit([':', '/']).next().unwrap_or(stable_name);
     ikarita_model::PartFact::new(name(stable_name), kind, label, code)
@@ -94,6 +94,10 @@ impl Reader for StandIn {
         self.id
     }
 
+    fn kinds(&self) -> &'static [PartKind] {
+        kinds::KINDS
+    }
+
     fn recognises(&self, _files: &[String]) -> bool {
         self.recognises
     }
@@ -115,4 +119,5 @@ impl CommandRunner for NoCommands {
     }
 }
 
+pub(crate) mod kinds;
 pub(crate) mod maps;

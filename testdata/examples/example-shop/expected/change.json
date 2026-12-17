@@ -130,6 +130,9 @@
     {
       "name": "crate:shop-legacy-export",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-legacy-export",
       "parent": null,
       "outputs": [

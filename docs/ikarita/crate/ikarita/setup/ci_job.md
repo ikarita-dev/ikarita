@@ -25,8 +25,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`src/setup/ci_job.rs:11`](../../../../../src/setup/ci_job.rs#L11)
-- [module `ikarita::setup::safe_write`](safe_write.md) · approximate · `use` line · [`src/setup/ci_job.rs:13`](../../../../../src/setup/ci_job.rs#L13)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/setup/ci_job.rs:11`](../../../../../src/setup/ci_job.rs#L11)
+- [crate `ikarita-reader-go`](../../ikarita-reader-go.md) · approximate · `use` line · [`src/setup/ci_job.rs:12`](../../../../../src/setup/ci_job.rs#L12)
+- [module `ikarita::setup::safe_write`](safe_write.md) · approximate · `use` line · [`src/setup/ci_job.rs:14`](../../../../../src/setup/ci_job.rs#L14)
 
 ## Used by
 
@@ -40,6 +41,7 @@ Indirect: 8 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_reader_go("crate ikarita-reader-go · library"):::outside
   crate__ikarita__commands["module commands"]:::outside
   crate__ikarita__hook["module hook"]:::outside
   crate__ikarita__setup__ci_Ujob["module ci_job"]:::this
@@ -47,6 +49,7 @@ flowchart TB
   crate__ikarita__commands -.-> crate__ikarita__setup__ci_Ujob
   crate__ikarita__hook -.-> crate__ikarita__setup__ci_Ujob
   crate__ikarita__setup__ci_Ujob -.-> crate__ikarita_model
+  crate__ikarita__setup__ci_Ujob -.-> crate__ikarita_reader_go
   crate__ikarita__setup__ci_Ujob -.-> crate__ikarita__setup__safe_Uwrite
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

@@ -50,6 +50,7 @@
   font-size: 12px;
   color: var(--soft);
 }
+.legend-entries .role-sign { margin: 3px 0 0 7px; }
 .legend-entries li.word-entry { grid-template-columns: 1fr; gap: 2px; }
 
 /* The samples of the legend. */

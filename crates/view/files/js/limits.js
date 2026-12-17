@@ -1,10 +1,10 @@
 // The limits of the map on the card (12e, "Not looked for here"; D186).
 
 // The folder that a code part holds ('' is the root), or null: the folder
-// of a crate, a Go module or package (12d); `a/b` for the Rust module
-// `a/b.rs` or `a/b/mod.rs`; none for an inline module.
+// of an app or of a part that is a folder (12d); `a/b` for the module
+// `a/b.rs` or `a/b/mod.rs`; none for a part written inside a file.
 function heldFolder(part) {
-  if (part.kind !== 'module') return partFolder(part).join('/');
+  if (part.role === 'app' || isFolderPart(part)) return partFolder(part).join('/');
   return part.code.line === null ? part.code.path.replace(/(\/mod)?\.rs$/, '') : null;
 }
 
@@ -14,7 +14,7 @@ function ownerOf(place, parts) {
   let owner = null;
   let depth = -1;
   for (const part of parts.values()) {
-    if (isDataStore(part)) continue;
+    if (!isCode(part)) continue;
     if (part.code.path === place.path && part.code.line === null) return part.name;
     const folder = heldFolder(part);
     if (folder === null || (folder !== '' && !place.path.startsWith(`${folder}/`))) continue;

@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "go-module:.",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "example.com/market",
       "parent": null,
       "outputs": [],
@@ -35,6 +38,9 @@
     {
       "name": "go-module:dup/a",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "dup/a",
       "parent": null,
       "outputs": [],
@@ -66,6 +72,9 @@
     {
       "name": "go-module:dup/b",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "dup/b",
       "parent": null,
       "outputs": [],
@@ -97,6 +106,9 @@
     {
       "name": "go-module:tools/feed",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "tools/feed",
       "parent": null,
       "outputs": [],
@@ -117,6 +129,9 @@
     {
       "name": "go-package:.",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": ".",
       "parent": "go-module:.",
       "outputs": [
@@ -151,6 +166,9 @@
     {
       "name": "go-package:audit",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "audit",
       "parent": "go-module:.",
       "outputs": [
@@ -184,6 +202,9 @@
     {
       "name": "go-package:dup/a",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": ".",
       "parent": "go-module:dup/a",
       "outputs": [
@@ -217,6 +238,9 @@
     {
       "name": "go-package:dup/b",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": ".",
       "parent": "go-module:dup/b",
       "outputs": [
@@ -250,6 +274,9 @@
     {
       "name": "go-package:ledger",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "ledger",
       "parent": "go-module:.",
       "outputs": [
@@ -283,6 +310,9 @@
     {
       "name": "go-package:orders",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "orders",
       "parent": "go-module:.",
       "outputs": [
@@ -316,6 +346,9 @@
     {
       "name": "go-package:queue",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "queue",
       "parent": "go-module:.",
       "outputs": [
@@ -349,6 +382,9 @@
     {
       "name": "go-package:tools/feed/prices",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "prices",
       "parent": "go-module:tools/feed",
       "outputs": [
@@ -382,6 +418,9 @@
     {
       "name": "go-package:units",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "units",
       "parent": "go-module:.",
       "outputs": [

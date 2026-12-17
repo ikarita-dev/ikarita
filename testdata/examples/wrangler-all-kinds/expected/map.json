@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "d1:kinds-db",
       "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
       "label": "kinds-db",
       "parent": null,
       "outputs": [],
@@ -39,6 +42,9 @@
     {
       "name": "durable-object:Counter",
       "kind": "durable-object",
+      "role": "data",
+      "form": "plain",
+      "word": "Durable Object",
       "label": "Counter",
       "parent": null,
       "outputs": [],
@@ -78,6 +84,9 @@
     {
       "name": "kv:CACHE",
       "kind": "kv",
+      "role": "data",
+      "form": "plain",
+      "word": "KV namespace",
       "label": "CACHE",
       "parent": null,
       "outputs": [],
@@ -109,6 +118,9 @@
     {
       "name": "queue:kinds-jobs",
       "kind": "queue",
+      "role": "data",
+      "form": "plain",
+      "word": "queue",
       "label": "kinds-jobs",
       "parent": null,
       "outputs": [],
@@ -152,6 +164,9 @@
     {
       "name": "r2:kinds-files",
       "kind": "r2",
+      "role": "data",
+      "form": "plain",
+      "word": "R2 bucket",
       "label": "kinds-files",
       "parent": null,
       "outputs": [],

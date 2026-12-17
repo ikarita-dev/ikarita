@@ -1,8 +1,24 @@
 //! The map data of the example of 02e, made with the types of the model.
 
+use crate::kind::{Kind, PartKind};
 use crate::map::{Description, Fact, Found, Map, NotLookedFor, Part, Place, Relation, Text};
 use crate::stable_name::StableName;
-use crate::values::{FactKind, FactName, Kind, Output};
+use crate::values::{FactKind, FactName, Output, Role};
+
+pub const CRATE: PartKind = PartKind::new("crate", Role::App, "crate");
+pub const MODULE: PartKind = PartKind::new("module", Role::Inside, "module");
+pub const GO_MODULE: PartKind = PartKind::new("go-module", Role::App, "Go module").cut();
+pub const GO_PACKAGE: PartKind = PartKind::new("go-package", Role::Inside, "Go package").cut();
+pub const D1: PartKind = PartKind::new("d1", Role::Data, "D1 database");
+pub const KV: PartKind = PartKind::new("kv", Role::Data, "KV namespace");
+
+/// Gives the part the kind, with its role, its form and its word.
+pub fn set_kind(part: &mut Part, kind: &PartKind) {
+    part.kind = Kind::from(kind);
+    part.role = kind.role;
+    part.form = kind.form;
+    part.word = kind.word.to_owned();
+}
 
 fn name(text: &str) -> StableName {
     StableName::from_text(text)
@@ -16,10 +32,13 @@ fn text(text: &str, path: &str, line: u32, last_line: u32) -> Text {
     }
 }
 
-fn part(stable_name: &str, kind: Kind, label: &str, code: Place) -> Part {
+fn part(stable_name: &str, kind: &PartKind, label: &str, code: Place) -> Part {
     Part {
         name: name(stable_name),
-        kind,
+        kind: Kind::from(kind),
+        role: kind.role,
+        form: kind.form,
+        word: kind.word.to_owned(),
         label: label.to_owned(),
         parent: None,
         outputs: Vec::new(),
@@ -41,7 +60,7 @@ fn files(list: &[&str]) -> Vec<String> {
 fn shop_core() -> Part {
     let mut part = part(
         "crate:shop-core",
-        Kind::Crate,
+        &CRATE,
         "shop-core",
         Place::file("crates/shop-core/src/lib.rs"),
     );
@@ -63,7 +82,7 @@ fn shop_core() -> Part {
 fn shop_store() -> Part {
     let mut part = part(
         "crate:shop-store",
-        Kind::Crate,
+        &CRATE,
         "shop-store",
         Place::file("crates/shop-store/src/lib.rs"),
     );
@@ -94,7 +113,7 @@ fn shop_store() -> Part {
 fn shop_production() -> Part {
     let mut part = part(
         "d1:shop-production",
-        Kind::D1,
+        &D1,
         "shop-production",
         Place::line("crates/shop-api/wrangler.toml", 9),
     );
@@ -115,7 +134,7 @@ fn shop_production() -> Part {
 fn orders() -> Part {
     let mut part = part(
         "module:shop-store::orders",
-        Kind::Module,
+        &MODULE,
         "orders",
         Place::file("crates/shop-store/src/orders.rs"),
     );
@@ -171,7 +190,7 @@ const NOT_LOOKED_FOR: [&str; 12] = [
 /// The map data of 02e.
 pub fn map() -> Map {
     Map {
-        format: 1,
+        format: 2,
         parts: vec![shop_core(), shop_store(), shop_production(), orders()],
         relations: vec![
             relation(

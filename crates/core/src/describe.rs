@@ -25,10 +25,10 @@ pub(crate) fn uniform(text: &Text) -> Option<Text> {
     })
 }
 
-/// The description of a part, or `None` when it has no text. A data store
-/// always has none (D52).
+/// The description of a part, or `None` when it has no text. Only a
+/// code part has one (D52).
 pub(crate) fn description(part: &PartFact) -> Option<Description> {
-    if part.kind.is_data_store() {
+    if !part.role.is_code() {
         return None;
     }
     let mut doc_comment = part.doc_comment.as_ref().and_then(uniform);

@@ -2,27 +2,12 @@
 //! title of a part, and its summary (09a, "The description in the
 //! header").
 
-use ikarita_model::{FactKind, FactName, Interface, Kind, Output, Part};
+use ikarita_model::{FactKind, FactName, Interface, Output, Part, Role};
 
 use super::text::{code_span, one_line};
 
 /// The text of a code part with no description (D52).
 pub(crate) const NO_DESCRIPTION: &str = "No description in the code.";
-
-/// The word of a kind (D32).
-pub(crate) const fn kind_word(kind: Kind) -> &'static str {
-    match kind {
-        Kind::Crate => "crate",
-        Kind::Module => "module",
-        Kind::GoModule => "Go module",
-        Kind::GoPackage => "Go package",
-        Kind::D1 => "D1 database",
-        Kind::R2 => "R2 bucket",
-        Kind::Kv => "KV namespace",
-        Kind::Queue => "queue",
-        Kind::DurableObject => "Durable Object",
-    }
-}
 
 /// The word of an output (D36).
 const fn output_word(output: Output) -> &'static str {
@@ -59,6 +44,8 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
     match fact {
         FactKind::CargoDependency => "Cargo dependency".to_owned(),
         FactKind::GoImport => "Go import".to_owned(),
+        FactKind::PackageDependency => "package dependency".to_owned(),
+        FactKind::Import => "import".to_owned(),
         FactKind::UseLine => "`use` line".to_owned(),
         FactKind::Path => "path in the code".to_owned(),
         FactKind::Binding => match name {
@@ -86,32 +73,42 @@ pub(crate) const fn store_fact_word(name: FactName) -> &'static str {
     }
 }
 
-/// The name of a part: the text after the kind in its title (09b).
-pub(crate) fn name(part: &Part) -> &str {
-    if part.kind == Kind::GoModule {
-        return &part.label;
+/// The word of a role that the word of a kind does not make clear: an
+/// outside service and a job (D204). The other roles have none.
+pub(crate) const fn role_word(role: Role) -> Option<&'static str> {
+    match role {
+        Role::App | Role::Inside | Role::Data => None,
+        Role::Outside => Some("outside service"),
+        Role::Job => Some("job"),
     }
-    let text = part.name.as_str();
-    text.split_once(':').map_or(text, |(_, rest)| rest)
+}
+
+/// The name of a part: the text after the word in its title (09b). It is
+/// the key of its stable name, or the label for the root folder.
+pub(crate) fn name(part: &Part) -> &str {
+    match part.name.key() {
+        "." => &part.label,
+        key => key,
+    }
 }
 
 /// The title of a part as plain text: `crate shop-api`.
 pub(crate) fn title(part: &Part) -> String {
-    format!("{} {}", kind_word(part.kind), name(part))
+    format!("{} {}", part.word, name(part))
 }
 
 /// The title of a part in a page, with its name as a code span:
 /// ``crate `shop-api` ``.
 pub(crate) fn title_span(part: &Part) -> String {
-    format!("{} {}", kind_word(part.kind), code_span(name(part)))
+    format!("{} {}", part.word, code_span(name(part)))
 }
 
 /// The summary of a part (09a, "The description in the header"): the
 /// summary of its description on one line, the fixed text of no
-/// description, or the sentence of a data store.
+/// description, or the sentence of a part that is not code.
 pub(crate) fn summary(part: &Part) -> String {
-    if part.kind.is_data_store() {
-        return store_summary(part);
+    if !part.role.is_code() {
+        return facts_summary(part);
     }
     match &part.description {
         Some(description) => one_line(&description.summary),
@@ -119,12 +116,11 @@ pub(crate) fn summary(part: &Part) -> String {
     }
 }
 
-/// The sentence of a data store: its kind word with an upper case first
+/// The sentence of a part that is not code: its word with an upper case first
 /// letter, then its facts `binding` and of its resource name.
-fn store_summary(part: &Part) -> String {
-    let kind = kind_word(part.kind);
+fn facts_summary(part: &Part) -> String {
     let mut text = String::with_capacity(64);
-    let mut chars = kind.chars();
+    let mut chars = part.word.chars();
     if let Some(first) = chars.next() {
         text.extend(first.to_uppercase());
         text.push_str(chars.as_str());

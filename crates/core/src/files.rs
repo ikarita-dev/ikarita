@@ -4,19 +4,18 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use ikarita_model::{Kind, NAME, PartFact, StableName};
+use ikarita_model::{NAME, PartFact, Role, StableName};
 
 /// The skipped folders of 03a, besides each name that starts with `.`.
 const SKIPPED: &[&str] = &["testdata", "node_modules", "target", "vendor"];
 
-/// The order of the kinds on the same folder (02b, D126).
-fn rank(kind: Kind) -> u8 {
-    match kind {
-        Kind::GoPackage => 0,
-        Kind::Module => 1,
-        Kind::Crate => 2,
-        Kind::GoModule => 3,
-        Kind::D1 | Kind::R2 | Kind::Kv | Kind::Queue | Kind::DurableObject => 4,
+/// The order of the roles on the same folder (02b, D126): the inner part
+/// first. Two parts with the same role are in byte order of stable name.
+fn rank(role: Role) -> u8 {
+    match role {
+        Role::Inside => 0,
+        Role::App => 1,
+        Role::Data | Role::Outside | Role::Job => 2,
     }
 }
 
@@ -28,7 +27,7 @@ fn folder_of(path: &str) -> &str {
 /// The files of the tree that no part owns (02b, step 1).
 struct NeverOwned<'a> {
     not_owned: &'a HashSet<&'a str>,
-    module_folders: HashSet<&'a str>,
+    declared_folders: HashSet<&'a str>,
     map_folder: String,
     ci_file: String,
 }
@@ -48,13 +47,13 @@ impl NeverOwned<'_> {
             || file == "go.sum"
     }
 
-    /// True when a folder of the path below the deepest module folder that
-    /// holds it (or below the root, when none does) has a skipped name
-    /// (03a). So a module folder with a skipped name is read normally.
+    /// True when a folder of the path below the deepest declared folder
+    /// that holds it (or below the root, when none does) has a skipped name
+    /// (03a). So a declared folder with a skipped name is read normally.
     fn skipped(&self, path: &str) -> bool {
         let mut folder = folder_of(path);
         while folder != "." {
-            if self.module_folders.contains(folder) {
+            if self.declared_folders.contains(folder) {
                 return false;
             }
             let name = folder.rsplit('/').next().unwrap_or(folder);
@@ -79,9 +78,9 @@ pub(crate) fn owned_files(
     parts.sort_by(|a, b| a.name.cmp(&b.name));
     let never = NeverOwned {
         not_owned,
-        module_folders: parts
+        declared_folders: parts
             .iter()
-            .filter(|part| part.kind == Kind::Module)
+            .filter(|part| part.folder_is_declared)
             .filter_map(|part| part.folder.as_ref().map(|folder| folder.as_str()))
             .collect(),
         map_folder: format!("docs/{NAME}/"),
@@ -100,7 +99,7 @@ pub(crate) fn owned_files(
             }
         }
     }
-    // The candidate of each folder: the first by kind, then by stable
+    // The candidate of each folder: the first by role, then by stable
     // name (the parts are in byte order of stable name).
     let mut by_folder: HashMap<&str, &PartFact> = HashMap::new();
     for part in &parts {
@@ -108,7 +107,7 @@ pub(crate) fn owned_files(
             by_folder
                 .entry(folder.as_str())
                 .and_modify(|best| {
-                    if rank(part.kind) < rank(best.kind) {
+                    if rank(part.role) < rank(best.role) {
                         *best = part;
                     }
                 })

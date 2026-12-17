@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:shop-api",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-api",
       "parent": null,
       "outputs": [
@@ -39,6 +42,9 @@
     {
       "name": "crate:shop-cli",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-cli",
       "parent": null,
       "outputs": [
@@ -75,6 +81,9 @@
     {
       "name": "crate:xtask@.",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "xtask",
       "parent": null,
       "outputs": [
@@ -109,6 +118,9 @@
     {
       "name": "crate:xtask@tools/my tools",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "xtask",
       "parent": null,
       "outputs": [
@@ -143,6 +155,9 @@
     {
       "name": "crate:xtask@tools/release",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "xtask",
       "parent": null,
       "outputs": [
@@ -177,6 +192,9 @@
     {
       "name": "durable-object:Cart@crates/shop-api",
       "kind": "durable-object",
+      "role": "data",
+      "form": "plain",
+      "word": "Durable Object",
       "label": "Cart",
       "parent": null,
       "outputs": [],
@@ -216,6 +234,9 @@
     {
       "name": "durable-object:Cart@shop-billing",
       "kind": "durable-object",
+      "role": "data",
+      "form": "plain",
+      "word": "Durable Object",
       "label": "Cart",
       "parent": null,
       "outputs": [],
@@ -255,6 +276,9 @@
     {
       "name": "go-module:.",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "example.com/names",
       "parent": null,
       "outputs": [],
@@ -286,6 +310,9 @@
     {
       "name": "go-module:tools-sync",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "tools-sync",
       "parent": null,
       "outputs": [],
@@ -317,6 +344,9 @@
     {
       "name": "go-module:tools/sync",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "tools/sync",
       "parent": null,
       "outputs": [],
@@ -348,6 +378,9 @@
     {
       "name": "go-package:.",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": ".",
       "parent": "go-module:.",
       "outputs": [
@@ -382,6 +415,9 @@
     {
       "name": "go-package:api.v2",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "api.v2",
       "parent": "go-module:.",
       "outputs": [
@@ -415,6 +451,9 @@
     {
       "name": "go-package:tools-sync",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": ".",
       "parent": "go-module:tools-sync",
       "outputs": [
@@ -448,6 +487,9 @@
     {
       "name": "go-package:tools/sync",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": ".",
       "parent": "go-module:tools/sync",
       "outputs": [
@@ -481,6 +523,9 @@
     {
       "name": "go-package:tools/sync/cmd/shop-sync",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "cmd/shop-sync",
       "parent": "go-module:tools/sync",
       "outputs": [
@@ -514,6 +559,9 @@
     {
       "name": "go-package:tools/sync/internal/supplier",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "internal/supplier",
       "parent": "go-module:tools/sync",
       "outputs": [
@@ -547,6 +595,9 @@
     {
       "name": "kv:CACHE",
       "kind": "kv",
+      "role": "data",
+      "form": "plain",
+      "word": "KV namespace",
       "label": "CACHE",
       "parent": null,
       "outputs": [],
@@ -578,6 +629,9 @@
     {
       "name": "module:shop-api::Cart",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "Cart",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -600,6 +654,9 @@
     {
       "name": "module:shop-api::Index",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "Index",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -622,6 +679,9 @@
     {
       "name": "module:shop-api::LOG",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "LOG",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -644,6 +704,9 @@
     {
       "name": "module:shop-api::aux",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "aux",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -666,6 +729,9 @@
     {
       "name": "module:shop-api::café",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "café",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -688,6 +754,9 @@
     {
       "name": "module:shop-api::cart",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "cart",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -710,6 +779,9 @@
     {
       "name": "module:shop-api::com0",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "com0",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -732,6 +804,9 @@
     {
       "name": "module:shop-api::com1",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "com1",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -754,6 +829,9 @@
     {
       "name": "module:shop-api::com2",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "com2",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -776,6 +854,9 @@
     {
       "name": "module:shop-api::com3",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "com3",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -798,6 +879,9 @@
     {
       "name": "module:shop-api::com4",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "com4",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -820,6 +904,9 @@
     {
       "name": "module:shop-api::com5",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "com5",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -842,6 +929,9 @@
     {
       "name": "module:shop-api::com6",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "com6",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -864,6 +954,9 @@
     {
       "name": "module:shop-api::com7",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "com7",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -886,6 +979,9 @@
     {
       "name": "module:shop-api::com8",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "com8",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -908,6 +1004,9 @@
     {
       "name": "module:shop-api::com9",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "com9",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -930,6 +1029,9 @@
     {
       "name": "module:shop-api::con",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "con",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -952,6 +1054,9 @@
     {
       "name": "module:shop-api::index",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "index",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -974,6 +1079,9 @@
     {
       "name": "module:shop-api::index::log",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "log",
       "parent": "module:shop-api::index",
       "outputs": [],
@@ -996,6 +1104,9 @@
     {
       "name": "module:shop-api::log",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "log",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -1018,6 +1129,9 @@
     {
       "name": "module:shop-api::lpt0",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "lpt0",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -1040,6 +1154,9 @@
     {
       "name": "module:shop-api::lpt1",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "lpt1",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -1062,6 +1179,9 @@
     {
       "name": "module:shop-api::lpt2",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "lpt2",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -1084,6 +1204,9 @@
     {
       "name": "module:shop-api::lpt3",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "lpt3",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -1106,6 +1229,9 @@
     {
       "name": "module:shop-api::lpt4",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "lpt4",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -1128,6 +1254,9 @@
     {
       "name": "module:shop-api::lpt5",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "lpt5",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -1150,6 +1279,9 @@
     {
       "name": "module:shop-api::lpt6",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "lpt6",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -1172,6 +1304,9 @@
     {
       "name": "module:shop-api::lpt7",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "lpt7",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -1194,6 +1329,9 @@
     {
       "name": "module:shop-api::lpt8",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "lpt8",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -1216,6 +1354,9 @@
     {
       "name": "module:shop-api::lpt9",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "lpt9",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -1238,6 +1379,9 @@
     {
       "name": "module:shop-api::nul",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "nul",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -1260,6 +1404,9 @@
     {
       "name": "module:shop-api::prn",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "prn",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -1282,6 +1429,9 @@
     {
       "name": "module:shop-api::xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
       "parent": "crate:shop-api",
       "outputs": [],
@@ -1304,6 +1454,9 @@
     {
       "name": "module:shop-cli::plan",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "plan",
       "parent": "crate:shop-cli",
       "outputs": [],
@@ -1335,6 +1488,9 @@
     {
       "name": "module:shop-cli~shop-migrate::plan",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "plan",
       "parent": "crate:shop-cli",
       "outputs": [],
@@ -1366,6 +1522,9 @@
     {
       "name": "module:xtask@tools/release::cli",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "cli",
       "parent": "crate:xtask@tools/release",
       "outputs": [],

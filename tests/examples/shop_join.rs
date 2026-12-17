@@ -45,7 +45,7 @@ fn the_join_gives_the_relations_of_example_shop_to_its_data_stores() {
     let stores: Vec<String> = map
         .parts
         .iter()
-        .filter(|part| part.kind.is_data_store())
+        .filter(|part| part.role == ikarita_model::Role::Data)
         .map(|part| {
             let facts: Vec<String> = part
                 .facts

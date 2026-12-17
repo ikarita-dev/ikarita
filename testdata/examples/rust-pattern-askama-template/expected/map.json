@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:shop-pages",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-pages",
       "parent": null,
       "outputs": [
@@ -51,6 +54,9 @@
     {
       "name": "module:shop-pages::mail",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "mail",
       "parent": "crate:shop-pages",
       "outputs": [],

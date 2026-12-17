@@ -72,7 +72,7 @@ fn descriptions(pages: &Pages, blocks: &mut Blocks) {
         .map
         .parts
         .iter()
-        .filter(|part| !part.kind.is_data_store())
+        .filter(|part| part.role.is_code())
         .collect();
     let missing: Vec<_> = code
         .iter()

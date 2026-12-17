@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:shop-files",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-files",
       "parent": null,
       "outputs": [
@@ -38,6 +41,9 @@
     {
       "name": "module:shop-files::billing",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "billing",
       "parent": "crate:shop-files",
       "outputs": [],
@@ -69,6 +75,9 @@
     {
       "name": "module:shop-files::billing::lines",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "lines",
       "parent": "module:shop-files::billing",
       "outputs": [],
@@ -100,6 +109,9 @@
     {
       "name": "module:shop-files::cycle",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "cycle",
       "parent": "crate:shop-files",
       "outputs": [],
@@ -131,6 +143,9 @@
     {
       "name": "module:shop-files::cycle::back",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "back",
       "parent": "module:shop-files::cycle",
       "outputs": [],
@@ -160,6 +175,9 @@
     {
       "name": "module:shop-files::orders",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "orders",
       "parent": "crate:shop-files",
       "outputs": [],
@@ -192,6 +210,9 @@
     {
       "name": "module:shop-files::stock",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "stock",
       "parent": "crate:shop-files",
       "outputs": [],

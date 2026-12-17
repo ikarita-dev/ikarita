@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:uses-app",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "uses-app",
       "parent": null,
       "outputs": [
@@ -40,6 +43,9 @@
     {
       "name": "crate:uses-core",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "uses-core",
       "parent": null,
       "outputs": [
@@ -74,6 +80,9 @@
     {
       "name": "crate:uses-old",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "uses-old",
       "parent": null,
       "outputs": [
@@ -108,6 +117,9 @@
     {
       "name": "crate:uses-store",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "uses-store",
       "parent": null,
       "outputs": [
@@ -142,6 +154,9 @@
     {
       "name": "crate:uses_util",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "uses_util",
       "parent": null,
       "outputs": [
@@ -176,6 +191,9 @@
     {
       "name": "module:uses-app::api",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "api",
       "parent": "crate:uses-app",
       "outputs": [],
@@ -207,6 +225,9 @@
     {
       "name": "module:uses-app::api::handlers",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "handlers",
       "parent": "module:uses-app::api",
       "outputs": [],
@@ -238,6 +259,9 @@
     {
       "name": "module:uses-app::cli",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "cli",
       "parent": "crate:uses-app",
       "outputs": [],
@@ -269,6 +293,9 @@
     {
       "name": "module:uses-app::jobs",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "jobs",
       "parent": "crate:uses-app",
       "outputs": [],
@@ -300,6 +327,9 @@
     {
       "name": "module:uses-app::model",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "model",
       "parent": "crate:uses-app",
       "outputs": [],
@@ -331,6 +361,9 @@
     {
       "name": "module:uses-core::money",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "money",
       "parent": "crate:uses-core",
       "outputs": [],
@@ -362,6 +395,9 @@
     {
       "name": "module:uses-core::money::rates",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rates",
       "parent": "module:uses-core::money",
       "outputs": [],
@@ -393,6 +429,9 @@
     {
       "name": "module:uses-core::order",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "order",
       "parent": "crate:uses-core",
       "outputs": [],
@@ -424,6 +463,9 @@
     {
       "name": "module:uses-old::report",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "report",
       "parent": "crate:uses-old",
       "outputs": [],
@@ -455,6 +497,9 @@
     {
       "name": "module:uses-old::summary",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "summary",
       "parent": "crate:uses-old",
       "outputs": [],
@@ -486,6 +531,9 @@
     {
       "name": "module:uses_util::text",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "text",
       "parent": "crate:uses_util",
       "outputs": [],

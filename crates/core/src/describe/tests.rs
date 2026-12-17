@@ -1,8 +1,9 @@
 //! The descriptions (07a, "The descriptions"; 02b).
 
-use ikarita_model::{Description, Kind, Place, Text};
+use ikarita_model::{Description, Place, Text};
 
 use super::{description, uniform};
+use crate::tests::kinds::{CRATE, D1, MODULE};
 use crate::tests::part;
 
 fn text(text: &str, path: &str, line: u32, last_line: u32) -> Text {
@@ -38,7 +39,7 @@ fn the_place_and_the_last_line_stay_as_the_reader_gave_them() {
 
 #[test]
 fn the_summary_is_the_cargo_description_first() {
-    let mut crate_part = part("crate:a", Kind::Crate, "Cargo.toml");
+    let mut crate_part = part("crate:a", &CRATE, "Cargo.toml");
     crate_part.doc_comment = Some(text("The doc. More.", "src/lib.rs", 1, 1));
     crate_part.cargo_description = Some(text("From Cargo  ", "Cargo.toml", 4, 4));
     assert_eq!(
@@ -53,7 +54,7 @@ fn the_summary_is_the_cargo_description_first() {
 
 #[test]
 fn else_the_summary_is_the_first_sentence_of_the_doc_comment() {
-    let mut module = part("module:a::b", Kind::Module, "src/b.rs");
+    let mut module = part("module:a::b", &MODULE, "src/b.rs");
     module.doc_comment = Some(text("# B\n\nThe b module. It works.\r\n", "src/b.rs", 1, 4));
     assert_eq!(
         description(&module),
@@ -67,14 +68,14 @@ fn else_the_summary_is_the_first_sentence_of_the_doc_comment() {
 
 #[test]
 fn a_doc_comment_with_no_paragraph_text_is_null() {
-    let mut module = part("module:a::b", Kind::Module, "src/b.rs");
+    let mut module = part("module:a::b", &MODULE, "src/b.rs");
     module.doc_comment = Some(text("```\ncode\n```", "src/b.rs", 1, 3));
     assert_eq!(description(&module), None);
     module.cargo_description = None;
     module.doc_comment = Some(text("  \n", "src/b.rs", 1, 1));
     assert_eq!(description(&module), None);
 
-    let mut crate_part = part("crate:a", Kind::Crate, "Cargo.toml");
+    let mut crate_part = part("crate:a", &CRATE, "Cargo.toml");
     crate_part.doc_comment = Some(text("```\ncode\n```", "src/lib.rs", 1, 3));
     crate_part.cargo_description = Some(text("Cargo text", "Cargo.toml", 4, 4));
     let made = description(&crate_part).expect("a description");
@@ -84,15 +85,12 @@ fn a_doc_comment_with_no_paragraph_text_is_null() {
 
 #[test]
 fn no_text_is_no_description() {
-    assert_eq!(
-        description(&part("crate:a", Kind::Crate, "Cargo.toml")),
-        None
-    );
+    assert_eq!(description(&part("crate:a", &CRATE, "Cargo.toml")), None);
 }
 
 #[test]
 fn a_data_store_always_has_no_description() {
-    let mut store = part("d1:db", Kind::D1, "wrangler.toml");
+    let mut store = part("d1:db", &D1, "wrangler.toml");
     store.doc_comment = Some(text("A text.", "wrangler.toml", 1, 1));
     assert_eq!(description(&store), None);
 }
@@ -100,7 +98,7 @@ fn a_data_store_always_has_no_description() {
 #[test]
 fn an_empty_first_sentence_makes_the_doc_comment_null() {
     for raw in ["#", "# ", "![](logo.svg)", "[](x)"] {
-        let mut module = part("module:a::b", Kind::Module, "src/b.rs");
+        let mut module = part("module:a::b", &MODULE, "src/b.rs");
         module.doc_comment = Some(text(raw, "src/b.rs", 1, 1));
         assert_eq!(description(&module), None, "{raw:?}");
     }
@@ -108,7 +106,7 @@ fn an_empty_first_sentence_makes_the_doc_comment_null() {
 
 #[test]
 fn a_doc_comment_that_starts_with_a_list_stays() {
-    let mut module = part("module:a::b", Kind::Module, "src/b.rs");
+    let mut module = part("module:a::b", &MODULE, "src/b.rs");
     module.doc_comment = Some(text("- Reads the file. Then.\n- Writes.", "src/b.rs", 1, 2));
     let made = description(&module).expect("a description");
     assert_eq!(made.summary, "Reads the file.");

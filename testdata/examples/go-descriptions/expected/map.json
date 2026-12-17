@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "go-module:.",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "example.com/catalog",
       "parent": null,
       "outputs": [],
@@ -35,6 +38,9 @@
     {
       "name": "go-module:tools/export",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "tools/export",
       "parent": null,
       "outputs": [],
@@ -55,6 +61,9 @@
     {
       "name": "go-package:.",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": ".",
       "parent": "go-module:.",
       "outputs": [
@@ -89,6 +98,9 @@
     {
       "name": "go-package:empty",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "empty",
       "parent": "go-module:.",
       "outputs": [
@@ -111,6 +123,9 @@
     {
       "name": "go-package:labels",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "labels",
       "parent": "go-module:.",
       "outputs": [
@@ -144,6 +159,9 @@
     {
       "name": "go-package:prices",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "prices",
       "parent": "go-module:.",
       "outputs": [
@@ -177,6 +195,9 @@
     {
       "name": "go-package:stock",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "stock",
       "parent": "go-module:.",
       "outputs": [
@@ -210,6 +231,9 @@
     {
       "name": "go-package:tools/export/cmd/export",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "cmd/export",
       "parent": "go-module:tools/export",
       "outputs": [

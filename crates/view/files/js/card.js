@@ -14,7 +14,7 @@ function cardButton(text, primary, action) {
 // of the mark and says if the part is outside or open.
 function cardHead(part, removed, box, world) {
   const head = element('div', 'card-head', [
-    element('div', 'card-kind', [element('span', 'kind', kindWord(part)), outputWords(part).map((word) => element('span', 'chip', word))]),
+    element('div', 'card-kind', [kindNodes(part), outputWords(part).map((word) => element('span', 'chip', word))]),
     element('h2', removed ? 'card-label removed' : 'card-label', part.label),
   ]);
   const words = box && world.view !== 'structure'
@@ -36,17 +36,19 @@ function cardHead(part, removed, box, world) {
   return head;
 }
 
-// "Facts" of a data store, or "What it does" of a code part with the age
+// "Facts" of a part that is not code, or "What it does" of a code part with the age
 // of its description (12e, D52, D117, D147).
 function aboutSection(part, removed, world) {
-  if (isDataStore(part)) {
-    return section('about', 'Facts', null, element('ul', 'facts-list',
-      storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, element('code', null, value)]))));
+  if (!isCode(part)) {
+    const facts = storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, element('code', null, value)]));
+    return section('about', 'Facts', null, facts.length > 0 ? element('ul', 'facts-list', facts) : element('p', 'none-here', 'None.'));
   }
   const text = part.description;
   const content = [];
+  // An app with an output is built from a manifest that can have a text, so
+  // its card names the source of each text (D117).
   if (!text) content.push(element('p', 'no-description', 'No description in the code. The description of a part is its doc comment.'));
-  else if (part.kind !== 'crate') content.push(text.docComment ? docText(text.docComment.text) : null);
+  else if (part.role !== 'app' || part.outputs.length === 0) content.push(text.docComment ? docText(text.docComment.text) : null);
   else {
     for (const [from, block] of [['From Cargo.toml', text.cargoDescription], ['From the doc comment', text.docComment]]) {
       if (block) content.push(element('div', 'text-block', [element('div', 'text-from', from), docText(block.text)]));

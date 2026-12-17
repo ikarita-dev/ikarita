@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:limit-boxes",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "limit-boxes",
       "parent": null,
       "outputs": [
@@ -38,6 +41,9 @@
     {
       "name": "crate:limit-drawn",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "limit-drawn",
       "parent": null,
       "outputs": [
@@ -72,6 +78,9 @@
     {
       "name": "crate:limit-lines",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "limit-lines",
       "parent": null,
       "outputs": [
@@ -106,6 +115,9 @@
     {
       "name": "crate:limit-rank",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "limit-rank",
       "parent": null,
       "outputs": [
@@ -140,6 +152,9 @@
     {
       "name": "module:limit-boxes::a1",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "a1",
       "parent": "crate:limit-boxes",
       "outputs": [],
@@ -173,6 +188,9 @@
     {
       "name": "module:limit-boxes::a2",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "a2",
       "parent": "crate:limit-boxes",
       "outputs": [],
@@ -206,6 +224,9 @@
     {
       "name": "module:limit-boxes::a3",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "a3",
       "parent": "crate:limit-boxes",
       "outputs": [],
@@ -239,6 +260,9 @@
     {
       "name": "module:limit-boxes::a4",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "a4",
       "parent": "crate:limit-boxes",
       "outputs": [],
@@ -272,6 +296,9 @@
     {
       "name": "module:limit-boxes::m1",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "m1",
       "parent": "crate:limit-boxes",
       "outputs": [],
@@ -305,6 +332,9 @@
     {
       "name": "module:limit-boxes::m2",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "m2",
       "parent": "crate:limit-boxes",
       "outputs": [],
@@ -338,6 +368,9 @@
     {
       "name": "module:limit-boxes::m3",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "m3",
       "parent": "crate:limit-boxes",
       "outputs": [],
@@ -371,6 +404,9 @@
     {
       "name": "module:limit-boxes::m4",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "m4",
       "parent": "crate:limit-boxes",
       "outputs": [],
@@ -404,6 +440,9 @@
     {
       "name": "module:limit-boxes::z1",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "z1",
       "parent": "crate:limit-boxes",
       "outputs": [],
@@ -437,6 +476,9 @@
     {
       "name": "module:limit-boxes::z2",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "z2",
       "parent": "crate:limit-boxes",
       "outputs": [],
@@ -470,6 +512,9 @@
     {
       "name": "module:limit-boxes::z3",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "z3",
       "parent": "crate:limit-boxes",
       "outputs": [],
@@ -503,6 +548,9 @@
     {
       "name": "module:limit-drawn::b1",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "b1",
       "parent": "crate:limit-drawn",
       "outputs": [],
@@ -536,6 +584,9 @@
     {
       "name": "module:limit-drawn::b2",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "b2",
       "parent": "crate:limit-drawn",
       "outputs": [],
@@ -569,6 +620,9 @@
     {
       "name": "module:limit-drawn::b3",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "b3",
       "parent": "crate:limit-drawn",
       "outputs": [],
@@ -602,6 +656,9 @@
     {
       "name": "module:limit-drawn::b4",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "b4",
       "parent": "crate:limit-drawn",
       "outputs": [],
@@ -635,6 +692,9 @@
     {
       "name": "module:limit-drawn::b5",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "b5",
       "parent": "crate:limit-drawn",
       "outputs": [],
@@ -668,6 +728,9 @@
     {
       "name": "module:limit-drawn::t1",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "t1",
       "parent": "crate:limit-drawn",
       "outputs": [],
@@ -701,6 +764,9 @@
     {
       "name": "module:limit-drawn::t2",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "t2",
       "parent": "crate:limit-drawn",
       "outputs": [],
@@ -734,6 +800,9 @@
     {
       "name": "module:limit-drawn::t3",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "t3",
       "parent": "crate:limit-drawn",
       "outputs": [],
@@ -767,6 +836,9 @@
     {
       "name": "module:limit-drawn::t4",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "t4",
       "parent": "crate:limit-drawn",
       "outputs": [],
@@ -800,6 +872,9 @@
     {
       "name": "module:limit-drawn::t5",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "t5",
       "parent": "crate:limit-drawn",
       "outputs": [],
@@ -833,6 +908,9 @@
     {
       "name": "module:limit-lines::b1",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "b1",
       "parent": "crate:limit-lines",
       "outputs": [],
@@ -866,6 +944,9 @@
     {
       "name": "module:limit-lines::b2",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "b2",
       "parent": "crate:limit-lines",
       "outputs": [],
@@ -899,6 +980,9 @@
     {
       "name": "module:limit-lines::b3",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "b3",
       "parent": "crate:limit-lines",
       "outputs": [],
@@ -932,6 +1016,9 @@
     {
       "name": "module:limit-lines::b4",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "b4",
       "parent": "crate:limit-lines",
       "outputs": [],
@@ -965,6 +1052,9 @@
     {
       "name": "module:limit-lines::b5",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "b5",
       "parent": "crate:limit-lines",
       "outputs": [],
@@ -998,6 +1088,9 @@
     {
       "name": "module:limit-lines::t1",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "t1",
       "parent": "crate:limit-lines",
       "outputs": [],
@@ -1031,6 +1124,9 @@
     {
       "name": "module:limit-lines::t2",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "t2",
       "parent": "crate:limit-lines",
       "outputs": [],
@@ -1064,6 +1160,9 @@
     {
       "name": "module:limit-lines::t3",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "t3",
       "parent": "crate:limit-lines",
       "outputs": [],
@@ -1097,6 +1196,9 @@
     {
       "name": "module:limit-lines::t4",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "t4",
       "parent": "crate:limit-lines",
       "outputs": [],
@@ -1130,6 +1232,9 @@
     {
       "name": "module:limit-lines::t5",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "t5",
       "parent": "crate:limit-lines",
       "outputs": [],
@@ -1163,6 +1268,9 @@
     {
       "name": "module:limit-rank::u1",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "u1",
       "parent": "crate:limit-rank",
       "outputs": [],
@@ -1196,6 +1304,9 @@
     {
       "name": "module:limit-rank::u2",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "u2",
       "parent": "crate:limit-rank",
       "outputs": [],
@@ -1229,6 +1340,9 @@
     {
       "name": "module:limit-rank::u3",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "u3",
       "parent": "crate:limit-rank",
       "outputs": [],
@@ -1262,6 +1376,9 @@
     {
       "name": "module:limit-rank::u4",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "u4",
       "parent": "crate:limit-rank",
       "outputs": [],
@@ -1295,6 +1412,9 @@
     {
       "name": "module:limit-rank::u5",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "u5",
       "parent": "crate:limit-rank",
       "outputs": [],
@@ -1328,6 +1448,9 @@
     {
       "name": "module:limit-rank::u6",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "u6",
       "parent": "crate:limit-rank",
       "outputs": [],
@@ -1361,6 +1484,9 @@
     {
       "name": "module:limit-rank::z",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "z",
       "parent": "crate:limit-rank",
       "outputs": [],

@@ -1,5 +1,5 @@
 //! The rules of one part of the map data (02a, 02b, 02c): its tree, its
-//! outputs, its description, its lists, its span and its files.
+//! role, its description, its lists, its span and its files.
 
 use std::collections::HashMap;
 
@@ -7,7 +7,7 @@ use super::{MapProblem, check_place, containers, strictly_sorted};
 use crate::map::{Description, Part, Span, Text};
 use crate::path::is_relative_path;
 use crate::stable_name::StableName;
-use crate::values::{Kind, Output};
+use crate::values::{Form, Role};
 
 pub(super) fn check_part(
     part: &Part,
@@ -20,12 +20,23 @@ pub(super) fn check_part(
         "{name}: the stable name does not start with its kind {}",
         part.kind
     );
+    ensure!(
+        part.kind.is_valid(),
+        "{name}: {:?} is not a machine value of a kind",
+        part.kind.as_str()
+    );
+    ensure!(!part.word.is_empty(), "{name}: the word is empty");
+    ensure!(
+        part.role.is_code() || part.form == Form::Plain,
+        "{name}: only a code part has the form {}",
+        part.form
+    );
     ensure!(!part.label.is_empty(), "{name}: the label is empty");
     match &part.parent {
         None => ensure!(
-            part.kind.is_level_one(),
-            "{name}: a {} needs a parent",
-            part.kind
+            part.role.is_level_one(),
+            "{name}: a part with the role {} needs a parent",
+            part.role
         ),
         Some(parent_name) => {
             let parent = parts.get(parent_name);
@@ -33,7 +44,7 @@ pub(super) fn check_part(
                 parent.is_some(),
                 "{name}: the parent {parent_name} is not a part"
             );
-            let can_contain = parent.is_some_and(|parent| parent.kind.can_contain(part.kind));
+            let can_contain = parent.is_some_and(|parent| parent.role.can_contain(part.role));
             ensure!(
                 can_contain,
                 "{name}: the parent {parent_name} cannot contain it"
@@ -42,24 +53,29 @@ pub(super) fn check_part(
             ensure!(depth <= parts.len(), "{name}: the parents make a cycle");
         }
     }
-    check_outputs(part)?;
+    let code = part.role.is_code();
+    ensure!(
+        strictly_sorted(&part.outputs),
+        "{name}: the outputs are not sorted"
+    );
+    ensure!(
+        code || part.outputs.is_empty(),
+        "{name}: only a code part has outputs"
+    );
     if let Some(description) = &part.description {
         check_description(part, description)?;
     }
-    let store = part.kind.is_data_store();
     ensure!(
-        store || part.facts.is_empty(),
+        !code || part.facts.is_empty(),
         "{name}: a code part has facts"
     );
     ensure!(
         strictly_sorted(&part.facts),
         "{name}: the facts are not sorted"
     );
-    let tagged = matches!(part.kind, Kind::Crate | Kind::GoPackage);
     ensure!(
-        tagged || part.tags.is_empty(),
-        "{name}: a {} has tags",
-        part.kind
+        code || part.tags.is_empty(),
+        "{name}: only a code part has tags"
     );
     ensure!(
         strictly_sorted(&part.tags),
@@ -89,8 +105,8 @@ pub(super) fn check_part(
         "{name}: the files are not sorted"
     );
     ensure!(
-        !store || part.files.is_empty(),
-        "{name}: a data store has files"
+        code || part.files.is_empty(),
+        "{name}: only a code part has files"
     );
     for file in &part.files {
         ensure!(
@@ -101,27 +117,11 @@ pub(super) fn check_part(
     Ok(())
 }
 
-fn check_outputs(part: &Part) -> Result<(), MapProblem> {
-    let name = &part.name;
-    ensure!(
-        strictly_sorted(&part.outputs),
-        "{name}: the outputs are not sorted"
-    );
-    let outputs = part.outputs.as_slice();
-    let valid = match part.kind {
-        Kind::Crate => !outputs.is_empty(),
-        Kind::GoPackage => matches!(outputs, [Output::Library] | [Output::Binary]),
-        _ => outputs.is_empty(),
-    };
-    ensure!(valid, "{name}: a {} cannot have these outputs", part.kind);
-    Ok(())
-}
-
 fn check_description(part: &Part, description: &Description) -> Result<(), MapProblem> {
     let name = &part.name;
     ensure!(
-        !part.kind.is_data_store(),
-        "{name}: a data store has a description"
+        part.role.is_code(),
+        "{name}: only a code part has a description"
     );
     ensure!(
         !description.summary.is_empty(),
@@ -132,8 +132,8 @@ fn check_description(part: &Part, description: &Description) -> Result<(), MapPr
         "{name}: a description has no text"
     );
     ensure!(
-        part.kind == Kind::Crate || description.cargo_description.is_none(),
-        "{name}: only a crate has a description in Cargo.toml"
+        part.role == Role::App || description.cargo_description.is_none(),
+        "{name}: only an app has a description in its manifest"
     );
     if let Some(cargo) = &description.cargo_description {
         ensure!(
@@ -163,23 +163,24 @@ fn check_text(name: &StableName, text: &Text) -> Result<(), MapProblem> {
     Ok(())
 }
 
-/// The link to the code and the span (02a): a data store has a line; a
-/// crate, a Go module and a Go package have none; a module has a line
-/// exactly when it is written inside a file, and then its span is in the
-/// same file and contains that line.
+/// The link to the code and the span (02a): an app has no line; a part
+/// inside an app has a line exactly when it is written inside a file, and
+/// then its span is in the same file and contains that line; a data store
+/// has a line.
 fn check_code(part: &Part) -> Result<(), MapProblem> {
     let name = &part.name;
     let code = &part.code;
     check_place(code, name.as_str())?;
-    let line_ok = match part.kind {
-        Kind::Crate | Kind::GoModule | Kind::GoPackage => code.line.is_none(),
-        Kind::Module => code.line.is_some() == part.span.is_some(),
-        Kind::D1 | Kind::R2 | Kind::Kv | Kind::Queue | Kind::DurableObject => code.line.is_some(),
+    let line_ok = match part.role {
+        Role::App => code.line.is_none(),
+        Role::Inside => code.line.is_some() == part.span.is_some(),
+        Role::Data => code.line.is_some(),
+        Role::Outside | Role::Job => true,
     };
     ensure!(
         line_ok,
-        "{name}: the line of code does not fit a {}",
-        part.kind
+        "{name}: the line of code does not fit the role {}",
+        part.role
     );
     if let Some(span) = &part.span {
         check_span(part, span)?;
@@ -190,8 +191,8 @@ fn check_code(part: &Part) -> Result<(), MapProblem> {
 fn check_span(part: &Part, span: &Span) -> Result<(), MapProblem> {
     let name = &part.name;
     ensure!(
-        part.kind == Kind::Module,
-        "{name}: only a module has a span"
+        part.role == Role::Inside,
+        "{name}: only a part inside an app has a span"
     );
     ensure!(
         span.path == part.code.path,
@@ -208,7 +209,7 @@ fn check_span(part: &Part, span: &Span) -> Result<(), MapProblem> {
     );
     ensure!(
         part.files.is_empty(),
-        "{name}: a module with a span has files"
+        "{name}: a part with a span has files"
     );
     Ok(())
 }

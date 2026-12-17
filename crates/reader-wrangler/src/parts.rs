@@ -4,12 +4,13 @@
 use std::collections::BTreeMap;
 
 use ikarita_model::{
-    Fact, FactName, Folder, Kind, PartFact, PartSharedName, Place, Qualifier, ReaderError,
+    Fact, FactName, Folder, PartFact, PartSharedName, Place, Qualifier, ReaderError,
     SharedNameType, StableName, StoreKind,
 };
 
 use crate::entry::{Entry, Role};
 use crate::files::folder_of;
+use crate::kinds::kind_of;
 use crate::stores::{Home, Identity, Store, WranglerFile};
 
 /// The label of a data store (06b, "Stable names and labels").
@@ -126,7 +127,7 @@ fn part(
             || Place::file(""),
             |(file, line)| Place::line(&path(file), line),
         );
-    let mut part = PartFact::new(name, Kind::from(store.kind), label, code);
+    let mut part = PartFact::new(name, kind_of(store.kind), label, code);
     let mut fact = |name: FactName, value: String| part.facts.push(Fact { name, value });
     let resource_fact = match store.kind {
         StoreKind::D1 => Some(FactName::DatabaseName),
@@ -176,7 +177,7 @@ fn part(
         if let Some(binding) = &entry.binding {
             part.shared_names.push(PartSharedName {
                 name_type: SharedNameType::Binding,
-                kind: store.kind,
+                kind: store.kind.into(),
                 name: binding.clone(),
                 place: Place::line(&path(entry.file), entry.line),
             });

@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:shop-os",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-os",
       "parent": null,
       "outputs": [
@@ -38,6 +41,9 @@
     {
       "name": "module:shop-os::imp",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "imp",
       "parent": "crate:shop-os",
       "outputs": [],
@@ -70,6 +76,9 @@
     {
       "name": "module:shop-os::imp::sys",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "sys",
       "parent": "module:shop-os::imp",
       "outputs": [],

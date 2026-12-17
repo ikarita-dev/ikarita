@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-model::values"
-description: "The closed lists of machine values of the model: kinds, outputs, interface types, the names of the facts of a data store, the facts of the relation \"uses\" (02a, 02b), and the values of the reader boundary (03a)."
+description: "The closed lists of machine values of the model: roles, outputs, interface types, the names of the facts of a data store, the facts of the relation \"uses\" (02a, 02b), and the values of the reader boundary (03a)."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The closed lists of machine values of the model: kinds, outputs,
+> The closed lists of machine values of the model: roles, outputs,
 > interface types, the names of the facts of a data store, the facts of
 > the relation "uses" (02a, 02b), and the values of the reader boundary
 > (03a). The order of each list is the order of its table in the spec,
@@ -30,12 +30,13 @@ None at this level.
 
 ## Used by
 
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:19`](../../../../crates/model/src/boundary.rs#L19)
+- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:20`](../../../../crates/model/src/boundary.rs#L20)
 - [module `ikarita-model::check`](check.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/model/src/check.rs:13`](../../../../crates/model/src/check.rs#L13)
-- [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/map.rs:11`](../../../../crates/model/src/map.rs#L11)
+- [module `ikarita-model::kind`](kind.md) · approximate · `use` line, path in the code · [`crates/model/src/kind.rs:11`](../../../../crates/model/src/kind.rs#L11)
+- [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/map.rs:12`](../../../../crates/model/src/map.rs#L12)
 - [module `ikarita-model::pattern`](pattern.md) · approximate · `use` line · [`crates/model/src/pattern.rs:8`](../../../../crates/model/src/pattern.rs#L8)
 - [module `ikarita-model::runner`](runner.md) · approximate · `use` line · [`crates/model/src/runner.rs:8`](../../../../crates/model/src/runner.rs#L8)
-- [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line · [`crates/model/src/stable_name.rs:9`](../../../../crates/model/src/stable_name.rs#L9)
+- [module `ikarita-model::stable_name`](stable_name.md) · approximate · `use` line, path in the code · [`crates/model/src/stable_name.rs:10`](../../../../crates/model/src/stable_name.rs#L10)
 
 Indirect: 2 more parts, through the parts above.
 

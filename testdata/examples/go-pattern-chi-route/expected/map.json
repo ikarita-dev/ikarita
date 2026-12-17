@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "go-module:.",
       "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
       "label": "example.com/chiroutes",
       "parent": null,
       "outputs": [],
@@ -24,6 +27,9 @@
     {
       "name": "go-package:admin",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "admin",
       "parent": "go-module:.",
       "outputs": [
@@ -186,6 +192,9 @@
     {
       "name": "go-package:api",
       "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
       "label": "api",
       "parent": "go-module:.",
       "outputs": [

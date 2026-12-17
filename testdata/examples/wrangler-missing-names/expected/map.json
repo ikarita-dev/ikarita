@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "d1:DB",
       "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
       "label": "DB",
       "parent": null,
       "outputs": [],
@@ -39,6 +42,9 @@
     {
       "name": "d1:DB@workers/jobs",
       "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
       "label": "DB",
       "parent": null,
       "outputs": [],
@@ -70,6 +76,9 @@
     {
       "name": "r2:UPLOADS",
       "kind": "r2",
+      "role": "data",
+      "form": "plain",
+      "word": "R2 bucket",
       "label": "UPLOADS",
       "parent": null,
       "outputs": [],

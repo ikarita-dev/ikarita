@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:shop-parse",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-parse",
       "parent": null,
       "outputs": [
@@ -47,6 +50,9 @@
     {
       "name": "module:shop-parse::format",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "format",
       "parent": "crate:shop-parse",
       "outputs": [],
@@ -78,6 +84,9 @@
     {
       "name": "module:shop-parse::lexer",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "lexer",
       "parent": "crate:shop-parse",
       "outputs": [],
@@ -99,6 +108,9 @@
     {
       "name": "module:shop-parse::parser",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "parser",
       "parent": "crate:shop-parse",
       "outputs": [],
@@ -119,6 +131,9 @@
     {
       "name": "module:shop-parse::parser::rules",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "rules",
       "parent": "module:shop-parse::parser",
       "outputs": [],
@@ -141,6 +156,9 @@
     {
       "name": "module:shop-parse::parser::rules::table",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "table",
       "parent": "module:shop-parse::parser::rules",
       "outputs": [],
@@ -172,6 +190,9 @@
     {
       "name": "module:shop-parse::parser::tokens",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "tokens",
       "parent": "module:shop-parse::parser",
       "outputs": [],

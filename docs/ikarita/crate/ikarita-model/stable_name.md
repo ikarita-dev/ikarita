@@ -24,14 +24,15 @@ None.
 
 ## Uses
 
-- [module `ikarita-model::path`](path.md) · approximate · path in the code · [`crates/model/src/stable_name.rs:189`](../../../../crates/model/src/stable_name.rs#L189)
-- [module `ikarita-model::values`](values.md) · approximate · `use` line · [`crates/model/src/stable_name.rs:9`](../../../../crates/model/src/stable_name.rs#L9)
+- [module `ikarita-model::kind`](kind.md) · approximate · `use` line · [`crates/model/src/stable_name.rs:9`](../../../../crates/model/src/stable_name.rs#L9)
+- [module `ikarita-model::path`](path.md) · approximate · path in the code · [`crates/model/src/stable_name.rs:216`](../../../../crates/model/src/stable_name.rs#L216)
+- [module `ikarita-model::values`](values.md) · approximate · `use` line, path in the code · [`crates/model/src/stable_name.rs:10`](../../../../crates/model/src/stable_name.rs#L10)
 
 ## Used by
 
-- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:18`](../../../../crates/model/src/boundary.rs#L18)
+- [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:19`](../../../../crates/model/src/boundary.rs#L19)
 - [module `ikarita-model::check`](check.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/check.rs:12`](../../../../crates/model/src/check.rs#L12)
-- [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/map.rs:10`](../../../../crates/model/src/map.rs#L10)
+- [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/map.rs:11`](../../../../crates/model/src/map.rs#L11)
 - [module `ikarita-model::runner`](runner.md) · approximate · `use` line · [`crates/model/src/runner.rs:7`](../../../../crates/model/src/runner.rs#L7)
 
 Indirect: 3 more parts, through the parts above.
@@ -42,6 +43,7 @@ Indirect: 3 more parts, through the parts above.
 flowchart TB
   crate__ikarita_model__boundary["module boundary"]
   crate__ikarita_model__check["module check"]
+  crate__ikarita_model__kind["module kind"]
   crate__ikarita_model__map["module map"]
   crate__ikarita_model__path["module path"]
   crate__ikarita_model__runner["module runner"]
@@ -51,6 +53,7 @@ flowchart TB
   crate__ikarita_model__check -.-> crate__ikarita_model__stable_Uname
   crate__ikarita_model__map -.-> crate__ikarita_model__stable_Uname
   crate__ikarita_model__runner -.-> crate__ikarita_model__stable_Uname
+  crate__ikarita_model__stable_Uname -.-> crate__ikarita_model__kind
   crate__ikarita_model__stable_Uname -.-> crate__ikarita_model__path
   crate__ikarita_model__stable_Uname -.-> crate__ikarita_model__values
   classDef this stroke-width:3px

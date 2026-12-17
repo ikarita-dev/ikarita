@@ -166,13 +166,13 @@ pub fn levels(now: &Map, compared: Option<&Map>) -> Vec<Level> {
 }
 
 /// The part that home has open (07b, D42, D109): the one code part of
-/// level 1 when it has a level, else `None`. Data stores do not count.
+/// level 1 when it has a level, else `None`. The other roles do not count.
 #[must_use]
 pub fn home_open(map: &Map) -> Option<StableName> {
     let mut code = map
         .parts
         .iter()
-        .filter(|part| part.parent.is_none() && !part.kind.is_data_store());
+        .filter(|part| part.parent.is_none() && part.role.is_code());
     let only = code.next()?;
     if code.next().is_some() {
         return None;

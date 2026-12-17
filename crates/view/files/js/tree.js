@@ -2,18 +2,6 @@
 // `treeModel`, their looks, the expanded rows, the clicks, the keys, and
 // the mark between the tree and the map.
 
-// The icon of a kind, 14 × 11 px: the shapes of the boxes, small (12d).
-function kindIcon(kind) {
-  const paths = {
-    crate: [roundedRectangle(14, 11, 3.2)],
-    module: [roundedRectangle(14, 11, 0.6)],
-    'go-module': ['M3 0H11L14 3V8L11 11H3L0 8V3Z'],
-    'go-package': ['M0 0H10L14 4V11H0Z', 'M10 0V4H14'],
-  }[kind] || ['M0 2.4A7 2.4 0 0 1 14 2.4V8.6A7 2.4 0 0 1 0 8.6Z', 'M0 2.4A7 2.4 0 0 0 14 2.4'];
-  return svgElement('svg', { class: 'icon', width: 14, height: 11, 'aria-hidden': 'true' },
-    paths.map((d, at) => svgElement('path', at ? { class: 'extra', d } : { d })));
-}
-
 // The icon of a folder row: the outline of a folder with a tab, not
 // filled, so that it is not a part (12d, D167).
 function folderIcon() {
@@ -102,7 +90,7 @@ function makeTree(aside, world) {
     const chevron = element('span', `chev${has ? '' : ' none'}${expanded.has(key) ? ' turned' : ''}`, has ? '›' : null, { 'aria-hidden': 'true' });
     const closedFolder = node.type === 'folder' && !expanded.has(key) && state.view !== 'structure';
     const mark = node.part ? world.markOf(key) : (closedFolder ? folderMark(state.view, marksBelow(key)) : null);
-    append(item, [chevron, isFolder(node) ? folderIcon() : kindIcon(node.part.kind), name(node),
+    append(item, [chevron, isFolder(node) ? folderIcon() : partIcon(node.part), name(node),
       mark && element('span', `tmark ${mark.cls}${mark.light ? ' light' : ''}`, mark.sign, { title: mark.word })]);
     item.classList.toggle('removed', world.removed.has(key));
     item.classList.toggle('selected', key === state.sel);

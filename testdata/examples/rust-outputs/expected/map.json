@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:out-binary",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "out-binary",
       "parent": null,
       "outputs": [
@@ -27,6 +30,9 @@
     {
       "name": "crate:out-cdylib-only",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "out-cdylib-only",
       "parent": null,
       "outputs": [
@@ -61,6 +67,9 @@
     {
       "name": "crate:out-desktop",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "out-desktop",
       "parent": null,
       "outputs": [
@@ -98,6 +107,9 @@
     {
       "name": "crate:out-lib-and-bin",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "out-lib-and-bin",
       "parent": null,
       "outputs": [
@@ -134,6 +146,9 @@
     {
       "name": "crate:out-library",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "out-library",
       "parent": null,
       "outputs": [
@@ -168,6 +183,9 @@
     {
       "name": "crate:out-tauri-plugin",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "out-tauri-plugin",
       "parent": null,
       "outputs": [
@@ -204,6 +222,9 @@
     {
       "name": "crate:out-worker",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "out-worker",
       "parent": null,
       "outputs": [
@@ -240,6 +261,9 @@
     {
       "name": "crate:out-worker-and-bin",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "out-worker-and-bin",
       "parent": null,
       "outputs": [
@@ -278,6 +302,9 @@
     {
       "name": "crate:out-worker-and-desktop",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "out-worker-and-desktop",
       "parent": null,
       "outputs": [
@@ -317,6 +344,9 @@
     {
       "name": "crate:out-worker-no-cdylib",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "out-worker-no-cdylib",
       "parent": null,
       "outputs": [

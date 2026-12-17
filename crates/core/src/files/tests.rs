@@ -2,13 +2,16 @@
 
 use std::collections::{BTreeMap, HashSet};
 
-use ikarita_model::{Kind, NAME, PartFact};
+use ikarita_model::{NAME, PartFact};
 
 use super::owned_files;
+use crate::tests::kinds::{CRATE, D1, GO_MODULE, GO_PACKAGE, MODULE};
 use crate::tests::{folder, part};
 
 fn with(mut part: PartFact, folder_text: Option<&str>, own: &[&str]) -> PartFact {
     part.folder = folder_text.map(folder);
+    // As the Rust reader does: a `mod` line declares the folder.
+    part.folder_is_declared = part.kind.as_str() == MODULE.value && part.folder.is_some();
     part.own_files = own.iter().map(|path| (*path).to_owned()).collect();
     part
 }
@@ -38,7 +41,7 @@ fn expect(list: &[(&str, &[&str])]) -> BTreeMap<String, Vec<String>> {
 
 fn root_crate() -> PartFact {
     with(
-        part("crate:a", Kind::Crate, "Cargo.toml"),
+        part("crate:a", &CRATE, "Cargo.toml"),
         Some("."),
         &["Cargo.toml", "src/lib.rs"],
     )
@@ -79,7 +82,7 @@ fn the_files_that_are_never_owned() {
 #[test]
 fn a_file_in_the_module_folder_of_a_module_is_not_skipped() {
     let mut target = with(
-        part("module:a::target", Kind::Module, "src/target.rs"),
+        part("module:a::target", &MODULE, "src/target.rs"),
         Some("src/target"),
         &["src/target.rs"],
     );
@@ -107,7 +110,7 @@ fn a_file_in_the_module_folder_of_a_module_is_not_skipped() {
 #[test]
 fn when_two_parts_claim_a_file_the_first_stable_name_owns_it() {
     let b = with(
-        part("crate:b", Kind::Crate, "Cargo.toml"),
+        part("crate:b", &CRATE, "Cargo.toml"),
         None,
         &["src/lib.rs", "src/b.rs"],
     );
@@ -124,7 +127,7 @@ fn when_two_parts_claim_a_file_the_first_stable_name_owns_it() {
 #[test]
 fn an_own_file_that_is_never_owned_is_not_claimed() {
     let a = with(
-        part("crate:a", Kind::Crate, "Cargo.toml"),
+        part("crate:a", &CRATE, "Cargo.toml"),
         None,
         &["Cargo.toml", "build.rs"],
     );
@@ -137,7 +140,7 @@ fn an_own_file_that_is_never_owned_is_not_claimed() {
 #[test]
 fn another_file_belongs_to_the_part_with_the_deepest_folder() {
     let nested = with(
-        part("crate:b", Kind::Crate, "crates/b/Cargo.toml"),
+        part("crate:b", &CRATE, "crates/b/Cargo.toml"),
         Some("crates/b"),
         &["crates/b/Cargo.toml"],
     );
@@ -168,18 +171,10 @@ fn another_file_belongs_to_the_part_with_the_deepest_folder() {
 
 #[test]
 fn on_the_same_folder_go_package_then_module_then_crate_then_go_module() {
-    let go_module = with(
-        part("go-module:.", Kind::GoModule, "go.mod"),
-        Some("."),
-        &[],
-    );
-    let package = with(
-        part("go-package:.", Kind::GoPackage, "main.go"),
-        Some("."),
-        &[],
-    );
-    let crate_part = with(part("crate:a", Kind::Crate, "Cargo.toml"), Some("."), &[]);
-    let module = with(part("module:a::m", Kind::Module, "m.rs"), Some("."), &[]);
+    let go_module = with(part("go-module:.", &GO_MODULE, "go.mod"), Some("."), &[]);
+    let package = with(part("go-package:.", &GO_PACKAGE, "main.go"), Some("."), &[]);
+    let crate_part = with(part("crate:a", &CRATE, "Cargo.toml"), Some("."), &[]);
+    let module = with(part("module:a::m", &MODULE, "m.rs"), Some("."), &[]);
     let files = ["x.txt"];
     let all = [
         go_module.clone(),
@@ -209,8 +204,8 @@ fn on_the_same_folder_go_package_then_module_then_crate_then_go_module() {
 
 #[test]
 fn on_the_same_folder_and_kind_the_first_stable_name() {
-    let b = with(part("crate:b", Kind::Crate, "Cargo.toml"), Some("x"), &[]);
-    let a = with(part("crate:a", Kind::Crate, "Cargo.toml"), Some("x"), &[]);
+    let b = with(part("crate:b", &CRATE, "Cargo.toml"), Some("x"), &[]);
+    let a = with(part("crate:a", &CRATE, "Cargo.toml"), Some("x"), &[]);
     assert_eq!(
         owners(&["x/y.txt"], &[b, a], &[]),
         expect(&[("crate:a", &["x/y.txt"])])
@@ -220,11 +215,11 @@ fn on_the_same_folder_and_kind_the_first_stable_name() {
 #[test]
 fn a_file_with_no_candidate_belongs_to_no_part() {
     let nested = with(
-        part("crate:b", Kind::Crate, "crates/b/Cargo.toml"),
+        part("crate:b", &CRATE, "crates/b/Cargo.toml"),
         Some("crates/b"),
         &["crates/b/Cargo.toml"],
     );
-    let store = with(part("d1:db", Kind::D1, "wrangler.toml"), None, &[]);
+    let store = with(part("d1:db", &D1, "wrangler.toml"), None, &[]);
     let found = owners(
         &["crates/b/Cargo.toml", "other/x.rs", "wrangler.toml"],
         &[nested, store],
@@ -236,7 +231,7 @@ fn a_file_with_no_candidate_belongs_to_no_part() {
 #[test]
 fn each_part_gets_a_list_also_when_it_is_empty() {
     let files = vec!["Cargo.toml".to_owned()];
-    let store = part("d1:db", Kind::D1, "wrangler.toml");
+    let store = part("d1:db", &D1, "wrangler.toml");
     let a = root_crate();
     let found = owned_files(&files, &[&a, &store], &HashSet::new());
     assert_eq!(found.len(), 2);
@@ -246,17 +241,13 @@ fn each_part_gets_a_list_also_when_it_is_empty() {
 #[test]
 fn a_skipped_folder_below_the_deepest_module_folder_is_skipped() {
     let mut routes = with(
-        part("module:a::routes", Kind::Module, "src/routes.rs"),
+        part("module:a::routes", &MODULE, "src/routes.rs"),
         Some("src/routes"),
         &["src/routes.rs"],
     );
     routes.parent = Some(crate::tests::name("crate:a"));
     let mut target = with(
-        part(
-            "module:a::routes::target",
-            Kind::Module,
-            "src/routes/target.rs",
-        ),
+        part("module:a::routes::target", &MODULE, "src/routes/target.rs"),
         Some("src/routes/target"),
         &["src/routes/target.rs"],
     );

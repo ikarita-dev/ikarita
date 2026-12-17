@@ -1,29 +1,29 @@
 //! The join by a shared name (07e), with facts made in the test.
 
 use ikarita_model::{
-    FactKind, Facts, Kind, NotLookedFor, PartFact, PartSharedName, Place, ReaderId, SharedName,
+    FactKind, Facts, NotLookedFor, PartFact, PartKind, PartSharedName, Place, ReaderId, SharedName,
     SharedNameType, StoreKind, UsesFact, UsesTarget,
 };
 
 use super::{NO_DATA_STORE, joined_uses};
 use crate::run::ReaderFacts;
+use crate::tests::kinds::{CRATE, D1, KV, MODULE};
 use crate::tests::{folder, name, part};
 
-fn code_part(stable: &str, kind: Kind, own: &str, parent: Option<&str>) -> PartFact {
+fn code_part(stable: &str, kind: &PartKind, own: &str, parent: Option<&str>) -> PartFact {
     let mut made = part(stable, kind, &format!("{own}/Cargo.toml"));
     made.folder = Some(folder(own));
     made.parent = parent.map(name);
     made
 }
 
-fn store(stable: &str, kind: Kind, shared: &[(&str, &str, u32)]) -> PartFact {
+fn store(stable: &str, kind: &PartKind, shared: &[(&str, &str, u32)]) -> PartFact {
     let mut made = part(stable, kind, shared[0].1);
-    let store_kind = kind.store_kind().expect("a data store");
     made.shared_names = shared
         .iter()
         .map(|(binding, path, line)| PartSharedName {
             name_type: SharedNameType::Binding,
-            kind: store_kind,
+            kind: kind.into(),
             name: (*binding).to_owned(),
             place: Place::line(path, *line),
         })
@@ -45,7 +45,7 @@ fn binding(from: &str, kind: StoreKind, binding: &str, path: &str) -> UsesFact {
         from: name(from),
         target: UsesTarget::Shared(SharedName {
             name_type: SharedNameType::Binding,
-            kind,
+            kind: kind.into(),
             name: binding.to_owned(),
         }),
         fact: FactKind::Binding,
@@ -86,17 +86,17 @@ fn join(rust: Facts, wrangler: Facts) -> (Vec<String>, Vec<NotLookedFor>) {
 fn mixed() -> (Facts, Facts) {
     let rust = Facts {
         parts: vec![
-            code_part("crate:a", Kind::Crate, "workers/a", None),
-            code_part("crate:b", Kind::Crate, "workers/b", None),
-            code_part("crate:shared-a", Kind::Crate, "crates/shared-a", None),
+            code_part("crate:a", &CRATE, "workers/a", None),
+            code_part("crate:b", &CRATE, "workers/b", None),
+            code_part("crate:shared-a", &CRATE, "crates/shared-a", None),
             code_part(
                 "module:shared-a::db",
-                Kind::Module,
+                &MODULE,
                 "crates/shared-a/src/db",
                 Some("crate:shared-a"),
             ),
-            code_part("crate:shared-both", Kind::Crate, "crates/shared-both", None),
-            code_part("crate:lonely", Kind::Crate, "crates/lonely", None),
+            code_part("crate:shared-both", &CRATE, "crates/shared-both", None),
+            code_part("crate:lonely", &CRATE, "crates/lonely", None),
         ],
         uses: vec![
             dependency("crate:a", "crate:shared-a"),
@@ -134,8 +134,8 @@ fn mixed() -> (Facts, Facts) {
     };
     let wrangler = Facts {
         parts: vec![
-            store("d1:db-a", Kind::D1, &[("DB", "workers/a/wrangler.toml", 5)]),
-            store("d1:db-b", Kind::D1, &[("DB", "workers/b/wrangler.toml", 5)]),
+            store("d1:db-a", &D1, &[("DB", "workers/a/wrangler.toml", 5)]),
+            store("d1:db-b", &D1, &[("DB", "workers/b/wrangler.toml", 5)]),
         ],
         ..Facts::default()
     };
@@ -172,7 +172,7 @@ fn two_candidates_of_one_folder_give_two_relations_and_one_part_gives_one() {
     // wrangler-env-cross: the top level of A binds `DB` to `d1:db-a`, and
     // its environment to `d1:db-b`, which Worker B declares.
     let rust = Facts {
-        parts: vec![code_part("crate:a", Kind::Crate, "workers/a", None)],
+        parts: vec![code_part("crate:a", &CRATE, "workers/a", None)],
         uses: vec![binding(
             "crate:a",
             StoreKind::D1,
@@ -185,7 +185,7 @@ fn two_candidates_of_one_folder_give_two_relations_and_one_part_gives_one() {
         parts: vec![
             store(
                 "d1:db-a",
-                Kind::D1,
+                &D1,
                 &[
                     ("DB", "workers/a/wrangler.toml", 3),
                     ("DB", "workers/a/wrangler.toml", 9),
@@ -193,7 +193,7 @@ fn two_candidates_of_one_folder_give_two_relations_and_one_part_gives_one() {
             ),
             store(
                 "d1:db-b",
-                Kind::D1,
+                &D1,
                 &[
                     ("DB", "workers/a/wrangler.toml", 12),
                     ("DB", "workers/b/wrangler.toml", 3),
@@ -217,8 +217,8 @@ fn two_candidates_of_one_folder_give_two_relations_and_one_part_gives_one() {
 fn the_deepest_wrangler_folder_at_or_above_the_crate_wins() {
     let rust = Facts {
         parts: vec![
-            code_part("crate:inner", Kind::Crate, "apps/web/inner", None),
-            code_part("crate:apps-webx", Kind::Crate, "apps/webx", None),
+            code_part("crate:inner", &CRATE, "apps/web/inner", None),
+            code_part("crate:apps-webx", &CRATE, "apps/webx", None),
         ],
         uses: vec![
             binding(
@@ -238,10 +238,10 @@ fn the_deepest_wrangler_folder_at_or_above_the_crate_wins() {
     };
     let wrangler = Facts {
         parts: vec![
-            store("kv:CACHE@.", Kind::Kv, &[("CACHE", "wrangler.toml", 1)]),
+            store("kv:CACHE@.", &KV, &[("CACHE", "wrangler.toml", 1)]),
             store(
                 "kv:CACHE@apps/web",
-                Kind::Kv,
+                &KV,
                 &[("CACHE", "apps/web/wrangler.toml", 1)],
             ),
         ],
@@ -262,8 +262,8 @@ fn the_deepest_wrangler_folder_at_or_above_the_crate_wins() {
 fn a_cycle_of_cargo_dependencies_ends() {
     let rust = Facts {
         parts: vec![
-            code_part("crate:x", Kind::Crate, "x", None),
-            code_part("crate:y", Kind::Crate, "y", None),
+            code_part("crate:x", &CRATE, "x", None),
+            code_part("crate:y", &CRATE, "y", None),
         ],
         uses: vec![
             dependency("crate:x", "crate:y"),
@@ -273,7 +273,7 @@ fn a_cycle_of_cargo_dependencies_ends() {
         ..Facts::default()
     };
     let wrangler = Facts {
-        parts: vec![store("d1:db", Kind::D1, &[("DB", "y/wrangler.toml", 1)])],
+        parts: vec![store("d1:db", &D1, &[("DB", "y/wrangler.toml", 1)])],
         ..Facts::default()
     };
     assert_eq!(join(rust, wrangler).0, ["crate:x d1:db DB x/src/lib.rs"]);
@@ -281,21 +281,16 @@ fn a_cycle_of_cargo_dependencies_ends() {
 
 #[test]
 fn five_hundred_workers_that_use_one_library_join_one_time_for_each_name() {
-    let mut parts = vec![code_part("crate:lib", Kind::Crate, "crates/lib", None)];
+    let mut parts = vec![code_part("crate:lib", &CRATE, "crates/lib", None)];
     let mut uses = Vec::new();
     let mut stores = Vec::new();
     for n in 0..500 {
         let worker = format!("crate:w{n}");
-        parts.push(code_part(
-            &worker,
-            Kind::Crate,
-            &format!("workers/w{n}"),
-            None,
-        ));
+        parts.push(code_part(&worker, &CRATE, &format!("workers/w{n}"), None));
         uses.push(dependency(&worker, "crate:lib"));
         stores.push(store(
             &format!("d1:db-{n}"),
-            Kind::D1,
+            &D1,
             &[("DB", &format!("workers/w{n}/wrangler.toml"), 1)],
         ));
     }

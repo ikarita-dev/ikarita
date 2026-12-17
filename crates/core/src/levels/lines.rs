@@ -86,10 +86,10 @@ fn shown(ca: &[usize], cb: &[usize]) -> Vec<(Option<usize>, (usize, usize))> {
 pub(crate) fn boxes(index: &Index, open: Option<usize>, lines: &Lines) -> Vec<(usize, Band)> {
     let mut boxes: BTreeMap<usize, Band> = BTreeMap::new();
     for &at in index.inside(open) {
-        let band = if index.part(at).kind.is_data_store() {
-            Band::Store
-        } else {
+        let band = if index.part(at).role.is_code() {
             Band::Code
+        } else {
+            Band::Store
         };
         boxes.insert(at, band);
     }

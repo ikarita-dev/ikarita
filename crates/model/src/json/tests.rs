@@ -16,7 +16,7 @@ fn spec_example() -> &'static str {
 
 fn map_with_text(text: &str) -> Map {
     Map {
-        format: 1,
+        format: 2,
         parts: Vec::new(),
         relations: Vec::new(),
         not_looked_for: vec![NotLookedFor {
@@ -51,7 +51,7 @@ fn the_example_of_02e_is_read_back_and_written_again() {
 
 #[test]
 fn the_form_of_02c() {
-    let expected = "{\n  \"format\": 1,\n  \"parts\": [],\n  \"relations\": [],\n  \"notLookedFor\": [\n    {\n      \"text\": \"SQL tables\",\n      \"place\": null\n    }\n  ]\n}\n";
+    let expected = "{\n  \"format\": 2,\n  \"parts\": [],\n  \"relations\": [],\n  \"notLookedFor\": [\n    {\n      \"text\": \"SQL tables\",\n      \"place\": null\n    }\n  ]\n}\n";
     assert_eq!(map_with_text("SQL tables").to_json(), expected);
 }
 
@@ -132,8 +132,8 @@ fn a_missing_key_is_refused() {
 #[test]
 fn an_unknown_key_is_refused() {
     let json = spec_example().replacen(
-        "\"format\": 1,",
-        "\"format\": 1,\n  \"commit\": \"abc\",",
+        "\"format\": 2,",
+        "\"format\": 2,\n  \"commit\": \"abc\",",
         1,
     );
     assert!(matches!(Map::from_json(&json), Err(ReadError::Json(_))));
@@ -141,7 +141,7 @@ fn an_unknown_key_is_refused() {
 
 #[test]
 fn an_unknown_machine_value_is_refused() {
-    let json = spec_example().replacen("\"kind\": \"crate\"", "\"kind\": \"package\"", 1);
+    let json = spec_example().replacen("\"role\": \"app\"", "\"role\": \"package\"", 1);
     assert!(matches!(Map::from_json(&json), Err(ReadError::Json(_))));
 }
 
@@ -159,12 +159,12 @@ fn a_number_with_a_sign_or_a_fraction_is_refused() {
 
 #[test]
 fn a_format_that_is_not_known_is_refused_with_a_clear_message() {
-    let json = spec_example().replacen("\"format\": 1", "\"format\": 2", 1);
-    let error = Map::from_json(&json).expect_err("format 2 is not known");
-    assert_eq!(error, ReadError::UnknownFormat(2));
+    let json = spec_example().replacen("\"format\": 2", "\"format\": 1", 1);
+    let error = Map::from_json(&json).expect_err("format 1 is of an older version");
+    assert_eq!(error, ReadError::UnknownFormat(1));
     assert_eq!(
         error.to_string(),
-        "the map data has the format 2, and this version reads only the format 1"
+        "the map data has the format 1, and this version reads only the format 2"
     );
 }
 

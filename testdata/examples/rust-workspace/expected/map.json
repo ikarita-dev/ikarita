@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:shop-api",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-api",
       "parent": null,
       "outputs": [
@@ -42,6 +45,9 @@
     {
       "name": "crate:shop-core",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-core",
       "parent": null,
       "outputs": [
@@ -76,6 +82,9 @@
     {
       "name": "crate:shop-legacy",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-legacy",
       "parent": null,
       "outputs": [
@@ -110,6 +119,9 @@
     {
       "name": "crate:shop-store",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-store",
       "parent": null,
       "outputs": [
@@ -144,6 +156,9 @@
     {
       "name": "crate:shop-util",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-util",
       "parent": null,
       "outputs": [

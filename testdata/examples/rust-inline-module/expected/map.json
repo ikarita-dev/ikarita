@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:shop-admin",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "shop-admin",
       "parent": null,
       "outputs": [
@@ -38,6 +41,9 @@
     {
       "name": "module:shop-admin::admin",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "admin",
       "parent": "crate:shop-admin",
       "outputs": [],
@@ -60,6 +66,9 @@
     {
       "name": "module:shop-admin::admin::users",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "users",
       "parent": "module:shop-admin::admin",
       "outputs": [],
@@ -91,6 +100,9 @@
     {
       "name": "module:shop-admin::panel",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "panel",
       "parent": "crate:shop-admin",
       "outputs": [],
@@ -124,6 +136,9 @@
     {
       "name": "module:shop-admin::panel::widgets",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "widgets",
       "parent": "module:shop-admin::panel",
       "outputs": [],
@@ -146,6 +161,9 @@
     {
       "name": "module:shop-admin::store",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "store",
       "parent": "crate:shop-admin",
       "outputs": [],
@@ -177,6 +195,9 @@
     {
       "name": "module:shop-admin::store::cache",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "cache",
       "parent": "module:shop-admin::store",
       "outputs": [],
@@ -208,6 +229,9 @@
     {
       "name": "module:shop-admin::tools",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "tools",
       "parent": "crate:shop-admin",
       "outputs": [],
@@ -230,6 +254,9 @@
     {
       "name": "module:shop-admin::tools::helper",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "helper",
       "parent": "module:shop-admin::tools",
       "outputs": [],
@@ -261,6 +288,9 @@
     {
       "name": "module:shop-admin::type",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "type",
       "parent": "crate:shop-admin",
       "outputs": [],

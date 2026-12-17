@@ -13,6 +13,9 @@
     {
       "name": "crate:old-reports",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "old-reports",
       "parent": null,
       "outputs": [

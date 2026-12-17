@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::snapshot_map"
-description: "The map data in a snapshot (14a, \"The map data in the snapshot\"; D162): the map data of 02c, in its key order, without the keys that the page never reads: `span` and `files` of a part, `place` and `lastLine` of a text of a description, and `pattern` of an entry point and of a page."
+description: "The map data in a snapshot (14a, \"The map data in the snapshot\"; D162): the map data of 02c, in its key order, without the keys that the page never reads: `kind`, `span` and `files` of a part, `place` and `lastLine` of a text of a description, and `pattern` of an entry point and of a page."
 x-ikarita-format: "1"
 ---
 
@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > The map data in a snapshot (14a, "The map data in the snapshot"; D162):
 > the map data of 02c, in its key order, without the keys that the page
-> never reads: `span` and `files` of a part, `place` and `lastLine` of a
+> never reads: `kind`, `span` and `files` of a part, `place` and `lastLine` of a
 > text of a description, and `pattern` of an entry point and of a page.
 > `now` and the removed parts of the change data have this form.
 

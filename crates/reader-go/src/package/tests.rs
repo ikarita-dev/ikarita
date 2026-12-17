@@ -1,4 +1,4 @@
-use ikarita_model::{Folder, Kind, PartFact, Place, StableName, Text};
+use ikarita_model::{Folder, PartFact, Place, StableName, Text};
 
 use std::path::PathBuf;
 
@@ -57,7 +57,7 @@ fn module(folder: &str, path: &str) -> Module {
 fn package(module: &Module, short: &str, doc: Option<Text>) -> ReadPackage {
     let mut part = PartFact::new(
         StableName::from_text(&format!("go-package:{short}")),
-        Kind::GoPackage,
+        &crate::kinds::GO_PACKAGE,
         short,
         Place::file("x.go"),
     );

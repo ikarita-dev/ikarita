@@ -38,7 +38,7 @@ None.
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/setup/driver.rs:22`](../../../../../src/setup/driver.rs#L22)
 - [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/driver.rs:19`](../../../../../src/setup/driver.rs#L19)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Used by
 

@@ -1,9 +1,12 @@
 {
-  "format": 1,
+  "format": 2,
   "parts": [
     {
       "name": "crate:loops",
       "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
       "label": "loops",
       "parent": null,
       "outputs": [
@@ -38,6 +41,9 @@
     {
       "name": "module:loops::alpha",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "alpha",
       "parent": "crate:loops",
       "outputs": [],
@@ -69,6 +75,9 @@
     {
       "name": "module:loops::beta",
       "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
       "label": "beta",
       "parent": "crate:loops",
       "outputs": [],

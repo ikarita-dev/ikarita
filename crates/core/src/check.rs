@@ -5,7 +5,7 @@
 use std::collections::{HashMap, HashSet};
 
 use ikarita_model::{
-    FactKind, Facts, Kind, PartFact, Place, ReaderId, StableName, Tree, UsesFact, UsesTarget,
+    FactKind, Facts, PartFact, Place, ReaderId, Role, StableName, Tree, UsesFact, UsesTarget,
 };
 
 use crate::error::{CoreError, defect};
@@ -71,13 +71,6 @@ fn check_part(
     paths: &Paths,
 ) -> Result<(), CoreError> {
     let name = &part.name;
-    let kind = part.kind;
-    if kind.reader() != reader {
-        return Err(defect(
-            reader,
-            format!("the part {name} of the kind {kind}, which is not a kind of this reader"),
-        ));
-    }
     if let Some(parent) = &part.parent {
         match parts.get(parent) {
             None => {
@@ -86,43 +79,40 @@ fn check_part(
                     format!("the part {name} with the parent {parent}, which is not a part"),
                 ));
             }
-            Some(container) if !container.kind.can_contain(kind) => {
+            Some(container) if !container.role.can_contain(part.role) => {
                 return Err(defect(
                     reader,
                     format!(
-                        "the part {name} with the parent {parent}, a {} that cannot contain a {kind}",
-                        container.kind
+                        "the part {name} with the parent {parent}, of the role {} that cannot contain the role {}",
+                        container.role, part.role
                     ),
                 ));
             }
             Some(_) => {}
         }
     }
-    let inside_a_file = kind == Kind::Module && part.code.line.is_some();
+    let inside_a_file = part.role == Role::Inside && part.code.line.is_some();
     if part.span.is_some() && !inside_a_file {
         return Err(defect(
             reader,
-            format!("a span on the part {name}, which is not a module written inside a file"),
+            format!("a span on the part {name}, which is not a part written inside a file"),
         ));
     }
     for shared in &part.shared_names {
-        match kind.store_kind() {
-            None => {
-                return Err(defect(
-                    reader,
-                    format!("a shared name on the part {name}, which is not a data store"),
-                ));
-            }
-            Some(store) if store != shared.kind => {
-                return Err(defect(
-                    reader,
-                    format!(
-                        "a shared name of the kind {} on the part {name} of the kind {kind}",
-                        shared.kind
-                    ),
-                ));
-            }
-            Some(_) => {}
+        if part.role != Role::Data {
+            return Err(defect(
+                reader,
+                format!("a shared name on the part {name}, which is not a data store"),
+            ));
+        }
+        if shared.kind != part.kind {
+            return Err(defect(
+                reader,
+                format!(
+                    "a shared name of the kind {} on the part {name} of the kind {}",
+                    shared.kind, part.kind
+                ),
+            ));
         }
         paths.place(&shared.place, &|| format!("a shared name of {name}"))?;
     }
@@ -153,10 +143,8 @@ fn check_part_paths(part: &PartFact, paths: &Paths) -> Result<(), CoreError> {
     Ok(())
 }
 
-/// The `from` and `to` of a use are parts of the reader, and the reader
-/// can give its fact: `cargo-dependency`, `use-line` and `path` only the
-/// Rust reader, `go-import` only the Go reader, `binding` exactly with
-/// `toName`.
+/// The `from` and `to` of a use are parts of the reader, and the fact is
+/// `binding` exactly with `toName`.
 fn check_uses(
     reader: ReaderId,
     fact: &UsesFact,
@@ -178,21 +166,14 @@ fn check_uses(
         ));
     }
     let shared = matches!(fact.target, UsesTarget::Shared(_));
-    let allowed = match fact.fact {
-        FactKind::CargoDependency | FactKind::UseLine | FactKind::Path => {
-            reader == ReaderId::Rust && !shared
-        }
-        FactKind::GoImport => reader == ReaderId::Go && !shared,
-        FactKind::Binding => shared,
-    };
-    if allowed {
+    if shared == (fact.fact == FactKind::Binding) {
         Ok(())
     } else {
         let target = if shared { "toName" } else { "to" };
         Err(defect(
             reader,
             format!(
-                "a use from {from} with the fact {} and {target}, which this reader cannot give",
+                "a use from {from} with the fact {} and {target}, which no reader can give",
                 fact.fact
             ),
         ))

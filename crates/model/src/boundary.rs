@@ -12,11 +12,12 @@ use std::cmp::Ordering;
 use std::collections::HashMap;
 use std::path::PathBuf;
 
+use crate::kind::{Kind, PartKind};
 use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span, Text};
 use crate::parse::ParseServer;
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
-use crate::values::{FactKind, Kind, Output, ReaderId, SharedNameType, StoreKind};
+use crate::values::{FactKind, Form, Output, ReaderId, Role, SharedNameType};
 
 /// A reader: the code that reads one type of thing in a repository and
 /// gives facts to the core (03a, D74, D76). The core runs the readers at
@@ -24,6 +25,10 @@ use crate::values::{FactKind, Kind, Output, ReaderId, SharedNameType, StoreKind}
 pub trait Reader: Send + Sync {
     /// The identifier of the reader: `rust`, `go` or `wrangler`.
     fn id(&self) -> ReaderId;
+
+    /// Each kind of the parts that the reader gives, with its role, its form
+    /// and its word (02a, D204).
+    fn kinds(&self) -> &'static [PartKind];
 
     /// True when the list has a file that the reader reads. It gets only
     /// the list: it reads no file and runs no command.
@@ -69,6 +74,10 @@ pub struct Facts {
 pub struct PartFact {
     pub name: StableName,
     pub kind: Kind,
+    pub role: Role,
+    pub form: Form,
+    /// The word of the language (D32).
+    pub word: String,
     pub label: String,
     pub parent: Option<StableName>,
     pub outputs: Vec<Output>,
@@ -86,6 +95,10 @@ pub struct PartFact {
     pub own_files: Vec<String>,
     /// The folder of the part, or `None` for a part with no folder (02b).
     pub folder: Option<Folder>,
+    /// True when the code names the folder, for example by a `mod` line:
+    /// then the folder is read also when it has the name of a skipped
+    /// folder (03a).
+    pub folder_is_declared: bool,
     pub shared_names: Vec<PartSharedName>,
 }
 
@@ -113,7 +126,7 @@ pub enum UsesTarget {
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct SharedName {
     pub name_type: SharedNameType,
-    pub kind: StoreKind,
+    pub kind: Kind,
     pub name: String,
 }
 
@@ -121,7 +134,7 @@ pub struct SharedName {
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct PartSharedName {
     pub name_type: SharedNameType,
-    pub kind: StoreKind,
+    pub kind: Kind,
     pub name: String,
     pub place: Place,
 }
@@ -130,10 +143,13 @@ impl PartFact {
     /// A part with its name, kind, label and place in the code, and each
     /// other field null or empty.
     #[must_use]
-    pub fn new(name: StableName, kind: Kind, label: &str, code: Place) -> Self {
+    pub fn new(name: StableName, kind: &PartKind, label: &str, code: Place) -> Self {
         PartFact {
             name,
-            kind,
+            kind: Kind::from(kind),
+            role: kind.role,
+            form: kind.form,
+            word: kind.word.to_owned(),
             label: label.to_owned(),
             parent: None,
             outputs: Vec::new(),
@@ -147,6 +163,7 @@ impl PartFact {
             span: None,
             own_files: Vec::new(),
             folder: None,
+            folder_is_declared: false,
             shared_names: Vec::new(),
         }
     }
@@ -236,11 +253,10 @@ impl PartialOrd for UsesTarget {
     }
 }
 
-/// By type, kind and name: a machine value in the order of its table in
-/// the spec, a text in byte order.
+/// By type, then by kind and name in byte order.
 impl Ord for SharedName {
     fn cmp(&self, other: &Self) -> Ordering {
-        (self.name_type, self.kind, &self.name).cmp(&(other.name_type, other.kind, &other.name))
+        (self.name_type, &self.kind, &self.name).cmp(&(other.name_type, &other.kind, &other.name))
     }
 }
 
@@ -269,12 +285,11 @@ impl PartialOrd for UsesFact {
     }
 }
 
-/// The order of `sharedNames` (03a): by kind (in the order of its table
-/// in the spec), name, place path and place line; the type decides last.
+/// The order of `sharedNames` (03a): by kind, name, place path and place line; the type decides last.
 impl Ord for PartSharedName {
     fn cmp(&self, other: &Self) -> Ordering {
-        (self.kind, &self.name, &self.place, self.name_type).cmp(&(
-            other.kind,
+        (&self.kind, &self.name, &self.place, self.name_type).cmp(&(
+            &other.kind,
             &other.name,
             &other.place,
             other.name_type,
