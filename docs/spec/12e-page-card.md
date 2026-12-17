@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -44,7 +44,7 @@ the line `Removed since <short>.` (12px, `--quiet`, the last paragraph of
 that section), where `<short>` is the first 7 digits of the commit of the
 compared point
 ([The compared point](/spec/13a-compared-point.md)). "Uses" and "Used by"
-each show `None at this level.` The card has no "Open" button, no "Entry
+each show `None in this picture.` The card has no "Open" button, no "Entry
 points and pages", no "Not looked for here", and "Code" shows the place of `code` in the map of the
 compared point (the rule of `before`, below).
 
@@ -60,7 +60,7 @@ after it (600, background `--panel-3`, a 1 px border `--line`, padding 0
 
 ## The head of the card
 
-1. The sign of the role when it has one and the kind word (as on the box), then one chip for each output.
+1. The sign of the role when it has one and the kind word (as on the box), then one chip for each output that the kind word does not say (D242).
 2. The label: 700 18px, line height 1.3, letter spacing −0.02em, wrapped
    at any character. In the change view, the label of a removed part has a
    line through it.
@@ -212,7 +212,7 @@ The same five words are in
 
 After the rows, when the number of indirect parts is not 0:
 `Indirect: <n> more parts, through the parts above.` (`1 more part`)
-(D49). With no item: `None at this level.` in italic, `--quiet`.
+(D49). With no item: `None in this picture.` in italic, `--quiet`.
 
 ## Code
 

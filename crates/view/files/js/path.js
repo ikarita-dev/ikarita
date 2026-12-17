@@ -7,7 +7,7 @@ const TREE_KEY = '{{NAME}}.tree';
 // `keep()` removes the selection; `flash` when a new level came in.
 function showPath(node, data, parts, open, actions, flash) {
   if (open === null) {
-    node.replaceChildren(element('span', 'path-root', data.repository, { title: 'Level 1 of the repository' }));
+    node.replaceChildren(element('span', 'path-root', data.repository, { title: 'The top of the repository' }));
     return;
   }
   const chain = [];
@@ -17,11 +17,11 @@ function showPath(node, data, parts, open, actions, flash) {
     button.addEventListener('click', (event) => action(event.detail === 0));
     return button;
   };
-  node.replaceChildren(item(data.repository, 'Go to level 1', (keyboard) => actions.go(null, keyboard)));
+  node.replaceChildren(item(data.repository, 'Go to the top of the repository', (keyboard) => actions.go(null, keyboard)));
   for (const part of chain) {
     const content = [element('span', 'crumb-kind', part.word), ' ', part.label];
     const last = part.name === open;
-    const button = last ? item(content, null, actions.keep) : item(content, 'Go to this level', (keyboard) => actions.go(part.name, keyboard));
+    const button = last ? item(content, null, actions.keep) : item(content, `Go to ${part.label}`, (keyboard) => actions.go(part.name, keyboard));
     if (last) {
       button.className = flash ? 'crumb current flash' : 'crumb current';
       button.setAttribute('aria-current', 'location');
@@ -59,6 +59,6 @@ function startPartsButton(button, main, aside, changed) {
 
 function levelWords(data, parts, level, open) {
   const count = plural(level.data.facts.parts, 'part', 'parts');
-  if (open === null) return `Level 1 of ${data.repository}, ${count}`;
+  if (open === null) return `${data.repository}, ${count}`;
   return `${parts.get(open).word} ${parts.get(open).label}, ${count} inside`;
 }

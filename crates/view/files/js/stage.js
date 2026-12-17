@@ -9,7 +9,7 @@ function showTitle(node, data, level) {
   const count = level.data.facts.parts;
   append(node, [
     element('span', 'repository', data.repository),
-    element('span', 'level', `level 1 · ${plural(count, 'part', 'parts')}`),
+    element('span', 'count-of-parts', `· ${plural(count, 'part', 'parts')}`),
   ]);
 }
 

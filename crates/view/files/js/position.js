@@ -59,7 +59,7 @@ function resolvePosition(found, map) {
   else if (name !== undefined && map.isRemoved(name)) {
     ({ open } = map.removedPlace(name));
     if (view === 'change') sel = map.removedPlace(name).box;
-    else notices.push(`The position names a part that was removed: ${name}. The page shows the level that contained it.`);
+    else notices.push(`The position names a part that was removed: ${name}. The page shows the place that contained it.`);
   } else if (name !== undefined && !map.isPart(name)) {
     notices.push(`${absent(found.open)} The page shows home.`);
     return { position: { view: 'structure', open: map.homeOpen, sel: null }, notices };
@@ -76,7 +76,7 @@ function resolvePosition(found, map) {
       open = map.isRemoved(chosen) ? map.removedPlace(chosen).open : map.levelOf(chosen);
     }
     if (map.onLevel(open, chosen, view)) sel = chosen;
-    else notices.push(`The position names a part that is not on this level: ${chosen}.`);
+    else notices.push(`The position names a part that is not in this picture: ${chosen}.`);
   }
   return { position: { view, open, sel }, notices };
 }

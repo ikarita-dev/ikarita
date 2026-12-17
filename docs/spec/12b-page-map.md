@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:49:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -72,9 +72,9 @@ the box: each line has its rule for a long text.
 
 | Line | Content | Look | Long text |
 | --- | --- | --- | --- |
-| 1 | the word of the mark when the box has one ([The views](/spec/12c-page-views.md)), the kind word, then one chip for each output | 14 px high; gap 6 px. The kind word: 600 9.5px, capitals, letter spacing 0.03em, `--quiet` (`--soft` on a box with a mark). An output chip: 600 10px, line height 12px, padding 0 5px, 1 px border `--line-bright`, `--soft`, not in capitals | cut at the end of the box; on a box with a mark, the kind word and a chip show only when they fit whole |
+| 1 | the word of the mark when the box has one ([The views](/spec/12c-page-views.md)), the kind word, then one chip for each output that the kind word does not say (D242) | 14 px high; gap 6 px. The kind word: 600 9.5px, capitals, letter spacing 0.03em, `--quiet` (`--soft` on a box with a mark). An output chip: 600 10px, line height 12px, padding 0 5px, 1 px border `--line-bright`, `--soft`, not in capitals | cut at the end of the box; on a box with a mark, the kind word and a chip show only when they fit whole |
 | 2 | the label | 600 13.5px, line height 1.4, letter spacing −0.02em, margin 1 px at the top | one line, cut with `…` |
-| 3 | the description (a code part) or the facts (a data store) | 11px, line height 1.3, `--soft`, margin 1 px at the top | two lines at most, cut with `…` at the end of the second |
+| 3 | the description (a code part) or the facts (a data store) | 11px, line height 1.3, `--soft`, margin 1 px at the top | two lines at most, cut with `…` at the end of the second; a word longer than a line breaks |
 | 4 | the badges, then the count of the parts inside | at the bottom of the box, 17 px high; only for a code part | the badges are cut at the right; the count is never cut |
 
 - The kind word is `word` of the part in the map data (D204, D214). An outside
@@ -83,6 +83,12 @@ the box: each line has its rule for a long text.
   [The parts](/spec/02a-parts.md): `crate`, `module`, `Go module`,
   `Go package`, `D1 database`, `R2 bucket`, `KV namespace`, `queue`,
   `Durable Object`; `library`, `binary`, `Worker`, `desktop app`.
+- **No double word (D242).** An output has no chip when the kind word
+  contains its word, in any case: `Vite website` with `website`, `Worker`,
+  `library`. `binary` has no chip either when the kind word contains
+  `program`. `Next.js app` keeps the chip `website`, and `crate` each of
+  its chips. The card has the same rule; the committed map and the map data
+  keep each output.
 - Line 3 of a code part is `summary` of its description
   ([The content of a part](/spec/02b-part-content.md)): for a crate, the
   `description` of `Cargo.toml` when it has one, else the first sentence
@@ -105,11 +111,21 @@ the box: each line has its rule for a long text.
   `<n> inside ›`, where n is the number of `parts` of its level
   ([The core: levels](/spec/07b-core-levels.md)). The button: 600 10px,
   line height 15 px, padding 0 5 px 0 7 px, 1 px border `--line-bright`,
-  background `--box`, `--soft`; the sign `›` is 13px. Under the pointer:
+  background `--box`, text `--accent-fill` (the green `#22c55e` in ink,
+  `--accent-strong` in paper, D211), at least 4.5 to 1 in each view; the
+  sign `›` is 13px. Under the pointer:
   background `--text`, border `--text`, text `--bg`. Its tooltip is
   `Open: show the parts inside`. A click opens the part; it does not
   select the box. It is not a stop of Tab ([The position and the
   keys](/spec/12f-page-position-keys.md)).
+- **A click goes through a folder that is alone (D243).** When the only box
+  of the bands `code` and `store` that the view shows inside a part is a
+  folder (its word is `folder`), the click opens the content of that folder,
+  and so on down to the first part with more. A double click, the button
+  `Open` of the card, and Enter or a double click in the tree do the same.
+  The position, the tree and the path name the part that shows, with each
+  step in the path; `n` stays the number of parts directly inside. Escape:
+  see [The position and the keys](/spec/12f-page-position-keys.md).
 - A part of now can have a level only because of the map of the compared
   point: each part inside it is removed. In the structure view and the
   impact view, n counts only the parts of now inside it; with n = 0 the
