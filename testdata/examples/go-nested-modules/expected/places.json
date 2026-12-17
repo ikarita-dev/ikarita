@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 582,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -49,7 +49,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -59,14 +59,14 @@
     {
       "open": "go-module:.",
       "width": 495,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 434.8,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -102,7 +102,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 145.4,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -113,7 +113,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 145.4,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -123,10 +123,10 @@
           "from": "go-package:.",
           "to": "go-package:internal/soil",
           "removed": false,
-          "path": "M247.4 326L247.4 373",
+          "path": "M247.4 298L247.4 345",
           "arrow": {
             "x": 247.4,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -135,14 +135,14 @@
     {
       "open": "go-module:tools/planner",
       "width": 459,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 398.8,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -178,7 +178,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 127.4,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -189,7 +189,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 127.4,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -199,10 +199,10 @@
           "from": "go-package:tools/planner",
           "to": "go-package:tools/planner/layout",
           "removed": false,
-          "path": "M229.4 326L229.4 373",
+          "path": "M229.4 298L229.4 345",
           "arrow": {
             "x": 229.4,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }

@@ -2,15 +2,15 @@
   "now": [
     {
       "open": null,
-      "width": 1534,
-      "height": 506,
-      "rowCount": 4,
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1474,
-        "height": 370,
-        "heightNow": 370
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
@@ -23,13 +23,13 @@
         {
           "name": null,
           "text": "places-wide-rank",
-          "x": 692.6,
+          "x": 335.6,
           "y": 30,
           "width": 148.8,
           "height": 34
         }
       ],
-      "contains": "M767 64C767 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "contains": "M410 64C410 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
         {
           "part": "crate:sheet-a",
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -49,7 +49,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -60,7 +60,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 546,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -69,9 +69,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 784,
-          "y": 230,
+          "row": 3,
+          "x": 70,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -80,9 +80,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 1022,
-          "y": 230,
+          "row": 3,
+          "x": 308,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -91,9 +91,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 1260,
-          "y": 230,
+          "row": 3,
+          "x": 546,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -102,9 +102,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 380,
+          "row": 4,
+          "x": 189,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -113,9 +113,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 784,
-          "y": 380,
+          "row": 4,
+          "x": 427,
+          "y": 502,
           "width": 204,
           "height": 96
         }

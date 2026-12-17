@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 423,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 362.8,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 109.4,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -48,14 +48,14 @@
     {
       "open": "go-module:.",
       "width": 582,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -91,7 +91,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -102,7 +102,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -113,7 +113,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 189,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -123,10 +123,10 @@
           "from": "go-package:animals",
           "to": "go-package:food",
           "removed": false,
-          "path": "M172 326C172 349.5 291 349.5 291 373",
+          "path": "M172 298C172 321.5 291 321.5 291 345",
           "arrow": {
             "x": 291,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }

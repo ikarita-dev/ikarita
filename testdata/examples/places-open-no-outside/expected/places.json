@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 438,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 377.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 116.6,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -48,14 +48,14 @@
     {
       "open": "crate:garden",
       "width": 582,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -91,7 +91,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 189,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -102,7 +102,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 70,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -113,7 +113,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 308,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -123,10 +123,10 @@
           "from": "module:garden::beds",
           "to": "module:garden::seeds",
           "removed": false,
-          "path": "M329.8 326C329.8 349.5 410 349.5 410 373",
+          "path": "M329.8 298C329.8 321.5 410 321.5 410 345",
           "arrow": {
             "x": 410,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -134,10 +134,10 @@
           "from": "module:garden::beds",
           "to": "module:garden::water",
           "removed": false,
-          "path": "M252.2 326C252.2 349.5 172 349.5 172 373",
+          "path": "M252.2 298C252.2 321.5 172 321.5 172 345",
           "arrow": {
             "x": 172,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -145,10 +145,10 @@
           "from": "module:garden::water",
           "to": "module:garden::seeds",
           "removed": false,
-          "path": "M274 428L301 428",
+          "path": "M274 400L301 400",
           "arrow": {
             "x": 308,
-            "y": 428,
+            "y": 400,
             "direction": "right"
           }
         }

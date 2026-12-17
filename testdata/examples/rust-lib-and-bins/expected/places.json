@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 402,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 341.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 98.6,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -47,15 +47,15 @@
     },
     {
       "open": "crate:shop-cli",
-      "width": 1296,
-      "height": 356,
-      "rowCount": 3,
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1236,
-        "height": 220,
-        "heightNow": 220
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "rust-lib-and-bins",
-          "x": 500.5,
+          "x": 262.5,
           "y": 30,
           "width": 156.6,
           "height": 34
@@ -76,13 +76,13 @@
         {
           "name": "crate:shop-cli",
           "text": "shop-cli",
-          "x": 691.1,
+          "x": 453.1,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M743.3 64C743.3 95 144 95 144 126L144 142L144 148",
+      "contains": "M505.3 64C505.3 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
           "part": "module:shop-cli::args",
@@ -91,7 +91,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -102,7 +102,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -113,7 +113,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 546,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -122,9 +122,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 784,
-          "y": 230,
+          "row": 3,
+          "x": 189,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -133,9 +133,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 1022,
-          "y": 230,
+          "row": 3,
+          "x": 427,
+          "y": 352,
           "width": 204,
           "height": 96
         }

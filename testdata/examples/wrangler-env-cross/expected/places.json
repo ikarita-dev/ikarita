@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 820,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 760,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -49,7 +49,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 70,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -60,7 +60,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 308,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -71,7 +71,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 546,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -81,10 +81,10 @@
           "from": "crate:worker-a",
           "to": "d1:db-a",
           "removed": false,
-          "path": "M358.3 326C358.3 349.5 172 349.5 172 373",
+          "path": "M358.3 298C358.3 321.5 172 321.5 172 345",
           "arrow": {
             "x": 172,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -92,10 +92,10 @@
           "from": "crate:worker-a",
           "to": "d1:db-b",
           "removed": false,
-          "path": "M410 326L410 373",
+          "path": "M410 298L410 345",
           "arrow": {
             "x": 410,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -103,10 +103,10 @@
           "from": "crate:worker-a",
           "to": "queue:events",
           "removed": false,
-          "path": "M461.7 326C461.7 349.5 648 349.5 648 373",
+          "path": "M461.7 298C461.7 321.5 648 321.5 648 345",
           "arrow": {
             "x": 648,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }

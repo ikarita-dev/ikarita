@@ -23,7 +23,7 @@ impl PictureTexts<'_> {
         }];
         for (at, name) in chain.iter().enumerate() {
             let text = if is_folder(name) {
-                folder_label(chain, at).trim_end_matches('/').to_owned()
+                folder_label(chain, at)
             } else {
                 self.label(name).to_owned()
             };
@@ -58,6 +58,19 @@ impl PictureTexts<'_> {
                 format!("{} · {count} {parts}", self.repository)
             }
         }
+    }
+
+    /// The label of each outside box, by part.
+    pub(super) fn outside(&self, level: &Level) -> Vec<(StableName, String)> {
+        let mut labels: Vec<(StableName, String)> = level
+            .boxes
+            .iter()
+            .filter(|item| item.band.is_outside())
+            .map(|item| (item.part.clone(), self.label(&item.part).to_owned()))
+            .collect();
+        labels.sort();
+        labels.dedup_by(|a, b| a.0 == b.0);
+        labels
     }
 
     fn label<'n>(&'n self, name: &'n StableName) -> &'n str {

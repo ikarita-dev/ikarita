@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 582,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -49,7 +49,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -59,14 +59,14 @@
     {
       "open": "js-app:page",
       "width": 380,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 319.6,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -102,7 +102,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 87.8,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -112,14 +112,14 @@
     {
       "open": "js-app:workers/mail",
       "width": 430,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 370,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -155,7 +155,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 113,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -165,14 +165,14 @@
     {
       "open": "js-folder:page/src",
       "width": 452,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 73.4,
         "y": 134,
         "width": 305.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 87.4,
@@ -216,7 +216,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 124,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -226,14 +226,14 @@
     {
       "open": "js-folder:workers/mail/src",
       "width": 498,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 96.2,
         "y": 134,
         "width": 305.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 110.2,
@@ -277,7 +277,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 146.8,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }

@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 423,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 362.8,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 109.4,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -47,15 +47,15 @@
     },
     {
       "open": "go-module:.",
-      "width": 1058,
-      "height": 506,
-      "rowCount": 4,
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 998,
-        "height": 370,
-        "heightNow": 370
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "go-build-constraints",
-          "x": 326.9,
+          "x": 207.9,
           "y": 30,
           "width": 180,
           "height": 34
@@ -76,44 +76,33 @@
         {
           "name": "go-module:.",
           "text": "example.com/sensors",
-          "x": 540.9,
+          "x": 421.9,
           "y": 30,
           "width": 190.2,
           "height": 34
         }
       ],
-      "contains": "M636 64C636 95 198 95 198 126L198 142L198 148",
+      "contains": "M517 64C517 95 198 95 198 126L198 142L198 148",
       "boxes": [
-        {
-          "part": "go-package:clib",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 230,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "go-package:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 308,
-          "y": 230,
+          "x": 70,
+          "y": 202,
           "width": 204,
           "height": 96
         },
         {
-          "part": "go-package:probe",
+          "part": "go-package:clib",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 546,
-          "y": 230,
+          "x": 308,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -123,8 +112,19 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 784,
-          "y": 230,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:probe",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -133,9 +133,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 427,
-          "y": 380,
+          "row": 4,
+          "x": 308,
+          "y": 502,
           "width": 204,
           "height": 96
         }
@@ -145,10 +145,10 @@
           "from": "go-package:.",
           "to": "go-package:internal/units",
           "removed": false,
-          "path": "M410 326C410 349.5 490.2 349.5 490.2 373",
+          "path": "M172 298C172 321 291 321 291 344L291 456C291 475.5 371.2 475.5 371.2 495",
           "arrow": {
-            "x": 490.2,
-            "y": 380,
+            "x": 371.2,
+            "y": 502,
             "direction": "down"
           }
         },
@@ -156,10 +156,10 @@
           "from": "go-package:probe",
           "to": "go-package:internal/units",
           "removed": false,
-          "path": "M648 326C648 349.5 567.8 349.5 567.8 373",
+          "path": "M410 448C410 471.5 448.8 471.5 448.8 495",
           "arrow": {
-            "x": 567.8,
-            "y": 380,
+            "x": 448.8,
+            "y": 502,
             "direction": "down"
           }
         }

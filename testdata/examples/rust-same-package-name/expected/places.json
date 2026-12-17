@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 820,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 760,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -49,7 +49,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -60,7 +60,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 546,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -70,14 +70,14 @@
     {
       "open": "crate:xtask@tools/release",
       "width": 373,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 312.4,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -113,7 +113,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 84.2,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -123,14 +123,14 @@
     {
       "open": "crate:xtask@xtask",
       "width": 373,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 312.4,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -166,7 +166,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 84.2,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }

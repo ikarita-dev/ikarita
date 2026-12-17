@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 351,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 290.8,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 73.4,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -48,14 +48,14 @@
     {
       "open": "js-app:web",
       "width": 409,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 348.4,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -91,7 +91,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 102.2,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -101,14 +101,14 @@
     {
       "open": "js-folder:web/src",
       "width": 389,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 41.6,
         "y": 134,
         "width": 305.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 55.6,
@@ -152,7 +152,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 92.2,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -162,14 +162,14 @@
     {
       "open": "js-folder:web/src/app",
       "width": 582,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -221,7 +221,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 189,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -232,7 +232,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 70,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -243,7 +243,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 308,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -253,10 +253,10 @@
           "from": "js-file:web/src/app/index.ts",
           "to": "js-file:web/src/app/cart.ts",
           "removed": false,
-          "path": "M274 428L301 428",
+          "path": "M274 400L301 400",
           "arrow": {
             "x": 308,
-            "y": 428,
+            "y": 400,
             "direction": "right"
           }
         },
@@ -264,10 +264,10 @@
           "from": "js-folder:web/src/app/[slug]",
           "to": "js-file:web/src/app/index.ts",
           "removed": false,
-          "path": "M291 326C291 349.5 172 349.5 172 373",
+          "path": "M291 298C291 321.5 172 321.5 172 345",
           "arrow": {
             "x": 172,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -276,14 +276,14 @@
     {
       "open": "js-folder:web/src/app/[slug]",
       "width": 618,
-      "height": 508,
+      "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 145.2,
         "y": 134,
         "width": 326.8,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 159.2,
@@ -343,7 +343,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 206.6,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -354,7 +354,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 222.6,
-          "y": 424,
+          "y": 396,
           "width": 172,
           "height": 54
         }
@@ -364,10 +364,10 @@
           "from": "js-file:web/src/app/[slug]/page.tsx",
           "to": "js-file:web/src/app/index.ts",
           "removed": false,
-          "path": "M308.6 326L308.6 346L308.6 362L308.6 417",
+          "path": "M308.6 298L308.6 318L308.6 334L308.6 389",
           "arrow": {
             "x": 308.6,
-            "y": 424,
+            "y": 396,
             "direction": "down"
           }
         }

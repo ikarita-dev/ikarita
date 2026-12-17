@@ -156,12 +156,12 @@ test('a chip shows only an output that the word does not say', async ({ page }) 
 
 test('a path box above the open part goes to its picture, and the last path box is the open part (20b)', async ({ page }) => {
   await open(page, pages().shop, 'open=module:shop-api::routes');
-  await expect(page.locator('#map .path-box .label')).toHaveText(['repo', 'crates', 'shop-api', 'routes']);
+  await expect(page.locator('#map .path-box .label')).toHaveText(['repo', 'crates/', 'shop-api', 'routes']);
   await expect(page.locator('#map .path-box.open-part')).toHaveAttribute('data-part', 'module:shop-api::routes');
   await expect(page.locator('#map .path-box.crumb')).toHaveCount(3);
   await expect(page.locator('#map .frame-head')).toHaveText('module routes · 3 inside');
   await expect(page.locator('#map path.contains')).toHaveCount(4);
-  expect(await page.title()).toBe(`${NAME} — repo › crates › shop-api › routes`);
+  expect(await page.title()).toBe(`${NAME} — repo › crates/ › shop-api › routes`);
   await page.locator('#map .path-box.crumb').nth(2).click();
   expect(await shown(page)).toMatchObject({ open: 'crate:shop-api', sel: null });
   await page.locator('#map .path-box.open-part').click();
@@ -169,7 +169,7 @@ test('a path box above the open part goes to its picture, and the last path box 
   await page.locator('#map .path-box.crumb').nth(1).click();
   expect(await shown(page)).toMatchObject({ open: 'dir:crates', sel: null });
   await expect(page.locator('#map .frame-head')).toHaveText('crates/ · 6 inside');
-  expect(await page.title()).toBe(`${NAME} — repo › crates`);
+  expect(await page.title()).toBe(`${NAME} — repo › crates/`);
   await page.locator('#map .path-box.crumb').first().click();
   expect(await shown(page)).toMatchObject({ open: null, sel: null });
 });

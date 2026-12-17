@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 366,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 305.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 80.6,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -48,14 +48,14 @@
     {
       "open": "crate:loops",
       "width": 373,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 312.4,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -91,7 +91,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 84.2,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -102,7 +102,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 84.2,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -112,10 +112,10 @@
           "from": "module:loops::alpha",
           "to": "module:loops::beta",
           "removed": false,
-          "path": "M147.4 326L147.4 373",
+          "path": "M147.4 298L147.4 345",
           "arrow": {
             "x": 147.4,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -123,10 +123,10 @@
           "from": "module:loops::beta",
           "to": "module:loops::alpha",
           "removed": false,
-          "path": "M225 333L225 380",
+          "path": "M225 305L225 352",
           "arrow": {
             "x": 225,
-            "y": 326,
+            "y": 298,
             "direction": "up"
           }
         }

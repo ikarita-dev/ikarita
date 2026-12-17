@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 582,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -49,7 +49,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -60,7 +60,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 189,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -70,10 +70,10 @@
           "from": "js-app:apps/web",
           "to": "js-app:packages/money",
           "removed": false,
-          "path": "M172 326C172 349.5 252.2 349.5 252.2 373",
+          "path": "M172 298C172 321.5 252.2 321.5 252.2 345",
           "arrow": {
             "x": 252.2,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -81,10 +81,10 @@
           "from": "js-app:tools/report",
           "to": "js-app:packages/money",
           "removed": false,
-          "path": "M410 326C410 349.5 329.8 349.5 329.8 373",
+          "path": "M410 298C410 321.5 329.8 321.5 329.8 345",
           "arrow": {
             "x": 329.8,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -93,14 +93,14 @@
     {
       "open": "js-app:apps/web",
       "width": 445,
-      "height": 508,
+      "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 384.4,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -136,7 +136,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 120.2,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -147,7 +147,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 136.2,
-          "y": 424,
+          "y": 396,
           "width": 172,
           "height": 54
         }
@@ -157,10 +157,10 @@
           "from": "js-folder:apps/web/app",
           "to": "js-app:packages/money",
           "removed": false,
-          "path": "M222.2 326L222.2 346L222.2 362L222.2 417",
+          "path": "M222.2 298L222.2 318L222.2 334L222.2 389",
           "arrow": {
             "x": 222.2,
-            "y": 424,
+            "y": 396,
             "direction": "down"
           }
         }
@@ -169,14 +169,14 @@
     {
       "open": "js-app:packages/money",
       "width": 430,
-      "height": 464,
+      "height": 436,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 242,
         "width": 370,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -223,7 +223,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 113,
-          "y": 338,
+          "y": 310,
           "width": 204,
           "height": 96
         }
@@ -233,10 +233,10 @@
           "from": "js-app:apps/web",
           "to": "js-folder:packages/money/src",
           "removed": false,
-          "path": "M215 172C215 203 297 203 297 234L297 250L297 248L297 292C297 311.5 215 311.5 215 331",
+          "path": "M215 172C215 203 297 203 297 234L297 250L297 248L297 292C297 297.5 215 297.5 215 303",
           "arrow": {
             "x": 215,
-            "y": 338,
+            "y": 310,
             "direction": "down"
           }
         }
@@ -245,14 +245,14 @@
     {
       "open": "js-app:tools/report",
       "width": 452,
-      "height": 508,
+      "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 391.6,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -288,7 +288,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 123.8,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -299,7 +299,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 139.8,
-          "y": 424,
+          "y": 396,
           "width": 172,
           "height": 54
         }
@@ -309,10 +309,10 @@
           "from": "js-file:tools/report/main.mjs",
           "to": "js-app:packages/money",
           "removed": false,
-          "path": "M225.8 326L225.8 346L225.8 362L225.8 417",
+          "path": "M225.8 298L225.8 318L225.8 334L225.8 389",
           "arrow": {
             "x": 225.8,
-            "y": 424,
+            "y": 396,
             "direction": "down"
           }
         }
@@ -321,14 +321,14 @@
     {
       "open": "js-folder:apps/web/app",
       "width": 412,
-      "height": 508,
+      "height": 480,
       "rowCount": 4,
       "frame": {
         "x": 53.3,
         "y": 134,
         "width": 305.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 67.3,
@@ -372,7 +372,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 103.9,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -383,7 +383,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 119.9,
-          "y": 424,
+          "y": 396,
           "width": 172,
           "height": 54
         }
@@ -393,10 +393,10 @@
           "from": "js-file:apps/web/app/page.tsx",
           "to": "js-app:packages/money",
           "removed": false,
-          "path": "M205.9 326L205.9 346L205.9 362L205.9 417",
+          "path": "M205.9 298L205.9 318L205.9 334L205.9 389",
           "arrow": {
             "x": 205.9,
-            "y": 424,
+            "y": 396,
             "direction": "down"
           }
         }
@@ -405,14 +405,14 @@
     {
       "open": "js-folder:packages/money/src",
       "width": 582,
-      "height": 464,
+      "height": 436,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 242,
         "width": 522,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -467,7 +467,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 70,
-          "y": 338,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -478,7 +478,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 308,
-          "y": 338,
+          "y": 310,
           "width": 204,
           "height": 96
         }
@@ -488,10 +488,10 @@
           "from": "js-app:apps/web",
           "to": "js-file:packages/money/src/index.ts",
           "removed": false,
-          "path": "M258.3 172C258.3 203 232.2 203 232.2 234L232.2 250L232.2 248L232.2 292C232.2 311.5 172 311.5 172 331",
+          "path": "M258.3 172C258.3 203 232.2 203 232.2 234L232.2 250L232.2 248L232.2 292C232.2 297.5 172 297.5 172 303",
           "arrow": {
             "x": 172,
-            "y": 338,
+            "y": 310,
             "direction": "down"
           }
         },
@@ -499,10 +499,10 @@
           "from": "js-app:apps/web",
           "to": "js-file:packages/money/src/types.ts",
           "removed": false,
-          "path": "M323.7 172C323.7 203 361.3 203 361.3 234L361.3 250L361.3 248L361.3 292C361.3 311.5 410 311.5 410 331",
+          "path": "M323.7 172C323.7 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
           "arrow": {
             "x": 410,
-            "y": 338,
+            "y": 310,
             "direction": "down"
           }
         }

@@ -2,15 +2,15 @@
   "now": [
     {
       "open": null,
-      "width": 1296,
-      "height": 506,
-      "rowCount": 4,
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1236,
-        "height": 370,
-        "heightNow": 370
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
@@ -23,13 +23,13 @@
         {
           "name": null,
           "text": "committed-map-names",
-          "x": 561.9,
+          "x": 323.9,
           "y": 30,
           "width": 172.2,
           "height": 34
         }
       ],
-      "contains": "M648 64C648 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "contains": "M410 64C410 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
         {
           "part": "crate:xtask@.",
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -49,7 +49,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -60,7 +60,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 546,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -69,9 +69,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 784,
-          "y": 230,
+          "row": 3,
+          "x": 189,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -80,9 +80,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 1022,
-          "y": 230,
+          "row": 3,
+          "x": 427,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -91,9 +91,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 380,
+          "row": 4,
+          "x": 70,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -102,9 +102,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 380,
+          "row": 4,
+          "x": 308,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -113,9 +113,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 784,
-          "y": 380,
+          "row": 4,
+          "x": 546,
+          "y": 502,
           "width": 204,
           "height": 96
         }
@@ -125,14 +125,14 @@
     {
       "open": "crate:shop-api",
       "width": 1534,
-      "height": 1106,
+      "height": 1078,
       "rowCount": 8,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 1474,
-        "height": 970,
-        "heightNow": 970
+        "height": 942,
+        "heightNow": 942
       },
       "head": {
         "x": 44,
@@ -145,29 +145,29 @@
         {
           "name": null,
           "text": "committed-map-names",
-          "x": 558.7,
+          "x": 555.4,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
           "name": "dir:crates",
-          "text": "crates",
-          "x": 764.9,
+          "text": "crates/",
+          "x": 761.6,
           "y": 30,
-          "width": 72,
+          "width": 78.6,
           "height": 34
         },
         {
           "name": "crate:shop-api",
           "text": "shop-api",
-          "x": 870.9,
+          "x": 874.2,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M923.1 64C923.1 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "contains": "M926.4 64C926.4 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
         {
           "part": "module:shop-api::Cart",
@@ -176,7 +176,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -187,7 +187,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -198,7 +198,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 546,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -209,7 +209,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 784,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -220,7 +220,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 1022,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -231,7 +231,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 1260,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -242,7 +242,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 70,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -253,7 +253,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 308,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -264,7 +264,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 546,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -275,7 +275,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 784,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -286,7 +286,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 1022,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -297,7 +297,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 1260,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -308,7 +308,7 @@
           "changeOnly": false,
           "row": 4,
           "x": 70,
-          "y": 530,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -319,7 +319,7 @@
           "changeOnly": false,
           "row": 4,
           "x": 308,
-          "y": 530,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -330,7 +330,7 @@
           "changeOnly": false,
           "row": 4,
           "x": 546,
-          "y": 530,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -341,7 +341,7 @@
           "changeOnly": false,
           "row": 4,
           "x": 784,
-          "y": 530,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -352,7 +352,7 @@
           "changeOnly": false,
           "row": 4,
           "x": 1022,
-          "y": 530,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -363,7 +363,7 @@
           "changeOnly": false,
           "row": 4,
           "x": 1260,
-          "y": 530,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -374,7 +374,7 @@
           "changeOnly": false,
           "row": 5,
           "x": 70,
-          "y": 680,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -385,7 +385,7 @@
           "changeOnly": false,
           "row": 5,
           "x": 308,
-          "y": 680,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -396,7 +396,7 @@
           "changeOnly": false,
           "row": 5,
           "x": 546,
-          "y": 680,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -407,7 +407,7 @@
           "changeOnly": false,
           "row": 5,
           "x": 784,
-          "y": 680,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -418,7 +418,7 @@
           "changeOnly": false,
           "row": 5,
           "x": 1022,
-          "y": 680,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -429,7 +429,7 @@
           "changeOnly": false,
           "row": 5,
           "x": 1260,
-          "y": 680,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -440,7 +440,7 @@
           "changeOnly": false,
           "row": 6,
           "x": 70,
-          "y": 830,
+          "y": 802,
           "width": 204,
           "height": 96
         },
@@ -451,7 +451,7 @@
           "changeOnly": false,
           "row": 6,
           "x": 308,
-          "y": 830,
+          "y": 802,
           "width": 204,
           "height": 96
         },
@@ -462,7 +462,7 @@
           "changeOnly": false,
           "row": 6,
           "x": 546,
-          "y": 830,
+          "y": 802,
           "width": 204,
           "height": 96
         },
@@ -473,7 +473,7 @@
           "changeOnly": false,
           "row": 6,
           "x": 784,
-          "y": 830,
+          "y": 802,
           "width": 204,
           "height": 96
         },
@@ -484,7 +484,7 @@
           "changeOnly": false,
           "row": 6,
           "x": 1022,
-          "y": 830,
+          "y": 802,
           "width": 204,
           "height": 96
         },
@@ -495,7 +495,7 @@
           "changeOnly": false,
           "row": 6,
           "x": 1260,
-          "y": 830,
+          "y": 802,
           "width": 204,
           "height": 96
         },
@@ -506,7 +506,7 @@
           "changeOnly": false,
           "row": 7,
           "x": 546,
-          "y": 980,
+          "y": 952,
           "width": 204,
           "height": 96
         },
@@ -517,7 +517,7 @@
           "changeOnly": false,
           "row": 7,
           "x": 784,
-          "y": 980,
+          "y": 952,
           "width": 204,
           "height": 96
         }
@@ -527,14 +527,14 @@
     {
       "open": "crate:shop-cli",
       "width": 582,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -547,29 +547,29 @@
         {
           "name": null,
           "text": "committed-map-names",
-          "x": 82.7,
+          "x": 79.4,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
           "name": "dir:crates",
-          "text": "crates",
-          "x": 288.9,
+          "text": "crates/",
+          "x": 285.6,
           "y": 30,
-          "width": 72,
+          "width": 78.6,
           "height": 34
         },
         {
           "name": "crate:shop-cli",
           "text": "shop-cli",
-          "x": 394.9,
+          "x": 398.2,
           "y": 30,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M447.1 64C447.1 95 144 95 144 126L144 142L144 148",
+      "contains": "M450.4 64C450.4 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
           "part": "module:shop-cli::plan",
@@ -578,7 +578,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -589,7 +589,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -599,14 +599,14 @@
     {
       "open": "crate:xtask@tools/release",
       "width": 454,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 70.4,
         "y": 134,
         "width": 312.4,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 84.4,
@@ -626,7 +626,7 @@
         },
         {
           "name": "dir:tools",
-          "text": "tools",
+          "text": "tools/",
           "x": 236.2,
           "y": 30,
           "width": 72,
@@ -650,7 +650,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 124.6,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -660,14 +660,14 @@
     {
       "open": "dir:crates",
       "width": 582,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -680,17 +680,17 @@
         {
           "name": null,
           "text": "committed-map-names",
-          "x": 143.5,
+          "x": 139.6,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
           "name": "dir:crates",
-          "text": "crates",
-          "x": 349.7,
+          "text": "crates/",
+          "x": 345.8,
           "y": 30,
-          "width": 88.8,
+          "width": 96.6,
           "height": 34
         }
       ],
@@ -703,7 +703,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -714,7 +714,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -724,14 +724,14 @@
     {
       "open": "dir:tools",
       "width": 820,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 760,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -744,17 +744,17 @@
         {
           "name": null,
           "text": "committed-map-names",
-          "x": 266.4,
+          "x": 262.5,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
           "name": "dir:tools",
-          "text": "tools",
-          "x": 472.6,
+          "text": "tools/",
+          "x": 468.7,
           "y": 30,
-          "width": 81,
+          "width": 88.8,
           "height": 34
         }
       ],
@@ -767,7 +767,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -778,7 +778,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -789,7 +789,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 546,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -799,14 +799,14 @@
     {
       "open": "go-module:.",
       "width": 488,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 427.6,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -842,7 +842,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 141.8,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -853,7 +853,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 141.8,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -863,10 +863,10 @@
           "from": "go-package:.",
           "to": "go-package:api.v2",
           "removed": false,
-          "path": "M243.8 326L243.8 373",
+          "path": "M243.8 298L243.8 345",
           "arrow": {
             "x": 243.8,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -875,14 +875,14 @@
     {
       "open": "go-module:tools-sync",
       "width": 438,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 377.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -918,7 +918,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 116.6,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -928,14 +928,14 @@
     {
       "open": "go-module:tools/sync",
       "width": 582,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -955,7 +955,7 @@
         },
         {
           "name": "dir:tools",
-          "text": "tools",
+          "text": "tools/",
           "x": 281.1,
           "y": 30,
           "width": 72,
@@ -979,7 +979,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -990,7 +990,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -1001,7 +1001,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 189,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -1011,10 +1011,10 @@
           "from": "go-package:tools/sync/cmd/shop-sync",
           "to": "go-package:tools/sync/internal/supplier",
           "removed": false,
-          "path": "M410 326C410 349.5 291 349.5 291 373",
+          "path": "M410 298C410 321.5 291 321.5 291 345",
           "arrow": {
             "x": 291,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -1022,18 +1022,18 @@
     },
     {
       "open": "module:shop-api::index",
-      "width": 574,
-      "height": 356,
+      "width": 581,
+      "height": 328,
       "rowCount": 3,
       "frame": {
-        "x": 127,
+        "x": 130.3,
         "y": 134,
         "width": 319.6,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
-        "x": 141,
+        "x": 144.3,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -1050,16 +1050,16 @@
         },
         {
           "name": "dir:crates",
-          "text": "crates",
+          "text": "crates/",
           "x": 236.2,
           "y": 30,
-          "width": 72,
+          "width": 78.6,
           "height": 34
         },
         {
           "name": "crate:shop-api",
           "text": "shop-api",
-          "x": 342.2,
+          "x": 348.8,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -1067,13 +1067,13 @@
         {
           "name": "module:shop-api::index",
           "text": "index",
-          "x": 462.6,
+          "x": 469.2,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M503.1 64C503.1 95 233.8 95 233.8 126L233.8 142L233.8 148",
+      "contains": "M509.7 64C509.7 95 237.1 95 237.1 126L237.1 142L237.1 148",
       "boxes": [
         {
           "part": "module:shop-api::index::log",
@@ -1081,8 +1081,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 184.8,
-          "y": 230,
+          "x": 188.1,
+          "y": 202,
           "width": 204,
           "height": 96
         }

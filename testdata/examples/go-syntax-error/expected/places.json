@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 387,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 326.8,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 91.4,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -47,15 +47,15 @@
     },
     {
       "open": "go-module:.",
-      "width": 1296,
-      "height": 506,
-      "rowCount": 4,
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1236,
-        "height": 370,
-        "heightNow": 370
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "go-syntax-error",
-          "x": 465.4,
+          "x": 227.4,
           "y": 30,
           "width": 141,
           "height": 34
@@ -76,33 +76,33 @@
         {
           "name": "go-module:.",
           "text": "example.com/scanner",
-          "x": 640.4,
+          "x": 402.4,
           "y": 30,
           "width": 190.2,
           "height": 34
         }
       ],
-      "contains": "M735.5 64C735.5 95 198 95 198 126L198 142L198 148",
+      "contains": "M497.5 64C497.5 95 198 95 198 126L198 142L198 148",
       "boxes": [
-        {
-          "part": "go-package:afterimports",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 230,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "go-package:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:afterimports",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -113,7 +113,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 546,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -122,9 +122,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 784,
-          "y": 230,
+          "row": 3,
+          "x": 189,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -133,9 +133,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 1022,
-          "y": 230,
+          "row": 3,
+          "x": 427,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -144,9 +144,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 380,
+          "row": 4,
+          "x": 308,
+          "y": 502,
           "width": 204,
           "height": 96
         }
@@ -156,10 +156,10 @@
           "from": "go-package:.",
           "to": "go-package:tokens",
           "removed": false,
-          "path": "M410 326C410 349.5 648 349.5 648 373",
+          "path": "M172 298L172 344L172 456C172 475.5 410 475.5 410 495",
           "arrow": {
-            "x": 648,
-            "y": 380,
+            "x": 410,
+            "y": 502,
             "direction": "down"
           }
         }

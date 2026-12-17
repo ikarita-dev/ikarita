@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 387,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 326.8,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 91.4,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -48,14 +48,14 @@
     {
       "open": "js-app:.",
       "width": 438,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 377.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -91,7 +91,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 116.6,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -100,15 +100,15 @@
     },
     {
       "open": "js-folder:src",
-      "width": 1058,
-      "height": 506,
-      "rowCount": 4,
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 998,
-        "height": 370,
-        "heightNow": 370
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
@@ -121,7 +121,7 @@
         {
           "name": null,
           "text": "js-descriptions",
-          "x": 352.5,
+          "x": 233.5,
           "y": 30,
           "width": 141,
           "height": 34
@@ -129,7 +129,7 @@
         {
           "name": "js-app:.",
           "text": "shop",
-          "x": 527.5,
+          "x": 408.5,
           "y": 30,
           "width": 72,
           "height": 34
@@ -137,13 +137,13 @@
         {
           "name": "js-folder:src",
           "text": "src",
-          "x": 633.5,
+          "x": 514.5,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M669.5 64C669.5 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "contains": "M550.5 64C550.5 95 129.6 95 129.6 126L129.6 142L129.6 148",
       "boxes": [
         {
           "part": "js-file:src/a.ts",
@@ -152,7 +152,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -163,7 +163,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -174,7 +174,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 546,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -183,9 +183,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 784,
-          "y": 230,
+          "row": 3,
+          "x": 308,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -194,9 +194,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 380,
+          "row": 4,
+          "x": 189,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -205,9 +205,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 380,
+          "row": 4,
+          "x": 427,
+          "y": 502,
           "width": 204,
           "height": 96
         }
@@ -217,10 +217,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-file:src/b.ts",
           "removed": false,
-          "path": "M172 326C172 349.5 410 349.5 410 373",
+          "path": "M172 298C172 321 231.5 321 231.5 344L231.5 456C231.5 475.5 291 475.5 291 495",
           "arrow": {
-            "x": 410,
-            "y": 380,
+            "x": 291,
+            "y": 502,
             "direction": "down"
           }
         },
@@ -228,10 +228,10 @@
           "from": "js-file:src/e.js",
           "to": "js-file:src/c.ts",
           "removed": false,
-          "path": "M648 326L648 373",
+          "path": "M648 298C648 321 588.5 321 588.5 344L588.5 456C588.5 475.5 529 475.5 529 495",
           "arrow": {
-            "x": 648,
-            "y": 380,
+            "x": 529,
+            "y": 502,
             "direction": "down"
           }
         }

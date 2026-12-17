@@ -4,7 +4,7 @@ title: "ikarita spec — the folder map: the layout, the lines and the page"
 description: "The layout of each picture of 0.1.0-alpha.6 with the boxes of the path at the top, the frame and its head, the grey line contains, the fit in the window, the routes of the lines and how the tests prove that no line passes behind a box, the folder box, its marks, its card and its row in the tree, the legend, the screen reader and the keyboard, the size of the script, and what waits for a later release. The second of two files on the folder map."
 tags: [ikarita, spec, alpha-6]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T19:16:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T21:36:47+09:00" }
 ---
 
 This file is the second of two files on the folder map of `0.1.0-alpha.6`.
@@ -48,8 +48,9 @@ the reader is, and the card of the open part has its content.
   picture down to the open one (the holder chain of `20a`, then the
   parents of 07b). On the first picture it has one box.
 - A **path box** is 34 points high. Its text is one line, 600 13px: the
-  name of the repository, the label of a folder without its final `/`
-  (`crates`), or the label of a part. Its width is 24 + 7.8 × n points,
+  name of the repository, the label of a folder with its final `/`
+  (`crates/`), as the head, the tree and the path of the bar write it
+  (D267), or the label of a part. Its width is 24 + 7.8 × n points,
   where n is the number of characters of the text, at most 30; at least
   72. A longer text is cut with `…` in the page; its title has the whole
   text. A character of the monospace font at 13px is 7.8 points; the core
@@ -67,6 +68,11 @@ the reader is, and the card of the open part has its content.
   same row (the row of the open part), at x of the frame + 14 and y of the
   frame + 14, with each rule of 08a and 08b for that box (the need of its
   row, the extra space above it, a line passes it on its right only).
+  The space between the head and a row of the band `code` or `store`
+  under it is 26 points, not 54: the text of the head ends about 20
+  points below its top, so the space under the text is the 34 points
+  between two boxes of a row (D265). Under a removed row or an outside
+  row it stays 54, because the bottom of now of the frame passes there.
 - The head is 28 points high. Its text, 600 12px: on the first picture
   `<repository> · <n> parts`; on a folder `<label> · <n> inside`
   (`crates/ · 4 inside`); on an App or a part
@@ -104,7 +110,7 @@ The map fills almost the whole window (D210). 12b "The fit" changes:
 - fit(a) = min(a / W, ah / H, 1.5): a small picture can be larger than
   today (1.2), as in the prototype.
 - `document.title` is `ikarita — ` and the texts of the path boxes joined
-  with ` › `: `ikarita — shop › crates`.
+  with ` › `: `ikarita — shop › crates/`.
 
 The fit of two first pictures (the stage is the window less the bar of 50
 px, the aside of 256 px, the line of facts and 8 px; with no note):
@@ -114,9 +120,26 @@ px, the aside of 256 px, the line of facts and 8 px; with no note):
 | ikarita: 5 boxes in 3 rows | about 820 × 654 | 109 % | 124 % | 150 % |
 | `example-fleet`: `crates/`, `tools/`, 5 data stores | about 1296 × 504 | 78 % | 90 % | 127 % |
 
-The rows do not depend on the window (D92, D244): a picture of 40 boxes
-or fewer has rows of at most 6 boxes; a larger one has the rows of D244,
-for a window of 3 to 2. A folder of a website with 79 or 150 files is a
+The rows do not depend on the window (D92, D244). A picture of the page
+with 40 boxes or fewer has the rows that show it largest in a fixed stage
+of 1200 × 800 points, a window of 1440 × 900 (D265): the core places the
+rows of now with a limit of 6, then with each limit from 7 to 12 and from
+5 down to 1, and keeps the first limit whose fit, min(1200 / W, 800 / H,
+1.5), is more than 5 % larger than the best one before it. Rows of 6
+stay when no other limit is clearly better. A larger picture has the
+rows of D244, for a window of 3 to 2. The committed map keeps the rows
+of 08a (09b), so its files do not change. With rows of 6, the frame of
+`crates/` of ikarita (11 parts, 3 outside parts) was twice as wide as
+high and showed at 76 % in 1440 × 900; with rows of 4 it shows at
+102 %. The picture of `crates/` of `example-fleet` (24 parts in 7 rows of
+ranks, 140 lines) stays at about 56 %: its ranks set its height, and
+wider rows do not make it lower.
+
+An outside box is as wide as its label needs: 36 + 7.8 × n points for a
+label of n characters, n at most 30, and at least 172 (D266). The 36 is
+the text space of an outside service in its slanted shape (17 on each
+side) and 2 to spare. The picture of the page has the labels of its
+outside boxes; the committed map has no places. A folder of a website with 79 or 150 files is a
 picture of an App (`19b`), not a folder box, and keeps D244: it shows at
 about 34 % and the reader makes it larger.
 

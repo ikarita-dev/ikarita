@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 459,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 398.8,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 127.4,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -48,14 +48,14 @@
     {
       "open": "js-app:web",
       "width": 445,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 384.4,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -91,7 +91,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 120.2,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -101,14 +101,14 @@
     {
       "open": "js-folder:web/src",
       "width": 506,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 100.1,
         "y": 134,
         "width": 305.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 114.1,
@@ -152,7 +152,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 150.7,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }

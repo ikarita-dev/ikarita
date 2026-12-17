@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 344,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 284,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -47,15 +47,15 @@
     },
     {
       "open": "go-module:.",
-      "width": 1296,
-      "height": 506,
-      "rowCount": 4,
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1236,
-        "height": 370,
-        "heightNow": 370
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "go-tags",
-          "x": 500.5,
+          "x": 262.5,
           "y": 30,
           "width": 78.6,
           "height": 34
@@ -76,13 +76,13 @@
         {
           "name": "go-module:.",
           "text": "example.com/tagged",
-          "x": 613.1,
+          "x": 375.1,
           "y": 30,
           "width": 182.4,
           "height": 34
         }
       ],
-      "contains": "M704.3 64C704.3 95 194.4 95 194.4 126L194.4 142L194.4 148",
+      "contains": "M466.3 64C466.3 95 194.4 95 194.4 126L194.4 142L194.4 148",
       "boxes": [
         {
           "part": "go-package:agents",
@@ -91,7 +91,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -102,7 +102,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -113,18 +113,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 546,
-          "y": 230,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "go-package:web",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 784,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -133,9 +122,20 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 1022,
-          "y": 230,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:web",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -144,9 +144,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 380,
+          "row": 4,
+          "x": 308,
+          "y": 502,
           "width": 204,
           "height": 96
         }
@@ -156,10 +156,10 @@
           "from": "go-package:web",
           "to": "go-package:helpers",
           "removed": false,
-          "path": "M886 326C886 349.5 648 349.5 648 373",
+          "path": "M529 448C529 471.5 410 471.5 410 495",
           "arrow": {
-            "x": 648,
-            "y": 380,
+            "x": 410,
+            "y": 502,
             "direction": "down"
           }
         }

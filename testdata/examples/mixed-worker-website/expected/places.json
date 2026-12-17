@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 430,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 370,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 113,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -49,7 +49,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 113,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -59,10 +59,10 @@
           "from": "crate:shop-worker",
           "to": "js-app:web",
           "removed": false,
-          "path": "M215 326L215 373",
+          "path": "M215 298L215 345",
           "arrow": {
             "x": 215,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -71,14 +71,14 @@
     {
       "open": "js-app:web",
       "width": 445,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 384.4,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -114,7 +114,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 120.2,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -124,14 +124,14 @@
     {
       "open": "js-folder:web/src",
       "width": 467,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 80.6,
         "y": 134,
         "width": 305.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 94.6,
@@ -175,7 +175,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 131.2,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }

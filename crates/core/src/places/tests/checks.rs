@@ -34,6 +34,7 @@ fn four() -> LevelPlaces {
         .collect(),
         path: Vec::new(),
         head: None,
+        outside: Vec::new(),
     };
     let placed = places(&picture);
     assert_eq!(problems(&placed), Vec::<String>::new());

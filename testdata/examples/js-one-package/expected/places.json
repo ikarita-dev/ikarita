@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 380,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 319.6,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 87.8,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -48,14 +48,14 @@
     {
       "open": "js-app:.",
       "width": 445,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 384.4,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -91,7 +91,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 120.2,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -101,14 +101,14 @@
     {
       "open": "js-folder:src",
       "width": 420,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 57.2,
         "y": 134,
         "width": 305.2,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 71.2,
@@ -152,7 +152,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 107.8,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -163,7 +163,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 107.8,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -173,10 +173,10 @@
           "from": "js-file:src/main.tsx",
           "to": "js-file:src/Cart.tsx",
           "removed": false,
-          "path": "M209.8 326L209.8 373",
+          "path": "M209.8 298L209.8 345",
           "arrow": {
             "x": 209.8,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }

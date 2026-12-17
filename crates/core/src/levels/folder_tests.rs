@@ -3,7 +3,7 @@
 //! folder, and the pictures inside an App, the same with and without
 //! folders.
 
-use ikarita_model::{FactKind, Place};
+use ikarita_model::{FactKind, Place, StableName};
 
 use super::{Band, Level, levels, page_levels};
 use crate::tests::maps::MapMaker;
@@ -216,14 +216,14 @@ fn the_path_row_and_the_head_of_each_picture() {
     assert_eq!(
         texts(Some("dir:crates")),
         (
-            vec!["shop".to_owned(), "crates".to_owned()],
+            vec!["shop".to_owned(), "crates/".to_owned()],
             "crates/ · 2 inside".to_owned()
         )
     );
     assert_eq!(
         texts(Some("crate:api")),
         (
-            vec!["shop".to_owned(), "crates".to_owned(), "api".to_owned()],
+            vec!["shop".to_owned(), "crates/".to_owned(), "api".to_owned()],
             "crate api · 1 inside".to_owned()
         )
     );
@@ -234,4 +234,27 @@ fn the_path_row_and_the_head_of_each_picture() {
         .map(|item| item.name.as_ref().map(|name| name.as_str()))
         .collect();
     assert_eq!(names, [None, Some("dir:crates"), Some("crate:api")]);
+}
+
+#[test]
+fn each_outside_box_of_a_page_picture_has_its_label() {
+    let map = folder_shop().build();
+    for level in page_levels(&map, None) {
+        let picture = level.page_picture(&map, "shop");
+        let outside: Vec<&StableName> = level
+            .boxes
+            .iter()
+            .filter(|item| item.band.is_outside())
+            .map(|item| &item.part)
+            .collect();
+        let labelled: Vec<&StableName> = picture.outside.iter().map(|(part, _)| part).collect();
+        let mut sorted = outside.clone();
+        sorted.sort();
+        assert_eq!(labelled, sorted);
+        for (part, label) in &picture.outside {
+            let found = map.parts.iter().find(|item| &item.name == part);
+            assert_eq!(Some(label.as_str()), found.map(|item| item.label.as_str()));
+        }
+        assert!(level.picture().outside.is_empty());
+    }
 }

@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 582,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -49,7 +49,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -59,14 +59,14 @@
     {
       "open": "crate:jobs-admin",
       "width": 433,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 42.3,
         "y": 134,
         "width": 348.4,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 56.3,
@@ -102,7 +102,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 114.5,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }

@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 481,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 420.4,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 138.2,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -48,14 +48,14 @@
     {
       "open": "crate:shop-pages",
       "width": 457,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 54,
         "y": 134,
         "width": 348.4,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 68,
@@ -91,7 +91,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 126.2,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }

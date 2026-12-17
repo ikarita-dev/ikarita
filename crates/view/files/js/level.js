@@ -104,10 +104,10 @@ function placedText(place, cls, content) {
 // The height of a path box (20b).
 const PATH_HEIGHT = 34;
 
-// The text of a path box: the repository, the label of a folder without
-// its `/`, or the label of a part (20b).
+// The text of a path box: the repository, the label of a folder with its
+// `/`, or the label of a part (20b, D267).
 function pathLabel(item, parts, repository) {
-  return item.name === null ? repository : parts.get(item.name).label.replace(/\/$/, '');
+  return item.name === null ? repository : parts.get(item.name).label;
 }
 
 function pathGroup(places, all, open, go, texts) {

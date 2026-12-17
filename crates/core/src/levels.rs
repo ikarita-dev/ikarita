@@ -56,6 +56,9 @@ pub struct LevelPicture {
     /// The text of the head of the frame (20b, "The frame and its head");
     /// `None` for a picture with the box of the open part of 08a.
     pub head: Option<String>,
+    /// The label of each outside box, by part (20b, D266): an outside box
+    /// is as wide as its label needs. Empty for a picture with no path row.
+    pub outside: Vec<(StableName, String)>,
 }
 
 /// One box of the path row: the name of a folder or a part, `None` for the
@@ -153,6 +156,7 @@ impl Level {
                 .collect(),
             path: Vec::new(),
             head: None,
+            outside: Vec::new(),
         }
     }
 
@@ -164,6 +168,7 @@ impl Level {
         LevelPicture {
             path: texts.path(&self.path),
             head: Some(texts.head(self)),
+            outside: texts.outside(self),
             ..self.picture()
         }
     }

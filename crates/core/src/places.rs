@@ -7,6 +7,7 @@
 //! order that the spec gives, so the same level gives the same bytes on
 //! each computer (08b, "Numbers and sameness").
 
+mod aspect;
 #[cfg(any(test, feature = "reference"))]
 pub mod checks;
 mod frame;
@@ -31,6 +32,10 @@ const BOX_HEIGHT: f64 = 96.0;
 /// The size of a box of the band `uses-level` or `used-by-level`.
 const OUTSIDE_WIDTH: f64 = 172.0;
 const OUTSIDE_HEIGHT: f64 = 54.0;
+/// An outside box is at least 36 + 7.8 × n wide for a label of n
+/// characters, n at most 30 (D266): the text of an outside service has
+/// 17 on each side in its slanted shape, and 2 to spare.
+const OUTSIDE_PAD: f64 = 36.0;
 /// The space between two boxes in one row.
 const GAP_X: f64 = 34.0;
 /// The space between two rows.
@@ -39,6 +44,8 @@ const GAP_Y: f64 = 54.0;
 const MARGIN: f64 = 30.0;
 /// The most boxes in one row.
 const ROW_LIMIT: usize = 6;
+/// The largest fit of the page (20b, D257).
+const LARGEST_FIT: f64 = 1.5;
 /// The passes of the order in a row.
 const SWEEPS: usize = 12;
 /// The space between the frame and the boxes inside it.
@@ -53,6 +60,10 @@ const HEAD_HEIGHT: f64 = 28.0;
 const HEAD_PAD: f64 = 20.0;
 const HEAD_CHAR: f64 = 7.2;
 const HEAD_CHARS: usize = 40;
+/// The space below the head (20b, D265): its text ends about 20 below its
+/// top, so 26 more give the 34 between two boxes of a row, not the 54 of
+/// a row of boxes.
+const HEAD_GAP: f64 = 26.0;
 /// A box of the path row (20b): 34 high, 24 + 7.8 × n wide for a text of
 /// n characters, n at most 30, and at least 72.
 const PATH_HEIGHT: f64 = 34.0;
@@ -223,14 +234,14 @@ impl Direction {
 pub fn places(picture: &LevelPicture) -> LevelPlaces {
     let level = items::Level::new(picture);
     // 1. The rows and the order of the boxes of now.
-    let mut rows = rows::rows_of_now(&level);
+    let (mut rows, limit) = aspect::page_rows(&level);
     let mut placement = layout::place(&level, &rows, false);
     let now_rows: Vec<usize> = (0..rows.len())
         .filter(|&row| rows[row].kind != rows::RowKind::Path)
         .collect();
     layout::sweep(&level, &mut rows, &now_rows, false, &mut placement);
     // 2. The boxes of the change view only.
-    let change_rows = rows::add_change_only(&level, &mut rows);
+    let change_rows = rows::add_change_only(&level, &mut rows, limit);
     let mut placement = layout::place(&level, &rows, true);
     layout::sweep(&level, &mut rows, &change_rows, true, &mut placement);
     // 3. The final places, the frame and the routes.
@@ -255,7 +266,7 @@ pub fn places(picture: &LevelPicture) -> LevelPlaces {
 pub(crate) fn code_rows(picture: &LevelPicture) -> Vec<Vec<StableName>> {
     let level = items::Level::new(picture);
     let mut rows = rows::rows_of_now(&level);
-    rows::add_change_only(&level, &mut rows);
+    rows::add_change_only(&level, &mut rows, ROW_LIMIT);
     rows.iter()
         .map(|row| {
             row.boxes

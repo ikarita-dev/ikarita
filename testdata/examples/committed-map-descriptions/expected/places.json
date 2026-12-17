@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 582,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -49,7 +49,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -58,15 +58,15 @@
     },
     {
       "open": "crate:notes",
-      "width": 1058,
-      "height": 356,
-      "rowCount": 3,
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 998,
-        "height": 220,
-        "heightNow": 220
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -79,7 +79,7 @@
         {
           "name": null,
           "text": "committed-map-descriptions",
-          "x": 358.1,
+          "x": 239.1,
           "y": 30,
           "width": 226.8,
           "height": 34
@@ -87,13 +87,13 @@
         {
           "name": "crate:notes",
           "text": "notes",
-          "x": 618.9,
+          "x": 499.9,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M659.4 64C659.4 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M540.4 64C540.4 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
         {
           "part": "module:notes::fence",
@@ -102,7 +102,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -113,7 +113,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -124,7 +124,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 546,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -133,9 +133,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 784,
-          "y": 230,
+          "row": 3,
+          "x": 308,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -145,14 +145,14 @@
     {
       "open": "go-module:tools/fmt",
       "width": 433,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 31.5,
         "y": 134,
         "width": 370,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 45.5,
@@ -188,7 +188,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 114.5,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }

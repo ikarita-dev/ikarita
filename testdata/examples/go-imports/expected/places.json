@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 582,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -49,7 +49,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -60,7 +60,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 189,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -70,10 +70,10 @@
           "from": "go-module:.",
           "to": "go-module:tools/feed",
           "removed": false,
-          "path": "M410 326C410 349.5 291 349.5 291 373",
+          "path": "M410 298C410 321.5 291 321.5 291 345",
           "arrow": {
             "x": 291,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -82,14 +82,14 @@
     {
       "open": "dir:dup",
       "width": 582,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -102,17 +102,17 @@
         {
           "name": null,
           "text": "go-imports",
-          "x": 187,
+          "x": 186.4,
           "y": 30,
           "width": 102,
           "height": 34
         },
         {
           "name": "dir:dup",
-          "text": "dup",
-          "x": 323,
+          "text": "dup/",
+          "x": 322.4,
           "y": 30,
-          "width": 72,
+          "width": 73.2,
           "height": 34
         }
       ],
@@ -125,7 +125,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -136,7 +136,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -146,14 +146,14 @@
     {
       "open": "go-module:.",
       "width": 1058,
-      "height": 658,
+      "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 998,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -189,7 +189,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -200,7 +200,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 546,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -211,7 +211,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 70,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -222,7 +222,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 308,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -233,7 +233,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 546,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -244,7 +244,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 784,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -255,7 +255,7 @@
           "changeOnly": false,
           "row": 4,
           "x": 443,
-          "y": 574,
+          "y": 546,
           "width": 172,
           "height": 54
         }
@@ -265,10 +265,10 @@
           "from": "go-package:.",
           "to": "go-module:tools/feed",
           "removed": false,
-          "path": "M448.8 326C448.8 349 529 349 529 372L529 484L529 496L529 512L529 567",
+          "path": "M448.8 298C448.8 321 529 321 529 344L529 456L529 468L529 484L529 539",
           "arrow": {
             "x": 529,
-            "y": 574,
+            "y": 546,
             "direction": "down"
           }
         },
@@ -276,10 +276,10 @@
           "from": "go-package:.",
           "to": "go-package:orders",
           "removed": false,
-          "path": "M371.2 326C371.2 349.5 120.3 349.5 120.3 373",
+          "path": "M371.2 298C371.2 321.5 120.3 321.5 120.3 345",
           "arrow": {
             "x": 120.3,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -287,10 +287,10 @@
           "from": "go-package:orders",
           "to": "go-package:ledger",
           "removed": false,
-          "path": "M274 428L301 428",
+          "path": "M274 400L301 400",
           "arrow": {
             "x": 308,
-            "y": 428,
+            "y": 400,
             "direction": "right"
           }
         },
@@ -298,10 +298,10 @@
           "from": "go-package:orders",
           "to": "go-package:queue",
           "removed": false,
-          "path": "M172 380C172 354 648 347 648 373",
+          "path": "M172 352C172 326 648 319 648 345",
           "arrow": {
             "x": 648,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -309,10 +309,10 @@
           "from": "go-package:orders",
           "to": "go-package:units",
           "removed": false,
-          "path": "M223.7 380C223.7 348 886 341 886 373",
+          "path": "M223.7 352C223.7 320 886 313 886 345",
           "arrow": {
             "x": 886,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -321,14 +321,14 @@
     {
       "open": "go-module:dup/a",
       "width": 402,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 341.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -348,7 +348,7 @@
         },
         {
           "name": "dir:dup",
-          "text": "dup",
+          "text": "dup/",
           "x": 175.1,
           "y": 30,
           "width": 72,
@@ -372,7 +372,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 98.6,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -382,14 +382,14 @@
     {
       "open": "go-module:dup/b",
       "width": 402,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 341.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -409,7 +409,7 @@
         },
         {
           "name": "dir:dup",
-          "text": "dup",
+          "text": "dup/",
           "x": 175.1,
           "y": 30,
           "width": 72,
@@ -433,7 +433,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 98.6,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -443,14 +443,14 @@
     {
       "open": "go-module:tools/feed",
       "width": 438,
-      "height": 464,
+      "height": 436,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 242,
         "width": 377.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -477,7 +477,7 @@
           "height": 34
         }
       ],
-      "contains": "M286.6 64C286.6 87 321.6 87 321.6 110L321.6 180C321.6 207 165.6 207 165.6 234L165.6 250L165.6 256",
+      "contains": "M286.6 64C286.6 87 323.8 87 323.8 110L323.8 180C323.8 207 165.6 207 165.6 234L165.6 250L165.6 256",
       "boxes": [
         {
           "part": "go-module:.",
@@ -485,9 +485,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 132.6,
+          "x": 130.4,
           "y": 118,
-          "width": 172,
+          "width": 176.4,
           "height": 54
         },
         {
@@ -497,7 +497,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 116.6,
-          "y": 338,
+          "y": 310,
           "width": 204,
           "height": 96
         }
@@ -507,10 +507,10 @@
           "from": "go-module:.",
           "to": "go-package:tools/feed/prices",
           "removed": false,
-          "path": "M218.6 172C218.6 203 304.2 203 304.2 234L304.2 250L304.2 248L304.2 292C304.2 311.5 218.6 311.5 218.6 331",
+          "path": "M218.6 172C218.6 203 304.2 203 304.2 234L304.2 250L304.2 248L304.2 292C304.2 297.5 218.6 297.5 218.6 303",
           "arrow": {
             "x": 218.6,
-            "y": 338,
+            "y": 310,
             "direction": "down"
           }
         }

@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 402,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 341.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 98.6,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -48,14 +48,14 @@
     {
       "open": "js-app:.",
       "width": 582,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -91,7 +91,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -102,7 +102,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -112,14 +112,14 @@
     {
       "open": "js-folder:old",
       "width": 429,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 61.7,
         "y": 134,
         "width": 305.2,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 75.7,
@@ -163,7 +163,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 112.3,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -174,7 +174,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 112.3,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -184,10 +184,10 @@
           "from": "js-file:old/a.js",
           "to": "js-folder:old/deep",
           "removed": false,
-          "path": "M214.3 326L214.3 373",
+          "path": "M214.3 298L214.3 345",
           "arrow": {
             "x": 214.3,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -196,14 +196,14 @@
     {
       "open": "js-folder:old/deep",
       "width": 536,
-      "height": 464,
+      "height": 436,
       "rowCount": 4,
       "frame": {
         "x": 111.7,
         "y": 242,
         "width": 312.4,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 125.7,
@@ -266,7 +266,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 165.9,
-          "y": 338,
+          "y": 310,
           "width": 204,
           "height": 96
         }
@@ -276,10 +276,10 @@
           "from": "js-file:old/a.js",
           "to": "js-file:old/deep/b.js",
           "removed": false,
-          "path": "M267.9 172C267.9 203 321.1 203 321.1 234L321.1 250L321.1 248L321.1 292C321.1 311.5 267.9 311.5 267.9 331",
+          "path": "M267.9 172C267.9 203 321.1 203 321.1 234L321.1 250L321.1 248L321.1 292C321.1 297.5 267.9 297.5 267.9 303",
           "arrow": {
             "x": 267.9,
-            "y": 338,
+            "y": 310,
             "direction": "down"
           }
         }
@@ -288,14 +288,14 @@
     {
       "open": "js-folder:src",
       "width": 820,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 760,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -339,7 +339,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -350,7 +350,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 70,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -361,7 +361,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 308,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -372,7 +372,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 546,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -382,10 +382,10 @@
           "from": "js-file:src/main.ts",
           "to": "js-file:src/cart.ts",
           "removed": false,
-          "path": "M358.3 326C358.3 349.5 172 349.5 172 373",
+          "path": "M358.3 298C358.3 321.5 172 321.5 172 345",
           "arrow": {
             "x": 172,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -393,10 +393,10 @@
           "from": "js-file:src/main.ts",
           "to": "js-file:src/money.ts",
           "removed": false,
-          "path": "M410 326L410 373",
+          "path": "M410 298L410 345",
           "arrow": {
             "x": 410,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -404,10 +404,10 @@
           "from": "js-file:src/main.ts",
           "to": "js-folder:src/ui-kit",
           "removed": false,
-          "path": "M461.7 326C461.7 349.5 648 349.5 648 373",
+          "path": "M461.7 298C461.7 321.5 648 321.5 648 345",
           "arrow": {
             "x": 648,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -416,14 +416,14 @@
     {
       "open": "js-folder:src/ui-kit",
       "width": 552,
-      "height": 464,
+      "height": 436,
       "rowCount": 4,
       "frame": {
         "x": 112.3,
         "y": 242,
         "width": 326.8,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 126.3,
@@ -486,7 +486,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 173.7,
-          "y": 338,
+          "y": 310,
           "width": 204,
           "height": 96
         }
@@ -496,10 +496,10 @@
           "from": "js-file:src/main.ts",
           "to": "js-file:src/ui-kit/Button.tsx",
           "removed": false,
-          "path": "M275.7 172C275.7 203 336.1 203 336.1 234L336.1 250L336.1 248L336.1 292C336.1 311.5 275.7 311.5 275.7 331",
+          "path": "M275.7 172C275.7 203 336.1 203 336.1 234L336.1 250L336.1 248L336.1 292C336.1 297.5 275.7 297.5 275.7 303",
           "arrow": {
             "x": 275.7,
-            "y": 338,
+            "y": 310,
             "direction": "down"
           }
         }

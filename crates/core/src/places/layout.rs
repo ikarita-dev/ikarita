@@ -4,7 +4,8 @@
 use super::items::Level;
 use super::rows::{Row, RowKind};
 use super::{
-    FRAME_BOTTOM, FRAME_INSET, FRAME_PAD, GAP_X, GAP_Y, GATE, MARGIN, SWEEPS, growth, open_row_need,
+    FRAME_BOTTOM, FRAME_INSET, FRAME_PAD, GAP_X, GAP_Y, GATE, HEAD_GAP, MARGIN, SWEEPS, growth,
+    open_row_need,
 };
 use crate::levels::Band;
 
@@ -51,11 +52,30 @@ pub(super) fn place(level: &Level, rows: &[Row], all_lines: bool) -> Placement {
             placement.row_of[at] = Some(number);
         }
         place_row(level, row, placement.width, &mut placement.x);
-        y = y + row_height(level, row) + GAP_Y;
+        y = y + row_height(level, row) + gap_below(level, rows, number);
     }
     // 4. The height of the picture.
-    placement.height = y - GAP_Y + MARGIN;
+    placement.height = y - rows
+        .len()
+        .checked_sub(1)
+        .map_or(GAP_Y, |last| gap_below(level, rows, last))
+        + MARGIN;
     placement
+}
+
+/// The space below a row: 54, or less between the head and a row of code
+/// or store under it (20b, D265). A removed row or an outside row under the
+/// head keeps 54: the bottom of now of the frame passes there.
+fn gap_below(level: &Level, rows: &[Row], number: usize) -> f64 {
+    let next = rows.get(number + 1).map(|row| row.kind);
+    if rows[number].kind == RowKind::Open
+        && level.head.is_some()
+        && matches!(next, Some(RowKind::Code | RowKind::Store))
+    {
+        HEAD_GAP
+    } else {
+        GAP_Y
+    }
 }
 
 /// The height of a row: all boxes of one row have the same size.

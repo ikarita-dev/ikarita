@@ -242,6 +242,7 @@ fn a_level_with_500_parts_is_placed_fast() {
         lines,
         path: Vec::new(),
         head: None,
+        outside: Vec::new(),
     };
     let started = Instant::now();
     let placed = places(&picture);
@@ -317,6 +318,7 @@ fn a_duplicate_box_or_line_gives_the_same_places_in_each_order() {
         lines: vec![line(true), line(false)],
         path: Vec::new(),
         head: None,
+        outside: Vec::new(),
     };
     let first = places(&picture);
     picture.boxes.reverse();

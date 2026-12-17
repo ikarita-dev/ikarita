@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 387,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 326.8,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 91.4,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -49,7 +49,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 91.4,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -59,10 +59,10 @@
           "from": "dir:crates",
           "to": "crate:shop-util",
           "removed": false,
-          "path": "M193.4 326L193.4 373",
+          "path": "M193.4 298L193.4 345",
           "arrow": {
             "x": 193.4,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -71,14 +71,14 @@
     {
       "open": "dir:crates",
       "width": 582,
-      "height": 658,
+      "height": 630,
       "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 522,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -91,17 +91,17 @@
         {
           "name": null,
           "text": "rust-workspace",
-          "x": 163,
+          "x": 159.1,
           "y": 30,
           "width": 133.2,
           "height": 34
         },
         {
           "name": "dir:crates",
-          "text": "crates",
-          "x": 330.2,
+          "text": "crates/",
+          "x": 326.3,
           "y": 30,
-          "width": 88.8,
+          "width": 96.6,
           "height": 34
         }
       ],
@@ -114,7 +114,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -125,7 +125,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -136,7 +136,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 70,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -147,7 +147,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 308,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -158,7 +158,7 @@
           "changeOnly": false,
           "row": 4,
           "x": 205,
-          "y": 574,
+          "y": 546,
           "width": 172,
           "height": 54
         }
@@ -168,10 +168,10 @@
           "from": "crate:shop-api",
           "to": "crate:shop-core",
           "removed": false,
-          "path": "M120.3 326C120.3 349.5 172 349.5 172 373",
+          "path": "M120.3 298C120.3 321.5 172 321.5 172 345",
           "arrow": {
             "x": 172,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -179,10 +179,10 @@
           "from": "crate:shop-api",
           "to": "crate:shop-store",
           "removed": false,
-          "path": "M223.7 326C223.7 349.5 410 349.5 410 373",
+          "path": "M223.7 298C223.7 321.5 410 321.5 410 345",
           "arrow": {
             "x": 410,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -190,10 +190,10 @@
           "from": "crate:shop-api",
           "to": "crate:shop-util",
           "removed": false,
-          "path": "M172 326C172 349 291 349 291 372L291 484L291 496L291 512L291 567",
+          "path": "M172 298C172 321 291 321 291 344L291 456L291 468L291 484L291 539",
           "arrow": {
             "x": 291,
-            "y": 574,
+            "y": 546,
             "direction": "down"
           }
         }

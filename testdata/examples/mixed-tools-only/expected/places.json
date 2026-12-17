@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 394,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 334,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 95,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }

@@ -8,9 +8,10 @@ use ikarita_model::StableName;
 
 use super::{
     BOX_HEIGHT, BOX_WIDTH, HEAD_CHAR, HEAD_CHARS, HEAD_HEIGHT, HEAD_PAD, OUTSIDE_HEIGHT,
-    OUTSIDE_WIDTH, PATH_CHAR, PATH_CHARS, PATH_HEIGHT, PATH_LEAST, PATH_PAD, PATH_SIGN, text_width,
+    OUTSIDE_PAD, OUTSIDE_WIDTH, PATH_CHAR, PATH_CHARS, PATH_HEIGHT, PATH_LEAST, PATH_PAD,
+    PATH_SIGN, text_width,
 };
-use crate::levels::{Band, LevelPicture};
+use crate::levels::{Band, LevelPicture, PictureBox};
 
 /// One box of the level, or the box of the open part.
 #[derive(Clone, Debug)]
@@ -74,7 +75,7 @@ impl Level {
         let mut items: Vec<Item> = boxes
             .iter()
             .map(|item| {
-                let (width, height) = size(item.band);
+                let (width, height) = size(picture, item);
                 Item {
                     part: item.part.clone(),
                     band: item.band,
@@ -212,9 +213,18 @@ impl Level {
 }
 
 /// The size of a box of the band.
-fn size(band: Band) -> (f64, f64) {
-    if band.is_outside() {
-        (OUTSIDE_WIDTH, OUTSIDE_HEIGHT)
+/// The size of a box; an outside box is as wide as its label needs (20b,
+/// D266).
+fn size(picture: &LevelPicture, item: &PictureBox) -> (f64, f64) {
+    if item.band.is_outside() {
+        let width = picture
+            .outside
+            .binary_search_by(|(part, _)| part.cmp(&item.part))
+            .map_or(OUTSIDE_WIDTH, |at| {
+                let text = &picture.outside[at].1;
+                text_width(text, OUTSIDE_PAD, PATH_CHAR, PATH_CHARS).max(OUTSIDE_WIDTH)
+            });
+        (width, OUTSIDE_HEIGHT)
     } else {
         (BOX_WIDTH, BOX_HEIGHT)
     }

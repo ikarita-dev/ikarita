@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 402,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 341.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 98.6,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -47,15 +47,15 @@
     },
     {
       "open": "crate:shop-files",
-      "width": 1058,
-      "height": 356,
-      "rowCount": 3,
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 998,
-        "height": 220,
-        "heightNow": 220
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "rust-module-files",
-          "x": 373.7,
+          "x": 254.7,
           "y": 30,
           "width": 156.6,
           "height": 34
@@ -76,13 +76,13 @@
         {
           "name": "crate:shop-files",
           "text": "shop-files",
-          "x": 564.3,
+          "x": 445.3,
           "y": 30,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M624.3 64C624.3 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "contains": "M505.3 64C505.3 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
           "part": "module:shop-files::billing",
@@ -91,7 +91,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 70,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -102,7 +102,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 308,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -113,7 +113,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 546,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -122,9 +122,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 784,
-          "y": 230,
+          "row": 3,
+          "x": 308,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -134,14 +134,14 @@
     {
       "open": "module:shop-files::billing",
       "width": 484,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 74.6,
         "y": 134,
         "width": 334,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 88.6,
@@ -185,7 +185,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 139.6,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -195,14 +195,14 @@
     {
       "open": "module:shop-files::cycle",
       "width": 468,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 74,
         "y": 134,
         "width": 319.6,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 88,
@@ -246,7 +246,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 131.8,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }

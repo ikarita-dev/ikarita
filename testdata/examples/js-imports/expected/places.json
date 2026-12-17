@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 351,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 290.8,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 73.4,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -48,14 +48,14 @@
     {
       "open": "js-app:.",
       "width": 438,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 377.2,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -91,7 +91,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 116.6,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -100,15 +100,15 @@
     },
     {
       "open": "js-folder:src",
-      "width": 1534,
-      "height": 506,
-      "rowCount": 4,
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 1474,
-        "height": 370,
-        "heightNow": 370
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
@@ -121,7 +121,7 @@
         {
           "name": null,
           "text": "js-imports",
-          "x": 610,
+          "x": 253,
           "y": 30,
           "width": 102,
           "height": 34
@@ -129,7 +129,7 @@
         {
           "name": "js-app:.",
           "text": "shop",
-          "x": 746,
+          "x": 389,
           "y": 30,
           "width": 72,
           "height": 34
@@ -137,13 +137,13 @@
         {
           "name": "js-folder:src",
           "text": "src",
-          "x": 852,
+          "x": 495,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M888 64C888 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "contains": "M531 64C531 95 129.6 95 129.6 126L129.6 142L129.6 148",
       "boxes": [
         {
           "part": "js-file:src/a.ts",
@@ -151,8 +151,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 665,
-          "y": 230,
+          "x": 308,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -163,7 +163,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 70,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -174,7 +174,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 308,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -185,7 +185,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 546,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -194,9 +194,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 784,
-          "y": 380,
+          "row": 4,
+          "x": 70,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -205,9 +205,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 1022,
-          "y": 380,
+          "row": 4,
+          "x": 308,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -216,9 +216,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 1260,
-          "y": 380,
+          "row": 4,
+          "x": 546,
+          "y": 502,
           "width": 204,
           "height": 96
         }
@@ -228,10 +228,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-file:src/b.ts",
           "removed": false,
-          "path": "M700.6 326C700.6 349.5 133.2 349.5 133.2 373",
+          "path": "M343.6 298C343.6 321.5 133.2 321.5 133.2 345",
           "arrow": {
             "x": 133.2,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -239,10 +239,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-file:src/d.tsx",
           "removed": false,
-          "path": "M744.9 326C744.9 349.5 410 349.5 410 373",
+          "path": "M432.1 298C432.1 321.5 410 321.5 410 345",
           "arrow": {
             "x": 410,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -250,10 +250,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-file:src/e.ts",
           "removed": false,
-          "path": "M767 326C767 349.5 648 349.5 648 373",
+          "path": "M476.4 298C476.4 321.5 648 321.5 648 345",
           "arrow": {
             "x": 648,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -261,10 +261,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-file:src/f.cjs",
           "removed": false,
-          "path": "M789.1 326C789.1 349.5 886 349.5 886 373",
+          "path": "M387.9 298C387.9 321 289.4 321 289.4 344L289.4 456C289.4 475.5 172 475.5 172 495",
           "arrow": {
-            "x": 886,
-            "y": 380,
+            "x": 172,
+            "y": 502,
             "direction": "down"
           }
         },
@@ -272,10 +272,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-file:src/g.ts",
           "removed": false,
-          "path": "M811.3 326C811.3 349.5 1124 349.5 1124 373",
+          "path": "M410 298C410 321 292.6 321 292.6 344L292.6 456C292.6 475.5 410 475.5 410 495",
           "arrow": {
-            "x": 1124,
-            "y": 380,
+            "x": 410,
+            "y": 502,
             "direction": "down"
           }
         },
@@ -283,10 +283,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-folder:src/c",
           "removed": false,
-          "path": "M833.4 326C833.4 349.5 1362 349.5 1362 373",
+          "path": "M454.3 298C454.3 321 529 321 529 344L529 456C529 475.5 648 475.5 648 495",
           "arrow": {
-            "x": 1362,
-            "y": 380,
+            "x": 648,
+            "y": 502,
             "direction": "down"
           }
         },
@@ -294,10 +294,10 @@
           "from": "js-file:src/b.ts",
           "to": "js-file:src/a.ts",
           "removed": false,
-          "path": "M722.7 333C722.7 356.5 210.8 356.5 210.8 380",
+          "path": "M365.7 305C365.7 328.5 210.8 328.5 210.8 352",
           "arrow": {
-            "x": 722.7,
-            "y": 326,
+            "x": 365.7,
+            "y": 298,
             "direction": "up"
           }
         }
@@ -306,14 +306,14 @@
     {
       "open": "js-folder:src/c",
       "width": 480,
-      "height": 464,
+      "height": 436,
       "rowCount": 4,
       "frame": {
         "x": 94.6,
         "y": 242,
         "width": 290.8,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 108.6,
@@ -376,7 +376,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 138,
-          "y": 338,
+          "y": 310,
           "width": 204,
           "height": 96
         }
@@ -386,10 +386,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-file:src/c/index.ts",
           "removed": false,
-          "path": "M240 172C240 203 282.4 203 282.4 234L282.4 250L282.4 248L282.4 292C282.4 311.5 240 311.5 240 331",
+          "path": "M240 172C240 203 282.4 203 282.4 234L282.4 250L282.4 248L282.4 292C282.4 297.5 240 297.5 240 303",
           "arrow": {
             "x": 240,
-            "y": 338,
+            "y": 310,
             "direction": "down"
           }
         }

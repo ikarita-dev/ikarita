@@ -3,14 +3,14 @@
     {
       "open": null,
       "width": 380,
-      "height": 356,
+      "height": 328,
       "rowCount": 3,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 319.6,
-        "height": 220,
-        "heightNow": 220
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
         "x": 44,
@@ -38,7 +38,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 87.8,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -48,14 +48,14 @@
     {
       "open": "go-module:.",
       "width": 502,
-      "height": 506,
+      "height": 478,
       "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 442,
-        "height": 370,
-        "heightNow": 370
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
@@ -91,7 +91,7 @@
           "changeOnly": false,
           "row": 2,
           "x": 149,
-          "y": 230,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -102,7 +102,7 @@
           "changeOnly": false,
           "row": 3,
           "x": 149,
-          "y": 380,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -112,10 +112,10 @@
           "from": "go-package:cmd/count",
           "to": "go-package:.",
           "removed": false,
-          "path": "M251 326L251 373",
+          "path": "M251 298L251 345",
           "arrow": {
             "x": 251,
-            "y": 380,
+            "y": 352,
             "direction": "down"
           }
         }
