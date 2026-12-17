@@ -167,6 +167,23 @@ test('the hero says the platforms under its main sentence', async ({ page }) => 
   await expect(page.locator('.hero .lede + p')).toHaveText('For macOS and Linux. Windows is not supported yet.');
 });
 
+// The words of the hero were chosen by the owner (D240): the title, then
+// the subtitle, then the lede. The buttons and the commands stay in the
+// first screen of a desktop.
+test('the hero has its title, its subtitle and its lede, and fits the first screen', async ({ page }) => {
+  await page.goto(at('/'));
+  await expect(page.locator('h1')).toHaveText('Understand any codebase at a glance.');
+  const subtitle = page.locator('.hero h1 + .subtitle');
+  await expect(subtitle).toHaveText('The map of your code');
+  expect(await subtitle.evaluate((node) => node.tagName)).toBe('P');
+  await expect(page.locator('.hero .subtitle + .lede')).toContainText('reads one Rust or Go repository');
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /Understand any codebase at a glance\.$/);
+  for (const selector of ['.hero .actions', '.hero .term']) {
+    const box = await page.locator(selector).boundingBox();
+    expect(box.y + box.height, selector).toBeLessThanOrEqual(900);
+  }
+});
+
 test('Install shows each platform with its status, and its detail on focus and on hover', async ({ page }) => {
   const platforms = [
     ['macOS', 'Supported', 'macOS: arm64 and x86-64'],

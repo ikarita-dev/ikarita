@@ -4,7 +4,7 @@ title: "ikarita v0 spec — coverage of the decisions"
 description: "Gives, for each decision D1 to D160, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:10:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T14:35:00+09:00" }
 ---
 
 This file is the last file of the spec of v0 (D105); the files `19a` to
@@ -212,6 +212,7 @@ reviewer see that no decision is missing.
 | D227 | Words, tags and outputs only from data | [19a](/spec/19a-js-reader.md): The word, the outputs and the tags |
 | D228 | The limits, and a broken `package.json` does not stop the tool | [19a](/spec/19a-js-reader.md): The limits |
 | D229 | The grammars, a file read in part, the speed | [19a](/spec/19a-js-reader.md): The parser, The speed |
+| D240 | The words of the hero: the title and the subtitle | [14e](/spec/14e-shared-page.md): The pages of the service, Tests (6) |
 
 # Decisions covered
 
