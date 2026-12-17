@@ -64,11 +64,13 @@ function frameOf(places, all) {
   return { x: frame.x, y: frame.y, width: frame.width, height: all ? frame.height : frame.heightNow };
 }
 
+// The places that a view draws: the places of now, if any, outside the
+// change view (D271).
+const placesOf = (level, all) => (!all && level.places.now) || level.places;
+
 // The size of the picture that a view fits (12b, "The fit"; D171): the
-// change view fits the whole picture; the structure view and the impact
-// view leave out the room at the right and at the bottom that only the
-// boxes of the change view and the frame of the change view take, so the
-// fit leaves no empty band. The places do not change (D38, D92).
+// structure view and the impact view leave out the room at the right and
+// at the bottom that only the change view takes.
 function pictureOf(places, all) {
   if (all) return { width: places.width, height: places.height };
   const extent = (only) => {
@@ -152,8 +154,9 @@ function pathGroup(places, all, open, go, texts) {
 // `removed` (12b, "The SVG").
 function drawLevel(svg, view, entering) {
   const { level, parts, levels, relations } = view;
-  const { places, data } = level;
+  const { data } = level;
   const all = view.view === 'change';
+  const places = placesOf(level, all);
   // The line of the data at the same position as the line of the places
   // (14a): the two lists have the same length and order.
   const lines = svgElement('g', { class: 'lines' });

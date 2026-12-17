@@ -34,6 +34,8 @@ Indirect: 3 more parts, through the parts above.
 
 - [module `ikarita-core::places::output`](output.md) · approximate · `use` line · [`crates/core/src/places/output.rs:8`](../../../../../crates/core/src/places/output.rs#L8)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

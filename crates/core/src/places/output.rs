@@ -117,5 +117,6 @@ pub(super) fn output(
         contains: contains.map(|shape| contains_path(level, placement, shape)),
         boxes,
         lines,
+        now: None,
     }
 }

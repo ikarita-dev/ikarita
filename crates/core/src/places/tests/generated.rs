@@ -9,6 +9,7 @@ use ikarita_model::StableName;
 
 use super::super::checks::problems;
 use super::super::places;
+use super::now::drawn;
 use crate::levels::{Band, LevelPicture, PathBox, PictureBox, PictureLine};
 
 /// The generator: xorshift64, no library.
@@ -121,7 +122,16 @@ fn check_quarter(quarter: usize) {
             continue;
         }
         let placed = places(&picture);
-        let found = problems(&placed);
+        let mut found = problems(&placed);
+        // The places of now of the structure view and the impact view
+        // (D271) keep the same rules.
+        if let Some(now) = &placed.now {
+            found.extend(
+                problems(&drawn(now))
+                    .into_iter()
+                    .map(|problem| format!("now: {problem}")),
+            );
+        }
         if !found.is_empty() {
             broken.push(format!(
                 "picture {number} ({} boxes, {} lines): {}",

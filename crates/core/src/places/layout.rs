@@ -26,21 +26,25 @@ pub(super) struct Placement {
 
 /// Places the rows with the lines of now, or with all lines.
 pub(super) fn place(level: &Level, rows: &[Row], all_lines: bool) -> Placement {
+    // 1. and 2. The need of each row, and the width W.
+    let mut highest: f64 = 0.0;
+    for row in rows {
+        highest = highest.max(need(level, row));
+    }
+    place_in(level, rows, all_lines, highest + 2.0 * MARGIN)
+}
+
+/// Places the rows in a picture of the width W.
+pub(super) fn place_in(level: &Level, rows: &[Row], all_lines: bool, width: f64) -> Placement {
     let count = level.items.len();
     let mut placement = Placement {
         x: vec![0.0; count],
         y: vec![0.0; count],
         row_of: vec![None; count],
         row_y: Vec::with_capacity(rows.len()),
-        width: 0.0,
+        width,
         height: 0.0,
     };
-    // 1. and 2. The need of each row, and the width W.
-    let mut highest: f64 = 0.0;
-    for row in rows {
-        highest = highest.max(need(level, row));
-    }
-    placement.width = highest + 2.0 * MARGIN;
     // 3. The rows from the top.
     let extra = extra_space(level, rows, all_lines);
     let mut y = MARGIN;
