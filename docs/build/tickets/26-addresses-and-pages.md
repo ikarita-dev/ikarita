@@ -3,11 +3,11 @@ type: Ticket
 title: "Addresses, website calls and the pages of frameworks"
 description: "Builds 0.1.0-alpha.8: the hosts of the catalog, the address facts of the Rust, Go and JavaScript readers with the request rule, the own hosts of the Wrangler routes, the web address parts, the pages and routes of Next.js, Astro and SvelteKit, the dashed line from a website to its API, the card and the committed pages; in nine slices that each pass all tests."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: in-progress
 x-wayfinder-blocked-by: ["25"]
 x-ikarita-milestone: "0.1.0-alpha.8"
 tags: [ikarita, build, alpha-8]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T07:49:22+09:00" }
 ---
 
 ## Question
@@ -103,6 +103,20 @@ commit. Test first.
 2. One box for each site, or for each host (D306)?
 3. The first 30 items of the list of pages, or no cap (D314)?
 4. The Wrangler variables in this release, or later (D309)?
+
+The answers of the lead at the build, until the owner answers:
+
+1. The request rule as written: an unknown host counts only when it
+   reaches a request call of the same file (D305).
+2. One web address box for each site (D306).
+3. The cap of 30 items with `<details>`, when the size of the page allows
+   it (D314).
+4. The Wrangler variables stay the last slice; the build makes it when
+   each other slice is green (D309).
+5. A line from a Worker to its own Next.js App through a variable such as
+   `SITE_URL` is an idea for later; this release does not build it.
+
+Each answer was decided by the lead while the owner slept; the owner has not confirmed it.
 
 ## Result
 

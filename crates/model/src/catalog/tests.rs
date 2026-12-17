@@ -9,7 +9,7 @@ postgresql | data    | PostgreSQL | PostgreSQL database | DATABASE_URL PG
 sqlite     | data    | SQLite     | SQLite database     | -
 sentry     | outside | Sentry     | error tracking      | SENTRY_
 ";
-    Catalog::parse(targets, packages).unwrap()
+    Catalog::parse(targets, packages, "").unwrap()
 }
 
 const PACKAGES: &str = "\
@@ -41,7 +41,7 @@ fn targets_of(
 
 #[test]
 fn the_files_of_the_crate_parse_and_pass_each_check() {
-    let catalog = Catalog::parse(TARGETS, PACKAGES_FILE).unwrap();
+    let catalog = Catalog::parse(TARGETS, PACKAGES_FILE, HOSTS_FILE).unwrap();
     assert_eq!(catalog.check(), Vec::<String>::new());
     assert!(std::ptr::eq(catalog_table(), catalog_table()));
 }
@@ -61,13 +61,19 @@ fn the_first_catalog_has_its_counts() {
         .iter()
         .filter(|t| t.role == Role::Data)
         .count();
-    assert_eq!((outside, data), (51, 7));
+    assert_eq!((outside, data), (56, 7));
     let none = catalog
         .packages()
         .iter()
         .filter(|p| p.target.is_none())
         .count();
-    assert_eq!((catalog.packages().len(), none), (177, 4));
+    assert_eq!((catalog.packages().len(), none), (196, 4));
+    let never = catalog
+        .hosts()
+        .iter()
+        .filter(|h| h.target.is_none())
+        .count();
+    assert_eq!((catalog.hosts().len(), never), (109, 14));
 }
 
 #[test]
@@ -193,7 +199,7 @@ fn the_prefixes_of_a_target() {
 }
 
 fn problems(targets: &'static str, packages: &'static str) -> Vec<String> {
-    match Catalog::parse(targets, packages) {
+    match Catalog::parse(targets, packages, "") {
         Ok(catalog) => catalog.check(),
         Err(error) => vec![error.to_string()],
     }
@@ -245,7 +251,7 @@ fn the_rules_between_the_rows_are_checked() {
         problems(ONE_TARGET, "npm | stripe | - | - | paypal\n"),
         [
             "packages.txt: the target paypal of npm stripe is not an id of targets.txt",
-            "targets.txt: the target stripe has no package row",
+            "targets.txt: the target stripe has no package row and no host row",
         ]
     );
     assert_eq!(

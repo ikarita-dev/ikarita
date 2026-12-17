@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec — the hosts of the catalog"
-description: "The third file of the catalog in 0.1.0-alpha.8: hosts.txt maps the host of an address to the same targets as the packages, so that a package and an address of one service give one box. Its format, the match with one-label wildcards, the review (only hosts that serve an API), the tests, the five new targets and four new words, the first 93 host rows and the 14 hosts that are never a service. The second of four files on 0.1.0-alpha.8."
+description: "The third file of the catalog in 0.1.0-alpha.8: hosts.txt maps the host of an address to the same targets as the packages, so that a package and an address of one service give one box. Its format, the match with one-label wildcards, the review (only hosts that serve an API), the tests, the five new targets and four new words, the first 95 host rows and the 14 hosts that are never a service. The second of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T07:49:22+09:00" }
 ---
 
 This file is the second of four files on `0.1.0-alpha.8`.
@@ -130,8 +130,8 @@ variable, only the target with the longest matching prefix gets it as
 Gemini only, and `GOOGLE_CLIENT_ID` to Google APIs.
 
 So the catalog has **63 targets** (56 outside services and 7 database
-engines), **212 package rows** (193 and the 19 above) and **107 host
-rows** (93 with a target and 14 with `-`). The build worker checks each
+engines), **196 package rows** (177 and the 19 above; 192 with a target) and **109 host
+rows** (95 with a target and 14 with `-`; D320). The build worker checks each
 name on its registry and each host on a page of its service while it
 copies these tables.
 
@@ -164,7 +164,7 @@ engine whose address is a connection string (22a).
 | `groq` | `api.groq.com` |
 | `replicate` | `api.replicate.com` |
 | `hugging-face` | `api-inference.huggingface.co`, `router.huggingface.co` |
-| `s3` | `s3.amazonaws.com`, `s3.*.amazonaws.com`, `*.s3.amazonaws.com`, `*.s3.*.amazonaws.com`, `*.r2.cloudflarestorage.com` |
+| `s3` | `s3.amazonaws.com`, `s3.*.amazonaws.com`, `*.s3.amazonaws.com`, `*.s3.*.amazonaws.com`, `*.r2.cloudflarestorage.com`, `*.eu.r2.cloudflarestorage.com` |
 | `google-cloud-storage` | `storage.googleapis.com` |
 | `azure-blob-storage` | `*.blob.core.windows.net` |
 | `vercel-blob` | `blob.vercel-storage.com`, `*.public.blob.vercel-storage.com` |
@@ -174,7 +174,7 @@ engine whose address is a connection string (22a).
 | `auth0` | `*.auth0.com`, `*.*.auth0.com` |
 | `workos` | `api.workos.com` |
 | `supabase` | `*.supabase.co` |
-| `firebase` | `firestore.googleapis.com`, `identitytoolkit.googleapis.com`, `securetoken.googleapis.com`, `fcm.googleapis.com`, `*.firebaseio.com` |
+| `firebase` | `firestore.googleapis.com`, `identitytoolkit.googleapis.com`, `securetoken.googleapis.com`, `fcm.googleapis.com`, `*.firebaseio.com`, `*.*.firebasedatabase.app` |
 | `sentry` | `*.ingest.sentry.io`, `*.ingest.us.sentry.io`, `*.ingest.de.sentry.io` |
 | `bugsnag` | `notify.bugsnag.com`, `sessions.bugsnag.com` |
 | `rollbar` | `api.rollbar.com` |
@@ -183,7 +183,7 @@ engine whose address is a connection string (22a).
 | `mixpanel` | `api.mixpanel.com`, `api-eu.mixpanel.com` |
 | `amplitude` | `api2.amplitude.com`, `api.eu.amplitude.com` |
 | `algolia` | `*.algolia.net`, `*.algolianet.com` |
-| `meilisearch` | `*.meilisearch.io` |
+| `meilisearch` | `*.*.meilisearch.io` (a project host has a region label: `ms-…-1234.fra.meilisearch.io`) |
 | `typesense` | `*.a1.typesense.net` |
 | `amazon-sqs` | `sqs.*.amazonaws.com` |
 | `qstash` | `qstash.upstash.io` |

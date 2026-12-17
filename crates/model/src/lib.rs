@@ -22,7 +22,7 @@ mod values;
 pub use boundary::{
     Facts, PartFact, PartSharedName, Reader, ServedFact, SharedName, Tree, UsesFact, UsesTarget,
 };
-pub use catalog::{Catalog, CatalogError, PackageRow, Target, catalog};
+pub use catalog::{Catalog, CatalogError, HostRow, PackageRow, Target, catalog};
 pub use check::MapProblem;
 pub use json::ReadError;
 pub use kind::{Kind, PartKind};

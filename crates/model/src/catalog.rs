@@ -1,7 +1,8 @@
 //! The catalog of known packages (21b, D273 to D275): the one table that
-//! maps a package of npm, crates.io or Go modules to an outside service or
-//! a database engine. It is data, not code: two text files of this crate,
-//! parsed once at the first use. Each reader and the core use this table.
+//! maps a package of npm, crates.io or Go modules, or the host of an
+//! address (22b, D303), to an outside service or a database engine. It is
+//! data, not code: three text files of this crate, parsed once at the
+//! first use. Each reader and the core use this table.
 
 use std::collections::HashMap;
 use std::fmt;
@@ -14,6 +15,9 @@ pub(crate) const TARGETS: &str = include_str!("../catalog/targets.txt");
 
 /// The text of `catalog/packages.txt`.
 pub(crate) const PACKAGES_FILE: &str = include_str!("../catalog/packages.txt");
+
+/// The text of `catalog/hosts.txt`.
+pub(crate) const HOSTS_FILE: &str = include_str!("../catalog/hosts.txt");
 
 /// One target: an outside service or a database engine.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -53,6 +57,7 @@ pub struct Catalog {
     packages: Vec<PackageRow>,
     /// The rows of each ecosystem and package, in file order.
     by_package: HashMap<(Ecosystem, &'static str), Vec<usize>>,
+    hosts: Vec<HostRow>,
 }
 
 /// A row that does not have the form of 21b.
@@ -76,7 +81,7 @@ impl fmt::Display for CatalogError {
 impl std::error::Error for CatalogError {}
 
 /// The catalog of this crate, parsed at the first use. The test of the
-/// crate proves that the two files parse.
+/// crate proves that the three files parse.
 ///
 /// # Panics
 ///
@@ -84,15 +89,17 @@ impl std::error::Error for CatalogError {}
 #[must_use]
 pub fn catalog() -> &'static Catalog {
     static CATALOG: OnceLock<Catalog> = OnceLock::new();
-    CATALOG.get_or_init(|| match Catalog::parse(TARGETS, PACKAGES_FILE) {
-        Ok(catalog) => catalog,
-        Err(error) => panic!("the catalog of known packages: {error}"),
-    })
+    CATALOG.get_or_init(
+        || match Catalog::parse(TARGETS, PACKAGES_FILE, HOSTS_FILE) {
+            Ok(catalog) => catalog,
+            Err(error) => panic!("the catalog of known packages: {error}"),
+        },
+    )
 }
 
 /// The rows of a text: each line that is not empty and not a comment, with
 /// its number from 1 and its fields with no spaces around them.
-fn rows(text: &'static str) -> impl Iterator<Item = (usize, Vec<&'static str>)> {
+pub(crate) fn rows(text: &'static str) -> impl Iterator<Item = (usize, Vec<&'static str>)> {
     text.lines().enumerate().filter_map(|(index, line)| {
         let line = line.trim();
         (!line.is_empty() && !line.starts_with('#'))
@@ -119,13 +126,17 @@ fn is_prefix(text: &str) -> bool {
 }
 
 impl Catalog {
-    /// Parses the two files. A row with a field of the wrong form is an
+    /// Parses the three files. A row with a field of the wrong form is an
     /// error; the rules between rows are in `check`.
     ///
     /// # Errors
     ///
-    /// The first row that does not have the form of 21b.
-    pub fn parse(targets: &'static str, packages: &'static str) -> Result<Self, CatalogError> {
+    /// The first row that does not have the form of 21b or 22b.
+    pub fn parse(
+        targets: &'static str,
+        packages: &'static str,
+        hosts: &'static str,
+    ) -> Result<Self, CatalogError> {
         let error = |file, line, message: String| CatalogError {
             file,
             line,
@@ -135,6 +146,7 @@ impl Catalog {
             targets: Vec::new(),
             packages: Vec::new(),
             by_package: HashMap::new(),
+            hosts: hosts::parse(hosts)?,
         };
         for (line, fields) in rows(targets) {
             let file = "targets.txt";
@@ -304,17 +316,11 @@ impl Catalog {
     }
 }
 
-impl Target {
-    /// True when the name of a variable starts with a prefix of the target.
-    #[must_use]
-    pub fn has_prefix_of(&self, variable: &str) -> bool {
-        self.prefixes
-            .iter()
-            .any(|prefix| variable.starts_with(prefix))
-    }
-}
-
 mod check;
+mod hosts;
+mod prefix;
+
+pub use hosts::HostRow;
 
 #[cfg(test)]
 mod tests;

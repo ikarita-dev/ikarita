@@ -110,7 +110,7 @@ fn part(item: Found, variables: &[&VariableFact]) -> PartFact {
         .collect();
     for variable in variables {
         let name = variable.name.as_str();
-        if !read.contains(name) && target.has_prefix_of(name) {
+        if !read.contains(name) && catalog().owns_by_name(target, name) {
             facts.insert(fact_of(FactName::VariableByName, name.to_owned()));
         }
     }

@@ -1,5 +1,6 @@
 # The targets of the catalog of known packages (21b, D274): each outside
-# service and each database engine that a package of packages.txt names.
+# service and each database engine that a package of packages.txt or a
+# host of hosts.txt names.
 #
 # One row on each line; the fields are separated by `|`; `-` is an empty
 # field. The id is the key of the stable name (`service:stripe`). The word
@@ -58,6 +59,11 @@ rabbitmq               | outside | RabbitMQ             | message broker       |
 kafka                  | outside | Kafka                | message broker       | KAFKA_
 pusher                 | outside | Pusher               | realtime service     | PUSHER_
 ably                   | outside | Ably                 | realtime service     | ABLY_
+google                 | outside | Google APIs          | cloud service        | GOOGLE_
+github                 | outside | GitHub               | code hosting service | GITHUB_ GH_
+cloudflare-turnstile   | outside | Cloudflare Turnstile | bot check service    | TURNSTILE_
+slack                  | outside | Slack                | chat service         | SLACK_
+telegram               | outside | Telegram             | chat service         | TELEGRAM_
 postgresql             | data    | PostgreSQL           | PostgreSQL database  | DATABASE_URL POSTGRES_ PG
 mysql                  | data    | MySQL                | MySQL database       | MYSQL_
 sqlite                 | data    | SQLite               | SQLite database      | SQLITE_

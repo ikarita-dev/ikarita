@@ -1,10 +1,11 @@
-//! The rules between the rows of the catalog (21b, "The tests"): a test
-//! of the crate runs them on the two files.
+//! The rules between the rows of the catalog (21b, 22b, "The tests"): a
+//! test of the crate runs them on the three files.
 
-use super::{Catalog, PackageRow};
+use super::{Catalog, HostRow, PackageRow};
 use crate::values::{Ecosystem, Role};
 
-/// The kind words of an outside service (21b, "The words"). A target of
+/// The kind words of an outside service (21b, "The words"; 22b adds the
+/// last four). A target of
 /// the role data has the word `<name> database`.
 const OUTSIDE_WORDS: &[&str] = &[
     "payment service",
@@ -22,6 +23,10 @@ const OUTSIDE_WORDS: &[&str] = &[
     "job service",
     "message broker",
     "realtime service",
+    "cloud service",
+    "code hosting service",
+    "bot check service",
+    "chat service",
 ];
 
 /// The npm packages that reach a data store of Cloudflare, or a schema
@@ -78,14 +83,36 @@ impl Catalog {
                 ));
             }
         }
+        let host_key = |row: &HostRow| (row.target.is_none(), row.target, row.host);
+        for (index, row) in self.hosts.iter().enumerate() {
+            if let Some(target) = row.target.filter(|id| self.target(id).is_none()) {
+                problems.push(format!(
+                    "hosts.txt: the target {target} of {} is not an id of targets.txt",
+                    row.host
+                ));
+            }
+            if index > 0 && host_key(&self.hosts[index - 1]) >= host_key(row) {
+                problems.push(format!(
+                    "hosts.txt: the row of {} is out of order",
+                    row.host
+                ));
+            }
+            if self.hosts[..index]
+                .iter()
+                .any(|other| other.host == row.host)
+            {
+                problems.push(format!("hosts.txt: the host {} is on two rows", row.host));
+            }
+        }
         for target in &self.targets {
-            if !self
+            let named = self
                 .packages
                 .iter()
                 .any(|row| row.target == Some(target.id))
-            {
+                || self.hosts.iter().any(|row| row.target == Some(target.id));
+            if !named {
                 problems.push(format!(
-                    "targets.txt: the target {} has no package row",
+                    "targets.txt: the target {} has no package row and no host row",
                     target.id
                 ));
             }

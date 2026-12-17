@@ -1,0 +1,128 @@
+# The hosts of the catalog (22b, D303): each host, or family of hosts, of
+# a target of targets.txt; and each host that is never a service.
+#
+# One row on each line; the fields are separated by `|`. A host is
+# lowercase labels of letters, digits and `-`, separated by `.`; a label
+# can be `*`, which matches exactly one label. A host has at least two
+# labels that are not `*`, and its last label is not `*`. The target `-` is
+# a host that is never a service: a name of a namespace or a schema. The
+# rows are sorted by target (`-` last), then host, in byte order.
+#
+# A row names only a host that serves an API, an upload, a script or an
+# event feed of the service: never a home page, a page of documents or a
+# dashboard (22b, "The review of a row").
+#
+# To add a row: find the host on a public page of the service (the
+# reference of its API), add the line in its place, run `cargo xtask ci`,
+# and give the address of the page in the pull request.
+#
+# host                             | target
+realtime.ably.io                   | ably
+rest.ably.io                       | ably
+*.algolia.net                      | algolia
+*.algolianet.com                   | algolia
+email.*.amazonaws.com              | amazon-ses
+sqs.*.amazonaws.com                | amazon-sqs
+api.eu.amplitude.com               | amplitude
+api2.amplitude.com                 | amplitude
+api.anthropic.com                  | anthropic
+*.*.auth0.com                      | auth0
+*.auth0.com                        | auth0
+*.blob.core.windows.net            | azure-blob-storage
+notify.bugsnag.com                 | bugsnag
+sessions.bugsnag.com               | bugsnag
+api.clerk.com                      | clerk
+challenges.cloudflare.com          | cloudflare-turnstile
+api.cloudinary.com                 | cloudinary
+res.cloudinary.com                 | cloudinary
+api.cohere.ai                      | cohere
+api.cohere.com                     | cohere
+*.*.firebasedatabase.app           | firebase
+*.firebaseio.com                   | firebase
+fcm.googleapis.com                 | firebase
+firestore.googleapis.com           | firebase
+identitytoolkit.googleapis.com     | firebase
+securetoken.googleapis.com         | firebase
+api.github.com                     | github
+uploads.github.com                 | github
+*.googleapis.com                   | google
+accounts.google.com                | google
+oauth2.googleapis.com              | google
+www.googleapis.com                 | google
+storage.googleapis.com             | google-cloud-storage
+generativelanguage.googleapis.com  | google-gemini
+api.groq.com                       | groq
+api-inference.huggingface.co       | hugging-face
+router.huggingface.co              | hugging-face
+api.inngest.com                    | inngest
+inn.gs                             | inngest
+api.lemonsqueezy.com               | lemon-squeezy
+api.eu.mailgun.net                 | mailgun
+api.mailgun.net                    | mailgun
+*.*.meilisearch.io                 | meilisearch
+api.mistral.ai                     | mistral
+api-eu.mixpanel.com                | mixpanel
+api.mixpanel.com                   | mixpanel
+api.openai.com                     | openai
+api.paddle.com                     | paddle
+sandbox-api.paddle.com             | paddle
+api-m.paypal.com                   | paypal
+api-m.sandbox.paypal.com           | paypal
+app.posthog.com                    | posthog
+eu.i.posthog.com                   | posthog
+us.i.posthog.com                   | posthog
+api.postmarkapp.com                | postmark
+*.pusher.com                       | pusher
+qstash.upstash.io                  | qstash
+*.upstash.io                       | redis
+api.replicate.com                  | replicate
+api.resend.com                     | resend
+api.rollbar.com                    | rollbar
+*.eu.r2.cloudflarestorage.com      | s3
+*.r2.cloudflarestorage.com         | s3
+*.s3.*.amazonaws.com               | s3
+*.s3.amazonaws.com                 | s3
+s3.*.amazonaws.com                 | s3
+s3.amazonaws.com                   | s3
+api.segment.io                     | segment
+api.sendgrid.com                   | sendgrid
+*.ingest.de.sentry.io              | sentry
+*.ingest.sentry.io                 | sentry
+*.ingest.us.sentry.io              | sentry
+hooks.slack.com                    | slack
+api.stripe.com                     | stripe
+files.stripe.com                   | stripe
+js.stripe.com                      | stripe
+*.supabase.co                      | supabase
+api.telegram.org                   | telegram
+api.trigger.dev                    | trigger-dev
+api.twilio.com                     | twilio
+conversations.twilio.com           | twilio
+messaging.twilio.com               | twilio
+verify.twilio.com                  | twilio
+*.a1.typesense.net                 | typesense
+*.ufs.sh                           | uploadthing
+api.uploadthing.com                | uploadthing
+utfs.io                            | uploadthing
+*.public.blob.vercel-storage.com   | vercel-blob
+blob.vercel-storage.com            | vercel-blob
+api.nexmo.com                      | vonage
+rest.nexmo.com                     | vonage
+api.workos.com                     | workos
+api.zeptomail.com                  | zeptomail
+api.zeptomail.eu                   | zeptomail
+api.zeptomail.in                   | zeptomail
+creativecommons.org                | -
+json-schema.org                    | -
+json.schemastore.org               | -
+ns.adobe.com                       | -
+opensource.org                     | -
+purl.org                           | -
+schema.org                         | -
+schemas.microsoft.com              | -
+schemas.openid.net                 | -
+schemas.xmlsoap.org                | -
+spdx.org                           | -
+w3.org                             | -
+www.w3.org                         | -
+xmlns.com                          | -
