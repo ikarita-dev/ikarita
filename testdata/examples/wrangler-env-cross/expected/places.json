@@ -3,21 +3,21 @@
     {
       "open": null,
       "width": 820,
-      "height": 478,
-      "rowCount": 4,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 760,
-        "height": 342,
-        "heightNow": 342
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
         "y": 148,
         "width": 221.6,
         "height": 28,
-        "text": "wrangler-env-cross · 4 parts"
+        "text": "wrangler-env-cross · 5 parts"
       },
       "path": [
         {
@@ -32,8 +32,8 @@
       "contains": "M410 64C410 95 154.8 95 154.8 126L154.8 142L154.8 148",
       "boxes": [
         {
-          "part": "crate:worker-a",
-          "band": "code",
+          "part": "queue-consumer:b",
+          "band": "job",
           "removed": false,
           "changeOnly": false,
           "row": 2,
@@ -43,19 +43,8 @@
           "height": 96
         },
         {
-          "part": "d1:db-a",
-          "band": "store",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "d1:db-b",
-          "band": "store",
+          "part": "crate:worker-a",
+          "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 3,
@@ -65,13 +54,35 @@
           "height": 96
         },
         {
+          "part": "d1:db-a",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "d1:db-b",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
           "part": "queue:events",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 546,
-          "y": 352,
+          "y": 502,
           "width": 204,
           "height": 96
         }
@@ -81,10 +92,10 @@
           "from": "crate:worker-a",
           "to": "d1:db-a",
           "removed": false,
-          "path": "M358.3 298C358.3 321.5 172 321.5 172 345",
+          "path": "M358.3 448C358.3 471.5 172 471.5 172 495",
           "arrow": {
             "x": 172,
-            "y": 352,
+            "y": 502,
             "direction": "down"
           }
         },
@@ -92,10 +103,10 @@
           "from": "crate:worker-a",
           "to": "d1:db-b",
           "removed": false,
-          "path": "M410 298L410 345",
+          "path": "M410 448L410 495",
           "arrow": {
             "x": 410,
-            "y": 352,
+            "y": 502,
             "direction": "down"
           }
         },
@@ -103,10 +114,21 @@
           "from": "crate:worker-a",
           "to": "queue:events",
           "removed": false,
-          "path": "M461.7 298C461.7 321.5 648 321.5 648 345",
+          "path": "M461.7 448C461.7 471.5 609.2 471.5 609.2 495",
           "arrow": {
-            "x": 648,
-            "y": 352,
+            "x": 609.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "queue-consumer:b",
+          "to": "queue:events",
+          "removed": false,
+          "path": "M410 298C410 321 529 321 529 344L529 456C529 475.5 686.8 475.5 686.8 495",
+          "arrow": {
+            "x": 686.8,
+            "y": 502,
             "direction": "down"
           }
         }

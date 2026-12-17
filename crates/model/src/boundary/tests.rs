@@ -24,6 +24,7 @@ fn uses_part(from: &str, to: &str, fact: FactKind, path: &str, line: Option<u32>
         from: name(from),
         target: UsesTarget::Part(name(to)),
         fact,
+        name: None,
         place: Place {
             path: path.to_owned(),
             line,
@@ -40,6 +41,7 @@ fn uses_name(from: &str, kind: StoreKind, binding: &str, line: u32) -> UsesFact 
             name: binding.to_owned(),
         }),
         fact: FactKind::Binding,
+        name: None,
         place: Place::line("src/lib.rs", line),
     }
 }

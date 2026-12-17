@@ -4,7 +4,7 @@ title: "ikarita spec — the jobs"
 description: "The jobs of 0.1.0-alpha.7, only from declared schedules: the cron triggers and the queue consumers of a Wrangler file, and the crons of vercel.json; their parts, names, labels and facts; how a job connects to the part that runs it and to the queue that it takes messages from; the handlers of a JavaScript Worker; what is not a job; and the tests. The third of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:54:44+09:00" }
 ---
 
 This file is the third of four files on `0.1.0-alpha.7`. A job is code
@@ -189,7 +189,7 @@ small change of the committed map of such a user, on purpose.
 | ikarita | `cron-trigger:ikarita-share` (`share-service/wrangler.toml`, `17 3 * * *`, `environment: test`) | → `crate ikarita-share-service`, `runs scheduled` (`#[event(scheduled)]` at `share-service/src/lib.rs:41`) |
 | `rust-pattern-worker-event` | `queue-consumer:stock-worker` (`stock-updates`); its `scheduled` handler has no cron, so no cron job | → the crate (`queue` at `src/lib.rs:34`); → `queue:stock-updates` |
 | `wrangler-all-kinds` | `queue-consumer:all-kinds` (`kinds-jobs`) | → `queue:kinds-jobs`; no code part: the entry `jobs whose code is not on the map` |
-| `wrangler-env-cross` | `queue-consumer:b` (`events-staging`) | → `queue:events-staging`; no code part (the example has only Wrangler files): the entry `jobs whose code is not on the map` |
+| `wrangler-env-cross` | `queue-consumer:b` (`events-staging`) | → `queue:events`, the data store of the queue `events-staging` (06b, step 4); no code part (the example has only Wrangler files): the entry `jobs whose code is not on the map` |
 | `example-shop`, `example-fleet` | none | — |
 | The other examples | none | — |
 

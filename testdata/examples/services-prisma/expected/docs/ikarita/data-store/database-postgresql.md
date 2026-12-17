@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 - Package: `@prisma/client ^5.18.0 in a/package.json`
 - Package: `pg ^8.12.0 in c/package.json`
-- Prisma schema: `a/prisma/schema.prisma`
+- Prisma schema: [`a/prisma/schema.prisma`](../../../a/prisma/schema.prisma)
 - Variable that these files read: `DATABASE_URL`
 
 ## Not known from the code

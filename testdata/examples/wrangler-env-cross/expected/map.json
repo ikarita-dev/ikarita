@@ -144,6 +144,40 @@
       "files": []
     },
     {
+      "name": "queue-consumer:b",
+      "kind": "queue-consumer",
+      "role": "job",
+      "form": "plain",
+      "word": "queue consumer",
+      "label": "b",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "queue",
+          "value": "events-staging"
+        },
+        {
+          "name": "worker",
+          "value": "b"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "workers/b/wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/b/wrangler.toml",
+        "line": 11
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "queue:events",
       "kind": "queue",
       "role": "data",
@@ -247,6 +281,21 @@
           "name": "EVENTS"
         }
       ]
+    },
+    {
+      "from": "queue-consumer:b",
+      "to": "queue:events",
+      "exact": true,
+      "found": [
+        {
+          "fact": "consumes",
+          "place": {
+            "path": "workers/b/wrangler.toml",
+            "line": 11
+          },
+          "name": "events-staging"
+        }
+      ]
     }
   ],
   "notLookedFor": [
@@ -279,15 +328,15 @@
       "place": null
     },
     {
-      "text": "outside services and databases that no package of the catalog names",
-      "place": null
-    },
-    {
-      "text": "relations between a Worker and the queue that it consumes",
+      "text": "jobs whose code is not on the map",
       "place": {
         "path": "workers/b/wrangler.toml",
         "line": 11
       }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
     },
     {
       "text": "routes of worker::Router",

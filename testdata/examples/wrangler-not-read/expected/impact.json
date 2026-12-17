@@ -3,9 +3,41 @@
     "open": null,
     "selected": [
       {
-        "part": "queue:letters",
+        "part": "cron-trigger:not-read",
         "boxes": [],
         "lines": []
+      },
+      {
+        "part": "queue-consumer:not-read",
+        "boxes": [
+          {
+            "part": "queue:letters",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "queue-consumer:not-read",
+            "to": "queue:letters",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "queue:letters",
+        "boxes": [
+          {
+            "part": "queue-consumer:not-read",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "queue-consumer:not-read",
+            "to": "queue:letters",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   }

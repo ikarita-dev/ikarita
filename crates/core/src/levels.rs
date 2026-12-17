@@ -21,6 +21,8 @@ pub(crate) use one_map::MapLevels;
 pub enum Band {
     Code,
     Store,
+    /// A job: above the code that it runs (21d, D284).
+    Job,
     UsesLevel,
     UsedByLevel,
 }
@@ -32,6 +34,7 @@ impl Band {
         match self {
             Band::Code => "code",
             Band::Store => "store",
+            Band::Job => "job",
             Band::UsesLevel => "uses-level",
             Band::UsedByLevel => "used-by-level",
         }

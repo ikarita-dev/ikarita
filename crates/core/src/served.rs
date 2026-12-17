@@ -15,7 +15,7 @@ use crate::run::ReaderFacts;
 pub(crate) const NO_WEBSITE: &str = "folders that a Worker serves and no website of the map holds";
 
 /// The folder of a path: `.` for a path in the root folder.
-fn folder_of(path: &str) -> &str {
+pub(crate) fn folder_of(path: &str) -> &str {
     path.rsplit_once('/').map_or(".", |(folder, _)| folder)
 }
 
@@ -40,15 +40,17 @@ fn is_website(part: &PartFact) -> bool {
     part.outputs.contains(&Output::Website)
 }
 
-struct Parts<'a> {
-    by_name: HashMap<&'a StableName, &'a PartFact>,
+/// The parts of all readers, by name, by folder and by owned file; the
+/// join of a job (21c) uses them too.
+pub(crate) struct Parts<'a> {
+    pub(crate) by_name: HashMap<&'a StableName, &'a PartFact>,
     /// Each code part with a folder.
     folders: Vec<&'a PartFact>,
-    owners: HashMap<&'a str, &'a StableName>,
+    pub(crate) owners: HashMap<&'a str, &'a StableName>,
 }
 
 impl<'a> Parts<'a> {
-    fn new(all: &'a [ReaderFacts]) -> Self {
+    pub(crate) fn new(all: &'a [ReaderFacts]) -> Self {
         let mut parts: Vec<&PartFact> = all.iter().flat_map(|f| &f.facts.parts).collect();
         parts.sort_by(|a, b| a.name.cmp(&b.name));
         let mut owners = HashMap::new();
@@ -74,7 +76,7 @@ impl<'a> Parts<'a> {
 
     /// The App with the deepest folder at or above the path; in one folder,
     /// a website first when `website` says so, then the first by name.
-    fn app_above(&self, path: &str, website: bool) -> Option<&'a PartFact> {
+    pub(crate) fn app_above(&self, path: &str, website: bool) -> Option<&'a PartFact> {
         self.folders
             .iter()
             .copied()
@@ -90,7 +92,7 @@ impl<'a> Parts<'a> {
     }
 
     /// The part of level 1 that contains the part.
-    fn top(&self, name: &'a StableName) -> &'a StableName {
+    pub(crate) fn top(&self, name: &'a StableName) -> &'a StableName {
         let mut top = name;
         for _ in 0..=self.by_name.len() {
             match self.by_name.get(top).and_then(|part| part.parent.as_ref()) {

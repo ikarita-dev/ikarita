@@ -267,7 +267,7 @@ pub fn places(picture: &LevelPicture) -> LevelPlaces {
     placed
 }
 
-/// The parts of the boxes of now of the band `code` or `store` of a
+/// The parts of the boxes of now of the band `code`, `store` or `job` of a
 /// level, by row from the top, as `places` puts them (09b, "The list of
 /// the parts by row"), each row in no fixed order. It computes no place
 /// and no route: the page of a large level needs only its rows.
@@ -286,7 +286,7 @@ pub(crate) fn code_rows(picture: &LevelPicture) -> Vec<Vec<StableName>> {
                         && !item.removed
                         && !item.open
                         && !item.path
-                        && matches!(item.band, Band::Code | Band::Store)
+                        && matches!(item.band, Band::Code | Band::Store | Band::Job)
                 })
                 .map(|item| item.part.clone())
                 .collect::<Vec<_>>()

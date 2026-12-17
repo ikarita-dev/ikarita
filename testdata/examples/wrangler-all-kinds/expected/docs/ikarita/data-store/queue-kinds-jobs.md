@@ -34,8 +34,14 @@ None.
 
 ## Used by
 
-None.
+- [queue consumer `all-kinds`](../job/queue-consumer-all-kinds.md) · exact · takes messages from `kinds-jobs` · [`wrangler.toml:23`](../../../wrangler.toml#L23)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  job__queue_consumer_all_kinds>"queue consumer all-kinds"]
+  data_store__queue_kinds_jobs[("queue kinds-jobs")]:::this
+  job__queue_consumer_all_kinds --> data_store__queue_kinds_jobs
+  classDef this stroke-width:3px
+```

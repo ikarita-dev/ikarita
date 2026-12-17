@@ -26,6 +26,8 @@ pub(crate) const REFUSED: &str = "files too large or too deeply nested to read";
 pub(crate) const NO_ENGINE: &str = "database packages that do not name their engine";
 pub(crate) const PRISMA: &str = "Prisma schemas with no single provider";
 pub(crate) const ENV_DYNAMIC: &str = "environment variables with a name that is not a fixed text";
+pub(crate) const VERCEL: &str = "vercel.json files that cannot be read";
+pub(crate) const NO_CODE: &str = "jobs whose code is not on the map";
 
 /// Each fixed text of `notLookedFor` that the reader gives (09c): a test
 /// checks that each one is safe as markdown.
@@ -49,6 +51,8 @@ pub fn not_looked_for_texts() -> Vec<String> {
         NO_ENGINE,
         PRISMA,
         ENV_DYNAMIC,
+        VERCEL,
+        NO_CODE,
     ]
     .map(str::to_owned)
     .to_vec()

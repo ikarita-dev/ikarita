@@ -205,6 +205,25 @@ fn check_uses(
         ));
     }
     let shared = matches!(fact.target, UsesTarget::Shared(_));
+    // The core gives `package` and the served folders itself (21a, 19d);
+    // only `consumes` and `runs` of a reader have a name (21c).
+    let core = fact.fact == FactKind::Package || fact.fact.is_served();
+    let named = matches!(fact.fact, FactKind::Consumes | FactKind::Runs);
+    let name = fact.name.as_ref().is_some_and(|name| !name.is_empty());
+    if core || name != named || (!named && fact.name.is_some()) {
+        return Err(defect(
+            reader,
+            format!(
+                "a use from {from} with the fact {} and {}, which no reader can give",
+                fact.fact,
+                if fact.name.is_some() {
+                    "a name"
+                } else {
+                    "no name"
+                }
+            ),
+        ));
+    }
     if shared == (fact.fact == FactKind::Binding) {
         Ok(())
     } else {

@@ -52,6 +52,7 @@ pub(crate) fn relations(packages: &[ReadPackage]) -> (Vec<UsesFact>, Vec<NotLook
                 from: from.clone(),
                 target: UsesTarget::Part(to.clone()),
                 fact: FactKind::GoImport,
+                name: None,
                 place: Place::line(path, line),
             }));
         }

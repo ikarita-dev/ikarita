@@ -210,6 +210,7 @@ impl Found {
                 from,
                 target,
                 fact,
+                name: None,
                 place: Place::line(&path, line),
             })
             .collect()

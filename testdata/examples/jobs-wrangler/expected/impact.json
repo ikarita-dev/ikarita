@@ -1,0 +1,207 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:nightly",
+        "boxes": [
+          {
+            "part": "cron-trigger:nightly",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:nightly",
+            "to": "crate:nightly",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "cron-trigger:nightly",
+        "boxes": [
+          {
+            "part": "crate:nightly",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:nightly",
+            "to": "crate:nightly",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:workers/orders",
+        "boxes": [
+          {
+            "part": "queue-consumer:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "queue-consumer:orders",
+            "to": "js-app:workers/orders",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "queue-consumer:orders",
+        "boxes": [
+          {
+            "part": "js-app:workers/orders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "queue:orders",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "queue-consumer:orders",
+            "to": "js-app:workers/orders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "queue-consumer:orders",
+            "to": "queue:orders",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "queue:orders",
+        "boxes": [
+          {
+            "part": "queue-consumer:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "queue-consumer:orders",
+            "to": "queue:orders",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:workers/orders",
+    "selected": [
+      {
+        "part": "js-app:workers/orders",
+        "boxes": [
+          {
+            "part": "queue-consumer:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "queue-consumer:orders",
+            "to": "js-folder:workers/orders/src",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:workers/orders/src",
+        "boxes": [
+          {
+            "part": "queue-consumer:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "queue-consumer:orders",
+            "to": "js-folder:workers/orders/src",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "queue-consumer:orders",
+        "boxes": [
+          {
+            "part": "js-folder:workers/orders/src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "queue-consumer:orders",
+            "to": "js-folder:workers/orders/src",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:workers/orders/src",
+    "selected": [
+      {
+        "part": "js-file:workers/orders/src/format.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:workers/orders/src/index.ts",
+        "boxes": [
+          {
+            "part": "queue-consumer:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "queue-consumer:orders",
+            "to": "js-file:workers/orders/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:workers/orders/src",
+        "boxes": [
+          {
+            "part": "queue-consumer:orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "queue-consumer:orders",
+            "to": "js-file:workers/orders/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "queue-consumer:orders",
+        "boxes": [
+          {
+            "part": "js-file:workers/orders/src/index.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "queue-consumer:orders",
+            "to": "js-file:workers/orders/src/index.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

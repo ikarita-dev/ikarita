@@ -32,7 +32,7 @@
       "contains": "M410 64C410 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
         {
-          "part": "dir:crates",
+          "part": "go-module:tools/mailer",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -43,7 +43,7 @@
           "height": 96
         },
         {
-          "part": "js-app:web",
+          "part": "dir:crates",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -54,7 +54,7 @@
           "height": 96
         },
         {
-          "part": "go-module:tools/mailer",
+          "part": "js-app:web",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -70,17 +70,6 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 70,
-          "y": 352,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "service:posthog",
-          "band": "store",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
           "x": 308,
           "y": 352,
           "width": 204,
@@ -91,9 +80,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 352,
+          "row": 4,
+          "x": 70,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -107,6 +96,17 @@
           "y": 502,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "service:posthog",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 502,
+          "width": 204,
+          "height": 96
         }
       ],
       "lines": [
@@ -114,9 +114,9 @@
           "from": "dir:crates",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M133.2 298C133.2 321.5 172 321.5 172 345",
+          "path": "M448.8 298C448.8 321.5 410 321.5 410 345",
           "arrow": {
-            "x": 172,
+            "x": 410,
             "y": 352,
             "direction": "down"
           }
@@ -125,7 +125,7 @@
           "from": "dir:crates",
           "to": "service:stripe",
           "removed": false,
-          "path": "M210.8 298C210.8 321 289.4 321 289.4 344L289.4 456C289.4 475.5 371.2 475.5 371.2 495",
+          "path": "M371.2 298C371.2 321 291 321 291 344L291 456C291 475.5 371.2 475.5 371.2 495",
           "arrow": {
             "x": 371.2,
             "y": 502,
@@ -136,10 +136,10 @@
           "from": "go-module:tools/mailer",
           "to": "service:sendgrid",
           "removed": false,
-          "path": "M648 298L648 345",
+          "path": "M172 298L172 344L172 456L172 495",
           "arrow": {
-            "x": 648,
-            "y": 352,
+            "x": 172,
+            "y": 502,
             "direction": "down"
           }
         },
@@ -147,10 +147,10 @@
           "from": "js-app:web",
           "to": "service:posthog",
           "removed": false,
-          "path": "M448.8 298C448.8 321.5 410 321.5 410 345",
+          "path": "M686.8 298C686.8 321 648 321 648 344L648 456L648 495",
           "arrow": {
-            "x": 410,
-            "y": 352,
+            "x": 648,
+            "y": 502,
             "direction": "down"
           }
         },
@@ -158,7 +158,7 @@
           "from": "js-app:web",
           "to": "service:stripe",
           "removed": false,
-          "path": "M371.2 298C371.2 321 292.6 321 292.6 344L292.6 456C292.6 475.5 448.8 475.5 448.8 495",
+          "path": "M609.2 298C609.2 321 529 321 529 344L529 456C529 475.5 448.8 475.5 448.8 495",
           "arrow": {
             "x": 448.8,
             "y": 502,

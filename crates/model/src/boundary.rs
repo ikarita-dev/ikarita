@@ -139,6 +139,9 @@ pub struct UsesFact {
     /// different reader (D78). Exactly one of the two, by construction.
     pub target: UsesTarget,
     pub fact: FactKind,
+    /// The name of the item of `found`: the queue of `consumes`, the
+    /// handler or the route of `runs` (21c); `None` for each other fact.
+    pub name: Option<String>,
     pub place: Place,
 }
 
@@ -303,7 +306,7 @@ impl PartialOrd for SharedName {
 
 /// The order of `uses` (03a): by `from`, then the target, then `fact` in
 /// the order of its table in the spec, then the place (path, then line,
-/// null first).
+/// null first), then the name.
 impl Ord for UsesFact {
     fn cmp(&self, other: &Self) -> Ordering {
         self.from
@@ -311,6 +314,7 @@ impl Ord for UsesFact {
             .then_with(|| self.target.cmp(&other.target))
             .then_with(|| self.fact.cmp(&other.fact))
             .then_with(|| self.place.cmp(&other.place))
+            .then_with(|| self.name.cmp(&other.name))
     }
 }
 

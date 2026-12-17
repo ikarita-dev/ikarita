@@ -1,5 +1,6 @@
 //! The map data of one tree from the facts of the readers (07a): the
-//! check, the join (07e), the catalog join (21a), the merge, the descriptions, the files and their hashes, what
+//! check, the join (07e), the catalog join (21a), the join of the jobs
+//! (21c), the merge, the descriptions, the files and their hashes, what
 //! the map did not look for, and the final sort.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -16,6 +17,7 @@ use crate::merge::merge;
 use crate::not_looked_for::not_looked_for;
 use crate::not_read::{left_out, not_read};
 use crate::run::ReaderFacts;
+use crate::runs::runs_uses;
 use crate::served::served_uses;
 use crate::services::catalog_join;
 use crate::source::FileBytes;
@@ -62,6 +64,10 @@ pub fn build_map(
     let (mut uses, mut joined) = joined_uses(&all);
     let (served, entries) = served_uses(&all, &tree.files);
     uses.extend(served);
+    joined.extend(entries);
+    // The join of the jobs (21c).
+    let (runs, entries) = runs_uses(&all, &tree.files);
+    uses.extend(runs);
     uses.extend(packages);
     joined.extend(entries);
     let relations = merge(uses, &parents);

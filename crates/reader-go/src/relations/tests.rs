@@ -45,6 +45,7 @@ fn uses(from: &str, to: &str, path: &str, line: u32) -> UsesFact {
         from: StableName::from_text(from),
         target: UsesTarget::Part(StableName::from_text(to)),
         fact: FactKind::GoImport,
+        name: None,
         place: Place::line(path, line),
     }
 }

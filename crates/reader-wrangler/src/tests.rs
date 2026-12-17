@@ -57,11 +57,14 @@ pub(crate) fn line(part: &PartFact) -> String {
     )
 }
 
+/// The lines of the data stores of the files; the jobs are in
+/// `jobs/tests.rs`.
 pub(crate) fn lines(files: &[(&str, &str)]) -> Vec<String> {
     read(files)
         .expect("the files can be read")
         .parts
         .iter()
+        .filter(|part| part.role == ikarita_model::Role::Data)
         .map(line)
         .collect()
 }
@@ -136,6 +139,9 @@ fn the_example_of_06b() {
         found,
         [
             format!(
+                "cron-trigger:shop-jobs (shop-jobs) {J}:19 | schedule: 0 3 * * *, worker: shop-jobs, wrangler-file: {J} | "
+            ),
+            format!(
                 "d1:shop-production (shop-production) {A}:9 | binding: DB, binding: SHOP_DB, database-name: shop-production, environment: staging: shop-staging, worker: shop-api, worker: shop-jobs, wrangler-file: {A}, wrangler-file: {J} | d1 DB {A}:9, d1 DB {A}:30, d1 SHOP_DB {J}:8"
             ),
             format!(
@@ -143,6 +149,9 @@ fn the_example_of_06b() {
             ),
             format!(
                 "kv:CACHE (CACHE) {J}:12 | binding: CACHE, worker: shop-jobs, wrangler-file: {J} | kv CACHE {J}:12"
+            ),
+            format!(
+                "queue-consumer:shop-jobs (shop-jobs) {J}:13 | queue: shop-orders, worker: shop-jobs, wrangler-file: {J} | "
             ),
             format!(
                 "queue:shop-orders (shop-orders) {A}:18 | binding: ORDERS, queue-name: shop-orders, producer: shop-api, consumer: shop-jobs, worker: shop-api, worker: shop-jobs, wrangler-file: {A}, wrangler-file: {J} | queue ORDERS {A}:18"
@@ -160,15 +169,9 @@ fn the_example_of_06b() {
             format!("{} {}:{}", entry.text, place.path, place.line.unwrap_or(0))
         })
         .collect();
-    assert_eq!(
-        entries,
-        [
-            format!("cron triggers {J}:19"),
-            format!("migrations of Durable Objects {A}:25"),
-            format!("relations between a Worker and the queue that it consumes {J}:13"),
-        ]
-    );
-    assert!(facts.uses.is_empty());
+    assert_eq!(entries, [format!("migrations of Durable Objects {A}:25"),]);
+    // The consumer takes the messages of its queue (21c).
+    assert_eq!(facts.uses.len(), 1);
     assert!(facts.not_owned.is_empty());
     for part in &facts.parts {
         assert!(part.own_files.is_empty() && part.folder.is_none() && part.parent.is_none());

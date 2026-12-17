@@ -69,16 +69,41 @@
         ]
       },
       {
+        "part": "queue-consumer:b",
+        "boxes": [
+          {
+            "part": "queue:events",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "queue-consumer:b",
+            "to": "queue:events",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "queue:events",
         "boxes": [
           {
             "part": "crate:worker-a",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "queue-consumer:b",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "crate:worker-a",
+            "to": "queue:events",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "queue-consumer:b",
             "to": "queue:events",
             "mark": "used-by-direct"
           }

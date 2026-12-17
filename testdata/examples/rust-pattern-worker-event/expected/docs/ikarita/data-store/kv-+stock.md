@@ -33,6 +33,8 @@ None.
 
 - [crate `stock-worker`](../crate/stock-worker.md) · exact · binding `STOCK` · [`src/lib.rs:22`](../../../src/lib.rs#L22)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

@@ -50,6 +50,7 @@ pub(crate) fn dependency_facts(
                 from: from.clone(),
                 target: UsesTarget::Part(to.clone()),
                 fact: FactKind::CargoDependency,
+                name: None,
                 place: Place {
                     path: item.manifest.clone(),
                     line,

@@ -66,6 +66,7 @@ fn facts() -> Vec<ReaderFacts> {
         from: name(from),
         target: UsesTarget::Part(name(to)),
         fact,
+        name: None,
         place,
     };
     let rust = Facts {

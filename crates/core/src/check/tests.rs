@@ -89,6 +89,7 @@ fn uses(from: &str, target: UsesTarget, fact: FactKind) -> UsesFact {
         from: name(from),
         target,
         fact,
+        name: None,
         place: Place::line("src/a.rs", 1),
     }
 }

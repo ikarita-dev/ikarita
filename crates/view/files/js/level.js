@@ -44,14 +44,14 @@ function lineGroup(place, line, parts, relations) {
 function insideOf(inner, all) {
   if (!inner) return 0;
   if (!all) return inner.data.facts.parts;
-  return inner.places.boxes.filter((place) => place.band === 'code' || place.band === 'store').length;
+  return inner.places.boxes.filter((place) => !place.band.endsWith('level')).length;
 }
 
 // The folder that is the only content of a part, or null (D243): a click
 // that opens the part goes through it.
 function onlyFolder(name, levels, parts, all) {
   const inner = levels.get(name);
-  const inside = inner ? inner.places.boxes.filter((place) => (place.band === 'code' || place.band === 'store') && (all || !place.changeOnly)) : [];
+  const inside = inner ? inner.places.boxes.filter((place) => !place.band.endsWith('level') && (all || !place.changeOnly)) : [];
   const part = inside.length === 1 ? parts.get(inside[0].part) : null;
   return part && part.word === 'folder' && levels.has(part.name) ? part.name : null;
 }
@@ -173,7 +173,7 @@ function drawLevel(svg, view, entering) {
     const part = parts.get(place.part);
     if (!part) continue;
     const look = {
-      outside: place.band === 'uses-level' || place.band === 'used-by-level',
+      outside: place.band.endsWith('level'),
       insideCount: insideOf(levels.get(place.part), all),
       open: () => view.open(place.part),
     };

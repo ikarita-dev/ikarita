@@ -47,7 +47,11 @@ pub fn not_looked_for_texts() -> Vec<String> {
     GENERAL
         .iter()
         .copied()
-        .chain([crate::join::NO_DATA_STORE, crate::served::NO_WEBSITE])
+        .chain([
+            crate::join::NO_DATA_STORE,
+            crate::served::NO_WEBSITE,
+            crate::runs::NO_CODE,
+        ])
         .map(str::to_owned)
         .collect()
 }

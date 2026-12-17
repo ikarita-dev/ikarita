@@ -1,0 +1,164 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:apps/web",
+        "boxes": [
+          {
+            "part": "vercel-cron:/api/cron/daily@apps/web",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "vercel-cron:/api/cron/weekly",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "vercel-cron:/api/cron/daily@apps/web",
+            "to": "js-app:apps/web",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "vercel-cron:/api/cron/weekly",
+            "to": "js-app:apps/web",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "vercel-cron:/api/cron/daily@apps/web",
+        "boxes": [
+          {
+            "part": "js-app:apps/web",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "vercel-cron:/api/cron/daily@apps/web",
+            "to": "js-app:apps/web",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "vercel-cron:/api/cron/daily@tools",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "vercel-cron:/api/cron/weekly",
+        "boxes": [
+          {
+            "part": "js-app:apps/web",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "vercel-cron:/api/cron/weekly",
+            "to": "js-app:apps/web",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:apps/web",
+    "selected": [
+      {
+        "part": "js-app:apps/web",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:apps/web/app",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:apps/web/app",
+    "selected": [
+      {
+        "part": "js-folder:apps/web/app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:apps/web/app/api",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:apps/web/app/api",
+    "selected": [
+      {
+        "part": "js-folder:apps/web/app/api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:apps/web/app/api/cron",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:apps/web/app/api/cron",
+    "selected": [
+      {
+        "part": "js-folder:apps/web/app/api/cron",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:apps/web/app/api/cron/daily",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:apps/web/app/api/cron/weekly",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:apps/web/app/api/cron/daily",
+    "selected": [
+      {
+        "part": "js-file:apps/web/app/api/cron/daily/route.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:apps/web/app/api/cron/daily",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:apps/web/app/api/cron/weekly",
+    "selected": [
+      {
+        "part": "js-file:apps/web/app/api/cron/weekly/route.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:apps/web/app/api/cron/weekly",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

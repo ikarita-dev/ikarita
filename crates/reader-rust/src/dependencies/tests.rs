@@ -66,6 +66,7 @@ fn a_path_dependency_on_a_crate_gives_one_fact_with_the_line_of_its_key() {
             from: name("a"),
             target: UsesTarget::Part(name("b")),
             fact: FactKind::CargoDependency,
+            name: None,
             place: Place::line("a/Cargo.toml", 4),
         }]
     );

@@ -73,6 +73,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 3
 
 - [PostgreSQL database `PostgreSQL`](data-store/database-postgresql.md) · PostgreSQL database. · uses 0, used by 1
+
+### Row 4
+
 - [analytics service `PostHog`](outside-service/service-posthog.md) · Analytics service. · uses 0, used by 1
 - [email service `SendGrid`](outside-service/service-sendgrid.md) · Email service. · uses 0, used by 1
 - [payment service `Stripe`](outside-service/service-stripe.md) · Payment service. · uses 0, used by 2

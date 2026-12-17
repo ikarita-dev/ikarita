@@ -32,8 +32,14 @@ None.
 
 ## Used by
 
-None.
+- [queue consumer `not-read`](../job/queue-consumer-not-read.md) · exact · takes messages from `letters` · [`wrangler.toml:34`](../../../wrangler.toml#L34)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  job__queue_consumer_not_read>"queue consumer not-read"]
+  data_store__queue_letters[("queue letters")]:::this
+  job__queue_consumer_not_read --> data_store__queue_letters
+  classDef this stroke-width:3px
+```

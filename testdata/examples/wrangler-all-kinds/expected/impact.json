@@ -18,9 +18,36 @@
         "lines": []
       },
       {
+        "part": "queue-consumer:all-kinds",
+        "boxes": [
+          {
+            "part": "queue:kinds-jobs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "queue-consumer:all-kinds",
+            "to": "queue:kinds-jobs",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "queue:kinds-jobs",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "queue-consumer:all-kinds",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "queue-consumer:all-kinds",
+            "to": "queue:kinds-jobs",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "r2:kinds-files",

@@ -17,9 +17,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls over the network
 - calls through a trait
 - entry points of frameworks with no pattern
-- outside services and databases that no package of the catalog names
-- relations between a Worker and the queue that it consumes
+- jobs whose code is not on the map
   - [`wrangler.toml:23`](../../wrangler.toml#L23)
+- outside services and databases that no package of the catalog names
 - services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
@@ -32,23 +32,29 @@ The description of a part is its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 5 parts and 0 relations.
+The top of the repository has 6 parts and 1 relation.
 
 ```mermaid
 flowchart TB
   data_store__d1_kinds_db[("D1 database kinds-db")]
   data_store__durable_object__Pc_Pounter[("Durable Object Counter")]
   data_store__kv__Pcache[("KV namespace CACHE")]
+  job__queue_consumer_all_kinds>"queue consumer all-kinds"]
   data_store__queue_kinds_jobs[("queue kinds-jobs")]
   data_store__r2_kinds_files[("R2 bucket kinds-files")]
+  job__queue_consumer_all_kinds --> data_store__queue_kinds_jobs
 ```
 
-The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores, the outside services and the jobs are in the last rows.
 
 ### Row 1
+
+- [queue consumer `all-kinds`](job/queue-consumer-all-kinds.md) · Queue consumer. · uses 1, used by 0
+
+### Row 2
 
 - [D1 database `kinds-db`](data-store/d1-kinds-db.md) · D1 database: binding `DB`, database name `kinds-db`. · uses 0, used by 0
 - [Durable Object `Counter`](data-store/durable-object-+c+ounter.md) · Durable Object: binding `COUNTER`, class name `Counter`. · uses 0, used by 0
 - [KV namespace `CACHE`](data-store/kv-+cache.md) · KV namespace: binding `CACHE`. · uses 0, used by 0
-- [queue `kinds-jobs`](data-store/queue-kinds-jobs.md) · Queue: binding `JOBS`, queue name `kinds-jobs`. · uses 0, used by 0
+- [queue `kinds-jobs`](data-store/queue-kinds-jobs.md) · Queue: binding `JOBS`, queue name `kinds-jobs`. · uses 0, used by 1
 - [R2 bucket `kinds-files`](data-store/r2-kinds-files.md) · R2 bucket: binding `FILES`, bucket name `kinds-files`. · uses 0, used by 0

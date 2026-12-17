@@ -103,9 +103,10 @@ fn what_it_does(part: &Part, path: &str, blocks: &mut Blocks) {
             .iter()
             .map(|fact| {
                 let value = match fact.name {
-                    FactName::DefinedIn | FactName::WranglerFile => {
-                        code_link(path, &ikarita_model::Place::file(&fact.value))
-                    }
+                    FactName::DefinedIn
+                    | FactName::WranglerFile
+                    | FactName::VercelFile
+                    | FactName::Schema => code_link(path, &ikarita_model::Place::file(&fact.value)),
                     _ => code_span(&fact.value),
                 };
                 format!("- {}: {value}", super::words::store_fact_word(fact.name))

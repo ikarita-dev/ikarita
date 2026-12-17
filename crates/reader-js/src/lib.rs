@@ -19,6 +19,7 @@ mod entry;
 mod env;
 mod exports;
 mod facts;
+mod handlers;
 mod html;
 mod keep;
 mod kinds;
@@ -36,6 +37,7 @@ mod scan;
 mod stack;
 mod tokens;
 mod tsconfig;
+mod vercel;
 mod word;
 mod workers;
 
@@ -78,6 +80,7 @@ impl Reader for JsReader {
                 && (paths::is_code(path)
                     || paths::is_component(path)
                     || paths::file_name(path) == "package.json"
+                    || paths::file_name(path) == "vercel.json"
                     || paths::file_name(path) == "index.html")
         })
     }
