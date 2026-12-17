@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:57:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T10:52:57+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -243,6 +243,17 @@ the `Copy` buttons, which show only with the script.
   site goes live only with the release of its version
   ([The tests and the release](/spec/16b-tests-release.md), "The version of
   the site").
+- **Where ikarita runs** (D108, D202) is in two places of the home page.
+  Under the main sentence of the hero: `For macOS and Linux. Windows is
+  not supported yet.` At Install, one row with no card: `macOS`,
+  `Supported`; `Linux`, `Supported`; `Windows`, `Not yet`, in the quiet
+  colour. Each platform has its own icon, drawn for the site, and its
+  status is a text, not only a colour. Its detail is a tooltip, on hover
+  and on focus of the keyboard, and is its description for a screen
+  reader. At 560 px or less, the row is three columns, with the name over
+  the status. The page `Start` shows the same row, smaller, under the
+  sentence about the binary: the two pages use one part,
+  `parts/platforms.html`.
 - **The page `Commands`** shows the help of each command exactly as the
   program prints it, except `hook` (D183). The test `tests/site.rs` fails
   when the help changes and the page does not.
@@ -256,7 +267,7 @@ the `Copy` buttons, which show only with the script.
   in its frame.
 - The sources are in `share-service/site/`. `cargo xtask view` writes
   `assets/site/` (`xtask/src/site.rs`): each page with the parts of
-  `parts/` (the head, the bar, the footer), the menu of the guide and the
+  `parts/` (the head, the bar, the footer, the platforms), the menu of the guide and the
   link to its next page; `site.css`, the files of `css/` joined in a fixed
   order; `site.js`; the fonts with their licence texts, the pictures, the
   icon and `robots.txt` as they are; and `example.html`. Only the tokens
@@ -292,6 +303,8 @@ the `Copy` buttons, which show only with the script.
    another origin; each link inside the site and its fragment; the tabs,
    with the live map at their position and no jump of the page, each view complete after each other tab; the
    close pictures at their own size; `Copy`;
+   the line of the hero, and each platform with its name, its status and
+   its tooltip on focus and on hover, at each width below (D202);
    the menu of the guide with the keyboard, and without JavaScript; no
    sideways scroll and nothing cut off at 360, 390, 768, 1024 and 1440 px;
    the contrast of AA (4.5, or 3 for a large text) of each text.
@@ -310,6 +323,7 @@ the `Copy` buttons, which show only with the script.
 | D168 | Share position |
 | D192, D193 | Share position; The headers (`Access-Control-Allow-Origin`); The script of the view in a shared page |
 | D201 | The headers (the version in the address of the style and the script) |
+| D202 | The pages of the service (where ikarita runs); Tests (6) |
 
 # Related
 

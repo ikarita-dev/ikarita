@@ -162,6 +162,56 @@ test('the install command names the version of the site', async ({ page }) => {
   expect(command).toMatch(/^cargo install [a-z]+ --locked --version \d+\.\d+\.\d+/);
 });
 
+test('the hero says the platforms under its main sentence', async ({ page }) => {
+  await page.goto(at('/'));
+  await expect(page.locator('.hero .lede + p')).toHaveText('For macOS and Linux. Windows is not supported yet.');
+});
+
+test('Install shows each platform with its status, and its detail on focus and on hover', async ({ page }) => {
+  const platforms = [
+    ['macOS', 'Supported', 'macOS: arm64 and x86-64'],
+    ['Linux', 'Supported', 'Linux: arm64 and x86-64, a static binary'],
+    ['Windows', 'Not yet', 'Windows is not supported yet'],
+  ];
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['/', '/guide/']) {
+      await page.goto(at(path));
+      const list = page.getByRole('list', { name: 'Platforms' });
+      await expect(list.getByRole('listitem')).toHaveCount(platforms.length);
+      for (const [name, status, detail] of platforms) {
+        const platform = list.getByRole('group', { name: `${name}: ${status}`, exact: true });
+        await expect(platform).toHaveAccessibleDescription(detail);
+        // The status is a text, not only a colour.
+        await expect(platform.getByText(status, { exact: true })).toBeVisible();
+        const tip = platform.locator('.platform-tip');
+        await expect(tip).toBeHidden();
+        for (const show of ['focus', 'hover']) {
+          await platform[show]();
+          await expect(tip, `${path} ${name} ${show} at ${width}`).toBeVisible();
+          await expect(tip).toHaveText(detail);
+          const box = await tip.boundingBox();
+          expect(box.x, `${path} ${name} at ${width}`).toBeGreaterThanOrEqual(0);
+          expect(box.x + box.width, `${path} ${name} at ${width}`).toBeLessThanOrEqual(width);
+          if (show === 'focus') await platform.blur(); else await page.mouse.move(0, 0);
+          await expect(tip).toBeHidden();
+        }
+      }
+    }
+  }
+});
+
+test('the keyboard reaches each platform', async ({ page, browserName }) => {
+  await page.goto(at('/'));
+  const platforms = page.getByRole('list', { name: 'Platforms' }).getByRole('group');
+  await platforms.first().focus();
+  for (const place of [1, 2]) {
+    await page.keyboard.press('Tab');
+    await expect(platforms.nth(place), browserName).toBeFocused();
+    await expect(platforms.nth(place).locator('.platform-tip')).toBeVisible();
+  }
+});
+
 for (const width of WIDTHS) {
   test(`no page scrolls sideways at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });

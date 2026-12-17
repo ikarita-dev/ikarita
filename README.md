@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:59:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T10:52:57+09:00" }
 ---
 
 # ikarita
@@ -47,6 +47,9 @@ New since `0.1.0-alpha.3`:
   again.
 
 ## Install
+
+ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
+supported yet.
 
 ```sh
 cargo install ikarita --locked --version 0.1.0-alpha.4
