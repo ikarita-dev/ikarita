@@ -221,12 +221,19 @@ fn the_snapshot_holds_no_key_that_the_page_never_reads() {
     // example-shop compares them (`open_change`).
     for level in snapshot["levels"].as_array().expect("the levels") {
         let places = &level["places"];
-        assert_eq!(
-            keys(places),
-            sorted(&[
-                "width", "height", "frame", "head", "path", "contains", "boxes", "lines"
-            ])
-        );
+        let mut expected = vec![
+            "width", "height", "frame", "head", "path", "contains", "boxes", "lines",
+        ];
+        // The places of now, in their short form, only where they differ
+        // (D271).
+        if places.get("now").is_some() {
+            expected.push("now");
+            assert_eq!(
+                keys(&places["now"]),
+                sorted(&["height", "frame", "head", "contains", "y", "lines"])
+            );
+        }
+        assert_eq!(keys(places), sorted(&expected));
         for item in places["boxes"].as_array().expect("the boxes") {
             assert!(item.get("row").is_none());
         }

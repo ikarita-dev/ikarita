@@ -30,6 +30,7 @@ Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-core::places::now`](now.md) · approximate · `use` line, path in the code · [`crates/core/src/places/now.rs:17`](../../../../../crates/core/src/places/now.rs#L17)
 - [module `ikarita-core::places::output`](output.md) · approximate · `use` line · [`crates/core/src/places/output.rs:4`](../../../../../crates/core/src/places/output.rs#L4)
 - [module `ikarita-core::places::routes`](routes.md) · approximate · `use` line, path in the code · [`crates/core/src/places/routes.rs:8`](../../../../../crates/core/src/places/routes.rs#L8)
 
@@ -42,10 +43,12 @@ flowchart TB
   crate__ikarita_core__places__frame["module frame"]:::this
   crate__ikarita_core__places__items["module items"]
   crate__ikarita_core__places__layout["module layout"]
+  crate__ikarita_core__places__now["module now"]
   crate__ikarita_core__places__output["module output"]
   crate__ikarita_core__places__routes["module routes"]
   crate__ikarita_core__places__frame -.-> crate__ikarita_core__places__items
   crate__ikarita_core__places__frame -.-> crate__ikarita_core__places__layout
+  crate__ikarita_core__places__now -.-> crate__ikarita_core__places__frame
   crate__ikarita_core__places__output -.-> crate__ikarita_core__places__frame
   crate__ikarita_core__places__routes -.-> crate__ikarita_core__places__frame
   classDef this stroke-width:3px

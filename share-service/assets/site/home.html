@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.5 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.6 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>ikarita: the map of your code</title>
@@ -9,8 +9,8 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.5">
-<script src="/site/site.js?v=0.1.0-alpha.5"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.6">
+<script src="/site/site.js?v=0.1.0-alpha.6"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -65,14 +65,14 @@
 <div class="in">
 <h2 class="sr-only" id="map-title">The live map of an example repository</h2>
 <div class="tabs" role="tablist" aria-label="Four questions">
-<button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-position="view=structure">What is the architecture now?</button>
+<button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-position="open=dir:crates">What is the architecture now?</button>
 <button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-position="sel=crate:shop-core">What does each part do?</button>
-<button type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-position="view=change">What changed?</button>
+<button type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-position="view=change&amp;open=dir:crates">What changed?</button>
 <button type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-position="view=impact&amp;sel=crate:shop-store">What uses what?</button>
 </div>
 <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
 <p>Each box is a part of the code. Open one to go deeper.</p>
-<figure class="shot pan small" data-pan-start="0"><img src="/site/img/structure.webp" width="1040" height="590" loading="lazy" alt="The structure view of example-shop: nine parts and the relations between them."></figure>
+<figure class="shot pan small" data-pan-start="0"><img src="/site/img/structure.webp" width="1040" height="590" loading="lazy" alt="The structure view of example-shop with the folder crates/ open: its six crates, the relations between them, and the two data stores that they use."></figure>
 </div>
 <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
 <p>Click a box to read what the part does, from its code.</p>
@@ -80,13 +80,13 @@
 </div>
 <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
 <p>See what is new, changed or removed since a commit.</p>
-<figure class="shot pan small small-close" data-pan-start="0"><img src="/site/img/change.webp" width="768" height="488" loading="lazy" alt="A part of the change view of example-shop: shop-notify is new, shop-core and shop-production changed, shop-files may be affected, and shop-legacy-export is removed."></figure>
+<figure class="shot pan small small-close" data-pan-start="0"><img src="/site/img/change.webp" width="768" height="489" loading="lazy" alt="A part of the change view of example-shop: shop-notify is new, shop-core and shop-production changed, shop-store changed inside, shop-files may be affected, and shop-legacy-export is removed."></figure>
 </div>
 <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
 <p>Select a part to see what it uses and what uses it.</p>
 <figure class="shot pan small" data-pan-start="0.1"><img src="/site/img/impact.webp" width="1040" height="590" loading="lazy" alt="The impact view with shop-store selected: three parts use it, and it uses three parts."></figure>
 </div>
-<div class="frame"><iframe src="/example#view=structure" title="The live map of example-shop"></iframe></div>
+<div class="frame"><iframe src="/example#open=dir:crates" title="The live map of example-shop"></iframe></div>
 <p class="caption">The live map of example-shop, an example repository. <a href="/example">Open it full size</a></p>
 </div>
 </section>
@@ -142,12 +142,12 @@
 <div class="options">
 <div class="option">
 <h3>With Cargo</h3>
-<div class="command"><code><span class="nw">cargo install ikarita --locked</span> <span class="nw">--version 0.1.0-alpha.5</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.5" hidden>Copy</button></div>
+<div class="command"><code><span class="nw">cargo install ikarita --locked</span> <span class="nw">--version 0.1.0-alpha.6</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.6" hidden>Copy</button></div>
 </div>
 <div class="option">
 <h3>As a binary</h3>
-<a class="link-row" href="https://github.com/ikarita-dev/ikarita/releases/tag/v0.1.0-alpha.5">Download for macOS or Linux <span class="arrow" aria-hidden="true">&rarr;</span></a>
-<p class="option-note">arm64 and x86-64, from the release <span class="nw">v0.1.0-alpha.5</span> on GitHub.</p>
+<a class="link-row" href="https://github.com/ikarita-dev/ikarita/releases/tag/v0.1.0-alpha.6">Download for macOS or Linux <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<p class="option-note">arm64 and x86-64, from the release <span class="nw">v0.1.0-alpha.6</span> on GitHub.</p>
 </div>
 </div>
 <div class="then">

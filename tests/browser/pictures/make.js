@@ -112,6 +112,13 @@ async function moveTo(page, part, x, y) {
   await page.waitForTimeout(200);
 }
 
+// Shows the complete picture beside the card: the button Fit.
+async function fitPicture(page) {
+  await page.click('#fit');
+  await page.mouse.move(2, 2);
+  await page.waitForTimeout(400);
+}
+
 // Sets the size of the picture, in percent, with the wheel and Ctrl.
 async function scaleTo(page, percent) {
   await page.mouse.move(600, 400);
@@ -127,24 +134,31 @@ async function scaleTo(page, percent) {
 
 async function pictures(browser, origin, link) {
   // Two tabs of the home page on a phone: the live map in a window of the
-  // width of the map (D107), under the bar.
+  // width of the map (D107), under the bar. The first tab shows the folder
+  // crates/ open, as the live map of the tab (20a).
   const tab = { width: 1040, height: 640 };
-  for (const [name, position] of [['structure.webp', 'view=structure'], ['impact.webp', 'view=impact&sel=crate:shop-store']]) {
+  for (const [name, position] of [['structure.webp', 'view=structure&open=dir:crates'], ['impact.webp', 'view=impact&sel=crate:shop-store']]) {
     const page = await mapPage(browser, origin, tab, false);
     await openMap(page, `${origin}/example#${position}`);
     await save(browser, name, await underBar(page));
     await page.context().close();
   }
 
-  // The change view, close: the three lower rows of the first picture, from
-  // shop-store to shop-core, with each mark. No bar and no cut box.
+  // The change view, close: the lower rows of the picture of crates/, from
+  // shop-store to shop-core, the removed crate and the data stores under
+  // the frame, with each mark. No bar and no cut box.
   const change = await mapPage(browser, origin, { width: 1440, height: 900 }, false);
-  await openMap(change, `${origin}/example#view=change`);
+  await openMap(change, `${origin}/example#view=change&open=dir:crates`);
   await scaleTo(change, 108);
   await moveTo(change, 'crate:shop-store', 60, 250);
   const first = await change.locator('#map .box[data-part="crate:shop-store"]').boundingBox();
   const right = await change.locator('#map .box[data-part="crate:shop-core"]').boundingBox();
-  const last = await change.locator('#map .box[data-part="crate:shop-legacy-export"]').boundingBox();
+  // The lowest box: the removed crate, or the data stores outside the frame
+  // under it, with their marks.
+  const lows = await Promise.all(['crate:shop-legacy-export', 'd1:shop-production', 'r2:shop-files']
+    .map((name) => change.locator(`#map .box[data-part="${name}"]`).boundingBox()));
+  const last = lows.reduce((low, box) => (box.y + box.height > low.y + low.height ? box : low));
+  if (last.y + last.height + 18 > 900) throw new Error('the data stores do not fit in the picture of the change view');
   const side = (CLOSE - (right.x + right.width - first.x)) / 2;
   if (side < 8) throw new Error('shop-core does not fit in the picture of the change view');
   await save(browser, 'change.webp', await change.screenshot({ clip: {
@@ -158,31 +172,31 @@ async function pictures(browser, origin, link) {
   await cardPage.context().close();
 
   // The guide, after `open`: the left part of the page, with the bar, the
-  // tree and the first boxes, at the size of the window.
+  // tree and the first picture with the folder crates/ closed, at the size
+  // of the window.
   const start = await mapPage(browser, origin, { width: 1440, height: 720 }, true);
   await openMap(start, `${origin}/example`);
   await scaleTo(start, 110);
-  await moveTo(start, 'crate:shop-admin', 280, 175);
+  await moveTo(start, 'dir:crates', 280, 175);
   await save(browser, 'start.webp', await start.screenshot({ clip: { x: 0, y: 0, width: CLOSE, height: 505 } }));
   await start.context().close();
 
-  // The guide, for a shared link: the left part of the shared page, with
-  // the line of a shared page and shop-store selected.
-  const part = await mapPage(browser, origin, { width: 1440, height: 720 }, false);
+  // The guide, for a shared link: the whole shared page in a window of
+  // the width of the map (D107), with the line of a shared page,
+  // shop-store selected and its card open, at the fit of the page.
+  const part = await mapPage(browser, origin, { width: 1040, height: 720 }, false);
   await openMap(part, link);
-  await scaleTo(part, 108);
-  await moveTo(part, 'crate:shop-admin', 24, 160);
-  await save(browser, 'link.webp', await part.screenshot({ clip: { x: 0, y: 0, width: CLOSE, height: 610 } }));
+  await fitPicture(part);
+  await save(browser, 'link.webp', await part.screenshot());
   await part.context().close();
 
-  // The shared page of the teammate: at 125 %, with shop-admin at the top
-  // left, so that shop-store, what uses it and what it uses show
-  // beside the card.
-  const shared = await mapPage(browser, origin, { width: 1440, height: 760 }, false);
+  // The shared page of the teammate, as the browser opens it: the whole
+  // picture of crates/ at the fit, with the path row, the frame and the
+  // card of shop-store.
+  const shared = await mapPage(browser, origin, { width: 1440, height: 720 }, false);
   await openMap(shared, link);
-  await scaleTo(shared, 125);
-  await moveTo(shared, 'crate:shop-admin', 40, 205);
-  await save(browser, 'shared.webp', await shared.screenshot({ clip: { x: 0, y: 0, width: 1440, height: 720 } }));
+  await fitPicture(shared);
+  await save(browser, 'shared.webp', await shared.screenshot());
   await shared.context().close();
 
   // The preview of a link to the site: the top of the home page.

@@ -13,6 +13,7 @@ pub mod checks;
 mod frame;
 mod items;
 mod layout;
+mod now;
 mod number;
 mod output;
 mod path;
@@ -130,6 +131,11 @@ pub struct LevelPlaces {
     pub boxes: Vec<BoxPlace>,
     /// In order of `from`, then `to`.
     pub lines: Vec<LinePlace>,
+    /// The places that the structure view and the impact view draw, when
+    /// they are not these (08a, "The places of now"; D271): the same
+    /// picture without the boxes of the change view only and without the
+    /// room of their rows. Its lines have the order of `lines`.
+    pub now: Option<Box<LevelPlaces>>,
 }
 
 /// The frame of the open part, with its height and its height of now.
@@ -248,14 +254,17 @@ pub fn places(picture: &LevelPicture) -> LevelPlaces {
     let mut placement = layout::place(&level, &rows, true);
     let frame = frame::frame(&level, &mut placement);
     let (routes, contains) = routes::routes(&level, &rows, &placement, frame.as_ref());
-    output::output(
+    let mut placed = output::output(
         &level,
         &rows,
         &placement,
         frame.as_ref(),
         &routes,
         contains.as_ref(),
-    )
+    );
+    // 4. The places of now of the structure view and the impact view.
+    placed.now = now::places_of_now(&level, &rows, placement.width, &placed).map(Box::new);
+    placed
 }
 
 /// The parts of the boxes of now of the band `code` or `store` of a

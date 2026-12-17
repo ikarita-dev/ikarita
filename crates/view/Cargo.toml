@@ -10,7 +10,7 @@ repository.workspace = true
 exclude = ["/test-page/"]
 
 [dependencies]
-ikarita-model = { path = "../model", version = "=0.1.0-alpha.5" }
+ikarita-model = { path = "../model", version = "=0.1.0-alpha.6" }
 # The hashes of the inline script and style blocks in the content policy
 # of the local page (12g).
 sha2 = "0.11.3"

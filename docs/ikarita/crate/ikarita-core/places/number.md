@@ -30,6 +30,8 @@ None.
 
 - [module `ikarita-core::places::output`](output.md) · approximate · `use` line · [`crates/core/src/places/output.rs:7`](../../../../../crates/core/src/places/output.rs#L7)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

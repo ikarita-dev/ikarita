@@ -267,7 +267,10 @@ test('a close picture of the guide shows at its own size, so its text can be rea
         count += 1;
       }
     }
-    expect(count).toBe(3);
+    // The change view and the start, at each width. The picture of a
+    // shared link shows the whole page with its card, so it has the width
+    // of the column.
+    expect(count).toBe(2);
   }
 });
 

@@ -161,7 +161,7 @@ function startMap(data) {
     if (state.view === 'change') paintChange(svg, changeMarks(change, level, parts, levels), frameOf(level.places, true));
     showFacts(byId('facts'), level, legendButton, data.now.notRead || []);
     showLegendFor();
-    const picture = pictureOf(level.places, state.view === 'change');
+    const picture = pictureOf(placesOf(level, state.view === 'change'), state.view === 'change');
     camera.setPicture(picture.width, picture.height);
     if (focused) focusBox(focused.dataset.part);
     if (hovered !== null) lightPart(svg, hovered, true);

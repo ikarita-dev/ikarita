@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T23:22:48+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -79,7 +79,10 @@ The calculation has three steps:
    the change view only"). A removed part of the level stays inside the
    frame of an open part.
 3. The places, the frame and the routes are calculated one time from all
-   rows. They are the same in the three views of one page (D38, D135).
+   rows. The change view draws them (D38, D135).
+4. The structure view and the impact view draw the places of now ("The
+   places of now", D271): the same rows without the boxes of the change
+   view only. Each box of now keeps its x in the three views.
 
 A different compared point can change: the height of the frame; the y of
 the rows below a row that it adds, and below a border of the frame that
@@ -297,6 +300,36 @@ band `code` or `store`, and the removed rows) have the limits
 [x of the frame + 40 − 17, x of the frame + width of the frame − 40 + 17]
 (see [The places: lines](/spec/08b-places-lines.md)).
 
+# The places of now
+
+The rows of the change view only (a removed row, a row of outside boxes
+whose lines are all removed) take room in the places of step 3. In the
+structure view and the impact view that room was empty: a removed row
+left a band between the bottom of now of the frame and the outside row
+under it, and the fit made the picture smaller for it (D271). So the core
+also calculates the places of now of a level that has a box of the change
+view only:
+
+1. Take the final rows of step 3, with only the boxes of now, and leave
+   out each row that is then empty. The order in each row does not
+   change.
+2. Place these rows with the lines of now, in a picture of the width W of
+   step 3. A box of now has the same x as in step 3, because a row centres
+   its boxes of now; only the y of the rows changes.
+3. Calculate the frame and the routes of the lines of now from these
+   places, with the same rules. A line of now with an end that moves
+   takes this route. Each other line keeps its route of step 3: its two
+   boxes do not move, and it stays between them. So a page holds only the
+   routes that change (12g, D261).
+
+So the gap between the frame and an outside row under it is the gap
+between the path row and the frame. The output has these places as
+`now` only when a box of now, a line of now, the frame of now, the head
+or the line "contains" has another place than in step 3. Its `lines` have
+the order of `lines`: a removed line keeps its route of step 3, which
+these two views never draw. `now` has no `now`. A snapshot holds `now` in
+a short form ([The snapshot](/spec/14a-sharing.md), D271).
+
 # Each level and each view
 
 - The core calculates the places of level 1 and of each part that has parts
@@ -325,6 +358,7 @@ LevelPlaces {
   openPart: { part, x, y, width, height } | null
   boxes:    [BoxPlace]
   lines:    [LinePlace]
+  now:      LevelPlaces        // only when the places of now are different
 }
 BoxPlace  { part, band, removed, changeOnly, row, x, y, width, height }
 LinePlace { from, to, removed, path, arrow: { x, y, direction } }
@@ -334,7 +368,9 @@ LinePlace { from, to, removed, path, arrow: { x, y, direction } }
   is in `openPart`, not in `boxes`, and it has a row of its own.
 - `frame.height` is the height of the frame; `frame.heightNow` is its
   height of now. The structure view and the impact view draw
-  `heightNow`; the change view draws `height`.
+  `heightNow`, or the frame of `now`; the change view draws `height`.
+- `now` holds the places of now ("The places of now", D271). A level with
+  no `now` draws the same places in the three views.
 - `boxes` are in order of `row`, then `x`. `lines` are in order of `from`,
   then `to`.
 - `direction` is `down`, `up` or `right`.
@@ -349,6 +385,7 @@ LinePlace { from, to, removed, path, arrow: { x, y, direction } }
 | D69 | The boxes of now and the boxes of the change view |
 | D91 | The introduction |
 | D92 | The boxes of now; The rows; The boxes of the change view only |
+| D271 | The boxes of now and the boxes of the change view; The places of now; The output |
 | D95 | The frame and the box of the open part |
 | D96 | Each level and each view |
 | D135 | The boxes of now and the boxes of the change view; The boxes of the change view only |

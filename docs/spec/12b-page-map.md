@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T21:36:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T23:15:11+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -314,6 +314,8 @@ above the line of facts).
 4. The `viewBox` is: width cw / k, height ch / k,
    x = (W − free / k) / 2, y = −26 / k − max(0, ah / k − H) × 0.35.
 
+The structure view and the impact view draw the places of `now` of a
+level when it has them (D271), and the change view draws the places.
 W, H (D171): in the change view, the `width` and `height` of the places.
 In the structure view and the impact view, the same less the room at the
 right and at the bottom that only the change view takes: the room of the
@@ -456,7 +458,7 @@ browser asks for reduced motion, there is no such change.
 | D95 | The box of an outside part; The box of the open part and the frame |
 | D96 | The fit; Showing a box |
 | D170 | The size and the move; The map in a frame |
-| D171, D191 | The fit |
+| D171, D191, D271 | The fit |
 
 # Related
 

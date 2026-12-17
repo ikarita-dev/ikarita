@@ -7,7 +7,7 @@ x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["23"]
 x-ikarita-milestone: "0.1.0-alpha.6"
 tags: [ikarita, build, alpha-6]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T22:35:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T23:25:05+09:00" }
 ---
 
 ## Question
@@ -76,6 +76,12 @@ The build added D260 to D264: the fonts of the path row and the head and
 the room of a sign, the page of `example-fleet` at 460 KB, the style and
 the script at 176 KB, the snapshot 4 from the path row, and two small
 rules of the page.
+
+The folder map is in the release `0.1.0-alpha.6`, which is prepared and
+not published. It adds no crate. The style and the script of a page are
+175 978 bytes, and the binary has 12.5 MB. Before the tag, D271 removed the room of a removed row from the structure view and the impact view: `crates/` of `example-shop` goes from 66 % to 82 % in the picture of the site, and `crates/` of `example-fleet` from 56 % to 63 %. A share of `0.1.0-alpha.5`
+holds a snapshot 3, and the test of the older shares now locks one, so
+the view of `0.1.0-alpha.5` must open it (D263).
 
 ## Related
 

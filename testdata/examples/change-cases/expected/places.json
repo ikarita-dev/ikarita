@@ -1157,7 +1157,138 @@
             "direction": "up"
           }
         }
-      ]
+      ],
+      "now": {
+        "open": "dir:crates",
+        "width": 644,
+        "height": 630,
+        "rowCount": 5,
+        "frame": {
+          "x": 61,
+          "y": 134,
+          "width": 522,
+          "height": 342,
+          "heightNow": 342
+        },
+        "head": {
+          "x": 75,
+          "y": 148,
+          "width": 149.6,
+          "height": 28,
+          "text": "crates/ · 3 inside"
+        },
+        "path": [
+          {
+            "name": null,
+            "text": "change-cases",
+            "x": 197.9,
+            "y": 30,
+            "width": 117.6,
+            "height": 34
+          },
+          {
+            "name": "dir:crates",
+            "text": "crates/",
+            "x": 349.5,
+            "y": 30,
+            "width": 96.6,
+            "height": 34
+          }
+        ],
+        "contains": "M397.8 64C397.8 95 149.8 95 149.8 126L149.8 142L149.8 148",
+        "boxes": [
+          {
+            "part": "crate:app",
+            "band": "code",
+            "removed": false,
+            "changeOnly": false,
+            "row": 2,
+            "x": 101,
+            "y": 202,
+            "width": 204,
+            "height": 96
+          },
+          {
+            "part": "crate:notes",
+            "band": "code",
+            "removed": false,
+            "changeOnly": false,
+            "row": 2,
+            "x": 339,
+            "y": 202,
+            "width": 204,
+            "height": 96
+          },
+          {
+            "part": "crate:data",
+            "band": "code",
+            "removed": false,
+            "changeOnly": false,
+            "row": 3,
+            "x": 220,
+            "y": 352,
+            "width": 204,
+            "height": 96
+          },
+          {
+            "part": "d1:app-db",
+            "band": "used-by-level",
+            "removed": false,
+            "changeOnly": false,
+            "row": 4,
+            "x": 236,
+            "y": 546,
+            "width": 172,
+            "height": 54
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:app",
+            "to": "crate:data",
+            "removed": false,
+            "path": "M241.8 298C241.8 321.5 322 321.5 322 345",
+            "arrow": {
+              "x": 322,
+              "y": 352,
+              "direction": "down"
+            }
+          },
+          {
+            "from": "crate:app",
+            "to": "d1:app-db",
+            "removed": false,
+            "path": "M164.2 298C164.2 321 203 321 203 344L203 456L203 468L203 484C203 511.5 322 511.5 322 539",
+            "arrow": {
+              "x": 322,
+              "y": 546,
+              "direction": "down"
+            }
+          },
+          {
+            "from": "crate:data",
+            "to": "kv:SESSIONS",
+            "removed": true,
+            "path": "M283.2 448L283.2 468L283.2 484C283.2 489 441 489 441 494L441 606L441 618L441 634C441 661.5 528 661.5 528 689",
+            "arrow": {
+              "x": 528,
+              "y": 696,
+              "direction": "down"
+            }
+          },
+          {
+            "from": "crate:legacy",
+            "to": "crate:data",
+            "removed": true,
+            "path": "M360.8 455L360.8 468L360.8 484C360.8 493 322 493 322 502",
+            "arrow": {
+              "x": 360.8,
+              "y": 448,
+              "direction": "up"
+            }
+          }
+        ]
+      }
     },
     {
       "open": "go-module:tools",

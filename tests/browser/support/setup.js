@@ -14,7 +14,7 @@ const { hostileSnapshot } = require('./hostile');
 const { folderPages } = require('./folders');
 const { laterPage } = require('./later');
 const { jsPages } = require('./js');
-const { formatOne } = require('./older');
+const { formatOne, snapshotThree, olderForm } = require('./older');
 
 // The remote of the repository of the privacy tests (14a, "Tests", 1): its
 // strings must never be in a page.
@@ -122,13 +122,14 @@ module.exports = async function setup() {
     fleet: fleetLocked,
     hostile: lockPlain(hostileSnapshot(fleetPlain), scratch, 'hostile'),
     older: lockPlain(formatOne(fleetPlain), scratch, 'older'),
+    'older-three': lockPlain(snapshotThree(), scratch, 'older-three'),
     unknown: lockPlain(`${JSON.stringify({ ...JSON.parse(fleetPlain), snapshot: 99 })}\n`, scratch, 'unknown'),
   };
   const service = await startService(path.join(scratch, 'service'), locks, {
     fleet: { lock: 'fleet', version: 'this', days: 30 },
     hostile: { lock: 'hostile', version: 'this', days: 30 },
     unknown: { lock: 'unknown', version: 'this', days: 30 },
-    ...Object.fromEntries(olderVersions().map((version) => [`older-${version}`, { lock: 'older', version, days: 30 }])),
+    ...Object.fromEntries(olderVersions().map((version) => [`older-${version}`, { lock: olderForm(version), version, days: 30 }])),
     'expired-chromium': { lock: 'fleet', version: 'this', days: 1 },
     'expired-firefox': { lock: 'fleet', version: 'this', days: 1 },
     'expired-webkit': { lock: 'fleet', version: 'this', days: 1 },
