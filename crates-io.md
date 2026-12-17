@@ -289,7 +289,7 @@ are left out. The card of the app gives their numbers. The map names each
 language that it cannot read, for example `not read: Shell 10 files`.
 
 A folder with many layers of imports opens small. In `example-fleet`,
-`crates/` (24 parts in six layers) opens at 56 % in a window of
+`crates/` (24 parts in six layers) opens at 63 % in a window of
 1440 × 900, and a large folder inside an app, for example one with 18
 files, at about 51 % with the card open. Make it larger with Ctrl or Cmd
 and the wheel. The page needs a window at least 1040 px wide; a narrower

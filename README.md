@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the Rust, Go, TypeScript and JavaScript code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T22:53:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T23:24:54+09:00" }
 ---
 
 # ikarita
@@ -297,7 +297,7 @@ are left out. The card of the app gives their numbers. The map names each
 language that it cannot read, for example `not read: Shell 10 files`.
 
 A folder with many layers of imports opens small. In `example-fleet`,
-`crates/` (24 parts in six layers) opens at 56 % in a window of
+`crates/` (24 parts in six layers) opens at 63 % in a window of
 1440 × 900, and a large folder inside an app, for example one with 18
 files, at about 51 % with the card open. Make it larger with Ctrl or Cmd
 and the wheel. The page needs a window at least 1040 px wide; a narrower
