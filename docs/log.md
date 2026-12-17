@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-18
+
+- The release `0.1.0-alpha.6` is published (run 50083621312): the view and the site on `https://ikarita.dev` (the home page shows the folder map live), the twelve crates on crates.io with Trusted Publishing, and the GitHub pre-release with the four archives, `SHA256SUMS` and the attestation. `main` is at the release commit fb930c04 ([ticket 21](/build/tickets/21-release.md)).
+
 ## 2026-12-17
 
 - The owner accepted D271 for `0.1.0-alpha.6`: in the structure view and the impact view the boxes under a removed row jump to their place; issue #6 compares the jump with a short animation in `0.1.0-alpha.7`. The pictures `shared.webp` and `link.webp` of the site show the whole picture again, at the fit of the page with the card open: `link.webp` is now the whole shared page in a window of 1040 × 720, not its left part.

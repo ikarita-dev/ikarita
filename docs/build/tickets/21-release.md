@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T22:57:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T00:33:45+09:00" }
 ---
 
 ## Question
@@ -112,12 +112,13 @@ the job with an error that names it and points to
 `.github/release/publish-new-crates.sh` and "A new crate" of 16b, before
 any crate is published.
 
-The release `0.1.0-alpha.6` (the folder map, ticket 24) is prepared, and
-nothing is published. It adds no crate: the list of
-`.github/release/publish-new-crates.sh` is empty, so its dry run says
-`nothing to publish`, and the job `crates` publishes the twelve crates
-with Trusted Publishing. The new check of that job passes: the sparse
-index has each of the twelve crates.
+The release `0.1.0-alpha.6` (the folder map, ticket 24) followed on
+2026-12-18 (run 50083621312): each job passed, the twelve crates are on
+crates.io, and its GitHub Release has the same files. It added no crate:
+the list of `.github/release/publish-new-crates.sh` is empty, and the job
+`crates` published the twelve crates with Trusted Publishing after its new
+check found each of them in the sparse index. The tag is on fb930c04, where
+the workflow `ci` passed for the push of `development` and of `main`.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
