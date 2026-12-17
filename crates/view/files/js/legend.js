@@ -4,9 +4,11 @@
 // The entries of each view: the sample (its classes and its text) and
 // the words. Words between backticks are in the code style.
 const FRAME_ENTRIES = [
-  ['frame', 'The open part: a frame around its parts, with its box at the top-left corner. Its related parts outside are outside the frame.'],
-  ['box outside', 'A related part that is outside the open part.'],
+  ['frame', 'The frame holds the parts of this picture. The boxes above it are the path: each one contains the next.'],
+  ['line contains', '`contains`'],
 ];
+const OUTSIDE_ENTRY = ['box outside', 'A related part outside this picture.'];
+const FOLDER_ENTRY = ['box folder', 'A folder of the repository. `N inside ›` opens it.'];
 const VIEW_ENTRIES = {
   structure: [
     ['line', 'An exact relation: "A uses B". The arrow is at the part that is used.'],
@@ -62,9 +64,16 @@ function roleEntries(data) {
     .map((role) => [`role ${role}`, entries[role]]);
 }
 
-// Draws the panel for the view; `framed` is true when a part is open.
-function showLegend(node, data, view, framed) {
-  const entries = (framed ? FRAME_ENTRIES : []).concat(VIEW_ENTRIES[view], roleEntries(data), noDescriptionEntry(data));
+// Draws the panel for the view and the picture (20b): the frame and the
+// line `contains` on each picture, a folder and an outside part when the
+// picture has one.
+function showLegend(node, data, view, places) {
+  const has = (test) => places.boxes.some(test);
+  const entries = FRAME_ENTRIES.concat(
+    has((place) => place.part.startsWith('dir:')) ? [FOLDER_ENTRY] : [],
+    has((place) => place.band.endsWith('level')) ? [OUTSIDE_ENTRY] : [],
+    VIEW_ENTRIES[view], roleEntries(data), noDescriptionEntry(data),
+  );
   node.replaceChildren(
     element('h2', 'legend-heading', 'Marks in this view'),
     element('ul', 'legend-entries', entries.map(([classes, words]) => element('li',

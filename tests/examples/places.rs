@@ -1,13 +1,14 @@
-//! `expected/places.json` of each example (03b, 08b): the places of each
-//! level with no compared map and, for the `now` example of a pair, with
-//! `<name>-before` as the compared map; and the checks of 08b, "Tests",
-//! on each level.
+//! `expected/places.json` of each example (03b, 08b, 20b): the places of
+//! each picture of the page (the folder pictures included) with no
+//! compared map and, for the `now` example of a pair, with `<name>-before`
+//! as the compared map; and the checks of 08b, "Tests", on each picture:
+//! the property test that no line passes behind a box over each example.
 
 use std::path::Path;
 
 use ikarita::places_json::places_json;
 use ikarita_core::places_checks::{problems, rows_of_now};
-use ikarita_core::{CoreMap, LevelPlaces, levels, places};
+use ikarita_core::{CoreMap, LevelPlaces, page_levels, places};
 use ikarita_model::Map;
 
 use super::extra::compare;
@@ -16,16 +17,21 @@ use super::harness::{Run, Update};
 /// The name of the expected file of the places.
 pub const PLACES: &str = "places.json";
 
-/// The places of each level of the map, in the order of the levels (07b),
-/// with each rule of 08b checked.
+/// The places of each picture of the page, in the order of the levels
+/// (07b, 20a), with each rule of 08b checked. `repository` is the name in
+/// the path row.
 ///
 /// # Errors
 ///
 /// A text with each rule that the places break.
-pub fn all_places(now: &Map, compared: Option<&Map>) -> Result<Vec<LevelPlaces>, String> {
-    let all: Vec<LevelPlaces> = levels(now, compared)
+pub fn all_places(
+    now: &Map,
+    compared: Option<&Map>,
+    repository: &str,
+) -> Result<Vec<LevelPlaces>, String> {
+    let all: Vec<LevelPlaces> = page_levels(now, compared)
         .iter()
-        .map(|level| places(&level.picture()))
+        .map(|level| places(&level.page_picture(now, repository)))
         .collect();
     let broken: Vec<String> = all
         .iter()
@@ -62,9 +68,13 @@ pub fn check_places(
     if !expected.join(PLACES).exists() && run.update != Update::New {
         return Ok(());
     }
-    let now = all_places(&made.map, None)?;
+    let name = example
+        .file_name()
+        .map(|name| name.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    let now = all_places(&made.map, None, &name)?;
     let with = compared
-        .map(|compared| all_places(&made.map, Some(compared)))
+        .map(|compared| all_places(&made.map, Some(compared), &name))
         .transpose()?;
     if let Some(with) = &with {
         same_rows_of_now(&now, with)?;
@@ -72,9 +82,9 @@ pub fn check_places(
     let text = places_json(&now, with.as_deref());
     // 6. A second run gives the same bytes.
     let again = places_json(
-        &all_places(&made.map, None)?,
+        &all_places(&made.map, None, &name)?,
         compared
-            .map(|compared| all_places(&made.map, Some(compared)))
+            .map(|compared| all_places(&made.map, Some(compared), &name))
             .transpose()?
             .as_deref(),
     );
@@ -110,8 +120,9 @@ pub fn same_rows_of_now(now: &[LevelPlaces], with: &[LevelPlaces]) -> Result<(),
     Ok(())
 }
 
-/// The places of each level of `example-fleet` (level 1: 31 parts and
-/// 140 lines), with and without the compared map, in less than this.
+/// The places of each picture of `example-fleet` (the folder `crates/`:
+/// 24 parts and 140 lines), with and without the compared map, in less
+/// than this.
 const LIMIT: std::time::Duration = std::time::Duration::from_secs(2);
 
 #[test]
@@ -125,13 +136,13 @@ fn the_places_of_example_fleet_are_fast() {
     };
     let (now, before) = (map("example-fleet"), map("example-fleet-before"));
     let started = std::time::Instant::now();
-    let alone: Vec<LevelPlaces> = levels(&now.map, None)
+    let alone: Vec<LevelPlaces> = page_levels(&now.map, None)
         .iter()
-        .map(|level| places(&level.picture()))
+        .map(|level| places(&level.page_picture(&now.map, "example-fleet")))
         .collect();
-    let with: Vec<LevelPlaces> = levels(&now.map, Some(&before.map))
+    let with: Vec<LevelPlaces> = page_levels(&now.map, Some(&before.map))
         .iter()
-        .map(|level| places(&level.picture()))
+        .map(|level| places(&level.page_picture(&now.map, "example-fleet")))
         .collect();
     let took = started.elapsed();
     eprintln!(
@@ -140,7 +151,17 @@ fn the_places_of_example_fleet_are_fast() {
     );
     assert!(took < LIMIT, "it took {took:?}");
     let first = &alone[0];
-    assert_eq!((first.boxes.len(), first.lines.len()), (31, 140));
+    assert_eq!((first.boxes.len(), first.lines.len()), (7, 5));
+    let crates = alone
+        .iter()
+        .find(|placed| {
+            placed
+                .open
+                .as_ref()
+                .is_some_and(|open| open.as_str() == "dir:crates")
+        })
+        .expect("the folder crates/");
+    assert_eq!(crates.lines.len(), 140);
     assert_eq!(with.len(), alone.len());
 }
 
@@ -161,8 +182,8 @@ fn no_line_meets_the_word_of_a_mark_in_example_shop_and_example_fleet() {
     for name in ["example-shop", "example-fleet"] {
         let (now, before) = (map(name), map(&format!("{name}-before")));
         for compared in [None, Some(&before.map)] {
-            for level in levels(&now.map, compared) {
-                let placed = places(&level.picture());
+            for level in page_levels(&now.map, compared) {
+                let placed = places(&level.page_picture(&now.map, name));
                 let open = placed.open.as_ref().map_or("level 1", |open| open.as_str());
                 for problem in ikarita_core::places_checks::word_problems(&placed) {
                     broken.push(format!("{name}, {open}: {problem}"));

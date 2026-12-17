@@ -182,35 +182,11 @@
       "open": null,
       "boxes": [
         {
-          "part": "crate:shop-admin",
-          "mark": "may-be-affected"
-        },
-        {
-          "part": "crate:shop-api",
-          "mark": "changed"
-        },
-        {
-          "part": "crate:shop-cli",
-          "mark": "may-be-affected"
-        },
-        {
-          "part": "crate:shop-core",
-          "mark": "changed"
-        },
-        {
-          "part": "crate:shop-legacy-export",
-          "mark": "removed"
-        },
-        {
-          "part": "crate:shop-notify",
-          "mark": "new"
-        },
-        {
-          "part": "crate:shop-store",
-          "mark": "changed"
-        },
-        {
           "part": "d1:shop-production",
+          "mark": "changed"
+        },
+        {
+          "part": "dir:crates",
           "mark": "changed"
         },
         {
@@ -218,28 +194,12 @@
           "mark": "may-be-affected"
         }
       ],
-      "lines": [
-        {
-          "from": "crate:shop-api",
-          "to": "crate:shop-notify",
-          "change": "new"
-        },
-        {
-          "from": "crate:shop-legacy-export",
-          "to": "crate:shop-store",
-          "change": "removed"
-        },
-        {
-          "from": "crate:shop-notify",
-          "to": "crate:shop-core",
-          "change": "new"
-        }
-      ],
+      "lines": [],
       "counts": {
-        "new": 1,
-        "changed": 4,
-        "removed": 1,
-        "mayBeAffected": 3
+        "new": 0,
+        "changed": 2,
+        "removed": 0,
+        "mayBeAffected": 1
       }
     },
     {
@@ -364,6 +324,70 @@
       }
     },
     {
+      "open": "dir:crates",
+      "boxes": [
+        {
+          "part": "crate:shop-admin",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:shop-api",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:shop-cli",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:shop-core",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:shop-legacy-export",
+          "mark": "removed"
+        },
+        {
+          "part": "crate:shop-notify",
+          "mark": "new"
+        },
+        {
+          "part": "crate:shop-store",
+          "mark": "changed"
+        },
+        {
+          "part": "d1:shop-production",
+          "mark": "changed"
+        },
+        {
+          "part": "r2:shop-files",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:shop-api",
+          "to": "crate:shop-notify",
+          "change": "new"
+        },
+        {
+          "from": "crate:shop-legacy-export",
+          "to": "crate:shop-store",
+          "change": "removed"
+        },
+        {
+          "from": "crate:shop-notify",
+          "to": "crate:shop-core",
+          "change": "new"
+        }
+      ],
+      "counts": {
+        "new": 1,
+        "changed": 4,
+        "removed": 1,
+        "mayBeAffected": 3
+      }
+    },
+    {
       "open": "go-module:tools/sync",
       "boxes": [],
       "lines": [],
@@ -441,6 +465,14 @@
         "removed": 0,
         "mayBeAffected": 1
       }
+    }
+  ],
+  "folders": [
+    {
+      "folder": "dir:crates",
+      "new": 1,
+      "changed": 3,
+      "removed": 1
     }
   ]
 }

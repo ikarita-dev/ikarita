@@ -189,7 +189,7 @@ fn no_text_of_the_data_ends_its_block_or_becomes_a_token() {
 #[test]
 fn the_script_knows_the_versions_of_the_documents() {
     let code = script("0.1.0");
-    assert!(code.contains("const SNAPSHOT_VERSION = 3;"));
+    assert!(code.contains("const SNAPSHOT_VERSION = 4;"));
     assert!(code.contains(&format!("const MAP_FORMAT = {FORMAT};")));
 }
 
@@ -248,7 +248,9 @@ fn the_words_of_a_mark_are_inside_the_box() {
     let code = read("js/box.js");
     assert!(code.contains("element('div', 'l1', [\n      markWord('mark-word'),"));
     assert!(code.contains("lines.push(markWord('stale-word'));"));
-    assert!(code.contains("svgElement('foreignObject', { x: 0, y: 0, width: w, height: h })"));
+    assert!(read("js/level.js").contains(
+        "svgElement('foreignObject', { x: 0, y: 0, width: place.width, height: place.height }"
+    ));
     assert!(!read("css/boxes.css").contains("margin: 13px"));
 }
 

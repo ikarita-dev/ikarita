@@ -84,10 +84,14 @@ function outputWords(part) {
 }
 
 // The badges of a code part: one for each interface type of its entry
-// points, in their order, then `Page` when it has pages (D33, D111).
+// points, in their order, then `Page` when it has pages (D33, D111). A
+// badge that line 1 already says is left out: a `Worker` with the chip
+// `Worker` has no badge `Worker` (D242, D268).
 function badgeWords(part) {
   const found = new Set(part.entryPoints.map((entry) => entry.interface));
-  const words = INTERFACE_BADGES.filter(([value]) => found.has(value)).map(([, word]) => word);
+  const said = new Set([part.word, ...outputWords(part)].join(' ').toLowerCase().split(/\s+/));
+  const words = INTERFACE_BADGES.filter(([value, word]) => found.has(value) && !said.has(word.toLowerCase()))
+    .map(([, word]) => word);
   if (part.pages.length > 0) words.push('Page');
   return words;
 }

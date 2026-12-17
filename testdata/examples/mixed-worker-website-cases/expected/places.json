@@ -2,31 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 1454,
-      "height": 456,
-      "rowCount": 3,
-      "frame": null,
-      "openPart": null,
+      "width": 1058,
+      "height": 778,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 642,
+        "heightNow": 642
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 286.4,
+        "height": 28,
+        "text": "mixed-worker-website-cases · 14 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 415.6,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        }
+      ],
+      "contains": "M529 64C529 95 187.2 95 187.2 126L187.2 142L187.2 148",
       "boxes": [
         {
           "part": "crate:bundle-worker",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "crate:css-worker",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -35,9 +47,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 506,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -46,9 +58,20 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 744,
-          "y": 30,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:css-worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 784,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -57,9 +80,20 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 982,
-          "y": 30,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "dir:mono/apps",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -68,20 +102,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 1220,
-          "y": 30,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "js-app:mono/apps/worker",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 268,
-          "y": 180,
+          "row": 3,
+          "x": 546,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -90,9 +113,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 506,
-          "y": 180,
+          "row": 3,
+          "x": 784,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -101,9 +124,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 744,
-          "y": 180,
+          "row": 4,
+          "x": 308,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -112,9 +135,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 982,
-          "y": 180,
+          "row": 4,
+          "x": 546,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -123,20 +146,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 149,
-          "y": 330,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "js-app:mono/apps/web",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 387,
-          "y": 330,
+          "row": 5,
+          "x": 70,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -145,9 +157,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 625,
-          "y": 330,
+          "row": 5,
+          "x": 308,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -156,9 +168,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 863,
-          "y": 330,
+          "row": 5,
+          "x": 546,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -167,9 +179,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 1101,
-          "y": 330,
+          "row": 5,
+          "x": 784,
+          "y": 652,
           "width": 204,
           "height": 96
         }
@@ -179,10 +191,10 @@
           "from": "crate:api-one",
           "to": "js-app:one",
           "removed": false,
-          "path": "M608 126C608 149 727 149 727 172L727 284L727 323",
+          "path": "M410 298C410 321 291 321 291 344L291 456L291 494L291 606C291 625.5 410 625.5 410 645",
           "arrow": {
-            "x": 727,
-            "y": 330,
+            "x": 410,
+            "y": 652,
             "direction": "down"
           }
         },
@@ -190,10 +202,10 @@
           "from": "crate:api-two",
           "to": "js-app:two",
           "removed": false,
-          "path": "M846 126C846 149 965 149 965 172L965 284L965 323",
+          "path": "M648 298C648 321 529 321 529 344L529 456L529 494L529 606C529 625.5 648 625.5 648 645",
           "arrow": {
-            "x": 965,
-            "y": 330,
+            "x": 648,
+            "y": 652,
             "direction": "down"
           }
         },
@@ -201,10 +213,10 @@
           "from": "crate:bundle-worker",
           "to": "js-app:bundle",
           "removed": false,
-          "path": "M132 126C132 149 191.5 149 191.5 172L191.5 284C191.5 303.5 251 303.5 251 323",
+          "path": "M172 298C172 321 53 321 53 344L53 456C53 475 172 475 172 494L172 606L172 645",
           "arrow": {
-            "x": 251,
-            "y": 330,
+            "x": 172,
+            "y": 652,
             "direction": "down"
           }
         },
@@ -212,21 +224,86 @@
           "from": "crate:plain-worker",
           "to": "js-app:web",
           "removed": false,
-          "path": "M1322 126C1322 149 1262.5 149 1262.5 172L1262.5 284C1262.5 303.5 1203 303.5 1203 323",
+          "path": "M648 448C648 471 767 471 767 494L767 606C767 625.5 886 625.5 886 645",
           "arrow": {
-            "x": 1203,
-            "y": 330,
+            "x": 886,
+            "y": 652,
             "direction": "down"
           }
+        }
+      ]
+    },
+    {
+      "open": "dir:mono/apps",
+      "width": 441,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 67.8,
+        "y": 134,
+        "width": 305.2,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 81.8,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "mono/apps/ · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
         },
+        {
+          "name": "dir:mono/apps",
+          "text": "mono/apps/",
+          "x": 290.8,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M350.8 64C350.8 95 167.4 95 167.4 126L167.4 142L167.4 148",
+      "boxes": [
+        {
+          "part": "js-app:mono/apps/worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 118.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:mono/apps/web",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 118.4,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
         {
           "from": "js-app:mono/apps/worker",
           "to": "js-app:mono/apps/web",
           "removed": false,
-          "path": "M370 276C370 299.5 489 299.5 489 323",
+          "path": "M220.4 298L220.4 345",
           "arrow": {
-            "x": 489,
-            "y": 330,
+            "x": 220.4,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -234,32 +311,51 @@
     },
     {
       "open": "js-app:bundle",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 430,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 370,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:bundle",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "Vite website bundle · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 40.2,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:bundle",
+          "text": "bundle",
+          "x": 301,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M345.4 64C345.4 95 162 95 162 126L162 142L162 148",
       "boxes": [
         {
           "part": "js-folder:bundle/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 113,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -268,32 +364,59 @@
     },
     {
       "open": "js-app:mono/apps/web",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 562,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 88.4,
+        "y": 134,
+        "width": 384.4,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:mono/apps/web",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 102.4,
+        "y": 148,
+        "width": 250.4,
+        "height": 28,
+        "text": "Vite website shop-web · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "dir:mono/apps",
+          "text": "mono/apps/",
+          "x": 290.8,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-app:mono/apps/web",
+          "text": "shop-web",
+          "x": 426.8,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M479 64C479 95 227.6 95 227.6 126L227.6 142L227.6 148",
       "boxes": [
         {
           "part": "js-folder:mono/apps/web/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 178.6,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -302,32 +425,59 @@
     },
     {
       "open": "js-app:mono/apps/worker",
-      "width": 398,
-      "height": 458,
-      "rowCount": 3,
+      "width": 546,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 109.4,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:mono/apps/worker",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 123.4,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "Worker worker · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "dir:mono/apps",
+          "text": "mono/apps/",
+          "x": 290.8,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-app:mono/apps/worker",
+          "text": "worker",
+          "x": 426.8,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M471.2 64C471.2 95 219.8 95 219.8 126L219.8 142L219.8 148",
       "boxes": [
         {
           "part": "js-folder:mono/apps/worker/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 170.8,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -336,9 +486,9 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 113,
-          "y": 374,
+          "row": 3,
+          "x": 186.8,
+          "y": 396,
           "width": 172,
           "height": 54
         }
@@ -348,10 +498,10 @@
           "from": "js-folder:mono/apps/worker/src",
           "to": "js-app:mono/apps/web",
           "removed": false,
-          "path": "M199 276L199 296L199 312L199 367",
+          "path": "M272.8 298L272.8 318L272.8 334L272.8 389",
           "arrow": {
-            "x": 199,
-            "y": 374,
+            "x": 272.8,
+            "y": 396,
             "direction": "down"
           }
         }
@@ -359,32 +509,51 @@
     },
     {
       "open": "js-app:one",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 445,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 384.4,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:one",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 250.4,
+        "height": 28,
+        "text": "Vite website shop-web · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 39.6,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:one",
+          "text": "shop-web",
+          "x": 300.4,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M352.6 64C352.6 95 169.2 95 169.2 126L169.2 142L169.2 148",
       "boxes": [
         {
           "part": "js-folder:one/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 120.2,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -393,32 +562,51 @@
     },
     {
       "open": "js-app:own",
-      "width": 398,
-      "height": 456,
-      "rowCount": 3,
+      "width": 393,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 438,
-        "heightNow": 438
+        "x": 43.8,
+        "y": 134,
+        "width": 305.2,
+        "height": 342,
+        "heightNow": 342
       },
-      "openPart": {
-        "part": "js-app:own",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 57.8,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "Worker own · 2 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:own",
+          "text": "own",
+          "x": 290.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M326.8 64C326.8 95 143.4 95 143.4 126L143.4 142L143.4 148",
       "boxes": [
         {
           "part": "js-folder:own/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 94.4,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -427,9 +615,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 97,
-          "y": 330,
+          "row": 3,
+          "x": 94.4,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -439,10 +627,10 @@
           "from": "js-folder:own/src",
           "to": "js-folder:own/public",
           "removed": false,
-          "path": "M199 276L199 323",
+          "path": "M196.4 298L196.4 345",
           "arrow": {
-            "x": 199,
-            "y": 330,
+            "x": 196.4,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -450,32 +638,51 @@
     },
     {
       "open": "js-app:two",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 445,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 384.4,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:two",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 250.4,
+        "height": 28,
+        "text": "Vite website shop-web · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 39.6,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:two",
+          "text": "shop-web",
+          "x": 300.4,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M352.6 64C352.6 95 169.2 95 169.2 126L169.2 142L169.2 148",
       "boxes": [
         {
           "part": "js-folder:two/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 120.2,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -484,32 +691,51 @@
     },
     {
       "open": "js-app:two/admin",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 459,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 398.8,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:two/admin",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 264.8,
+        "height": 28,
+        "text": "Vite website shop-admin · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 39,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:two/admin",
+          "text": "shop-admin",
+          "x": 299.8,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M359.8 64C359.8 95 176.4 95 176.4 126L176.4 142L176.4 148",
       "boxes": [
         {
           "part": "js-folder:two/admin/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 127.4,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -518,32 +744,51 @@
     },
     {
       "open": "js-app:web",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 393,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 40.2,
+        "y": 134,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:web",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 54.2,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "website web · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:web",
+          "text": "web",
+          "x": 290.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M326.8 64C326.8 95 143.4 95 143.4 126L143.4 142L143.4 148",
       "boxes": [
         {
           "part": "js-file:web/app.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 94.4,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -552,32 +797,59 @@
     },
     {
       "open": "js-folder:bundle/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 499,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 96.8,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:bundle/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 110.8,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:bundle",
+          "text": "bundle",
+          "x": 290.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:bundle/src",
+          "text": "src",
+          "x": 396.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M432.8 64C432.8 95 196.4 95 196.4 126L196.4 142L196.4 148",
       "boxes": [
         {
           "part": "js-file:bundle/src/main.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 147.4,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -586,32 +858,67 @@
     },
     {
       "open": "js-folder:mono/apps/web/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 650,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 172,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:mono/apps/web/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 186,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "dir:mono/apps",
+          "text": "mono/apps/",
+          "x": 290.8,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-app:mono/apps/web",
+          "text": "shop-web",
+          "x": 426.8,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:mono/apps/web/src",
+          "text": "src",
+          "x": 547.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M583.2 64C583.2 95 271.6 95 271.6 126L271.6 142L271.6 148",
       "boxes": [
         {
           "part": "js-file:mono/apps/web/src/main.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 222.6,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -620,32 +927,67 @@
     },
     {
       "open": "js-folder:mono/apps/worker/src",
-      "width": 398,
-      "height": 458,
-      "rowCount": 3,
+      "width": 635,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 164.8,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:mono/apps/worker/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 178.8,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "dir:mono/apps",
+          "text": "mono/apps/",
+          "x": 290.8,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-app:mono/apps/worker",
+          "text": "worker",
+          "x": 426.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:mono/apps/worker/src",
+          "text": "src",
+          "x": 532.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M568.8 64C568.8 95 264.4 95 264.4 126L264.4 142L264.4 148",
       "boxes": [
         {
           "part": "js-file:mono/apps/worker/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 215.4,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -654,9 +996,9 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 113,
-          "y": 374,
+          "row": 3,
+          "x": 231.4,
+          "y": 396,
           "width": 172,
           "height": 54
         }
@@ -666,10 +1008,10 @@
           "from": "js-file:mono/apps/worker/src/index.ts",
           "to": "js-app:mono/apps/web",
           "removed": false,
-          "path": "M199 276L199 296L199 312L199 367",
+          "path": "M317.4 298L317.4 318L317.4 334L317.4 389",
           "arrow": {
-            "x": 199,
-            "y": 374,
+            "x": 317.4,
+            "y": 396,
             "direction": "down"
           }
         }
@@ -677,32 +1019,59 @@
     },
     {
       "open": "js-folder:one/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 514,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 104,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:one/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 118,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:one",
+          "text": "shop-web",
+          "x": 290.8,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:one/src",
+          "text": "src",
+          "x": 411.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M447.2 64C447.2 95 203.6 95 203.6 126L203.6 142L203.6 148",
       "boxes": [
         {
           "part": "js-file:one/src/main.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 154.6,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -711,32 +1080,59 @@
     },
     {
       "open": "js-folder:own/public",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 516,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 94.4,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:own/public",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 108.4,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder public · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:own",
+          "text": "own",
+          "x": 290.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:own/public",
+          "text": "public",
+          "x": 396.8,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M441.2 64C441.2 95 204.8 95 204.8 126L204.8 142L204.8 148",
       "boxes": [
         {
           "part": "js-file:own/public/app.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 155.8,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -745,32 +1141,59 @@
     },
     {
       "open": "js-folder:own/src",
-      "width": 398,
-      "height": 458,
-      "rowCount": 3,
+      "width": 499,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 96.8,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:own/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 110.8,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:own",
+          "text": "own",
+          "x": 290.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:own/src",
+          "text": "src",
+          "x": 396.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M432.8 64C432.8 95 196.4 95 196.4 126L196.4 142L196.4 148",
       "boxes": [
         {
           "part": "js-file:own/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 147.4,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -779,9 +1202,9 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 113,
-          "y": 374,
+          "row": 3,
+          "x": 163.4,
+          "y": 396,
           "width": 172,
           "height": 54
         }
@@ -791,10 +1214,10 @@
           "from": "js-file:own/src/index.ts",
           "to": "js-folder:own/public",
           "removed": false,
-          "path": "M199 276L199 296L199 312L199 367",
+          "path": "M249.4 298L249.4 318L249.4 334L249.4 389",
           "arrow": {
-            "x": 199,
-            "y": 374,
+            "x": 249.4,
+            "y": 396,
             "direction": "down"
           }
         }
@@ -802,32 +1225,59 @@
     },
     {
       "open": "js-folder:two/admin/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 529,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 111.8,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:two/admin/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 125.8,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:two/admin",
+          "text": "shop-admin",
+          "x": 290.8,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-folder:two/admin/src",
+          "text": "src",
+          "x": 426.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M462.8 64C462.8 95 211.4 95 211.4 126L211.4 142L211.4 148",
       "boxes": [
         {
           "part": "js-file:two/admin/src/main.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 162.4,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -836,32 +1286,59 @@
     },
     {
       "open": "js-folder:two/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 514,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 104,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:two/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 118,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website-cases",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:two",
+          "text": "shop-web",
+          "x": 290.8,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:two/src",
+          "text": "src",
+          "x": 411.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M447.2 64C447.2 95 203.6 95 203.6 126L203.6 142L203.6 148",
       "boxes": [
         {
           "part": "js-file:two/src/main.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 154.6,
+          "y": 202,
           "width": 204,
           "height": 96
         }

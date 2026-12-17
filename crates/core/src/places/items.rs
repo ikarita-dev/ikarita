@@ -6,8 +6,12 @@ use std::collections::HashMap;
 
 use ikarita_model::StableName;
 
-use super::{BOX_HEIGHT, BOX_WIDTH, OUTSIDE_HEIGHT, OUTSIDE_WIDTH};
-use crate::levels::{Band, LevelPicture};
+use super::{
+    BOX_HEIGHT, BOX_WIDTH, HEAD_CHAR, HEAD_CHARS, HEAD_HEIGHT, HEAD_PAD, OUTSIDE_HEIGHT,
+    OUTSIDE_PAD, OUTSIDE_WIDTH, PATH_CHAR, PATH_CHARS, PATH_HEIGHT, PATH_LEAST, PATH_PAD,
+    PATH_SIGN, text_width,
+};
+use crate::levels::{Band, LevelPicture, PictureBox};
 
 /// One box of the level, or the box of the open part.
 #[derive(Clone, Debug)]
@@ -17,8 +21,10 @@ pub(super) struct Item {
     pub removed: bool,
     /// A box of now (08a); else a box of the change view only.
     pub now: bool,
-    /// The box of the open part.
+    /// The box of the open part, or the head of the frame.
     pub open: bool,
+    /// A box of the path row (20b).
+    pub path: bool,
     /// The rank of a code part of now; 0 for each other box.
     pub rank: usize,
     pub width: f64,
@@ -41,8 +47,13 @@ pub(super) struct Level {
     pub items: Vec<Item>,
     /// The lines by `from`, then `to`.
     pub edges: Vec<Edge>,
-    /// The number of the box of the open part.
+    /// The number of the box of the open part, or of the head.
     pub open: Option<usize>,
+    /// The boxes of the path row from the left: their numbers, names and
+    /// texts (20b).
+    pub path: Vec<(usize, Option<StableName>, String)>,
+    /// The text of the head, when the picture has one.
+    pub head: Option<String>,
 }
 
 impl Level {
@@ -64,13 +75,14 @@ impl Level {
         let mut items: Vec<Item> = boxes
             .iter()
             .map(|item| {
-                let (width, height) = size(item.band);
+                let (width, height) = size(picture, item);
                 Item {
                     part: item.part.clone(),
                     band: item.band,
                     removed: item.removed,
                     now: false,
                     open: false,
+                    path: false,
                     rank: 0,
                     width,
                     height,
@@ -103,28 +115,80 @@ impl Level {
         for (item, line) in items.iter_mut().zip(has_line) {
             item.now = !item.removed && (!item.band.is_outside() || line);
         }
-        let open = picture.open.as_ref().map(|part| {
+        // The head takes the place of the box of the open part (20b); the
+        // first picture has a head too.
+        let size = match &picture.head {
+            Some(text) => Some((
+                text_width(text, HEAD_PAD, HEAD_CHAR, HEAD_CHARS),
+                HEAD_HEIGHT,
+            )),
+            None => picture.open.as_ref().map(|_| (BOX_WIDTH, BOX_HEIGHT)),
+        };
+        let open = size.map(|(width, height)| {
+            let part = picture
+                .open
+                .clone()
+                .unwrap_or_else(|| StableName::from_text(""));
             items.push(Item {
-                part: part.clone(),
+                part,
                 band: Band::Code,
                 removed: false,
                 now: true,
                 open: true,
+                path: false,
                 rank: 0,
-                width: BOX_WIDTH,
-                height: BOX_HEIGHT,
+                width,
+                height,
             });
             items.len() - 1
         });
-        let mut level = Level { items, edges, open };
+        let last = picture.path.len().saturating_sub(1);
+        let path = picture
+            .path
+            .iter()
+            .enumerate()
+            .map(|(at, item)| {
+                // The box of the open part has room for the sign of its mark.
+                let sign = if at == last && picture.open.is_some() {
+                    PATH_SIGN
+                } else {
+                    0.0
+                };
+                let width = (text_width(&item.text, PATH_PAD, PATH_CHAR, PATH_CHARS) + sign)
+                    .max(PATH_LEAST);
+                items.push(Item {
+                    part: item
+                        .name
+                        .clone()
+                        .unwrap_or_else(|| StableName::from_text("")),
+                    band: Band::Code,
+                    removed: false,
+                    now: true,
+                    open: false,
+                    path: true,
+                    rank: 0,
+                    width,
+                    height: PATH_HEIGHT,
+                });
+                (items.len() - 1, item.name.clone(), item.text.clone())
+            })
+            .collect();
+        let mut level = Level {
+            items,
+            edges,
+            open,
+            path,
+            head: picture.head.clone(),
+        };
         level.set_ranks();
         level
     }
 
-    /// True for a code part of now (not the box of the open part).
+    /// True for a code part of now (not the box of the open part, the head
+    /// or a path box).
     pub(super) fn is_code_of_now(&self, at: usize) -> bool {
         let item = &self.items[at];
-        item.now && !item.open && item.band == Band::Code
+        item.now && !item.open && !item.path && item.band == Band::Code
     }
 
     /// The ranks of the code parts (08a, "The rank of a code part").
@@ -149,9 +213,18 @@ impl Level {
 }
 
 /// The size of a box of the band.
-fn size(band: Band) -> (f64, f64) {
-    if band.is_outside() {
-        (OUTSIDE_WIDTH, OUTSIDE_HEIGHT)
+/// The size of a box; an outside box is as wide as its label needs (20b,
+/// D266).
+fn size(picture: &LevelPicture, item: &PictureBox) -> (f64, f64) {
+    if item.band.is_outside() {
+        let width = picture
+            .outside
+            .binary_search_by(|(part, _)| part.cmp(&item.part))
+            .map_or(OUTSIDE_WIDTH, |at| {
+                let text = &picture.outside[at].1;
+                text_width(text, OUTSIDE_PAD, PATH_CHAR, PATH_CHARS).max(OUTSIDE_WIDTH)
+            });
+        (width, OUTSIDE_HEIGHT)
     } else {
         (BOX_WIDTH, BOX_HEIGHT)
     }

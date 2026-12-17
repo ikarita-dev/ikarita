@@ -27,11 +27,11 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 32 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 35 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 24 relations of parts inside · [`Cargo.toml:59`](../../../Cargo.toml#L59)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 22 relations of parts inside · [`Cargo.toml:59`](../../../Cargo.toml#L59)
 
 ## Neighbours
 
@@ -47,7 +47,7 @@ flowchart TB
 
 ## Inside
 
-This part has 21 parts inside, 2 related parts outside and 58 relations.
+This part has 21 parts inside, 2 related parts outside and 57 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -55,7 +55,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::change`](ikarita-core/change.md) · The change between the compared map and now (07c, D44, D50, D51, D53, D99): the change of each part, of its entry points and pages, the marks and lines of each level, and the counts. · uses 4, used by 1
+- [module `ikarita-core::change`](ikarita-core/change.md) · The change between the compared map and now (07c, D44, D50, D51, D53, D99): the change of each part, of its entry points and pages, the marks and lines of each level, and the counts. · uses 4, used by 0
 - [module `ikarita-core::impact`](ikarita-core/impact.md) · The reference walk of the impact view (07d, D47, D49, D140). · uses 3, used by 0
 - [module `ikarita-core::pages`](ikarita-core/pages.md) · The committed map (09a–09e, D71, D101, D110, D113): the bytes of each file of the folder `docs/<name>/`, made in memory from the map data. · uses 5, used by 0
 
@@ -76,7 +76,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-core::describe`](ikarita-core/describe.md) · The descriptions (07a, "The descriptions"; 02b, D52, D117): the uniform text, and the description of a part from its `docComment` and its `manifestDescription`. · uses 2, used by 1
 - [module `ikarita-core::neighbours`](ikarita-core/neighbours.md) · The neighbours of each part, for the card and the committed map (07b, "The neighbours of a part", D40, D43, D48, D49): the direct parts that it uses and that use it, on the level that it is on, and the number of indirect parts. · uses 2, used by 2
 - [module `ikarita-core::places`](ikarita-core/places.md) · The places of one level (08a, 08b, D91, D92): the rows of the boxes and the order in each row, the place of each box, the frame of the open part, and the route of each line, with the text form of each number. · uses 2, used by 2
-- [module `ikarita-core::run`](ikarita-core/run.md) · The run of the readers (07a, "The run"): which readers recognise the files, their run at the same time, and their errors. · uses 2, used by 5
+- [module `ikarita-core::run`](ikarita-core/run.md) · The run of the readers (07a, "The run"): which readers recognise the files, their run at the same time, and their errors. · uses 3, used by 5
 
 ### Row 5
 

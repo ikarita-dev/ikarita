@@ -30,7 +30,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 24 relations of parts inside · [`Cargo.toml:59`](../../../Cargo.toml#L59)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 22 relations of parts inside · [`Cargo.toml:59`](../../../Cargo.toml#L59)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 7 relations of parts inside · [`Cargo.toml:60`](../../../Cargo.toml#L60)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 14 relations of parts inside · [`Cargo.toml:61`](../../../Cargo.toml#L61)
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 57 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)

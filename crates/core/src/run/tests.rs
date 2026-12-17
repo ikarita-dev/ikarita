@@ -102,6 +102,16 @@ fn a_kind_that_the_reader_does_not_declare_is_an_internal_error() {
     }
 }
 
+#[test]
+fn a_part_with_the_kind_or_the_name_of_a_folder_is_an_internal_error() {
+    let rust = StandIn::new(ReaderId::Rust, true, Ok(facts_with("dir:crates", &CRATE)));
+    let result = run_readers(&tree(&["Cargo.toml"]), &[&rust], &NoCommands);
+    let Err(CoreError::Internal { message }) = result else {
+        panic!("an internal error, not {result:?}");
+    };
+    assert!(message.contains("dir:crates"), "{message}");
+}
+
 struct Panics;
 
 impl Reader for Panics {

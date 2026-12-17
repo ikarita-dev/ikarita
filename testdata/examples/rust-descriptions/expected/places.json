@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 978,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "rust-descriptions · 4 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-descriptions",
+          "x": 331.7,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
           "part": "crate:shop-docs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -35,9 +58,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 506,
-          "y": 30,
+          "row": 2,
+          "x": 546,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -46,9 +69,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 744,
-          "y": 30,
+          "row": 3,
+          "x": 308,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -57,32 +80,51 @@
     },
     {
       "open": "crate:shop-text",
-      "width": 1534,
-      "height": 456,
-      "rowCount": 3,
+      "width": 1058,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 1474,
-        "height": 438,
-        "heightNow": 438
+        "y": 134,
+        "width": 998,
+        "height": 492,
+        "heightNow": 492
       },
-      "openPart": {
-        "part": "crate:shop-text",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "crate shop-text · 12 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-descriptions",
+          "x": 377.6,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-text",
+          "text": "shop-text",
+          "x": 568.2,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M624.3 64C624.3 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
           "part": "module:shop-text::block_inner",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -91,9 +133,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -102,9 +144,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 546,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -113,9 +155,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 784,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -124,9 +166,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 1022,
-          "y": 180,
+          "row": 3,
+          "x": 70,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -135,9 +177,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 1260,
-          "y": 180,
+          "row": 3,
+          "x": 308,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -146,9 +188,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 330,
+          "row": 3,
+          "x": 546,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -157,9 +199,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 330,
+          "row": 3,
+          "x": 784,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -168,9 +210,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 330,
+          "row": 4,
+          "x": 70,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -179,9 +221,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 784,
-          "y": 330,
+          "row": 4,
+          "x": 308,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -190,9 +232,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 1022,
-          "y": 330,
+          "row": 4,
+          "x": 546,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -201,9 +243,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 1260,
-          "y": 330,
+          "row": 4,
+          "x": 784,
+          "y": 502,
           "width": 204,
           "height": 96
         }

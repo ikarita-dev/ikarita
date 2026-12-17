@@ -24,11 +24,12 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/places/items.rs:7`](../../../../../crates/core/src/places/items.rs#L7)
-- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/places/items.rs:10`](../../../../../crates/core/src/places/items.rs#L10)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/places/items.rs:7`](../../../../../crates/core/src/places/items.rs#L7)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/places/items.rs:14`](../../../../../crates/core/src/places/items.rs#L14)
 
 ## Used by
 
+- [module `ikarita-core::places::aspect`](aspect.md) · approximate · `use` line · [`crates/core/src/places/aspect.rs:9`](../../../../../crates/core/src/places/aspect.rs#L9)
 - [module `ikarita-core::places::frame`](frame.md) · approximate · `use` line · [`crates/core/src/places/frame.rs:4`](../../../../../crates/core/src/places/frame.rs#L4)
 - [module `ikarita-core::places::layout`](layout.md) · approximate · `use` line · [`crates/core/src/places/layout.rs:4`](../../../../../crates/core/src/places/layout.rs#L4)
 - [module `ikarita-core::places::output`](output.md) · approximate · `use` line · [`crates/core/src/places/output.rs:5`](../../../../../crates/core/src/places/output.rs#L5)

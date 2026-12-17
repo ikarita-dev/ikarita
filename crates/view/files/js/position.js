@@ -43,8 +43,9 @@ function canonical(position, homeOpen) {
 
 // The steps of "From a position to what the page shows". `map` gives
 // homeOpen, isPart, isRemoved, hasLevel, levelOf (of a part: its parent),
-// removedPlace (its level of now and its box there) and onLevel (a box
-// on a level in a view, or the open part). Gives the position and the
+// removedPlace (its level of now and its box there), onLevel (a box on a
+// level in a view, or the open part) and inFolder (a part of level 1 in a
+// folder below the open picture). Gives the position and the
 // notices.
 function resolvePosition(found, map) {
   const notices = [];
@@ -72,7 +73,9 @@ function resolvePosition(found, map) {
   if (chosen === null || (chosen !== undefined && !map.isPart(chosen) && !map.isRemoved(chosen))) {
     notices.push(absent(found.sel));
   } else if (chosen !== undefined) {
-    if (name === undefined && !map.onLevel(open, chosen, view)) {
+    // An old link: a part of level 1 that is now in a folder shows on the
+    // picture of its folder, with no notice (20a, D256).
+    if ((name === undefined || map.inFolder(open, chosen)) && !map.onLevel(open, chosen, view)) {
       open = map.isRemoved(chosen) ? map.removedPlace(chosen).open : map.levelOf(chosen);
     }
     if (map.onLevel(open, chosen, view)) sel = chosen;

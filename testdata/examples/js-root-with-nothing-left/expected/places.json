@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 459,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 398.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 264.8,
+        "height": 28,
+        "text": "js-root-with-nothing-left · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-root-with-nothing-left",
+          "x": 119.9,
+          "y": 30,
+          "width": 219,
+          "height": 34
+        }
+      ],
+      "contains": "M229.4 64C229.4 95 176.4 95 176.4 126L176.4 142L176.4 148",
       "boxes": [
         {
           "part": "js-app:web",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 127.4,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -24,32 +47,51 @@
     },
     {
       "open": "js-app:web",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 445,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 384.4,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:web",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 250.4,
+        "height": 28,
+        "text": "Vite website shop-web · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-root-with-nothing-left",
+          "x": 43.5,
+          "y": 30,
+          "width": 219,
+          "height": 34
+        },
+        {
+          "name": "js-app:web",
+          "text": "shop-web",
+          "x": 296.5,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M348.7 64C348.7 95 169.2 95 169.2 126L169.2 142L169.2 148",
       "boxes": [
         {
           "part": "js-folder:web/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 120.2,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -58,32 +100,59 @@
     },
     {
       "open": "js-folder:web/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 506,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 100.1,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:web/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 114.1,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-root-with-nothing-left",
+          "x": 30,
+          "y": 30,
+          "width": 219,
+          "height": 34
+        },
+        {
+          "name": "js-app:web",
+          "text": "shop-web",
+          "x": 283,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:web/src",
+          "text": "src",
+          "x": 403.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M439.4 64C439.4 95 199.7 95 199.7 126L199.7 142L199.7 148",
       "boxes": [
         {
           "part": "js-file:web/src/main.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 150.7,
+          "y": 202,
           "width": 204,
           "height": 96
         }

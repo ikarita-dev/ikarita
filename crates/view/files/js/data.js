@@ -2,7 +2,7 @@
 // snapshot in its block, and the page of an error when it cannot be read.
 
 // The versions of the documents that this view knows (14a).
-const SNAPSHOT_VERSION = 3;
+const SNAPSHOT_VERSION = 4;
 const MAP_FORMAT = 2;
 
 // True when the view knows the values `snapshot` and `now.format` of a
@@ -32,7 +32,7 @@ function showError(message) {
   document.getElementById('aside').hidden = false;
   document.getElementById('note').hidden = true;
   // The attribute, not the property: an SVG element has no `hidden`.
-  for (const id of ['map', 'title', 'facts', 'size', 'parts', 'path', 'views', 'share']) {
+  for (const id of ['map', 'facts', 'size', 'parts', 'path', 'views', 'share']) {
     document.getElementById(id).setAttribute('hidden', '');
   }
   const box = element('div', 'error', [

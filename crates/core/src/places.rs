@@ -7,6 +7,7 @@
 //! order that the spec gives, so the same level gives the same bytes on
 //! each computer (08b, "Numbers and sameness").
 
+mod aspect;
 #[cfg(any(test, feature = "reference"))]
 pub mod checks;
 mod frame;
@@ -31,6 +32,10 @@ const BOX_HEIGHT: f64 = 96.0;
 /// The size of a box of the band `uses-level` or `used-by-level`.
 const OUTSIDE_WIDTH: f64 = 172.0;
 const OUTSIDE_HEIGHT: f64 = 54.0;
+/// An outside box is at least 36 + 7.8 × n wide for a label of n
+/// characters, n at most 30 (D266): the text of an outside service has
+/// 17 on each side in its slanted shape, and 2 to spare.
+const OUTSIDE_PAD: f64 = 36.0;
 /// The space between two boxes in one row.
 const GAP_X: f64 = 34.0;
 /// The space between two rows.
@@ -39,21 +44,55 @@ const GAP_Y: f64 = 54.0;
 const MARGIN: f64 = 30.0;
 /// The most boxes in one row.
 const ROW_LIMIT: usize = 6;
+/// The largest fit of the page (20b, D257).
+const LARGEST_FIT: f64 = 1.5;
 /// The passes of the order in a row.
 const SWEEPS: usize = 12;
 /// The space between the frame and the boxes inside it.
 const FRAME_PAD: f64 = 40.0;
 /// The space between the frame and the box of the open part.
 const FRAME_INSET: f64 = 14.0;
-/// The free space at the right of the box of the open part.
+/// The free space at the right of the box of the open part or the head.
 const FRAME_ROOM: f64 = 80.0;
+/// The head of the frame (20b): 28 high, 20 + 7.2 × n wide for a text of n
+/// characters, n at most 40.
+const HEAD_HEIGHT: f64 = 28.0;
+const HEAD_PAD: f64 = 20.0;
+const HEAD_CHAR: f64 = 7.2;
+const HEAD_CHARS: usize = 40;
+/// The space below the head (20b, D265): its text ends about 20 below its
+/// top, so 26 more give the 34 between two boxes of a row, not the 54 of
+/// a row of boxes.
+const HEAD_GAP: f64 = 26.0;
+/// A box of the path row (20b): 34 high, 24 + 7.8 × n wide for a text of
+/// n characters, n at most 30, and at least 72.
+const PATH_HEIGHT: f64 = 34.0;
+const PATH_PAD: f64 = 24.0;
+const PATH_CHAR: f64 = 7.8;
+const PATH_CHARS: usize = 30;
+const PATH_LEAST: f64 = 72.0;
+/// The room of the sign of a mark in the last path box of a picture with
+/// an open part (20b, "The path box and the head on the page"; D260).
+const PATH_SIGN: f64 = 18.0;
 /// The space below the lowest box inside the frame: frame pad − 12.
 const FRAME_BOTTOM: f64 = FRAME_PAD - 12.0;
 /// A line crosses a frame border straight, from 8 above to 8 below it.
 const GATE: f64 = 8.0;
-/// The need of the row of the open part, and the least width of the
-/// frame: 14 + 204 + 80 + 40 = 338.
-const OPEN_ROW_NEED: f64 = FRAME_INSET + BOX_WIDTH + FRAME_ROOM + FRAME_PAD;
+/// The need of the row of the open part or the head, and the least width
+/// of the frame: 14 + its width + 80 + 40 (338 for the box of the open
+/// part).
+fn open_row_need(width: f64) -> f64 {
+    FRAME_INSET + width + FRAME_ROOM + FRAME_PAD
+}
+
+/// The width of a text of n characters: pad + step × min(n, most).
+fn text_width(text: &str, pad: f64, step: f64, most: usize) -> f64 {
+    let n = text.chars().count().min(most);
+    // At most 40: exact as a floating-point number.
+    #[allow(clippy::cast_precision_loss)]
+    let n = n as f64;
+    pad + step * n
+}
 
 /// The extra space for n lines that cross a frame border:
 /// min(40, 2 × max(0, n − 8)) (08a).
@@ -74,10 +113,19 @@ pub struct LevelPlaces {
     pub width: u64,
     /// The height of the picture, rounded up.
     pub height: u64,
-    /// All rows, the row of the open part included.
+    /// All rows, the row of the open part (or the head) and the path row
+    /// included.
     pub row_count: usize,
     pub frame: Option<FramePlace>,
+    /// The box of the open part of 08a, for a picture with no head.
     pub open_part: Option<OpenPlace>,
+    /// The head of the frame (20b).
+    pub head: Option<HeadPlace>,
+    /// The boxes of the path row, from the left (20b).
+    pub path: Vec<PathPlace>,
+    /// The path of the grey line "contains", from the last path box to the
+    /// head (20b).
+    pub contains: Option<String>,
     /// In order of `row`, then `x`.
     pub boxes: Vec<BoxPlace>,
     /// In order of `from`, then `to`.
@@ -98,6 +146,27 @@ pub struct FramePlace {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct OpenPlace {
     pub part: StableName,
+    pub x: Decimal,
+    pub y: Decimal,
+    pub width: Decimal,
+    pub height: Decimal,
+}
+
+/// The head of the frame, with its text (20b).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct HeadPlace {
+    pub x: Decimal,
+    pub y: Decimal,
+    pub width: Decimal,
+    pub height: Decimal,
+    pub text: String,
+}
+
+/// One box of the path row: `None` for the repository (20b).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PathPlace {
+    pub name: Option<StableName>,
+    pub text: String,
     pub x: Decimal,
     pub y: Decimal,
     pub width: Decimal,
@@ -165,19 +234,28 @@ impl Direction {
 pub fn places(picture: &LevelPicture) -> LevelPlaces {
     let level = items::Level::new(picture);
     // 1. The rows and the order of the boxes of now.
-    let mut rows = rows::rows_of_now(&level);
+    let (mut rows, limit) = aspect::page_rows(&level);
     let mut placement = layout::place(&level, &rows, false);
-    let now_rows: Vec<usize> = (0..rows.len()).collect();
+    let now_rows: Vec<usize> = (0..rows.len())
+        .filter(|&row| rows[row].kind != rows::RowKind::Path)
+        .collect();
     layout::sweep(&level, &mut rows, &now_rows, false, &mut placement);
     // 2. The boxes of the change view only.
-    let change_rows = rows::add_change_only(&level, &mut rows);
+    let change_rows = rows::add_change_only(&level, &mut rows, limit);
     let mut placement = layout::place(&level, &rows, true);
     layout::sweep(&level, &mut rows, &change_rows, true, &mut placement);
     // 3. The final places, the frame and the routes.
     let mut placement = layout::place(&level, &rows, true);
     let frame = frame::frame(&level, &mut placement);
-    let routes = routes::routes(&level, &rows, &placement, frame.as_ref());
-    output::output(&level, &rows, &placement, frame.as_ref(), &routes)
+    let (routes, contains) = routes::routes(&level, &rows, &placement, frame.as_ref());
+    output::output(
+        &level,
+        &rows,
+        &placement,
+        frame.as_ref(),
+        &routes,
+        contains.as_ref(),
+    )
 }
 
 /// The parts of the boxes of now of the band `code` or `store` of a
@@ -188,7 +266,7 @@ pub fn places(picture: &LevelPicture) -> LevelPlaces {
 pub(crate) fn code_rows(picture: &LevelPicture) -> Vec<Vec<StableName>> {
     let level = items::Level::new(picture);
     let mut rows = rows::rows_of_now(&level);
-    rows::add_change_only(&level, &mut rows);
+    rows::add_change_only(&level, &mut rows, ROW_LIMIT);
     rows.iter()
         .map(|row| {
             row.boxes
@@ -198,6 +276,7 @@ pub(crate) fn code_rows(picture: &LevelPicture) -> Vec<Vec<StableName>> {
                     item.now
                         && !item.removed
                         && !item.open
+                        && !item.path
                         && matches!(item.band, Band::Code | Band::Store)
                 })
                 .map(|item| item.part.clone())

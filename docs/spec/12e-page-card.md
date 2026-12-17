@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T22:28:17+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -14,6 +14,8 @@ and the large card (D102). The neighbours of a part come from
 and its words come from [The age of a description](/spec/13b-description-age.md).
 
 # When the card shows
+
+**From `0.1.0-alpha.6`** a folder box has a card of its own ([The folder map: the layout](/spec/20b-folder-pictures.md), "The card of a folder", D255).
 
 - The card shows when a part is selected, in each view (D43): a box that
   the view shows, or the open part (the box of the open part). With no
@@ -37,8 +39,8 @@ and its words come from [The age of a description](/spec/13b-description-age.md)
 
 In the change view, a removed part can be selected. Its card shows the
 part of `removedParts` of the change data
-([The core: the change](/spec/07c-core-change.md)): the head (the kind
-word, the chips of its outputs, the label through a line), then "What it
+([The core: the change](/spec/07c-core-change.md)): the head (the label
+through a line, then the kind word and the chips of its outputs), then "What it
 does" (its description, or its facts for a data store) with no age, then
 the line `Removed since <short>.` (12px, `--quiet`, the last paragraph of
 that section), where `<short>` is the first 7 digits of the commit of the
@@ -60,10 +62,14 @@ after it (600, background `--panel-3`, a 1 px border `--line`, padding 0
 
 ## The head of the card
 
-1. The sign of the role when it has one and the kind word (as on the box), then one chip for each output that the kind word does not say (D242).
-2. The label: 700 18px, line height 1.3, letter spacing −0.02em, wrapped
-   at any character. In the change view, the label of a removed part has a
-   line through it.
+1. The label, the heading of the card (`h2`): 700 18px, line height 1.3,
+   letter spacing −0.02em, wrapped at any character. In the change view,
+   the label of a removed part has a line through it.
+2. Under the label, 5 px below it, the kind line: the sign of the role
+   when it has one and the kind word (as on the box), then one chip for
+   each output that the kind word does not say (D242). The name comes
+   first on each card, and the kind line is smaller and dimmer under it
+   (D270). The box of the picture keeps the kind word above the label.
 3. In the change view and in the impact view, the word of the mark of the
    part, and the word `description not updated` when the part has that
    mark ([The views](/spec/12c-page-views.md)); 6 px apart, 10 px of space
@@ -372,6 +378,7 @@ The card can become large (D102).
 | D117 | What it does |
 | D146 | A place in the code |
 | D147 | What it does (the labels of the two texts of a crate) |
+| D270 | The head of the card |
 
 # Related
 

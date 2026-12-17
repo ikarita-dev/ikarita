@@ -3,6 +3,43 @@
     "open": null,
     "selected": [
       {
+        "part": "crate:shop-util",
+        "boxes": [
+          {
+            "part": "dir:crates",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:crates",
+            "to": "crate:shop-util",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "dir:crates",
+        "boxes": [
+          {
+            "part": "crate:shop-util",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:crates",
+            "to": "crate:shop-util",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "dir:crates",
+    "selected": [
+      {
         "part": "crate:shop-api",
         "boxes": [
           {
@@ -86,6 +123,22 @@
             "from": "crate:shop-api",
             "to": "crate:shop-util",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "dir:crates",
+        "boxes": [
+          {
+            "part": "crate:shop-util",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-util",
+            "mark": "uses-direct"
           }
         ]
       }

@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 445,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 384.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 250.4,
+        "height": 28,
+        "text": "rust-pattern-axum-route · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-pattern-axum-route",
+          "x": 120.5,
+          "y": 30,
+          "width": 203.4,
+          "height": 34
+        }
+      ],
+      "contains": "M222.2 64C222.2 95 169.2 95 169.2 126L169.2 142L169.2 148",
       "boxes": [
         {
           "part": "crate:api",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 120.2,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -24,32 +47,51 @@
     },
     {
       "open": "crate:api",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 370,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 35.7,
+        "y": 134,
+        "width": 298,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "crate:api",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 49.7,
+        "y": 148,
+        "width": 164,
+        "height": 28,
+        "text": "crate api · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-pattern-axum-route",
+          "x": 30,
+          "y": 30,
+          "width": 203.4,
+          "height": 34
+        },
+        {
+          "name": "crate:api",
+          "text": "api",
+          "x": 267.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M303.4 64C303.4 95 131.7 95 131.7 126L131.7 142L131.7 148",
       "boxes": [
         {
           "part": "module:api::routes",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 82.7,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -59,31 +101,58 @@
     {
       "open": "module:api::routes",
       "width": 820,
-      "height": 306,
-      "rowCount": 2,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
+        "y": 134,
         "width": 760,
-        "height": 288,
-        "heightNow": 288
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "module:api::routes",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "module routes · 3 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-pattern-axum-route",
+          "x": 193.9,
+          "y": 30,
+          "width": 203.4,
+          "height": 34
+        },
+        {
+          "name": "crate:api",
+          "text": "api",
+          "x": 431.3,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "module:api::routes",
+          "text": "routes",
+          "x": 537.3,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M581.7 64C581.7 95 140.4 95 140.4 126L140.4 142L140.4 148",
       "boxes": [
         {
           "part": "module:api::routes::admin",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -92,9 +161,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -103,9 +172,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 546,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         }

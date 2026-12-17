@@ -72,8 +72,7 @@ function frameOf(places, all) {
 function pictureOf(places, all) {
   if (all) return { width: places.width, height: places.height };
   const extent = (only) => {
-    const rects = places.boxes.filter((place) => !only || !place.changeOnly);
-    if (places.openPart) rects.push(places.openPart);
+    const rects = [...places.path.map((item) => ({ ...item, height: PATH_HEIGHT })), ...places.boxes.filter((place) => !only || !place.changeOnly)];
     const frame = frameOf(places, !only);
     if (frame) rects.push(frame);
     return {
@@ -89,10 +88,66 @@ function pictureOf(places, all) {
   };
 }
 
+// A text in a foreignObject of a place of the picture.
+function placedText(place, cls, content) {
+  const text = element('div', `text ${cls}`, content);
+  text.style.width = `${place.width}px`;
+  text.style.height = `${place.height}px`;
+  return svgElement('foreignObject', { x: 0, y: 0, width: place.width, height: place.height }, text);
+}
+
+// The frame with its head, the boxes of the path joined by the grey line
+// "contains", from the places (20b). The last path box is the box of the
+// open part: a click selects it. Each other path box goes to its picture;
+// the path in the bar has the same actions for the keyboard and a screen
+// reader (D94).
+// The height of a path box (20b).
+const PATH_HEIGHT = 34;
+
+// The text of a path box: the repository, the label of a folder with its
+// `/`, or the label of a part (20b, D267).
+function pathLabel(item, parts, repository) {
+  return item.name === null ? repository : parts.get(item.name).label;
+}
+
+function pathGroup(places, all, open, go, texts) {
+  const frame = frameOf(places, all);
+  const head = places.head;
+  const at = head.text.lastIndexOf(' · ');
+  const nodes = [
+    svgElement('rect', { class: 'frame', ...frame }),
+    svgElement('path', { class: 'contains', d: places.contains }),
+    svgElement('g', { class: 'frame-head', transform: `translate(${head.x} ${head.y})` },
+      placedText(head, '', [head.text.slice(0, at), element('span', 'quiet', head.text.slice(at))])),
+  ];
+  places.path.forEach((item, index) => {
+    const last = index === places.path.length - 1;
+    const next = places.path[index + 1];
+    const middle = item.y + PATH_HEIGHT / 2;
+    const text = texts[index];
+    if (next) nodes.push(svgElement('path', { class: 'contains', d: `M${item.x + item.width} ${middle}H${next.x}` }));
+    const attributes = { class: 'path-box', transform: `translate(${item.x} ${item.y})` };
+    if (last && open !== null) {
+      Object.assign(attributes, { class: 'box open-part path-box', role: 'button', tabindex: 0, 'aria-pressed': 'false', 'aria-label': text, 'data-label': text, 'data-part': open });
+    } else if (!last) {
+      Object.assign(attributes, { class: 'path-box crumb', 'aria-hidden': 'true' });
+    }
+    const group = svgElement('g', attributes, [
+      svgElement('rect', { class: 'shape', width: item.width, height: PATH_HEIGHT, rx: 2.5 }),
+      placedText({ ...item, height: PATH_HEIGHT }, '', [element('div', 'l1', [markWord('mark-word'), element('span', 'label', text)]), markWord('stale-word')]),
+      svgElement('title', {}, text),
+    ]);
+    if (!last) group.addEventListener('click', () => go(item.name));
+    nodes.push(group);
+  });
+  return svgElement('g', { class: 'path-row' }, nodes);
+}
+
 // Draws the level in the SVG. `view` gives: the level ({ places, data }),
 // the parts by name (with the removed parts), the levels by open part,
-// the relations of now, the view (`structure`, `change` or `impact`) and
-// the action `open`.
+// the relations of now, the view (`structure`, `change` or `impact`), the
+// inside counts of the folders, the action `open` and the action `go` of
+// a path box.
 // Only the change view shows a box with `changeOnly` and a line with
 // `removed` (12b, "The SVG").
 function drawLevel(svg, view, entering) {
@@ -107,44 +162,33 @@ function drawLevel(svg, view, entering) {
     lines.appendChild(lineGroup(place, data.lines[at], parts, relations));
   });
   const shown = places.boxes.filter((place) => all || !place.changeOnly);
-  const inFrame = shown.filter((place) => place.band === 'code' || place.band === 'store').length;
-  const items = shown.map((place) => ({ place, open: false }));
-  if (places.openPart) items.push({ place: places.openPart, open: true });
-  items.sort((a, b) => a.place.y - b.place.y || a.place.x - b.place.x);
+  shown.sort((a, b) => a.y - b.y || a.x - b.x);
   const boxes = svgElement('g', { class: 'boxes' });
-  for (const { place, open } of items) {
+  for (const place of shown) {
     const part = parts.get(place.part);
     if (!part) continue;
-    const inner = levels.get(place.part);
     const look = {
-      outside: !open && (place.band === 'uses-level' || place.band === 'used-by-level'),
-      openCount: open ? inFrame : null,
-      insideCount: open ? 0 : insideOf(inner, all),
+      outside: place.band === 'uses-level' || place.band === 'used-by-level',
+      insideCount: insideOf(levels.get(place.part), all),
       open: () => view.open(place.part),
-      frame: null,
     };
-    const frame = frameOf(places, all);
-    if (open && frame) {
-      look.frame = svgElement('rect', {
-        class: 'frame',
-        x: frame.x - place.x,
-        y: frame.y - place.y,
-        width: frame.width,
-        height: frame.height,
-      });
-    }
-    const group = boxGroup(place, part, look);
-    if (!open && look.insideCount > 0) {
+    const group = part.folder ? folderGroup(place, part, {
+      ...look,
+      items: part.folder.items.map((name) => parts.get(name).label).join(', '),
+      counts: all && view.counts.get(part.name),
+    }) : boxGroup(place, part, look);
+    if (look.insideCount > 0) {
       group.addEventListener('dblclick', () => view.open(place.part));
     }
     boxes.appendChild(group);
   }
+  const path = pathGroup(places, all, data.open, view.go, view.texts);
   if (entering) {
     lines.classList.add('entering');
     boxes.classList.add('entering');
   }
   svg.setAttribute('class', `map view-${view.view}`);
-  svg.replaceChildren(lines, boxes);
+  svg.replaceChildren(path, lines, boxes);
 }
 
 // The boxes and the lines of a part on the drawing.

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T19:16:56+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -78,6 +78,8 @@ snapshot; a new run makes a new one.
 
 ## The top level
 
+**From `0.1.0-alpha.6`** the snapshot is version 4: it has the key `folders` after `homeOpen`, one level for each folder, the head, the path and the route `contains` in the places, and the inside counts in `change` ([The folder map](/spec/20a-folder-map.md), "The data", D251). The map data stays format 2.
+
 ```text
 Snapshot {
   snapshot:    integer          // the version of this document: 2 in v0
@@ -106,7 +108,7 @@ place of the relations: see "The lines of a level in the snapshot".
 
 | Key | Content | Owner of the format |
 | --- | --- | --- |
-| `snapshot` | `3` (`1` before D162, `2` before D214) | this file |
+| `snapshot` | `4` (`1` before D162, `2` before D214, `3` before D251 and D263) | this file |
 | `made` | RFC 3339 in UTC with seconds and `Z`: `2026-12-13T08:15:42Z` | this file |
 | `mode` | `local` for `open`, `file` for `open --out`, `shared` for `share`; what it changes | [The interactive page](/spec/12a-interactive-page.md) |
 | `repository` | the name of the repository: the name of the folder of the main worktree, for example `example-shop` | [The core: the map data](/spec/07a-core-map.md) |
@@ -114,10 +116,11 @@ place of the relations: see "The lines of a level in the snapshot".
 | `uncommitted` | see below | this file |
 | `start` | the position text given to `open` or `share`, in its canonical text; `""` when none was given | [The position](/spec/12f-page-position-keys.md) |
 | `homeOpen` | the part that home has open, or null | [The core: levels](/spec/07b-core-levels.md) |
+| `folders` | the folders of the map of now, sorted by `name`: `{ name, path, label, holder, items, relations }` | [The folder map](/spec/20a-folder-map.md) |
 | `now` | the map data of the working folder, without the keys that the page never reads: see "The map data in the snapshot" | [The map data](/spec/02c-map-data.md); the keys left out: this file |
 | `compared` | the compared point (D8, D80): below | this file; the cases and the words: [The compared point](/spec/13a-compared-point.md) |
 | `change` | what is new, changed, changed inside, removed and may be affected, with the content of each removed part (in the form of a part of `now`), and the new and removed entry points and pages of each part (`PartChange.entryPoints`, `pages`: `ItemChange`); null when `compared.case` is not `look`, `parent` or `since` | [The core: the change](/spec/07c-core-change.md) |
-| `levels` | one item for level 1 and for each part that has parts inside, sorted by `open` (null first, then byte order): `places` is its `LevelPlaces` without `open`, `rowCount` and the `row` of each box, `data` its `Level` (the lines as `SnapshotLine`, and the facts) | [The places: boxes and rows](/spec/08a-places-rows.md); [The core: levels](/spec/07b-core-levels.md); `SnapshotLine`: this file |
+| `levels` | one item for level 1, for each part that has parts inside and for each folder, sorted by `open` (null first, then byte order): `places` is its `LevelPlaces` without `open`, `rowCount` and the `row` of each box, and with each path box as `{ name, x, y, width }` (D260); `data` its `Level` (the lines as `SnapshotLine`, and the facts) | [The places: boxes and rows](/spec/08a-places-rows.md); [The core: levels](/spec/07b-core-levels.md); `SnapshotLine`: this file |
 | `ages` | the age of each description, as it was at the moment of the snapshot (D53, D89) | [The age of a description](/spec/13b-description-age.md) |
 | `codeLinks` | `{ now, before, notCommitted }` | [The card](/spec/12e-page-card.md) |
 

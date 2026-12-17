@@ -183,10 +183,11 @@ fn the_page_of_example_fleet_holds_the_change_since_example_fleet_before() {
     assert_eq!(snapshot["change"], expected_change("example-fleet"));
     check_levels(&snapshot);
     check_lines(&snapshot);
+    // Level 1 has the folders closed: each changed part is inside one.
     let first = &snapshot["change"]["levels"][0]["counts"];
     assert_eq!(
         (&first["new"], &first["changed"], &first["removed"]),
-        (&Value::from(1), &Value::from(4), &Value::from(1))
+        (&Value::from(0), &Value::from(2), &Value::from(0))
     );
 }
 
@@ -201,9 +202,18 @@ fn the_page_of_example_shop_holds_the_change_and_says_it_is_not_committed() {
     assert_eq!(snapshot["change"], expected_change("example-shop"));
     check_levels(&snapshot);
     check_lines(&snapshot);
-    // 07c, "The counts of a level": level 1 of this pair.
+    // 07c, "The counts of a level": level 1 of this pair, with the folder
+    // `crates/` closed (20a), and the picture of `crates/`.
     assert_eq!(
         snapshot["change"]["levels"][0]["counts"],
+        serde_json::json!({ "new": 0, "changed": 2, "removed": 0, "mayBeAffected": 1 })
+    );
+    let crates = snapshot["change"]["levels"]
+        .as_array()
+        .and_then(|levels| levels.iter().find(|level| level["open"] == "dir:crates"))
+        .expect("the picture of crates/");
+    assert_eq!(
+        crates["counts"],
         serde_json::json!({ "new": 1, "changed": 4, "removed": 1, "mayBeAffected": 3 })
     );
 }

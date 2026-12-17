@@ -1,15 +1,21 @@
 //! The tree of the parts of one map, by number: the parent, the children
 //! and the chain of each part. The parts of the map data are sorted by
-//! stable name (02c), so the order of the numbers is the byte order of the
-//! stable names.
+//! stable name (02c), so the order of the numbers of the parts is the byte
+//! order of the stable names. With folders (20a, D252), each folder is one
+//! more node after the parts: it is the parent of its items, and its
+//! holder is its parent.
 
 use std::collections::HashMap;
 
 use ikarita_model::{Map, Part, StableName};
 
+use super::folders::Folders;
+
 /// The tree of the parts of one map.
 pub(crate) struct Index<'a> {
     pub map: &'a Map,
+    /// The folders of the map of now, when the levels have folders.
+    folders: Option<&'a Folders>,
     by_name: HashMap<&'a StableName, usize>,
     /// The parent of each part, or `None` on level 1.
     pub parent: Vec<Option<usize>>,
@@ -24,22 +30,41 @@ pub(crate) struct Index<'a> {
 
 impl<'a> Index<'a> {
     pub(crate) fn new(map: &'a Map) -> Self {
-        let by_name: HashMap<&StableName, usize> = map
+        Index::with_folders(map, None)
+    }
+
+    /// The tree of a map with the folders of the map of now: a part of
+    /// level 1 is inside its holder folder (20a). The map can be the
+    /// compared map: its parts go into the folders of now.
+    pub(crate) fn with_folders(map: &'a Map, folders: Option<&'a Folders>) -> Self {
+        let list = folders.map_or(&[][..], |folders| &folders.list[..]);
+        let count = map.parts.len();
+        let mut by_name: HashMap<&StableName, usize> = map
             .parts
             .iter()
             .enumerate()
             .map(|(at, part)| (&part.name, at))
             .collect();
-        let parent: Vec<Option<usize>> = map
+        for (at, folder) in list.iter().enumerate() {
+            by_name.insert(&folder.name, count + at);
+        }
+        let mut parent: Vec<Option<usize>> = map
             .parts
             .iter()
-            .map(|part| {
-                part.parent
-                    .as_ref()
-                    .and_then(|name| by_name.get(name).copied())
+            .map(|part| match &part.parent {
+                Some(name) => by_name.get(name).copied(),
+                None => folders
+                    .and_then(|folders| folders.holder_of(part))
+                    .and_then(|folder| by_name.get(&folder.name).copied()),
             })
             .collect();
-        let mut children = vec![Vec::new(); map.parts.len()];
+        parent.extend(list.iter().map(|folder| {
+            folder
+                .holder
+                .as_ref()
+                .and_then(|name| by_name.get(name).copied())
+        }));
+        let mut children = vec![Vec::new(); parent.len()];
         let mut roots = Vec::new();
         for (at, up) in parent.iter().enumerate() {
             match up {
@@ -50,12 +75,28 @@ impl<'a> Index<'a> {
         let chains = chains(&parent);
         Index {
             map,
+            folders,
             by_name,
             parent,
             children,
             roots,
             chains,
         }
+    }
+
+    /// The number of nodes: the parts, then the folders.
+    pub(crate) fn len(&self) -> usize {
+        self.parent.len()
+    }
+
+    /// True for the node of a folder.
+    pub(crate) fn is_folder(&self, at: usize) -> bool {
+        at >= self.map.parts.len()
+    }
+
+    /// True for a box of the band `code`: a code part or a folder.
+    pub(crate) fn is_code(&self, at: usize) -> bool {
+        self.is_folder(at) || self.part(at).role.is_code()
     }
 
     /// The number of the part with this stable name.
@@ -68,7 +109,13 @@ impl<'a> Index<'a> {
     }
 
     pub(crate) fn name(&self, at: usize) -> &'a StableName {
-        &self.map.parts[at].name
+        match at.checked_sub(self.map.parts.len()) {
+            Some(folder) => {
+                let folders = self.folders.expect("a folder node has folders");
+                &folders.list[folder].name
+            }
+            None => &self.map.parts[at].name,
+        }
     }
 
     /// True when the part has parts inside, so it has a level (07b).

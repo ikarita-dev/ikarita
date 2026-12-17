@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 394,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "rust-cfg-modules · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-cfg-modules",
+          "x": 122.6,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        }
+      ],
+      "contains": "M197 64C197 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
           "part": "crate:shop-os",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 95,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -24,32 +47,51 @@
     },
     {
       "open": "crate:shop-os",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 387,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "crate:shop-os",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "crate shop-os · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-cfg-modules",
+          "x": 53.7,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-os",
+          "text": "shop-os",
+          "x": 236.5,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M284.8 64C284.8 95 140.4 95 140.4 126L140.4 142L140.4 148",
       "boxes": [
         {
           "part": "module:shop-os::imp",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 91.4,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -58,32 +100,59 @@
     },
     {
       "open": "module:shop-os::imp",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 428,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 61.1,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "module:shop-os::imp",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 75.1,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "module imp · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-cfg-modules",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-os",
+          "text": "shop-os",
+          "x": 212.8,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "module:shop-os::imp",
+          "text": "imp",
+          "x": 325.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M361.4 64C361.4 95 160.7 95 160.7 126L160.7 142L160.7 148",
       "boxes": [
         {
           "part": "module:shop-os::imp::sys",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 111.7,
+          "y": 202,
           "width": 204,
           "height": 96
         }

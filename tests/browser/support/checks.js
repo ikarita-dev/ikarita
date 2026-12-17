@@ -116,13 +116,14 @@ function inPage() {
   };
   // The layers of backgrounds from the node up, until an opaque one; the
   // text of a box lies on the fill of its shape, and the sign of a line on
-  // its square.
+  // its square. The head of the frame has no shape: it lies on the stage.
   const background = (node) => {
     const layers = [];
     let at = node;
     while (at) {
-      if (at.tagName === 'foreignObject' || (at.tagName === 'text' && at.parentNode.classList.contains('sign'))) {
-        const shape = at.tagName === 'text' ? at.parentNode.querySelector('rect') : at.parentNode.querySelector('.shape');
+      const shape = at.tagName === 'text' && at.parentNode.classList.contains('sign') ? at.parentNode.querySelector('rect')
+        : at.tagName === 'foreignObject' && at.parentNode.querySelector('.shape');
+      if (shape) {
         layers.push(parse(getComputedStyle(shape).fill));
         break;
       }
@@ -164,7 +165,9 @@ function inPage() {
         problems.push('6: the card is not inside the stage');
       }
       const label = card.getAttribute('aria-label');
-      if (label !== `Card of ${selected.querySelector('.label').textContent}`) problems.push(`6: the card is ${label}`);
+      // The path box of an open folder shows its label without the `/` (20b).
+      const shown = selected.querySelector('.label').textContent;
+      if (label !== `Card of ${shown}` && label !== `Card of ${shown}/`) problems.push(`6: the card is ${label}`);
       const s = selected.querySelector('.shape').getBoundingClientRect();
       const limit = stageBox.left + stage.clientWidth - (card.offsetWidth + 12) - 16;
       const fits = s.width <= limit - stageBox.left - 16;

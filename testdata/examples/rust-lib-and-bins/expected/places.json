@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 402,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "rust-lib-and-bins · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-lib-and-bins",
+          "x": 122.3,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        }
+      ],
+      "contains": "M200.6 64C200.6 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
         {
           "part": "crate:shop-cli",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 98.6,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -24,32 +47,51 @@
     },
     {
       "open": "crate:shop-cli",
-      "width": 1296,
-      "height": 306,
-      "rowCount": 2,
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 1236,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
       },
-      "openPart": {
-        "part": "crate:shop-cli",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "crate shop-cli · 5 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-lib-and-bins",
+          "x": 262.5,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-cli",
+          "text": "shop-cli",
+          "x": 453.1,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M505.3 64C505.3 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
           "part": "module:shop-cli::args",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -58,9 +100,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -69,9 +111,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 546,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -80,9 +122,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 784,
-          "y": 180,
+          "row": 3,
+          "x": 189,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -91,9 +133,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 1022,
-          "y": 180,
+          "row": 3,
+          "x": 427,
+          "y": 352,
           "width": 204,
           "height": 96
         }

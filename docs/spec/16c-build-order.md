@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the build order"
 description: "Gives the order in which an agent builds ikarita v0, as steps that can become tickets: for each step the spec files that it implements, what it needs first, its acceptance criteria and the checks that a machine can run."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:06:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 ---
 
 This file is the third of four files on the repository of ikarita. It
@@ -350,6 +350,22 @@ rules.
   each older example are the same as before.
 - **Expected files:** each expected file of the examples of this step;
   `wrangler-not-read` changes (`assets`).
+
+## 24. The folder map
+
+- **Release:** `0.1.0-alpha.6` (D213, D259).
+- **Spec files:** `20a`, `20b`, and the sections of `07b`, `07c`, `07d`,
+  `08a`, `08b`, `12a` to `12f`, `14a` and `02d` that name them.
+- **Needs:** 23.
+- **Acceptance:** the folder boxes and their pictures in the core; the
+  snapshot 4; the path row, the head and the line `contains` on each
+  picture; the folder box, its card and its row in the tree; the marks and
+  the positions of a folder ([ticket 24](/build/tickets/24-folder-map.md)).
+- **Checks:** the tests of `20a` and `20b`; the property test of the lines
+  over each example and 500 generated pictures; the committed map of each
+  example and of ikarita does not change; the size of the script.
+- **Expected files:** `places.json`, `change.json` and `impact.json` of
+  each example change once (the folder pictures and the path row).
 
 # Decisions covered
 

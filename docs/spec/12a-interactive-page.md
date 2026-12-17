@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T21:36:47+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -254,6 +254,8 @@ summary of the change view at 1440 px).
 
 # The title of the level
 
+**From `0.1.0-alpha.6`** (D257) the title on the stage is gone: the path row of the picture and the head of its frame say where the reader is, and `document.title` is `ikarita — ` and the path, for example `ikarita — shop › crates` ([The folder map: the layout](/spec/20b-folder-pictures.md)).
+
 The word "level" is never shown to a person (D210, D241): not in a text, a
 tooltip or a label of the page, and not in the committed map or the
 messages of the commands. It stays a word of the code, of this spec and of
@@ -283,8 +285,10 @@ tooltip is the whole text. Its items, joined with ` · `:
 2. `<n> relations` (`1 relation`): `relations` of the facts.
 3. When not 0: `<n> related parts outside` (`1 related part outside`).
 4. When not 0, in `--earth`: `<n> of <m> parts have no description in
-   the code`, where `n` is `noDescription` of the facts and `m` the
-   number of code parts of the level (D52). With m = 1:
+   the code`, where `n` is `noDescription` of the facts and `m` is
+   `parts` of the facts, the number of item 1 and of the head of the
+   frame: each box of the frame, a folder and a data store too (D269;
+   this changes D52 for the page). With m = 1:
    `1 of 1 part has no description in the code`.
 5. Only on the first picture (level 1), when `notRead` of the map data
    has an item: `not read: <language> <n> files`, each language in the

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the change"
 description: "Specifies what the core calculates for the change view: the change of each part, of each relation and of each line, the mark \"may be affected\", the mark \"description not updated\", the counts of a level, the data that the page gets, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 ---
 
 This file specifies what the core calculates for the change view: the
@@ -286,6 +286,8 @@ Counts       { new, changed, removed, mayBeAffected }
   ([The core: the impact](/spec/07d-core-impact.md)).
 
 # Tests
+
+The marks of a folder box, its inside counts and the place of a removed part of the compared map in a folder of now are in [The folder map](/spec/20a-folder-map.md), "The marks of a folder" (D254).
 
 [The core: the tests of the change](/spec/07f-core-change-tests.md) gives
 the expected change data of `example-shop` and the cases that the tests

@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 452,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 391.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 257.6,
+        "height": 28,
+        "text": "js-hostile-configuration · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-hostile-configuration",
+          "x": 120.2,
+          "y": 30,
+          "width": 211.2,
+          "height": 34
+        }
+      ],
+      "contains": "M225.8 64C225.8 95 172.8 95 172.8 126L172.8 142L172.8 148",
       "boxes": [
         {
           "part": "js-app:good",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 123.8,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -24,32 +47,51 @@
     },
     {
       "open": "js-app:good",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 380,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:good",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "library good · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-hostile-configuration",
+          "x": 30.6,
+          "y": 30,
+          "width": 211.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:good",
+          "text": "good",
+          "x": 275.8,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M312.4 64C312.4 95 136.8 95 136.8 126L136.8 142L136.8 148",
       "boxes": [
         {
           "part": "js-file:good/a.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 87.8,
+          "y": 202,
           "width": 204,
           "height": 96
         }

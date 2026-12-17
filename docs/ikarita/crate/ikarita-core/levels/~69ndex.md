@@ -16,8 +16,10 @@ x-ikarita-format: "1"
 
 > The tree of the parts of one map, by number: the parent, the children
 > and the chain of each part. The parts of the map data are sorted by
-> stable name (02c), so the order of the numbers is the byte order of the
-> stable names.
+> stable name (02c), so the order of the numbers of the parts is the byte
+> order of the stable names. With folders (20a, D252), each folder is one
+> more node after the parts: it is the parent of its items, and its
+> holder is its parent.
 
 ## Entry points and pages
 
@@ -25,22 +27,25 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/levels/index.rs:8`](../../../../../crates/core/src/levels/index.rs#L8)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/levels/index.rs:10`](../../../../../crates/core/src/levels/index.rs#L10)
+- [module `ikarita-core::levels::folders`](folders.md) · approximate · `use` line · [`crates/core/src/levels/index.rs:12`](../../../../../crates/core/src/levels/index.rs#L12)
 
 ## Used by
 
 - [module `ikarita-core::levels::lines`](lines.md) · approximate · `use` line · [`crates/core/src/levels/lines.rs:12`](../../../../../crates/core/src/levels/lines.rs#L12)
-- [module `ikarita-core::levels::one_map`](one_map.md) · approximate · `use` line, path in the code · [`crates/core/src/levels/one_map.rs:8`](../../../../../crates/core/src/levels/one_map.rs#L8)
+- [module `ikarita-core::levels::one_map`](one_map.md) · approximate · `use` line, path in the code · [`crates/core/src/levels/one_map.rs:9`](../../../../../crates/core/src/levels/one_map.rs#L9)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__levels__folders["module folders"]
   crate__ikarita_core__levels___T69ndex["module index"]:::this
   crate__ikarita_core__levels__lines["module lines"]
   crate__ikarita_core__levels__one_Umap["module one_map"]
   crate__ikarita_core__levels___T69ndex -.-> crate__ikarita_model
+  crate__ikarita_core__levels___T69ndex -.-> crate__ikarita_core__levels__folders
   crate__ikarita_core__levels__lines -.-> crate__ikarita_core__levels___T69ndex
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels___T69ndex
   classDef this stroke-width:3px

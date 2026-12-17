@@ -3,7 +3,7 @@ type: Glossary
 title: ikarita glossary
 description: The words ikarita uses for the things on its map. Each term is added when the owner confirms it.
 tags: [ikarita, glossary]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -230,8 +230,21 @@ _Avoid_: Edge, connector, arrow, link
 
 **Frame**:
 The border around the parts of an open level. The box of the open part is
-at its top. The related outside parts are outside it.
+at its top. The related outside parts are outside it. From
+`0.1.0-alpha.6` a small head names the open folder or part in its top-left
+corner, and the path row is above it (D257).
 _Avoid_: Container, group, boundary, panel
+
+**Folder box**:
+A box for a folder of the repository that holds two or more Apps or
+folder boxes (D250). It is not a part: it has no kind and no stable name,
+only the name `dir:<path>`. A click on `N inside ›` opens its picture.
+_Avoid_: Group, cluster, package
+
+**Path row**:
+The first row of each picture: the boxes of the path from the repository
+to the open folder or part, joined by the grey line "contains" (D257).
+_Avoid_: Breadcrumbs, trail
 
 **Mark**:
 What a view puts on a part or a line to say its state: new, changed,

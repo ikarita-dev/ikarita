@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 502,
-      "height": 306,
-      "rowCount": 2,
-      "frame": null,
-      "openPart": null,
+      "width": 582,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 279.2,
+        "height": 28,
+        "text": "places-removed-part-before · 3 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "places-removed-part-before",
+          "x": 177.6,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 183.6 95 183.6 126L183.6 142L183.6 148",
       "boxes": [
         {
           "part": "crate:old-reports",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 149,
-          "y": 30,
+          "row": 2,
+          "x": 189,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 30,
-          "y": 180,
+          "row": 3,
+          "x": 70,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -35,9 +58,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 268,
-          "y": 180,
+          "row": 3,
+          "x": 308,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -47,10 +70,10 @@
           "from": "crate:old-reports",
           "to": "crate:orders",
           "removed": false,
-          "path": "M251 126C251 149.5 132 149.5 132 173",
+          "path": "M291 298C291 321.5 172 321.5 172 345",
           "arrow": {
-            "x": 132,
-            "y": 180,
+            "x": 172,
+            "y": 352,
             "direction": "down"
           }
         },
@@ -58,10 +81,10 @@
           "from": "crate:orders",
           "to": "crate:stock",
           "removed": false,
-          "path": "M234 228L261 228",
+          "path": "M274 400L301 400",
           "arrow": {
-            "x": 268,
-            "y": 228,
+            "x": 308,
+            "y": 400,
             "direction": "right"
           }
         }

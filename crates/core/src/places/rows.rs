@@ -11,6 +11,8 @@ use crate::levels::Band;
 /// and the frame holds the rows `Open`, `Code`, `Store` and `Removed`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(super) enum RowKind {
+    /// The path row (20b): the first row.
+    Path,
     UsesLevel,
     Open,
     Code,
@@ -44,11 +46,17 @@ pub(super) struct Row {
 /// The rows of the boxes of now, in the order of 08a, before the order in
 /// a row.
 pub(super) fn rows_of_now(level: &Level) -> Vec<Row> {
+    rows_with(level, None)
+}
+
+/// The rows of the boxes of now with rows of at most `limit` boxes, or
+/// with the limit of 08a.
+pub(super) fn rows_with(level: &Level, limit: Option<usize>) -> Vec<Row> {
     let now = |band: Band| -> Vec<usize> {
         (0..level.items.len())
             .filter(|&at| {
                 let item = &level.items[at];
-                item.now && !item.open && item.band == band
+                item.now && !item.open && !item.path && item.band == band
             })
             .collect()
     };
@@ -66,9 +74,17 @@ pub(super) fn rows_of_now(level: &Level) -> Vec<Row> {
     }
     let [uses, stores, used_by] = [Band::UsesLevel, Band::Store, Band::UsedByLevel].map(now);
     let sizes: Vec<usize> = ranks.iter().map(Vec::len).collect();
-    let limit = row_limit(&sizes, &[uses.len(), stores.len(), used_by.len()]);
+    let limit =
+        limit.unwrap_or_else(|| row_limit(&sizes, &[uses.len(), stores.len(), used_by.len()]));
 
-    let mut rows = cut(RowKind::UsesLevel, &uses, limit);
+    let mut rows: Vec<Row> = Vec::new();
+    if !level.path.is_empty() {
+        rows.push(Row {
+            kind: RowKind::Path,
+            boxes: level.path.iter().map(|(at, _, _)| *at).collect(),
+        });
+    }
+    rows.extend(cut(RowKind::UsesLevel, &uses, limit));
     rows.extend(level.open.map(|open| Row {
         kind: RowKind::Open,
         boxes: vec![open],
@@ -99,7 +115,7 @@ fn middle(sizes: &[usize], limit: usize) -> Vec<Range<usize>> {
 }
 
 /// The number of boxes of now from which a level has wide rows (D244).
-const LARGE_LEVEL: usize = 40;
+pub(super) const LARGE_LEVEL: usize = 40;
 /// The width of a box with its gap, and the height of a row with its gap,
 /// of a level and of its outside parts: 204 + 34, 96 + 54 and 54 + 54.
 const PITCH_X: usize = 238;
@@ -151,10 +167,16 @@ fn cut(kind: RowKind, group: &[usize], limit: usize) -> Vec<Row> {
 /// Adds the boxes of the change view only, by part (08a, steps 1 and 2).
 /// Gives the numbers of the rows that hold only boxes of the change view
 /// only, from the top.
-pub(super) fn add_change_only(level: &Level, rows: &mut Vec<Row>) -> Vec<usize> {
-    // Rows as wide as the widest row of now, and never under 6 boxes.
-    let widest = rows.iter().map(|row| row.boxes.len()).max().unwrap_or(0);
-    let limit = widest.max(ROW_LIMIT);
+pub(super) fn add_change_only(level: &Level, rows: &mut Vec<Row>, least: usize) -> Vec<usize> {
+    // Rows as wide as the widest row of now, and never under the limit of
+    // the rows of now (6 in 08a).
+    let widest = rows
+        .iter()
+        .filter(|row| row.kind != RowKind::Path)
+        .map(|row| row.boxes.len())
+        .max()
+        .unwrap_or(0);
+    let limit = widest.max(least);
     let only: Vec<usize> = (0..level.items.len())
         .filter(|&at| !level.items[at].now)
         .collect();
@@ -189,9 +211,10 @@ pub(super) fn add_change_only(level: &Level, rows: &mut Vec<Row>) -> Vec<usize> 
                 .min(boxes.len());
             rows[last].boxes.extend(boxes.drain(..room));
         }
+        let first = usize::from(rows.first().is_some_and(|row| row.kind == RowKind::Path));
         let at = match (last, kind) {
             (Some(last), _) => last + 1,
-            (None, RowKind::UsesLevel) => 0,
+            (None, RowKind::UsesLevel) => first,
             (None, _) => rows.len(),
         };
         rows.splice(at..at, cut(kind, &boxes, limit));

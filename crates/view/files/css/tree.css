@@ -111,6 +111,7 @@
   background: var(--text);
 }
 .row.selected { background: color-mix(in srgb, var(--text) 15%, transparent); color: var(--text); }
+.row.selected .slash { color: inherit; }
 .row.hint { outline: 1px dashed var(--line-bright); outline-offset: -1px; }
 .row:hover, .row.lit { outline: 1px solid var(--soft); outline-offset: -1px; color: var(--text); }
 .row:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }

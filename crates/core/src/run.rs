@@ -81,12 +81,24 @@ pub fn run_readers(
 }
 
 /// Checks that each part has a kind that its reader declares, with the
-/// role and the form of that kind (03a, "The core checks the facts").
+/// role and the form of that kind, and not the kind `dir` (03a, "The core
+/// checks the facts").
 fn check_kinds(reader: ReaderId, kinds: &[PartKind], facts: &Facts) -> Result<(), CoreError> {
     for part in &facts.parts {
         let declared = kinds.iter().any(|kind| {
             kind.value == part.kind.as_str() && kind.role == part.role && kind.form == part.form
         });
+        // `dir:` names a folder of the map (20a, D251): no part has it.
+        let folder = part.kind.as_str() == "dir" || crate::levels::is_folder(&part.name);
+        if folder {
+            return Err(defect(
+                reader,
+                format!(
+                    "the part {} with the kind dir, which names a folder",
+                    part.name
+                ),
+            ));
+        }
         if !declared {
             return Err(defect(
                 reader,

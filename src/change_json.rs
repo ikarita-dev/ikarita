@@ -5,7 +5,9 @@
 
 use serde::Serialize;
 
-use ikarita_core::{BoxMark, Change, Counts, ItemChange, LevelChange, LineChange, PartChange};
+use ikarita_core::{
+    BoxMark, Change, Counts, FolderChange, ItemChange, LevelChange, LineChange, PartChange,
+};
 use ikarita_model::{EntryPoint, Page, Part, StableName};
 
 use crate::snapshot_map::{EntryData, PageData, PartData as SnapshotPart};
@@ -29,6 +31,28 @@ pub struct ChangeData<'a> {
     parts: Vec<PartData<'a>>,
     removed_parts: Vec<Form<&'a Part, SnapshotPart<'a>>>,
     levels: Vec<LevelData<'a>>,
+    /// The inside counts of each folder with a mark (20a, D254).
+    folders: Vec<FolderData<'a>>,
+}
+
+/// `{ folder, new, changed, removed }` (20a).
+#[derive(Serialize)]
+struct FolderData<'a> {
+    folder: &'a StableName,
+    new: usize,
+    changed: usize,
+    removed: usize,
+}
+
+impl<'a> FolderData<'a> {
+    fn of(item: &'a FolderChange) -> Self {
+        FolderData {
+            folder: &item.folder,
+            new: item.new,
+            changed: item.changed,
+            removed: item.removed,
+        }
+    }
 }
 
 /// A value in the full form of 02c, or in the form of a snapshot.
@@ -68,6 +92,7 @@ impl<'a> ChangeData<'a> {
                 .collect(),
             removed_parts: change.removed_parts.iter().map(part).collect(),
             levels: change.levels.iter().map(LevelData::of).collect(),
+            folders: change.folders.iter().map(FolderData::of).collect(),
         }
     }
 }

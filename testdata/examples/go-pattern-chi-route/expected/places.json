@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 423,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 362.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "go-pattern-chi-route · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-pattern-chi-route",
+          "x": 121.4,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        }
+      ],
+      "contains": "M211.4 64C211.4 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
         {
           "part": "go-module:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 109.4,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -24,32 +47,51 @@
     },
     {
       "open": "go-module:.",
-      "width": 398,
-      "height": 456,
-      "rowCount": 3,
+      "width": 502,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 438,
-        "heightNow": 438
+        "y": 134,
+        "width": 442,
+        "height": 342,
+        "heightNow": 342
       },
-      "openPart": {
-        "part": "go-module:.",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "Go module example.com/chiroutes · 2 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "go-pattern-chi-route",
+          "x": 41.1,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "example.com/chiroutes",
+          "x": 255.1,
+          "y": 30,
+          "width": 205.8,
+          "height": 34
+        }
+      ],
+      "contains": "M358 64C358 95 198 95 198 126L198 142L198 148",
       "boxes": [
         {
           "part": "go-package:api",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 149,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -58,9 +100,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 97,
-          "y": 330,
+          "row": 3,
+          "x": 149,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -70,10 +112,10 @@
           "from": "go-package:api",
           "to": "go-package:admin",
           "removed": false,
-          "path": "M199 276L199 323",
+          "path": "M251 298L251 345",
           "arrow": {
-            "x": 199,
-            "y": 330,
+            "x": 251,
+            "y": 352,
             "direction": "down"
           }
         }

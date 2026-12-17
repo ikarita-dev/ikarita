@@ -53,8 +53,11 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
         "'Marks in this view'",
         "'no description in the code'",
         "`The part has no doc comment. This map has ${n} of ${code.length} ${many} with no description.`",
-        "'The open part: a frame around its parts, with its box at the top-left corner. Its related parts outside are outside the frame.'",
-        "'A related part that is outside the open part.'",
+        // 20b, "The legend".
+        "'The frame holds the parts of this picture. The boxes above it are the path: each one contains the next.'",
+        "'`contains`'",
+        "'A related part outside this picture.'",
+        "'A folder of the repository. `N inside ›` opens it.'",
         "'An exact relation: \"A uses B\". The arrow is at the part that is used.'",
         "'An approximate relation: the map found it by a name, and it can be wrong.'",
         "'~ changed, or a part inside it changed'",

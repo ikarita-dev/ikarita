@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -223,6 +223,8 @@ one of them.
 | [19c](/spec/19c-js-imports.md) | TypeScript and JavaScript reader | The imports |
 | [19d](/spec/19d-served-website.md) | TypeScript and JavaScript reader | The website that a Worker serves; the needs |
 | [19e](/spec/19e-js-examples.md) | TypeScript and JavaScript reader | The example repositories |
+| [20a](/spec/20a-folder-map.md) | The folder map (`0.1.0-alpha.6`) | Which folders are boxes, their pictures, lines, marks, names and positions; the data |
+| [20b](/spec/20b-folder-pictures.md) | The folder map | The path row, the head, the lines and their tests, the folder box, its card, the tree, the legend |
 
 # Decisions covered
 

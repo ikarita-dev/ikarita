@@ -45,7 +45,8 @@ function changeMark(change, levelChange, name) {
   if (!box || !CHANGE_MARKS[box.mark]) return null;
   const mark = { ...CHANGE_MARKS[box.mark], stale: false };
   const part = change.part(name);
-  if (box.mark === 'changed' && part && part.change !== 'changed') mark.word = CHANGED_INSIDE;
+  // A folder changes only inside (20a).
+  if (box.mark === 'changed' && (part ? part.change !== 'changed' : name.startsWith('dir:'))) mark.word = CHANGED_INSIDE;
   if (box.mark !== 'may-be-affected' && part && part.descriptionNotUpdated) mark.stale = true;
   return mark;
 }

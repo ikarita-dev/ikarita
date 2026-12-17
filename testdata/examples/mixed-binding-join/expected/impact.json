@@ -3,6 +3,149 @@
     "open": null,
     "selected": [
       {
+        "part": "d1:db-a",
+        "boxes": [
+          {
+            "part": "dir:crates",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "dir:workers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:crates",
+            "to": "d1:db-a",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "dir:workers",
+            "to": "d1:db-a",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "dir:workers",
+            "to": "dir:crates",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "d1:db-b",
+        "boxes": [
+          {
+            "part": "dir:crates",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "dir:workers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:crates",
+            "to": "d1:db-b",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "dir:workers",
+            "to": "d1:db-b",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "dir:workers",
+            "to": "dir:crates",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "dir:crates",
+        "boxes": [
+          {
+            "part": "d1:db-a",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:db-b",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "dir:workers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:crates",
+            "to": "d1:db-a",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:crates",
+            "to": "d1:db-b",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:workers",
+            "to": "dir:crates",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "dir:workers",
+        "boxes": [
+          {
+            "part": "d1:db-a",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:db-b",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "dir:crates",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:crates",
+            "to": "d1:db-a",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "dir:crates",
+            "to": "d1:db-b",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "dir:workers",
+            "to": "d1:db-a",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:workers",
+            "to": "d1:db-b",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:workers",
+            "to": "dir:crates",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "dir:crates",
+    "selected": [
+      {
         "part": "crate:lonely",
         "boxes": [
           {
@@ -108,7 +251,7 @@
           },
           {
             "part": "d1:db-a",
-            "mark": "uses-direct"
+            "mark": "uses-indirect"
           },
           {
             "part": "d1:db-b",
@@ -140,11 +283,6 @@
             "from": "crate:worker-a",
             "to": "crate:shared-both",
             "mark": "uses-direct"
-          },
-          {
-            "from": "crate:worker-a",
-            "to": "d1:db-a",
-            "mark": "uses-direct"
           }
         ]
       },
@@ -161,7 +299,7 @@
           },
           {
             "part": "d1:db-b",
-            "mark": "uses-direct"
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -178,11 +316,6 @@
           {
             "from": "crate:worker-b",
             "to": "crate:shared-both",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "crate:worker-b",
-            "to": "d1:db-b",
             "mark": "uses-direct"
           }
         ]
@@ -204,7 +337,7 @@
           },
           {
             "part": "crate:worker-a",
-            "mark": "used-by-direct"
+            "mark": "used-by-indirect"
           },
           {
             "part": "crate:worker-b",
@@ -236,11 +369,6 @@
             "from": "crate:worker-a",
             "to": "crate:shared-both",
             "mark": "used-by-indirect"
-          },
-          {
-            "from": "crate:worker-a",
-            "to": "d1:db-a",
-            "mark": "used-by-direct"
           },
           {
             "from": "crate:worker-b",
@@ -266,7 +394,7 @@
           },
           {
             "part": "crate:worker-b",
-            "mark": "used-by-direct"
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
@@ -289,11 +417,254 @@
             "from": "crate:worker-b",
             "to": "crate:shared-both",
             "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "dir:crates",
+        "boxes": [
+          {
+            "part": "crate:worker-a",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:worker-b",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "d1:db-a",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:db-b",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:lonely",
+            "to": "d1:db-a",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:lonely",
+            "to": "d1:db-b",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shared-a",
+            "to": "d1:db-a",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shared-both",
+            "to": "d1:db-a",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shared-both",
+            "to": "d1:db-b",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:worker-a",
+            "to": "crate:shared-a",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:worker-a",
+            "to": "crate:shared-both",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:worker-b",
+            "to": "crate:shared-both",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "dir:workers",
+    "selected": [
+      {
+        "part": "crate:shared-a",
+        "boxes": [
+          {
+            "part": "crate:worker-a",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:worker-a",
+            "to": "crate:shared-a",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:shared-both",
+        "boxes": [
+          {
+            "part": "crate:worker-a",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:worker-b",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:worker-a",
+            "to": "crate:shared-both",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:worker-b",
+            "to": "crate:shared-both",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:worker-a",
+        "boxes": [
+          {
+            "part": "crate:shared-a",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:shared-both",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:db-a",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:worker-a",
+            "to": "crate:shared-a",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:worker-a",
+            "to": "crate:shared-both",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:worker-a",
+            "to": "d1:db-a",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:worker-b",
+        "boxes": [
+          {
+            "part": "crate:shared-both",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:db-b",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:worker-b",
+            "to": "crate:shared-both",
+            "mark": "uses-direct"
           },
           {
             "from": "crate:worker-b",
             "to": "d1:db-b",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:db-a",
+        "boxes": [
+          {
+            "part": "crate:worker-a",
             "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:worker-a",
+            "to": "d1:db-a",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:db-b",
+        "boxes": [
+          {
+            "part": "crate:worker-b",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:worker-b",
+            "to": "d1:db-b",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "dir:workers",
+        "boxes": [
+          {
+            "part": "crate:shared-a",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:shared-both",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:db-a",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:db-b",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:worker-a",
+            "to": "crate:shared-a",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:worker-a",
+            "to": "crate:shared-both",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:worker-a",
+            "to": "d1:db-a",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:worker-b",
+            "to": "crate:shared-both",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:worker-b",
+            "to": "d1:db-b",
+            "mark": "uses-direct"
           }
         ]
       }

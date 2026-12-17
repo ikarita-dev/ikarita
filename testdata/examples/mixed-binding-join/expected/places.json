@@ -2,64 +2,54 @@
   "now": [
     {
       "open": null,
-      "width": 740,
-      "height": 456,
-      "rowCount": 3,
-      "frame": null,
-      "openPart": null,
+      "width": 582,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "mixed-binding-join · 4 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-binding-join",
+          "x": 208.8,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 154.8 95 154.8 126L154.8 142L154.8 148",
       "boxes": [
         {
-          "part": "crate:worker-a",
+          "part": "dir:workers",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 189,
+          "y": 202,
           "width": 204,
           "height": 96
         },
         {
-          "part": "crate:lonely",
+          "part": "dir:crates",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "crate:worker-b",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 506,
-          "y": 30,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "crate:shared-a",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 149,
-          "y": 180,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "crate:shared-both",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 387,
-          "y": 180,
+          "row": 3,
+          "x": 189,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -68,9 +58,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 149,
-          "y": 330,
+          "row": 4,
+          "x": 70,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -79,11 +69,186 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 387,
-          "y": 330,
+          "row": 4,
+          "x": 308,
+          "y": 502,
           "width": 204,
           "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:crates",
+          "to": "d1:db-a",
+          "removed": false,
+          "path": "M252.2 448C252.2 471.5 210.8 471.5 210.8 495",
+          "arrow": {
+            "x": 210.8,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:crates",
+          "to": "d1:db-b",
+          "removed": false,
+          "path": "M329.8 448C329.8 471.5 371.2 471.5 371.2 495",
+          "arrow": {
+            "x": 371.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:workers",
+          "to": "d1:db-a",
+          "removed": false,
+          "path": "M239.3 298C239.3 321 172 321 172 344L172 456C172 475.5 133.2 475.5 133.2 495",
+          "arrow": {
+            "x": 133.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:workers",
+          "to": "d1:db-b",
+          "removed": false,
+          "path": "M342.7 298C342.7 321 410 321 410 344L410 456C410 475.5 448.8 475.5 448.8 495",
+          "arrow": {
+            "x": 448.8,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:workers",
+          "to": "dir:crates",
+          "removed": false,
+          "path": "M291 298L291 345",
+          "arrow": {
+            "x": 291,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "dir:crates",
+      "width": 820,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 149.6,
+        "height": 28,
+        "text": "crates/ · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-binding-join",
+          "x": 262.5,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "dir:crates",
+          "text": "crates/",
+          "x": 460.9,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M509.2 64C509.2 87 410 87 410 110L410 180C410 207 118.8 207 118.8 234L118.8 250L118.8 256",
+      "boxes": [
+        {
+          "part": "crate:worker-a",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 221,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "crate:worker-b",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 427,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "crate:shared-a",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:lonely",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:shared-both",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "d1:db-a",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 221,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "d1:db-b",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 427,
+          "y": 504,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
@@ -91,10 +256,10 @@
           "from": "crate:lonely",
           "to": "d1:db-a",
           "removed": false,
-          "path": "M331.2 126C331.2 149 368.4 149 368.4 172L368.4 284C368.4 303.5 270.4 303.5 270.4 323",
+          "path": "M371.2 406L371.2 426L371.2 442C371.2 469.5 307 469.5 307 497",
           "arrow": {
-            "x": 270.4,
-            "y": 330,
+            "x": 307,
+            "y": 504,
             "direction": "down"
           }
         },
@@ -102,10 +267,10 @@
           "from": "crate:lonely",
           "to": "d1:db-b",
           "removed": false,
-          "path": "M408.8 126C408.8 149 371.6 149 371.6 172L371.6 284C371.6 303.5 437.3 303.5 437.3 323",
+          "path": "M448.8 406L448.8 426L448.8 442C448.8 469.5 480.3 469.5 480.3 497",
           "arrow": {
-            "x": 437.3,
-            "y": 330,
+            "x": 480.3,
+            "y": 504,
             "direction": "down"
           }
         },
@@ -113,10 +278,10 @@
           "from": "crate:shared-a",
           "to": "d1:db-a",
           "removed": false,
-          "path": "M251 276C251 299.5 231.6 299.5 231.6 323",
+          "path": "M172 406L172 426L172 442C172 469.5 263.4 469.5 263.4 497",
           "arrow": {
-            "x": 231.6,
-            "y": 330,
+            "x": 263.4,
+            "y": 504,
             "direction": "down"
           }
         },
@@ -124,10 +289,10 @@
           "from": "crate:shared-both",
           "to": "d1:db-a",
           "removed": false,
-          "path": "M450.2 276C450.2 299.5 309.1 299.5 309.1 323",
+          "path": "M609.2 406L609.2 426L609.2 442C609.2 469.5 350.6 469.5 350.6 497",
           "arrow": {
-            "x": 309.1,
-            "y": 330,
+            "x": 350.6,
+            "y": 504,
             "direction": "down"
           }
         },
@@ -135,10 +300,10 @@
           "from": "crate:shared-both",
           "to": "d1:db-b",
           "removed": false,
-          "path": "M527.8 276C527.8 299.5 489 299.5 489 323",
+          "path": "M686.8 406L686.8 426L686.8 442C686.8 469.5 545.7 469.5 545.7 497",
           "arrow": {
-            "x": 489,
-            "y": 330,
+            "x": 545.7,
+            "y": 504,
             "direction": "down"
           }
         },
@@ -146,10 +311,10 @@
           "from": "crate:worker-a",
           "to": "crate:shared-a",
           "removed": false,
-          "path": "M132 126C132 149.5 251 149.5 251 173",
+          "path": "M274.3 172C274.3 203 211.1 203 211.1 234L211.1 250L211.1 248L211.1 292C211.1 297.5 172 297.5 172 303",
           "arrow": {
-            "x": 251,
-            "y": 180,
+            "x": 172,
+            "y": 310,
             "direction": "down"
           }
         },
@@ -157,10 +322,152 @@
           "from": "crate:worker-a",
           "to": "crate:shared-both",
           "removed": false,
-          "path": "M183.7 126C183.7 149.5 450.2 149.5 450.2 173",
+          "path": "M339.7 172C339.7 203 549.2 203 549.2 234L549.2 250L549.2 248L549.2 292C549.2 297.5 609.2 297.5 609.2 303",
           "arrow": {
-            "x": 450.2,
-            "y": 180,
+            "x": 609.2,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:worker-b",
+          "to": "crate:shared-both",
+          "removed": false,
+          "path": "M513 172C513 203 608.9 203 608.9 234L608.9 250L608.9 248L608.9 292C608.9 297.5 686.8 297.5 686.8 303",
+          "arrow": {
+            "x": 686.8,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "dir:workers",
+      "width": 850,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 164,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 178,
+        "y": 148,
+        "width": 156.8,
+        "height": 28,
+        "text": "workers/ · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-binding-join",
+          "x": 273.6,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "dir:workers",
+          "text": "workers/",
+          "x": 472,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M524.2 64C524.2 95 256.4 95 256.4 126L256.4 142L256.4 148",
+      "boxes": [
+        {
+          "part": "crate:worker-a",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 204,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:worker-b",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 442,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:shared-a",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 30,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "d1:db-a",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 236,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "crate:shared-both",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 442,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "d1:db-b",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 648,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:worker-a",
+          "to": "crate:shared-a",
+          "removed": false,
+          "path": "M254.3 298L254.3 318L254.3 334C254.3 361.5 116 361.5 116 389",
+          "arrow": {
+            "x": 116,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:worker-a",
+          "to": "crate:shared-both",
+          "removed": false,
+          "path": "M306 298L306 318L306 334C306 361.5 495.3 361.5 495.3 389",
+          "arrow": {
+            "x": 495.3,
+            "y": 396,
             "direction": "down"
           }
         },
@@ -168,10 +475,10 @@
           "from": "crate:worker-a",
           "to": "d1:db-a",
           "removed": false,
-          "path": "M80.3 126C80.3 149 132 149 132 172L132 284C132 303.5 192.9 303.5 192.9 323",
+          "path": "M357.7 298L357.7 318L357.7 334C357.7 361.5 322 361.5 322 389",
           "arrow": {
-            "x": 192.9,
-            "y": 330,
+            "x": 322,
+            "y": 396,
             "direction": "down"
           }
         },
@@ -179,10 +486,10 @@
           "from": "crate:worker-b",
           "to": "crate:shared-both",
           "removed": false,
-          "path": "M569.2 126C569.2 149.5 527.8 149.5 527.8 173",
+          "path": "M505.2 298L505.2 318L505.2 334C505.2 361.5 560.7 361.5 560.7 389",
           "arrow": {
-            "x": 527.8,
-            "y": 180,
+            "x": 560.7,
+            "y": 396,
             "direction": "down"
           }
         },
@@ -190,10 +497,10 @@
           "from": "crate:worker-b",
           "to": "d1:db-b",
           "removed": false,
-          "path": "M646.8 126C646.8 149 608 149 608 172L608 284C608 303.5 540.7 303.5 540.7 323",
+          "path": "M582.8 298L582.8 318L582.8 334C582.8 361.5 734 361.5 734 389",
           "arrow": {
-            "x": 540.7,
-            "y": 330,
+            "x": 734,
+            "y": 396,
             "direction": "down"
           }
         }

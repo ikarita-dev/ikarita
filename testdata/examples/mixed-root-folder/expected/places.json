@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 502,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "mixed-root-folder · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-root-folder",
+          "x": 212.7,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
           "part": "crate:mixed-tools",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -35,32 +58,51 @@
     },
     {
       "open": "crate:mixed-tools",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 416,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "crate:mixed-tools",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "crate mixed-tools · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-root-folder",
+          "x": 48.6,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "crate:mixed-tools",
+          "text": "mixed-tools",
+          "x": 239.2,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M303.1 64C303.1 95 154.8 95 154.8 126L154.8 142L154.8 148",
       "boxes": [
         {
           "part": "module:mixed-tools::util",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 105.8,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -69,32 +111,51 @@
     },
     {
       "open": "go-module:.",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 488,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 427.6,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "go-module:.",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 293.6,
+        "height": 28,
+        "text": "Go module example.com/mixed · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-root-folder",
+          "x": 61.2,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "example.com/mixed",
+          "x": 251.8,
+          "y": 30,
+          "width": 174.6,
+          "height": 34
+        }
+      ],
+      "contains": "M339.1 64C339.1 95 190.8 95 190.8 126L190.8 142L190.8 148",
       "boxes": [
         {
           "part": "go-package:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 141.8,
+          "y": 202,
           "width": 204,
           "height": 96
         }

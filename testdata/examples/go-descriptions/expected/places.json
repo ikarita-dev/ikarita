@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 502,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "go-descriptions · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-descriptions",
+          "x": 220.5,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
           "part": "go-module:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -35,32 +58,51 @@
     },
     {
       "open": "go-module:.",
-      "width": 1296,
-      "height": 306,
-      "rowCount": 2,
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 1236,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
       },
-      "openPart": {
-        "part": "go-module:.",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "Go module example.com/catalog · 5 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "go-descriptions",
+          "x": 227.4,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "example.com/catalog",
+          "x": 402.4,
+          "y": 30,
+          "width": 190.2,
+          "height": 34
+        }
+      ],
+      "contains": "M497.5 64C497.5 95 198 95 198 126L198 142L198 148",
       "boxes": [
         {
           "part": "go-package:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -69,9 +111,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -80,9 +122,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 546,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -91,9 +133,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 784,
-          "y": 180,
+          "row": 3,
+          "x": 189,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -102,9 +144,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 1022,
-          "y": 180,
+          "row": 3,
+          "x": 427,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -113,32 +155,51 @@
     },
     {
       "open": "go-module:tools/export",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 452,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 391.6,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "go-module:tools/export",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 257.6,
+        "height": 28,
+        "text": "Go module tools/export · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "go-descriptions",
+          "x": 70.5,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "go-module:tools/export",
+          "text": "tools/export",
+          "x": 245.5,
+          "y": 30,
+          "width": 135.6,
+          "height": 34
+        }
+      ],
+      "contains": "M313.3 64C313.3 95 172.8 95 172.8 126L172.8 142L172.8 148",
       "boxes": [
         {
           "part": "go-package:tools/export/cmd/export",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 123.8,
+          "y": 202,
           "width": 204,
           "height": 96
         }

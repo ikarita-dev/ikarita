@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:12:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T21:36:06+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -435,7 +435,12 @@ succeeded:
    tool, in the order of their dependencies: `ikarita-model`,
    `ikarita-jsonc`, the four readers, `ikarita-core`, `ikarita-exec`,
    `ikarita-git`, `ikarita-view`, `ikarita-share`, `ikarita`. A crate that
-   crates.io does not have yet needs "A new crate" (below) first. A crate whose version is already on
+   crates.io does not have yet needs "A new crate" (below) first: before
+   the first publish, the job checks that the sparse index has a file for
+   each crate, and a crate that it does not have (`404`) stops the job
+   with an error that names the crate, `publish-new-crates.sh` and "A new
+   crate". So no crate of the release is published before the new crates
+   are on crates.io. A crate whose version is already on
    crates.io is skipped, so the step can run again after a failure. A
    version is "already on crates.io" when the sparse index
    `https://index.crates.io/` lists that version in the file of that
@@ -486,7 +491,9 @@ of the CI is new for each job, so the workflow does not need this.
 3. **Then** the owner adds the trusted publisher of step 8 to each new
    crate, and deletes the token on crates.io.
 4. The owner approves step 8. It skips the crates of the script and
-   publishes the others.
+   publishes the others. An approval before step 2 does no harm: step 8
+   first checks that crates.io has each crate, and stops before its first
+   publish when a crate is new. After step 3, run the job again.
 
 The script runs after step 7 and not before the tag, because a version on
 crates.io is there forever: a build that fails would need a new commit,

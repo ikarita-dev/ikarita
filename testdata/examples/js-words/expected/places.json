@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 1454,
-      "height": 456,
-      "rowCount": 3,
-      "frame": null,
-      "openPart": null,
+      "width": 1058,
+      "height": 778,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 642,
+        "heightNow": 642
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 156.8,
+        "height": 28,
+        "text": "js-words · 15 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 485.8,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        }
+      ],
+      "contains": "M529 64C529 95 122.4 95 122.4 126L122.4 142L122.4 148",
       "boxes": [
         {
           "part": "js-app:angular",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -35,9 +58,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 506,
-          "y": 30,
+          "row": 2,
+          "x": 546,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -46,9 +69,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 744,
-          "y": 30,
+          "row": 2,
+          "x": 784,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -57,9 +80,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 982,
-          "y": 30,
+          "row": 3,
+          "x": 70,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -68,9 +91,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 1220,
-          "y": 30,
+          "row": 3,
+          "x": 308,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -79,9 +102,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 30,
-          "y": 180,
+          "row": 3,
+          "x": 546,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -90,9 +113,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 268,
-          "y": 180,
+          "row": 3,
+          "x": 784,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -101,9 +124,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 506,
-          "y": 180,
+          "row": 4,
+          "x": 70,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -112,9 +135,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 744,
-          "y": 180,
+          "row": 4,
+          "x": 308,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -123,9 +146,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 982,
-          "y": 180,
+          "row": 4,
+          "x": 546,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -134,9 +157,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 1220,
-          "y": 180,
+          "row": 4,
+          "x": 784,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -145,9 +168,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 387,
-          "y": 330,
+          "row": 5,
+          "x": 189,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -156,9 +179,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 625,
-          "y": 330,
+          "row": 5,
+          "x": 427,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -167,9 +190,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 863,
-          "y": 330,
+          "row": 5,
+          "x": 665,
+          "y": 652,
           "width": 204,
           "height": 96
         }
@@ -178,32 +201,51 @@
     },
     {
       "open": "js-app:angular",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 466,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 406,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:angular",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 272,
+        "height": 28,
+        "text": "Angular app word-angular · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 105,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:angular",
+          "text": "word-angular",
+          "x": 225.4,
+          "y": 30,
+          "width": 135.6,
+          "height": 34
+        }
+      ],
+      "contains": "M293.2 64C293.2 95 180 95 180 126L180 142L180 148",
       "boxes": [
         {
           "part": "js-folder:angular/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 131,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -212,32 +254,51 @@
     },
     {
       "open": "js-app:astro",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 466,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 406,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:astro",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 272,
+        "height": 28,
+        "text": "Astro website word-astro · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 112.8,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:astro",
+          "text": "word-astro",
+          "x": 233.2,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M293.2 64C293.2 95 180 95 180 126L180 142L180 148",
       "boxes": [
         {
           "part": "js-folder:astro/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 131,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -247,31 +308,50 @@
     {
       "open": "js-app:cli",
       "width": 582,
-      "height": 306,
-      "rowCount": 2,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
+        "y": 134,
         "width": 522,
-        "height": 288,
-        "heightNow": 288
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:cli",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "command-line program word-cli · 2 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 178.6,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:cli",
+          "text": "word-cli",
+          "x": 299,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M351.2 64C351.2 95 198 95 198 126L198 142L198 148",
       "boxes": [
         {
           "part": "js-file:cli/bin.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -280,9 +360,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -292,31 +372,50 @@
     {
       "open": "js-app:electron",
       "width": 582,
-      "height": 306,
-      "rowCount": 2,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
+        "y": 134,
         "width": 522,
-        "height": 288,
-        "heightNow": 288
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:electron",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 286.4,
+        "height": 28,
+        "text": "Electron app word-electron · 2 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 159.1,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:electron",
+          "text": "word-electron",
+          "x": 279.5,
+          "y": 30,
+          "width": 143.4,
+          "height": 34
+        }
+      ],
+      "contains": "M351.2 64C351.2 95 187.2 95 187.2 126L187.2 142L187.2 148",
       "boxes": [
         {
           "part": "js-file:electron/main.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -325,9 +424,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -336,32 +435,51 @@
     },
     {
       "open": "js-app:library",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 438,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 377.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:library",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "library word-library · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 90.6,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:library",
+          "text": "word-library",
+          "x": 211,
+          "y": 30,
+          "width": 135.6,
+          "height": 34
+        }
+      ],
+      "contains": "M278.8 64C278.8 95 165.6 95 165.6 126L165.6 142L165.6 148",
       "boxes": [
         {
           "part": "js-folder:library/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 116.6,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -370,32 +488,51 @@
     },
     {
       "open": "js-app:native",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 495,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 434.8,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:native",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 300.8,
+        "height": 28,
+        "text": "React Native app word-native · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 123.3,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:native",
+          "text": "word-native",
+          "x": 243.7,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M307.6 64C307.6 95 194.4 95 194.4 126L194.4 142L194.4 148",
       "boxes": [
         {
           "part": "js-folder:native/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 145.4,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -404,32 +541,51 @@
     },
     {
       "open": "js-app:next",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 445,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 384.4,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:next",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 250.4,
+        "height": 28,
+        "text": "Next.js app word-next · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 105.9,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:next",
+          "text": "word-next",
+          "x": 226.3,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M282.4 64C282.4 95 169.2 95 169.2 126L169.2 142L169.2 148",
       "boxes": [
         {
           "part": "js-folder:next/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 120.2,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -438,32 +594,51 @@
     },
     {
       "open": "js-app:nuxt",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 423,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 362.8,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:nuxt",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "Nuxt app word-nuxt · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 95.1,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:nuxt",
+          "text": "word-nuxt",
+          "x": 215.5,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M271.6 64C271.6 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
         {
           "part": "js-folder:nuxt/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 109.4,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -472,32 +647,51 @@
     },
     {
       "open": "js-app:plugin",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 430,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 370,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:plugin",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "library word-plugin · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 90.9,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:plugin",
+          "text": "word-plugin",
+          "x": 211.3,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M275.2 64C275.2 95 162 95 162 126L162 142L162 148",
       "boxes": [
         {
           "part": "js-folder:plugin/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 113,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -506,32 +700,51 @@
     },
     {
       "open": "js-app:react-router",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 502,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 442,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:react-router",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "React Router app word-react-router · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 103.5,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:react-router",
+          "text": "word-react-router",
+          "x": 223.9,
+          "y": 30,
+          "width": 174.6,
+          "height": 34
+        }
+      ],
+      "contains": "M311.2 64C311.2 95 198 95 198 126L198 142L198 148",
       "boxes": [
         {
           "part": "js-folder:react-router/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 149,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -540,32 +753,51 @@
     },
     {
       "open": "js-app:server",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 488,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 427.6,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:server",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 293.6,
+        "height": 28,
+        "text": "Node.js program word-server · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 119.7,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:server",
+          "text": "word-server",
+          "x": 240.1,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M304 64C304 95 190.8 95 190.8 126L190.8 142L190.8 148",
       "boxes": [
         {
           "part": "js-folder:server/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 141.8,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -574,32 +806,51 @@
     },
     {
       "open": "js-app:site",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 416,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:site",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "website word-site · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 91.5,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:site",
+          "text": "word-site",
+          "x": 211.9,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M268 64C268 95 154.8 95 154.8 126L154.8 142L154.8 148",
       "boxes": [
         {
           "part": "js-folder:site/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 105.8,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -608,32 +859,51 @@
     },
     {
       "open": "js-app:sveltekit",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 495,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 434.8,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:sveltekit",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 300.8,
+        "height": 28,
+        "text": "SvelteKit app word-sveltekit · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 111.6,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:sveltekit",
+          "text": "word-sveltekit",
+          "x": 232,
+          "y": 30,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M307.6 64C307.6 95 194.4 95 194.4 126L194.4 142L194.4 148",
       "boxes": [
         {
           "part": "js-folder:sveltekit/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 145.4,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -642,32 +912,51 @@
     },
     {
       "open": "js-app:vite",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 452,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 391.6,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:vite",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 257.6,
+        "height": 28,
+        "text": "Vite website word-vite · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 109.5,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:vite",
+          "text": "word-vite",
+          "x": 229.9,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M286 64C286 95 172.8 95 172.8 126L172.8 142L172.8 148",
       "boxes": [
         {
           "part": "js-folder:vite/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 123.8,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -676,32 +965,51 @@
     },
     {
       "open": "js-app:worker",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 423,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 362.8,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-app:worker",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "Worker word-worker · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 87.3,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:worker",
+          "text": "word-worker",
+          "x": 207.7,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M271.6 64C271.6 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
         {
           "part": "js-folder:worker/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 109.4,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -710,32 +1018,59 @@
     },
     {
       "open": "js-folder:angular/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 404,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 49.4,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:angular/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 63.4,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:angular",
+          "text": "word-angular",
+          "x": 150.4,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-folder:angular/src",
+          "text": "src",
+          "x": 302,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M338 64C338 95 149 95 149 126L149 142L149 148",
       "boxes": [
         {
           "part": "js-file:angular/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 100,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -744,32 +1079,59 @@
     },
     {
       "open": "js-folder:astro/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 389,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 41.6,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:astro/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 55.6,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:astro",
+          "text": "word-astro",
+          "x": 150.4,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-folder:astro/src",
+          "text": "src",
+          "x": 286.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M322.4 64C322.4 95 141.2 95 141.2 126L141.2 142L141.2 148",
       "boxes": [
         {
           "part": "js-file:astro/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 92.2,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -778,32 +1140,59 @@
     },
     {
       "open": "js-folder:cli/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 373,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 33.8,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:cli/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 47.8,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:cli",
+          "text": "word-cli",
+          "x": 150.4,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:cli/src",
+          "text": "src",
+          "x": 270.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M306.8 64C306.8 95 133.4 95 133.4 126L133.4 142L133.4 148",
       "boxes": [
         {
           "part": "js-file:cli/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 84.4,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -812,32 +1201,59 @@
     },
     {
       "open": "js-folder:electron/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 412,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 53.3,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:electron/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 67.3,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:electron",
+          "text": "word-electron",
+          "x": 150.4,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:electron/src",
+          "text": "src",
+          "x": 309.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M345.8 64C345.8 95 152.9 95 152.9 126L152.9 142L152.9 148",
       "boxes": [
         {
           "part": "js-file:electron/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 103.9,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -846,32 +1262,59 @@
     },
     {
       "open": "js-folder:library/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 404,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 49.4,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:library/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 63.4,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:library",
+          "text": "word-library",
+          "x": 150.4,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-folder:library/src",
+          "text": "src",
+          "x": 302,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M338 64C338 95 149 95 149 126L149 142L149 148",
       "boxes": [
         {
           "part": "js-file:library/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 100,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -880,32 +1323,59 @@
     },
     {
       "open": "js-folder:native/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 397,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 45.5,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:native/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 59.5,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:native",
+          "text": "word-native",
+          "x": 150.4,
+          "y": 30,
+          "width": 109.8,
+          "height": 34
+        },
+        {
+          "name": "js-folder:native/src",
+          "text": "src",
+          "x": 294.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M330.2 64C330.2 95 145.1 95 145.1 126L145.1 142L145.1 148",
       "boxes": [
         {
           "part": "js-file:native/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 96.1,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -914,32 +1384,59 @@
     },
     {
       "open": "js-folder:next/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 381,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 37.7,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:next/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 51.7,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:next",
+          "text": "word-next",
+          "x": 150.4,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:next/src",
+          "text": "src",
+          "x": 278.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M314.6 64C314.6 95 137.3 95 137.3 126L137.3 142L137.3 148",
       "boxes": [
         {
           "part": "js-file:next/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 88.3,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -948,32 +1445,59 @@
     },
     {
       "open": "js-folder:nuxt/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 381,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 37.7,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:nuxt/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 51.7,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:nuxt",
+          "text": "word-nuxt",
+          "x": 150.4,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:nuxt/src",
+          "text": "src",
+          "x": 278.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M314.6 64C314.6 95 137.3 95 137.3 126L137.3 142L137.3 148",
       "boxes": [
         {
           "part": "js-file:nuxt/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 88.3,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -982,32 +1506,59 @@
     },
     {
       "open": "js-folder:plugin/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 397,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 45.5,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:plugin/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 59.5,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:plugin",
+          "text": "word-plugin",
+          "x": 150.4,
+          "y": 30,
+          "width": 109.8,
+          "height": 34
+        },
+        {
+          "name": "js-folder:plugin/src",
+          "text": "src",
+          "x": 294.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M330.2 64C330.2 95 145.1 95 145.1 126L145.1 142L145.1 148",
       "boxes": [
         {
           "part": "js-file:plugin/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 96.1,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -1016,32 +1567,59 @@
     },
     {
       "open": "js-folder:react-router/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 443,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 68.9,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:react-router/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 82.9,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:react-router",
+          "text": "word-react-router",
+          "x": 150.4,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "js-folder:react-router/src",
+          "text": "src",
+          "x": 341,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M377 64C377 95 168.5 95 168.5 126L168.5 142L168.5 148",
       "boxes": [
         {
           "part": "js-file:react-router/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 119.5,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -1050,32 +1628,59 @@
     },
     {
       "open": "js-folder:server/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 397,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 45.5,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:server/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 59.5,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:server",
+          "text": "word-server",
+          "x": 150.4,
+          "y": 30,
+          "width": 109.8,
+          "height": 34
+        },
+        {
+          "name": "js-folder:server/src",
+          "text": "src",
+          "x": 294.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M330.2 64C330.2 95 145.1 95 145.1 126L145.1 142L145.1 148",
       "boxes": [
         {
           "part": "js-file:server/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 96.1,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -1084,32 +1689,59 @@
     },
     {
       "open": "js-folder:site/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 381,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 37.7,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:site/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 51.7,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:site",
+          "text": "word-site",
+          "x": 150.4,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:site/src",
+          "text": "src",
+          "x": 278.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M314.6 64C314.6 95 137.3 95 137.3 126L137.3 142L137.3 148",
       "boxes": [
         {
           "part": "js-file:site/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 88.3,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -1118,32 +1750,59 @@
     },
     {
       "open": "js-folder:sveltekit/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 420,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 57.2,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:sveltekit/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 71.2,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:sveltekit",
+          "text": "word-sveltekit",
+          "x": 150.4,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:sveltekit/src",
+          "text": "src",
+          "x": 317.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M353.6 64C353.6 95 156.8 95 156.8 126L156.8 142L156.8 148",
       "boxes": [
         {
           "part": "js-file:sveltekit/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 107.8,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -1152,32 +1811,59 @@
     },
     {
       "open": "js-folder:vite/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 381,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 37.7,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:vite/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 51.7,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:vite",
+          "text": "word-vite",
+          "x": 150.4,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:vite/src",
+          "text": "src",
+          "x": 278.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M314.6 64C314.6 95 137.3 95 137.3 126L137.3 142L137.3 148",
       "boxes": [
         {
           "part": "js-file:vite/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 88.3,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -1186,32 +1872,59 @@
     },
     {
       "open": "js-folder:worker/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 397,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 45.5,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "js-folder:worker/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 59.5,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 30,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:worker",
+          "text": "word-worker",
+          "x": 150.4,
+          "y": 30,
+          "width": 109.8,
+          "height": 34
+        },
+        {
+          "name": "js-folder:worker/src",
+          "text": "src",
+          "x": 294.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M330.2 64C330.2 95 145.1 95 145.1 126L145.1 142L145.1 148",
       "boxes": [
         {
           "part": "js-file:worker/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 96.1,
+          "y": 202,
           "width": 204,
           "height": 96
         }

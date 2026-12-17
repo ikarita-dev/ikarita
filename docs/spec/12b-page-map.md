@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:46:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T21:36:47+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -105,7 +105,10 @@ the box: each line has its rule for a long text.
 - Line 4 starts with one badge for each interface type of its entry
   points, in the order of [The content of a part](/spec/02b-part-content.md)
   (`REST`, `MCP`, `UTCP`, `CLI`, `Worker`, `Desktop`), then the badge
-  `Page` when the part has pages (D33, D111). A badge: 700 9px, line
+  `Page` when the part has pages (D33, D111). A badge that line 1
+  already says, as the kind word or a chip, is left out: a `Worker` with
+  an entry point of the type `Worker` has the chip and no badge (D242,
+  D268). A badge: 700 9px, line
   height 13 px, letter spacing 0.02em, padding 0 4 px, 1 px border
   `--line-bright`, `--soft`, 4 px apart.
 - At the right end of line 4, a part with parts inside has the button
@@ -181,6 +184,8 @@ other word keeps its layout), and line 2 with the label in 12.5px. It has no des
 no badges and no count.
 
 # The box of the open part and the frame
+
+**From `0.1.0-alpha.6`** (D257) this section is replaced by [The folder map: the layout](/spec/20b-folder-pictures.md): the open part is the last path box at the top, and the frame has a small head in place of the box of the open part. The folder box and its shape are in the same file (D255).
 
 When a part is open, `openPart` of the places gives its box, at the top
 left of the frame (D95). The page draws it as a box of the level above:
@@ -292,6 +297,8 @@ The scale k is the width of the stage in px divided by the width of the
 `viewBox`. The places never change (D96); only the `viewBox` changes.
 
 ## The fit
+
+**From `0.1.0-alpha.6`** the fit has no room for a title (ah = ch − f − 8) and goes up to 1.5 ([The folder map: the layout](/spec/20b-folder-pictures.md), "The fit in the window", D257).
 
 Let cw, ch be the width and the height of the stage in px, W, H the size
 of the picture that the view shows, f the height of the line of facts

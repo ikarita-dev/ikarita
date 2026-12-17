@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: levels"
 description: "Specifies the levels of the map, how a relation shows on a level, the boxes and the lines of each level, the picture that the places need, the data of a level for the views, where the page starts, and the neighbours of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 ---
 
 This file specifies the levels of the map and what the core gives for each
@@ -35,6 +35,8 @@ of the views (see [The interactive page](/spec/12a-interactive-page.md) and
   compared map.
 
 # The levels
+
+**From `0.1.0-alpha.6`** (D250 to D252), the page has one more picture for each folder of the repository that holds two or more Apps, and the first picture shows these folders closed. [The folder map](/spec/20a-folder-map.md) gives the folders, their pictures and the rule box(x) with folders: an outside box is never a folder. The levels of this file stay the levels of the committed map, and the picture of each App is the same.
 
 - **Level 1** is the set of parts with no parent (D31). Its `open` is null.
 - Each part P that has parts inside has **one level**: the parts whose

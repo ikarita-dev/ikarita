@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T19:44:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T21:36:06+09:00" }
 ---
 
 ## Question
@@ -106,9 +106,11 @@ on `ikarita-jsonc` (403, "Trusted Publishing tokens do not support
 creating new crates"). The owner then published the two new crates by
 hand, added their trusted publishers and revoked the token, and the job
 `crates`, run again, skipped the three crates on crates.io and published
-the other nine. A check in the job `crates`, before its first publish,
-that each crate is on crates.io would stop such a release before it
-publishes a part of it; it is planned for the next release.
+the other nine. Since then the job `crates` checks, before its first
+publish, that crates.io has each of the twelve crates: a new crate stops
+the job with an error that names it and points to
+`.github/release/publish-new-crates.sh` and "A new crate" of 16b, before
+any crate is published.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow

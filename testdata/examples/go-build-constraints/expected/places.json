@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 423,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 362.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "go-build-constraints · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-build-constraints",
+          "x": 121.4,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        }
+      ],
+      "contains": "M211.4 64C211.4 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
         {
           "part": "go-module:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 109.4,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -24,54 +47,62 @@
     },
     {
       "open": "go-module:.",
-      "width": 1058,
-      "height": 456,
-      "rowCount": 3,
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 998,
-        "height": 438,
-        "heightNow": 438
+        "y": 134,
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
       },
-      "openPart": {
-        "part": "go-module:.",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "Go module example.com/sensors · 5 inside"
       },
-      "boxes": [
+      "path": [
         {
-          "part": "go-package:clib",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 70,
-          "y": 180,
-          "width": 204,
-          "height": 96
+          "name": null,
+          "text": "go-build-constraints",
+          "x": 207.9,
+          "y": 30,
+          "width": 180,
+          "height": 34
         },
+        {
+          "name": "go-module:.",
+          "text": "example.com/sensors",
+          "x": 421.9,
+          "y": 30,
+          "width": 190.2,
+          "height": 34
+        }
+      ],
+      "contains": "M517 64C517 95 198 95 198 126L198 142L198 148",
+      "boxes": [
         {
           "part": "go-package:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 308,
-          "y": 180,
+          "row": 2,
+          "x": 70,
+          "y": 202,
           "width": 204,
           "height": 96
         },
         {
-          "part": "go-package:probe",
+          "part": "go-package:clib",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 546,
-          "y": 180,
+          "row": 2,
+          "x": 308,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -80,9 +111,20 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 784,
-          "y": 180,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:probe",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -91,9 +133,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 427,
-          "y": 330,
+          "row": 4,
+          "x": 308,
+          "y": 502,
           "width": 204,
           "height": 96
         }
@@ -103,10 +145,10 @@
           "from": "go-package:.",
           "to": "go-package:internal/units",
           "removed": false,
-          "path": "M410 276C410 299.5 490.2 299.5 490.2 323",
+          "path": "M172 298C172 321 291 321 291 344L291 456C291 475.5 371.2 475.5 371.2 495",
           "arrow": {
-            "x": 490.2,
-            "y": 330,
+            "x": 371.2,
+            "y": 502,
             "direction": "down"
           }
         },
@@ -114,10 +156,10 @@
           "from": "go-package:probe",
           "to": "go-package:internal/units",
           "removed": false,
-          "path": "M648 276C648 299.5 567.8 299.5 567.8 323",
+          "path": "M410 448C410 471.5 448.8 471.5 448.8 495",
           "arrow": {
-            "x": 567.8,
-            "y": 330,
+            "x": 448.8,
+            "y": 502,
             "direction": "down"
           }
         }

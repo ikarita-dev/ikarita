@@ -2,14 +2,17 @@
 //! its boxes and lines, the picture that the places need (08a), its
 //! counts, and where the page starts.
 
+mod folders;
 mod index;
 mod lines;
 mod one_map;
+mod texts;
 
 use std::collections::HashSet;
 
 use ikarita_model::{Map, Relation, StableName};
 
+pub use folders::{FOLDER_PREFIX, Folder, Folders, folder_name, folders, is_folder, part_folder};
 pub(crate) use index::Index;
 pub(crate) use one_map::MapLevels;
 
@@ -41,12 +44,29 @@ impl Band {
     }
 }
 
-/// The picture of one level, as the places get it (07b, 08a).
+/// The picture of one level, as the places get it (07b, 08a, 20b).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct LevelPicture {
     pub open: Option<StableName>,
     pub boxes: Vec<PictureBox>,
     pub lines: Vec<PictureLine>,
+    /// The boxes of the path, from the repository to the open part (20b,
+    /// "The path row"); empty for a picture with no path row.
+    pub path: Vec<PathBox>,
+    /// The text of the head of the frame (20b, "The frame and its head");
+    /// `None` for a picture with the box of the open part of 08a.
+    pub head: Option<String>,
+    /// The label of each outside box, by part (20b, D266): an outside box
+    /// is as wide as its label needs. Empty for a picture with no path row.
+    pub outside: Vec<(StableName, String)>,
+}
+
+/// One box of the path row: the name of a folder or a part, `None` for the
+/// repository, and its text.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PathBox {
+    pub name: Option<StableName>,
+    pub text: String,
 }
 
 /// One box of a picture: `Box` of 07b and 08a.
@@ -111,10 +131,15 @@ pub struct Level {
     /// The lines of the picture, by `from`, then `to`.
     pub lines: Vec<LevelLine>,
     pub facts: LevelFacts,
+    /// The folders and the parts that contain the open part, from the
+    /// highest, then the open part: the path of the picture (20b).
+    pub path: Vec<StableName>,
 }
 
 impl Level {
-    /// The picture of the level that the places get (08a).
+    /// The picture of the level that the places get (08a), with the box
+    /// of the open part and no path row: the form of the committed map
+    /// and of the tests of 08a.
     #[must_use]
     pub fn picture(&self) -> LevelPicture {
         LevelPicture {
@@ -129,6 +154,22 @@ impl Level {
                     removed: line.removed,
                 })
                 .collect(),
+            path: Vec::new(),
+            head: None,
+            outside: Vec::new(),
+        }
+    }
+
+    /// The picture of the level on the page (20b): the path row from the
+    /// repository to the open part, and the head of the frame.
+    #[must_use]
+    pub fn page_picture(&self, map: &Map, repository: &str) -> LevelPicture {
+        let texts = texts::PictureTexts { map, repository };
+        LevelPicture {
+            path: texts.path(&self.path),
+            head: Some(texts.head(self)),
+            outside: texts.outside(self),
+            ..self.picture()
         }
     }
 
@@ -155,10 +196,30 @@ impl Level {
 /// With a compared map, the boxes and lines that only the compared map has
 /// are in the pictures with `removed`, and a part of now also has a level
 /// when only the compared map has parts inside it.
+/// These are the levels of the map data, with no folder: the committed map
+/// and the neighbours use them (20a, "The committed map").
 #[must_use]
 pub fn levels(now: &Map, compared: Option<&Map>) -> Vec<Level> {
-    let now = MapLevels::new(now);
-    let before = compared.map(MapLevels::new);
+    levels_with(now, compared, None)
+}
+
+/// The levels of the page (20a, D252): the levels of the map data, with
+/// the folders of the map of now. Level 1 is the first picture with its
+/// folder boxes, and each folder has a level, in the order of its name.
+#[must_use]
+pub fn page_levels(now: &Map, compared: Option<&Map>) -> Vec<Level> {
+    let folders = folders(now);
+    levels_with(now, compared, Some(&folders))
+}
+
+/// The levels of `levels` with the folders of now, or with no folder.
+pub(crate) fn levels_with(
+    now: &Map,
+    compared: Option<&Map>,
+    folders: Option<&Folders>,
+) -> Vec<Level> {
+    let now = MapLevels::new(now, folders);
+    let before = compared.map(|compared| MapLevels::new(compared, folders));
     now.opens(before.as_ref())
         .into_iter()
         .map(|open| one_map::level(&now, before.as_ref(), open))
@@ -184,5 +245,7 @@ pub fn home_open(map: &Map) -> Option<StableName> {
     has_level.then(|| only.name.clone())
 }
 
+#[cfg(test)]
+pub(crate) mod folder_tests;
 #[cfg(test)]
 mod tests;

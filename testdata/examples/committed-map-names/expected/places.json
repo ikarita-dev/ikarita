@@ -2,64 +2,65 @@
   "now": [
     {
       "open": null,
-      "width": 1454,
-      "height": 456,
-      "rowCount": 3,
-      "frame": null,
-      "openPart": null,
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "committed-map-names · 8 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "committed-map-names",
+          "x": 323.9,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 158.4 95 158.4 126L158.4 142L158.4 148",
       "boxes": [
-        {
-          "part": "crate:shop-api",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "crate:shop-cli",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "crate:xtask@.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 506,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 202,
           "width": 204,
           "height": 96
         },
         {
-          "part": "crate:xtask@tools/my tools",
+          "part": "dir:crates",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 744,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 202,
           "width": 204,
           "height": 96
         },
         {
-          "part": "crate:xtask@tools/release",
+          "part": "dir:tools",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 982,
-          "y": 30,
+          "row": 2,
+          "x": 546,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -68,9 +69,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 1220,
-          "y": 30,
+          "row": 3,
+          "x": 189,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -79,20 +80,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 506,
-          "y": 180,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "go-module:tools/sync",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 744,
-          "y": 180,
+          "row": 3,
+          "x": 427,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -101,9 +91,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 387,
-          "y": 330,
+          "row": 4,
+          "x": 70,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -112,9 +102,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 625,
-          "y": 330,
+          "row": 4,
+          "x": 308,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -123,9 +113,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 863,
-          "y": 330,
+          "row": 4,
+          "x": 546,
+          "y": 502,
           "width": 204,
           "height": 96
         }
@@ -135,31 +125,58 @@
     {
       "open": "crate:shop-api",
       "width": 1534,
-      "height": 1056,
-      "rowCount": 7,
+      "height": 1078,
+      "rowCount": 8,
       "frame": {
         "x": 30,
-        "y": 16,
+        "y": 134,
         "width": 1474,
-        "height": 1038,
-        "heightNow": 1038
+        "height": 942,
+        "heightNow": 942
       },
-      "openPart": {
-        "part": "crate:shop-api",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "crate shop-api · 32 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "committed-map-names",
+          "x": 555.4,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "dir:crates",
+          "text": "crates/",
+          "x": 761.6,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-api",
+          "text": "shop-api",
+          "x": 874.2,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M926.4 64C926.4 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
         {
           "part": "module:shop-api::Cart",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -168,9 +185,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -179,9 +196,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 546,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -190,9 +207,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 784,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -201,9 +218,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 1022,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -212,9 +229,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 1260,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -223,9 +240,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 70,
-          "y": 330,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -234,9 +251,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 308,
-          "y": 330,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -245,9 +262,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 546,
-          "y": 330,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -256,9 +273,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 784,
-          "y": 330,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -267,9 +284,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 1022,
-          "y": 330,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -278,9 +295,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 1260,
-          "y": 330,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -289,9 +306,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 70,
-          "y": 480,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -300,9 +317,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 308,
-          "y": 480,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -311,9 +328,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 546,
-          "y": 480,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -322,9 +339,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 784,
-          "y": 480,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -333,9 +350,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 1022,
-          "y": 480,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -344,9 +361,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 1260,
-          "y": 480,
+          "y": 502,
           "width": 204,
           "height": 96
         },
@@ -355,9 +372,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 70,
-          "y": 630,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -366,9 +383,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 308,
-          "y": 630,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -377,9 +394,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 546,
-          "y": 630,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -388,9 +405,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 784,
-          "y": 630,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -399,9 +416,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 1022,
-          "y": 630,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -410,9 +427,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
+          "row": 5,
           "x": 1260,
-          "y": 630,
+          "y": 652,
           "width": 204,
           "height": 96
         },
@@ -421,9 +438,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
+          "row": 6,
           "x": 70,
-          "y": 780,
+          "y": 802,
           "width": 204,
           "height": 96
         },
@@ -432,9 +449,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
+          "row": 6,
           "x": 308,
-          "y": 780,
+          "y": 802,
           "width": 204,
           "height": 96
         },
@@ -443,9 +460,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
+          "row": 6,
           "x": 546,
-          "y": 780,
+          "y": 802,
           "width": 204,
           "height": 96
         },
@@ -454,9 +471,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
+          "row": 6,
           "x": 784,
-          "y": 780,
+          "y": 802,
           "width": 204,
           "height": 96
         },
@@ -465,9 +482,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
+          "row": 6,
           "x": 1022,
-          "y": 780,
+          "y": 802,
           "width": 204,
           "height": 96
         },
@@ -476,9 +493,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
+          "row": 6,
           "x": 1260,
-          "y": 780,
+          "y": 802,
           "width": 204,
           "height": 96
         },
@@ -487,9 +504,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 6,
+          "row": 7,
           "x": 546,
-          "y": 930,
+          "y": 952,
           "width": 204,
           "height": 96
         },
@@ -498,9 +515,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 6,
+          "row": 7,
           "x": 784,
-          "y": 930,
+          "y": 952,
           "width": 204,
           "height": 96
         }
@@ -510,31 +527,58 @@
     {
       "open": "crate:shop-cli",
       "width": 582,
-      "height": 306,
-      "rowCount": 2,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
+        "y": 134,
         "width": 522,
-        "height": 288,
-        "heightNow": 288
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "crate:shop-cli",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "crate shop-cli · 2 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "committed-map-names",
+          "x": 79.4,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "dir:crates",
+          "text": "crates/",
+          "x": 285.6,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-cli",
+          "text": "shop-cli",
+          "x": 398.2,
+          "y": 30,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M450.4 64C450.4 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
           "part": "module:shop-cli::plan",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -543,9 +587,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -554,32 +598,198 @@
     },
     {
       "open": "crate:xtask@tools/release",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 454,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 70.4,
+        "y": 134,
+        "width": 312.4,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "crate:xtask@tools/release",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 84.4,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "crate xtask · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "committed-map-names",
+          "x": 30,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "dir:tools",
+          "text": "tools/",
+          "x": 236.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "crate:xtask@tools/release",
+          "text": "xtask",
+          "x": 342.2,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M382.7 64C382.7 95 173.6 95 173.6 126L173.6 142L173.6 148",
       "boxes": [
         {
           "part": "module:xtask@tools/release::cli",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 124.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "dir:crates",
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 149.6,
+        "height": 28,
+        "text": "crates/ · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "committed-map-names",
+          "x": 139.6,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "dir:crates",
+          "text": "crates/",
+          "x": 345.8,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M394.1 64C394.1 95 118.8 95 118.8 126L118.8 142L118.8 148",
+      "boxes": [
+        {
+          "part": "crate:shop-api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:shop-cli",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "dir:tools",
+      "width": 820,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 142.4,
+        "height": 28,
+        "text": "tools/ · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "committed-map-names",
+          "x": 262.5,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "dir:tools",
+          "text": "tools/",
+          "x": 468.7,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M513.1 64C513.1 95 115.2 95 115.2 126L115.2 142L115.2 148",
+      "boxes": [
+        {
+          "part": "crate:xtask@tools/my tools",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:xtask@tools/release",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-module:tools/sync",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -588,32 +798,51 @@
     },
     {
       "open": "go-module:.",
-      "width": 398,
-      "height": 456,
-      "rowCount": 3,
+      "width": 488,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 438,
-        "heightNow": 438
+        "y": 134,
+        "width": 427.6,
+        "height": 342,
+        "heightNow": 342
       },
-      "openPart": {
-        "part": "go-module:.",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 293.6,
+        "height": 28,
+        "text": "Go module example.com/names · 2 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "committed-map-names",
+          "x": 53.4,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "example.com/names",
+          "x": 259.6,
+          "y": 30,
+          "width": 174.6,
+          "height": 34
+        }
+      ],
+      "contains": "M346.9 64C346.9 95 190.8 95 190.8 126L190.8 142L190.8 148",
       "boxes": [
         {
           "part": "go-package:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 141.8,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -622,9 +851,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 97,
-          "y": 330,
+          "row": 3,
+          "x": 141.8,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -634,10 +863,10 @@
           "from": "go-package:.",
           "to": "go-package:api.v2",
           "removed": false,
-          "path": "M199 276L199 323",
+          "path": "M243.8 298L243.8 345",
           "arrow": {
-            "x": 199,
-            "y": 330,
+            "x": 243.8,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -645,32 +874,51 @@
     },
     {
       "open": "go-module:tools-sync",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 438,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 377.2,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "go-module:tools-sync",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "Go module tools-sync · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "committed-map-names",
+          "x": 55.5,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-module:tools-sync",
+          "text": "tools-sync",
+          "x": 261.7,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M321.7 64C321.7 95 165.6 95 165.6 126L165.6 142L165.6 148",
       "boxes": [
         {
           "part": "go-package:tools-sync",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 116.6,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -680,31 +928,58 @@
     {
       "open": "go-module:tools/sync",
       "width": 582,
-      "height": 456,
-      "rowCount": 3,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
         "x": 30,
-        "y": 16,
+        "y": 134,
         "width": 522,
-        "height": 438,
-        "heightNow": 438
+        "height": 342,
+        "heightNow": 342
       },
-      "openPart": {
-        "part": "go-module:tools/sync",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "Go module tools/sync · 3 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "committed-map-names",
+          "x": 74.9,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "dir:tools",
+          "text": "tools/",
+          "x": 281.1,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "go-module:tools/sync",
+          "text": "tools/sync",
+          "x": 387.1,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M447.1 64C447.1 95 165.6 95 165.6 126L165.6 142L165.6 148",
       "boxes": [
         {
           "part": "go-package:tools/sync",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -713,9 +988,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -724,9 +999,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 189,
-          "y": 330,
+          "y": 352,
           "width": 204,
           "height": 96
         }
@@ -736,10 +1011,10 @@
           "from": "go-package:tools/sync/cmd/shop-sync",
           "to": "go-package:tools/sync/internal/supplier",
           "removed": false,
-          "path": "M410 276C410 299.5 291 299.5 291 323",
+          "path": "M410 298C410 321.5 291 321.5 291 345",
           "arrow": {
             "x": 291,
-            "y": 330,
+            "y": 352,
             "direction": "down"
           }
         }
@@ -747,32 +1022,67 @@
     },
     {
       "open": "module:shop-api::index",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 581,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 130.3,
+        "y": 134,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "module:shop-api::index",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 144.3,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "module index · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "committed-map-names",
+          "x": 30,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "dir:crates",
+          "text": "crates/",
+          "x": 236.2,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-api",
+          "text": "shop-api",
+          "x": 348.8,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "module:shop-api::index",
+          "text": "index",
+          "x": 469.2,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M509.7 64C509.7 95 237.1 95 237.1 126L237.1 142L237.1 148",
       "boxes": [
         {
           "part": "module:shop-api::index::log",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 188.1,
+          "y": 202,
           "width": 204,
           "height": 96
         }

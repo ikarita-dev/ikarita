@@ -26,8 +26,8 @@ function folderMark(view, marks) {
 }
 
 // `world` gives the repository, the parts of now and the removed parts by
-// name, and the actions: show (null: level 1), open, canOpen, light and
-// markOf.
+// name, and the actions: show (null: level 1), open, canOpen, light,
+// markOf and isBox (the row of a folder that is a folder box, 20b).
 function makeTree(aside, world) {
   const tree = element('div', 'tree', null, { role: 'tree', 'aria-label': 'Parts of the repository' });
   aside.replaceChildren(element('div', 'aside-label', 'Parts'), tree);
@@ -157,12 +157,14 @@ function makeTree(aside, world) {
   }
   // A click on a row: a folder opens or closes; a part shows; the
   // repository goes to level 1 (12d).
+  // The row of a folder box acts as the row of a part (20b).
+  const isPart = (key) => Boolean(nodeOf(key).part) || world.isBox(key);
   const act = (key) => {
     focusKey = key;
-    if (nodeOf(key).type === 'folder') toggle(key);
+    if (nodeOf(key).type === 'folder' && !world.isBox(key)) toggle(key);
     else world.show(key === '' ? null : key);
   };
-  const canOpen = (key) => Boolean(nodeOf(key).part) && world.canOpen(key);
+  const canOpen = (key) => isPart(key) && world.canOpen(key);
   const focusRow = (item) => {
     if (!item) return;
     for (const other of rows()) other.tabIndex = -1;
@@ -211,7 +213,7 @@ function makeTree(aside, world) {
   });
   const pointer = (on) => (event) => {
     const item = event.target.closest('.row');
-    if (item && item.dataset.key && nodeOf(item.dataset.key).part && !(event.relatedTarget && item.contains(event.relatedTarget))) {
+    if (item && item.dataset.key && isPart(item.dataset.key) && !(event.relatedTarget && item.contains(event.relatedTarget))) {
       world.light(item.dataset.key, on);
     }
   };

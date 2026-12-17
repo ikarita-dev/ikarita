@@ -238,6 +238,11 @@ jobs:
       id-token: write
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
+      # The crates of the tool, in the order of their dependencies.
+      CRATES: >-
+        ikarita-model ikarita-jsonc ikarita-reader-rust ikarita-reader-go
+        ikarita-reader-wrangler ikarita-reader-js ikarita-core ikarita-exec ikarita-git
+        ikarita-view ikarita-share ikarita
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -248,6 +253,32 @@ jobs:
       - name: Check the publish in a fork
         if: github.repository != env.PUBLISHER
         run: cargo publish --workspace --dry-run --locked
+      # Trusted Publishing cannot create a crate: a crate that crates.io
+      # does not have yet stops the job here, before any crate is
+      # published, so no release is published in part ("A new crate" of
+      # 16b).
+      - name: Check that crates.io has each crate
+        if: github.repository == env.PUBLISHER
+        run: |
+          set -euo pipefail
+          missing=0
+          for crate in $CRATES; do
+            # The path of a name of 4 or more characters in the sparse index.
+            entry="https://index.crates.io/${crate:0:2}/${crate:2:2}/$crate"
+            status=$(curl -sS -o /dev/null -w '%{http_code}' "$entry")
+            case "$status" in
+              200) ;;
+              404)
+                echo "::error::$crate is a new crate: crates.io does not have it yet. Publish it by hand with .github/release/publish-new-crates.sh, add its trusted publisher, then run this job again (\"A new crate\" of docs/spec/16b-tests-release.md)."
+                missing=1
+                ;;
+              *)
+                echo "::error::the sparse index answers $status for $crate"
+                exit 1
+                ;;
+            esac
+          done
+          exit "$missing"
       - id: auth
         if: github.repository == env.PUBLISHER
         uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
@@ -257,9 +288,7 @@ jobs:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         run: |
           set -euo pipefail
-          for crate in ikarita-model ikarita-jsonc ikarita-reader-rust ikarita-reader-go \
-            ikarita-reader-wrangler ikarita-reader-js ikarita-core ikarita-exec ikarita-git \
-            ikarita-view ikarita-share ikarita; do
+          for crate in $CRATES; do
             # The path of a name of 4 or more characters in the sparse index.
             entry="https://index.crates.io/${crate:0:2}/${crate:2:2}/$crate"
             status=$(curl -sS -o "$RUNNER_TEMP/entry" -w '%{http_code}' "$entry")

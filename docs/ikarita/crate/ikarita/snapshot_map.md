@@ -30,8 +30,8 @@ None.
 
 ## Used by
 
-- [module `ikarita::change_json`](change_json.md) · approximate · `use` line, path in the code · [`src/change_json.rs:11`](../../../../src/change_json.rs#L11)
-- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:15`](../../../../src/snapshot.rs#L15)
+- [module `ikarita::change_json`](change_json.md) · approximate · `use` line, path in the code · [`src/change_json.rs:13`](../../../../src/change_json.rs#L13)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:18`](../../../../src/snapshot.rs#L18)
 
 Indirect: 6 more parts, through the parts above.
 

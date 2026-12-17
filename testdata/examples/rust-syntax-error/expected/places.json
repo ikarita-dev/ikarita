@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 402,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "rust-syntax-error · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-syntax-error",
+          "x": 122.3,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        }
+      ],
+      "contains": "M200.6 64C200.6 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
         {
           "part": "crate:shop-parse",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 98.6,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -25,31 +48,50 @@
     {
       "open": "crate:shop-parse",
       "width": 820,
-      "height": 306,
-      "rowCount": 2,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
+        "y": 134,
         "width": 760,
-        "height": 288,
-        "heightNow": 288
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "crate:shop-parse",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "crate shop-parse · 3 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-syntax-error",
+          "x": 254.7,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-parse",
+          "text": "shop-parse",
+          "x": 445.3,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M505.3 64C505.3 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
           "part": "module:shop-parse::format",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -58,9 +100,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -69,9 +111,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 546,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -81,31 +123,58 @@
     {
       "open": "module:shop-parse::parser",
       "width": 582,
-      "height": 306,
-      "rowCount": 2,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
+        "y": 134,
         "width": 522,
-        "height": 288,
-        "heightNow": 288
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "module:shop-parse::parser",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "module parser · 2 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-syntax-error",
+          "x": 83.3,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-parse",
+          "text": "shop-parse",
+          "x": 273.9,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "module:shop-parse::parser",
+          "text": "parser",
+          "x": 409.9,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M454.3 64C454.3 95 140.4 95 140.4 126L140.4 142L140.4 148",
       "boxes": [
         {
           "part": "module:shop-parse::parser::rules",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -114,9 +183,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -125,32 +194,67 @@
     },
     {
       "open": "module:shop-parse::parser::rules",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 574,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 127,
+        "y": 134,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "module:shop-parse::parser::rules",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 141,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "module rules · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-syntax-error",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-parse",
+          "text": "shop-parse",
+          "x": 220.6,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "module:shop-parse::parser",
+          "text": "parser",
+          "x": 356.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "module:shop-parse::parser::rules",
+          "text": "rules",
+          "x": 462.6,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M503.1 64C503.1 95 233.8 95 233.8 126L233.8 142L233.8 148",
       "boxes": [
         {
           "part": "module:shop-parse::parser::rules::table",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 184.8,
+          "y": 202,
           "width": 204,
           "height": 96
         }

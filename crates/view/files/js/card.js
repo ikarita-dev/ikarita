@@ -13,9 +13,11 @@ function cardButton(text, primary, action) {
 // The head. `box` is the box of the part on the drawing: it has the words
 // of the mark and says if the part is outside or open.
 function cardHead(part, removed, box, world) {
+  // The name first, then the kind line under it (D270); the box keeps the
+  // kind word above the name.
   const head = element('div', 'card-head', [
-    element('div', 'card-kind', [kindNodes(part), outputWords(part).map((word) => element('span', 'chip', word))]),
     element('h2', removed ? 'card-label removed' : 'card-label', part.label),
+    element('div', 'card-kind', [kindNodes(part), outputWords(part).map((word) => element('span', 'chip', word))]),
   ]);
   const words = box && world.view !== 'structure'
     ? [...box.querySelectorAll('.mark-word, .stale-word')].filter((word) => !word.hidden) : [];
@@ -70,14 +72,14 @@ function aboutSection(part, removed, world) {
 // The sections, in the order of the small card; the large card puts
 // "Uses" and "Used by" in the second column.
 function cardSections(part, removed, world) {
-  const left = [aboutSection(part, removed, world)];
+  const left = [part.folder ? insideSection(part, world) : aboutSection(part, removed, world)];
   if (part.tags.length > 0) {
     left.push(section('tags', 'Tags', null, element('div', 'tag-list', part.tags.map((tag) => element('span', 'tag', tag)))));
   }
   if (!removed) left.push(entrySection(part, world));
   left.push(section('code', 'Code', null, [
     element('div', null, placeNode(world.links, part.code, removed)),
-    element('p', 'stable-name', ['Stable name: ', element('code', null, part.name)]),
+    element('p', 'stable-name', [part.folder ? 'Name: ' : 'Stable name: ', element('code', null, part.name)]),
   ]));
   if (!removed) left.push(limitSection(world.limits.get(part.name), world.links));
   // A removed part has no neighbours of now (12e).

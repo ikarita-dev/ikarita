@@ -25,13 +25,13 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/change_json.rs:8`](../../../../src/change_json.rs#L8)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/change_json.rs:9`](../../../../src/change_json.rs#L9)
-- [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · `use` line, path in the code · [`src/change_json.rs:11`](../../../../src/change_json.rs#L11)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/change_json.rs:9`](../../../../src/change_json.rs#L9)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/change_json.rs:11`](../../../../src/change_json.rs#L11)
+- [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · `use` line, path in the code · [`src/change_json.rs:13`](../../../../src/change_json.rs#L13)
 
 ## Used by
 
-- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:10`](../../../../src/snapshot.rs#L10)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:13`](../../../../src/snapshot.rs#L13)
 
 Indirect: 6 more parts, through the parts above.
 

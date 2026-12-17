@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -234,6 +234,8 @@ A change of the view or of the level draws the panel again and keeps it
 open. Escape, the button `Legend` and a large card close it.
 
 # The legend of each view
+
+**From `0.1.0-alpha.6`** the entries of the frame and of the outside box change, and the grey line `contains` and the folder have entries ([The folder map: the layout](/spec/20b-folder-pictures.md), "The legend"). The marks of a folder box, its inside counts and the sentence of the impact view for a folder are in [The folder map](/spec/20a-folder-map.md) (D254).
 
 The legend panel lists the entries of the view, each as a sample (30 px wide) and its words
 (12px, `--soft`). When a part is open, the list starts with the frame and

@@ -75,6 +75,25 @@ pub fn problems(placed: &LevelPlaces) -> Vec<String> {
         };
         all.push((format!("{} (open)", open.part), rect));
     }
+    // The head and the path boxes are boxes for each rule (20b).
+    if let Some(head) = &placed.head {
+        let rect = Rect {
+            x: head.x.value(),
+            y: head.y.value(),
+            width: head.width.value(),
+            height: head.height.value(),
+        };
+        all.push(("(head)".to_owned(), rect));
+    }
+    for (at, item) in placed.path.iter().enumerate() {
+        let rect = Rect {
+            x: item.x.value(),
+            y: item.y.value(),
+            width: item.width.value(),
+            height: item.height.value(),
+        };
+        all.push((format!("(path {at})"), rect));
+    }
     // 2. No box overlaps another box, the box of the open part or the
     // frame border.
     for (at, (name, rect)) in all.iter().enumerate() {
@@ -113,6 +132,9 @@ pub fn problems(placed: &LevelPlaces) -> Vec<String> {
     }
     for line in &placed.lines {
         problems.extend(line_problems(placed, line, &all));
+    }
+    if let Some(path) = &placed.contains {
+        problems.extend(contains_problems(placed, path, &all));
     }
     problems.extend(words::problems(placed));
     problems
@@ -209,6 +231,58 @@ fn line_problems(placed: &LevelPlaces, line: &LinePlace, all: &[(String, Rect)])
     problems
 }
 
+/// The rules 3 and 5 for the line "contains" (20b): it starts at the
+/// middle of the bottom of the last path box, ends at the middle of the top
+/// of the head, enters no box and has a gate at the top of the frame.
+fn contains_problems(placed: &LevelPlaces, path: &str, all: &[(String, Rect)]) -> Vec<String> {
+    let find = |name: &str| {
+        all.iter()
+            .find(|(item, _)| item == name)
+            .map(|(_, rect)| *rect)
+    };
+    let last = format!("(path {})", placed.path.len().saturating_sub(1));
+    let (Some(from), Some(to)) = (find(&last), find("(head)")) else {
+        return vec!["the line contains has an end with no box".to_owned()];
+    };
+    let Some(points) = points(path) else {
+        return vec![format!("the line contains cannot be read: {path}")];
+    };
+    let (Some(&first), Some(&end)) = (points.first(), points.last()) else {
+        return vec!["the line contains is empty".to_owned()];
+    };
+    let mut problems = Vec::new();
+    let middle = |rect: Rect| rect.x + rect.width / 2.0;
+    if !(near(first.0, middle(from))
+        && near(first.1, from.bottom())
+        && near(end.0, middle(to))
+        && near(end.1, to.y))
+    {
+        problems.push(format!(
+            "the line contains does not start and end on its boxes: {path}"
+        ));
+    }
+    for part in segments(path).unwrap_or_default() {
+        if let Some((name, _)) = all.iter().find(|(_, rect)| enters(part, *rect)) {
+            problems.push(format!("the line contains goes through the box {name}"));
+            break;
+        }
+    }
+    if let Some(frame) = &placed.frame {
+        let border = frame.y.value();
+        let gate = points.windows(2).any(|pair| {
+            near(pair[0].0, pair[1].0)
+                && near(pair[0].1, border - 8.0)
+                && near(pair[1].1, border + 8.0)
+        });
+        if !gate {
+            problems.push(format!(
+                "the line contains has no gate at the border {border}"
+            ));
+        }
+    }
+    problems
+}
+
 /// The rows of now (08b, check 4): for each row that holds a box of now,
 /// from the top, its parts of now from left to right. The box of the open
 /// part is a row of its own.
@@ -218,10 +292,12 @@ pub fn rows_of_now(placed: &LevelPlaces) -> Vec<Vec<String>> {
     for item in placed.boxes.iter().filter(|item| !item.change_only) {
         rows[item.row].push(item.part.to_string());
     }
-    let open_row =
-        (0..placed.row_count).find(|&row| placed.boxes.iter().all(|item| item.row != row));
-    if let (Some(open), Some(row)) = (&placed.open_part, open_row) {
-        rows[row].push(format!("{} (open)", open.part));
+    // The rows with no box: the path row, and the row of the open part or
+    // of the head.
+    for (row, items) in rows.iter_mut().enumerate() {
+        if placed.boxes.iter().all(|item| item.row != row) {
+            items.push(format!("row {row} with no box"));
+        }
     }
     rows.into_iter().filter(|row| !row.is_empty()).collect()
 }

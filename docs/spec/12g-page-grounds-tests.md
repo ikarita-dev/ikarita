@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:10:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T19:16:56+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -172,10 +172,11 @@ page of `open --out` has neither: it sends nothing.
 # The size and the speed
 
 - 1 KB is 1000 bytes in each limit of this spec.
-- The page of `example-fleet` (154 parts, 140 relations on level 1) must
-  be at most 450 KB (450000 bytes). The accepted prototype was 293 KB.
+- The page of `example-fleet` (154 parts, 140 relations in the folder
+  `crates/`) must be at most 460 KB (460000 bytes; D261). The accepted
+  prototype was 293 KB.
 - The style and the script together, without the data, must be at most
-  170 KB (170000 bytes), with no minification. The script has no outside
+  176 KB (176000 bytes; D262), with no minification. The script has no outside
   library (D91).
 - These two limits were set again after the full page existed (slice 17c
   of step 17), and the snapshot then left out the keys that the page
@@ -183,6 +184,8 @@ page of `open --out` has neither: it sends nothing.
   150 KB to 170 KB for the button `Share` (D195): its code (about 12 KB:
   the lock, the request, the copy, the kept token, the message and its
   style) runs only after a click, so the first picture does not change.
+  The folder map of `0.1.0-alpha.6` set the page to 460 KB and the style
+  and the script to 176 KB, from measured needs (D261, D262).
 - The first picture of `example-fleet` must show in less than 300 ms.
   The measure: in CI on `ubuntu-latest`, with Playwright and Chromium,
   from the moment the file is read (`responseEnd` of the navigation) to
@@ -342,8 +345,8 @@ and view. For each combination it checks:
 - The size of the page of `example-fleet` and the speed of the first
   drawing (above). The size test makes the page with `open --out`, with
   `example-fleet-before` as the compared point, and fails when the file
-  has more than 450000 bytes. A test of the view fails when the style and
-  the script together have more than 170000 bytes.
+  has more than 460000 bytes. A test of the view fails when the style and
+  the script together have more than 176000 bytes.
 - The content policy: the page has one policy, before each script and
   style; it has only the directives above; each inline script and style
   block of the page matches one hash of it, and each hash matches a

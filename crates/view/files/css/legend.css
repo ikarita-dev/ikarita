@@ -63,6 +63,8 @@
 .sample.line { position: relative; width: 26px; height: 0; margin-top: 9px; border-top: 2px solid var(--accent); opacity: var(--rest); }
 .sample.line.dashed { border-top-style: dashed; }
 .sample.line.quiet { opacity: 0.32; }
+.sample.line.contains { height: 0; border-top: 1px solid var(--line-bright); opacity: 1; }
+.sample.box.folder { border: 1px solid var(--box-line); background: linear-gradient(var(--box-line), var(--box-line)) 0 3px / 10px 1px no-repeat, var(--box); }
 .sample.line.m-new { border-top-color: var(--new); opacity: 1; }
 .sample.line.m-removed { border-top: 2px dashed var(--removed); opacity: 1; }
 .sign-sample {

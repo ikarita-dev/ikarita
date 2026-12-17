@@ -133,47 +133,19 @@
       "open": null,
       "boxes": [
         {
-          "part": "crate:fleet-admin",
-          "mark": "may-be-affected"
-        },
-        {
-          "part": "crate:fleet-api",
-          "mark": "changed"
-        },
-        {
-          "part": "crate:fleet-auth",
-          "mark": "may-be-affected"
-        },
-        {
-          "part": "crate:fleet-billing",
-          "mark": "changed"
-        },
-        {
-          "part": "crate:fleet-dispatch",
-          "mark": "may-be-affected"
-        },
-        {
-          "part": "crate:fleet-legacy-import",
-          "mark": "removed"
-        },
-        {
-          "part": "crate:fleet-reports",
-          "mark": "may-be-affected"
-        },
-        {
-          "part": "crate:fleet-routing",
-          "mark": "changed"
-        },
-        {
-          "part": "crate:fleet-simulator",
-          "mark": "new"
-        },
-        {
-          "part": "crate:fleet-webhooks",
-          "mark": "may-be-affected"
-        },
-        {
           "part": "d1:fleet-audit",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "d1:fleet-production",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "dir:crates",
+          "mark": "changed"
+        },
+        {
+          "part": "kv:CACHE",
           "mark": "may-be-affected"
         },
         {
@@ -185,58 +157,12 @@
           "mark": "may-be-affected"
         }
       ],
-      "lines": [
-        {
-          "from": "crate:fleet-legacy-import",
-          "to": "crate:fleet-orders",
-          "change": "removed"
-        },
-        {
-          "from": "crate:fleet-legacy-import",
-          "to": "crate:fleet-storage",
-          "change": "removed"
-        },
-        {
-          "from": "crate:fleet-routing",
-          "to": "crate:fleet-geo",
-          "change": "new"
-        },
-        {
-          "from": "crate:fleet-simulator",
-          "to": "crate:fleet-config",
-          "change": "new"
-        },
-        {
-          "from": "crate:fleet-simulator",
-          "to": "crate:fleet-domain",
-          "change": "new"
-        },
-        {
-          "from": "crate:fleet-simulator",
-          "to": "crate:fleet-events",
-          "change": "new"
-        },
-        {
-          "from": "crate:fleet-simulator",
-          "to": "crate:fleet-geo",
-          "change": "new"
-        },
-        {
-          "from": "crate:fleet-simulator",
-          "to": "crate:fleet-routing",
-          "change": "new"
-        },
-        {
-          "from": "crate:fleet-simulator",
-          "to": "crate:fleet-tracking",
-          "change": "new"
-        }
-      ],
+      "lines": [],
       "counts": {
-        "new": 1,
-        "changed": 4,
-        "removed": 1,
-        "mayBeAffected": 7
+        "new": 0,
+        "changed": 2,
+        "removed": 0,
+        "mayBeAffected": 4
       }
     },
     {
@@ -616,6 +542,127 @@
       }
     },
     {
+      "open": "dir:crates",
+      "boxes": [
+        {
+          "part": "crate:fleet-admin",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:fleet-api",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:fleet-auth",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:fleet-billing",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:fleet-dispatch",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:fleet-legacy-import",
+          "mark": "removed"
+        },
+        {
+          "part": "crate:fleet-reports",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:fleet-routing",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:fleet-simulator",
+          "mark": "new"
+        },
+        {
+          "part": "crate:fleet-webhooks",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "d1:fleet-audit",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "kv:SESSIONS",
+          "mark": "changed"
+        },
+        {
+          "part": "r2:fleet-files",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:fleet-legacy-import",
+          "to": "crate:fleet-orders",
+          "change": "removed"
+        },
+        {
+          "from": "crate:fleet-legacy-import",
+          "to": "crate:fleet-storage",
+          "change": "removed"
+        },
+        {
+          "from": "crate:fleet-routing",
+          "to": "crate:fleet-geo",
+          "change": "new"
+        },
+        {
+          "from": "crate:fleet-simulator",
+          "to": "crate:fleet-config",
+          "change": "new"
+        },
+        {
+          "from": "crate:fleet-simulator",
+          "to": "crate:fleet-domain",
+          "change": "new"
+        },
+        {
+          "from": "crate:fleet-simulator",
+          "to": "crate:fleet-events",
+          "change": "new"
+        },
+        {
+          "from": "crate:fleet-simulator",
+          "to": "crate:fleet-geo",
+          "change": "new"
+        },
+        {
+          "from": "crate:fleet-simulator",
+          "to": "crate:fleet-routing",
+          "change": "new"
+        },
+        {
+          "from": "crate:fleet-simulator",
+          "to": "crate:fleet-tracking",
+          "change": "new"
+        }
+      ],
+      "counts": {
+        "new": 1,
+        "changed": 4,
+        "removed": 1,
+        "mayBeAffected": 7
+      }
+    },
+    {
+      "open": "dir:tools",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
       "open": "go-module:tools/importer",
       "boxes": [],
       "lines": [],
@@ -636,6 +683,14 @@
         "removed": 0,
         "mayBeAffected": 0
       }
+    }
+  ],
+  "folders": [
+    {
+      "folder": "dir:crates",
+      "new": 1,
+      "changed": 3,
+      "removed": 1
     }
   ]
 }

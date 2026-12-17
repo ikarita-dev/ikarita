@@ -77,6 +77,11 @@
         ]
       },
       {
+        "part": "dir:mono/apps",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "js-app:bundle",
         "boxes": [
           {
@@ -89,38 +94,6 @@
             "from": "crate:bundle-worker",
             "to": "js-app:bundle",
             "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "js-app:mono/apps/web",
-        "boxes": [
-          {
-            "part": "js-app:mono/apps/worker",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-app:mono/apps/worker",
-            "to": "js-app:mono/apps/web",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "js-app:mono/apps/worker",
-        "boxes": [
-          {
-            "part": "js-app:mono/apps/web",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-app:mono/apps/worker",
-            "to": "js-app:mono/apps/web",
-            "mark": "uses-direct"
           }
         ]
       },
@@ -184,6 +157,48 @@
             "from": "crate:plain-worker",
             "to": "js-app:web",
             "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "dir:mono/apps",
+    "selected": [
+      {
+        "part": "dir:mono/apps",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:mono/apps/web",
+        "boxes": [
+          {
+            "part": "js-app:mono/apps/worker",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:mono/apps/worker",
+            "to": "js-app:mono/apps/web",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:mono/apps/worker",
+        "boxes": [
+          {
+            "part": "js-app:mono/apps/web",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:mono/apps/worker",
+            "to": "js-app:mono/apps/web",
+            "mark": "uses-direct"
           }
         ]
       }

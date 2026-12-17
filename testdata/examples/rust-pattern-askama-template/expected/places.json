@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 481,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 420.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 286.4,
+        "height": 28,
+        "text": "rust-pattern-askama-template · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-pattern-askama-template",
+          "x": 119,
+          "y": 30,
+          "width": 242.4,
+          "height": 34
+        }
+      ],
+      "contains": "M240.2 64C240.2 95 187.2 95 187.2 126L187.2 142L187.2 148",
       "boxes": [
         {
           "part": "crate:shop-pages",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 138.2,
+          "y": 202,
           "width": 204,
           "height": 96
         }
@@ -24,32 +47,51 @@
     },
     {
       "open": "crate:shop-pages",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 457,
+      "height": 328,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 54,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
       },
-      "openPart": {
-        "part": "crate:shop-pages",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 68,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "crate shop-pages · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-pattern-askama-template",
+          "x": 30,
+          "y": 30,
+          "width": 242.4,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-pages",
+          "text": "shop-pages",
+          "x": 306.4,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M366.4 64C366.4 95 175.2 95 175.2 126L175.2 142L175.2 148",
       "boxes": [
         {
           "part": "module:shop-pages::mail",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 126.2,
+          "y": 202,
           "width": 204,
           "height": 96
         }

@@ -23,8 +23,8 @@ test('the page around a framed map does not scroll when the map goes to a level 
   // A click of the mouse (`detail` 1) on the button of the box opens the
   // level (a change of `location.hash`
   // by the test would itself be a navigation that scrolls to the frame).
-  await body.evaluate(() => document.querySelector('#map .box[data-part="crate:shop-api"] .inside').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })));
-  await expect(frame.locator('#map .box.open-part')).toHaveAttribute('data-part', 'crate:shop-api');
+  await body.evaluate(() => document.querySelector('#map .box[data-part="dir:crates"] .inside').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })));
+  await expect(frame.locator('#map .box.open-part')).toHaveAttribute('data-part', 'dir:crates');
   await body.evaluate(() => document.getElementById('home').click());
   await expect(frame.locator('#map .box.open-part')).toHaveCount(0);
   expect(await body.evaluate(() => window.location.href.includes('#'))).toBe(false);
@@ -81,10 +81,10 @@ test('in a frame the map is first not active: the wheel scrolls the page around 
 
 test('a click in the map makes it active: the wheel moves the picture, a border shows, the click keeps its effect', async ({ page }) => {
   const frame = await openFramed(page, pages().shop, 100);
-  const box = await frame.locator('#map .box[data-part="crate:shop-api"]').boundingBox();
+  const box = await frame.locator('#map .box[data-part="dir:crates"]').boundingBox();
   await page.mouse.click(box.x + 40, box.y + 20);
   expect(await active(frame)).toBe(true);
-  await expect(frame.locator('#map .box.selected')).toHaveAttribute('data-part', 'crate:shop-api');
+  await expect(frame.locator('#map .box.selected')).toHaveAttribute('data-part', 'dir:crates');
   const accent = await frame.locator('body').evaluate(() => {
     const probe = document.createElement('div');
     probe.style.color = 'var(--accent)';
@@ -119,7 +119,7 @@ test('the map stops being active at a click outside it, when the frame loses the
   await page.mouse.click(20, 20);
   await expect.poll(() => active(frame)).toBe(false);
   // Escape: first its other steps (the selection), then the wheel.
-  const box = await frame.locator('#map .box[data-part="crate:shop-api"]').boundingBox();
+  const box = await frame.locator('#map .box[data-part="dir:crates"]').boundingBox();
   await page.mouse.click(box.x + 40, box.y + 20);
   expect(await active(frame)).toBe(true);
   await page.keyboard.press('Escape');
@@ -170,8 +170,8 @@ test.describe('touch', () => {
     await touchMove(frame);
     expect(await viewBox(frame)).toBe(before);
     expect(await active(frame)).toBe(false);
-    await frame.locator('#map .box[data-part="crate:shop-cli"] .shape').tap({ position: { x: 40, y: 20 } });
-    await expect(frame.locator('#map .box.selected')).toHaveAttribute('data-part', 'crate:shop-cli');
+    await frame.locator('#map .box[data-part="dir:crates"] .shape').tap({ position: { x: 40, y: 20 } });
+    await expect(frame.locator('#map .box.selected')).toHaveAttribute('data-part', 'dir:crates');
     expect(await active(frame)).toBe(false);
     expect(await border(frame)).toBe('none');
   });

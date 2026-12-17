@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -261,6 +261,8 @@ Then the boxes of the change view only are added, sorted by part:
 5. Place all rows with all lines again. These are the final places.
 
 # The frame and the box of the open part
+
+**From `0.1.0-alpha.6`** (D257), the **head** of [The folder map: the layout](/spec/20b-folder-pictures.md) takes the place of the box of the open part, with each rule of this section for that box, and its own size (28 points high, its width from its text); the path row is row 0 of each picture, and the first picture has a frame too. The output has `head` and `path` in place of `openPart`, and the route `contains`.
 
 The open part stays visible on top of its level. A frame goes around the
 parts of the level. The box of the open part is at the top left of the
