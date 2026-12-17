@@ -49,9 +49,17 @@ test('the card of a service has its facts, what the code does not prove, and the
   await expect(card(page).locator('.not-known li')).toHaveText(NOT_KNOWN.outside);
   await expect(card(page).locator('.used-by')).toContainText('package stripe');
   expect(await sectionTitles(page)).toEqual(['Facts', 'Not known from the code', 'Uses', 'Used by', 'Code']);
+  // The large card: Facts, then Not known from the code, then Code in the
+  // first column; Uses and Used by in the second.
+  await card(page).locator('.card-size').click();
+  const top = (cls) => card(page).locator(`.${cls} .card-heading`).evaluate((node) => node.getBoundingClientRect().top);
+  expect(await top('about')).toBeLessThan(await top('not-known'));
+  expect(await top('not-known')).toBeLessThan(await top('code'));
+  await card(page).locator('.card-size').click();
   await selectBox(page, 'database:postgresql');
   await expect(card(page).locator('.card-kind .role-sign')).toHaveCount(0);
   await expect(card(page).locator('.not-known li')).toHaveText(NOT_KNOWN.data);
+  expect(await sectionTitles(page)).toEqual(['Facts', 'Not known from the code', 'Uses', 'Used by', 'Code']);
   // A code part has no such section.
   const data = snapshot(file);
   const home = data.levels.find((level) => level.open === data.homeOpen);
@@ -68,6 +76,7 @@ test('the card of a job has its schedule, and the words of runs and of takes mes
   await selectBox(page, 'cron-trigger:nightly');
   await expect(card(page).locator('.about')).toContainText('schedule (UTC) 0 3 * * *');
   await expect(card(page).locator('.not-known li')).toHaveText(NOT_KNOWN.job);
+  expect(await sectionTitles(page)).toEqual(['Facts', 'Not known from the code', 'Uses', 'Used by', 'Code']);
   await expect(card(page).locator('.uses')).toContainText('runs scheduled');
   await selectBox(page, 'queue-consumer:orders');
   await expect(card(page).locator('.uses')).toContainText('takes messages from orders');
