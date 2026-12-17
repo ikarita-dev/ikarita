@@ -11,6 +11,8 @@ use crate::levels::Band;
 /// and the frame holds the rows `Open`, `Code`, `Store` and `Removed`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(super) enum RowKind {
+    /// The path row (20b): the first row.
+    Path,
     UsesLevel,
     Open,
     Code,
@@ -48,7 +50,7 @@ pub(super) fn rows_of_now(level: &Level) -> Vec<Row> {
         (0..level.items.len())
             .filter(|&at| {
                 let item = &level.items[at];
-                item.now && !item.open && item.band == band
+                item.now && !item.open && !item.path && item.band == band
             })
             .collect()
     };
@@ -68,7 +70,14 @@ pub(super) fn rows_of_now(level: &Level) -> Vec<Row> {
     let sizes: Vec<usize> = ranks.iter().map(Vec::len).collect();
     let limit = row_limit(&sizes, &[uses.len(), stores.len(), used_by.len()]);
 
-    let mut rows = cut(RowKind::UsesLevel, &uses, limit);
+    let mut rows: Vec<Row> = Vec::new();
+    if !level.path.is_empty() {
+        rows.push(Row {
+            kind: RowKind::Path,
+            boxes: level.path.iter().map(|(at, _, _)| *at).collect(),
+        });
+    }
+    rows.extend(cut(RowKind::UsesLevel, &uses, limit));
     rows.extend(level.open.map(|open| Row {
         kind: RowKind::Open,
         boxes: vec![open],
@@ -153,7 +162,12 @@ fn cut(kind: RowKind, group: &[usize], limit: usize) -> Vec<Row> {
 /// only, from the top.
 pub(super) fn add_change_only(level: &Level, rows: &mut Vec<Row>) -> Vec<usize> {
     // Rows as wide as the widest row of now, and never under 6 boxes.
-    let widest = rows.iter().map(|row| row.boxes.len()).max().unwrap_or(0);
+    let widest = rows
+        .iter()
+        .filter(|row| row.kind != RowKind::Path)
+        .map(|row| row.boxes.len())
+        .max()
+        .unwrap_or(0);
     let limit = widest.max(ROW_LIMIT);
     let only: Vec<usize> = (0..level.items.len())
         .filter(|&at| !level.items[at].now)
@@ -189,9 +203,10 @@ pub(super) fn add_change_only(level: &Level, rows: &mut Vec<Row>) -> Vec<usize> 
                 .min(boxes.len());
             rows[last].boxes.extend(boxes.drain(..room));
         }
+        let first = usize::from(rows.first().is_some_and(|row| row.kind == RowKind::Path));
         let at = match (last, kind) {
             (Some(last), _) => last + 1,
-            (None, RowKind::UsesLevel) => 0,
+            (None, RowKind::UsesLevel) => first,
             (None, _) => rows.len(),
         };
         rows.splice(at..at, cut(kind, &boxes, limit));

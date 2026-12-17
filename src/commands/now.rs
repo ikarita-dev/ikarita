@@ -73,7 +73,8 @@ impl<'a> Now<'a> {
         if let (Some(message), Some(commit)) = (&failure, &point.commit) {
             run.output.warning(compared_map_failed(commit, message));
         }
-        let views = Views::of(&now, before.as_ref());
+        let repository = repository_name(history.common());
+        let views = Views::of(&now, before.as_ref(), &repository);
         // The position, step 4: before the page and before any request.
         position.check(|name| views.knows(&now.map, name))?;
         let uncommitted = !status.is_empty();
@@ -89,7 +90,7 @@ impl<'a> Now<'a> {
             None => point.words(uncommitted),
         };
         Ok(Now {
-            repository: repository_name(history.common()),
+            repository,
             commit,
             uncommitted,
             start: position.canonical(views.home_open.as_ref().map(|name| name.as_str())),

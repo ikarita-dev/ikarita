@@ -29,7 +29,7 @@ fn the_lines_of_the_data_and_of_the_places_of_each_level_have_one_order() {
         let now = map(name);
         let before = map(&format!("{name}-before"));
         for compared in [None, Some(&before)] {
-            let views = Views::of(&now, compared);
+            let views = Views::of(&now, compared, name);
             assert_eq!(views.levels.len(), views.places.len(), "{name}");
             let mut removed = 0;
             for (level, placed) in views.levels.iter().zip(&views.places) {

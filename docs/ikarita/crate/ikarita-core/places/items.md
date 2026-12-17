@@ -24,8 +24,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/places/items.rs:7`](../../../../../crates/core/src/places/items.rs#L7)
-- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/places/items.rs:10`](../../../../../crates/core/src/places/items.rs#L10)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/places/items.rs:7`](../../../../../crates/core/src/places/items.rs#L7)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/places/items.rs:13`](../../../../../crates/core/src/places/items.rs#L13)
 
 ## Used by
 

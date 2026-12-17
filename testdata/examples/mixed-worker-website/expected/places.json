@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 306,
-      "rowCount": 2,
-      "frame": null,
-      "openPart": null,
+      "width": 430,
+      "height": 506,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 370,
+        "height": 370,
+        "heightNow": 370
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "mixed-worker-website · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website",
+          "x": 125,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        }
+      ],
+      "contains": "M215 64C215 95 162 95 162 126L162 142L162 148",
       "boxes": [
         {
           "part": "crate:shop-worker",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 113,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 30,
-          "y": 180,
+          "row": 3,
+          "x": 113,
+          "y": 380,
           "width": 204,
           "height": 96
         }
@@ -36,10 +59,10 @@
           "from": "crate:shop-worker",
           "to": "js-app:web",
           "removed": false,
-          "path": "M132 126L132 173",
+          "path": "M215 326L215 373",
           "arrow": {
-            "x": 132,
-            "y": 180,
+            "x": 215,
+            "y": 380,
             "direction": "down"
           }
         }
@@ -47,32 +70,51 @@
     },
     {
       "open": "js-app:web",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 445,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 384.4,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "js-app:web",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 250.4,
+        "height": 28,
+        "text": "Vite website shop-web · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website",
+          "x": 72,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "js-app:web",
+          "text": "shop-web",
+          "x": 286,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        }
+      ],
+      "contains": "M329.2 64C329.2 95 169.2 95 169.2 126L169.2 142L169.2 148",
       "boxes": [
         {
           "part": "js-folder:web/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 120.2,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -81,32 +123,59 @@
     },
     {
       "open": "js-folder:web/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 467,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 80.6,
+        "y": 134,
+        "width": 305.2,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "js-folder:web/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 94.6,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-worker-website",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "js-app:web",
+          "text": "shop-web",
+          "x": 244,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:web/src",
+          "text": "src",
+          "x": 364.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M400.4 64C400.4 95 180.2 95 180.2 126L180.2 142L180.2 148",
       "boxes": [
         {
           "part": "js-file:web/src/main.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 131.2,
+          "y": 230,
           "width": 204,
           "height": 96
         }

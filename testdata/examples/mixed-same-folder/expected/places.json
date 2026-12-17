@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 502,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 582,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "mixed-same-folder · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-same-folder",
+          "x": 212.7,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
           "part": "crate:shop",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -35,32 +58,51 @@
     },
     {
       "open": "js-app:.",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 416,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 355.6,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "js-app:.",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "website shop-page · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-same-folder",
+          "x": 65.4,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "shop-page",
+          "x": 256,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        }
+      ],
+      "contains": "M303.1 64C303.1 95 154.8 95 154.8 126L154.8 142L154.8 148",
       "boxes": [
         {
           "part": "js-folder:src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 105.8,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -69,32 +111,59 @@
     },
     {
       "open": "js-folder:src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 451,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 72.8,
+        "y": 134,
+        "width": 305.2,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "js-folder:src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 86.8,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-same-folder",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "shop-page",
+          "x": 220.6,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 348.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M384.8 64C384.8 95 172.4 95 172.4 126L172.4 142L172.4 148",
       "boxes": [
         {
           "part": "js-file:src/main.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 123.4,
+          "y": 230,
           "width": 204,
           "height": 96
         }

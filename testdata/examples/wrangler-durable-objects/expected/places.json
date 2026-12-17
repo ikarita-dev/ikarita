@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 978,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 1058,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 264.8,
+        "height": 28,
+        "text": "wrangler-durable-objects · 4 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "wrangler-durable-objects",
+          "x": 423.4,
+          "y": 30,
+          "width": 211.2,
+          "height": 34
+        }
+      ],
+      "contains": "M529 64C529 95 176.4 95 176.4 126L176.4 142L176.4 148",
       "boxes": [
         {
           "part": "durable-object:Cart@workers/admin",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -35,9 +58,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 506,
-          "y": 30,
+          "row": 2,
+          "x": 546,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -46,9 +69,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 744,
-          "y": 30,
+          "row": 2,
+          "x": 784,
+          "y": 230,
           "width": 204,
           "height": 96
         }

@@ -5,7 +5,7 @@
 
 const SMALLEST = 0.25;
 const LARGEST = 3;
-const LARGEST_FIT = 1.2;
+const LARGEST_FIT = 1.5;
 
 // `room` gives the room of the small card at the right of the stage, or
 // 0 with no small card.
@@ -43,14 +43,14 @@ function makeCamera(stage, svg, percent, room) {
     if (cw === 0 || ch === 0 || W === 0 || H === 0) return;
     // The line of facts lies over the bottom of the stage.
     const facts = stage.querySelector('.facts');
-    const ah = ch - 26 - (facts ? facts.offsetHeight : 0) - 8;
+    const ah = ch - (facts ? facts.offsetHeight : 0) - 8;
     const c = room();
     const free = cw - c;
     const fitOf = (a) => Math.min(a / W, ah / H, LARGEST_FIT);
     const k = Math.max(fitOf(free - 16), 0.01);
     camera.k = k;
     camera.x = (W - free / k) / 2;
-    camera.y = -26 / k - Math.max(0, ah / k - H) * 0.35;
+    camera.y = -Math.max(0, ah / k - H) * 0.35;
     fitted = true;
     apply();
     if (after) after();
@@ -179,7 +179,7 @@ function followDrag(svg, camera, onClick) {
   const framed = inFrame();
   let press = null;
   svg.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0 || event.target.closest('.box')) return;
+    if (event.button !== 0 || event.target.closest('.box, .crumb')) return;
     const still = framed && event.pointerType === 'touch';
     press = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastY: event.clientY, moved: false, still };
     if (still) return;

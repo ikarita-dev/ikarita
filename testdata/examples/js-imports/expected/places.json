@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 351,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 290.8,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 156.8,
+        "height": 28,
+        "text": "js-imports · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-imports",
+          "x": 124.4,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        }
+      ],
+      "contains": "M175.4 64C175.4 95 122.4 95 122.4 126L122.4 142L122.4 148",
       "boxes": [
         {
           "part": "js-app:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 73.4,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -24,32 +47,51 @@
     },
     {
       "open": "js-app:.",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 438,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 377.2,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "js-app:.",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "Node.js program shop · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-imports",
+          "x": 114.6,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "shop",
+          "x": 250.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M286.6 64C286.6 95 165.6 95 165.6 126L165.6 142L165.6 148",
       "boxes": [
         {
           "part": "js-folder:src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 116.6,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -59,31 +101,58 @@
     {
       "open": "js-folder:src",
       "width": 1534,
-      "height": 456,
-      "rowCount": 3,
+      "height": 506,
+      "rowCount": 4,
       "frame": {
         "x": 30,
-        "y": 16,
+        "y": 134,
         "width": 1474,
-        "height": 438,
-        "heightNow": 438
+        "height": 370,
+        "heightNow": 370
       },
-      "openPart": {
-        "part": "js-folder:src",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 7 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-imports",
+          "x": 610,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "shop",
+          "x": 746,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 852,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M888 64C888 95 129.6 95 129.6 126L129.6 142L129.6 148",
       "boxes": [
         {
           "part": "js-file:src/a.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 665,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -92,9 +161,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 70,
-          "y": 330,
+          "y": 380,
           "width": 204,
           "height": 96
         },
@@ -103,9 +172,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 308,
-          "y": 330,
+          "y": 380,
           "width": 204,
           "height": 96
         },
@@ -114,9 +183,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 546,
-          "y": 330,
+          "y": 380,
           "width": 204,
           "height": 96
         },
@@ -125,9 +194,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 784,
-          "y": 330,
+          "y": 380,
           "width": 204,
           "height": 96
         },
@@ -136,9 +205,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 1022,
-          "y": 330,
+          "y": 380,
           "width": 204,
           "height": 96
         },
@@ -147,9 +216,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 1260,
-          "y": 330,
+          "y": 380,
           "width": 204,
           "height": 96
         }
@@ -159,10 +228,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-file:src/b.ts",
           "removed": false,
-          "path": "M700.6 276C700.6 299.5 133.2 299.5 133.2 323",
+          "path": "M700.6 326C700.6 349.5 133.2 349.5 133.2 373",
           "arrow": {
             "x": 133.2,
-            "y": 330,
+            "y": 380,
             "direction": "down"
           }
         },
@@ -170,10 +239,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-file:src/d.tsx",
           "removed": false,
-          "path": "M744.9 276C744.9 299.5 410 299.5 410 323",
+          "path": "M744.9 326C744.9 349.5 410 349.5 410 373",
           "arrow": {
             "x": 410,
-            "y": 330,
+            "y": 380,
             "direction": "down"
           }
         },
@@ -181,10 +250,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-file:src/e.ts",
           "removed": false,
-          "path": "M767 276C767 299.5 648 299.5 648 323",
+          "path": "M767 326C767 349.5 648 349.5 648 373",
           "arrow": {
             "x": 648,
-            "y": 330,
+            "y": 380,
             "direction": "down"
           }
         },
@@ -192,10 +261,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-file:src/f.cjs",
           "removed": false,
-          "path": "M789.1 276C789.1 299.5 886 299.5 886 323",
+          "path": "M789.1 326C789.1 349.5 886 349.5 886 373",
           "arrow": {
             "x": 886,
-            "y": 330,
+            "y": 380,
             "direction": "down"
           }
         },
@@ -203,10 +272,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-file:src/g.ts",
           "removed": false,
-          "path": "M811.3 276C811.3 299.5 1124 299.5 1124 323",
+          "path": "M811.3 326C811.3 349.5 1124 349.5 1124 373",
           "arrow": {
             "x": 1124,
-            "y": 330,
+            "y": 380,
             "direction": "down"
           }
         },
@@ -214,10 +283,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-folder:src/c",
           "removed": false,
-          "path": "M833.4 276C833.4 299.5 1362 299.5 1362 323",
+          "path": "M833.4 326C833.4 349.5 1362 349.5 1362 373",
           "arrow": {
             "x": 1362,
-            "y": 330,
+            "y": 380,
             "direction": "down"
           }
         },
@@ -225,10 +294,10 @@
           "from": "js-file:src/b.ts",
           "to": "js-file:src/a.ts",
           "removed": false,
-          "path": "M722.7 283C722.7 306.5 210.8 306.5 210.8 330",
+          "path": "M722.7 333C722.7 356.5 210.8 356.5 210.8 380",
           "arrow": {
             "x": 722.7,
-            "y": 276,
+            "y": 326,
             "direction": "up"
           }
         }
@@ -236,32 +305,67 @@
     },
     {
       "open": "js-folder:src/c",
-      "width": 398,
-      "height": 444,
-      "rowCount": 3,
+      "width": 480,
+      "height": 464,
+      "rowCount": 4,
       "frame": {
-        "x": 30,
-        "y": 154,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 94.6,
+        "y": 242,
+        "width": 290.8,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "js-folder:src/c",
-        "x": 44,
-        "y": 168,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 108.6,
+        "y": 256,
+        "width": 156.8,
+        "height": 28,
+        "text": "folder c · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-imports",
+          "x": 30,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "shop",
+          "x": 166,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 272,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/c",
+          "text": "c",
+          "x": 378,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M414 64C414 87 343 87 343 110L343 180C343 207 187 207 187 234L187 250L187 256",
       "boxes": [
         {
           "part": "js-file:src/a.ts",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 113,
-          "y": 30,
+          "row": 1,
+          "x": 154,
+          "y": 118,
           "width": 172,
           "height": 54
         },
@@ -270,9 +374,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 97,
-          "y": 318,
+          "row": 3,
+          "x": 138,
+          "y": 338,
           "width": 204,
           "height": 96
         }
@@ -282,10 +386,10 @@
           "from": "js-file:src/a.ts",
           "to": "js-file:src/c/index.ts",
           "removed": false,
-          "path": "M199 84C199 115 265 115 265 146L265 162L265 160L265 272C265 291.5 199 291.5 199 311",
+          "path": "M240 172C240 203 282.4 203 282.4 234L282.4 250L282.4 248L282.4 292C282.4 311.5 240 311.5 240 331",
           "arrow": {
-            "x": 199,
-            "y": 318,
+            "x": 240,
+            "y": 338,
             "direction": "down"
           }
         }

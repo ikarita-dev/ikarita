@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 502,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 582,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "js-worker-no-package · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-worker-no-package",
+          "x": 201,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 162 95 162 126L162 142L162 148",
       "boxes": [
         {
           "part": "js-app:page",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -35,32 +58,51 @@
     },
     {
       "open": "js-app:page",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 380,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 319.6,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "js-app:page",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "website page · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-worker-no-package",
+          "x": 46.8,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "js-app:page",
+          "text": "page",
+          "x": 260.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M296.8 64C296.8 95 136.8 95 136.8 126L136.8 142L136.8 148",
       "boxes": [
         {
           "part": "js-folder:page/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 87.8,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -69,32 +111,51 @@
     },
     {
       "open": "js-app:workers/mail",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 430,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 370,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "js-app:workers/mail",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "Worker workers/mail · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-worker-no-package",
+          "x": 49.2,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "js-app:workers/mail",
+          "text": "workers/mail",
+          "x": 263.2,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        }
+      ],
+      "contains": "M322 64C322 95 162 95 162 126L162 142L162 148",
       "boxes": [
         {
           "part": "js-folder:workers/mail/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 113,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -103,32 +164,59 @@
     },
     {
       "open": "js-folder:page/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 452,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 73.4,
+        "y": 134,
+        "width": 305.2,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "js-folder:page/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 87.4,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-worker-no-package",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "js-app:page",
+          "text": "page",
+          "x": 244,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:page/src",
+          "text": "src",
+          "x": 350,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M386 64C386 95 173 95 173 126L173 142L173 148",
       "boxes": [
         {
           "part": "js-file:page/src/list.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 124,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -137,32 +225,59 @@
     },
     {
       "open": "js-folder:workers/mail/src",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 498,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 96.2,
+        "y": 134,
+        "width": 305.2,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "js-folder:workers/mail/src",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 110.2,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "js-worker-no-package",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "js-app:workers/mail",
+          "text": "workers/mail",
+          "x": 244,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-folder:workers/mail/src",
+          "text": "src",
+          "x": 395.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M431.6 64C431.6 95 195.8 95 195.8 126L195.8 142L195.8 148",
       "boxes": [
         {
           "part": "js-file:workers/mail/src/index.mjs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 146.8,
+          "y": 230,
           "width": 204,
           "height": 96
         }

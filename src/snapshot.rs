@@ -14,9 +14,9 @@ use crate::levels_json::LevelData;
 use crate::places_json::SnapshotPlaces;
 use crate::snapshot_map::MapData;
 
-/// The version of the snapshot document (14a): 3 since format 2 of the map
-/// data (D214).
-pub const SNAPSHOT: u32 = 3;
+/// The version of the snapshot document (14a): 4 since the path row, the
+/// head and the folders of 0.1.0-alpha.6 (20a, D251).
+pub const SNAPSHOT: u32 = 4;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -67,12 +67,16 @@ pub struct Views {
 
 impl Views {
     /// The views of the map of now, with the map of the compared point
-    /// when there is one and it could be made.
+    /// when there is one and it could be made. `repository` is the name of
+    /// the repository, the first box of the path row (20b).
     #[must_use]
-    pub fn of(now: &CoreMap, before: Option<&CoreMap>) -> Views {
+    pub fn of(now: &CoreMap, before: Option<&CoreMap>, repository: &str) -> Views {
         let mut all = levels(&now.map, before.map(|before| &before.map));
         all.sort_by(|a, b| a.open.cmp(&b.open));
-        let placed = all.iter().map(|level| places(&level.picture())).collect();
+        let placed = all
+            .iter()
+            .map(|level| places(&level.page_picture(&now.map, repository)))
+            .collect();
         Views {
             change: before.map(|before| change(now, before)),
             levels: all,

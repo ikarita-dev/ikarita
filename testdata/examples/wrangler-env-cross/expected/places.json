@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 740,
-      "height": 306,
-      "rowCount": 2,
-      "frame": null,
-      "openPart": null,
+      "width": 820,
+      "height": 506,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 370,
+        "heightNow": 370
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "wrangler-env-cross · 4 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "wrangler-env-cross",
+          "x": 327.8,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 154.8 95 154.8 126L154.8 142L154.8 148",
       "boxes": [
         {
           "part": "crate:worker-a",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 30,
-          "y": 180,
+          "row": 3,
+          "x": 70,
+          "y": 380,
           "width": 204,
           "height": 96
         },
@@ -35,9 +58,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 268,
-          "y": 180,
+          "row": 3,
+          "x": 308,
+          "y": 380,
           "width": 204,
           "height": 96
         },
@@ -46,9 +69,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 506,
-          "y": 180,
+          "row": 3,
+          "x": 546,
+          "y": 380,
           "width": 204,
           "height": 96
         }
@@ -58,10 +81,10 @@
           "from": "crate:worker-a",
           "to": "d1:db-a",
           "removed": false,
-          "path": "M318.3 126C318.3 149.5 132 149.5 132 173",
+          "path": "M358.3 326C358.3 349.5 172 349.5 172 373",
           "arrow": {
-            "x": 132,
-            "y": 180,
+            "x": 172,
+            "y": 380,
             "direction": "down"
           }
         },
@@ -69,10 +92,10 @@
           "from": "crate:worker-a",
           "to": "d1:db-b",
           "removed": false,
-          "path": "M370 126L370 173",
+          "path": "M410 326L410 373",
           "arrow": {
-            "x": 370,
-            "y": 180,
+            "x": 410,
+            "y": 380,
             "direction": "down"
           }
         },
@@ -80,10 +103,10 @@
           "from": "crate:worker-a",
           "to": "queue:events",
           "removed": false,
-          "path": "M421.7 126C421.7 149.5 608 149.5 608 173",
+          "path": "M461.7 326C461.7 349.5 648 349.5 648 373",
           "arrow": {
-            "x": 608,
-            "y": 180,
+            "x": 648,
+            "y": 380,
             "direction": "down"
           }
         }

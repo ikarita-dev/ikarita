@@ -2,42 +2,54 @@
   "now": [
     {
       "open": null,
-      "width": 740,
-      "height": 306,
-      "rowCount": 2,
-      "frame": null,
-      "openPart": null,
+      "width": 582,
+      "height": 506,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 370,
+        "heightNow": 370
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 164,
+        "height": 28,
+        "text": "go-imports · 3 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-imports",
+          "x": 240,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 126 95 126 126L126 142L126 148",
       "boxes": [
+        {
+          "part": "dir:dup",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 230,
+          "width": 204,
+          "height": 96
+        },
         {
           "part": "go-module:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "go-module:dup/a",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "go-module:dup/b",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 506,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -46,9 +58,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 268,
-          "y": 180,
+          "row": 3,
+          "x": 189,
+          "y": 380,
           "width": 204,
           "height": 96
         }
@@ -58,43 +70,126 @@
           "from": "go-module:.",
           "to": "go-module:tools/feed",
           "removed": false,
-          "path": "M132 126C132 149.5 370 149.5 370 173",
+          "path": "M410 326C410 349.5 291 349.5 291 373",
           "arrow": {
-            "x": 370,
-            "y": 180,
+            "x": 291,
+            "y": 380,
             "direction": "down"
           }
         }
       ]
     },
     {
-      "open": "go-module:.",
-      "width": 1058,
-      "height": 608,
-      "rowCount": 4,
+      "open": "dir:dup",
+      "width": 582,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 998,
-        "height": 438,
-        "heightNow": 438
+        "y": 134,
+        "width": 522,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "go-module:.",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 128,
+        "height": 28,
+        "text": "dup/ · 2 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "go-imports",
+          "x": 187,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "dir:dup",
+          "text": "dup",
+          "x": 323,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M359 64C359 95 108 95 108 126L108 142L108 148",
+      "boxes": [
+        {
+          "part": "go-module:dup/a",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 230,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-module:dup/b",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 230,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "go-module:.",
+      "width": 1058,
+      "height": 658,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 370,
+        "heightNow": 370
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 300.8,
+        "height": 28,
+        "text": "Go module example.com/market · 6 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-imports",
+          "x": 378.8,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "example.com/market",
+          "x": 514.8,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        }
+      ],
+      "contains": "M597 64C597 95 194.4 95 194.4 126L194.4 142L194.4 148",
       "boxes": [
         {
           "part": "go-package:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -103,9 +198,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 546,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -114,9 +209,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 70,
-          "y": 330,
+          "y": 380,
           "width": 204,
           "height": 96
         },
@@ -125,9 +220,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 308,
-          "y": 330,
+          "y": 380,
           "width": 204,
           "height": 96
         },
@@ -136,9 +231,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 546,
-          "y": 330,
+          "y": 380,
           "width": 204,
           "height": 96
         },
@@ -147,9 +242,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 784,
-          "y": 330,
+          "y": 380,
           "width": 204,
           "height": 96
         },
@@ -158,9 +253,9 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
+          "row": 4,
           "x": 443,
-          "y": 524,
+          "y": 574,
           "width": 172,
           "height": 54
         }
@@ -170,10 +265,10 @@
           "from": "go-package:.",
           "to": "go-module:tools/feed",
           "removed": false,
-          "path": "M448.8 276C448.8 299 529 299 529 322L529 434L529 446L529 462L529 517",
+          "path": "M448.8 326C448.8 349 529 349 529 372L529 484L529 496L529 512L529 567",
           "arrow": {
             "x": 529,
-            "y": 524,
+            "y": 574,
             "direction": "down"
           }
         },
@@ -181,10 +276,10 @@
           "from": "go-package:.",
           "to": "go-package:orders",
           "removed": false,
-          "path": "M371.2 276C371.2 299.5 120.3 299.5 120.3 323",
+          "path": "M371.2 326C371.2 349.5 120.3 349.5 120.3 373",
           "arrow": {
             "x": 120.3,
-            "y": 330,
+            "y": 380,
             "direction": "down"
           }
         },
@@ -192,10 +287,10 @@
           "from": "go-package:orders",
           "to": "go-package:ledger",
           "removed": false,
-          "path": "M274 378L301 378",
+          "path": "M274 428L301 428",
           "arrow": {
             "x": 308,
-            "y": 378,
+            "y": 428,
             "direction": "right"
           }
         },
@@ -203,10 +298,10 @@
           "from": "go-package:orders",
           "to": "go-package:queue",
           "removed": false,
-          "path": "M172 330C172 304 648 297 648 323",
+          "path": "M172 380C172 354 648 347 648 373",
           "arrow": {
             "x": 648,
-            "y": 330,
+            "y": 380,
             "direction": "down"
           }
         },
@@ -214,10 +309,10 @@
           "from": "go-package:orders",
           "to": "go-package:units",
           "removed": false,
-          "path": "M223.7 330C223.7 298 886 291 886 323",
+          "path": "M223.7 380C223.7 348 886 341 886 373",
           "arrow": {
             "x": 886,
-            "y": 330,
+            "y": 380,
             "direction": "down"
           }
         }
@@ -225,32 +320,59 @@
     },
     {
       "open": "go-module:dup/a",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 402,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 341.2,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "go-module:dup/a",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "Go module dup/a · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "go-imports",
+          "x": 43.6,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "dir:dup",
+          "text": "dup",
+          "x": 179.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "go-module:dup/a",
+          "text": "dup/a",
+          "x": 285.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M321.6 64C321.6 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
         {
           "part": "go-package:dup/a",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 98.6,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -259,32 +381,59 @@
     },
     {
       "open": "go-module:dup/b",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 402,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 341.2,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "go-module:dup/b",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "Go module dup/b · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "go-imports",
+          "x": 43.6,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "dir:dup",
+          "text": "dup",
+          "x": 179.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "go-module:dup/b",
+          "text": "dup/b",
+          "x": 285.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M321.6 64C321.6 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
         {
           "part": "go-package:dup/b",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 98.6,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -293,32 +442,51 @@
     },
     {
       "open": "go-module:tools/feed",
-      "width": 398,
-      "height": 444,
-      "rowCount": 3,
+      "width": 438,
+      "height": 464,
+      "rowCount": 4,
       "frame": {
         "x": 30,
-        "y": 154,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 242,
+        "width": 377.2,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "go-module:tools/feed",
+      "head": {
         "x": 44,
-        "y": 168,
-        "width": 204,
-        "height": 96
+        "y": 256,
+        "width": 243.2,
+        "height": 28,
+        "text": "Go module tools/feed · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "go-imports",
+          "x": 99.6,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "go-module:tools/feed",
+          "text": "tools/feed",
+          "x": 235.6,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        }
+      ],
+      "contains": "M286.6 64C286.6 87 321.6 87 321.6 110L321.6 180C321.6 207 165.6 207 165.6 234L165.6 250L165.6 256",
       "boxes": [
         {
           "part": "go-module:.",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 113,
-          "y": 30,
+          "row": 1,
+          "x": 132.6,
+          "y": 118,
           "width": 172,
           "height": 54
         },
@@ -327,9 +495,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 97,
-          "y": 318,
+          "row": 3,
+          "x": 116.6,
+          "y": 338,
           "width": 204,
           "height": 96
         }
@@ -339,10 +507,10 @@
           "from": "go-module:.",
           "to": "go-package:tools/feed/prices",
           "removed": false,
-          "path": "M199 84C199 115 265 115 265 146L265 162L265 160L265 272C265 291.5 199 291.5 199 311",
+          "path": "M218.6 172C218.6 203 304.2 203 304.2 234L304.2 250L304.2 248L304.2 292C304.2 311.5 218.6 311.5 218.6 331",
           "arrow": {
-            "x": 199,
-            "y": 318,
+            "x": 218.6,
+            "y": 338,
             "direction": "down"
           }
         }

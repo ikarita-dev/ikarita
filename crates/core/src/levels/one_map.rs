@@ -175,11 +175,20 @@ pub(crate) fn level(
                 .or_insert(line);
         }
     }
+    let path = now_open
+        .map(|at| {
+            index.chains[at]
+                .iter()
+                .map(|&node| index.name(node).clone())
+                .collect()
+        })
+        .unwrap_or_default();
     Level {
         open,
         parts,
         boxes: all_boxes.into_values().collect(),
         lines: all_lines.into_values().collect(),
         facts,
+        path,
     }
 }

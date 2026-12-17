@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 740,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 820,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 250.4,
+        "height": 28,
+        "text": "rust-same-package-name · 3 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-same-package-name",
+          "x": 312.2,
+          "y": 30,
+          "width": 195.6,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 169.2 95 169.2 126L169.2 142L169.2 148",
       "boxes": [
         {
           "part": "crate:shop-core",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -35,9 +58,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 506,
-          "y": 30,
+          "row": 2,
+          "x": 546,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -46,32 +69,51 @@
     },
     {
       "open": "crate:xtask@tools/release",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 373,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 312.4,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "crate:xtask@tools/release",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "crate xtask · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-same-package-name",
+          "x": 35.4,
+          "y": 30,
+          "width": 195.6,
+          "height": 34
+        },
+        {
+          "name": "crate:xtask@tools/release",
+          "text": "xtask",
+          "x": 265,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M301 64C301 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
         {
           "part": "module:xtask@tools/release::cli",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 84.2,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -80,32 +122,51 @@
     },
     {
       "open": "crate:xtask@xtask",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 373,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 312.4,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "crate:xtask@xtask",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "crate xtask · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-same-package-name",
+          "x": 35.4,
+          "y": 30,
+          "width": 195.6,
+          "height": 34
+        },
+        {
+          "name": "crate:xtask@xtask",
+          "text": "xtask",
+          "x": 265,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M301 64C301 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
         {
           "part": "module:xtask@xtask::lint",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 84.2,
+          "y": 230,
           "width": 204,
           "height": 96
         }

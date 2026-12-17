@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 502,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 582,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 272,
+        "height": 28,
+        "text": "rust-pattern-clap-command · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-pattern-clap-command",
+          "x": 181.5,
+          "y": 30,
+          "width": 219,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 180 95 180 126L180 142L180 148",
       "boxes": [
         {
           "part": "crate:jobs-admin",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -35,32 +58,51 @@
     },
     {
       "open": "crate:jobs-admin",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 415,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 33.3,
+        "y": 134,
+        "width": 348.4,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "crate:jobs-admin",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 47.3,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "crate jobs-admin · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-pattern-clap-command",
+          "x": 30,
+          "y": 30,
+          "width": 219,
+          "height": 34
+        },
+        {
+          "name": "crate:jobs-admin",
+          "text": "jobs-admin",
+          "x": 283,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        }
+      ],
+      "contains": "M334 64C334 95 154.5 95 154.5 126L154.5 142L154.5 148",
       "boxes": [
         {
           "part": "module:jobs-admin::commands",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 105.5,
+          "y": 230,
           "width": 204,
           "height": 96
         }

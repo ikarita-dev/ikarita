@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 459,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 398.8,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 264.8,
+        "height": 28,
+        "text": "go-pattern-net-http-route · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-pattern-net-http-route",
+          "x": 119.9,
+          "y": 30,
+          "width": 219,
+          "height": 34
+        }
+      ],
+      "contains": "M229.4 64C229.4 95 176.4 95 176.4 126L176.4 142L176.4 148",
       "boxes": [
         {
           "part": "go-module:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 127.4,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -25,31 +48,50 @@
     {
       "open": "go-module:.",
       "width": 582,
-      "height": 306,
-      "rowCount": 2,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
+        "y": 134,
         "width": 522,
-        "height": 288,
-        "heightNow": 288
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "go-module:.",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "Go module example.com/netroutes · 2 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "go-pattern-net-http-route",
+          "x": 70.6,
+          "y": 30,
+          "width": 219,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "example.com/netroutes",
+          "x": 323.6,
+          "y": 30,
+          "width": 187.8,
+          "height": 34
+        }
+      ],
+      "contains": "M417.5 64C417.5 95 198 95 198 126L198 142L198 148",
       "boxes": [
         {
           "part": "go-package:admin",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -58,9 +100,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         }

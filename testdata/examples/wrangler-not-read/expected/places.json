@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 402,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 341.2,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "wrangler-not-read · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "wrangler-not-read",
+          "x": 122.3,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        }
+      ],
+      "contains": "M200.6 64C200.6 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
         {
           "part": "queue:letters",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 98.6,
+          "y": 230,
           "width": 204,
           "height": 96
         }

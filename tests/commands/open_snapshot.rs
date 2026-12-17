@@ -75,7 +75,7 @@ fn the_snapshot_follows_14a() {
             "codeLinks"
         ]
     );
-    assert_eq!(snapshot["snapshot"], 3);
+    assert_eq!(snapshot["snapshot"], 4);
     assert_eq!(snapshot["start"], "open=crate:shop-api");
     assert_eq!(snapshot["uncommitted"], true);
     // 12e, step 5: only the changed file that the map names; the new file
@@ -208,7 +208,9 @@ fn the_snapshot_holds_no_key_that_the_page_never_reads() {
         let places = &level["places"];
         assert_eq!(
             keys(places),
-            sorted(&["width", "height", "frame", "openPart", "boxes", "lines"])
+            sorted(&[
+                "width", "height", "frame", "head", "path", "contains", "boxes", "lines"
+            ])
         );
         for item in places["boxes"].as_array().expect("the boxes") {
             assert!(item.get("row").is_none());

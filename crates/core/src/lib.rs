@@ -35,9 +35,9 @@ pub use change::{
 pub use content::{FileHash, PartContent};
 pub use error::CoreError;
 pub use levels::{
-    Band, FOLDER_PREFIX, Folder, Folders, Level, LevelFacts, LevelLine, LevelPicture, PictureBox,
-    PictureLine, RelationKey, folder_name, folders, home_open, is_folder, levels, page_levels,
-    part_folder,
+    Band, FOLDER_PREFIX, Folder, Folders, Level, LevelFacts, LevelLine, LevelPicture, PathBox,
+    PictureBox, PictureLine, RelationKey, folder_name, folders, home_open, is_folder, levels,
+    page_levels, part_folder,
 };
 pub use neighbours::{Neighbour, Neighbours, neighbours};
 pub use not_looked_for::{GENERAL as GENERAL_NOT_LOOKED_FOR, not_looked_for_texts};
@@ -47,7 +47,8 @@ pub use pages::{MapFile, PAGE_FORMAT, map_files, map_folder, page_paths, part_su
 #[cfg(any(test, feature = "reference"))]
 pub use places::checks as places_checks;
 pub use places::{
-    Arrow, BoxPlace, Decimal, Direction, FramePlace, LevelPlaces, LinePlace, OpenPlace, places,
+    Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace, OpenPlace,
+    PathPlace, places,
 };
 pub use run::{ReaderFacts, run_readers};
 pub use source::{DiskFiles, FileBytes};

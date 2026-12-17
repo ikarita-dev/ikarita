@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 452,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 391.6,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 257.6,
+        "height": 28,
+        "text": "go-pattern-cobra-command · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-pattern-cobra-command",
+          "x": 120.2,
+          "y": 30,
+          "width": 211.2,
+          "height": 34
+        }
+      ],
+      "contains": "M225.8 64C225.8 95 172.8 95 172.8 126L172.8 142L172.8 148",
       "boxes": [
         {
           "part": "go-module:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 123.8,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -25,31 +48,50 @@
     {
       "open": "go-module:.",
       "width": 582,
-      "height": 456,
-      "rowCount": 3,
+      "height": 506,
+      "rowCount": 4,
       "frame": {
         "x": 30,
-        "y": 16,
+        "y": 134,
         "width": 522,
-        "height": 438,
-        "heightNow": 438
+        "height": 370,
+        "heightNow": 370
       },
-      "openPart": {
-        "part": "go-module:.",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "Go module example.com/cobracmds · 3 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "go-pattern-cobra-command",
+          "x": 74.5,
+          "y": 30,
+          "width": 211.2,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "example.com/cobracmds",
+          "x": 319.7,
+          "y": 30,
+          "width": 187.8,
+          "height": 34
+        }
+      ],
+      "contains": "M413.6 64C413.6 95 198 95 198 126L198 142L198 148",
       "boxes": [
         {
           "part": "go-package:cmd/shop",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -58,9 +100,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -69,9 +111,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 189,
-          "y": 330,
+          "y": 380,
           "width": 204,
           "height": 96
         }
@@ -81,10 +123,10 @@
           "from": "go-package:cmd/tools",
           "to": "go-package:internal/report",
           "removed": false,
-          "path": "M410 276C410 299.5 291 299.5 291 323",
+          "path": "M410 326C410 349.5 291 349.5 291 373",
           "arrow": {
             "x": 291,
-            "y": 330,
+            "y": 380,
             "direction": "down"
           }
         }

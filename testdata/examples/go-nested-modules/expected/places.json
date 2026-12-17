@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 502,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 582,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "go-nested-modules · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-nested-modules",
+          "x": 212.7,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
           "part": "go-module:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -35,32 +58,51 @@
     },
     {
       "open": "go-module:.",
-      "width": 398,
-      "height": 456,
-      "rowCount": 3,
+      "width": 495,
+      "height": 506,
+      "rowCount": 4,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 438,
-        "heightNow": 438
+        "y": 134,
+        "width": 434.8,
+        "height": 370,
+        "heightNow": 370
       },
-      "openPart": {
-        "part": "go-module:.",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 300.8,
+        "height": 28,
+        "text": "Go module example.com/garden · 2 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "go-nested-modules",
+          "x": 69.9,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "example.com/garden",
+          "x": 260.5,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        }
+      ],
+      "contains": "M342.7 64C342.7 95 194.4 95 194.4 126L194.4 142L194.4 148",
       "boxes": [
         {
           "part": "go-package:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 145.4,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -69,9 +111,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 97,
-          "y": 330,
+          "row": 3,
+          "x": 145.4,
+          "y": 380,
           "width": 204,
           "height": 96
         }
@@ -81,10 +123,10 @@
           "from": "go-package:.",
           "to": "go-package:internal/soil",
           "removed": false,
-          "path": "M199 276L199 323",
+          "path": "M247.4 326L247.4 373",
           "arrow": {
-            "x": 199,
-            "y": 330,
+            "x": 247.4,
+            "y": 380,
             "direction": "down"
           }
         }
@@ -92,32 +134,51 @@
     },
     {
       "open": "go-module:tools/planner",
-      "width": 398,
-      "height": 456,
-      "rowCount": 3,
+      "width": 459,
+      "height": 506,
+      "rowCount": 4,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 438,
-        "heightNow": 438
+        "y": 134,
+        "width": 398.8,
+        "height": 370,
+        "heightNow": 370
       },
-      "openPart": {
-        "part": "go-module:tools/planner",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 264.8,
+        "height": 28,
+        "text": "Go module tools/planner · 2 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "go-nested-modules",
+          "x": 71.4,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "go-module:tools/planner",
+          "text": "tools/planner",
+          "x": 262,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        }
+      ],
+      "contains": "M324.7 64C324.7 95 176.4 95 176.4 126L176.4 142L176.4 148",
       "boxes": [
         {
           "part": "go-package:tools/planner",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 127.4,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -126,9 +187,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 97,
-          "y": 330,
+          "row": 3,
+          "x": 127.4,
+          "y": 380,
           "width": 204,
           "height": 96
         }
@@ -138,10 +199,10 @@
           "from": "go-package:tools/planner",
           "to": "go-package:tools/planner/layout",
           "removed": false,
-          "path": "M199 276L199 323",
+          "path": "M229.4 326L229.4 373",
           "arrow": {
-            "x": 199,
-            "y": 330,
+            "x": 229.4,
+            "y": 380,
             "direction": "down"
           }
         }

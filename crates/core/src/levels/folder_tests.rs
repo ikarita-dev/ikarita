@@ -158,7 +158,12 @@ fn each_picture_inside_an_app_is_the_same_with_and_without_folders() {
             .iter()
             .find(|level| level.open == alone.open)
             .expect("the level");
-        assert_eq!(alone, other);
+        // The same boxes, lines, parts and counts; only the path has the
+        // folders.
+        assert_eq!(
+            (&alone.boxes, &alone.lines, &alone.parts, alone.facts),
+            (&other.boxes, &other.lines, &other.parts, other.facts)
+        );
     }
 }
 
@@ -193,4 +198,40 @@ fn a_removed_app_is_on_the_picture_of_the_folder_of_now_that_holds_it() {
             .iter()
             .all(|item| item.part.as_str() != "crate:old")
     );
+}
+
+#[test]
+fn the_path_row_and_the_head_of_each_picture() {
+    let map = folder_shop().build();
+    let all = page_levels(&map, None);
+    let texts = |open: Option<&str>| {
+        let picture = level(&all, open).page_picture(&map, "shop");
+        let path: Vec<String> = picture.path.iter().map(|item| item.text.clone()).collect();
+        (path, picture.head.unwrap_or_default())
+    };
+    assert_eq!(
+        texts(None),
+        (vec!["shop".to_owned()], "shop · 4 parts".to_owned())
+    );
+    assert_eq!(
+        texts(Some("dir:crates")),
+        (
+            vec!["shop".to_owned(), "crates".to_owned()],
+            "crates/ · 2 inside".to_owned()
+        )
+    );
+    assert_eq!(
+        texts(Some("crate:api")),
+        (
+            vec!["shop".to_owned(), "crates".to_owned(), "api".to_owned()],
+            "crate api · 1 inside".to_owned()
+        )
+    );
+    let picture = level(&all, Some("crate:api")).page_picture(&map, "shop");
+    let names: Vec<Option<&str>> = picture
+        .path
+        .iter()
+        .map(|item| item.name.as_ref().map(|name| name.as_str()))
+        .collect();
+    assert_eq!(names, [None, Some("dir:crates"), Some("crate:api")]);
 }

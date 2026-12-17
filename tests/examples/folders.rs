@@ -194,7 +194,11 @@ fn each_picture_inside_an_app_of_each_example_is_the_same_with_folders() {
             .filter(|level| level.open.is_some())
         {
             let other = with.iter().find(|level| level.open == alone.open);
-            if other != Some(alone) {
+            let same = other.is_some_and(|other| {
+                (&alone.boxes, &alone.lines, &alone.parts, alone.facts)
+                    == (&other.boxes, &other.lines, &other.parts, other.facts)
+            });
+            if !same {
                 broken.push(format!("{name}: {:?}", alone.open));
             }
         }

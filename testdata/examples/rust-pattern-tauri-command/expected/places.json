@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 466,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 406,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 272,
+        "height": 28,
+        "text": "rust-pattern-tauri-command · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-pattern-tauri-command",
+          "x": 119.6,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        }
+      ],
+      "contains": "M233 64C233 95 180 95 180 126L180 142L180 148",
       "boxes": [
         {
           "part": "crate:orders-desk",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 131,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -24,32 +47,51 @@
     },
     {
       "open": "crate:orders-desk",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 431,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 37.5,
+        "y": 134,
+        "width": 355.6,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "crate:orders-desk",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 51.5,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "crate orders-desk · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-pattern-tauri-command",
+          "x": 30,
+          "y": 30,
+          "width": 226.8,
+          "height": 34
+        },
+        {
+          "name": "crate:orders-desk",
+          "text": "orders-desk",
+          "x": 290.8,
+          "y": 30,
+          "width": 109.8,
+          "height": 34
+        }
+      ],
+      "contains": "M345.7 64C345.7 95 162.3 95 162.3 126L162.3 142L162.3 148",
       "boxes": [
         {
           "part": "module:orders-desk::commands",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 113.3,
+          "y": 230,
           "width": 204,
           "height": 96
         }

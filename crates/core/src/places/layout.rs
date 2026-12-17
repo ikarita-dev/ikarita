@@ -4,7 +4,7 @@
 use super::items::Level;
 use super::rows::{Row, RowKind};
 use super::{
-    FRAME_BOTTOM, FRAME_INSET, FRAME_PAD, GAP_X, GAP_Y, GATE, MARGIN, OPEN_ROW_NEED, SWEEPS, growth,
+    FRAME_BOTTOM, FRAME_INSET, FRAME_PAD, GAP_X, GAP_Y, GATE, MARGIN, SWEEPS, growth, open_row_need,
 };
 use crate::levels::Band;
 
@@ -89,7 +89,10 @@ fn width_of(level: &Level, boxes: &[usize]) -> f64 {
 /// The need of a row (08a, step 1).
 fn need(level: &Level, row: &Row) -> f64 {
     if row.kind == RowKind::Open {
-        return OPEN_ROW_NEED;
+        return row
+            .boxes
+            .first()
+            .map_or(0.0, |&at| open_row_need(level.items[at].width));
     }
     let centred = centred(level, row);
     let mut tail = 0.0;
@@ -123,7 +126,8 @@ fn extra_space(level: &Level, rows: &[Row], all_lines: bool) -> Vec<f64> {
         return extra;
     }
     let lines = level.edges.iter().filter(|edge| all_lines || !edge.removed);
-    let (mut u, mut d) = (0, 0);
+    // The line "contains" crosses the top of the frame too (20b).
+    let (mut u, mut d) = (usize::from(!level.path.is_empty()), 0);
     for edge in lines {
         u += usize::from(level.items[edge.from].band == Band::UsesLevel);
         d += usize::from(level.items[edge.to].band == Band::UsedByLevel);

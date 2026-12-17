@@ -1,5 +1,5 @@
-/* The drawing of a level (12b): the shapes of the boxes, their text, the
-   box of the open part with its frame, and the lines. A size here is a
+/* The drawing of a level (12b, 20b): the shapes of the boxes, their text,
+   the frame with its head, the path row, and the lines. A size here is a
    point of the picture, which the page scales. */
 .box { cursor: pointer; outline: none; }
 .shape { fill: var(--box); stroke: var(--box-line); stroke-width: 1; }
@@ -10,8 +10,18 @@
 .box:hover .shape-extra, .box.lit .shape-extra, .box:focus-visible .shape-extra { stroke: var(--soft); }
 .box.selected .shape, .box.selected .shape-extra { stroke: var(--text); stroke-width: 2.4; }
 .frame { fill: none; stroke: var(--line-bright); stroke-width: 1; pointer-events: none; }
-.box.open-part:hover .frame, .box.open-part.lit .frame, .box.open-part:focus-visible .frame { stroke: var(--soft); }
-.box.open-part.selected .frame { stroke: var(--text); stroke-width: 1.5; }
+.contains { fill: none; stroke: var(--line-bright); stroke-width: 1; pointer-events: none; }
+.frame-head { pointer-events: none; }
+.frame-head .text { display: block; padding: 6px 6px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 600; color: var(--soft); }
+.frame-head .quiet { color: var(--quiet); }
+.path-box .shape { fill: var(--panel); stroke: var(--line-bright); }
+.path-box.open-part .shape { stroke: var(--text); stroke-width: 1.5; }
+.path-box.crumb { cursor: pointer; }
+.path-box.crumb:hover .shape { stroke: var(--soft); }
+.path-box .text { padding: 9px 10px 0; font-size: 12.5px; font-weight: 600; }
+.path-box .l1 { height: 16px; justify-content: center; }
+.path-box .stale-word { display: none; }
+.path-box .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* The text of a box, in a foreignObject of the size of the box. The
    words of a mark are in the text, so inside the box (12c). */

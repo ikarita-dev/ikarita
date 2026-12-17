@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 380,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 319.6,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "places-one-box · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "places-one-box",
+          "x": 123.2,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        }
+      ],
+      "contains": "M189.8 64C189.8 95 136.8 95 136.8 126L136.8 142L136.8 148",
       "boxes": [
         {
           "part": "crate:solo",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 87.8,
+          "y": 230,
           "width": 204,
           "height": 96
         }

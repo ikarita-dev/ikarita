@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 452,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 391.6,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 257.6,
+        "height": 28,
+        "text": "wrangler-file-preference · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "wrangler-file-preference",
+          "x": 120.2,
+          "y": 30,
+          "width": 211.2,
+          "height": 34
+        }
+      ],
+      "contains": "M225.8 64C225.8 95 172.8 95 172.8 126L172.8 142L172.8 148",
       "boxes": [
         {
           "part": "kv:PAGES",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 123.8,
+          "y": 230,
           "width": 204,
           "height": 96
         }

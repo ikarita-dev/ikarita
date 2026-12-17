@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 740,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 820,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 250.4,
+        "height": 28,
+        "text": "wrangler-missing-names · 3 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "wrangler-missing-names",
+          "x": 312.2,
+          "y": 30,
+          "width": 195.6,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 169.2 95 169.2 126L169.2 142L169.2 148",
       "boxes": [
         {
           "part": "d1:DB",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -35,9 +58,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 506,
-          "y": 30,
+          "row": 2,
+          "x": 546,
+          "y": 230,
           "width": 204,
           "height": 96
         }

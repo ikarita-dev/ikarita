@@ -96,6 +96,40 @@ pub(super) fn paths(
         .collect()
 }
 
+/// The path of the line "contains" (20b): from the middle of the bottom of
+/// the last path box to the middle of the top of the head, through its
+/// passes and its gate, with no arrow head.
+pub(super) fn contains_path(level: &Level, placement: &Placement, shape: &Shape) -> String {
+    let Shape::Between {
+        upper,
+        lower,
+        steps,
+        ..
+    } = shape
+    else {
+        return String::new();
+    };
+    let centre = |at: usize| placement.x[at] + level.items[at].width / 2.0;
+    let mut xs: Vec<f64> = steps.iter().map(|step| step.x).collect();
+    let mut after = centre(*lower);
+    for (x, step) in xs.iter_mut().zip(steps).rev() {
+        if step.kind == (StepKind::Gate { top: true }) {
+            *x = after;
+        }
+        after = *x;
+    }
+    let mut points = vec![(
+        centre(*upper),
+        placement.y[*upper] + level.items[*upper].height,
+    )];
+    for (&x, step) in xs.iter().zip(steps) {
+        points.push((x, step.y - GATE));
+        points.push((x, step.y + step.height + GATE));
+    }
+    points.push((centre(*lower), placement.y[*lower]));
+    Path::through(&points)
+}
+
 /// |column of `to` − column of `from`|: the places of the two boxes in
 /// their row, from 0.
 fn columns(rows: &[Row], placement: &Placement, from: usize, to: usize) -> f64 {

@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 344,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 284,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 135.2,
+        "height": 28,
+        "text": "go-tags · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-tags",
+          "x": 132.7,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        }
+      ],
+      "contains": "M172 64C172 95 111.6 95 111.6 126L111.6 142L111.6 148",
       "boxes": [
         {
           "part": "go-module:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -25,31 +48,50 @@
     {
       "open": "go-module:.",
       "width": 1296,
-      "height": 456,
-      "rowCount": 3,
+      "height": 506,
+      "rowCount": 4,
       "frame": {
         "x": 30,
-        "y": 16,
+        "y": 134,
         "width": 1236,
-        "height": 438,
-        "heightNow": 438
+        "height": 370,
+        "heightNow": 370
       },
-      "openPart": {
-        "part": "go-module:.",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 300.8,
+        "height": 28,
+        "text": "Go module example.com/tagged · 6 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "go-tags",
+          "x": 509.5,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "go-module:.",
+          "text": "example.com/tagged",
+          "x": 622.1,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        }
+      ],
+      "contains": "M704.3 64C704.3 95 194.4 95 194.4 126L194.4 142L194.4 148",
       "boxes": [
         {
           "part": "go-package:agents",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -58,9 +100,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -69,9 +111,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 546,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -80,9 +122,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 784,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -91,9 +133,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 1022,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -102,9 +144,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 546,
-          "y": 330,
+          "y": 380,
           "width": 204,
           "height": 96
         }
@@ -114,10 +156,10 @@
           "from": "go-package:web",
           "to": "go-package:helpers",
           "removed": false,
-          "path": "M886 276C886 299.5 648 299.5 648 323",
+          "path": "M886 326C886 349.5 648 349.5 648 373",
           "arrow": {
             "x": 648,
-            "y": 330,
+            "y": 380,
             "direction": "down"
           }
         }

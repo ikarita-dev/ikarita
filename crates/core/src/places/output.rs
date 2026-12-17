@@ -5,10 +5,12 @@ use super::frame::Frame;
 use super::items::Level;
 use super::layout::Placement;
 use super::number::round_up;
-use super::path::paths;
+use super::path::{contains_path, paths};
 use super::routes::Shape;
 use super::rows::Row;
-use super::{BoxPlace, Decimal, FramePlace, LevelPlaces, LinePlace, OpenPlace};
+use super::{
+    BoxPlace, Decimal, FramePlace, HeadPlace, LevelPlaces, LinePlace, OpenPlace, PathPlace,
+};
 
 /// The places of the level from its final places, frame and routes.
 pub(super) fn output(
@@ -17,9 +19,10 @@ pub(super) fn output(
     placement: &Placement,
     frame: Option<&Frame>,
     shapes: &[Shape],
+    contains: Option<&Shape>,
 ) -> LevelPlaces {
     let mut placed: Vec<(usize, usize)> = (0..level.items.len())
-        .filter(|&at| !level.items[at].open)
+        .filter(|&at| !level.items[at].open && !level.items[at].path)
         .filter_map(|at| placement.row_of[at].map(|row| (row, at)))
         .collect();
     placed.sort_by(|(row_a, a), (row_b, b)| {
@@ -57,7 +60,7 @@ pub(super) fn output(
             arrow,
         })
         .collect();
-    let open_part = level.open.map(|at| {
+    let open_place = level.open.map(|at| {
         let item = &level.items[at];
         OpenPlace {
             part: item.part.clone(),
@@ -67,8 +70,37 @@ pub(super) fn output(
             height: Decimal::of(item.height),
         }
     });
+    let open = open_place
+        .as_ref()
+        .map(|open| open.part.clone())
+        .filter(|part| !part.as_str().is_empty());
+    let (open_part, head) = match (&level.head, open_place) {
+        (Some(text), Some(place)) => (
+            None,
+            Some(HeadPlace {
+                x: place.x,
+                y: place.y,
+                width: place.width,
+                height: place.height,
+                text: text.clone(),
+            }),
+        ),
+        (_, place) => (place, None),
+    };
+    let path = level
+        .path
+        .iter()
+        .map(|(at, name, text)| PathPlace {
+            name: name.clone(),
+            text: text.clone(),
+            x: Decimal::of(placement.x[*at]),
+            y: Decimal::of(placement.y[*at]),
+            width: Decimal::of(level.items[*at].width),
+            height: Decimal::of(level.items[*at].height),
+        })
+        .collect();
     LevelPlaces {
-        open: open_part.as_ref().map(|open| open.part.clone()),
+        open,
         width: round_up(placement.width),
         height: round_up(placement.height),
         row_count: rows.len(),
@@ -80,6 +112,9 @@ pub(super) fn output(
             height_now: Decimal::of(frame.height_now),
         }),
         open_part,
+        head,
+        path,
+        contains: contains.map(|shape| contains_path(level, placement, shape)),
         boxes,
         lines,
     }

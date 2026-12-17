@@ -59,13 +59,16 @@ pub(super) enum StepKind {
     Gate { top: bool },
 }
 
-/// The route of each line, in the order of the lines.
+/// The route of each line, in the order of the lines, and the route of
+/// the line "contains" from the last path box down to the head (20b): it
+/// follows the rules of a line between rows, and its passes spread with
+/// the passes of the lines.
 pub(super) fn routes(
     level: &Level,
     rows: &[Row],
     placement: &Placement,
     frame: Option<&Frame>,
-) -> Vec<Shape> {
+) -> (Vec<Shape>, Option<Shape>) {
     let row_of = |at: usize| placement.row_of[at].unwrap_or(0);
     let column = |at: usize| {
         rows[row_of(at)]
@@ -101,8 +104,20 @@ pub(super) fn routes(
             }
         })
         .collect();
+    let contains = match (level.path.last(), level.open) {
+        (Some(&(upper, _, _)), Some(lower)) => Some(Shape::Between {
+            upper,
+            lower,
+            down: true,
+            steps: steps(level, rows, placement, frame, upper, lower),
+        }),
+        _ => None,
+    };
+    let has_contains = contains.is_some();
+    shapes.extend(contains);
     spread(&mut shapes);
-    shapes
+    let contains = if has_contains { shapes.pop() } else { None };
+    (shapes, contains)
 }
 
 /// The passes and the gates of a line from U down to L, in order of y,

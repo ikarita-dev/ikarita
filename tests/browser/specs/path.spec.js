@@ -4,6 +4,7 @@
 
 const { test, expect } = require('@playwright/test');
 const { pages, snapshot, canonical, open, goTo, selectBox, shown } = require('../support/page');
+const { NAME } = require('../support/repo');
 
 const WEB = 'js-app:web';
 const SRC = 'js-folder:web/src';
@@ -101,9 +102,12 @@ test('no text, tip or label of the page has the word "level"', async ({ page }) 
   await expect(page.locator('#note .notice')).not.toContainText('level');
 });
 
-test('the title of the first picture is the name of the repository and its number of parts', async ({ page }) => {
+test('the head of the first picture is the name of the repository and its number of parts, and the path row has the repository (20b)', async ({ page }) => {
   await open(page, pages().jsSteps);
-  await expect(page.locator('#title')).toHaveText('shop· 2 parts');
+  await expect(page.locator('#map .frame-head')).toHaveText('shop · 2 parts');
+  await expect(page.locator('#map .path-box .label')).toHaveText(['shop']);
+  await expect(page.locator('#title')).toHaveCount(0);
+  expect(await page.title()).toBe(`${NAME} — shop`);
   await expect(page.locator('#path')).toHaveText('shop');
   await expect(page.locator('#path .path-root')).toHaveAttribute('title', 'The top of the repository');
 });
@@ -148,4 +152,20 @@ test('a chip shows only an output that the word does not say', async ({ page }) 
   await expect(page.locator('.card .card-kind .chip')).toHaveCount(0);
   await open(page, pages().jsSteps);
   await expect(box(page, 'js-app:money').locator('.l1')).toHaveText('library');
+});
+
+test('a path box above the open part goes to its picture, and the last path box is the open part (20b)', async ({ page }) => {
+  await open(page, pages().shop, 'open=module:shop-api::routes');
+  await expect(page.locator('#map .path-box .label')).toHaveText(['repo', 'shop-api', 'routes']);
+  await expect(page.locator('#map .path-box.open-part')).toHaveAttribute('data-part', 'module:shop-api::routes');
+  await expect(page.locator('#map .path-box.crumb')).toHaveCount(2);
+  await expect(page.locator('#map .frame-head')).toHaveText('module routes · 3 inside');
+  await expect(page.locator('#map path.contains')).toHaveCount(3);
+  expect(await page.title()).toBe(`${NAME} — repo › shop-api › routes`);
+  await page.locator('#map .path-box.crumb').nth(1).click();
+  expect(await shown(page)).toMatchObject({ open: 'crate:shop-api', sel: null });
+  await page.locator('#map .path-box.open-part').click();
+  expect(await shown(page)).toMatchObject({ open: 'crate:shop-api', sel: 'crate:shop-api' });
+  await page.locator('#map .path-box.crumb').first().click();
+  expect(await shown(page)).toMatchObject({ open: null, sel: null });
 });

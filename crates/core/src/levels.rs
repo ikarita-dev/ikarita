@@ -6,6 +6,7 @@ mod folders;
 mod index;
 mod lines;
 mod one_map;
+mod texts;
 
 use std::collections::HashSet;
 
@@ -43,12 +44,26 @@ impl Band {
     }
 }
 
-/// The picture of one level, as the places get it (07b, 08a).
+/// The picture of one level, as the places get it (07b, 08a, 20b).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct LevelPicture {
     pub open: Option<StableName>,
     pub boxes: Vec<PictureBox>,
     pub lines: Vec<PictureLine>,
+    /// The boxes of the path, from the repository to the open part (20b,
+    /// "The path row"); empty for a picture with no path row.
+    pub path: Vec<PathBox>,
+    /// The text of the head of the frame (20b, "The frame and its head");
+    /// `None` for a picture with the box of the open part of 08a.
+    pub head: Option<String>,
+}
+
+/// One box of the path row: the name of a folder or a part, `None` for the
+/// repository, and its text.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PathBox {
+    pub name: Option<StableName>,
+    pub text: String,
 }
 
 /// One box of a picture: `Box` of 07b and 08a.
@@ -113,10 +128,15 @@ pub struct Level {
     /// The lines of the picture, by `from`, then `to`.
     pub lines: Vec<LevelLine>,
     pub facts: LevelFacts,
+    /// The folders and the parts that contain the open part, from the
+    /// highest, then the open part: the path of the picture (20b).
+    pub path: Vec<StableName>,
 }
 
 impl Level {
-    /// The picture of the level that the places get (08a).
+    /// The picture of the level that the places get (08a), with the box
+    /// of the open part and no path row: the form of the committed map
+    /// and of the tests of 08a.
     #[must_use]
     pub fn picture(&self) -> LevelPicture {
         LevelPicture {
@@ -131,6 +151,20 @@ impl Level {
                     removed: line.removed,
                 })
                 .collect(),
+            path: Vec::new(),
+            head: None,
+        }
+    }
+
+    /// The picture of the level on the page (20b): the path row from the
+    /// repository to the open part, and the head of the frame.
+    #[must_use]
+    pub fn page_picture(&self, map: &Map, repository: &str) -> LevelPicture {
+        let texts = texts::PictureTexts { map, repository };
+        LevelPicture {
+            path: texts.path(&self.path),
+            head: Some(texts.head(self)),
+            ..self.picture()
         }
     }
 

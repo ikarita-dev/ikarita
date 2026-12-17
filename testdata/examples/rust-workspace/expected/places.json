@@ -2,53 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 740,
-      "height": 306,
-      "rowCount": 2,
-      "frame": null,
-      "openPart": null,
+      "width": 387,
+      "height": 506,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 326.8,
+        "height": 370,
+        "heightNow": 370
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "rust-workspace · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-workspace",
+          "x": 126.8,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        }
+      ],
+      "contains": "M193.4 64C193.4 95 140.4 95 140.4 126L140.4 142L140.4 148",
       "boxes": [
         {
-          "part": "crate:shop-api",
+          "part": "dir:crates",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 149,
-          "y": 30,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "crate:shop-legacy",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 387,
-          "y": 30,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "crate:shop-core",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 30,
-          "y": 180,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "crate:shop-store",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 268,
-          "y": 180,
+          "row": 2,
+          "x": 91.4,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -57,11 +47,120 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 506,
-          "y": 180,
+          "row": 3,
+          "x": 91.4,
+          "y": 380,
           "width": 204,
           "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:crates",
+          "to": "crate:shop-util",
+          "removed": false,
+          "path": "M193.4 326L193.4 373",
+          "arrow": {
+            "x": 193.4,
+            "y": 380,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "dir:crates",
+      "width": 582,
+      "height": 658,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 370,
+        "heightNow": 370
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 149.6,
+        "height": 28,
+        "text": "crates/ · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-workspace",
+          "x": 171.4,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "dir:crates",
+          "text": "crates",
+          "x": 338.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M374.6 64C374.6 95 118.8 95 118.8 126L118.8 142L118.8 148",
+      "boxes": [
+        {
+          "part": "crate:shop-api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 230,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:shop-legacy",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 230,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:shop-core",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 380,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:shop-store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 380,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:shop-util",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 205,
+          "y": 574,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
@@ -69,10 +168,10 @@
           "from": "crate:shop-api",
           "to": "crate:shop-core",
           "removed": false,
-          "path": "M199.3 126C199.3 149.5 132 149.5 132 173",
+          "path": "M120.3 326C120.3 349.5 172 349.5 172 373",
           "arrow": {
-            "x": 132,
-            "y": 180,
+            "x": 172,
+            "y": 380,
             "direction": "down"
           }
         },
@@ -80,10 +179,10 @@
           "from": "crate:shop-api",
           "to": "crate:shop-store",
           "removed": false,
-          "path": "M251 126C251 149.5 370 149.5 370 173",
+          "path": "M223.7 326C223.7 349.5 410 349.5 410 373",
           "arrow": {
-            "x": 370,
-            "y": 180,
+            "x": 410,
+            "y": 380,
             "direction": "down"
           }
         },
@@ -91,10 +190,10 @@
           "from": "crate:shop-api",
           "to": "crate:shop-util",
           "removed": false,
-          "path": "M302.7 126C302.7 149.5 608 149.5 608 173",
+          "path": "M172 326C172 349 291 349 291 372L291 484L291 496L291 512L291 567",
           "arrow": {
-            "x": 608,
-            "y": 180,
+            "x": 291,
+            "y": 574,
             "direction": "down"
           }
         }

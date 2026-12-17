@@ -6,7 +6,7 @@
 
 use serde::{Serialize, Serializer};
 
-use ikarita_core::{BoxPlace, Decimal, FramePlace, LevelPlaces, LinePlace, OpenPlace};
+use ikarita_core::{BoxPlace, Decimal, FramePlace, HeadPlace, LevelPlaces, LinePlace, PathPlace};
 use ikarita_model::StableName;
 
 /// The text of `expected/places.json` (03b): `{ "now": [...], "compared":
@@ -40,7 +40,9 @@ pub struct LevelData<'a> {
     height: u64,
     row_count: usize,
     frame: Option<FrameData>,
-    open_part: Option<OpenData<'a>>,
+    head: Option<HeadData<'a>>,
+    path: Vec<PathData<'a>>,
+    contains: Option<&'a str>,
     boxes: Vec<BoxData<'a>>,
     lines: Vec<LineData<'a>>,
 }
@@ -55,7 +57,9 @@ impl<'a> LevelData<'a> {
             height: placed.height,
             row_count: placed.row_count,
             frame: placed.frame.as_ref().map(FrameData::of),
-            open_part: placed.open_part.as_ref().map(OpenData::of),
+            head: placed.head.as_ref().map(HeadData::of),
+            path: placed.path.iter().map(PathData::of).collect(),
+            contains: placed.contains.as_deref(),
             boxes: placed.boxes.iter().map(BoxData::of).collect(),
             lines: placed.lines.iter().map(LineData::of).collect(),
         }
@@ -71,7 +75,9 @@ pub struct SnapshotPlaces<'a> {
     width: u64,
     height: u64,
     frame: Option<FrameData>,
-    open_part: Option<OpenData<'a>>,
+    head: Option<HeadData<'a>>,
+    path: Vec<PathData<'a>>,
+    contains: Option<&'a str>,
     boxes: Vec<SnapshotBox<'a>>,
     lines: Vec<LineData<'a>>,
 }
@@ -84,7 +90,9 @@ impl<'a> SnapshotPlaces<'a> {
             width: placed.width,
             height: placed.height,
             frame: placed.frame.as_ref().map(FrameData::of),
-            open_part: placed.open_part.as_ref().map(OpenData::of),
+            head: placed.head.as_ref().map(HeadData::of),
+            path: placed.path.iter().map(PathData::of).collect(),
+            contains: placed.contains.as_deref(),
             boxes: placed.boxes.iter().map(SnapshotBox::of).collect(),
             lines: placed.lines.iter().map(LineData::of).collect(),
         }
@@ -159,23 +167,49 @@ impl FrameData {
     }
 }
 
+/// `head { x, y, width, height, text }` (20b).
 #[derive(Serialize)]
-struct OpenData<'a> {
-    part: &'a StableName,
+struct HeadData<'a> {
+    x: Number,
+    y: Number,
+    width: Number,
+    height: Number,
+    text: &'a str,
+}
+
+impl<'a> HeadData<'a> {
+    fn of(head: &'a HeadPlace) -> Self {
+        HeadData {
+            x: Number(head.x),
+            y: Number(head.y),
+            width: Number(head.width),
+            height: Number(head.height),
+            text: &head.text,
+        }
+    }
+}
+
+/// One box of the path row: `{ name, text, x, y, width, height }`, `name`
+/// null for the repository (20b).
+#[derive(Serialize)]
+struct PathData<'a> {
+    name: Option<&'a StableName>,
+    text: &'a str,
     x: Number,
     y: Number,
     width: Number,
     height: Number,
 }
 
-impl<'a> OpenData<'a> {
-    fn of(open: &'a OpenPlace) -> Self {
-        OpenData {
-            part: &open.part,
-            x: Number(open.x),
-            y: Number(open.y),
-            width: Number(open.width),
-            height: Number(open.height),
+impl<'a> PathData<'a> {
+    fn of(item: &'a PathPlace) -> Self {
+        PathData {
+            name: item.name.as_ref(),
+            text: &item.text,
+            x: Number(item.x),
+            y: Number(item.y),
+            width: Number(item.width),
+            height: Number(item.height),
         }
     }
 }

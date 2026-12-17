@@ -23,7 +23,6 @@ function startGround() {
 }
 
 function startMap(data) {
-  document.title = `{{NAME}} — ${data.repository}`;
   const byId = (id) => document.getElementById(id);
   const parts = new Map(data.now.parts.map((part) => [part.name, part]));
   const change = readChange(data);
@@ -33,7 +32,7 @@ function startMap(data) {
   const [stage, svg, legend, note] = ['stage', 'map', 'legend', 'note'].map(byId);
   const legendButton = makeLegendButton(legend, () => showLegendFor());
   const camera = makeCamera(stage, svg, byId('percent'), () => card.room());
-  const card = makeCard(stage, ['map', 'title', 'facts', 'size', 'legend'].map(byId), cardSized);
+  const card = makeCard(stage, ['map', 'facts', 'size', 'legend'].map(byId), cardSized);
   const links = readLinks(data);
   const state = { view: 'structure', open: data.homeOpen, sel: null };
   let impact = null;
@@ -132,11 +131,11 @@ function startMap(data) {
   function drawMap(entering) {
     const level = levelOf(state.open);
     const focused = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.box') : null;
-    drawLevel(svg, { level, parts: drawn, levels, relations: data.now.relations, view: state.view, open: openLevel }, entering);
+    drawLevel(svg, { level, parts: drawn, levels, relations: data.now.relations, view: state.view, open: openLevel, go: pathActions.go }, entering);
+    document.title = `{{NAME}} — ${level.places.path.map((item) => item.text).join(' › ')}`;
     // A part that the view does not show is not selected (12f).
     if (state.sel !== null && boxesOf(svg, state.sel).length === 0) state.sel = null;
     if (state.view === 'change') paintChange(svg, changeMarks(change, level, parts, levels), frameOf(level.places, true));
-    showTitle(byId('title'), data, level);
     showFacts(byId('facts'), level, parts, legendButton, data.now.notRead || []);
     showLegendFor();
     const picture = pictureOf(level.places, state.view === 'change');

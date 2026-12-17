@@ -1,17 +1,5 @@
-// What lies over the picture (12a): the title of level 1 and the line of
-// facts with the button `Legend`.
-
-// The title of level 1; inside an open part there is no title.
-function showTitle(node, data, level) {
-  node.replaceChildren();
-  node.hidden = level.data.open !== null;
-  if (node.hidden) return;
-  const count = level.data.facts.parts;
-  append(node, [
-    element('span', 'repository', data.repository),
-    element('span', 'count-of-parts', `· ${plural(count, 'part', 'parts')}`),
-  ]);
-}
+// What lies over the picture (12a): the line of facts with the button
+// `Legend`.
 
 // The line of facts: the counts of now of the level, and the parts with no
 // description when there is one (D52). What the map did not look for is

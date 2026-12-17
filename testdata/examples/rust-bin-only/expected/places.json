@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 502,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 582,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "rust-bin-only · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-bin-only",
+          "x": 228.3,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        }
+      ],
+      "contains": "M291 64C291 95 136.8 95 136.8 126L136.8 142L136.8 148",
       "boxes": [
         {
           "part": "crate:shop-tasks",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 70,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -24,9 +47,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 268,
-          "y": 30,
+          "row": 2,
+          "x": 308,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -35,32 +58,51 @@
     },
     {
       "open": "crate:shop-tasks",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 409,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 348.4,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "crate:shop-tasks",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "crate shop-tasks · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-bin-only",
+          "x": 73.5,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-tasks",
+          "text": "shop-tasks",
+          "x": 232.9,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        }
+      ],
+      "contains": "M283.9 64C283.9 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
           "part": "module:shop-tasks::schedule",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 102.2,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -69,32 +111,51 @@
     },
     {
       "open": "crate:shop-worker",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 416,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "y": 134,
+        "width": 355.6,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "crate:shop-worker",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "crate shop-worker · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-bin-only",
+          "x": 73.2,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-worker",
+          "text": "shop-worker",
+          "x": 232.6,
+          "y": 30,
+          "width": 109.8,
+          "height": 34
+        }
+      ],
+      "contains": "M287.5 64C287.5 95 154.8 95 154.8 126L154.8 142L154.8 148",
       "boxes": [
         {
           "part": "module:shop-worker::queue",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 105.8,
+          "y": 230,
           "width": 204,
           "height": 96
         }

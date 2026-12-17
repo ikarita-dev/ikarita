@@ -3,6 +3,7 @@
 
 mod cases;
 mod checks;
+mod generated;
 mod numbers;
 
 use ikarita_model::FactKind;

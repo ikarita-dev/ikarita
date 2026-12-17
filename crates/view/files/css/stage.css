@@ -1,6 +1,5 @@
 /* The main area: the aside and the stage, with what lies over the
-   picture (12a, "The three areas", "The title of the level", "The line of
-   facts", "The size of the picture", "The page of an error"). */
+   picture (12a, "The three areas", "The line of facts", "The size of the picture", "The page of an error"). */
 .main {
   flex: 1;
   min-height: 0;
@@ -53,22 +52,6 @@
   border: 2px solid var(--accent);
   pointer-events: none;
 }
-
-.title {
-  position: absolute;
-  top: 9px;
-  left: 12px;
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  padding: 4px 10px;
-  background: var(--chrome);
-  border: 1px solid var(--line-bright);
-  pointer-events: none;
-  white-space: nowrap;
-}
-.title .repository { font-size: 14px; font-weight: 700; color: var(--text); }
-.title .count-of-parts { font-size: 12px; color: var(--quiet); }
 
 .facts {
   position: absolute;

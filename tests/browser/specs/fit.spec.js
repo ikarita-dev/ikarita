@@ -196,3 +196,11 @@ test('after a selection moved the picture, a change of the view fits again', asy
   expectSame(await screenPlace(page), moved, 'after the wheel and a selection');
   expect(await watched.all()).toEqual([]);
 });
+
+// 20b, "The fit in the window": a small picture fits up to 150 %, and the
+// stage has no title of the first picture above the picture.
+test('a small picture fits up to 150 %', async ({ page }) => {
+  await open(page, pages().jsSteps, '');
+  await expect(page.locator('#percent')).toHaveText('150%');
+  await expect(page.locator('#title')).toHaveCount(0);
+});

@@ -2,20 +2,43 @@
   "now": [
     {
       "open": null,
-      "width": 264,
-      "height": 156,
-      "rowCount": 1,
-      "frame": null,
-      "openPart": null,
+      "width": 402,
+      "height": 356,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 341.2,
+        "height": 220,
+        "heightNow": 220
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "rust-module-files · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-module-files",
+          "x": 122.3,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        }
+      ],
+      "contains": "M200.6 64C200.6 95 147.6 95 147.6 126L147.6 142L147.6 148",
       "boxes": [
         {
           "part": "crate:shop-files",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 0,
-          "x": 30,
-          "y": 30,
+          "row": 2,
+          "x": 98.6,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -25,31 +48,50 @@
     {
       "open": "crate:shop-files",
       "width": 1058,
-      "height": 306,
-      "rowCount": 2,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
         "x": 30,
-        "y": 16,
+        "y": 134,
         "width": 998,
-        "height": 288,
-        "heightNow": 288
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "crate:shop-files",
+      "head": {
         "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "crate shop-files · 4 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-module-files",
+          "x": 382.7,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-files",
+          "text": "shop-files",
+          "x": 573.3,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        }
+      ],
+      "contains": "M624.3 64C624.3 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
           "part": "module:shop-files::billing",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 70,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -58,9 +100,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 308,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -69,9 +111,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 546,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         },
@@ -80,9 +122,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
+          "row": 2,
           "x": 784,
-          "y": 180,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -91,32 +133,59 @@
     },
     {
       "open": "module:shop-files::billing",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 466,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 65.6,
+        "y": 134,
+        "width": 334,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "module:shop-files::billing",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 79.6,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "module billing · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-module-files",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-files",
+          "text": "shop-files",
+          "x": 220.6,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "module:shop-files::billing",
+          "text": "billing",
+          "x": 356.6,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        }
+      ],
+      "contains": "M395.9 64C395.9 95 179.6 95 179.6 126L179.6 142L179.6 148",
       "boxes": [
         {
           "part": "module:shop-files::billing::lines",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 130.6,
+          "y": 230,
           "width": 204,
           "height": 96
         }
@@ -125,32 +194,59 @@
     },
     {
       "open": "module:shop-files::cycle",
-      "width": 398,
-      "height": 306,
-      "rowCount": 2,
+      "width": 459,
+      "height": 356,
+      "rowCount": 3,
       "frame": {
-        "x": 30,
-        "y": 16,
-        "width": 338,
-        "height": 288,
-        "heightNow": 288
+        "x": 69.5,
+        "y": 134,
+        "width": 319.6,
+        "height": 220,
+        "heightNow": 220
       },
-      "openPart": {
-        "part": "module:shop-files::cycle",
-        "x": 44,
-        "y": 30,
-        "width": 204,
-        "height": 96
+      "head": {
+        "x": 83.5,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "module cycle · 1 inside"
       },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-module-files",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-files",
+          "text": "shop-files",
+          "x": 220.6,
+          "y": 30,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "module:shop-files::cycle",
+          "text": "cycle",
+          "x": 356.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M392.6 64C392.6 95 176.3 95 176.3 126L176.3 142L176.3 148",
       "boxes": [
         {
           "part": "module:shop-files::cycle::back",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 97,
-          "y": 180,
+          "row": 2,
+          "x": 127.3,
+          "y": 230,
           "width": 204,
           "height": 96
         }
