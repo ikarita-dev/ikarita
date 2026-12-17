@@ -8,6 +8,6 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-ikarita-jsonc = { path = "../jsonc", version = "=0.1.0-alpha.5" }
-ikarita-model = { path = "../model", version = "=0.1.0-alpha.5" }
+ikarita-jsonc = { path = "../jsonc", version = "=0.1.0-alpha.6" }
+ikarita-model = { path = "../model", version = "=0.1.0-alpha.6" }
 toml_edit = { version = "0.25.21", default-features = false, features = ["parse"] }
