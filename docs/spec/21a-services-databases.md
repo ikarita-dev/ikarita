@@ -4,7 +4,7 @@ title: "ikarita spec — outside services and databases from known packages"
 description: "How 0.1.0-alpha.7 finds the outside services and the databases outside Cloudflare of a repository: the facts that each reader gives (the packages that a manifest declares and the code uses, the names of the environment variables that the code reads), the catalog join of the core, the parts, the relations, the facts, the entries of what the map did not look for, and the tests. The first of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 This file is the first of four files on `0.1.0-alpha.7` (D213): the roles
@@ -219,7 +219,7 @@ The general entry `external services and databases outside Cloudflare`
 | Text | Reason |
 | --- | --- |
 | `outside services and databases that no package of the catalog names` | D273 |
-| `services that the code reaches by an address` | D288; `0.1.0-alpha.8` |
+| `services that the code reaches by an address` | D288; from `0.1.0-alpha.8` `services that the code reaches by an address from configuration or a variable` ([22a](/spec/22a-addresses.md)) |
 
 The readers add, with a place:
 

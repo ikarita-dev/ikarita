@@ -4,7 +4,7 @@ title: "ikarita spec — the jobs"
 description: "The jobs of 0.1.0-alpha.7, only from declared schedules: the cron triggers and the queue consumers of a Wrangler file, and the crons of vercel.json; their parts, names, labels and facts; how a job connects to the part that runs it and to the queue that it takes messages from; the handlers of a JavaScript Worker; what is not a job; and the tests. The third of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 This file is the third of four files on `0.1.0-alpha.7`. A job is code
@@ -160,8 +160,9 @@ recognises a tree with a `vercel.json` (03a, "Recognising files").
 deepest folder at or above it, from the reader's own Apps) runs the route.
 The reader gives a `UsesFact` from the job to that App with the fact
 `runs`, `found.name` = the path. The page or the route file that answers
-the path is a page of a framework: `0.1.0-alpha.8` (D288) can make the line
-go to that file. A `vercel.json` with no App above it gives no relation and
+the path is a page of a framework: from `0.1.0-alpha.8` the line goes to
+that file when the routes of the App match the path with one owner
+([22c](/spec/22c-website-api-pages.md), D315). A `vercel.json` with no App above it gives no relation and
 the entry `jobs whose code is not on the map`.
 
 # The handlers of a JavaScript Worker

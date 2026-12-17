@@ -4,7 +4,7 @@ title: "ikarita v0 spec — coverage of the decisions"
 description: "Gives, for each decision D1 to D160, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 This file is the last file of the spec of v0 (D105); the files `19a` to
@@ -249,6 +249,26 @@ reviewer see that no decision is missing.
 | D287 | The owner's wish and the description comments | [21d](/spec/21d-services-view.md): What the owner asked for |
 | D288 | What waits for 0.1.0-alpha.8 | [21d](/spec/21d-services-view.md): What waits for `0.1.0-alpha.8` |
 | D289 | The speed of the readers | [21d](/spec/21d-services-view.md): The speed |
+| D300 | The three parts of 0.1.0-alpha.8 | [22a](/spec/22a-addresses.md): the introduction; [22d](/spec/22d-addresses-view.md): What waits |
+| D301 | An address; only its host; where a string does not count | [22a](/spec/22a-addresses.md): The rules; Where a string does not count |
+| D302 | A fixed host; hosts that are never a service | [22a](/spec/22a-addresses.md): What an address is |
+| D303 | The hosts of the catalog | [22b](/spec/22b-hosts.md) |
+| D304 | A web address as a box | [22a](/spec/22a-addresses.md): The web address part |
+| D305 | The request rule | [22a](/spec/22a-addresses.md): The request rule |
+| D306 | One web address box for each site | [22a](/spec/22a-addresses.md): The web address part |
+| D307 | The own hosts of the Wrangler routes | [22a](/spec/22a-addresses.md): The own hosts; The address join |
+| D308 | An address is approximate; the line of the host in Not known | [22a](/spec/22a-addresses.md): The address join; [22d](/spec/22d-addresses-view.md): Not known from the code |
+| D309 | The addresses of the Wrangler variables | [22a](/spec/22a-addresses.md): The addresses of the Wrangler variables |
+| D310 | The line from a website to its API | [22c](/spec/22c-website-api-pages.md): The line from a website to its API |
+| D311 | When the line of a website is not drawn | [22c](/spec/22c-website-api-pages.md): When the line is drawn |
+| D312 | The pages and routes of three frameworks as items | [22c](/spec/22c-website-api-pages.md): The pages and routes of frameworks |
+| D313 | The route path as the label of a page | [22c](/spec/22c-website-api-pages.md): The route path |
+| D314 | The first 30 items of the card | [22d](/spec/22d-addresses-view.md): Entry points and pages: the first 30 |
+| D315 | The line of a Vercel cron to its route file | [22c](/spec/22c-website-api-pages.md): The line from a Vercel cron to its route |
+| D316 | Format 4, snapshot 6, the committed map changes | [22d](/spec/22d-addresses-view.md): The committed map; The data |
+| D317 | The size within 180 000 bytes | [22d](/spec/22d-addresses-view.md): The size of the style and the script |
+| D318 | The speed with addresses | [22d](/spec/22d-addresses-view.md): The speed |
+| D319 | The variables of an address part by the file | [22a](/spec/22a-addresses.md): The facts of a part |
 
 # Decisions covered
 

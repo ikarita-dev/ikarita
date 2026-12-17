@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -138,6 +138,12 @@ service or a job, or `None.` in italic when it has no fact, in the
 order of [The parts](/spec/02a-parts.md), as `<word> <value>`, the value
 in the code style, `--soft`, 2 px of padding above and below. Such a
 part has no section "What it does": its facts describe it (D52).
+
+From `0.1.0-alpha.8` a web address has the card of an outside service,
+the words `host`, `address` and `calls` are there, a part with a host has
+one more line of what is not known, and `Entry points and pages` shows
+the first 30 items, then `and N more` ([22d](/spec/22d-addresses-view.md),
+D308, D314).
 
 From `0.1.0-alpha.7` a service, a database, a data store and a job also
 have the section `Not known from the code` after `Facts`, with the fixed

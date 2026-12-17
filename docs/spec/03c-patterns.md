@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the patterns"
 description: "Specifies what a pattern is, what it receives and gives back, when a reader runs it, the identifiers of the patterns of v0, and how a contributor adds a pattern."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T15:58:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 This file specifies the boundary of a pattern: what a pattern receives,
@@ -82,6 +82,22 @@ the interface type, or `page`:
 | `net-http-route` | `go` | `rest` | none (standard library) |
 | `chi-route` | `go` | `rest` | `github.com/go-chi/chi`, or a path that starts with it and `/` |
 | `cobra-command` | `go` | `cli` | `github.com/spf13/cobra` |
+
+From `0.1.0-alpha.8` the reader `js` has eight patterns of file names
+([22c](/spec/22c-website-api-pages.md), D312). Their "library" is the
+word of the App, and their unit is one App:
+
+| Identifier | Reader | Gives | App word |
+| --- | --- | --- | --- |
+| `next-app-page`, `next-pages-page` | `js` | `page` | `Next.js app` |
+| `next-app-route`, `next-pages-api` | `js` | `rest` | `Next.js app` |
+| `astro-page` | `js` | `page` | `Astro website` |
+| `astro-endpoint` | `js` | `rest` | `Astro website` |
+| `sveltekit-page` | `js` | `page` | `SvelteKit app` |
+| `sveltekit-endpoint` | `js` | `rest` | `SvelteKit app` |
+
+The patterns of one framework share one example repository
+(`js-pattern-next`, `js-pattern-astro`, `js-pattern-sveltekit`).
 
 UTCP has no pattern in v0, and the map says so (D106). The reader files
 give the exact rules of each pattern:

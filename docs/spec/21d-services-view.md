@@ -4,7 +4,7 @@ title: "ikarita spec — services, databases and jobs on the card, the pictures 
 description: "What 0.1.0-alpha.7 shows of a service, a database and a job: the exact words of the card and its section of what is not known, the place of the boxes in the folder map, the lines, the committed pages and what changes in the committed map of a repository, the map data format 3 and the snapshot 5, the size of the style and the script, the speed, what the owner asked for that this release does not give with the proposal of the lead, and what waits for 0.1.0-alpha.8. The last of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 This file is the last of four files on `0.1.0-alpha.7`. [21a](/spec/21a-services-databases.md)
@@ -307,6 +307,9 @@ because they stay next to the code that they describe and they need no
 second file to keep current.
 
 # What waits for `0.1.0-alpha.8`
+
+The spec of `0.1.0-alpha.8` is [22a](/spec/22a-addresses.md) to
+[22d](/spec/22d-addresses-view.md) (D300).
 
 Out of scope of `0.1.0-alpha.7` (D213, D288):
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the map data"
 description: "Specifies the exact JSON format of the map data: each object and field, the order of keys and lists, the encoding, the version field, and one complete example."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 This file is the third of five files on the model of ikarita v0. It
@@ -111,7 +111,9 @@ Part { name, kind, role, form, word, label, parent, outputs,
 
 ## The version field
 
-`format` is `2`; from `0.1.0-alpha.7` it is `3`, for the facts `package`,
+`format` is `2`; from `0.1.0-alpha.8` it is `4`, for the facts `address`
+and `calls` of a relation and the fact `host` of a part
+([22d](/spec/22d-addresses-view.md), "The data", D316); from `0.1.0-alpha.7` it is `3`, for the facts `package`,
 `consumes` and `runs` of a relation and the new names of facts
 ([21d](/spec/21d-services-view.md), "The data", D285). Format 1, of 0.1.0-alpha.2 to 0.1.0-alpha.4, had no `role`,
 `form` and `word`, and `kind` was a closed list (D214). A new kind does not change

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the build order"
 description: "Gives the order in which an agent builds ikarita v0, as steps that can become tickets: for each step the spec files that it implements, what it needs first, its acceptance criteria and the checks that a machine can run."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 This file is the third of four files on the repository of ikarita. It
@@ -382,6 +382,25 @@ rules.
 - **Expected files:** each `expected/map.json` changes once (format 3,
   the general entries); the examples with Wrangler crons or consumers get
   their jobs.
+
+## 26. Addresses, website calls and the pages of frameworks
+
+- **Release:** `0.1.0-alpha.8` (D213, D288, D300 to D319).
+- **Spec files:** `22a` to `22d`, and the sections of `02b` to `02d`,
+  `03a`, `03c`, `06a`, `09a`, `12e`, `12g`, `14a`, `21a` and `21c` that
+  name them.
+- **Needs:** 25.
+- **Acceptance:** the hosts of the catalog; the address facts of the
+  three language readers; the own hosts of the Wrangler routes; the
+  address join and the web address parts; the pages and routes of
+  Next.js, Astro and SvelteKit; the line from a website to its API; the
+  card; format 4 and the snapshot 6
+  ([ticket 26](/build/tickets/26-addresses-and-pages.md)).
+- **Checks:** the tests of `22a` to `22c`; the size of the script (at
+  most 180 000 bytes); the speed of 1 000 JavaScript files, and of the
+  Rust and Go readers.
+- **Expected files:** each `expected/map.json` changes once (format 4,
+  the general entries); the Next.js examples get their pages.
 
 # Decisions covered
 

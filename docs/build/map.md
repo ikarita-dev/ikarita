@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 ## Destination
@@ -83,7 +83,10 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   [step 24](/build/tickets/24-folder-map.md) is the folder map of
   `0.1.0-alpha.6` (built; the release `0.1.0-alpha.6` is prepared), and
   [step 25](/build/tickets/25-services-and-jobs.md) is the services,
-  databases and jobs of `0.1.0-alpha.7` (specified; not built).
+  databases and jobs of `0.1.0-alpha.7` (specified; not built), and
+  [step 26](/build/tickets/26-addresses-and-pages.md) is the addresses,
+  the website calls and the pages of frameworks of `0.1.0-alpha.8`
+  (specified; not built).
 
 ## Decisions so far
 
