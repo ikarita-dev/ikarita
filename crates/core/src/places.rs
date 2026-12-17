@@ -60,6 +60,9 @@ const PATH_PAD: f64 = 24.0;
 const PATH_CHAR: f64 = 7.8;
 const PATH_CHARS: usize = 30;
 const PATH_LEAST: f64 = 72.0;
+/// The room of the sign of a mark in the last path box of a picture with
+/// an open part (20b, "The path box and the head on the page"; D260).
+const PATH_SIGN: f64 = 18.0;
 /// The space below the lowest box inside the frame: frame pad − 12.
 const FRAME_BOTTOM: f64 = FRAME_PAD - 12.0;
 /// A line crosses a frame border straight, from 8 above to 8 below it.

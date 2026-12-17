@@ -157,7 +157,7 @@
         {
           "name": null,
           "text": "mixed-binding-join",
-          "x": 274.8,
+          "x": 266.4,
           "y": 30,
           "width": 164.4,
           "height": 34
@@ -165,9 +165,9 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 473.2,
+          "x": 464.8,
           "y": 30,
-          "width": 72,
+          "width": 88.8,
           "height": 34
         }
       ],
@@ -365,7 +365,7 @@
         {
           "name": null,
           "text": "mixed-binding-join",
-          "x": 286.5,
+          "x": 277.5,
           "y": 30,
           "width": 164.4,
           "height": 34
@@ -373,9 +373,9 @@
         {
           "name": "dir:workers",
           "text": "workers",
-          "x": 484.9,
+          "x": 475.9,
           "y": 30,
-          "width": 78.6,
+          "width": 96.6,
           "height": 34
         }
       ],

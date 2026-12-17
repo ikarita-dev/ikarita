@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "go-build-constraints",
-          "x": 335.9,
+          "x": 326.9,
           "y": 30,
           "width": 180,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "go-module:.",
           "text": "example.com/sensors",
-          "x": 549.9,
+          "x": 540.9,
           "y": 30,
-          "width": 172.2,
+          "width": 190.2,
           "height": 34
         }
       ],

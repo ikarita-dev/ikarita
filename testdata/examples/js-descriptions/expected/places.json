@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "js-descriptions",
-          "x": 95.1,
+          "x": 94.5,
           "y": 30,
           "width": 141,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "js-app:.",
           "text": "shop",
-          "x": 270.1,
+          "x": 269.5,
           "y": 30,
-          "width": 72,
+          "width": 73.2,
           "height": 34
         }
       ],

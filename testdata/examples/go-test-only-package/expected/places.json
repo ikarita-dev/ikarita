@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "go-test-only-package",
-          "x": 101.8,
+          "x": 92.8,
           "y": 30,
           "width": 180,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "go-module:.",
           "text": "example.com/ledger",
-          "x": 315.8,
+          "x": 306.8,
           "y": 30,
-          "width": 164.4,
+          "width": 182.4,
           "height": 34
         }
       ],

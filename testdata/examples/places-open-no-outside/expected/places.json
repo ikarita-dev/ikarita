@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "places-open-no-outside",
-          "x": 140.2,
+          "x": 131.8,
           "y": 30,
           "width": 195.6,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "crate:garden",
           "text": "garden",
-          "x": 369.8,
+          "x": 361.4,
           "y": 30,
-          "width": 72,
+          "width": 88.8,
           "height": 34
         }
       ],

@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "rust-tests-not-parts",
-          "x": 367.1,
+          "x": 358.1,
           "y": 30,
           "width": 180,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "crate:shop-checks",
           "text": "shop-checks",
-          "x": 581.1,
+          "x": 572.1,
           "y": 30,
-          "width": 109.8,
+          "width": 127.8,
           "height": 34
         }
       ],

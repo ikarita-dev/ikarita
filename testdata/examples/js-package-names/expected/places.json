@@ -91,7 +91,7 @@
         {
           "name": null,
           "text": "js-package-names",
-          "x": 275.4,
+          "x": 266.4,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -99,9 +99,9 @@
         {
           "name": "dir:packages",
           "text": "packages",
-          "x": 458.2,
+          "x": 449.2,
           "y": 30,
-          "width": 86.4,
+          "width": 104.4,
           "height": 34
         }
       ],
@@ -189,7 +189,7 @@
         {
           "name": null,
           "text": "js-package-names",
-          "x": 91.2,
+          "x": 90.6,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -197,9 +197,9 @@
         {
           "name": "js-app:.",
           "text": "shop",
-          "x": 274,
+          "x": 273.4,
           "y": 30,
-          "width": 72,
+          "width": 73.2,
           "height": 34
         }
       ],
@@ -328,18 +328,18 @@
     },
     {
       "open": "js-app:packages/x",
-      "width": 436,
+      "width": 437,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 57.8,
+        "x": 58.4,
         "y": 134,
         "width": 319.6,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 71.8,
+        "x": 72.4,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -367,11 +367,11 @@
           "text": "twin",
           "x": 333.2,
           "y": 30,
-          "width": 72,
+          "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M369.2 64C369.2 95 164.6 95 164.6 126L164.6 142L164.6 148",
+      "contains": "M369.8 64C369.8 95 165.2 95 165.2 126L165.2 142L165.2 148",
       "boxes": [
         {
           "part": "js-file:packages/x/i.js",
@@ -379,7 +379,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 115.6,
+          "x": 116.2,
           "y": 230,
           "width": 204,
           "height": 96
@@ -389,18 +389,18 @@
     },
     {
       "open": "js-app:packages/y",
-      "width": 436,
+      "width": 437,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 57.8,
+        "x": 58.4,
         "y": 134,
         "width": 319.6,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 71.8,
+        "x": 72.4,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -428,11 +428,11 @@
           "text": "twin",
           "x": 333.2,
           "y": 30,
-          "width": 72,
+          "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M369.2 64C369.2 95 164.6 95 164.6 126L164.6 142L164.6 148",
+      "contains": "M369.8 64C369.8 95 165.2 95 165.2 126L165.2 142L165.2 148",
       "boxes": [
         {
           "part": "js-file:packages/y/i.js",
@@ -440,7 +440,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 115.6,
+          "x": 116.2,
           "y": 230,
           "width": 204,
           "height": 96

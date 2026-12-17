@@ -201,7 +201,7 @@
         {
           "name": null,
           "text": "places-six-outside",
-          "x": 495.8,
+          "x": 495.2,
           "y": 30,
           "width": 164.4,
           "height": 34
@@ -209,9 +209,9 @@
         {
           "name": "crate:core",
           "text": "core",
-          "x": 694.2,
+          "x": 693.6,
           "y": 30,
-          "width": 72,
+          "width": 73.2,
           "height": 34
         }
       ],

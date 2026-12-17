@@ -4,7 +4,7 @@ title: "ikarita spec — the folder map: the layout, the lines and the page"
 description: "The layout of each picture of 0.1.0-alpha.6 with the boxes of the path at the top, the frame and its head, the grey line contains, the fit in the window, the routes of the lines and how the tests prove that no line passes behind a box, the folder box, its marks, its card and its row in the tree, the legend, the screen reader and the keyboard, the size of the script, and what waits for a later release. The second of two files on the folder map."
 tags: [ikarita, spec, alpha-6]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T19:16:56+09:00" }
 ---
 
 This file is the second of two files on the folder map of `0.1.0-alpha.6`.
@@ -79,6 +79,10 @@ the reader is, and the card of the open part has its content.
 - The output of the places has `head { x, y, width, height, text }` in
   place of `openPart`, and `path: [{ name, x, y, width }]`; `name` is null
   for the repository.
+- The last path box of a picture with an open part is 18 points wider:
+  the room of the sign of its mark. The page draws the text of the head
+  at 11.5 px and the text of a path box at 12.5 px, so that the text
+  fits the widths above in each browser (D260).
 
 ## The grey line "contains"
 
@@ -293,7 +297,8 @@ The legend of each view (12c) changes:
 ## The size of the script
 
 The style and the script of `0.1.0-alpha.5` are 168 208 bytes: 1 792
-bytes under the limit of 170 000 (D195). The new code (the path row, the
+bytes under the limit of 170 000 (D195). The build of `0.1.0-alpha.6`
+needs 175 525 bytes, so the limit is 176 000 (D262). The new code (the path row, the
 head, the line "contains", the folder box, its card, its row in the tree,
 the legend) replaces code that goes (the box of the open part with its
 content, the title of level 1). The build measures the size after each

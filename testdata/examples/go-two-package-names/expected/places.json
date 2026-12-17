@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "go-two-package-names",
-          "x": 113.5,
+          "x": 104.5,
           "y": 30,
           "width": 180,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "go-module:.",
           "text": "example.com/zoo",
-          "x": 327.5,
+          "x": 318.5,
           "y": 30,
-          "width": 141,
+          "width": 159,
           "height": 34
         }
       ],

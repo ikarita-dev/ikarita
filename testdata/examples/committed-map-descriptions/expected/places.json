@@ -79,7 +79,7 @@
         {
           "name": null,
           "text": "committed-map-descriptions",
-          "x": 362.6,
+          "x": 358.1,
           "y": 30,
           "width": 226.8,
           "height": 34
@@ -87,9 +87,9 @@
         {
           "name": "crate:notes",
           "text": "notes",
-          "x": 623.4,
+          "x": 618.9,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],
@@ -144,18 +144,18 @@
     },
     {
       "open": "go-module:tools/fmt",
-      "width": 430,
+      "width": 433,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 30,
+        "x": 31.5,
         "y": 134,
         "width": 370,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 44,
+        "x": 45.5,
         "y": 148,
         "width": 236,
         "height": 28,
@@ -165,7 +165,7 @@
         {
           "name": null,
           "text": "committed-map-descriptions",
-          "x": 37.5,
+          "x": 30,
           "y": 30,
           "width": 226.8,
           "height": 34
@@ -173,13 +173,13 @@
         {
           "name": "go-module:tools/fmt",
           "text": "tools/fmt",
-          "x": 298.3,
+          "x": 290.8,
           "y": 30,
-          "width": 94.2,
+          "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M345.4 64C345.4 95 162 95 162 126L162 142L162 148",
+      "contains": "M346.9 64C346.9 95 163.5 95 163.5 126L163.5 142L163.5 148",
       "boxes": [
         {
           "part": "go-package:tools/fmt",
@@ -187,7 +187,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 113,
+          "x": 114.5,
           "y": 230,
           "width": 204,
           "height": 96

@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "go-pattern-chi-route",
-          "x": 50.1,
+          "x": 41.1,
           "y": 30,
           "width": 180,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "go-module:.",
           "text": "example.com/chiroutes",
-          "x": 264.1,
+          "x": 255.1,
           "y": 30,
-          "width": 187.8,
+          "width": 205.8,
           "height": 34
         }
       ],

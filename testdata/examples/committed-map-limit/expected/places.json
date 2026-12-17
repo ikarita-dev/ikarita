@@ -101,7 +101,7 @@
         {
           "name": null,
           "text": "committed-map-limit",
-          "x": 371,
+          "x": 362,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -109,9 +109,9 @@
         {
           "name": "crate:limit-boxes",
           "text": "limit-boxes",
-          "x": 577.2,
+          "x": 568.2,
           "y": 30,
-          "width": 109.8,
+          "width": 127.8,
           "height": 34
         }
       ],
@@ -353,7 +353,7 @@
         {
           "name": null,
           "text": "committed-map-limit",
-          "x": 490,
+          "x": 481,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -361,9 +361,9 @@
         {
           "name": "crate:limit-drawn",
           "text": "limit-drawn",
-          "x": 696.2,
+          "x": 687.2,
           "y": 30,
-          "width": 109.8,
+          "width": 127.8,
           "height": 34
         }
       ],
@@ -726,7 +726,7 @@
         {
           "name": null,
           "text": "committed-map-limit",
-          "x": 490,
+          "x": 481,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -734,9 +734,9 @@
         {
           "name": "crate:limit-lines",
           "text": "limit-lines",
-          "x": 696.2,
+          "x": 687.2,
           "y": 30,
-          "width": 109.8,
+          "width": 127.8,
           "height": 34
         }
       ],
@@ -1110,7 +1110,7 @@
         {
           "name": null,
           "text": "committed-map-limit",
-          "x": 612.9,
+          "x": 603.9,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -1118,9 +1118,9 @@
         {
           "name": "crate:limit-rank",
           "text": "limit-rank",
-          "x": 819.1,
+          "x": 810.1,
           "y": 30,
-          "width": 102,
+          "width": 120,
           "height": 34
         }
       ],

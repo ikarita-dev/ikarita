@@ -90,7 +90,7 @@
         {
           "name": null,
           "text": "rust-same-package-name",
-          "x": 35.4,
+          "x": 30.9,
           "y": 30,
           "width": 195.6,
           "height": 34
@@ -98,9 +98,9 @@
         {
           "name": "crate:xtask@tools/release",
           "text": "xtask",
-          "x": 265,
+          "x": 260.5,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],
@@ -143,7 +143,7 @@
         {
           "name": null,
           "text": "rust-same-package-name",
-          "x": 35.4,
+          "x": 30.9,
           "y": 30,
           "width": 195.6,
           "height": 34
@@ -151,9 +151,9 @@
         {
           "name": "crate:xtask@xtask",
           "text": "xtask",
-          "x": 265,
+          "x": 260.5,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],

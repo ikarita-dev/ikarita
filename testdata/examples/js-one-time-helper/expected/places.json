@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "js-one-time-helper",
-          "x": 69,
+          "x": 68.4,
           "y": 30,
           "width": 164.4,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "js-app:.",
           "text": "shop",
-          "x": 267.4,
+          "x": 266.8,
           "y": 30,
-          "width": 72,
+          "width": 73.2,
           "height": 34
         }
       ],

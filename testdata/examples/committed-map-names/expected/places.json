@@ -145,7 +145,7 @@
         {
           "name": null,
           "text": "committed-map-names",
-          "x": 567.7,
+          "x": 558.7,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -153,7 +153,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 773.9,
+          "x": 764.9,
           "y": 30,
           "width": 72,
           "height": 34
@@ -161,9 +161,9 @@
         {
           "name": "crate:shop-api",
           "text": "shop-api",
-          "x": 879.9,
+          "x": 870.9,
           "y": 30,
-          "width": 86.4,
+          "width": 104.4,
           "height": 34
         }
       ],
@@ -547,7 +547,7 @@
         {
           "name": null,
           "text": "committed-map-names",
-          "x": 91.7,
+          "x": 82.7,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -555,7 +555,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 297.9,
+          "x": 288.9,
           "y": 30,
           "width": 72,
           "height": 34
@@ -563,9 +563,9 @@
         {
           "name": "crate:shop-cli",
           "text": "shop-cli",
-          "x": 403.9,
+          "x": 394.9,
           "y": 30,
-          "width": 86.4,
+          "width": 104.4,
           "height": 34
         }
       ],
@@ -598,18 +598,18 @@
     },
     {
       "open": "crate:xtask@tools/release",
-      "width": 445,
+      "width": 454,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 65.9,
+        "x": 70.4,
         "y": 134,
         "width": 312.4,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 79.9,
+        "x": 84.4,
         "y": 148,
         "width": 178.4,
         "height": 28,
@@ -637,11 +637,11 @@
           "text": "xtask",
           "x": 342.2,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],
-      "contains": "M378.2 64C378.2 95 169.1 95 169.1 126L169.1 142L169.1 148",
+      "contains": "M382.7 64C382.7 95 173.6 95 173.6 126L173.6 142L173.6 148",
       "boxes": [
         {
           "part": "module:xtask@tools/release::cli",
@@ -649,7 +649,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 120.1,
+          "x": 124.6,
           "y": 230,
           "width": 204,
           "height": 96
@@ -680,7 +680,7 @@
         {
           "name": null,
           "text": "committed-map-names",
-          "x": 151.9,
+          "x": 143.5,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -688,9 +688,9 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 358.1,
+          "x": 349.7,
           "y": 30,
-          "width": 72,
+          "width": 88.8,
           "height": 34
         }
       ],
@@ -744,7 +744,7 @@
         {
           "name": null,
           "text": "committed-map-names",
-          "x": 270.9,
+          "x": 266.4,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -752,9 +752,9 @@
         {
           "name": "dir:tools",
           "text": "tools",
-          "x": 477.1,
+          "x": 472.6,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],
@@ -819,7 +819,7 @@
         {
           "name": null,
           "text": "committed-map-names",
-          "x": 62.4,
+          "x": 53.4,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -827,9 +827,9 @@
         {
           "name": "go-module:.",
           "text": "example.com/names",
-          "x": 268.6,
+          "x": 259.6,
           "y": 30,
-          "width": 156.6,
+          "width": 174.6,
           "height": 34
         }
       ],
@@ -895,7 +895,7 @@
         {
           "name": null,
           "text": "committed-map-names",
-          "x": 64.5,
+          "x": 55.5,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -903,9 +903,9 @@
         {
           "name": "go-module:tools-sync",
           "text": "tools-sync",
-          "x": 270.7,
+          "x": 261.7,
           "y": 30,
-          "width": 102,
+          "width": 120,
           "height": 34
         }
       ],
@@ -948,7 +948,7 @@
         {
           "name": null,
           "text": "committed-map-names",
-          "x": 83.9,
+          "x": 74.9,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -956,7 +956,7 @@
         {
           "name": "dir:tools",
           "text": "tools",
-          "x": 290.1,
+          "x": 281.1,
           "y": 30,
           "width": 72,
           "height": 34
@@ -964,9 +964,9 @@
         {
           "name": "go-module:tools/sync",
           "text": "tools/sync",
-          "x": 396.1,
+          "x": 387.1,
           "y": 30,
-          "width": 102,
+          "width": 120,
           "height": 34
         }
       ],
@@ -1022,18 +1022,18 @@
     },
     {
       "open": "module:shop-api::index",
-      "width": 565,
+      "width": 574,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 122.5,
+        "x": 127,
         "y": 134,
         "width": 319.6,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 136.5,
+        "x": 141,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -1069,11 +1069,11 @@
           "text": "index",
           "x": 462.6,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],
-      "contains": "M498.6 64C498.6 95 229.3 95 229.3 126L229.3 142L229.3 148",
+      "contains": "M503.1 64C503.1 95 233.8 95 233.8 126L233.8 142L233.8 148",
       "boxes": [
         {
           "part": "module:shop-api::index::log",
@@ -1081,7 +1081,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 180.3,
+          "x": 184.8,
           "y": 230,
           "width": 204,
           "height": 96

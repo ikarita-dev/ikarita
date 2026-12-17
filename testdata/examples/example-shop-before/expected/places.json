@@ -124,7 +124,7 @@
         {
           "name": null,
           "text": "example-shop-before",
-          "x": 210.7,
+          "x": 201.7,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -132,7 +132,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 416.9,
+          "x": 407.9,
           "y": 30,
           "width": 72,
           "height": 34
@@ -140,9 +140,9 @@
         {
           "name": "crate:shop-api",
           "text": "shop-api",
-          "x": 522.9,
+          "x": 513.9,
           "y": 30,
-          "width": 86.4,
+          "width": 104.4,
           "height": 34
         }
       ],
@@ -362,7 +362,7 @@
         {
           "name": null,
           "text": "example-shop-before",
-          "x": 325.8,
+          "x": 316.8,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -370,7 +370,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 532,
+          "x": 523,
           "y": 30,
           "width": 72,
           "height": 34
@@ -378,9 +378,9 @@
         {
           "name": "crate:shop-core",
           "text": "shop-core",
-          "x": 638,
+          "x": 629,
           "y": 30,
-          "width": 94.2,
+          "width": 112.2,
           "height": 34
         }
       ],
@@ -490,7 +490,7 @@
         {
           "name": null,
           "text": "example-shop-before",
-          "x": 321.9,
+          "x": 312.9,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -498,7 +498,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 528.1,
+          "x": 519.1,
           "y": 30,
           "width": 72,
           "height": 34
@@ -506,9 +506,9 @@
         {
           "name": "crate:shop-store",
           "text": "shop-store",
-          "x": 634.1,
+          "x": 625.1,
           "y": 30,
-          "width": 102,
+          "width": 120,
           "height": 34
         }
       ],
@@ -673,7 +673,7 @@
         {
           "name": null,
           "text": "example-shop-before",
-          "x": 389.9,
+          "x": 381.5,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -681,9 +681,9 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 596.1,
+          "x": 587.7,
           "y": 30,
-          "width": 72,
+          "width": 88.8,
           "height": 34
         }
       ],
@@ -925,7 +925,7 @@
         {
           "name": null,
           "text": "example-shop-before",
-          "x": 374.9,
+          "x": 365.9,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -933,9 +933,9 @@
         {
           "name": "go-module:tools/sync",
           "text": "tools/sync",
-          "x": 581.1,
+          "x": 572.1,
           "y": 30,
-          "width": 102,
+          "width": 120,
           "height": 34
         }
       ],
@@ -1046,18 +1046,18 @@
     },
     {
       "open": "module:shop-api::routes",
-      "width": 565,
+      "width": 582,
       "height": 658,
       "rowCount": 5,
       "frame": {
-        "x": 118.9,
+        "x": 127.3,
         "y": 134,
         "width": 326.8,
         "height": 370,
         "heightNow": 370
       },
       "head": {
-        "x": 132.9,
+        "x": 141.3,
         "y": 148,
         "width": 192.8,
         "height": 28,
@@ -1093,11 +1093,11 @@
           "text": "routes",
           "x": 462.6,
           "y": 30,
-          "width": 72,
+          "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M498.6 64C498.6 95 229.3 95 229.3 126L229.3 142L229.3 148",
+      "contains": "M507 64C507 95 237.7 95 237.7 126L237.7 142L237.7 148",
       "boxes": [
         {
           "part": "module:shop-api::routes::orders",
@@ -1105,7 +1105,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 180.3,
+          "x": 188.7,
           "y": 230,
           "width": 204,
           "height": 96
@@ -1116,7 +1116,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 180.3,
+          "x": 188.7,
           "y": 380,
           "width": 204,
           "height": 96
@@ -1127,7 +1127,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 93.3,
+          "x": 101.7,
           "y": 574,
           "width": 172,
           "height": 54
@@ -1138,7 +1138,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 299.3,
+          "x": 307.7,
           "y": 574,
           "width": 172,
           "height": 54
@@ -1149,9 +1149,9 @@
           "from": "module:shop-api::routes::orders",
           "to": "crate:shop-core",
           "removed": false,
-          "path": "M243.5 326C243.5 349 163.3 349 163.3 372L163.3 484L163.3 496L163.3 512C163.3 539.5 146.6 539.5 146.6 567",
+          "path": "M251.9 326C251.9 349 171.7 349 171.7 372L171.7 484L171.7 496L171.7 512C171.7 539.5 155 539.5 155 567",
           "arrow": {
-            "x": 146.6,
+            "x": 155,
             "y": 574,
             "direction": "down"
           }
@@ -1160,9 +1160,9 @@
           "from": "module:shop-api::routes::orders",
           "to": "module:shop-api::routes::products",
           "removed": false,
-          "path": "M321.1 326C321.1 349.5 282.3 349.5 282.3 373",
+          "path": "M329.5 326C329.5 349.5 290.7 349.5 290.7 373",
           "arrow": {
-            "x": 282.3,
+            "x": 290.7,
             "y": 380,
             "direction": "down"
           }
@@ -1171,9 +1171,9 @@
           "from": "module:shop-api::routes::products",
           "to": "crate:shop-core",
           "removed": false,
-          "path": "M243.5 476L243.5 496L243.5 512C243.5 539.5 212 539.5 212 567",
+          "path": "M251.9 476L251.9 496L251.9 512C251.9 539.5 220.4 539.5 220.4 567",
           "arrow": {
-            "x": 212,
+            "x": 220.4,
             "y": 574,
             "direction": "down"
           }
@@ -1182,9 +1182,9 @@
           "from": "module:shop-api::routes::products",
           "to": "r2:shop-files",
           "removed": false,
-          "path": "M321.1 476L321.1 496L321.1 512C321.1 539.5 385.3 539.5 385.3 567",
+          "path": "M329.5 476L329.5 496L329.5 512C329.5 539.5 393.7 539.5 393.7 567",
           "arrow": {
-            "x": 385.3,
+            "x": 393.7,
             "y": 574,
             "direction": "down"
           }

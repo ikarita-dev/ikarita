@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "go-skipped-folders",
-          "x": 66.3,
+          "x": 57.3,
           "y": 30,
           "width": 164.4,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "go-module:.",
           "text": "example.com/depot",
-          "x": 264.7,
+          "x": 255.7,
           "y": 30,
-          "width": 156.6,
+          "width": 174.6,
           "height": 34
         }
       ],

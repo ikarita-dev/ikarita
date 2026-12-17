@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "go-pattern-net-http-route",
-          "x": 70.6,
+          "x": 61.6,
           "y": 30,
           "width": 219,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "go-module:.",
           "text": "example.com/netroutes",
-          "x": 323.6,
+          "x": 314.6,
           "y": 30,
-          "width": 187.8,
+          "width": 205.8,
           "height": 34
         }
       ],

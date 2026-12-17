@@ -121,7 +121,7 @@
         {
           "name": null,
           "text": "rust-pattern-axum-route",
-          "x": 202.3,
+          "x": 193.9,
           "y": 30,
           "width": 203.4,
           "height": 34
@@ -129,7 +129,7 @@
         {
           "name": "crate:api",
           "text": "api",
-          "x": 439.7,
+          "x": 431.3,
           "y": 30,
           "width": 72,
           "height": 34
@@ -137,9 +137,9 @@
         {
           "name": "module:api::routes",
           "text": "routes",
-          "x": 545.7,
+          "x": 537.3,
           "y": 30,
-          "width": 72,
+          "width": 88.8,
           "height": 34
         }
       ],

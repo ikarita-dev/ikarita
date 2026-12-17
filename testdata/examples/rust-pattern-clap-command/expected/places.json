@@ -58,18 +58,18 @@
     },
     {
       "open": "crate:jobs-admin",
-      "width": 415,
+      "width": 433,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 33.3,
+        "x": 42.3,
         "y": 134,
         "width": 348.4,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 47.3,
+        "x": 56.3,
         "y": 148,
         "width": 214.4,
         "height": 28,
@@ -89,11 +89,11 @@
           "text": "jobs-admin",
           "x": 283,
           "y": 30,
-          "width": 102,
+          "width": 120,
           "height": 34
         }
       ],
-      "contains": "M334 64C334 95 154.5 95 154.5 126L154.5 142L154.5 148",
+      "contains": "M343 64C343 95 163.5 95 163.5 126L163.5 142L163.5 148",
       "boxes": [
         {
           "part": "module:jobs-admin::commands",
@@ -101,7 +101,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 105.5,
+          "x": 114.5,
           "y": 230,
           "width": 204,
           "height": 96

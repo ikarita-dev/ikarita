@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "js-tsconfig-paths",
-          "x": 159.7,
+          "x": 159.1,
           "y": 30,
           "width": 156.6,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "js-app:.",
           "text": "shop",
-          "x": 350.3,
+          "x": 349.7,
           "y": 30,
-          "width": 72,
+          "width": 73.2,
           "height": 34
         }
       ],
@@ -195,18 +195,18 @@
     },
     {
       "open": "js-folder:old/deep",
-      "width": 535,
+      "width": 536,
       "height": 464,
       "rowCount": 4,
       "frame": {
-        "x": 111.1,
+        "x": 111.7,
         "y": 242,
         "width": 312.4,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 125.1,
+        "x": 125.7,
         "y": 256,
         "width": 178.4,
         "height": 28,
@@ -242,11 +242,11 @@
           "text": "deep",
           "x": 432.6,
           "y": 30,
-          "width": 72,
+          "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M468.6 64C468.6 87 370.3 87 370.3 110L370.3 180C370.3 207 214.3 207 214.3 234L214.3 250L214.3 256",
+      "contains": "M469.2 64C469.2 87 370.9 87 370.9 110L370.9 180C370.9 207 214.9 207 214.9 234L214.9 250L214.9 256",
       "boxes": [
         {
           "part": "js-file:old/a.js",
@@ -254,7 +254,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 181.3,
+          "x": 181.9,
           "y": 118,
           "width": 172,
           "height": 54
@@ -265,7 +265,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 165.3,
+          "x": 165.9,
           "y": 338,
           "width": 204,
           "height": 96
@@ -276,9 +276,9 @@
           "from": "js-file:old/a.js",
           "to": "js-file:old/deep/b.js",
           "removed": false,
-          "path": "M267.3 172C267.3 203 320.5 203 320.5 234L320.5 250L320.5 248L320.5 292C320.5 311.5 267.3 311.5 267.3 331",
+          "path": "M267.9 172C267.9 203 321.1 203 321.1 234L321.1 250L321.1 248L321.1 292C321.1 311.5 267.9 311.5 267.9 331",
           "arrow": {
-            "x": 267.3,
+            "x": 267.9,
             "y": 338,
             "direction": "down"
           }
@@ -415,18 +415,18 @@
     },
     {
       "open": "js-folder:src/ui-kit",
-      "width": 535,
+      "width": 552,
       "height": 464,
       "rowCount": 4,
       "frame": {
-        "x": 103.9,
+        "x": 112.3,
         "y": 242,
         "width": 326.8,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 117.9,
+        "x": 126.3,
         "y": 256,
         "width": 192.8,
         "height": 28,
@@ -462,11 +462,11 @@
           "text": "ui-kit",
           "x": 432.6,
           "y": 30,
-          "width": 72,
+          "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M468.6 64C468.6 87 370.3 87 370.3 110L370.3 180C370.3 207 214.3 207 214.3 234L214.3 250L214.3 256",
+      "contains": "M477 64C477 87 378.7 87 378.7 110L378.7 180C378.7 207 222.7 207 222.7 234L222.7 250L222.7 256",
       "boxes": [
         {
           "part": "js-file:src/main.ts",
@@ -474,7 +474,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 181.3,
+          "x": 189.7,
           "y": 118,
           "width": 172,
           "height": 54
@@ -485,7 +485,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 165.3,
+          "x": 173.7,
           "y": 338,
           "width": 204,
           "height": 96
@@ -496,9 +496,9 @@
           "from": "js-file:src/main.ts",
           "to": "js-file:src/ui-kit/Button.tsx",
           "removed": false,
-          "path": "M267.3 172C267.3 203 327.7 203 327.7 234L327.7 250L327.7 248L327.7 292C327.7 311.5 267.3 311.5 267.3 331",
+          "path": "M275.7 172C275.7 203 336.1 203 336.1 234L336.1 250L336.1 248L336.1 292C336.1 311.5 275.7 311.5 275.7 331",
           "arrow": {
-            "x": 267.3,
+            "x": 275.7,
             "y": 338,
             "direction": "down"
           }

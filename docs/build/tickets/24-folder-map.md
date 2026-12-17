@@ -3,11 +3,11 @@ type: Ticket
 title: "The folder map"
 description: "Builds the folder map of 0.1.0-alpha.6: the core makes a box for each folder of the repository that holds two or more Apps, a picture for each such folder, the boxes of the path at the top of each picture, and the page draws them; in five slices that each pass all tests."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["23"]
 x-ikarita-milestone: "0.1.0-alpha.6"
 tags: [ikarita, build, alpha-6]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T19:16:56+09:00" }
 ---
 
 ## Question
@@ -65,6 +65,16 @@ new layout with no folder, and keeps the size risk of slice 3 apart.
   size of the script"): at most 170 000 bytes, or a decision of the lead.
 - The first picture of `example-fleet` in less than 300 ms; a picture of
   150 boxes drawn in less than 100 ms (12g).
+
+## Result
+
+Built on the branch `feat/folder-pictures` in the slices 1, 2, 4, 3 and
+5, each with `cargo xtask ci` and the browser tests green. The lead
+decided the five open questions on the owner's behalf (D250, D257, D259).
+The build added D260 to D264: the fonts of the path row and the head and
+the room of a sign, the page of `example-fleet` at 460 KB, the style and
+the script at 176 KB, the snapshot 4 from the path row, and two small
+rules of the page.
 
 ## Related
 

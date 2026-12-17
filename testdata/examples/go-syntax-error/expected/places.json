@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "go-syntax-error",
-          "x": 474.4,
+          "x": 465.4,
           "y": 30,
           "width": 141,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "go-module:.",
           "text": "example.com/scanner",
-          "x": 649.4,
+          "x": 640.4,
           "y": 30,
-          "width": 172.2,
+          "width": 190.2,
           "height": 34
         }
       ],

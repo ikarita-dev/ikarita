@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "rust-syntax-error",
-          "x": 263.7,
+          "x": 254.7,
           "y": 30,
           "width": 156.6,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "crate:shop-parse",
           "text": "shop-parse",
-          "x": 454.3,
+          "x": 445.3,
           "y": 30,
-          "width": 102,
+          "width": 120,
           "height": 34
         }
       ],
@@ -143,7 +143,7 @@
         {
           "name": null,
           "text": "rust-syntax-error",
-          "x": 91.7,
+          "x": 83.3,
           "y": 30,
           "width": 156.6,
           "height": 34
@@ -151,7 +151,7 @@
         {
           "name": "crate:shop-parse",
           "text": "shop-parse",
-          "x": 282.3,
+          "x": 273.9,
           "y": 30,
           "width": 102,
           "height": 34
@@ -159,9 +159,9 @@
         {
           "name": "module:shop-parse::parser",
           "text": "parser",
-          "x": 418.3,
+          "x": 409.9,
           "y": 30,
-          "width": 72,
+          "width": 88.8,
           "height": 34
         }
       ],
@@ -194,18 +194,18 @@
     },
     {
       "open": "module:shop-parse::parser::rules",
-      "width": 565,
+      "width": 574,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 122.5,
+        "x": 127,
         "y": 134,
         "width": 319.6,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 136.5,
+        "x": 141,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -241,11 +241,11 @@
           "text": "rules",
           "x": 462.6,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],
-      "contains": "M498.6 64C498.6 95 229.3 95 229.3 126L229.3 142L229.3 148",
+      "contains": "M503.1 64C503.1 95 233.8 95 233.8 126L233.8 142L233.8 148",
       "boxes": [
         {
           "part": "module:shop-parse::parser::rules::table",
@@ -253,7 +253,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 180.3,
+          "x": 184.8,
           "y": 230,
           "width": 204,
           "height": 96

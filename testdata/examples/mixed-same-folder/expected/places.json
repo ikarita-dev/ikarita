@@ -79,7 +79,7 @@
         {
           "name": null,
           "text": "mixed-same-folder",
-          "x": 65.4,
+          "x": 56.4,
           "y": 30,
           "width": 156.6,
           "height": 34
@@ -87,9 +87,9 @@
         {
           "name": "js-app:.",
           "text": "shop-page",
-          "x": 256,
+          "x": 247,
           "y": 30,
-          "width": 94.2,
+          "width": 112.2,
           "height": 34
         }
       ],

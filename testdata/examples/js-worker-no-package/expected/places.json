@@ -79,7 +79,7 @@
         {
           "name": null,
           "text": "js-worker-no-package",
-          "x": 46.8,
+          "x": 46.2,
           "y": 30,
           "width": 180,
           "height": 34
@@ -87,9 +87,9 @@
         {
           "name": "js-app:page",
           "text": "page",
-          "x": 260.8,
+          "x": 260.2,
           "y": 30,
-          "width": 72,
+          "width": 73.2,
           "height": 34
         }
       ],
@@ -132,7 +132,7 @@
         {
           "name": null,
           "text": "js-worker-no-package",
-          "x": 49.2,
+          "x": 40.2,
           "y": 30,
           "width": 180,
           "height": 34
@@ -140,9 +140,9 @@
         {
           "name": "js-app:workers/mail",
           "text": "workers/mail",
-          "x": 263.2,
+          "x": 254.2,
           "y": 30,
-          "width": 117.6,
+          "width": 135.6,
           "height": 34
         }
       ],

@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "js-plain-website",
-          "x": 163.6,
+          "x": 163,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "js-app:site",
           "text": "site",
-          "x": 346.4,
+          "x": 345.8,
           "y": 30,
-          "width": 72,
+          "width": 73.2,
           "height": 34
         }
       ],
@@ -195,18 +195,18 @@
     },
     {
       "open": "js-folder:site/scripts",
-      "width": 428,
+      "width": 446,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 46.7,
+        "x": 55.7,
         "y": 134,
         "width": 334,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 60.7,
+        "x": 69.7,
         "y": 148,
         "width": 200,
         "height": 28,
@@ -234,11 +234,11 @@
           "text": "scripts",
           "x": 318.8,
           "y": 30,
-          "width": 78.6,
+          "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M358.1 64C358.1 95 160.7 95 160.7 126L160.7 142L160.7 148",
+      "contains": "M367.1 64C367.1 95 169.7 95 169.7 126L169.7 142L169.7 148",
       "boxes": [
         {
           "part": "js-file:site/scripts/theme.js",
@@ -246,7 +246,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 111.7,
+          "x": 120.7,
           "y": 230,
           "width": 204,
           "height": 96

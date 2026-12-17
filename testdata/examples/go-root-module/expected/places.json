@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "go-root-module",
-          "x": 73.5,
+          "x": 64.5,
           "y": 30,
           "width": 133.2,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "go-module:.",
           "text": "example.com/inventory",
-          "x": 240.7,
+          "x": 231.7,
           "y": 30,
-          "width": 187.8,
+          "width": 205.8,
           "height": 34
         }
       ],

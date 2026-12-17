@@ -101,7 +101,7 @@
         {
           "name": null,
           "text": "rust-descriptions",
-          "x": 624.6,
+          "x": 615.6,
           "y": 30,
           "width": 156.6,
           "height": 34
@@ -109,9 +109,9 @@
         {
           "name": "crate:shop-text",
           "text": "shop-text",
-          "x": 815.2,
+          "x": 806.2,
           "y": 30,
-          "width": 94.2,
+          "width": 112.2,
           "height": 34
         }
       ],

@@ -219,7 +219,7 @@
         {
           "name": null,
           "text": "change-cases-before",
-          "x": 98.9,
+          "x": 98.3,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -227,7 +227,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 305.1,
+          "x": 304.5,
           "y": 30,
           "width": 72,
           "height": 34
@@ -235,9 +235,9 @@
         {
           "name": "crate:data",
           "text": "data",
-          "x": 411.1,
+          "x": 410.5,
           "y": 30,
-          "width": 72,
+          "width": 73.2,
           "height": 34
         }
       ],
@@ -293,18 +293,18 @@
     },
     {
       "open": "crate:legacy",
-      "width": 445,
+      "width": 461,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 62.3,
+        "x": 70.7,
         "y": 134,
         "width": 319.6,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 76.3,
+        "x": 84.7,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -332,11 +332,11 @@
           "text": "legacy",
           "x": 342.2,
           "y": 30,
-          "width": 72,
+          "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M378.2 64C378.2 95 169.1 95 169.1 126L169.1 142L169.1 148",
+      "contains": "M386.6 64C386.6 95 177.5 95 177.5 126L177.5 142L177.5 148",
       "boxes": [
         {
           "part": "module:legacy::export",
@@ -344,7 +344,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 120.1,
+          "x": 128.5,
           "y": 230,
           "width": 204,
           "height": 96
@@ -375,7 +375,7 @@
         {
           "name": null,
           "text": "change-cases-before",
-          "x": 151.9,
+          "x": 143.5,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -383,9 +383,9 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 358.1,
+          "x": 349.7,
           "y": 30,
-          "width": 72,
+          "width": 88.8,
           "height": 34
         }
       ],
@@ -517,7 +517,7 @@
         {
           "name": null,
           "text": "change-cases-before",
-          "x": 61.5,
+          "x": 57,
           "y": 30,
           "width": 172.2,
           "height": 34
@@ -525,9 +525,9 @@
         {
           "name": "go-module:tools",
           "text": "tools",
-          "x": 267.7,
+          "x": 263.2,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],
@@ -549,18 +549,18 @@
     },
     {
       "open": "module:data::store",
-      "width": 551,
+      "width": 560,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 115.3,
+        "x": 119.8,
         "y": 134,
         "width": 319.6,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 129.3,
+        "x": 133.8,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -596,11 +596,11 @@
           "text": "store",
           "x": 448.2,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],
-      "contains": "M484.2 64C484.2 95 222.1 95 222.1 126L222.1 142L222.1 148",
+      "contains": "M488.7 64C488.7 95 226.6 95 226.6 126L226.6 142L226.6 148",
       "boxes": [
         {
           "part": "module:data::store::memory",
@@ -608,7 +608,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 173.1,
+          "x": 177.6,
           "y": 230,
           "width": 204,
           "height": 96

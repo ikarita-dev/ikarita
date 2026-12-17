@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "rust-inline-module",
-          "x": 497.8,
+          "x": 488.8,
           "y": 30,
           "width": 164.4,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "crate:shop-admin",
           "text": "shop-admin",
-          "x": 696.2,
+          "x": 687.2,
           "y": 30,
-          "width": 102,
+          "width": 120,
           "height": 34
         }
       ],
@@ -144,18 +144,18 @@
     },
     {
       "open": "module:shop-admin::admin",
-      "width": 467,
+      "width": 476,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 73.4,
+        "x": 77.9,
         "y": 134,
         "width": 319.6,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 87.4,
+        "x": 91.9,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -183,11 +183,11 @@
           "text": "admin",
           "x": 364.4,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],
-      "contains": "M400.4 64C400.4 95 180.2 95 180.2 126L180.2 142L180.2 148",
+      "contains": "M404.9 64C404.9 95 184.7 95 184.7 126L184.7 142L184.7 148",
       "boxes": [
         {
           "part": "module:shop-admin::admin::users",
@@ -195,7 +195,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 131.2,
+          "x": 135.7,
           "y": 230,
           "width": 204,
           "height": 96
@@ -205,18 +205,18 @@
     },
     {
       "open": "module:shop-admin::panel",
-      "width": 467,
+      "width": 476,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 73.4,
+        "x": 77.9,
         "y": 134,
         "width": 319.6,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 87.4,
+        "x": 91.9,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -244,11 +244,11 @@
           "text": "panel",
           "x": 364.4,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],
-      "contains": "M400.4 64C400.4 95 180.2 95 180.2 126L180.2 142L180.2 148",
+      "contains": "M404.9 64C404.9 95 184.7 95 184.7 126L184.7 142L184.7 148",
       "boxes": [
         {
           "part": "module:shop-admin::panel::widgets",
@@ -256,7 +256,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 131.2,
+          "x": 135.7,
           "y": 230,
           "width": 204,
           "height": 96
@@ -266,18 +266,18 @@
     },
     {
       "open": "module:shop-admin::store",
-      "width": 467,
+      "width": 476,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 73.4,
+        "x": 77.9,
         "y": 134,
         "width": 319.6,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 87.4,
+        "x": 91.9,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -305,11 +305,11 @@
           "text": "store",
           "x": 364.4,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],
-      "contains": "M400.4 64C400.4 95 180.2 95 180.2 126L180.2 142L180.2 148",
+      "contains": "M404.9 64C404.9 95 184.7 95 184.7 126L184.7 142L184.7 148",
       "boxes": [
         {
           "part": "module:shop-admin::store::cache",
@@ -317,7 +317,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 131.2,
+          "x": 135.7,
           "y": 230,
           "width": 204,
           "height": 96
@@ -327,18 +327,18 @@
     },
     {
       "open": "module:shop-admin::tools",
-      "width": 467,
+      "width": 476,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 73.4,
+        "x": 77.9,
         "y": 134,
         "width": 319.6,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 87.4,
+        "x": 91.9,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -366,11 +366,11 @@
           "text": "tools",
           "x": 364.4,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],
-      "contains": "M400.4 64C400.4 95 180.2 95 180.2 126L180.2 142L180.2 148",
+      "contains": "M404.9 64C404.9 95 184.7 95 184.7 126L184.7 142L184.7 148",
       "boxes": [
         {
           "part": "module:shop-admin::tools::helper",
@@ -378,7 +378,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 131.2,
+          "x": 135.7,
           "y": 230,
           "width": 204,
           "height": 96

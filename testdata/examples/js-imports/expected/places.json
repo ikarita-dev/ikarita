@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "js-imports",
-          "x": 114.6,
+          "x": 114,
           "y": 30,
           "width": 102,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "js-app:.",
           "text": "shop",
-          "x": 250.6,
+          "x": 250,
           "y": 30,
-          "width": 72,
+          "width": 73.2,
           "height": 34
         }
       ],

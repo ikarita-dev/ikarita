@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "js-one-package",
-          "x": 95.4,
+          "x": 86.4,
           "y": 30,
           "width": 133.2,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "js-app:.",
           "text": "shop-web",
-          "x": 262.6,
+          "x": 253.6,
           "y": 30,
-          "width": 86.4,
+          "width": 104.4,
           "height": 34
         }
       ],

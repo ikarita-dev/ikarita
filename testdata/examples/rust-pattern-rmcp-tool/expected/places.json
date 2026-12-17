@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "rust-pattern-rmcp-tool",
-          "x": 39,
+          "x": 30,
           "y": 30,
           "width": 195.6,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "crate:shop-mcp",
           "text": "shop-mcp",
-          "x": 268.6,
+          "x": 259.6,
           "y": 30,
-          "width": 86.4,
+          "width": 104.4,
           "height": 34
         }
       ],

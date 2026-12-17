@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "js-hostile-configuration",
-          "x": 31.2,
+          "x": 30.6,
           "y": 30,
           "width": 211.2,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "js-app:good",
           "text": "good",
-          "x": 276.4,
+          "x": 275.8,
           "y": 30,
-          "width": 72,
+          "width": 73.2,
           "height": 34
         }
       ],

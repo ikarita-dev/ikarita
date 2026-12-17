@@ -222,7 +222,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 114,
+          "x": 105,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -230,9 +230,9 @@
         {
           "name": "js-app:angular",
           "text": "word-angular",
-          "x": 234.4,
+          "x": 225.4,
           "y": 30,
-          "width": 117.6,
+          "width": 135.6,
           "height": 34
         }
       ],
@@ -275,7 +275,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 121.8,
+          "x": 112.8,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -283,9 +283,9 @@
         {
           "name": "js-app:astro",
           "text": "word-astro",
-          "x": 242.2,
+          "x": 233.2,
           "y": 30,
-          "width": 102,
+          "width": 120,
           "height": 34
         }
       ],
@@ -328,7 +328,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 187.6,
+          "x": 178.6,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -336,9 +336,9 @@
         {
           "name": "js-app:cli",
           "text": "word-cli",
-          "x": 308,
+          "x": 299,
           "y": 30,
-          "width": 86.4,
+          "width": 104.4,
           "height": 34
         }
       ],
@@ -392,7 +392,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 168.1,
+          "x": 159.1,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -400,9 +400,9 @@
         {
           "name": "js-app:electron",
           "text": "word-electron",
-          "x": 288.5,
+          "x": 279.5,
           "y": 30,
-          "width": 125.4,
+          "width": 143.4,
           "height": 34
         }
       ],
@@ -456,7 +456,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 99.6,
+          "x": 90.6,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -464,9 +464,9 @@
         {
           "name": "js-app:library",
           "text": "word-library",
-          "x": 220,
+          "x": 211,
           "y": 30,
-          "width": 117.6,
+          "width": 135.6,
           "height": 34
         }
       ],
@@ -509,7 +509,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 132.3,
+          "x": 123.3,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -517,9 +517,9 @@
         {
           "name": "js-app:native",
           "text": "word-native",
-          "x": 252.7,
+          "x": 243.7,
           "y": 30,
-          "width": 109.8,
+          "width": 127.8,
           "height": 34
         }
       ],
@@ -562,7 +562,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 114.9,
+          "x": 105.9,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -570,9 +570,9 @@
         {
           "name": "js-app:next",
           "text": "word-next",
-          "x": 235.3,
+          "x": 226.3,
           "y": 30,
-          "width": 94.2,
+          "width": 112.2,
           "height": 34
         }
       ],
@@ -615,7 +615,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 104.1,
+          "x": 95.1,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -623,9 +623,9 @@
         {
           "name": "js-app:nuxt",
           "text": "word-nuxt",
-          "x": 224.5,
+          "x": 215.5,
           "y": 30,
-          "width": 94.2,
+          "width": 112.2,
           "height": 34
         }
       ],
@@ -668,7 +668,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 99.9,
+          "x": 90.9,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -676,9 +676,9 @@
         {
           "name": "js-app:plugin",
           "text": "word-plugin",
-          "x": 220.3,
+          "x": 211.3,
           "y": 30,
-          "width": 109.8,
+          "width": 127.8,
           "height": 34
         }
       ],
@@ -721,7 +721,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 112.5,
+          "x": 103.5,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -729,9 +729,9 @@
         {
           "name": "js-app:react-router",
           "text": "word-react-router",
-          "x": 232.9,
+          "x": 223.9,
           "y": 30,
-          "width": 156.6,
+          "width": 174.6,
           "height": 34
         }
       ],
@@ -774,7 +774,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 128.7,
+          "x": 119.7,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -782,9 +782,9 @@
         {
           "name": "js-app:server",
           "text": "word-server",
-          "x": 249.1,
+          "x": 240.1,
           "y": 30,
-          "width": 109.8,
+          "width": 127.8,
           "height": 34
         }
       ],
@@ -827,7 +827,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 100.5,
+          "x": 91.5,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -835,9 +835,9 @@
         {
           "name": "js-app:site",
           "text": "word-site",
-          "x": 220.9,
+          "x": 211.9,
           "y": 30,
-          "width": 94.2,
+          "width": 112.2,
           "height": 34
         }
       ],
@@ -880,7 +880,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 120.6,
+          "x": 111.6,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -888,9 +888,9 @@
         {
           "name": "js-app:sveltekit",
           "text": "word-sveltekit",
-          "x": 241,
+          "x": 232,
           "y": 30,
-          "width": 133.2,
+          "width": 151.2,
           "height": 34
         }
       ],
@@ -933,7 +933,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 118.5,
+          "x": 109.5,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -941,9 +941,9 @@
         {
           "name": "js-app:vite",
           "text": "word-vite",
-          "x": 238.9,
+          "x": 229.9,
           "y": 30,
-          "width": 94.2,
+          "width": 112.2,
           "height": 34
         }
       ],
@@ -986,7 +986,7 @@
         {
           "name": null,
           "text": "js-words",
-          "x": 96.3,
+          "x": 87.3,
           "y": 30,
           "width": 86.4,
           "height": 34
@@ -994,9 +994,9 @@
         {
           "name": "js-app:worker",
           "text": "word-worker",
-          "x": 216.7,
+          "x": 207.7,
           "y": 30,
-          "width": 109.8,
+          "width": 127.8,
           "height": 34
         }
       ],

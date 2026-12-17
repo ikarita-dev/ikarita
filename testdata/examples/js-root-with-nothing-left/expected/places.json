@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "js-root-with-nothing-left",
-          "x": 52.5,
+          "x": 43.5,
           "y": 30,
           "width": 219,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "js-app:web",
           "text": "shop-web",
-          "x": 305.5,
+          "x": 296.5,
           "y": 30,
-          "width": 86.4,
+          "width": 104.4,
           "height": 34
         }
       ],

@@ -157,7 +157,7 @@
         {
           "name": null,
           "text": "rust-uses",
-          "x": 214.7,
+          "x": 205.7,
           "y": 30,
           "width": 94.2,
           "height": 34
@@ -165,9 +165,9 @@
         {
           "name": "crate:uses-app",
           "text": "uses-app",
-          "x": 342.9,
+          "x": 333.9,
           "y": 30,
-          "width": 86.4,
+          "width": 104.4,
           "height": 34
         }
       ],
@@ -376,7 +376,7 @@
         {
           "name": null,
           "text": "rust-uses",
-          "x": 179.8,
+          "x": 170.8,
           "y": 30,
           "width": 94.2,
           "height": 34
@@ -384,9 +384,9 @@
         {
           "name": "crate:uses-core",
           "text": "uses-core",
-          "x": 308,
+          "x": 299,
           "y": 30,
-          "width": 94.2,
+          "width": 112.2,
           "height": 34
         }
       ],
@@ -496,7 +496,7 @@
         {
           "name": null,
           "text": "rust-uses",
-          "x": 89.7,
+          "x": 80.7,
           "y": 30,
           "width": 94.2,
           "height": 34
@@ -504,9 +504,9 @@
         {
           "name": "crate:uses-old",
           "text": "uses-old",
-          "x": 217.9,
+          "x": 208.9,
           "y": 30,
-          "width": 86.4,
+          "width": 104.4,
           "height": 34
         }
       ],
@@ -594,7 +594,7 @@
         {
           "name": null,
           "text": "rust-uses",
-          "x": 89.4,
+          "x": 80.4,
           "y": 30,
           "width": 94.2,
           "height": 34
@@ -602,9 +602,9 @@
         {
           "name": "crate:uses_util",
           "text": "uses_util",
-          "x": 217.6,
+          "x": 208.6,
           "y": 30,
-          "width": 94.2,
+          "width": 112.2,
           "height": 34
         }
       ],
@@ -733,18 +733,18 @@
     },
     {
       "open": "module:uses-core::money",
-      "width": 389,
+      "width": 398,
       "height": 464,
       "rowCount": 4,
       "frame": {
-        "x": 34.4,
+        "x": 38.9,
         "y": 242,
         "width": 319.6,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 48.4,
+        "x": 52.9,
         "y": 256,
         "width": 185.6,
         "height": 28,
@@ -772,11 +772,11 @@
           "text": "money",
           "x": 286.4,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],
-      "contains": "M322.4 64C322.4 87 297.2 87 297.2 110L297.2 180C297.2 207 141.2 207 141.2 234L141.2 250L141.2 256",
+      "contains": "M326.9 64C326.9 87 301.7 87 301.7 110L301.7 180C301.7 207 145.7 207 145.7 234L145.7 250L145.7 256",
       "boxes": [
         {
           "part": "crate:uses-app",
@@ -784,7 +784,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 108.2,
+          "x": 112.7,
           "y": 118,
           "width": 172,
           "height": 54
@@ -795,7 +795,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 92.2,
+          "x": 96.7,
           "y": 338,
           "width": 204,
           "height": 96
@@ -806,9 +806,9 @@
           "from": "crate:uses-app",
           "to": "module:uses-core::money::rates",
           "removed": false,
-          "path": "M194.2 172C194.2 203 251 203 251 234L251 250L251 248L251 292C251 311.5 194.2 311.5 194.2 331",
+          "path": "M198.7 172C198.7 203 255.5 203 255.5 234L255.5 250L255.5 248L255.5 292C255.5 311.5 198.7 311.5 198.7 331",
           "arrow": {
-            "x": 194.2,
+            "x": 198.7,
             "y": 338,
             "direction": "down"
           }

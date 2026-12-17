@@ -91,7 +91,7 @@
         {
           "name": null,
           "text": "mixed-worker-website",
-          "x": 72,
+          "x": 63,
           "y": 30,
           "width": 180,
           "height": 34
@@ -99,9 +99,9 @@
         {
           "name": "js-app:web",
           "text": "shop-web",
-          "x": 286,
+          "x": 277,
           "y": 30,
-          "width": 86.4,
+          "width": 104.4,
           "height": 34
         }
       ],

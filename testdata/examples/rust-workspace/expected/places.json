@@ -91,7 +91,7 @@
         {
           "name": null,
           "text": "rust-workspace",
-          "x": 171.4,
+          "x": 163,
           "y": 30,
           "width": 133.2,
           "height": 34
@@ -99,9 +99,9 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 338.6,
+          "x": 330.2,
           "y": 30,
-          "width": 72,
+          "width": 88.8,
           "height": 34
         }
       ],

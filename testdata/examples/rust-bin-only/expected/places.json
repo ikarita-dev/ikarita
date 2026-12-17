@@ -79,7 +79,7 @@
         {
           "name": null,
           "text": "rust-bin-only",
-          "x": 73.5,
+          "x": 64.5,
           "y": 30,
           "width": 125.4,
           "height": 34
@@ -87,9 +87,9 @@
         {
           "name": "crate:shop-tasks",
           "text": "shop-tasks",
-          "x": 232.9,
+          "x": 223.9,
           "y": 30,
-          "width": 102,
+          "width": 120,
           "height": 34
         }
       ],
@@ -132,7 +132,7 @@
         {
           "name": null,
           "text": "rust-bin-only",
-          "x": 73.2,
+          "x": 64.2,
           "y": 30,
           "width": 125.4,
           "height": 34
@@ -140,9 +140,9 @@
         {
           "name": "crate:shop-worker",
           "text": "shop-worker",
-          "x": 232.6,
+          "x": 223.6,
           "y": 30,
-          "width": 109.8,
+          "width": 127.8,
           "height": 34
         }
       ],

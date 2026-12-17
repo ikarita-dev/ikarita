@@ -113,7 +113,7 @@
         {
           "name": null,
           "text": "js-workspace",
-          "x": 99.3,
+          "x": 90.3,
           "y": 30,
           "width": 117.6,
           "height": 34
@@ -121,9 +121,9 @@
         {
           "name": "js-app:apps/web",
           "text": "@shop/web",
-          "x": 250.9,
+          "x": 241.9,
           "y": 30,
-          "width": 94.2,
+          "width": 112.2,
           "height": 34
         }
       ],
@@ -189,7 +189,7 @@
         {
           "name": null,
           "text": "js-workspace",
-          "x": 84.3,
+          "x": 75.3,
           "y": 30,
           "width": 117.6,
           "height": 34
@@ -197,9 +197,9 @@
         {
           "name": "js-app:packages/money",
           "text": "@shop/money",
-          "x": 235.9,
+          "x": 226.9,
           "y": 30,
-          "width": 109.8,
+          "width": 127.8,
           "height": 34
         }
       ],
@@ -265,7 +265,7 @@
         {
           "name": null,
           "text": "js-workspace",
-          "x": 114,
+          "x": 105.6,
           "y": 30,
           "width": 117.6,
           "height": 34
@@ -273,9 +273,9 @@
         {
           "name": "js-app:tools/report",
           "text": "report",
-          "x": 265.6,
+          "x": 257.2,
           "y": 30,
-          "width": 72,
+          "width": 88.8,
           "height": 34
         }
       ],

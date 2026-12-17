@@ -8,7 +8,7 @@ use ikarita_model::StableName;
 
 use super::{
     BOX_HEIGHT, BOX_WIDTH, HEAD_CHAR, HEAD_CHARS, HEAD_HEIGHT, HEAD_PAD, OUTSIDE_HEIGHT,
-    OUTSIDE_WIDTH, PATH_CHAR, PATH_CHARS, PATH_HEIGHT, PATH_LEAST, PATH_PAD, text_width,
+    OUTSIDE_WIDTH, PATH_CHAR, PATH_CHARS, PATH_HEIGHT, PATH_LEAST, PATH_PAD, PATH_SIGN, text_width,
 };
 use crate::levels::{Band, LevelPicture};
 
@@ -141,11 +141,20 @@ impl Level {
             });
             items.len() - 1
         });
+        let last = picture.path.len().saturating_sub(1);
         let path = picture
             .path
             .iter()
-            .map(|item| {
-                let width = text_width(&item.text, PATH_PAD, PATH_CHAR, PATH_CHARS).max(PATH_LEAST);
+            .enumerate()
+            .map(|(at, item)| {
+                // The box of the open part has room for the sign of its mark.
+                let sign = if at == last && picture.open.is_some() {
+                    PATH_SIGN
+                } else {
+                    0.0
+                };
+                let width = (text_width(&item.text, PATH_PAD, PATH_CHAR, PATH_CHARS) + sign)
+                    .max(PATH_LEAST);
                 items.push(Item {
                     part: item
                         .name

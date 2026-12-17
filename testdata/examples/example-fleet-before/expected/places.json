@@ -190,7 +190,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 76.1,
+          "x": 67.1,
           "y": 30,
           "width": 180,
           "height": 34
@@ -198,7 +198,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 290.1,
+          "x": 281.1,
           "y": 30,
           "width": 72,
           "height": 34
@@ -206,9 +206,9 @@
         {
           "name": "crate:fleet-admin",
           "text": "fleet-admin",
-          "x": 396.1,
+          "x": 387.1,
           "y": 30,
-          "width": 109.8,
+          "width": 127.8,
           "height": 34
         }
       ],
@@ -373,7 +373,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 217.9,
+          "x": 208.9,
           "y": 30,
           "width": 180,
           "height": 34
@@ -381,7 +381,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 431.9,
+          "x": 422.9,
           "y": 30,
           "width": 72,
           "height": 34
@@ -389,9 +389,9 @@
         {
           "name": "crate:fleet-api",
           "text": "fleet-api",
-          "x": 537.9,
+          "x": 528.9,
           "y": 30,
-          "width": 94.2,
+          "width": 112.2,
           "height": 34
         }
       ],
@@ -600,7 +600,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 318,
+          "x": 309,
           "y": 30,
           "width": 180,
           "height": 34
@@ -608,7 +608,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 532,
+          "x": 523,
           "y": 30,
           "width": 72,
           "height": 34
@@ -616,9 +616,9 @@
         {
           "name": "crate:fleet-auth",
           "text": "fleet-auth",
-          "x": 638,
+          "x": 629,
           "y": 30,
-          "width": 102,
+          "width": 120,
           "height": 34
         }
       ],
@@ -838,7 +838,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 306.3,
+          "x": 297.3,
           "y": 30,
           "width": 180,
           "height": 34
@@ -846,7 +846,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 520.3,
+          "x": 511.3,
           "y": 30,
           "width": 72,
           "height": 34
@@ -854,9 +854,9 @@
         {
           "name": "crate:fleet-billing",
           "text": "fleet-billing",
-          "x": 626.3,
+          "x": 617.3,
           "y": 30,
-          "width": 125.4,
+          "width": 143.4,
           "height": 34
         }
       ],
@@ -1076,7 +1076,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 83.9,
+          "x": 74.9,
           "y": 30,
           "width": 180,
           "height": 34
@@ -1084,7 +1084,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 297.9,
+          "x": 288.9,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1092,9 +1092,9 @@
         {
           "name": "crate:fleet-cli",
           "text": "fleet-cli",
-          "x": 403.9,
+          "x": 394.9,
           "y": 30,
-          "width": 94.2,
+          "width": 112.2,
           "height": 34
         }
       ],
@@ -1270,7 +1270,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 72.2,
+          "x": 63.2,
           "y": 30,
           "width": 180,
           "height": 34
@@ -1278,7 +1278,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 286.2,
+          "x": 277.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1286,9 +1286,9 @@
         {
           "name": "crate:fleet-config",
           "text": "fleet-config",
-          "x": 392.2,
+          "x": 383.2,
           "y": 30,
-          "width": 117.6,
+          "width": 135.6,
           "height": 34
         }
       ],
@@ -1453,7 +1453,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 183.4,
+          "x": 174.4,
           "y": 30,
           "width": 180,
           "height": 34
@@ -1461,7 +1461,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 397.4,
+          "x": 388.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1469,9 +1469,9 @@
         {
           "name": "crate:fleet-dispatch",
           "text": "fleet-dispatch",
-          "x": 503.4,
+          "x": 494.4,
           "y": 30,
-          "width": 133.2,
+          "width": 151.2,
           "height": 34
         }
       ],
@@ -1691,7 +1691,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 72.2,
+          "x": 63.2,
           "y": 30,
           "width": 180,
           "height": 34
@@ -1699,7 +1699,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 286.2,
+          "x": 277.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1707,9 +1707,9 @@
         {
           "name": "crate:fleet-domain",
           "text": "fleet-domain",
-          "x": 392.2,
+          "x": 383.2,
           "y": 30,
-          "width": 117.6,
+          "width": 135.6,
           "height": 34
         }
       ],
@@ -1874,7 +1874,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 306.3,
+          "x": 297.3,
           "y": 30,
           "width": 180,
           "height": 34
@@ -1882,7 +1882,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 520.3,
+          "x": 511.3,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1890,9 +1890,9 @@
         {
           "name": "crate:fleet-drivers",
           "text": "fleet-drivers",
-          "x": 626.3,
+          "x": 617.3,
           "y": 30,
-          "width": 125.4,
+          "width": 143.4,
           "height": 34
         }
       ],
@@ -2090,7 +2090,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 310.2,
+          "x": 301.2,
           "y": 30,
           "width": 180,
           "height": 34
@@ -2098,7 +2098,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 524.2,
+          "x": 515.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2106,9 +2106,9 @@
         {
           "name": "crate:fleet-errors",
           "text": "fleet-errors",
-          "x": 630.2,
+          "x": 621.2,
           "y": 30,
-          "width": 117.6,
+          "width": 135.6,
           "height": 34
         }
       ],
@@ -2284,7 +2284,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 191.2,
+          "x": 182.2,
           "y": 30,
           "width": 180,
           "height": 34
@@ -2292,7 +2292,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 405.2,
+          "x": 396.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2300,9 +2300,9 @@
         {
           "name": "crate:fleet-events",
           "text": "fleet-events",
-          "x": 511.2,
+          "x": 502.2,
           "y": 30,
-          "width": 117.6,
+          "width": 135.6,
           "height": 34
         }
       ],
@@ -2500,7 +2500,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 321.9,
+          "x": 312.9,
           "y": 30,
           "width": 180,
           "height": 34
@@ -2508,7 +2508,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 535.9,
+          "x": 526.9,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2516,9 +2516,9 @@
         {
           "name": "crate:fleet-geo",
           "text": "fleet-geo",
-          "x": 641.9,
+          "x": 632.9,
           "y": 30,
-          "width": 94.2,
+          "width": 112.2,
           "height": 34
         }
       ],
@@ -2716,7 +2716,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 183.4,
+          "x": 174.4,
           "y": 30,
           "width": 180,
           "height": 34
@@ -2724,7 +2724,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 397.4,
+          "x": 388.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2732,9 +2732,9 @@
         {
           "name": "crate:fleet-http-kit",
           "text": "fleet-http-kit",
-          "x": 503.4,
+          "x": 494.4,
           "y": 30,
-          "width": 133.2,
+          "width": 151.2,
           "height": 34
         }
       ],
@@ -2910,7 +2910,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 163.9,
+          "x": 154.9,
           "y": 30,
           "width": 180,
           "height": 34
@@ -2918,7 +2918,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 377.9,
+          "x": 368.9,
           "y": 30,
           "width": 72,
           "height": 34
@@ -2926,9 +2926,9 @@
         {
           "name": "crate:fleet-notifications",
           "text": "fleet-notifications",
-          "x": 483.9,
+          "x": 474.9,
           "y": 30,
-          "width": 172.2,
+          "width": 190.2,
           "height": 34
         }
       ],
@@ -3104,7 +3104,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 72.2,
+          "x": 63.2,
           "y": 30,
           "width": 180,
           "height": 34
@@ -3112,7 +3112,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 286.2,
+          "x": 277.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -3120,9 +3120,9 @@
         {
           "name": "crate:fleet-orders",
           "text": "fleet-orders",
-          "x": 392.2,
+          "x": 383.2,
           "y": 30,
-          "width": 117.6,
+          "width": 135.6,
           "height": 34
         }
       ],
@@ -3287,7 +3287,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 99.3,
+          "x": 90.3,
           "y": 30,
           "width": 180,
           "height": 34
@@ -3295,7 +3295,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 313.3,
+          "x": 304.3,
           "y": 30,
           "width": 72,
           "height": 34
@@ -3303,9 +3303,9 @@
         {
           "name": "crate:fleet-reports",
           "text": "fleet-reports",
-          "x": 419.3,
+          "x": 410.3,
           "y": 30,
-          "width": 125.4,
+          "width": 143.4,
           "height": 34
         }
       ],
@@ -3503,7 +3503,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 68.3,
+          "x": 59.3,
           "y": 30,
           "width": 180,
           "height": 34
@@ -3511,7 +3511,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 282.3,
+          "x": 273.3,
           "y": 30,
           "width": 72,
           "height": 34
@@ -3519,9 +3519,9 @@
         {
           "name": "crate:fleet-routing",
           "text": "fleet-routing",
-          "x": 388.3,
+          "x": 379.3,
           "y": 30,
-          "width": 125.4,
+          "width": 143.4,
           "height": 34
         }
       ],
@@ -3686,7 +3686,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 305.3,
+          "x": 296.3,
           "y": 30,
           "width": 180,
           "height": 34
@@ -3694,7 +3694,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 519.3,
+          "x": 510.3,
           "y": 30,
           "width": 72,
           "height": 34
@@ -3702,9 +3702,9 @@
         {
           "name": "crate:fleet-storage",
           "text": "fleet-storage",
-          "x": 625.3,
+          "x": 616.3,
           "y": 30,
-          "width": 125.4,
+          "width": 143.4,
           "height": 34
         }
       ],
@@ -3935,7 +3935,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 60.5,
+          "x": 51.5,
           "y": 30,
           "width": 180,
           "height": 34
@@ -3943,7 +3943,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 274.5,
+          "x": 265.5,
           "y": 30,
           "width": 72,
           "height": 34
@@ -3951,9 +3951,9 @@
         {
           "name": "crate:fleet-telemetry",
           "text": "fleet-telemetry",
-          "x": 380.5,
+          "x": 371.5,
           "y": 30,
-          "width": 141,
+          "width": 159,
           "height": 34
         }
       ],
@@ -4118,7 +4118,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 302.4,
+          "x": 293.4,
           "y": 30,
           "width": 180,
           "height": 34
@@ -4126,7 +4126,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 516.4,
+          "x": 507.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -4134,9 +4134,9 @@
         {
           "name": "crate:fleet-tracking",
           "text": "fleet-tracking",
-          "x": 622.4,
+          "x": 613.4,
           "y": 30,
-          "width": 133.2,
+          "width": 151.2,
           "height": 34
         }
       ],
@@ -4356,7 +4356,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 195.1,
+          "x": 186.1,
           "y": 30,
           "width": 180,
           "height": 34
@@ -4364,7 +4364,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 409.1,
+          "x": 400.1,
           "y": 30,
           "width": 72,
           "height": 34
@@ -4372,9 +4372,9 @@
         {
           "name": "crate:fleet-types",
           "text": "fleet-types",
-          "x": 515.1,
+          "x": 506.1,
           "y": 30,
-          "width": 109.8,
+          "width": 127.8,
           "height": 34
         }
       ],
@@ -4506,7 +4506,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 183.4,
+          "x": 174.4,
           "y": 30,
           "width": 180,
           "height": 34
@@ -4514,7 +4514,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 397.4,
+          "x": 388.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -4522,9 +4522,9 @@
         {
           "name": "crate:fleet-vehicles",
           "text": "fleet-vehicles",
-          "x": 503.4,
+          "x": 494.4,
           "y": 30,
-          "width": 133.2,
+          "width": 151.2,
           "height": 34
         }
       ],
@@ -4700,7 +4700,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 95.4,
+          "x": 86.4,
           "y": 30,
           "width": 180,
           "height": 34
@@ -4708,7 +4708,7 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 309.4,
+          "x": 300.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -4716,9 +4716,9 @@
         {
           "name": "crate:fleet-webhooks",
           "text": "fleet-webhooks",
-          "x": 415.4,
+          "x": 406.4,
           "y": 30,
-          "width": 133.2,
+          "width": 151.2,
           "height": 34
         }
       ],
@@ -4916,7 +4916,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 624,
+          "x": 615.6,
           "y": 30,
           "width": 180,
           "height": 34
@@ -4924,9 +4924,9 @@
         {
           "name": "dir:crates",
           "text": "crates",
-          "x": 838,
+          "x": 829.6,
           "y": 30,
-          "width": 72,
+          "width": 88.8,
           "height": 34
         }
       ],
@@ -6763,7 +6763,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 148,
+          "x": 143.5,
           "y": 30,
           "width": 180,
           "height": 34
@@ -6771,9 +6771,9 @@
         {
           "name": "dir:tools",
           "text": "tools",
-          "x": 362,
+          "x": 357.5,
           "y": 30,
-          "width": 72,
+          "width": 81,
           "height": 34
         }
       ],
@@ -6827,7 +6827,7 @@
         {
           "name": null,
           "text": "example-fleet-before",
-          "x": 64.4,
+          "x": 55.4,
           "y": 30,
           "width": 180,
           "height": 34
@@ -6835,7 +6835,7 @@
         {
           "name": "dir:tools",
           "text": "tools",
-          "x": 278.4,
+          "x": 269.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -6843,9 +6843,9 @@
         {
           "name": "go-module:tools/importer",
           "text": "tools/importer",
-          "x": 384.4,
+          "x": 375.4,
           "y": 30,
-          "width": 133.2,
+          "width": 151.2,
           "height": 34
         }
       ],
@@ -6912,18 +6912,18 @@
     },
     {
       "open": "go-module:tools/loadgen",
-      "width": 506,
+      "width": 524,
       "height": 506,
       "rowCount": 4,
       "frame": {
-        "x": 53.3,
+        "x": 62.3,
         "y": 134,
         "width": 398.8,
         "height": 370,
         "heightNow": 370
       },
       "head": {
-        "x": 67.3,
+        "x": 76.3,
         "y": 148,
         "width": 264.8,
         "height": 28,
@@ -6951,11 +6951,11 @@
           "text": "tools/loadgen",
           "x": 350,
           "y": 30,
-          "width": 125.4,
+          "width": 143.4,
           "height": 34
         }
       ],
-      "contains": "M412.7 64C412.7 95 199.7 95 199.7 126L199.7 142L199.7 148",
+      "contains": "M421.7 64C421.7 95 208.7 95 208.7 126L208.7 142L208.7 148",
       "boxes": [
         {
           "part": "go-package:tools/loadgen/cmd/loadgen",
@@ -6963,7 +6963,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 150.7,
+          "x": 159.7,
           "y": 230,
           "width": 204,
           "height": 96
@@ -6974,7 +6974,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 150.7,
+          "x": 159.7,
           "y": 380,
           "width": 204,
           "height": 96
@@ -6985,9 +6985,9 @@
           "from": "go-package:tools/loadgen/cmd/loadgen",
           "to": "go-package:tools/loadgen/internal/plan",
           "removed": false,
-          "path": "M252.7 326L252.7 373",
+          "path": "M261.7 326L261.7 373",
           "arrow": {
-            "x": 252.7,
+            "x": 261.7,
             "y": 380,
             "direction": "down"
           }

@@ -47,18 +47,18 @@
     },
     {
       "open": "crate:orders-desk",
-      "width": 431,
+      "width": 449,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 37.5,
+        "x": 46.5,
         "y": 134,
         "width": 355.6,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 51.5,
+        "x": 60.5,
         "y": 148,
         "width": 221.6,
         "height": 28,
@@ -78,11 +78,11 @@
           "text": "orders-desk",
           "x": 290.8,
           "y": 30,
-          "width": 109.8,
+          "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M345.7 64C345.7 95 162.3 95 162.3 126L162.3 142L162.3 148",
+      "contains": "M354.7 64C354.7 95 171.3 95 171.3 126L171.3 142L171.3 148",
       "boxes": [
         {
           "part": "module:orders-desk::commands",
@@ -90,7 +90,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 113.3,
+          "x": 122.3,
           "y": 230,
           "width": 204,
           "height": 96

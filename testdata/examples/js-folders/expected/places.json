@@ -68,7 +68,7 @@
         {
           "name": null,
           "text": "js-folders",
-          "x": 93,
+          "x": 84,
           "y": 30,
           "width": 102,
           "height": 34
@@ -76,9 +76,9 @@
         {
           "name": "js-app:web",
           "text": "shop-web",
-          "x": 229,
+          "x": 220,
           "y": 30,
-          "width": 86.4,
+          "width": 104.4,
           "height": 34
         }
       ],
@@ -275,18 +275,18 @@
     },
     {
       "open": "js-folder:web/src/app/[slug]",
-      "width": 601,
+      "width": 618,
       "height": 508,
       "rowCount": 4,
       "frame": {
-        "x": 136.8,
+        "x": 145.2,
         "y": 134,
         "width": 326.8,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 150.8,
+        "x": 159.2,
         "y": 148,
         "width": 192.8,
         "height": 28,
@@ -330,11 +330,11 @@
           "text": "[slug]",
           "x": 498.4,
           "y": 30,
-          "width": 72,
+          "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M534.4 64C534.4 95 247.2 95 247.2 126L247.2 142L247.2 148",
+      "contains": "M542.8 64C542.8 95 255.6 95 255.6 126L255.6 142L255.6 148",
       "boxes": [
         {
           "part": "js-file:web/src/app/[slug]/page.tsx",
@@ -342,7 +342,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 198.2,
+          "x": 206.6,
           "y": 230,
           "width": 204,
           "height": 96
@@ -353,7 +353,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 214.2,
+          "x": 222.6,
           "y": 424,
           "width": 172,
           "height": 54
@@ -364,9 +364,9 @@
           "from": "js-file:web/src/app/[slug]/page.tsx",
           "to": "js-file:web/src/app/index.ts",
           "removed": false,
-          "path": "M300.2 326L300.2 346L300.2 362L300.2 417",
+          "path": "M308.6 326L308.6 346L308.6 362L308.6 417",
           "arrow": {
-            "x": 300.2,
+            "x": 308.6,
             "y": 424,
             "direction": "down"
           }

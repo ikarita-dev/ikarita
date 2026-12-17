@@ -47,18 +47,18 @@
     },
     {
       "open": "crate:shop-pages",
-      "width": 439,
+      "width": 457,
       "height": 356,
       "rowCount": 3,
       "frame": {
-        "x": 45,
+        "x": 54,
         "y": 134,
         "width": 348.4,
         "height": 220,
         "heightNow": 220
       },
       "head": {
-        "x": 59,
+        "x": 68,
         "y": 148,
         "width": 214.4,
         "height": 28,
@@ -78,11 +78,11 @@
           "text": "shop-pages",
           "x": 306.4,
           "y": 30,
-          "width": 102,
+          "width": 120,
           "height": 34
         }
       ],
-      "contains": "M357.4 64C357.4 95 166.2 95 166.2 126L166.2 142L166.2 148",
+      "contains": "M366.4 64C366.4 95 175.2 95 175.2 126L175.2 142L175.2 148",
       "boxes": [
         {
           "part": "module:shop-pages::mail",
@@ -90,7 +90,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 117.2,
+          "x": 126.2,
           "y": 230,
           "width": 204,
           "height": 96

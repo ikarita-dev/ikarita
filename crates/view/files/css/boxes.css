@@ -18,10 +18,10 @@
 .path-box.open-part .shape { stroke: var(--text); stroke-width: 1.5; }
 .path-box.crumb { cursor: pointer; }
 .path-box.crumb:hover .shape { stroke: var(--soft); }
-.path-box .text { padding: 9px 10px 0; font-size: 12.5px; font-weight: 600; }
-.path-box .l1 { height: 16px; justify-content: center; }
+.path-box .text { padding: 8px 10px 0; font-size: 12.5px; font-weight: 600; }
+.path-box .l1 { height: 18px; justify-content: center; }
 .path-box .stale-word { display: none; }
-.path-box .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.path-box .label { min-width: 0; overflow: hidden; font-size: 12.5px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
 
 /* The text of a box, in a foreignObject of the size of the box. The
    words of a mark are in the text, so inside the box (12c). */
@@ -34,7 +34,8 @@
   color: var(--text);
 }
 .store > foreignObject .text { padding-top: 17px; }
-.folder > foreignObject .text { padding-top: 13px; }
+.folder > foreignObject .text { padding: 12px 11px 5px; }
+.folder .label { line-height: 16px; }
 .outside .text { padding: 11px 10px 6px; }
 .outside.store .text { padding-top: 13px; }
 /* An outside service leans, and a job points to the right (D216): the text
