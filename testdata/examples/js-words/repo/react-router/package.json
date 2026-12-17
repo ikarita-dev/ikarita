@@ -1,5 +1,5 @@
 {
-  "name": "react-router",
+  "name": "word-react-router",
   "devDependencies": {
     "@react-router/dev": "1"
   },

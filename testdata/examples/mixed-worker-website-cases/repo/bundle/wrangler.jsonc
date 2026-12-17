@@ -1,0 +1,4 @@
+{
+  "main": "worker/build/index.js",
+  "assets": { "directory": "dist" }
+}

@@ -9,7 +9,7 @@
       "openPart": null,
       "boxes": [
         {
-          "part": "js-app:mono/apps/worker",
+          "part": "crate:bundle-worker",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -20,7 +20,7 @@
           "height": 96
         },
         {
-          "part": "crate:api-one",
+          "part": "crate:css-worker",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -31,7 +31,7 @@
           "height": 96
         },
         {
-          "part": "crate:css-worker",
+          "part": "crate:api-one",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -75,12 +75,23 @@
           "height": 96
         },
         {
+          "part": "js-app:mono/apps/worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 268,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
           "part": "js-app:nomain",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 387,
+          "x": 506,
           "y": 180,
           "width": 204,
           "height": 96
@@ -91,7 +102,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 625,
+          "x": 744,
           "y": 180,
           "width": 204,
           "height": 96
@@ -102,8 +113,19 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 863,
+          "x": 982,
           "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:bundle",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 149,
+          "y": 330,
           "width": 204,
           "height": 96
         },
@@ -113,7 +135,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 268,
+          "x": 387,
           "y": 330,
           "width": 204,
           "height": 96
@@ -124,7 +146,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 506,
+          "x": 625,
           "y": 330,
           "width": 204,
           "height": 96
@@ -135,7 +157,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 744,
+          "x": 863,
           "y": 330,
           "width": 204,
           "height": 96
@@ -146,7 +168,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 982,
+          "x": 1101,
           "y": 330,
           "width": 204,
           "height": 96
@@ -157,9 +179,9 @@
           "from": "crate:api-one",
           "to": "js-app:one",
           "removed": false,
-          "path": "M370 126L370 172L370 284C370 303.5 608 303.5 608 323",
+          "path": "M608 126C608 149 727 149 727 172L727 284L727 323",
           "arrow": {
-            "x": 608,
+            "x": 727,
             "y": 330,
             "direction": "down"
           }
@@ -168,9 +190,20 @@
           "from": "crate:api-two",
           "to": "js-app:two",
           "removed": false,
-          "path": "M846 126L846 172L846 284L846 323",
+          "path": "M846 126C846 149 965 149 965 172L965 284L965 323",
           "arrow": {
-            "x": 846,
+            "x": 965,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:bundle-worker",
+          "to": "js-app:bundle",
+          "removed": false,
+          "path": "M132 126C132 149 191.5 149 191.5 172L191.5 284C191.5 303.5 251 303.5 251 323",
+          "arrow": {
+            "x": 251,
             "y": 330,
             "direction": "down"
           }
@@ -179,9 +212,9 @@
           "from": "crate:plain-worker",
           "to": "js-app:web",
           "removed": false,
-          "path": "M1322 126C1322 149 1203 149 1203 172L1203 284C1203 303.5 1084 303.5 1084 323",
+          "path": "M1322 126C1322 149 1262.5 149 1262.5 172L1262.5 284C1262.5 303.5 1203 303.5 1203 323",
           "arrow": {
-            "x": 1084,
+            "x": 1203,
             "y": 330,
             "direction": "down"
           }
@@ -190,14 +223,48 @@
           "from": "js-app:mono/apps/worker",
           "to": "js-app:mono/apps/web",
           "removed": false,
-          "path": "M132 126C132 149 251 149 251 172L251 284C251 303.5 370 303.5 370 323",
+          "path": "M370 276C370 299.5 489 299.5 489 323",
           "arrow": {
-            "x": 370,
+            "x": 489,
             "y": 330,
             "direction": "down"
           }
         }
       ]
+    },
+    {
+      "open": "js-app:bundle",
+      "width": 398,
+      "height": 306,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "js-app:bundle",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "js-folder:bundle/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 97,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
     },
     {
       "open": "js-app:mono/apps/web",
@@ -471,6 +538,40 @@
       "boxes": [
         {
           "part": "js-file:web/app.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 97,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:bundle/src",
+      "width": 398,
+      "height": 306,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "js-folder:bundle/src",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "js-file:bundle/src/main.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,

@@ -80,6 +80,45 @@
       ]
     },
     {
+      "name": "crate:bundle-worker",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "bundle-worker",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "The Worker of pages that the server renders.",
+        "docComment": {
+          "text": "The Worker of pages that the server renders.",
+          "place": {
+            "path": "bundle/worker/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "bundle/worker/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "bundle/worker/Cargo.toml",
+        "bundle/worker/src/lib.rs"
+      ]
+    },
+    {
       "name": "crate:css-worker",
       "kind": "crate",
       "role": "app",
@@ -198,6 +237,33 @@
         "worker/Cargo.toml",
         "worker/src/lib.rs",
         "worker/wrangler.toml"
+      ]
+    },
+    {
+      "name": "js-app:bundle",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Vite website",
+      "label": "bundle",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "bundle/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "bundle/package.json",
+        "bundle/vite.config.ts",
+        "bundle/wrangler.jsonc"
       ]
     },
     {
@@ -483,6 +549,29 @@
       ]
     },
     {
+      "name": "js-file:bundle/src/main.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "main.ts",
+      "parent": "js-folder:bundle/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "bundle/src/main.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "bundle/src/main.ts"
+      ]
+    },
+    {
       "name": "js-file:mono/apps/web/src/main.ts",
       "kind": "js-file",
       "role": "inside",
@@ -667,6 +756,27 @@
       ]
     },
     {
+      "name": "js-folder:bundle/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:bundle",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "bundle/src/main.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "js-folder:mono/apps/web/src",
       "kind": "js-folder",
       "role": "inside",
@@ -848,6 +958,21 @@
       ]
     },
     {
+      "from": "crate:bundle-worker",
+      "to": "js-app:bundle",
+      "exact": true,
+      "found": [
+        {
+          "fact": "served-folder",
+          "place": {
+            "path": "bundle/wrangler.jsonc",
+            "line": 3
+          },
+          "name": "dist"
+        }
+      ]
+    },
+    {
       "from": "crate:plain-worker",
       "to": "js-app:web",
       "exact": true,
@@ -951,6 +1076,11 @@
     }
   ],
   "leftOut": [
+    {
+      "app": "js-app:bundle",
+      "reason": "configuration",
+      "files": 1
+    },
     {
       "app": "js-app:mono/apps/web",
       "reason": "configuration",

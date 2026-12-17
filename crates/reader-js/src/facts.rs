@@ -64,10 +64,16 @@ pub(crate) fn facts(
                     .any(|path| kept.contains(path) && mine(path))
             })
         });
+        let served = repo.workers.iter().any(|w| {
+            w.served.iter().any(|path| {
+                run.apps.owner(repo, &crate::paths::in_folder(path, "x")) == Owner::App(at)
+            })
+        });
         let found = word::Facts {
             package,
             worker,
             scripted,
+            served,
             names: &names,
         };
         let configuration = run
@@ -246,9 +252,15 @@ fn package_dependencies(repo: &Repo<'_>, run: &Run) -> Result<Vec<UsesFact>, Rea
 /// file that is not left out and in no App: at its first file.
 fn loose(repo: &Repo<'_>, run: &Run) -> Vec<NotLookedFor> {
     let mut first: BTreeMap<String, &str> = BTreeMap::new();
+    let dropped = |path: &str| {
+        run.dropped
+            .iter()
+            .any(|folder| crate::paths::at_or_below(folder, path))
+    };
     for path in repo.files.iter().filter(|path| is_code(path)) {
         let key = match run.apps.owner(repo, path) {
             Owner::App(_) => continue,
+            Owner::Crate(_) if dropped(path) => continue,
             Owner::Crate(folder) => {
                 let place = leave::Place {
                     base: folder,
@@ -261,11 +273,7 @@ fn loose(repo: &Repo<'_>, run: &Run) -> Vec<NotLookedFor> {
                 format!("crate {folder}")
             }
             Owner::Loose => {
-                let dropped = run
-                    .dropped
-                    .iter()
-                    .any(|folder| crate::paths::at_or_below(folder, path));
-                if dropped
+                if dropped(path)
                     || run
                         .plan
                         .get(path.as_str())

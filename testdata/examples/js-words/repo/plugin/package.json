@@ -1,0 +1,12 @@
+{
+  "name": "word-plugin",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "next": "16"
+  },
+  "devDependencies": {
+    "next": "16"
+  }
+}

@@ -1,3 +1,3 @@
 [workspace]
-members = ["one/crates/api", "two/crates/api", "worker", "css", "lost"]
+members = ["one/crates/api", "two/crates/api", "worker", "css", "lost", "bundle/worker"]
 resolver = "2"

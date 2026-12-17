@@ -43,6 +43,11 @@
         "lines": []
       },
       {
+        "part": "js-app:plugin",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "js-app:react-router",
         "boxes": [],
         "lines": []
@@ -199,6 +204,21 @@
       },
       {
         "part": "js-folder:nuxt/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:plugin",
+    "selected": [
+      {
+        "part": "js-app:plugin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:plugin/src",
         "boxes": [],
         "lines": []
       }
@@ -409,6 +429,21 @@
       },
       {
         "part": "js-folder:nuxt/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:plugin/src",
+    "selected": [
+      {
+        "part": "js-file:plugin/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:plugin/src",
         "boxes": [],
         "lines": []
       }

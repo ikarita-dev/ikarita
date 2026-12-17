@@ -185,12 +185,12 @@ fn relative(folder: &str, path: &str) -> String {
 }
 
 /// True for an HTML file that is a page: not left out by a folder, and in
-/// no folder named `template`, `templates` or `views` (19b).
+/// no folder named `docs`, `template`, `templates` or `views` (19b, D238).
 fn is_page_path(folder: &str, path: &str) -> bool {
     folders_below(folder, path).iter().all(|name| {
         let lower = name.to_ascii_lowercase();
         !crate::leave::is_left_out_folder(name)
-            && !matches!(lower.as_str(), "template" | "templates" | "views")
+            && !matches!(lower.as_str(), "docs" | "template" | "templates" | "views")
     })
 }
 

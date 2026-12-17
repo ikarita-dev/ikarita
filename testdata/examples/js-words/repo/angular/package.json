@@ -1,5 +1,5 @@
 {
-  "name": "angular",
+  "name": "word-angular",
   "dependencies": {
     "@angular/core": "1"
   }

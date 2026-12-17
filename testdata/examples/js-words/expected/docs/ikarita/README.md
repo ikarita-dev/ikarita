@@ -23,7 +23,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-44 of 44 parts have no description in the code.
+47 of 47 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 
@@ -35,6 +35,7 @@ The description of a part is its doc comment in the code.
 - [React Native app `native`](js-app/native.md) · [`native/package.json`](../../native/package.json)
 - [Next.js app `next`](js-app/next.md) · [`next/package.json`](../../next/package.json)
 - [Nuxt app `nuxt`](js-app/nuxt.md) · [`nuxt/package.json`](../../nuxt/package.json)
+- [library `plugin`](js-app/plugin.md) · [`plugin/package.json`](../../plugin/package.json)
 - [React Router app `react-router`](js-app/react~2drouter.md) · [`react-router/package.json`](../../react-router/package.json)
 - [Node.js program `server`](js-app/server.md) · [`server/package.json`](../../server/package.json)
 - [website `site`](js-app/site.md) · [`site/package.json`](../../site/package.json)
@@ -51,6 +52,7 @@ The description of a part is its doc comment in the code.
 - [TypeScript file `native/src/index.ts`](js-app/native/src/index~2ets.md) · [`native/src/index.ts`](../../native/src/index.ts)
 - [TypeScript file `next/src/index.ts`](js-app/next/src/index~2ets.md) · [`next/src/index.ts`](../../next/src/index.ts)
 - [TypeScript file `nuxt/src/index.ts`](js-app/nuxt/src/index~2ets.md) · [`nuxt/src/index.ts`](../../nuxt/src/index.ts)
+- [TypeScript file `plugin/src/index.ts`](js-app/plugin/src/index~2ets.md) · [`plugin/src/index.ts`](../../plugin/src/index.ts)
 - [TypeScript file `react-router/src/index.ts`](js-app/react~2drouter/src/index~2ets.md) · [`react-router/src/index.ts`](../../react-router/src/index.ts)
 - [TypeScript file `server/src/index.ts`](js-app/server/src/index~2ets.md) · [`server/src/index.ts`](../../server/src/index.ts)
 - [TypeScript file `site/src/index.ts`](js-app/site/src/index~2ets.md) · [`site/src/index.ts`](../../site/src/index.ts)
@@ -65,6 +67,7 @@ The description of a part is its doc comment in the code.
 - [folder `native/src`](js-app/native/src.md) · [`native/src/index.ts`](../../native/src/index.ts)
 - [folder `next/src`](js-app/next/src.md) · [`next/src/index.ts`](../../next/src/index.ts)
 - [folder `nuxt/src`](js-app/nuxt/src.md) · [`nuxt/src/index.ts`](../../nuxt/src/index.ts)
+- [folder `plugin/src`](js-app/plugin/src.md) · [`plugin/src/index.ts`](../../plugin/src/index.ts)
 - [folder `react-router/src`](js-app/react~2drouter/src.md) · [`react-router/src/index.ts`](../../react-router/src/index.ts)
 - [folder `server/src`](js-app/server/src.md) · [`server/src/index.ts`](../../server/src/index.ts)
 - [folder `site/src`](js-app/site/src.md) · [`site/src/index.ts`](../../site/src/index.ts)
@@ -74,7 +77,7 @@ The description of a part is its doc comment in the code.
 
 ## Level 1
 
-Level 1 has 14 parts and 0 relations.
+Level 1 has 15 parts and 0 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -93,12 +96,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [Next.js app `next`](js-app/next.md) · website · No description in the code. · uses 0, used by 0
 - [Nuxt app `nuxt`](js-app/nuxt.md) · website · No description in the code. · uses 0, used by 0
+- [library `plugin`](js-app/plugin.md) · library · No description in the code. · uses 0, used by 0
 - [React Router app `react-router`](js-app/react~2drouter.md) · website · No description in the code. · uses 0, used by 0
 - [Node.js program `server`](js-app/server.md) · binary · No description in the code. · uses 0, used by 0
 - [website `site`](js-app/site.md) · website · No description in the code. · uses 0, used by 0
-- [SvelteKit app `sveltekit`](js-app/sveltekit.md) · website · No description in the code. · uses 0, used by 0
 
 ### Row 3
 
+- [SvelteKit app `sveltekit`](js-app/sveltekit.md) · website · No description in the code. · uses 0, used by 0
 - [Vite website `vite`](js-app/vite.md) · website · No description in the code. · uses 0, used by 0
 - [Worker `worker`](js-app/worker.md) · Worker, website · No description in the code. · uses 0, used by 0

@@ -26,6 +26,7 @@ fn a_package_of_the_repository_is_never_a_tag() {
             package: Some(&package),
             worker: false,
             scripted: false,
+            served: false,
             names: &names,
         },
     );

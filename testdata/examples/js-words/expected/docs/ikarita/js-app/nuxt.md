@@ -12,7 +12,7 @@ x-ikarita-format: "1"
 - Kind: Nuxt app
 - Output: website
 - Code: [`nuxt/package.json`](../../../nuxt/package.json)
-- Tags: `vue`
+- Tags: `nuxt`, `vue`
 
 ## What it does
 

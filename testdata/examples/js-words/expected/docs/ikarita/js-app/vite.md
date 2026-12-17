@@ -12,7 +12,7 @@ x-ikarita-format: "1"
 - Kind: Vite website
 - Output: website
 - Code: [`vite/package.json`](../../../vite/package.json)
-- Tags: `solid-js`
+- Tags: `solid-js`, `vite`
 
 ## What it does
 

@@ -1,5 +1,5 @@
 {
-  "name": "cli",
+  "name": "word-cli",
   "bin": {
     "shop": "./bin.js"
   },

@@ -1,5 +1,5 @@
 {
-  "name": "electron",
+  "name": "word-electron",
   "devDependencies": {
     "electron": "1"
   },

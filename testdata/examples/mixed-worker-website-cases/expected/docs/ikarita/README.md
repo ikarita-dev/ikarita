@@ -29,10 +29,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-23 of 28 parts have no description in the code.
+26 of 32 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 
+- [Vite website `bundle`](js-app/bundle.md) · [`bundle/package.json`](../../bundle/package.json)
 - [Vite website `mono/apps/web`](js-app/mono-apps-web.md) · [`mono/apps/web/package.json`](../../mono/apps/web/package.json)
 - [Worker `mono/apps/worker`](js-app/mono-apps-worker.md) · [`mono/apps/worker/package.json`](../../mono/apps/worker/package.json)
 - [website `nomain`](js-app/nomain.md) · [`nomain/wrangler.jsonc`](../../nomain/wrangler.jsonc)
@@ -41,6 +42,7 @@ The description of a part is its doc comment in the code.
 - [Vite website `two`](js-app/two.md) · [`two/package.json`](../../two/package.json)
 - [Vite website `two/admin`](js-app/two-admin.md) · [`two/admin/package.json`](../../two/admin/package.json)
 - [website `web`](js-app/web.md) · [`web/index.html`](../../web/index.html)
+- [TypeScript file `bundle/src/main.ts`](js-app/bundle/src/main~2ets.md) · [`bundle/src/main.ts`](../../bundle/src/main.ts)
 - [TypeScript file `mono/apps/web/src/main.ts`](js-app/mono-apps-web/src/main~2ets.md) · [`mono/apps/web/src/main.ts`](../../mono/apps/web/src/main.ts)
 - [TypeScript file `mono/apps/worker/src/index.ts`](js-app/mono-apps-worker/src/index~2ets.md) · [`mono/apps/worker/src/index.ts`](../../mono/apps/worker/src/index.ts)
 - [TypeScript file `one/src/main.ts`](js-app/one/src/main~2ets.md) · [`one/src/main.ts`](../../one/src/main.ts)
@@ -49,6 +51,7 @@ The description of a part is its doc comment in the code.
 - [TypeScript file `two/admin/src/main.ts`](js-app/two-admin/src/main~2ets.md) · [`two/admin/src/main.ts`](../../two/admin/src/main.ts)
 - [TypeScript file `two/src/main.ts`](js-app/two/src/main~2ets.md) · [`two/src/main.ts`](../../two/src/main.ts)
 - [JavaScript file `web/app.js`](js-app/web/app~2ejs.md) · [`web/app.js`](../../web/app.js)
+- [folder `bundle/src`](js-app/bundle/src.md) · [`bundle/src/main.ts`](../../bundle/src/main.ts)
 - [folder `mono/apps/web/src`](js-app/mono-apps-web/src.md) · [`mono/apps/web/src/main.ts`](../../mono/apps/web/src/main.ts)
 - [folder `mono/apps/worker/src`](js-app/mono-apps-worker/src.md) · [`mono/apps/worker/src/index.ts`](../../mono/apps/worker/src/index.ts)
 - [folder `one/src`](js-app/one/src.md) · [`one/src/main.ts`](../../one/src/main.ts)
@@ -59,7 +62,7 @@ The description of a part is its doc comment in the code.
 
 ## Level 1
 
-Level 1 has 13 parts and 4 relations.
+Level 1 has 15 parts and 5 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -69,19 +72,21 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [crate `api-one`](crate/api-one.md) · Worker · The API. · uses 1, used by 0
 - [crate `api-two`](crate/api-two.md) · Worker · The API. · uses 1, used by 0
+- [crate `bundle-worker`](crate/bundle-worker.md) · Worker · The Worker of pages that the server renders. · uses 1, used by 0
 - [crate `css-worker`](crate/css-worker.md) · Worker · The Worker with a style. · uses 0, used by 0
 - [crate `lost-worker`](crate/lost-worker.md) · Worker · A Worker. · uses 0, used by 0
 - [crate `plain-worker`](crate/plain-worker.md) · Worker · The Worker of a plain website. · uses 1, used by 0
-- [Worker `mono/apps/worker`](js-app/mono-apps-worker.md) · Worker · No description in the code. · uses 1, used by 0
 
 ### Row 2
 
+- [Worker `mono/apps/worker`](js-app/mono-apps-worker.md) · Worker · No description in the code. · uses 1, used by 0
 - [website `nomain`](js-app/nomain.md) · website · No description in the code. · uses 0, used by 0
 - [Worker `own`](js-app/own.md) · Worker · No description in the code. · uses 0, used by 0
 - [Vite website `two/admin`](js-app/two-admin.md) · website · No description in the code. · uses 0, used by 0
 
 ### Row 3
 
+- [Vite website `bundle`](js-app/bundle.md) · website · No description in the code. · uses 0, used by 1
 - [Vite website `mono/apps/web`](js-app/mono-apps-web.md) · website · No description in the code. · uses 0, used by 1
 - [Vite website `one`](js-app/one.md) · website · No description in the code. · uses 0, used by 1
 - [Vite website `two`](js-app/two.md) · website · No description in the code. · uses 0, used by 1

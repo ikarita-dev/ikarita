@@ -1,5 +1,5 @@
 {
-  "name": "worker",
+  "name": "word-worker",
   "dependencies": {
     "hono": "1"
   }

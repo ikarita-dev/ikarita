@@ -35,6 +35,22 @@
         ]
       },
       {
+        "part": "crate:bundle-worker",
+        "boxes": [
+          {
+            "part": "js-app:bundle",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:bundle-worker",
+            "to": "js-app:bundle",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "crate:css-worker",
         "boxes": [],
         "lines": []
@@ -57,6 +73,22 @@
             "from": "crate:plain-worker",
             "to": "js-app:web",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:bundle",
+        "boxes": [
+          {
+            "part": "crate:bundle-worker",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:bundle-worker",
+            "to": "js-app:bundle",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -154,6 +186,21 @@
             "mark": "used-by-direct"
           }
         ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:bundle",
+    "selected": [
+      {
+        "part": "js-app:bundle",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:bundle/src",
+        "boxes": [],
+        "lines": []
       }
     ]
   },
@@ -322,6 +369,21 @@
       },
       {
         "part": "js-file:web/app.js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:bundle/src",
+    "selected": [
+      {
+        "part": "js-file:bundle/src/main.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:bundle/src",
         "boxes": [],
         "lines": []
       }

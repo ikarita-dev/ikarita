@@ -1,5 +1,5 @@
 {
-  "name": "server",
+  "name": "word-server",
   "dependencies": {
     "express": "1"
   }

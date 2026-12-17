@@ -7,7 +7,7 @@
       "role": "app",
       "form": "plain",
       "word": "Angular app",
-      "label": "angular",
+      "label": "word-angular",
       "parent": null,
       "outputs": [
         "website"
@@ -34,7 +34,7 @@
       "role": "app",
       "form": "plain",
       "word": "Astro website",
-      "label": "astro",
+      "label": "word-astro",
       "parent": null,
       "outputs": [
         "website"
@@ -62,7 +62,7 @@
       "role": "app",
       "form": "plain",
       "word": "command-line program",
-      "label": "cli",
+      "label": "word-cli",
       "parent": null,
       "outputs": [
         "binary"
@@ -89,7 +89,7 @@
       "role": "app",
       "form": "plain",
       "word": "Electron app",
-      "label": "electron",
+      "label": "word-electron",
       "parent": null,
       "outputs": [
         "desktop-app"
@@ -97,6 +97,7 @@
       "description": null,
       "facts": [],
       "tags": [
+        "electron",
         "three"
       ],
       "entryPoints": [],
@@ -126,7 +127,7 @@
       "role": "app",
       "form": "plain",
       "word": "library",
-      "label": "library",
+      "label": "word-library",
       "parent": null,
       "outputs": [
         "library"
@@ -153,7 +154,7 @@
       "role": "app",
       "form": "plain",
       "word": "React Native app",
-      "label": "native",
+      "label": "word-native",
       "parent": null,
       "outputs": [],
       "description": null,
@@ -178,7 +179,7 @@
       "role": "app",
       "form": "plain",
       "word": "Next.js app",
-      "label": "next",
+      "label": "word-next",
       "parent": null,
       "outputs": [
         "website"
@@ -186,6 +187,7 @@
       "description": null,
       "facts": [],
       "tags": [
+        "next",
         "react"
       ],
       "entryPoints": [],
@@ -205,7 +207,7 @@
       "role": "app",
       "form": "plain",
       "word": "Nuxt app",
-      "label": "nuxt",
+      "label": "word-nuxt",
       "parent": null,
       "outputs": [
         "website"
@@ -213,6 +215,7 @@
       "description": null,
       "facts": [],
       "tags": [
+        "nuxt",
         "vue"
       ],
       "entryPoints": [],
@@ -227,12 +230,39 @@
       ]
     },
     {
+      "name": "js-app:plugin",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "library",
+      "label": "word-plugin",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "next"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugin/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "plugin/package.json"
+      ]
+    },
+    {
       "name": "js-app:react-router",
       "kind": "js-app",
       "role": "app",
       "form": "plain",
       "word": "React Router app",
-      "label": "react-router",
+      "label": "word-react-router",
       "parent": null,
       "outputs": [
         "website"
@@ -259,7 +289,7 @@
       "role": "app",
       "form": "plain",
       "word": "Node.js program",
-      "label": "server",
+      "label": "word-server",
       "parent": null,
       "outputs": [
         "binary"
@@ -286,7 +316,7 @@
       "role": "app",
       "form": "plain",
       "word": "website",
-      "label": "site",
+      "label": "word-site",
       "parent": null,
       "outputs": [
         "website"
@@ -323,7 +353,7 @@
       "role": "app",
       "form": "plain",
       "word": "SvelteKit app",
-      "label": "sveltekit",
+      "label": "word-sveltekit",
       "parent": null,
       "outputs": [
         "website"
@@ -351,7 +381,7 @@
       "role": "app",
       "form": "plain",
       "word": "Vite website",
-      "label": "vite",
+      "label": "word-vite",
       "parent": null,
       "outputs": [
         "website"
@@ -359,7 +389,8 @@
       "description": null,
       "facts": [],
       "tags": [
-        "solid-js"
+        "solid-js",
+        "vite"
       ],
       "entryPoints": [],
       "pages": [
@@ -389,7 +420,7 @@
       "role": "app",
       "form": "plain",
       "word": "Worker",
-      "label": "worker",
+      "label": "word-worker",
       "parent": null,
       "outputs": [
         "worker",
@@ -650,6 +681,29 @@
       "span": null,
       "files": [
         "nuxt/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:plugin/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:plugin/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugin/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "plugin/src/index.ts"
       ]
     },
     {
@@ -953,6 +1007,27 @@
       "pages": [],
       "code": {
         "path": "nuxt/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:plugin/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:plugin",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "plugin/src/index.ts",
         "line": null
       },
       "span": null,

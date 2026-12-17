@@ -88,6 +88,9 @@ pub(crate) struct Facts<'a> {
     pub worker: bool,
     /// A script of its package names one of its kept code files.
     pub scripted: bool,
+    /// A Wrangler file serves its folder or a folder in it, for example its
+    /// build output `web/dist` (D238).
+    pub served: bool,
     /// The package names of the Apps of the repository.
     pub names: &'a HashSet<&'a str>,
 }
@@ -95,7 +98,6 @@ pub(crate) struct Facts<'a> {
 /// The words of an App.
 pub(crate) fn words(repo: &Repo<'_>, app: &App, facts: &Facts<'_>) -> Words {
     let folder = app.folder.as_str();
-    let names = |name: &str| facts.package.is_some_and(|p| p.names(name));
     let index = repo.has(&in_folder(folder, "index.html"));
     let entry = facts.package.is_some_and(|p| {
         p.field("main").is_some() || p.field("module").is_some() || p.exports.is_some()
@@ -107,14 +109,31 @@ pub(crate) fn words(repo: &Repo<'_>, app: &App, facts: &Facts<'_>) -> Words {
                 && at_or_below(folder, path)
                 && folder_of(folder_of(path)) == folder
         });
+    // A library names its framework only in `peerDependencies` or
+    // `devDependencies`: that is no word of the framework (D237). Electron
+    // is the exception: an Electron app has `main` and the package in
+    // `devDependencies`.
+    let runs_on = |name: &str| {
+        facts.package.is_some_and(|p| {
+            if !entry || name == "electron" {
+                p.names(name)
+            } else {
+                [0, 3]
+                    .iter()
+                    .any(|at| p.lists[*at].iter().any(|d| d.name == name))
+            }
+        })
+    };
     let named = NAMED.iter().find(|(packages, config, _)| {
-        packages.iter().any(|name| names(name))
+        packages.iter().any(|name| runs_on(name))
             || config.is_some_and(|config| has_config(repo, folder, config))
     });
+    let served = facts.served;
     let word = match named {
         Some((_, _, word)) => *word,
         None if facts.worker => "Worker",
-        None if has_config(repo, folder, "vite") && vite_index => "Vite website",
+        None if has_config(repo, folder, "vite") && (vite_index || served) => "Vite website",
+        None if served && !bin => "website",
         None if bin => "command-line program",
         None if entry && !index && !facts.scripted => "library",
         None if index => "website",

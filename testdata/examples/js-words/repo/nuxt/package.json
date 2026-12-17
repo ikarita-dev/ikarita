@@ -1,5 +1,5 @@
 {
-  "name": "nuxt",
+  "name": "word-nuxt",
   "dependencies": {
     "nuxt": "1",
     "vue": "1"

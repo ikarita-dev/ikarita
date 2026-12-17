@@ -45,7 +45,9 @@ Example: `web/src/pages/Home.tsx` in the App `js-app:web` gives
 - **An HTML file is a page** of the deepest folder or App that contains it
   (D205), with the label = its path from the App folder and the pattern
   `html-page`. The files that the next section leaves out, and the files
-  in `template`, `templates` and `views`, are no pages.
+  in `docs`, `template`, `templates` and `views`, are no pages (D238: a
+  document of the project is no page of the App, as `docs/` is no website
+  in 19a).
 
 ## The index file
 

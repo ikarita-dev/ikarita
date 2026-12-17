@@ -12,7 +12,7 @@ x-ikarita-format: "1"
 - Kind: Electron app
 - Output: desktop app
 - Code: [`electron/package.json`](../../../electron/package.json)
-- Tags: `three`
+- Tags: `electron`, `three`
 
 ## What it does
 

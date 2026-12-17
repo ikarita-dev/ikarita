@@ -1,5 +1,5 @@
 {
-  "name": "site",
+  "name": "word-site",
   "dependencies": {
     "@hotwired/stimulus": "1"
   }

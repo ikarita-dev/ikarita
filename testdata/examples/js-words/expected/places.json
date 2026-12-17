@@ -97,12 +97,23 @@
           "height": 96
         },
         {
-          "part": "js-app:react-router",
+          "part": "js-app:plugin",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 1,
           "x": 506,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:react-router",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 744,
           "y": 180,
           "width": 204,
           "height": 96
@@ -113,7 +124,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 744,
+          "x": 982,
           "y": 180,
           "width": 204,
           "height": 96
@@ -124,7 +135,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 982,
+          "x": 1220,
           "y": 180,
           "width": 204,
           "height": 96
@@ -134,9 +145,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 1220,
-          "y": 180,
+          "row": 2,
+          "x": 387,
+          "y": 330,
           "width": 204,
           "height": 96
         },
@@ -146,7 +157,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 506,
+          "x": 625,
           "y": 330,
           "width": 204,
           "height": 96
@@ -157,7 +168,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 744,
+          "x": 863,
           "y": 330,
           "width": 204,
           "height": 96
@@ -447,6 +458,40 @@
       "boxes": [
         {
           "part": "js-folder:nuxt/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 97,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-app:plugin",
+      "width": 398,
+      "height": 306,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "js-app:plugin",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "js-folder:plugin/src",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -923,6 +968,40 @@
       "boxes": [
         {
           "part": "js-file:nuxt/src/index.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 97,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:plugin/src",
+      "width": 398,
+      "height": 306,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "js-folder:plugin/src",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "js-file:plugin/src/index.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,

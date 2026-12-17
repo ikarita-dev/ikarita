@@ -1,5 +1,5 @@
 {
-  "name": "astro",
+  "name": "word-astro",
   "dependencies": {
     "lit": "1"
   }

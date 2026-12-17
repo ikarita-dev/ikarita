@@ -12,7 +12,7 @@ x-ikarita-format: "1"
 - Kind: Next.js app
 - Output: website
 - Code: [`next/package.json`](../../../next/package.json)
-- Tags: `react`
+- Tags: `next`, `react`
 
 ## What it does
 
