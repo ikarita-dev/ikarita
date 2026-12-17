@@ -35,7 +35,7 @@ None.
 ```mermaid
 flowchart TB
   crate__shop_worker("crate shop-worker · Worker"):::this
-  js_app__web("Vite website web · website")
+  js_app__web("Vite website web")
   crate__shop_worker --> js_app__web
   classDef this stroke-width:3px
 ```

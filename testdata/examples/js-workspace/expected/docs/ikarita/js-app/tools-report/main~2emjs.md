@@ -32,7 +32,7 @@ None.
 
 ```mermaid
 flowchart TB
-  js_app__packages_money("library packages/money · library"):::outside
+  js_app__packages_money("library packages/money"):::outside
   js_app__tools_report__main_T2emjs["JavaScript file main.mjs"]:::this
   js_app__tools_report__main_T2emjs --> js_app__packages_money
   classDef this stroke-width:3px

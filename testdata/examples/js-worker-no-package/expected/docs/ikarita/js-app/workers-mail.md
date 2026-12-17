@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # Worker `workers/mail`
 
 - Kind: Worker
-- Output: Worker
 - Code: [`workers/mail/wrangler.jsonc`](../../../workers/mail/wrangler.jsonc)
 
 ## What it does
@@ -39,7 +38,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__workers_mail ["Worker workers/mail · Worker"]
+  subgraph js_app__workers_mail ["Worker workers/mail"]
     js_app__workers_mail__src["folder src"]
   end
 ```

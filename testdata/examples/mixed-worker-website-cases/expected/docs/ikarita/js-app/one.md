@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # Vite website `one`
 
 - Kind: Vite website
-- Output: website
 - Code: [`one/package.json`](../../../one/package.json)
 - Tags: `react`, `vite`
 
@@ -37,7 +36,7 @@ None.
 ```mermaid
 flowchart TB
   crate__api_one("crate api-one · Worker")
-  js_app__one("Vite website one · website"):::this
+  js_app__one("Vite website one"):::this
   crate__api_one --> js_app__one
   classDef this stroke-width:3px
 ```
@@ -48,7 +47,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__one ["Vite website one · website"]
+  subgraph js_app__one ["Vite website one"]
     js_app__one__src["folder src"]
   end
 ```

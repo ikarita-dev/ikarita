@@ -32,7 +32,7 @@ None.
 
 ```mermaid
 flowchart TB
-  js_app___Aroot("Node.js program shop · binary"):::outside
+  js_app___Aroot("Node.js program shop"):::outside
   js_app__packages_a__lib["folder lib"]:::this
   js_app___Aroot --> js_app__packages_a__lib
   classDef this stroke-width:3px
@@ -45,7 +45,7 @@ This part has 2 parts inside, 1 related part outside and 2 relations.
 
 ```mermaid
 flowchart TB
-  js_app___Aroot("Node.js program shop · binary"):::outside
+  js_app___Aroot("Node.js program shop"):::outside
   subgraph js_app__packages_a__lib ["folder lib"]
     js_app__packages_a__lib__main_T2ejs["JavaScript file main.js"]
     js_app__packages_a__lib__more_T2ejs["JavaScript file more.js"]

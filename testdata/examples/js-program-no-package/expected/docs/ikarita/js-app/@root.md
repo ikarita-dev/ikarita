@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # JavaScript program `.`
 
 - Kind: JavaScript program
-- Output: binary
 - Code: [`server.js`](../../../server.js)
 
 ## What it does
@@ -39,7 +38,7 @@ This part has 2 parts inside, 0 related parts outside and 1 relation.
 
 ```mermaid
 flowchart TB
-  subgraph js_app___Aroot ["JavaScript program . · binary"]
+  subgraph js_app___Aroot ["JavaScript program ."]
     js_app___Aroot__server_T2ejs["JavaScript file server.js"]
     js_app___Aroot__lib["folder lib"]
   end

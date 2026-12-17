@@ -33,7 +33,7 @@ None.
 
 ```mermaid
 flowchart TB
-  js_app__packages_a("library packages/a · library"):::outside
+  js_app__packages_a("library packages/a"):::outside
   js_app___Aroot__src__db_T2ets["TypeScript file db.ts"]
   js_app___Aroot__src__main_T2ets["TypeScript file main.ts"]:::this
   js_app___Aroot__src__main_T2ets --> js_app__packages_a

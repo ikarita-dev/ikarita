@@ -50,10 +50,19 @@ pub(crate) fn left_out_line(items: &[&LeftOut]) -> Option<String> {
     Some(format!("Not on the map: {}.", words.join(", ")))
 }
 
-/// The words of the outputs of a part, joined with `, `, in the order of
-/// the model; empty with no output.
+/// The words of the outputs of a part that its own word does not already
+/// say (D242, as on a box of the page): a `Vite website` is a website, and
+/// a program is a binary. Joined with `, `, in the order of the model;
+/// empty with no such output.
 pub(crate) fn outputs(part: &Part) -> String {
-    let words: Vec<&str> = part.outputs.iter().map(|o| output_word(*o)).collect();
+    let said = part.word.to_lowercase();
+    let words: Vec<&str> = part
+        .outputs
+        .iter()
+        .filter(|output| **output != Output::Binary || !said.contains("program"))
+        .map(|output| output_word(*output))
+        .filter(|word| !said.contains(&word.to_lowercase()))
+        .collect();
     words.join(", ")
 }
 

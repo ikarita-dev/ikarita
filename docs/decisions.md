@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:18:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:46:26+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -246,6 +246,7 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D246 | 2026-12-17 | **The texts name the four languages that ikarita reads: Rust, Go, TypeScript and JavaScript.** The lede of the home page says `ikarita reads Rust, Go, TypeScript and JavaScript code and draws a map of its parts.` It no longer says "one repository", because one repository often has several of these languages. The words that D240 fixed do not change. The README, the description of the crate and the guide say the same; the guide has the section `TypeScript and JavaScript`, and says what the map does not find yet. Proposed by the lead while the owner was away; the owner has not confirmed it. |
 | D247 | 2026-12-17 | **The need of a program depends on the language of the code.** ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`, and to read Go code `go`. TypeScript and JavaScript need nothing more, because that reader runs no command (`19a`). The home page, the page `Start` and the README say so. Proposed by the lead while the owner was away; the owner has not confirmed it. |
 | D248 | 2026-12-17 | **The release profile has `strip = "symbols"`, and no link-time optimization.** The binary goes from 14.5 MB to 12.4 MB, with the same build time and the same speed. The fat link-time optimization would give 10.2 MB, but a `cargo install` then takes about 4 times longer on the computer of the test, and the tool is not faster in a way that a person sees. The thin one gives almost nothing. One profile serves the binaries of a release, `cargo install` and the Worker (`16b`). Proposed by the lead while the owner was away; the owner has not confirmed it. |
+| D249 | 2026-12-17 | **The committed map has the rule of D242 too: it writes no output that the kind word already says.** This changes the last sentence of D242; the map data still keeps each output. The label of a picture, the line of a part and the line `- Output:` use one function, with the rule of the box: `Vite website web`, not `Vite website web · website`. The pages of Rust, Go and Wrangler parts do not change, because their kind words (`crate`, `Go package`, …) never hold the word of an output. Proposed by the lead while the owner was away; the owner has not confirmed it. |
 
 # Notes
 

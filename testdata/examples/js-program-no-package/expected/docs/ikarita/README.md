@@ -38,11 +38,11 @@ The top of the repository has 1 part and 0 relations.
 
 ```mermaid
 flowchart TB
-  js_app___Aroot("JavaScript program . · binary")
+  js_app___Aroot("JavaScript program .")
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
 
 ### Row 1
 
-- [JavaScript program `.`](js-app/@root.md) · binary · No description in the code. · uses 0, used by 0
+- [JavaScript program `.`](js-app/@root.md) · No description in the code. · uses 0, used by 0

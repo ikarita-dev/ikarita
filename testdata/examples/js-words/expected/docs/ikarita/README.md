@@ -86,23 +86,23 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [Angular app `angular`](js-app/angular.md) · website · No description in the code. · uses 0, used by 0
-- [Astro website `astro`](js-app/astro.md) · website · No description in the code. · uses 0, used by 0
-- [command-line program `cli`](js-app/cli.md) · binary · No description in the code. · uses 0, used by 0
+- [Astro website `astro`](js-app/astro.md) · No description in the code. · uses 0, used by 0
+- [command-line program `cli`](js-app/cli.md) · No description in the code. · uses 0, used by 0
 - [Electron app `electron`](js-app/electron.md) · desktop app · No description in the code. · uses 0, used by 0
-- [library `library`](js-app/library.md) · library · No description in the code. · uses 0, used by 0
+- [library `library`](js-app/library.md) · No description in the code. · uses 0, used by 0
 - [React Native app `native`](js-app/native.md) · No description in the code. · uses 0, used by 0
 
 ### Row 2
 
 - [Next.js app `next`](js-app/next.md) · website · No description in the code. · uses 0, used by 0
 - [Nuxt app `nuxt`](js-app/nuxt.md) · website · No description in the code. · uses 0, used by 0
-- [library `plugin`](js-app/plugin.md) · library · No description in the code. · uses 0, used by 0
+- [library `plugin`](js-app/plugin.md) · No description in the code. · uses 0, used by 0
 - [React Router app `react-router`](js-app/react~2drouter.md) · website · No description in the code. · uses 0, used by 0
-- [Node.js program `server`](js-app/server.md) · binary · No description in the code. · uses 0, used by 0
-- [website `site`](js-app/site.md) · website · No description in the code. · uses 0, used by 0
+- [Node.js program `server`](js-app/server.md) · No description in the code. · uses 0, used by 0
+- [website `site`](js-app/site.md) · No description in the code. · uses 0, used by 0
 
 ### Row 3
 
 - [SvelteKit app `sveltekit`](js-app/sveltekit.md) · website · No description in the code. · uses 0, used by 0
-- [Vite website `vite`](js-app/vite.md) · website · No description in the code. · uses 0, used by 0
-- [Worker `worker`](js-app/worker.md) · Worker, website · No description in the code. · uses 0, used by 0
+- [Vite website `vite`](js-app/vite.md) · No description in the code. · uses 0, used by 0
+- [Worker `worker`](js-app/worker.md) · website · No description in the code. · uses 0, used by 0

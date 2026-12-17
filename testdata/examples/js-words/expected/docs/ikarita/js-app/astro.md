@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # Astro website `astro`
 
 - Kind: Astro website
-- Output: website
 - Code: [`astro/package.json`](../../../astro/package.json)
 - Tags: `lit`
 
@@ -42,7 +41,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__astro ["Astro website astro · website"]
+  subgraph js_app__astro ["Astro website astro"]
     js_app__astro__src["folder src"]
   end
 ```

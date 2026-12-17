@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # website `site`
 
 - Kind: website
-- Output: website
 - Code: [`site/index.html`](../../../site/index.html)
 
 ## What it does
@@ -40,7 +39,7 @@ This part has 2 parts inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__site ["website site · website"]
+  subgraph js_app__site ["website site"]
     js_app__site__js["folder js"]
     js_app__site__scripts["folder scripts"]
   end

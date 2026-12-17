@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # command-line program `cli`
 
 - Kind: command-line program
-- Output: binary
 - Code: [`cli/package.json`](../../../cli/package.json)
 - Tags: `commander`
 
@@ -40,7 +39,7 @@ This part has 2 parts inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__cli ["command-line program cli · binary"]
+  subgraph js_app__cli ["command-line program cli"]
     js_app__cli__bin_T2ejs["JavaScript file bin.js"]
     js_app__cli__src["folder src"]
   end

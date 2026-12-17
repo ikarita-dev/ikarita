@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # website `nomain`
 
 - Kind: website
-- Output: website
 - Code: [`nomain/wrangler.jsonc`](../../../nomain/wrangler.jsonc)
 
 ## What it does

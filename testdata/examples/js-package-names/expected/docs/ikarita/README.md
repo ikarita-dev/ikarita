@@ -48,10 +48,10 @@ The top of the repository has 4 parts and 1 relation.
 
 ```mermaid
 flowchart TB
-  js_app___Aroot("Node.js program shop · binary")
-  js_app__packages_a("library packages/a · library")
-  js_app__packages_x("library packages/x · library")
-  js_app__packages_y("library packages/y · library")
+  js_app___Aroot("Node.js program shop")
+  js_app__packages_a("library packages/a")
+  js_app__packages_x("library packages/x")
+  js_app__packages_y("library packages/y")
   js_app___Aroot --> js_app__packages_a
 ```
 
@@ -59,10 +59,10 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [Node.js program `shop`](js-app/@root.md) · binary · No description in the code. · uses 1, used by 0
-- [library `packages/x`](js-app/packages-x.md) · library · No description in the code. · uses 0, used by 0
-- [library `packages/y`](js-app/packages-y.md) · library · No description in the code. · uses 0, used by 0
+- [Node.js program `shop`](js-app/@root.md) · No description in the code. · uses 1, used by 0
+- [library `packages/x`](js-app/packages-x.md) · No description in the code. · uses 0, used by 0
+- [library `packages/y`](js-app/packages-y.md) · No description in the code. · uses 0, used by 0
 
 ### Row 2
 
-- [library `packages/a`](js-app/packages-a.md) · library · No description in the code. · uses 0, used by 1
+- [library `packages/a`](js-app/packages-a.md) · No description in the code. · uses 0, used by 1

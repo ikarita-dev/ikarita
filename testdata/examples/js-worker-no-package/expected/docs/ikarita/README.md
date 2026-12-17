@@ -40,13 +40,13 @@ The top of the repository has 2 parts and 0 relations.
 
 ```mermaid
 flowchart TB
-  js_app__page("website page · website")
-  js_app__workers_mail("Worker workers/mail · Worker")
+  js_app__page("website page")
+  js_app__workers_mail("Worker workers/mail")
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
 
 ### Row 1
 
-- [website `page`](js-app/page.md) · website · No description in the code. · uses 0, used by 0
-- [Worker `workers/mail`](js-app/workers-mail.md) · Worker · No description in the code. · uses 0, used by 0
+- [website `page`](js-app/page.md) · No description in the code. · uses 0, used by 0
+- [Worker `workers/mail`](js-app/workers-mail.md) · No description in the code. · uses 0, used by 0

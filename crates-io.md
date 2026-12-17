@@ -188,7 +188,7 @@ JavaScript (the apps, their folders and their code files) and Wrangler
 reader only reads files; the Rust reader also runs `cargo metadata`, and
 the Go reader `go list`. No reader builds or runs your code. The core
 turns the facts of the readers into the map data: the parts, their
-relations, the levels and the place of each box. The same map data gives
+relations, the parts inside each part and the place of each box. The same map data gives
 the committed map in `docs/ikarita/` (markdown pages with Mermaid
 pictures) and the interactive page of `ikarita open`. So the two can
 never disagree.

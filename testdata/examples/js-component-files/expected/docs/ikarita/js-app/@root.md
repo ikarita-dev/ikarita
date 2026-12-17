@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # Astro website `site`
 
 - Kind: Astro website
-- Output: website
 - Code: [`package.json`](../../../package.json)
 - Tags: `astro`
 

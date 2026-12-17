@@ -32,7 +32,7 @@ None.
 
 ```mermaid
 flowchart TB
-  js_app__mono_apps_web("Vite website mono/apps/web · website"):::outside
+  js_app__mono_apps_web("Vite website mono/apps/web"):::outside
   js_app__mono_apps_worker__src__index_T2ets["TypeScript file index.ts"]:::this
   js_app__mono_apps_worker__src__index_T2ets --> js_app__mono_apps_web
   classDef this stroke-width:3px

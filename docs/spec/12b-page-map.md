@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:46:26+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -87,8 +87,9 @@ the box: each line has its rule for a long text.
   contains its word, in any case: `Vite website` with `website`, `Worker`,
   `library`. `binary` has no chip either when the kind word contains
   `program`. `Next.js app` keeps the chip `website`, and `crate` each of
-  its chips. The card has the same rule; the committed map and the map data
-  keep each output.
+  its chips. The card has the same rule, and so has the committed map
+  ([09b](/spec/09b-committed-map-pictures.md), D249). The map data keeps
+  each output.
 - Line 3 of a code part is `summary` of its description
   ([The content of a part](/spec/02b-part-content.md)): for a crate, the
   `description` of `Cargo.toml` when it has one, else the first sentence

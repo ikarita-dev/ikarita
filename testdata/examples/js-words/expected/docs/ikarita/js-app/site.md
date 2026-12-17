@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # website `site`
 
 - Kind: website
-- Output: website
 - Code: [`site/package.json`](../../../site/package.json)
 - Tags: `@hotwired/stimulus`
 
@@ -40,7 +39,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__site ["website site · website"]
+  subgraph js_app__site ["website site"]
     js_app__site__src["folder src"]
   end
 ```

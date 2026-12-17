@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # Vite website `mono/apps/web`
 
 - Kind: Vite website
-- Output: website
 - Code: [`mono/apps/web/package.json`](../../../mono/apps/web/package.json)
 - Tags: `react`, `vite`
 
@@ -36,8 +35,8 @@ None.
 
 ```mermaid
 flowchart TB
-  js_app__mono_apps_web("Vite website mono/apps/web · website"):::this
-  js_app__mono_apps_worker("Worker mono/apps/worker · Worker")
+  js_app__mono_apps_web("Vite website mono/apps/web"):::this
+  js_app__mono_apps_worker("Worker mono/apps/worker")
   js_app__mono_apps_worker --> js_app__mono_apps_web
   classDef this stroke-width:3px
 ```
@@ -48,7 +47,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__mono_apps_web ["Vite website mono/apps/web · website"]
+  subgraph js_app__mono_apps_web ["Vite website mono/apps/web"]
     js_app__mono_apps_web__src["folder src"]
   end
 ```

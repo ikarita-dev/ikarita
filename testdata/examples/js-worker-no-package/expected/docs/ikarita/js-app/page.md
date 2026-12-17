@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # website `page`
 
 - Kind: website
-- Output: website
 - Code: [`page/wrangler.jsonc`](../../../page/wrangler.jsonc)
 
 ## What it does
@@ -39,7 +38,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__page ["website page · website"]
+  subgraph js_app__page ["website page"]
     js_app__page__src["folder src"]
   end
 ```

@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # Worker `mono/apps/worker`
 
 - Kind: Worker
-- Output: Worker
 - Code: [`mono/apps/worker/package.json`](../../../mono/apps/worker/package.json)
 - Tags: `hono`
 
@@ -34,8 +33,8 @@ None.
 
 ```mermaid
 flowchart TB
-  js_app__mono_apps_web("Vite website mono/apps/web · website")
-  js_app__mono_apps_worker("Worker mono/apps/worker · Worker"):::this
+  js_app__mono_apps_web("Vite website mono/apps/web")
+  js_app__mono_apps_worker("Worker mono/apps/worker"):::this
   js_app__mono_apps_worker --> js_app__mono_apps_web
   classDef this stroke-width:3px
 ```
@@ -46,8 +45,8 @@ This part has 1 part inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
-  js_app__mono_apps_web("Vite website mono/apps/web · website"):::outside
-  subgraph js_app__mono_apps_worker ["Worker mono/apps/worker · Worker"]
+  js_app__mono_apps_web("Vite website mono/apps/web"):::outside
+  subgraph js_app__mono_apps_worker ["Worker mono/apps/worker"]
     js_app__mono_apps_worker__src["folder src"]
   end
   js_app__mono_apps_worker__src --> js_app__mono_apps_web

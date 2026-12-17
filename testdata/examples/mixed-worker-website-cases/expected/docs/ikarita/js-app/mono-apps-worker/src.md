@@ -32,7 +32,7 @@ None.
 
 ```mermaid
 flowchart TB
-  js_app__mono_apps_web("Vite website mono/apps/web · website"):::outside
+  js_app__mono_apps_web("Vite website mono/apps/web"):::outside
   js_app__mono_apps_worker__src["folder src"]:::this
   js_app__mono_apps_worker__src --> js_app__mono_apps_web
   classDef this stroke-width:3px
@@ -45,7 +45,7 @@ This part has 1 part inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
-  js_app__mono_apps_web("Vite website mono/apps/web · website"):::outside
+  js_app__mono_apps_web("Vite website mono/apps/web"):::outside
   subgraph js_app__mono_apps_worker__src ["folder src"]
     js_app__mono_apps_worker__src__index_T2ets["TypeScript file index.ts"]
   end

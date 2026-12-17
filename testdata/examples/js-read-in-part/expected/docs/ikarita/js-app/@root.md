@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # Node.js program `shop`
 
 - Kind: Node.js program
-- Output: binary
 - Code: [`package.json`](../../../package.json)
 - Tags: `react`
 
@@ -40,7 +39,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app___Aroot ["Node.js program shop · binary"]
+  subgraph js_app___Aroot ["Node.js program shop"]
     js_app___Aroot__src["folder src"]
   end
 ```

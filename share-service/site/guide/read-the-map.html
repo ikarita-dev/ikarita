@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <title>Read the map: the guide of {{NAME}}</title>
-<meta name="description" content="Boxes, lines, levels, the card and the impact view of an {{NAME}} map, and the same map as pages in the repository.">
+<meta name="description" content="Boxes, lines, the path, the card and the impact view of an {{NAME}} map, and the same map as pages in the repository.">
 {{HEAD}}
 </head>
 <body>
@@ -12,10 +12,10 @@
 {{GUIDE_MENU}}
 <main id="main" class="g-text">
 <h1>Read the map</h1>
-<p class="g-lede">A box is a part of the code. A line says that one part uses another. Open a box to go one level deeper.</p>
+<p class="g-lede">A box is a part of the code. A line says that one part uses another. Open a box to see the parts inside it.</p>
 <section aria-labelledby="boxes">
 <h2 id="boxes"><a href="#boxes">Boxes and lines</a></h2>
-<p>Level 1 shows the top parts of the repository: the crates, the Go modules, the TypeScript and JavaScript apps, and the databases, buckets and queues of Cloudflare that the code uses.</p>
+<p>The first picture shows the top of the repository. Its title gives the name and the number of parts, for example <code>shop · 9 parts</code>. The parts are the crates, the Go modules, the TypeScript and JavaScript apps, and the databases, buckets and queues of Cloudflare that the code uses.</p>
 <ul class="g-list">
 <li>The shape says the kind: a round box is a crate or a TypeScript or JavaScript app, a box with cut corners is a Go module, a cylinder is a data store.</li>
 <li>The text on a box is the first sentence of its doc comment. {{NAME}} never writes a description itself: with no doc comment, the box says so.</li>
@@ -23,13 +23,15 @@
 </ul>
 <p><code>Legend</code>, at the bottom, explains each sign of the view.</p>
 </section>
-<section aria-labelledby="levels">
-<h2 id="levels"><a href="#levels">Go deeper, and back</a></h2>
+<section aria-labelledby="deeper">
+<h2 id="deeper"><a href="#deeper">Go deeper, and back</a></h2>
 <ul class="g-list">
-<li>Click <code>5 inside ›</code> on a box, or double-click the box, to see the parts inside it.</li>
-<li>Press Escape to go up one level. Click the name {{NAME}} to go back to level 1.</li>
+<li>Click <code>5 inside ›</code> on a box, or double-click the box, to see the parts inside it. These words are green on the dark ground.</li>
+<li>When a part has only one folder inside, the click goes through it, to the first folder with more to see.</li>
+<li>The path in the bar shows where you are, for example <code>shop › crate shop-api › module routes</code>. Click a name in it to go back to that part. Click the name of the repository to go back to the top.</li>
+<li>Press Escape to go back to the box that you opened.</li>
 <li>The tree at the left shows the parts in the folders of your repository. <code>Parts</code> hides it.</li>
-<li>Move the map with the wheel. With Ctrl or Cmd, the wheel changes the size. <code>Fit</code> shows the complete level again.</li>
+<li>Move the map with the wheel. With Ctrl or Cmd, the wheel changes the size. <code>Fit</code> shows the complete picture again.</li>
 </ul>
 </section>
 <section aria-labelledby="card">
