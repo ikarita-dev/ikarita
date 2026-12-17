@@ -31,7 +31,7 @@ pub(crate) const SECOND_ITEM: &str = "Rust files that more than one mod item dec
 pub(crate) const MODULE_DEPTH: usize = 64;
 
 /// The entry for a module below the deepest level (04b).
-pub(crate) const TOO_DEEP: &str = "Rust modules deeper than 64 levels";
+pub(crate) const TOO_DEEP: &str = "Rust modules more than 64 deep";
 
 /// The folder names of the inline modules around the items of a frame,
 /// the innermost first, shared between the frames.

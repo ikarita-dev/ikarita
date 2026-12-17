@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -207,7 +207,7 @@ From the left to the right (D103):
 
 - The name "ikarita" is always at the left end and the switch of the
   ground at the right end (D103). The name is one link to home, with the
-  label `ikarita, home` and the tooltip `Home: level 1 of the map` (D104,
+  label `ikarita, home` and the tooltip `Home: the start of the map` (D104,
   D109, D147). Its `href` is `#`, and the script handles the click.
 - The tooltips (`title`) of the controls: `Parts`: `Show or hide the
   tree of parts`; `Structure`: `What the architecture is now`; `Change`:
@@ -254,15 +254,20 @@ summary of the change view at 1440 px).
 
 # The title of the level
 
+The word "level" is never shown to a person (D210, D241): not in a text, a
+tooltip or a label of the page, and not in the committed map or the
+messages of the commands. It stays a word of the code, of this spec and of
+the JSON keys.
+
 At level 1, a title lies in the top-left corner of the stage, 9 px from
 the top and 12 px from the left, over the picture. It does not move with
 the picture and takes no pointer. One line: the name of the repository
-(700 14px, `--text`), then `level 1 · <n> parts` (12px, `--quiet`), with
+(700 14px, `--text`), then `· <n> parts` (12px, `--quiet`), with
 a gap of 7 px; padding 4 px 10 px, background `--chrome`, a 1 px border
 `--line-bright`. `<n>` is `parts` of the facts of level 1
 ([The core: levels](/spec/07b-core-levels.md)); `1 part` when it is 1.
 Inside an open part there is no title: the box of the open part says
-where the reader is.
+where the reader is, and the path in the bar has the full path.
 
 # The line of facts
 
@@ -312,7 +317,7 @@ current size as a percentage, a button `+`, a button `Fit`. Each button is
 a tool button with padding 1 px 8 px and 12px; the percentage is 500 11px,
 at least 40 px wide, centred, `--quiet`. The group has the label
 `Size of the picture`. The tooltips: `−`: `Smaller`; `+`: `Larger`;
-`Fit`: `Show the complete level` (D147). The percentage is
+`Fit`: `Show the complete picture` (D147). The percentage is
 round(scale × 100) and `%`. The rules of the size and of the move are in
 [The map of a level](/spec/12b-page-map.md).
 

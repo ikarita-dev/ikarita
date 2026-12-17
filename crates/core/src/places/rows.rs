@@ -1,6 +1,8 @@
 //! The rows of a level (08a, "The order of the rows") and the boxes of the
 //! change view only in them (08a, "The boxes of the change view only").
 
+use std::ops::Range;
+
 use super::ROW_LIMIT;
 use super::items::Level;
 use crate::levels::Band;
@@ -50,10 +52,6 @@ pub(super) fn rows_of_now(level: &Level) -> Vec<Row> {
             })
             .collect()
     };
-    let mut groups: Vec<(RowKind, Vec<usize>)> = vec![(RowKind::UsesLevel, now(Band::UsesLevel))];
-    if let Some(open) = level.open {
-        groups.push((RowKind::Open, vec![open]));
-    }
     let code: Vec<usize> = (0..level.items.len())
         .filter(|&at| level.is_code_of_now(at))
         .collect();
@@ -62,59 +60,87 @@ pub(super) fn rows_of_now(level: &Level) -> Vec<Row> {
         .map(|&at| level.items[at].rank)
         .max()
         .unwrap_or(0);
-    let rank = |r: usize| -> Vec<usize> {
-        code.iter()
-            .copied()
-            .filter(|&at| level.items[at].rank == r)
-            .collect()
-    };
-    groups.push((RowKind::Code, rank(top)));
-    // The middle groups, made from rank 0 up, then listed from the highest.
-    let mut middle: Vec<Vec<usize>> = Vec::new();
-    let mut l = 0;
-    while l < top {
-        let a = rank(l);
-        let b = if l + 1 < top { rank(l + 1) } else { Vec::new() };
-        if !b.is_empty() && a.len() + b.len() <= ROW_LIMIT {
-            middle.push(a.into_iter().chain(b).collect());
-            l += 2;
-        } else {
-            middle.push(a);
-            l += 1;
-        }
+    let mut ranks: Vec<Vec<usize>> = vec![Vec::new(); top + 1];
+    for at in code {
+        ranks[level.items[at].rank].push(at);
     }
-    groups.extend(middle.into_iter().rev().map(|group| (RowKind::Code, group)));
-    groups.push((RowKind::Store, now(Band::Store)));
-    groups.push((RowKind::UsedByLevel, now(Band::UsedByLevel)));
-    let mut rows = Vec::new();
-    for (kind, group) in groups {
-        rows.extend(cut(kind, &group));
+    let [uses, stores, used_by] = [Band::UsesLevel, Band::Store, Band::UsedByLevel].map(now);
+    let sizes: Vec<usize> = ranks.iter().map(Vec::len).collect();
+    let limit = row_limit(&sizes, &[uses.len(), stores.len(), used_by.len()]);
+
+    let mut rows = cut(RowKind::UsesLevel, &uses, limit);
+    rows.extend(level.open.map(|open| Row {
+        kind: RowKind::Open,
+        boxes: vec![open],
+    }));
+    rows.extend(cut(RowKind::Code, &ranks[top], limit));
+    // The middle groups, made from rank 0 up, listed from the highest.
+    for group in middle(&sizes[..top], limit).into_iter().rev() {
+        rows.extend(cut(RowKind::Code, &ranks[group].concat(), limit));
     }
+    rows.extend(cut(RowKind::Store, &stores, limit));
+    rows.extend(cut(RowKind::UsedByLevel, &used_by, limit));
     rows
 }
 
-/// The most boxes of a row of a group (08a, step 3): 6; for a group of
-/// more than 40 boxes, the square root of its number, rounded up, so that
-/// a folder of 150 files fills the window and is not one tall column
-/// (D239). Each group of today's maps has 40 boxes or fewer.
-fn row_limit(group: usize) -> usize {
-    if group <= LARGE_GROUP {
-        return ROW_LIMIT;
+/// The middle groups (08a, step 2), as ranges of the ranks from 0 up: two
+/// ranks next to each other share a row when they fit in it. `sizes` has
+/// the number of boxes of each rank below the highest.
+fn middle(sizes: &[usize], limit: usize) -> Vec<Range<usize>> {
+    let mut groups = Vec::new();
+    let mut l = 0;
+    while l < sizes.len() {
+        let two = l + 1 < sizes.len() && sizes[l + 1] > 0 && sizes[l] + sizes[l + 1] <= limit;
+        let end = if two { l + 2 } else { l + 1 };
+        groups.push(l..end);
+        l = end;
     }
-    let mut side = ROW_LIMIT;
-    while side * side < group {
-        side += 1;
-    }
-    side
+    groups
 }
 
-/// The size of a group from which its rows are wider than 6 boxes.
-const LARGE_GROUP: usize = 40;
+/// The number of boxes of now from which a level has wide rows (D244).
+const LARGE_LEVEL: usize = 40;
+/// The width of a box with its gap, and the height of a row with its gap,
+/// of a level and of its outside parts: 204 + 34, 96 + 54 and 54 + 54.
+const PITCH_X: usize = 238;
+const PITCH_Y: usize = 150;
+const OUTSIDE_PITCH_Y: usize = 108;
 
-/// A group cut into rows of at most `row_limit` boxes; no empty row.
-fn cut(kind: RowKind, group: &[usize]) -> Vec<Row> {
+/// The most boxes of a row of a level (08a, step 3): 6, or in a level of
+/// more than 40 boxes the number that shows the picture largest in a
+/// window of 3 to 2, the smallest such number (D244). `ranks` has the
+/// number of code parts of each rank; `others` the number of boxes of the
+/// bands `uses-level`, `store` and `used-by-level`.
+fn row_limit(ranks: &[usize], others: &[usize; 3]) -> usize {
+    let total: usize = ranks.iter().chain(others).sum();
+    if total <= LARGE_LEVEL {
+        return ROW_LIMIT;
+    }
+    let (last, lower) = ranks.split_last().unwrap_or((&0, &[]));
+    let [uses, stores, used_by] = others;
+    let mut best = (usize::MAX, ROW_LIMIT);
+    for limit in ROW_LIMIT..=total {
+        // The width alone is already worse than the best picture.
+        let width = 2 * PITCH_X * limit;
+        if width >= best.0 {
+            break;
+        }
+        let code: usize = middle(lower, limit)
+            .into_iter()
+            .map(|group| lower[group].iter().sum::<usize>().div_ceil(limit))
+            .sum();
+        let rows = code + last.div_ceil(limit) + stores.div_ceil(limit);
+        let outside = uses.div_ceil(limit) + used_by.div_ceil(limit);
+        let height = 3 * (PITCH_Y * rows + OUTSIDE_PITCH_Y * outside);
+        best = best.min((width.max(height), limit));
+    }
+    best.1
+}
+
+/// A group cut into rows of at most `limit` boxes; no empty row.
+fn cut(kind: RowKind, group: &[usize], limit: usize) -> Vec<Row> {
     group
-        .chunks(row_limit(group.len()))
+        .chunks(limit)
         .map(|boxes| Row {
             kind,
             boxes: boxes.to_vec(),
@@ -126,6 +152,9 @@ fn cut(kind: RowKind, group: &[usize]) -> Vec<Row> {
 /// Gives the numbers of the rows that hold only boxes of the change view
 /// only, from the top.
 pub(super) fn add_change_only(level: &Level, rows: &mut Vec<Row>) -> Vec<usize> {
+    // Rows as wide as the widest row of now, and never under 6 boxes.
+    let widest = rows.iter().map(|row| row.boxes.len()).max().unwrap_or(0);
+    let limit = widest.max(ROW_LIMIT);
     let only: Vec<usize> = (0..level.items.len())
         .filter(|&at| !level.items[at].now)
         .collect();
@@ -139,7 +168,7 @@ pub(super) fn add_change_only(level: &Level, rows: &mut Vec<Row>) -> Vec<usize> 
         .iter()
         .position(|row| row.kind == RowKind::UsedByLevel)
         .unwrap_or(rows.len());
-    rows.splice(at..at, cut(RowKind::Removed, &removed));
+    rows.splice(at..at, cut(RowKind::Removed, &removed, limit));
     // 2. The outside boxes, after the boxes of now of their band.
     for (band, kind) in [
         (Band::UsesLevel, RowKind::UsesLevel),
@@ -155,7 +184,7 @@ pub(super) fn add_change_only(level: &Level, rows: &mut Vec<Row>) -> Vec<usize> 
         }
         let last = rows.iter().rposition(|row| row.kind == kind);
         if let Some(last) = last {
-            let room = ROW_LIMIT
+            let room = limit
                 .saturating_sub(rows[last].boxes.len())
                 .min(boxes.len());
             rows[last].boxes.extend(boxes.drain(..room));
@@ -165,7 +194,7 @@ pub(super) fn add_change_only(level: &Level, rows: &mut Vec<Row>) -> Vec<usize> 
             (None, RowKind::UsesLevel) => 0,
             (None, _) => rows.len(),
         };
-        rows.splice(at..at, cut(kind, &boxes));
+        rows.splice(at..at, cut(kind, &boxes, limit));
     }
     // The rows of the change view only: each row of now keeps at least
     // one box of now (the row of the open part has its box).
@@ -179,11 +208,21 @@ mod limit_tests {
     use super::row_limit;
 
     #[test]
-    fn a_group_of_more_than_40_boxes_has_wider_rows() {
-        assert_eq!(row_limit(1), 6);
-        assert_eq!(row_limit(40), 6);
-        assert_eq!(row_limit(41), 7);
-        assert_eq!(row_limit(79), 9);
-        assert_eq!(row_limit(150), 13);
+    fn a_level_of_40_boxes_or_fewer_has_rows_of_6() {
+        assert_eq!(row_limit(&[1], &[0, 0, 0]), 6);
+        assert_eq!(row_limit(&[40], &[0, 0, 0]), 6);
+        assert_eq!(row_limit(&[10, 10, 10], &[4, 2, 4]), 6);
+    }
+
+    #[test]
+    fn a_larger_level_has_the_row_width_that_fits_a_window_of_3_to_2() {
+        assert_eq!(row_limit(&[41], &[0, 0, 0]), 6);
+        assert_eq!(row_limit(&[79], &[0, 0, 0]), 9);
+        assert_eq!(row_limit(&[150], &[0, 0, 0]), 12);
+        // Many thin ranks: no group has more than 40 boxes, and rows of 6
+        // would make one tall column.
+        let ranks = [12, 11, 9, 8, 7, 6, 6, 5, 4, 3, 3, 5];
+        let limit = row_limit(&ranks, &[5, 0, 2]);
+        assert!((8..=12).contains(&limit), "{limit}");
     }
 }

@@ -33,7 +33,7 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-None at this level.
+None.
 
 ## Neighbours
 

@@ -36,7 +36,7 @@ function changeSummary(data, levelChange) {
     const n = levelChange.counts[key];
     return element('span', n === 0 ? `tally ${cls} zero` : `tally ${cls}`, `${sign}${n} ${word}`);
   }));
-  counts.title = 'The parts at this level, by mark';
+  counts.title = 'The parts in this picture, by mark';
   return element('span', 'summary-line', [counts, words]);
 }
 

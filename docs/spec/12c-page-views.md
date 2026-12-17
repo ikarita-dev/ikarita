@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -131,7 +131,7 @@ only.
   count: 700, padding 0 6 px, a 1 px border and the text in the colour of
   the mark, the wash as fill, one line. A count with n = 0: weight 500, text `--quiet`, border
   `--line-bright`, no fill. The summary has the tooltip
-  `The parts at this level, by mark`.
+  `The parts in this picture, by mark`.
 - With no compared point, or when the map of the compared point cannot be
   made, the change view shows the boxes and lines of now with no mark, and
   the note shows, in place of the summary, the words of

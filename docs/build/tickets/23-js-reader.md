@@ -81,7 +81,7 @@ Each expected file of the examples of `19e`.
 
 Built on `feat/js-reader`, slices 1 to 7. The choices of the build are D230
 to D239. Need 13 of `19d` (a click that goes through a folder with only one
-folder) is not built: it comes with the folder map (D210).
+folder) came after this ticket, also in `0.1.0-alpha.5` (D243).
 
 **Measures** on 2026-12-17, macOS 27.2 (Apple silicon), release builds. Time
 is the whole command `ikarita map`, the upper median of 6 runs.

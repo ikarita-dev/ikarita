@@ -27,7 +27,7 @@ None.
 
 ## Used by
 
-None at this level.
+None.
 
 ## Neighbours
 

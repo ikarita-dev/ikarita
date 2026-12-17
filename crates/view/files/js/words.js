@@ -75,8 +75,12 @@ function isCode(part) {
   return part.role === 'app' || part.role === 'inside';
 }
 
+// The outputs that the word of the part does not already say: a `Vite
+// website` is a website, and a program is a binary (D242).
 function outputWords(part) {
-  return part.outputs.map((output) => OUTPUT_WORDS[output] || output);
+  const said = part.word.toLowerCase();
+  return part.outputs.map((output) => OUTPUT_WORDS[output] || output)
+    .filter((word) => !said.includes(word.toLowerCase()) && !(word === 'binary' && said.includes('program')));
 }
 
 // The badges of a code part: one for each interface type of its entry

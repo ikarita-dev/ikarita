@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -52,7 +52,7 @@ the library target first, then the `bin` targets in byte order of `name`.
    that doubles at each file.
 8. A module more than **64 levels** below the crate (a module path of
    more than 64 names) is not a part. The reader adds the entry `Rust
-   modules deeper than 64 levels`, with the place of each `mod` item of
+   modules more than 64 deep`, with the place of each `mod` item of
    level 65. The walk goes on below it with no other part and no other
    entry: the code of these modules counts for the module of level 64.
    Real code is far from this limit; it keeps the pages small, because a

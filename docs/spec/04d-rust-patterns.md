@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: entry-point patterns"
 description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
 ---
 
 This file is the fourth of four files on the Rust reader. It specifies the
@@ -283,7 +283,7 @@ case" is given one time for each place.
 | a crate uses `tauri` | `whether a Tauri command is registered` | null |
 | each case | `Rust modules with no file` | the `mod` item |
 | each case | `Rust files that more than one mod item declares` | the second `mod` item |
-| each case | `Rust modules deeper than 64 levels` | the `mod` item of level 65 |
+| each case | `Rust modules more than 64 deep` | the `mod` item of level 65 |
 | each case | `Cargo packages under a workspace that does not include them` | the `Cargo.toml` |
 | each case | `Cargo packages that cargo names at another path` | the `Cargo.toml` |
 | each case | `copies of published crates` | the `Cargo.toml` of the copy |

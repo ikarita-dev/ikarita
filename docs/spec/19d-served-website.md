@@ -4,7 +4,7 @@ title: "ikarita spec — the website that a Worker serves"
 description: "How the map gets the line from a Cloudflare Worker to the website that it serves, from assets.directory of the Wrangler file and with no build, and what the TypeScript and JavaScript reader needs from the model, the core and the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
 ---
 
 This file is the fourth of five files on the TypeScript and JavaScript
@@ -125,9 +125,8 @@ Each relation is exact, except where the table says it.
 
 # What the reader needs
 
-Each need is built in `0.1.0-alpha.5`, except need 13: the click that goes
-through a folder with only one folder comes with the folder map (D210,
-`0.1.0-alpha.6`).
+Each need is built in `0.1.0-alpha.5` (need 13: D243,
+[12b](/spec/12b-page-map.md)).
 
 From the model and the boundary (`02a` to `02d`, `03a`):
 

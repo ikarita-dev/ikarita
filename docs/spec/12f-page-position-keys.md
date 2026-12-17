@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the position and the keys"
 description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position and the button Share of a local page, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -83,7 +83,7 @@ the bar, until the next change of the position.
 | 3 | `open` names a part that has no level (no parts inside) | the level that the part is on, with the part selected; `sel` is not used | none |
 | 4 | `open` is not there, and `sel` names a part that is not on the level of `homeOpen` | the level that the part `sel` is on | none |
 | 5 | `sel` names no part of the map | no part selected | `The position names a part that is not on this map: <name>.` |
-| 6 | `sel` names a part that has no box in that level and that view, and is not the open part | no part selected | `The position names a part that is not on this level: <name>.` |
+| 6 | `sel` names a part that has no box in that level and that view, and is not the open part | no part selected | `The position names a part that is not in this picture: <name>.` |
 
 - "Home" in step 2 is home itself: the structure view, the open part of
   home and no part selected. In a notice, a value that is not valid UTF-8
@@ -99,7 +99,7 @@ the bar, until the next change of the position.
   level of now with its box selected; `sel` is not used; no notice. In
   the structure view and the impact view, the page shows its level of now
   with no part selected, and the notice
-  `The position names a part that was removed: <name>. The page shows the level that contained it.`
+  `The position names a part that was removed: <name>. The page shows the place that contained it.`
 - A local page can be opened with an old position, for example from an
   older link. A shared page never changes (D80), but its link can carry
   any position. Both use these steps.
@@ -265,7 +265,10 @@ their button stays `Share position` and sends nothing.
   with the button `Open` of the card or with Enter in the tree.
 - When an action of the keyboard opens a level, the focus goes to the box
   of the open part. When Escape goes up one level, the focus goes to the
-  box of the part that was open. When the card opens from the keyboard,
+  box of the part that was open. When a click went through a folder that is
+  alone (D243), Escape goes back to the box of that click; with no click (a
+  link, a reload, Back), to the highest box from which a click comes to the
+  open part, but never above home. When the card opens from the keyboard,
   the focus stays on the box; Tab reaches the card.
 - The page has no other key. It never takes a key that the browser uses
   (Ctrl, Cmd or Alt with a key).
@@ -291,8 +294,7 @@ their button stays `Share position` and sends nothing.
   `button`; the card is a `region`; the legend panel is a `dialog`
   (`Legend`).
 - A live region (`aria-live="polite"`, not visible) says the new level
-  after each change of the open part: `Level 1 of <repository>, <n>
-  parts`, or `<kind word> <label>, <n> parts inside`.
+  after each change of the open part: `<repository>, <n> parts`, or `<kind word> <label>, <n> parts inside`.
 - The page follows the request of the browser for reduced motion: no
   fade, no flash, no turn of the chevron.
 - `lang="en"`. The sizes of the interface are in CSS pixels, so the

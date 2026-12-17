@@ -79,6 +79,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
+  overflow-wrap: anywhere;
   color: var(--soft);
 }
 .summary.none { font-style: italic; color: var(--earth); }
@@ -114,7 +115,7 @@
   font-weight: 600;
   line-height: 15px;
   white-space: nowrap;
-  color: var(--soft);
+  color: var(--accent-fill);
   cursor: pointer;
 }
 .inside:hover { border-color: var(--text); background: var(--text); color: var(--bg); }

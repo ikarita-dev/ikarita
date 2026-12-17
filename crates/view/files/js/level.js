@@ -47,6 +47,15 @@ function insideOf(inner, all) {
   return inner.places.boxes.filter((place) => place.band === 'code' || place.band === 'store').length;
 }
 
+// The folder that is the only content of a part, or null (D243): a click
+// that opens the part goes through it.
+function onlyFolder(name, levels, parts, all) {
+  const inner = levels.get(name);
+  const inside = inner ? inner.places.boxes.filter((place) => (place.band === 'code' || place.band === 'store') && (all || !place.changeOnly)) : [];
+  const part = inside.length === 1 ? parts.get(inside[0].part) : null;
+  return part && part.word === 'folder' && levels.has(part.name) ? part.name : null;
+}
+
 // The frame that a view draws, in the coordinates of the picture: its
 // height is `frame.height` in the change view, else `frame.heightNow`.
 function frameOf(places, all) {

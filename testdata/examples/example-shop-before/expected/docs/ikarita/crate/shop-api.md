@@ -42,7 +42,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-None at this level.
+None.
 
 ## Neighbours
 
@@ -60,7 +60,7 @@ flowchart TB
 
 ## Inside
 
-This level has 5 parts inside, 3 related parts outside and 9 relations.
+This part has 5 parts inside, 3 related parts outside and 9 relations.
 
 ```mermaid
 flowchart TB

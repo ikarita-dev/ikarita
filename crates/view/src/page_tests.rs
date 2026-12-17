@@ -54,9 +54,9 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
         ": its code is in ",
         " · inside this folder`",
         "`${CHANGED_INSIDE} this folder`",
-        "'Level 1 of the repository'",
-        "'Go to level 1'",
-        "'Go to this level'",
+        "'The top of the repository'",
+        "'Go to the top of the repository'",
+        "`Go to ${part.label}`",
         &format!("'{NAME}.tree'"),
         // 12e.
         "'No description in the code. The description of a part is its doc comment.'",
@@ -69,7 +69,7 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
         "`Open · ${plural(inside, 'part', 'parts')} inside`",
         "'Make the card larger'",
         "'Make the card smaller'",
-        "'None at this level.'",
+        "'None in this picture.'",
         "`Indirect: ${plural(indirect, 'more part', 'more parts')}, through the parts above.`",
         "'Stable name: '",
         "`Removed since ",
@@ -86,8 +86,8 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
         "The position names a part that is not on this map: ",
         " The page shows home.",
         "The position names a part that was removed: ",
-        " The page shows the level that contained it.",
-        "The position names a part that is not on this level: ",
+        " The page shows the place that contained it.",
+        "The position names a part that is not in this picture: ",
         // The button Share of a local page (D192 to D195).
         "'Link copied.'",
         "' Each person who has this link can open the map.'",
@@ -105,7 +105,7 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
         "'Delete link'",
         "' Each person who can open this page opens it at this position.'",
         "'The browser did not copy the link. Copy it from here.'",
-        "`Level 1 of ${data.repository}, ${count}`",
+        "`${data.repository}, ${count}`",
     ] {
         assert!(code.contains(words), "the script has no {words}");
     }

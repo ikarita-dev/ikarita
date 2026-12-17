@@ -223,6 +223,10 @@ reviewer see that no decision is missing.
 | D238 | A website with no `index.html`, and no page in `docs/` | [19a](/spec/19a-js-reader.md): The word; [19b](/spec/19b-js-inside.md): Folders and files |
 | D239 | Wider rows for a group of more than 40 boxes | [08a](/spec/08a-places-rows.md): The order of the rows |
 | D240 | The words of the hero: the title and the subtitle | [14e](/spec/14e-shared-page.md): The pages of the service, Tests (6) |
+| D241 | The word "level" is never shown to a person | [12a](/spec/12a-interactive-page.md): The title of the level; [09b](/spec/09b-committed-map-pictures.md), [09c](/spec/09c-committed-map-pages.md): the fixed texts |
+| D242 | No chip that repeats the word of a part | [12b](/spec/12b-page-map.md): The text of a box of the level; [12e](/spec/12e-page-card.md): The head of the card |
+| D243 | A click goes through a folder that is alone | [12b](/spec/12b-page-map.md): The text of a box of the level; [12f](/spec/12f-page-position-keys.md): The keys |
+| D244 | The row width of a level of more than 40 boxes | [08a](/spec/08a-places-rows.md): The order of the rows |
 | D246 | The texts name the four languages | [14e](/spec/14e-shared-page.md): The pages of the service |
 | D247 | What ikarita needs for each language | [14e](/spec/14e-shared-page.md): The pages of the service |
 | D248 | The release profile: `strip`, no link-time optimization | [16b](/spec/16b-tests-release.md): The release |

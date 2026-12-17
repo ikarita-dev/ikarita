@@ -23,8 +23,8 @@ None.
 
 ## Uses
 
-- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/places/rows.rs:6`](../../../../../crates/core/src/places/rows.rs#L6)
-- [module `ikarita-core::places::items`](items.md) · approximate · `use` line · [`crates/core/src/places/rows.rs:5`](../../../../../crates/core/src/places/rows.rs#L5)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/places/rows.rs:8`](../../../../../crates/core/src/places/rows.rs#L8)
+- [module `ikarita-core::places::items`](items.md) · approximate · `use` line · [`crates/core/src/places/rows.rs:7`](../../../../../crates/core/src/places/rows.rs#L7)
 
 Indirect: 1 more part, through the parts above.
 

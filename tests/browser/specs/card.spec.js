@@ -49,8 +49,8 @@ test('the card of a removed part in the change view', async ({ page }) => {
   const card = page.locator('.card');
   await expect(card.locator('.card-label')).toHaveClass(/removed/);
   await expect(card.locator('.removed-since')).toHaveText(`Removed since ${data.compared.commit.slice(0, 7)}.`);
-  await expect(card.locator('.uses')).toContainText('None at this level.');
-  await expect(card.locator('.used-by')).toContainText('None at this level.');
+  await expect(card.locator('.uses')).toContainText('None in this picture.');
+  await expect(card.locator('.used-by')).toContainText('None in this picture.');
   await expect(card.getByRole('button', { name: /^Open/ })).toHaveCount(0);
   expect(await headings(page)).not.toContain('Entry points and pages');
   // The structure view does not show it: it is no longer selected.

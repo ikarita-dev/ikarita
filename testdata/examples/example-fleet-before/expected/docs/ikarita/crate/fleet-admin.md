@@ -40,7 +40,7 @@ Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
-None at this level.
+None.
 
 ## Neighbours
 
@@ -48,7 +48,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 4 parts inside, 2 related parts outside and 6 relations.
+This part has 4 parts inside, 2 related parts outside and 6 relations.
 
 ```mermaid
 flowchart TB

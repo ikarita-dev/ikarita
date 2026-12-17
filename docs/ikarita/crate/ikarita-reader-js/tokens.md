@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-None at this level.
+None.
 
 ## Used by
 

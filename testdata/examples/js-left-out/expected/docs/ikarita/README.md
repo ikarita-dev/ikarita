@@ -8,7 +8,7 @@ x-ikarita-version: "0.0.0"
 
 # Map of this repository
 
-ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
 ## What the map did not look for
 
@@ -40,9 +40,9 @@ The description of a part is its doc comment in the code.
 - [folder `src/build`](js-app/@root/src/build.md) · [`src/build/plan.ts`](../../src/build/plan.ts)
 - [folder `src/scripts`](js-app/@root/src/scripts.md) · [`src/scripts/menu.ts`](../../src/scripts/menu.ts)
 
-## Level 1
+## The top of the repository
 
-Level 1 has 1 part and 0 relations.
+The top of the repository has 1 part and 0 relations.
 
 ```mermaid
 flowchart TB

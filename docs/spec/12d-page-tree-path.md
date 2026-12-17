@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows, the folder rows, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -172,7 +172,7 @@ shelf
 | a click on the row of the repository | goes to level 1, with no part selected and no automatic open (D109) |
 | a click on a folder row | expands or closes it; it changes no position (D167) |
 | a click on the source folder row of the root crate | shows the crate, as a click on the row of a crate (D167) |
-| a double click on the row of a part with parts inside (also the source folder row) | opens the part |
+| a double click on the row of a part with parts inside (also the source folder row) | opens the part, and goes through a folder that is alone (D243, [The map of a level](/spec/12b-page-map.md)) |
 | a double click on a folder row | expands or closes it one time: the second click does nothing |
 | Enter | the row of a part with parts inside: opens it; else the same as a click |
 | Down, Up | the focus goes to the next or the previous row that shows |
@@ -238,7 +238,7 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 
 - At level 1, the path is one text, not a link: the name of the
   repository, 500 13px, `--quiet`, padding 4 px 2 px. Its tooltip is
-  `Level 1 of the repository`.
+  `The top of the repository`.
 - When a part is open, the items are: the name of the repository, then
   for each part of the chain from level 1 down to the open part, the sign
   `›` and the part. The last item is the open part.
@@ -260,8 +260,8 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 
 | Click on | Result | Tooltip |
 | --- | --- | --- |
-| the name of the repository | goes to level 1, with no part selected and no automatic open (D109) | `Go to level 1` |
-| a part above the open part | opens that part, with no part selected | `Go to this level` |
+| the name of the repository | goes to level 1, with no part selected and no automatic open (D109) | `Go to the top of the repository` |
+| a part above the open part | opens exactly that part, also when its only content is a folder (D243), with no part selected | `Go to <label>` |
 | the open part | keeps the level and removes the selection | none |
 
 # Decisions covered

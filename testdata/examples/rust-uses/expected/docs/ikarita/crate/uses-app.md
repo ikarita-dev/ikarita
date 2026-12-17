@@ -29,7 +29,7 @@ None.
 
 ## Used by
 
-None at this level.
+None.
 
 ## Neighbours
 
@@ -47,7 +47,7 @@ flowchart TB
 
 ## Inside
 
-This level has 4 parts inside, 3 related parts outside and 9 relations.
+This part has 4 parts inside, 3 related parts outside and 9 relations.
 
 ```mermaid
 flowchart TB

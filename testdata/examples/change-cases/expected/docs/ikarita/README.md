@@ -8,7 +8,7 @@ x-ikarita-version: "0.0.0"
 
 # Map of this repository
 
-ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
 ## What the map did not look for
 
@@ -40,9 +40,9 @@ The description of a part is its doc comment in the code.
 - [Go module `tools`](go-module/tools.md) · [`tools/go.mod`](../../tools/go.mod)
 - [Go module `tools/a/b`](go-module/tools-a-b.md) · [`tools/a/b/go.mod`](../../tools/a/b/go.mod)
 
-## Level 1
+## The top of the repository
 
-Level 1 has 6 parts and 2 relations.
+The top of the repository has 6 parts and 2 relations.
 
 ```mermaid
 flowchart TB

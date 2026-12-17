@@ -40,7 +40,7 @@ pub(crate) fn page(pages: &Pages, part: &Part) -> String {
     if let Some(level) = pages.inside(&part.name) {
         blocks.push("## Inside");
         blocks.push(format!(
-            "This level has {} inside, {} outside and {}.",
+            "This part has {} inside, {} outside and {}.",
             count(level.facts.parts, "part", "parts"),
             count(level.facts.outside, "related part", "related parts"),
             count(level.facts.relations, "relation", "relations")

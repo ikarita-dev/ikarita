@@ -29,12 +29,12 @@ const CASES = [
   ['view=change&open=crate:nope&sel=crate:shop-api', 'structure', null, null, '', [`${NOT_ON_MAP} crate:nope. The page shows home.`]],
   ['open=module:shop-api::auth&sel=crate:shop-core', 'structure', 'crate:shop-api', 'module:shop-api::auth', 'open=crate:shop-api&sel=module:shop-api::auth', []],
   ['sel=module:shop-api::auth', 'structure', 'crate:shop-api', 'module:shop-api::auth', 'open=crate:shop-api&sel=module:shop-api::auth', []],
-  ['open=crate:shop-core&sel=module:shop-api::auth', 'structure', 'crate:shop-core', null, 'open=crate:shop-core', ['The position names a part that is not on this level: module:shop-api::auth.']],
+  ['open=crate:shop-core&sel=module:shop-api::auth', 'structure', 'crate:shop-core', null, 'open=crate:shop-core', ['The position names a part that is not in this picture: module:shop-api::auth.']],
   ['k=key&x=1&junk&view=change&view=impact', 'change', null, null, 'view=change', []],
   [`view=change&open=${REMOVED}`, 'change', null, REMOVED, `view=change&sel=${REMOVED}`, []],
-  [`open=${REMOVED}`, 'structure', null, null, '', [`The position names a part that was removed: ${REMOVED}. The page shows the level that contained it.`]],
-  [`view=impact&open=${REMOVED}`, 'impact', null, null, 'view=impact', [`The position names a part that was removed: ${REMOVED}. The page shows the level that contained it.`]],
-  [`sel=${REMOVED}`, 'structure', null, null, '', [`The position names a part that is not on this level: ${REMOVED}.`]],
+  [`open=${REMOVED}`, 'structure', null, null, '', [`The position names a part that was removed: ${REMOVED}. The page shows the place that contained it.`]],
+  [`view=impact&open=${REMOVED}`, 'impact', null, null, 'view=impact', [`The position names a part that was removed: ${REMOVED}. The page shows the place that contained it.`]],
+  [`sel=${REMOVED}`, 'structure', null, null, '', [`The position names a part that is not in this picture: ${REMOVED}.`]],
   [`view=change&sel=${REMOVED}`, 'change', null, REMOVED, `view=change&sel=${REMOVED}`, []],
 ];
 

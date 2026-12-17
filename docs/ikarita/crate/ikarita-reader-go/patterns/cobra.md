@@ -53,7 +53,7 @@ flowchart TB
 
 ## Inside
 
-This level has 3 parts inside, 2 related parts outside and 5 relations.
+This part has 3 parts inside, 2 related parts outside and 5 relations.
 
 ```mermaid
 flowchart TB

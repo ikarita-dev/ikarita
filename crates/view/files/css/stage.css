@@ -68,7 +68,7 @@
   white-space: nowrap;
 }
 .title .repository { font-size: 14px; font-weight: 700; color: var(--text); }
-.title .level { font-size: 12px; color: var(--quiet); }
+.title .count-of-parts { font-size: 12px; color: var(--quiet); }
 
 .facts {
   position: absolute;

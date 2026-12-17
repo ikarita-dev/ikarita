@@ -39,6 +39,8 @@ function startMap(data) {
   let impact = null;
   let pendingFit = false;
   let hovered = null;
+  // The box that the last click opened: Escape goes back to it (D243).
+  let clicked = null;
 
   const levelOf = (open) => levels.get(open === null ? '' : open);
   // The level of now of a removed part, and its highest removed ancestor,
@@ -77,10 +79,24 @@ function startMap(data) {
 
   const focusBox = (name) => boxesOf(svg, name).slice(0, 1).forEach((box) => box.focus());
   const select = (name) => go({ ...state, sel: name });
-  function openLevel(name, keyboard) {
+  const through = (name) => onlyFolder(name, levels, parts, state.view === 'change');
+  // Opens a part. A click on a box goes through each folder that is the
+  // only content (D243); a step of the path shows `exact`ly that part.
+  function openLevel(name, keyboard, exact) {
     if (!levelOf(name)) return;
-    go({ ...state, open: name, sel: null });
-    if (keyboard) focusBox(name);
+    let open = name;
+    while (!exact && through(open) !== null) open = through(open);
+    go({ ...state, open, sel: null }, { clicked: name });
+    if (keyboard) focusBox(open);
+  }
+  // The box that Escape goes back to: the one that the person clicked,
+  // else the highest one that a click goes through to the open part.
+  function boxAbove() {
+    if (clicked !== null) return clicked;
+    let box = state.open;
+    const parent = () => (parts.get(box) || { parent: null }).parent;
+    while (parent() !== null && parent() !== data.homeOpen && through(parent()) === box) box = parent();
+    return box;
   }
   // Shows a part: the level that it is on, with the part selected (12d).
   function showPart(name) {
@@ -111,7 +127,7 @@ function startMap(data) {
       hovered = on ? name : null;
     },
   });
-  const pathActions = { go: (name, keyboard) => (name === null ? levelOne() : openLevel(name, keyboard)), keep: () => select(null) };
+  const pathActions = { go: (name, keyboard) => (name === null ? levelOne() : openLevel(name, keyboard, true)), keep: () => select(null) };
 
   function drawMap(entering) {
     const level = levelOf(state.open);
@@ -154,6 +170,7 @@ function startMap(data) {
     const view = next.view !== state.view;
     const chosen = next.sel !== state.sel;
     Object.assign(state, next);
+    if (level) clicked = how.clicked || null;
     if (level || view) drawMap(level && !how.first);
     showTabs(state.view);
     impact = state.view === 'impact' && state.sel !== null ? impactMarks(levelOf(state.open), state.sel) : null;
@@ -189,7 +206,7 @@ function startMap(data) {
     else if (card.isLarge()) card.makeSmall();
     else if (state.sel !== null) select(null);
     else if (state.open !== null) {
-      const before = state.open;
+      const before = boxAbove();
       const parent = parts.get(before) ? parts.get(before).parent : null;
       go({ ...state, open: levelOf(parent) && parent !== null ? parent : null, sel: null });
       focusBox(before);

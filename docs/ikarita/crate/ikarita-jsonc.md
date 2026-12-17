@@ -31,7 +31,7 @@ None.
 
 ## Uses
 
-None at this level.
+None.
 
 ## Used by
 
@@ -54,7 +54,7 @@ flowchart TB
 
 ## Inside
 
-This level has 2 parts inside, 0 related parts outside and 1 relation.
+This part has 2 parts inside, 0 related parts outside and 1 relation.
 
 ```mermaid
 flowchart TB

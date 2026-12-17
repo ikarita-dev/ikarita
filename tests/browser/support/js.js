@@ -34,7 +34,22 @@ function largeFiles() {
   return files;
 }
 
+// A website whose only content is `src/`, whose only content is `app/`
+// (19d, need 13), next to a library, so that home shows both.
+const STEPS = {
+  'web/package.json': '{ "name": "web" }\n',
+  'web/index.html': '<!doctype html><script type="module" src="/src/app/cart.ts"></script>\n',
+  'web/vite.config.ts': 'export default {};\n',
+  'web/src/app/cart.ts': '// The cart.\n\nimport "./list";\n',
+  'web/src/app/list.ts': '// The list of the cart.\n',
+  'money/package.json': '{ "name": "money", "main": "index.js" }\n',
+  'money/index.js': '// The money.\n\nexports.zero = 0;\n',
+};
+
 function jsPages(scratch, out) {
+  const steps = new ScratchRepo(scratch, 'js-steps', 'shop');
+  write(steps.root, STEPS);
+  steps.commitAll();
   const large = new ScratchRepo(scratch, 'js-large');
   write(large.root, largeFiles());
   large.commitAll();
@@ -44,7 +59,9 @@ function jsPages(scratch, out) {
     jsComponents: out(scratch, 'js-components.html'),
     jsServed: out(scratch, 'js-served.html'),
     jsOne: out(scratch, 'js-one.html'),
+    jsSteps: out(scratch, 'js-steps.html'),
   };
+  steps.run(['open', '--out', pages.jsSteps]);
   large.run(['open', '--out', pages.jsLarge]);
   ScratchRepo.ofExample(scratch, 'js-left-out', 'js-left-out').run(['open', '--out', pages.jsLeftOut]);
   ScratchRepo.ofExample(scratch, 'js-components', 'js-component-files').run(['open', '--out', pages.jsComponents]);

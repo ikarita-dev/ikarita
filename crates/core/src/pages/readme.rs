@@ -22,7 +22,7 @@ pub(crate) fn readme(pages: &Pages, version: &str) -> String {
     blocks.push(header("Map", TITLE, &description, Some(version)));
     blocks.push(format!("# {TITLE}"));
     blocks.push(format!(
-        "{NAME} writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `{NAME} map`. Each part has a page. This page shows level 1: the parts at the top of the repository."
+        "{NAME} writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `{NAME} map`. Each part has a page. This page shows the parts at the top of the repository."
     ));
     blocks.push("## What the map did not look for");
     blocks.lines(&not_looked_for(&pages.map.not_looked_for));
@@ -49,10 +49,10 @@ pub(crate) fn readme(pages: &Pages, version: &str) -> String {
         blocks.lines(&lines);
     }
     descriptions(pages, &mut blocks);
-    blocks.push("## Level 1");
+    blocks.push("## The top of the repository");
     if let Some(level) = pages.levels.first() {
         blocks.push(format!(
-            "Level 1 has {} and {}.",
+            "The top of the repository has {} and {}.",
             count(level.facts.parts, "part", "parts"),
             count(level.facts.relations, "relation", "relations")
         ));
