@@ -1,16 +1,16 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.3 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.4 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Commands: the guide of ikarita</title>
-<meta name="description" content="Each command of ikarita with its options and examples: map, check, open, share, unshare and skill.">
+<meta name="description" content="Each command of ikarita with its options and examples: map, check, open, share, unshare, skill and hooks.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css">
-<script src="/site/site.js"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.4">
+<script src="/site/site.js?v=0.1.0-alpha.4"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="ikarita: See the architecture of your code as it is now.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Commands: the guide of ikarita">
-<meta property="og:description" content="Each command of ikarita with its options and examples: map, check, open, share, unshare and skill.">
+<meta property="og:description" content="Each command of ikarita with its options and examples: map, check, open, share, unshare, skill and hooks.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -66,7 +66,7 @@
 <section aria-labelledby="all">
 <h2 id="all"><a href="#all">ikarita</a></h2>
 <p>The commands, the exit codes and some examples.</p>
-<pre class="g-out g-help" tabindex="0" aria-label="The help of ikarita"><code>ikarita 0.1.0-alpha.3: an always-current map of the architecture of a repository.
+<pre class="g-out g-help" tabindex="0" aria-label="The help of ikarita"><code>ikarita 0.1.0-alpha.4: an always-current map of the architecture of a repository.
 
 Usage: ikarita &lt;command&gt; [options]
 
@@ -77,6 +77,7 @@ Commands:
   share [position]   Send a locked snapshot to a share service; print a link
   unshare &lt;link&gt;     Delete a shared link now
   skill              Install the skill that tells an agent how to use ikarita
+  hooks              Add the git hooks of ikarita where git looks for hooks
   hook &lt;event&gt;       Only for the git hooks that ikarita installs
 
 Options:
@@ -84,7 +85,8 @@ Options:
   --version          Show the version
 
 Each command takes --json: one JSON document on standard output.
-Exit codes: 0 success, 1 check found an old map, 2 an error.
+Exit codes: 0 success, 1 check found an old map or hooks found a hook
+that you must change, 2 an error.
 
 Examples:
   ikarita map                      write the map; commit docs/ikarita/
@@ -147,20 +149,27 @@ Examples:
 <p>Opens the interactive map, or writes it to a file.</p>
 <pre class="g-out g-help" tabindex="0" aria-label="The help of ikarita open"><code>Open the interactive map of the working folder in the browser.
 
-Usage: ikarita open [position] [--since &lt;revision&gt;] [--out &lt;file&gt;] [--json]
+Usage: ikarita open [position] [--since &lt;revision&gt;] [--out &lt;file&gt;]
+                    [--service &lt;address&gt;] [--json]
 
 Makes one page that holds everything, also the changes that are not
 committed, writes it in the cache folder of the user and opens it. The
-change view compares with your last look, or with --since.
+change view compares with your last look, or with --since. The page uses
+the network only after a click on Share: then it locks the map and sends
+only the locked map to the share service.
 
 Arguments:
-  position             Where the page starts, as "Share position" gives it,
-                       for example 'view=impact&amp;open=crate:shop-api'
+  position             Where the page starts: the text after # in the
+                       address of the map, for example
+                       'view=impact&amp;open=crate:shop-api'
 
 Options:
   --since &lt;revision&gt;   Compare with this commit (a branch, a tag, HEAD~3)
   --out &lt;file&gt;         Write the page to this file to share it; no browser.
-                       The page in the file is not locked.
+                       The page in the file is not locked and has no Share.
+  --service &lt;address&gt;  The share service of Share (default:
+                       https://ikarita.dev, or the variable
+                       IKARITA_SHARE_SERVICE)
   --json               Print the result as one JSON document
   -h, --help           Show this help
 
@@ -186,7 +195,8 @@ computer, and the key is only in the link. Each person who has the
 complete link can open the map until the link stops.
 
 Arguments:
-  position              Where the link opens, as "Share position" gives it
+  position              Where the link opens: the text after # in the
+                        address of the map
 
 Options:
   --days &lt;n&gt;            The link stops after n days, 1 to 90 (default: 30)
@@ -248,6 +258,42 @@ Examples:
   ikarita skill
   ikarita skill --dir ~/.config/example-tool/skills
   ikarita skill --print</code></pre>
+</section>
+<section aria-labelledby="hooks">
+<h2 id="hooks"><a href="#hooks">ikarita hooks</a></h2>
+<p>Adds the git hooks of ikarita where git looks for hooks, also in a folder that all your repositories use.</p>
+<pre class="g-out g-help" tabindex="0" aria-label="The help of ikarita hooks"><code>Add the git hooks of ikarita where git looks for hooks, so that the map
+updates at each commit.
+
+Usage: ikarita hooks [--json]
+
+Without core.hooksPath, git uses .git/hooks of this clone, and ikarita
+writes its hooks there by itself. With core.hooksPath, git uses the
+folder that the setting names, and ikarita writes there only when you run
+this command:
+
+- A folder outside this repository, for example ~/.githooks for all your
+  repositories: it writes the four hooks of ikarita there. A hook that is
+  already there moves to before-ikarita/ in that folder and still runs.
+  In a repository with no map of ikarita, the hooks do nothing.
+- A folder inside this repository, or a hook manager (husky, lefthook,
+  the pre-commit framework): it writes nothing. It prints the line to add
+  to each hook. Add it in a commit that a person reviews.
+
+A second run changes nothing. To remove the hooks, delete each hook file
+whose second line starts with "# Written by ikarita", then move each file
+of before-ikarita/ back to its place.
+
+Options:
+  --json      Print the result as one JSON document
+  -h, --help  Show this help
+
+Exit codes: 0 each hook runs ikarita, 1 add the lines that it printed,
+2 an error.
+
+Examples:
+  ikarita hooks
+  ikarita hooks --json</code></pre>
 </section>
 
 </main>

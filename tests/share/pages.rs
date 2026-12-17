@@ -53,6 +53,10 @@ fn a_share_of_each_view_opens_and_each_route_has_its_headers() {
         "/guide/commands",
         "/site/site.css",
         "/site/site.js",
+        // The pages name the version in the address of the style and the
+        // script (D201); the service reads only the path.
+        concat!("/site/site.css?v=", env!("CARGO_PKG_VERSION")),
+        concat!("/site/site.js?v=", env!("CARGO_PKG_VERSION")),
         "/site/fonts/dm-sans.woff2",
         "/robots.txt",
     ] {

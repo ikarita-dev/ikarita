@@ -81,3 +81,23 @@ fn the_live_map_is_the_view_of_this_version_with_its_data() {
     assert!(data < script);
     assert!(page.contains("crate:shop-store"));
 }
+
+#[test]
+fn each_page_names_the_version_in_the_address_of_the_style_and_the_script() {
+    // A new release has a new address, so no browser keeps the style or
+    // the script of an older release for its hour of cache (D201).
+    for (path, page) in pages() {
+        if path == "site/example.html" {
+            continue;
+        }
+        for file in ["site.css", "site.js"] {
+            let address = format!("/site/{file}?v={VERSION}\"");
+            assert_eq!(page.matches(&address).count(), 1, "{path}: {file}");
+            assert_eq!(
+                page.matches(&format!("/site/{file}\"")).count(),
+                0,
+                "{path}: {file}"
+            );
+        }
+    }
+}

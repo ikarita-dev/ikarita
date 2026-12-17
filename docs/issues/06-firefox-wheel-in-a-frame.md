@@ -1,12 +1,15 @@
 ---
 type: Issue
 title: "In CI, tests of the framed map fail in Firefox on Linux"
-description: "The page zoom that Ctrl and the wheel change in one browser test passed to the next test. The fault was in the tests, not in the map. Corrected: each test has a host name of its own. Open until the CI passes on Linux."
-x-ikarita-issue-status: open
+description: "The page zoom that Ctrl and the wheel change in one browser test passed to the next test. The fault was in the tests, not in the map. Corrected: each test has a host name of its own. Closed on 2026-12-17: the CI passes on Linux."
+x-ikarita-issue-status: closed
 x-ikarita-milestone: "0.1.0-alpha.3"
 tags: [ikarita, issue, page, tests, firefox]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T21:17:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T09:00:10+09:00" }
 ---
+
+**Closed on 2026-12-17.** The CI on Linux passes with the correction. It
+is kept here so that nobody opens it again.
 
 ## What we saw
 
@@ -53,10 +56,19 @@ Checked on 2026-12-16 in Firefox on macOS with the setting of Linux: at
 90 %, 100 % and 110 %, a click makes a framed map active, and the wheel
 moves the picture and not the page around it. The map has no fault.
 
-## What is open
+## Why it is closed
 
-One run of the CI on Linux that passes with the correction. Then this
-issue is closed.
+The job `browser` of the CI runs on `ubuntu-24.04`. It passed in each run
+on `development` after the correction, and the eight tests of
+`frame.spec.js` passed in Firefox each time:
+
+- run 49802067173 (the merge of the correction, `0b4614b`): 298 passed,
+  4 skipped;
+- run 49841567750 (`b74b7f0`): 301 passed, 4 skipped;
+- run 49933264247 (`4d7e9ba`): 316 passed, 4 skipped.
+
+The 4 skipped tests are the two tests of speed in Firefox and WebKit,
+which run only in Chromium.
 
 ## Related
 

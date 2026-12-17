@@ -1,16 +1,16 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.3 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.4 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Share with your team: the guide of ikarita</title>
-<meta name="description" content="Share an ikarita map with a locked link: make it, choose how long it lives, list your links, and delete one early.">
+<meta name="description" content="Share an ikarita map with a locked link: one click in the map or one command, how long a link lives, and how to delete one early.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css">
-<script src="/site/site.js"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.4">
+<script src="/site/site.js?v=0.1.0-alpha.4"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="ikarita: See the architecture of your code as it is now.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Share with your team: the guide of ikarita">
-<meta property="og:description" content="Share an ikarita map with a locked link: make it, choose how long it lives, list your links, and delete one early.">
+<meta property="og:description" content="Share an ikarita map with a locked link: one click in the map or one command, how long a link lives, and how to delete one early.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -62,9 +62,14 @@
 </nav>
 <main id="main" class="g-text">
 <h1>Share with your team</h1>
-<p class="g-lede">One command makes a link. Your teammate opens the same map in the browser, with nothing to install.</p>
+<p class="g-lede">One click in the map, or one command, makes a link. Your teammate opens the same map in the browser, with nothing to install.</p>
+<section aria-labelledby="click">
+<h2 id="click"><a href="#click">Make a link with one click</a></h2>
+<p>In the map of <code>ikarita open</code>, click <code>Share</code>. The page locks the map in your browser, sends only the locked map to the share service, and copies the link. The message says when the link stops, and its button <code>Delete link</code> deletes the link at once.</p>
+<p>The page contacts the share service only after this click, and no other address. With no network, the message gives the command below.</p>
+</section>
 <section aria-labelledby="share">
-<h2 id="share"><a href="#share">Make a link</a></h2>
+<h2 id="share"><a href="#share">Make a link from the terminal</a></h2>
 <div class="command"><code>ikarita share</code><button type="button" class="copy" data-copy="ikarita share" hidden>Copy</button></div>
 <p class="g-see">You see (the line with the size is left out):</p>
 <pre class="g-out"><code>Shared the map of shop at commit b9a67ee.
@@ -75,9 +80,9 @@ Each person who has the complete link can open the map.</code></pre>
 </section>
 <section aria-labelledby="position">
 <h2 id="position"><a href="#position">Share what you look at</a></h2>
-<p>A link can open at a view and a part. In the map, choose both, then click <code>Share position</code>. On your own computer it copies the position, and shows the command that makes the link:</p>
+<p>A link can open at a view and a part. In the map, choose both, then click <code>Share</code>: the link opens there. The command takes the same position, the text after <code>#</code> in the address of the map:</p>
 <div class="command"><code>ikarita share 'view=impact&amp;sel=crate:shop-store'</code><button type="button" class="copy" data-copy="ikarita share &#x27;view=impact&amp;sel=crate:shop-store&#x27;" hidden>Copy</button></div>
-<p>In a map that somebody shared with you, the same button copies a complete link to the place that you see.</p>
+<p>In a map that somebody shared with you, the button <code>Share position</code> copies a complete link to the place that you see.</p>
 <figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/link.webp" width="768" height="610" loading="lazy" alt="The left part of a shared map of example-shop, opened with shop-store selected. The line under the bar shows the commit, the date of the snapshot and the date when the link stops."></figure>
 </section>
 <section aria-labelledby="snapshot">
@@ -87,15 +92,15 @@ Each person who has the complete link can open the map.</code></pre>
 </section>
 <section aria-labelledby="time">
 <h2 id="time"><a href="#time">How long a link lives</a></h2>
-<p>A link stops after 30 days. Choose 1 to 90 days:</p>
+<p>A link stops after 30 days. With the command, choose 1 to 90 days:</p>
 <div class="command"><code>ikarita share <span class="nw">--days</span> 7</code><button type="button" class="copy" data-copy="ikarita share --days 7" hidden>Copy</button></div>
-<p>See the links of this computer:</p>
+<p>See the links that the command made on this computer:</p>
 <div class="command"><code>ikarita share <span class="nw">--list</span></code><button type="button" class="copy" data-copy="ikarita share --list" hidden>Copy</button></div>
-<p>Delete one now with <code>ikarita unshare &lt;id&gt;</code>, or with its complete link in quotes. Only the computer that made a link can delete it early.</p>
+<p>Delete one now with <code>ikarita unshare &lt;id&gt;</code>, or with its complete link in quotes. Only the computer that made a link can delete it early. A link of the button <code>Share</code> is not in this list: delete it with <code>Delete link</code> in its message.</p>
 </section>
 <section aria-labelledby="private">
 <h2 id="private"><a href="#private">Who can read it</a></h2>
-<p>ikarita locks the map on your computer. The key is only in the link, and a browser never sends that part to a server. So the share service cannot read the map. Each person who has the complete link can. <a href="/privacy">Read more on the privacy page</a>.</p>
+<p>ikarita locks the map on your computer, in the command or in your browser. The key is only in the link, and a browser never sends that part to a server. So the share service cannot read the map. Each person who has the complete link can. <a href="/privacy">Read more on the privacy page</a>.</p>
 <p>A company can host its own service: see the <a href="https://github.com/ikarita-dev/ikarita#host-your-own-service">README</a>.</p>
 </section>
 <section aria-labelledby="file">
