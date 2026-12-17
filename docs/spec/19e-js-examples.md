@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: the example repos
 description: "The example repositories of the TypeScript and JavaScript reader, each with its files and the facts that its map must have."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:06:52+09:00" }
 ---
 
 This file is the last of five files on the TypeScript and JavaScript
@@ -336,6 +336,16 @@ One folder for each other row of the table "Examples" of
 [19d](/spec/19d-served-website.md), and one Wrangler file that serves
 `out/`, which no website holds: the entry `folders that a Worker serves
 and no website of the map holds`.
+
+The row with two websites is binding in this form: `wrangler.jsonc` in the
+folder `two/` serves `dist`, which is not in the tree; `two/` and
+`two/admin/` each have a `package.json`, a `vite.config.ts`, an `index.html`
+and `src/main.ts`; the crate is `two/crates/api`.
+
+- **Uses:** the crate → `js-app:two`, `served-folder-above`, approximate, so
+  the line is dashed. No relation to `js-app:two/admin`.
+- The same folder with a file `dist/index.html` in the tree would give
+  `served-folder`, exact. A unit test of the join checks it.
 
 ## mixed-same-folder
 

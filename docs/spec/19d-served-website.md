@@ -4,7 +4,7 @@ title: "ikarita spec — the website that a Worker serves"
 description: "How the map gets the line from a Cloudflare Worker to the website that it serves, from assets.directory of the Wrangler file and with no build, and what the TypeScript and JavaScript reader needs from the model, the core and the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:06:52+09:00" }
 ---
 
 This file is the fourth of five files on the TypeScript and JavaScript
@@ -77,25 +77,41 @@ The core finds the two parts by their folders:
    the App above Y is the App of the Worker, there is no entry: a Worker
    that serves its own `static/` is complete.
 
-**The relation is exact**, a solid line (D48, D225). The configuration
-declares that the Worker serves the folder, and the App is found by its
-place, not by a text in the code. The item of `found` has `name` = the
-folder as the file writes it, so the card can say "serves `web/dist`".
+**Exact or approximate** (D48, D225). A solid line is never possibly wrong:
 
-**What the rule does not know.** A build can write its output outside its
-own App, for example `web/` with `outDir: "../dist"` in `vite.config.ts`.
-That value is in code, so the reader does not read it. When the root
-folder is no website, the result is the entry of step 4, not a wrong line.
-When the root folder is a website too, the line goes to the root: this is
-the one case in which the line can be wrong.
+| Case | Fact | Line |
+| --- | --- | --- |
+| Y is in the tree (step 2.1, or 2.2 with Y in the tree) | `served-folder` | solid |
+| Y is not in the tree, and the App of step 2.2 contains no other App with the output `website` | `served-folder` | solid |
+| Y is not in the tree, and the App of step 2.2 contains another App with the output `website` | `served-folder-above` | dashed |
+
+- An App **contains** another App when the folder of the other one is below
+  its own folder.
+- Reason for the solid line: the configuration declares that the Worker
+  serves the folder, and the folder is in one website only.
+- Reason for the dashed line: a build of the inner website can also write
+  into that folder, for example `web/` with `outDir: "../dist"` in
+  `vite.config.ts`. That value is in code, so the reader does not read it.
+  The line goes to the nearest website above the folder, and the dashes say
+  that it can be the other one.
+- The core chooses between the two facts, because only the join knows the
+  Apps. The Wrangler reader always gives `served-folder`.
+- The item of `found` has `name` = the folder as the file writes it, so the
+  card can say "serves `web/dist`".
+
+When the App above Y is no website, the inner website gets no line: the
+result is the entry of step 4.
 
 # Examples
+
+Each relation is exact, except where the table says it.
 
 | Wrangler file | From | To |
 | --- | --- | --- |
 | `main: crates/shop-worker/build/index.js`, `directory: web/dist` | `crate:shop-worker` | `js-app:web` |
 | `main: apps/worker/src/index.ts`, `directory: apps/web/dist` | `js-file:apps/worker/src/index.ts`; on level 1 its App | `js-app:apps/web` |
 | `main: crates/api/build/index.js`, `directory: dist`, a Vite website in the root folder | `crate:api` | `js-app:.` |
+| `main: crates/api/build/index.js`, `directory: dist`, a Vite website in the root folder and another one in `admin/` | `crate:api` | `js-app:.`, **approximate** (dashed): the build of `admin/` can also write `dist` |
 | `worker/wrangler.toml` with `main = "build/index.js"`, `directory = "../web"`, a plain website | the crate in `worker` | `js-app:web` |
 | `main: src/index.ts`, `directory: ./public/`, one package | `js-file:src/index.ts` | `js-folder:public`, inside the App |
 | `main = "build/index.js"`, `directory = "public"` with only CSS, one crate | no line, no entry | |
@@ -110,7 +126,7 @@ From the model and the boundary (`02a` to `02d`, `03a`):
 | 1 | The kinds `js-app` (role App), `js-folder` and `js-file` (role Inside), with names of the form `<kind>:<path>`. A path can hold `[`, `]`, `(`, `)`, `@`, `+`, `,` and spaces. |
 | 2 | The word on each part, not only on each kind: one kind `js-app` has many words ("The word" of [19a](/spec/19a-js-reader.md)). |
 | 3 | The output `website`. |
-| 4 | The facts `package-dependency`, `import` and `served-folder`, all exact. |
+| 4 | The facts `package-dependency`, `import` and `served-folder`, all exact, and `served-folder-above`, approximate. Only the core gives the last one, in the join. |
 | 5 | A `UsesFact` with two paths, `fromPath` and `toPath`, for `served-folder`. |
 | 6 | A list `leftOut` of `{ app, reason, files }`, for the quiet line of D203 ([19b](/spec/19b-js-inside.md)). |
 | 7 | The number of Vue, Svelte and Astro files in the list of languages that no reader reads (D209). The core can count by extension; `ts`, `js` and their forms then have a reader. |
@@ -131,7 +147,7 @@ From the page and the committed map:
 | --- | --- |
 | 13 | A box whose only content is one folder opens at the content of that folder, with the full path at the top. |
 | 14 | A level with many boxes: real folders have 79, 81 and 146 files. |
-| 15 | The quiet line, and the word "serves" for `served-folder`. |
+| 15 | The quiet line, and the word "serves" for `served-folder` and `served-folder-above`. |
 
 # Decisions covered
 

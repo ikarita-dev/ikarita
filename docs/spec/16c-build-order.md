@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the build order"
 description: "Gives the order in which an agent builds ikarita v0, as steps that can become tickets: for each step the spec files that it implements, what it needs first, its acceptance criteria and the checks that a machine can run."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:06:52+09:00" }
 ---
 
 This file is the third of four files on the repository of ikarita. It
@@ -341,10 +341,12 @@ rules.
   (D204), with the needs of `19d`.
 - **Acceptance:** the crate `ikarita-reader-js`; the JSON parser of the
   Wrangler reader in a crate that both readers use; the fact
-  `served-folder` in the Wrangler reader and its join in the core.
+  `served-folder` in the Wrangler reader and its join in the core, which
+  also gives `served-folder-above` (D225).
 - **Checks:** each example `js-*`, `mixed-tools-only`,
   `mixed-worker-website`, `mixed-worker-website-cases` and
-  `mixed-same-folder`; the checks with no example of `19e`; the parts of
+  `mixed-same-folder`; the checks with no example of `19e`; a level with 150
+  files (ticket 23); the parts of
   each older example are the same as before.
 - **Expected files:** each expected file of the examples of this step;
   `wrangler-not-read` changes (`assets`).

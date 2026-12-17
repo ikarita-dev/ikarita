@@ -7,7 +7,7 @@ x-wayfinder-status: open
 x-wayfinder-blocked-by: ["22"]
 x-ikarita-milestone: "0.1.0-alpha.5"
 tags: [ikarita, build, alpha-5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:06:52+09:00" }
 ---
 
 ## Question
@@ -32,6 +32,11 @@ This is step 23 of [the build order](/spec/16c-build-order.md).
 - The five roles in the model, the core and the page (D204), with "What the
   reader needs" of `19d`.
 
+## Order of work
+
+The reader starts only after the branch `feat/five-roles` is merged into
+`development`. Until then, only the spec changes.
+
 ## Slices
 
 Each slice ends with green checks and a commit.
@@ -48,9 +53,15 @@ Each slice ends with green checks and a commit.
    `js-package-names`, `js-read-in-part`, the limits.
 4. **Inside.** What is left out, the helpers, the descriptions.
    `js-left-out`, `js-one-time-helper`, `js-folders`, `js-descriptions`.
-5. **The served website.** The fact of the Wrangler reader and the join.
+5. **The served website.** The fact of the Wrangler reader and the join:
+   `served-folder` (exact), and `served-folder-above` (approximate) when the
+   served folder is not in the tree and the website above it contains
+   another website (D225).
    `mixed-worker-website`, `mixed-worker-website-cases`.
-6. **The measures.** The time, the memory and the size of the binary, in
+6. **A large folder.** A test with a folder of 150 code files: the time to
+   draw its level, and a picture in both themes that a person can read.
+   Real folders have up to 146 files.
+7. **The measures.** The time, the memory and the size of the binary, in
    this ticket. The map of this repository, made again.
 
 ## Acceptance
@@ -59,7 +70,8 @@ The line of step 23 in `16c`.
 
 ## Checks
 
-- the checks of step 23 in [`16c`](/spec/16c-build-order.md).
+- the checks of step 23 in [`16c`](/spec/16c-build-order.md);
+- the test of the folder with 150 files (slice 6).
 
 ## Expected files
 

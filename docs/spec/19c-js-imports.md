@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: the imports"
 description: "Which imports of TypeScript and JavaScript make a relation, how the reader finds the file of a module name (relative paths, tsconfig paths, package names, exports), and how it counts each import that it cannot resolve."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:06:52+09:00" }
 ---
 
 This file is the third of five files on the TypeScript and JavaScript
@@ -19,9 +19,11 @@ rule is in [the examples](/spec/19e-js-examples.md).
 | `import` | file → file; file → App when only the package is known | yes | the line of the statement or the call |
 | `package-dependency` | App → App | yes | the `package.json` of the first App, the line of the key |
 
-**Each relation of this reader is exact, so each line is solid** (D48).
+**Each relation of this file is exact, so each line from an import or from a
+`package.json` is solid** (D48).
 Reason: a module name either names one file of the repository by the rules
-below, or it does not. The reader never guesses, so it has no dashed line.
+below, or it does not. The reader never guesses, so no import gives a dashed line. (The line from a
+Worker to its website can be dashed: [19d](/spec/19d-served-website.md).)
 An import that it cannot resolve is an entry, not a line.
 
 **`package-dependency`**: for each App A and each name in its
