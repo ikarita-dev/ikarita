@@ -7,7 +7,7 @@ x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["23"]
 x-ikarita-milestone: "0.1.0-alpha.6"
 tags: [ikarita, build, alpha-6]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T19:16:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T22:35:01+09:00" }
 ---
 
 ## Question
@@ -70,7 +70,8 @@ new layout with no folder, and keeps the size risk of slice 3 apart.
 
 Built on the branch `feat/folder-pictures` in the slices 1, 2, 4, 3 and
 5, each with `cargo xtask ci` and the browser tests green. The lead
-decided the five open questions on the owner's behalf (D250, D257, D259).
+decided the five open questions on the owner's behalf (D250, D257, D259);
+the owner confirmed them on 2026-12-17.
 The build added D260 to D264: the fonts of the path row and the head and
 the room of a sign, the page of `example-fleet` at 460 KB, the style and
 the script at 176 KB, the snapshot 4 from the path row, and two small
