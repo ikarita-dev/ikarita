@@ -29,6 +29,7 @@ None.
 
 - [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:15`](../../../../crates/core/src/build.rs#L15)
 - [module `ikarita-core::join`](join.md) · approximate · `use` line · [`crates/core/src/join.rs:12`](../../../../crates/core/src/join.rs#L12)
+- [module `ikarita-core::served`](served.md) · approximate · `use` line · [`crates/core/src/served.rs:11`](../../../../crates/core/src/served.rs#L11)
 
 Indirect: 3 more parts, through the parts above.
 
@@ -40,9 +41,11 @@ flowchart TB
   crate__ikarita_core__build["module build"]
   crate__ikarita_core__join["module join"]
   crate__ikarita_core__merge["module merge"]:::this
+  crate__ikarita_core__served["module served"]
   crate__ikarita_core__build -.-> crate__ikarita_core__merge
   crate__ikarita_core__join -.-> crate__ikarita_core__merge
   crate__ikarita_core__merge -.-> crate__ikarita_model
+  crate__ikarita_core__served -.-> crate__ikarita_core__merge
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

@@ -18,8 +18,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls through a trait
 - entry points of frameworks with no pattern
 - external services and databases outside Cloudflare
-- other Wrangler bindings
-  - [`page/wrangler.jsonc:3`](../../page/wrangler.jsonc#L3)
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

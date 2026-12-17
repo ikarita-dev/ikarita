@@ -177,13 +177,6 @@
       "place": null
     },
     {
-      "text": "other Wrangler bindings",
-      "place": {
-        "path": "page/wrangler.jsonc",
-        "line": 3
-      }
-    },
-    {
       "text": "tests, examples, benchmarks and build scripts",
       "place": null
     },

@@ -115,6 +115,10 @@ impl Fields<'_> {
             self.list(table, env, &prefix, list)?;
         }
         for member in table.members().unwrap_or_default() {
+            // From 0.1.0-alpha.5, `assets` with a `directory` is read (19d).
+            if member.key == "assets" && member.node.member("directory").is_some() {
+                continue;
+            }
             if let Some((_, text)) = NOT_READ.iter().find(|(key, _)| *key == member.key) {
                 self.not_looked_for(text, member.line);
             }

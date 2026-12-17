@@ -35,6 +35,8 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "package-dependency",
             "import",
             "binding",
+            "served-folder",
+            "served-folder-above",
             "use-line",
             "path"
         ]
@@ -148,7 +150,8 @@ fn a_manifest_an_import_and_a_binding_are_exact() {
             FactKind::GoImport,
             FactKind::PackageDependency,
             FactKind::Import,
-            FactKind::Binding
+            FactKind::Binding,
+            FactKind::ServedFolder
         ]
     );
 }

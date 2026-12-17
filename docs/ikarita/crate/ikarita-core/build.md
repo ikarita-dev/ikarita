@@ -35,7 +35,8 @@ None.
 - [module `ikarita-core::not_looked_for`](not_looked_for.md) · approximate · `use` line · [`crates/core/src/build.rs:16`](../../../../crates/core/src/build.rs#L16)
 - [module `ikarita-core::not_read`](not_read.md) · approximate · `use` line · [`crates/core/src/build.rs:17`](../../../../crates/core/src/build.rs#L17)
 - [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/build.rs:18`](../../../../crates/core/src/build.rs#L18)
-- [module `ikarita-core::source`](source.md) · approximate · `use` line · [`crates/core/src/build.rs:19`](../../../../crates/core/src/build.rs#L19)
+- [module `ikarita-core::served`](served.md) · approximate · `use` line · [`crates/core/src/build.rs:19`](../../../../crates/core/src/build.rs#L19)
+- [module `ikarita-core::source`](source.md) · approximate · `use` line · [`crates/core/src/build.rs:20`](../../../../crates/core/src/build.rs#L20)
 
 Indirect: 2 more parts, through the parts above.
 

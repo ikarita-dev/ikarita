@@ -98,6 +98,7 @@ impl Reader for GoReader {
             uses,
             not_owned,
             not_looked_for,
+            served: Vec::new(),
         };
         facts.sort();
         Ok(facts)

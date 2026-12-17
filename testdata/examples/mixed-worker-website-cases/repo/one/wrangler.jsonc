@@ -1,0 +1,4 @@
+{
+  "main": "crates/api/build/index.js",
+  "assets": { "directory": "dist" }
+}

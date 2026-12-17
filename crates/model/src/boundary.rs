@@ -66,6 +66,25 @@ pub struct Facts {
     /// the reader knows (02b).
     pub not_owned: Vec<String>,
     pub not_looked_for: Vec<NotLookedFor>,
+    /// The folders that a Worker serves (19d): the core joins each one to
+    /// the parts of their paths.
+    pub served: Vec<ServedFact>,
+}
+
+/// One fact `served-folder` (19d): a "uses" with two paths in place of
+/// stable names, because the reader does not know the parts of the other
+/// readers. The core finds the parts (07e).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct ServedFact {
+    /// The `main` of the Worker: a file of the repository, in the tree or
+    /// not (a file that a build writes).
+    pub from_path: String,
+    /// The served folder.
+    pub to_path: String,
+    /// The key of the folder in the Wrangler file.
+    pub place: Place,
+    /// The folder as the file writes it.
+    pub name: String,
 }
 
 /// One part as a reader gives it. Each field that `Part` also has has its
@@ -205,6 +224,7 @@ impl Facts {
         sort_unique(&mut self.uses);
         sort_unique(&mut self.not_owned);
         sort_unique(&mut self.not_looked_for);
+        sort_unique(&mut self.served);
     }
 
     /// Checks that each stable name is unique (02d).

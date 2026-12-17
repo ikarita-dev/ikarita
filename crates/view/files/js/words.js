@@ -100,8 +100,10 @@ function storeFacts(part) {
 function foundWords(line, direct) {
   const words = [];
   for (const item of direct ? direct.found : []) {
-    const word = item.fact === 'binding'
-      ? (item.name === null ? 'binding' : `binding \`${item.name}\``)
+    // A binding and a served folder name their item (19d: "serves `web/dist`").
+    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves' }[item.fact];
+    const word = named
+      ? (item.name === null ? named : `${named} \`${item.name}\``)
       : FOUND_WORDS[item.fact] || item.fact;
     if (!words.includes(word)) words.push(word);
   }

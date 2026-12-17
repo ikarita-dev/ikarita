@@ -176,6 +176,11 @@ machine_values! {
         PackageDependency = "package-dependency",
         Import = "import",
         Binding = "binding",
+        /// A Worker serves a website (19d): exact.
+        ServedFolder = "served-folder",
+        /// A Worker serves a folder that another website can also build
+        /// (19d, D225): approximate. Only the core gives it, in the join.
+        ServedFolderAbove = "served-folder-above",
         UseLine = "use-line",
         Path = "path",
     }
@@ -239,7 +244,15 @@ impl FactKind {
                 | FactKind::PackageDependency
                 | FactKind::Import
                 | FactKind::Binding
+                | FactKind::ServedFolder
         )
+    }
+
+    /// True when the fact says that a Worker serves a folder (19d): its
+    /// `found` has the folder as its name.
+    #[must_use]
+    pub const fn is_served(self) -> bool {
+        matches!(self, FactKind::ServedFolder | FactKind::ServedFolderAbove)
     }
 
     /// True when the fact is a dependency in a manifest: the code of the

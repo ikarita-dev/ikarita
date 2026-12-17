@@ -16,6 +16,7 @@ use crate::merge::merge;
 use crate::not_looked_for::not_looked_for;
 use crate::not_read::{left_out, not_read};
 use crate::run::ReaderFacts;
+use crate::served::served_uses;
 use crate::source::FileBytes;
 
 /// The map data of a tree, and the content of each part, which the core
@@ -51,7 +52,10 @@ pub fn build_map(
         .iter()
         .map(|part| (part.name.clone(), part.parent.clone()))
         .collect();
-    let (uses, joined) = joined_uses(&all);
+    let (mut uses, mut joined) = joined_uses(&all);
+    let (served, entries) = served_uses(&all, &tree.files);
+    uses.extend(served);
+    joined.extend(entries);
     let relations = merge(uses, &parents);
     let not_owned: HashSet<&str> = all
         .iter()

@@ -33,8 +33,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:11`](../../../crates/reader-wrangler/Cargo.toml#L11)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 5 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:12`](../../../crates/reader-wrangler/Cargo.toml#L12)
+- [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:11`](../../../crates/reader-wrangler/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 6 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:12`](../../../crates/reader-wrangler/Cargo.toml#L12)
 
 ## Used by
 
@@ -56,7 +56,7 @@ flowchart TB
 
 ## Inside
 
-This level has 7 parts inside, 2 related parts outside and 13 relations.
+This level has 8 parts inside, 2 related parts outside and 15 relations.
 
 ```mermaid
 flowchart TB
@@ -68,6 +68,7 @@ flowchart TB
     crate__ikarita_reader_wrangler__files["module files"]
     crate__ikarita_reader_wrangler__kinds["module kinds"]
     crate__ikarita_reader_wrangler__parts["module parts"]
+    crate__ikarita_reader_wrangler__served["module served"]
     crate__ikarita_reader_wrangler__stores["module stores"]
     crate__ikarita_reader_wrangler__toml["module toml"]
   end
@@ -81,6 +82,8 @@ flowchart TB
   crate__ikarita_reader_wrangler__parts -.-> crate__ikarita_reader_wrangler__files
   crate__ikarita_reader_wrangler__parts -.-> crate__ikarita_reader_wrangler__kinds
   crate__ikarita_reader_wrangler__parts -.-> crate__ikarita_reader_wrangler__stores
+  crate__ikarita_reader_wrangler__served -.-> crate__ikarita_jsonc
+  crate__ikarita_reader_wrangler__served -.-> crate__ikarita_model
   crate__ikarita_reader_wrangler__stores -.-> crate__ikarita_model
   crate__ikarita_reader_wrangler__stores -.-> crate__ikarita_reader_wrangler__entry
   crate__ikarita_reader_wrangler__toml -.-> crate__ikarita_jsonc
@@ -93,6 +96,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-reader-wrangler::fields`](ikarita-reader-wrangler/fields.md) · The keys that the reader reads in one Wrangler file (06a): the scopes, the entries of each list, the Worker names, the entries of `notLookedFor`, and the errors of a key with a wrong value. · uses 3, used by 0
 - [module `ikarita-reader-wrangler::parts`](ikarita-reader-wrangler/parts.md) · The part of each data store (06b): the label, the stable name with its qualifier, `code`, the facts and the shared names. · uses 5, used by 0
+- [module `ikarita-reader-wrangler::served`](ikarita-reader-wrangler/served.md) · The website that a Worker serves (19d, "The fact"; 06a): `main` and the served folder of each scope, with the place of the key of the folder. · uses 2, used by 0
 - [module `ikarita-reader-wrangler::toml`](ikarita-reader-wrangler/toml.md) · The parse of `wrangler.toml` (06a, "The parse"): TOML 1.0 with `toml_edit`, in its form that keeps the span of each key and value. · uses 1, used by 0
 
 ### Row 2

@@ -57,6 +57,7 @@ fn valid() -> Vec<ReaderFacts> {
             text: "files with a syntax error".to_owned(),
             place: Some(Place::file("src/a.rs")),
         }],
+        served: Vec::new(),
     };
     let go = Facts {
         parts: vec![part("go-module:.", &GO_MODULE, "go.mod"), package],

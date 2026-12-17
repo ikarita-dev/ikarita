@@ -13,6 +13,7 @@ mod fields;
 mod files;
 mod kinds;
 mod parts;
+mod served;
 mod stores;
 mod toml;
 
@@ -64,6 +65,7 @@ fn read_files(
 ) -> Result<Facts, ReaderError> {
     let chosen = files::choose(files);
     let mut wrangler_files = Vec::with_capacity(chosen.files.len());
+    let mut served = Vec::new();
     let mut entries = Vec::new();
     let mut not_looked_for: Vec<NotLookedFor> = chosen
         .replaced
@@ -76,6 +78,7 @@ fn read_files(
     for (index, path) in chosen.files.iter().enumerate() {
         let top = parse_file(path, &bytes(path)?)?;
         let read = fields::fields(path, index, &top)?;
+        served.extend(served::served(path, &top)?);
         entries.extend(read.entries);
         not_looked_for.extend(read.not_looked_for);
         wrangler_files.push(WranglerFile {
@@ -90,6 +93,7 @@ fn read_files(
         uses: Vec::new(),
         not_owned: Vec::new(),
         not_looked_for,
+        served,
     };
     facts.sort();
     facts.check_unique_names()?;

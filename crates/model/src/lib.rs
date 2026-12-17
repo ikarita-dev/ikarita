@@ -18,7 +18,7 @@ mod stack;
 mod values;
 
 pub use boundary::{
-    Facts, PartFact, PartSharedName, Reader, SharedName, Tree, UsesFact, UsesTarget,
+    Facts, PartFact, PartSharedName, Reader, ServedFact, SharedName, Tree, UsesFact, UsesTarget,
 };
 pub use check::MapProblem;
 pub use json::ReadError;

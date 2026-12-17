@@ -1,0 +1,511 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:api-one",
+        "boxes": [
+          {
+            "part": "js-app:one",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api-one",
+            "to": "js-app:one",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:api-two",
+        "boxes": [
+          {
+            "part": "js-app:two",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api-two",
+            "to": "js-app:two",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:css-worker",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:lost-worker",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:plain-worker",
+        "boxes": [
+          {
+            "part": "js-app:web",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:plain-worker",
+            "to": "js-app:web",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:mono/apps/web",
+        "boxes": [
+          {
+            "part": "js-app:mono/apps/worker",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:mono/apps/worker",
+            "to": "js-app:mono/apps/web",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:mono/apps/worker",
+        "boxes": [
+          {
+            "part": "js-app:mono/apps/web",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:mono/apps/worker",
+            "to": "js-app:mono/apps/web",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:nomain",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:one",
+        "boxes": [
+          {
+            "part": "crate:api-one",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api-one",
+            "to": "js-app:one",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:own",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:two",
+        "boxes": [
+          {
+            "part": "crate:api-two",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api-two",
+            "to": "js-app:two",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:two/admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:web",
+        "boxes": [
+          {
+            "part": "crate:plain-worker",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:plain-worker",
+            "to": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:mono/apps/web",
+    "selected": [
+      {
+        "part": "js-app:mono/apps/web",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:mono/apps/web/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:mono/apps/worker",
+    "selected": [
+      {
+        "part": "js-app:mono/apps/web",
+        "boxes": [
+          {
+            "part": "js-folder:mono/apps/worker/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:mono/apps/worker/src",
+            "to": "js-app:mono/apps/web",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:mono/apps/worker",
+        "boxes": [
+          {
+            "part": "js-app:mono/apps/web",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:mono/apps/worker/src",
+            "to": "js-app:mono/apps/web",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:mono/apps/worker/src",
+        "boxes": [
+          {
+            "part": "js-app:mono/apps/web",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:mono/apps/worker/src",
+            "to": "js-app:mono/apps/web",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:one",
+    "selected": [
+      {
+        "part": "js-app:one",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:one/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:own",
+    "selected": [
+      {
+        "part": "js-app:own",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:own/public",
+        "boxes": [
+          {
+            "part": "js-folder:own/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:own/src",
+            "to": "js-folder:own/public",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:own/src",
+        "boxes": [
+          {
+            "part": "js-folder:own/public",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:own/src",
+            "to": "js-folder:own/public",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:two",
+    "selected": [
+      {
+        "part": "js-app:two",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:two/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:two/admin",
+    "selected": [
+      {
+        "part": "js-app:two/admin",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:two/admin/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:web",
+    "selected": [
+      {
+        "part": "js-app:web",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:web/app.js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:mono/apps/web/src",
+    "selected": [
+      {
+        "part": "js-file:mono/apps/web/src/main.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:mono/apps/web/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:mono/apps/worker/src",
+    "selected": [
+      {
+        "part": "js-app:mono/apps/web",
+        "boxes": [
+          {
+            "part": "js-file:mono/apps/worker/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:mono/apps/worker/src/index.ts",
+            "to": "js-app:mono/apps/web",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:mono/apps/worker/src/index.ts",
+        "boxes": [
+          {
+            "part": "js-app:mono/apps/web",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:mono/apps/worker/src/index.ts",
+            "to": "js-app:mono/apps/web",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:mono/apps/worker/src",
+        "boxes": [
+          {
+            "part": "js-app:mono/apps/web",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:mono/apps/worker/src/index.ts",
+            "to": "js-app:mono/apps/web",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:one/src",
+    "selected": [
+      {
+        "part": "js-file:one/src/main.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:one/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:own/public",
+    "selected": [
+      {
+        "part": "js-file:own/public/app.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:own/public",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:own/src",
+    "selected": [
+      {
+        "part": "js-file:own/src/index.ts",
+        "boxes": [
+          {
+            "part": "js-folder:own/public",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:own/src/index.ts",
+            "to": "js-folder:own/public",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:own/public",
+        "boxes": [
+          {
+            "part": "js-file:own/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:own/src/index.ts",
+            "to": "js-folder:own/public",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:own/src",
+        "boxes": [
+          {
+            "part": "js-folder:own/public",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:own/src/index.ts",
+            "to": "js-folder:own/public",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:two/admin/src",
+    "selected": [
+      {
+        "part": "js-file:two/admin/src/main.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:two/admin/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:two/src",
+    "selected": [
+      {
+        "part": "js-file:two/src/main.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:two/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

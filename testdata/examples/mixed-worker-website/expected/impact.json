@@ -1,0 +1,69 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:shop-worker",
+        "boxes": [
+          {
+            "part": "js-app:web",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-worker",
+            "to": "js-app:web",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:web",
+        "boxes": [
+          {
+            "part": "crate:shop-worker",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-worker",
+            "to": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:web",
+    "selected": [
+      {
+        "part": "js-app:web",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:web/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:web/src",
+    "selected": [
+      {
+        "part": "js-file:web/src/main.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:web/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

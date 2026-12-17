@@ -1,0 +1,7 @@
+{
+  "main": "crates/shop-worker/build/index.js",
+  "name": "shop",
+  "assets": {
+    "directory": "web/dist"
+  }
+}

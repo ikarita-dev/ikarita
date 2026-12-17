@@ -161,6 +161,7 @@ pub(crate) fn facts(
         uses,
         not_owned: not_owned(repo, run),
         not_looked_for: entries,
+        served: Vec::new(),
     };
     facts.sort();
     facts.check_unique_names()?;

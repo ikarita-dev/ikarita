@@ -83,6 +83,11 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
             Some(name) => format!("binding {}", code_span(name)),
             None => "binding".to_owned(),
         },
+        // A Worker serves a website (19d): "serves `web/dist`".
+        FactKind::ServedFolder | FactKind::ServedFolderAbove => match name {
+            Some(name) => format!("serves {}", code_span(name)),
+            None => "serves".to_owned(),
+        },
     }
 }
 

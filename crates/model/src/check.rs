@@ -202,10 +202,10 @@ fn check_relation(
         );
         check_place(&found.place, from.as_str())?;
         let named = found.name.as_ref().is_some_and(|name| !name.is_empty());
-        let binding = found.fact == FactKind::Binding;
+        let binding = found.fact == FactKind::Binding || found.fact.is_served();
         ensure!(
             named == binding && (binding || found.name.is_none()),
-            "the relation {from} -> {to}: only the fact binding has a name"
+            "the relation {from} -> {to}: only the facts binding, served-folder and served-folder-above have a name"
         );
     }
     Ok(())
