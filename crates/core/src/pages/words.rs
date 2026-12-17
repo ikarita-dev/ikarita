@@ -16,6 +16,7 @@ const fn output_word(output: Output) -> &'static str {
         Output::Binary => "binary",
         Output::Worker => "Worker",
         Output::DesktopApp => "desktop app",
+        Output::Website => "website",
     }
 }
 

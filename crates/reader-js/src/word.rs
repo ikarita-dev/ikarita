@@ -1,0 +1,162 @@
+//! The word, the outputs and the tags of an App (19a, "The word, the
+//! outputs and the tags"; D227): only from `package.json`, the Wrangler
+//! files and the names of files. The table is fixed, in this one place.
+
+use std::collections::HashSet;
+
+use ikarita_model::Output;
+
+use crate::apps::{App, Source, has_config};
+use crate::manifest::Package;
+use crate::paths::{at_or_below, folder_of, in_folder};
+use crate::scan::Repo;
+
+/// The words of the first rows of "The word": a package name, or a
+/// configuration file of a framework.
+const NAMED: [(&[&str], Option<&str>, &str); 8] = [
+    (&["next"], Some("next"), "Next.js app"),
+    (&["nuxt"], Some("nuxt"), "Nuxt app"),
+    (&["astro"], Some("astro"), "Astro website"),
+    (&["@sveltejs/kit"], None, "SvelteKit app"),
+    (
+        &["@react-router/dev", "@remix-run/dev"],
+        None,
+        "React Router app",
+    ),
+    (&["@angular/core"], None, "Angular app"),
+    (&["expo", "react-native"], None, "React Native app"),
+    (&["electron"], None, "Electron app"),
+];
+
+/// The packages that are a tag (19a, "The tags").
+const TAGS: [&str; 41] = [
+    "next",
+    "nuxt",
+    "astro",
+    "vite",
+    "react",
+    "preact",
+    "vue",
+    "svelte",
+    "solid-js",
+    "@angular/core",
+    "lit",
+    "@hotwired/stimulus",
+    "three",
+    "expo",
+    "react-native",
+    "electron",
+    "@tauri-apps/api",
+    "express",
+    "fastify",
+    "hono",
+    "koa",
+    "@nestjs/core",
+    "@trpc/server",
+    "graphql",
+    "commander",
+    "yargs",
+    "drizzle-orm",
+    "prisma",
+    "@prisma/client",
+    "kysely",
+    "typeorm",
+    "mongoose",
+    "pg",
+    "postgres",
+    "mysql2",
+    "redis",
+    "ioredis",
+    "better-sqlite3",
+    "better-auth",
+    "@modelcontextprotocol/sdk",
+    "@modelcontextprotocol/server",
+];
+
+/// The word, the outputs and the tags of one App.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct Words {
+    pub word: &'static str,
+    pub outputs: Vec<Output>,
+    pub tags: Vec<String>,
+}
+
+/// What the words of an App need besides its files.
+pub(crate) struct Facts<'a> {
+    pub package: Option<&'a Package>,
+    /// Its code is the `main` of a Wrangler file.
+    pub worker: bool,
+    /// A script of its package names one of its kept code files.
+    pub scripted: bool,
+    /// The package names of the Apps of the repository.
+    pub names: &'a HashSet<&'a str>,
+}
+
+/// The words of an App.
+pub(crate) fn words(repo: &Repo<'_>, app: &App, facts: &Facts<'_>) -> Words {
+    let folder = app.folder.as_str();
+    let names = |name: &str| facts.package.is_some_and(|p| p.names(name));
+    let index = repo.has(&in_folder(folder, "index.html"));
+    let entry = facts.package.is_some_and(|p| {
+        p.field("main").is_some() || p.field("module").is_some() || p.exports.is_some()
+    });
+    let bin = facts.package.is_some_and(|p| p.has_bin);
+    let vite_index = index
+        || repo.files.iter().any(|path| {
+            crate::paths::file_name(path) == "index.html"
+                && at_or_below(folder, path)
+                && folder_of(folder_of(path)) == folder
+        });
+    let named = NAMED.iter().find(|(packages, config, _)| {
+        packages.iter().any(|name| names(name))
+            || config.is_some_and(|config| has_config(repo, folder, config))
+    });
+    let word = match named {
+        Some((_, _, word)) => *word,
+        None if facts.worker => "Worker",
+        None if has_config(repo, folder, "vite") && vite_index => "Vite website",
+        None if bin => "command-line program",
+        None if entry && !index && !facts.scripted => "library",
+        None if index => "website",
+        None if app.source == Source::Program => "JavaScript program",
+        None if app.source == Source::Package => "Node.js program",
+        None => "website",
+    };
+    let mut outputs = Vec::new();
+    if bin || matches!(word, "Node.js program" | "JavaScript program") {
+        outputs.push(Output::Binary);
+    }
+    if facts.worker {
+        outputs.push(Output::Worker);
+    }
+    if word == "Electron app" {
+        outputs.push(Output::DesktopApp);
+    }
+    let site_word = (word.ends_with("website") || word.ends_with(" app"))
+        && !matches!(word, "Electron app" | "React Native app");
+    if site_word || (index && !matches!(word, "React Native app" | "Electron app")) {
+        outputs.push(Output::Website);
+    }
+    if entry && outputs.is_empty() {
+        outputs.push(Output::Library);
+    }
+    let tags = facts.package.map_or_else(Vec::new, |package| {
+        TAGS.iter()
+            .filter(|tag| !facts.names.contains(**tag))
+            .filter(|tag| {
+                [0, 1, 2]
+                    .iter()
+                    .any(|at| package.lists[*at].iter().any(|d| d.name == **tag))
+            })
+            .map(|tag| (*tag).to_owned())
+            .collect()
+    });
+    Words {
+        word,
+        outputs,
+        tags,
+    }
+}
+
+#[cfg(test)]
+mod tests;

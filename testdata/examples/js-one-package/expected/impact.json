@@ -1,0 +1,69 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src",
+    "selected": [
+      {
+        "part": "js-file:src/Cart.tsx",
+        "boxes": [
+          {
+            "part": "js-file:src/main.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.tsx",
+            "to": "js-file:src/Cart.tsx",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/main.tsx",
+        "boxes": [
+          {
+            "part": "js-file:src/Cart.tsx",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.tsx",
+            "to": "js-file:src/Cart.tsx",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

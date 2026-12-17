@@ -1,0 +1,42 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:web",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:web",
+    "selected": [
+      {
+        "part": "js-app:web",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:web/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:web/src",
+    "selected": [
+      {
+        "part": "js-file:web/src/main.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:web/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

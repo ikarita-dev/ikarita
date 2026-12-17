@@ -1,0 +1,48 @@
+---
+type: Part
+title: "module ikarita-reader-js::apps"
+description: "The Apps (19a, \"The Apps\"; D221): packages, Worker projects with no `package.json`, plain websites and programs with no `package.json`, in four steps."
+x-ikarita-format: "1"
+---
+
+[Map](../../README.md) › [crate `ikarita-reader-js`](../ikarita-reader-js.md) › module `ikarita-reader-js::apps`
+
+# module `ikarita-reader-js::apps`
+
+- Kind: module
+- Code: [`crates/reader-js/src/apps.rs`](../../../../crates/reader-js/src/apps.rs)
+
+## What it does
+
+> The Apps (19a, "The Apps"; D221): packages, Worker projects with no
+> `package.json`, plain websites and programs with no `package.json`, in
+> four steps. Each step sees only what the steps before it did not take.
+> The test "nothing is left" comes after the parse (`keep`).
+
+## Entry points and pages
+
+None.
+
+## Uses
+
+- [module `ikarita-reader-js::leave`](leave.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/apps.rs:8`](../../../../crates/reader-js/src/apps.rs#L8)
+- [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/apps.rs:10`](../../../../crates/reader-js/src/apps.rs#L10)
+- [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/apps.rs:12`](../../../../crates/reader-js/src/apps.rs#L12)
+
+Indirect: 6 more parts, through the parts above.
+
+## Used by
+
+- [module `ikarita-reader-js::entry`](entry.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/entry.rs:5`](../../../../crates/reader-js/src/entry.rs#L5)
+- [module `ikarita-reader-js::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/facts.rs:12`](../../../../crates/reader-js/src/facts.rs#L12)
+- [module `ikarita-reader-js::keep`](keep.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/keep.rs:10`](../../../../crates/reader-js/src/keep.rs#L10)
+- [module `ikarita-reader-js::parts`](parts.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/parts.rs:9`](../../../../crates/reader-js/src/parts.rs#L9)
+- [module `ikarita-reader-js::resolve`](resolve.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/resolve.rs:7`](../../../../crates/reader-js/src/resolve.rs#L7)
+- [module `ikarita-reader-js::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/run.rs:10`](../../../../crates/reader-js/src/run.rs#L10)
+- [module `ikarita-reader-js::word`](word.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/word.rs:9`](../../../../crates/reader-js/src/word.rs#L9)
+
+Indirect: 1 more part, through the parts above.
+
+## Neighbours
+
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

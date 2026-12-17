@@ -1,0 +1,10 @@
+{
+  "name": "electron",
+  "devDependencies": {
+    "electron": "1"
+  },
+  "main": "main.js",
+  "dependencies": {
+    "three": "1"
+  }
+}

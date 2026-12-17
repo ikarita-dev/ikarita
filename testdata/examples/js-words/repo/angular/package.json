@@ -1,0 +1,6 @@
+{
+  "name": "angular",
+  "dependencies": {
+    "@angular/core": "1"
+  }
+}

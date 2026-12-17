@@ -1,0 +1,54 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- SQL tables
+- UTCP entry points
+- calls over the network
+- calls through a trait
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- other Wrangler bindings
+  - [`page/wrangler.jsonc:3`](../../page/wrangler.jsonc#L3)
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+6 of 6 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+- [website `page`](js-app/page.md) · [`page/wrangler.jsonc`](../../page/wrangler.jsonc)
+- [Worker `workers/mail`](js-app/workers-mail.md) · [`workers/mail/wrangler.jsonc`](../../workers/mail/wrangler.jsonc)
+- [JavaScript file `page/src/list.js`](js-app/page/src/list~2ejs.md) · [`page/src/list.js`](../../page/src/list.js)
+- [JavaScript file `workers/mail/src/index.mjs`](js-app/workers-mail/src/index~2emjs.md) · [`workers/mail/src/index.mjs`](../../workers/mail/src/index.mjs)
+- [folder `page/src`](js-app/page/src.md) · [`page/src/list.js`](../../page/src/list.js)
+- [folder `workers/mail/src`](js-app/workers-mail/src.md) · [`workers/mail/src/index.mjs`](../../workers/mail/src/index.mjs)
+
+## Level 1
+
+Level 1 has 2 parts and 0 relations.
+
+```mermaid
+flowchart TB
+  js_app__page("website page · website")
+  js_app__workers_mail("Worker workers/mail · Worker")
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [website `page`](js-app/page.md) · website · No description in the code. · uses 0, used by 0
+- [Worker `workers/mail`](js-app/workers-mail.md) · Worker · No description in the code. · uses 0, used by 0

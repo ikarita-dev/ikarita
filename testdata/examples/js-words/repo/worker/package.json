@@ -1,0 +1,6 @@
+{
+  "name": "worker",
+  "dependencies": {
+    "hono": "1"
+  }
+}

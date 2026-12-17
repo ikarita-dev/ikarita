@@ -1,0 +1,1123 @@
+{
+  "format": 2,
+  "parts": [
+    {
+      "name": "js-app:angular",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Angular app",
+      "label": "angular",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "@angular/core"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "angular/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "angular/package.json"
+      ]
+    },
+    {
+      "name": "js-app:astro",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Astro website",
+      "label": "astro",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "lit"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "astro/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "astro/astro.config.mjs",
+        "astro/package.json"
+      ]
+    },
+    {
+      "name": "js-app:cli",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "command-line program",
+      "label": "cli",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "commander"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cli/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cli/package.json"
+      ]
+    },
+    {
+      "name": "js-app:electron",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Electron app",
+      "label": "electron",
+      "parent": null,
+      "outputs": [
+        "desktop-app"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "three"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "electron/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "electron/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "electron/index.html",
+        "electron/package.json"
+      ]
+    },
+    {
+      "name": "js-app:library",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "library",
+      "label": "library",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "react"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "library/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "library/package.json"
+      ]
+    },
+    {
+      "name": "js-app:native",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "React Native app",
+      "label": "native",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "expo"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "native/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "native/package.json"
+      ]
+    },
+    {
+      "name": "js-app:next",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Next.js app",
+      "label": "next",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "react"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "next/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "next/package.json"
+      ]
+    },
+    {
+      "name": "js-app:nuxt",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Nuxt app",
+      "label": "nuxt",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "vue"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "nuxt/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "nuxt/package.json"
+      ]
+    },
+    {
+      "name": "js-app:react-router",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "React Router app",
+      "label": "react-router",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "preact"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "react-router/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "react-router/package.json"
+      ]
+    },
+    {
+      "name": "js-app:server",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Node.js program",
+      "label": "server",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "express"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "server/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "server/package.json"
+      ]
+    },
+    {
+      "name": "js-app:site",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "website",
+      "label": "site",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "@hotwired/stimulus"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "site/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "site/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "site/index.html",
+        "site/package.json"
+      ]
+    },
+    {
+      "name": "js-app:sveltekit",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "SvelteKit app",
+      "label": "sveltekit",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "svelte"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "sveltekit/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "sveltekit/package.json",
+        "sveltekit/vite.config.ts"
+      ]
+    },
+    {
+      "name": "js-app:vite",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Vite website",
+      "label": "vite",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "solid-js"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "app/index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "vite/app/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "vite/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "vite/app/index.html",
+        "vite/package.json",
+        "vite/vite.config.ts"
+      ]
+    },
+    {
+      "name": "js-app:worker",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Worker",
+      "label": "worker",
+      "parent": null,
+      "outputs": [
+        "worker",
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "hono"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "worker/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "worker/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "worker/index.html",
+        "worker/package.json",
+        "worker/wrangler.jsonc"
+      ]
+    },
+    {
+      "name": "js-file:angular/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:angular/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "angular/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "angular/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:astro/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:astro/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "astro/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "astro/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:cli/bin.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "bin.js",
+      "parent": "js-app:cli",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cli/bin.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cli/bin.js"
+      ]
+    },
+    {
+      "name": "js-file:cli/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:cli/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cli/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cli/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:electron/main.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "main.js",
+      "parent": "js-app:electron",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "electron/main.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "electron/main.js"
+      ]
+    },
+    {
+      "name": "js-file:electron/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:electron/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "electron/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "electron/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:library/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:library/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "library/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "library/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:native/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:native/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "native/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "native/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:next/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:next/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "next/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "next/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:nuxt/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:nuxt/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "nuxt/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "nuxt/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:react-router/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:react-router/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "react-router/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "react-router/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:server/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:server/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "server/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "server/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:site/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:site/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "site/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "site/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:sveltekit/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:sveltekit/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "sveltekit/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "sveltekit/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:vite/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:vite/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "vite/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "vite/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:worker/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:worker/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "worker/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "worker/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-folder:angular/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:angular",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "angular/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:astro/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:astro",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "astro/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:cli/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:cli",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cli/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:electron/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:electron",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "electron/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:library/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:library",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "library/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:native/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:native",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "native/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:next/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:next",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "next/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:nuxt/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:nuxt",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "nuxt/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:react-router/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:react-router",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "react-router/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:server/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:server",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "server/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:site/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:site",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "site/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:sveltekit/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:sveltekit",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "sveltekit/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:vite/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:vite",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "vite/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:worker/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:worker",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "worker/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ]
+}

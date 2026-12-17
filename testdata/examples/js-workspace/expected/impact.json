@@ -1,0 +1,359 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:apps/web",
+        "boxes": [
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/money",
+        "boxes": [
+          {
+            "part": "js-app:apps/web",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:tools/report",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-app:packages/money",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:tools/report",
+            "to": "js-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:tools/report",
+        "boxes": [
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:tools/report",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:apps/web",
+    "selected": [
+      {
+        "part": "js-app:apps/web",
+        "boxes": [
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/web/app",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/money",
+        "boxes": [
+          {
+            "part": "js-folder:apps/web/app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/web/app",
+            "to": "js-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/web/app",
+        "boxes": [
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:apps/web/app",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:packages/money",
+    "selected": [
+      {
+        "part": "js-app:apps/web",
+        "boxes": [
+          {
+            "part": "js-folder:packages/money/src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-folder:packages/money/src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/money",
+        "boxes": [
+          {
+            "part": "js-app:apps/web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-folder:packages/money/src",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:packages/money/src",
+        "boxes": [
+          {
+            "part": "js-app:apps/web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-folder:packages/money/src",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:tools/report",
+    "selected": [
+      {
+        "part": "js-app:packages/money",
+        "boxes": [
+          {
+            "part": "js-file:tools/report/main.mjs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:tools/report/main.mjs",
+            "to": "js-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:tools/report",
+        "boxes": [
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:tools/report/main.mjs",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:tools/report/main.mjs",
+        "boxes": [
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:tools/report/main.mjs",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:apps/web/app",
+    "selected": [
+      {
+        "part": "js-app:packages/money",
+        "boxes": [
+          {
+            "part": "js-file:apps/web/app/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/web/app/page.tsx",
+            "to": "js-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:apps/web/app/page.tsx",
+        "boxes": [
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/web/app/page.tsx",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:apps/web/app",
+        "boxes": [
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:apps/web/app/page.tsx",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:packages/money/src",
+    "selected": [
+      {
+        "part": "js-app:apps/web",
+        "boxes": [
+          {
+            "part": "js-file:packages/money/src/index.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:packages/money/src/types.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-file:packages/money/src/index.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:apps/web",
+            "to": "js-file:packages/money/src/types.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:packages/money/src/index.ts",
+        "boxes": [
+          {
+            "part": "js-app:apps/web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-file:packages/money/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:packages/money/src/types.ts",
+        "boxes": [
+          {
+            "part": "js-app:apps/web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-file:packages/money/src/types.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:packages/money/src",
+        "boxes": [
+          {
+            "part": "js-app:apps/web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:apps/web",
+            "to": "js-file:packages/money/src/index.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:apps/web",
+            "to": "js-file:packages/money/src/types.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

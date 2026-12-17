@@ -1,0 +1,7 @@
+{
+  "name": "next",
+  "dependencies": {
+    "next": "1",
+    "react": "1"
+  }
+}

@@ -114,6 +114,27 @@ machine_values! {
         Binary = "binary",
         Worker = "worker",
         DesktopApp = "desktop-app",
+        /// A website: pages that a browser shows (19a).
+        Website = "website",
+    }
+}
+
+machine_values! {
+    /// Why a file of an App is not on the map (19b, D203): the reasons of
+    /// the quiet line, in its order.
+    LeftOutReason {
+        Tests = "tests",
+        Benchmarks = "benchmarks",
+        Examples = "examples",
+        Stories = "stories",
+        Scripts = "scripts",
+        Helpers = "helpers",
+        Configuration = "configuration",
+        Generated = "generated",
+        Built = "built",
+        Types = "types",
+        Minified = "minified",
+        ThirdParty = "third-party",
     }
 }
 
@@ -166,6 +187,7 @@ machine_values! {
         Rust = "rust",
         Go = "go",
         Wrangler = "wrangler",
+        Js = "js",
     }
 }
 

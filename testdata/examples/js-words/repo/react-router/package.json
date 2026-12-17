@@ -1,0 +1,9 @@
+{
+  "name": "react-router",
+  "devDependencies": {
+    "@react-router/dev": "1"
+  },
+  "dependencies": {
+    "preact": "1"
+  }
+}

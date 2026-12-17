@@ -1,0 +1,52 @@
+---
+type: Part
+title: "Vite website vite"
+description: "No description in the code."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › Vite website `vite`
+
+# Vite website `vite`
+
+- Kind: Vite website
+- Output: website
+- Code: [`vite/package.json`](../../../vite/package.json)
+- Tags: `solid-js`
+
+## What it does
+
+No description in the code.
+
+## Entry points and pages
+
+- Page `app/index.html` · [`vite/app/index.html`](../../../vite/app/index.html)
+
+## Uses
+
+None at this level.
+
+## Used by
+
+None at this level.
+
+## Neighbours
+
+None at this level.
+
+## Inside
+
+This level has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph js_app__vite ["Vite website vite · website"]
+    js_app__vite__src["folder src"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [folder `vite/src`](vite/src.md) · No description in the code. · uses 0, used by 0

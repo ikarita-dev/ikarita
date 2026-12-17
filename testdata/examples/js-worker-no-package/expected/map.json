@@ -1,0 +1,195 @@
+{
+  "format": 2,
+  "parts": [
+    {
+      "name": "js-app:page",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "website",
+      "label": "page",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "page/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "page/wrangler.jsonc",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "page/index.html",
+        "page/wrangler.jsonc"
+      ]
+    },
+    {
+      "name": "js-app:workers/mail",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Worker",
+      "label": "workers/mail",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/mail/wrangler.jsonc",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "workers/mail/wrangler.jsonc"
+      ]
+    },
+    {
+      "name": "js-file:page/src/list.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "list.js",
+      "parent": "js-folder:page/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "page/src/list.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "page/src/list.js"
+      ]
+    },
+    {
+      "name": "js-file:workers/mail/src/index.mjs",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "index.mjs",
+      "parent": "js-folder:workers/mail/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/mail/src/index.mjs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "workers/mail/src/index.mjs"
+      ]
+    },
+    {
+      "name": "js-folder:page/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:page",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "page/src/list.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:workers/mail/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:workers/mail",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "workers/mail/src/index.mjs",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "other Wrangler bindings",
+      "place": {
+        "path": "page/wrangler.jsonc",
+        "line": 3
+      }
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ]
+}

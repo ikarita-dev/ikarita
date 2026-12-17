@@ -1,0 +1,77 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:page",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:workers/mail",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:page",
+    "selected": [
+      {
+        "part": "js-app:page",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:page/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:workers/mail",
+    "selected": [
+      {
+        "part": "js-app:workers/mail",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:workers/mail/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:page/src",
+    "selected": [
+      {
+        "part": "js-file:page/src/list.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:page/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:workers/mail/src",
+    "selected": [
+      {
+        "part": "js-file:workers/mail/src/index.mjs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:workers/mail/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

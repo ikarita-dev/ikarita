@@ -1,0 +1,6 @@
+{
+  "name": "native",
+  "dependencies": {
+    "expo": "1"
+  }
+}

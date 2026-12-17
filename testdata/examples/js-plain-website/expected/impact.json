@@ -1,0 +1,89 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:site",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:site",
+    "selected": [
+      {
+        "part": "js-app:site",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:site/js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:site/scripts",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:site/js",
+    "selected": [
+      {
+        "part": "js-file:site/js/menu.js",
+        "boxes": [
+          {
+            "part": "js-file:site/js/open.js",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:site/js/menu.js",
+            "to": "js-file:site/js/open.js",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:site/js/open.js",
+        "boxes": [
+          {
+            "part": "js-file:site/js/menu.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:site/js/menu.js",
+            "to": "js-file:site/js/open.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:site/js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:site/scripts",
+    "selected": [
+      {
+        "part": "js-file:site/scripts/theme.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:site/scripts",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

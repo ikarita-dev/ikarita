@@ -37,7 +37,8 @@ pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
 pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};
 pub use stack::on_large_stack;
 pub use values::{
-    FactKind, FactName, Form, Interface, Output, Program, ReaderId, Role, SharedNameType, StoreKind,
+    FactKind, FactName, Form, Interface, LeftOutReason, Output, Program, ReaderId, Role,
+    SharedNameType, StoreKind,
 };
 
 #[cfg(test)]

@@ -1,0 +1,1 @@
+{ "name": "@shop/money", "exports": { ".": "./dist/index.js", "./types": "./src/types.ts", "./gone": "./gone.js" } }

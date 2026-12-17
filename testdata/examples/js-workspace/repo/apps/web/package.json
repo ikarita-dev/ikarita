@@ -1,0 +1,8 @@
+{
+  "name": "@shop/web",
+  "dependencies": {
+    "next": "^16.0.0",
+    "@shop/money": "workspace:*"
+  },
+  "devDependencies": { "@shop/testkit": "workspace:*" }
+}

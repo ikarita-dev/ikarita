@@ -11,6 +11,7 @@ pub fn all_texts() -> Vec<String> {
     texts.extend(ikarita_reader_rust::not_looked_for_texts());
     texts.extend(ikarita_reader_go::not_looked_for_texts());
     texts.extend(ikarita_reader_wrangler::not_looked_for_texts());
+    texts.extend(ikarita_reader_js::not_looked_for_texts());
     texts.sort();
     texts.dedup();
     texts

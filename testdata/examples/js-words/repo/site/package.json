@@ -1,0 +1,6 @@
+{
+  "name": "site",
+  "dependencies": {
+    "@hotwired/stimulus": "1"
+  }
+}

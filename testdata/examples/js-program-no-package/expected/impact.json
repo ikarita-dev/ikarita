@@ -1,0 +1,107 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:server.js",
+        "boxes": [
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:server.js",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "js-file:server.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:server.js",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:lib",
+    "selected": [
+      {
+        "part": "js-file:lib/read.js",
+        "boxes": [
+          {
+            "part": "js-file:server.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:server.js",
+            "to": "js-file:lib/read.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:server.js",
+        "boxes": [
+          {
+            "part": "js-file:lib/read.js",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:server.js",
+            "to": "js-file:lib/read.js",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "js-file:server.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:server.js",
+            "to": "js-file:lib/read.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

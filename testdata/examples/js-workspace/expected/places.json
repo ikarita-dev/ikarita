@@ -1,0 +1,379 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 502,
+      "height": 306,
+      "rowCount": 2,
+      "frame": null,
+      "openPart": null,
+      "boxes": [
+        {
+          "part": "js-app:apps/web",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 30,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:tools/report",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 268,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:packages/money",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 149,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:apps/web",
+          "to": "js-app:packages/money",
+          "removed": false,
+          "path": "M132 126C132 149.5 212.2 149.5 212.2 173",
+          "arrow": {
+            "x": 212.2,
+            "y": 180,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:tools/report",
+          "to": "js-app:packages/money",
+          "removed": false,
+          "path": "M370 126C370 149.5 289.8 149.5 289.8 173",
+          "arrow": {
+            "x": 289.8,
+            "y": 180,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:apps/web",
+      "width": 398,
+      "height": 458,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "js-app:apps/web",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "js-folder:apps/web/app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 97,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:packages/money",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 113,
+          "y": 374,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:apps/web/app",
+          "to": "js-app:packages/money",
+          "removed": false,
+          "path": "M199 276L199 296L199 312L199 367",
+          "arrow": {
+            "x": 199,
+            "y": 374,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:packages/money",
+      "width": 398,
+      "height": 444,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 154,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "js-app:packages/money",
+        "x": 44,
+        "y": 168,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "js-app:apps/web",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 113,
+          "y": 30,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-folder:packages/money/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 97,
+          "y": 318,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:apps/web",
+          "to": "js-folder:packages/money/src",
+          "removed": false,
+          "path": "M199 84C199 115 265 115 265 146L265 162L265 160L265 272C265 291.5 199 291.5 199 311",
+          "arrow": {
+            "x": 199,
+            "y": 318,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:tools/report",
+      "width": 398,
+      "height": 458,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "js-app:tools/report",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "js-file:tools/report/main.mjs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 97,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:packages/money",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 113,
+          "y": 374,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:tools/report/main.mjs",
+          "to": "js-app:packages/money",
+          "removed": false,
+          "path": "M199 276L199 296L199 312L199 367",
+          "arrow": {
+            "x": 199,
+            "y": 374,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:apps/web/app",
+      "width": 398,
+      "height": 458,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "js-folder:apps/web/app",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "js-file:apps/web/app/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 97,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:packages/money",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 113,
+          "y": 374,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:apps/web/app/page.tsx",
+          "to": "js-app:packages/money",
+          "removed": false,
+          "path": "M199 276L199 296L199 312L199 367",
+          "arrow": {
+            "x": 199,
+            "y": 374,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:packages/money/src",
+      "width": 582,
+      "height": 444,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 154,
+        "width": 522,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "js-folder:packages/money/src",
+        "x": 44,
+        "y": 168,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "js-app:apps/web",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 205,
+          "y": 30,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:packages/money/src/index.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 318,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:packages/money/src/types.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 318,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:apps/web",
+          "to": "js-file:packages/money/src/index.ts",
+          "removed": false,
+          "path": "M258.3 84C258.3 115 265 115 265 146L265 162L265 160L265 272C265 291.5 172 291.5 172 311",
+          "arrow": {
+            "x": 172,
+            "y": 318,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:apps/web",
+          "to": "js-file:packages/money/src/types.ts",
+          "removed": false,
+          "path": "M323.7 84C323.7 115 358.1 115 358.1 146L358.1 162L358.1 160L358.1 272C358.1 291.5 410 291.5 410 311",
+          "arrow": {
+            "x": 410,
+            "y": 318,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

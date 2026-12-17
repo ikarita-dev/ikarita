@@ -1,0 +1,9 @@
+{
+  "name": "vite",
+  "devDependencies": {
+    "vite": "1"
+  },
+  "dependencies": {
+    "solid-js": "1"
+  }
+}

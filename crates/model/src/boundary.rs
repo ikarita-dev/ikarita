@@ -23,7 +23,7 @@ use crate::values::{FactKind, Form, Output, ReaderId, Role, SharedNameType};
 /// gives facts to the core (03a, D74, D76). The core runs the readers at
 /// the same time, each on its own thread.
 pub trait Reader: Send + Sync {
-    /// The identifier of the reader: `rust`, `go` or `wrangler`.
+    /// The identifier of the reader: `rust`, `go`, `wrangler` or `js`.
     fn id(&self) -> ReaderId;
 
     /// Each kind of the parts that the reader gives, with its role, its form

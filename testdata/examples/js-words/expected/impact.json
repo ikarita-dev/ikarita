@@ -1,0 +1,507 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:angular",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:astro",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:cli",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:electron",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:library",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:native",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:next",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:nuxt",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:react-router",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:server",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:site",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:sveltekit",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:vite",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:worker",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:angular",
+    "selected": [
+      {
+        "part": "js-app:angular",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:angular/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:astro",
+    "selected": [
+      {
+        "part": "js-app:astro",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:astro/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:cli",
+    "selected": [
+      {
+        "part": "js-app:cli",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:cli/bin.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:cli/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:electron",
+    "selected": [
+      {
+        "part": "js-app:electron",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:electron/main.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:electron/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:library",
+    "selected": [
+      {
+        "part": "js-app:library",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:library/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:native",
+    "selected": [
+      {
+        "part": "js-app:native",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:native/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:next",
+    "selected": [
+      {
+        "part": "js-app:next",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:next/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:nuxt",
+    "selected": [
+      {
+        "part": "js-app:nuxt",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:nuxt/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:react-router",
+    "selected": [
+      {
+        "part": "js-app:react-router",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:react-router/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:server",
+    "selected": [
+      {
+        "part": "js-app:server",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:server/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:site",
+    "selected": [
+      {
+        "part": "js-app:site",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:site/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:sveltekit",
+    "selected": [
+      {
+        "part": "js-app:sveltekit",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:sveltekit/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:vite",
+    "selected": [
+      {
+        "part": "js-app:vite",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:vite/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:worker",
+    "selected": [
+      {
+        "part": "js-app:worker",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:worker/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:angular/src",
+    "selected": [
+      {
+        "part": "js-file:angular/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:angular/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:astro/src",
+    "selected": [
+      {
+        "part": "js-file:astro/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:astro/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:cli/src",
+    "selected": [
+      {
+        "part": "js-file:cli/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:cli/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:electron/src",
+    "selected": [
+      {
+        "part": "js-file:electron/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:electron/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:library/src",
+    "selected": [
+      {
+        "part": "js-file:library/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:library/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:native/src",
+    "selected": [
+      {
+        "part": "js-file:native/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:native/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:next/src",
+    "selected": [
+      {
+        "part": "js-file:next/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:next/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:nuxt/src",
+    "selected": [
+      {
+        "part": "js-file:nuxt/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:nuxt/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:react-router/src",
+    "selected": [
+      {
+        "part": "js-file:react-router/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:react-router/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:server/src",
+    "selected": [
+      {
+        "part": "js-file:server/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:server/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:site/src",
+    "selected": [
+      {
+        "part": "js-file:site/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:site/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:sveltekit/src",
+    "selected": [
+      {
+        "part": "js-file:sveltekit/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:sveltekit/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:vite/src",
+    "selected": [
+      {
+        "part": "js-file:vite/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:vite/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:worker/src",
+    "selected": [
+      {
+        "part": "js-file:worker/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:worker/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

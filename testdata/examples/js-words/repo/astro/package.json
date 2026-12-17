@@ -1,0 +1,6 @@
+{
+  "name": "astro",
+  "dependencies": {
+    "lit": "1"
+  }
+}

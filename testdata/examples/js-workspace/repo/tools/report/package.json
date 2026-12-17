@@ -1,0 +1,1 @@
+{ "name": "report", "scripts": { "start": "node main.mjs" } }
