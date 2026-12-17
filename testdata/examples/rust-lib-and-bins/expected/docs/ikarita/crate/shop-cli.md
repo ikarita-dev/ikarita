@@ -27,19 +27,19 @@ None.
 
 ## Uses
 
-None at this level.
+None.
 
 ## Used by
 
-None at this level.
+None.
 
 ## Neighbours
 
-None at this level.
+None.
 
 ## Inside
 
-This level has 5 parts inside, 0 related parts outside and 0 relations.
+This part has 5 parts inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB

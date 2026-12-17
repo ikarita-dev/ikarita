@@ -22,7 +22,7 @@ pub(crate) const NEIGHBOUR_LIMIT: usize = 5;
 /// The sentence of a level above the limit.
 pub(crate) fn level_too_large() -> String {
     format!(
-        "This level is too large for a picture on this page. Run `{} open` to see it in the interactive page.",
+        "The picture is too large for this page. Run `{} open` to see it in the interactive page.",
         ikarita_model::NAME
     )
 }

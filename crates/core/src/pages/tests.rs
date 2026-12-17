@@ -62,7 +62,7 @@ fn a_line_with_no_direct_relation_links_the_first_relation_behind_it() {
     let a = file(&files, "crate/a.md");
     assert!(
         a.contains(
-            "## Uses\n\n- [crate `b`](b.md) · approximate · 1 relation of a part inside · [`module:a::x.rs:1`](../../../module%3Aa%3A%3Ax.rs#L1)\n\n## Used by\n\nNone at this level.\n"
+            "## Uses\n\n- [crate `b`](b.md) · approximate · 1 relation of a part inside · [`module:a::x.rs:1`](../../../module%3Aa%3A%3Ax.rs#L1)\n\n## Used by\n\nNone.\n"
         ),
         "{a}"
     );
@@ -83,13 +83,13 @@ fn one_part_with_no_description_has_the_singular() {
     );
     assert!(
         readme.contains(
-            "\n- [module `a::y`](crate/a/y.md) · [`y.rs`](../../y.rs)\n\n## Level 1\n\nLevel 1 has 2 parts and 1 relation.\n"
+            "\n- [module `a::y`](crate/a/y.md) · [`y.rs`](../../y.rs)\n\n## The top of the repository\n\nThe top of the repository has 2 parts and 1 relation.\n"
         ),
         "{readme}"
     );
     let a = file(&files, "crate/a.md");
     assert!(
-        a.contains("This level has 2 parts inside, 1 related part outside and 2 relations."),
+        a.contains("This part has 2 parts inside, 1 related part outside and 2 relations."),
         "{a}"
     );
     let y = file(&files, "crate/a/y.md");
@@ -126,7 +126,7 @@ fn the_neighbours_of_6_parts_are_not_drawn() {
     assert!(five.contains("```mermaid"), "{five}");
     // 7 boxes, 6 of them in one rank: level 1 is not drawn.
     let readme = file(&files, "README.md");
-    assert!(readme.contains("This level is too large"), "{readme}");
+    assert!(readme.contains("The picture is too large"), "{readme}");
 }
 
 #[test]

@@ -30,7 +30,7 @@ x-ikarita-format: "1"
 
 ## Used by
 
-None at this level.
+None.
 
 ## Neighbours
 

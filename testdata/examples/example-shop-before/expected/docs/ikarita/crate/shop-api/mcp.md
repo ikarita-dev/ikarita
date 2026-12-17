@@ -31,7 +31,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-None at this level.
+None.
 
 ## Neighbours
 

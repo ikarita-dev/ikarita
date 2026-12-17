@@ -26,7 +26,7 @@ x-ikarita-format: "1"
 
 ## Uses
 
-None at this level.
+None.
 
 ## Used by
 

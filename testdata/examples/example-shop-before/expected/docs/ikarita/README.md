@@ -8,7 +8,7 @@ x-ikarita-version: "0.0.0"
 
 # Map of this repository
 
-ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
 ## What the map did not look for
 
@@ -43,9 +43,9 @@ The description of a part is its doc comment in the code.
 - [module `shop-core::money`](crate/shop-core/money.md) · [`crates/shop-core/src/money.rs`](../../crates/shop-core/src/money.rs)
 - [module `shop-store::migrate`](crate/shop-store/migrate.md) · [`crates/shop-store/src/migrate.rs`](../../crates/shop-store/src/migrate.rs)
 
-## Level 1
+## The top of the repository
 
-Level 1 has 9 parts and 11 relations.
+The top of the repository has 9 parts and 11 relations.
 
 ```mermaid
 flowchart TB

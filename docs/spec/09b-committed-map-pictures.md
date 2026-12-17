@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: words, pictures, rows and bytes"
 description: "Specifies the words of a page, the Mermaid pictures of the committed map, the limit above which a picture is not drawn, the list of the parts of a level by row, and the byte rules of each file of docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
 ---
 
 This file is the second of five files on the committed map. It specifies
@@ -165,7 +165,7 @@ pages and to the code are in the lists of the page (D28).
 
 | Picture | Where | Boxes | Lines | Classes |
 | --- | --- | --- | --- | --- |
-| Level 1 | the README, `## Level 1` | each part of level 1 | each line of level 1 | none |
+| Level 1 | the README, `## The top of the repository` | each part of level 1 | each line of level 1 | none |
 | Inside | the page of a part with parts inside, `## Inside` | the parts inside, in the `subgraph` of the open part; each outside box of the level, outside it | each line of the level | `outside` on each outside box |
 | Neighbours | each page of a part, `## Neighbours` | the part, and each part of its `uses` and `usedBy` | each line of the level between the part and a neighbour | `this` on the part; `outside` on a neighbour that is an outside box of the level that the part is on |
 
@@ -208,11 +208,11 @@ When a picture is not drawn, its place has one fixed sentence:
 
 | Picture | Sentence |
 | --- | --- |
-| a level | ``This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.`` |
+| a level | ``The picture is too large for this page. Run `ikarita open` to see it in the interactive page.`` |
 | neighbours | ``This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.`` |
 
 When the part has no neighbour, `## Neighbours` has the line
-`None at this level.` and no picture. A level with no part has no picture
+`None.` and no picture. A level with no part has no picture
 and no sentence.
 
 # The list of the parts by row

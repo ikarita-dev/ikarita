@@ -25,19 +25,19 @@ Not on the map: 1 configuration file.
 
 ## Uses
 
-None at this level.
+None.
 
 ## Used by
 
-None at this level.
+None.
 
 ## Neighbours
 
-None at this level.
+None.
 
 ## Inside
 
-This level has 1 part inside, 0 related parts outside and 0 relations.
+This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB

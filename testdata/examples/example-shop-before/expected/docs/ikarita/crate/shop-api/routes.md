@@ -29,7 +29,7 @@ x-ikarita-format: "1"
 
 ## Used by
 
-None at this level.
+None.
 
 ## Neighbours
 
@@ -46,7 +46,7 @@ flowchart TB
 
 ## Inside
 
-This level has 2 parts inside, 2 related parts outside and 4 relations.
+This part has 2 parts inside, 2 related parts outside and 4 relations.
 
 ```mermaid
 flowchart TB

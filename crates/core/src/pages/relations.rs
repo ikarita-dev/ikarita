@@ -12,8 +12,8 @@ use super::{Blocks, Pages};
 use crate::levels::LevelLine;
 use crate::neighbours::Neighbour;
 
-/// The text of a section with no item at this level.
-const NONE_AT_THIS_LEVEL: &str = "None at this level.";
+/// The text of a section with no item.
+const NONE: &str = "None.";
 
 /// The items of "Entry points and pages" (D33, D43): the entry points,
 /// then the pages, of the part and of each part inside it.
@@ -92,7 +92,7 @@ pub(crate) fn uses_and_used_by(pages: &Pages, part: &Part, path: &str, blocks: &
     ] {
         blocks.push(heading);
         if list.is_empty() {
-            blocks.push(NONE_AT_THIS_LEVEL);
+            blocks.push(NONE);
             continue;
         }
         let lines: Vec<String> = list
@@ -165,10 +165,10 @@ fn relation_item(
 pub(crate) fn neighbours(pages: &Pages, part: &Part) -> String {
     let (Some(item), Some(level)) = (pages.neighbours(&part.name), pages.level_of(&part.name))
     else {
-        return NONE_AT_THIS_LEVEL.to_owned();
+        return NONE.to_owned();
     };
     if item.uses.is_empty() && item.used_by.is_empty() {
-        return NONE_AT_THIS_LEVEL.to_owned();
+        return NONE.to_owned();
     }
     if item.uses.len() > NEIGHBOUR_LIMIT || item.used_by.len() > NEIGHBOUR_LIMIT {
         return too_many_neighbours();

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: examples"
 description: "Gives two files of the committed map of example-shop byte for byte, the README and the page of the crate shop-api, written exactly by the rules of the committed map; the tests are in 09e."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:06:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
 ---
 
 This file is the fourth of five files on the committed map. It gives two
@@ -40,7 +40,7 @@ x-ikarita-version: "0.0.0"
 
 # Map of this repository
 
-ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
 ## What the map did not look for
 
@@ -76,9 +76,9 @@ The description of a part is its doc comment in the code.
 - [module `shop-core::money`](crate/shop-core/money.md) · [`crates/shop-core/src/money.rs`](../../crates/shop-core/src/money.rs)
 - [module `shop-store::migrate`](crate/shop-store/migrate.md) · [`crates/shop-store/src/migrate.rs`](../../crates/shop-store/src/migrate.rs)
 
-## Level 1
+## The top of the repository
 
-Level 1 has 9 parts and 12 relations.
+The top of the repository has 9 parts and 12 relations.
 
 ```mermaid
 flowchart TB
@@ -184,7 +184,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-None at this level.
+None.
 
 ## Neighbours
 
@@ -204,7 +204,7 @@ flowchart TB
 
 ## Inside
 
-This level has 5 parts inside, 4 related parts outside and 13 relations.
+This part has 5 parts inside, 4 related parts outside and 13 relations.
 
 ```mermaid
 flowchart TB

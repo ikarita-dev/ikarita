@@ -23,7 +23,7 @@ None.
 
 ## Uses
 
-None at this level.
+None.
 
 ## Used by
 
@@ -56,7 +56,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 5 parts inside, 0 related parts outside and 4 relations.
+This part has 5 parts inside, 0 related parts outside and 4 relations.
 
 ```mermaid
 flowchart TB

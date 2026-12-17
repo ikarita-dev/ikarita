@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: links, text from the code and the
 description: "Specifies the links, the text from the code in a page, and, line by line, the README page of docs/ikarita/ (level 1) and the page of each part: the path, the facts, what it does, the entry points and pages, Uses, Used by, Neighbours and Inside."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
 ---
 
 This file is the third of five files on the committed map. It specifies
@@ -85,13 +85,13 @@ blocks, in order:
 1. The header, with `type: Map` and `x-ikarita-version`.
 2. `# Map of this repository`
 3. One fixed paragraph, on one line:
-   ``ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.``
+   ``ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.``
 4. `## What the map did not look for` and its list (D46, below).
    Then, only when `notRead` has an item, `## Languages that the map
    cannot read` and one line `- <language>: <n> files` (`1 file`) for
    each item, in its order (D209, D230).
 5. `## Descriptions` and its lines (D52, below).
-6. `## Level 1`, then the line `Level 1 has <parts> and <relations>.`, with
+6. `## The top of the repository`, then the line `The top of the repository has <parts> and <relations>.`, with
    `parts` and `relations` of `LevelFacts` of level 1 (`9 parts`,
    `1 part`; `12 relations`, `1 relation`).
 7. The picture of level 1, or the fixed sentence of a level above the
@@ -303,12 +303,12 @@ name of the other part:
 After the items, when the number of indirect parts (`indirectUses`, or
 `indirectUsedBy`) is not 0, an empty line and
 `Indirect: <n> more parts, through the parts above.` (`1 more part`)
-(D49). With no item, the section has the line `None at this level.`
+(D49). With no item, the section has the line `None.`
 
 ## Neighbours
 
 `## Neighbours`, then the picture of the neighbours, or the fixed
-sentence above the limit, or `None at this level.` when `uses` and
+sentence above the limit, or `None.` when `uses` and
 `usedBy` are both empty (see
 [The pictures](/spec/09b-committed-map-pictures.md)) (D40, D114).
 
@@ -317,7 +317,7 @@ sentence above the limit, or `None at this level.` when `uses` and
 Only for a part with parts inside (D41, D113): `## Inside`, then:
 
 1. The line
-   `This level has <a> inside, <b> outside and <c>.`, with `parts` and
+   `This part has <a> inside, <b> outside and <c>.`, with `parts` and
    `outside` and `relations` of `LevelFacts` of its level:
    `<a>` is `5 parts` (`1 part`), `<b>` is `4 related parts`
    (`1 related part`), `<c>` is `13 relations` (`1 relation`).
