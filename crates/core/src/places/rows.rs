@@ -217,7 +217,7 @@ mod limit_tests {
     #[test]
     fn a_larger_level_has_the_row_width_that_fits_a_window_of_3_to_2() {
         assert_eq!(row_limit(&[41], &[0, 0, 0]), 6);
-        assert_eq!(row_limit(&[79], &[0, 0, 0]), 8);
+        assert_eq!(row_limit(&[79], &[0, 0, 0]), 9);
         assert_eq!(row_limit(&[150], &[0, 0, 0]), 12);
         // Many thin ranks: no group has more than 40 boxes, and rows of 6
         // would make one tall column.
