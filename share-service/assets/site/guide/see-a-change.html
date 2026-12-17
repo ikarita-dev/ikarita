@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.5 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.6 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>See a change: the guide of ikarita</title>
@@ -9,8 +9,8 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.5">
-<script src="/site/site.js?v=0.1.0-alpha.5"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.6">
+<script src="/site/site.js?v=0.1.0-alpha.6"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -77,11 +77,11 @@
 </section>
 <section aria-labelledby="marks">
 <h2 id="marks"><a href="#marks">Read the marks</a></h2>
-<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/change.webp" width="768" height="488" loading="lazy" alt="A part of the change view of example-shop: shop-notify is new, shop-core and shop-production changed, shop-store changed inside, shop-files may be affected, and shop-legacy-export is removed."></figure>
+<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/change.webp" width="768" height="489" loading="lazy" alt="A part of the change view of example-shop: shop-notify is new, shop-core and shop-production changed, shop-store changed inside, shop-files may be affected, and shop-legacy-export is removed."></figure>
 <p>The line at the top of the page counts the marks and names the commit that the map is compared with.</p>
 <ul class="g-list">
 <li><span class="g-key g-key-new"></span><strong>new</strong>: the part was not there.</li>
-<li><span class="g-key g-key-changed"></span><strong>changed</strong>: its code changed. <strong>changed inside</strong>: a part inside it changed.</li>
+<li><span class="g-key g-key-changed"></span><strong>changed</strong>: its code changed. <strong>changed inside</strong>: a part inside it changed. A folder box, for example <code>crates/</code>, gets this mark when a part in the folder has a mark.</li>
 <li><span class="g-key g-key-removed"></span><strong>removed</strong>: the part is gone. The map still shows it, with a dashed border.</li>
 <li><span class="g-key g-key-affected"></span><strong>may be affected</strong>: it did not change, but it uses a part that changed, or it is a data store that a changed part uses. Check it.</li>
 <li><strong>description not updated</strong>: the code of the part changed, and its doc comment did not. Read whether the comment is still true.</li>

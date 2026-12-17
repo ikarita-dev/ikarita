@@ -127,24 +127,31 @@ async function scaleTo(page, percent) {
 
 async function pictures(browser, origin, link) {
   // Two tabs of the home page on a phone: the live map in a window of the
-  // width of the map (D107), under the bar.
+  // width of the map (D107), under the bar. The first tab shows the folder
+  // crates/ open, as the live map of the tab (20a).
   const tab = { width: 1040, height: 640 };
-  for (const [name, position] of [['structure.webp', 'view=structure'], ['impact.webp', 'view=impact&sel=crate:shop-store']]) {
+  for (const [name, position] of [['structure.webp', 'view=structure&open=dir:crates'], ['impact.webp', 'view=impact&sel=crate:shop-store']]) {
     const page = await mapPage(browser, origin, tab, false);
     await openMap(page, `${origin}/example#${position}`);
     await save(browser, name, await underBar(page));
     await page.context().close();
   }
 
-  // The change view, close: the three lower rows of the first picture, from
-  // shop-store to shop-core, with each mark. No bar and no cut box.
+  // The change view, close: the lower rows of the picture of crates/, from
+  // shop-store to shop-core, the removed crate and the data stores under
+  // the frame, with each mark. No bar and no cut box.
   const change = await mapPage(browser, origin, { width: 1440, height: 900 }, false);
-  await openMap(change, `${origin}/example#view=change`);
+  await openMap(change, `${origin}/example#view=change&open=dir:crates`);
   await scaleTo(change, 108);
   await moveTo(change, 'crate:shop-store', 60, 250);
   const first = await change.locator('#map .box[data-part="crate:shop-store"]').boundingBox();
   const right = await change.locator('#map .box[data-part="crate:shop-core"]').boundingBox();
-  const last = await change.locator('#map .box[data-part="crate:shop-legacy-export"]').boundingBox();
+  // The lowest box: the removed crate, or the data stores outside the frame
+  // under it, with their marks.
+  const lows = await Promise.all(['crate:shop-legacy-export', 'd1:shop-production', 'r2:shop-files']
+    .map((name) => change.locator(`#map .box[data-part="${name}"]`).boundingBox()));
+  const last = lows.reduce((low, box) => (box.y + box.height > low.y + low.height ? box : low));
+  if (last.y + last.height + 18 > 900) throw new Error('the data stores do not fit in the picture of the change view');
   const side = (CLOSE - (right.x + right.width - first.x)) / 2;
   if (side < 8) throw new Error('shop-core does not fit in the picture of the change view');
   await save(browser, 'change.webp', await change.screenshot({ clip: {
@@ -158,11 +165,12 @@ async function pictures(browser, origin, link) {
   await cardPage.context().close();
 
   // The guide, after `open`: the left part of the page, with the bar, the
-  // tree and the first boxes, at the size of the window.
+  // tree and the first picture with the folder crates/ closed, at the size
+  // of the window.
   const start = await mapPage(browser, origin, { width: 1440, height: 720 }, true);
   await openMap(start, `${origin}/example`);
   await scaleTo(start, 110);
-  await moveTo(start, 'crate:shop-admin', 280, 175);
+  await moveTo(start, 'dir:crates', 280, 175);
   await save(browser, 'start.webp', await start.screenshot({ clip: { x: 0, y: 0, width: CLOSE, height: 505 } }));
   await start.context().close();
 

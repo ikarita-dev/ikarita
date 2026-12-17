@@ -15,9 +15,10 @@
 <p class="g-lede">A box is a part of the code. A line says that one part uses another. Open a box to see the parts inside it.</p>
 <section aria-labelledby="boxes">
 <h2 id="boxes"><a href="#boxes">Boxes and lines</a></h2>
-<p>The first picture shows the top of the repository. Its title gives the name and the number of parts, for example <code>shop · 9 parts</code>. The parts are the crates, the Go modules, the TypeScript and JavaScript apps, and the databases, buckets and queues of Cloudflare that the code uses.</p>
+<p>The first picture shows the top of the repository. A frame holds its parts, and the head of the frame gives the name and the number of parts, for example <code>shop · 4 parts</code>. The parts are the crates, the Go modules, the TypeScript and JavaScript apps, and the databases, buckets and queues of Cloudflare that the code uses.</p>
+<p>A folder of the repository that holds two or more apps is one box on the first picture, for example <code>crates/</code>. It lists the names of its parts and has the button <code>6 inside ›</code>. Open it to see its parts and the lines between them.</p>
 <ul class="g-list">
-<li>The shape says the kind: a round box is a crate or a TypeScript or JavaScript app, a box with cut corners is a Go module, a cylinder is a data store.</li>
+<li>The shape says the kind: a round box is a crate or a TypeScript or JavaScript app, a box with cut corners is a Go module, a cylinder is a data store, and a box with a tab is a folder.</li>
 <li>The text on a box is the first sentence of its doc comment. {{NAME}} never writes a description itself: with no doc comment, the box says so.</li>
 <li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle.</li>
 </ul>
@@ -28,7 +29,7 @@
 <ul class="g-list">
 <li>Click <code>5 inside ›</code> on a box, or double-click the box, to see the parts inside it. These words are green on the dark ground.</li>
 <li>When a part has only one folder inside, the click goes through it, to the first folder with more to see.</li>
-<li>The path in the bar shows where you are, for example <code>shop › crate shop-api › module routes</code>. Click a name in it to go back to that part. Click the name of the repository to go back to the top.</li>
+<li>The boxes at the top of each picture show where you are, for example <code>shop</code>, <code>crates/</code> and <code>shop-api</code>, and the path in the bar shows the same. Click one of them to go back to that picture. Click the name of the repository to go back to the top. The head of the frame names the picture and counts its parts, for example <code>crates/ · 6 inside</code>.</li>
 <li>Press Escape to go back to the box that you opened.</li>
 <li>The tree at the left shows the parts in the folders of your repository. <code>Parts</code> hides it.</li>
 <li>Move the map with the wheel. With Ctrl or Cmd, the wheel changes the size. <code>Fit</code> shows the complete picture again.</li>
@@ -36,7 +37,7 @@
 </section>
 <section aria-labelledby="card">
 <h2 id="card"><a href="#card">Read what a part does</a></h2>
-<p>Click a box. Its card shows what the part does, from its code, and where its code is.</p>
+<p>Click a box. Its card shows the name of the part, its kind under the name, what the part does, from its code, and where its code is.</p>
 <figure class="shot g-shot g-card"><img src="/site/img/card.webp" width="380" height="564" loading="lazy" alt="The card of shop-core: its doc comment, when the description last changed, and the parts that use it."></figure>
 <ul class="g-list">
 <li><strong>What it does</strong>: the doc comment, and when it last changed.</li>
