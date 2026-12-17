@@ -29,7 +29,7 @@ None.
 ## Used by
 
 - [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/snapshot.rs:7`](../../../../src/snapshot.rs#L7)
-- [module `ikarita-core::change`](change.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/change.rs:14`](../../../../crates/core/src/change.rs#L14)
+- [module `ikarita-core::change`](change.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/change.rs:15`](../../../../crates/core/src/change.rs#L15)
 - [module `ikarita-core::impact`](impact.md) · approximate · `use` line · [`crates/core/src/impact.rs:10`](../../../../crates/core/src/impact.rs#L10)
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)
 - [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:19`](../../../../crates/core/src/pages.rs#L19)
@@ -44,21 +44,25 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 4 parts inside, 1 related part outside and 6 relations.
+This part has 4 parts inside, 2 related parts outside and 9 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__change["module change"]:::outside
   subgraph crate__ikarita_core__levels ["module levels"]
     crate__ikarita_core__levels__folders["module folders"]
     crate__ikarita_core__levels___T69ndex["module index"]
     crate__ikarita_core__levels__lines["module lines"]
     crate__ikarita_core__levels__one_Umap["module one_map"]
   end
+  crate__ikarita_core__change -.-> crate__ikarita_core__levels__folders
   crate__ikarita_core__levels__folders -.-> crate__ikarita_model
   crate__ikarita_core__levels___T69ndex -.-> crate__ikarita_model
+  crate__ikarita_core__levels___T69ndex -.-> crate__ikarita_core__levels__folders
   crate__ikarita_core__levels__lines -.-> crate__ikarita_core__levels___T69ndex
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_model
+  crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels__folders
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels___T69ndex
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels__lines
   classDef outside stroke-dasharray:4 3
@@ -68,10 +72,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-core::levels::folders`](levels/folders.md) · The folders of the map (20a, "Which folders become a box", D250, D251): the folders of the repository that hold two or more Apps or folder boxes, their holders, their items and their names `dir:<path>`. · uses 1, used by 0
-- [module `ikarita-core::levels::one_map`](levels/one_map.md) · The levels of one map, and one level of now with the compared map (07b, "With a compared map"). · uses 3, used by 0
+- [module `ikarita-core::levels::one_map`](levels/one_map.md) · The levels of one map, and one level of now with the compared map (07b, "With a compared map"). · uses 4, used by 0
 
 ### Row 2
 
-- [module `ikarita-core::levels::index`](levels/~69ndex.md) · The tree of the parts of one map, by number: the parent, the children and the chain of each part. · uses 1, used by 2
 - [module `ikarita-core::levels::lines`](levels/lines.md) · The lines of each level of one map (07b, "How a relation shows on a level", D50), and the boxes that they need. · uses 1, used by 1
+
+### Row 3
+
+- [module `ikarita-core::levels::folders`](levels/folders.md) · The folders of the map (20a, "Which folders become a box", D250, D251): the folders of the repository that hold two or more Apps or folder boxes, their holders, their items and their names `dir:<path>`. · uses 1, used by 3
+- [module `ikarita-core::levels::index`](levels/~69ndex.md) · The tree of the parts of one map, by number: the parent, the children and the chain of each part. · uses 2, used by 2

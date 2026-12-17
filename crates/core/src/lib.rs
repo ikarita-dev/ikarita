@@ -29,14 +29,15 @@ use ikarita_model::{CommandRunner, Reader, Tree};
 
 pub use build::{CoreMap, build_map};
 pub use change::{
-    BoxMark, Change, Counts, ItemChange, LevelChange, LineChange, Mark, NewOrRemoved, PartChange,
-    PartChangeKind, change,
+    BoxMark, Change, Counts, FolderChange, ItemChange, LevelChange, LineChange, Mark, NewOrRemoved,
+    PartChange, PartChangeKind, change, page_change,
 };
 pub use content::{FileHash, PartContent};
 pub use error::CoreError;
 pub use levels::{
     Band, FOLDER_PREFIX, Folder, Folders, Level, LevelFacts, LevelLine, LevelPicture, PictureBox,
-    PictureLine, RelationKey, folder_name, folders, home_open, is_folder, levels, part_folder,
+    PictureLine, RelationKey, folder_name, folders, home_open, is_folder, levels, page_levels,
+    part_folder,
 };
 pub use neighbours::{Neighbour, Neighbours, neighbours};
 pub use not_looked_for::{GENERAL as GENERAL_NOT_LOOKED_FOR, not_looked_for_texts};

@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::{Map, StableName};
 
+use super::folders::Folders;
 use super::index::Index;
 use super::lines::{Lines, boxes, lines_by_level};
 use super::{Level, LevelFacts, LevelLine, PictureBox, RelationKey};
@@ -19,8 +20,10 @@ pub(crate) struct MapLevels<'a> {
 static NO_LINES: Lines = BTreeMap::new();
 
 impl<'a> MapLevels<'a> {
-    pub(crate) fn new(map: &'a Map) -> Self {
-        let index = Index::new(map);
+    /// The levels of a map; with the folders of the map of now, also the
+    /// picture of each folder (20a).
+    pub(crate) fn new(map: &'a Map, folders: Option<&'a Folders>) -> Self {
+        let index = Index::with_folders(map, folders);
         let lines = lines_by_level(&index);
         MapLevels { index, lines }
     }
@@ -47,12 +50,12 @@ impl<'a> MapLevels<'a> {
     /// that has parts inside only in the compared map.
     pub(crate) fn opens(&self, before: Option<&MapLevels>) -> Vec<Option<StableName>> {
         let index = &self.index;
-        let mut opens: BTreeSet<&StableName> = (0..index.map.parts.len())
+        let mut opens: BTreeSet<&StableName> = (0..index.len())
             .filter(|&at| index.has_level(at))
             .map(|at| index.name(at))
             .collect();
         if let Some(before) = before {
-            for at in 0..before.index.map.parts.len() {
+            for at in 0..before.index.len() {
                 let name = before.index.name(at);
                 if before.index.has_level(at) && index.find(name).is_some() {
                     opens.insert(name);
@@ -110,11 +113,12 @@ pub(crate) fn level(
     let now_open = open.as_ref().and_then(|name| index.find(name));
     let now_lines = now.lines(now_open);
     let now_boxes = boxes(index, now_open, now_lines);
-    let parts: Vec<StableName> = index
+    let mut parts: Vec<StableName> = index
         .inside(now_open)
         .iter()
         .map(|&at| index.name(at).clone())
         .collect();
+    parts.sort();
     let facts = LevelFacts {
         parts: parts.len(),
         relations: now_lines.len(),
@@ -125,6 +129,7 @@ pub(crate) fn level(
         no_description: index
             .inside(now_open)
             .iter()
+            .filter(|&&at| !index.is_folder(at))
             .map(|&at| index.part(at))
             .filter(|part| part.role.is_code() && part.description.is_none())
             .count(),

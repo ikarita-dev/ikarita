@@ -42,7 +42,7 @@ Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::change`](change.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/change.rs:13`](../../../../crates/core/src/change.rs#L13)
+- [module `ikarita-core::change`](change.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/change.rs:14`](../../../../crates/core/src/change.rs#L14)
 
 Indirect: 1 more part, through the parts above.
 

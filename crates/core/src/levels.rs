@@ -157,10 +157,30 @@ impl Level {
 /// With a compared map, the boxes and lines that only the compared map has
 /// are in the pictures with `removed`, and a part of now also has a level
 /// when only the compared map has parts inside it.
+/// These are the levels of the map data, with no folder: the committed map
+/// and the neighbours use them (20a, "The committed map").
 #[must_use]
 pub fn levels(now: &Map, compared: Option<&Map>) -> Vec<Level> {
-    let now = MapLevels::new(now);
-    let before = compared.map(MapLevels::new);
+    levels_with(now, compared, None)
+}
+
+/// The levels of the page (20a, D252): the levels of the map data, with
+/// the folders of the map of now. Level 1 is the first picture with its
+/// folder boxes, and each folder has a level, in the order of its name.
+#[must_use]
+pub fn page_levels(now: &Map, compared: Option<&Map>) -> Vec<Level> {
+    let folders = folders(now);
+    levels_with(now, compared, Some(&folders))
+}
+
+/// The levels of `levels` with the folders of now, or with no folder.
+pub(crate) fn levels_with(
+    now: &Map,
+    compared: Option<&Map>,
+    folders: Option<&Folders>,
+) -> Vec<Level> {
+    let now = MapLevels::new(now, folders);
+    let before = compared.map(|compared| MapLevels::new(compared, folders));
     now.opens(before.as_ref())
         .into_iter()
         .map(|open| one_map::level(&now, before.as_ref(), open))
@@ -186,5 +206,7 @@ pub fn home_open(map: &Map) -> Option<StableName> {
     has_level.then(|| only.name.clone())
 }
 
+#[cfg(test)]
+pub(crate) mod folder_tests;
 #[cfg(test)]
 mod tests;

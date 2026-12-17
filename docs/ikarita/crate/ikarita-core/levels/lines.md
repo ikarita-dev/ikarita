@@ -30,11 +30,11 @@ None.
 
 - [module `ikarita-core::levels::index`](~69ndex.md) · approximate · `use` line · [`crates/core/src/levels/lines.rs:12`](../../../../../crates/core/src/levels/lines.rs#L12)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::levels::one_map`](one_map.md) · approximate · `use` line · [`crates/core/src/levels/one_map.rs:9`](../../../../../crates/core/src/levels/one_map.rs#L9)
+- [module `ikarita-core::levels::one_map`](one_map.md) · approximate · `use` line · [`crates/core/src/levels/one_map.rs:10`](../../../../../crates/core/src/levels/one_map.rs#L10)
 
 ## Neighbours
 

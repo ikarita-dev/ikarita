@@ -6,7 +6,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use ikarita_core::{Folders, folders, is_folder};
+use ikarita_core::{Folders, folders, is_folder, levels, page_levels};
 use ikarita_model::{Map, Role};
 
 /// The map data of each example that has `expected/map.json`, by name.
@@ -118,4 +118,126 @@ fn the_folders_of_the_examples_of_20a() {
     ] {
         assert!(summary(none).is_empty(), "{none}");
     }
+}
+
+/// The boxes of the first picture of the page, as "label" or the name of a
+/// part, and its lines as "from -> to".
+fn first_picture(map: &Map) -> (Vec<String>, Vec<String>) {
+    let all = page_levels(map, None);
+    let first = &all[0];
+    assert!(first.open.is_none());
+    let boxes = first
+        .boxes
+        .iter()
+        .map(|item| item.part.to_string())
+        .collect();
+    let lines = first
+        .lines
+        .iter()
+        .map(|line| format!("{} -> {}", line.from, line.to))
+        .collect();
+    (boxes, lines)
+}
+
+#[test]
+fn the_first_pictures_of_the_examples_of_20a() {
+    let maps = example_maps();
+    let (boxes, lines) = first_picture(&maps["example-shop"]);
+    assert_eq!(
+        boxes,
+        [
+            "d1:shop-production",
+            "dir:crates",
+            "go-module:tools/sync",
+            "r2:shop-files"
+        ]
+    );
+    assert_eq!(
+        lines,
+        [
+            "dir:crates -> d1:shop-production",
+            "dir:crates -> r2:shop-files"
+        ]
+    );
+    let (boxes, lines) = first_picture(&maps["example-fleet"]);
+    assert_eq!(boxes.len(), 7);
+    assert_eq!(lines.len(), 5);
+    assert!(lines.iter().all(|line| line.starts_with("dir:crates -> ")));
+    let (boxes, lines) = first_picture(&maps["rust-workspace"]);
+    assert_eq!(boxes, ["crate:shop-util", "dir:crates"]);
+    assert_eq!(lines, ["dir:crates -> crate:shop-util"]);
+    let (boxes, lines) = first_picture(&maps["mixed-binding-join"]);
+    assert_eq!(boxes.len(), 4);
+    assert_eq!(lines.len(), 5);
+    assert!(lines.contains(&"dir:workers -> dir:crates".to_owned()));
+    let (boxes, lines) = first_picture(&maps["js-package-names"]);
+    assert_eq!(boxes.len(), 2);
+    assert_eq!(lines.len(), 1);
+    assert_eq!(
+        first_picture(&maps["mixed-worker-website-cases"]).0.len(),
+        14
+    );
+    assert_eq!(first_picture(&maps["committed-map-names"]).0.len(), 8);
+    for same in ["places-wide-rank", "js-workspace", "rust-one-crate"] {
+        let today = levels(&maps[same], None);
+        assert_eq!(page_levels(&maps[same], None), today, "{same}");
+    }
+}
+
+#[test]
+fn each_picture_inside_an_app_of_each_example_is_the_same_with_folders() {
+    let mut broken = Vec::new();
+    for (name, map) in example_maps() {
+        let with = page_levels(&map, None);
+        for alone in levels(&map, None)
+            .iter()
+            .filter(|level| level.open.is_some())
+        {
+            let other = with.iter().find(|level| level.open == alone.open);
+            if other != Some(alone) {
+                broken.push(format!("{name}: {:?}", alone.open));
+            }
+        }
+        // Each folder has its picture, after the first picture.
+        for folder in folders(&map).list {
+            if !with
+                .iter()
+                .any(|level| level.open.as_ref() == Some(&folder.name))
+            {
+                broken.push(format!("{name}: no picture of {}", folder.name));
+            }
+        }
+    }
+    assert!(broken.is_empty(), "{}", broken.join("\n"));
+}
+
+#[test]
+fn the_reference_impact_walk_covers_the_folder_pictures() {
+    let maps = example_maps();
+    let all = page_levels(&maps["example-shop"], None);
+    let walks = ikarita_core::impact::impact(&all);
+    let first = walks
+        .iter()
+        .find(|walk| walk.open.is_none())
+        .expect("level 1");
+    let crates = first
+        .selected
+        .iter()
+        .find(|impact| impact.part.as_str() == "dir:crates")
+        .expect("the folder box");
+    assert_eq!(crates.boxes.len(), 2);
+    let folder = walks
+        .iter()
+        .find(|walk| {
+            walk.open
+                .as_ref()
+                .is_some_and(|open| open.as_str() == "dir:crates")
+        })
+        .expect("the folder picture");
+    assert!(
+        folder
+            .selected
+            .iter()
+            .any(|impact| impact.part.as_str() == "dir:crates" && !impact.boxes.is_empty())
+    );
 }

@@ -3,6 +3,7 @@
 //! marks and lines of each level, and the counts. The tool calculates all
 //! of it; the page only shows it (D91).
 
+mod folders;
 mod level;
 mod parts;
 
@@ -11,7 +12,9 @@ use std::collections::HashMap;
 use ikarita_model::{EntryPoint, Page, Part, StableName};
 
 use crate::build::CoreMap;
-use crate::levels::levels;
+use crate::levels::{Folders, folders, levels_with};
+
+pub use folders::FolderChange;
 
 /// The change of a part.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -83,6 +86,8 @@ pub struct Change {
     pub removed_parts: Vec<Part>,
     /// One item for each level of the page, in the order of the levels.
     pub levels: Vec<LevelChange>,
+    /// The inside counts of each folder with a mark, by folder (20a).
+    pub folders: Vec<FolderChange>,
 }
 
 /// The change of one part.
@@ -152,17 +157,36 @@ pub struct Counts {
     pub may_be_affected: usize,
 }
 
-/// The change data of now against before (07c).
+/// The change data of now against before (07c), for the levels of the
+/// map data with no folder.
 #[must_use]
 pub fn change(now: &CoreMap, before: &CoreMap) -> Change {
+    change_with(now, before, None)
+}
+
+/// The change data of now against before for the levels of the page, with
+/// the folders of now (20a, "The change view", D254).
+#[must_use]
+pub fn page_change(now: &CoreMap, before: &CoreMap) -> Change {
+    let folders = folders(&now.map);
+    change_with(now, before, Some(&folders))
+}
+
+fn change_with(now: &CoreMap, before: &CoreMap, folders: Option<&Folders>) -> Change {
     let (parts, removed_parts) = parts::part_changes(now, before);
-    let marks: HashMap<&StableName, Mark> = parts
+    let mut marks: HashMap<&StableName, Mark> = parts
         .iter()
         .filter_map(|part| Some((&part.part, part.mark()?)))
         .collect();
+    let folder_marks = folders
+        .map(|folders| folders::folder_marks(folders, &now.map, &before.map, &marks))
+        .unwrap_or_default();
+    for (mark, counts) in &folder_marks {
+        marks.insert(&counts.folder, *mark);
+    }
     let stores = level::Stores::new(&now.map, &before.map);
-    let before_lines = level::lines_by_open(&levels(&before.map, None));
-    let levels = levels(&now.map, Some(&before.map))
+    let before_lines = level::lines_by_open(&levels_with(&before.map, None, folders));
+    let levels = levels_with(&now.map, Some(&before.map), folders)
         .iter()
         .map(|item| level::level_change(item, &marks, &stores, &before_lines))
         .collect();
@@ -170,8 +194,11 @@ pub fn change(now: &CoreMap, before: &CoreMap) -> Change {
         parts,
         removed_parts,
         levels,
+        folders: folder_marks.into_iter().map(|(_, counts)| counts).collect(),
     }
 }
 
+#[cfg(test)]
+mod folder_tests;
 #[cfg(test)]
 mod tests;
