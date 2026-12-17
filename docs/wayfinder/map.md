@@ -3,7 +3,7 @@ type: Map
 title: Wayfinder map — the route to the ikarita spec
 description: The index of the design effort. It names the destination, lists the decisions made, and holds what is not yet specified and what is out of scope. Open tickets are found in the tickets directory, not listed here.
 tags: [ikarita, wayfinder, map]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T09:28:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T12:42:22+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -21,7 +21,7 @@ readers who know software but do not write code daily.
 - **Domain.** Developer tooling: architecture extraction and visualisation for
   Rust and Go repositories.
 - **Start from.** The [Brief](/brief.md) and the
-  [confirmed decisions](/decisions.md) (D1–D159). They are settled;
+  [confirmed decisions](/decisions.md) (D1–D213; a row says when the owner has not confirmed it). They are settled;
   do not reopen them without the owner.
 - **Name.** The product has the name "ikarita" (D62). Until 2026-12-12 the
   working name was "archiframe". The name appears in four
@@ -104,6 +104,7 @@ readers who know software but do not write code daily.
 - A rule of the owner for the code of ikarita (no ticket): no file has more than 350 lines, with an exception up to 600 lines only when it is clearly the best for the code (D119).
 - Freshness, after real runs of git (no ticket): at a merge, a cherry-pick or a revert the hook replaces the commit that git just made with the same commit plus the map; with a repository folder of hooks the tool writes no hook and warns at each run until the hooks call it; one case still gives a conflict in the map folder, and the repair is `ikarita map` and a commit (D120–D122).
 - The rules that the lead proposed while the spec was drafted (no ticket; the owner confirmed all): the Mermaid limit, the Rust and Go and Wrangler rules, what makes a part changed, the places of removed parts, the change view and the impact view, the limits of the share service, the links to the code, the words of the interface, the skill folders, the file names of the map, the build order, and the version of the tool in the map (D123–D155).
+- [What role does each part have?](/wayfinder/tickets/16-what-role-does-each-part-have.md): the map shows what runs the app, with five roles that are the same in each language (App, Inside an app, Data, Outside service, Job); inside a website each folder and each code file is a box; tree-sitter is the parser of the new readers; the first picture has closed folders and the real path, and the lines are curves that pass behind no box; releases are small, and the split in alpha.5 to alpha.8 is a proposal of the lead (D203–D213).
 
 ## Not yet specified
 
@@ -158,12 +159,6 @@ readers who know software but do not write code daily.
   better over time (D20). The skill is inside the binary (D60), so one new
   version of the tool improves both. What the loop is that finds the
   improvements.
-- **Roles instead of fixed kinds (0.1.0-alpha.5).** The core and the page
-  know each kind by its name, so each new language changes them. Five roles
-  the same in each language (App, Inside an app, Data, Outside service,
-  Job), one method to connect two languages (a shared name), and the parser
-  of the new readers. Open on
-  [ticket 16](/wayfinder/tickets/16-what-role-does-each-part-have.md).
 - **The parts after v0.** A first list is on
   [ticket 06](/wayfinder/tickets/06-what-is-a-part-on-the-map.md). The cut
   for v0 and the shape of the spec are decided (D105–D110).
@@ -182,9 +177,9 @@ readers who know software but do not write code daily.
 - **Building ikarita.** This map ends at the spec.
 - **Views across several repositories.** One repository first (D11).
 - **Detail at the function level.** Module and crate level first (D9).
-- **Languages other than Rust and Go.** Rails, Next.js, Python and others are
-  for contributors later (D17). Only the boundary that lets them be added is
-  in scope.
+- **Languages other than Rust, Go, TypeScript and JavaScript.** Rails, Python
+  and others come later (D17). TypeScript and JavaScript come in
+  `0.1.0-alpha.5` (D204, D213).
 - **Export to other tools.** A model for LikeC4, Structurizr or another
   viewer is later than v0 (D27).
 - **The regular vibe coder as a reader.** Later than the readers after v0 (D21).

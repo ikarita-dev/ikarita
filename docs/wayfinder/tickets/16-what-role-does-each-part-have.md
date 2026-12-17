@@ -3,9 +3,10 @@ type: Ticket
 title: "What role does each part have?"
 description: "Can five roles, the same in each language, replace the fixed kinds of the core and the page, so that a new language needs a new reader and no new map? A design for 0.1.0-alpha.5, with a paper test on TypeScript, JavaScript, Rails, Laravel and Python."
 x-wayfinder-type: grilling
-x-wayfinder-status: open
-x-wayfinder-blocked-by: []
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T09:28:23+09:00" }
+x-wayfinder-status: resolved
+x-wayfinder-blocked-by: ["06", "13"]
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T12:42:22+09:00" }
+verified: { by: "human:adusingi", at: "2026-12-17T12:42:22+09:00" }
 ---
 
 ## Question
@@ -36,8 +37,9 @@ Recorded 2026-12-17, at the start of the design of 0.1.0-alpha.5.
   data holds machine values only, and each new kind is "format + 1"
   ([after v0](/spec/17-after-v0.md)). So the change is planned, but not
   its shape.
-- **This ticket is a proposal of the lead.** The owner has not confirmed
-  any part of it. The pictures of three private projects of the owner are
+- **The text before "Answer" is the proposal of the lead.** The owner
+  answered it on 2026-12-17: the section "Answer" is the decision, and it
+  wins where the two differ. The pictures of three private projects of the owner are
   outside the repository; this file holds only generic examples.
 
 ## Proposal
@@ -170,7 +172,7 @@ Next.js app, and a Go server that serves a Next.js static export. The
 pictures are outside the repository. Findings:
 
 - The Rust app gets three new kinds of box: the website, an analytics
-  dataset and eight outside services. Today its Worker has no line to its
+  dataset and nine outside services. Today its Worker has no line to its
   D1 database, because the binding name is in a `const`.
 - The TypeScript app gives an empty map today. With roles it has four
   Apps, one Data, seven Outside and three Jobs.
@@ -269,9 +271,50 @@ map did not look for".
    level 1 and in the guide (as D186 did for "what the map did not look
    for")?
 
+## Answer
+
+Resolved 2026-12-17. The owner decided, after a look at pictures of three
+projects and at a prototype with two forms of the first picture.
+
+**The map shows what runs the app, with five roles that are the same in
+each language.**
+
+| Question | Decision | Row |
+| --- | --- | --- |
+| 1 | Yes to the rule. Tests, docs, build scripts and one-time helpers are not boxes; one quiet line names them. | D203 |
+| 2 | Yes to the five roles, and to "App" also for a library. | D204 |
+| 3 | C: each folder and each code file is a box. | D205 |
+| 4 | A Job box only when the configuration declares the job. A timer in the code is on the card of its part. | D206 |
+| 5 | One box for each outside service. | D207 |
+| 6 | Yes: tree-sitter, and Rust 1.89 stays supported. | D208 |
+| 7 | Small releases. The lead proposes the split in four releases, alpha.5 to alpha.8; the owner has not confirmed the split. | D213 |
+| 8 | On the card of the first picture and in the guide, not as boxes. | D209 |
+
+The owner also decided the form of the page:
+
+- A folder is closed at the start, and a click opens a box with content.
+  The boxes of the path are at the top, the title is the real path, the
+  word "level" is never shown, and the map fills almost the whole window
+  (D210).
+- `N inside ›` is green in ink, and has the strong accent in paper (D211).
+- The lines are Bezier curves, and no line passes behind a box (D212).
+
+**What differs from the proposal:**
+
+- A tool that runs once is not a box. The proposal kept it on the map
+  (weak case 5).
+- The list `notRead` is not under the map. It is on the card of the first
+  picture and in the guide.
+- Jobs and outside services come after alpha.5.
+
+**For the spec, not decided here:** how a reader knows a one-time helper
+with no setup. One possible sign is a package that only tests and scripts
+use.
+
 ## Blocked by
 
-None. Tickets 06 and 13, which this ticket changes, are resolved.
+- [What is a part on the map?](/wayfinder/tickets/06-what-is-a-part-on-the-map.md)
+- [How does a contributor add a language?](/wayfinder/tickets/13-how-does-a-contributor-add-a-language.md)
 
 ## Related
 
