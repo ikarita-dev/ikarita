@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T09:00:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T10:18:43+09:00" }
 ---
 
 ## Question
@@ -93,8 +93,9 @@ on crates.io, and the GitHub Release has the four archives, `SHA256SUMS`
 and the attestation. From the deploy of the service to the GitHub Release
 it took 14 minutes; 12 of them were the wait for the second approval. The
 release `0.1.0-alpha.3` followed on 2026-12-16 (run 49805300275): each
-job passed, and its GitHub Release has the same files. The next release,
-`0.1.0-alpha.4`, is prepared and not published.
+job passed, and its GitHub Release has the same files. The release
+`0.1.0-alpha.4` followed on 2026-12-17 (run 49944582843): each job passed,
+the ten crates are on crates.io, and its GitHub Release has the same files.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
