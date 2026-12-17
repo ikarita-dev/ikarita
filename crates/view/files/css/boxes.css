@@ -46,8 +46,9 @@
   text-transform: uppercase;
   color: var(--quiet);
 }
-/* A long word gives its room to the chip `outside`. */
-.outside .kind { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* A word too long for the room beside the chip `outside` is cut with `…`.
+   Only such a word gets the class, so each other word keeps its layout. */
+.outside .kind.long { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .role-sign { flex-shrink: 0; fill: none; stroke: var(--quiet); stroke-width: 1.2; }
 .chip {
   flex-shrink: 0;

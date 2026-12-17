@@ -45,13 +45,20 @@ function levelText(part, ending) {
   return lines;
 }
 
+// The room of the kind word of an outside box, beside the chip `outside`,
+// in px: a sign and the slanted sides of a shape take room. The font is
+// monospace, so a word of n characters is n × 6.2 px wide.
+const OUTSIDE_ROOM = { outside: 60, job: 67 };
+
 // The text of an outside box: the kind word with the chip `outside`, and
 // the label.
 function outsideText(part) {
+  const kind = kindNodes(part);
+  if (part.word.length * 6.2 > (OUTSIDE_ROOM[part.role] || 91)) kind.at(-1).classList.add('long');
   return [
     element('div', 'l1', [
       markWord('mark-word'),
-      kindNodes(part),
+      kind,
       element('span', 'chip outside-word', 'outside'),
     ]),
     element('div', 'label', part.label),
