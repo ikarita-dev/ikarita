@@ -33,9 +33,9 @@
 
 /* The head: 34 px of room at its right for the button of the size. */
 .card-head { padding-right: 34px; }
-.card-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.card-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 5px; }
 .card-label {
-  margin: 4px 0 0;
+  margin: 0;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.3;

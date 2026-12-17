@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T21:37:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T22:28:17+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -267,6 +267,7 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D267 | 2026-12-17 | **A path box writes a folder with its `/`, as the head, the tree and the path of the bar do:** `crates/`, not `crates` (it changes the path row of 20b). The title of the tab follows: `ikarita — shop › crates/`. The owner approved the fix; the rule is proposed by the lead while the owner was away; the owner has not confirmed it. |
 | D268 | 2026-12-17 | **A box shows no badge that its line 1 already says** (it adds to D242). `ikarita-share-service` showed `Worker` twice: the chip of its output `Worker` in line 1, and the badge of its entry point of the type `Worker` in line 4, next to `12 inside`. alpha.5 showed it too. Now line 4 leaves out a badge whose word is the kind word or a chip of line 1. The card keeps the type of each entry point in its list. The owner approved the fix; the rule is proposed by the lead while the owner was away; the owner has not confirmed it. |
 | D269 | 2026-12-17 | **The line of facts counts the parts as the head does, folders and data stores included:** `<n> of <m> parts have no description in the code` has m = `parts` of the level (it changes D52 for the page). On the first picture of a repository with a folder box, the head and the line said `3 parts`, but the line then said `1 of 2 parts`. The committed map and `ikarita map` keep their count of code parts. The owner approved the fix; the rule is proposed by the lead while the owner was away; the owner has not confirmed it. |
+| D270 | 2026-12-17 | **The card shows the name of the part first, and the kind line under it.** The head of each card (a file, an App, a folder, a data store, an outside part, a removed part) has the label, its heading `h2`, then the kind word with the chips of the outputs, smaller and dimmer, 5 px below. The buttons stay under them, and the button of the size stays at the right of the name. The box of the picture does not change: its kind word stays above its label. Asked by the owner on 2026-12-17. |
 
 # Notes
 

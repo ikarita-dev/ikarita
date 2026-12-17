@@ -42,6 +42,37 @@ test('the card shows the selected part, opens it, grows and closes', async ({ pa
   expect(await watched.all()).toEqual([]);
 });
 
+// The head of each card: the name (the heading), then the kind line with
+// its chips under it (D270). The box keeps the kind word above the name.
+const headOrder = (page) => page.locator('.card .card-head').evaluate((head) =>
+  [...head.children].slice(0, 2).map((node) => `${node.tagName.toLowerCase()}.${node.classList[0]}`));
+
+test('each card has the name first and the kind line under it', async ({ page }) => {
+  const file = pages().shop;
+  const watched = await watch(page, file);
+  const seen = new Set();
+  for (const hash of ['', 'open=dir:crates', 'open=crate:shop-api', 'view=change&open=dir:crates']) {
+    await open(page, file, hash);
+    const parts = await page.locator('#map .box[data-part]:not(.path-box)').evaluateAll((boxes) => boxes.map((box) => box.dataset.part));
+    for (const part of parts) {
+      await selectBox(page, part);
+      expect(await headOrder(page), part).toEqual(['h2.card-label', 'div.card-kind']);
+      const classes = await page.locator(`#map .box[data-part="${part}"]`).getAttribute('class');
+      seen.add(classes.split(' ').find((cls) => ['folder', 'store', 'outside', 'removed'].includes(cls)) || 'code');
+    }
+  }
+  // The card of a removed part too.
+  await open(page, file, 'view=change&sel=crate:shop-legacy-export');
+  expect(await headOrder(page)).toEqual(['h2.card-label', 'div.card-kind']);
+  await expect(page.getByRole('heading', { level: 2, name: 'shop-legacy-export' })).toBeVisible();
+  expect([...seen].sort()).toEqual(expect.arrayContaining(['code', 'folder', 'outside', 'store']));
+  // A box keeps the kind word above the name.
+  const box = await page.locator('#map .box[data-part="crate:shop-api"] .text').evaluate((text) =>
+    [...text.children].map((node) => node.className));
+  expect(box.indexOf('l1')).toBeLessThan(box.indexOf('label'));
+  expect(await watched.all()).toEqual([]);
+});
+
 test('the card of a removed part in the change view', async ({ page }) => {
   const file = pages().shop;
   const data = snapshot(file);

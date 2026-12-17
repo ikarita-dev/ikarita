@@ -13,9 +13,11 @@ function cardButton(text, primary, action) {
 // The head. `box` is the box of the part on the drawing: it has the words
 // of the mark and says if the part is outside or open.
 function cardHead(part, removed, box, world) {
+  // The name first, then the kind line under it (D270); the box keeps the
+  // kind word above the name.
   const head = element('div', 'card-head', [
-    element('div', 'card-kind', [kindNodes(part), outputWords(part).map((word) => element('span', 'chip', word))]),
     element('h2', removed ? 'card-label removed' : 'card-label', part.label),
+    element('div', 'card-kind', [kindNodes(part), outputWords(part).map((word) => element('span', 'chip', word))]),
   ]);
   const words = box && world.view !== 'structure'
     ? [...box.querySelectorAll('.mark-word, .stale-word')].filter((word) => !word.hidden) : [];
