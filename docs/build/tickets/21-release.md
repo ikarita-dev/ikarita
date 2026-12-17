@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:53:21+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T19:44:16+09:00" }
 ---
 
 ## Question
@@ -96,9 +96,19 @@ release `0.1.0-alpha.3` followed on 2026-12-16 (run 49805300275): each
 job passed, and its GitHub Release has the same files. The release
 `0.1.0-alpha.4` followed on 2026-12-17 (run 49944582843): each job passed,
 the ten crates are on crates.io, and its GitHub Release has the same files.
-The next release, `0.1.0-alpha.5`, is prepared and not published. It has
-two new crates, `ikarita-jsonc` and `ikarita-reader-js`, so it needs the
-steps of "A new crate" of [16b](/spec/16b-tests-release.md).
+The release `0.1.0-alpha.5` followed on 2026-12-17 (run 50010856677):
+the twelve crates are on crates.io, and its GitHub Release has the same
+files. It is the first release with new crates, `ikarita-jsonc` and
+`ikarita-reader-js`, so it used the steps of "A new crate" of
+[16b](/spec/16b-tests-release.md). The approval of `crates` came before
+the publish by hand: the job published `ikarita-model` and then failed
+on `ikarita-jsonc` (403, "Trusted Publishing tokens do not support
+creating new crates"). The owner then published the two new crates by
+hand, added their trusted publishers and revoked the token, and the job
+`crates`, run again, skipped the three crates on crates.io and published
+the other nine. A check in the job `crates`, before its first publish,
+that each crate is on crates.io would stop such a release before it
+publishes a part of it; it is planned for the next release.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
