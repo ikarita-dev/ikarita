@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: the example repos
 description: "The example repositories of the TypeScript and JavaScript reader, each with its files and the facts that its map must have."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:18:20+09:00" }
 ---
 
 This file is the last of five files on the TypeScript and JavaScript
@@ -369,8 +369,10 @@ folder.
 - **No command:** the tests run with a `PATH` that has no `node`, and with a
   `next.config.js` and an `.npmrc` that would write a file if a program ran
   them.
-- **The speed:** 1 000 made-up files with 5 imports each in less than 5
-  seconds on a runner of the CI, as `example-fleet` (`16b`).
+- **The speed:** 1 000 made-up files with 5 imports each in less than 30
+  seconds in the debug build, on any runner. This only finds work that grows
+  much faster than the files. The goal of 1 second is measured in the
+  release build ([19a](/spec/19a-js-reader.md), "The speed").
 
 # Decisions covered
 
