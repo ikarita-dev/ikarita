@@ -46,7 +46,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 3 parts inside, 5 related parts outside and 11 relations.
+This part has 3 parts inside, 5 related parts outside and 11 relations.
 
 ```mermaid
 flowchart TB

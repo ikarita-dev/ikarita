@@ -34,7 +34,7 @@ None.
 - [module `ikarita-core::places::output`](output.md) · approximate · `use` line · [`crates/core/src/places/output.rs:5`](../../../../../crates/core/src/places/output.rs#L5)
 - [module `ikarita-core::places::path`](path.md) · approximate · `use` line · [`crates/core/src/places/path.rs:7`](../../../../../crates/core/src/places/path.rs#L7)
 - [module `ikarita-core::places::routes`](routes.md) · approximate · `use` line · [`crates/core/src/places/routes.rs:9`](../../../../../crates/core/src/places/routes.rs#L9)
-- [module `ikarita-core::places::rows`](rows.md) · approximate · `use` line · [`crates/core/src/places/rows.rs:5`](../../../../../crates/core/src/places/rows.rs#L5)
+- [module `ikarita-core::places::rows`](rows.md) · approximate · `use` line · [`crates/core/src/places/rows.rs:7`](../../../../../crates/core/src/places/rows.rs#L7)
 
 ## Neighbours
 

@@ -45,7 +45,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-None at this level.
+None.
 
 ## Neighbours
 
@@ -53,9 +53,9 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This level has 25 parts inside, 7 related parts outside and 127 relations.
+This part has 25 parts inside, 7 related parts outside and 127 relations.
 
-This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
+The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 

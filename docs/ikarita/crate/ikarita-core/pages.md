@@ -32,7 +32,7 @@ None.
 
 ## Used by
 
-None at this level.
+None.
 
 ## Neighbours
 
@@ -55,9 +55,9 @@ flowchart TB
 
 ## Inside
 
-This level has 9 parts inside, 5 related parts outside and 31 relations.
+This part has 9 parts inside, 5 related parts outside and 31 relations.
 
-This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
+The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 

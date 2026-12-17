@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -150,15 +150,22 @@ part has rank 0.
    6. the boxes of the band `used-by-level`, sorted by part.
 2. The middle groups: for l = 0, 1, … while l < top, let A = the code
    parts of rank l, and B = the code parts of rank l + 1 when l + 1 < top,
-   else nothing. When B is not empty and |A| + |B| ≤ 6, the group is A then
+   else nothing. When B is not empty and |A| + |B| ≤ the most boxes of a row (step 3), the group is A then
    B, each sorted by part, and l moves on by 2. Else the group is A, and l
    moves on by 1. Two thin ranks next to each other share one row; this
    keeps the picture low.
 3. Cut each group into rows of at most 6 boxes, in the order of the group:
-   the first 6, the next 6, and so on. A group of more than 40 boxes has
-   wider rows: the square root of its number of boxes, rounded up (13 for
-   150 boxes). Reason: a folder of a website can have 150 files, and rows
-   of 6 make one tall column in which nothing can be read (D239).
+   the first 6, the next 6, and so on. A level with more than 40 boxes of
+   now (the outside boxes count, the box of the open part does not) has
+   wider rows. Its **most boxes of a row** is the number n from 6 up that
+   makes the larger of 2 × width and 3 × height smallest; the first such n
+   counts. Width = 238 × n. Height = 150 × the rows of the groups 3 to 5
+   + 108 × the rows of the groups 1 and 6, with the middle groups and the
+   rows that n gives. So the picture fills a window of 3 to 2. Reason: a
+   folder of a website can have 80 to 150 files in many thin ranks, and
+   rows of 6 make one tall column in which nothing can be read (D239,
+   D244). In the change view, the rows of that view only are as wide as
+   the widest row of now, and at least 6.
 4. Remove the empty rows.
 
 So a part is above the parts that it uses, the data stores are in the last

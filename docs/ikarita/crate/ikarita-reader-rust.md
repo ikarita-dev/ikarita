@@ -47,9 +47,9 @@ flowchart TB
 
 ## Inside
 
-This level has 24 parts inside, 1 related part outside and 79 relations.
+This part has 24 parts inside, 1 related part outside and 79 relations.
 
-This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
+The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
