@@ -12,32 +12,31 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.5`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.6`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.4`:
+New since `0.1.0-alpha.5`:
 
-- ikarita reads TypeScript and JavaScript. The map shows each app, its
-  folders and code files, and the imports between them. It needs no
-  Node.js, and it never runs your code.
-- When a Cloudflare Worker serves a website, a line goes from the Worker
-  to the website.
-- The map names each language that it cannot read, with its number of
-  files. The card of an app says how many tests, scripts and helpers are
-  not on the map.
-- The path in the bar shows where you are: `shop › crate shop-api`. The
-  title of the first picture gives the name of the repository and its
-  number of parts. `N inside ›` is easier to see. A click on a part that
-  holds only one folder goes through that folder.
-- The map data has format 2: each part has a role and a word of its
-  language. **The next `ikarita map` changes almost every page of
-  a committed map. Commit it one time.** A link that you shared before
-  still opens.
-- The program is larger, 12 MB, because it holds the parsers of the two
-  languages.
+- The folder map. A folder of the repository that holds two or more apps
+  is one box on the first picture, for example `crates/` with
+  `11 inside ›`. A click opens the folder as its own picture. So the
+  first picture of a large repository is small: on ikarita it has 5
+  boxes, not 15.
+- Each picture has the boxes of its path at the top, then a frame whose
+  head names the picture and counts its parts, for example
+  `crates/ · 11 inside`. The rows of a picture fit a window of 3 to 2,
+  and a small picture grows up to 150 %.
+- An outside box shows its whole name, and a box never shows one word
+  twice.
+- The card shows the name of the part first, and its kind under it.
+- The committed map in `docs/ikarita/` does not change. A link that you
+  shared with an older version still opens, with the view of that
+  version.
+- The release stops before it publishes a crate when one of its crates is
+  new on crates.io, so a release is never published in part.
 
 What ikarita does not find yet is in "Known limits".
 
@@ -47,7 +46,7 @@ ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.5
+cargo install ikarita --locked --version 0.1.0-alpha.6
 ```
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
@@ -289,6 +288,13 @@ Tests, scripts, configuration files and helpers that only a script uses
 are left out. The card of the app gives their numbers. The map names each
 language that it cannot read, for example `not read: Shell 10 files`.
 
+A folder with many layers of imports opens small. In `example-fleet`,
+`crates/` (24 parts in six layers) opens at 56 % in a window of
+1440 × 900, and a large folder inside an app, for example one with 18
+files, at about 51 % with the card open. Make it larger with Ctrl or Cmd
+and the wheel. The page needs a window at least 1040 px wide; a narrower
+window scrolls it sideways.
+
 The hooks do not update the map at a rebase, at a cherry-pick
 or a revert of several commits, at `git commit --no-verify`, or at a
 merge on GitHub. The CI job then fails; run `ikarita map` and commit.
@@ -296,7 +302,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.5+source`). The first release
+with `+source` (for example `0.1.0-alpha.6+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
