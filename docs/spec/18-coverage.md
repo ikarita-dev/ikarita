@@ -4,10 +4,11 @@ title: "ikarita v0 spec — coverage of the decisions"
 description: "Gives, for each decision D1 to D160, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T10:52:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
 ---
 
-This file is the last file of the spec (D105). It gives one row for each
+This file is the last file of the spec of v0 (D105); the files `19a` to
+`19e` came after it, for `0.1.0-alpha.5`. It gives one row for each
 decision of the owner, D1 to D160. A row names the spec file and the
 section that state the decision as a rule. When a later decision changes
 an earlier one, the row of the earlier one names the later one, and the
@@ -193,6 +194,17 @@ reviewer see that no decision is missing.
 | D182 | One script makes the pictures of the site | [14e](/spec/14e-shared-page.md): The pages of the service; [16a](/spec/16a-repository.md): The share service |
 | D183 | The page `Commands` is the help of the program | [14e](/spec/14e-shared-page.md): The pages of the service; [16b](/spec/16b-tests-release.md): The page |
 | D202 | The site says where ikarita runs: the hero and Install | [14e](/spec/14e-shared-page.md): The pages of the service, Tests (6) |
+| D208 | tree-sitter for the new readers, Rust 1.89 | [19a](/spec/19a-js-reader.md): The parser; [16d](/spec/16d-libraries.md): The libraries |
+| D220 | The parts of TypeScript and JavaScript | [19a](/spec/19a-js-reader.md): The Apps; [19b](/spec/19b-js-inside.md): Folders and files |
+| D221 | What is an App, and when a `package.json` only holds tools | [19a](/spec/19a-js-reader.md): The Apps |
+| D222 | True folders, and the index file is a box | [19b](/spec/19b-js-inside.md): Folders and files |
+| D223 | What is left out, and the one-time helpers | [19b](/spec/19b-js-inside.md): What is left out, One-time helpers |
+| D224 | Each import is exact or is counted; a type import counts | [19c](/spec/19c-js-imports.md): the whole file |
+| D225 | The line from a Worker to its website | [19d](/spec/19d-served-website.md): the whole file; [06a](/spec/06a-wrangler-reader.md): Relations |
+| D226 | A `//` text at the start of a file is its description | [19b](/spec/19b-js-inside.md): Descriptions |
+| D227 | Words, tags and outputs only from data | [19a](/spec/19a-js-reader.md): The word, the outputs and the tags |
+| D228 | The limits, and a broken `package.json` does not stop the tool | [19a](/spec/19a-js-reader.md): The limits |
+| D229 | The grammars, a file read in part, the speed | [19a](/spec/19a-js-reader.md): The parser, The speed |
 
 # Decisions covered
 

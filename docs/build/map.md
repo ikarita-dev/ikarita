@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T01:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
 ---
 
 ## Destination
@@ -76,6 +76,10 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `generated: { by, at }` on one line, with the time of Japan (`+09:00`).
 - **Public repository.** The repository is public. Do not write private
   facts of the owner into a file.
+
+- **After v0.** The steps of the later releases continue the numbers, with
+  the same rules: [step 23](/build/tickets/23-js-reader.md) is the
+  TypeScript and JavaScript reader of `0.1.0-alpha.5`.
 
 ## Decisions so far
 
