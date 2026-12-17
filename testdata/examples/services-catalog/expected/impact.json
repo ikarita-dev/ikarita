@@ -1,0 +1,233 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "dir:crates",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:tools/mailer",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:web",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:api",
+    "selected": [
+      {
+        "part": "crate:api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:api::billing",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:api::db",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "dir:crates",
+    "selected": [
+      {
+        "part": "crate:api",
+        "boxes": [
+          {
+            "part": "crate:shared",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "crate:shared",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:shared",
+        "boxes": [
+          {
+            "part": "crate:api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "crate:shared",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "dir:crates",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:tools/mailer",
+    "selected": [
+      {
+        "part": "go-module:tools/mailer",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:tools/mailer",
+        "boxes": [
+          {
+            "part": "go-package:tools/mailer/send",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:tools/mailer",
+            "to": "go-package:tools/mailer/send",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:tools/mailer/send",
+        "boxes": [
+          {
+            "part": "go-package:tools/mailer",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:tools/mailer",
+            "to": "go-package:tools/mailer/send",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:web",
+    "selected": [
+      {
+        "part": "js-app:web",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:web/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:web/src",
+    "selected": [
+      {
+        "part": "js-file:web/src/mail.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/mail.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/main.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/mail.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:web/src/pay.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:web/src/track.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/mail.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/pay.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/track.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/pay.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/pay.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/track.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/track.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:web/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

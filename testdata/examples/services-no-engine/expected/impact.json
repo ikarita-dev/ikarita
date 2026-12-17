@@ -1,0 +1,17 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:both",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:plain",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

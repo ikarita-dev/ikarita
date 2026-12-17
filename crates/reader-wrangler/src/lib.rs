@@ -95,6 +95,7 @@ fn read_files(
         not_owned: Vec::new(),
         not_looked_for,
         served,
+        ..Facts::default()
     };
     facts.sort();
     facts.check_unique_names()?;

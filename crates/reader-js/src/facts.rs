@@ -140,6 +140,8 @@ pub(crate) fn facts(
         entries.extend(file_entries(path, run.reads.get(path)));
     }
     uses.extend(package_dependencies(repo, run)?);
+    let found = crate::packages::found(repo, run, &kept)?;
+    entries.extend(found.entries);
     entries.extend(imports.finish());
     entries.extend(loose(repo, run));
     if repo
@@ -165,6 +167,9 @@ pub(crate) fn facts(
         not_owned: not_owned(repo, run),
         not_looked_for: entries,
         served: Vec::new(),
+        packages: found.packages,
+        variables: found.variables,
+        runs: Vec::new(),
     };
     facts.sort();
     facts.check_unique_names()?;

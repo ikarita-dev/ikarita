@@ -1,0 +1,321 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:forms",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:go",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:web",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "crate:forms",
+    "selected": [
+      {
+        "part": "crate:forms",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:forms::billing",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:forms::forms",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:forms::not",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:go",
+    "selected": [
+      {
+        "part": "go-module:go",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:go",
+        "boxes": [
+          {
+            "part": "go-package:go/report",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:go",
+            "to": "go-package:go/report",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:go/report",
+        "boxes": [
+          {
+            "part": "go-package:go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:go",
+            "to": "go-package:go/report",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:web",
+    "selected": [
+      {
+        "part": "js-app:web",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:web/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:web/src",
+    "selected": [
+      {
+        "part": "js-file:web/src/bun.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/bun.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/deno.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/deno.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/destructure.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/destructure.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/index.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/bun.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:web/src/deno.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:web/src/destructure.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:web/src/meta.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:web/src/not.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:web/src/pay.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:web/src/process.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:web/src/worker.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/bun.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/deno.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/destructure.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/meta.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/not.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/pay.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/process.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/worker.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/meta.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/meta.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/not.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/not.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/pay.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/pay.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/process.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/process.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/worker.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/worker.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:web/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

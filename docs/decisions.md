@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T00:57:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:03:59+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -287,6 +287,7 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D287 | 2026-12-18 | **`0.1.0-alpha.7` does not give what code does not hold: the groups by user action, the purpose, the fallback and the importance of a service.** The proposal for a later release (`0.1.0-alpha.9`) is a description comment next to the code that uses a service (`// ikarita: Stripe`, `purpose:`, `group:`, `fallback:`, `importance:`), which an agent writes with the skill and a person reviews; the reader takes it as a doc comment (D52, D54). It is an open question to the owner, not built work (`21d`). Decided by the lead while the owner slept; the owner has not confirmed it. At the build, open question 1 of ticket 25 stays open for the owner, and nothing is built for it; decided by the lead while the owner slept; the owner has not confirmed it. |
 | D288 | 2026-12-18 | **`0.1.0-alpha.8` has the rest of D213: the services found only by an address in the code, the line from a website to the API that it calls, and the pages and routes of frameworks** (so the line from a Vercel cron to its route file). Also not in `0.1.0-alpha.7`: the engine from `sqlc.yaml`, `drizzle.config.ts` or a Compose file, a timer in code, the variables on the card of a code part (`21d`). Proposed by the lead while the owner slept; the owner has not confirmed it. |
 | D289 | 2026-12-18 | **The readers stay fast: the speed goals of 12g and 19a do not change.** A package and a variable are one more test in the walk that each reader already makes; the catalog is parsed once and is a map by ecosystem and package; the joins are linear. A new test of 1 000 JavaScript files with imports of the catalog and reads of variables (`21d`). Proposed by the lead while the owner slept; the owner has not confirmed it. |
+| D290 | 2026-12-18 | **A `PackageFact` has two more fields than the first text of `21a`: `package`, the package as its manifest names it, and `schema`, the Prisma schema that gives the provider.** The fact `package` of a service says `drizzle-orm`, not `drizzle-orm/pg-core`, and for Go the module path of the `require` line (`github.com/stripe/stripe-go/v82`), not the import path; the core cannot find the module path, so the reader gives it. The fact `schema` names the file of the provider. The first catalog also has 177 package rows (173 with a target), not 193: the tables of `21b` give 177, and the golden test counts them. Decided by the lead while the owner slept; the owner has not confirmed it. |
 
 # Notes
 

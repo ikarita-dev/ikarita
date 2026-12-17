@@ -1,0 +1,112 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:a",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:b",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:c",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:a",
+    "selected": [
+      {
+        "part": "js-app:a",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:a/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:b",
+    "selected": [
+      {
+        "part": "js-app:b",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:b/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:c",
+    "selected": [
+      {
+        "part": "js-app:c",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:c/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:a/src",
+    "selected": [
+      {
+        "part": "js-file:a/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:a/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:b/src",
+    "selected": [
+      {
+        "part": "js-file:b/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:b/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:c/src",
+    "selected": [
+      {
+        "part": "js-file:c/src/index.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:c/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+[package]
+name = "both"
+version = "0.1.0"
+edition = "2021"
+description = "A crate with sqlx and two database features."
+
+[dependencies]
+sqlx = { version = "0.8", features = ["sqlite", "postgres", "runtime-tokio"] }

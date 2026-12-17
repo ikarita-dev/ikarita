@@ -1,0 +1,8 @@
+[package]
+name = "plain"
+version = "0.1.0"
+edition = "2021"
+description = "A crate with sqlx and no database feature."
+
+[dependencies]
+sqlx = { version = "0.8", features = ["runtime-tokio"] }

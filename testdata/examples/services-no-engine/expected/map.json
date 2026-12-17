@@ -1,0 +1,146 @@
+{
+  "format": 2,
+  "parts": [
+    {
+      "name": "crate:both",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "both",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "A crate with sqlx and two database features.",
+        "docComment": {
+          "text": "A crate with sqlx and two database features.",
+          "place": {
+            "path": "crates/both/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "A crate with sqlx and two database features.",
+          "place": {
+            "path": "crates/both/Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [
+        "sqlx"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/both/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/both/Cargo.toml",
+        "crates/both/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:plain",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "plain",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "A crate with sqlx and no database feature.",
+        "docComment": {
+          "text": "A crate with sqlx and no database feature.",
+          "place": {
+            "path": "crates/plain/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "A crate with sqlx and no database feature.",
+          "place": {
+            "path": "crates/plain/Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [
+        "sqlx"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/plain/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/plain/Cargo.toml",
+        "crates/plain/src/lib.rs"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

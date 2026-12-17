@@ -4,7 +4,7 @@ title: "ikarita spec — outside services and databases from known packages"
 description: "How 0.1.0-alpha.7 finds the outside services and the databases outside Cloudflare of a repository: the facts that each reader gives (the packages that a manifest declares and the code uses, the names of the environment variables that the code reads), the catalog join of the core, the parts, the relations, the facts, the entries of what the map did not look for, and the tests. The first of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:03:59+09:00" }
 ---
 
 This file is the first of four files on `0.1.0-alpha.7` (D213): the roles
@@ -45,8 +45,9 @@ Wrangler reader gives neither.
 ```text
 Facts          { …, packages: [PackageFact], variables: [VariableFact] }
 PackageFact    { from: StableName, ecosystem: Ecosystem, name: string,
-                 variants: [string], version: string | null,
-                 manifest: Path, declared: bool, place: Place }
+                 package: string, variants: [string],
+                 version: string | null, manifest: Path,
+                 schema: Path | null, declared: bool, place: Place }
 VariableFact   { from: StableName, name: string, place: Place }
 Ecosystem      = "npm" | "crates" | "go"
 ```
@@ -63,9 +64,11 @@ it never keeps facts for `serde` or `react`.
 | `from` | the part: the App for a declared package; the deepest code part that holds the import for a used package |
 | `ecosystem` | `npm` for the JavaScript reader, `crates` for the Rust reader, `go` for the Go reader |
 | `name` | npm: the module name of the import as the code writes it, up to the first `?` (`stripe`, `@sentry/node`, `drizzle-orm/pg-core`), or the package name of the manifest key; crates: the package name of the dependency (`sqlx`, also when the manifest renames it); go: the import path (`github.com/stripe/stripe-go/v82/customer`) |
+| `package` | the package as its manifest names it (D290): npm, the package of the module name (`drizzle-orm` for `drizzle-orm/pg-core`, `@sentry/node` for `@sentry/node/x`); crates, the package name; go, the module path of the `require` line of `go.mod` that holds the import path, or the import path when no line holds it |
 | `variants` | crates: the features of the dependency that the manifest writes, in byte order; npm: for `@prisma/client`, the provider of the Prisma schema of the App (below); else empty |
 | `version` | the version as the manifest writes it: `^14.2.0` (npm), the `req` of `cargo metadata` (`^0.8`), the version of the `require` line of `go.mod` (`v82.1.0`); null when the manifest gives none |
 | `manifest` | the path of the manifest that declares the package: the nearest `package.json` that names it, the `Cargo.toml` of the crate, the `go.mod` of the Go module |
+| `schema` | npm: for `@prisma/client`, the path of the first Prisma schema that gives the provider of `variants` (D290); else null |
 | `declared` | true: the fact comes from the manifest, and `place` is the line of its key; false: the fact comes from the code, and `place` is the line of the import or the path |
 | `place` | see `declared` |
 
@@ -198,8 +201,8 @@ In this order, each value a string (02a, "Facts"; the words are in
 
 | `name` | Value | From |
 | --- | --- | --- |
-| `package` | `<name> <version> in <manifest>`; with no version, `<name> in <manifest>`; for a Rust dependency matched by a feature, `<name> <version> (feature <feature>) in <manifest>` | each distinct (name, version, manifest, feature) of a fact; the name is the package of the row (`drizzle-orm`, not `drizzle-orm/pg-core`), and for Go the module path of the `require` line |
-| `schema` | the path of the Prisma schema that gives the provider | each `@prisma/client` fact matched by a provider |
+| `package` | `<name> <version> in <manifest>`; with no version, `<name> in <manifest>`; for a Rust dependency matched by a feature, `<name> <version> (feature <feature>) in <manifest>` | each distinct (name, version, manifest, feature) of a fact; the name is the field `package` of the fact (`drizzle-orm`, not `drizzle-orm/pg-core`; for Go the module path of the `require` line) |
+| `schema` | the path of the Prisma schema that gives the provider | the field `schema` of each `@prisma/client` fact matched by a provider |
 | `variable` | a name | each `VariableFact` whose place is in a file of a used fact of this part |
 | `variable-by-name` | a name | each other `VariableFact` of the repository whose name starts with a prefix of the target (`STRIPE_`), not already a `variable` |
 

@@ -1,0 +1,514 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 820,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "variables-forms · 3 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "variables-forms",
+          "x": 339.5,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 144 95 144 126L144 142L144 148",
+      "boxes": [
+        {
+          "part": "crate:forms",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-module:go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:web",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "crate:forms",
+      "width": 820,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "crate forms · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "variables-forms",
+          "x": 282,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "crate:forms",
+          "text": "forms",
+          "x": 457,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M497.5 64C497.5 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "boxes": [
+        {
+          "part": "module:forms::billing",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:forms::forms",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:forms::not",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "go-module:go",
+      "width": 380,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 319.6,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "Go module go · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "variables-forms",
+          "x": 66.3,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "go-module:go",
+          "text": "go",
+          "x": 241.3,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M277.3 64C277.3 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "go-package:go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 87.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "go-package:go/report",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 87.8,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "go-package:go",
+          "to": "go-package:go/report",
+          "removed": false,
+          "path": "M189.8 298L189.8 345",
+          "arrow": {
+            "x": 189.8,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:web",
+      "width": 416,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "library forms-web · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "variables-forms",
+          "x": 64.2,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "js-app:web",
+          "text": "forms-web",
+          "x": 239.2,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M295.3 64C295.3 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [
+        {
+          "part": "js-folder:web/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 105.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:web/src",
+      "width": 1058,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 9 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "variables-forms",
+          "x": 341.4,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "js-app:web",
+          "text": "forms-web",
+          "x": 516.4,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:web/src",
+          "text": "src",
+          "x": 644.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M680.6 64C680.6 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "js-file:web/src/index.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 427,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:web/src/bun.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:web/src/deno.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:web/src/destructure.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:web/src/meta.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 784,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:web/src/not.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:web/src/pay.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:web/src/process.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:web/src/worker.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 784,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:web/src/index.ts",
+          "to": "js-file:web/src/bun.ts",
+          "removed": false,
+          "path": "M461.2 298C461.2 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/index.ts",
+          "to": "js-file:web/src/deno.ts",
+          "removed": false,
+          "path": "M499.9 298C499.9 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/index.ts",
+          "to": "js-file:web/src/destructure.ts",
+          "removed": false,
+          "path": "M558.1 298C558.1 321.5 648 321.5 648 345",
+          "arrow": {
+            "x": 648,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/index.ts",
+          "to": "js-file:web/src/meta.ts",
+          "removed": false,
+          "path": "M596.8 298C596.8 321.5 886 321.5 886 345",
+          "arrow": {
+            "x": 886,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/index.ts",
+          "to": "js-file:web/src/not.ts",
+          "removed": false,
+          "path": "M480.6 298C480.6 321 291 321 291 344L291 456C291 475.5 172 475.5 172 495",
+          "arrow": {
+            "x": 172,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/index.ts",
+          "to": "js-file:web/src/pay.ts",
+          "removed": false,
+          "path": "M519.3 298C519.3 321 527.4 321 527.4 344L527.4 456C527.4 475.5 410 475.5 410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/index.ts",
+          "to": "js-file:web/src/process.ts",
+          "removed": false,
+          "path": "M538.7 298C538.7 321 530.6 321 530.6 344L530.6 456C530.6 475.5 648 475.5 648 495",
+          "arrow": {
+            "x": 648,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/index.ts",
+          "to": "js-file:web/src/worker.ts",
+          "removed": false,
+          "path": "M577.5 298C577.5 321 767 321 767 344L767 456C767 475.5 886 475.5 886 495",
+          "arrow": {
+            "x": 886,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

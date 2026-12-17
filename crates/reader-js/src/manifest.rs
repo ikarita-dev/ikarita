@@ -33,6 +33,8 @@ pub(crate) fn json(bytes: &[u8]) -> Option<Node> {
 pub(crate) struct Dependency {
     pub name: String,
     pub line: u32,
+    /// The version as the file writes it, when it is a text.
+    pub version: Option<String>,
 }
 
 /// The keys of one `package.json` (19a, "The configuration that the
@@ -139,6 +141,7 @@ impl Package {
                         .map(|m| Dependency {
                             name: m.key.clone(),
                             line: m.line,
+                            version: text(&m.node).map(str::to_owned),
                         })
                         .collect();
                 }
