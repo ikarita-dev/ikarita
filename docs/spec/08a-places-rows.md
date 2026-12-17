@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T23:15:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T23:22:48+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -317,14 +317,18 @@ view only:
    step 3. A box of now has the same x as in step 3, because a row centres
    its boxes of now; only the y of the rows changes.
 3. Calculate the frame and the routes of the lines of now from these
-   places, with the same rules.
+   places, with the same rules. A line of now with an end that moves
+   takes this route. Each other line keeps its route of step 3: its two
+   boxes do not move, and it stays between them. So a page holds only the
+   routes that change (12g, D261).
 
 So the gap between the frame and an outside row under it is the gap
 between the path row and the frame. The output has these places as
 `now` only when a box of now, a line of now, the frame of now, the head
 or the line "contains" has another place than in step 3. Its `lines` have
 the order of `lines`: a removed line keeps its route of step 3, which
-these two views never draw. `now` has no `now`.
+these two views never draw. `now` has no `now`. A snapshot holds `now` in
+a short form ([The snapshot](/spec/14a-sharing.md), D271).
 
 # Each level and each view
 

@@ -7,9 +7,10 @@
 //!
 //! The places of now keep the rows, the order in each row and the width
 //! W of the change view, so each box of now keeps its x (D38); only the
-//! y of the rows, the frame and the routes of the lines of now change.
+//! y of the rows, the frame and the routes of the lines of now to a box
+//! that moves change.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use super::items::{Edge, Level};
 use super::rows::Row;
@@ -49,7 +50,7 @@ pub(super) fn places_of_now(
         &shapes,
         contains.as_ref(),
     );
-    placed.lines = in_order_of(all, &placed.lines);
+    placed.lines = lines_of_now(all, &placed);
     (!same_for_now(all, &placed)).then_some(placed)
 }
 
@@ -91,21 +92,36 @@ fn now_level(level: &Level) -> (Level, Vec<Option<usize>>) {
     (now, number)
 }
 
-/// The lines of now in the order of the lines of the change view, so the
-/// page pairs each with the line of the data at the same place (14a). A
-/// removed line keeps its route of the change view: these views never
-/// draw it.
-fn in_order_of(all: &LevelPlaces, now: &[LinePlace]) -> Vec<LinePlace> {
+/// The lines in the order of the lines of the change view, so the page
+/// pairs each with the line of the data at the same place (14a). A line
+/// of now with an end that moves takes its route of the places of now;
+/// each other line keeps its route of the change view, which stays
+/// between the same boxes (a removed line: these views never draw it). So
+/// the snapshot holds only the routes that change (12g, D261).
+fn lines_of_now(all: &LevelPlaces, now: &LevelPlaces) -> Vec<LinePlace> {
+    let before: HashMap<&str, _> = all
+        .boxes
+        .iter()
+        .map(|item| (item.part.as_str(), item.y))
+        .collect();
+    let moved: HashSet<&str> = now
+        .boxes
+        .iter()
+        .filter(|item| before.get(item.part.as_str()) != Some(&item.y))
+        .map(|item| item.part.as_str())
+        .collect();
     let by_pair: HashMap<(&str, &str), &LinePlace> = now
+        .lines
         .iter()
         .map(|line| ((line.from.as_str(), line.to.as_str()), line))
         .collect();
     all.lines
         .iter()
         .map(|line| {
-            let pair = (line.from.as_str(), line.to.as_str());
-            match by_pair.get(&pair) {
-                Some(&found) if !line.removed => found.clone(),
+            let (from, to) = (line.from.as_str(), line.to.as_str());
+            let moves = moved.contains(from) || moved.contains(to);
+            match by_pair.get(&(from, to)) {
+                Some(&found) if !line.removed && moves => found.clone(),
                 _ => line.clone(),
             }
         })

@@ -121,3 +121,36 @@ test('in the change view the last path box has the sign of the mark of the open 
   await page.click('#views [data-view="structure"]');
   await expect(page.locator('#map .frame')).not.toHaveClass(/marked/);
 });
+
+// The structure view and the impact view draw the places of now (D271):
+// no room for the removed row between the frame and the outside row under
+// it. The change view keeps that room, with the removed crate in it.
+test('the outside row is as far under the frame as the path row is above it, except in the change view', async ({ page }) => {
+  const watched = await watch(page, pages().shop);
+  const measure = () => page.evaluate(() => {
+    const y = (node) => Number(/translate\(\S+ (\S+)\)/.exec(node.getAttribute('transform'))[1]);
+    const frame = document.querySelector('#map .frame');
+    const path = document.querySelector('#map .path-box');
+    const store = document.querySelector('#map .box[data-part="d1:shop-production"]');
+    const removed = document.querySelector('#map .box[data-part="crate:shop-legacy-export"]');
+    const top = Number(frame.getAttribute('y'));
+    return {
+      above: top - (y(path) + 34),
+      below: y(store) - (top + Number(frame.getAttribute('height'))),
+      removed: removed ? y(removed) : null,
+      store: y(store),
+    };
+  });
+  for (const view of ['structure', 'impact']) {
+    await open(page, pages().shop, `view=${view}&open=dir:crates`);
+    const places = await measure();
+    expect(places.removed).toBeNull();
+    expect(Math.abs(places.below - places.above)).toBeLessThan(0.2);
+  }
+  await open(page, pages().shop, 'view=change&open=dir:crates');
+  const change = await measure();
+  expect(change.removed).not.toBeNull();
+  expect(change.store).toBeGreaterThan(change.removed);
+  expect(Math.abs(change.below - change.above)).toBeLessThan(0.2);
+  expect(await watched.all()).toEqual([]);
+});

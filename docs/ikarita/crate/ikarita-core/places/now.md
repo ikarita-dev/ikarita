@@ -23,7 +23,8 @@ x-ikarita-format: "1"
 >
 > The places of now keep the rows, the order in each row and the width
 > W of the change view, so each box of now keeps its x (D38); only the
-> y of the rows, the frame and the routes of the lines of now change.
+> y of the rows, the frame and the routes of the lines of now to a box
+> that moves change.
 
 ## Entry points and pages
 
@@ -31,12 +32,12 @@ None.
 
 ## Uses
 
-- [module `ikarita-core::places::frame`](frame.md) · approximate · `use` line, path in the code · [`crates/core/src/places/now.rs:16`](../../../../../crates/core/src/places/now.rs#L16)
-- [module `ikarita-core::places::items`](items.md) · approximate · `use` line · [`crates/core/src/places/now.rs:14`](../../../../../crates/core/src/places/now.rs#L14)
-- [module `ikarita-core::places::layout`](layout.md) · approximate · `use` line, path in the code · [`crates/core/src/places/now.rs:16`](../../../../../crates/core/src/places/now.rs#L16)
-- [module `ikarita-core::places::output`](output.md) · approximate · `use` line, path in the code · [`crates/core/src/places/now.rs:16`](../../../../../crates/core/src/places/now.rs#L16)
-- [module `ikarita-core::places::routes`](routes.md) · approximate · `use` line, path in the code · [`crates/core/src/places/now.rs:16`](../../../../../crates/core/src/places/now.rs#L16)
-- [module `ikarita-core::places::rows`](rows.md) · approximate · `use` line · [`crates/core/src/places/now.rs:15`](../../../../../crates/core/src/places/now.rs#L15)
+- [module `ikarita-core::places::frame`](frame.md) · approximate · `use` line, path in the code · [`crates/core/src/places/now.rs:17`](../../../../../crates/core/src/places/now.rs#L17)
+- [module `ikarita-core::places::items`](items.md) · approximate · `use` line · [`crates/core/src/places/now.rs:15`](../../../../../crates/core/src/places/now.rs#L15)
+- [module `ikarita-core::places::layout`](layout.md) · approximate · `use` line, path in the code · [`crates/core/src/places/now.rs:17`](../../../../../crates/core/src/places/now.rs#L17)
+- [module `ikarita-core::places::output`](output.md) · approximate · `use` line, path in the code · [`crates/core/src/places/now.rs:17`](../../../../../crates/core/src/places/now.rs#L17)
+- [module `ikarita-core::places::routes`](routes.md) · approximate · `use` line, path in the code · [`crates/core/src/places/now.rs:17`](../../../../../crates/core/src/places/now.rs#L17)
+- [module `ikarita-core::places::rows`](rows.md) · approximate · `use` line · [`crates/core/src/places/now.rs:16`](../../../../../crates/core/src/places/now.rs#L16)
 
 Indirect: 4 more parts, through the parts above.
 

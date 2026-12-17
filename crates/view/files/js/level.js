@@ -64,9 +64,15 @@ function frameOf(places, all) {
   return { x: frame.x, y: frame.y, width: frame.width, height: all ? frame.height : frame.heightNow };
 }
 
-// The places that a view draws: the places of now, if any, outside the
-// change view (D271).
-const placesOf = (level, all) => (!all && level.places.now) || level.places;
+// Outside the change view, the places of now with their changes (D271).
+function placesOf({ places }, all) {
+  const now = !all && places.now;
+  return now ? {
+    ...places, ...now,
+    boxes: places.boxes.filter((b) => !b.changeOnly).map((b) => ({ ...b, y: now.y[b.part] ?? b.y })),
+    lines: places.lines.map((line, at) => ({ ...line, ...now.lines[at] })),
+  } : places;
+}
 
 // The size of the picture that a view fits (12b, "The fit"; D171): the
 // structure view and the impact view leave out the room at the right and
@@ -98,11 +104,6 @@ function placedText(place, cls, content) {
   return svgElement('foreignObject', { x: 0, y: 0, width: place.width, height: place.height }, text);
 }
 
-// The frame with its head, the boxes of the path joined by the grey line
-// "contains", from the places (20b). The last path box is the box of the
-// open part: a click selects it. Each other path box goes to its picture;
-// the path in the bar has the same actions for the keyboard and a screen
-// reader (D94).
 // The height of a path box (20b).
 const PATH_HEIGHT = 34;
 
@@ -112,6 +113,9 @@ function pathLabel(item, parts, repository) {
   return item.name === null ? repository : parts.get(item.name).label;
 }
 
+// The frame, its head and the path boxes joined by the line "contains"
+// (20b). The last path box selects the open part; each other goes to its
+// picture, as the path in the bar does (D94).
 function pathGroup(places, all, open, go, texts) {
   const frame = frameOf(places, all);
   const head = places.head;
@@ -145,13 +149,11 @@ function pathGroup(places, all, open, go, texts) {
   return svgElement('g', { class: 'path-row' }, nodes);
 }
 
-// Draws the level in the SVG. `view` gives: the level ({ places, data }),
-// the parts by name (with the removed parts), the levels by open part,
-// the relations of now, the view (`structure`, `change` or `impact`), the
-// inside counts of the folders, the action `open` and the action `go` of
-// a path box.
-// Only the change view shows a box with `changeOnly` and a line with
-// `removed` (12b, "The SVG").
+// Draws the level in the SVG. `view` gives: the level, the parts by name
+// (with the removed parts), the levels by open part, the relations of
+// now, the view, the inside counts of the folders, and the actions `open`
+// and `go`. Only the change view shows a box with `changeOnly` and a line
+// with `removed` (12b, "The SVG").
 function drawLevel(svg, view, entering) {
   const { level, parts, levels, relations } = view;
   const { data } = level;

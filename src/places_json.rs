@@ -4,9 +4,13 @@
 //! `expected/places.json` (03b); a snapshot holds it without the keys that
 //! the page never reads (14a, D162).
 
+mod now;
+
 use serde::{Serialize, Serializer};
 
-use ikarita_core::{BoxPlace, Decimal, FramePlace, HeadPlace, LevelPlaces, LinePlace, PathPlace};
+use ikarita_core::{
+    Arrow, BoxPlace, Decimal, FramePlace, HeadPlace, LevelPlaces, LinePlace, PathPlace,
+};
 use ikarita_model::StableName;
 
 /// The text of `expected/places.json` (03b): `{ "now": [...], "compared":
@@ -88,9 +92,10 @@ pub struct SnapshotPlaces<'a> {
     contains: Option<&'a str>,
     boxes: Vec<SnapshotBox<'a>>,
     lines: Vec<LineData<'a>>,
-    /// The places of now (D271), only when they are not these.
+    /// The places of now (D271) in their short form, only when they are
+    /// not these.
     #[serde(skip_serializing_if = "Option::is_none")]
-    now: Option<Box<SnapshotPlaces<'a>>>,
+    now: Option<now::SnapshotNow<'a>>,
 }
 
 impl<'a> SnapshotPlaces<'a> {
@@ -109,7 +114,7 @@ impl<'a> SnapshotPlaces<'a> {
             now: placed
                 .now
                 .as_deref()
-                .map(|now| Box::new(SnapshotPlaces::of(now))),
+                .map(|now| now::SnapshotNow::of(placed, now)),
         }
     }
 }
@@ -303,11 +308,17 @@ impl<'a> LineData<'a> {
             to: &line.to,
             removed: line.removed,
             path: &line.path,
-            arrow: ArrowData {
-                x: Number(line.arrow.x),
-                y: Number(line.arrow.y),
-                direction: line.arrow.direction.as_str(),
-            },
+            arrow: ArrowData::of(&line.arrow),
+        }
+    }
+}
+
+impl ArrowData {
+    fn of(arrow: &Arrow) -> Self {
+        ArrowData {
+            x: Number(arrow.x),
+            y: Number(arrow.y),
+            direction: arrow.direction.as_str(),
         }
     }
 }

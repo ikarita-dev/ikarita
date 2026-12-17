@@ -35,7 +35,7 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::places::now`](now.md) · approximate · `use` line, path in the code · [`crates/core/src/places/now.rs:16`](../../../../../crates/core/src/places/now.rs#L16)
+- [module `ikarita-core::places::now`](now.md) · approximate · `use` line, path in the code · [`crates/core/src/places/now.rs:17`](../../../../../crates/core/src/places/now.rs#L17)
 
 ## Neighbours
 

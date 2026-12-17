@@ -26,8 +26,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`src/places_json.rs:9`](../../../../src/places_json.rs#L9)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/places_json.rs:10`](../../../../src/places_json.rs#L10)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 1 relation of a part inside · [`src/places_json.rs:12`](../../../../src/places_json.rs#L12)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`src/places_json.rs:14`](../../../../src/places_json.rs#L14)
 
 ## Used by
 
@@ -49,3 +49,25 @@ flowchart TB
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
+
+## Inside
+
+This part has 1 part inside, 2 related parts outside and 2 relations.
+
+```mermaid
+flowchart TB
+  crate__ikarita_core("crate ikarita-core · library"):::outside
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  subgraph crate__ikarita__places_Ujson ["module places_json"]
+    crate__ikarita__places_Ujson__now["module now"]
+  end
+  crate__ikarita__places_Ujson__now -.-> crate__ikarita_core
+  crate__ikarita__places_Ujson__now -.-> crate__ikarita_model
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita::places_json::now`](places_json/now.md) · The places of now of a level in a snapshot (14a, "The levels"; 08a, "The places of now"; D271), in a short form: the page takes each value that it does not hold from the places of the change view. · uses 2, used by 0
