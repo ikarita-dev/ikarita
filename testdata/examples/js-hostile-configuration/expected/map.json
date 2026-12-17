@@ -1,0 +1,119 @@
+{
+  "format": 2,
+  "parts": [
+    {
+      "name": "js-app:good",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "library",
+      "label": "good",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "good/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "good/package.json",
+        "good/tsconfig.json"
+      ]
+    },
+    {
+      "name": "js-file:good/a.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "a.ts",
+      "parent": "js-app:good",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "good/a.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "good/a.ts"
+      ]
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "JavaScript and TypeScript files outside a package and a website",
+      "place": {
+        "path": "packages/bad/index.js",
+        "line": null
+      }
+    },
+    {
+      "text": "JavaScript and TypeScript files outside a package and a website",
+      "place": {
+        "path": "templates/new/index.js",
+        "line": null
+      }
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "configuration files of JavaScript that cannot be read",
+      "place": {
+        "path": "packages/bad/package.json",
+        "line": null
+      }
+    },
+    {
+      "text": "configuration files of JavaScript that cannot be read",
+      "place": {
+        "path": "packages/deep/package.json",
+        "line": null
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

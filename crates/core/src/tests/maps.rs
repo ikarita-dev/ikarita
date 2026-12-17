@@ -26,7 +26,7 @@ pub(crate) fn described(text: &str) -> Option<Description> {
             place: Place::line("src/lib.rs", 1),
             last_line: 1,
         }),
-        cargo_description: None,
+        manifest_description: None,
     })
 }
 
@@ -48,6 +48,8 @@ impl MapMaker {
                     text: "SQL tables".to_owned(),
                     place: None,
                 }],
+                left_out: Vec::new(),
+                not_read: Vec::new(),
             },
         }
     }

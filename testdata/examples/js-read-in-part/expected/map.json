@@ -1,0 +1,348 @@
+{
+  "format": 2,
+  "parts": [
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Node.js program",
+      "label": "shop",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "react"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "package.json"
+      ]
+    },
+    {
+      "name": "js-file:src/a.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "a.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/a.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/a.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/b.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "b.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/b.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/b.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/c.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "c.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/c.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/c.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/flow.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "flow.js",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/flow.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/flow.js"
+      ]
+    },
+    {
+      "name": "js-file:src/half.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "half.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/half.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/half.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/latin.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "latin.js",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/latin.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/latin.js"
+      ]
+    },
+    {
+      "name": "js-file:src/new.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "new.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/new.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/new.ts"
+      ]
+    },
+    {
+      "name": "js-folder:src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/a.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:src/flow.js",
+      "to": "js-file:src/a.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/flow.js",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/half.ts",
+      "to": "js-file:src/a.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/half.ts",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/new.ts",
+      "to": "js-file:src/a.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/new.ts",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/new.ts",
+      "to": "js-file:src/b.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/new.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/new.ts",
+      "to": "js-file:src/c.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/new.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "JavaScript and TypeScript files that the map reads only in part",
+      "place": {
+        "path": "src/half.ts",
+        "line": null
+      }
+    },
+    {
+      "text": "JavaScript and TypeScript files that the map reads only in part",
+      "place": {
+        "path": "src/new.ts",
+        "line": null
+      }
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "files too large or too deeply nested to read",
+      "place": {
+        "path": "src/latin.js",
+        "line": null
+      }
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

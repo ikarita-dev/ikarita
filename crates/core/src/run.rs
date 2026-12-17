@@ -67,6 +67,16 @@ pub fn run_readers(
             None => return Err(panicked(reader)),
         }
     }
+    // A reader can recognise a file and find nothing, for example the
+    // TypeScript and JavaScript reader in a repository whose only
+    // `package.json` holds a linter (19d, need 12; D236). A reader that
+    // gives an entry still makes a map, as before.
+    let nothing = all
+        .iter()
+        .all(|facts| facts.facts.parts.is_empty() && facts.facts.not_looked_for.is_empty());
+    if nothing {
+        return Err(CoreError::NothingToMap);
+    }
     Ok(all)
 }
 

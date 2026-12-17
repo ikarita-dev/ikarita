@@ -1,0 +1,7 @@
+{
+  "name": "word-library",
+  "main": "./src/index.ts",
+  "peerDependencies": {
+    "react": "1"
+  }
+}

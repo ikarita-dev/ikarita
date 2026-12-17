@@ -1,6 +1,8 @@
 //! The machine values, their order and the tree of roles (02a, 02b, 03a).
 
-use super::{FactKind, FactName, Form, Interface, Output, ReaderId, Role, StoreKind};
+use super::{
+    FactKind, FactName, Form, Interface, LeftOutReason, Output, ReaderId, Role, StoreKind,
+};
 
 fn texts<T: Copy>(all: &[T], text: fn(T) -> &'static str) -> Vec<&'static str> {
     all.iter().map(|value| text(*value)).collect()
@@ -19,7 +21,7 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
     );
     assert_eq!(
         texts(Output::ALL, Output::as_str),
-        ["library", "binary", "worker", "desktop-app"]
+        ["library", "binary", "worker", "desktop-app", "website"]
     );
     assert_eq!(
         texts(Interface::ALL, Interface::as_str),
@@ -33,6 +35,8 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "package-dependency",
             "import",
             "binding",
+            "served-folder",
+            "served-folder-above",
             "use-line",
             "path"
         ]
@@ -56,7 +60,24 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
     );
     assert_eq!(
         texts(ReaderId::ALL, ReaderId::as_str),
-        ["rust", "go", "wrangler"]
+        ["rust", "go", "wrangler", "js"]
+    );
+    assert_eq!(
+        texts(LeftOutReason::ALL, LeftOutReason::as_str),
+        [
+            "tests",
+            "benchmarks",
+            "examples",
+            "stories",
+            "scripts",
+            "helpers",
+            "configuration",
+            "generated",
+            "built",
+            "types",
+            "minified",
+            "third-party"
+        ]
     );
 }
 
@@ -129,7 +150,8 @@ fn a_manifest_an_import_and_a_binding_are_exact() {
             FactKind::GoImport,
             FactKind::PackageDependency,
             FactKind::Import,
-            FactKind::Binding
+            FactKind::Binding,
+            FactKind::ServedFolder
         ]
     );
 }

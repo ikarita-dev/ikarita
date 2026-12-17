@@ -66,6 +66,26 @@ fn a_rust_file_whose_child_passes_the_memory_limit_is_refused() {
 }
 
 #[test]
+fn a_javascript_file_whose_child_stops_is_refused_and_the_map_goes_on() {
+    let repo = TestRepo::new();
+    repo.write(
+        "package.json",
+        r#"{ "name": "shop", "dependencies": { "react": "1" } }"#,
+    );
+    repo.write("src/good.ts", "// Good.\n\nimport \"./bad\";\n");
+    repo.write("src/bad.ts", "// Bad.\n\nexport const b = 1;\n");
+    repo.commit_all();
+    let readme = map_with_test(&repo, r#"abort:"src/bad.ts""#);
+    assert_eq!(
+        entry_lines(&readme, REFUSED),
+        ["- [`src/bad.ts`](../../src/bad.ts)"],
+        "{readme}"
+    );
+    let good = repo.read("docs/ikarita/js-app/@root/src/good~2ets.md");
+    assert!(good.contains("Good."), "{good}");
+}
+
+#[test]
 fn a_go_file_whose_child_stops_is_refused_and_its_package_goes_on() {
     let repo = TestRepo::new();
     repo.write("go.mod", "module example.com/m\n\ngo 1.21\n");

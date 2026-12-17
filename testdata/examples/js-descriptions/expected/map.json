@@ -1,0 +1,314 @@
+{
+  "format": 2,
+  "parts": [
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Node.js program",
+      "label": "shop",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "react"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "package.json"
+      ]
+    },
+    {
+      "name": "js-file:src/a.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "a.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "Reads the cart.",
+        "docComment": {
+          "text": "Reads the cart.\nThen it stops.",
+          "place": {
+            "path": "src/a.ts",
+            "line": 1
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/a.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/a.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/b.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "b.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/b.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/b.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/c.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "c.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "Adds two numbers.",
+        "docComment": {
+          "text": "Adds two numbers.",
+          "place": {
+            "path": "src/c.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/c.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/c.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/d.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "d.tsx",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "The form of an order.",
+        "docComment": {
+          "text": "The form of an order.",
+          "place": {
+            "path": "src/d.tsx",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/d.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/d.tsx"
+      ]
+    },
+    {
+      "name": "js-file:src/e.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "e.js",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "Prints a list.",
+        "docComment": {
+          "text": "Prints a list.",
+          "place": {
+            "path": "src/e.js",
+            "line": 5
+          },
+          "lastLine": 5
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/e.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/e.js"
+      ]
+    },
+    {
+      "name": "js-file:src/f.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "f.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "Keeps the prices.",
+        "docComment": {
+          "text": "Keeps the prices.",
+          "place": {
+            "path": "src/f.ts",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/f.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/f.ts"
+      ]
+    },
+    {
+      "name": "js-folder:src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/a.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:src/a.ts",
+      "to": "js-file:src/b.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/a.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/e.js",
+      "to": "js-file:src/c.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/e.js",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

@@ -27,6 +27,10 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - the difference between a read and a write
 - which Rust code a cfg condition or a feature turns off
 
+## Languages that the map cannot read
+
+- Shell: 1 file
+
 ## Descriptions
 
 0 of 4 parts have no description in the code.

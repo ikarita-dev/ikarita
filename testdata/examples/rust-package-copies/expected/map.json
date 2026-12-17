@@ -22,7 +22,7 @@
           },
           "lastLine": 1
         },
-        "cargoDescription": {
+        "manifestDescription": {
           "text": "The shop app.",
           "place": {
             "path": "crates/shop-app/Cargo.toml",
@@ -106,5 +106,7 @@
       "text": "which Rust code a cfg condition or a feature turns off",
       "place": null
     }
-  ]
+  ],
+  "leftOut": [],
+  "notRead": []
 }

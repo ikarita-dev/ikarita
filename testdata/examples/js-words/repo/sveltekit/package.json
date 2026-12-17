@@ -1,0 +1,7 @@
+{
+  "name": "word-sveltekit",
+  "devDependencies": {
+    "@sveltejs/kit": "1",
+    "svelte": "1"
+  }
+}

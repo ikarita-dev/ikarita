@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Go reader: descriptions, relations and tags"
 description: "How the Go reader of ikarita v0 reads the package doc comments, gives the relations from Go imports, and gives the tags of a Go package."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T12:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the second of three files on the Go reader. It specifies the
@@ -57,7 +57,7 @@ itself, with these steps:
 The line `// Package sync copies …` stays as written: the description is
 the doc comment as the code writes it (D52). The core makes the text
 uniform and cuts the first sentence (see
-[The content of a part](/spec/02b-part-content.md)). `cargoDescription` is
+[The content of a part](/spec/02b-part-content.md)). `manifestDescription` is
 null for each Go part.
 
 The description of a Go module is the doc comment of its root package

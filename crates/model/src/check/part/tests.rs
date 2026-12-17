@@ -138,7 +138,7 @@ fn a_go_module_and_a_go_package_have_no_line() {
 }
 
 #[test]
-fn the_summary_is_the_cargo_description_when_there_is_one() {
+fn the_summary_is_the_manifest_description_when_there_is_one() {
     let found = problem(|map| {
         if let Some(description) = map.parts[STORE].description.as_mut() {
             description.summary = "Reads and writes orders.".to_owned();

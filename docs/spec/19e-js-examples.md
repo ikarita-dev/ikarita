@@ -4,16 +4,14 @@ title: "ikarita spec — the TypeScript and JavaScript reader: the example repos
 description: "The example repositories of the TypeScript and JavaScript reader, each with its files and the facts that its map must have."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:06:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the last of five files on the TypeScript and JavaScript
 reader. It gives the example repositories (D77), each with its files and
 its expected facts, in the form of
-[Example repositories](/spec/03b-example-repositories.md). The examples
-are in this file and not yet in `testdata/examples/`: the test harness runs
-each example there, and with no reader each one ends with `nothing-to-map`.
-The build step writes them.
+[Example repositories](/spec/03b-example-repositories.md). Each example
+is in `testdata/examples/`, with its expected files.
 
 **How to read an example.** The files are binding, each on its line; `·`
 separates the lines of one file. A file with no text is free, but made up,
@@ -314,7 +312,9 @@ and an `i.js`.
 ## js-words
 
 One package for each row of "The word" and for each pair of outputs of
-[19a](/spec/19a-js-reader.md), with one tag of the list in each.
+[19a](/spec/19a-js-reader.md), with one tag of the list in each. The
+package `plugin` names `next` only in `peerDependencies` and
+`devDependencies`, and is a `library` (D237).
 
 # With another reader
 
@@ -344,6 +344,9 @@ and `src/main.ts`; the crate is `two/crates/api`.
 
 - **Uses:** the crate → `js-app:two`, `served-folder-above`, approximate, so
   the line is dashed. No relation to `js-app:two/admin`.
+- **`bundle/`**: a Worker that makes its pages itself, with a package that
+  has `vite.config.ts` and no `index.html`. The package is a `Vite website`,
+  and the line goes to it (D238).
 - The same folder with a file `dist/index.html` in the tree would give
   `served-folder`, exact. A unit test of the join checks it.
 

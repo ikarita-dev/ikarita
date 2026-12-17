@@ -2,21 +2,21 @@
 //!
 //! It finds the Wrangler files itself (06a), parses each one into a tree
 //! of values with the line of each key (TOML with `toml_edit`, JSON and
-//! JSONC with a parser of its own), reads the entries of each kind, and
-//! gives one part for each data store with its facts and its shared names
-//! (06b). It runs no command and gives no relation.
+//! JSONC with the parser of the crate `jsonc`), reads the entries of each
+//! kind, and gives one part for each data store with its facts and its
+//! shared names (06b). It also gives each folder that a Worker serves
+//! (19d). It runs no command.
 
 #![forbid(unsafe_code)]
 
 mod entry;
 mod fields;
 mod files;
-mod json;
 mod kinds;
 mod parts;
+mod served;
 mod stores;
 mod toml;
-mod tree;
 
 pub use entry::not_looked_for_texts;
 
@@ -26,7 +26,7 @@ use ikarita_model::{
 
 use crate::entry::REPLACED;
 use crate::stores::WranglerFile;
-use crate::tree::Node;
+use ikarita_jsonc::Node;
 
 /// The largest Wrangler file that the reader reads, in bytes: 10 MB (06a).
 /// A real Wrangler file has a few KB.
@@ -66,6 +66,7 @@ fn read_files(
 ) -> Result<Facts, ReaderError> {
     let chosen = files::choose(files);
     let mut wrangler_files = Vec::with_capacity(chosen.files.len());
+    let mut served = Vec::new();
     let mut entries = Vec::new();
     let mut not_looked_for: Vec<NotLookedFor> = chosen
         .replaced
@@ -78,6 +79,7 @@ fn read_files(
     for (index, path) in chosen.files.iter().enumerate() {
         let top = parse_file(path, &bytes(path)?)?;
         let read = fields::fields(path, index, &top)?;
+        served.extend(served::served(path, &top)?);
         entries.extend(read.entries);
         not_looked_for.extend(read.not_looked_for);
         wrangler_files.push(WranglerFile {
@@ -92,6 +94,7 @@ fn read_files(
         uses: Vec::new(),
         not_owned: Vec::new(),
         not_looked_for,
+        served,
     };
     facts.sort();
     facts.check_unique_names()?;
@@ -124,7 +127,7 @@ fn parse_file(path: &str, bytes: &[u8]) -> Result<Node, ReaderError> {
     if path.ends_with(".toml") {
         toml::parse(text).map_err(|error| broken(error.line, "it is not valid TOML"))
     } else {
-        json::parse(text).map_err(|error| broken(error.line, "it is not valid JSON"))
+        ikarita_jsonc::parse(text).map_err(|error| broken(error.line, "it is not valid JSON"))
     }
 }
 

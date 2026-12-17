@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: the parts inside 
 description: "How the TypeScript and JavaScript reader makes the folder and file parts of an App, what it leaves out (tests, stories, configuration, scripts, build output, one-time helpers), and where a description comes from."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the second of five files on the TypeScript and JavaScript
@@ -37,6 +37,9 @@ Example: `web/src/pages/Home.tsx` in the App `js-app:web` gives
   is unique. A name can hold characters of a framework: `[slug]`,
   `(shop)`, `@modal`, a space. The stable name keeps them.
 - A folder with no kept code file in it, at any depth, is no part.
+- When the App folder also has a `Cargo.toml` or a `go.mod`, its folder
+  parts claim no `folder`. So the files that are no code stay with the
+  crate or the Go module (D234).
 - A folder of a nested App belongs to that App. The outer App has no box
   for it.
 - **Files that are not code** (CSS, JSON, pictures, component files) are
@@ -45,7 +48,9 @@ Example: `web/src/pages/Home.tsx` in the App `js-app:web` gives
 - **An HTML file is a page** of the deepest folder or App that contains it
   (D205), with the label = its path from the App folder and the pattern
   `html-page`. The files that the next section leaves out, and the files
-  in `template`, `templates` and `views`, are no pages.
+  in `docs`, `template`, `templates` and `views`, are no pages (D238: a
+  document of the project is no page of the App, as `docs/` is no website
+  in 19a).
 
 ## The index file
 
@@ -176,7 +181,8 @@ for each App and each reason the number of files:
 `examples`, `stories`, `scripts`, `helpers`, `configuration`, `generated`,
 `built`, `types`, `minified` and `third-party`. The page writes for
 example: `Not on the map: 50 tests, 26 scripts, 4 helpers, 4 configuration
-files.` A file of no App is not counted, so a Rust repository with a linter
+files.` The line is on the card of the App, and on its page in the
+committed map (D232). A file of no App is not counted, so a Rust repository with a linter
 in JavaScript gets no such line.
 
 # Descriptions

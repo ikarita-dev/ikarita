@@ -10,7 +10,7 @@ fn read_toml(text: &str) -> Result<FileFields, ReaderError> {
 }
 
 fn read_json(text: &str) -> Result<FileFields, ReaderError> {
-    fields(PATH, 0, &crate::json::parse(text).expect("valid JSON"))
+    fields(PATH, 0, &ikarita_jsonc::parse(text).expect("valid JSON"))
 }
 
 fn broken(line: Option<u32>, message: &str) -> Result<FileFields, ReaderError> {

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T19:38:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -63,7 +63,9 @@ responsibility (D152):
 | `ikarita-model` | `crates/model` | The one definition of the name; the map data and its JSON form (`02a`–`02d`); the types of the reader boundary: `Reader`, `Tree`, `Facts`, `ReaderError`, `CommandRunner` (`03a`) | none |
 | `ikarita-reader-rust` | `crates/reader-rust` | The Rust reader and its six patterns (`04a`–`04d`) | model |
 | `ikarita-reader-go` | `crates/reader-go` | The Go reader and its three patterns (`05a`–`05c`) | model |
-| `ikarita-reader-wrangler` | `crates/reader-wrangler` | The Wrangler reader (`06a`, `06b`) | model |
+| `ikarita-jsonc` | `crates/jsonc` | The parser of JSON and JSONC with the line of each key, and its tree of values (`06a`, "The parse"); a second user: the TypeScript and JavaScript reader (`19a`) | none |
+| `ikarita-reader-wrangler` | `crates/reader-wrangler` | The Wrangler reader (`06a`, `06b`) | model, jsonc |
+| `ikarita-reader-js` | `crates/reader-js` | The TypeScript and JavaScript reader (`19a`–`19d`) | model, jsonc |
 | `ikarita-core` | `crates/core` | From the facts to the map data, the join, the levels, the change and the impact (`07a`–`07f`); the reference walk of `07d`, only for the tests; the places (`08a`, `08b`); the bytes of each page of the committed map (`09a`–`09c`). It reads the files of a tree. It writes no file and runs no program. It has no `serde`: the JSON of the change data is made in `ikarita`, and the JSON of `expected/impact.json` in the test harness. | model |
 | `ikarita-exec` | `crates/exec` | The only code that starts an outside program: the `CommandRunner` of `cargo` and `go` (`03e`), `git`, and the program that opens the browser; the time limits of `10a` | model |
 | `ikarita-git` | `crates/git` | Each call of `git`, as a typed function (list the files, the export of a tree of `13a`, the hooks folder, `log`, `rev-list`, `add`, the replacement of a commit of D120). The tool reads git only with the `git` command. | exec |
@@ -122,7 +124,7 @@ ikarita/
     share.rs  share/    the tests of the share service against wrangler dev
     browser/            the tests of the page and of the shared page
   crates/
-    model/  reader-rust/  reader-go/  reader-wrangler/
+    model/  jsonc/  reader-rust/  reader-go/  reader-wrangler/  reader-js/
     core/  exec/  git/
     share/
       testdata/lock-vector.json  the test vector of the lock (14d)

@@ -38,16 +38,16 @@ fn the_place_and_the_last_line_stay_as_the_reader_gave_them() {
 }
 
 #[test]
-fn the_summary_is_the_cargo_description_first() {
+fn the_summary_is_the_manifest_description_first() {
     let mut crate_part = part("crate:a", &CRATE, "Cargo.toml");
     crate_part.doc_comment = Some(text("The doc. More.", "src/lib.rs", 1, 1));
-    crate_part.cargo_description = Some(text("From Cargo  ", "Cargo.toml", 4, 4));
+    crate_part.manifest_description = Some(text("From Cargo  ", "Cargo.toml", 4, 4));
     assert_eq!(
         description(&crate_part),
         Some(Description {
             summary: "From Cargo".to_owned(),
             doc_comment: Some(text("The doc. More.", "src/lib.rs", 1, 1)),
-            cargo_description: Some(text("From Cargo", "Cargo.toml", 4, 4)),
+            manifest_description: Some(text("From Cargo", "Cargo.toml", 4, 4)),
         })
     );
 }
@@ -61,7 +61,7 @@ fn else_the_summary_is_the_first_sentence_of_the_doc_comment() {
         Some(Description {
             summary: "The b module.".to_owned(),
             doc_comment: Some(text("# B\n\nThe b module. It works.", "src/b.rs", 1, 4)),
-            cargo_description: None,
+            manifest_description: None,
         })
     );
 }
@@ -71,13 +71,13 @@ fn a_doc_comment_with_no_paragraph_text_is_null() {
     let mut module = part("module:a::b", &MODULE, "src/b.rs");
     module.doc_comment = Some(text("```\ncode\n```", "src/b.rs", 1, 3));
     assert_eq!(description(&module), None);
-    module.cargo_description = None;
+    module.manifest_description = None;
     module.doc_comment = Some(text("  \n", "src/b.rs", 1, 1));
     assert_eq!(description(&module), None);
 
     let mut crate_part = part("crate:a", &CRATE, "Cargo.toml");
     crate_part.doc_comment = Some(text("```\ncode\n```", "src/lib.rs", 1, 3));
-    crate_part.cargo_description = Some(text("Cargo text", "Cargo.toml", 4, 4));
+    crate_part.manifest_description = Some(text("Cargo text", "Cargo.toml", 4, 4));
     let made = description(&crate_part).expect("a description");
     assert_eq!(made.doc_comment, None);
     assert_eq!(made.summary, "Cargo text");

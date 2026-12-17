@@ -230,7 +230,7 @@ fn the_go_mod_with_the_highest_version() {
         })
         .collect();
     let map: Map = serde_json::from_str(&format!(
-        r#"{{"format":2,"parts":[{}],"relations":[],"notLookedFor":[]}}"#,
+        r#"{{"format":2,"parts":[{}],"relations":[],"notLookedFor":[],"leftOut":[],"notRead":[]}}"#,
         parts.join(",")
     ))
     .expect("a map");

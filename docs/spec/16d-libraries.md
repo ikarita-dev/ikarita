@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the libraries"
 description: "Specifies the libraries of the tool and of the share service, the licences that deny.toml allows, the content of deny.toml, and the rule for a new library."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the fourth of four files on the repository of ikarita. It
@@ -73,8 +73,8 @@ licence of the version in `Cargo.lock` counts.
 | --- | --- | --- | --- |
 | `serde`, `serde_json` | model, readers, ikarita, service | the JSON of `cargo`, `go`, the map data, the cache, the record, the messages of the parse child (`03e`; the Rust reader turns on the feature `unbounded_depth` of `serde_json`, because the guard bounds the depth) | `MIT OR Apache-2.0` |
 | `syn`, `proc-macro2` | reader-rust | Rust files | `MIT OR Apache-2.0` |
-| `toml_edit` | reader-rust, reader-wrangler | TOML with the line of each key | `MIT OR Apache-2.0` |
-| `tree-sitter` 0.26 (with `tree-sitter-language` 0.1.7), `tree-sitter-go` 0.25 | reader-go | Go files; 0.27 of `tree-sitter` and 0.1.8 of `tree-sitter-language` need Rust 1.90, and the minimum is 1.89 (`16a`) | `MIT` |
+| `toml_edit` | reader-rust, reader-wrangler, reader-js | TOML with the line of each key | `MIT OR Apache-2.0` |
+| `tree-sitter` 0.26 (with `tree-sitter-language` 0.1.7), `tree-sitter-go` 0.25 | reader-go, reader-js | Go files; 0.27 of `tree-sitter` and 0.1.8 of `tree-sitter-language` need Rust 1.90, and the minimum is 1.89 (`16a`) | `MIT` |
 | `tree-sitter-typescript` 0.23.2, `tree-sitter-javascript` 0.25.0 (from `0.1.0-alpha.5`) | reader-js | TypeScript, TSX and JavaScript files; both need only `tree-sitter-language` 0.1; about 3.3 MB more in the binary (`19a`, D229) | `MIT` |
 | `sha2` | core, share, view, service | the hash of a file, a page name, the delete token, the hashes of the content policy of the local page (`12g`) | `MIT OR Apache-2.0` |
 | `flate2` 1.1 (back end `miniz_oxide`) | share (`lock`) | raw DEFLATE | `MIT OR Apache-2.0` |

@@ -266,13 +266,6 @@
       "text": "other Wrangler bindings",
       "place": {
         "path": "wrangler.toml",
-        "line": 26
-      }
-    },
-    {
-      "text": "other Wrangler bindings",
-      "place": {
-        "path": "wrangler.toml",
         "line": 27
       }
     },
@@ -365,13 +358,6 @@
       "place": {
         "path": "wrangler.toml",
         "line": 59
-      }
-    },
-    {
-      "text": "other Wrangler bindings",
-      "place": {
-        "path": "wrangler.toml",
-        "line": 60
       }
     },
     {
@@ -480,5 +466,7 @@
         "line": 49
       }
     }
-  ]
+  ],
+  "leftOut": [],
+  "notRead": []
 }

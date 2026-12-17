@@ -57,6 +57,7 @@ fn valid() -> Vec<ReaderFacts> {
             text: "files with a syntax error".to_owned(),
             place: Some(Place::file("src/a.rs")),
         }],
+        served: Vec::new(),
     };
     let go = Facts {
         parts: vec![part("go-module:.", &GO_MODULE, "go.mod"), package],
@@ -254,7 +255,7 @@ fn a_path_that_is_not_in_the_list_of_files() {
         (
             RUST,
             Box::new(|f| {
-                f.parts[0].cargo_description = Some(Text {
+                f.parts[0].manifest_description = Some(Text {
                     text: "A.".into(),
                     place: Place::line("none/Cargo.toml", 1),
                     last_line: 1,

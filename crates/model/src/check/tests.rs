@@ -185,18 +185,18 @@ fn text_of(map: &mut Map) -> &mut Text {
 }
 
 #[test]
-fn only_an_app_has_a_cargo_description_and_a_data_store_has_none() {
+fn only_an_app_has_a_manifest_description_and_a_data_store_has_none() {
     problem(|map| {
         let text = text_of(map).clone();
         if let Some(description) = map.parts[ORDERS].description.as_mut() {
-            description.cargo_description = Some(text);
+            description.manifest_description = Some(text);
         }
     });
     problem(|map| {
         map.parts[D1].description = Some(Description {
             summary: "A store.".to_owned(),
             doc_comment: Some(text_of(map).clone()),
-            cargo_description: None,
+            manifest_description: None,
         });
     });
 }
@@ -305,5 +305,7 @@ fn go_map() -> Map {
         parts: vec![module, package],
         relations: Vec::new(),
         not_looked_for: example::map().not_looked_for,
+        left_out: Vec::new(),
+        not_read: Vec::new(),
     }
 }

@@ -1,9 +1,11 @@
 [workspace]
 members = [
     "crates/model",
+    "crates/jsonc",
     "crates/reader-rust",
     "crates/reader-go",
     "crates/reader-wrangler",
+    "crates/reader-js",
     "crates/core",
     "crates/exec",
     "crates/git",
@@ -15,9 +17,11 @@ members = [
 default-members = [
     ".",
     "crates/model",
+    "crates/jsonc",
     "crates/reader-rust",
     "crates/reader-go",
     "crates/reader-wrangler",
+    "crates/reader-js",
     "crates/core",
     "crates/exec",
     "crates/git",
@@ -51,6 +55,7 @@ ikarita-model = { path = "crates/model", version = "=0.1.0-alpha.4" }
 ikarita-reader-rust = { path = "crates/reader-rust", version = "=0.1.0-alpha.4" }
 ikarita-reader-go = { path = "crates/reader-go", version = "=0.1.0-alpha.4" }
 ikarita-reader-wrangler = { path = "crates/reader-wrangler", version = "=0.1.0-alpha.4" }
+ikarita-reader-js = { path = "crates/reader-js", version = "=0.1.0-alpha.4" }
 ikarita-core = { path = "crates/core", version = "=0.1.0-alpha.4" }
 ikarita-exec = { path = "crates/exec", version = "=0.1.0-alpha.4" }
 ikarita-git = { path = "crates/git", version = "=0.1.0-alpha.4" }
@@ -112,4 +117,15 @@ opt-level = 3
 opt-level = 3
 
 [profile.dev.package.ikarita-reader-go]
+opt-level = 3
+
+# The TypeScript and JavaScript reader parses with tree-sitter too (19a):
+# the same reason.
+[profile.dev.package.tree-sitter-javascript]
+opt-level = 3
+
+[profile.dev.package.tree-sitter-typescript]
+opt-level = 3
+
+[profile.dev.package.ikarita-reader-js]
 opt-level = 3

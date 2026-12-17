@@ -4,11 +4,12 @@
 
 use ikarita_model::Reader;
 
-/// Each reader of the tool, in reader order: `rust`, `go`, `wrangler`.
+/// Each reader of the tool, in reader order: `rust`, `go`, `wrangler`, `js`.
 pub fn readers() -> Vec<Box<dyn Reader>> {
     vec![
         Box::new(ikarita_reader_rust::RustReader),
         Box::new(ikarita_reader_go::GoReader),
         Box::new(ikarita_reader_wrangler::WranglerReader),
+        Box::new(ikarita_reader_js::JsReader),
     ]
 }

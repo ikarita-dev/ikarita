@@ -9,6 +9,32 @@ const OUTPUT_WORDS = {
   'desktop-app': 'desktop app',
 };
 
+// The reasons of the files of an App that are not on the map (19b, D203):
+// the word for one file and for more.
+const LEFT_OUT_WORDS = {
+  tests: ['test', 'tests'],
+  benchmarks: ['benchmark', 'benchmarks'],
+  examples: ['example', 'examples'],
+  stories: ['story', 'stories'],
+  scripts: ['script', 'scripts'],
+  helpers: ['helper', 'helpers'],
+  configuration: ['configuration file', 'configuration files'],
+  generated: ['generated file', 'generated files'],
+  built: ['built file', 'built files'],
+  types: ['file of types', 'files of types'],
+  minified: ['minified file', 'minified files'],
+  'third-party': ['third-party file', 'third-party files'],
+};
+
+// The quiet line of an App (D203): `Not on the map: 50 tests, 4 helpers.`
+function leftOutLine(items) {
+  const words = items.map((item) => {
+    const [one, many] = LEFT_OUT_WORDS[item.reason] || [item.reason, item.reason];
+    return plural(item.files, one, many);
+  });
+  return words.length > 0 ? `Not on the map: ${words.join(', ')}.` : null;
+}
+
 // The interface types of the entry points, in the order of their badges.
 const INTERFACE_BADGES = [
   ['rest', 'REST'],
@@ -74,8 +100,10 @@ function storeFacts(part) {
 function foundWords(line, direct) {
   const words = [];
   for (const item of direct ? direct.found : []) {
-    const word = item.fact === 'binding'
-      ? (item.name === null ? 'binding' : `binding \`${item.name}\``)
+    // A binding and a served folder name their item (19d: "serves `web/dist`").
+    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves' }[item.fact];
+    const word = named
+      ? (item.name === null ? named : `${named} \`${item.name}\``)
       : FOUND_WORDS[item.fact] || item.fact;
     if (!words.includes(word)) words.push(word);
   }

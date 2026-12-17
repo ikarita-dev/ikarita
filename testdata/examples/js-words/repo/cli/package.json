@@ -1,0 +1,10 @@
+{
+  "name": "word-cli",
+  "bin": {
+    "shop": "./bin.js"
+  },
+  "main": "./src/index.ts",
+  "dependencies": {
+    "commander": "1"
+  }
+}

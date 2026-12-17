@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -77,11 +77,11 @@ The description of a part is its doc comment in the code (D52). No text
 from a language model goes into the map data (D54).
 
 ```text
-Description { summary, docComment: Text | null, cargoDescription: Text | null }
+Description { summary, docComment: Text | null, manifestDescription: Text | null }
 Text        { text, place, lastLine }
 ```
 
-| Kind | `docComment` | `cargoDescription` |
+| Kind | `docComment` | `manifestDescription` |
 | --- | --- | --- |
 | module | the inner doc comment (`//!`) at the top of its file, or inside its braces for a module written inside a file; when it has none, the outer doc comment (`///`) on its `mod` item | null |
 | crate | the doc comment at the top of the root file of its main target | the `description` in `Cargo.toml` |
@@ -93,7 +93,7 @@ Text        { text, place, lastLine }
   makes the text the same way for each reader: it changes each CR LF and
   each CR to LF, removes the spaces and tabs at the end of each line, and
   removes the empty lines at the start and at the end. An empty result is null.
-- `summary` is the text on the box. It is the `cargoDescription` text when
+- `summary` is the text on the box. It is the `manifestDescription` text when
   that is not null. Else it is the first sentence of the `docComment` text
   (D117). The card shows both texts (D117).
 - `place` is the first line of the doc comment that gives text (not a
@@ -180,6 +180,8 @@ v0 has one relation: A uses B (D45). It comes only from these facts:
 | `package-dependency` | a dependency of a manifest on a package of the repository, for a later reader (D217) | app → app | yes |
 | `import` | an import that names a part of the repository, for a later reader (D217) | code part → code part | yes |
 | `binding` | a binding name written as text in the code | code part → data store | yes |
+| `served-folder` | a folder that a Wrangler file serves ([19d](/spec/19d-served-website.md)) | code part → app or folder | yes |
+| `served-folder-above` | the same, when another website can also build the folder (D225) | code part → app | no |
 | `use-line` | a `use` line in Rust code | module or crate → module or crate | no |
 | `path` | a path in Rust code, outside a `use` line | module or crate → module or crate | no |
 
@@ -210,8 +212,9 @@ Found    { fact, place, name }
   `found` lists each fact that gives the pair. `exact` is true when at
   least one fact in `found` is exact (D48).
 - `name` is the binding name that the code writes, for the fact
-  `binding` (for example `DB`); it is null for each other fact. The views
-  write it: "binding `DB`".
+  `binding` (for example `DB`), and the folder as the Wrangler file writes
+  it for `served-folder` and `served-folder-above`; it is null for each
+  other fact. The views write it: "binding `DB`", "serves `web/dist`".
 - `found` has at most one item for each triple (fact, file, name): the
   place with the lowest line. The items are in this order: by fact in the
   order of the table above, then by path, then by line (null first), then

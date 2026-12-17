@@ -1,0 +1,6 @@
+{
+  "name": "word-astro",
+  "dependencies": {
+    "lit": "1"
+  }
+}

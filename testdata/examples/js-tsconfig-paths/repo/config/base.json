@@ -1,0 +1,1 @@
+{ "compilerOptions": { "paths": { "@/*": ["../src/*"], "@/ui/*": ["../none/*", "../src/ui-kit/*"], "money": ["../src/money.ts"] } } }

@@ -3,11 +3,11 @@ type: Ticket
 title: "The TypeScript and JavaScript reader"
 description: "Builds the reader of TypeScript and JavaScript for 0.1.0-alpha.5: packages and plain websites as Apps, folders and files inside, the imports between them, and the line from a Worker to the website that it serves."
 x-wayfinder-type: task
-x-wayfinder-status: open
+x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["22"]
 x-ikarita-milestone: "0.1.0-alpha.5"
 tags: [ikarita, build, alpha-5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:06:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 ## Question
@@ -76,6 +76,28 @@ The line of step 23 in `16c`.
 ## Expected files
 
 Each expected file of the examples of `19e`.
+
+## Answer
+
+Built on `feat/js-reader`, slices 1 to 7. The choices of the build are D230
+to D239. Need 13 of `19d` (a click that goes through a folder with only one
+folder) is not built: it comes with the folder map (D210).
+
+**Measures** on 2026-12-17, macOS 27.2 (Apple silicon), release builds. Time
+is the whole command `ikarita map`, the upper median of 6 runs.
+
+| Measure | Result |
+| --- | --- |
+| 1 000 files of 5 KB, 5 imports each | 1.04 s |
+| 1 000 files of 1 KB, 5 imports each | 0.48 s |
+| 4 000 files of 2 KB, 5 imports each | 2.11 s |
+| The largest process for the 1 000 files of 5 KB | 37 MB |
+| The largest process for a hostile file just under the limit of tokens (`a<` on each line) | 492 MB, in the parse child |
+| The level of 150 files, from the click to the next frame (Chromium; Firefox; WebKit) | median 7.5 ms; 29 ms; 16 ms |
+| The binary, before and after | 10 477 504 and 14 530 896 bytes |
+
+The release build has no LTO and no `strip`. So the binary grows by 4.05 MB,
+not by the 3.3 MB of `19a`.
 
 ## Related
 

@@ -1,0 +1,101 @@
+//! What the TypeScript and JavaScript reader did not look for (19a, "The
+//! entries of what the map did not look for"; D46): the texts, and the
+//! entries of the imports that give no relation.
+
+use std::collections::BTreeMap;
+
+use ikarita_model::{NotLookedFor, Place};
+
+use crate::resolve::Target;
+
+pub(crate) const NOT_HELD: &str = "imports of a file that the repository does not hold";
+pub(crate) const LEFT_OUT: &str = "imports of a file that the map leaves out";
+pub(crate) const UNDECLARED: &str = "imports of a name that no package.json declares";
+pub(crate) const TWIN: &str = "imports of a package name that two packages of the repository have";
+pub(crate) const LEAVES: &str = "imports that leave the repository";
+pub(crate) const DYNAMIC: &str = "imports whose module is not a fixed text";
+pub(crate) const LOADS: &str = "files that JavaScript loads with new URL or import.meta.glob";
+pub(crate) const COMPONENTS: &str = "imports in Vue, Svelte and Astro files";
+pub(crate) const LOOSE: &str = "JavaScript and TypeScript files outside a package and a website";
+pub(crate) const PARTIAL: &str = "JavaScript and TypeScript files that the map reads only in part";
+pub(crate) const OVER_IMPORTS: &str =
+    "JavaScript and TypeScript files with imports over the limit of the map";
+pub(crate) const UNREADABLE: &str = "configuration files of JavaScript that cannot be read";
+pub(crate) const OVER_FILES: &str = "code files over the limit of the map";
+pub(crate) const REFUSED: &str = "files too large or too deeply nested to read";
+
+/// Each fixed text of `notLookedFor` that the reader gives (09c): a test
+/// checks that each one is safe as markdown.
+#[must_use]
+pub fn not_looked_for_texts() -> Vec<String> {
+    [
+        NOT_HELD,
+        LEFT_OUT,
+        UNDECLARED,
+        TWIN,
+        LEAVES,
+        DYNAMIC,
+        LOADS,
+        COMPONENTS,
+        LOOSE,
+        PARTIAL,
+        OVER_IMPORTS,
+        UNREADABLE,
+        OVER_FILES,
+        REFUSED,
+    ]
+    .map(str::to_owned)
+    .to_vec()
+}
+
+/// The entries of the imports of the kept files: one for each import,
+/// but one for each undeclared name, at its first place.
+#[derive(Default)]
+pub(crate) struct ImportEntries {
+    pub list: Vec<NotLookedFor>,
+    undeclared: BTreeMap<String, Place>,
+}
+
+impl ImportEntries {
+    /// The entry of one import, when its target gives one. `left_out` is
+    /// true for a code file that the map leaves out and that is not a file
+    /// of types only.
+    pub(crate) fn add(&mut self, target: &Target, place: Place, left_out: bool) {
+        let text = match target {
+            Target::File(_) if left_out => LEFT_OUT,
+            Target::NotHeld => NOT_HELD,
+            Target::Leaves => LEAVES,
+            Target::Twin => TWIN,
+            Target::Undeclared(name) => {
+                let first = self
+                    .undeclared
+                    .entry(name.clone())
+                    .or_insert_with(|| place.clone());
+                if place < *first {
+                    *first = place;
+                }
+                return;
+            }
+            _ => return,
+        };
+        self.list.push(entry(text, Some(place)));
+    }
+
+    /// The entries, with one for each undeclared name.
+    pub(crate) fn finish(mut self) -> Vec<NotLookedFor> {
+        self.list.extend(
+            self.undeclared
+                .into_values()
+                .map(|place| entry(UNDECLARED, Some(place))),
+        );
+        self.list
+    }
+}
+
+/// One entry.
+pub(crate) fn entry(text: &str, place: Option<Place>) -> NotLookedFor {
+    NotLookedFor {
+        text: text.to_owned(),
+        place,
+    }
+}

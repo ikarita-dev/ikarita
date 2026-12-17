@@ -1,0 +1,353 @@
+{
+  "format": 2,
+  "parts": [
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Node.js program",
+      "label": "shop",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "react"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "package.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "name": "js-file:scripts/plan.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "plan.ts",
+      "parent": "js-folder:scripts",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "scripts/plan.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "scripts/plan.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/build/plan.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "plan.ts",
+      "parent": "js-folder:src/build",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/build/plan.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/build/plan.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/main.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "main.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/main.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/main.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/routes.gen.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "routes.gen.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/routes.gen.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/routes.gen.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/scripts/menu.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "menu.ts",
+      "parent": "js-folder:src/scripts",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/scripts/menu.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/scripts/menu.ts"
+      ]
+    },
+    {
+      "name": "js-folder:scripts",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "scripts",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "scripts/plan.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/build/plan.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src/build",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "build",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/build/plan.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src/scripts",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "scripts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/scripts/menu.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:src/main.ts",
+      "to": "js-file:scripts/plan.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/main.ts",
+      "to": "js-file:src/routes.gen.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.ts",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "imports of a file that the map leaves out",
+      "place": {
+        "path": "src/main.ts",
+        "line": 3
+      }
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:.",
+      "reason": "tests",
+      "files": 3
+    },
+    {
+      "app": "js-app:.",
+      "reason": "stories",
+      "files": 1
+    },
+    {
+      "app": "js-app:.",
+      "reason": "scripts",
+      "files": 2
+    },
+    {
+      "app": "js-app:.",
+      "reason": "configuration",
+      "files": 1
+    },
+    {
+      "app": "js-app:.",
+      "reason": "generated",
+      "files": 1
+    },
+    {
+      "app": "js-app:.",
+      "reason": "built",
+      "files": 2
+    },
+    {
+      "app": "js-app:.",
+      "reason": "types",
+      "files": 1
+    },
+    {
+      "app": "js-app:.",
+      "reason": "minified",
+      "files": 2
+    },
+    {
+      "app": "js-app:.",
+      "reason": "third-party",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

@@ -17,13 +17,13 @@ use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span, Text};
 use crate::parse::ParseServer;
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
-use crate::values::{FactKind, Form, Output, ReaderId, Role, SharedNameType};
+use crate::values::{FactKind, Form, LeftOutReason, Output, ReaderId, Role, SharedNameType};
 
 /// A reader: the code that reads one type of thing in a repository and
 /// gives facts to the core (03a, D74, D76). The core runs the readers at
 /// the same time, each on its own thread.
 pub trait Reader: Send + Sync {
-    /// The identifier of the reader: `rust`, `go` or `wrangler`.
+    /// The identifier of the reader: `rust`, `go`, `wrangler` or `js`.
     fn id(&self) -> ReaderId;
 
     /// Each kind of the parts that the reader gives, with its role, its form
@@ -66,6 +66,25 @@ pub struct Facts {
     /// the reader knows (02b).
     pub not_owned: Vec<String>,
     pub not_looked_for: Vec<NotLookedFor>,
+    /// The folders that a Worker serves (19d): the core joins each one to
+    /// the parts of their paths.
+    pub served: Vec<ServedFact>,
+}
+
+/// One fact `served-folder` (19d): a "uses" with two paths in place of
+/// stable names, because the reader does not know the parts of the other
+/// readers. The core finds the parts (07e).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct ServedFact {
+    /// The `main` of the Worker: a file of the repository, in the tree or
+    /// not (a file that a build writes).
+    pub from_path: String,
+    /// The served folder.
+    pub to_path: String,
+    /// The key of the folder in the Wrangler file.
+    pub place: Place,
+    /// The folder as the file writes it.
+    pub name: String,
 }
 
 /// One part as a reader gives it. Each field that `Part` also has has its
@@ -84,7 +103,7 @@ pub struct PartFact {
     /// The raw text, without the comment markers; the core makes it
     /// uniform and cuts the first sentence.
     pub doc_comment: Option<Text>,
-    pub cargo_description: Option<Text>,
+    pub manifest_description: Option<Text>,
     pub facts: Vec<Fact>,
     pub tags: Vec<String>,
     pub entry_points: Vec<EntryPoint>,
@@ -100,6 +119,9 @@ pub struct PartFact {
     /// folder (03a).
     pub folder_is_declared: bool,
     pub shared_names: Vec<PartSharedName>,
+    /// For an App: the number of its files that the map leaves out, for
+    /// each reason (19b, D203).
+    pub left_out: Vec<(LeftOutReason, u32)>,
 }
 
 /// One fact "uses" (02b, 03a). The core merges the facts into relations.
@@ -154,7 +176,7 @@ impl PartFact {
             parent: None,
             outputs: Vec::new(),
             doc_comment: None,
-            cargo_description: None,
+            manifest_description: None,
             facts: Vec::new(),
             tags: Vec::new(),
             entry_points: Vec::new(),
@@ -165,6 +187,7 @@ impl PartFact {
             folder: None,
             folder_is_declared: false,
             shared_names: Vec::new(),
+            left_out: Vec::new(),
         }
     }
 
@@ -178,6 +201,7 @@ impl PartFact {
         sort_unique(&mut self.pages);
         sort_unique(&mut self.own_files);
         sort_unique(&mut self.shared_names);
+        sort_unique(&mut self.left_out);
     }
 }
 
@@ -200,6 +224,7 @@ impl Facts {
         sort_unique(&mut self.uses);
         sort_unique(&mut self.not_owned);
         sort_unique(&mut self.not_looked_for);
+        sort_unique(&mut self.served);
     }
 
     /// Checks that each stable name is unique (02d).

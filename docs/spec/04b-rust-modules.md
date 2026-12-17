@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: modules, descriptions and files"
 description: "How the Rust reader of ikarita v0 finds the module tree of each crate, makes the module parts, reads the descriptions of crates and modules, and gives the files of each part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T10:01:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the second of four files on the Rust reader. It specifies the
@@ -419,7 +419,7 @@ on its `mod` item. Else no description.
 - the **root doc comment**: the inner doc attributes at the top of the
   root file of its main target.
 
-The reader gives them in `cargoDescription` and `docComment`. The box
+The reader gives them in `manifestDescription` and `docComment`. The box
 shows the Cargo description, or the first sentence of the root doc comment
 when there is no Cargo description. The card shows both (D117). The core
 cuts the first sentence (see

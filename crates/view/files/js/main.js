@@ -95,6 +95,7 @@ function startMap(data) {
     parts, removed, levels, change, links, relations: data.now.relations, compared: data.compared,
     ages: new Map(data.ages.map((age) => [age.part, age])),
     limits: limitsOf(data.now.notLookedFor, parts),
+    leftOut: (data.now.leftOut || []).reduce((all, item) => all.set(item.app, [...(all.get(item.app) || []), item]), new Map()),
     // A related part in the card: its box in the view, else the part (12e).
     go: (name) => (boxesOf(svg, name).length > 0 ? select(name) : showPart(name)),
     open: openLevel,
@@ -120,7 +121,7 @@ function startMap(data) {
     if (state.sel !== null && boxesOf(svg, state.sel).length === 0) state.sel = null;
     if (state.view === 'change') paintChange(svg, changeMarks(change, level, parts, levels), frameOf(level.places, true));
     showTitle(byId('title'), data, level);
-    showFacts(byId('facts'), level, parts, legendButton);
+    showFacts(byId('facts'), level, parts, legendButton, data.now.notRead || []);
     showLegendFor();
     const picture = pictureOf(level.places, state.view === 'change');
     camera.setPicture(picture.width, picture.height);

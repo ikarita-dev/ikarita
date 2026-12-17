@@ -257,8 +257,8 @@ jobs:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         run: |
           set -euo pipefail
-          for crate in ikarita-model ikarita-reader-rust ikarita-reader-go \
-            ikarita-reader-wrangler ikarita-core ikarita-exec ikarita-git \
+          for crate in ikarita-model ikarita-jsonc ikarita-reader-rust ikarita-reader-go \
+            ikarita-reader-wrangler ikarita-reader-js ikarita-core ikarita-exec ikarita-git \
             ikarita-view ikarita-share ikarita; do
             # The path of a name of 4 or more characters in the sparse index.
             entry="https://index.crates.io/${crate:0:2}/${crate:2:2}/$crate"

@@ -56,7 +56,7 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
         "'The open part: a frame around its parts, with its box at the top-left corner. Its related parts outside are outside the frame.'",
         "'A related part that is outside the open part.'",
         "'An exact relation: \"A uses B\". The arrow is at the part that is used.'",
-        "'An approximate relation, from a parse of a `use` line or a path in Rust code.'",
+        "'An approximate relation: the map found it by a name, and it can be wrong.'",
         "'~ changed, or a part inside it changed'",
         "'! may be affected: it directly uses a changed part, or it is a data store that a changed part uses'",
         "'The part changed, and its description did not.'",

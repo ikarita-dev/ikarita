@@ -18,14 +18,14 @@ mod stack;
 mod values;
 
 pub use boundary::{
-    Facts, PartFact, PartSharedName, Reader, SharedName, Tree, UsesFact, UsesTarget,
+    Facts, PartFact, PartSharedName, Reader, ServedFact, SharedName, Tree, UsesFact, UsesTarget,
 };
 pub use check::MapProblem;
 pub use json::ReadError;
 pub use kind::{Kind, PartKind};
 pub use map::{
-    Description, EntryPoint, FORMAT, Fact, Found, Map, NotLookedFor, Page, Part, Place, Relation,
-    Span, Text,
+    Description, EntryPoint, FORMAT, Fact, Found, LeftOut, Map, NotLookedFor, NotRead, Page, Part,
+    Place, Relation, Span, Text,
 };
 pub use name::NAME;
 pub use parse::{
@@ -37,7 +37,8 @@ pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
 pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};
 pub use stack::on_large_stack;
 pub use values::{
-    FactKind, FactName, Form, Interface, Output, Program, ReaderId, Role, SharedNameType, StoreKind,
+    FactKind, FactName, Form, Interface, LeftOutReason, Output, Program, ReaderId, Role,
+    SharedNameType, StoreKind,
 };
 
 #[cfg(test)]

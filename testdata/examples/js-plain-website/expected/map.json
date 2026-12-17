@@ -1,0 +1,219 @@
+{
+  "format": 2,
+  "parts": [
+    {
+      "name": "js-app:site",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "website",
+      "label": "site",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "about/index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "site/about/index.html",
+            "line": null
+          }
+        },
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "site/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "site/index.html",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "site/about/index.html",
+        "site/index.html"
+      ]
+    },
+    {
+      "name": "js-file:site/js/menu.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "menu.js",
+      "parent": "js-folder:site/js",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "site/js/menu.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "site/js/menu.js"
+      ]
+    },
+    {
+      "name": "js-file:site/js/open.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "open.js",
+      "parent": "js-folder:site/js",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "site/js/open.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "site/js/open.js"
+      ]
+    },
+    {
+      "name": "js-file:site/scripts/theme.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "theme.js",
+      "parent": "js-folder:site/scripts",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "site/scripts/theme.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "site/scripts/theme.js"
+      ]
+    },
+    {
+      "name": "js-folder:site/js",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "js",
+      "parent": "js-app:site",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "site/js/menu.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:site/scripts",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "scripts",
+      "parent": "js-app:site",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "site/scripts/theme.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:site/js/menu.js",
+      "to": "js-file:site/js/open.js",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "site/js/menu.js",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "JavaScript and TypeScript files outside a package and a website",
+      "place": {
+        "path": "one.js",
+        "line": null
+      }
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

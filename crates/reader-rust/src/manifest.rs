@@ -27,7 +27,7 @@ enum Found {
 /// The Cargo description as a text with its place. `read` gives the text
 /// of a file of the tree. When the line of the key cannot be found, the
 /// place is the `Cargo.toml` with no line.
-pub(crate) fn cargo_description(
+pub(crate) fn manifest_description(
     description: &str,
     manifest: &str,
     workspace_manifest: &str,

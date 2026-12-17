@@ -1,0 +1,52 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- JavaScript and TypeScript files outside a package and a website
+  - [`packages/bad/index.js`](../../packages/bad/index.js)
+  - [`templates/new/index.js`](../../templates/new/index.js)
+- SQL tables
+- UTCP entry points
+- calls over the network
+- calls through a trait
+- configuration files of JavaScript that cannot be read
+  - [`packages/bad/package.json`](../../packages/bad/package.json)
+  - [`packages/deep/package.json`](../../packages/deep/package.json)
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+2 of 2 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+- [library `good`](js-app/good.md) · [`good/package.json`](../../good/package.json)
+- [TypeScript file `good/a.ts`](js-app/good/a~2ets.md) · [`good/a.ts`](../../good/a.ts)
+
+## Level 1
+
+Level 1 has 1 part and 0 relations.
+
+```mermaid
+flowchart TB
+  js_app__good("library good · library")
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [library `good`](js-app/good.md) · library · No description in the code. · uses 0, used by 0

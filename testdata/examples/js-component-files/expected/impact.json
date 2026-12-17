@@ -1,0 +1,32 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:lib",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:lib",
+    "selected": [
+      {
+        "part": "js-app:lib",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:lib/a.ts",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

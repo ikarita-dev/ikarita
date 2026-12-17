@@ -10,7 +10,7 @@ use std::fmt;
 use crate::map::{FORMAT, Map, Part, Place, Relation};
 use crate::path::is_relative_path;
 use crate::stable_name::StableName;
-use crate::values::FactKind;
+use crate::values::{FactKind, Role};
 
 /// The first rule of the model that the map data breaks.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -112,6 +112,40 @@ impl Map {
                 check_place(place, &entry.text)?;
             }
         }
+        ensure!(
+            strictly_sorted(&self.left_out),
+            "leftOut is not sorted with no duplicate"
+        );
+        let mut reasons = HashSet::new();
+        for item in &self.left_out {
+            let app = parts
+                .get(&item.app)
+                .is_some_and(|part| part.role == Role::App);
+            ensure!(app, "leftOut names {}, which is not an app", item.app);
+            ensure!(item.files > 0, "leftOut of {} has no file", item.app);
+            ensure!(
+                reasons.insert((&item.app, item.reason)),
+                "leftOut has two items of {} with one reason",
+                item.app
+            );
+        }
+        ensure!(
+            strictly_sorted(&self.not_read),
+            "notRead is not sorted with no duplicate"
+        );
+        let mut languages = HashSet::new();
+        for item in &self.not_read {
+            ensure!(
+                !item.language.is_empty(),
+                "an item of notRead has no language"
+            );
+            ensure!(item.files > 0, "notRead of {} has no file", item.language);
+            ensure!(
+                languages.insert(&item.language),
+                "notRead has two items of {}",
+                item.language
+            );
+        }
         Ok(())
     }
 }
@@ -168,10 +202,10 @@ fn check_relation(
         );
         check_place(&found.place, from.as_str())?;
         let named = found.name.as_ref().is_some_and(|name| !name.is_empty());
-        let binding = found.fact == FactKind::Binding;
+        let binding = found.fact == FactKind::Binding || found.fact.is_served();
         ensure!(
             named == binding && (binding || found.name.is_none()),
-            "the relation {from} -> {to}: only the fact binding has a name"
+            "the relation {from} -> {to}: only the facts binding, served-folder and served-folder-above have a name"
         );
     }
     Ok(())

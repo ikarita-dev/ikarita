@@ -1,0 +1,27 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:good",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:good",
+    "selected": [
+      {
+        "part": "js-app:good",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:good/a.ts",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

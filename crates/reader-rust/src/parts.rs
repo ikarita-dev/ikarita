@@ -10,7 +10,7 @@ use crate::code::OVER_PATHS;
 use crate::crates::Crate;
 use crate::docs::inner_description;
 use crate::kinds::CRATE;
-use crate::manifest::cargo_description;
+use crate::manifest::manifest_description;
 use crate::merge::{TargetModules, folder_of, module_parts};
 use crate::module_ids::ModuleIds;
 use crate::source::Sources;
@@ -153,8 +153,8 @@ fn crate_part(
     } else {
         format!("{}/Cargo.toml", item.workspace_root)
     };
-    part.cargo_description = item.description.as_deref().map(|description| {
-        cargo_description(description, &item.manifest, &workspace_manifest, files.read)
+    part.manifest_description = item.description.as_deref().map(|description| {
+        manifest_description(description, &item.manifest, &workspace_manifest, files.read)
     });
     Ok(part)
 }

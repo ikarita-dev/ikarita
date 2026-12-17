@@ -1,0 +1,346 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "js-app:packages/a",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-app:packages/a",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/a",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-app:packages/a",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/x",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:packages/y",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "js-app:packages/a",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src",
+            "to": "js-app:packages/a",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/a",
+        "boxes": [
+          {
+            "part": "js-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src",
+            "to": "js-app:packages/a",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [
+          {
+            "part": "js-app:packages/a",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src",
+            "to": "js-app:packages/a",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:packages/a",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "js-folder:packages/a/lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-folder:packages/a/lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/a",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-folder:packages/a/lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:packages/a/lib",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-folder:packages/a/lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:packages/x",
+    "selected": [
+      {
+        "part": "js-app:packages/x",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:packages/x/i.js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:packages/y",
+    "selected": [
+      {
+        "part": "js-app:packages/y",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:packages/y/i.js",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:packages/a/lib",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "js-file:packages/a/lib/main.js",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:packages/a/lib/more.js",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-file:packages/a/lib/main.js",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:.",
+            "to": "js-file:packages/a/lib/more.js",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:packages/a/lib/main.js",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-file:packages/a/lib/main.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:packages/a/lib/more.js",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-file:packages/a/lib/more.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:packages/a/lib",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-file:packages/a/lib/main.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:.",
+            "to": "js-file:packages/a/lib/more.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src",
+    "selected": [
+      {
+        "part": "js-app:packages/a",
+        "boxes": [
+          {
+            "part": "js-file:src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-app:packages/a",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/db.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-file:src/db.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/main.ts",
+        "boxes": [
+          {
+            "part": "js-app:packages/a",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:src/db.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-app:packages/a",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-file:src/db.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [
+          {
+            "part": "js-app:packages/a",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-app:packages/a",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

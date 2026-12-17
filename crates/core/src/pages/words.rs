@@ -2,7 +2,7 @@
 //! title of a part, and its summary (09a, "The description in the
 //! header").
 
-use ikarita_model::{FactKind, FactName, Interface, Output, Part, Role};
+use ikarita_model::{FactKind, FactName, Interface, LeftOut, LeftOutReason, Output, Part, Role};
 
 use super::text::{code_span, one_line};
 
@@ -16,7 +16,38 @@ const fn output_word(output: Output) -> &'static str {
         Output::Binary => "binary",
         Output::Worker => "Worker",
         Output::DesktopApp => "desktop app",
+        Output::Website => "website",
     }
+}
+
+/// The quiet line of an App (19b, D203): `Not on the map: 50 tests, 4
+/// helpers, 4 configuration files.`; `None` with no left-out file.
+pub(crate) fn left_out_line(items: &[&LeftOut]) -> Option<String> {
+    if items.is_empty() {
+        return None;
+    }
+    let words: Vec<String> = items
+        .iter()
+        .map(|item| {
+            let (one, more) = match item.reason {
+                LeftOutReason::Tests => ("test", "tests"),
+                LeftOutReason::Benchmarks => ("benchmark", "benchmarks"),
+                LeftOutReason::Examples => ("example", "examples"),
+                LeftOutReason::Stories => ("story", "stories"),
+                LeftOutReason::Scripts => ("script", "scripts"),
+                LeftOutReason::Helpers => ("helper", "helpers"),
+                LeftOutReason::Configuration => ("configuration file", "configuration files"),
+                LeftOutReason::Generated => ("generated file", "generated files"),
+                LeftOutReason::Built => ("built file", "built files"),
+                LeftOutReason::Types => ("file of types", "files of types"),
+                LeftOutReason::Minified => ("minified file", "minified files"),
+                LeftOutReason::ThirdParty => ("third-party file", "third-party files"),
+            };
+            let word = if item.files == 1 { one } else { more };
+            format!("{} {word}", item.files)
+        })
+        .collect();
+    Some(format!("Not on the map: {}.", words.join(", ")))
 }
 
 /// The words of the outputs of a part, joined with `, `, in the order of
@@ -51,6 +82,11 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
         FactKind::Binding => match name {
             Some(name) => format!("binding {}", code_span(name)),
             None => "binding".to_owned(),
+        },
+        // A Worker serves a website (19d): "serves `web/dist`".
+        FactKind::ServedFolder | FactKind::ServedFolderAbove => match name {
+            Some(name) => format!("serves {}", code_span(name)),
+            None => "serves".to_owned(),
         },
     }
 }

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: from the facts to the map data"
 description: "Specifies how the core runs the readers and makes the map data from their facts: the run, the check, the join by a shared name, the merge of the relations, the descriptions, the files and their hashes, what the map did not look for, the final sort, and what the core adds around the map data."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file specifies how the core makes the map data from the facts of the
@@ -31,13 +31,14 @@ tree. Each step uses only the result of the steps before it.
    [Freshness: the hooks](/spec/11a-freshness-hooks.md) and
    [The change view: the compared point](/spec/13a-compared-point.md).
 2. The core calls `recognises` of each reader, in reader order (`rust`,
-   `go`, `wrangler`), with the list of files.
-3. When no reader recognises a file, the tool stops and writes no map
-   (D59). The error is `NothingToMap`. It has no field.
+   `go`, `wrangler`, `js`), with the list of files.
+3. When no reader recognises a file, or when no reader that ran gives a
+   part or an entry (a repository whose only `package.json` holds a
+   linter, D236), the tool stops and writes no map (D59). The error is `NothingToMap`. It has no field.
    [The commands: output and messages](/spec/10d-commands-output.md) gives its message: it must say
-   that the tool found no `Cargo.toml`, no `go.mod` and no Wrangler file
-   outside the skipped folders, and that ikarita maps Rust and Go
-   repositories. In a hook, it is one line and the commit passes (D73).
+   that the tool found no `Cargo.toml`, no `go.mod`, no Wrangler file and
+   no TypeScript or JavaScript app outside the skipped folders, and that
+   ikarita maps Rust, Go, TypeScript and JavaScript. In a hook, it is one line and the commit passes (D73).
 4. The core calls `read` of each reader that recognises files. The readers
    run at the same time, each on its own thread, with the same tree and the
    same `CommandRunner`. The core waits until each of them has finished.
@@ -77,13 +78,16 @@ After the join, each `UsesFact` has `from`, `to`, `fact` and `place`.
 3. **found.** For each triple (`fact`, `place.path`, binding name) of the
    facts of the relation, `found` holds one item `{ fact, place, name }`:
    the place with the lowest line (a null line is lower than each
-   number). `name` is the binding name for the fact `binding`, else null.
+   number). `name` is the binding name for the fact `binding`, the
+   folder as the Wrangler file writes it for `served-folder` and
+   `served-folder-above`, else null.
    The items are sorted by fact in the order `cargo-dependency`,
-   `go-import`, `package-dependency`, `import`, `binding`, `use-line`, `path`; then by path in byte order;
+   `go-import`, `package-dependency`, `import`, `binding`,
+   `served-folder`, `served-folder-above`, `use-line`, `path`; then by path in byte order;
    then by line, null first; then by name, null first.
 4. **exact.** `exact` is true when at least one item of `found` has the
-   fact `cargo-dependency`, `go-import`, `package-dependency`, `import` or
-   `binding` (D48). Else it is
+   fact `cargo-dependency`, `go-import`, `package-dependency`, `import`,
+   `binding` or `served-folder` (D48). Else it is
    false.
 5. **Order.** The relations are sorted by `from`, then by `to`, in byte
    order.
@@ -91,7 +95,7 @@ After the join, each `UsesFact` has `from`, `to`, `fact` and `place`.
 # The descriptions
 
 For each code part, the core makes `description` from `docComment` and
-`cargoDescription` of its `PartFact`, with the rules of
+`manifestDescription` of its `PartFact`, with the rules of
 [The content of a part](/spec/02b-part-content.md) ("Descriptions" and
 "The first sentence"), in this order:
 
@@ -100,7 +104,7 @@ For each code part, the core makes `description` from `docComment` and
 2. Cut the first sentence of the `docComment` text. When the cut finds no
    paragraph text, `docComment` becomes null.
 3. When both texts are null, `description` is null.
-4. Else `summary` is the `cargoDescription` text when it is not null, and
+4. Else `summary` is the `manifestDescription` text when it is not null, and
    else the first sentence of the `docComment` text (D117). The `place` of
    each `Text` stays as the reader gave it.
 

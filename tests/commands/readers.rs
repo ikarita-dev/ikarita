@@ -94,7 +94,7 @@ fn nothing_to_map() {
         &repo,
         &[],
         "nothing-to-map",
-        "found no Cargo.toml, go.mod or Wrangler file in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with \".\"). ikarita v0 maps Rust and Go code.",
+        "found no Cargo.toml, go.mod or Wrangler file and no TypeScript or JavaScript app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with \".\"). ikarita v0 maps Rust, Go, TypeScript and JavaScript code.",
     );
 }
 
@@ -162,4 +162,61 @@ fn a_go_file_that_cannot_be_read() {
         );
     }
     fs::set_permissions(&path, fs::Permissions::from_mode(0o644)).expect("a mode");
+}
+
+/// 19e, "Checks with no example": the TypeScript and JavaScript reader
+/// runs no program and no code of the repository. The PATH has only `git`:
+/// no `node`, `npm` or `npx`; a `next.config.js` and an `.npmrc` would
+/// write a file if a program ran them.
+#[test]
+fn the_javascript_reader_runs_no_program_and_no_code() {
+    let repo = TestRepo::new();
+    repo.write(
+        "package.json",
+        r#"{ "name": "shop", "dependencies": { "next": "16" }, "scripts": { "prepare": "node -e \"require('fs').writeFileSync('ran.txt', 'x')\"" } }"#,
+    );
+    repo.write(
+        "next.config.js",
+        "require('fs').writeFileSync('ran.txt', 'x');\nmodule.exports = {};\n",
+    );
+    repo.write(".npmrc", "onload-script=./next.config.js\n");
+    repo.write(
+        "app/page.tsx",
+        "export default function Page() { return null; }\n",
+    );
+    repo.commit_all();
+    let path = only_git(&repo);
+    let ran = repo.run_with(&["map"], &[("PATH", &path)]);
+    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+    assert!(!repo.folder().join("ran.txt").exists());
+    assert!(repo.read("docs/ikarita/README.md").contains("js-app"));
+}
+
+/// 19e, "Checks with no example": 1 000 files with 5 imports each, in less
+/// than 5 seconds for the whole command `map`.
+#[test]
+fn a_thousand_javascript_files_have_their_map_in_5_seconds() {
+    let repo = TestRepo::new();
+    repo.write(
+        "package.json",
+        r#"{ "name": "large", "dependencies": { "react": "19" } }"#,
+    );
+    for n in 0..1_000 {
+        let imports: String = (1..=5)
+            .map(|k| {
+                let to = (n + k * k) % 1_000;
+                format!("import {{ f{to} }} from \"../d{}/f{to}\";\n", to % 20)
+            })
+            .collect();
+        repo.write(
+            &format!("src/d{}/f{n}.ts", n % 20),
+            &format!("// File {n}.\n\n{imports}export const f{n} = 1;\n"),
+        );
+    }
+    repo.commit_all();
+    let start = std::time::Instant::now();
+    let ran = repo.run(&["map", "--json", "--dry-run"]);
+    let time = start.elapsed();
+    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+    assert!(time.as_secs() < 5, "the map took {time:?}");
 }

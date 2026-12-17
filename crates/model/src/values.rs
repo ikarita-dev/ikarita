@@ -114,6 +114,27 @@ machine_values! {
         Binary = "binary",
         Worker = "worker",
         DesktopApp = "desktop-app",
+        /// A website: pages that a browser shows (19a).
+        Website = "website",
+    }
+}
+
+machine_values! {
+    /// Why a file of an App is not on the map (19b, D203): the reasons of
+    /// the quiet line, in its order.
+    LeftOutReason {
+        Tests = "tests",
+        Benchmarks = "benchmarks",
+        Examples = "examples",
+        Stories = "stories",
+        Scripts = "scripts",
+        Helpers = "helpers",
+        Configuration = "configuration",
+        Generated = "generated",
+        Built = "built",
+        Types = "types",
+        Minified = "minified",
+        ThirdParty = "third-party",
     }
 }
 
@@ -155,6 +176,11 @@ machine_values! {
         PackageDependency = "package-dependency",
         Import = "import",
         Binding = "binding",
+        /// A Worker serves a website (19d): exact.
+        ServedFolder = "served-folder",
+        /// A Worker serves a folder that another website can also build
+        /// (19d, D225): approximate. Only the core gives it, in the join.
+        ServedFolderAbove = "served-folder-above",
         UseLine = "use-line",
         Path = "path",
     }
@@ -166,6 +192,7 @@ machine_values! {
         Rust = "rust",
         Go = "go",
         Wrangler = "wrangler",
+        Js = "js",
     }
 }
 
@@ -217,7 +244,15 @@ impl FactKind {
                 | FactKind::PackageDependency
                 | FactKind::Import
                 | FactKind::Binding
+                | FactKind::ServedFolder
         )
+    }
+
+    /// True when the fact says that a Worker serves a folder (19d): its
+    /// `found` has the folder as its name.
+    #[must_use]
+    pub const fn is_served(self) -> bool {
+        matches!(self, FactKind::ServedFolder | FactKind::ServedFolderAbove)
     }
 
     /// True when the fact is a dependency in a manifest: the code of the

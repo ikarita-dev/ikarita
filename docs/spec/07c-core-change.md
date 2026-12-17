@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the change"
 description: "Specifies what the core calculates for the change view: the change of each part, of each relation and of each line, the mark \"may be affected\", the mark \"description not updated\", the counts of a level, the data that the page gets, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:02:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file specifies what the core calculates for the change view: the
@@ -75,7 +75,7 @@ between its item in before and its item in now:
      value), in order).
 2. **Its own fields** in the map data: `parent`, `label`, `outputs`,
    `tags`, `facts`, the texts of `description` (`docComment.text` and
-   `cargoDescription.text`), the entry points (each `interface`, `label`
+   `manifestDescription.text`), the entry points (each `interface`, `label`
    and `pattern`) and the pages (each `label` and `pattern`).
 
 These fields come from the files of the part, so a change of one of them
@@ -207,7 +207,7 @@ A part has the mark "description not updated" when all of these are true
 1. its `change` is `changed` (not `new`, not `removed`, and not only
    `changedInside`);
 2. its description is not null in before and not null in now;
-3. the text of `docComment` and the text of `cargoDescription` are each
+3. the text of `docComment` and the text of `manifestDescription` are each
    equal in the two maps (a null text is equal only to a null text).
 
 A data store never has the mark: its description is always null (D52). A

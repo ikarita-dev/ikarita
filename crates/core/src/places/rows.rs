@@ -93,10 +93,28 @@ pub(super) fn rows_of_now(level: &Level) -> Vec<Row> {
     rows
 }
 
-/// A group cut into rows of at most 6 boxes; no empty row.
+/// The most boxes of a row of a group (08a, step 3): 6; for a group of
+/// more than 40 boxes, the square root of its number, rounded up, so that
+/// a folder of 150 files fills the window and is not one tall column
+/// (D239). Each group of today's maps has 40 boxes or fewer.
+fn row_limit(group: usize) -> usize {
+    if group <= LARGE_GROUP {
+        return ROW_LIMIT;
+    }
+    let mut side = ROW_LIMIT;
+    while side * side < group {
+        side += 1;
+    }
+    side
+}
+
+/// The size of a group from which its rows are wider than 6 boxes.
+const LARGE_GROUP: usize = 40;
+
+/// A group cut into rows of at most `row_limit` boxes; no empty row.
 fn cut(kind: RowKind, group: &[usize]) -> Vec<Row> {
     group
-        .chunks(ROW_LIMIT)
+        .chunks(row_limit(group.len()))
         .map(|boxes| Row {
             kind,
             boxes: boxes.to_vec(),
@@ -154,4 +172,18 @@ pub(super) fn add_change_only(level: &Level, rows: &mut Vec<Row>) -> Vec<usize> 
     (0..rows.len())
         .filter(|&row| rows[row].boxes.iter().all(|&at| !level.items[at].now))
         .collect()
+}
+
+#[cfg(test)]
+mod limit_tests {
+    use super::row_limit;
+
+    #[test]
+    fn a_group_of_more_than_40_boxes_has_wider_rows() {
+        assert_eq!(row_limit(1), 6);
+        assert_eq!(row_limit(40), 6);
+        assert_eq!(row_limit(41), 7);
+        assert_eq!(row_limit(79), 9);
+        assert_eq!(row_limit(150), 13);
+    }
 }

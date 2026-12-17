@@ -121,7 +121,7 @@ fn texts(description: Option<&Description>) -> (Option<&str>, Option<&str>) {
                 .as_ref()
                 .map(|text| text.text.as_str()),
             description
-                .cargo_description
+                .manifest_description
                 .as_ref()
                 .map(|text| text.text.as_str()),
         )

@@ -55,9 +55,16 @@ fn expected_change(name: &str) -> Value {
     let mut parts = each(&mut change["removedParts"]);
     for part in &mut parts {
         remove(part, &["kind", "span", "files"]);
-        for text in ["docComment", "cargoDescription"] {
+        for text in ["docComment", "manifestDescription"] {
             if part["description"][text].is_object() {
+                let file = part["description"][text]["place"]["path"]
+                    .as_str()
+                    .and_then(|path| path.rsplit('/').next())
+                    .map(str::to_owned);
                 remove(&mut part["description"][text], &["place", "lastLine"]);
+                if let (Some(file), "manifestDescription") = (file, text) {
+                    part["description"][text]["file"] = Value::from(file);
+                }
             }
         }
         for key in ["entryPoints", "pages"] {

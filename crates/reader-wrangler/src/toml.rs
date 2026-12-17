@@ -7,7 +7,7 @@ use std::ops::Range;
 
 use toml_edit::{Document, InlineTable, Item, Key, Table};
 
-use crate::tree::{Lines, Member, Node, ParseError, Value};
+use ikarita_jsonc::{Lines, Member, Node, ParseError, Value};
 
 /// The tree of a TOML text. Its top is always a table.
 pub(crate) fn parse(text: &str) -> Result<Node, ParseError> {

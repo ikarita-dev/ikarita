@@ -23,6 +23,8 @@ fn map_with_text(text: &str) -> Map {
             text: text.to_owned(),
             place: None,
         }],
+        left_out: Vec::new(),
+        not_read: Vec::new(),
     }
 }
 
@@ -51,7 +53,7 @@ fn the_example_of_02e_is_read_back_and_written_again() {
 
 #[test]
 fn the_form_of_02c() {
-    let expected = "{\n  \"format\": 2,\n  \"parts\": [],\n  \"relations\": [],\n  \"notLookedFor\": [\n    {\n      \"text\": \"SQL tables\",\n      \"place\": null\n    }\n  ]\n}\n";
+    let expected = "{\n  \"format\": 2,\n  \"parts\": [],\n  \"relations\": [],\n  \"notLookedFor\": [\n    {\n      \"text\": \"SQL tables\",\n      \"place\": null\n    }\n  ],\n  \"leftOut\": [],\n  \"notRead\": []\n}\n";
     assert_eq!(map_with_text("SQL tables").to_json(), expected);
 }
 

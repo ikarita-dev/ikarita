@@ -48,10 +48,20 @@ fn only_a_reader_that_recognises_files_is_read() {
     assert_eq!((rust.reads(), go.reads()), (1, 0));
 }
 
+/// 19d, need 12: a reader that recognises a file and gives no part and no
+/// entry, as the TypeScript and JavaScript reader with only a linter.
+#[test]
+fn readers_with_no_part_and_no_entry_are_nothing_to_map() {
+    let js = StandIn::new(ReaderId::Js, true, Ok(Facts::default()));
+    let readers: [&dyn Reader; 1] = [&js];
+    let result = run_readers(&tree(&["package.json"]), &readers, &NoCommands);
+    assert!(matches!(result, Err(CoreError::NothingToMap)));
+}
+
 #[test]
 fn the_facts_are_in_reader_order_whatever_the_order_of_the_list() {
     let wrangler = StandIn::new(ReaderId::Wrangler, true, Ok(Facts::default()));
-    let rust = StandIn::new(ReaderId::Rust, true, Ok(Facts::default()));
+    let rust = StandIn::new(ReaderId::Rust, true, Ok(facts_with("crate:a", &CRATE)));
     let go = StandIn::new(ReaderId::Go, true, Ok(Facts::default()));
     let readers: [&dyn Reader; 3] = [&wrangler, &go, &rust];
     let result = run_readers(&tree(&["Cargo.toml"]), &readers, &NoCommands).expect("facts");
@@ -185,7 +195,7 @@ impl Reader for Waits {
         let kind = match self.id {
             ReaderId::Rust => &CRATE,
             ReaderId::Go => &GO_MODULE,
-            ReaderId::Wrangler => &D1,
+            ReaderId::Wrangler | ReaderId::Js => &D1,
         };
         Ok(facts_with(&format!("{}:x", kind.value), kind))
     }

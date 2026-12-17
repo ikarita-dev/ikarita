@@ -1,0 +1,64 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- JavaScript and TypeScript files outside a package and a website
+  - [`packages/testkit/index.js`](../../packages/testkit/index.js)
+- SQL tables
+- UTCP entry points
+- calls over the network
+- calls through a trait
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+9 of 9 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+- [Next.js app `apps/web`](js-app/apps-web.md) · [`apps/web/package.json`](../../apps/web/package.json)
+- [library `packages/money`](js-app/packages-money.md) · [`packages/money/package.json`](../../packages/money/package.json)
+- [Node.js program `tools/report`](js-app/tools-report.md) · [`tools/report/package.json`](../../tools/report/package.json)
+- [TypeScript file `apps/web/app/page.tsx`](js-app/apps-web/app/page~2etsx.md) · [`apps/web/app/page.tsx`](../../apps/web/app/page.tsx)
+- [TypeScript file `packages/money/src/index.ts`](js-app/packages-money/src/index~2ets.md) · [`packages/money/src/index.ts`](../../packages/money/src/index.ts)
+- [TypeScript file `packages/money/src/types.ts`](js-app/packages-money/src/types~2ets.md) · [`packages/money/src/types.ts`](../../packages/money/src/types.ts)
+- [JavaScript file `tools/report/main.mjs`](js-app/tools-report/main~2emjs.md) · [`tools/report/main.mjs`](../../tools/report/main.mjs)
+- [folder `apps/web/app`](js-app/apps-web/app.md) · [`apps/web/app/page.tsx`](../../apps/web/app/page.tsx)
+- [folder `packages/money/src`](js-app/packages-money/src.md) · [`packages/money/src/index.ts`](../../packages/money/src/index.ts)
+
+## Level 1
+
+Level 1 has 3 parts and 2 relations.
+
+```mermaid
+flowchart TB
+  js_app__apps_web("Next.js app apps/web · website")
+  js_app__packages_money("library packages/money · library")
+  js_app__tools_report("Node.js program tools/report · binary")
+  js_app__apps_web --> js_app__packages_money
+  js_app__tools_report --> js_app__packages_money
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [Next.js app `apps/web`](js-app/apps-web.md) · website · No description in the code. · uses 1, used by 0
+- [Node.js program `tools/report`](js-app/tools-report.md) · binary · No description in the code. · uses 1, used by 0
+
+### Row 2
+
+- [library `packages/money`](js-app/packages-money.md) · library · No description in the code. · uses 0, used by 2

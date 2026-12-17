@@ -1,0 +1,180 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:web",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:web",
+    "selected": [
+      {
+        "part": "js-app:web",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:web/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:web/src",
+    "selected": [
+      {
+        "part": "js-folder:web/src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:web/src/app",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:web/src/app",
+    "selected": [
+      {
+        "part": "js-file:web/src/app/cart.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/app/index.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:web/src/app/[slug]",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/app/index.ts",
+            "to": "js-file:web/src/app/cart.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:web/src/app/[slug]",
+            "to": "js-file:web/src/app/index.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/app/index.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/app/cart.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:web/src/app/[slug]",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/app/index.ts",
+            "to": "js-file:web/src/app/cart.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:web/src/app/[slug]",
+            "to": "js-file:web/src/app/index.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:web/src/app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:web/src/app/[slug]",
+        "boxes": [
+          {
+            "part": "js-file:web/src/app/cart.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:web/src/app/index.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/app/index.ts",
+            "to": "js-file:web/src/app/cart.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:web/src/app/[slug]",
+            "to": "js-file:web/src/app/index.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:web/src/app/[slug]",
+    "selected": [
+      {
+        "part": "js-file:web/src/app/[slug]/page.tsx",
+        "boxes": [
+          {
+            "part": "js-file:web/src/app/index.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/app/[slug]/page.tsx",
+            "to": "js-file:web/src/app/index.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/app/index.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/app/[slug]/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/app/[slug]/page.tsx",
+            "to": "js-file:web/src/app/index.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:web/src/app/[slug]",
+        "boxes": [
+          {
+            "part": "js-file:web/src/app/index.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/app/[slug]/page.tsx",
+            "to": "js-file:web/src/app/index.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — after v0, and the doors that stay open"
 description: "Names each thing that comes after v0, so that a builder does not build it, and the door that the design of v0 keeps open for each; lists what is out of scope of ikarita and the rules that protect the doors."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file names each thing that is after v0. A builder of v0 must not
@@ -28,7 +28,7 @@ and the rules of v0 that protect the doors.
   the description, from a language model (D21, D10). In v0 no text from a
   language model goes directly into the map (D54).
 - **The door for a second source.** `Description` holds each source in its
-  own field (`docComment`, `cargoDescription`), and `summary` is derived
+  own field (`docComment`, `manifestDescription`), and `summary` is derived
   from them ([The content of a part](/spec/02b-part-content.md)). A new
   source is a new field, with a new value of `format`
   ([The map data](/spec/02c-map-data.md)). The committed map depends only

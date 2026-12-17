@@ -1,0 +1,48 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- JavaScript and TypeScript files that the map reads only in part
+  - [`src/Cart.tsx`](../../src/Cart.tsx)
+- SQL tables
+- UTCP entry points
+- calls over the network
+- calls through a trait
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+2 of 4 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+- [TypeScript file `src/main.tsx`](js-app/@root/src/main~2etsx.md) · [`src/main.tsx`](../../src/main.tsx)
+- [folder `src`](js-app/@root/src.md) · [`src/Cart.tsx`](../../src/Cart.tsx)
+
+## Level 1
+
+Level 1 has 1 part and 0 relations.
+
+```mermaid
+flowchart TB
+  js_app___Aroot("Vite website shop-web · website")
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [Vite website `shop-web`](js-app/@root.md) · website · The web shop. · uses 0, used by 0

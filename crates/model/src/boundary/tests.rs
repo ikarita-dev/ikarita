@@ -137,6 +137,7 @@ fn facts_sort_each_list_and_each_list_of_a_part() {
             entry("routes of worker::Router"),
             entry("Rust code inside macro calls"),
         ],
+        served: Vec::new(),
     };
     facts.sort();
     let names: Vec<&str> = facts.parts.iter().map(|part| part.name.as_str()).collect();

@@ -9,7 +9,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 
 use crate::kind::Kind;
 use crate::stable_name::StableName;
-use crate::values::{FactKind, FactName, Form, Interface, Output, Role};
+use crate::values::{FactKind, FactName, Form, Interface, LeftOutReason, Output, Role};
 
 /// The value of `format` (02c). Format 2 has the role, the form and the
 /// word of each part (D204, D214).
@@ -33,6 +33,29 @@ pub struct Map {
     pub parts: Vec<Part>,
     pub relations: Vec<Relation>,
     pub not_looked_for: Vec<NotLookedFor>,
+    /// The files of each App that are not on the map, by reason (D203).
+    pub left_out: Vec<LeftOut>,
+    /// The languages that no reader reads, with their files (D209).
+    pub not_read: Vec<NotRead>,
+}
+
+/// The number of files of an App that the map leaves out for one reason
+/// (19b, "The quiet line"; D203). The order is by app, then by reason.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct LeftOut {
+    pub app: StableName,
+    pub reason: LeftOutReason,
+    pub files: u32,
+}
+
+/// A language that the tool found and no reader reads, with its number of
+/// files (D209). The order is by language in byte order.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct NotRead {
+    pub language: String,
+    pub files: u32,
 }
 
 /// One part: one box on the map.
@@ -95,7 +118,7 @@ pub struct Description {
     #[serde(deserialize_with = "required")]
     pub doc_comment: Option<Text>,
     #[serde(deserialize_with = "required")]
-    pub cargo_description: Option<Text>,
+    pub manifest_description: Option<Text>,
 }
 
 /// One text of a description, with its first line and its last line.
@@ -253,6 +276,8 @@ impl Map {
         self.relations
             .sort_by(|a, b| (&a.from, &a.to).cmp(&(&b.from, &b.to)));
         sort_unique(&mut self.not_looked_for);
+        sort_unique(&mut self.left_out);
+        sort_unique(&mut self.not_read);
     }
 }
 

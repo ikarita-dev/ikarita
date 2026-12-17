@@ -92,6 +92,7 @@ fn facts() -> Vec<ReaderFacts> {
         ],
         not_owned: strings(&["build.rs"]),
         not_looked_for: Vec::new(),
+        served: Vec::new(),
     };
     let wrangler = Facts {
         parts: vec![part("d1:db", &D1, "wrangler.toml")],

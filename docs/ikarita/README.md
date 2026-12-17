@@ -12,6 +12,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
+- JavaScript and TypeScript files outside a package and a website
+  - [`crates/view/files/ground.js`](../../crates/view/files/ground.js)
+  - [`share-service/assets/site/site.js`](../../share-service/assets/site/site.js)
 - Rust code inside macro calls
 - Rust relations through a re-export, a glob import or a method call
 - SQL tables
@@ -23,7 +26,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - entry points of frameworks with no pattern
 - external services and databases outside Cloudflare
 - other Wrangler bindings
-  - [`share-service/wrangler.toml:16`](../../share-service/wrangler.toml#L16)
   - [`share-service/wrangler.toml:28`](../../share-service/wrangler.toml#L28)
   - [`share-service/wrangler.toml:78`](../../share-service/wrangler.toml#L78)
 - routes of worker::Router
@@ -36,13 +38,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 290 parts have no description in the code.
+0 of 320 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 
 ## Level 1
 
-Level 1 has 13 parts and 21 relations.
+Level 1 has 15 parts and 25 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -50,7 +52,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [crate `ikarita`](crate/ikarita.md) · library, binary · The map of your code: an always-current graphic view of the architecture of a Rust or Go repository. · uses 9, used by 0
+- [crate `ikarita`](crate/ikarita.md) · library, binary · The map of your code: an always-current graphic view of the architecture of a Rust or Go repository. · uses 10, used by 0
 - [crate `ikarita-share-service`](crate/ikarita-share-service.md) · Worker · The share service: one Cloudflare Worker that stores and serves locked snapshots. · uses 2, used by 0
 - [crate `xtask`](crate/xtask.md) · binary · The tasks of the repository. · uses 2, used by 0
 
@@ -63,17 +65,19 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [crate `ikarita-core`](crate/ikarita-core.md) · library · From the facts of the readers to the map data, the levels, the change, the impact, the places and the pages of the committed map. · uses 1, used by 1
 - [crate `ikarita-exec`](crate/ikarita-exec.md) · library · The only code that starts an outside program, with its time limit and its environment. · uses 1, used by 2
 - [crate `ikarita-reader-go`](crate/ikarita-reader-go.md) · library · The Go reader: modules, packages, imports and patterns of a Go repository. · uses 1, used by 1
+- [crate `ikarita-reader-js`](crate/ikarita-reader-js.md) · library · The TypeScript and JavaScript reader: the Apps, their folders and files, and the imports of a repository. · uses 2, used by 1
 - [crate `ikarita-reader-rust`](crate/ikarita-reader-rust.md) · library · The Rust reader: crates, modules, relations and patterns of a Rust repository. · uses 1, used by 1
-- [crate `ikarita-reader-wrangler`](crate/ikarita-reader-wrangler.md) · library · The Wrangler reader: the data stores of a Wrangler file. · uses 1, used by 1
-- [crate `ikarita-share`](crate/ikarita-share.md) · library · The share format: the API version 1 and the layout of the locked bytes, with the lock as an option. · uses 1, used by 2
+- [crate `ikarita-reader-wrangler`](crate/ikarita-reader-wrangler.md) · library · The Wrangler reader: the data stores of a Wrangler file. · uses 2, used by 1
 
 ### Row 4
 
+- [crate `ikarita-share`](crate/ikarita-share.md) · library · The share format: the API version 1 and the layout of the locked bytes, with the lock as an option. · uses 1, used by 2
 - [crate `ikarita-view`](crate/ikarita-view.md) · library · The view: the HTML, the style and the script of the interactive page, without data. · uses 1, used by 2
 
 ### Row 5
 
-- [crate `ikarita-model`](crate/ikarita-model.md) · library · The map data, its JSON form, the stable names and the types of the reader boundary. · uses 0, used by 9
+- [crate `ikarita-jsonc`](crate/ikarita-jsonc.md) · library · The parser of JSON and JSONC of the readers: comments, a trailing comma, the line of each key, and no recursion. · uses 0, used by 2
+- [crate `ikarita-model`](crate/ikarita-model.md) · library · The map data, its JSON form, the stable names and the types of the reader boundary. · uses 0, used by 10
 
 ### Row 6
 

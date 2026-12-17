@@ -13,6 +13,7 @@ const { startService, stop, olderVersions } = require('./service');
 const { hostileSnapshot } = require('./hostile');
 const { folderPages } = require('./folders');
 const { laterPage } = require('./later');
+const { jsPages } = require('./js');
 const { formatOne } = require('./older');
 
 // The remote of the repository of the privacy tests (14a, "Tests", 1): its
@@ -107,6 +108,9 @@ module.exports = async function setup() {
   // The folder rows of the tree (12d, D167): a crate in the root folder
   // with crates in `crates/`, and Go modules with nested packages.
   Object.assign(pages, folderPages(scratch, out));
+
+  // The pages of the TypeScript and JavaScript reader (19a to 19e).
+  Object.assign(pages, jsPages(scratch, out));
 
   // A map with the five roles, of a language that the tool does not read.
   pages.later = laterPage(out(scratch, 'later.html'));

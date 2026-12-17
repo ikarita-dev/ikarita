@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:10:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -245,7 +245,7 @@ the legend never relies on a colour only (D99).
 | each, when a part is open | the frame | `The open part: a frame around its parts, with its box at the top-left corner. Its related parts outside are outside the frame.` |
 | each, when a part is open | an outside box | `A related part that is outside the open part.` |
 | structure | a solid line | `An exact relation: "A uses B". The arrow is at the part that is used.` |
-| structure | a dashed line | ``An approximate relation, from a parse of a `use` line or a path in Rust code.`` |
+| structure | a dashed line | `An approximate relation: the map found it by a name, and it can be wrong.` (D233: the words name no language, because a `use` line, a path in the code and a folder that two websites can build each give an approximate relation) |
 | change | a box, new | `+ new` |
 | change | a box, changed | `~ changed, or a part inside it changed` |
 | change | a box, removed | `− removed` |

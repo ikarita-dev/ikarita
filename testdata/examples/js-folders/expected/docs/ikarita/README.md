@@ -1,0 +1,49 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows level 1: the parts at the top of the repository.
+
+## What the map did not look for
+
+- SQL tables
+- UTCP entry points
+- calls over the network
+- calls through a trait
+- entry points of frameworks with no pattern
+- external services and databases outside Cloudflare
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+5 of 7 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+- [website `web`](js-app/web.md) · [`web/package.json`](../../web/package.json)
+- [TypeScript file `web/src/app/[slug]/page.tsx`](js-app/web/src/app/~5bslug~5d/page~2etsx.md) · [`web/src/app/[slug]/page.tsx`](../../web/src/app/%5Bslug%5D/page.tsx)
+- [TypeScript file `web/src/app/cart.ts`](js-app/web/src/app/cart~2ets.md) · [`web/src/app/cart.ts`](../../web/src/app/cart.ts)
+- [folder `web/src`](js-app/web/src.md) · [`web/src/app/[slug]/page.tsx`](../../web/src/app/%5Bslug%5D/page.tsx)
+- [folder `web/src/app/[slug]`](js-app/web/src/app/~5bslug~5d.md) · [`web/src/app/[slug]/page.tsx`](../../web/src/app/%5Bslug%5D/page.tsx)
+
+## Level 1
+
+Level 1 has 1 part and 0 relations.
+
+```mermaid
+flowchart TB
+  js_app__web("website web · website")
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [website `web`](js-app/web.md) · website · No description in the code. · uses 0, used by 0

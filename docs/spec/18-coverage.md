@@ -4,7 +4,7 @@ title: "ikarita v0 spec — coverage of the decisions"
 description: "Gives, for each decision D1 to D160, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T14:35:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the last file of the spec of v0 (D105); the files `19a` to
@@ -201,7 +201,7 @@ reviewer see that no decision is missing.
 | D216 | The shape and the sign of an outside service and a job | [12b](/spec/12b-page-map.md): The sign of a role; [12c](/spec/12c-page-views.md): The legend of each view; [12d](/spec/12d-page-tree-path.md): The rows; [09c](/spec/09c-committed-map-pages.md): The heading and the facts |
 | D217 | The core has no rule for one reader | [03a](/spec/03a-reader-boundary.md): The facts, The core checks the facts; [02b](/spec/02b-part-content.md): The relation "uses", The files of a part; [07e](/spec/07e-core-join.md): Words of this file |
 | D218 | The path of a page comes from the role | [09a](/spec/09a-committed-map.md): The path of each role; [02d](/spec/02d-stable-names.md): Grammar |
-| D219 | Three things that wait, before the release of format 2 | [02c](/spec/02c-map-data.md): the version field; not in a spec file yet: the list `notRead`, the neutral name of `cargoDescription` |
+| D219 | Three things that wait, before the release of format 2 | Done: D230, D231 and D233 |
 | D220 | The parts of TypeScript and JavaScript | [19a](/spec/19a-js-reader.md): The Apps; [19b](/spec/19b-js-inside.md): Folders and files |
 | D221 | What is an App, and when a `package.json` only holds tools | [19a](/spec/19a-js-reader.md): The Apps |
 | D222 | True folders, and the index file is a box | [19b](/spec/19b-js-inside.md): Folders and files |
@@ -212,6 +212,16 @@ reviewer see that no decision is missing.
 | D227 | Words, tags and outputs only from data | [19a](/spec/19a-js-reader.md): The word, the outputs and the tags |
 | D228 | The limits, and a broken `package.json` does not stop the tool | [19a](/spec/19a-js-reader.md): The limits |
 | D229 | The grammars, a file read in part, the speed | [19a](/spec/19a-js-reader.md): The parser, The speed |
+| D230 | The list `notRead` | [02c](/spec/02c-map-data.md); [12a](/spec/12a-interactive-page.md): The line of facts; [09c](/spec/09c-committed-map-pages.md): The README page |
+| D231 | The neutral `manifestDescription` | [02c](/spec/02c-map-data.md); [12e](/spec/12e-page-card.md): What it does; [14a](/spec/14a-sharing.md) |
+| D232 | The list `leftOut` and the quiet line | [02c](/spec/02c-map-data.md); [19b](/spec/19b-js-inside.md): The quiet line; [12e](/spec/12e-page-card.md) |
+| D233 | The legend of an approximate relation | [12c](/spec/12c-page-views.md): The legend of each view |
+| D234 | The fact of a served folder, and one folder with two languages | [19d](/spec/19d-served-website.md): The fact; [19b](/spec/19b-js-inside.md): Folders and files |
+| D235 | The loose files, and the word `folder` | [19a](/spec/19a-js-reader.md): The entries |
+| D236 | Nothing to map with only a linter | [07a](/spec/07a-core-map.md): The run |
+| D237 | The word of a library for a framework | [19a](/spec/19a-js-reader.md): The word |
+| D238 | A website with no `index.html`, and no page in `docs/` | [19a](/spec/19a-js-reader.md): The word; [19b](/spec/19b-js-inside.md): Folders and files |
+| D239 | Wider rows for a group of more than 40 boxes | [08a](/spec/08a-places-rows.md): The order of the rows |
 | D240 | The words of the hero: the title and the subtitle | [14e](/spec/14e-shared-page.md): The pages of the service, Tests (6) |
 
 # Decisions covered

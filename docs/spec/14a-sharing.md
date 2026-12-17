@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -193,11 +193,14 @@ that the page never reads (D162):
 | `kind` | each part: the page reads `role`, `form` and `word` (D214) | not measured: it was in the page before D214 |
 | `files` | each part | 7870 bytes |
 | `span` | each part | 1860 bytes |
-| `place` | `docComment` and `cargoDescription` of a description | 7245 bytes |
-| `lastLine` | `docComment` and `cargoDescription` of a description | 1521 bytes |
+| `place` | `docComment` and `manifestDescription` of a description | 7245 bytes |
+| `lastLine` | `docComment` and `manifestDescription` of a description | 1521 bytes |
 | `pattern` | each entry point and each page (also an `item` of `change.parts`) | 177 bytes |
 
-So a text of a description is `{ text }`, an entry point is
+So a text of a description is `{ text }`, but `manifestDescription` is
+`{ text, file }`, with `file` the name of the file of its place, for
+example `Cargo.toml`, so that the card can say where it comes from
+(D231). `leftOut` and `notRead` are in `now` as in the map data. An entry point is
 `{ interface, label, place }` and a page is `{ label, place }`. The rest of
 the snapshot leaves out, in the same way: `behind` of a line of a level
 (4658 bytes), `open` (766), `rowCount` (351) and the `row` of each box

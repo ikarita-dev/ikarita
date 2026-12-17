@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: data stores"
 description: "How the Wrangler reader of ikarita v0 decides which entries are one data store, gives each data store its stable name, label, code, facts and shared names, and one complete example."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
 ---
 
 This file is the second of two files on the Wrangler reader. It specifies
@@ -148,7 +148,7 @@ appears gets a new stable name: one part removed, one part added (D34).
 | `label` | the label above |
 | `parent` | null: a data store is on level 1 (D31) |
 | `outputs`, `tags`, `entryPoints`, `pages` | empty |
-| `docComment`, `cargoDescription` | null: the facts describe a data store (D52) |
+| `docComment`, `manifestDescription` | null: the facts describe a data store (D52) |
 | `code` | the first Wrangler file in byte order that has an entry of the data store, and in it the lowest line of an entry of the data store (D28) |
 | `span`, `ownFiles`, `folder` | null, `[]`, null |
 | `facts` | the next section |

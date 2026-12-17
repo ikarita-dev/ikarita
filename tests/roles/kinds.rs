@@ -8,6 +8,11 @@ use std::path::{Path, PathBuf};
 
 use ikarita_model::{PartKind, Role};
 
+/// The words of a kind that are also words of the page itself: the tree
+/// of the page shows the folders of the files (12d), and the word of the
+/// kind `js-folder` is the same English word.
+const PAGE_WORDS: [&str; 1] = ["folder"];
+
 /// The folders that know only the roles.
 const FOLDERS: [&str; 3] = ["crates/core/src", "crates/view/src", "crates/view/files"];
 
@@ -44,11 +49,12 @@ fn findings(text: &str, kinds: &[PartKind]) -> Vec<String> {
             || ['"', '\'', '`'].iter().any(|quote| {
                 kinds.iter().any(|kind| {
                     let value = kind.value;
+                    let word = !PAGE_WORDS.contains(&kind.word);
                     line.contains(&format!("{quote}{value}{quote}"))
                         || line.contains(&format!("{quote}{value}:"))
-                        || line.contains(&format!("{quote}{}{quote}", kind.word))
-                        || line.contains(&format!("{quote}{} {{", kind.word))
-                        || line.contains(&format!("{quote}{} ${{", kind.word))
+                        || (word && line.contains(&format!("{quote}{}{quote}", kind.word)))
+                        || (word && line.contains(&format!("{quote}{} {{", kind.word)))
+                        || (word && line.contains(&format!("{quote}{} ${{", kind.word)))
                 })
             })
     };

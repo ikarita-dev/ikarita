@@ -2,13 +2,13 @@
 //! header, the path, the heading and the facts, what it does, the entry
 //! points and pages, Uses, Used by, Neighbours and Inside.
 
-use ikarita_model::{FactName, Part};
+use ikarita_model::{FactName, LeftOut, Part};
 
 use super::levels::level_blocks;
 use super::readme::{README, count};
 use super::relations::{entry_points, neighbours, uses_and_used_by};
 use super::text::{code_link, code_span, one_line, page_link, quote};
-use super::words::{NO_DESCRIPTION, outputs, role_word, summary, title, title_span};
+use super::words::{NO_DESCRIPTION, left_out_line, outputs, role_word, summary, title, title_span};
 use super::{Blocks, Pages, header};
 
 /// The bytes of the page of a part.
@@ -21,6 +21,15 @@ pub(crate) fn page(pages: &Pages, part: &Part) -> String {
     blocks.lines(&facts(part, &path));
     blocks.push("## What it does");
     what_it_does(part, &path, &mut blocks);
+    let left_out: Vec<&LeftOut> = pages
+        .map
+        .left_out
+        .iter()
+        .filter(|item| item.app == part.name)
+        .collect();
+    if let Some(line) = left_out_line(&left_out) {
+        blocks.push(line);
+    }
     if part.role.is_code() {
         blocks.push("## Entry points and pages");
         blocks.lines(&entry_points(pages, part, &path));
@@ -101,12 +110,15 @@ fn what_it_does(part: &Part, path: &str, blocks: &mut Blocks) {
         return;
     }
     let description = part.description.as_ref();
-    let cargo = description.and_then(|d| d.cargo_description.as_ref());
+    let manifest = description.and_then(|d| d.manifest_description.as_ref());
     let doc = description.and_then(|d| d.doc_comment.as_ref());
-    if let Some(cargo) = cargo {
+    if let Some(manifest) = manifest {
+        // The name of the manifest, for example `Cargo.toml` or
+        // `package.json` (D231).
+        let file = manifest.place.path.rsplit('/').next().unwrap_or_default();
         blocks.push(format!(
-            "The `description` in `Cargo.toml`: {}",
-            one_line(&cargo.text)
+            "The `description` in `{file}`: {}",
+            one_line(&manifest.text)
         ));
         if let Some(doc) = doc {
             blocks.push("The doc comment:");

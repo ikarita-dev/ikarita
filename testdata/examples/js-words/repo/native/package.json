@@ -1,0 +1,6 @@
+{
+  "name": "word-native",
+  "dependencies": {
+    "expo": "1"
+  }
+}
