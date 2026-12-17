@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:10:29+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -164,7 +164,7 @@ page of `open --out` has neither: it sends nothing.
 - The bar, the buttons, the tree, the card, the legend and each other
   control have square corners (`border-radius: 0`), borders of 1 px, no
   shadow and no gradient (D98). The shapes of the boxes are symbols of the
-  kinds and keep their forms ([The map of a level](/spec/12b-page-map.md)).
+  roles and keep their forms ([The map of a level](/spec/12b-page-map.md)).
 - The code style: 0.92em, background `--code-bg`, padding 0 3 px.
 - Each size and each colour of this section is the same on both grounds,
   except the colour tokens.
@@ -250,6 +250,11 @@ and view. For each combination it checks:
   encoding, the defaults, `open=`, a part that does not exist, a part with
   no level, a part that is not on the level, an unknown key, `open` with
   a removed part in each view, and a removed part with a removed parent.
+- The five roles (D204, `specs/roles.spec.js`): the page of a language that
+  the tool does not read. The Rust test `roles` makes it with a throwaway reader
+  (`IKARITA_ROLES_PAGE`). Each role has its shape, its word and, for an outside service and
+  a job, its sign; the legend explains the signs only on this map; and the
+  checks 1 to 6 pass on each level and view, on ink and on paper.
 - The change view: the card of a removed part; the lists of the card
   show no removed relation; a part of now whose level exists only in the
   compared map (no button in the structure view and the impact view, the

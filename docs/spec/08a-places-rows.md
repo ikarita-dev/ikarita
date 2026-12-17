@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T17:41:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -38,7 +38,7 @@ Band = "code" | "store" | "uses-level" | "used-by-level"
 | Band | Meaning |
 | --- | --- |
 | `code` | a code part of the level |
-| `store` | a data store of the level |
+| `store` | a part of the level that is not code: data, an outside service or a job (D204) |
 | `uses-level` | a related outside part that uses a part of the level |
 | `used-by-level` | a related outside part that a part of the level uses |
 

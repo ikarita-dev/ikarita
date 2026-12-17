@@ -4,7 +4,7 @@ title: "ikarita v0 spec — coverage of the decisions"
 description: "Gives, for each decision D1 to D160, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T10:52:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:10:29+09:00" }
 ---
 
 This file is the last file of the spec (D105). It gives one row for each
@@ -193,6 +193,13 @@ reviewer see that no decision is missing.
 | D182 | One script makes the pictures of the site | [14e](/spec/14e-shared-page.md): The pages of the service; [16a](/spec/16a-repository.md): The share service |
 | D183 | The page `Commands` is the help of the program | [14e](/spec/14e-shared-page.md): The pages of the service; [16b](/spec/16b-tests-release.md): The page |
 | D202 | The site says where ikarita runs: the hero and Install | [14e](/spec/14e-shared-page.md): The pages of the service, Tests (6) |
+| D204 | Five roles, the same in each language | [02a](/spec/02a-parts.md): Roles, Kinds; [03a](/spec/03a-reader-boundary.md): The boundary; [01b](/spec/01b-words.md): The words; [12b](/spec/12b-page-map.md): The shape of each role |
+| D214 | Format 2: role, form and word; kinds are open | [02c](/spec/02c-map-data.md): The map data, The version field; [02a](/spec/02a-parts.md): Kinds; [14a](/spec/14a-sharing.md): The snapshot |
+| D215 | Two forms of the shape of a code part | [02a](/spec/02a-parts.md): Kinds; [12b](/spec/12b-page-map.md): The shape of each role; [09b](/spec/09b-committed-map-pictures.md): The box of a part |
+| D216 | The shape and the sign of an outside service and a job | [12b](/spec/12b-page-map.md): The sign of a role; [12c](/spec/12c-page-views.md): The legend of each view; [12d](/spec/12d-page-tree-path.md): The rows; [09c](/spec/09c-committed-map-pages.md): The heading and the facts |
+| D217 | The core has no rule for one reader | [03a](/spec/03a-reader-boundary.md): The facts, The core checks the facts; [02b](/spec/02b-part-content.md): The relation "uses", The files of a part; [07e](/spec/07e-core-join.md): Words of this file |
+| D218 | The path of a page comes from the role | [09a](/spec/09a-committed-map.md): The path of each role; [02d](/spec/02d-stable-names.md): Grammar |
+| D219 | Three things that wait, before the release of format 2 | [02c](/spec/02c-map-data.md): the version field; not in a spec file yet: the list `notRead`, the neutral name of `cargoDescription` |
 
 # Decisions covered
 

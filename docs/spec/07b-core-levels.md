@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: levels"
 description: "Specifies the levels of the map, how a relation shows on a level, the boxes and the lines of each level, the picture that the places need, the data of a level for the views, where the page starts, and the neighbours of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T16:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file specifies the levels of the map and what the core gives for each
@@ -26,7 +26,7 @@ of the views (see [The interactive page](/spec/12a-interactive-page.md) and
   part whose parent it is, and each part that these contain.
 - The **chain** of a part P is P and each part that contains P. The chain
   of level 1 is empty.
-- A **code part** is a part whose kind is not a kind of data store.
+- A **code part** is a part with the role `app` or `inside` (02a).
 - **Now** is the map data of the tree that the command reads
   ([The words](/spec/01b-words.md)); for `open` and `share`, the working
   folder. The
@@ -155,7 +155,8 @@ band = "code" | "store" | "uses-level" | "used-by-level"
 For one map data and one level P:
 
 1. Each part of the level is a box: band `code` for a code part, `store`
-   for a data store. On level 1 each data store is such a box.
+   for a part that is not code (data, an outside service, a job). On level 1
+   each such part is such a box.
 2. Each part that is box(x) outside the level for an end of a line is a
    box. Its band is `uses-level` when it is `from` of at least one line,
    else `used-by-level`. So an outside part that uses a part of the level

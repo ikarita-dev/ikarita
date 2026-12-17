@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: words, pictures, rows and bytes"
 description: "Specifies the words of a page, the Mermaid pictures of the committed map, the limit above which a picture is not drawn, the list of the parts of a level by row, and the byte rules of each file of docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file is the second of five files on the committed map. It specifies
@@ -24,15 +24,18 @@ and the code spans are in [The pages](/spec/09c-committed-map-pages.md).
 
 | Thing | Word |
 | --- | --- |
-| kind | `crate`, `module`, `Go module`, `Go package`, `D1 database`, `R2 bucket`, `KV namespace`, `queue`, `Durable Object` (D32) |
+| kind | `word` of the part, from the map data (D32, D204): `crate`, `module`, `Go module`, `Go package`, `D1 database`, `R2 bucket`, `KV namespace`, `queue`, `Durable Object` |
+| role | `outside service`, `job`; no word for the other roles (D216) |
 | output | `library`, `binary`, `Worker`, `desktop app` (D36); several are joined with `, ` in the order of the model |
 | interface type | `REST`, `MCP`, `UTCP`, `CLI`, `Worker`, `Desktop` (D111); `Page` for a page |
 | exact | `exact` or `approximate` (D48) |
-| fact of a relation | `Cargo dependency`, `Go import`, `` `use` line ``, `path in the code`, and for `binding`: ``binding `<name>` ``, where `<name>` is `name` of the item of `found` (the same words as the card) |
+| fact of a relation | `Cargo dependency`, `Go import`, `package dependency`, `import`, `` `use` line ``, `path in the code`, and for `binding`: ``binding `<name>` ``, where `<name>` is `name` of the item of `found` (the same words as the card) |
 | fact of a data store | `Binding`, `Database name`, `Bucket name`, `Queue name`, `Class name`, `Defined in`, `Script name`, `Environment`, `Producer`, `Consumer`, `Worker`, `Wrangler file` |
 | no description | `No description in the code.` (D52) |
 
-The **name** of a part is the text after the kind in its title:
+The **name** of a part is the text after the kind word in its title. It is the
+text after the first `:` of the stable name; when that is `.` (the root
+folder), it is the label:
 
 | Kind | Name | Example |
 | --- | --- | --- |
@@ -97,15 +100,18 @@ boxes and lines.
   <identifier><open><label><close>[:::<class>]
 ```
 
-| Kind | Open, close | Shape |
-| --- | --- | --- |
-| crate | `(` `)` | a box with round corners |
-| module | `[` `]` | a box |
-| Go module | `{{` `}}` | a hexagon |
-| Go package | `[[` `]]` | a box with a bar at each side |
-| data store | `[(` `)]` | a cylinder |
+| Role | Form | Open, close | Shape | Today |
+| --- | --- | --- | --- | --- |
+| app | `plain` | `(` `)` | a box with round corners | crate |
+| app | `cut` | `{{` `}}` | a hexagon | Go module |
+| inside | `plain` | `[` `]` | a box | module |
+| inside | `cut` | `[[` `]]` | a box with a bar at each side | Go package |
+| data | `plain` | `[(` `)]` | a cylinder | data store |
+| outside | `plain` | `[/` `/]` | a box that leans | none |
+| job | `plain` | `>` `]` | a box with a cut at its left side | none |
 
-The shape says the kind (D29, D98). The **label** is in double quotes:
+The shape says the role (D29, D98, D204, D215). The **label** is in double quotes. It is the kind word, then the name (for a part inside
+an app: its label), then ` · ` and the outputs when the part has one:
 
 | Kind | Label text | Example |
 | --- | --- | --- |
@@ -291,7 +297,7 @@ fixed order (D72).
 | --- | --- |
 | D26 | The pictures |
 | D32, D36, D48, D52, D111 | The words of a page |
-| D29, D98 | The box of a part (the shape of each kind) |
+| D29, D98, D204, D215, D216 | The box of a part (the shape of each role) |
 | D28 | The order of the lines of a picture (no `click`; the links are in the lists) |
 | D40, D41 | The pictures; The three pictures |
 | D48 | The line of a relation |

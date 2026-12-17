@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the map data"
 description: "Specifies the exact JSON format of the map data: each object and field, the order of keys and lists, the encoding, the version field, and one complete example."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file is the third of five files on the model of ikarita v0. It
@@ -21,18 +21,21 @@ The map data is one JSON document.
 
 ```text
 Map  { format, parts: [Part], relations: [Relation], notLookedFor: [NotLookedFor] }
-Part { name, kind, label, parent, outputs, description, facts, tags,
-       entryPoints, pages, code, span, files }
+Part { name, kind, role, form, word, label, parent, outputs,
+       description, facts, tags, entryPoints, pages, code, span, files }
 ```
 
 | Object | Field | Type | Null or empty |
 | --- | --- | --- | --- |
-| Map | `format` | integer, `1` in v0 | never |
+| Map | `format` | integer, `2` | never |
 | Map | `parts` | list of Part | can be empty |
 | Map | `relations` | list of Relation | can be empty |
 | Map | `notLookedFor` | list of NotLookedFor | never empty |
 | Part | `name` | string, the stable name | never |
 | Part | `kind` | string, a machine value of a kind | never |
+| Part | `role` | string: `app`, `inside`, `data`, `outside` or `job` | never |
+| Part | `form` | string: `plain` or `cut` | never |
+| Part | `word` | string, the word of the language | never |
 | Part | `label` | string | never |
 | Part | `parent` | string, a stable name | null on level 1 |
 | Part | `outputs` | list of strings | empty when no output |
@@ -87,7 +90,9 @@ Part { name, kind, label, parent, outputs, description, facts, tags,
 
 ## The version field
 
-`format` is `1` in v0. Each change of the shape or of the meaning of the
+`format` is `2`. Format 1, of 0.1.0-alpha.2 to 0.1.0-alpha.4, had no `role`,
+`form` and `word`, and `kind` was a closed list (D214). A new kind does not change
+`format`, because the list of kinds is open. Each change of the shape or of the meaning of the
 map data (a new, removed or renamed field, a new value of a closed list, a
 new rule of order) adds 1 to `format`. A program that reads map data (for
 example the view of the share service, D84) refuses a value of `format`
@@ -104,7 +109,7 @@ data of a part of `example-shop`, byte for byte.
 | Decision | Where in this file |
 | --- | --- |
 | D69, D72 | Order and form |
-| D84 | The version field |
+| D84, D214 | The version field |
 | D118 | The map data (`span`) |
 
 # Related

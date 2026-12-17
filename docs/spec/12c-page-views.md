@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:35:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:10:29+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -258,6 +258,8 @@ the legend never relies on a colour only (D99).
 | impact | a box, used by, indirect | `▲ used by, indirect: through other parts` |
 | impact | a box, uses, direct | `▼ uses, direct: the selected part uses it` |
 | impact | a box, uses, indirect | `▼ uses, indirect: through other parts` |
+| each, only when the map has an outside service | the sign of the role ([The map of a level](/spec/12b-page-map.md)) | `An outside service: a service of another owner that the code calls.` |
+| each, only when the map has a job | the sign of the role | `A job: code that runs on a time or on a message, not on a request.` |
 | each, last, only when n is not 0 | the words `no description in the code` | `The part has no doc comment. This map has <n> of <m> parts with no description.` (m = 1: `1 part`) |
 
 In the last entry, n is the number of code parts of the whole map with no
@@ -334,6 +336,7 @@ These rules complete the sections above (slice 17b):
 | D43 | The three views |
 | D44 | The marks; The change view |
 | D52, D184 | The legend panel; The legend of each view |
+| D216 | The legend of each view (the signs of the roles) |
 | D186 | The legend panel |
 | D187 | The sentence of the impact view |
 | D47, D49 | The impact view |

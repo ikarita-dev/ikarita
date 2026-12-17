@@ -4,7 +4,7 @@ title: "ikarita v0 spec — after v0, and the doors that stay open"
 description: "Names each thing that comes after v0, so that a builder does not build it, and the door that the design of v0 keeps open for each; lists what is out of scope of ikarita and the rules that protect the doors."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file names each thing that is after v0. A builder of v0 must not
@@ -35,9 +35,9 @@ and the rules of v0 that protect the doors.
   on the code (D69), so a text from a model reaches the committed map
   only through the code, as in v0 (D54), or is shown outside it.
 - **The door for other words.** "Part" and "kind" are neutral words of the
-  model (D32). The map data holds machine values only; the words are in
-  the views ([The parts](/spec/02a-parts.md)). So a later view can show
-  words for a different reader with no change of the map data.
+  model (D32). The word of a part is in the map data since format 2,
+  because its reader gives it (D214); the other values are machine values,
+  and their words are in the views ([The parts](/spec/02a-parts.md)).
 
 # What is after v0
 
@@ -55,7 +55,7 @@ In the tables, "format + 1" means: the thing changes the map data, so
 
 ## Parts
 
-Each new kind is format + 1, and is added by a reader
+A new kind does not change the format (D214), and is added by a reader
 ([Adding a reader](/spec/03b-example-repositories.md)).
 
 | Thing | What it is | Named by | The door that v0 keeps open |

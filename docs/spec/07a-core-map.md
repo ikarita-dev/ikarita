@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: from the facts to the map data"
 description: "Specifies how the core runs the readers and makes the map data from their facts: the run, the check, the join by a shared name, the merge of the relations, the descriptions, the files and their hashes, what the map did not look for, the final sort, and what the core adds around the map data."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T08:28:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file specifies how the core makes the map data from the facts of the
@@ -79,10 +79,11 @@ After the join, each `UsesFact` has `from`, `to`, `fact` and `place`.
    the place with the lowest line (a null line is lower than each
    number). `name` is the binding name for the fact `binding`, else null.
    The items are sorted by fact in the order `cargo-dependency`,
-   `go-import`, `binding`, `use-line`, `path`; then by path in byte order;
+   `go-import`, `package-dependency`, `import`, `binding`, `use-line`, `path`; then by path in byte order;
    then by line, null first; then by name, null first.
 4. **exact.** `exact` is true when at least one item of `found` has the
-   fact `cargo-dependency`, `go-import` or `binding` (D48). Else it is
+   fact `cargo-dependency`, `go-import`, `package-dependency`, `import` or
+   `binding` (D48). Else it is
    false.
 5. **Order.** The relations are sorted by `from`, then by `to`, in byte
    order.
@@ -103,7 +104,8 @@ For each code part, the core makes `description` from `docComment` and
    else the first sentence of the `docComment` text (D117). The `place` of
    each `Text` stays as the reader gave it.
 
-A data store always has `description: null` (D52).
+A part that is not code, for example a data store, always has
+`description: null` (D52).
 
 # The files of each part, and their hashes
 

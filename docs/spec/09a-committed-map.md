@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T00:18:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -180,7 +180,7 @@ the exact messages and the JSON form.
 # The file of each part
 
 Each part has one page (D110). Its path inside `docs/ikarita/` comes from
-its stable name, its kind, its label and its parent. The usual case stays
+its stable name, its role, its label and its parent. The usual case stays
 readable: `crate/shop-api/routes/orders.md`. Only what is needed is
 escaped (D150).
 
@@ -211,15 +211,22 @@ with a **case**, which is lower at the start:
 So `F("tools/sync")` is `tools-sync`, and `F("tools-sync")` is
 `tools~2dsync`.
 
-## The path of each kind
+## The path of each role
 
-| Kind | Path |
+The path depends on the role (D218). The table gives the kinds of today, then
+the kinds of a later reader.
+
+| Part | Path |
 | --- | --- |
 | crate | `crate/` K `.md` |
 | module | the folder of the page of its parent, `/`, [`@` E(target) `/`], E(label) `.md` |
 | Go module | `go-module/` F(folder) `.md` |
 | Go package | the folder of the page of its Go module, `/`, F(label) `.md` |
 | data store | `data-store/` kind `-` E(label) [`@` F(qualifier)] `.md` |
+| later app | kind `/` F(key) `.md` |
+| later part inside an app | the folder of the page of its parent, `/`, F(label) `.md` |
+| outside service | `outside-service/` then as a data store |
+| job | `job/` then as a data store |
 
 - K is E(package name) for the crate key `<package name>`, and E(package
   name) `@` F(folder) for the key `<package name>@<folder>`. The package
@@ -233,7 +240,11 @@ So `F("tools/sync")` is `tools-sync`, and `F("tools-sync")` is
   so they need no target.
 - The folder of a Go module is its stable name after `go-module:`. The
   label of a Go package is its short path, `.` for its root package.
-- kind is the machine value of the data store (`d1`, `r2`, `kv`, `queue`,
+- The key is the text of the stable name after the first `:`. When the key of a
+  data store, an outside service or a job does not start with the label, the
+  name is kind `-@` F(key). The kind of an app is never `data-store`,
+  `outside-service` or `job`.
+- kind is the machine value of the part (for a data store of today `d1`, `r2`, `kv`, `queue`,
   `durable-object`). The qualifier is the text of the stable name after
   `<kind>:<label>@`, when the stable name has more than `<kind>:<label>`.
   F is used for each qualifier, also for a `script_name`.
@@ -324,7 +335,7 @@ x-ikarita-format: "1"
 
 - A code part with a description: its `summary` (D117).
 - A code part with no description: `No description in the code.` (D52).
-- A data store: its kind word with an upper case first letter, `: `, then
+- A part that is not code, for example a data store: its word with an upper case first letter, `: `, then
   each fact `binding` and then the fact of its resource name
   (`database-name`, `bucket-name`, `queue-name` or `class-name`), each as
   its word in lower case, one space and its value as a code span, joined
