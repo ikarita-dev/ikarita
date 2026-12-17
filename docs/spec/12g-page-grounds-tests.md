@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T19:16:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -186,6 +186,9 @@ page of `open --out` has neither: it sends nothing.
   style) runs only after a click, so the first picture does not change.
   The folder map of `0.1.0-alpha.6` set the page to 460 KB and the style
   and the script to 176 KB, from measured needs (D261, D262).
+  `0.1.0-alpha.7` sets the style and the script to 180 KB (180000 bytes,
+  D286) for the card of services, databases and jobs
+  ([21d](/spec/21d-services-view.md)).
 - The first picture of `example-fleet` must show in less than 300 ms.
   The measure: in CI on `ubuntu-latest`, with Playwright and Chromium,
   from the moment the file is read (`responseEnd` of the navigation) to

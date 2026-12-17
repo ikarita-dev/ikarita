@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T23:22:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -77,6 +77,8 @@ A snapshot never changes after it is made (D80). The tool never edits a
 snapshot; a new run makes a new one.
 
 ## The top level
+
+**From `0.1.0-alpha.7`** the snapshot is version 5: its `now` is map data of format 3 ([21d](/spec/21d-services-view.md), "The data", D285).
 
 **From `0.1.0-alpha.6`** the snapshot is version 4: it has the key `folders` after `homeOpen`, one level for each folder, the head, the path and the route `contains` in the places, and the inside counts in `change` ([The folder map](/spec/20a-folder-map.md), "The data", D251). The map data stays format 2.
 

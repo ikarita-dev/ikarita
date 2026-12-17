@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -182,6 +182,9 @@ v0 has one relation: A uses B (D45). It comes only from these facts:
 | `binding` | a binding name written as text in the code | code part → data store | yes |
 | `served-folder` | a folder that a Wrangler file serves ([19d](/spec/19d-served-website.md)) | code part → app or folder | yes |
 | `served-folder-above` | the same, when another website can also build the folder (D225) | code part → app | no |
+| `package` | a package of the catalog that a manifest declares or the code imports, from `0.1.0-alpha.7` ([21a](/spec/21a-services-databases.md)) | code part → service or database | yes |
+| `consumes` | a queue consumer of a Wrangler file, from `0.1.0-alpha.7` ([21c](/spec/21c-jobs.md)) | job → queue | yes |
+| `runs` | a job runs the handler or the route of its code, from `0.1.0-alpha.7` ([21c](/spec/21c-jobs.md)) | job → code part | yes |
 | `use-line` | a `use` line in Rust code | module or crate → module or crate | no |
 | `path` | a path in Rust code, outside a `use` line | module or crate → module or crate | no |
 
@@ -251,7 +254,7 @@ The general entries of v0 are always present. No reader gives them:
 | `the difference between a read and a write` | D45 |
 | `UTCP entry points` | D106 |
 | `entry points of frameworks with no pattern` | D106 |
-| `external services and databases outside Cloudflare` | D33 |
+| `external services and databases outside Cloudflare` | D33; from `0.1.0-alpha.7` replaced by `outside services and databases that no package of the catalog names` and `services that the code reaches by an address` ([21a](/spec/21a-services-databases.md)) |
 | `tests, examples, benchmarks and build scripts` | D35 |
 
 Each reader adds its own entries (see the reader files). The core adds

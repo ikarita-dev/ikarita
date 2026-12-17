@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T23:22:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -170,6 +170,12 @@ part has rank 0.
    D244). In the change view, the rows of that view only are as wide as
    the widest row of now, and at least 6.
 4. Remove the empty rows.
+
+From `0.1.0-alpha.7` a job has the band `job`: the group 2b, after the
+box of the open part and before the code parts of rank top; and group 5
+holds the boxes with the role `data`, then a new group 5b the boxes with
+the role `outside` ([21d](/spec/21d-services-view.md), D284). A picture
+with no job and no outside service keeps its rows.
 
 So a part is above the parts that it uses, the data stores are in the last
 row of the level, and the related outside parts are above and below the

@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-18
+
+- The spec of `0.1.0-alpha.7`: outside services, databases outside Cloudflare and jobs (`21a` to `21d`, build ticket 25; D272 to D289, written while the owner slept, not confirmed by the owner). The readers give the packages of a catalog that a manifest declares or the code imports, and the names of the environment variables that the code reads; the core joins them with one reviewed catalog of 58 targets and 193 package rows (two text files in `ikarita-model`), and makes one box for each service and each database engine. A package that is not in the catalog is never a service. Jobs come only from Wrangler crons, Wrangler queue consumers and `vercel.json` crons, with a line to the code that runs them. The card shows only what the code proves, and a section `Not known from the code`. The map data goes to format 3 and the snapshot to 5; the committed map changes on purpose; the style and the script may grow to 180 KB. The groups, purpose, fallback and importance that the owner asked for are not in code: the lead proposes description comments for a later release, as an open question. Services found by an address, the line from a website to its API and the pages of frameworks wait for `0.1.0-alpha.8`. No product code changes.
+
 ## 2026-12-17
 
 - The owner accepted D271 for `0.1.0-alpha.6`: in the structure view and the impact view the boxes under a removed row jump to their place; issue #6 compares the jump with a short animation in `0.1.0-alpha.7`. The pictures `shared.webp` and `link.webp` of the site show the whole picture again, at the fit of the page with the card open: `link.webp` is now the whole shared page in a window of 1040 × 720, not its left part.
