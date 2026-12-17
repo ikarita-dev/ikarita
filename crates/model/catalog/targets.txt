@@ -1,0 +1,67 @@
+# The targets of the catalog of known packages (21b, D274): each outside
+# service and each database engine that a package of packages.txt names.
+#
+# One row on each line; the fields are separated by `|`; `-` is an empty
+# field. The id is the key of the stable name (`service:stripe`). The word
+# is one of the words of 21b, "The words". The prefixes are the starts of
+# the names of the variables that belong to the target by convention.
+#
+# id                   | role    | name                 | word                 | prefixes
+stripe                 | outside | Stripe               | payment service      | STRIPE_
+paddle                 | outside | Paddle               | payment service      | PADDLE_
+lemon-squeezy          | outside | Lemon Squeezy        | payment service      | LEMONSQUEEZY_ LEMON_SQUEEZY_
+paypal                 | outside | PayPal               | payment service      | PAYPAL_
+resend                 | outside | Resend               | email service        | RESEND_
+sendgrid               | outside | SendGrid             | email service        | SENDGRID_
+postmark               | outside | Postmark             | email service        | POSTMARK_
+mailgun                | outside | Mailgun              | email service        | MAILGUN_
+amazon-ses             | outside | Amazon SES           | email service        | SES_
+zeptomail              | outside | ZeptoMail            | email service        | ZEPTOMAIL_
+twilio                 | outside | Twilio               | SMS service          | TWILIO_
+vonage                 | outside | Vonage               | SMS service          | VONAGE_
+openai                 | outside | OpenAI               | AI service           | OPENAI_
+anthropic              | outside | Anthropic            | AI service           | ANTHROPIC_
+google-gemini          | outside | Google Gemini        | AI service           | GEMINI_ GOOGLE_GENERATIVE_AI_
+mistral                | outside | Mistral AI           | AI service           | MISTRAL_
+cohere                 | outside | Cohere               | AI service           | COHERE_ CO_API_KEY
+groq                   | outside | Groq                 | AI service           | GROQ_
+replicate              | outside | Replicate            | AI service           | REPLICATE_
+hugging-face           | outside | Hugging Face         | AI service           | HF_ HUGGINGFACE_
+s3                     | outside | S3 storage           | object storage       | AWS_ S3_
+google-cloud-storage   | outside | Google Cloud Storage | object storage       | GCS_
+azure-blob-storage     | outside | Azure Blob Storage   | object storage       | AZURE_STORAGE_
+vercel-blob            | outside | Vercel Blob          | object storage       | BLOB_
+uploadthing            | outside | UploadThing          | object storage       | UPLOADTHING_
+cloudinary             | outside | Cloudinary           | media service        | CLOUDINARY_
+clerk                  | outside | Clerk                | sign-in service      | CLERK_
+auth0                  | outside | Auth0                | sign-in service      | AUTH0_
+workos                 | outside | WorkOS               | sign-in service      | WORKOS_
+supabase               | outside | Supabase             | backend service      | SUPABASE_
+firebase               | outside | Firebase             | backend service      | FIREBASE_
+sentry                 | outside | Sentry               | error tracking       | SENTRY_
+bugsnag                | outside | Bugsnag              | error tracking       | BUGSNAG_
+rollbar                | outside | Rollbar              | error tracking       | ROLLBAR_
+posthog                | outside | PostHog              | analytics service    | POSTHOG_
+segment                | outside | Segment              | analytics service    | SEGMENT_
+mixpanel               | outside | Mixpanel             | analytics service    | MIXPANEL_
+amplitude              | outside | Amplitude            | analytics service    | AMPLITUDE_
+vercel-analytics       | outside | Vercel Analytics     | analytics service    | -
+algolia                | outside | Algolia              | search service       | ALGOLIA_
+meilisearch            | outside | Meilisearch          | search service       | MEILI_ MEILISEARCH_
+typesense              | outside | Typesense            | search service       | TYPESENSE_
+elasticsearch          | outside | Elasticsearch        | search service       | ELASTIC_ ELASTICSEARCH_
+amazon-sqs             | outside | Amazon SQS           | queue service        | SQS_
+qstash                 | outside | Upstash QStash       | queue service        | QSTASH_
+inngest                | outside | Inngest              | job service          | INNGEST_
+trigger-dev            | outside | Trigger.dev          | job service          | TRIGGER_
+rabbitmq               | outside | RabbitMQ             | message broker       | RABBITMQ_ AMQP_
+kafka                  | outside | Kafka                | message broker       | KAFKA_
+pusher                 | outside | Pusher               | realtime service     | PUSHER_
+ably                   | outside | Ably                 | realtime service     | ABLY_
+postgresql             | data    | PostgreSQL           | PostgreSQL database  | DATABASE_URL POSTGRES_ PG
+mysql                  | data    | MySQL                | MySQL database       | MYSQL_
+sqlite                 | data    | SQLite               | SQLite database      | SQLITE_
+libsql                 | data    | libSQL               | libSQL database      | LIBSQL_ TURSO_
+mongodb                | data    | MongoDB              | MongoDB database     | MONGODB_ MONGO_
+redis                  | data    | Redis                | Redis database       | REDIS_ UPSTASH_REDIS_
+sql-server             | data    | SQL Server           | SQL Server database  | MSSQL_ SQLSERVER_

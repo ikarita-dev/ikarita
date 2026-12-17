@@ -4,6 +4,7 @@
 #![forbid(unsafe_code)]
 
 mod boundary;
+mod catalog;
 mod check;
 mod json;
 mod kind;
@@ -20,6 +21,7 @@ mod values;
 pub use boundary::{
     Facts, PartFact, PartSharedName, Reader, ServedFact, SharedName, Tree, UsesFact, UsesTarget,
 };
+pub use catalog::{Catalog, CatalogError, PackageRow, Target, catalog};
 pub use check::MapProblem;
 pub use json::ReadError;
 pub use kind::{Kind, PartKind};
@@ -37,7 +39,7 @@ pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
 pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};
 pub use stack::on_large_stack;
 pub use values::{
-    FactKind, FactName, Form, Interface, LeftOutReason, Output, Program, ReaderId, Role,
+    Ecosystem, FactKind, FactName, Form, Interface, LeftOutReason, Output, Program, ReaderId, Role,
     SharedNameType, StoreKind,
 };
 

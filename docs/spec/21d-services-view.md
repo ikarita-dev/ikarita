@@ -4,7 +4,7 @@ title: "ikarita spec — services, databases and jobs on the card, the pictures 
 description: "What 0.1.0-alpha.7 shows of a service, a database and a job: the exact words of the card and its section of what is not known, the place of the boxes in the folder map, the lines, the committed pages and what changes in the committed map of a repository, the map data format 3 and the snapshot 5, the size of the style and the script, the speed, what the owner asked for that this release does not give with the proposal of the lead, and what waits for 0.1.0-alpha.8. The last of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T00:57:12+09:00" }
 ---
 
 This file is the last of four files on `0.1.0-alpha.7`. [21a](/spec/21a-services-databases.md)
@@ -254,8 +254,8 @@ of `example-fleet` in less than 300 ms; `ikarita map --dry-run` on
 # What the owner asked for, and what this release does not give
 
 The owner asked for this information on each outside service (17 Dec
-2026): the services grouped by what the user does (sign-in, saving a
-bookmark); one plain sentence for each service; a key or not; optional or
+2026): the services grouped by what the user does (sign-in, saving an
+item); one plain sentence for each service; a key or not; optional or
 necessary, and when; the fallback; which services matter for daily use;
 and what is not known, said openly.
 

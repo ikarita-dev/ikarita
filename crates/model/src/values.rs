@@ -187,6 +187,15 @@ machine_values! {
 }
 
 machine_values! {
+    /// The ecosystem of a package (21a, 21b): the registry of its name.
+    Ecosystem {
+        Npm = "npm",
+        Crates = "crates",
+        Go = "go",
+    }
+}
+
+machine_values! {
     /// A reader, in reader order (03a, D74).
     ReaderId {
         Rust = "rust",
