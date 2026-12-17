@@ -169,3 +169,161 @@ fn the_js_reader_gives_the_packages_and_variables_of_services_prisma() {
         assert!(entries.iter().any(|e| e == entry), "{entry}");
     }
 }
+
+#[test]
+fn the_rust_reader_gives_the_packages_and_variables_of_services_catalog() {
+    let facts = facts("services-catalog", &ikarita_reader_rust::RustReader);
+    let packages: Vec<String> = facts.packages.iter().map(package).collect();
+    assert_eq!(
+        packages,
+        vec![
+            "crate:api crates async-stripe declared crates/api/Cargo.toml:8 async-stripe ^0.39 crates/api/Cargo.toml [runtime-tokio-hyper]",
+            "crate:api crates sqlx declared crates/api/Cargo.toml:10 sqlx ^0.8 crates/api/Cargo.toml [postgres,runtime-tokio]",
+            "module:api::billing crates async-stripe used crates/api/src/billing.rs:3 async-stripe ^0.39 crates/api/Cargo.toml [runtime-tokio-hyper]",
+            "module:api::db crates sqlx used crates/api/src/db.rs:6 sqlx ^0.8 crates/api/Cargo.toml [postgres,runtime-tokio]",
+        ] as Vec<&str>
+    );
+    let variables: Vec<String> = facts.variables.iter().map(variable).collect();
+    assert_eq!(
+        variables,
+        vec![
+            "crate:api STRIPE_WEBHOOK_SECRET crates/api/src/lib.rs:8",
+            "module:api::billing STRIPE_SECRET_KEY crates/api/src/billing.rs:7",
+            "module:api::db DATABASE_URL crates/api/src/db.rs:7",
+        ] as Vec<&str>
+    );
+    let entries = entries(&facts);
+    for entry in vec![] as Vec<&str> {
+        assert!(entries.iter().any(|e| e == entry), "{entry}");
+    }
+}
+
+#[test]
+fn the_rust_reader_gives_the_packages_and_variables_of_variables_forms() {
+    let facts = facts("variables-forms", &ikarita_reader_rust::RustReader);
+    let packages: Vec<String> = facts.packages.iter().map(package).collect();
+    assert_eq!(
+        packages,
+        vec![
+            "crate:forms crates async-stripe declared rust/Cargo.toml:8 async-stripe ^0.39 rust/Cargo.toml []",
+            "module:forms::billing crates async-stripe used rust/src/billing.rs:4 async-stripe ^0.39 rust/Cargo.toml []",
+        ] as Vec<&str>
+    );
+    let variables: Vec<String> = facts.variables.iter().map(variable).collect();
+    assert_eq!(
+        variables,
+        vec![
+            "module:forms::billing STRIPE_SECRET_KEY rust/src/billing.rs:5",
+            "module:forms::forms STRIPE_RUST_DOTENVY rust/src/forms.rs:9",
+            "module:forms::forms STRIPE_RUST_ENV_MACRO rust/src/forms.rs:10",
+            "module:forms::forms STRIPE_RUST_OPTION_ENV rust/src/forms.rs:11",
+            "module:forms::forms STRIPE_RUST_SECRET rust/src/forms.rs:12",
+            "module:forms::forms STRIPE_RUST_VAR rust/src/forms.rs:7",
+            "module:forms::forms STRIPE_RUST_VAR_OS rust/src/forms.rs:8",
+            "module:forms::forms STRIPE_RUST_WORKER_VAR rust/src/forms.rs:13",
+        ] as Vec<&str>
+    );
+    let entries = entries(&facts);
+    for entry in vec![
+        "environment variables with a name that is not a fixed text rust/src/not.rs:7",
+        "routes of worker::Router",
+    ] as Vec<&str>
+    {
+        assert!(entries.iter().any(|e| e == entry), "{entry}");
+    }
+}
+
+#[test]
+fn the_rust_reader_gives_the_packages_and_variables_of_services_no_engine() {
+    let facts = facts("services-no-engine", &ikarita_reader_rust::RustReader);
+    let packages: Vec<String> = facts.packages.iter().map(package).collect();
+    assert_eq!(
+        packages,
+        vec![
+            "crate:both crates sqlx used crates/both/src/lib.rs:4 sqlx ^0.8 crates/both/Cargo.toml [postgres,runtime-tokio,sqlite]",
+            "crate:both crates sqlx declared crates/both/Cargo.toml:8 sqlx ^0.8 crates/both/Cargo.toml [postgres,runtime-tokio,sqlite]",
+            "crate:plain crates sqlx used crates/plain/src/lib.rs:4 sqlx ^0.8 crates/plain/Cargo.toml [runtime-tokio]",
+            "crate:plain crates sqlx declared crates/plain/Cargo.toml:8 sqlx ^0.8 crates/plain/Cargo.toml [runtime-tokio]",
+        ] as Vec<&str>
+    );
+    let variables: Vec<String> = facts.variables.iter().map(variable).collect();
+    assert_eq!(variables, vec![] as Vec<&str>);
+    let entries = entries(&facts);
+    for entry in vec!["database packages that do not name their engine crates/plain/Cargo.toml:8"]
+        as Vec<&str>
+    {
+        assert!(entries.iter().any(|e| e == entry), "{entry}");
+    }
+}
+
+#[test]
+fn the_rust_reader_gives_the_packages_and_variables_of_rust_workspace() {
+    let facts = facts("rust-workspace", &ikarita_reader_rust::RustReader);
+    let packages: Vec<String> = facts.packages.iter().map(package).collect();
+    assert_eq!(
+        packages,
+        vec![
+            "crate:shop-api crates rusqlite declared crates/shop-api/Cargo.toml:15 rusqlite ^0.31 crates/shop-api/Cargo.toml []",
+            "crate:shop-api crates sqlx declared crates/shop-api/Cargo.toml:11 sqlx ^0.8 crates/shop-api/Cargo.toml []",
+        ] as Vec<&str>
+    );
+    let variables: Vec<String> = facts.variables.iter().map(variable).collect();
+    assert_eq!(variables, vec![] as Vec<&str>);
+    let entries = entries(&facts);
+    for entry in vec![
+        "Cargo packages under a workspace that does not include them tools/shop-orphan/Cargo.toml:null",
+        "database packages that do not name their engine crates/shop-api/Cargo.toml:11",
+    ] as Vec<&str>
+    {
+        assert!(entries.iter().any(|e| e == entry), "{entry}");
+    }
+}
+
+#[test]
+fn the_go_reader_gives_the_packages_and_variables_of_services_catalog() {
+    let facts = facts("services-catalog", &ikarita_reader_go::GoReader);
+    let packages: Vec<String> = facts.packages.iter().map(package).collect();
+    assert_eq!(
+        packages,
+        vec![
+            "go-package:tools/mailer/send go github.com/sendgrid/sendgrid-go used tools/mailer/send/send.go:7 github.com/sendgrid/sendgrid-go v3.16.0+incompatible tools/mailer/go.mod []",
+        ] as Vec<&str>
+    );
+    let variables: Vec<String> = facts.variables.iter().map(variable).collect();
+    assert_eq!(
+        variables,
+        vec!["go-package:tools/mailer/send SENDGRID_API_KEY tools/mailer/send/send.go:12",]
+            as Vec<&str>
+    );
+    let entries = entries(&facts);
+    for entry in vec![] as Vec<&str> {
+        assert!(entries.iter().any(|e| e == entry), "{entry}");
+    }
+}
+
+#[test]
+fn the_go_reader_gives_the_packages_and_variables_of_variables_forms() {
+    let facts = facts("variables-forms", &ikarita_reader_go::GoReader);
+    let packages: Vec<String> = facts.packages.iter().map(package).collect();
+    assert_eq!(
+        packages,
+        vec![
+            "go-package:go/report go github.com/stripe/stripe-go/v82/customer used go/report/report.go:7 github.com/stripe/stripe-go/v82 v82.1.0 go/go.mod []",
+        ] as Vec<&str>
+    );
+    let variables: Vec<String> = facts.variables.iter().map(variable).collect();
+    assert_eq!(
+        variables,
+        vec![
+            "go-package:go/report STRIPE_GO_GETENV go/report/report.go:12",
+            "go-package:go/report STRIPE_GO_LOOKUP go/report/report.go:13",
+        ] as Vec<&str>
+    );
+    let entries = entries(&facts);
+    for entry in
+        vec!["environment variables with a name that is not a fixed text go/report/report.go:15"]
+            as Vec<&str>
+    {
+        assert!(entries.iter().any(|e| e == entry), "{entry}");
+    }
+}

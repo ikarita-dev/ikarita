@@ -15,6 +15,7 @@ use crate::crates::Crate;
 use crate::dependencies::crate_folders;
 use crate::lookup::{AliasTable, At, CrateLookup, Lookup, TargetLookup};
 use crate::module_ids::ROOT;
+use crate::packages::Extra;
 use crate::parts::CrateCode;
 use crate::walk::Scope;
 
@@ -30,17 +31,22 @@ pub(crate) fn code_facts(
     crates: &[Crate],
     codes: &[CrateCode],
     parts: &[PartFact],
-) -> (Vec<UsesFact>, Vec<NotLookedFor>) {
+) -> (Vec<UsesFact>, Vec<NotLookedFor>, Extra) {
     let lookup = lookup(crates, codes);
-    let (found, entries) = collect(&lookup, crates, codes);
-    (found.facts(parts), entries)
+    let (found, entries, extra) = collect(&lookup, crates, codes);
+    (found.facts(parts), entries, extra)
 }
 
 /// The facts of each module of each target, before the rule of
 /// containment.
-fn collect(lookup: &Lookup, crates: &[Crate], codes: &[CrateCode]) -> (Found, Vec<NotLookedFor>) {
+fn collect(
+    lookup: &Lookup,
+    crates: &[Crate],
+    codes: &[CrateCode],
+) -> (Found, Vec<NotLookedFor>, Extra) {
     let mut found = Found::default();
     let mut entries = Vec::new();
+    let mut extra = Extra::default();
     for (krate, (item, code)) in crates.iter().zip(codes).enumerate() {
         let bindings = item.normal.contains("worker");
         for (target, target_code) in code.targets.iter().enumerate() {
@@ -64,9 +70,11 @@ fn collect(lookup: &Lookup, crates: &[Crate], codes: &[CrateCode]) -> (Found, Ve
                     lookup,
                     at,
                     from,
+                    krate: item,
                     bindings,
                     found: &mut found,
                     entries: &mut entries,
+                    extra: &mut extra,
                 };
                 for scope in &scopes {
                     module_facts.scope(scope.code(), &table, &scope.file);
@@ -74,7 +82,7 @@ fn collect(lookup: &Lookup, crates: &[Crate], codes: &[CrateCode]) -> (Found, Ve
             }
         }
     }
-    (found, entries)
+    (found, entries, extra)
 }
 
 /// The aliases of the `use` paths of some code, in source order.
@@ -93,9 +101,11 @@ struct ModuleFacts<'l, 'a> {
     lookup: &'l Lookup<'a>,
     at: At,
     from: &'l StableName,
+    krate: &'l Crate,
     bindings: bool,
     found: &'l mut Found,
     entries: &'l mut Vec<NotLookedFor>,
+    extra: &'l mut Extra,
 }
 
 impl ModuleFacts<'_, '_> {
@@ -124,6 +134,8 @@ impl ModuleFacts<'_, '_> {
             .chain(code.paths.iter().map(|path| (path, false)));
         for (path, in_use) in paths {
             let Some(to) = self.lookup.resolve(self.at, path, in_use, table) else {
+                let krate = (self.at.krate, self.krate);
+                self.extra.path(self.from, krate, path, file);
                 continue;
             };
             if to == self.from {
@@ -137,6 +149,7 @@ impl ModuleFacts<'_, '_> {
             let to = UsesTarget::Part(to.clone());
             self.found.add(self.from, to, fact, file, path.line);
         }
+        self.extra.variables(self.from, code, self.bindings, file);
         if !self.bindings {
             return;
         }

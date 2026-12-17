@@ -271,6 +271,13 @@
       "place": null
     },
     {
+      "text": "database packages that do not name their engine",
+      "place": {
+        "path": "crates/shop-api/Cargo.toml",
+        "line": 11
+      }
+    },
+    {
       "text": "entry points of frameworks with no pattern",
       "place": null
     },

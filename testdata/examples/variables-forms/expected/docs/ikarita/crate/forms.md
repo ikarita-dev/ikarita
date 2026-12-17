@@ -12,6 +12,7 @@ x-ikarita-format: "1"
 - Kind: crate
 - Output: library
 - Code: [`rust/src/lib.rs`](../../../rust/src/lib.rs)
+- Tags: `worker`
 
 ## What it does
 

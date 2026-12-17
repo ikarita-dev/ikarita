@@ -19,6 +19,7 @@ fn package(name: &str, import_path: &str, files: &[(&str, &[(&str, u32)])]) -> R
                 package: "x".to_owned(),
                 imports,
                 doc: None,
+                variables: Vec::new(),
             };
             ((*path).to_owned(), file)
         })

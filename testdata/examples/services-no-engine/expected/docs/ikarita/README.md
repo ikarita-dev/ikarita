@@ -18,6 +18,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - calls over the network
 - calls through a trait
+- database packages that do not name their engine
+  - [`crates/plain/Cargo.toml:8`](../../crates/plain/Cargo.toml#L8)
 - entry points of frameworks with no pattern
 - external services and databases outside Cloudflare
 - tests, examples, benchmarks and build scripts

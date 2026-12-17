@@ -58,6 +58,12 @@ pub(crate) struct Dependency {
     /// The folder of a path dependency.
     #[serde(default)]
     pub path: Option<PathBuf>,
+    /// The version requirement; `*` when the manifest gives none.
+    #[serde(default)]
+    pub req: String,
+    /// The features that the manifest writes.
+    #[serde(default)]
+    pub features: Vec<String>,
 }
 
 /// One kept workspace: its root folder, relative to the root of the tree,

@@ -145,6 +145,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         SECOND_NAME,
         REFUSED,
         crate::relations::AMBIGUOUS,
+        crate::packages::ENV_DYNAMIC,
         crate::patterns::cobra::NOT_FOUND,
         crate::patterns::cobra::NO_NAME,
         crate::patterns::net_http::UNREADABLE,

@@ -121,6 +121,13 @@
       "place": null
     },
     {
+      "text": "database packages that do not name their engine",
+      "place": {
+        "path": "crates/plain/Cargo.toml",
+        "line": 8
+      }
+    },
+    {
       "text": "entry points of frameworks with no pattern",
       "place": null
     },

@@ -10,11 +10,13 @@
 mod child;
 mod doc;
 mod entries;
+mod env;
 mod golist;
 mod kinds;
 mod literal;
 mod modules;
 mod package;
+mod packages;
 mod parse;
 mod paths;
 mod patterns;
@@ -73,18 +75,30 @@ impl Reader for GoReader {
         // The parse and the patterns run in the parse child of the runner,
         // or with none in this process, on a large stack (03e, 05a).
         let mut parse = GoPackages::new(tree.root.clone(), run.parse_channel(ReaderId::Go));
+        let mut owners = Vec::new();
         let mut packages = on_large_stack("go-reader", STACK, || {
             let mut packages = Vec::new();
-            for module in &modules {
+            for (at, module) in modules.iter().enumerate() {
                 for package in module.packages.iter().filter(|p| !p.built.is_empty()) {
                     packages.push(read_package(&mut parse, module, package)?);
+                    owners.push(at);
                 }
             }
             Ok::<_, ReaderError>(packages)
         })??;
+        // The reader reads only the files of the list (03a).
+        let go_mods: Vec<String> = modules
+            .iter()
+            .map(|module| {
+                std::fs::read_to_string(tree.root.join(&module.go_mod)).unwrap_or_default()
+            })
+            .collect();
+        let (package_facts, variables, env_entries) =
+            packages::facts(&packages, &owners, &modules, &go_mods);
         let (uses, ambiguous) = relations::relations(&packages);
         let mut not_looked_for = entries::entries(&tree.files, &modules, &packages);
         not_looked_for.extend(ambiguous);
+        not_looked_for.extend(env_entries);
         for package in &mut packages {
             not_looked_for.append(&mut package.pattern_entries);
         }
@@ -99,7 +113,9 @@ impl Reader for GoReader {
             not_owned,
             not_looked_for,
             served: Vec::new(),
-            ..Facts::default()
+            packages: package_facts,
+            variables,
+            runs: Vec::new(),
         };
         facts.sort();
         Ok(facts)

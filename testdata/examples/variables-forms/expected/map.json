@@ -32,7 +32,9 @@
         }
       },
       "facts": [],
-      "tags": [],
+      "tags": [
+        "worker"
+      ],
       "entryPoints": [],
       "pages": [],
       "code": {
@@ -735,6 +737,20 @@
     {
       "text": "environment variables with a name that is not a fixed text",
       "place": {
+        "path": "go/report/report.go",
+        "line": 15
+      }
+    },
+    {
+      "text": "environment variables with a name that is not a fixed text",
+      "place": {
+        "path": "rust/src/not.rs",
+        "line": 7
+      }
+    },
+    {
+      "text": "environment variables with a name that is not a fixed text",
+      "place": {
         "path": "web/src/not.ts",
         "line": 3
       }
@@ -745,6 +761,10 @@
     },
     {
       "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "routes of worker::Router",
       "place": null
     },
     {

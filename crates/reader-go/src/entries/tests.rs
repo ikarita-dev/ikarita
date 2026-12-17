@@ -35,6 +35,7 @@ fn package(folder: &str, imports: &[&str], broken: &[&str], second: &[&str]) -> 
             })
             .collect(),
         doc: None,
+        variables: Vec::new(),
     };
     let texts = |items: &[&str]| items.iter().map(|item| (*item).to_owned()).collect();
     ReadPackage {

@@ -22,9 +22,12 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls through a trait
 - entry points of frameworks with no pattern
 - environment variables with a name that is not a fixed text
+  - [`go/report/report.go:15`](../../go/report/report.go#L15)
+  - [`rust/src/not.rs:7`](../../rust/src/not.rs#L7)
   - [`web/src/not.ts:3`](../../web/src/not.ts#L3)
 - external services and databases outside Cloudflare
 - net/http routes on a mux that the map does not know by its type or its constructor
+- routes of worker::Router
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - which Rust code a cfg condition or a feature turns off

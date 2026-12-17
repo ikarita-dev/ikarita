@@ -1,0 +1,171 @@
+//! The packages of the catalog that the crates declare and that their
+//! code uses, and the environment variables that the code reads (21a):
+//! the facts that the core joins with the catalog.
+
+use std::collections::BTreeMap;
+
+use ikarita_model::{
+    Ecosystem, NotLookedFor, PackageFact, Place, StableName, VariableFact, catalog,
+};
+
+use crate::code::{CodePath, ScopeCode};
+use crate::crates::{CatalogDependency, Crate};
+use crate::dependencies::key_lines;
+
+/// The entry of a database library with no feature of an engine.
+pub(crate) const NO_ENGINE: &str = "database packages that do not name their engine";
+
+/// The entry of a variable whose name is not a string literal.
+pub(crate) const ENV_DYNAMIC: &str = "environment variables with a name that is not a fixed text";
+
+/// The used packages and the variables of the code, as the walk finds
+/// them: the lowest line of each.
+#[derive(Default)]
+pub(crate) struct Extra {
+    /// (from, crate, dependency, file) to the lowest line.
+    used: BTreeMap<(StableName, usize, usize, String), u32>,
+    /// (from, name, file) to the lowest line.
+    variables: BTreeMap<(StableName, String, String), u32>,
+    /// The first line of a name that is not a fixed text, by file.
+    dynamic: BTreeMap<String, u32>,
+}
+
+impl Extra {
+    /// A `use` path or a path whose first name is the extern name of a
+    /// dependency of the catalog.
+    pub(crate) fn path(
+        &mut self,
+        from: &StableName,
+        krate: (usize, &Crate),
+        path: &CodePath,
+        file: &str,
+    ) {
+        let Some(first) = path.segments.first() else {
+            return;
+        };
+        if let Some(at) = krate
+            .1
+            .catalog
+            .iter()
+            .position(|dep| dep.extern_name == *first)
+        {
+            let key = (from.clone(), krate.0, at, file.to_owned());
+            let line = self.used.entry(key).or_insert(path.line);
+            *line = (*line).min(path.line);
+        }
+    }
+
+    /// The reads of variables of some code. A method `secret` or `var`
+    /// counts only in a crate that uses `worker`.
+    pub(crate) fn variables(
+        &mut self,
+        from: &StableName,
+        code: &ScopeCode,
+        worker: bool,
+        file: &str,
+    ) {
+        for read in code.variables.iter().filter(|read| worker || !read.method) {
+            match &read.name {
+                Some(name) => {
+                    let key = (from.clone(), name.clone(), file.to_owned());
+                    let line = self.variables.entry(key).or_insert(read.line);
+                    *line = (*line).min(read.line);
+                }
+                None => {
+                    let line = self.dynamic.entry(file.to_owned()).or_insert(read.line);
+                    *line = (*line).min(read.line);
+                }
+            }
+        }
+    }
+
+    /// The facts and the entries.
+    pub(crate) fn finish(
+        self,
+        crates: &[Crate],
+    ) -> (Vec<PackageFact>, Vec<VariableFact>, Vec<NotLookedFor>) {
+        let packages = self
+            .used
+            .into_iter()
+            .filter_map(|((from, krate, at, file), line)| {
+                let item = crates.get(krate)?;
+                let dep = item.catalog.get(at)?;
+                Some(fact(from, item, dep, false, Place::line(&file, line)))
+            })
+            .collect();
+        let variables = self
+            .variables
+            .into_iter()
+            .map(|((from, name, file), line)| VariableFact {
+                from,
+                name,
+                place: Place::line(&file, line),
+            })
+            .collect();
+        let entries = self
+            .dynamic
+            .into_iter()
+            .map(|(file, line)| NotLookedFor {
+                text: ENV_DYNAMIC.to_owned(),
+                place: Some(Place::line(&file, line)),
+            })
+            .collect();
+        (packages, variables, entries)
+    }
+}
+
+fn fact(
+    from: StableName,
+    item: &Crate,
+    dep: &CatalogDependency,
+    declared: bool,
+    place: Place,
+) -> PackageFact {
+    PackageFact {
+        from,
+        ecosystem: Ecosystem::Crates,
+        name: dep.package.clone(),
+        declared,
+        place,
+        package: dep.package.clone(),
+        variants: dep.features.clone(),
+        version: dep.version.clone(),
+        manifest: item.manifest.clone(),
+        schema: None,
+    }
+}
+
+/// The declared facts of the crates, with the line of each key in
+/// `Cargo.toml`, and the entry of a database library that names no
+/// engine. `names` holds the stable name of each crate.
+pub(crate) fn declared(
+    crates: &[Crate],
+    names: &[StableName],
+    read: &dyn Fn(&str) -> Option<String>,
+) -> (Vec<PackageFact>, Vec<NotLookedFor>) {
+    let mut facts = Vec::new();
+    let mut entries = Vec::new();
+    for (item, name) in crates.iter().zip(names) {
+        if item.catalog.is_empty() {
+            continue;
+        }
+        let lines = read(&item.manifest)
+            .map(|text| key_lines(&text))
+            .unwrap_or_default();
+        for dep in &item.catalog {
+            let place = Place {
+                path: item.manifest.clone(),
+                line: lines.get(&dep.key).copied(),
+            };
+            let rows = catalog().matches(Ecosystem::Crates, &dep.package, &dep.features);
+            if !rows.is_empty() && rows.iter().all(|row| row.target.is_none()) {
+                entries.push(NotLookedFor {
+                    text: NO_ENGINE.to_owned(),
+                    place: Some(place.clone()),
+                });
+            }
+            facts.push(fact(name.clone(), item, dep, true, place));
+        }
+    }
+    (facts, entries)
+}

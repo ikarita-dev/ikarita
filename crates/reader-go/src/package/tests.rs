@@ -18,6 +18,7 @@ fn file(doc: Option<(&str, u32, u32)>) -> GoFile {
             first_line,
             last_line,
         }),
+        variables: Vec::new(),
     }
 }
 

@@ -20,6 +20,7 @@ fn a_crate(folder: &str, dependencies: &[(&str, Option<&str>, &str)]) -> Crate {
                 folder: (*folder).to_owned(),
             })
             .collect(),
+        catalog: Vec::new(),
     }
 }
 
