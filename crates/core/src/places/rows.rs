@@ -72,7 +72,10 @@ pub(super) fn rows_with(level: &Level, limit: Option<usize>) -> Vec<Row> {
     for at in code {
         ranks[level.items[at].rank].push(at);
     }
-    let [uses, stores, used_by] = [Band::UsesLevel, Band::Store, Band::UsedByLevel].map(now);
+    let [uses, mut stores, used_by] = [Band::UsesLevel, Band::Store, Band::UsedByLevel].map(now);
+    // The band `store` has two groups: the data, then the outside
+    // services, each by part (21d).
+    stores.sort_by_key(|&at| level.items[at].outside);
     let sizes: Vec<usize> = ranks.iter().map(Vec::len).collect();
     let limit =
         limit.unwrap_or_else(|| row_limit(&sizes, &[uses.len(), stores.len(), used_by.len()]));

@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [payment service `Stripe`](../../outside-service/service-stripe.md) · exact · package `async-stripe` · [`rust/src/billing.rs:4`](../../../../rust/src/billing.rs#L4)
 
 ## Used by
 
@@ -30,4 +30,11 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  crate__forms__billing["module billing"]:::this
+  outside_service__service_stripe[/"payment service Stripe"/]:::outside
+  crate__forms__billing --> outside_service__service_stripe
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

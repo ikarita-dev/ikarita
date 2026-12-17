@@ -1,0 +1,42 @@
+---
+type: Part
+title: "SQLite database SQLite"
+description: "SQLite database."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › SQLite database `SQLite`
+
+# SQLite database `SQLite`
+
+- Kind: SQLite database
+- Code: [`crates/both/Cargo.toml:8`](../../../crates/both/Cargo.toml#L8)
+
+## What it does
+
+- Package: `sqlx ^0.8 (feature sqlite) in crates/both/Cargo.toml`
+
+## Not known from the code
+
+- Where the data is kept in production, and whether these parts use one place or several.
+- What data it keeps.
+- What the app does when it is not available.
+- How important it is for the people who use the app.
+
+## Uses
+
+None.
+
+## Used by
+
+- [crate `both`](../crate/both.md) · exact · package `sqlx` · [`crates/both/Cargo.toml:8`](../../../crates/both/Cargo.toml#L8)
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  crate__both("crate both · library")
+  data_store__database_sqlite[("SQLite database SQLite")]:::this
+  crate__both --> data_store__database_sqlite
+  classDef this stroke-width:3px
+```

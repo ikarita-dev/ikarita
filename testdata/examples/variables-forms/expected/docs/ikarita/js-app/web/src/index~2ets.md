@@ -31,6 +31,8 @@ None.
 - [TypeScript file `web/src/process.ts`](process~2ets.md) · exact · import · [`web/src/index.ts:3`](../../../../../web/src/index.ts#L3)
 - [TypeScript file `web/src/worker.ts`](worker~2ets.md) · exact · import · [`web/src/index.ts:7`](../../../../../web/src/index.ts#L7)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 None.

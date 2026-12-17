@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [PostgreSQL database `PostgreSQL`](../../../data-store/database-postgresql.md) · exact · package `@prisma/client` · [`a/src/index.ts:2`](../../../../../a/src/index.ts#L2)
 
 ## Used by
 
@@ -30,4 +30,11 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
+  js_app__a__src__index_T2ets["TypeScript file index.ts"]:::this
+  js_app__a__src__index_T2ets --> data_store__database_postgresql
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

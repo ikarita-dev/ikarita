@@ -25,6 +25,8 @@ None.
 
 - [Go package `tools/mailer/send`](send.md) · exact · Go import · [`tools/mailer/main.go:4`](../../../../tools/mailer/main.go#L4)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 None.

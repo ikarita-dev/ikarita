@@ -3,21 +3,21 @@
     {
       "open": null,
       "width": 820,
-      "height": 328,
-      "rowCount": 3,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 760,
-        "height": 192,
-        "heightNow": 192
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
         "y": 148,
         "width": 207.2,
         "height": 28,
-        "text": "services-catalog · 3 parts"
+        "text": "services-catalog · 7 parts"
       },
       "path": [
         {
@@ -43,7 +43,7 @@
           "height": 96
         },
         {
-          "part": "go-module:tools/mailer",
+          "part": "js-app:web",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -54,7 +54,7 @@
           "height": 96
         },
         {
-          "part": "js-app:web",
+          "part": "go-module:tools/mailer",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -63,15 +63,115 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:posthog",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:sendgrid",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:stripe",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "dir:crates",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M133.2 298C133.2 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:crates",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M210.8 298C210.8 321 289.4 321 289.4 344L289.4 456C289.4 475.5 371.2 475.5 371.2 495",
+          "arrow": {
+            "x": 371.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-module:tools/mailer",
+          "to": "service:sendgrid",
+          "removed": false,
+          "path": "M648 298L648 345",
+          "arrow": {
+            "x": 648,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:web",
+          "to": "service:posthog",
+          "removed": false,
+          "path": "M448.8 298C448.8 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:web",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M371.2 298C371.2 321 292.6 321 292.6 344L292.6 456C292.6 475.5 448.8 475.5 448.8 495",
+          "arrow": {
+            "x": 448.8,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "crate:api",
       "width": 582,
-      "height": 328,
-      "rowCount": 3,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
@@ -115,7 +215,7 @@
       "contains": "M438.7 64C438.7 95 126 95 126 126L126 142L126 148",
       "boxes": [
         {
-          "part": "module:api::billing",
+          "part": "module:api::db",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -126,7 +226,7 @@
           "height": 96
         },
         {
-          "part": "module:api::db",
+          "part": "module:api::billing",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -135,24 +235,69 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 102,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 396,
+          "width": 172,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "module:api::billing",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M410 298L410 318L410 334C410 361.5 394 361.5 394 389",
+          "arrow": {
+            "x": 394,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:api::db",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M172 298L172 318L172 334C172 361.5 188 361.5 188 389",
+          "arrow": {
+            "x": 188,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "dir:crates",
-      "width": 344,
-      "height": 478,
-      "rowCount": 4,
+      "width": 438,
+      "height": 630,
+      "rowCount": 5,
       "frame": {
-        "x": 30,
+        "x": 77,
         "y": 134,
         "width": 284,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 44,
+        "x": 91,
         "y": 148,
         "width": 149.6,
         "height": 28,
@@ -162,7 +307,7 @@
         {
           "name": null,
           "text": "services-catalog",
-          "x": 32.3,
+          "x": 79.3,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -170,13 +315,13 @@
         {
           "name": "dir:crates",
           "text": "crates/",
-          "x": 215.1,
+          "x": 262.1,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M263.4 64C263.4 95 118.8 95 118.8 126L118.8 142L118.8 148",
+      "contains": "M310.4 64C310.4 95 165.8 95 165.8 126L165.8 142L165.8 148",
       "boxes": [
         {
           "part": "crate:api",
@@ -184,7 +329,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 70,
+          "x": 117,
           "y": 202,
           "width": 204,
           "height": 96
@@ -195,10 +340,32 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 70,
+          "x": 117,
           "y": 352,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 30,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 236,
+          "y": 546,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
@@ -206,10 +373,32 @@
           "from": "crate:api",
           "to": "crate:shared",
           "removed": false,
-          "path": "M172 298L172 345",
+          "path": "M219 298L219 345",
           "arrow": {
-            "x": 172,
+            "x": 219,
             "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:api",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M167.3 298C167.3 321 100 321 100 344L100 456L100 468L100 484C100 511.5 116 511.5 116 539",
+          "arrow": {
+            "x": 116,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:api",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M270.7 298C270.7 321 338 321 338 344L338 456L338 468L338 484C338 511.5 322 511.5 322 539",
+          "arrow": {
+            "x": 322,
+            "y": 546,
             "direction": "down"
           }
         }
@@ -218,8 +407,8 @@
     {
       "open": "go-module:tools/mailer",
       "width": 452,
-      "height": 478,
-      "rowCount": 4,
+      "height": 630,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
@@ -275,6 +464,17 @@
           "y": 352,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "service:sendgrid",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 139.8,
+          "y": 546,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
@@ -288,23 +488,34 @@
             "y": 352,
             "direction": "down"
           }
+        },
+        {
+          "from": "go-package:tools/mailer/send",
+          "to": "service:sendgrid",
+          "removed": false,
+          "path": "M225.8 448L225.8 468L225.8 484L225.8 539",
+          "arrow": {
+            "x": 225.8,
+            "y": 546,
+            "direction": "down"
+          }
         }
       ]
     },
     {
       "open": "js-app:web",
-      "width": 409,
-      "height": 328,
-      "rowCount": 3,
+      "width": 438,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
-        "x": 30,
+        "x": 44.8,
         "y": 134,
         "width": 348.4,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 44,
+        "x": 58.8,
         "y": 148,
         "width": 214.4,
         "height": 28,
@@ -314,7 +525,7 @@
         {
           "name": null,
           "text": "services-catalog",
-          "x": 76.8,
+          "x": 91.6,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -322,13 +533,13 @@
         {
           "name": "js-app:web",
           "text": "web",
-          "x": 259.6,
+          "x": 274.4,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M295.6 64C295.6 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "contains": "M310.4 64C310.4 95 166 95 166 126L166 142L166 148",
       "boxes": [
         {
           "part": "js-folder:web/src",
@@ -336,19 +547,64 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 102.2,
+          "x": 117,
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "service:posthog",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 30,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 236,
+          "y": 396,
+          "width": 172,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-folder:web/src",
+          "to": "service:posthog",
+          "removed": false,
+          "path": "M180.2 298L180.2 318L180.2 334C180.2 361.5 116 361.5 116 389",
+          "arrow": {
+            "x": 116,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:web/src",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M257.8 298L257.8 318L257.8 334C257.8 361.5 322 361.5 322 389",
+          "arrow": {
+            "x": 322,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "js-folder:web/src",
       "width": 820,
-      "height": 478,
-      "rowCount": 4,
+      "height": 630,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
@@ -403,7 +659,7 @@
           "height": 96
         },
         {
-          "part": "js-file:web/src/mail.ts",
+          "part": "js-file:web/src/track.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -414,7 +670,7 @@
           "height": 96
         },
         {
-          "part": "js-file:web/src/pay.ts",
+          "part": "js-file:web/src/mail.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -425,7 +681,7 @@
           "height": 96
         },
         {
-          "part": "js-file:web/src/track.ts",
+          "part": "js-file:web/src/pay.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -434,6 +690,28 @@
           "y": 352,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "service:posthog",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 221,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 427,
+          "y": 546,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
@@ -441,18 +719,7 @@
           "from": "js-file:web/src/main.ts",
           "to": "js-file:web/src/mail.ts",
           "removed": false,
-          "path": "M358.3 298C358.3 321.5 172 321.5 172 345",
-          "arrow": {
-            "x": 172,
-            "y": 352,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "js-file:web/src/main.ts",
-          "to": "js-file:web/src/pay.ts",
-          "removed": false,
-          "path": "M410 298L410 345",
+          "path": "M390.6 298C390.6 321.5 410 321.5 410 345",
           "arrow": {
             "x": 410,
             "y": 352,
@@ -461,12 +728,56 @@
         },
         {
           "from": "js-file:web/src/main.ts",
-          "to": "js-file:web/src/track.ts",
+          "to": "js-file:web/src/pay.ts",
           "removed": false,
-          "path": "M461.7 298C461.7 321.5 648 321.5 648 345",
+          "path": "M468.1 298C468.1 321.5 648 321.5 648 345",
           "arrow": {
             "x": 648,
             "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/main.ts",
+          "to": "js-file:web/src/track.ts",
+          "removed": false,
+          "path": "M351.9 298C351.9 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/main.ts",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M429.4 298C429.4 321 529 321 529 344L529 456L529 468L529 484C529 511.5 480.3 511.5 480.3 539",
+          "arrow": {
+            "x": 480.3,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/pay.ts",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M648 448L648 468L648 484C648 511.5 545.7 511.5 545.7 539",
+          "arrow": {
+            "x": 545.7,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/track.ts",
+          "to": "service:posthog",
+          "removed": false,
+          "path": "M172 448L172 468L172 484C172 511.5 307 511.5 307 539",
+          "arrow": {
+            "x": 307,
+            "y": 546,
             "direction": "down"
           }
         }

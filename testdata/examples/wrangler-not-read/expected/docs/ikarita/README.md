@@ -42,7 +42,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - dead-letter queues
   - [`wrangler.toml:35`](../../wrangler.toml#L35)
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
 - migrations of Durable Objects
   - [`wrangler.toml:16`](../../wrangler.toml#L16)
   - [`wrangler.toml:50`](../../wrangler.toml#L50)
@@ -75,11 +74,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`wrangler.toml:63`](../../wrangler.toml#L63)
   - [`wrangler.toml:64`](../../wrangler.toml#L64)
   - [`wrangler.toml:65`](../../wrangler.toml#L65)
+- outside services and databases that no package of the catalog names
 - relations between a Worker and the queue that it consumes
   - [`wrangler.toml:34`](../../wrangler.toml#L34)
 - service bindings between Workers
   - [`wrangler.toml:4`](../../wrangler.toml#L4)
   - [`wrangler.toml:38`](../../wrangler.toml#L38)
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - variables and secrets of a Worker

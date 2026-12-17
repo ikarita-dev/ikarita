@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: files, parse and fields"
 description: "How the Wrangler reader of ikarita v0 finds the Wrangler files, parses TOML, JSON and JSONC with lines, which keys it reads for each kind of data store, its errors, what it does not read, and its example repositories."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:29:43+09:00" }
 ---
 
 This file is the first of two files on the Wrangler reader. The Wrangler
@@ -232,7 +232,10 @@ consumes` go away.
 
 The general entry `external services and databases outside Cloudflare`
 of [The content of a part](/spec/02b-part-content.md) covers the databases
-outside Cloudflare (D33). The reader does not repeat it. A secret that is
+outside Cloudflare (D33). The reader does not repeat it. From
+`0.1.0-alpha.7` the core joins the services and the databases of the
+catalog, and two general entries replace this one
+([21a](/spec/21a-services-databases.md)). A secret that is
 set with a command, outside the file, is not in the tree, so the map never
 sees it.
 

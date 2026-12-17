@@ -97,10 +97,22 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
             Some(name) => format!("serves {}", code_span(name)),
             None => "serves".to_owned(),
         },
+        // 21d, "Uses, Used by": "package `stripe`".
+        FactKind::Package | FactKind::Consumes | FactKind::Runs => {
+            let word = match fact {
+                FactKind::Package => "package",
+                FactKind::Consumes => "takes messages from",
+                _ => "runs",
+            };
+            match name {
+                Some(name) => format!("{word} {}", code_span(name)),
+                None => word.to_owned(),
+            }
+        }
     }
 }
 
-/// The word of a fact of a data store.
+/// The word of a fact of a part that is not code (21d, "Facts").
 pub(crate) const fn store_fact_word(name: FactName) -> &'static str {
     match name {
         FactName::Binding => "Binding",
@@ -110,6 +122,14 @@ pub(crate) const fn store_fact_word(name: FactName) -> &'static str {
         FactName::ClassName => "Class name",
         FactName::DefinedIn => "Defined in",
         FactName::ScriptName => "Script name",
+        FactName::Schedule => "Schedule (UTC)",
+        FactName::Queue => "Queue",
+        FactName::Route => "Route",
+        FactName::VercelFile => "vercel.json",
+        FactName::Package => "Package",
+        FactName::Schema => "Prisma schema",
+        FactName::Variable => "Variable that these files read",
+        FactName::VariableByName => "Variable with its name",
         FactName::Environment => "Environment",
         FactName::Producer => "Producer",
         FactName::Consumer => "Consumer",
@@ -129,8 +149,12 @@ pub(crate) const fn role_word(role: Role) -> Option<&'static str> {
 }
 
 /// The name of a part: the text after the word in its title (09b). It is
-/// the key of its stable name, or the label for the root folder.
+/// the key of its stable name; the label for the root folder, and for a
+/// service and a database, whose key is the id of the catalog (21d).
 pub(crate) fn name(part: &Part) -> &str {
+    if crate::services::KINDS.contains(&part.kind.as_str()) {
+        return &part.label;
+    }
     match part.name.key() {
         "." => &part.label,
         key => key,
@@ -197,4 +221,31 @@ fn facts_summary(part: &Part) -> String {
     }
     text.push('.');
     text
+}
+
+/// The lines of `## Not known from the code` of a part that is not code
+/// (21d, D283): fixed texts for each role; the map data does not hold
+/// them. A code part has none.
+pub(crate) const fn not_known(role: Role) -> &'static [&'static str] {
+    match role {
+        Role::App | Role::Inside => &[],
+        Role::Outside => &[
+            "Whether a key of this service is set in production. The map reads the names of variables, never their values.",
+            "What the app uses this service for.",
+            "What the app does when this service fails or has no key, and which other service can do the same job.",
+            "How important this service is for the people who use the app.",
+        ],
+        Role::Data => &[
+            "Where the data is kept in production, and whether these parts use one place or several.",
+            "What data it keeps.",
+            "What the app does when it is not available.",
+            "How important it is for the people who use the app.",
+        ],
+        Role::Job => &[
+            "Whether this schedule runs in production. A deploy can change it.",
+            "What the job does.",
+            "What happens when the job fails.",
+            "How important it is for the people who use the app.",
+        ],
+    }
 }

@@ -1,6 +1,44 @@
 {
-  "format": 2,
+  "format": 3,
   "parts": [
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "@prisma/client ^5.18.0 in a/package.json"
+        },
+        {
+          "name": "package",
+          "value": "pg ^8.12.0 in c/package.json"
+        },
+        {
+          "name": "schema",
+          "value": "a/prisma/schema.prisma"
+        },
+        {
+          "name": "variable",
+          "value": "DATABASE_URL"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "a/package.json",
+        "line": 1
+      },
+      "span": null,
+      "files": []
+    },
     {
       "name": "js-app:a",
       "kind": "js-app",
@@ -338,7 +376,68 @@
       "files": []
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "js-app:a",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "a/package.json",
+            "line": 1
+          },
+          "name": "@prisma/client"
+        }
+      ]
+    },
+    {
+      "from": "js-app:c",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "c/package.json",
+            "line": 1
+          },
+          "name": "pg"
+        }
+      ]
+    },
+    {
+      "from": "js-file:a/src/index.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "a/src/index.ts",
+            "line": 2
+          },
+          "name": "@prisma/client"
+        }
+      ]
+    },
+    {
+      "from": "js-file:c/src/index.ts",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "c/src/index.ts",
+            "line": 2
+          },
+          "name": "pg"
+        }
+      ]
+    }
+  ],
   "notLookedFor": [
     {
       "text": "Prisma schemas with no single provider",
@@ -375,7 +474,11 @@
       "place": null
     },
     {
-      "text": "external services and databases outside Cloudflare",
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address",
       "place": null
     },
     {

@@ -23,7 +23,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`packages/bad/package.json`](../../packages/bad/package.json)
   - [`packages/deep/package.json`](../../packages/deep/package.json)
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
+- outside services and databases that no package of the catalog names
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

@@ -17,9 +17,10 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls over the network
 - calls through a trait
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
+- outside services and databases that no package of the catalog names
 - relations between a Worker and the queue that it consumes
   - [`wrangler.toml:23`](../../wrangler.toml#L23)
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

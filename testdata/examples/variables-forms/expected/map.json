@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "parts": [
     {
       "name": "crate:forms",
@@ -558,9 +558,142 @@
       "files": [
         "rust/src/not.rs"
       ]
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "async-stripe ^0.39 in rust/Cargo.toml"
+        },
+        {
+          "name": "package",
+          "value": "github.com/stripe/stripe-go/v82 v82.1.0 in go/go.mod"
+        },
+        {
+          "name": "package",
+          "value": "stripe ^14.2.0 in web/package.json"
+        },
+        {
+          "name": "variable",
+          "value": "STRIPE_GO_GETENV"
+        },
+        {
+          "name": "variable",
+          "value": "STRIPE_GO_LOOKUP"
+        },
+        {
+          "name": "variable",
+          "value": "STRIPE_SECRET_KEY"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_BUN"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_DENO"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_DESTRUCTURED"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_META"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_PROCESS_DOT"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_PROCESS_TEMPLATE"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_PROCESS_TEXT"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_RENAMED"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_RUST_DOTENVY"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_RUST_ENV_MACRO"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_RUST_OPTION_ENV"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_RUST_SECRET"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_RUST_VAR"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_RUST_VAR_OS"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_RUST_WORKER_VAR"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_WORKER_ENV"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_WORKER_MEMBER"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_WORKER_THIS"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "rust/Cargo.toml",
+        "line": 8
+      },
+      "span": null,
+      "files": []
     }
   ],
   "relations": [
+    {
+      "from": "crate:forms",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "rust/Cargo.toml",
+            "line": 8
+          },
+          "name": "async-stripe"
+        }
+      ]
+    },
     {
       "from": "go-package:go",
       "to": "go-package:go/report",
@@ -573,6 +706,36 @@
             "line": 4
           },
           "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:go/report",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "go/report/report.go",
+            "line": 7
+          },
+          "name": "github.com/stripe/stripe-go/v82/customer"
+        }
+      ]
+    },
+    {
+      "from": "js-app:web",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/package.json",
+            "line": 5
+          },
+          "name": "stripe"
         }
       ]
     },
@@ -695,6 +858,36 @@
           "name": null
         }
       ]
+    },
+    {
+      "from": "js-file:web/src/pay.ts",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/src/pay.ts",
+            "line": 2
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "module:forms::billing",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "rust/src/billing.rs",
+            "line": 4
+          },
+          "name": "async-stripe"
+        }
+      ]
     }
   ],
   "notLookedFor": [
@@ -756,15 +949,19 @@
       }
     },
     {
-      "text": "external services and databases outside Cloudflare",
-      "place": null
-    },
-    {
       "text": "net/http routes on a mux that the map does not know by its type or its constructor",
       "place": null
     },
     {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
       "text": "routes of worker::Router",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address",
       "place": null
     },
     {

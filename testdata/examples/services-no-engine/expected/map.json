@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "parts": [
     {
       "name": "crate:both",
@@ -92,9 +92,108 @@
         "crates/plain/Cargo.toml",
         "crates/plain/src/lib.rs"
       ]
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sqlx ^0.8 (feature postgres) in crates/both/Cargo.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/both/Cargo.toml",
+        "line": 8
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:sqlite",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "SQLite database",
+      "label": "SQLite",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sqlx ^0.8 (feature sqlite) in crates/both/Cargo.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/both/Cargo.toml",
+        "line": 8
+      },
+      "span": null,
+      "files": []
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "crate:both",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/both/Cargo.toml",
+            "line": 8
+          },
+          "name": "sqlx"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/both/src/lib.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "crate:both",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/both/Cargo.toml",
+            "line": 8
+          },
+          "name": "sqlx"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/both/src/lib.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    }
+  ],
   "notLookedFor": [
     {
       "text": "Rust code inside macro calls",
@@ -132,7 +231,11 @@
       "place": null
     },
     {
-      "text": "external services and databases outside Cloudflare",
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address",
       "place": null
     },
     {

@@ -38,7 +38,10 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "served-folder",
             "served-folder-above",
             "use-line",
-            "path"
+            "path",
+            "package",
+            "consumes",
+            "runs"
         ]
     );
     assert_eq!(
@@ -51,11 +54,19 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "class-name",
             "defined-in",
             "script-name",
+            "schedule",
+            "queue",
+            "route",
             "environment",
             "producer",
             "consumer",
             "worker",
-            "wrangler-file"
+            "wrangler-file",
+            "vercel-file",
+            "package",
+            "schema",
+            "variable",
+            "variable-by-name"
         ]
     );
     assert_eq!(
@@ -151,7 +162,30 @@ fn a_manifest_an_import_and_a_binding_are_exact() {
             FactKind::PackageDependency,
             FactKind::Import,
             FactKind::Binding,
-            FactKind::ServedFolder
+            FactKind::ServedFolder,
+            FactKind::Package,
+            FactKind::Consumes,
+            FactKind::Runs
+        ]
+    );
+}
+
+#[test]
+fn the_facts_with_a_name() {
+    let named: Vec<FactKind> = FactKind::ALL
+        .iter()
+        .copied()
+        .filter(|fact| fact.has_name())
+        .collect();
+    assert_eq!(
+        named,
+        [
+            FactKind::Binding,
+            FactKind::ServedFolder,
+            FactKind::ServedFolderAbove,
+            FactKind::Package,
+            FactKind::Consumes,
+            FactKind::Runs
         ]
     );
 }

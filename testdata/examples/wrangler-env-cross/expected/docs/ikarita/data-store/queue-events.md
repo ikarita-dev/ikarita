@@ -24,6 +24,13 @@ x-ikarita-format: "1"
 - Wrangler file: [`workers/a/wrangler.toml`](../../../workers/a/wrangler.toml)
 - Wrangler file: [`workers/b/wrangler.toml`](../../../workers/b/wrangler.toml)
 
+## Not known from the code
+
+- Where the data is kept in production, and whether these parts use one place or several.
+- What data it keeps.
+- What the app does when it is not available.
+- How important it is for the people who use the app.
+
 ## Uses
 
 None.

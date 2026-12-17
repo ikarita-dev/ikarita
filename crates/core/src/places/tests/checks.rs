@@ -17,6 +17,7 @@ fn four() -> LevelPlaces {
                 part: stable(part),
                 band: Band::Code,
                 removed: false,
+                outside: false,
             })
             .collect(),
         lines: [

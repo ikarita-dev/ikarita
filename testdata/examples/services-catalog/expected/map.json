@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "parts": [
     {
       "name": "crate:api",
@@ -90,6 +90,36 @@
         "crates/shared/Cargo.toml",
         "crates/shared/src/lib.rs"
       ]
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sqlx ^0.8 (feature postgres) in crates/api/Cargo.toml"
+        },
+        {
+          "name": "variable",
+          "value": "DATABASE_URL"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/api/Cargo.toml",
+        "line": 10
+      },
+      "span": null,
+      "files": []
     },
     {
       "name": "go-module:tools/mailer",
@@ -477,6 +507,112 @@
       "files": [
         "crates/api/src/db.rs"
       ]
+    },
+    {
+      "name": "service:posthog",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "analytics service",
+      "label": "PostHog",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "posthog-js ^1.150.0 in web/package.json"
+        },
+        {
+          "name": "variable",
+          "value": "VITE_POSTHOG_KEY"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/src/track.ts",
+        "line": 2
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:sendgrid",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "email service",
+      "label": "SendGrid",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "github.com/sendgrid/sendgrid-go v3.16.0+incompatible in tools/mailer/go.mod"
+        },
+        {
+          "name": "variable",
+          "value": "SENDGRID_API_KEY"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/mailer/send/send.go",
+        "line": 7
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "@stripe/stripe-js ^4.1.0 in web/package.json"
+        },
+        {
+          "name": "package",
+          "value": "async-stripe ^0.39 in crates/api/Cargo.toml"
+        },
+        {
+          "name": "package",
+          "value": "stripe ^14.2.0 in web/package.json"
+        },
+        {
+          "name": "variable",
+          "value": "STRIPE_SECRET_KEY"
+        },
+        {
+          "name": "variable",
+          "value": "VITE_STRIPE_PUBLISHABLE_KEY"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_WEBHOOK_SECRET"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/api/Cargo.toml",
+        "line": 8
+      },
+      "span": null,
+      "files": []
     }
   ],
   "relations": [
@@ -504,6 +640,36 @@
       ]
     },
     {
+      "from": "crate:api",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/api/Cargo.toml",
+            "line": 10
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "crate:api",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/api/Cargo.toml",
+            "line": 8
+          },
+          "name": "async-stripe"
+        }
+      ]
+    },
+    {
       "from": "go-package:tools/mailer",
       "to": "go-package:tools/mailer/send",
       "exact": true,
@@ -515,6 +681,44 @@
             "line": 4
           },
           "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:tools/mailer/send",
+      "to": "service:sendgrid",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "tools/mailer/send/send.go",
+            "line": 7
+          },
+          "name": "github.com/sendgrid/sendgrid-go"
+        }
+      ]
+    },
+    {
+      "from": "js-app:web",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/package.json",
+            "line": 7
+          },
+          "name": "@stripe/stripe-js"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/package.json",
+            "line": 9
+          },
+          "name": "stripe"
         }
       ]
     },
@@ -562,6 +766,81 @@
           "name": null
         }
       ]
+    },
+    {
+      "from": "js-file:web/src/main.ts",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/src/main.ts",
+            "line": 2
+          },
+          "name": "@stripe/stripe-js"
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/pay.ts",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/src/pay.ts",
+            "line": 2
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/track.ts",
+      "to": "service:posthog",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/src/track.ts",
+            "line": 2
+          },
+          "name": "posthog-js"
+        }
+      ]
+    },
+    {
+      "from": "module:api::billing",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/api/src/billing.rs",
+            "line": 3
+          },
+          "name": "async-stripe"
+        }
+      ]
+    },
+    {
+      "from": "module:api::db",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/api/src/db.rs",
+            "line": 6
+          },
+          "name": "sqlx"
+        }
+      ]
     }
   ],
   "notLookedFor": [
@@ -602,11 +881,15 @@
       "place": null
     },
     {
-      "text": "external services and databases outside Cloudflare",
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
       "place": null
     },
     {
-      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address",
       "place": null
     },
     {

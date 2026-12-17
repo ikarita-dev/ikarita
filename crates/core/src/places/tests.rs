@@ -1,6 +1,7 @@
 //! The worked examples of 08b with their exact numbers, and the rules of
 //! the places on small pictures.
 
+mod bands;
 mod cases;
 mod checks;
 mod generated;

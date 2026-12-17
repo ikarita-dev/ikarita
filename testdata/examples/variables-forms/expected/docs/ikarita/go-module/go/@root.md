@@ -25,6 +25,8 @@ None.
 
 - [Go package `go/report`](report.md) · exact · Go import · [`go/main.go:4`](../../../../go/main.go#L4)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 None.

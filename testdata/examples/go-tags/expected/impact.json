@@ -3,9 +3,136 @@
     "open": null,
     "selected": [
       {
+        "part": "database:mongodb",
+        "boxes": [
+          {
+            "part": "go-module:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "database:mongodb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "go-module:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "go-module:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "go-module:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "go-module:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "go-module:.",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:mongodb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "database:mongodb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-module:.",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-module:.",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-module:.",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-module:.",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },
@@ -13,9 +140,136 @@
     "open": "go-module:.",
     "selected": [
       {
+        "part": "database:mongodb",
+        "boxes": [
+          {
+            "part": "go-package:store",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:store",
+            "to": "database:mongodb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "go-package:store",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:store",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "go-package:store",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:store",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:redis",
+        "boxes": [
+          {
+            "part": "go-package:store",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:store",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "go-package:store",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:store",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "go-module:.",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:mongodb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:store",
+            "to": "database:mongodb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:store",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:store",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:store",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:store",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "go-package:agents",
@@ -50,8 +304,55 @@
       },
       {
         "part": "go-package:store",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:mongodb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:store",
+            "to": "database:mongodb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:store",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:store",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:store",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:store",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "go-package:web",

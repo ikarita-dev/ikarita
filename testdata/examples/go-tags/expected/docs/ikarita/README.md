@@ -21,8 +21,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - chi routes in a router that Mount or Route gets from a variable or a function
 - cobra command trees across Go packages
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
 - net/http routes on a mux that the map does not know by its type or its constructor
+- outside services and databases that no package of the catalog names
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 
@@ -36,15 +37,33 @@ The description of a part is its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 1 part and 0 relations.
+The top of the repository has 6 parts and 5 relations.
 
 ```mermaid
 flowchart TB
+  data_store__database_mongodb[("MongoDB database MongoDB")]
+  data_store__database_mysql[("MySQL database MySQL")]
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]
+  data_store__database_redis[("Redis database Redis")]
+  data_store__database_sqlite[("SQLite database SQLite")]
   go_module___Aroot{{"Go module example.com/tagged"}}
+  go_module___Aroot --> data_store__database_mongodb
+  go_module___Aroot --> data_store__database_mysql
+  go_module___Aroot --> data_store__database_postgresql
+  go_module___Aroot --> data_store__database_redis
+  go_module___Aroot --> data_store__database_sqlite
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
 
 ### Row 1
 
-- [Go module `example.com/tagged`](go-module/@root.md) · No description in the code. · uses 0, used by 0
+- [Go module `example.com/tagged`](go-module/@root.md) · No description in the code. · uses 5, used by 0
+
+### Row 2
+
+- [MongoDB database `MongoDB`](data-store/database-mongodb.md) · MongoDB database. · uses 0, used by 1
+- [MySQL database `MySQL`](data-store/database-mysql.md) · MySQL database. · uses 0, used by 1
+- [PostgreSQL database `PostgreSQL`](data-store/database-postgresql.md) · PostgreSQL database. · uses 0, used by 1
+- [Redis database `Redis`](data-store/database-redis.md) · Redis database. · uses 0, used by 1
+- [SQLite database `SQLite`](data-store/database-sqlite.md) · SQLite database. · uses 0, used by 1

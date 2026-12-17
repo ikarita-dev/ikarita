@@ -160,11 +160,27 @@ machine_values! {
         ClassName = "class-name",
         DefinedIn = "defined-in",
         ScriptName = "script-name",
+        /// A cron expression of a job (21c).
+        Schedule = "schedule",
+        /// A queue that a queue consumer takes messages from (21c).
+        Queue = "queue",
+        /// The route of a Vercel cron job (21c).
+        Route = "route",
         Environment = "environment",
         Producer = "producer",
         Consumer = "consumer",
         Worker = "worker",
         WranglerFile = "wrangler-file",
+        /// The `vercel.json` of a Vercel cron job (21c).
+        VercelFile = "vercel-file",
+        /// A package of the catalog of a service or a database (21a).
+        Package = "package",
+        /// The Prisma schema that gives the engine of a database (21a).
+        Schema = "schema",
+        /// A variable that a file of a service or a database reads (21a).
+        Variable = "variable",
+        /// A variable with a prefix of a service or a database (21a).
+        VariableByName = "variable-by-name",
     }
 }
 
@@ -183,6 +199,12 @@ machine_values! {
         ServedFolderAbove = "served-folder-above",
         UseLine = "use-line",
         Path = "path",
+        /// A part declares or uses a package of the catalog (21a): exact.
+        Package = "package",
+        /// A queue consumer takes the messages of its queue (21c): exact.
+        Consumes = "consumes",
+        /// A job runs the code of a part (21c): exact.
+        Runs = "runs",
     }
 }
 
@@ -254,6 +276,24 @@ impl FactKind {
                 | FactKind::Import
                 | FactKind::Binding
                 | FactKind::ServedFolder
+                | FactKind::Package
+                | FactKind::Consumes
+                | FactKind::Runs
+        )
+    }
+
+    /// True when an item of `found` of the fact has a name: the binding
+    /// name, the served folder, the package, the queue or the handler.
+    #[must_use]
+    pub const fn has_name(self) -> bool {
+        matches!(
+            self,
+            FactKind::Binding
+                | FactKind::ServedFolder
+                | FactKind::ServedFolderAbove
+                | FactKind::Package
+                | FactKind::Consumes
+                | FactKind::Runs
         )
     }
 

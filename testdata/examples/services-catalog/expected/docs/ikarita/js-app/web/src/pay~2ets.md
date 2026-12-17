@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [payment service `Stripe`](../../../outside-service/service-stripe.md) · exact · package `stripe` · [`web/src/pay.ts:2`](../../../../../web/src/pay.ts#L2)
 
 ## Used by
 
@@ -34,6 +34,9 @@ None.
 flowchart TB
   js_app__web__src__main_T2ets["TypeScript file main.ts"]
   js_app__web__src__pay_T2ets["TypeScript file pay.ts"]:::this
+  outside_service__service_stripe[/"payment service Stripe"/]:::outside
   js_app__web__src__main_T2ets --> js_app__web__src__pay_T2ets
+  js_app__web__src__pay_T2ets --> outside_service__service_stripe
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

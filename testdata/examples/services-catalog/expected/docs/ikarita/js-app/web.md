@@ -29,7 +29,8 @@ Not on the map: 1 configuration file.
 
 ## Uses
 
-None.
+- [analytics service `PostHog`](../outside-service/service-posthog.md) · exact · 1 relation of a part inside · [`web/src/track.ts:2`](../../../web/src/track.ts#L2)
+- [payment service `Stripe`](../outside-service/service-stripe.md) · exact · package `@stripe/stripe-js`, package `stripe`, and 2 relations of parts inside · [`web/package.json:7`](../../../web/package.json#L7)
 
 ## Used by
 
@@ -37,21 +38,34 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  js_app__web("Vite website web"):::this
+  outside_service__service_posthog[/"analytics service PostHog"/]
+  outside_service__service_stripe[/"payment service Stripe"/]
+  js_app__web --> outside_service__service_posthog
+  js_app__web --> outside_service__service_stripe
+  classDef this stroke-width:3px
+```
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 1 part inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  outside_service__service_posthog[/"analytics service PostHog"/]:::outside
+  outside_service__service_stripe[/"payment service Stripe"/]:::outside
   subgraph js_app__web ["Vite website web"]
     js_app__web__src["folder src"]
   end
+  js_app__web__src --> outside_service__service_posthog
+  js_app__web__src --> outside_service__service_stripe
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [folder `web/src`](web/src.md) · No description in the code. · uses 0, used by 0
+- [folder `web/src`](web/src.md) · No description in the code. · uses 2, used by 0

@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [payment service `Stripe`](../../outside-service/service-stripe.md) · exact · 1 relation of a part inside · [`web/src/pay.ts:2`](../../../../web/src/pay.ts#L2)
 
 ## Used by
 
@@ -30,11 +30,18 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  js_app__web__src["folder src"]:::this
+  outside_service__service_stripe[/"payment service Stripe"/]:::outside
+  js_app__web__src --> outside_service__service_stripe
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
 
 ## Inside
 
-This part has 9 parts inside, 0 related parts outside and 8 relations.
+This part has 9 parts inside, 1 related part outside and 9 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -51,7 +58,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [TypeScript file `web/src/destructure.ts`](src/destructure~2ets.md) · No description in the code. · uses 0, used by 1
 - [TypeScript file `web/src/meta.ts`](src/meta~2ets.md) · No description in the code. · uses 0, used by 1
 - [TypeScript file `web/src/not.ts`](src/not~2ets.md) · No description in the code. · uses 0, used by 1
-- [TypeScript file `web/src/pay.ts`](src/pay~2ets.md) · Uses the payment service. · uses 0, used by 1
+- [TypeScript file `web/src/pay.ts`](src/pay~2ets.md) · Uses the payment service. · uses 1, used by 1
 
 ### Row 3
 

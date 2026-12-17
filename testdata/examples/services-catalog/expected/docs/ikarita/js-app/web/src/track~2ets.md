@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [analytics service `PostHog`](../../../outside-service/service-posthog.md) · exact · package `posthog-js` · [`web/src/track.ts:2`](../../../../../web/src/track.ts#L2)
 
 ## Used by
 
@@ -34,6 +34,9 @@ None.
 flowchart TB
   js_app__web__src__main_T2ets["TypeScript file main.ts"]
   js_app__web__src__track_T2ets["TypeScript file track.ts"]:::this
+  outside_service__service_posthog[/"analytics service PostHog"/]:::outside
   js_app__web__src__main_T2ets --> js_app__web__src__track_T2ets
+  js_app__web__src__track_T2ets --> outside_service__service_posthog
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

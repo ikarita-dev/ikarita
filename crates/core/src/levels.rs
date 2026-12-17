@@ -75,6 +75,9 @@ pub struct PictureBox {
     pub part: StableName,
     pub band: Band,
     pub removed: bool,
+    /// A part with the role `outside`: in the band `store`, its group is
+    /// after the data (21d, "Where the boxes are").
+    pub outside: bool,
 }
 
 /// One line of a picture: `Line` of 07b and 08a. "from uses to".

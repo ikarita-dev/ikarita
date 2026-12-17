@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "parts": [
     {
       "name": "crate:shop-api",
@@ -189,6 +189,32 @@
         "libs/shop-util/Cargo.toml",
         "libs/shop-util/src/lib.rs"
       ]
+    },
+    {
+      "name": "database:sqlite",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "SQLite database",
+      "label": "SQLite",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "rusqlite ^0.31 in crates/shop-api/Cargo.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-api/Cargo.toml",
+        "line": 15
+      },
+      "span": null,
+      "files": []
     }
   ],
   "relations": [
@@ -234,6 +260,21 @@
             "line": 9
           },
           "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:shop-api",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/shop-api/Cargo.toml",
+            "line": 15
+          },
+          "name": "rusqlite"
         }
       ]
     }
@@ -282,7 +323,11 @@
       "place": null
     },
     {
-      "text": "external services and databases outside Cloudflare",
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address",
       "place": null
     },
     {

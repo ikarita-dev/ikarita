@@ -4,18 +4,85 @@
     "selected": [
       {
         "part": "crate:forms",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:forms",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "go-module:go",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:go",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-app:web",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "crate:forms",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "go-module:go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:forms",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "go-module:go",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:web",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -24,13 +91,35 @@
     "selected": [
       {
         "part": "crate:forms",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:forms::billing",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "module:forms::billing",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:forms::billing",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "module:forms::forms",
@@ -41,6 +130,22 @@
         "part": "module:forms::not",
         "boxes": [],
         "lines": []
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "module:forms::billing",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:forms::billing",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -49,8 +154,19 @@
     "selected": [
       {
         "part": "go-module:go",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:go/report",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "go-package:go",
@@ -58,6 +174,10 @@
           {
             "part": "go-package:go/report",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -65,6 +185,11 @@
             "from": "go-package:go",
             "to": "go-package:go/report",
             "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:go/report",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -74,12 +199,46 @@
           {
             "part": "go-package:go",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "go-package:go",
             "to": "go-package:go/report",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "go-package:go/report",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "go-package:go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "go-package:go/report",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:go",
+            "to": "go-package:go/report",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "go-package:go/report",
+            "to": "service:stripe",
             "mark": "used-by-direct"
           }
         ]
@@ -91,13 +250,51 @@
     "selected": [
       {
         "part": "js-app:web",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:web/src",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:web/src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:web/src",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "js-folder:web/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:web/src",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -186,6 +383,10 @@
           {
             "part": "js-file:web/src/worker.ts",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -228,6 +429,11 @@
             "from": "js-file:web/src/index.ts",
             "to": "js-file:web/src/worker.ts",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/pay.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -269,6 +475,10 @@
           {
             "part": "js-file:web/src/index.ts",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -276,6 +486,11 @@
             "from": "js-file:web/src/index.ts",
             "to": "js-file:web/src/pay.ts",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:web/src/pay.ts",
+            "to": "service:stripe",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -313,8 +528,44 @@
       },
       {
         "part": "js-folder:web/src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/pay.ts",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "js-file:web/src/index.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:web/src/pay.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/index.ts",
+            "to": "js-file:web/src/pay.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:web/src/pay.ts",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   }

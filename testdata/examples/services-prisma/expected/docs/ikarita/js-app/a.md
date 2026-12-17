@@ -27,7 +27,7 @@ None.
 
 ## Uses
 
-None.
+- [PostgreSQL database `PostgreSQL`](../data-store/database-postgresql.md) · exact · package `@prisma/client`, and 1 relation of a part inside · [`a/package.json:1`](../../../a/package.json#L1)
 
 ## Used by
 
@@ -35,21 +35,30 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]
+  js_app__a("library a"):::this
+  js_app__a --> data_store__database_postgresql
+  classDef this stroke-width:3px
+```
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 1 part inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
   subgraph js_app__a ["library a"]
     js_app__a__src["folder src"]
   end
+  js_app__a__src --> data_store__database_postgresql
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [folder `a/src`](a/src.md) · Reads the orders. · uses 0, used by 0
+- [folder `a/src`](a/src.md) · Reads the orders. · uses 1, used by 0

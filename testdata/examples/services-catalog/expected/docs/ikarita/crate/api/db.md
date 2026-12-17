@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [PostgreSQL database `PostgreSQL`](../../data-store/database-postgresql.md) · exact · package `sqlx` · [`crates/api/src/db.rs:6`](../../../../crates/api/src/db.rs#L6)
 
 ## Used by
 
@@ -30,4 +30,11 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]:::outside
+  crate__api__db["module db"]:::this
+  crate__api__db --> data_store__database_postgresql
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

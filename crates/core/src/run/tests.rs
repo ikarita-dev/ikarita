@@ -112,6 +112,44 @@ fn a_part_with_the_kind_or_the_name_of_a_folder_is_an_internal_error() {
     assert!(message.contains("dir:crates"), "{message}");
 }
 
+/// A reader that declares the kinds of the catalog join (21a).
+struct Services;
+
+const SERVICE: PartKind = PartKind::new("service", ikarita_model::Role::Outside, "service");
+const DATABASE: PartKind = PartKind::new("database", ikarita_model::Role::Data, "database");
+
+impl Reader for Services {
+    fn id(&self) -> ReaderId {
+        ReaderId::Js
+    }
+    fn kinds(&self) -> &'static [PartKind] {
+        &[SERVICE, DATABASE]
+    }
+    fn recognises(&self, _: &[String]) -> bool {
+        true
+    }
+    fn read(
+        &self,
+        _: &ikarita_model::Tree,
+        _: &dyn ikarita_model::CommandRunner,
+    ) -> Result<Facts, ReaderError> {
+        let mut facts = facts_with("service:stripe", &SERVICE);
+        facts
+            .parts
+            .push(part("database:sqlite", &DATABASE, "Cargo.toml"));
+        Ok(facts)
+    }
+}
+
+#[test]
+fn a_part_with_a_kind_of_the_catalog_join_is_an_internal_error_also_when_declared() {
+    let result = run_readers(&tree(&["Cargo.toml"]), &[&Services], &NoCommands);
+    let Err(CoreError::Internal { message }) = result else {
+        panic!("an internal error, not {result:?}");
+    };
+    assert!(message.contains("belongs to the catalog join"), "{message}");
+}
+
 struct Panics;
 
 impl Reader for Panics {

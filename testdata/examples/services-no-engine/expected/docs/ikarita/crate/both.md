@@ -28,7 +28,8 @@ None.
 
 ## Uses
 
-None.
+- [PostgreSQL database `PostgreSQL`](../data-store/database-postgresql.md) · exact · package `sqlx` · [`crates/both/Cargo.toml:8`](../../../crates/both/Cargo.toml#L8)
+- [SQLite database `SQLite`](../data-store/database-sqlite.md) · exact · package `sqlx` · [`crates/both/Cargo.toml:8`](../../../crates/both/Cargo.toml#L8)
 
 ## Used by
 
@@ -36,4 +37,12 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  crate__both("crate both · library"):::this
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]
+  data_store__database_sqlite[("SQLite database SQLite")]
+  crate__both --> data_store__database_postgresql
+  crate__both --> data_store__database_sqlite
+  classDef this stroke-width:3px
+```

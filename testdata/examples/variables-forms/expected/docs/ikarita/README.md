@@ -25,9 +25,10 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`go/report/report.go:15`](../../go/report/report.go#L15)
   - [`rust/src/not.rs:7`](../../rust/src/not.rs#L7)
   - [`web/src/not.ts:3`](../../web/src/not.ts#L3)
-- external services and databases outside Cloudflare
 - net/http routes on a mux that the map does not know by its type or its constructor
+- outside services and databases that no package of the catalog names
 - routes of worker::Router
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - which Rust code a cfg condition or a feature turns off
@@ -48,19 +49,27 @@ The description of a part is its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 3 parts and 0 relations.
+The top of the repository has 4 parts and 3 relations.
 
 ```mermaid
 flowchart TB
   crate__forms("crate forms · library")
   go_module__go{{"Go module go"}}
   js_app__web("library web")
+  outside_service__service_stripe[/"payment service Stripe"/]
+  crate__forms --> outside_service__service_stripe
+  go_module__go --> outside_service__service_stripe
+  js_app__web --> outside_service__service_stripe
 ```
 
-The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores, the outside services and the jobs are in the last rows.
 
 ### Row 1
 
-- [crate `forms`](crate/forms.md) · library · Each form of a variable in Rust. · uses 0, used by 0
-- [Go module `go`](go-module/go.md) · Command forms reads each form of a variable in Go. · uses 0, used by 0
-- [library `web`](js-app/web.md) · Each form of a variable in JavaScript. · uses 0, used by 0
+- [crate `forms`](crate/forms.md) · library · Each form of a variable in Rust. · uses 1, used by 0
+- [Go module `go`](go-module/go.md) · Command forms reads each form of a variable in Go. · uses 1, used by 0
+- [library `web`](js-app/web.md) · Each form of a variable in JavaScript. · uses 1, used by 0
+
+### Row 2
+
+- [payment service `Stripe`](outside-service/service-stripe.md) · Payment service. · uses 0, used by 3

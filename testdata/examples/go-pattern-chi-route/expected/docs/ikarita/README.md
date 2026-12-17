@@ -24,8 +24,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`admin/admin.go:36`](../../admin/admin.go#L36)
 - chi routes in a router that Mount or Route gets from a variable or a function
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
 - net/http routes on a mux that the map does not know by its type or its constructor
+- outside services and databases that no package of the catalog names
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

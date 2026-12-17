@@ -21,7 +21,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - database packages that do not name their engine
   - [`crates/plain/Cargo.toml:8`](../../crates/plain/Cargo.toml#L8)
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
+- outside services and databases that no package of the catalog names
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - which Rust code a cfg condition or a feature turns off
@@ -34,17 +35,26 @@ The description of a part is its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 2 parts and 0 relations.
+The top of the repository has 4 parts and 2 relations.
 
 ```mermaid
 flowchart TB
   crate__both("crate both · library")
   crate__plain("crate plain · library")
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]
+  data_store__database_sqlite[("SQLite database SQLite")]
+  crate__both --> data_store__database_postgresql
+  crate__both --> data_store__database_sqlite
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
 
 ### Row 1
 
-- [crate `both`](crate/both.md) · library · A crate with sqlx and two database features. · uses 0, used by 0
+- [crate `both`](crate/both.md) · library · A crate with sqlx and two database features. · uses 2, used by 0
 - [crate `plain`](crate/plain.md) · library · A crate with sqlx and no database feature. · uses 0, used by 0
+
+### Row 2
+
+- [PostgreSQL database `PostgreSQL`](data-store/database-postgresql.md) · PostgreSQL database. · uses 0, used by 1
+- [SQLite database `SQLite`](data-store/database-sqlite.md) · SQLite database. · uses 0, used by 1

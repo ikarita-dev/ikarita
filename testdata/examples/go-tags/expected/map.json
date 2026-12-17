@@ -1,6 +1,144 @@
 {
-  "format": 2,
+  "format": 3,
   "parts": [
+    {
+      "name": "database:mongodb",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "MongoDB database",
+      "label": "MongoDB",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "go.mongodb.org/mongo-driver/mongo in go.mod"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "store/store.go",
+        "line": 13
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:mysql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "MySQL database",
+      "label": "MySQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "github.com/go-sql-driver/mysql in go.mod"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "store/store.go",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "github.com/jackc/pgx/v5 in go.mod"
+        },
+        {
+          "name": "package",
+          "value": "github.com/lib/pq in go.mod"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "store/store.go",
+        "line": 7
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:redis",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "Redis database",
+      "label": "Redis",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "github.com/redis/go-redis/v9 in go.mod"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "store/store.go",
+        "line": 11
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:sqlite",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "SQLite database",
+      "label": "SQLite",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "github.com/mattn/go-sqlite3 in go.mod"
+        },
+        {
+          "name": "package",
+          "value": "modernc.org/sqlite in go.mod"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "store/store.go",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    },
     {
       "name": "go-module:.",
       "kind": "go-module",
@@ -274,6 +412,97 @@
   ],
   "relations": [
     {
+      "from": "go-package:store",
+      "to": "database:mongodb",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "store/store.go",
+            "line": 13
+          },
+          "name": "go.mongodb.org/mongo-driver/mongo"
+        }
+      ]
+    },
+    {
+      "from": "go-package:store",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "store/store.go",
+            "line": 6
+          },
+          "name": "github.com/go-sql-driver/mysql"
+        }
+      ]
+    },
+    {
+      "from": "go-package:store",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "store/store.go",
+            "line": 7
+          },
+          "name": "github.com/jackc/pgx/v5"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "store/store.go",
+            "line": 9
+          },
+          "name": "github.com/lib/pq"
+        }
+      ]
+    },
+    {
+      "from": "go-package:store",
+      "to": "database:redis",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "store/store.go",
+            "line": 11
+          },
+          "name": "github.com/redis/go-redis/v9"
+        }
+      ]
+    },
+    {
+      "from": "go-package:store",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "store/store.go",
+            "line": 10
+          },
+          "name": "github.com/mattn/go-sqlite3"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "store/store.go",
+            "line": 15
+          },
+          "name": "modernc.org/sqlite"
+        }
+      ]
+    },
+    {
       "from": "go-package:web",
       "to": "go-package:helpers",
       "exact": true,
@@ -327,11 +556,15 @@
       "place": null
     },
     {
-      "text": "external services and databases outside Cloudflare",
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
       "place": null
     },
     {
-      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address",
       "place": null
     },
     {

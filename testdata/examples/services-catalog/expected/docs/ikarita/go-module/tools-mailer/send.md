@@ -23,7 +23,7 @@ None.
 
 ## Uses
 
-None.
+- [email service `SendGrid`](../../outside-service/service-sendgrid.md) · exact · package `github.com/sendgrid/sendgrid-go` · [`tools/mailer/send/send.go:7`](../../../../tools/mailer/send/send.go#L7)
 
 ## Used by
 
@@ -35,6 +35,9 @@ None.
 flowchart TB
   go_module__tools_mailer___Aroot[["Go package . · binary"]]
   go_module__tools_mailer__send[["Go package send · library"]]:::this
+  outside_service__service_sendgrid[/"email service SendGrid"/]:::outside
   go_module__tools_mailer___Aroot --> go_module__tools_mailer__send
+  go_module__tools_mailer__send --> outside_service__service_sendgrid
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

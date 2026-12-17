@@ -3,19 +3,143 @@
     "open": null,
     "selected": [
       {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "dir:crates",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:crates",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "dir:crates",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:crates",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:crates",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "go-module:tools/mailer",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:sendgrid",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:tools/mailer",
+            "to": "service:sendgrid",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-app:web",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:posthog",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "service:posthog",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:web",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:posthog",
+        "boxes": [
+          {
+            "part": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "service:posthog",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:sendgrid",
+        "boxes": [
+          {
+            "part": "go-module:tools/mailer",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:tools/mailer",
+            "to": "service:sendgrid",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "dir:crates",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:crates",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:web",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -24,18 +148,92 @@
     "selected": [
       {
         "part": "crate:api",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:api::billing",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:api::db",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "module:api::db",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:api::db",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "module:api::billing",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:api::billing",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "module:api::db",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:api::db",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "module:api::billing",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:api::billing",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -48,12 +246,30 @@
           {
             "part": "crate:shared",
             "mark": "uses-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "crate:api",
             "to": "crate:shared",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:api",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:api",
+            "to": "service:stripe",
             "mark": "uses-direct"
           }
         ]
@@ -75,9 +291,61 @@
         ]
       },
       {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "crate:api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "dir:crates",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:api",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "crate:api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -86,8 +354,19 @@
     "selected": [
       {
         "part": "go-module:tools/mailer",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:sendgrid",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:tools/mailer/send",
+            "to": "service:sendgrid",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "go-package:tools/mailer",
@@ -95,6 +374,10 @@
           {
             "part": "go-package:tools/mailer/send",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:sendgrid",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
@@ -102,6 +385,11 @@
             "from": "go-package:tools/mailer",
             "to": "go-package:tools/mailer/send",
             "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:tools/mailer/send",
+            "to": "service:sendgrid",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -111,12 +399,46 @@
           {
             "part": "go-package:tools/mailer",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "service:sendgrid",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "go-package:tools/mailer",
             "to": "go-package:tools/mailer/send",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "go-package:tools/mailer/send",
+            "to": "service:sendgrid",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:sendgrid",
+        "boxes": [
+          {
+            "part": "go-package:tools/mailer",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "go-package:tools/mailer/send",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:tools/mailer",
+            "to": "go-package:tools/mailer/send",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "go-package:tools/mailer/send",
+            "to": "service:sendgrid",
             "mark": "used-by-direct"
           }
         ]
@@ -128,13 +450,85 @@
     "selected": [
       {
         "part": "js-app:web",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:posthog",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:web/src",
+            "to": "service:posthog",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:web/src",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:web/src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:posthog",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:web/src",
+            "to": "service:posthog",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:web/src",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:posthog",
+        "boxes": [
+          {
+            "part": "js-folder:web/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:web/src",
+            "to": "service:posthog",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "js-folder:web/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:web/src",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   },
@@ -171,6 +565,14 @@
           {
             "part": "js-file:web/src/track.ts",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:posthog",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -188,6 +590,21 @@
             "from": "js-file:web/src/main.ts",
             "to": "js-file:web/src/track.ts",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/pay.ts",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:web/src/track.ts",
+            "to": "service:posthog",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -197,6 +614,10 @@
           {
             "part": "js-file:web/src/main.ts",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -204,6 +625,11 @@
             "from": "js-file:web/src/main.ts",
             "to": "js-file:web/src/pay.ts",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:web/src/pay.ts",
+            "to": "service:stripe",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -213,6 +639,10 @@
           {
             "part": "js-file:web/src/main.ts",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "service:posthog",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -220,13 +650,98 @@
             "from": "js-file:web/src/main.ts",
             "to": "js-file:web/src/track.ts",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:web/src/track.ts",
+            "to": "service:posthog",
+            "mark": "uses-direct"
           }
         ]
       },
       {
         "part": "js-folder:web/src",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "service:posthog",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/pay.ts",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/track.ts",
+            "to": "service:posthog",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:posthog",
+        "boxes": [
+          {
+            "part": "js-file:web/src/main.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:web/src/track.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/track.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:web/src/track.ts",
+            "to": "service:posthog",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "js-file:web/src/main.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:web/src/pay.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/pay.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:web/src/pay.ts",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   }

@@ -26,6 +26,7 @@ fn crates(removed: bool) -> LevelPicture {
             part: stable(part),
             band: Band::Code,
             removed: false,
+            outside: false,
         })
         .collect();
     for part in ["d1:shop-production", "r2:shop-files"] {
@@ -33,6 +34,7 @@ fn crates(removed: bool) -> LevelPicture {
             part: stable(part),
             band: Band::UsedByLevel,
             removed: false,
+            outside: false,
         });
     }
     let mut pairs = vec![
@@ -54,6 +56,7 @@ fn crates(removed: bool) -> LevelPicture {
             part: stable("crate:shop-legacy-export"),
             band: Band::Code,
             removed: true,
+            outside: false,
         });
         pairs.push(("crate:shop-legacy-export", "crate:shop-store", true));
     }

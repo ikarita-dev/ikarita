@@ -21,7 +21,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - database packages that do not name their engine
   - [`b/package.json:1`](../../b/package.json#L1)
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
+- outside services and databases that no package of the catalog names
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 
@@ -33,19 +34,26 @@ The description of a part is its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 3 parts and 0 relations.
+The top of the repository has 4 parts and 2 relations.
 
 ```mermaid
 flowchart TB
+  data_store__database_postgresql[("PostgreSQL database PostgreSQL")]
   js_app__a("library a")
   js_app__b("library b")
   js_app__c("library c")
+  js_app__a --> data_store__database_postgresql
+  js_app__c --> data_store__database_postgresql
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
 
 ### Row 1
 
-- [library `a`](js-app/a.md) · An App with one Prisma schema. · uses 0, used by 0
+- [library `a`](js-app/a.md) · An App with one Prisma schema. · uses 1, used by 0
 - [library `b`](js-app/b.md) · An App with two Prisma schemas of two providers. · uses 0, used by 0
-- [library `c`](js-app/c.md) · An App with a driver of PostgreSQL. · uses 0, used by 0
+- [library `c`](js-app/c.md) · An App with a driver of PostgreSQL. · uses 1, used by 0
+
+### Row 2
+
+- [PostgreSQL database `PostgreSQL`](data-store/database-postgresql.md) · PostgreSQL database. · uses 0, used by 2

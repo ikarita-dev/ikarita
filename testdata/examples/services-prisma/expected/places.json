@@ -3,21 +3,21 @@
     {
       "open": null,
       "width": 820,
-      "height": 328,
-      "rowCount": 3,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 760,
-        "height": 192,
-        "heightNow": 192
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
         "y": 148,
         "width": 200,
         "height": 28,
-        "text": "services-prisma · 3 parts"
+        "text": "services-prisma · 4 parts"
       },
       "path": [
         {
@@ -63,15 +63,49 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-app:a",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M172 298C172 321.5 371.2 321.5 371.2 345",
+          "arrow": {
+            "x": 371.2,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:c",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M648 298C648 321.5 448.8 321.5 448.8 345",
+          "arrow": {
+            "x": 448.8,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "js-app:a",
       "width": 358,
-      "height": 328,
-      "rowCount": 3,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
@@ -116,9 +150,32 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 93,
+          "y": 396,
+          "width": 172,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-folder:a/src",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M179 298L179 318L179 334L179 389",
+          "arrow": {
+            "x": 179,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "js-app:b",
@@ -176,8 +233,8 @@
     {
       "open": "js-app:c",
       "width": 358,
-      "height": 328,
-      "rowCount": 3,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
@@ -222,15 +279,38 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 93,
+          "y": 396,
+          "width": 172,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-folder:c/src",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M179 298L179 318L179 334L179 389",
+          "arrow": {
+            "x": 179,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "js-folder:a/src",
       "width": 413,
-      "height": 328,
-      "rowCount": 3,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
         "x": 53.9,
         "y": 134,
@@ -283,9 +363,32 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 120.5,
+          "y": 396,
+          "width": 172,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-file:a/src/index.ts",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M206.5 298L206.5 318L206.5 334L206.5 389",
+          "arrow": {
+            "x": 206.5,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "js-folder:b/src",
@@ -351,8 +454,8 @@
     {
       "open": "js-folder:c/src",
       "width": 413,
-      "height": 328,
-      "rowCount": 3,
+      "height": 480,
+      "rowCount": 4,
       "frame": {
         "x": 53.9,
         "y": 134,
@@ -405,9 +508,32 @@
           "y": 202,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 120.5,
+          "y": 396,
+          "width": 172,
+          "height": 54
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-file:c/src/index.ts",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M206.5 298L206.5 318L206.5 334L206.5 389",
+          "arrow": {
+            "x": 206.5,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
     }
   ],
   "compared": null
