@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -30,6 +30,8 @@ change view (D40). The only version in it is `x-ikarita-version` in the
 README (D154).
 
 # The folder
+
+The folder boxes of the interactive page (D250) are not in the committed map: its pages and pictures keep level 1 with no folder ([The folder map](/spec/20a-folder-map.md), D251).
 
 The map is in the folder `docs/ikarita/`, from the root of the repository
 (D71). The tool owns this folder completely (D71). The folder holds only:

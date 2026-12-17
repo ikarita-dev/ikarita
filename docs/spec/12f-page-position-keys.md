@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the position and the keys"
 description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position and the button Share of a local page, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -71,6 +71,8 @@ In `rust-one-crate`, where `homeOpen` is `crate:one`: home is the empty
 text, and shows `crate:one` open; level 1 is `open=`.
 
 ## From a position to what the page shows
+
+**From `0.1.0-alpha.6`** `open` and `sel` also take the name of a folder (`dir:crates`), a `sel` of a part of level 1 in a folder shows the picture of its folder with no notice, and Escape goes to the picture that holds the open one ([The folder map](/spec/20a-folder-map.md), "The position and the links", D256).
 
 The page reads a position in these steps. When a step changes the
 position, the page shows the notice of the last column in the note under

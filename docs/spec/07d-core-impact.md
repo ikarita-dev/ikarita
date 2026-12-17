@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the impact"
 description: "Specifies the impact of a selected part: the graph, the seeds, the walk, the marks of the boxes and the lines, the open part as the selected part, where the walk runs, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:51:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 ---
 
 This file specifies the impact view: which boxes and lines get the marks
@@ -122,6 +122,8 @@ sorted by `part`; `lines` each line with a mark, sorted by `from`, then
 (the indent, the escapes and the line ends).
 
 # Tests
+
+A folder box is a box of its picture for the walk; the open folder as the selected part has its items as seeds; `expected/impact.json` has the folder pictures ([The folder map](/spec/20a-folder-map.md), D254).
 
 The tests use the levels of `example-shop` and `example-fleet`
 ([Example repositories](/spec/03b-example-repositories.md)). Expected

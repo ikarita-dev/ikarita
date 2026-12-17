@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: lines"
 description: "Specifies the route of each line in the picture of one level, the text form of the numbers, the rules that make the places the same on each computer, the examples and the tests of the places."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:28:37+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 ---
 
 This file specifies the route of each line in the picture of one level, the
@@ -257,6 +257,8 @@ arrow (93.2, 180) `down`; `crate:b` → `crate:a` is `M170.8 133L170.8 180`,
 arrow (170.8, 126) `up`.
 
 # Tests
+
+**From `0.1.0-alpha.6`** (D258) the geometry of this file stays. The path boxes and the head are boxes for each rule and check of this file, the line `contains` is one more route, and a property test runs the checks on each picture of each example and on 500 generated pictures ([The folder map: the layout](/spec/20b-folder-pictures.md), "The lines").
 
 The tests of the places use the example repositories `example-shop` and
 `example-fleet` (see

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -14,6 +14,8 @@ and the large card (D102). The neighbours of a part come from
 and its words come from [The age of a description](/spec/13b-description-age.md).
 
 # When the card shows
+
+**From `0.1.0-alpha.6`** a folder box has a card of its own ([The folder map: the layout](/spec/20b-folder-pictures.md), "The card of a folder", D255).
 
 - The card shows when a part is selected, in each view (D43): a box that
   the view shows, or the open part (the box of the open part). With no

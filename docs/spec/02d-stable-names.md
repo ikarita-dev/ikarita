@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the stable names"
 description: "Specifies the stable name of each part: the grammar, the crate key, the modules of a crate with several targets, the Go modules and packages, the data stores, and the error when two parts get the same stable name."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 ---
 
 This file is the fourth of five files on the model of ikarita v0. It
@@ -20,6 +20,8 @@ same. A renamed or moved part is one part removed and one part added (D34).
 The stable name contains no name of the product.
 
 ## Grammar
+
+The kind `dir` is reserved: the page and the position name a folder box `dir:<folder>` ([The folder map](/spec/20a-folder-map.md), D251), so no reader declares it.
 
 ```text
 stable-name   = crate-name / module-name / go-module-name / go-package-name / store-name / later-name

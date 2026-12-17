@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows, the folder rows, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -15,6 +15,8 @@ top, in the bar. The marks in the tree are in
 [The position](/spec/12f-page-position-keys.md) says.
 
 # The tree
+
+**From `0.1.0-alpha.6`** a folder row whose folder is a folder box of the map (the same name `dir:<path>`) acts as the row of a part ([The folder map: the layout](/spec/20b-folder-pictures.md), "The tree", D255). The path in the bar names the folders too, and the boxes of the path are also at the top of each picture (D257).
 
 The tree is a list of all parts of the repository, at the left of the
 page. A part is under the part that contains it, and the parts of level 1

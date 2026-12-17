@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -253,6 +253,8 @@ summary of the change view at 1440 px).
 | The notice of a position | after the page changed a position that it read | see [The position](/spec/12f-page-position-keys.md) |
 
 # The title of the level
+
+**From `0.1.0-alpha.6`** (D257) the title on the stage is gone: the path row of the picture and the head of its frame say where the reader is, and `document.title` is `ikarita — ` and the path, for example `ikarita — shop › crates` ([The folder map: the layout](/spec/20b-folder-pictures.md)).
 
 The word "level" is never shown to a person (D210, D241): not in a text, a
 tooltip or a label of the page, and not in the committed map or the
