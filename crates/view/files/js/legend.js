@@ -64,9 +64,7 @@ function roleEntries(data) {
     .map((role) => [`role ${role}`, entries[role]]);
 }
 
-// Draws the panel for the view and the picture (20b): the frame and the
-// line `contains` on each picture, a folder and an outside part when the
-// picture has one.
+// Draws the panel for the view and the picture (20b).
 function showLegend(node, data, view, places) {
   const has = (test) => places.boxes.some(test);
   const entries = FRAME_ENTRIES.concat(

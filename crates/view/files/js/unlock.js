@@ -1,7 +1,5 @@
-// The unlock of a shared snapshot (14d, "The steps of the view"): the
-// steps 1 to 4, in one function that the shared page (14e) and the test
-// page of the lock call. Each failure is one error, `wrong-key` (14e):
-// the view cannot tell a wrong key from damaged data.
+// The unlock of a shared snapshot (14d, steps 1 to 4). Each failure is
+// `wrong-key` (14e): a wrong key and damaged data look the same.
 
 // The magic and version of the layout: `IKS1`, also the additional
 // authenticated data.
@@ -17,9 +15,8 @@ function lockFailure() {
   return new Error('wrong-key');
 }
 
-// True when the browser has each feature of the unlock (14d, "What the
-// browser needs"). `crypto.subtle` exists only in a secure context (a
-// page over TLS, or a page of the local computer).
+// True when the browser has each feature of the unlock (14d);
+// `crypto.subtle` needs a secure context.
 function lockFeatures() {
   try {
     const subtle = globalThis.crypto && globalThis.crypto.subtle;
@@ -33,9 +30,8 @@ function lockFeatures() {
   }
 }
 
-// The bytes of a text of base64url with no padding (RFC 4648, section 5),
-// or null for each other text, also when the unused bits of the last
-// character are not zero. Its own code: no `Uint8Array.fromBase64` (14d).
+// The bytes of base64url with no padding (RFC 4648, 5), or null; the
+// unused last bits must be zero (14d).
 function base64urlBytes(text) {
   if (typeof text !== 'string' || !/^[A-Za-z0-9_-]*$/.test(text) || text.length % 4 === 1) return null;
   const bytes = new Uint8Array(Math.floor((text.length * 6) / 8));
@@ -61,9 +57,8 @@ function keyFromText(text) {
   return base64urlBytes(text);
 }
 
-// The output of a stream of compression or decompression for its input,
-// read with its own code: no `Response.bytes()` (14d). It stops with
-// `wrong-key` when the output becomes larger than `largest` bytes.
+// The output of a (de)compression stream (14d); `wrong-key` over
+// `largest` bytes.
 async function throughStream(stream, input, largest) {
   const writer = stream.writable.getWriter();
   // A damaged input makes the write and the close fail; the read below

@@ -1,6 +1,5 @@
-// The position (12f): the view, the open part and the selected part as
-// text after `#`; the steps that read a text, the canonical text, and the
-// address with the history of the browser.
+// The position (12f) as text after `#`: its read, its canonical text,
+// and the history.
 
 const VIEWS = ['structure', 'change', 'impact'];
 
@@ -41,12 +40,8 @@ function canonical(position, homeOpen) {
   ].filter(Boolean).join('&');
 }
 
-// The steps of "From a position to what the page shows". `map` gives
-// homeOpen, isPart, isRemoved, hasLevel, levelOf (of a part: its parent),
-// removedPlace (its level of now and its box there), onLevel (a box on a
-// level in a view, or the open part) and inFolder (a part of level 1 in a
-// folder below the open picture). Gives the position and the
-// notices.
+// The steps of "From a position to what the page shows" (12f). Gives
+// the position and the notices.
 function resolvePosition(found, map) {
   const notices = [];
   const absent = (item) => `The position names a part that is not on this map: ${item.shown}.`;
@@ -92,9 +87,8 @@ function keepAddressKey(keyText) {
   addressKey = `k=${keyText}`;
 }
 
-// The text after the first `#` of the address, or null with no `#`
-// (`location.hash` is empty also for an address that ends with `#`). In a
-// shared page, without its first item `k=<key>`.
+// The text after the first `#`, or null with no `#`; without `k=<key>`
+// in a shared page.
 function addressText() {
   const href = window.location.href;
   if (!href.includes('#')) return null;
@@ -115,9 +109,7 @@ function fullAddress(text) {
   return `${window.location.href.split('#')[0]}#${addressOf(text)}`;
 }
 
-// True when the page is in a frame (12b, "The map in a frame"). The
-// comparison of the two windows is allowed also with a frame of another
-// origin; the `try` keeps the page safe if a browser refuses it.
+// True when the page is in a frame (12b); the `try` keeps it safe.
 function inFrame() {
   try {
     return window.self !== window.top;
@@ -126,10 +118,8 @@ function inFrame() {
   }
 }
 
-// Writes the canonical text: a new entry of the history, or the same
-// entry; nothing when the address has it (12f). In a frame the address of
-// home has no `#`: Chromium and WebKit scroll the page around the frame to
-// it when the address gets an empty fragment (D169).
+// Writes the canonical text in the history (12f). In a frame home has no
+// `#`: an empty fragment scrolls the page around the frame (D169).
 function writeAddress(text, push) {
   const href = window.location.href;
   const write = (address) => window.history[push ? 'pushState' : 'replaceState'](null, '', address);

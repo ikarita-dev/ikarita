@@ -21,9 +21,8 @@ function readLinks(data) {
   return { now: base(links.now), before: base(links.before), notCommitted: new Set(links.notCommitted || []) };
 }
 
-// A place: `<path>:<line>` or `<path>`, a link only when the links give
-// the address of that exact place. A place of the compared map
-// (`before`) has no test of `notCommitted` (D146).
+// A place `<path>:<line>` or `<path>`, a link only to that exact place;
+// `before` has no test of `notCommitted` (D146).
 function placeNode(links, place, before) {
   const text = place.line === null ? place.path : `${place.path}:${place.line}`;
   const base = before ? links.before : links.now;
@@ -33,9 +32,8 @@ function placeNode(links, place, before) {
   return element('a', 'place link', text, { href, target: '_blank', rel: 'noopener noreferrer' });
 }
 
-// A doc comment as plain text: an empty line starts a paragraph, other
-// line ends are spaces, a fence of ``` or ~~~ starts or ends a block as
-// it is, and a text between backticks is code. No other markdown.
+// A doc comment as plain text: paragraphs, blocks of ``` or ~~~, and
+// code between backticks. No other markdown.
 function docText(text) {
   const blocks = [];
   let lines = [];

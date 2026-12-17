@@ -1,6 +1,5 @@
-// The words of the page (02a, 02b, 12b, 12e): the machine values of the
-// map data become words only in the views. The word of a part is in the
-// map data (`word`): its reader gives it (D204).
+// The words of the page (02a, 02b, 12b, 12e) for the machine values of
+// the map data. The word of a part is in the map data (D204).
 
 const OUTPUT_WORDS = {
   library: 'library',
@@ -58,6 +57,38 @@ const FACT_WORDS = {
   consumer: 'consumer',
   worker: 'Worker',
   'wrangler-file': 'Wrangler file',
+  package: 'package',
+  schema: 'Prisma schema',
+  variable: 'variable that these files read',
+  'variable-by-name': 'variable with its name',
+  schedule: 'schedule (UTC)',
+  queue: 'queue',
+  route: 'route',
+  'vercel-file': 'vercel.json',
+};
+
+// What the code does not prove, for each role that is not code (21d,
+// D283). The map data does not hold these texts.
+const IMPORTANT = 'How important it is for the people who use the app.';
+const NOT_KNOWN = {
+  outside: [
+    'Whether a key of this service is set in production. The map reads the names of variables, never their values.',
+    'What the app uses this service for.',
+    'What the app does when this service fails or has no key, and which other service can do the same job.',
+    'How important this service is for the people who use the app.',
+  ],
+  data: [
+    'Where the data is kept in production, and whether these parts use one place or several.',
+    'What data it keeps.',
+    'What the app does when it is not available.',
+    IMPORTANT,
+  ],
+  job: [
+    'Whether this schedule runs in production. A deploy can change it.',
+    'What the job does.',
+    'What happens when the job fails.',
+    IMPORTANT,
+  ],
 };
 
 const FOUND_WORDS = {
@@ -83,10 +114,8 @@ function outputWords(part) {
     .filter((word) => !said.includes(word.toLowerCase()) && !(word === 'binary' && said.includes('program')));
 }
 
-// The badges of a code part: one for each interface type of its entry
-// points, in their order, then `Page` when it has pages (D33, D111). A
-// badge that line 1 already says is left out: a `Worker` with the chip
-// `Worker` has no badge `Worker` (D242, D268).
+// The badges of a code part: its interface types, then `Page` (D33,
+// D111); none that line 1 already says (D242, D268).
 function badgeWords(part) {
   const found = new Set(part.entryPoints.map((entry) => entry.interface));
   const said = new Set([part.word, ...outputWords(part)].join(' ').toLowerCase().split(/\s+/));
@@ -101,15 +130,14 @@ function storeFacts(part) {
   return part.facts.map((fact) => [FACT_WORDS[fact.name] || fact.name, fact.value]);
 }
 
-// How a line was found (12e): the words of the items of `found` of
-// `direct`, each word one time, then the relations of parts inside.
-// `direct` is the relation of `now.relations` that the line points to by
-// its index (14a), or null.
+// How a line was found (12e): each word of `found` of `direct` (the
+// relation of the line, 14a, or null) once, then the parts inside.
 function foundWords(line, direct) {
   const words = [];
   for (const item of direct ? direct.found : []) {
-    // A binding and a served folder name their item (19d: "serves `web/dist`").
-    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves' }[item.fact];
+    // A binding, a served folder, a package, a queue and a handler name
+    // their item (19d: "serves `web/dist`"; 21d: "runs `scheduled`").
+    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs' }[item.fact];
     const word = named
       ? (item.name === null ? named : `${named} \`${item.name}\``)
       : FOUND_WORDS[item.fact] || item.fact;

@@ -1,7 +1,5 @@
-// The page: the position (the view, the open part, the selected part),
-// the actions that change it, and the start (12f). Each change goes
-// through `go`, which draws the map, the tree, the path, the note and
-// the card, fits or moves the picture, and writes the address.
+// The page: the position, the actions that change it, and the start
+// (12f). Each change goes through `go`, which draws each area.
 
 // The switch of the ground (12g): `data-ground`, kept when the browser can.
 function startGround() {
@@ -24,9 +22,8 @@ function startGround() {
 
 function startMap(data) {
   const byId = (id) => document.getElementById(id);
-  // The folders as parts of the page (20a): a folder has the role
-  // `folder`, and a part of level 1 in a folder has the folder as its
-  // parent here; the tree keeps the parts of the map data (12d).
+  // The folders as parts of the page (20a), with the role `folder`; the
+  // tree keeps the parts of the map data (12d).
   const held = new Map(data.folders.flatMap((folder) => folder.items.map((item) => [item, folder.name])));
   for (const level of data.levels) {
     for (const place of level.open && level.open.startsWith('dir:') ? level.places.boxes : []) {
@@ -270,9 +267,8 @@ function startMap(data) {
   byId('smaller').addEventListener('click', () => camera.scaleAtCentre(0.8));
   byId('larger').addEventListener('click', () => camera.scaleAtCentre(1.25));
   byId('fit').addEventListener('click', fit);
-  // A new size of the window fits the picture again while it is at its
-  // automatic fit; else, as a new size of the stage alone, it keeps the
-  // scale and the place of the picture (12b, "The fit"; D171).
+  // A new size of the window fits again while the picture is at its
+  // automatic fit; else the scale and the place stay (D171).
   window.addEventListener('resize', () => {
     if (camera.isAutomatic() || pendingFit) fit();
   });

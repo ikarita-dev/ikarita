@@ -24,9 +24,7 @@ function readData() {
   }
 }
 
-// The page of an error (12a): the three areas stay; the bar keeps the
-// name and the switch of the ground; the aside stays, empty; the message
-// fills the stage.
+// The page of an error (12a): the message fills the stage.
 function showError(message) {
   document.getElementById('main').classList.remove('no-aside');
   document.getElementById('aside').hidden = false;

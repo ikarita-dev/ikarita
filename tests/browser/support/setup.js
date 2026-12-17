@@ -112,6 +112,12 @@ module.exports = async function setup() {
   // The pages of the TypeScript and JavaScript reader (19a to 19e).
   Object.assign(pages, jsPages(scratch, out));
 
+  // The outside services, the databases and the jobs (21a to 21d).
+  pages.services = out(scratch, 'services.html');
+  ScratchRepo.ofExample(scratch, 'services', 'services-catalog').run(['open', '--out', pages.services]);
+  pages.jobs = out(scratch, 'jobs.html');
+  ScratchRepo.ofExample(scratch, 'jobs', 'jobs-wrangler').run(['open', '--out', pages.jobs]);
+
   // A map with the five roles, of a language that the tool does not read.
   pages.later = laterPage(out(scratch, 'later.html'));
 

@@ -1,7 +1,5 @@
-// The note under the bar (12a, "The note"): the line of a snapshot in
-// the modes `file` and `shared`, the summary of the change view with the words of the
-// compared point, and the help or the sentence of the impact view. It is
-// hidden when it has no item.
+// The note under the bar (12a): the snapshot line, the summary of the
+// change view, and the impact help. Hidden with no item.
 
 // A date and time of a snapshot in UTC, to the minute.
 function utcMinute(text) {
@@ -24,9 +22,8 @@ function snapshotLine(data) {
   ]);
 }
 
-// The summary of the change view (12c, D99): four counts of the level,
-// then the words of the compared point. With no change data, only the
-// words that say why.
+// The summary of the change view (12c, D99): four counts, then the words
+// of the compared point.
 function changeSummary(data, levelChange) {
   const words = element('span', 'compared', comparedWords(data.compared, data.uncommitted));
   const title = comparedTitle(data.compared);
@@ -51,9 +48,7 @@ function impactLine(label, { usedBy, uses }) {
   ]);
 }
 
-// Draws the note for the view, the level and the selected part, with the
-// notices of a position that the page changed (12f), and the walk of the
-// impact view or null.
+// Draws the note, with the notices of a changed position (12f).
 function showNote(node, data, change, state, notices, impact, label) {
   node.replaceChildren();
   if (data.mode === 'file' || data.mode === 'shared') append(node, snapshotLine(data));

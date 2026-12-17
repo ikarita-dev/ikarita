@@ -1,6 +1,4 @@
-// The tree of parts in the aside (12d): the drawing of the rows of
-// `treeModel`, their looks, the expanded rows, the clicks, the keys, and
-// the mark between the tree and the map.
+// The tree of parts in the aside (12d): its rows, clicks and keys.
 
 // The icon of a folder row: the outline of a folder with a tab, not
 // filled, so that it is not a part (12d, D167).
@@ -9,9 +7,8 @@ function folderIcon() {
     [svgElement('path', { d: 'M0.5 0.5H5L6.5 2.5H13.5V10.5H0.5Z' }), svgElement('path', { d: 'M0.5 4H13.5' })]);
 }
 
-// The quiet mark of a closed folder row with a marked part inside (12c,
-// "The marks in the tree"): `~` in the change view, `▲` and `▼` in the
-// impact view; null when nothing inside has a mark.
+// The quiet mark of a closed folder row with a marked part inside (12c),
+// or null.
 function folderMark(view, marks) {
   if (marks.length === 0) return null;
   if (view === 'change') return { cls: 'm-changed', word: `${CHANGED_INSIDE} this folder`, sign: '~', light: true };
@@ -25,9 +22,7 @@ function folderMark(view, marks) {
   };
 }
 
-// `world` gives the repository, the parts of now and the removed parts by
-// name, and the actions: show (null: level 1), open, canOpen, light,
-// markOf and isBox (the row of a folder that is a folder box, 20b).
+// `world` gives the parts and the actions (isBox: a folder box, 20b).
 function makeTree(aside, world) {
   const tree = element('div', 'tree', null, { role: 'tree', 'aria-label': 'Parts of the repository' });
   aside.replaceChildren(element('div', 'aside-label', 'Parts'), tree);
@@ -136,9 +131,8 @@ function makeTree(aside, world) {
     else if (box.bottom > area.bottom) aside.scrollTop += Math.ceil(box.bottom - area.bottom);
   }
 
-  // A new position: the rows above the open and the selected part expand,
-  // and the row of the selected part (else the open part, else the
-  // repository) scrolls into the aside.
+  // A new position: the rows above the open and selected part expand, and
+  // the row of the selected part scrolls into the aside.
   function show(next) {
     const moved = next.open !== state.open || next.sel !== state.sel;
     state = next;
@@ -155,9 +149,7 @@ function makeTree(aside, world) {
     focusKey = key;
     render();
   }
-  // A click on a row: a folder opens or closes; a part shows; the
-  // repository goes to level 1 (12d).
-  // The row of a folder box acts as the row of a part (20b).
+  // A click on a row (12d); a folder box acts as a part (20b).
   const isPart = (key) => Boolean(nodeOf(key).part) || world.isBox(key);
   const act = (key) => {
     focusKey = key;
@@ -173,9 +165,8 @@ function makeTree(aside, world) {
     item.focus();
   };
 
-  // The second click of a double click: the first click drew the rows
-  // again, so the browser sends no `dblclick`; `detail` counts the clicks.
-  // It opens a part with parts inside, and does not close a folder again.
+  // A double click (the first click drew the rows again, so no
+  // `dblclick`): it opens a part with parts inside.
   tree.addEventListener('click', (event) => {
     const item = event.target.closest('.row');
     if (!item) return;
