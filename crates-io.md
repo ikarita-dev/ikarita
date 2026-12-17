@@ -40,6 +40,9 @@ New since `0.1.0-alpha.3`:
 
 ## Install
 
+ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
+supported yet.
+
 ```sh
 cargo install ikarita --locked --version 0.1.0-alpha.4
 ```

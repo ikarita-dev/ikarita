@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:57:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T10:52:57+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -313,7 +313,8 @@ How it is built (step 17):
 - The tests of the site (`specs/site.spec.js`, `support/site.js`; D180) run
   against the same local service: [Sharing: the shared page](/spec/14e-shared-page.md),
   "Tests", 6. `tests/site.rs` compares the page `Commands` of the guide with
-  the help of the program (D183). `pictures/make.js` is not a test: it makes
+  the help of the program (D183), and checks that each place to install
+  says where the program runs (D202). `pictures/make.js` is not a test: it makes
   the pictures of the site again (D182).
 - The tool's own `share` (step 20): the global setup runs `share` of the
   release build on the scratch copy of `example-fleet`, with a position,
