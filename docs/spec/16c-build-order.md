@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the build order"
 description: "Gives the order in which an agent builds ikarita v0, as steps that can become tickets: for each step the spec files that it implements, what it needs first, its acceptance criteria and the checks that a machine can run."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:06:52+09:00" }
 ---
 
 This file is the third of four files on the repository of ikarita. It
@@ -328,6 +328,29 @@ numbered, so it keeps its number and comes after step 18 and before step
   recent cargo: the builder verifies the minimum version of cargo for it
   and uses that version or a newer one in this check.
 
+# After v0
+
+The steps of the releases after v0 continue the numbers. They have the same
+rules.
+
+## 23. The TypeScript and JavaScript reader
+
+- **Release:** `0.1.0-alpha.5` (D213).
+- **Spec files:** `19a`–`19e`, `06a` (the served website), `16d`.
+- **Needs:** 22, and the five roles in the model, the core and the page
+  (D204), with the needs of `19d`.
+- **Acceptance:** the crate `ikarita-reader-js`; the JSON parser of the
+  Wrangler reader in a crate that both readers use; the fact
+  `served-folder` in the Wrangler reader and its join in the core, which
+  also gives `served-folder-above` (D225).
+- **Checks:** each example `js-*`, `mixed-tools-only`,
+  `mixed-worker-website`, `mixed-worker-website-cases` and
+  `mixed-same-folder`; the checks with no example of `19e`; a level with 150
+  files (ticket 23); the parts of
+  each older example are the same as before.
+- **Expected files:** each expected file of the examples of this step;
+  `wrangler-not-read` changes (`assets`).
+
 # Decisions covered
 
 | Decision | Where in this file |
@@ -339,6 +362,7 @@ numbered, so it keeps its number and comes after step 18 and before step
 | D84 | Step 19 (the job `view`) |
 | D152 | The introduction; The steps |
 | D163 | The steps (step 22, before step 19) |
+| D213 | After v0 (step 23) |
 
 # Related
 
@@ -352,3 +376,4 @@ numbered, so it keeps its number and comes after step 18 and before step
 - [The committed map: examples](/spec/09d-committed-map-examples.md)
 - [The repository of ikarita: the libraries](/spec/16d-libraries.md)
 - [After v0](/spec/17-after-v0.md)
+- [The TypeScript and JavaScript reader](/spec/19a-js-reader.md)

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T11:18:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -218,6 +218,11 @@ one of them.
 | [16d](/spec/16d-libraries.md) | Repository | The libraries, the allowed licences, `deny.toml` |
 | [17](/spec/17-after-v0.md) | After v0 | Each later thing and its door |
 | [18](/spec/18-coverage.md) | Coverage | D1–D122, each with the file that covers it (`18-coverage.md`) |
+| [19a](/spec/19a-js-reader.md) | TypeScript and JavaScript reader (`0.1.0-alpha.5`) | Files, Apps, words, parser, limits |
+| [19b](/spec/19b-js-inside.md) | TypeScript and JavaScript reader | Folders and files, what is left out, descriptions |
+| [19c](/spec/19c-js-imports.md) | TypeScript and JavaScript reader | The imports |
+| [19d](/spec/19d-served-website.md) | TypeScript and JavaScript reader | The website that a Worker serves; the needs |
+| [19e](/spec/19e-js-examples.md) | TypeScript and JavaScript reader | The example repositories |
 
 # Decisions covered
 

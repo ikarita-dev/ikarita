@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Wrangler reader: files, parse and fields"
 description: "How the Wrangler reader of ikarita v0 finds the Wrangler files, parses TOML, JSON and JSONC with lines, which keys it reads for each kind of data store, its errors, what it does not read, and its example repositories."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T23:14:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
 ---
 
 This file is the first of two files on the Wrangler reader. The Wrangler
@@ -28,7 +28,8 @@ and [The stable names](/spec/02d-stable-names.md).
   network (D59). It never uses the `CommandRunner`.
 - It reads no environment variable, no `.env` file, no `.dev.vars` file and
   no file that Wrangler writes (`.wrangler/`).
-- It gives no relation in v0 ("Relations" below).
+- It gives no relation in v0, and one from `0.1.0-alpha.5` ("Relations"
+  below).
 - It needs no configuration and no setting (D18, D57).
 - "Byte order" is the order of the UTF-8 bytes of two texts.
 - A line number starts at 1. A line is counted by LF characters: the line
@@ -117,6 +118,7 @@ environment. The key path of a scope is empty for the top level and
 | `queue`, consumer | `[[queues.consumers]]` | `"queues": { "consumers": [ { … } ] }` | `queue` (required); no binding |
 | `durable-object` | `[[durable_objects.bindings]]` | `"durable_objects": { "bindings": [ { … } ] }` | `name` (required, the binding name), `class_name` (required), `script_name` |
 | (the Worker) | `name = "…"` | `"name": "…"` | the name of the Worker |
+| (the served website, from `0.1.0-alpha.5`) | `main`, `assets.directory`, `site.bucket`, `pages_build_output_dir` | the same | one fact `served-folder`: see [The website that a Worker serves](/spec/19d-served-website.md) |
 | (environments) | `[env.<name>]` | `"env": { "<name>": { … } }` | each key of this table, in the scope `env.<name>.` |
 
 In an environment, the TOML forms are `[[env.<name>.d1_databases]]` and so
@@ -213,7 +215,7 @@ key> }` (D46). The text is a noun phrase with no prefix.
 | `browser` | `Browser Rendering bindings` |
 | `vars`, `secrets`, `secrets_store_secrets` | `variables and secrets of a Worker` |
 | `migrations` | `migrations of Durable Objects` |
-| `workflows`, `dispatch_namespaces`, `mtls_certificates`, `send_email`, `pipelines`, `tail_consumers`, `containers`, `ratelimits`, `images`, `assets`, `version_metadata`, `ai_search`, `ai_search_namespaces`, `flagship`, `unsafe` | `other Wrangler bindings` |
+| `workflows`, `dispatch_namespaces`, `mtls_certificates`, `send_email`, `pipelines`, `tail_consumers`, `containers`, `ratelimits`, `images`, `assets`, `version_metadata`, `ai_search`, `ai_search_namespaces`, `flagship`, `unsafe` | `other Wrangler bindings`; from `0.1.0-alpha.5`, `assets` gives this entry only when it has no `directory` |
 
 And these entries:
 
@@ -230,6 +232,9 @@ set with a command, outside the file, is not in the tree, so the map never
 sees it.
 
 # Relations
+
+From `0.1.0-alpha.5`, the reader gives one relation: a Worker serves a
+website (D225, [19d](/spec/19d-served-website.md)).
 
 The Wrangler reader gives no `UsesFact` in v0. Its link to the code is the
 shared name of each binding (see
@@ -295,6 +300,7 @@ needs these examples of that list:
 | D74, D75 | The introduction |
 | D77 | The example repositories of this reader |
 | D134 | How the reader finds its files; Errors |
+| D225 | The keys that the reader reads; Relations |
 
 # Related
 
@@ -306,4 +312,5 @@ needs these examples of that list:
 - [The content of a part](/spec/02b-part-content.md)
 - [The stable names](/spec/02d-stable-names.md)
 - [The core](/spec/07a-core-map.md)
+- [The website that a Worker serves](/spec/19d-served-website.md)
 - [The commands: output and messages](/spec/10d-commands-output.md)

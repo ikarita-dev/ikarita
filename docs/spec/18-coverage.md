@@ -7,7 +7,8 @@ status: draft
 generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:10:29+09:00" }
 ---
 
-This file is the last file of the spec (D105). It gives one row for each
+This file is the last file of the spec of v0 (D105); the files `19a` to
+`19e` came after it, for `0.1.0-alpha.5`. It gives one row for each
 decision of the owner, D1 to D160. A row names the spec file and the
 section that state the decision as a rule. When a later decision changes
 an earlier one, the row of the earlier one names the later one, and the
@@ -194,12 +195,23 @@ reviewer see that no decision is missing.
 | D183 | The page `Commands` is the help of the program | [14e](/spec/14e-shared-page.md): The pages of the service; [16b](/spec/16b-tests-release.md): The page |
 | D202 | The site says where ikarita runs: the hero and Install | [14e](/spec/14e-shared-page.md): The pages of the service, Tests (6) |
 | D204 | Five roles, the same in each language | [02a](/spec/02a-parts.md): Roles, Kinds; [03a](/spec/03a-reader-boundary.md): The boundary; [01b](/spec/01b-words.md): The words; [12b](/spec/12b-page-map.md): The shape of each role |
+| D208 | tree-sitter for the new readers, Rust 1.89 | [19a](/spec/19a-js-reader.md): The parser; [16d](/spec/16d-libraries.md): The libraries |
 | D214 | Format 2: role, form and word; kinds are open | [02c](/spec/02c-map-data.md): The map data, The version field; [02a](/spec/02a-parts.md): Kinds; [14a](/spec/14a-sharing.md): The snapshot |
 | D215 | Two forms of the shape of a code part | [02a](/spec/02a-parts.md): Kinds; [12b](/spec/12b-page-map.md): The shape of each role; [09b](/spec/09b-committed-map-pictures.md): The box of a part |
 | D216 | The shape and the sign of an outside service and a job | [12b](/spec/12b-page-map.md): The sign of a role; [12c](/spec/12c-page-views.md): The legend of each view; [12d](/spec/12d-page-tree-path.md): The rows; [09c](/spec/09c-committed-map-pages.md): The heading and the facts |
 | D217 | The core has no rule for one reader | [03a](/spec/03a-reader-boundary.md): The facts, The core checks the facts; [02b](/spec/02b-part-content.md): The relation "uses", The files of a part; [07e](/spec/07e-core-join.md): Words of this file |
 | D218 | The path of a page comes from the role | [09a](/spec/09a-committed-map.md): The path of each role; [02d](/spec/02d-stable-names.md): Grammar |
 | D219 | Three things that wait, before the release of format 2 | [02c](/spec/02c-map-data.md): the version field; not in a spec file yet: the list `notRead`, the neutral name of `cargoDescription` |
+| D220 | The parts of TypeScript and JavaScript | [19a](/spec/19a-js-reader.md): The Apps; [19b](/spec/19b-js-inside.md): Folders and files |
+| D221 | What is an App, and when a `package.json` only holds tools | [19a](/spec/19a-js-reader.md): The Apps |
+| D222 | True folders, and the index file is a box | [19b](/spec/19b-js-inside.md): Folders and files |
+| D223 | What is left out, and the one-time helpers | [19b](/spec/19b-js-inside.md): What is left out, One-time helpers |
+| D224 | Each import is exact or is counted; a type import counts | [19c](/spec/19c-js-imports.md): the whole file |
+| D225 | The line from a Worker to its website | [19d](/spec/19d-served-website.md): the whole file; [06a](/spec/06a-wrangler-reader.md): Relations |
+| D226 | A `//` text at the start of a file is its description | [19b](/spec/19b-js-inside.md): Descriptions |
+| D227 | Words, tags and outputs only from data | [19a](/spec/19a-js-reader.md): The word, the outputs and the tags |
+| D228 | The limits, and a broken `package.json` does not stop the tool | [19a](/spec/19a-js-reader.md): The limits |
+| D229 | The grammars, a file read in part, the speed | [19a](/spec/19a-js-reader.md): The parser, The speed |
 
 # Decisions covered
 

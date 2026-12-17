@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T20:47:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -21,7 +21,7 @@ A reader file that needs a new case adds it here. No case has two names.
 # Names
 
 Each case below has its own small example. The name starts with the
-reader (`rust`, `go`, `wrangler`), with `mixed` for more than one reader,
+reader (`rust`, `go`, `wrangler`, `js`), with `mixed` for more than one reader,
 with `places` for a case of the places of the boxes and the lines, with
 `change` for a case of the change data, or with `committed-map` for a case
 of the committed map. The
@@ -102,12 +102,47 @@ pattern of v0 has one (D106).
 | `wrangler-missing-names` | A D1 entry with no `database_name`, an R2 entry with no `bucket_name`, and a named D1 database whose name is the binding name of the first (the qualifier). |
 | `wrangler-not-read` | Each key of "What the reader does not read" of [The Wrangler reader](/spec/06a-wrangler-reader.md), at the top level and in an environment. |
 
+# The TypeScript and JavaScript reader
+
+From `0.1.0-alpha.5`. [The examples](/spec/19e-js-examples.md) gives the
+files and the expected facts of each one.
+
+| Example | What it proves |
+| --- | --- |
+| `js-one-package` | A Vite website in the root folder: its word, output, tags, page and description. |
+| `js-workspace` | Packages of a workspace, a package outside the list, a root that only holds tools, names and `exports`, `outDir`. |
+| `js-root-with-nothing-left` | A root package with dependencies, but with only scripts: no box. |
+| `js-plain-website` | A website with no `package.json`; templates and `docs/` are no website; a loose file. |
+| `js-program-no-package` | A program with no `package.json`. |
+| `js-worker-no-package` | A Worker and a served website with only a Wrangler file. |
+| `js-left-out` | Each reason to leave a file out, and a file that an import brings back. |
+| `js-one-time-helper` | Code that only a script reaches. |
+| `js-folders` | Folders, the index file, a folder with only one folder, names of routes, files that are not code. |
+| `js-descriptions` | The file comment, in each form. |
+| `js-imports` | Each form of an import, and each import that gives an entry. |
+| `js-tsconfig-paths` | `paths`, `baseUrl`, `extends`, `references`, a loop. |
+| `js-package-names` | Names of packages, sub-paths, `imports`, two packages with one name. |
+| `js-read-in-part` | Valid code that the grammar does not know, broken code, Flow, a file that is not UTF-8. |
+| `js-hostile-configuration` | Configuration that cannot be read, or that names a path outside the repository. |
+| `js-component-files` | Vue, Svelte and Astro files: named, not read. |
+| `js-words` | Each word and each output. |
+
 # More than one reader
 
 | Example | What it proves |
 | --- | --- |
 | `mixed-root-folder` | `Cargo.toml` and `go.mod` in the same root folder: the order of ownership of the files. A file of the root folder that no part claims, and `src/notes.txt` (in no module folder), belong to `go-package:.`: a Go package comes before a crate in the same folder ([The content of a part](/spec/02b-part-content.md)). |
 | `mixed-binding-join` | The Workers `workers/a` and `workers/b` each bind `DB`, to `d1:db-a` and to `d1:db-b`; a library that only `workers/a` uses (`d1:db-a` only); a library that both use (both); a crate that no Worker uses (both: all candidates); a binding `NOT_BOUND` with no data store (no relation, and the entry `binding names with no data store in a Wrangler file`). It tests the join by folder of [The core](/spec/07a-core-map.md). |
+
+From `0.1.0-alpha.5`, with the files in
+[the examples](/spec/19e-js-examples.md):
+
+| Example | What it proves |
+| --- | --- |
+| `mixed-tools-only` | A Rust repository with a `package.json` for a linter: no new box. |
+| `mixed-worker-website` | The line from a Worker in Rust to its website, through a build folder. |
+| `mixed-worker-website-cases` | Each other case of [the served website](/spec/19d-served-website.md). |
+| `mixed-same-folder` | A crate and a package in one folder. |
 
 # The places
 
@@ -197,6 +232,7 @@ version, so the expected text would depend on the computer.
 - [The Rust reader: files, cargo, crates and tags](/spec/04a-rust-reader.md)
 - [The Go reader: patterns](/spec/05c-go-patterns.md)
 - [The Wrangler reader](/spec/06a-wrangler-reader.md)
+- [The examples of the TypeScript and JavaScript reader](/spec/19e-js-examples.md)
 - [The core](/spec/07a-core-map.md)
 - [The places: rows](/spec/08a-places-rows.md)
 - [The places: lines](/spec/08b-places-lines.md)
