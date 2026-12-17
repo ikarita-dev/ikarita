@@ -79,6 +79,21 @@ test('in a frame the map is first not active: the wheel scrolls the page around 
   expect(await border(frame)).toBe('none');
 });
 
+// A box with a fixed position in the frame made WebKit keep the wheel in
+// the frame, so the page around it did not scroll (the prototype of issue
+// #6 had one). The tip of `Share position` is the one such box of the
+// page that can show: the wheel must still scroll the page around it.
+test('with the tip of Share position shown, the wheel still scrolls the page around the frame', async ({ page }) => {
+  const frame = await openFramed(page, pages().shop, 100);
+  await frame.locator('#share').click();
+  await expect(frame.locator('.tip')).toBeVisible();
+  expect(await active(frame)).toBe(false);
+  const box = await page.locator('#frame').boundingBox();
+  await page.mouse.move(box.x + 300, box.y + 300);
+  await page.mouse.wheel(0, 200);
+  await expect.poll(() => outerScroll(page)).toBeGreaterThan(0);
+});
+
 test('a click in the map makes it active: the wheel moves the picture, a border shows, the click keeps its effect', async ({ page }) => {
   const frame = await openFramed(page, pages().shop, 100);
   const box = await frame.locator('#map .box[data-part="dir:crates"]').boundingBox();

@@ -132,9 +132,10 @@
 }
 .tmark.light { background: var(--mk-wash); color: var(--mk); }
 
-/* The tip of the copy, under the right end of the bar. */
+/* The tip of the copy, under the right end of the bar. Not fixed: in a
+   frame, WebKit then keeps the wheel and the page around does not scroll. */
 .tip {
-  position: fixed;
+  position: absolute;
   right: 14px;
   top: 56px;
   z-index: 10;
