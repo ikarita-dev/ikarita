@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::parse_child"
-description: "The parse child of the tool (03e, \"The parse child\"; D156, D163): the binary turns it on with the path of its own executable, and the runner of `cargo` and `go` then starts the tool again as a child for the parse of the Rust and Go files."
+description: "The parse child of the tool (03e, \"The parse child\"; D156, D163): the binary turns it on with the path of its own executable, and the runner of `cargo` and `go` then starts the tool again as a child for the parse of the files of a language."
 x-ikarita-format: "1"
 ---
 
@@ -17,7 +17,7 @@ x-ikarita-format: "1"
 > The parse child of the tool (03e, "The parse child"; D156, D163): the
 > binary turns it on with the path of its own executable, and the
 > runner of `cargo` and `go` then starts the tool again as a child for
-> the parse of the Rust and Go files. A library caller and the tests that
+> the parse of the files of a language. A library caller and the tests that
 > call the library do not turn it on: each reader then parses in its own
 > process, with the same code.
 

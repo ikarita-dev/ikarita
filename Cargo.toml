@@ -41,7 +41,7 @@ repository = "https://github.com/ikarita-dev/ikarita"
 
 [package]
 name = "ikarita"
-description = "The map of your code: an always-current graphic view of the architecture of a Rust or Go repository."
+description = "The map of your code: an always-current graphic view of the architecture of a Rust, Go, TypeScript or JavaScript repository."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

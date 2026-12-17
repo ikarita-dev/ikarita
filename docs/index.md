@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: ikarita design record
-description: The design record of ikarita, a tool that draws an always-current map of the architecture of one Rust or Go repository. Use it for the decisions, the open questions and the words of the design.
+description: The design record of ikarita, a tool that draws an always-current map of the architecture of one Rust, Go, TypeScript or JavaScript repository. Use it for the decisions, the open questions and the words of the design.
 license: MIT OR Apache-2.0
 ---
 

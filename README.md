@@ -1,9 +1,9 @@
 ---
 type: Readme
 title: ikarita
-description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha."
+description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the Rust, Go, TypeScript and JavaScript code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T10:52:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:18:15+09:00" }
 ---
 
 # ikarita
@@ -11,12 +11,12 @@ generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T10:52:57+09:00" 
 **ikarita: the map of your code.** "Ikarita" is the Kinyarwanda word for
 "map".
 
-Agents write code faster than a person can read it. ikarita reads one Rust
-or Go repository and writes a map of its architecture into the repository,
-in `docs/ikarita/`: one markdown page for each part, with its description,
-its files and its relations to the other parts. The map is made from the
-code, so it is always current. CI checks that the committed map is the map
-of the code.
+Agents write code faster than a person can read it. ikarita reads the
+Rust, Go, TypeScript and JavaScript code of one repository and writes a
+map of its architecture into the repository, in `docs/ikarita/`: one
+markdown page for each part, with its description, its files and its
+relations to the other parts. The map is made from the code, so it is
+always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
@@ -55,9 +55,10 @@ supported yet.
 cargo install ikarita --locked --version 0.1.0-alpha.4
 ```
 
-ikarita needs git 2.31 or later. For a Rust repository it needs `cargo`;
-for a Go repository it needs `go`. `cargo install` needs Rust 1.89 or
-later and a C compiler.
+ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
+and to read Go code it needs `go`. TypeScript and JavaScript need nothing
+more, not even Node.js. `cargo install` needs Rust 1.89 or later and a C
+compiler.
 
 ### Binaries
 
@@ -188,15 +189,17 @@ remove `docs/ikarita/` and `.github/workflows/ikarita.yml` in a commit.
 
 ## How it works
 
-ikarita reads the code with one reader for each language: Rust (the
-crates and modules of a Cargo workspace), Go (the modules and packages)
-and Wrangler (the Workers and their bindings). A reader only reads files
-and runs `cargo metadata` or `go list`; it never builds or runs your
-code. The core turns the facts of the readers into the map data: the
-parts, their relations, the levels and the place of each box. The same
-map data gives the committed map in `docs/ikarita/` (markdown pages with
-Mermaid pictures) and the interactive page of `ikarita open`. So the two
-can never disagree.
+ikarita reads the code with four readers: Rust (the crates and modules of
+a Cargo workspace), Go (the modules and packages), TypeScript and
+JavaScript (the apps, their folders and their code files) and Wrangler
+(the data stores of the Workers, and the websites that they serve). A
+reader only reads files; the Rust reader also runs `cargo metadata`, and
+the Go reader `go list`. No reader builds or runs your code. The core
+turns the facts of the readers into the map data: the parts, their
+relations, the levels and the place of each box. The same map data gives
+the committed map in `docs/ikarita/` (markdown pages with Mermaid
+pictures) and the interactive page of `ikarita open`. So the two can
+never disagree.
 
 The map has no date and nothing of your computer: the same code gives
 the same bytes on each computer. That is why `ikarita check` can compare
@@ -254,7 +257,7 @@ The details are in
 
 This alpha has these known limits:
 
-- The Rust and Go readers parse in a child process. On macOS this child
+- The readers of code parse in a child process. On macOS this child
   has no memory limit, because macOS does not enforce one: a hostile
   file can make it use some hundreds of megabytes. The child gives its
   memory back when it ends.
@@ -278,6 +281,18 @@ databases (for example PostgreSQL), outside services (for example a
 payment or an email service) and the cron jobs of a server are not on
 the map yet. The first page of the map lists what the map did not look
 for.
+
+For TypeScript and JavaScript, the map shows the apps, their folders and
+code files, and the imports between them. It does not find yet:
+
+- the routes of a framework, for example Next.js or Express;
+- a call to a web address, for example with `fetch`;
+- the code that uses a database, also a database of Cloudflare;
+- the imports in Vue, Svelte and Astro files.
+
+Tests, scripts, configuration files and helpers that only a script uses
+are left out. The card of the app gives their numbers. The map names each
+language that it cannot read, for example `not read: Shell 10 files`.
 
 The hooks do not update the map at a rebase, at a cherry-pick
 or a revert of several commits, at `git commit --no-verify`, or at a
