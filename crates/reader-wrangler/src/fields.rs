@@ -7,7 +7,7 @@ use std::collections::HashSet;
 use ikarita_model::{NotLookedFor, Place, ReaderError};
 
 use crate::entry::{CONSUMES, DEAD_LETTER, Entry, LISTS, List, NOT_READ, Role, Slot};
-use crate::tree::{Member, Node, Value};
+use ikarita_jsonc::{Member, Node, Value};
 
 /// What the reader takes from one Wrangler file.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

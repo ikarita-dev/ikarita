@@ -1,0 +1,10 @@
+[package]
+name = "ikarita-jsonc"
+description = "The parser of JSON and JSONC of the readers: comments, a trailing comma, the line of each key, and no recursion."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]

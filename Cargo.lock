@@ -633,6 +633,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "ikarita-jsonc"
+version = "0.1.0-alpha.4"
+
+[[package]]
 name = "ikarita-model"
 version = "0.1.0-alpha.4"
 dependencies = [
@@ -667,6 +671,7 @@ dependencies = [
 name = "ikarita-reader-wrangler"
 version = "0.1.0-alpha.4"
 dependencies = [
+ "ikarita-jsonc",
  "ikarita-model",
  "toml_edit",
 ]

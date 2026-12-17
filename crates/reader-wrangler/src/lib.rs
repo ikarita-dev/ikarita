@@ -2,7 +2,7 @@
 //!
 //! It finds the Wrangler files itself (06a), parses each one into a tree
 //! of values with the line of each key (TOML with `toml_edit`, JSON and
-//! JSONC with a parser of its own), reads the entries of each kind, and
+//! JSONC with the parser of `ikarita-jsonc`), reads the entries of each kind, and
 //! gives one part for each data store with its facts and its shared names
 //! (06b). It runs no command and gives no relation.
 
@@ -11,12 +11,10 @@
 mod entry;
 mod fields;
 mod files;
-mod json;
 mod kinds;
 mod parts;
 mod stores;
 mod toml;
-mod tree;
 
 pub use entry::not_looked_for_texts;
 
@@ -26,7 +24,7 @@ use ikarita_model::{
 
 use crate::entry::REPLACED;
 use crate::stores::WranglerFile;
-use crate::tree::Node;
+use ikarita_jsonc::Node;
 
 /// The largest Wrangler file that the reader reads, in bytes: 10 MB (06a).
 /// A real Wrangler file has a few KB.
@@ -124,7 +122,7 @@ fn parse_file(path: &str, bytes: &[u8]) -> Result<Node, ReaderError> {
     if path.ends_with(".toml") {
         toml::parse(text).map_err(|error| broken(error.line, "it is not valid TOML"))
     } else {
-        json::parse(text).map_err(|error| broken(error.line, "it is not valid JSON"))
+        ikarita_jsonc::parse(text).map_err(|error| broken(error.line, "it is not valid JSON"))
     }
 }
 

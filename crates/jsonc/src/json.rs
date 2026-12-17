@@ -1,4 +1,5 @@
-//! The parse of `wrangler.json` and `wrangler.jsonc` (06a, "The parse"):
+//! The parse of JSON and JSONC (06a, "The parse"), for example
+//! `wrangler.jsonc`, `package.json` and `tsconfig.json` (19a):
 //! JSON with `//` and `/* */` comments and with a trailing comma after the
 //! last item of a list or an object, and no other extension. In an object
 //! with two equal keys, the last key wins.
@@ -18,7 +19,7 @@ use scan::Scanner;
 /// The deepest nesting of lists and objects that the parser accepts. A
 /// real Wrangler file has fewer than 10 levels; the limit also keeps the
 /// drop of the tree, which recurses, shallow.
-pub(crate) const DEPTH: usize = 1_000;
+pub const DEPTH: usize = 1_000;
 
 thread_local! {
     /// The hasher of the keys of an object.
@@ -44,7 +45,7 @@ enum Open {
 }
 
 /// The tree of a JSON or JSONC text.
-pub(crate) fn parse(text: &str) -> Result<Node, ParseError> {
+pub fn parse(text: &str) -> Result<Node, ParseError> {
     let lines = Lines::new(text);
     let mut scan = Scanner {
         bytes: text.as_bytes(),

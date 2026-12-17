@@ -1,5 +1,5 @@
 use super::parse;
-use crate::tree::{Node, ParseError, Value};
+use ikarita_jsonc::{Node, ParseError, Value};
 
 fn text(node: &Node) -> &str {
     match &node.value {

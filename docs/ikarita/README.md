@@ -36,13 +36,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 290 parts have no description in the code.
+0 of 291 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 
 ## Level 1
 
-Level 1 has 13 parts and 21 relations.
+Level 1 has 14 parts and 22 relations.
 
 This level is too large for a picture on this page. Run `ikarita open` to see it in the interactive page.
 
@@ -64,7 +64,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [crate `ikarita-exec`](crate/ikarita-exec.md) · library · The only code that starts an outside program, with its time limit and its environment. · uses 1, used by 2
 - [crate `ikarita-reader-go`](crate/ikarita-reader-go.md) · library · The Go reader: modules, packages, imports and patterns of a Go repository. · uses 1, used by 1
 - [crate `ikarita-reader-rust`](crate/ikarita-reader-rust.md) · library · The Rust reader: crates, modules, relations and patterns of a Rust repository. · uses 1, used by 1
-- [crate `ikarita-reader-wrangler`](crate/ikarita-reader-wrangler.md) · library · The Wrangler reader: the data stores of a Wrangler file. · uses 1, used by 1
+- [crate `ikarita-reader-wrangler`](crate/ikarita-reader-wrangler.md) · library · The Wrangler reader: the data stores of a Wrangler file. · uses 2, used by 1
 - [crate `ikarita-share`](crate/ikarita-share.md) · library · The share format: the API version 1 and the layout of the locked bytes, with the lock as an option. · uses 1, used by 2
 
 ### Row 4
@@ -73,6 +73,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 5
 
+- [crate `ikarita-jsonc`](crate/ikarita-jsonc.md) · library · The parser of JSON and JSONC of the readers: comments, a trailing comma, the line of each key, and no recursion. · uses 0, used by 1
 - [crate `ikarita-model`](crate/ikarita-model.md) · library · The map data, its JSON form, the stable names and the types of the reader boundary. · uses 0, used by 9
 
 ### Row 6

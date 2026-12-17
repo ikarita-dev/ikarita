@@ -24,9 +24,9 @@ None.
 
 ## Uses
 
+- [crate `ikarita-jsonc`](../ikarita-jsonc.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/fields.rs:10`](../../../../crates/reader-wrangler/src/fields.rs#L10)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/fields.rs:7`](../../../../crates/reader-wrangler/src/fields.rs#L7)
 - [module `ikarita-reader-wrangler::entry`](entry.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/fields.rs:9`](../../../../crates/reader-wrangler/src/fields.rs#L9)
-- [module `ikarita-reader-wrangler::tree`](tree.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/fields.rs:10`](../../../../crates/reader-wrangler/src/fields.rs#L10)
 
 ## Used by
 
@@ -36,13 +36,13 @@ None at this level.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_jsonc("crate ikarita-jsonc · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_wrangler__entry["module entry"]
   crate__ikarita_reader_wrangler__fields["module fields"]:::this
-  crate__ikarita_reader_wrangler__tree["module tree"]
+  crate__ikarita_reader_wrangler__fields -.-> crate__ikarita_jsonc
   crate__ikarita_reader_wrangler__fields -.-> crate__ikarita_model
   crate__ikarita_reader_wrangler__fields -.-> crate__ikarita_reader_wrangler__entry
-  crate__ikarita_reader_wrangler__fields -.-> crate__ikarita_reader_wrangler__tree
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
