@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:09:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T14:35:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -228,6 +228,7 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D227 | 2026-12-17 | **The word, the outputs and the tags of a JavaScript App come only from data:** `package.json`, the Wrangler file and the names of files. A configuration file that is JavaScript counts by its name and is never run. A new output, `website`, joins the list of D36 (`19a`). Proposed by the lead while the owner was away; the owner has not confirmed it. |
 | D228 | 2026-12-17 | **A `package.json` or `tsconfig.json` that cannot be read does not stop the tool.** The folder gives the part, not the content, and a Rust or Go repository with a template file must not lose its map after an update. The map names the file. A broken Wrangler file still stops the tool (D134). Each file, list and chain has a limit, and the parse is in the parse child (D163) (`19a`). Proposed by the lead while the owner was away; the owner has not confirmed it. |
 | D229 | 2026-12-17 | **The grammars are `tree-sitter-typescript` 0.23.2 and `tree-sitter-javascript` 0.25.0, and a file with an error still gives its imports at the top.** Both are MIT and build with Rust 1.89. The binary grows by about 3.3 MB, from 10.5 MB. These grammars refuse some valid code (2 of 2 663 real files), so an error of the parser does not prove an error in the file; the map says that it reads the file only in part. The goal of speed is 1 000 files in 1 second (`19a`, D208). Proposed by the lead while the owner was away; the owner has not confirmed it. |
+| D240 | 2026-12-17 | **The hero of the home page says `Understand any codebase at a glance.`, with the subtitle `The map of your code`.** The title is the one `<h1>` of the page. The subtitle is a paragraph under it, not a heading: smaller, in the accent colour. The lede and the line of the platforms (D202) follow it, then the buttons. The `og:image:alt` of each page of the site names the new title, and the picture of a link (`preview.png`) shows the new hero. The page title and the description do not change. The buttons and the commands stay in the first screen at 1440 x 900. The words were chosen by the owner on 2026-12-17; the style of the subtitle is a proposal of the lead. |
 
 # Notes
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:10:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T14:35:00+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -243,6 +243,12 @@ the `Copy` buttons, which show only with the script.
   site goes live only with the release of its version
   ([The tests and the release](/spec/16b-tests-release.md), "The version of
   the site").
+- **The hero of the home page** (D240) has the title `Understand any
+  codebase at a glance.` (the one `<h1>`). Under it, the subtitle `The map
+  of your code` is a paragraph, not a heading: smaller, in the accent
+  colour. The lede and the line of the platforms follow, then the buttons
+  `Install` and `GitHub`. At 1440 x 900, the buttons and the commands are
+  in the first screen. The `og:image:alt` of each page names the title.
 - **Where ikarita runs** (D108, D202) is in two places of the home page.
   Under the main sentence of the hero: `For macOS and Linux. Windows is
   not supported yet.` At Install, one row with no card: `macOS`,
@@ -305,7 +311,8 @@ the `Copy` buttons, which show only with the script.
    another origin; each link inside the site and its fragment; the tabs,
    with the live map at their position and no jump of the page, each view complete after each other tab; the
    close pictures at their own size; `Copy`;
-   the line of the hero, and each platform with its name, its status and
+   the title, the subtitle and the lede of the hero in the first screen
+   (D240); the line of the hero, and each platform with its name, its status and
    its tooltip on focus and on hover, at each width below (D202);
    the menu of the guide with the keyboard, and without JavaScript; no
    sideways scroll and nothing cut off at 360, 390, 768, 1024 and 1440 px;
