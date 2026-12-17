@@ -4,7 +4,7 @@ title: "ikarita spec — the folder map: the layout, the lines and the page"
 description: "The layout of each picture of 0.1.0-alpha.6 with the boxes of the path at the top, the frame and its head, the grey line contains, the fit in the window, the routes of the lines and how the tests prove that no line passes behind a box, the folder box, its marks, its card and its row in the tree, the legend, the screen reader and the keyboard, the size of the script, and what waits for a later release. The second of two files on the folder map."
 tags: [ikarita, spec, alpha-6]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T21:36:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T21:53:41+09:00" }
 ---
 
 This file is the second of two files on the folder map of `0.1.0-alpha.6`.
@@ -112,13 +112,16 @@ The map fills almost the whole window (D210). 12b "The fit" changes:
 - `document.title` is `ikarita — ` and the texts of the path boxes joined
   with ` › `: `ikarita — shop › crates/`.
 
-The fit of two first pictures (the stage is the window less the bar of 50
-px, the aside of 256 px, the line of facts and 8 px; with no note):
+The fit of four pictures, measured in the page after D265 (the stage is
+the window less the bar of 50 px, the aside of 256 px, the line of facts
+and 8 px; with no note):
 
-| Picture | Size of the picture | 1280 × 800 | 1440 × 900 | 1920 × 1080 |
+| Picture | Rows of the frame | 1280 × 800 | 1440 × 900 | 1920 × 1080 |
 | --- | --- | --- | --- | --- |
-| ikarita: 5 boxes in 3 rows | about 820 × 654 | 109 % | 124 % | 150 % |
-| `example-fleet`: `crates/`, `tools/`, 5 data stores | about 1296 × 504 | 78 % | 90 % | 127 % |
+| ikarita, first picture: 5 boxes | 3, 1, 1 | 108 % | 124 % | 150 % |
+| `example-fleet`, first picture: `crates/`, `tools/`, 5 data stores | 2, 3, 2 (was 2, 5 at 90 %) | 108 % | 124 % | 150 % |
+| ikarita, `crates/`: 11 parts, 3 outside | 4, 4, 3 (was 6, 2, 3 at 76 %) | 89 % | 102 % | 126 % |
+| `example-fleet`, `crates/`: 24 parts, 140 lines | 6, 1, 6, 4, 5, 2 | 49 % | 56 % | 69 % |
 
 The rows do not depend on the window (D92, D244). A picture of the page
 with 40 boxes or fewer has the rows that show it largest in a fixed stage
@@ -321,7 +324,8 @@ The legend of each view (12c) changes:
 
 The style and the script of `0.1.0-alpha.5` are 168 208 bytes: 1 792
 bytes under the limit of 170 000 (D195). The build of `0.1.0-alpha.6`
-needs 175 525 bytes, so the limit is 176 000 (D262). The new code (the path row, the
+needs 175 525 bytes, so the limit is 176 000 (D262); after the fixes of
+D265 to D269 it is 175 786 bytes. The new code (the path row, the
 head, the line "contains", the folder box, its card, its row in the tree,
 the legend) replaces code that goes (the box of the open part with its
 content, the title of level 1). The build measures the size after each
