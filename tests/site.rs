@@ -81,25 +81,46 @@ fn the_page_read_the_map_lists_each_general_limit() {
     }
 }
 
-/// Each place where a reader decides to install says the platforms (D108):
-/// macOS and Linux, and not Windows. On the home page and the page "Start"
-/// it comes before the install command, so nobody misses it.
-#[test]
-fn the_install_text_says_that_windows_is_not_supported() {
-    const PLATFORMS: &str =
-        "runs on macOS and Linux, on arm64 and x86-64. Windows is not supported yet.";
-    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-    for (file, section) in [
-        ("share-service/site/home.html", "id=\"install\""),
-        ("share-service/site/guide/start.html", "id=\"install\""),
-        ("README.md", "## Install"),
-    ] {
-        let text = std::fs::read_to_string(root.join(file)).expect("the file");
-        let start = text.find(section).expect("the install section");
-        let said = text[start..]
-            .find(PLATFORMS)
-            .unwrap_or_else(|| panic!("{file} does not say: {PLATFORMS}"));
-        let command = text[start..].find("cargo install").expect("the command");
-        assert!(said < command, "{file} says the platforms after the command");
+/// The text of a source without its tags, with one space for each space or
+/// line break, so that a test does not depend on where a line ends.
+fn words(source: &str) -> String {
+    let mut text = String::new();
+    let mut in_tag = false;
+    for letter in source.chars() {
+        match letter {
+            '<' => in_tag = true,
+            '>' if in_tag => in_tag = false,
+            _ if !in_tag => text.push(letter),
+            _ => {}
+        }
     }
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// The site says where the program runs in the hero and at Install, the
+/// guide says it at Install, and the README says the same (D108, D202).
+#[test]
+fn each_place_to_install_says_that_windows_is_not_supported() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let source = |file: &str| std::fs::read_to_string(root.join(file)).expect(file);
+    let home = source("share-service/site/home.html");
+    let (hero, rest) = home.split_once("id=\"map\"").expect("the live map");
+    assert!(
+        words(hero).contains("For macOS and Linux. Windows is not supported yet."),
+        "the hero"
+    );
+    let start = source("share-service/site/guide/start.html");
+    for (page, text) in [("home", rest), ("start", start.as_str())] {
+        let (_, install) = text.split_once("id=\"install\"").expect("Install");
+        let (install, _) = install.split_once("</section>").expect("its end");
+        assert_eq!(install.matches("{{PLATFORMS}}").count(), 1, "{page}");
+    }
+    let readme = source("README.md");
+    let (_, install) = readme.split_once("## Install").expect("Install");
+    assert!(
+        words(install).starts_with(&format!(
+            "{NAME} runs on macOS and Linux, on arm64 and x86-64. Windows is not supported yet."
+        )),
+        "README.md"
+    );
 }

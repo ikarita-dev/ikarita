@@ -24,6 +24,8 @@ x-ikarita-format: "1"
 >   `{{VERSION}}` (and `{{NAME_UPPER}}`, for a variable of the
 >   environment). Only the tokens of the service stay: `{{DATE}}` (the
 >   page `stopped`) and `{{REPORT}}` (the privacy page).
+> - `{{PLATFORMS}}` is the part `platforms.html`: where the program runs
+>   (D202), the same on the home page and on the page `Start`.
 > - Each page of the guide also gets its menu (`{{GUIDE_MENU}}`) and the
 >   link to the next page (`{{GUIDE_NEXT}}`), from `GUIDE`.
 > - `site.css` is the style files of `css/` in the order of `STYLES`;
@@ -40,9 +42,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:24`](../../../../xtask/src/site.rs#L24)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:25`](../../../../xtask/src/site.rs#L25)
-- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:27`](../../../../xtask/src/site.rs#L27)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:26`](../../../../xtask/src/site.rs#L26)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:27`](../../../../xtask/src/site.rs#L27)
+- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:29`](../../../../xtask/src/site.rs#L29)
 
 ## Used by
 

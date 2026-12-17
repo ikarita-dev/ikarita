@@ -4,7 +4,7 @@ title: "ikarita v0 spec — coverage of the decisions"
 description: "Gives, for each decision D1 to D160, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-16T17:55:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T10:52:57+09:00" }
 ---
 
 This file is the last file of the spec (D105). It gives one row for each
@@ -192,6 +192,7 @@ reviewer see that no decision is missing.
 | D181 | The two fonts of the site, with `OFL-1.1` | [16d](/spec/16d-libraries.md): The allowed licences; [14e](/spec/14e-shared-page.md): The pages of the service |
 | D182 | One script makes the pictures of the site | [14e](/spec/14e-shared-page.md): The pages of the service; [16a](/spec/16a-repository.md): The share service |
 | D183 | The page `Commands` is the help of the program | [14e](/spec/14e-shared-page.md): The pages of the service; [16b](/spec/16b-tests-release.md): The page |
+| D202 | The site says where ikarita runs: the hero and Install | [14e](/spec/14e-shared-page.md): The pages of the service, Tests (6) |
 
 # Decisions covered
 

@@ -101,3 +101,14 @@ fn each_page_names_the_version_in_the_address_of_the_style_and_the_script() {
         }
     }
 }
+
+#[test]
+fn the_home_page_and_the_page_start_show_the_same_platforms() {
+    let part = std::fs::read_to_string(root().join(super::SITE).join("parts/platforms.html"))
+        .expect("the part");
+    for (path, page) in pages() {
+        let expected = usize::from(["site/home.html", "site/guide/start.html"].contains(&&*path));
+        assert_eq!(page.matches(part.trim_end()).count(), expected, "{path}");
+        assert!(!page.contains("{{PLATFORMS}}"), "{path}");
+    }
+}

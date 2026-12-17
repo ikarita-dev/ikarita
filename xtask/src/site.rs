@@ -8,6 +8,8 @@
 //!   `{{VERSION}}` (and `{{NAME_UPPER}}`, for a variable of the
 //!   environment). Only the tokens of the service stay: `{{DATE}}` (the
 //!   page `stopped`) and `{{REPORT}}` (the privacy page).
+//! - `{{PLATFORMS}}` is the part `platforms.html`: where the program runs
+//!   (D202), the same on the home page and on the page `Start`.
 //! - Each page of the guide also gets its menu (`{{GUIDE_MENU}}`) and the
 //!   link to the next page (`{{GUIDE_NEXT}}`), from `GUIDE`.
 //! - `site.css` is the style files of `css/` in the order of `STYLES`;
@@ -52,7 +54,16 @@ pub const GUIDE: [(&str, &str); 7] = [
 ];
 
 /// The style files of `css/`, joined in this order into `site.css`.
-const STYLES: [&str; 7] = ["tokens", "base", "chrome", "home", "share", "page", "guide"];
+const STYLES: [&str; 8] = [
+    "tokens",
+    "base",
+    "chrome",
+    "home",
+    "share",
+    "page",
+    "guide",
+    "platforms",
+];
 
 /// The folders whose files are copied as they are.
 const COPIED_FOLDERS: [&str; 2] = ["fonts", "img"];
@@ -170,6 +181,10 @@ fn page(root: &Path, version: &str, source: &str, guide: Option<usize>) -> Resul
                 .as_str(),
         )
         .replace("{{FOOT}}", source_text(root, "parts/foot.html")?.trim_end())
+        .replace(
+            "{{PLATFORMS}}",
+            source_text(root, "parts/platforms.html")?.trim_end(),
+        )
         .replace("{{LICENCE}}", &licence_line(version));
     if let Some(at) = guide {
         text = text

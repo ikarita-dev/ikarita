@@ -14,6 +14,7 @@
 <div>
 <h1 id="title">See the architecture of your code as it is now.</h1>
 <p class="lede">{{NAME}} reads one Rust or Go repository and draws a map of its parts. Git hooks and CI keep it current.</p>
+<p class="lede-note"><span class="nw">For macOS and Linux.</span> <span class="nw">Windows is not supported yet.</span></p>
 <div class="actions">
 <a class="btn" href="#install">Install</a>
 <a class="btn btn-quiet" href="https://github.com/{{NAME}}-dev/{{NAME}}">GitHub</a>
@@ -92,7 +93,8 @@
 <section class="install" id="install" aria-labelledby="install-title">
 <div class="in">
 <h2 class="section-title" id="install-title">Install</h2>
-<p class="needs"><strong>{{NAME}} runs on macOS and Linux, on arm64 and x86-64. Windows is not supported yet.</strong> It needs git 2.31 or later, and <code>cargo</code> or <code>go</code>.</p>
+{{PLATFORMS}}
+<p class="needs">It needs git 2.31 or later, and <code>cargo</code> or <code>go</code>.</p>
 <div class="options">
 <div class="option">
 <h3>With Cargo</h3>
@@ -101,7 +103,7 @@
 <div class="option">
 <h3>As a binary</h3>
 <a class="link-row" href="https://github.com/{{NAME}}-dev/{{NAME}}/releases/tag/v{{VERSION}}">Download for macOS or Linux <span class="arrow" aria-hidden="true">&rarr;</span></a>
-<p class="option-note">From the release <span class="nw">v{{VERSION}}</span> on GitHub.</p>
+<p class="option-note">arm64 and x86-64, from the release <span class="nw">v{{VERSION}}</span> on GitHub.</p>
 </div>
 </div>
 <div class="then">

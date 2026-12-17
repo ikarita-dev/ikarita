@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the architecture of one Rust or Go repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:59:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T10:52:57+09:00" }
 ---
 
 # ikarita
