@@ -23,8 +23,12 @@ fi
 version=$(cargo metadata --no-deps --format-version 1 --locked \
   | jq -r '.packages[] | select(.name == "ikarita") | .version')
 
-entry=$(mktemp)
-trap 'rm -f "$entry"' EXIT
+# A target folder of its own: cargo else builds the packages into target/,
+# where it can reuse an old build of a package, and where the next
+# `cargo test` then finds a release build of the tool (16b).
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+entry=$work/entry
 missing=()
 for crate in $crates; do
   status=$(curl -sS -o "$entry" -w '%{http_code}' "https://index.crates.io/${crate:0:2}/${crate:2:2}/$crate")
@@ -50,7 +54,7 @@ if [ ${#missing[@]} -eq 0 ]; then
 fi
 
 if [ "$mode" != --publish ]; then
-  cargo publish --dry-run --locked "${missing[@]}"
+  cargo publish --dry-run --locked --target-dir "$work/target" "${missing[@]}"
   echo "dry run only: nothing was published"
   exit 0
 fi
@@ -62,4 +66,4 @@ if [ -z "${CARGO_REGISTRY_TOKEN:-}" ]; then
   echo "set CARGO_REGISTRY_TOKEN first (16b, \"A new crate\")" >&2
   exit 1
 fi
-cargo publish --locked "${missing[@]}"
+cargo publish --locked --target-dir "$work/target" "${missing[@]}"

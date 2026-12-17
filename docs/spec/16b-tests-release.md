@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:53:21+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:12:12+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -469,6 +469,13 @@ The run of the workflow waits for the approval of step 8 during it.
 crate of the tool that they need at the same version. Update its list for
 each release with a new crate. It skips a version that is on crates.io,
 and step 8 does the same. With no argument it is a dry run.
+
+**The target folder.** On a computer, `cargo publish` (also with
+`--dry-run`) puts the build of the package in `target/debug/ikarita`.
+That is a release build (D161), and the next `cargo test` can use it: the
+tests of a build from source then fail. So the script uses a new target
+folder, and a dry run by hand needs `--target-dir <new folder>`. A runner
+of the CI is new for each job, so the workflow does not need this.
 
 1. **Before the tag:** run the dry run. The owner makes a token on
    crates.io with the scopes `publish-new` and `publish-update`, only for
