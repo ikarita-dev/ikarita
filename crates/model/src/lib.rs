@@ -3,6 +3,7 @@
 
 #![forbid(unsafe_code)]
 
+mod address;
 mod boundary;
 mod catalog;
 mod check;
@@ -19,6 +20,10 @@ mod stable_name;
 mod stack;
 mod values;
 
+pub use address::{
+    Address, AddressFact, HOST_NOT_FIXED, PathCallFact, RouteFact, VarAddressFact, address_of,
+    is_reserved,
+};
 pub use boundary::{
     Facts, PartFact, PartSharedName, Reader, ServedFact, SharedName, Tree, UsesFact, UsesTarget,
 };

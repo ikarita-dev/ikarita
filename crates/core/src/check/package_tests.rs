@@ -1,6 +1,8 @@
 //! The check of the facts of packages, variables and jobs (21a, 21c).
 
-use ikarita_model::{Ecosystem, PackageFact, Place, RunsFact, VariableFact};
+use ikarita_model::{
+    AddressFact, Ecosystem, PackageFact, PathCallFact, Place, RouteFact, RunsFact, VariableFact,
+};
 
 use super::tests::{RUST, WRANGLER, defect};
 use crate::tests::name;
@@ -74,4 +76,35 @@ fn the_job_of_runs_is_a_job_of_the_reader() {
         });
     });
     assert!(message.contains("d1:db"), "{message}");
+}
+
+#[test]
+fn an_address_or_a_path_call_of_a_part_that_is_not_a_code_part() {
+    let message = defect(RUST, |facts| {
+        facts.addresses.push(AddressFact {
+            from: name("crate:none"),
+            host: "api.acme.dev".to_owned(),
+            request: true,
+            variable: None,
+            place: Place::line("src/a.rs", 2),
+        });
+    });
+    assert!(message.contains("an address of crate:none"), "{message}");
+    let message = defect(RUST, |facts| {
+        facts.path_calls.push(PathCallFact {
+            from: name("module:a::a"),
+            path: "/api".to_owned(),
+            open: false,
+            place: Place::line("src/none.rs", 2),
+        });
+    });
+    assert!(message.contains("src/none.rs"), "{message}");
+    let message = defect(WRANGLER, |facts| {
+        facts.routes.push(RouteFact {
+            main_path: "src/index.ts".to_owned(),
+            host: "shop.acme.dev".to_owned(),
+            place: Place::line("none.toml", 2),
+        });
+    });
+    assert!(message.contains("none.toml"), "{message}");
 }

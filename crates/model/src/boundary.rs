@@ -8,10 +8,10 @@
 //! puts them in that order. The core sorts each list
 //! again.
 
-use std::cmp::Ordering;
 use std::collections::HashMap;
 use std::path::PathBuf;
 
+use crate::address::{AddressFact, PathCallFact, RouteFact, VarAddressFact};
 use crate::kind::{Kind, PartKind};
 use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span, Text};
 use crate::package::{PackageFact, RunsFact, VariableFact};
@@ -76,6 +76,14 @@ pub struct Facts {
     pub variables: Vec<VariableFact>,
     /// The code that each job runs (21c).
     pub runs: Vec<RunsFact>,
+    /// The addresses of the code (22a).
+    pub addresses: Vec<AddressFact>,
+    /// The calls of a website to a path of its own site (22c).
+    pub path_calls: Vec<PathCallFact>,
+    /// The hosts of the routes of a Wrangler file (22a).
+    pub routes: Vec<RouteFact>,
+    /// The addresses of the variables of a Wrangler file (22a).
+    pub var_addresses: Vec<VarAddressFact>,
 }
 
 /// One fact `served-folder` (19d): a "uses" with two paths in place of
@@ -238,6 +246,10 @@ impl Facts {
         sort_unique(&mut self.packages);
         sort_unique(&mut self.variables);
         sort_unique(&mut self.runs);
+        sort_unique(&mut self.addresses);
+        sort_unique(&mut self.path_calls);
+        sort_unique(&mut self.routes);
+        sort_unique(&mut self.var_addresses);
     }
 
     /// Checks that each stable name is unique (02d).
@@ -271,76 +283,7 @@ impl Facts {
     }
 }
 
-/// The order of the target of a `UsesFact` (03a): a stable name before
-/// each shared name; the stable names in byte order; the shared names in
-/// the order of `SharedName`.
-impl Ord for UsesTarget {
-    fn cmp(&self, other: &Self) -> Ordering {
-        match (self, other) {
-            (UsesTarget::Part(a), UsesTarget::Part(b)) => a.cmp(b),
-            (UsesTarget::Part(_), UsesTarget::Shared(_)) => Ordering::Less,
-            (UsesTarget::Shared(_), UsesTarget::Part(_)) => Ordering::Greater,
-            (UsesTarget::Shared(a), UsesTarget::Shared(b)) => a.cmp(b),
-        }
-    }
-}
-
-impl PartialOrd for UsesTarget {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-/// By type, then by kind and name in byte order.
-impl Ord for SharedName {
-    fn cmp(&self, other: &Self) -> Ordering {
-        (self.name_type, &self.kind, &self.name).cmp(&(other.name_type, &other.kind, &other.name))
-    }
-}
-
-impl PartialOrd for SharedName {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-/// The order of `uses` (03a): by `from`, then the target, then `fact` in
-/// the order of its table in the spec, then the place (path, then line,
-/// null first), then the name.
-impl Ord for UsesFact {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.from
-            .cmp(&other.from)
-            .then_with(|| self.target.cmp(&other.target))
-            .then_with(|| self.fact.cmp(&other.fact))
-            .then_with(|| self.place.cmp(&other.place))
-            .then_with(|| self.name.cmp(&other.name))
-    }
-}
-
-impl PartialOrd for UsesFact {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-/// The order of `sharedNames` (03a): by kind, name, place path and place line; the type decides last.
-impl Ord for PartSharedName {
-    fn cmp(&self, other: &Self) -> Ordering {
-        (&self.kind, &self.name, &self.place, self.name_type).cmp(&(
-            &other.kind,
-            &other.name,
-            &other.place,
-            other.name_type,
-        ))
-    }
-}
-
-impl PartialOrd for PartSharedName {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
+mod order;
 
 #[cfg(test)]
 mod tests;

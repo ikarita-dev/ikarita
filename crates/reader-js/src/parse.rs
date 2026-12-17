@@ -6,6 +6,7 @@
 use serde::{Deserialize, Serialize};
 use tree_sitter::{Language, Node, Parser, Tree};
 
+use crate::address::{Collector, FoundAddress, PathCall};
 use crate::doc::{FileDoc, file_doc, items};
 use crate::env::{self, Variable};
 use crate::handlers::{Handler, handlers};
@@ -57,6 +58,12 @@ pub(crate) struct JsFile {
     /// The handlers of its `export default`, for the `main` of a Worker
     /// (21c).
     pub handlers: Vec<Handler>,
+    /// The addresses of the file (22a), in the order of the file.
+    pub addresses: Vec<FoundAddress>,
+    /// The first line of an address whose host is not a fixed text.
+    pub host_dynamic: Option<u32>,
+    /// The request calls with a path of the own site (22c).
+    pub path_calls: Vec<PathCall>,
 }
 
 /// The three parsers of the reader; one for each run.
@@ -149,7 +156,9 @@ fn facts_of(tree: &Tree, source: &str) -> JsFile {
             }
         }
     } else {
-        walk(tree, source, &mut file);
+        let mut collector = Collector::new(root);
+        walk(tree, source, &mut file, &mut collector);
+        collector.finish(source, &mut file);
         file.handlers = handlers(&top, source);
     }
     file.doc = file_doc(&items(&top, source), error);
@@ -197,7 +206,7 @@ fn source_of(node: Node<'_>) -> Option<Node<'_>> {
 }
 
 /// Each node of a tree with no error, in the order of the file.
-fn walk(tree: &Tree, source: &str, file: &mut JsFile) {
+fn walk<'t>(tree: &'t Tree, source: &'t str, file: &mut JsFile, collector: &mut Collector<'t>) {
     let mut cursor = tree.walk();
     loop {
         let node = cursor.node();
@@ -214,6 +223,7 @@ fn walk(tree: &Tree, source: &str, file: &mut JsFile) {
             _ => {}
         }
         env::node(node, source, file);
+        collector.node(node, source);
         if cursor.goto_first_child() {
             continue;
         }

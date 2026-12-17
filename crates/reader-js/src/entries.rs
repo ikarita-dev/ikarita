@@ -53,6 +53,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         ENV_DYNAMIC,
         VERCEL,
         NO_CODE,
+        ikarita_model::HOST_NOT_FIXED,
     ]
     .map(str::to_owned)
     .to_vec()

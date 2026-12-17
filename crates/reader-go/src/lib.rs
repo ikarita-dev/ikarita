@@ -116,6 +116,7 @@ impl Reader for GoReader {
             packages: package_facts,
             variables,
             runs: Vec::new(),
+            ..Facts::default()
         };
         facts.sort();
         Ok(facts)
