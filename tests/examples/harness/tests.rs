@@ -52,7 +52,7 @@ fn an_error_example_is_compared_with_error_txt() {
     assert_eq!(check(&example, &OneCrate::default(), Update::New), Ok(()));
     let text = fs::read_to_string(example.join("expected/error.txt")).expect("error.txt");
     let expected = format!(
-        "{}: found no Cargo.toml, go.mod or Wrangler file and no TypeScript or JavaScript app in this repository, outside the folders that {} skips (testdata, node_modules, target, vendor, and names that start with \".\"). {} v0 maps Rust and Go code.\n",
+        "{}: found no Cargo.toml, go.mod or Wrangler file and no TypeScript or JavaScript app in this repository, outside the folders that {} skips (testdata, node_modules, target, vendor, and names that start with \".\"). {} v0 maps Rust, Go, TypeScript and JavaScript code.\n",
         ikarita_model::NAME,
         ikarita_model::NAME,
         ikarita_model::NAME

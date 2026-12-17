@@ -94,7 +94,7 @@ fn nothing_to_map() {
         &repo,
         &[],
         "nothing-to-map",
-        "found no Cargo.toml, go.mod or Wrangler file and no TypeScript or JavaScript app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with \".\"). ikarita v0 maps Rust and Go code.",
+        "found no Cargo.toml, go.mod or Wrangler file and no TypeScript or JavaScript app in this repository, outside the folders that ikarita skips (testdata, node_modules, target, vendor, and names that start with \".\"). ikarita v0 maps Rust, Go, TypeScript and JavaScript code.",
     );
 }
 
