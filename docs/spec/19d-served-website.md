@@ -4,7 +4,7 @@ title: "ikarita spec — the website that a Worker serves"
 description: "How the map gets the line from a Cloudflare Worker to the website that it serves, from assets.directory of the Wrangler file and with no build, and what the TypeScript and JavaScript reader needs from the model, the core and the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:06:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:07:28+09:00" }
 ---
 
 This file is the fourth of five files on the TypeScript and JavaScript
@@ -77,7 +77,7 @@ The core finds the two parts by their folders:
    the App above Y is the App of the Worker, there is no entry: a Worker
    that serves its own `static/` is complete.
 
-**Exact or approximate** (D48, D225). A solid line is never possibly wrong:
+**Exact or approximate** (D48, D225):
 
 | Case | Fact | Line |
 | --- | --- | --- |
@@ -94,6 +94,11 @@ The core finds the two parts by their folders:
   `vite.config.ts`. That value is in code, so the reader does not read it.
   The line goes to the nearest website above the folder, and the dashes say
   that it can be the other one.
+- **The known limit of the solid line:** a website next to the target, not
+  inside it, can build into the folder of the target, for example `admin/`
+  with `outDir: "../web/dist"`. The line then goes to `web`, solid, and it
+  is wrong. This is rare, and the map accepts it: a dashed line for it
+  would make the line dashed in almost each repository with two websites.
 - The core chooses between the two facts, because only the join knows the
   Apps. The Wrangler reader always gives `served-folder`.
 - The item of `found` has `name` = the folder as the file writes it, so the
