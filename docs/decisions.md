@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T12:42:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T12:46:32+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -209,9 +209,9 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D208 | 2026-12-17 | **tree-sitter is the parser of the new readers, and Rust 1.89 stays the oldest supported version.** The Go reader already uses tree-sitter, and one engine serves each later language. `tree-sitter` stays at 0.26, because 0.27 needs Rust 1.90. `oxc` is not used: its current version needs Rust 1.98. Confirmed by the owner on 2026-12-17. |
 | D209 | 2026-12-17 | **A language that ikarita cannot read yet is named, with its number of files, on the card of the first picture and in the guide.** It is not a box. Confirmed by the owner on 2026-12-17. |
 | D210 | 2026-12-17 | **The first picture shows closed folders, and the page shows the real path.** At the start, a folder is one closed box with `N inside`. A box with content opens with a click. The boxes of the path are at the top of each picture, and the title is the real path, for example `shop › web › src`. The word "level" is never shown to a person. The map fills almost the whole window. This changes D42 and the words of the page. The form with the folder `crates/` open at the start was refused. Confirmed by the owner on 2026-12-17. |
-| D211 | 2026-12-17 | **`N inside ›` has the green of the page in ink, `#22c55e`.** In paper it has the strong accent of that ground, `--accent-strong` (`#1854a8`), with a contrast of 6.5 to 1 on a box; the green has only 2 to 1 there. The owner chose the green; the lead chose the colour of paper, as the owner asked. Confirmed by the owner on 2026-12-17. |
+| D211 | 2026-12-17 | **`N inside ›` has the green of the page in ink, `#22c55e`.** In paper it has the strong accent of that ground, `--accent-strong` (`#1854a8`), with a contrast of 6.5 to 1 on a box; the green has only 2 to 1 there. The owner chose the green on 2026-12-17; the colour of paper is a proposal of the lead, and the owner has not confirmed it. |
 | D212 | 2026-12-17 | **The lines are Bezier curves, not lines with right angles, and no line passes behind a box.** This makes D92 and D93 sharper. Confirmed by the owner on 2026-12-17. |
-| D213 | 2026-12-17 | **Releases are small.** The owner prefers several small releases to one large release. **The split is a proposal of the lead on this rule; the owner has not confirmed it:** (1) `0.1.0-alpha.5`: the five roles inside the tool; the TypeScript and JavaScript reader (packages, folders, files, imports); the line from a Cloudflare Worker to the website that it serves; the path in place of "level"; the green `N inside`; the site text of D202. (2) `0.1.0-alpha.6`: the folder map in the form of D210. (3) `0.1.0-alpha.7`: databases, outside services from known packages, and jobs. (4) `0.1.0-alpha.8`: connections and services found by an address, and the pages and routes of frameworks (Next.js, Express, Astro). The rule of small releases is confirmed by the owner on 2026-12-17. |
+| D213 | 2026-12-17 | **Releases are small.** The owner prefers several small releases to one large release. **The split, proposed by the lead:** (1) `0.1.0-alpha.5`: the five roles inside the tool; the TypeScript and JavaScript reader (packages, folders, files, imports); the line from a Cloudflare Worker to the website that it serves; the path in place of "level"; the green `N inside`; the site text of D202. (2) `0.1.0-alpha.6`: the folder map in the form of D210. (3) `0.1.0-alpha.7`: databases, outside services from known packages, and jobs. (4) `0.1.0-alpha.8`: connections and services found by an address, and the pages and routes of frameworks (Next.js, Express, Astro). The rule and the split are confirmed by the owner on 2026-12-17. |
 
 # Notes
 

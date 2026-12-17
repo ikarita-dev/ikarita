@@ -5,7 +5,7 @@ description: "Can five roles, the same in each language, replace the fixed kinds
 x-wayfinder-type: grilling
 x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["06", "13"]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T12:42:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T12:46:40+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-17T12:42:22+09:00" }
 ---
 
@@ -287,7 +287,7 @@ each language.**
 | 4 | A Job box only when the configuration declares the job. A timer in the code is on the card of its part. | D206 |
 | 5 | One box for each outside service. | D207 |
 | 6 | Yes: tree-sitter, and Rust 1.89 stays supported. | D208 |
-| 7 | Small releases. The lead proposes the split in four releases, alpha.5 to alpha.8; the owner has not confirmed the split. | D213 |
+| 7 | Small releases. The lead proposed the split in four releases, alpha.5 to alpha.8, and the owner confirmed it. | D213 |
 | 8 | On the card of the first picture and in the guide, not as boxes. | D209 |
 
 The owner also decided the form of the page:
