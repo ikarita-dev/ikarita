@@ -5,18 +5,18 @@ use ikarita_model::NotLookedFor;
 
 use crate::run::ReaderFacts;
 
-/// The general entries (02b; 21a). No reader gives them; they are always
+/// The general entries (02b; 21a; 22a). No reader gives them; they are always
 /// present, also when a reader did not run. The guide of the site lists
 /// each one (D186), and a test checks it.
 pub const GENERAL: [&str; 9] = [
-    "calls over the network",
+    "calls over the network with no fixed address or path in the code",
     "calls through a trait",
     "SQL tables",
     "the difference between a read and a write",
     "UTCP entry points",
     "entry points of frameworks with no pattern",
     "outside services and databases that no package of the catalog names",
-    "services that the code reaches by an address",
+    "services that the code reaches by an address from configuration or a variable",
     "tests, examples, benchmarks and build scripts",
 ];
 

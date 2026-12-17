@@ -10,7 +10,8 @@ use super::readme::{README, count};
 use super::relations::{entry_points, neighbours, uses_and_used_by};
 use super::text::{code_link, code_span, one_line, page_link, quote};
 use super::words::{
-    NO_DESCRIPTION, left_out_line, not_known, outputs, role_word, summary, title, title_span,
+    NO_DESCRIPTION, NOT_KNOWN_HOST, left_out_line, not_known, outputs, role_word, summary, title,
+    title_span,
 };
 use super::{Blocks, Pages, header};
 
@@ -33,7 +34,10 @@ pub(crate) fn page(pages: &Pages, part: &Part) -> String {
     if let Some(line) = left_out_line(&left_out) {
         blocks.push(line);
     }
-    let not_known = not_known(part.role);
+    let mut not_known: Vec<&str> = not_known(part.role).to_vec();
+    if part.facts.iter().any(|fact| fact.name == FactName::Host) {
+        not_known.push(NOT_KNOWN_HOST);
+    }
     if !not_known.is_empty() {
         blocks.push("## Not known from the code");
         let lines: Vec<String> = not_known.iter().map(|line| format!("- {line}")).collect();

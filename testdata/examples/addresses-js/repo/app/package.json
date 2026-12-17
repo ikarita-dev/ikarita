@@ -1,0 +1,14 @@
+{
+  "name": "app",
+  "description": "A program that sends mail and reads the pictures of the day.",
+  "private": true,
+  "type": "module",
+  "bin": { "app": "src/main.ts" },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "resend": "^4.0.0"
+  },
+  "devDependencies": {
+    "vite": "^5.3.0"
+  }
+}

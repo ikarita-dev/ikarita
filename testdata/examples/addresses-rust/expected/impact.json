@@ -1,0 +1,486 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:reach",
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:slack",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:telegram",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:zeptomail",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:agify.io",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:zippopotam.us",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:reach",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:reach",
+            "to": "service:slack",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:reach",
+            "to": "service:telegram",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:reach",
+            "to": "service:zeptomail",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:reach",
+            "to": "web-address:agify.io",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:reach",
+            "to": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:reach",
+            "to": "web-address:zippopotam.us",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "crate:reach",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:reach",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:slack",
+        "boxes": [
+          {
+            "part": "crate:reach",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:reach",
+            "to": "service:slack",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:telegram",
+        "boxes": [
+          {
+            "part": "crate:reach",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:reach",
+            "to": "service:telegram",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:zeptomail",
+        "boxes": [
+          {
+            "part": "crate:reach",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:reach",
+            "to": "service:zeptomail",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:agify.io",
+        "boxes": [
+          {
+            "part": "crate:reach",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:reach",
+            "to": "web-address:agify.io",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:nasa.gov",
+        "boxes": [
+          {
+            "part": "crate:reach",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:reach",
+            "to": "web-address:nasa.gov",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:zippopotam.us",
+        "boxes": [
+          {
+            "part": "crate:reach",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:reach",
+            "to": "web-address:zippopotam.us",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:reach",
+    "selected": [
+      {
+        "part": "crate:reach",
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:slack",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:telegram",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:zeptomail",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:agify.io",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:zippopotam.us",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:reach::age",
+            "to": "web-address:agify.io",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:reach::ai",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:reach::edge",
+            "to": "service:slack",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:reach::edge",
+            "to": "service:telegram",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:reach::mail",
+            "to": "service:zeptomail",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:reach::space",
+            "to": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:reach::zip",
+            "to": "web-address:zippopotam.us",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:reach::age",
+        "boxes": [
+          {
+            "part": "web-address:agify.io",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:reach::age",
+            "to": "web-address:agify.io",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:reach::ai",
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:reach::ai",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:reach::card",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "module:reach::edge",
+        "boxes": [
+          {
+            "part": "service:slack",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:telegram",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:reach::edge",
+            "to": "service:slack",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:reach::edge",
+            "to": "service:telegram",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:reach::mail",
+        "boxes": [
+          {
+            "part": "service:zeptomail",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:reach::mail",
+            "to": "service:zeptomail",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:reach::space",
+        "boxes": [
+          {
+            "part": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:reach::space",
+            "to": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:reach::zip",
+        "boxes": [
+          {
+            "part": "web-address:zippopotam.us",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:reach::zip",
+            "to": "web-address:zippopotam.us",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:openai",
+        "boxes": [
+          {
+            "part": "module:reach::ai",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:reach::ai",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:slack",
+        "boxes": [
+          {
+            "part": "module:reach::edge",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:reach::edge",
+            "to": "service:slack",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:telegram",
+        "boxes": [
+          {
+            "part": "module:reach::edge",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:reach::edge",
+            "to": "service:telegram",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:zeptomail",
+        "boxes": [
+          {
+            "part": "module:reach::mail",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:reach::mail",
+            "to": "service:zeptomail",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:agify.io",
+        "boxes": [
+          {
+            "part": "module:reach::age",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:reach::age",
+            "to": "web-address:agify.io",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:nasa.gov",
+        "boxes": [
+          {
+            "part": "module:reach::space",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:reach::space",
+            "to": "web-address:nasa.gov",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:zippopotam.us",
+        "boxes": [
+          {
+            "part": "module:reach::zip",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:reach::zip",
+            "to": "web-address:zippopotam.us",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

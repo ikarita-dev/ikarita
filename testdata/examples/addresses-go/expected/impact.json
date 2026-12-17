@@ -1,0 +1,253 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [
+          {
+            "part": "service:postmark",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:weather.gov",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "service:postmark",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-module:.",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-module:.",
+            "to": "web-address:weather.gov",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:postmark",
+        "boxes": [
+          {
+            "part": "go-module:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "service:postmark",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "go-module:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:weather.gov",
+        "boxes": [
+          {
+            "part": "go-module:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-module:.",
+            "to": "web-address:weather.gov",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-module:.",
+    "selected": [
+      {
+        "part": "go-module:.",
+        "boxes": [
+          {
+            "part": "service:postmark",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:weather.gov",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "service:postmark",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:.",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:weather",
+            "to": "web-address:weather.gov",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:.",
+        "boxes": [
+          {
+            "part": "go-package:weather",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:postmark",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:weather.gov",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:weather",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:.",
+            "to": "service:postmark",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:.",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "go-package:weather",
+            "to": "web-address:weather.gov",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "go-package:weather",
+        "boxes": [
+          {
+            "part": "go-package:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "web-address:weather.gov",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:weather",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "go-package:weather",
+            "to": "web-address:weather.gov",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:postmark",
+        "boxes": [
+          {
+            "part": "go-package:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "service:postmark",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "go-package:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:weather.gov",
+        "boxes": [
+          {
+            "part": "go-package:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "go-package:weather",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "go-package:.",
+            "to": "go-package:weather",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "go-package:weather",
+            "to": "web-address:weather.gov",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

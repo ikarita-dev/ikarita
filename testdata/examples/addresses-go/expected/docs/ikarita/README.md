@@ -1,0 +1,61 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
+
+## What the map did not look for
+
+- Go code that build constraints exclude for linux/amd64
+- Go imports that a replace directive sends to a different module
+- SQL tables
+- UTCP entry points
+- addresses whose host is not a fixed text
+  - [`main.go:19`](../../main.go#L19)
+- calls over the network with no fixed address or path in the code
+- calls through a trait
+- entry points of frameworks with no pattern
+- net/http routes on a mux that the map does not know by its type or its constructor
+- outside services and databases that no package of the catalog names
+- services that the code reaches by an address from configuration or a variable
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Descriptions
+
+0 of 3 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+## The top of the repository
+
+The top of the repository has 4 parts and 3 relations.
+
+```mermaid
+flowchart TB
+  go_module___Aroot{{"Go module example.com/pay"}}
+  outside_service__service_postmark[/"email service Postmark"/]
+  outside_service__service_stripe[/"payment service Stripe"/]
+  outside_service__web_address_weather_Dgov[/"web address api.weather.gov"/]
+  go_module___Aroot -.-> outside_service__service_postmark
+  go_module___Aroot -.-> outside_service__service_stripe
+  go_module___Aroot -.-> outside_service__web_address_weather_Dgov
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores and the outside services are in the last rows.
+
+### Row 1
+
+- [Go module `example.com/pay`](go-module/@root.md) · Command pay takes payments and sends the receipts. · uses 3, used by 0
+
+### Row 2
+
+- [email service `Postmark`](outside-service/service-postmark.md) · Email service. · uses 0, used by 1
+- [payment service `Stripe`](outside-service/service-stripe.md) · Payment service. · uses 0, used by 1
+- [web address `api.weather.gov`](outside-service/web-address-weather.gov.md) · Web address. · uses 0, used by 1

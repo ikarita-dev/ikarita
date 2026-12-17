@@ -1,12 +1,13 @@
 //! The map data of one tree from the facts of the readers (07a): the
-//! check, the join (07e), the catalog join (21a), the join of the jobs
-//! (21c), the merge, the descriptions, the files and their hashes, what
+//! check, the join (07e), the join of the jobs (21c), the address join
+//! (22a), the catalog join (21a), the merge, the descriptions, the files and their hashes, what
 //! the map did not look for, and the final sort.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 use ikarita_model::{FORMAT, Map, Part, PartFact, StableName, Tree};
 
+use crate::addresses::address_join;
 use crate::check::check_facts;
 use crate::content::{PartContent, contents};
 use crate::describe::description;
@@ -50,17 +51,6 @@ pub fn build_map(
         facts.facts.sort();
     }
     check_facts(tree, &all)?;
-    // The catalog join (21a): the services and the databases.
-    let (services, packages) = catalog_join(&all);
-    let parts: Vec<&PartFact> = all
-        .iter()
-        .flat_map(|facts| &facts.facts.parts)
-        .chain(&services)
-        .collect();
-    let parents: HashMap<StableName, Option<StableName>> = parts
-        .iter()
-        .map(|part| (part.name.clone(), part.parent.clone()))
-        .collect();
     let (mut uses, mut joined) = joined_uses(&all);
     let (served, entries) = served_uses(&all, &tree.files);
     uses.extend(served);
@@ -68,8 +58,25 @@ pub fn build_map(
     // The join of the jobs (21c).
     let (runs, entries) = runs_uses(&all, &tree.files);
     uses.extend(runs);
-    uses.extend(packages);
     joined.extend(entries);
+    // The address join (22a), on the relations of the code, then the
+    // catalog join (21a): the services, the databases and the web
+    // addresses.
+    let addresses = address_join(&all, &uses, &tree.files);
+    let (services, packages) = catalog_join(&all, &addresses.services);
+    uses.extend(packages);
+    uses.extend(addresses.own);
+    uses.extend(addresses.web_uses);
+    let parts: Vec<&PartFact> = all
+        .iter()
+        .flat_map(|facts| &facts.facts.parts)
+        .chain(&services)
+        .chain(&addresses.web_parts)
+        .collect();
+    let parents: HashMap<StableName, Option<StableName>> = parts
+        .iter()
+        .map(|part| (part.name.clone(), part.parent.clone()))
+        .collect();
     let relations = merge(uses, &parents);
     let not_owned: HashSet<&str> = all
         .iter()

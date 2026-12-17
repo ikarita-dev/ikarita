@@ -28,11 +28,11 @@ fn the_general_entries_are_always_present() {
         [
             "SQL tables",
             "UTCP entry points",
-            "calls over the network",
+            "calls over the network with no fixed address or path in the code",
             "calls through a trait",
             "entry points of frameworks with no pattern",
             "outside services and databases that no package of the catalog names",
-            "services that the code reaches by an address",
+            "services that the code reaches by an address from configuration or a variable",
             "tests, examples, benchmarks and build scripts",
             "the difference between a read and a write",
         ]
@@ -48,7 +48,7 @@ fn the_entries_of_the_readers_and_of_the_core_are_sorted_and_equal_entries_are_o
             not_looked_for: vec![
                 entry(syntax, Some(Place::file("src/b.rs"))),
                 entry(syntax, Some(Place::file("src/a.rs"))),
-                entry("calls over the network", None),
+                entry(GENERAL[0], None),
             ],
             ..Facts::default()
         },

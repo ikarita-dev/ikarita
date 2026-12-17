@@ -98,10 +98,12 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
             None => "serves".to_owned(),
         },
         // 21d, "Uses, Used by": "package `stripe`".
-        FactKind::Package | FactKind::Consumes | FactKind::Runs => {
+        FactKind::Package | FactKind::Consumes | FactKind::Runs | FactKind::Address => {
             let word = match fact {
                 FactKind::Package => "package",
                 FactKind::Consumes => "takes messages from",
+                // 22d, "The words": "address `api.nasa.gov`".
+                FactKind::Address => "address",
                 _ => "runs",
             };
             match name {
@@ -130,6 +132,7 @@ pub(crate) const fn store_fact_word(name: FactName) -> &'static str {
         FactName::Schema => "Prisma schema",
         FactName::Variable => "Variable that these files read",
         FactName::VariableByName => "Variable with its name",
+        FactName::Host => "Host",
         FactName::Environment => "Environment",
         FactName::Producer => "Producer",
         FactName::Consumer => "Consumer",
@@ -149,10 +152,12 @@ pub(crate) const fn role_word(role: Role) -> Option<&'static str> {
 }
 
 /// The name of a part: the text after the word in its title (09b). It is
-/// the key of its stable name; the label for the root folder, and for a
-/// service and a database, whose key is the id of the catalog (21d).
+/// the key of its stable name; the label for the root folder, for a
+/// service and a database, whose key is the id of the catalog (21d), and
+/// for a web address, whose key is the site (22d).
 pub(crate) fn name(part: &Part) -> &str {
-    if crate::services::KINDS.contains(&part.kind.as_str()) {
+    let kind = part.kind.as_str();
+    if crate::services::KINDS.contains(&kind) || kind == crate::addresses::KIND {
         return &part.label;
     }
     match part.name.key() {
@@ -222,6 +227,10 @@ fn facts_summary(part: &Part) -> String {
     text.push('.');
     text
 }
+
+/// The line of `## Not known from the code` of a part with a fact `host`
+/// (22d, D308), after the lines of its role.
+pub(crate) const NOT_KNOWN_HOST: &str = "Whether the code calls this address in production. The map found the address as a text in the code.";
 
 /// The lines of `## Not known from the code` of a part that is not code
 /// (21d, D283): fixed texts for each role; the map data does not hold

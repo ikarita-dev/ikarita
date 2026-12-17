@@ -1,0 +1,772 @@
+{
+  "format": 4,
+  "parts": [
+    {
+      "name": "js-app:app",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "command-line program",
+      "label": "app",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "A program that sends mail and reads the pictures of the day.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "A program that sends mail and reads the pictures of the day.",
+          "place": {
+            "path": "app/package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "vite"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/package.json",
+        "app/vite.config.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/src/Footer.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "Footer.tsx",
+      "parent": "js-folder:app/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/Footer.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/src/Footer.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/src/client.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "client.ts",
+      "parent": "js-folder:app/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/client.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/src/client.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/src/dyn.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "dyn.ts",
+      "parent": "js-folder:app/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/dyn.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/src/dyn.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/src/forecast.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "forecast.ts",
+      "parent": "js-folder:app/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/forecast.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/src/forecast.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/src/images.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "images.ts",
+      "parent": "js-folder:app/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/images.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/src/images.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/src/links.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "links.ts",
+      "parent": "js-folder:app/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/links.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/src/links.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/src/local.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "local.ts",
+      "parent": "js-folder:app/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/local.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/src/local.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/src/mail.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "mail.ts",
+      "parent": "js-folder:app/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/mail.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/src/mail.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/src/main.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "main.ts",
+      "parent": "js-folder:app/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/main.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/src/main.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/src/notes.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "notes.ts",
+      "parent": "js-folder:app/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/notes.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/src/notes.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/src/repo.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "repo.ts",
+      "parent": "js-folder:app/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/repo.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/src/repo.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/src/svg.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "svg.ts",
+      "parent": "js-folder:app/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/svg.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/src/svg.ts"
+      ]
+    },
+    {
+      "name": "js-folder:app/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/Footer.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:github",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "code hosting service",
+      "label": "GitHub",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.github.com"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/repo.ts",
+        "line": 2
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:resend",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "email service",
+      "label": "Resend",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "resend ^4.0.0 in app/package.json"
+        },
+        {
+          "name": "variable",
+          "value": "RESEND_API_KEY"
+        },
+        {
+          "name": "host",
+          "value": "api.resend.com"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/package.json",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "web-address:nasa.gov",
+      "kind": "web-address",
+      "role": "outside",
+      "form": "plain",
+      "word": "web address",
+      "label": "nasa.gov",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.nasa.gov"
+        },
+        {
+          "name": "host",
+          "value": "images-api.nasa.gov"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/forecast.ts",
+        "line": 2
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "web-address:typeform.com",
+      "kind": "web-address",
+      "role": "outside",
+      "form": "plain",
+      "word": "web address",
+      "label": "api.typeform.com",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.typeform.com"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/src/client.ts",
+        "line": 3
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-app:app",
+      "to": "service:resend",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/package.json",
+            "line": 9
+          },
+          "name": "resend"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/client.ts",
+      "to": "web-address:typeform.com",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "app/src/client.ts",
+            "line": 3
+          },
+          "name": "api.typeform.com"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/forecast.ts",
+      "to": "web-address:nasa.gov",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "app/src/forecast.ts",
+            "line": 2
+          },
+          "name": "api.nasa.gov"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/images.ts",
+      "to": "web-address:nasa.gov",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "app/src/images.ts",
+            "line": 2
+          },
+          "name": "images-api.nasa.gov"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/mail.ts",
+      "to": "service:resend",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/src/mail.ts",
+            "line": 1
+          },
+          "name": "resend"
+        },
+        {
+          "fact": "address",
+          "place": {
+            "path": "app/src/mail.ts",
+            "line": 3
+          },
+          "name": "api.resend.com"
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/main.ts",
+      "to": "js-file:app/src/client.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/src/main.ts",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/main.ts",
+      "to": "js-file:app/src/dyn.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/src/main.ts",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/main.ts",
+      "to": "js-file:app/src/forecast.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/src/main.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/main.ts",
+      "to": "js-file:app/src/images.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/src/main.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/main.ts",
+      "to": "js-file:app/src/links.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/src/main.ts",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/main.ts",
+      "to": "js-file:app/src/local.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/src/main.ts",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/main.ts",
+      "to": "js-file:app/src/mail.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/src/main.ts",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/main.ts",
+      "to": "js-file:app/src/notes.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/src/main.ts",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/main.ts",
+      "to": "js-file:app/src/repo.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/src/main.ts",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/main.ts",
+      "to": "js-file:app/src/svg.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/src/main.ts",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/src/repo.ts",
+      "to": "service:github",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "app/src/repo.ts",
+            "line": 2
+          },
+          "name": "api.github.com"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "addresses whose host is not a fixed text",
+      "place": {
+        "path": "app/src/dyn.ts",
+        "line": 2
+      }
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "imports of a name that no package.json declares",
+      "place": {
+        "path": "app/src/Footer.tsx",
+        "line": 1
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:app",
+      "reason": "tests",
+      "files": 1
+    },
+    {
+      "app": "js-app:app",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

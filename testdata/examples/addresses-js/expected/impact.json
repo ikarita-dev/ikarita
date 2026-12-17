@@ -1,0 +1,784 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:app",
+        "boxes": [
+          {
+            "part": "service:github",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:typeform.com",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:app",
+            "to": "service:github",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:app",
+            "to": "service:resend",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:app",
+            "to": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:app",
+            "to": "web-address:typeform.com",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:github",
+        "boxes": [
+          {
+            "part": "js-app:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:app",
+            "to": "service:github",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:resend",
+        "boxes": [
+          {
+            "part": "js-app:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:app",
+            "to": "service:resend",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:nasa.gov",
+        "boxes": [
+          {
+            "part": "js-app:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:app",
+            "to": "web-address:nasa.gov",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:typeform.com",
+        "boxes": [
+          {
+            "part": "js-app:app",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:app",
+            "to": "web-address:typeform.com",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:app",
+    "selected": [
+      {
+        "part": "js-app:app",
+        "boxes": [
+          {
+            "part": "service:github",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:typeform.com",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/src",
+            "to": "service:github",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/src",
+            "to": "service:resend",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/src",
+            "to": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/src",
+            "to": "web-address:typeform.com",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/src",
+        "boxes": [
+          {
+            "part": "service:github",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:typeform.com",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/src",
+            "to": "service:github",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/src",
+            "to": "service:resend",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/src",
+            "to": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/src",
+            "to": "web-address:typeform.com",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:github",
+        "boxes": [
+          {
+            "part": "js-folder:app/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/src",
+            "to": "service:github",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:resend",
+        "boxes": [
+          {
+            "part": "js-folder:app/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/src",
+            "to": "service:resend",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:nasa.gov",
+        "boxes": [
+          {
+            "part": "js-folder:app/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/src",
+            "to": "web-address:nasa.gov",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "web-address:typeform.com",
+        "boxes": [
+          {
+            "part": "js-folder:app/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/src",
+            "to": "web-address:typeform.com",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/src",
+    "selected": [
+      {
+        "part": "js-file:app/src/Footer.tsx",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:app/src/client.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/src/main.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "web-address:typeform.com",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/client.ts",
+            "to": "web-address:typeform.com",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/client.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/src/dyn.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/dyn.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/src/forecast.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/src/main.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/forecast.ts",
+            "to": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/forecast.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/src/images.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/src/main.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/images.ts",
+            "to": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/images.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/src/links.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/links.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/src/local.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/local.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/src/mail.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/src/main.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/mail.ts",
+            "to": "service:resend",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/mail.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/src/main.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/src/client.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/src/dyn.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/src/forecast.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/src/images.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/src/links.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/src/local.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/src/mail.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/src/notes.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/src/repo.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/src/svg.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:github",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "web-address:nasa.gov",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "web-address:typeform.com",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/client.ts",
+            "to": "web-address:typeform.com",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/src/forecast.ts",
+            "to": "web-address:nasa.gov",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/src/images.ts",
+            "to": "web-address:nasa.gov",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/src/mail.ts",
+            "to": "service:resend",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/client.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/dyn.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/forecast.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/images.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/links.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/local.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/mail.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/notes.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/repo.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/svg.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/repo.ts",
+            "to": "service:github",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/src/notes.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/notes.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/src/repo.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/src/main.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:github",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/repo.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/src/repo.ts",
+            "to": "service:github",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/src/svg.ts",
+        "boxes": [
+          {
+            "part": "js-file:app/src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/svg.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/src",
+        "boxes": [
+          {
+            "part": "service:github",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:typeform.com",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/client.ts",
+            "to": "web-address:typeform.com",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/forecast.ts",
+            "to": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/images.ts",
+            "to": "web-address:nasa.gov",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/mail.ts",
+            "to": "service:resend",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/src/repo.ts",
+            "to": "service:github",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:github",
+        "boxes": [
+          {
+            "part": "js-file:app/src/main.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/src/repo.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/repo.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/src/repo.ts",
+            "to": "service:github",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:resend",
+        "boxes": [
+          {
+            "part": "js-file:app/src/mail.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/src/main.ts",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/mail.ts",
+            "to": "service:resend",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/mail.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "web-address:nasa.gov",
+        "boxes": [
+          {
+            "part": "js-file:app/src/forecast.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/src/images.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/src/main.ts",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/forecast.ts",
+            "to": "web-address:nasa.gov",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/src/images.ts",
+            "to": "web-address:nasa.gov",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/forecast.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/images.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "web-address:typeform.com",
+        "boxes": [
+          {
+            "part": "js-file:app/src/client.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/src/main.ts",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/src/client.ts",
+            "to": "web-address:typeform.com",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/src/main.ts",
+            "to": "js-file:app/src/client.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  }
+]

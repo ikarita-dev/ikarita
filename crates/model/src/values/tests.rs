@@ -41,7 +41,8 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "path",
             "package",
             "consumes",
-            "runs"
+            "runs",
+            "address"
         ]
     );
     assert_eq!(
@@ -66,7 +67,8 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "package",
             "schema",
             "variable",
-            "variable-by-name"
+            "variable-by-name",
+            "host"
         ]
     );
     assert_eq!(
@@ -185,7 +187,8 @@ fn the_facts_with_a_name() {
             FactKind::ServedFolderAbove,
             FactKind::Package,
             FactKind::Consumes,
-            FactKind::Runs
+            FactKind::Runs,
+            FactKind::Address
         ]
     );
 }

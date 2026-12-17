@@ -99,12 +99,15 @@ fn check_kinds(reader: ReaderId, kinds: &[PartKind], facts: &Facts) -> Result<()
                 ),
             ));
         }
-        // The kinds of the catalog join belong to the core (21a).
-        if crate::services::KINDS.contains(&part.kind.as_str()) {
+        // The kinds of the catalog join and of the address join belong to
+        // the core (21a, 22a).
+        if crate::services::KINDS.contains(&part.kind.as_str())
+            || part.kind.as_str() == crate::addresses::KIND
+        {
             return Err(defect(
                 reader,
                 format!(
-                    "the part {} with the kind {}, which belongs to the catalog join",
+                    "the part {} with the kind {}, which belongs to a join of the core",
                     part.name, part.kind
                 ),
             ));

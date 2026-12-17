@@ -1,0 +1,673 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "addresses-js · 5 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "addresses-js",
+          "x": 351.2,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "boxes": [
+        {
+          "part": "js-app:app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:github",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:resend",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "web-address:nasa.gov",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "web-address:typeform.com",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:app",
+          "to": "service:github",
+          "removed": false,
+          "path": "M351.9 298C351.9 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:app",
+          "to": "service:resend",
+          "removed": false,
+          "path": "M429.4 298C429.4 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:app",
+          "to": "web-address:nasa.gov",
+          "removed": false,
+          "path": "M468.1 298C468.1 321.5 648 321.5 648 345",
+          "arrow": {
+            "x": 648,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:app",
+          "to": "web-address:typeform.com",
+          "removed": false,
+          "path": "M390.6 298C390.6 321 291 321 291 344L291 456C291 475.5 410 475.5 410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:app",
+      "width": 850,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 222,
+        "y": 134,
+        "width": 406,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 236,
+        "y": 148,
+        "width": 272,
+        "height": 28,
+        "text": "command-line program app · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "addresses-js",
+          "x": 313.2,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:app",
+          "text": "app",
+          "x": 464.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M500.8 64C500.8 95 372 95 372 126L372 142L372 148",
+      "boxes": [
+        {
+          "part": "js-folder:app/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 323,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:github",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 30,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:resend",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 236,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "web-address:nasa.gov",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 442,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "web-address:typeform.com",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 648,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:app/src",
+          "to": "service:github",
+          "removed": false,
+          "path": "M366.9 298L366.9 318L366.9 334C366.9 361.5 116 361.5 116 389",
+          "arrow": {
+            "x": 116,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:app/src",
+          "to": "service:resend",
+          "removed": false,
+          "path": "M405.6 298L405.6 318L405.6 334C405.6 361.5 322 361.5 322 389",
+          "arrow": {
+            "x": 322,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:app/src",
+          "to": "web-address:nasa.gov",
+          "removed": false,
+          "path": "M444.4 298L444.4 318L444.4 334C444.4 361.5 528 361.5 528 389",
+          "arrow": {
+            "x": 528,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:app/src",
+          "to": "web-address:typeform.com",
+          "removed": false,
+          "path": "M483.1 298L483.1 318L483.1 334C483.1 361.5 734 361.5 734 389",
+          "arrow": {
+            "x": 734,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:app/src",
+      "width": 1296,
+      "height": 780,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 1236,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder src · 12 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "addresses-js",
+          "x": 483.2,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:app",
+          "text": "app",
+          "x": 634.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/src",
+          "text": "src",
+          "x": 740.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M776.8 64C776.8 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "boxes": [
+        {
+          "part": "js-file:app/src/Footer.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 427,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:app/src/main.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 665,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:app/src/forecast.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:app/src/images.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:app/src/dyn.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:app/src/links.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 784,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:app/src/client.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 1022,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:app/src/repo.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:app/src/mail.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:app/src/local.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:app/src/notes.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 784,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:app/src/svg.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 1022,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:github",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 253,
+          "y": 696,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "web-address:nasa.gov",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 459,
+          "y": 696,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "service:resend",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 665,
+          "y": 696,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "web-address:typeform.com",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 871,
+          "y": 696,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/src/client.ts",
+          "to": "web-address:typeform.com",
+          "removed": false,
+          "path": "M1124 448C1124 471 1005 471 1005 494L1005 606L1005 618L1005 634C1005 661.5 957 661.5 957 689",
+          "arrow": {
+            "x": 957,
+            "y": 696,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/src/forecast.ts",
+          "to": "web-address:nasa.gov",
+          "removed": false,
+          "path": "M172 448C172 471 291 471 291 494L291 606L291 618L291 634C291 661.5 512.3 661.5 512.3 689",
+          "arrow": {
+            "x": 512.3,
+            "y": 696,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/src/images.ts",
+          "to": "web-address:nasa.gov",
+          "removed": false,
+          "path": "M410 448C410 471 529 471 529 494L529 606L529 618L529 634C529 661.5 577.7 661.5 577.7 689",
+          "arrow": {
+            "x": 577.7,
+            "y": 696,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/src/mail.ts",
+          "to": "service:resend",
+          "removed": false,
+          "path": "M410 598L410 618L410 634C410 661.5 751 661.5 751 689",
+          "arrow": {
+            "x": 751,
+            "y": 696,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/src/main.ts",
+          "to": "js-file:app/src/client.ts",
+          "removed": false,
+          "path": "M836.8 298C836.8 321.5 1124 321.5 1124 345",
+          "arrow": {
+            "x": 1124,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/src/main.ts",
+          "to": "js-file:app/src/dyn.ts",
+          "removed": false,
+          "path": "M759.2 298C759.2 321.5 648 321.5 648 345",
+          "arrow": {
+            "x": 648,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/src/main.ts",
+          "to": "js-file:app/src/forecast.ts",
+          "removed": false,
+          "path": "M697.2 298C697.2 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/src/main.ts",
+          "to": "js-file:app/src/images.ts",
+          "removed": false,
+          "path": "M712.7 298C712.7 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/src/main.ts",
+          "to": "js-file:app/src/links.ts",
+          "removed": false,
+          "path": "M805.8 298C805.8 321.5 886 321.5 886 345",
+          "arrow": {
+            "x": 886,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/src/main.ts",
+          "to": "js-file:app/src/local.ts",
+          "removed": false,
+          "path": "M774.8 298C774.8 321 765.4 321 765.4 344L765.4 456C765.4 475.5 648 475.5 648 495",
+          "arrow": {
+            "x": 648,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/src/main.ts",
+          "to": "js-file:app/src/mail.ts",
+          "removed": false,
+          "path": "M743.7 298C743.7 321 530.6 321 530.6 344L530.6 456C530.6 475.5 410 475.5 410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/src/main.ts",
+          "to": "js-file:app/src/notes.ts",
+          "removed": false,
+          "path": "M790.3 298C790.3 321 768.6 321 768.6 344L768.6 456C768.6 475.5 886 475.5 886 495",
+          "arrow": {
+            "x": 886,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/src/main.ts",
+          "to": "js-file:app/src/repo.ts",
+          "removed": false,
+          "path": "M728.2 298C728.2 321 527.4 321 527.4 344L527.4 456C527.4 475.5 172 475.5 172 495",
+          "arrow": {
+            "x": 172,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/src/main.ts",
+          "to": "js-file:app/src/svg.ts",
+          "removed": false,
+          "path": "M821.3 298C821.3 321 1005 321 1005 344L1005 456C1005 475.5 1124 475.5 1124 495",
+          "arrow": {
+            "x": 1124,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:app/src/repo.ts",
+          "to": "service:github",
+          "removed": false,
+          "path": "M172 598L172 618L172 634C172 661.5 339 661.5 339 689",
+          "arrow": {
+            "x": 339,
+            "y": 696,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

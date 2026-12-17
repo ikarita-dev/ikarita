@@ -16,14 +16,14 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - Rust relations through a re-export, a glob import or a method call
 - SQL tables
 - UTCP entry points
-- calls over the network
+- calls over the network with no fixed address or path in the code
 - calls through a trait
 - entry points of frameworks with no pattern
 - folders that a Worker serves and no website of the map holds
   - [`lost/wrangler.jsonc:3`](../../lost/wrangler.jsonc#L3)
 - outside services and databases that no package of the catalog names
 - routes of worker::Router
-- services that the code reaches by an address
+- services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - which Rust code a cfg condition or a feature turns off

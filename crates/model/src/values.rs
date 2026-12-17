@@ -181,6 +181,8 @@ machine_values! {
         Variable = "variable",
         /// A variable with a prefix of a service or a database (21a).
         VariableByName = "variable-by-name",
+        /// A host of the addresses of a service or a web address (22a).
+        Host = "host",
     }
 }
 
@@ -205,6 +207,8 @@ machine_values! {
         Consumes = "consumes",
         /// A job runs the code of a part (21c): exact.
         Runs = "runs",
+        /// The code holds an address of the used part (22a): approximate.
+        Address = "address",
     }
 }
 
@@ -294,6 +298,7 @@ impl FactKind {
                 | FactKind::Package
                 | FactKind::Consumes
                 | FactKind::Runs
+                | FactKind::Address
         )
     }
 

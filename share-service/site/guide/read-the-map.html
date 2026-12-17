@@ -85,14 +85,14 @@
 <h2 id="not-there"><a href="#not-there">What is not on the map</a></h2>
 <p>The map shows only what it looks for. So two parts with no line between them can still be related. The map does not look for:</p>
 <ul class="g-list">
-<li>calls over the network</li>
+<li>calls over the network with no fixed address or path in the code</li>
 <li>calls through a trait</li>
 <li>SQL tables</li>
 <li>the difference between a read and a write</li>
 <li>UTCP entry points</li>
 <li>entry points of frameworks with no pattern</li>
 <li>outside services and databases that no package of the catalog names</li>
-<li>services that the code reaches by an address</li>
+<li>services that the code reaches by an address from configuration or a variable</li>
 <li>tests, examples, benchmarks and build scripts</li>
 </ul>
 <p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>

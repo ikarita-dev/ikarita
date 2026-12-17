@@ -13,7 +13,7 @@ use crate::values::{FactKind, FactName, Form, Interface, LeftOutReason, Output, 
 
 /// The value of `format` (02c). Format 2 has the role, the form and the
 /// word of each part (D204, D214).
-pub const FORMAT: u32 = 3;
+pub const FORMAT: u32 = 4;
 
 /// Reads a value that can be null, but refuses a missing key: each key of
 /// the map data is always present (02c).

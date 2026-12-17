@@ -207,8 +207,9 @@ fn later_target(part: &Part) -> Option<&str> {
 fn fact_piece(part: &Part) -> String {
     let (kind, key) = (&part.kind, part.name.key());
     // A service and a database: the id of the catalog, not the label,
-    // which has capitals and spaces (21d, "The pages").
-    if crate::services::KINDS.contains(&kind.as_str()) {
+    // which has capitals and spaces (21d, "The pages"); a web address: its
+    // site, not the label, which can change (22d).
+    if crate::services::KINDS.contains(&kind.as_str()) || kind.as_str() == crate::addresses::KIND {
         return format!("{kind}-{}", encode(key));
     }
     let piece = format!("{kind}-{}", encode(&part.label));
