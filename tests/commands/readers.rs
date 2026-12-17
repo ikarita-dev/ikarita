@@ -163,3 +163,31 @@ fn a_go_file_that_cannot_be_read() {
     }
     fs::set_permissions(&path, fs::Permissions::from_mode(0o644)).expect("a mode");
 }
+
+/// 19e, "Checks with no example": the TypeScript and JavaScript reader
+/// runs no program and no code of the repository. The PATH has only `git`:
+/// no `node`, `npm` or `npx`; a `next.config.js` and an `.npmrc` would
+/// write a file if a program ran them.
+#[test]
+fn the_javascript_reader_runs_no_program_and_no_code() {
+    let repo = TestRepo::new();
+    repo.write(
+        "package.json",
+        r#"{ "name": "shop", "dependencies": { "next": "16" }, "scripts": { "prepare": "node -e \"require('fs').writeFileSync('ran.txt', 'x')\"" } }"#,
+    );
+    repo.write(
+        "next.config.js",
+        "require('fs').writeFileSync('ran.txt', 'x');\nmodule.exports = {};\n",
+    );
+    repo.write(".npmrc", "onload-script=./next.config.js\n");
+    repo.write(
+        "app/page.tsx",
+        "export default function Page() { return null; }\n",
+    );
+    repo.commit_all();
+    let path = only_git(&repo);
+    let ran = repo.run_with(&["map"], &[("PATH", &path)]);
+    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+    assert!(!repo.folder().join("ran.txt").exists());
+    assert!(repo.read("docs/ikarita/README.md").contains("js-app"));
+}

@@ -1,0 +1,388 @@
+{
+  "format": 2,
+  "parts": [
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Node.js program",
+      "label": "shop",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "package.json"
+      ]
+    },
+    {
+      "name": "js-app:packages/a",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "library",
+      "label": "a",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/a/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/a/package.json"
+      ]
+    },
+    {
+      "name": "js-app:packages/x",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "library",
+      "label": "twin",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/x/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/x/package.json"
+      ]
+    },
+    {
+      "name": "js-app:packages/y",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "library",
+      "label": "twin",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/y/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/y/package.json"
+      ]
+    },
+    {
+      "name": "js-file:packages/a/lib/main.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "main.js",
+      "parent": "js-folder:packages/a/lib",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/a/lib/main.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/a/lib/main.js"
+      ]
+    },
+    {
+      "name": "js-file:packages/a/lib/more.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "more.js",
+      "parent": "js-folder:packages/a/lib",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/a/lib/more.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/a/lib/more.js"
+      ]
+    },
+    {
+      "name": "js-file:packages/x/i.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "i.js",
+      "parent": "js-app:packages/x",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/x/i.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/x/i.js"
+      ]
+    },
+    {
+      "name": "js-file:packages/y/i.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "i.js",
+      "parent": "js-app:packages/y",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/y/i.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "packages/y/i.js"
+      ]
+    },
+    {
+      "name": "js-file:src/db.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "db.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/db.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/db.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/main.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "main.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/main.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/main.ts"
+      ]
+    },
+    {
+      "name": "js-folder:packages/a/lib",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "lib",
+      "parent": "js-app:packages/a",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "packages/a/lib/main.js",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/db.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-app:.",
+      "to": "js-app:packages/a",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package-dependency",
+          "place": {
+            "path": "package.json",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/main.ts",
+      "to": "js-file:packages/a/lib/main.js",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/main.ts",
+      "to": "js-file:packages/a/lib/more.js",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/main.ts",
+      "to": "js-file:src/db.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.ts",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "imports of a package name that two packages of the repository have",
+      "place": {
+        "path": "src/main.ts",
+        "line": 4
+      }
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ]
+}

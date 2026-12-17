@@ -1,0 +1,344 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 264,
+      "height": 156,
+      "rowCount": 1,
+      "frame": null,
+      "openPart": null,
+      "boxes": [
+        {
+          "part": "js-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 30,
+          "y": 30,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-app:.",
+      "width": 582,
+      "height": 306,
+      "rowCount": 2,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 522,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "js-app:.",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "js-folder:old",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 70,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 308,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:old",
+      "width": 398,
+      "height": 456,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 338,
+        "height": 438,
+        "heightNow": 438
+      },
+      "openPart": {
+        "part": "js-folder:old",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "js-file:old/a.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 97,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:old/deep",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 97,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:old/a.js",
+          "to": "js-folder:old/deep",
+          "removed": false,
+          "path": "M199 276L199 323",
+          "arrow": {
+            "x": 199,
+            "y": 330,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:old/deep",
+      "width": 398,
+      "height": 444,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 154,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "js-folder:old/deep",
+        "x": 44,
+        "y": 168,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "js-file:old/a.js",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 113,
+          "y": 30,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:old/deep/b.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 97,
+          "y": 318,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:old/a.js",
+          "to": "js-file:old/deep/b.js",
+          "removed": false,
+          "path": "M199 84C199 115 265 115 265 146L265 162L265 160L265 272C265 291.5 199 291.5 199 311",
+          "arrow": {
+            "x": 199,
+            "y": 318,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:src",
+      "width": 820,
+      "height": 456,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 16,
+        "width": 760,
+        "height": 438,
+        "heightNow": 438
+      },
+      "openPart": {
+        "part": "js-folder:src",
+        "x": 44,
+        "y": 30,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "js-file:src/main.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 308,
+          "y": 180,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/cart.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/money.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:src/ui-kit",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 330,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:src/main.ts",
+          "to": "js-file:src/cart.ts",
+          "removed": false,
+          "path": "M358.3 276C358.3 299.5 172 299.5 172 323",
+          "arrow": {
+            "x": 172,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/main.ts",
+          "to": "js-file:src/money.ts",
+          "removed": false,
+          "path": "M410 276L410 323",
+          "arrow": {
+            "x": 410,
+            "y": 330,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/main.ts",
+          "to": "js-folder:src/ui-kit",
+          "removed": false,
+          "path": "M461.7 276C461.7 299.5 648 299.5 648 323",
+          "arrow": {
+            "x": 648,
+            "y": 330,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:src/ui-kit",
+      "width": 398,
+      "height": 444,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 154,
+        "width": 338,
+        "height": 288,
+        "heightNow": 288
+      },
+      "openPart": {
+        "part": "js-folder:src/ui-kit",
+        "x": 44,
+        "y": 168,
+        "width": 204,
+        "height": 96
+      },
+      "boxes": [
+        {
+          "part": "js-file:src/main.ts",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 113,
+          "y": 30,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:src/ui-kit/Button.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 97,
+          "y": 318,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:src/main.ts",
+          "to": "js-file:src/ui-kit/Button.tsx",
+          "removed": false,
+          "path": "M199 84C199 115 265 115 265 146L265 162L265 160L265 272C265 291.5 199 291.5 199 311",
+          "arrow": {
+            "x": 199,
+            "y": 318,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

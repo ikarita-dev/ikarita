@@ -1,0 +1,5 @@
+{
+  "name": "shop",
+  "dependencies": { "a": "1" },
+  "imports": { "#db": { "node": "./src/db.ts", "default": null } }
+}

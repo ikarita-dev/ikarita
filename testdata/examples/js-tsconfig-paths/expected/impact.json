@@ -1,0 +1,272 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:old",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:old",
+    "selected": [
+      {
+        "part": "js-file:old/a.js",
+        "boxes": [
+          {
+            "part": "js-folder:old/deep",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:old/a.js",
+            "to": "js-folder:old/deep",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:old",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:old/deep",
+        "boxes": [
+          {
+            "part": "js-file:old/a.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:old/a.js",
+            "to": "js-folder:old/deep",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:old/deep",
+    "selected": [
+      {
+        "part": "js-file:old/a.js",
+        "boxes": [
+          {
+            "part": "js-file:old/deep/b.js",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:old/a.js",
+            "to": "js-file:old/deep/b.js",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:old/deep/b.js",
+        "boxes": [
+          {
+            "part": "js-file:old/a.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:old/a.js",
+            "to": "js-file:old/deep/b.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:old/deep",
+        "boxes": [
+          {
+            "part": "js-file:old/a.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:old/a.js",
+            "to": "js-file:old/deep/b.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src",
+    "selected": [
+      {
+        "part": "js-file:src/cart.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-file:src/cart.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/main.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/cart.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:src/money.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:src/ui-kit",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-file:src/cart.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-file:src/money.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-folder:src/ui-kit",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/money.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-file:src/money.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/ui-kit",
+        "boxes": [
+          {
+            "part": "js-file:src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-folder:src/ui-kit",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/ui-kit",
+    "selected": [
+      {
+        "part": "js-file:src/main.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/ui-kit/Button.tsx",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-file:src/ui-kit/Button.tsx",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/ui-kit/Button.tsx",
+        "boxes": [
+          {
+            "part": "js-file:src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-file:src/ui-kit/Button.tsx",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/ui-kit",
+        "boxes": [
+          {
+            "part": "js-file:src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-file:src/ui-kit/Button.tsx",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

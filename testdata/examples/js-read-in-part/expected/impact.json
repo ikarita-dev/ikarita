@@ -1,0 +1,174 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src",
+    "selected": [
+      {
+        "part": "js-file:src/a.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/flow.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:src/half.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:src/new.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/flow.js",
+            "to": "js-file:src/a.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:src/half.ts",
+            "to": "js-file:src/a.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:src/new.ts",
+            "to": "js-file:src/a.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/b.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/new.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/new.ts",
+            "to": "js-file:src/b.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/c.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/new.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/new.ts",
+            "to": "js-file:src/c.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/flow.js",
+        "boxes": [
+          {
+            "part": "js-file:src/a.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/flow.js",
+            "to": "js-file:src/a.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/half.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/a.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/half.ts",
+            "to": "js-file:src/a.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/latin.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:src/new.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/a.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:src/b.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:src/c.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/new.ts",
+            "to": "js-file:src/a.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:src/new.ts",
+            "to": "js-file:src/b.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:src/new.ts",
+            "to": "js-file:src/c.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

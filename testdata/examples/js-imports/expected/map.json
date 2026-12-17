@@ -1,0 +1,407 @@
+{
+  "format": 2,
+  "parts": [
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Node.js program",
+      "label": "shop",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "react"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "package.json"
+      ]
+    },
+    {
+      "name": "js-file:src/a.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "a.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/a.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/a.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/b.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "b.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/b.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/b.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/c/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:src/c",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/c/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/c/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/d.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "d.tsx",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/d.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/d.tsx"
+      ]
+    },
+    {
+      "name": "js-file:src/e.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "e.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/e.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/e.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/f.cjs",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "f.cjs",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/f.cjs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/f.cjs"
+      ]
+    },
+    {
+      "name": "js-file:src/g.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "g.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/g.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/g.ts"
+      ]
+    },
+    {
+      "name": "js-folder:src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/a.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/data.json",
+        "src/style.css"
+      ]
+    },
+    {
+      "name": "js-folder:src/c",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "c",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/c/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:src/a.ts",
+      "to": "js-file:src/b.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/a.ts",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/a.ts",
+      "to": "js-file:src/c/index.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/a.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/a.ts",
+      "to": "js-file:src/d.tsx",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/a.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/a.ts",
+      "to": "js-file:src/e.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/a.ts",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/a.ts",
+      "to": "js-file:src/f.cjs",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/a.ts",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/a.ts",
+      "to": "js-file:src/g.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/a.ts",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/b.ts",
+      "to": "js-file:src/a.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/b.ts",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "external services and databases outside Cloudflare",
+      "place": null
+    },
+    {
+      "text": "imports of a file that the repository does not hold",
+      "place": {
+        "path": "src/a.ts",
+        "line": 10
+      }
+    },
+    {
+      "text": "imports of a name that no package.json declares",
+      "place": {
+        "path": "src/a.ts",
+        "line": 11
+      }
+    },
+    {
+      "text": "imports that leave the repository",
+      "place": {
+        "path": "src/a.ts",
+        "line": 12
+      }
+    },
+    {
+      "text": "imports whose module is not a fixed text",
+      "place": {
+        "path": "src/a.ts",
+        "line": 13
+      }
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ]
+}

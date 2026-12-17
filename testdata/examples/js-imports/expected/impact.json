@@ -1,0 +1,372 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src",
+    "selected": [
+      {
+        "part": "js-file:src/a.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/b.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:src/d.tsx",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:src/e.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:src/f.cjs",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:src/g.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:src/c",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/b.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/d.tsx",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/e.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/f.cjs",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/g.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-folder:src/c",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:src/b.ts",
+            "to": "js-file:src/a.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/b.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/a.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:src/d.tsx",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:src/e.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:src/f.cjs",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:src/g.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:src/c",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/b.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/d.tsx",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/e.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/f.cjs",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/g.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-folder:src/c",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:src/b.ts",
+            "to": "js-file:src/a.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/d.tsx",
+        "boxes": [
+          {
+            "part": "js-file:src/a.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:src/b.ts",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/b.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/d.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:src/b.ts",
+            "to": "js-file:src/a.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/e.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/a.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:src/b.ts",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/b.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/e.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:src/b.ts",
+            "to": "js-file:src/a.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/f.cjs",
+        "boxes": [
+          {
+            "part": "js-file:src/a.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:src/b.ts",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/b.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/f.cjs",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:src/b.ts",
+            "to": "js-file:src/a.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/g.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/a.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:src/b.ts",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/b.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/g.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:src/b.ts",
+            "to": "js-file:src/a.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/c",
+        "boxes": [
+          {
+            "part": "js-file:src/a.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:src/b.ts",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/b.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-folder:src/c",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:src/b.ts",
+            "to": "js-file:src/a.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/c",
+    "selected": [
+      {
+        "part": "js-file:src/a.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/c/index.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/c/index.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/c/index.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/a.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/c/index.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/c",
+        "boxes": [
+          {
+            "part": "js-file:src/a.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/a.ts",
+            "to": "js-file:src/c/index.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

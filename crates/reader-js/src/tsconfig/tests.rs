@@ -42,3 +42,39 @@ fn a_package_name_has_one_or_two_segments() {
     assert_eq!(split_package("@shop/money/types"), ("@shop/money", "types"));
     assert_eq!(split_package("@shop"), ("@shop", ""));
 }
+
+#[test]
+fn a_chain_of_extends_stops_after_16_files() {
+    let mut files: Vec<(String, String)> = (0..17)
+        .map(|n| {
+            (
+                format!("c{n}.json"),
+                format!(r#"{{ "extends": "./c{}.json" }}"#, n + 1),
+            )
+        })
+        .collect();
+    files.push((
+        "c17.json".to_owned(),
+        r#"{ "compilerOptions": { "baseUrl": "far" } }"#.to_owned(),
+    ));
+    files.push((
+        "tsconfig.json".to_owned(),
+        r#"{ "extends": "./c0.json" }"#.to_owned(),
+    ));
+    let leaked: &'static [(&'static str, &'static str)] = Box::leak(
+        files
+            .into_iter()
+            .map(|(path, text)| {
+                let path: &'static str = Box::leak(path.into_boxed_str());
+                let text: &'static str = Box::leak(text.into_boxed_str());
+                (path, text)
+            })
+            .collect::<Vec<_>>()
+            .into_boxed_slice(),
+    );
+    let repo = repo(leaked);
+    let bytes = bytes(leaked);
+    let mut configs = Configs::new(&repo, &bytes);
+    let config = configs.of(".").expect("a configuration");
+    assert_eq!(config.base_url, None);
+}
