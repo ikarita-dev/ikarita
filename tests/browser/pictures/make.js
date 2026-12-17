@@ -112,6 +112,13 @@ async function moveTo(page, part, x, y) {
   await page.waitForTimeout(200);
 }
 
+// Shows the complete picture beside the card: the button Fit.
+async function fitPicture(page) {
+  await page.click('#fit');
+  await page.mouse.move(2, 2);
+  await page.waitForTimeout(400);
+}
+
 // Sets the size of the picture, in percent, with the wheel and Ctrl.
 async function scaleTo(page, percent) {
   await page.mouse.move(600, 400);
@@ -174,23 +181,22 @@ async function pictures(browser, origin, link) {
   await save(browser, 'start.webp', await start.screenshot({ clip: { x: 0, y: 0, width: CLOSE, height: 505 } }));
   await start.context().close();
 
-  // The guide, for a shared link: the left part of the shared page, with
-  // the line of a shared page and shop-store selected.
-  const part = await mapPage(browser, origin, { width: 1440, height: 720 }, false);
+  // The guide, for a shared link: the whole shared page in a window of
+  // the width of the map (D107), with the line of a shared page,
+  // shop-store selected and its card open, at the fit of the page.
+  const part = await mapPage(browser, origin, { width: 1040, height: 720 }, false);
   await openMap(part, link);
-  await scaleTo(part, 108);
-  await moveTo(part, 'crate:shop-admin', 24, 160);
-  await save(browser, 'link.webp', await part.screenshot({ clip: { x: 0, y: 0, width: CLOSE, height: 610 } }));
+  await fitPicture(part);
+  await save(browser, 'link.webp', await part.screenshot());
   await part.context().close();
 
-  // The shared page of the teammate: at 125 %, with shop-admin at the top
-  // left, so that shop-store, what uses it and what it uses show
-  // beside the card.
-  const shared = await mapPage(browser, origin, { width: 1440, height: 760 }, false);
+  // The shared page of the teammate, as the browser opens it: the whole
+  // picture of crates/ at the fit, with the path row, the frame and the
+  // card of shop-store.
+  const shared = await mapPage(browser, origin, { width: 1440, height: 720 }, false);
   await openMap(shared, link);
-  await scaleTo(shared, 125);
-  await moveTo(shared, 'crate:shop-admin', 40, 205);
-  await save(browser, 'shared.webp', await shared.screenshot({ clip: { x: 0, y: 0, width: 1440, height: 720 } }));
+  await fitPicture(shared);
+  await save(browser, 'shared.webp', await shared.screenshot());
   await shared.context().close();
 
   // The preview of a link to the site: the top of the home page.
