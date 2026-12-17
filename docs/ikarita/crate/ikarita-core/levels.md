@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/levels.rs:11`](../../../../crates/core/src/levels.rs#L11)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/levels.rs:12`](../../../../crates/core/src/levels.rs#L12)
 
 ## Used by
 
@@ -34,6 +34,9 @@ None.
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line · [`crates/core/src/neighbours.rs:10`](../../../../crates/core/src/neighbours.rs#L10)
 - [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:19`](../../../../crates/core/src/pages.rs#L19)
 - [module `ikarita-core::places`](places.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:23`](../../../../crates/core/src/places.rs#L23)
+- [module `ikarita-core::run`](run.md) · approximate · path in the code · [`crates/core/src/run.rs:92`](../../../../crates/core/src/run.rs#L92)
+
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 
@@ -41,16 +44,18 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 3 parts inside, 1 related part outside and 5 relations.
+This part has 4 parts inside, 1 related part outside and 6 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   subgraph crate__ikarita_core__levels ["module levels"]
+    crate__ikarita_core__levels__folders["module folders"]
     crate__ikarita_core__levels___T69ndex["module index"]
     crate__ikarita_core__levels__lines["module lines"]
     crate__ikarita_core__levels__one_Umap["module one_map"]
   end
+  crate__ikarita_core__levels__folders -.-> crate__ikarita_model
   crate__ikarita_core__levels___T69ndex -.-> crate__ikarita_model
   crate__ikarita_core__levels__lines -.-> crate__ikarita_core__levels___T69ndex
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_model
@@ -63,6 +68,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-core::levels::folders`](levels/folders.md) · The folders of the map (20a, "Which folders become a box", D250, D251): the folders of the repository that hold two or more Apps or folder boxes, their holders, their items and their names `dir:<path>`. · uses 1, used by 0
 - [module `ikarita-core::levels::one_map`](levels/one_map.md) · The levels of one map, and one level of now with the compared map (07b, "With a compared map"). · uses 3, used by 0
 
 ### Row 2

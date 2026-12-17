@@ -28,7 +28,7 @@ None.
 - [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/not_looked_for.rs:6`](../../../../crates/core/src/not_looked_for.rs#L6)
 - [module `ikarita-core::served`](served.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:49`](../../../../crates/core/src/not_looked_for.rs#L49)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

@@ -35,8 +35,8 @@ pub use change::{
 pub use content::{FileHash, PartContent};
 pub use error::CoreError;
 pub use levels::{
-    Band, Level, LevelFacts, LevelLine, LevelPicture, PictureBox, PictureLine, RelationKey,
-    home_open, levels,
+    Band, FOLDER_PREFIX, Folder, Folders, Level, LevelFacts, LevelLine, LevelPicture, PictureBox,
+    PictureLine, RelationKey, folder_name, folders, home_open, is_folder, levels, part_folder,
 };
 pub use neighbours::{Neighbour, Neighbours, neighbours};
 pub use not_looked_for::{GENERAL as GENERAL_NOT_LOOKED_FOR, not_looked_for_texts};

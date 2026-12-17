@@ -25,6 +25,7 @@ None.
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`crates/core/src/run.rs:6`](../../../../crates/core/src/run.rs#L6)
 - [module `ikarita-core::error`](error.md) · approximate · `use` line, path in the code · [`crates/core/src/run.rs:8`](../../../../crates/core/src/run.rs#L8)
+- [module `ikarita-core::levels`](levels.md) · approximate · path in the code · [`crates/core/src/run.rs:92`](../../../../crates/core/src/run.rs#L92)
 
 ## Used by
 
@@ -45,6 +46,7 @@ flowchart TB
   crate__ikarita_core__check["module check"]
   crate__ikarita_core__error["module error"]
   crate__ikarita_core__join["module join"]
+  crate__ikarita_core__levels["module levels"]
   crate__ikarita_core__not_Ulooked_Ufor["module not_looked_for"]
   crate__ikarita_core__run["module run"]:::this
   crate__ikarita_core__served["module served"]
@@ -54,6 +56,7 @@ flowchart TB
   crate__ikarita_core__not_Ulooked_Ufor -.-> crate__ikarita_core__run
   crate__ikarita_core__run -.-> crate__ikarita_model
   crate__ikarita_core__run -.-> crate__ikarita_core__error
+  crate__ikarita_core__run -.-> crate__ikarita_core__levels
   crate__ikarita_core__served -.-> crate__ikarita_core__run
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

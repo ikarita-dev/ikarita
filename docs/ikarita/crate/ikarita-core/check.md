@@ -28,6 +28,8 @@ None.
 - [module `ikarita-core::error`](error.md) · approximate · `use` line · [`crates/core/src/check.rs:11`](../../../../crates/core/src/check.rs#L11)
 - [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/check.rs:12`](../../../../crates/core/src/check.rs#L12)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:9`](../../../../crates/core/src/build.rs#L9)

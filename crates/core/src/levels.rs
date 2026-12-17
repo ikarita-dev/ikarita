@@ -2,6 +2,7 @@
 //! its boxes and lines, the picture that the places need (08a), its
 //! counts, and where the page starts.
 
+mod folders;
 mod index;
 mod lines;
 mod one_map;
@@ -10,6 +11,7 @@ use std::collections::HashSet;
 
 use ikarita_model::{Map, Relation, StableName};
 
+pub use folders::{FOLDER_PREFIX, Folder, Folders, folder_name, folders, is_folder, part_folder};
 pub(crate) use index::Index;
 pub(crate) use one_map::MapLevels;
 
