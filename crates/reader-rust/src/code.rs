@@ -19,10 +19,12 @@ use ikarita_model::StoreKind;
 use crate::attrs::{impl_item_attrs, is_test_item, item_attrs, line, trait_item_attrs};
 use crate::source::unraw;
 
+mod address;
 mod budget;
 mod env;
 mod expand;
 
+pub(crate) use address::ScopeAddresses;
 #[cfg(test)]
 pub(crate) use budget::PATHS;
 pub(crate) use budget::{OVER_PATHS, PathBudget};
@@ -68,6 +70,8 @@ pub(crate) struct ScopeCode {
     pub bindings: Vec<BindingCall>,
     /// The reads of environment variables (21a).
     pub variables: Vec<VariableRead>,
+    /// The addresses (22a).
+    pub addresses: ScopeAddresses,
     /// `extern crate x as y;` at the top level of a file: (x, y).
     pub externs: Vec<(String, String)>,
     /// Each `mod x { … }` inside a function body or a block: its code is
@@ -104,6 +108,7 @@ pub(crate) fn scope_code(items: &[Item], top: bool, budget: &PathBudget) -> Scop
             other => collector.visit_item(other),
         }
     }
+    collector.code.addresses = address::scope_addresses(items);
     collector.code
 }
 

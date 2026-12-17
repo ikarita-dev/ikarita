@@ -150,6 +150,7 @@ impl ModuleFacts<'_, '_> {
             self.found.add(self.from, to, fact, file, path.line);
         }
         self.extra.variables(self.from, code, self.bindings, file);
+        self.extra.addresses(self.from, code, file);
         if !self.bindings {
             return;
         }

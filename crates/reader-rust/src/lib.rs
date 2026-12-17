@@ -135,10 +135,13 @@ impl ikarita_model::Reader for RustReader {
             }
             let names: Vec<_> = codes.iter().map(|code| code.name.clone()).collect();
             facts.uses = dependency_facts(&found, &names, &read);
-            let (uses, entries, extra) = code_facts(&found, &codes, &facts.parts);
+            let (uses, entries, mut extra) = code_facts(&found, &codes, &facts.parts);
             facts.uses.extend(uses);
             facts.not_looked_for.extend(entries);
             let (declared, entries) = packages::declared(&found, &names, &read);
+            let (addresses, address_entries) = extra.address_facts();
+            facts.addresses = addresses;
+            facts.not_looked_for.extend(address_entries);
             let (used, variables, more) = extra.finish(&found);
             facts.packages = declared;
             facts.packages.extend(used);
@@ -156,6 +159,7 @@ impl ikarita_model::Reader for RustReader {
         facts.uses = parts.uses;
         facts.packages = parts.packages;
         facts.variables = parts.variables;
+        facts.addresses = parts.addresses;
         facts.not_owned = parts.not_owned;
         facts.not_owned.extend(split.not_owned);
         facts.not_looked_for.extend(parts.not_looked_for);

@@ -52,6 +52,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         crate::uses::NOT_LITERAL,
         crate::packages::NO_ENGINE,
         crate::packages::ENV_DYNAMIC,
+        ikarita_model::HOST_NOT_FIXED,
         crate::copies::COPIES,
         crate::workspaces::NOT_INCLUDED,
         crate::walk::NO_FILE,

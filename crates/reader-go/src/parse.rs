@@ -4,6 +4,7 @@
 
 use tree_sitter::{Node, Parser, Tree};
 
+use crate::address::GoAddress;
 use crate::doc::{Comment, FileDoc, file_doc};
 use crate::env::GoVariable;
 use crate::literal::string_value;
@@ -19,6 +20,10 @@ pub(crate) struct GoFile {
     pub doc: Option<FileDoc>,
     /// The reads of environment variables (21a).
     pub variables: Vec<GoVariable>,
+    /// The addresses (22a).
+    pub addresses: Vec<GoAddress>,
+    /// The first line of an address whose host is not a fixed text.
+    pub host_dynamic: Option<u32>,
 }
 
 /// One `import_spec`: the value of its path (`None` when the literal has
@@ -117,8 +122,11 @@ fn facts_of(tree: &Tree, source: &str) -> Option<GoFile> {
     {
         import_specs(*node, source, &mut imports);
     }
+    let (addresses, host_dynamic) = crate::address::addresses(tree, source);
     Some(GoFile {
         package,
+        addresses,
+        host_dynamic,
         imports,
         doc: file_doc(&comments, line_of(clause.start_position().row)),
         variables: crate::env::variables(tree, source),

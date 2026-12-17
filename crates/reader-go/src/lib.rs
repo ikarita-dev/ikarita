@@ -7,6 +7,7 @@
 
 #![forbid(unsafe_code)]
 
+mod address;
 mod child;
 mod doc;
 mod entries;
@@ -95,10 +96,12 @@ impl Reader for GoReader {
             .collect();
         let (package_facts, variables, env_entries) =
             packages::facts(&packages, &owners, &modules, &go_mods);
+        let (addresses, address_entries) = packages::address_facts(&packages);
         let (uses, ambiguous) = relations::relations(&packages);
         let mut not_looked_for = entries::entries(&tree.files, &modules, &packages);
         not_looked_for.extend(ambiguous);
         not_looked_for.extend(env_entries);
+        not_looked_for.extend(address_entries);
         for package in &mut packages {
             not_looked_for.append(&mut package.pattern_entries);
         }
@@ -116,6 +119,7 @@ impl Reader for GoReader {
             packages: package_facts,
             variables,
             runs: Vec::new(),
+            addresses,
             ..Facts::default()
         };
         facts.sort();
