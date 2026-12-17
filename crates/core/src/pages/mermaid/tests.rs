@@ -54,6 +54,30 @@ fn the_label_of_each_kind() {
     assert_eq!(label(&store), "\"KV namespace CACHE@workers/a\"");
 }
 
+/// An output that the kind word says is not written again (D242), and a
+/// word of today with no such word keeps each output.
+#[test]
+fn a_label_has_no_double_word() {
+    let cases = [
+        ("Vite website", vec![Output::Website], ""),
+        ("library", vec![Output::Library], ""),
+        ("Worker", vec![Output::Worker], ""),
+        ("Node.js program", vec![Output::Binary], ""),
+        (
+            "command-line program",
+            vec![Output::Library, Output::Binary],
+            " · library",
+        ),
+        ("Next.js app", vec![Output::Website], " · website"),
+        ("crate", vec![Output::Worker], " · Worker"),
+    ];
+    for (word, outputs, end) in cases {
+        let mut shop = part("crate:shop", &CRATE, "shop", outputs);
+        shop.word = word.into();
+        assert_eq!(label(&shop), format!("\"{word} shop{end}\""));
+    }
+}
+
 #[test]
 fn the_escape_of_a_label() {
     assert_eq!(

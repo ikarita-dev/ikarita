@@ -42,7 +42,7 @@ The top of the repository has 2 parts and 1 relation.
 ```mermaid
 flowchart TB
   crate__shop_worker("crate shop-worker · Worker")
-  js_app__web("Vite website web · website")
+  js_app__web("Vite website web")
   crate__shop_worker --> js_app__web
 ```
 
@@ -54,4 +54,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [Vite website `web`](js-app/web.md) · website · No description in the code. · uses 0, used by 1
+- [Vite website `web`](js-app/web.md) · No description in the code. · uses 0, used by 1

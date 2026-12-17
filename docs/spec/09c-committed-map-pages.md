@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: links, text from the code and the
 description: "Specifies the links, the text from the code in a page, and, line by line, the README page of docs/ikarita/ (level 1) and the page of each part: the path, the facts, what it does, the entry points and pages, Uses, Used by, Neighbours and Inside."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:46:26+09:00" }
 ---
 
 This file is the third of five files on the committed map. It specifies
@@ -185,7 +185,8 @@ a link. The separator is ` › ` (U+203A with a space at each side).
 - `<title>` has the name as a code span: ``# crate `shop-api` ``.
 - `- Role:` is present only for an outside service and a job:
   `- Role: outside service`, `- Role: job` (D216).
-- `- Output:` is present only when the part has an output; several are
+- `- Output:` is present only when the part has an output that the kind word
+  does not say ([09b](/spec/09b-committed-map-pictures.md), D249); several are
   joined with `, ` (`- Output: library, binary`).
 - `- Code:` is the code link of the place of `code` (D28), with `#L` when
   the place has a line.

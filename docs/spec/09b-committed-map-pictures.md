@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: words, pictures, rows and bytes"
 description: "Specifies the words of a page, the Mermaid pictures of the committed map, the limit above which a picture is not drawn, the list of the parts of a level by row, and the byte rules of each file of docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:46:26+09:00" }
 ---
 
 This file is the second of five files on the committed map. It specifies
@@ -26,7 +26,7 @@ and the code spans are in [The pages](/spec/09c-committed-map-pages.md).
 | --- | --- |
 | kind | `word` of the part, from the map data (D32, D204): `crate`, `module`, `Go module`, `Go package`, `D1 database`, `R2 bucket`, `KV namespace`, `queue`, `Durable Object` |
 | role | `outside service`, `job`; no word for the other roles (D216) |
-| output | `library`, `binary`, `Worker`, `desktop app` (D36); several are joined with `, ` in the order of the model |
+| output | `library`, `binary`, `Worker`, `desktop app`, `website` (D36, D227), only when the kind word does not say it ("No double word", below); several are joined with `, ` in the order of the model |
 | interface type | `REST`, `MCP`, `UTCP`, `CLI`, `Worker`, `Desktop` (D111); `Page` for a page |
 | exact | `exact` or `approximate` (D48) |
 | fact of a relation | `Cargo dependency`, `Go import`, `package dependency`, `import`, `` `use` line ``, `path in the code`, and for `binding`: ``binding `<name>` ``, where `<name>` is `name` of the item of `found` (the same words as the card) |
@@ -123,6 +123,14 @@ an app: its label), then ` · ` and the outputs when the part has one:
 
 Several outputs are joined with `, ` (`crate shop-cli · library,
 binary`). The separator is ` · ` (U+00B7 with a space at each side).
+
+**No double word** (D242, D249). An output that the kind word already says
+is not written, in the label, in the line of a part and in the line
+`- Output:`. The rule is the one of a box
+([The page: the map](/spec/12b-page-map.md)): the kind word contains the
+word of the output, in any case, or the output is `binary` and the kind
+word contains `program`. So the label is `Vite website web`, and not
+`Vite website web · website`; `Next.js app web · website` stays.
 
 **The escape of a label.** In the label text, each of these characters is
 written as `#`, its decimal number and `;`: `"` (`#34;`), `#` (`#35;`), `&`
@@ -249,7 +257,8 @@ diff small.
 - `<link>`: the title of the part, with its name as a code span, as a link
   to its page.
 - `<outputs>`: the output words joined with `, `; the item and its ` · `
-  are absent when the part has no output.
+  are absent when the part has no output, or none that the kind word does
+  not say.
 - `<summary>`: the summary of the part (see
   [The committed map](/spec/09a-committed-map.md)).
 - `<u>` and `<b>`: the number of items of `uses` and of `usedBy` of its
@@ -309,6 +318,7 @@ fixed order (D72).
 | D114 | The limit of a picture |
 | D123 | The limit of a picture |
 | D154 | The byte rules |
+| D242, D249 | The box of a part (no double word) |
 
 # Related
 

@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the Rust, Go, TypeScript and JavaScript code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:18:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:53:21+09:00" }
 ---
 
 # ikarita
@@ -20,31 +20,34 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.4`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.5`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.3`:
+New since `0.1.0-alpha.4`:
 
-- In the page of `ikarita open`, one click on `Share` gives a link. The
-  page locks the map in the browser, sends only the locked map to the
-  share service, and copies the link. The key never leaves your computer.
-  The message can delete the link. `open --service <address>` chooses the
-  share service.
-- When the git hooks of a repository do not run ikarita (for example with
-  `core.hooksPath`), `map` and `check` print one short line in place of
-  four warnings. The new command `ikarita hooks` adds the hooks to a
-  shared folder such as `~/.githooks`, or prints the lines to add.
-- The legend shows only the marks of the view. The button `Legend` is
-  always easy to see. What the map did not look for is on the card of
-  its part and in the guide.
-- The impact view says its message in one sentence above the map: how
-  many parts may break if you change the selected part, and how many
-  parts it needs.
-- After a selection moved the picture, a click on a view fits the picture
-  again.
+- ikarita reads TypeScript and JavaScript. The map shows each app, its
+  folders and code files, and the imports between them. It needs no
+  Node.js, and it never runs your code.
+- When a Cloudflare Worker serves a website, a line goes from the Worker
+  to the website.
+- The map names each language that it cannot read, with its number of
+  files. The card of an app says how many tests, scripts and helpers are
+  not on the map.
+- The path in the bar shows where you are: `shop › crate shop-api`. The
+  title of the first picture gives the name of the repository and its
+  number of parts. `N inside ›` is easier to see. A click on a part that
+  holds only one folder goes through that folder.
+- The map data has format 2: each part has a role and a word of its
+  language. **The next `ikarita map` changes almost every page of
+  a committed map. Commit it one time.** A link that you shared before
+  still opens.
+- The program is larger, 12 MB, because it holds the parsers of the two
+  languages.
+
+What ikarita does not find yet is in "Known limits".
 
 ## Install
 
@@ -52,7 +55,7 @@ ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.4
+cargo install ikarita --locked --version 0.1.0-alpha.5
 ```
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
@@ -196,7 +199,7 @@ JavaScript (the apps, their folders and their code files) and Wrangler
 reader only reads files; the Rust reader also runs `cargo metadata`, and
 the Go reader `go list`. No reader builds or runs your code. The core
 turns the facts of the readers into the map data: the parts, their
-relations, the levels and the place of each box. The same map data gives
+relations, the parts inside each part and the place of each box. The same map data gives
 the committed map in `docs/ikarita/` (markdown pages with Mermaid
 pictures) and the interactive page of `ikarita open`. So the two can
 never disagree.
@@ -301,7 +304,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.4+source`). The first release
+with `+source` (for example `0.1.0-alpha.5+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

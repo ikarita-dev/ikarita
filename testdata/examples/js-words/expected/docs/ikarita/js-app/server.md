@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # Node.js program `server`
 
 - Kind: Node.js program
-- Output: binary
 - Code: [`server/package.json`](../../../server/package.json)
 - Tags: `express`
 
@@ -40,7 +39,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__server ["Node.js program server · binary"]
+  subgraph js_app__server ["Node.js program server"]
     js_app__server__src["folder src"]
   end
 ```

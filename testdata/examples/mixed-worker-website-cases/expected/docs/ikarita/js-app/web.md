@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # website `web`
 
 - Kind: website
-- Output: website
 - Code: [`web/index.html`](../../../web/index.html)
 
 ## What it does
@@ -34,7 +33,7 @@ None.
 ```mermaid
 flowchart TB
   crate__plain_worker("crate plain-worker · Worker")
-  js_app__web("website web · website"):::this
+  js_app__web("website web"):::this
   crate__plain_worker --> js_app__web
   classDef this stroke-width:3px
 ```
@@ -45,7 +44,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__web ["website web · website"]
+  subgraph js_app__web ["website web"]
     js_app__web__app_T2ejs["JavaScript file app.js"]
   end
 ```

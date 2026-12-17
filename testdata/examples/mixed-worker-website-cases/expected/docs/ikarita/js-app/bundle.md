@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # Vite website `bundle`
 
 - Kind: Vite website
-- Output: website
 - Code: [`bundle/package.json`](../../../bundle/package.json)
 
 ## What it does
@@ -36,7 +35,7 @@ None.
 ```mermaid
 flowchart TB
   crate__bundle_worker("crate bundle-worker · Worker")
-  js_app__bundle("Vite website bundle · website"):::this
+  js_app__bundle("Vite website bundle"):::this
   crate__bundle_worker --> js_app__bundle
   classDef this stroke-width:3px
 ```
@@ -47,7 +46,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__bundle ["Vite website bundle · website"]
+  subgraph js_app__bundle ["Vite website bundle"]
     js_app__bundle__src["folder src"]
   end
 ```

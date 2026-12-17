@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:18:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:12:12+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -432,9 +432,10 @@ succeeded:
    failure the workflow stops: no tool of this version is published, and
    no person can send a share that the service cannot show (D84).
 8. **Publish the crates.** `cargo publish --locked` for each crate of the
-   tool, in the order of their dependencies: `ikarita-model`, the three
-   readers, `ikarita-core`, `ikarita-exec`, `ikarita-git`, `ikarita-view`,
-   `ikarita-share`, `ikarita`. A crate whose version is already on
+   tool, in the order of their dependencies: `ikarita-model`,
+   `ikarita-jsonc`, the four readers, `ikarita-core`, `ikarita-exec`,
+   `ikarita-git`, `ikarita-view`, `ikarita-share`, `ikarita`. A crate that
+   crates.io does not have yet needs "A new crate" (below) first. A crate whose version is already on
    crates.io is skipped, so the step can run again after a failure. A
    version is "already on crates.io" when the sparse index
    `https://index.crates.io/` lists that version in the file of that
@@ -455,6 +456,41 @@ The binary is published after the service has its view (steps 6–7 before
 8–9), as [The share service](/spec/14b-share-service.md) requires. The
 share service of a different operator (D87) deploys the same commit
 itself.
+
+## A new crate
+
+Trusted Publishing cannot create a crate. The documentation of crates.io
+says: "Your crate must already be published to crates.io (initial publish
+requires an API token)" (`https://crates.io/docs/trusted-publishing`). So
+a release with a new crate has one more step, between step 7 and step 8.
+The run of the workflow waits for the approval of step 8 during it.
+
+`.github/release/publish-new-crates.sh` names the new crates, and each
+crate of the tool that they need at the same version. Update its list for
+each release with a new crate. It skips a version that is on crates.io,
+and step 8 does the same. With no argument it is a dry run.
+
+**The target folder.** On a computer, `cargo publish` (also with
+`--dry-run`) puts the build of the package in `target/debug/ikarita`.
+That is a release build (D161), and the next `cargo test` can use it: the
+tests of a build from source then fail. So the script uses a new target
+folder, and a dry run by hand needs `--target-dir <new folder>`. A runner
+of the CI is new for each job, so the workflow does not need this.
+
+1. **Before the tag:** run the dry run. The owner makes a token on
+   crates.io with the scopes `publish-new` and `publish-update`, only for
+   the crates that the script names, and with the shortest expiry.
+2. **After step 7 passed, before the approval of step 8:** on a clean
+   checkout of the tag, the owner runs the script with `--publish` and the
+   token in `CARGO_REGISTRY_TOKEN`.
+3. **Then** the owner adds the trusted publisher of step 8 to each new
+   crate, and deletes the token on crates.io.
+4. The owner approves step 8. It skips the crates of the script and
+   publishes the others.
+
+The script runs after step 7 and not before the tag, because a version on
+crates.io is there forever: a build that fails would need a new commit,
+and the published crates would then not be the ones of the tag.
 
 ## The version of the site
 

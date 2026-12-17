@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # Worker `own`
 
 - Kind: Worker
-- Output: Worker
 - Code: [`own/package.json`](../../../own/package.json)
 - Tags: `hono`
 
@@ -40,7 +39,7 @@ This part has 2 parts inside, 0 related parts outside and 1 relation.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__own ["Worker own · Worker"]
+  subgraph js_app__own ["Worker own"]
     js_app__own__public["folder public"]
     js_app__own__src["folder src"]
   end

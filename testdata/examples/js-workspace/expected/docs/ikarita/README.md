@@ -46,8 +46,8 @@ The top of the repository has 3 parts and 2 relations.
 ```mermaid
 flowchart TB
   js_app__apps_web("Next.js app apps/web · website")
-  js_app__packages_money("library packages/money · library")
-  js_app__tools_report("Node.js program tools/report · binary")
+  js_app__packages_money("library packages/money")
+  js_app__tools_report("Node.js program tools/report")
   js_app__apps_web --> js_app__packages_money
   js_app__tools_report --> js_app__packages_money
 ```
@@ -57,8 +57,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [Next.js app `apps/web`](js-app/apps-web.md) · website · No description in the code. · uses 1, used by 0
-- [Node.js program `tools/report`](js-app/tools-report.md) · binary · No description in the code. · uses 1, used by 0
+- [Node.js program `tools/report`](js-app/tools-report.md) · No description in the code. · uses 1, used by 0
 
 ### Row 2
 
-- [library `packages/money`](js-app/packages-money.md) · library · No description in the code. · uses 0, used by 2
+- [library `packages/money`](js-app/packages-money.md) · No description in the code. · uses 0, used by 2

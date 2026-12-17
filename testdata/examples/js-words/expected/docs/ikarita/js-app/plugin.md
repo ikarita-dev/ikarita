@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # library `plugin`
 
 - Kind: library
-- Output: library
 - Code: [`plugin/package.json`](../../../plugin/package.json)
 - Tags: `next`
 
@@ -40,7 +39,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__plugin ["library plugin · library"]
+  subgraph js_app__plugin ["library plugin"]
     js_app__plugin__src["folder src"]
   end
 ```

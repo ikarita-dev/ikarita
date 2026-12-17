@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # Vite website `vite`
 
 - Kind: Vite website
-- Output: website
 - Code: [`vite/package.json`](../../../vite/package.json)
 - Tags: `solid-js`, `vite`
 
@@ -42,7 +41,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__vite ["Vite website vite · website"]
+  subgraph js_app__vite ["Vite website vite"]
     js_app__vite__src["folder src"]
   end
 ```

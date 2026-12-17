@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # library `library`
 
 - Kind: library
-- Output: library
 - Code: [`library/package.json`](../../../library/package.json)
 - Tags: `react`
 
@@ -40,7 +39,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__library ["library library · library"]
+  subgraph js_app__library ["library library"]
     js_app__library__src["folder src"]
   end
 ```

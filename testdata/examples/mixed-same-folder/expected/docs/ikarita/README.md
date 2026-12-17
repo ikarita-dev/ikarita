@@ -42,7 +42,7 @@ The top of the repository has 2 parts and 0 relations.
 ```mermaid
 flowchart TB
   crate__shop("crate shop · binary")
-  js_app___Aroot("website shop-page · website")
+  js_app___Aroot("website shop-page")
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
@@ -50,4 +50,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [crate `shop`](crate/shop.md) · binary · No description in the code. · uses 0, used by 0
-- [website `shop-page`](js-app/@root.md) · website · No description in the code. · uses 0, used by 0
+- [website `shop-page`](js-app/@root.md) · No description in the code. · uses 0, used by 0

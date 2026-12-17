@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # library `packages/money`
 
 - Kind: library
-- Output: library
 - Code: [`packages/money/package.json`](../../../packages/money/package.json)
 
 ## What it does
@@ -35,8 +34,8 @@ None.
 ```mermaid
 flowchart TB
   js_app__apps_web("Next.js app apps/web · website")
-  js_app__packages_money("library packages/money · library"):::this
-  js_app__tools_report("Node.js program tools/report · binary")
+  js_app__packages_money("library packages/money"):::this
+  js_app__tools_report("Node.js program tools/report")
   js_app__apps_web --> js_app__packages_money
   js_app__tools_report --> js_app__packages_money
   classDef this stroke-width:3px
@@ -49,7 +48,7 @@ This part has 1 part inside, 1 related part outside and 1 relation.
 ```mermaid
 flowchart TB
   js_app__apps_web("Next.js app apps/web · website"):::outside
-  subgraph js_app__packages_money ["library packages/money · library"]
+  subgraph js_app__packages_money ["library packages/money"]
     js_app__packages_money__src["folder src"]
   end
   js_app__apps_web --> js_app__packages_money__src

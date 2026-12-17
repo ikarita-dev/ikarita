@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:53:21+09:00" }
 ---
 
 ## Destination
@@ -106,6 +106,7 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
 - [The lock](/build/tickets/18-lock.md): the layout `IKS1` and the lock of a snapshot (raw DEFLATE, AES-256-GCM, a new key and nonce), with one test vector that the tool and the view in each browser pass.
 - [The share service](/build/tickets/19-share-service.md): one Worker in Rust with R2 that stores only locked bytes, with its limits, expiry, headers and the shared page, tested against `wrangler dev` and in three browsers (D164).
 - [share and unshare](/build/tickets/20-share-and-unshare.md): `ikarita share` locks the snapshot of `open`, sends it and prints a link with the key after `#`; the delete token stays in a record that only the user can read; `ikarita unshare` deletes a share now. Milestone M4 is complete.
+- [The TypeScript and JavaScript reader](/build/tickets/23-js-reader.md): packages and plain websites as Apps, their folders and files, the imports, and the line from a Worker to the website that it serves; two new crates, for the release `0.1.0-alpha.5`.
 
 ## Not yet specified
 

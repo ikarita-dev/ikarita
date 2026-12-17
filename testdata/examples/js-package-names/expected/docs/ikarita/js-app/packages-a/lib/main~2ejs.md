@@ -32,7 +32,7 @@ None.
 
 ```mermaid
 flowchart TB
-  js_app___Aroot("Node.js program shop · binary"):::outside
+  js_app___Aroot("Node.js program shop"):::outside
   js_app__packages_a__lib__main_T2ejs["JavaScript file main.js"]:::this
   js_app___Aroot --> js_app__packages_a__lib__main_T2ejs
   classDef this stroke-width:3px

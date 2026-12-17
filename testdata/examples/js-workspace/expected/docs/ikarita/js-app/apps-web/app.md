@@ -32,7 +32,7 @@ None.
 
 ```mermaid
 flowchart TB
-  js_app__packages_money("library packages/money · library"):::outside
+  js_app__packages_money("library packages/money"):::outside
   js_app__apps_web__app["folder app"]:::this
   js_app__apps_web__app --> js_app__packages_money
   classDef this stroke-width:3px
@@ -45,7 +45,7 @@ This part has 1 part inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
-  js_app__packages_money("library packages/money · library"):::outside
+  js_app__packages_money("library packages/money"):::outside
   subgraph js_app__apps_web__app ["folder app"]
     js_app__apps_web__app__page_T2etsx["TypeScript file page.tsx"]
   end

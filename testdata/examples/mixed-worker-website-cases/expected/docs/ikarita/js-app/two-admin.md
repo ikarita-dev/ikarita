@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # Vite website `two/admin`
 
 - Kind: Vite website
-- Output: website
 - Code: [`two/admin/package.json`](../../../two/admin/package.json)
 - Tags: `react`
 
@@ -42,7 +41,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__two_admin ["Vite website two/admin · website"]
+  subgraph js_app__two_admin ["Vite website two/admin"]
     js_app__two_admin__src["folder src"]
   end
 ```

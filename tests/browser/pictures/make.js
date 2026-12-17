@@ -136,7 +136,7 @@ async function pictures(browser, origin, link) {
     await page.context().close();
   }
 
-  // The change view, close: the three lower rows of level 1, from
+  // The change view, close: the three lower rows of the first picture, from
   // shop-store to shop-core, with each mark. No bar and no cut box.
   const change = await mapPage(browser, origin, { width: 1440, height: 900 }, false);
   await openMap(change, `${origin}/example#view=change`);

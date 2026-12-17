@@ -4,7 +4,7 @@ title: "ikarita v0 spec — coverage of the decisions"
 description: "Gives, for each decision D1 to D160, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:18:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:46:26+09:00" }
 ---
 
 This file is the last file of the spec of v0 (D105); the files `19a` to
@@ -230,6 +230,7 @@ reviewer see that no decision is missing.
 | D246 | The texts name the four languages | [14e](/spec/14e-shared-page.md): The pages of the service |
 | D247 | What ikarita needs for each language | [14e](/spec/14e-shared-page.md): The pages of the service |
 | D248 | The release profile: `strip`, no link-time optimization | [16b](/spec/16b-tests-release.md): The release |
+| D249 | No double word in the committed map | [09b](/spec/09b-committed-map-pictures.md): No double word |
 
 # Decisions covered
 

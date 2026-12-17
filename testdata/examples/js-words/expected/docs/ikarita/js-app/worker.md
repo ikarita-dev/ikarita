@@ -10,7 +10,7 @@ x-ikarita-format: "1"
 # Worker `worker`
 
 - Kind: Worker
-- Output: Worker, website
+- Output: website
 - Code: [`worker/package.json`](../../../worker/package.json)
 - Tags: `hono`
 
@@ -40,7 +40,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__worker ["Worker worker · Worker, website"]
+  subgraph js_app__worker ["Worker worker · website"]
     js_app__worker__src["folder src"]
   end
 ```

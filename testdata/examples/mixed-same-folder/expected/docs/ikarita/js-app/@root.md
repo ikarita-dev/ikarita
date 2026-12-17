@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # website `shop-page`
 
 - Kind: website
-- Output: website
 - Code: [`package.json`](../../../package.json)
 - Tags: `react`
 
@@ -40,7 +39,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app___Aroot ["website shop-page · website"]
+  subgraph js_app___Aroot ["website shop-page"]
     js_app___Aroot__src["folder src"]
   end
 ```

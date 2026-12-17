@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # library `packages/y`
 
 - Kind: library
-- Output: library
 - Code: [`packages/y/package.json`](../../../packages/y/package.json)
 
 ## What it does
@@ -39,7 +38,7 @@ This part has 1 part inside, 0 related parts outside and 0 relations.
 
 ```mermaid
 flowchart TB
-  subgraph js_app__packages_y ["library packages/y · library"]
+  subgraph js_app__packages_y ["library packages/y"]
     js_app__packages_y__i_T2ejs["JavaScript file i.js"]
   end
 ```

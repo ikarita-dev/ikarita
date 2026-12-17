@@ -7,7 +7,7 @@ x-wayfinder-status: resolved
 x-wayfinder-blocked-by: ["22"]
 x-ikarita-milestone: "0.1.0-alpha.5"
 tags: [ikarita, build, alpha-5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:53:21+09:00" }
 ---
 
 ## Question
@@ -97,7 +97,12 @@ is the whole command `ikarita map`, the upper median of 6 runs.
 | The binary, before and after | 10 477 504 and 14 530 896 bytes |
 
 The release build has no LTO and no `strip`. So the binary grows by 4.05 MB,
-not by the 3.3 MB of `19a`.
+not by the 3.3 MB of `19a`. With the `strip` of D248, the binary of
+`0.1.0-alpha.5` has 12.4 MB.
+
+The reader is in the release `0.1.0-alpha.5`, which is prepared and not
+published. Its two new crates need a first publish by hand
+([16b](/spec/16b-tests-release.md), "A new crate").
 
 ## Related
 

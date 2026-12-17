@@ -79,15 +79,15 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [Worker `mono/apps/worker`](js-app/mono-apps-worker.md) · Worker · No description in the code. · uses 1, used by 0
-- [website `nomain`](js-app/nomain.md) · website · No description in the code. · uses 0, used by 0
-- [Worker `own`](js-app/own.md) · Worker · No description in the code. · uses 0, used by 0
-- [Vite website `two/admin`](js-app/two-admin.md) · website · No description in the code. · uses 0, used by 0
+- [Worker `mono/apps/worker`](js-app/mono-apps-worker.md) · No description in the code. · uses 1, used by 0
+- [website `nomain`](js-app/nomain.md) · No description in the code. · uses 0, used by 0
+- [Worker `own`](js-app/own.md) · No description in the code. · uses 0, used by 0
+- [Vite website `two/admin`](js-app/two-admin.md) · No description in the code. · uses 0, used by 0
 
 ### Row 3
 
-- [Vite website `bundle`](js-app/bundle.md) · website · No description in the code. · uses 0, used by 1
-- [Vite website `mono/apps/web`](js-app/mono-apps-web.md) · website · No description in the code. · uses 0, used by 1
-- [Vite website `one`](js-app/one.md) · website · No description in the code. · uses 0, used by 1
-- [Vite website `two`](js-app/two.md) · website · No description in the code. · uses 0, used by 1
-- [website `web`](js-app/web.md) · website · No description in the code. · uses 0, used by 1
+- [Vite website `bundle`](js-app/bundle.md) · No description in the code. · uses 0, used by 1
+- [Vite website `mono/apps/web`](js-app/mono-apps-web.md) · No description in the code. · uses 0, used by 1
+- [Vite website `one`](js-app/one.md) · No description in the code. · uses 0, used by 1
+- [Vite website `two`](js-app/two.md) · No description in the code. · uses 0, used by 1
+- [website `web`](js-app/web.md) · No description in the code. · uses 0, used by 1

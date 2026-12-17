@@ -10,7 +10,6 @@ x-ikarita-format: "1"
 # Node.js program `tools/report`
 
 - Kind: Node.js program
-- Output: binary
 - Code: [`tools/report/package.json`](../../../tools/report/package.json)
 
 ## What it does
@@ -33,8 +32,8 @@ None.
 
 ```mermaid
 flowchart TB
-  js_app__packages_money("library packages/money · library")
-  js_app__tools_report("Node.js program tools/report · binary"):::this
+  js_app__packages_money("library packages/money")
+  js_app__tools_report("Node.js program tools/report"):::this
   js_app__tools_report --> js_app__packages_money
   classDef this stroke-width:3px
 ```
@@ -45,8 +44,8 @@ This part has 1 part inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
-  js_app__packages_money("library packages/money · library"):::outside
-  subgraph js_app__tools_report ["Node.js program tools/report · binary"]
+  js_app__packages_money("library packages/money"):::outside
+  subgraph js_app__tools_report ["Node.js program tools/report"]
     js_app__tools_report__main_T2emjs["JavaScript file main.mjs"]
   end
   js_app__tools_report__main_T2emjs --> js_app__packages_money
