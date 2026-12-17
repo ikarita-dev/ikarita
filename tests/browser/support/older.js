@@ -1,3 +1,7 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const { NAME } = require('./repo');
+
 // A snapshot of version 2 with map data of format 1, as a share of 0.1.0-alpha.2 to alpha.4 holds it
 // (02c, "The version field"; D84): each part has its kind, and no role, no
 // form and no word. The stable name starts with the kind (02d).
@@ -12,4 +16,31 @@ function formatOne(text) {
   return `${JSON.stringify(snapshot)}\n`;
 }
 
-module.exports = { formatOne };
+// A snapshot of version 3 with map data of format 2, as a share of
+// 0.1.0-alpha.5 holds it (D263): the live map of example-shop that
+// 0.1.0-alpha.5 made for its site, kept as it was. A snapshot 3 has no
+// folders, and its places have the box of the open part, not a head and a
+// path row, so the view of 0.1.0-alpha.6 refuses it and the view of
+// 0.1.0-alpha.5 opens it.
+function snapshotThree() {
+  const text = fs.readFileSync(path.join(__dirname, 'snapshot-3.json'), 'utf8');
+  return text.split('{{NAME}}').join(NAME);
+}
+
+// The form of the snapshot of a share of each older version: a snapshot 2
+// up to 0.1.0-alpha.4, a snapshot 3 from 0.1.0-alpha.5. A release that
+// adds a view to share-service/assets/v/ adds the form of its shares here.
+const OLDER_FORMS = {
+  '0.1.0-alpha.2': 'older',
+  '0.1.0-alpha.3': 'older',
+  '0.1.0-alpha.4': 'older',
+  '0.1.0-alpha.5': 'older-three',
+};
+
+function olderForm(version) {
+  const form = OLDER_FORMS[version];
+  if (!form) throw new Error(`no form of a share of ${version}: add it to OLDER_FORMS (D263)`);
+  return form;
+}
+
+module.exports = { formatOne, snapshotThree, olderForm };
