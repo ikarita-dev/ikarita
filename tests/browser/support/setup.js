@@ -14,7 +14,7 @@ const { hostileSnapshot } = require('./hostile');
 const { folderPages } = require('./folders');
 const { laterPage } = require('./later');
 const { jsPages } = require('./js');
-const { formatOne, snapshotThree, olderForm } = require('./older');
+const { formatOne, snapshotThree, snapshotFour, olderForm } = require('./older');
 
 // The remote of the repository of the privacy tests (14a, "Tests", 1): its
 // strings must never be in a page.
@@ -129,6 +129,7 @@ module.exports = async function setup() {
     hostile: lockPlain(hostileSnapshot(fleetPlain), scratch, 'hostile'),
     older: lockPlain(formatOne(fleetPlain), scratch, 'older'),
     'older-three': lockPlain(snapshotThree(), scratch, 'older-three'),
+    'older-four': lockPlain(snapshotFour(), scratch, 'older-four'),
     unknown: lockPlain(`${JSON.stringify({ ...JSON.parse(fleetPlain), snapshot: 99 })}\n`, scratch, 'unknown'),
   };
   const service = await startService(path.join(scratch, 'service'), locks, {
