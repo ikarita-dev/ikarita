@@ -425,6 +425,12 @@ picture enough to show the box at the left of the card.
 - The wheel without a key moves the picture by deltaX and deltaY px (a
   trackpad moves it in two directions). The page takes the wheel from the
   browser on the stage, when the map is active (below).
+- **From `0.1.0-alpha.8`** (D332, issue 13): over the card (small or
+  large) and the legend, the page does not take the wheel. So the wheel
+  scrolls the content of the card, and the picture does not move. The
+  picture moves only when the pointer is over the map. In a frame, the
+  same: the wheel over the card scrolls the card, not the page around
+  the frame.
 - A press of the main button on the empty stage, then a move, moves the
   picture with the pointer. The pointer is `grab`, and `grabbing` during
   the move. A press and a release less than 3 px apart is a click.
@@ -502,6 +508,7 @@ browser asks for reduced motion, the picture jumps, as in
 | D95 | The box of an outside part; The box of the open part and the frame |
 | D96 | The fit; Showing a box |
 | D170 | The size and the move; The map in a frame |
+| D332 | The size and the move |
 | D171, D191, D271, D326, D331 | The fit |
 | D292 | The motion between two views |
 

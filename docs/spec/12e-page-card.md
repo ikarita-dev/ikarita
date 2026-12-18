@@ -32,6 +32,8 @@ and its words come from [The age of a description](/spec/13b-description-age.md)
   the left side of the stage
   ([The map of a level](/spec/12b-page-map.md), "The fit" and "Showing a
   box").
+- From `0.1.0-alpha.8` (D332, issue 13), the wheel over the card scrolls
+  its body; the picture does not move.
 - The card: background `--raise`, a 1 px border `--text`, no shadow,
   square corners (D98). Its body scrolls: padding 18 px 20 px 28 px. A new
   selected part starts at the top of the body.
@@ -392,7 +394,7 @@ The card can become large (D102).
 | D146 | A place in the code |
 | D147 | What it does (the labels of the two texts of a crate) |
 | D270 | The head of the card |
-| D331 | When the card shows |
+| D331, D332 | When the card shows |
 
 # Related
 

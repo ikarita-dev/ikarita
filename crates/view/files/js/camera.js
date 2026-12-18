@@ -120,9 +120,10 @@ function makeCamera(stage, svg, percent, room) {
   window.addEventListener('blur', () => activate(false));
 
   // The wheel: with Ctrl or Cmd (and a pinch), the size around the
-  // pointer; without a key, the move. Not active: nothing, not prevented.
+  // pointer; without a key, the move. Not active, or over the card or the
+  // legend: nothing, not prevented, so the card scrolls (D332).
   stage.addEventListener('wheel', (event) => {
-    if (!active) return;
+    if (!active || event.target.closest('.card, .legend')) return;
     event.preventDefault();
     const box = stage.getBoundingClientRect();
     if (event.ctrlKey || event.metaKey) {
