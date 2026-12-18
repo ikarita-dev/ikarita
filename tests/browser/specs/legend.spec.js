@@ -51,7 +51,7 @@ test('the last line of the legend names the tool and the version of the view (D3
     await page.click('#facts .legend-button');
     for (const view of ['structure', 'change', 'impact']) {
       await goTo(page, `view=${view}`);
-      await expect(page.locator('#legend > :last-child')).toHaveText(`Made with ${NAME} ${VERSION}`);
+      await expect(page.locator('#legend > :last-child')).toHaveText(`Version: ${NAME} ${VERSION}`);
       await expect(page.locator('#legend .legend-version')).toBeVisible();
     }
     expect(await watched.all()).toEqual([]);

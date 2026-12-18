@@ -82,7 +82,7 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
 #[test]
 fn the_legend_names_the_version_of_its_view() {
     for version in ["0.1.0", "0.2.0-alpha.1"] {
-        let words = format!("'Made with {NAME} {version}'");
+        let words = format!("'Version: {NAME} {version}'");
         assert!(
             all_scripts(version).contains(&words),
             "the script has no {words}"

@@ -102,7 +102,7 @@ test('a link opens at its position, with the line of a shared page', async ({ pa
   );
   // The legend names the version of the view of the share (D340).
   await page.click('#facts .legend-button');
-  await expect(page.locator('#legend > :last-child')).toHaveText(`Made with ${NAME} ${VERSION}`);
+  await expect(page.locator('#legend > :last-child')).toHaveText(`Version: ${NAME} ${VERSION}`);
   await page.click('#facts .legend-button');
   // Home is only the key, and stays home after a reload.
   await page.click('#home');

@@ -67,7 +67,7 @@ function roleEntries(data) {
 // The last line of the panel: the tool and the version of this view. A
 // shared map opens in the view of its version (D84), so the line is the
 // version of the share (D340).
-const MADE_WITH = 'Made with {{NAME}} {{VERSION}}';
+const VERSION_LINE = 'Version: {{NAME}} {{VERSION}}';
 
 // Draws the panel for the view and the picture (20b).
 function showLegend(node, data, view, places) {
@@ -82,6 +82,6 @@ function showLegend(node, data, view, places) {
     element('ul', 'legend-entries', entries.map(([classes, words]) => element('li',
       classes === 'stale' || classes === 'none' ? 'word-entry' : null,
       [sample(classes), element('span', 'words', withCode(words))]))),
-    element('p', 'legend-version', MADE_WITH),
+    element('p', 'legend-version', VERSION_LINE),
   );
 }
