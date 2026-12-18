@@ -9,15 +9,16 @@ use super::Run;
 use super::open::{Options, open};
 use crate::errors::ErrorMessage;
 use crate::messages::{settings_file, template_same, template_saved, template_state};
-use crate::output::json_document;
+use crate::output::{Warning, json_document};
 use crate::repository::Repository;
 use crate::settings::{self, Settings, Template, custom_rule};
 
 #[derive(Serialize)]
-struct TemplateResult {
+struct TemplateResult<'w> {
     template: Option<Template>,
     file: String,
     changed: bool,
+    warnings: &'w [Warning],
 }
 
 /// Runs `template`. `(name, text)` are the name of the template and the
@@ -60,6 +61,7 @@ pub fn template(
             template,
             file: settings_file(),
             changed,
+            warnings: run.output.warnings(),
         };
         run.output.result(&json_document("template", &result));
         return Ok(0);
@@ -77,7 +79,11 @@ pub fn template(
 fn bad_text(rule: &str) -> ErrorMessage {
     ErrorMessage::new(
         "usage",
-        &format!("the text of --text is not a custom template: {rule}"),
+        // The rule is a sentence with its full stop; the error adds one.
+        &format!(
+            "the text of --text is not a custom template: {}",
+            rule.trim_end_matches('.')
+        ),
         &format!("Run \"{} template --help\".", ikarita_model::NAME),
         Vec::new(),
     )

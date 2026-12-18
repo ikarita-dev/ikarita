@@ -154,12 +154,24 @@ fn the_command_template_writes_and_reads_the_settings_file() {
     let ran = fresh.tool(&["template", "--json"]);
     let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
     assert_eq!(document["template"]["template"], "custom");
+    assert_eq!(document["template"]["warnings"], serde_json::json!([]));
+    // Each result has `warnings` (10a): here the note of a key that this
+    // version does not know.
+    let text = fresh.repo.read("ikarita.toml");
+    fresh
+        .repo
+        .write("ikarita.toml", &format!("{text}later = 1\n"));
+    let ran = fresh.tool(&["template", "--json"]);
+    let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+    assert_eq!(
+        document["template"]["warnings"][0]["code"], "settings-key-unknown",
+        "{document}"
+    );
     let ran = fresh.tool(&["template", "custom", "--text", "// no place"]);
     assert_eq!(ran.code, Some(2));
-    assert!(
-        ran.stderr.contains("Write {description} exactly one time."),
-        "{}",
-        ran.stderr
+    assert_eq!(
+        ran.stderr,
+        "ikarita: the text of --text is not a custom template: Write {description} exactly one time. Run \"ikarita template --help\".\n"
     );
 }
 
