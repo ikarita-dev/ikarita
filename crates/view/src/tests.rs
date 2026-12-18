@@ -254,8 +254,8 @@ fn the_words_of_a_mark_are_inside_the_box() {
     assert!(!read("css/boxes.css").contains("margin: 13px"));
 }
 
-/// 12b, "The fit" (D171, D326): the picture fits again when the window
-/// changes its size, or the card opens or closes, while it is at its
+/// 12b, "The fit" (D171, D326, D331): the picture fits again when the
+/// window changes its size, or the card opens or closes, while it is at its
 /// automatic fit, never only because the stage changes (the note shows or
 /// goes away); then the camera keeps its scale and the place of the
 /// picture.
@@ -263,7 +263,8 @@ fn the_words_of_a_mark_are_inside_the_box() {
 fn only_a_new_size_of_the_window_fits_the_picture_again() {
     let main = read("js/main.js");
     assert!(main.contains("window.addEventListener('resize', () => {\n    if (camera.isAutomatic() || pendingFit) fit();"));
-    // D326: a card that opens or closes at the automatic fit fits again.
+    // D326, D331: a card that opens or closes at the automatic fit fits
+    // again, with the same zoom.
     assert!(
         main.contains(
             "if (level || (view && camera.isAutomatic()) || camera.roomChanged()) fit();"
@@ -277,18 +278,22 @@ fn only_a_new_size_of_the_window_fits_the_picture_again() {
     assert!(camera.contains("    if (after) after();\n    automatic = true;"));
 }
 
-/// 12b, "The fit" and "Showing a box": with the small card, the fit uses
-/// only the free width at the left of the card, for each level, and a
-/// box that must show comes into that free width, never under the card.
+/// 12b, "The fit" and "Showing a box" (D331): the card never changes
+/// the zoom; the fit uses the full width, a picture narrower than the
+/// free width is centred at the left of the card, and a box that must
+/// show comes into that free width, never under the card. The head of
+/// the frame stays at the left side of the stage.
 #[test]
-fn the_fit_and_the_move_to_a_box_use_the_width_that_the_card_leaves() {
+fn the_card_keeps_the_zoom_and_the_move_to_a_box_uses_the_width_that_the_card_leaves() {
     let camera = read("js/camera.js");
     assert!(
         !camera.contains("0.85"),
         "a large level keeps the full width"
     );
-    assert!(camera.contains("const free = cw - c;"));
-    assert!(camera.contains("const k = Math.max(fitOf(free - 16), 0.01);"));
+    assert!(camera.contains("const k = Math.max(Math.min((cw - 16) / W, ah / H, LARGEST_FIT), 0.01);"));
+    assert!(camera.contains("camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;"));
+    assert!(camera.contains("Math.max(x, Math.min(camera.x + 8 / camera.k, end))"));
+    assert!(read("js/level.js").contains("'data-at': `${head.x} ${head.y} ${frame ? frame.x + frame.width - head.width : 0}`"));
     assert!(camera.contains("function revealBox(stage, box, camera, room) {"));
     let main = read("js/main.js");
     assert!(main.contains("revealBox(stage, box, camera, card.room())"));

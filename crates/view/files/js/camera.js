@@ -29,10 +29,16 @@ function makeCamera(stage, svg, percent, room) {
     top = stage.getBoundingClientRect().top;
     svg.setAttribute('viewBox', `${camera.x} ${camera.y} ${cw / camera.k} ${ch / camera.k}`);
     percent.textContent = `${Math.round(camera.k * 100)}%`;
+    // The head of the frame stays at the left side of the stage (D331).
+    const head = svg.querySelector('.frame-head');
+    if (head) {
+      const [x, y, end] = head.dataset.at.split(' ');
+      head.setAttribute('transform', `translate(${Math.max(x, Math.min(camera.x + 8 / camera.k, end))} ${y})`);
+    }
   }
 
-  // The fit (12b): centred in the free width (left of the small card), a
-  // low level a little above the middle. `after` shows the selected box.
+  // The fit (12b): k of the full width, a low level a little above the
+  // middle. `after` shows the selected box.
   function fit(after) {
     const { cw, ch } = size();
     const W = camera.width;
@@ -41,13 +47,12 @@ function makeCamera(stage, svg, percent, room) {
     // The line of facts lies over the bottom of the stage.
     const facts = stage.querySelector('.facts');
     const ah = ch - (facts ? facts.offsetHeight : 0) - 8;
-    const c = room();
-    fitRoom = c;
-    const free = cw - c;
-    const fitOf = (a) => Math.min(a / W, ah / H, LARGEST_FIT);
-    const k = Math.max(fitOf(free - 16), 0.01);
+    // The card never changes k: a readable picture goes under the card,
+    // from 8 px at the left; else it is centred left of the card (D331).
+    fitRoom = room();
+    const k = Math.max(Math.min((cw - 16) / W, ah / H, LARGEST_FIT), 0.01);
     camera.k = k;
-    camera.x = (W - free / k) / 2;
+    camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;
     camera.y = -Math.max(0, ah / k - H) * 0.35;
     fitted = true;
     apply();
@@ -145,6 +150,7 @@ function makeCamera(stage, svg, percent, room) {
     setPicture(width, height) {
       camera.width = width;
       camera.height = height;
+      apply();
     },
   };
 }

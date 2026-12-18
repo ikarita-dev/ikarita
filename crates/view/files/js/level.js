@@ -119,7 +119,7 @@ function pathGroup(places, all, open, go, texts) {
   const nodes = [
     svgElement('rect', { class: 'frame', ...frame }),
     svgElement('path', { class: 'contains', d: places.contains }),
-    svgElement('g', { class: 'frame-head', transform: `translate(${head.x} ${head.y})` },
+    svgElement('g', { class: 'frame-head', 'data-at': `${head.x} ${head.y} ${frame ? frame.x + frame.width - head.width : 0}`, transform: `translate(${head.x} ${head.y})` },
       placedText(head, '', [head.text.slice(0, at), element('span', 'quiet', head.text.slice(at))])),
   ];
   places.path.forEach((item, index) => {

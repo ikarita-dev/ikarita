@@ -2,8 +2,8 @@
 // web address and a database, with its groups and its fold (D322, D325);
 // only the variables of the service (D323); the line of the host in `Not
 // known from the code` (D308); the words `address` and `calls`; the first
-// 30 items of `Entry points and pages` (D314); the fit when the card opens
-// (D326); and the grammar of the line of facts.
+// 30 items of `Entry points and pages` (D314); the zoom when the card opens
+// (D326, D331); and the grammar of the line of facts.
 
 const { test, expect } = require('@playwright/test');
 const { inPage } = require('../support/checks');
@@ -99,26 +99,37 @@ test('the card lists the first 30 items, and the rest behind and N more', async 
   expect(await watched.all()).toEqual([]);
 });
 
-test('a card that opens on the automatic picture fits it again, so the head of the frame stays in the stage', async ({ page }) => {
+test('a card that opens or closes keeps the zoom; the picture moves so that the box and the head of the frame show beside the card', async ({ page }) => {
   const file = pages().services;
   const watched = await watch(page, file);
   await open(page, file, '');
   const viewBox = () => page.locator('#map').getAttribute('viewBox');
+  const percent = () => page.locator('#percent').textContent();
   const before = await viewBox();
-  await page.locator('#map .box[data-part="service:stripe"]').click();
+  const zoom = await percent();
+  // The rightmost box: the card opens over it.
+  const right = await page.locator('#map .box:not(.path-box)').evaluateAll((boxes) => boxes
+    .map((box) => [box.getBoundingClientRect().right, box.dataset.part]).sort((a, b) => b[0] - a[0])[0][1]);
+  await page.locator(`#map .box[data-part="${right}"]`).click();
   await expect(card(page)).toBeVisible();
   await expect.poll(viewBox).not.toBe(before);
+  expect(await percent()).toBe(zoom);
   const stage = await page.locator('#stage').boundingBox();
+  const left = (await card(page).boundingBox()).x;
+  const box = await page.locator(`#map .box[data-part="${right}"] .shape`).boundingBox();
+  expect(box.x).toBeGreaterThanOrEqual(stage.x);
+  expect(box.x + box.width).toBeLessThanOrEqual(left);
+  // The picture moved to the left, and the head of the frame stays at
+  // the left side of the stage, complete.
   const head = await page.locator('#map .frame-head .text').boundingBox();
   const frame = await page.locator('#map .frame').boundingBox();
-  const left = (await card(page).boundingBox()).x;
+  expect(frame.x).toBeLessThan(stage.x);
   expect(head.x).toBeGreaterThanOrEqual(stage.x);
-  expect(frame.x).toBeGreaterThanOrEqual(stage.x);
-  expect(frame.x + frame.width).toBeLessThanOrEqual(left);
-  // The card closes: the picture fits the full width again.
+  expect(head.x + head.width).toBeLessThanOrEqual(left);
+  // The card closes: the picture fits the full width again, at the same zoom.
   await card(page).getByRole('button', { name: 'Close' }).click();
   await expect.poll(viewBox).toBe(before);
-  // After the reader moved the picture, a card does not fit it.
+  // After the reader moved the picture, a card does not move it again.
   await page.click('#smaller');
   const width = (await viewBox()).split(' ')[2];
   await selectBox(page, 'service:stripe');
