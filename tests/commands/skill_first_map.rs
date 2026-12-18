@@ -9,7 +9,7 @@ use std::fs;
 use serde_json::Value;
 
 use super::harness::{TestRepo, with_spec_version};
-use super::skill::{agents, claude, home, skill_text, text_of_version};
+use super::skill::{agents, claude, home, place, skill_text, text_of_version};
 
 #[test]
 fn the_first_map_installs_the_skill_and_says_where() {
@@ -18,8 +18,8 @@ fn the_first_map_installs_the_skill_and_says_where() {
     let ran = repo.run(&["map"]);
     assert_eq!(ran.code, Some(0), "{}", ran.stderr);
     let line = format!(
-        "ikarita: installed the skill for agents at {}. Set IKARITA_NO_SKILL=1 to stop this.\n",
-        agents(&repo).display()
+        "ikarita: installed the skill {}. Set IKARITA_NO_SKILL=1 to stop this.\n",
+        place(&agents(&repo))
     );
     assert!(ran.stderr.contains(&line), "{}", ran.stderr);
     assert_eq!(
@@ -28,6 +28,23 @@ fn the_first_map_installs_the_skill_and_says_where() {
     );
     // No folder `~/.claude`: no skill there, and no folder made.
     assert!(!home(&repo).join(".claude").exists());
+}
+
+/// D334: one line names both places, and what each is for.
+#[test]
+fn with_both_folders_one_line_names_both_places() {
+    let repo = TestRepo::with_example("example-shop");
+    fs::create_dir(home(&repo).join(".claude")).expect("the folder");
+    fs::create_dir(home(&repo).join(".agents")).expect("the folder");
+    let ran = repo.run(&["map"]);
+    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+    let line = format!(
+        "ikarita: installed the skill {} and {}. Set IKARITA_NO_SKILL=1 to stop this.\n",
+        place(&claude(&repo)),
+        place(&agents(&repo))
+    );
+    assert!(ran.stderr.contains(&line), "{}", ran.stderr);
+    assert_eq!(ran.stderr.matches("the skill").count(), 1, "{}", ran.stderr);
 }
 
 #[test]
@@ -76,8 +93,8 @@ fn a_later_map_updates_an_older_skill_and_check_and_open_write_none() {
     assert_eq!(ran.code, Some(0), "{}", ran.stderr);
     assert!(
         with_spec_version(&ran.stderr).contains(&format!(
-            "ikarita: updated the skill for agents from ikarita 0.0.9 to 0.1.0 at {}.",
-            agents(&repo).display()
+            "ikarita: updated the skill {} from ikarita 0.0.9 to 0.1.0.",
+            place(&agents(&repo))
         )),
         "{}",
         ran.stderr

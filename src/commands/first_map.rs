@@ -182,6 +182,7 @@ pub fn resolve_conflicts(
 /// changes the exit code. Each written target is an action of `setup`.
 pub fn skill_setup(run: &mut Run, first: bool, actions: &mut Vec<SetupAction>) {
     let done = skill_at_map(run.env, run.folder, run.version, first);
+    let home = home(run.env, run.folder);
     let installed: Vec<&Path> = done
         .iter()
         .filter_map(|item| match item {
@@ -190,7 +191,8 @@ pub fn skill_setup(run: &mut Run, first: bool, actions: &mut Vec<SetupAction>) {
         })
         .collect();
     if !installed.is_empty() {
-        run.output.note(skill_installed(&installed));
+        run.output
+            .note(skill_installed(&installed, home.as_deref()));
     }
     let mut befores: Vec<&str> = done
         .iter()
@@ -208,7 +210,8 @@ pub fn skill_setup(run: &mut Run, first: bool, actions: &mut Vec<SetupAction>) {
                 _ => None,
             })
             .collect();
-        run.output.note(skill_updated(before, run.version, &paths));
+        run.output
+            .note(skill_updated(before, run.version, &paths, home.as_deref()));
     }
     for item in &done {
         let (action, path) = match item {

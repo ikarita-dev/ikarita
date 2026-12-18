@@ -19,8 +19,8 @@ mod usage;
 pub use open::{bad_position, no_cache_folder, out_in_map_folder, out_is_folder};
 pub use share::*;
 pub use skill::{
-    no_home, skill_foreign, skill_installed, skill_not_file, skill_outdated, skill_updated,
-    skill_write_failed,
+    no_home, skill_foreign, skill_installed, skill_not_file, skill_outdated, skill_places,
+    skill_updated, skill_write_failed,
 };
 pub use usage::{
     cannot_go_with, needs_share_argument, needs_value, option_two_times, too_many,

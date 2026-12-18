@@ -60,10 +60,26 @@ pub fn put(path: &Path, text: &str) {
     fs::write(path, text).expect("a file");
 }
 
-fn installed(path: &Path) -> String {
+/// The place of a default target in a line (15, "What it prints";
+/// D334): what it is for, and its folder.
+pub fn place(path: &Path) -> String {
+    let tool = if path.to_string_lossy().contains("/.claude/") {
+        "Claude Code"
+    } else {
+        "other agents"
+    };
     format!(
-        "Installed the skill for ikarita 0.1.0 at {}/SKILL.md.\n",
+        "for {tool} ({})",
         path.parent().expect("a folder").display()
+    )
+}
+
+/// The one line of the installed default targets.
+fn installed(paths: &[&Path]) -> String {
+    let places: Vec<String> = paths.iter().map(|path| place(path)).collect();
+    format!(
+        "Installed the skill for ikarita 0.1.0 {}.\n",
+        places.join(" and ")
     )
 }
 
@@ -110,7 +126,7 @@ fn one_target_with_no_claude_folder() {
     let repo = TestRepo::new();
     let ran = skill(&repo, &["skill"]);
     assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), ""));
-    assert_eq!(with_spec_version(&ran.stdout), installed(&agents(&repo)));
+    assert_eq!(with_spec_version(&ran.stdout), installed(&[&agents(&repo)]));
     assert_eq!(
         fs::read_to_string(agents(&repo)).expect("the skill"),
         skill_text()
@@ -133,7 +149,7 @@ fn two_targets_with_a_claude_folder_and_a_second_run() {
     assert_eq!(ran.code, Some(0), "{}", ran.stderr);
     assert_eq!(
         with_spec_version(&ran.stdout),
-        format!("{}{}", installed(&claude(&repo)), installed(&agents(&repo)))
+        installed(&[&claude(&repo), &agents(&repo)])
     );
     assert_eq!(
         fs::read_to_string(claude(&repo)).expect("the skill"),
@@ -142,15 +158,14 @@ fn two_targets_with_a_claude_folder_and_a_second_run() {
     let before = fs::metadata(agents(&repo)).expect("the skill").mtime_nsec();
     let ran = skill(&repo, &["skill"]);
     assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), ""));
-    let unchanged = |path: &Path| {
-        format!(
-            "The skill at {} is already the skill of ikarita 0.1.0.\n",
-            path.display()
-        )
-    };
+    // One line names both places and what each is for.
     assert_eq!(
         with_spec_version(&ran.stdout),
-        format!("{}{}", unchanged(&claude(&repo)), unchanged(&agents(&repo)))
+        format!(
+            "The skill {} and {} is already the skill of ikarita 0.1.0.\n",
+            place(&claude(&repo)),
+            place(&agents(&repo))
+        )
     );
     assert_eq!(
         fs::metadata(agents(&repo)).expect("the skill").mtime_nsec(),
@@ -189,8 +204,8 @@ fn a_file_of_another_version_is_updated() {
     assert_eq!(
         with_spec_version(&ran.stdout),
         format!(
-            "Updated the skill at {} from ikarita 9.0.0 to 0.1.0.\n",
-            agents(&repo).display()
+            "Updated the skill {} from ikarita 9.0.0 to 0.1.0.\n",
+            place(&agents(&repo))
         )
     );
 }
@@ -208,7 +223,7 @@ fn a_foreign_file_is_refused_and_the_other_target_is_installed() {
         claude(&repo).display()
     );
     assert_eq!(ran.stderr, format!("ikarita: {message}\n"));
-    assert_eq!(with_spec_version(&ran.stdout), installed(&agents(&repo)));
+    assert_eq!(with_spec_version(&ran.stdout), installed(&[&agents(&repo)]));
     assert_eq!(
         fs::read_to_string(claude(&repo)).expect("the file"),
         foreign

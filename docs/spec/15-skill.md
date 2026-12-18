@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita: what it is, its complete text and header, where the command ikarita skill installs it, how the first ikarita map installs it and a later map updates it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:26:03+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -263,14 +263,29 @@ program between the last read and the rename of an update can be lost.
 
 ## What it prints
 
-One result line for each target, to standard output, in the order of the
-targets. A result line has no prefix `ikarita: ` (`10a`):
+**From `0.1.0-alpha.8`** (D334): one result line for each result, not for
+each target, to standard output: the targets with the same result (and,
+for `updated`, the same older version) share one line, with their places
+in the order of the targets. A result line has no prefix `ikarita: `
+(`10a`). A place says what the target is for:
+
+| Target | Its place in the line |
+| --- | --- |
+| `~/.claude/skills/ikarita/SKILL.md` | `for Claude Code (/home/dev/.claude/skills/ikarita)` |
+| `~/.agents/skills/ikarita/SKILL.md` | `for other agents (/home/dev/.agents/skills/ikarita)` |
+| the target of `--dir` | `at /home/dev/tools/skills/ikarita/SKILL.md` |
+
+Two places are joined with `and`. The lines:
 
 | Result | The line |
 | --- | --- |
-| `installed` | `Installed the skill for ikarita 0.1.0 at /home/dev/.agents/skills/ikarita/SKILL.md.` |
-| `updated` | `Updated the skill at /home/dev/.agents/skills/ikarita/SKILL.md from ikarita 0.0.9 to 0.1.0.` |
-| `unchanged` | `The skill at /home/dev/.agents/skills/ikarita/SKILL.md is already the skill of ikarita 0.1.0.` |
+| `installed` | `Installed the skill for ikarita 0.1.0 for Claude Code (/home/dev/.claude/skills/ikarita) and for other agents (/home/dev/.agents/skills/ikarita).` |
+| `updated` | `Updated the skill for other agents (/home/dev/.agents/skills/ikarita) from ikarita 0.0.9 to 0.1.0.` |
+| `unchanged` | `The skill for Claude Code (/home/dev/.claude/skills/ikarita) and for other agents (/home/dev/.agents/skills/ikarita) is already the skill of ikarita 0.1.0.` |
+
+Before, each target had its own line, and the two lines looked the same
+except for the path. With `--json`, each target stays one item of
+`targets` with its path (below).
 
 A `refused` or `failed` target prints one error line to standard error
 (the codes `skill-foreign`, `skill-not-file` and `skill-write-failed` of
@@ -355,10 +370,11 @@ older than `0.1.0-alpha.8`, and `0.1.0-alpha.10` is newer than
 ## What it prints
 
 One line to standard error for all the targets that it wrote, with the
-paths in the order of the targets (`10a`, a note):
+places in the order of the targets (`10a`, a note), as `ikarita skill`
+says them (D334):
 
-- `ikarita: installed the skill for agents at /home/dev/.claude/skills/ikarita/SKILL.md and /home/dev/.agents/skills/ikarita/SKILL.md. Set IKARITA_NO_SKILL=1 to stop this.`
-- `ikarita: updated the skill for agents from ikarita 0.1.0-alpha.7 to 0.1.0-alpha.8 at /home/dev/.claude/skills/ikarita/SKILL.md.`
+- `ikarita: installed the skill for Claude Code (/home/dev/.claude/skills/ikarita) and for other agents (/home/dev/.agents/skills/ikarita). Set IKARITA_NO_SKILL=1 to stop this.`
+- `ikarita: updated the skill for Claude Code (/home/dev/.claude/skills/ikarita) from ikarita 0.1.0-alpha.7 to 0.1.0-alpha.8.`
 
 With `--json`, each written target is one item of `setup` (10d), with the
 `action` `skill-installed` or `skill-updated` and the absolute path in
@@ -415,6 +431,7 @@ tests of the skill".
 | D121 | What the skill is; The text (The map folder); The header |
 | D188, D189 | What the skill is; The text (The map folder); The header |
 | D149 | Where ikarita skill installs it; The text (Write a missing description: `doc.go` and `go build .`) |
+| D334 | What it prints (of `ikarita skill` and of the skill at `map`) |
 
 # Related
 
