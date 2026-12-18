@@ -21,6 +21,7 @@ Not on the map: 1 configuration file.
 
 ## Entry points and pages
 
+- Page `/legal.html` · [`vite/public/legal.html`](../../../vite/public/legal.html)
 - Page `app/index.html` · [`vite/app/index.html`](../../../vite/app/index.html)
 
 ## Uses

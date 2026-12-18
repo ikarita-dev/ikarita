@@ -20,7 +20,7 @@ No description in the code.
 
 ## Entry points and pages
 
-None.
+- Page `/terms.html` · [`nuxt/public/terms.html`](../../../nuxt/public/terms.html)
 
 ## Uses
 

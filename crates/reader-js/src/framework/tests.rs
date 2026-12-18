@@ -4,7 +4,7 @@ use std::collections::{BTreeSet, HashMap};
 
 use ikarita_model::Listed;
 
-use super::framework;
+use super::{framework, page_label};
 use crate::child::Read;
 use crate::parse::JsParser;
 
@@ -148,5 +148,44 @@ fn another_app_gives_nothing() {
         .0
         .len(),
         0
+    );
+}
+
+/// 22c, "A static file" (D333): a page in the static folder of its
+/// framework has the path that the website serves; another page keeps its
+/// path from the App folder.
+#[test]
+fn a_static_page_has_the_path_that_the_website_serves() {
+    for word in [
+        "Next.js app",
+        "Astro website",
+        "Nuxt app",
+        "React Router app",
+        "Vite website",
+    ] {
+        assert_eq!(
+            page_label(word, "public/help/forms/contact.html"),
+            "/help/forms/contact.html"
+        );
+        assert_eq!(page_label(word, "static/faq.html"), "static/faq.html");
+    }
+    assert_eq!(
+        page_label("SvelteKit app", "static/help/faq.html"),
+        "/help/faq.html"
+    );
+    assert_eq!(
+        page_label("SvelteKit app", "public/faq.html"),
+        "public/faq.html"
+    );
+    // A file in a folder whose name only starts with the name.
+    assert_eq!(
+        page_label("Next.js app", "publications/a.html"),
+        "publications/a.html"
+    );
+    // Another word, or a page outside the folder.
+    assert_eq!(page_label("website", "public/a.html"), "public/a.html");
+    assert_eq!(
+        page_label("Vite website", "app/index.html"),
+        "app/index.html"
     );
 }

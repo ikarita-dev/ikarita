@@ -30,7 +30,16 @@
         "react"
       ],
       "entryPoints": [],
-      "pages": [],
+      "pages": [
+        {
+          "label": "/help/forms/contact.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "public/help/forms/contact.html",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "package.json",
         "line": null
@@ -38,6 +47,7 @@
       "span": null,
       "files": [
         "package.json",
+        "public/help/forms/contact.html",
         "vercel.json"
       ]
     },

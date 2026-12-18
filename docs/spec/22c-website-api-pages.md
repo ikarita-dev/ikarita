@@ -4,7 +4,7 @@ title: "ikarita spec — the line from a website to its API, and the pages and r
 description: "How 0.1.0-alpha.8 draws a dashed line from a file of a website that calls a path of its own site (fetch('/api/…')) to the part that serves that path, exactly when the line is drawn and when it is not; and how the TypeScript and JavaScript reader lists the pages and the route handlers of Next.js (app router and pages router), Astro and SvelteKit from their file names, with the route path as label, so that a Vercel cron also reaches its route file. The third of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T09:06:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:12:48+09:00" }
 ---
 
 This file is the third of four files on `0.1.0-alpha.8`. It has two
@@ -88,6 +88,30 @@ pattern is one App: its kept files and the list of its files.
 - **The HTML pages of an Astro website:** a file under `src/pages/` gets
   only its `astro-page` item, not the `html-page` item of 19b.
 
+## A static file
+
+**From `0.1.0-alpha.8`** (D333): a framework serves each file of its
+static folder at `/`, so the label of an HTML page (`html-page`, 19b) in
+that folder is the path that the website serves: the path in the folder,
+with `/` before it, without the name of the folder. The place stays the
+path of the file.
+
+| App word | Static folder | File | Label |
+| --- | --- | --- | --- |
+| `Next.js app` | `public/` | `public/help/forms/contact.html` | `/help/forms/contact.html` |
+| `Astro website` | `public/` | `public/guide/start.html` | `/guide/start.html` |
+| `SvelteKit app` | `static/` | `static/help/faq.html` | `/help/faq.html` |
+| `Nuxt app`, `React Router app`, `Vite website` | `public/` | `public/terms.html` | `/terms.html` |
+
+- The static folder is in the App folder. Another HTML page keeps the
+  path from the App folder (19b): `index.html`, `app/index.html`.
+- The reader does not read a configuration that changes the folder
+  (`publicDir` of Vite, `kit.files.assets` of SvelteKit): then the label
+  is the path from the App folder. The other App words (`website`,
+  `Angular app`, `Electron app`) have no static folder.
+- Before, the label was `public/help/forms/contact.html`: a path that
+  the website does not serve.
+
 ## The methods of a route
 
 The `rest` patterns read the exports of the file, at its top:
@@ -123,6 +147,7 @@ From the example `js-pattern-next` of ticket 26:
 | `app/layout.tsx`, `app/sitemap.ts` | none |
 | `legacy/pages/index.tsx`, `legacy/pages/blog/[id].tsx`, `legacy/pages/_app.tsx` (a second Next.js App in `legacy/`) | `/`, `/blog/[id]`, none |
 | `legacy/pages/api/hello.ts` | `ANY /api/hello` |
+| `public/help/forms/contact.html` | page `/help/forms/contact.html` (`html-page`, D333) |
 
 ## How many items the card shows
 
@@ -257,6 +282,11 @@ pattern in `0.1.0-alpha.8` (D312).
   the route path; each special file; each form of export; a route file
   with no method (the entry); a left-out file; an App with both routers;
   `app/` and `src/app/`; an Astro HTML page with one item.
+- **A static file** (D333): an HTML page in `public/` of Next.js and
+  Astro, in `static/` of SvelteKit (the examples above), and in `public/`
+  of Nuxt, React Router and Vite (the example `js-words`); a unit test of
+  each App word, a folder whose name only starts with `public`, and a
+  page outside the folder.
 - **The fact**: a call in a website App and in another App; each request
   name; the path of a string, of a template with a query, of an open
   template; `//cdn…` (no fact); a name bound to a path (22a, the binding).
@@ -279,6 +309,7 @@ pattern in `0.1.0-alpha.8` (D312).
 | D313 | The route path |
 | D314 | How many items the card shows |
 | D315 | The line from a Vercel cron to its route |
+| D333 | A static file; Examples |
 
 # Related
 

@@ -26,6 +26,7 @@ Not on the map: 1 configuration file.
 - Page `/` · [folder `src/pages`](@root/src/pages.md) · [`src/pages/index.astro`](../../../src/pages/index.astro)
 - Page `/about` · [folder `src/pages`](@root/src/pages.md) · [`src/pages/about.html`](../../../src/pages/about.html)
 - Page `/blog/[slug]` · [folder `src/pages`](@root/src/pages.md) · [`src/pages/blog/[slug].md`](../../../src/pages/blog/%5Bslug%5D.md)
+- Page `/guide/start.html` · [`public/guide/start.html`](../../../public/guide/start.html)
 
 ## Uses
 

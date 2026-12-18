@@ -26,6 +26,7 @@ Not on the map: 2 configuration files.
 - REST `GET /api/items` · [TypeScript file `src/routes/api/items/+server.ts`](@root/src/routes/api/items/~2bserver~2ets.md) · [`src/routes/api/items/+server.ts:1`](../../../src/routes/api/items/+server.ts#L1)
 - REST `POST /api/items` · [TypeScript file `src/routes/api/items/+server.ts`](@root/src/routes/api/items/~2bserver~2ets.md) · [`src/routes/api/items/+server.ts:5`](../../../src/routes/api/items/+server.ts#L5)
 - Page `/` · [folder `src/routes`](@root/src/routes.md) · [`src/routes/+page.svelte`](../../../src/routes/+page.svelte)
+- Page `/help/faq.html` · [`static/help/faq.html`](../../../static/help/faq.html)
 - Page `/items/[id=int]` · [folder `src/routes`](@root/src/routes.md) · [`src/routes/items/[id=int]/+page.svelte`](../../../src/routes/items/%5Bid%3Dint%5D/+page.svelte)
 - Page `/settings` · [folder `src/routes`](@root/src/routes.md) · [`src/routes/(app)/settings/+page.svelte`](../../../src/routes/%28app%29/settings/+page.svelte)
 

@@ -219,14 +219,24 @@
         "vue"
       ],
       "entryPoints": [],
-      "pages": [],
+      "pages": [
+        {
+          "label": "/terms.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "nuxt/public/terms.html",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "nuxt/package.json",
         "line": null
       },
       "span": null,
       "files": [
-        "nuxt/package.json"
+        "nuxt/package.json",
+        "nuxt/public/terms.html"
       ]
     },
     {
@@ -273,14 +283,24 @@
         "preact"
       ],
       "entryPoints": [],
-      "pages": [],
+      "pages": [
+        {
+          "label": "/offline.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "react-router/public/offline.html",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "react-router/package.json",
         "line": null
       },
       "span": null,
       "files": [
-        "react-router/package.json"
+        "react-router/package.json",
+        "react-router/public/offline.html"
       ]
     },
     {
@@ -395,6 +415,14 @@
       "entryPoints": [],
       "pages": [
         {
+          "label": "/legal.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "vite/public/legal.html",
+            "line": null
+          }
+        },
+        {
           "label": "app/index.html",
           "pattern": "html-page",
           "place": {
@@ -411,6 +439,7 @@
       "files": [
         "vite/app/index.html",
         "vite/package.json",
+        "vite/public/legal.html",
         "vite/vite.config.ts"
       ]
     },

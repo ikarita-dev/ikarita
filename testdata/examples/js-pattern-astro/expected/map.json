@@ -29,7 +29,16 @@
         "astro"
       ],
       "entryPoints": [],
-      "pages": [],
+      "pages": [
+        {
+          "label": "/guide/start.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "public/guide/start.html",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "package.json",
         "line": null
@@ -37,7 +46,8 @@
       "span": null,
       "files": [
         "astro.config.mjs",
-        "package.json"
+        "package.json",
+        "public/guide/start.html"
       ]
     },
     {

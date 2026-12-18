@@ -182,7 +182,8 @@ pub(crate) fn parts(
         }
         let astro_pages = (word == "Astro website").then(|| in_folder(&app.folder, "src/pages"));
         // The pages: each HTML file of the App, on its deepest folder part;
-        // an HTML file of the pages of Astro is an item of `astro-page`.
+        // an HTML file of the pages of Astro is an item of `astro-page`; a
+        // file of the static folder has the path that the website serves.
         for page in repo.scripts.keys().filter(|path| is_html(path)) {
             if apps.owner(repo, page) != Owner::App(at) || !is_page_path(&app.folder, page) {
                 continue;
@@ -194,7 +195,7 @@ pub(crate) fn parts(
                 continue;
             }
             let item = Page {
-                label: relative(&app.folder, page),
+                label: crate::framework::page_label(word, &relative(&app.folder, page)),
                 pattern: "html-page".to_owned(),
                 place: Place::file(page),
             };

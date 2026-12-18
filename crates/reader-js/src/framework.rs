@@ -222,5 +222,29 @@ fn add(found: &mut Found, path: &str, kind: Kind, reads: &HashMap<String, Read>)
     }
 }
 
+/// The folder of the static files of a framework, which the website serves
+/// at `/` (22c, "A static file"; D333). A folder that a configuration
+/// changes (`publicDir` of Vite, `kit.files.assets` of SvelteKit) is not
+/// read.
+fn static_folder(word: &str) -> Option<&'static str> {
+    match word {
+        "Next.js app" | "Astro website" | "Nuxt app" | "React Router app" | "Vite website" => {
+            Some("public")
+        }
+        "SvelteKit app" => Some("static"),
+        _ => None,
+    }
+}
+
+/// The label of an HTML page from its path in the App folder: in the
+/// static folder of the framework, the path that the website serves, with
+/// `/` before it (`public/help/a.html` gives `/help/a.html`); else the
+/// path from the App folder (19b).
+pub(crate) fn page_label(word: &str, relative: &str) -> String {
+    static_folder(word)
+        .and_then(|folder| relative.strip_prefix(folder)?.strip_prefix('/'))
+        .map_or_else(|| relative.to_owned(), |served| format!("/{served}"))
+}
+
 #[cfg(test)]
 mod tests;

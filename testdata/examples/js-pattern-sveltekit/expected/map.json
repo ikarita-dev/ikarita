@@ -30,7 +30,16 @@
         "vite"
       ],
       "entryPoints": [],
-      "pages": [],
+      "pages": [
+        {
+          "label": "/help/faq.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "static/help/faq.html",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "package.json",
         "line": null
@@ -38,6 +47,7 @@
       "span": null,
       "files": [
         "package.json",
+        "static/help/faq.html",
         "svelte.config.js",
         "vite.config.ts"
       ]

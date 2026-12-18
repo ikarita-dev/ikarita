@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: the parts inside 
 description: "How the TypeScript and JavaScript reader makes the folder and file parts of an App, what it leaves out (tests, stories, configuration, scripts, build output, one-time helpers), and where a description comes from."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:12:56+09:00" }
 ---
 
 This file is the second of five files on the TypeScript and JavaScript
@@ -47,7 +47,9 @@ Example: `web/src/pages/Home.tsx` in the App `js-app:web` gives
   ([The content of a part](/spec/02b-part-content.md)). They are no boxes.
 - **An HTML file is a page** of the deepest folder or App that contains it
   (D205), with the label = its path from the App folder and the pattern
-  `html-page`. The files that the next section leaves out, and the files
+  `html-page`. From `0.1.0-alpha.8`, a file in the static folder of a
+  framework has the path that the website serves (`/help/a.html`, D333,
+  [22c](/spec/22c-website-api-pages.md), "A static file"). The files that the next section leaves out, and the files
   in `docs`, `template`, `templates` and `views`, are no pages (D238: a
   document of the project is no page of the App, as `docs/` is no website
   in 19a).

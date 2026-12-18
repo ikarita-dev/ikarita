@@ -28,6 +28,7 @@ The `description` in `package.json`: The shop on Next.js.
 - Page `/blog/[slug]` · [TypeScript file `app/blog/[slug]/page.tsx`](@root/app/blog/~5bslug~5d/page~2etsx.md) · [`app/blog/[slug]/page.tsx`](../../../app/blog/%5Bslug%5D/page.tsx)
 - Page `/cart` · [TypeScript file `app/(shop)/cart/page.tsx`](@root/app/~28shop~29/cart/page~2etsx.md) · [`app/(shop)/cart/page.tsx`](../../../app/%28shop%29/cart/page.tsx)
 - Page `/docs/[[...path]]` · [folder `app`](@root/app.md) · [`app/docs/[[...path]]/page.mdx`](../../../app/docs/%5B%5B...path%5D%5D/page.mdx)
+- Page `/help/forms/contact.html` · [`public/help/forms/contact.html`](../../../public/help/forms/contact.html)
 
 ## Uses
 
