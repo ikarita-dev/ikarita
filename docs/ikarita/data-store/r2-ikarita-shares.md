@@ -12,6 +12,12 @@ x-ikarita-format: "1"
 - Kind: R2 bucket
 - Code: [`share-service/wrangler.toml:23`](../../../share-service/wrangler.toml#L23)
 
+## Used for
+
+`ikarita-share-service ›`
+
+- [module `ikarita-share-service::cloudflare`](../crate/ikarita-share-service/cloudflare.md): The real platform: the bindings of `wrangler.toml` in the Workers runtime (14b, "The parts of the service"), and the request and the answer of the runtime. Binding `SHARES`.
+
 ## What it does
 
 - Binding: `SHARES`
@@ -23,7 +29,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 
