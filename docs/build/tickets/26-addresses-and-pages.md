@@ -120,7 +120,25 @@ Each answer was decided by the lead while the owner slept; the owner has not con
 
 ## Result
 
-Not built yet.
+Slices 1 to 8 are built on `feat/alpha-8`; slice 9 moved to
+`0.1.0-alpha.9` (D329). The owner's answers of 2026-12-18 added `Used for`
+(D322), the variables by prefix (D323), the new lines of `Not known from
+the code` (D324), the fold (D325), the fit when the card opens (D326) and
+the skill at `map` (D327, D328).
+
+The measures, release build, on a computer with Apple silicon:
+
+| Measure | Goal | Result |
+| --- | --- | --- |
+| `ikarita map --dry-run` of 1 000 JavaScript files of 5 KB, each with a constant address, a `fetch` of it, a `fetch` of a path and an import | at most 1 s | 0.21 to 0.23 s (1 010 parts: the files, the App, 7 web addresses) |
+| The first picture of `example-fleet` (`speed.spec.js`, Chromium) | less than 300 ms | 18.7 ms |
+| The style and the script | at most 180 000 bytes | 179 256 bytes (alpha.7: 174 466) |
+| The page of `example-fleet` with `example-fleet-before` | at most 465 000 bytes (D330) | 462 852 bytes |
+
+The Rust and Go repositories of ticket 22 are not in this repository, so
+the build did not measure them again; the readers add one test of the
+first bytes of each string to a walk that they already make (22d, "The
+speed").
 
 ## Related
 
