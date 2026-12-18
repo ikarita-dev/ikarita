@@ -7,6 +7,7 @@
 mod askama;
 pub(crate) mod axum;
 pub(crate) mod clap;
+pub(crate) mod handler;
 mod owner;
 mod rmcp;
 mod strip;
@@ -15,17 +16,20 @@ mod syntax;
 mod tauri;
 mod unit;
 mod worker;
+pub(crate) mod worker_router;
 
 use std::collections::HashSet;
 
 use ikarita_model::{Budget, Gives, Listed, NotLookedFor, PartFact, PatternFound, Place};
 
+use crate::code::CodePath;
 use crate::crates::Crate;
 use crate::parts::CrateCode;
 use crate::source::Sources;
 
+pub(crate) use handler::{RouteHandler, move_routes};
 pub(crate) use strip::without_tests;
-pub(crate) use summary::{Step, Summary, replay};
+pub(crate) use summary::{Handlers, Step, Summary, replay};
 pub(crate) use unit::{Origin, RustUnit, UnitFile};
 
 /// One pattern of the Rust reader (03c).
@@ -50,6 +54,16 @@ pub(crate) trait RustPattern: Sync {
     ) -> PatternFound {
         replay(summaries, budget)
     }
+    /// As `found`, with the handler path of each item that has one (the
+    /// index of the item and the path), for the owner by handler (D365).
+    fn found_with_handlers(
+        &self,
+        unit: &RustUnit,
+        summaries: Vec<Summary>,
+        budget: &mut Budget,
+    ) -> (PatternFound, Handlers) {
+        (self.found(unit, summaries, budget), Vec::new())
+    }
     /// The items and the entries of one crate, with this pattern alone,
     /// for the tests.
     #[cfg(test)]
@@ -58,13 +72,21 @@ pub(crate) trait RustPattern: Sync {
         unit.each(|file| summaries.push(self.summary(file.path, file.syntax)));
         self.found(unit, summaries, budget)
     }
+    /// As `find`, with the handler paths, for the tests.
+    #[cfg(test)]
+    fn find_with_handlers(&self, unit: &RustUnit, budget: &mut Budget) -> (PatternFound, Handlers) {
+        let mut summaries = Vec::new();
+        unit.each(|file| summaries.push(self.summary(file.path, file.syntax)));
+        self.found_with_handlers(unit, summaries, budget)
+    }
 }
 
 /// The patterns of the Rust reader, in the order of 04d. A new pattern
 /// adds one line here (03c).
-pub(crate) const PATTERNS: [&dyn RustPattern; 6] = [
+pub(crate) const PATTERNS: [&dyn RustPattern; 7] = [
     &axum::AxumRoute,
     &worker::WorkerEvent,
+    &worker_router::WorkerRouter,
     &rmcp::RmcpTool,
     &clap::ClapCommand,
     &tauri::TauriCommand,
@@ -84,58 +106,87 @@ pub(crate) fn used(item: &Crate) -> Vec<&'static dyn RustPattern> {
 
 /// Runs each pattern of the crate's libraries on the crate, and adds each
 /// item to its owner among `parts`: the parts of this crate, the crate
-/// part first. Gives the entries of the cases that a pattern cannot read.
+/// part first. Gives the entries of the cases that a pattern cannot read,
+/// and the entry points whose handler is a path.
 pub(crate) fn apply(
     item: &Crate,
     code: &CrateCode,
     sources: &mut Sources,
     parts: &mut [PartFact],
-) -> Vec<NotLookedFor> {
+) -> (Vec<NotLookedFor>, Vec<RouteHandler>) {
     let used = used(item);
     if used.is_empty() {
-        return Vec::new();
+        return (Vec::new(), Vec::new());
     }
     let owners = owner::Owners::new(parts);
     let mut unit = unit(item, code, sources, &owners, parts);
     let mut entries = Vec::new();
-    let mut listed: Vec<(Place, Listed)> = Vec::new();
+    let mut listed: Vec<(Place, Listed, Option<CodePath>)> = Vec::new();
     let unit_place = Place::file(parts.first().map_or("", |part| part.code.path.as_str()));
-    for (pattern, (found, budget)) in used.iter().zip(search_all(&mut unit, &used)) {
+    for (pattern, (found, budget, handlers)) in
+        used.iter().zip(search_all_with_handlers(&mut unit, &used))
+    {
         entries.extend(found.entries);
         entries.extend(budget.entry(pattern.id(), unit_place.clone()));
-        listed.extend(found.items.into_iter().map(|item| {
+        let mut handlers = handlers.into_iter().peekable();
+        for (at, item) in found.items.into_iter().enumerate() {
+            let handler = handlers
+                .next_if(|(index, _)| *index == at)
+                .map(|(_, path)| path);
             let place = item.place.clone();
-            (place, pattern.gives().listed(pattern.id(), item))
-        }));
+            listed.push((place, pattern.gives().listed(pattern.id(), item), handler));
+        }
     }
-    let places: Vec<Place> = listed.iter().map(|(place, _)| place.clone()).collect();
+    let places: Vec<Place> = listed.iter().map(|(place, _, _)| place.clone()).collect();
     let at = owners.owners(&places);
-    for ((_, listed), at) in listed.into_iter().zip(at) {
+    let mut routes = Vec::new();
+    for ((_, listed, handler), at) in listed.into_iter().zip(at) {
         let Some(part) = parts.get_mut(at) else {
             continue;
         };
         match listed {
-            Listed::Entry(entry) => part.entry_points.push(entry),
+            Listed::Entry(entry) => {
+                if let Some(path) = handler {
+                    routes.push(RouteHandler {
+                        owner: part.name.clone(),
+                        entry: entry.clone(),
+                        path,
+                    });
+                }
+                part.entry_points.push(entry);
+            }
             Listed::Page(page) => part.pages.push(page),
         }
     }
-    entries
+    (entries, routes)
 }
 
 /// Runs the patterns on the unit: each pattern finds its items from the
 /// summaries of the files (04b, "The memory of the reader"). A file
 /// without summaries is parsed one more time, for all the patterns.
+#[cfg(test)]
 pub(crate) fn search_all(
     unit: &mut RustUnit,
     used: &[&dyn RustPattern],
 ) -> Vec<(PatternFound, Budget)> {
+    search_all_with_handlers(unit, used)
+        .into_iter()
+        .map(|(found, budget, _)| (found, budget))
+        .collect()
+}
+
+/// As `search_all`, with the handler path of each item that has one.
+fn search_all_with_handlers(
+    unit: &mut RustUnit,
+    used: &[&dyn RustPattern],
+) -> Vec<(PatternFound, Budget, Handlers)> {
     let lists = unit.summaries(used);
     used.iter()
         .zip(lists)
         .map(|(pattern, summaries)| {
             let mut budget = Budget::default();
-            let found = pattern.found(unit, summaries, &mut budget);
-            (found, budget)
+            let (found, handlers) = pattern.found_with_handlers(unit, summaries, &mut budget);
+            (found, budget, handlers)
         })
         .collect()
 }

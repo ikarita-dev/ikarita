@@ -80,22 +80,10 @@ pub(crate) fn binding_call(call: &ExprMethodCall) -> Option<BindingCall> {
             _ => (BindingName::Other, method_line),
         },
         Expr::Path(path) if path.qself.is_none() => {
-            let leading = path.path.leading_colon.as_ref();
-            let start = match (leading, path.path.segments.first()) {
-                (Some(colon), _) => line(colon.spans[0].start().line),
-                (None, Some(segment)) => line(segment.ident.span().start().line),
-                (None, None) => method_line,
-            };
-            let code_path = CodePath {
-                leading_colon: leading.is_some(),
-                segments: path
-                    .path
-                    .segments
-                    .iter()
-                    .map(|segment| unraw(&segment.ident.to_string()))
-                    .collect(),
-                line: first.unwrap_or(start),
-            };
+            let mut code_path = path_of(&path.path);
+            if let Some(first) = first {
+                code_path.line = first;
+            }
             (BindingName::Path(code_path), method_line)
         }
         _ => (BindingName::Other, method_line),
@@ -105,6 +93,24 @@ pub(crate) fn binding_call(call: &ExprMethodCall) -> Option<BindingCall> {
         name,
         line: at,
     })
+}
+
+/// The path as the text writes it, with the line of its first token.
+pub(crate) fn path_of(path: &syn::Path) -> CodePath {
+    let line = match (&path.leading_colon, path.segments.first()) {
+        (Some(colon), _) => line(colon.spans[0].start().line),
+        (None, Some(segment)) => line(segment.ident.span().start().line),
+        (None, None) => 0,
+    };
+    CodePath {
+        leading_colon: path.leading_colon.is_some(),
+        segments: path
+            .segments
+            .iter()
+            .map(|segment| unraw(&segment.ident.to_string()))
+            .collect(),
+        line,
+    }
 }
 
 /// The text of `const N: &str = "<text>";` or `static N: &str = …;`:

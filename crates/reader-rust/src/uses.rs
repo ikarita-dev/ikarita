@@ -18,6 +18,8 @@ use crate::packages::Extra;
 use crate::parts::CrateCode;
 use crate::walk::Scope;
 
+pub(crate) use handlers::handler_owners;
+
 /// The entry for a binding method whose argument is not a string literal
 /// or a string constant (04c, 04d, D363).
 pub(crate) const NOT_LITERAL: &str =
@@ -267,6 +269,7 @@ fn contains(
 mod binary_tests;
 mod constants;
 mod crate_names;
+mod handlers;
 
 #[cfg(test)]
 mod tests;

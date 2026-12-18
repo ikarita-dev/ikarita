@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:01:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:10:30+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -53,7 +53,8 @@ pattern of v0 has one (D106).
 | Example | What it proves |
 | --- | --- |
 | `rust-pattern-axum-route` | The pattern `axum-route`: routes, several methods, `.nest` with a literal router and with a function, a path that is not a string literal. |
-| `rust-pattern-worker-event` | The pattern `worker-event`: `#[event]` handlers, `worker::Router` routes, binding names as string literals and in a string constant. |
+| `rust-pattern-worker-event` | The pattern `worker-event`: `#[event]` handlers, binding names as string literals and in a string constant; its `worker::Router` routes (`worker-router`) stay on the crate (a local function and a closure). |
+| `rust-pattern-worker-router` | The pattern `worker-router` (D364, D365): routes with `_async` and `on_async`, a handler path to a module and through a `use` alias (the module owns the route), a closure and a local function (the crate owns it), a path in a constant (the entry), a router passed to a function (the fixed entry), and the dashed line from a website served by the Worker to the module of the handler. |
 | `rust-binary-uses-library` | A crate with a library and two binaries (D366, D367): `binary:src/main.rs` with lines to two modules of the library and to its own module `args`, no line for a path to the root of the library; `binary:src/bin/repair.rs` with no `//!`; the pages `binary-tool.md` and `binary-repair.md`. |
 | `rust-binding-constants` | Binding names in string constants (D363): a `const` and a `static` of the module, `&CONST`, a `use` alias, `super::`; the entry for two `cfg` texts, `concat!`, a local `let` and a re-export. |
 | `rust-pattern-rmcp-tool` | The pattern `rmcp-tool`: `#[tool]` with and with no `name`. |

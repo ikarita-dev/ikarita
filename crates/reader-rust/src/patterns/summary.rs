@@ -7,6 +7,7 @@
 use ikarita_model::{Budget, NotLookedFor, PatternFound, PatternItem};
 
 use super::clap::Item;
+use crate::code::CodePath;
 
 /// What a pattern takes from one file, in the order of the file.
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -26,6 +27,9 @@ pub(crate) enum Step {
     Item(PatternItem),
     /// An entry of a case that the pattern cannot read.
     Entry(NotLookedFor),
+    /// The path of the handler of the item before it (D365); it costs
+    /// nothing.
+    Handler(CodePath),
     /// The pattern stopped here with a budget of its own for the file. The
     /// budget of the crate is never larger, so it ends here too, or before.
     End,
@@ -44,11 +48,27 @@ impl Summary {
     }
 }
 
+/// The handler path of each item that has one: the index of the item,
+/// and the path (D365).
+pub(crate) type Handlers = Vec<(usize, CodePath)>;
+
 /// The items and the entries of a pattern from the steps of each file, in
 /// the order of the unit. It stops at the end of the budget, as the
 /// pattern stops on the trees.
 pub(crate) fn replay(summaries: Vec<Summary>, budget: &mut Budget) -> PatternFound {
+    replay_with_handlers(summaries, budget).0
+}
+
+/// As `replay`, with the handler path of each item that has one: the
+/// index of the item, and the path.
+pub(crate) fn replay_with_handlers(
+    summaries: Vec<Summary>,
+    budget: &mut Budget,
+) -> (PatternFound, Handlers) {
     let mut found = PatternFound::default();
+    let mut handlers = Vec::new();
+    // True when the last item step was taken: its handler is kept.
+    let mut last_taken = false;
     for summary in summaries {
         let Summary::Steps(steps) = summary else {
             continue;
@@ -61,7 +81,14 @@ pub(crate) fn replay(summaries: Vec<Summary>, budget: &mut Budget) -> PatternFou
                     if taken {
                         found.items.push(item);
                     }
+                    last_taken = taken;
                     taken
+                }
+                Step::Handler(path) => {
+                    if last_taken && let Some(at) = found.items.len().checked_sub(1) {
+                        handlers.push((at, path));
+                    }
+                    true
                 }
                 Step::Entry(entry) => {
                     found.entries.push(entry);
@@ -70,9 +97,9 @@ pub(crate) fn replay(summaries: Vec<Summary>, budget: &mut Budget) -> PatternFou
                 Step::End => budget.bytes(usize::MAX),
             };
             if !taken {
-                return found;
+                return (found, handlers);
             }
         }
     }
-    found
+    (found, handlers)
 }

@@ -24,11 +24,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - entry points of frameworks with no pattern
 - net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names
-- routes of worker::Router
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - which Rust code a cfg condition or a feature turns off
+- worker::Router routes that are not in one chain from Router::new
 
 ## Descriptions
 

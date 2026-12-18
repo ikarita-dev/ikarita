@@ -31,7 +31,7 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita-reader-rust::uses::handlers`](handlers.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/uses/handlers.rs:9`](../../../../../crates/reader-rust/src/uses/handlers.rs#L9)
 
 ## Neighbours
 
@@ -43,11 +43,13 @@ flowchart TB
   crate__ikarita_reader_rust__module_Uids["module module_ids"]:::outside
   crate__ikarita_reader_rust__parts["module parts"]:::outside
   crate__ikarita_reader_rust__uses__crate_Unames["module crate_names"]:::this
+  crate__ikarita_reader_rust__uses__handlers["module handlers"]
   crate__ikarita_reader_rust__uses__crate_Unames -.-> crate__ikarita_reader_rust__crates
   crate__ikarita_reader_rust__uses__crate_Unames -.-> crate__ikarita_reader_rust__dependencies
   crate__ikarita_reader_rust__uses__crate_Unames -.-> crate__ikarita_reader_rust__lookup
   crate__ikarita_reader_rust__uses__crate_Unames -.-> crate__ikarita_reader_rust__module_Uids
   crate__ikarita_reader_rust__uses__crate_Unames -.-> crate__ikarita_reader_rust__parts
+  crate__ikarita_reader_rust__uses__handlers -.-> crate__ikarita_reader_rust__uses__crate_Unames
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

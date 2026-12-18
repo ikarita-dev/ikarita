@@ -34,6 +34,7 @@ None.
 - [module `ikarita-reader-rust::patterns::rmcp`](rmcp.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/patterns/rmcp.rs:10`](../../../../../crates/reader-rust/src/patterns/rmcp.rs#L10)
 - [module `ikarita-reader-rust::patterns::tauri`](tauri.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/tauri.rs:10`](../../../../../crates/reader-rust/src/patterns/tauri.rs#L10)
 - [module `ikarita-reader-rust::patterns::worker`](worker.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/worker.rs:10`](../../../../../crates/reader-rust/src/patterns/worker.rs#L10)
+- [module `ikarita-reader-rust::patterns::worker_router`](worker_router.md) · approximate · `use` line · [`crates/reader-rust/src/patterns/worker_router.rs:15`](../../../../../crates/reader-rust/src/patterns/worker_router.rs#L15)
 
 Indirect: 2 more parts, through the parts above.
 

@@ -19,7 +19,10 @@ const CRATE_USES: [(&str, &str); 4] = [
         "axum",
         "Axum routes from .merge, .route_service, .nest_service and .fallback, and .nest prefixes across functions",
     ),
-    ("worker", "routes of worker::Router"),
+    (
+        "worker",
+        "worker::Router routes that are not in one chain from Router::new",
+    ),
     ("clap", "clap commands made with the builder API"),
     ("tauri", "whether a Tauri command is registered"),
 ];
@@ -62,6 +65,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         crate::code::OVER_PATHS,
         crate::patterns::axum::NOT_LITERAL,
         crate::patterns::axum::UNREADABLE,
+        crate::patterns::worker_router::NOT_LITERAL,
         crate::patterns::clap::walk::NOT_FOUND,
     ];
     CRATE_EXISTS

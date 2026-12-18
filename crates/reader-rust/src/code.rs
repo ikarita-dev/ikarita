@@ -24,7 +24,7 @@ mod env;
 mod expand;
 
 pub(crate) use address::ScopeAddresses;
-pub(crate) use binding::{BindingCall, BindingName};
+pub(crate) use binding::{BindingCall, BindingName, path_of};
 #[cfg(test)]
 pub(crate) use budget::PATHS;
 pub(crate) use budget::{OVER_PATHS, PathBudget};

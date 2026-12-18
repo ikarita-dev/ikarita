@@ -1059,10 +1059,6 @@
       "place": null
     },
     {
-      "text": "routes of worker::Router",
-      "place": null
-    },
-    {
       "text": "services that the code reaches by an address from configuration or a variable",
       "place": null
     },
@@ -1076,6 +1072,10 @@
     },
     {
       "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    },
+    {
+      "text": "worker::Router routes that are not in one chain from Router::new",
       "place": null
     }
   ],

@@ -27,7 +27,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 30 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 33 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
 
 ## Used by
 
@@ -47,7 +47,7 @@ flowchart TB
 
 ## Inside
 
-This part has 25 parts inside, 1 related part outside and 85 relations.
+This part has 25 parts inside, 1 related part outside and 86 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -61,8 +61,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-reader-rust::child`](ikarita-reader-rust/child.md) · The parse of the Rust reader in its parse child (04b, "The parse child"; 03e; D156, D163). · uses 4, used by 1
 - [module `ikarita-reader-rust::packages`](ikarita-reader-rust/packages.md) · The packages of the catalog that the crates declare and that their code uses, and the environment variables that the code reads (21a): the facts that the core joins with the catalog. · uses 4, used by 2
-- [module `ikarita-reader-rust::patterns`](ikarita-reader-rust/patterns.md) · The entry-point patterns of the Rust reader (03c, 04d): each pattern is one small unit with its own example (D79). · uses 6, used by 3
-- [module `ikarita-reader-rust::uses`](ikarita-reader-rust/uses.md) · The relations of the code (04c, "use lines and paths in Rust code" and "Binding names"): the crate names of each target, the alias table of each module, the resolution of each path, the binding names, and one fact for each from, to, fact and file, with the lowest line. · uses 9, used by 1
+- [module `ikarita-reader-rust::patterns`](ikarita-reader-rust/patterns.md) · The entry-point patterns of the Rust reader (03c, 04d): each pattern is one small unit with its own example (D79). · uses 6, used by 4
+- [module `ikarita-reader-rust::uses`](ikarita-reader-rust/uses.md) · The relations of the code (04c, "use lines and paths in Rust code" and "Binding names"): the crate names of each target, the alias table of each module, the resolution of each path, the binding names, and one fact for each from, to, fact and file, with the lowest line. · uses 10, used by 1
 
 ### Row 3
 

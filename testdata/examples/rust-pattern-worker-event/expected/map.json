@@ -30,6 +30,24 @@
       ],
       "entryPoints": [
         {
+          "interface": "rest",
+          "label": "GET /stock/:product",
+          "pattern": "worker-router",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 15
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /stock",
+          "pattern": "worker-router",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 16
+          }
+        },
+        {
           "interface": "worker",
           "label": "fetch",
           "pattern": "worker-event",
@@ -257,10 +275,6 @@
       "place": null
     },
     {
-      "text": "routes of worker::Router",
-      "place": null
-    },
-    {
       "text": "services that the code reaches by an address from configuration or a variable",
       "place": null
     },
@@ -274,6 +288,10 @@
     },
     {
       "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    },
+    {
+      "text": "worker::Router routes that are not in one chain from Router::new",
       "place": null
     }
   ],
