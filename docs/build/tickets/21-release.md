@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T18:06:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T19:46:42+09:00" }
 ---
 
 ## Question
@@ -152,10 +152,16 @@ have each file in their package.
 
 The release `0.1.0-alpha.9` (the size of the view, D335 to D339;
 descriptions are part of the work, D340 to D344; the line `Version:` of
-the legend, D345) is prepared, and nothing is published. It adds no
-crate: the list of `.github/release/publish-new-crates.sh` is empty, and
-the sparse index has each of the twelve crates (at `0.1.0-alpha.8`), so
-the job `crates` publishes the twelve with Trusted Publishing.
+the legend, D345) followed on 2026-12-18 (run 50273268014): each job
+passed, the twelve crates are on crates.io, and its GitHub Release has
+the same files. The first attempt stopped because the build for
+`aarch64-apple-darwin` was cancelled before any step ran (no runner);
+the second attempt of the failed jobs passed, and nothing was published
+before it. It added no crate: the list of
+`.github/release/publish-new-crates.sh` is empty, and the job `crates`
+published the twelve crates with Trusted Publishing. The tag is on
+575bcaac, where the workflow `ci` passed for the push of `development`
+(run 50267095498) and of `main` (run 50273261923).
 `cargo package --list -p ikarita-model` has the three files of the
 catalog; `ikarita-view` has each file of `files/`, with the new
 `files/js/lock.js` and `files/js/start.js`; `ikarita-share` has
