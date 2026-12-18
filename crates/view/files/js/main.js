@@ -54,8 +54,7 @@ function startMap(data) {
   let clicked = null;
 
   const levelOf = (open) => levels.get(open === null ? '' : open);
-  // The level of now of a removed part, and its highest removed ancestor,
-  // whose box is there (12f).
+  // The level of now of a removed part, and its highest removed ancestor, whose box is there (12f).
   function removedPlace(name) {
     let part = removed.get(name);
     while (removed.has(part.parent)) part = removed.get(part.parent);
@@ -164,8 +163,7 @@ function startMap(data) {
     if (hovered !== null) lightPart(svg, hovered, true);
   }
 
-  // The move that shows the selected box at the left of the small card
-  // (12b, "Showing a box").
+  // The move that shows the selected box left of the small card (12b, "Showing a box").
   function showSelectedBox() {
     const box = state.sel === null || card.isLarge() ? null : boxesOf(svg, state.sel)[0];
     if (box) revealBox(stage, box, camera, card.room());
@@ -261,7 +259,9 @@ function startMap(data) {
     svg.addEventListener(type, light(on));
   }
   followDrag(svg, camera, () => select(null));
-  document.addEventListener('keydown', (event) => event.key === 'Escape' && !event.defaultPrevented && escape());
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !event.defaultPrevented) escape();
+  });
   byId('home').addEventListener('click', (event) => {
     event.preventDefault();
     go({ view: 'structure', open: data.homeOpen, sel: null });
@@ -269,9 +269,10 @@ function startMap(data) {
   byId('smaller').addEventListener('click', () => camera.scaleAtCentre(0.8));
   byId('larger').addEventListener('click', () => camera.scaleAtCentre(1.25));
   byId('fit').addEventListener('click', fit);
-  // A new size of the window fits again while the picture is at its
-  // automatic fit; else the scale and the place stay (D171).
-  window.addEventListener('resize', () => (camera.isAutomatic() || pendingFit) && fit());
+  // A new window size fits again at the automatic fit; else the scale and the place stay (D171).
+  window.addEventListener('resize', () => {
+    if (camera.isAutomatic() || pendingFit) fit();
+  });
   new ResizeObserver(() => camera.follow()).observe(stage);
   window.addEventListener('popstate', () => readAddress(false));
   window.addEventListener('hashchange', () => readAddress(false));
@@ -289,8 +290,7 @@ function startMap(data) {
 }
 
 startGround();
-// The view of the share service has no data block (16a): it is a shared
-// page (14e).
+// The view of the share service has no data block (16a): a shared page (14e).
 if (document.getElementById('{{NAME}}-data') === null) startShared();
 else {
   const data = readData();

@@ -254,15 +254,22 @@ fn the_words_of_a_mark_are_inside_the_box() {
     assert!(!read("css/boxes.css").contains("margin: 13px"));
 }
 
-/// 12b, "The fit" (D171): the picture fits again when the window changes
-/// its size while it is at its automatic fit, never only because the
-/// stage changes (the note shows or goes away); then the camera keeps its
-/// scale and the place of the picture.
+/// 12b, "The fit" (D171, D326): the picture fits again when the window
+/// changes its size, or the card opens or closes, while it is at its
+/// automatic fit, never only because the stage changes (the note shows or
+/// goes away); then the camera keeps its scale and the place of the
+/// picture.
 #[test]
 fn only_a_new_size_of_the_window_fits_the_picture_again() {
     let main = read("js/main.js");
     assert!(main.contains("window.addEventListener('resize', () => {\n    if (camera.isAutomatic() || pendingFit) fit();"));
-    assert!(main.contains("if (level || (view && camera.isAutomatic())) fit();"));
+    // D326: a card that opens or closes at the automatic fit fits again.
+    assert!(
+        main.contains(
+            "if (level || (view && camera.isAutomatic()) || camera.roomChanged()) fit();"
+        )
+    );
+    assert!(read("js/camera.js").contains("roomChanged: () => automatic && fitRoom !== room(),"));
     assert!(main.contains("new ResizeObserver(() => camera.follow()).observe(stage);"));
     assert!(!main.contains("ResizeObserver(() => camera.fit())"));
     let camera = read("js/camera.js");
