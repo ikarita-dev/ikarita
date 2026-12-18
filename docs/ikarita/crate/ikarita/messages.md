@@ -52,7 +52,7 @@ Indirect: 2 more parts, through the parts above.
 - [module `ikarita::skill`](skill.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/skill.rs:16`](../../../../src/skill.rs#L16)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

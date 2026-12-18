@@ -40,7 +40,7 @@ Indirect: 31 more parts, through the parts above.
 - [module `ikarita::setup`](setup.md) · approximate · `use` line · [`src/setup.rs:31`](../../../../src/setup.rs#L31)
 - [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/sharing/record.rs:20`](../../../../src/sharing/record.rs#L20)
 
-Indirect: 10 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Neighbours
 

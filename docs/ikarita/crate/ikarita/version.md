@@ -34,7 +34,7 @@ None.
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/messages.rs:13`](../../../../src/messages.rs#L13)
 - [module `ikarita::skill`](skill.md) · approximate · 1 relation of a part inside · [`src/skill/at_map.rs:18`](../../../../src/skill/at_map.rs#L18)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Neighbours
 

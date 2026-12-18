@@ -35,7 +35,6 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [binary `src/main.rs`](binary-ikarita.md) · approximate · path in the code · [`src/main.rs:14`](../../../../src/main.rs#L14)
 - [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:110`](../../../../src/commands.rs#L110)
 
 Indirect: 12 more parts, through the parts above.
@@ -44,13 +43,11 @@ Indirect: 12 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
-  crate__ikarita__binary_ikarita["binary ikarita"]
   crate__ikarita_exec("crate ikarita-exec · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__commands["module commands"]
   crate__ikarita__parse_Uchild["module parse_child"]:::this
   crate__ikarita__readers["module readers"]
-  crate__ikarita__binary_ikarita -.-> crate__ikarita__parse_Uchild
   crate__ikarita__commands -.-> crate__ikarita__parse_Uchild
   crate__ikarita__parse_Uchild -.-> crate__ikarita_exec
   crate__ikarita__parse_Uchild -.-> crate__ikarita_model

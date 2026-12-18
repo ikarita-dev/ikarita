@@ -44,7 +44,7 @@ Indirect: 31 more parts, through the parts above.
 - [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:12`](../../../../src/serve/routes.rs#L12)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · path in the code · [`src/snapshot.rs:137`](../../../../src/snapshot.rs#L137)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Neighbours
 

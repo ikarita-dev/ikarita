@@ -38,7 +38,7 @@ Indirect: 5 more parts, through the parts above.
 - [module `ikarita::hook`](hook.md) · approximate · 5 relations of parts inside · [`src/hook/agents.rs:14`](../../../../src/hook/agents.rs#L14)
 - [module `ikarita::setup`](setup.md) · approximate · `use` line, and 4 relations of parts inside · [`src/setup.rs:30`](../../../../src/setup.rs#L30)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 

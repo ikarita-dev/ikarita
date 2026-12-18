@@ -50,7 +50,7 @@ Indirect: 28 more parts, through the parts above.
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:20`](../../../../src/hook/events.rs#L20)
 - [module `ikarita::proposed`](proposed.md) · approximate · `use` line · [`src/proposed.rs:14`](../../../../src/proposed.rs#L14)
 
-Indirect: 10 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Neighbours
 

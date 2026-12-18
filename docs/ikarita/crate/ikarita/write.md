@@ -44,7 +44,7 @@ Indirect: 4 more parts, through the parts above.
 - [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/sharing/record.rs:21`](../../../../src/sharing/record.rs#L21)
 - [module `ikarita::skill`](skill.md) · approximate · 1 relation of a part inside · [`src/skill/install.rs:12`](../../../../src/skill/install.rs#L12)
 
-Indirect: 10 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Neighbours
 

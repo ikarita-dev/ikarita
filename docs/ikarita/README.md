@@ -32,6 +32,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`share-service/wrangler.toml:28`](../../share-service/wrangler.toml#L28)
   - [`share-service/wrangler.toml:78`](../../share-service/wrangler.toml#L78)
 - outside services and databases that no package of the catalog names
+- routes of worker::Router
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
@@ -39,11 +40,10 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`share-service/wrangler.toml:60`](../../share-service/wrangler.toml#L60)
   - [`share-service/wrangler.toml:69`](../../share-service/wrangler.toml#L69)
 - which Rust code a cfg condition or a feature turns off
-- worker::Router routes that are not in one chain from Router::new
 
 ## Descriptions
 
-0 of 387 parts have no description in the code.
+0 of 386 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 

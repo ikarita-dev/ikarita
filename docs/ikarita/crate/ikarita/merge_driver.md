@@ -38,7 +38,7 @@ Indirect: 2 more parts, through the parts above.
 
 - [module `ikarita::cli`](cli.md) · approximate · `use` line · [`src/cli.rs:20`](../../../../src/cli.rs#L20)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 

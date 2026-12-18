@@ -48,7 +48,7 @@ Indirect: 27 more parts, through the parts above.
 - [module `ikarita::settings`](settings.md) · approximate · 1 relation of a part inside · [`src/settings.rs:24`](../../../../src/settings.rs#L24)
 - [module `ikarita::skill`](skill.md) · approximate · 1 relation of a part inside · [`src/skill/at_map.rs:17`](../../../../src/skill/at_map.rs#L17)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Neighbours
 

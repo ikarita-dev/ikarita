@@ -31,7 +31,7 @@ None.
 ## Uses
 
 - [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 23 relations of parts inside · [`Cargo.toml:59`](../../../Cargo.toml#L59)
-- [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 8 relations of parts inside · [`Cargo.toml:60`](../../../Cargo.toml#L60)
+- [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 7 relations of parts inside · [`Cargo.toml:60`](../../../Cargo.toml#L60)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 18 relations of parts inside · [`Cargo.toml:61`](../../../Cargo.toml#L61)
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 71 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:56`](../../../Cargo.toml#L56)
@@ -53,7 +53,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 31 parts inside, 8 related parts outside and 170 relations.
+This part has 30 parts inside, 8 related parts outside and 167 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -61,53 +61,49 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [binary `src/main.rs`](ikarita/binary-ikarita.md) · The binary: it gives the run of the tool the values of the process. · uses 3, used by 0
+- [module `ikarita::agents`](ikarita/agents.md) · The block of the tool in `AGENTS.md` (D340): the rules for any agent, between two marker lines, which `map` and the hook keep current. · uses 5, used by 2
 
 ### Row 2
 
-- [module `ikarita::cli`](ikarita/cli.md) · The run of the tool (10a): the arguments, the help and the version, the command, its exit code, and the error on both streams. · uses 8, used by 2
-- [module `ikarita::hook`](ikarita/hook.md) · `<name> hook <event>` (10c, 11a): only for the hook scripts of the tool and the lines that a repository with its own folder of hooks adds (D121). · uses 16, used by 1
+- [module `ikarita::setup`](ikarita/setup.md) · The setup of freshness (11b, 11c): the hook scripts and their installation, the merge setting, the check of the hooks (D121), and the CI job file. · uses 10, used by 5
 
 ### Row 3
 
+- [module `ikarita::cli`](ikarita/cli.md) · The run of the tool (10a): the arguments, the help and the version, the command, its exit code, and the error on both streams. · uses 8, used by 1
 - [module `ikarita::commands`](ikarita/commands.md) · The commands `map` and `check` (10b), and what they share: the map of the working folder, the version rule of the README, and the shapes of their JSON results (10d). · uses 29, used by 4
-- [module `ikarita::proposed`](ikarita/proposed.md) · The proposed part of the template view (23a, "The proposed part"; D351): the view opens on one real file part with no description, so the person sees the preview on their own code at once. · uses 2, used by 1
-- [module `ikarita::serve`](ikarita/serve.md) · The local server of `open` and `template` in a terminal (23b; D347 to D350): only the standard library, `127.0.0.1` only, one request at a time on one thread, the page as one complete file. · uses 5, used by 1
 
 ### Row 4
 
 - [module `ikarita::descriptions`](ikarita/descriptions.md) · The rule of the descriptions (10b, 11a, D341 to D343): the parts that a change touches and that have no description in the code. · uses 9, used by 3
-- [module `ikarita::history`](ikarita/history.md) · The change view as a library (13a, 13b): what `open` and `share` read from the git history. · uses 8, used by 4
+- [module `ikarita::hook`](ikarita/hook.md) · `<name> hook <event>` (10c, 11a): only for the hook scripts of the tool and the lines that a repository with its own folder of hooks adds (D121). · uses 16, used by 1
+- [module `ikarita::proposed`](ikarita/proposed.md) · The proposed part of the template view (23a, "The proposed part"; D351): the view opens on one real file part with no description, so the person sees the preview on their own code at once. · uses 2, used by 1
+- [module `ikarita::serve`](ikarita/serve.md) · The local server of `open` and `template` in a terminal (23b; D347 to D350): only the standard library, `127.0.0.1` only, one request at a time on one thread, the page as one complete file. · uses 5, used by 1
 - [module `ikarita::sharing`](ikarita/sharing.md) · What `share` and `unshare` need besides the snapshot and the lock (14a, 14c): the address of the service and the argument of `unshare`, the requests to the service, the local record of the shares, and the delete token. · uses 7, used by 2
 
 ### Row 5
 
-- [module `ikarita::agents`](ikarita/agents.md) · The block of the tool in `AGENTS.md` (D340): the rules for any agent, between two marker lines, which `map` and the hook keep current. · uses 5, used by 2
-- [module `ikarita::settings`](ikarita/settings.md) · The settings file `<name>.toml` at the root of git (23a, D346): the first settings file of the tool. · uses 6, used by 5
+- [module `ikarita::history`](ikarita/history.md) · The change view as a library (13a, 13b): what `open` and `share` read from the git history. · uses 8, used by 4
+- [module `ikarita::skill`](ikarita/skill.md) · The skill (15): the text that tells an agent how to use the tool. · uses 6, used by 3
 - [module `ikarita::snapshot`](ikarita/snapshot.md) · The snapshot (14a, "The snapshot"): the one JSON document that the interactive page draws. · uses 8, used by 3
 
 ### Row 6
-
-- [module `ikarita::setup`](ikarita/setup.md) · The setup of freshness (11b, 11c): the hook scripts and their installation, the merge setting, the check of the hooks (D121), and the CI job file. · uses 10, used by 5
-- [module `ikarita::skill`](ikarita/skill.md) · The skill (15): the text that tells an agent how to use the tool. · uses 6, used by 3
-
-### Row 7
 
 - [module `ikarita::compare`](ikarita/compare.md) · The map files against the folder (09a, "The safety rule"; 10b): the action of each file for `map`, with the checks 1 and 2 of the safety rule, and the group of each file for `check`. · uses 3, used by 3
 - [module `ikarita::output`](ikarita/output.md) · Standard output and standard error (10a): the result on standard output, each error, warning and note on standard error with the prefix `<name>: `, colour only where it is allowed, and the items of `warnings` of the JSON result. · uses 4, used by 7
 - [module `ikarita::position`](ikarita/position.md) · The position text that `open` and `share` take (10a, "The position text"; 12f, "The text"): the strict check of its steps 1 to 4, and its canonical text, which becomes `start` of the snapshot (14a). · uses 2, used by 1
 - [module `ikarita::repository`](ikarita/repository.md) · The repository of a command (10a, "The repository"; 03a): git and its version, the root of the working folder, and the list of its files. · uses 4, used by 5
+- [module `ikarita::settings`](ikarita/settings.md) · The settings file `<name>.toml` at the root of git (23a, D346): the first settings file of the tool. · uses 6, used by 5
 - [module `ikarita::write`](ikarita/write.md) · The writing of the map folder (09a, the steps 3, 4 and 6 of the safety rule; 10a, "No partial map"): the new bytes of each map file go to a temporary file in the same folder first; when each of them is written, the tool renames them, deletes the old files, and removes the empty folders. · uses 7, used by 4
 
-### Row 8
+### Row 7
 
 - [module `ikarita::change_json`](ikarita/change_json.md) · The JSON form of the change data (07c, "The data of the change"): the names of the JSON keys of 07c, in the form of the map data (02c). · uses 3, used by 1
 - [module `ikarita::errors`](ikarita/errors.md) · The messages of the errors that stop the core (10d, "The errors of the readers" and `internal`; 10a, "Standard output and standard error"): the code, the line `<reason>. <repair>`, and the detail lines. · uses 4, used by 11
 - [module `ikarita::merge_driver`](ikarita/merge_driver.md) · `<name> merge-driver <base> <current> <other> <path>` (11d): the merge driver of the map folder, which git runs for each file of `docs/<name>/` that both branches changed. · uses 2, used by 1
 - [module `ikarita::messages`](ikarita/messages.md) · The messages of the commands `map` and `check` (10d): the common errors, the messages of map and check, and the usage errors. · uses 6, used by 15
-- [module `ikarita::parse_child`](ikarita/parse_child.md) · The parse child of the tool (03e, "The parse child"; D156, D163): the binary turns it on with the path of its own executable, and the runner of `cargo` and `go` then starts the tool again as a child for the parse of the files of a language. · uses 3, used by 2
+- [module `ikarita::parse_child`](ikarita/parse_child.md) · The parse child of the tool (03e, "The parse child"; D156, D163): the binary turns it on with the path of its own executable, and the runner of `cargo` and `go` then starts the tool again as a child for the parse of the files of a language. · uses 3, used by 1
 
-### Row 9
+### Row 8
 
 - [module `ikarita::folder`](ikarita/folder.md) · The files of the map folder `docs/<name>/` (09a, which files are files of the tool): each file of the tree in the folder is a file of the tool, a foreign file, or a temporary file that a run left. · uses 2, used by 6
 - [module `ikarita::levels_json`](ikarita/levels_json.md) · The JSON form of the levels (07b, "The lines of a level", "The data of a level for the views"): the names of the keys of 07b, in the form of the map data (02c). · uses 2, used by 1
@@ -116,6 +112,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::shown`](ikarita/shown.md) · The rule of the characters that cannot be printed (10a, "Standard output and standard error"): in a line of text, each control character and each other character that cannot be printed is its escape, so that a file name cannot add a line, move the cursor or change a colour. · uses 0, used by 4
 - [module `ikarita::snapshot_map`](ikarita/snapshot_map.md) · The map data in a snapshot (14a, "The map data in the snapshot"; D162): the map data of 02c, in its key order, without the keys that the page never reads: `kind`, `span` and `files` of a part, `place` and `lastLine` of a text of a description, and `pattern` of an entry point and of a page. · uses 1, used by 2
 
-### Row 10
+### Row 9
 
 - [module `ikarita::version`](ikarita/version.md) · The versions of a map (11c, "The versions"): `x-<name>-version` of the README, compared with the version of the tool by the rules of SemVer 2.0 (D157). · uses 1, used by 5

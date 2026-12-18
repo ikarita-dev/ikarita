@@ -36,7 +36,6 @@ Indirect: 29 more parts, through the parts above.
 
 ## Used by
 
-- [binary `src/main.rs`](binary-ikarita.md) · approximate · path in the code · [`src/main.rs:32`](../../../../src/main.rs#L32)
 - [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:294`](../../../../src/commands/map.rs#L294)
 
 Indirect: 11 more parts, through the parts above.
