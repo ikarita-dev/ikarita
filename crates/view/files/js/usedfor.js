@@ -11,8 +11,8 @@ function partsAbove(part, all) {
 
 // The word of the folded rows of a group (D325).
 function foldWord(rows) {
-  const all = (kind) => rows.every((row) => row.name.startsWith(kind));
-  return all('js-file:') ? 'files' : all('module:') ? 'modules' : 'parts';
+  const all = (end) => rows.every((row) => end.test(row.word));
+  return all(/ file$/) ? 'files' : all(/module$/) ? 'modules' : 'parts';
 }
 
 function usedForSection(part, world) {
