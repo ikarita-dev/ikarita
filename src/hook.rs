@@ -4,6 +4,7 @@
 //! merge commit or one cherry-pick or one revert (D120). It always exits
 //! 0, never stops a commit (D73), and prints at most one failure line.
 
+mod agents;
 mod events;
 mod folder;
 mod job;

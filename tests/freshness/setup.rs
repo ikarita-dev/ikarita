@@ -11,14 +11,14 @@ use crate::harness::{TestRepo, with_spec_version};
 
 /// The CI job file of 11c for ikarita 0.1.0, with the step of Go for the
 /// path when there is one.
-fn spec_job(go_mod: Option<&str>) -> String {
+pub fn spec_job(go_mod: Option<&str>) -> String {
     let go = go_mod.map_or_else(String::new, |path| {
         format!(
             "      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0\n        with:\n          go-version-file: \"{path}\"\n          cache: false\n"
         )
     });
     format!(
-        r#"# Written by ikarita. ikarita changes only the line IKARITA_VERSION. It checks that docs/ikarita/ is the map of the code.
+        r#"# Written by ikarita. When you did not change this file, ikarita writes it again at a new version; else it changes only the line IKARITA_VERSION. It checks that docs/ikarita/ is the map of the code and that each changed part has a description.
 name: ikarita
 on:
   push:
@@ -37,6 +37,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: ${{{{ github.event_name == 'pull_request' && 2 || 0 }}}}
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache
         with:
@@ -45,10 +46,27 @@ jobs:
       - name: Install ikarita
         if: steps.cache.outputs.cache-hit != 'true'
         run: cargo install ikarita --locked --version "$IKARITA_VERSION"
-{go}      - name: Check the map
+{go}      - name: Check the map and the descriptions
+        env:
+          IKARITA_BASE: ${{{{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}}}
+          IKARITA_DESCRIPTIONS: ${{{{ vars.IKARITA_DESCRIPTIONS }}}}
         run: ikarita check
 "#
     )
+}
+
+/// The CI job file that 0.1.0-alpha.2 to 0.1.0-alpha.8 wrote, for the
+/// version (D343).
+pub fn older_job(version: &str) -> String {
+    let now = spec_job(None);
+    let first = now.lines().next().expect("the first line");
+    now.replace(
+        first,
+        "# Written by ikarita. ikarita changes only the line IKARITA_VERSION. It checks that docs/ikarita/ is the map of the code.",
+    )
+    .replace("          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 0 }}\n", "")
+    .replace("Check the map and the descriptions\n        env:\n          IKARITA_BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}\n          IKARITA_DESCRIPTIONS: ${{ vars.IKARITA_DESCRIPTIONS }}\n", "Check the map\n")
+    .replace("\"0.1.0\"", &format!("\"{version}\""))
 }
 
 pub const JOB: &str = ".github/workflows/ikarita.yml";

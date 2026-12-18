@@ -50,7 +50,7 @@ mod workers;
 mod support;
 
 pub use entries::not_looked_for_texts;
-pub use kinds::JS_APP;
+pub use kinds::{JS_APP, JS_FOLDER};
 
 use std::io::Read as _;
 use std::path::Path;

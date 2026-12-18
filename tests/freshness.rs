@@ -15,14 +15,17 @@ mod harness;
 mod executable;
 
 mod freshness {
+    pub mod agents;
     pub mod check_hooks;
     pub mod check_limits;
+    pub mod descriptions;
     pub mod events;
     pub mod facts;
     pub mod hook_command;
     pub mod identity;
     pub mod index;
     pub mod install;
+    pub mod job_upgrade;
     pub mod kept;
     pub mod managers;
     pub mod merge_setting;

@@ -15,14 +15,20 @@ use ikarita_share::api::is_id;
 /// A command of this version of the tool, with its options.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Command {
-    /// `map [--dry-run] [--json]`.
+    /// `map [--dry-run] [--no-skill] [--no-agents] [--json]`.
     Map {
         dry_run: bool,
         no_skill: bool,
+        no_agents: bool,
         json: bool,
     },
-    /// `check [--json]`.
-    Check { json: bool },
+    /// `check [--base <commit>] [--descriptions <fail|warn>] [--json]`.
+    /// The values are checked by the command.
+    Check {
+        base: Option<String>,
+        descriptions: Option<String>,
+        json: bool,
+    },
     /// `open [position] [--since <revision>] [--out <file>] [--service
     /// <address>] [--json]` (10c). The value of `--service` is checked by
     /// the command.
@@ -90,7 +96,7 @@ pub enum Parsed {
 /// The options that a command takes with no value.
 fn options(topic: Topic) -> &'static [&'static str] {
     match topic {
-        Topic::Map => &["--dry-run", "--no-skill", "--json"],
+        Topic::Map => &["--dry-run", "--no-skill", "--no-agents", "--json"],
         Topic::Check | Topic::Open | Topic::Unshare | Topic::Hooks => &["--json"],
         Topic::Share => &["--list", "--json"],
         Topic::Skill => &["--print", "--json"],
@@ -114,9 +120,8 @@ fn valued(topic: Topic) -> &'static [(&'static str, &'static str)] {
             ("--service", "https://{name}.dev"),
             ("--since", "HEAD~1"),
         ],
-        Topic::Map | Topic::Check | Topic::Tool | Topic::Hook | Topic::Hooks | Topic::Unshare => {
-            &[]
-        }
+        Topic::Check => &[("--base", "HEAD~1"), ("--descriptions", "warn")],
+        Topic::Map | Topic::Tool | Topic::Hook | Topic::Hooks | Topic::Unshare => &[],
     }
 }
 
@@ -304,12 +309,15 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
         Topic::Map => Command::Map {
             dry_run: has("--dry-run"),
             no_skill: has("--no-skill"),
+            no_agents: has("--no-agents"),
             json: has("--json"),
         },
         Topic::Hooks => Command::Hooks {
             json: has("--json"),
         },
         Topic::Check | Topic::Tool | Topic::Hook => Command::Check {
+            base: value("--base"),
+            descriptions: value("--descriptions"),
             json: has("--json"),
         },
     }))

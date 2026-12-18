@@ -4,6 +4,7 @@
 //! the first map (11b).
 
 use ikarita_core::map_folder;
+use ikarita_git::Side;
 use ikarita_model::Map;
 use serde::Serialize;
 
@@ -67,7 +68,7 @@ struct MapResult<'a> {
 /// Each error of 10d that stops `map`; then no map file changed (D59).
 pub fn map(
     run: &mut Run,
-    (dry_run, no_skill): (bool, bool),
+    (dry_run, no_skill, no_agents): (bool, bool, bool),
     json: bool,
 ) -> Result<i32, ErrorMessage> {
     let repository = Repository::open(run.folder, run.env)?;
@@ -129,7 +130,11 @@ pub fn map(
     }
     if !dry_run {
         resolved = resolve_conflicts(&repository, &files, run.output)?;
+        // The block of AGENTS.md (D340).
+        crate::agents::blocks_at_map(root, run.env, run.version, no_agents, run.output);
     }
+    // The changed parts with no description (D341).
+    crate::descriptions::note_since_head(&repository, &made.map, Side::Working, run.output);
     let count = |action: Action| {
         plan.actions
             .iter()

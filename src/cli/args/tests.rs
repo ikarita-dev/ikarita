@@ -3,6 +3,8 @@
 
 use super::{Command, Parsed, Topic, parse};
 
+mod skill_and_hook;
+
 fn parsed(args: &[&str]) -> Parsed {
     let args: Vec<String> = args.iter().map(|arg| (*arg).to_owned()).collect();
     parse(&args)
@@ -61,11 +63,21 @@ fn the_options_in_any_order() {
         Parsed::Run(Command::Map {
             dry_run,
             no_skill,
+            no_agents: false,
             json,
         })
     };
     assert_eq!(parsed(&["map"]), map(false, false, false));
     assert_eq!(parsed(&["map", "--no-skill"]), map(false, true, false));
+    assert_eq!(
+        parsed(&["map", "--no-agents"]),
+        Parsed::Run(Command::Map {
+            dry_run: false,
+            no_skill: false,
+            no_agents: true,
+            json: false,
+        })
+    );
     assert_eq!(
         parsed(&["map", "--json", "--dry-run"]),
         map(true, false, true)
@@ -77,7 +89,19 @@ fn the_options_in_any_order() {
     assert_eq!(parsed(&["map", "--dry-run", "--"]), map(true, false, false));
     assert_eq!(
         parsed(&["check", "--json"]),
-        Parsed::Run(Command::Check { json: true })
+        Parsed::Run(Command::Check {
+            base: None,
+            descriptions: None,
+            json: true
+        })
+    );
+    assert_eq!(
+        parsed(&["check", "--base", "HEAD^1", "--descriptions=warn"]),
+        Parsed::Run(Command::Check {
+            base: Some("HEAD^1".to_owned()),
+            descriptions: Some("warn".to_owned()),
+            json: false
+        })
     );
 }
 
@@ -148,70 +172,6 @@ fn each_usage_error() {
     for (args, message, json) in cases {
         assert_eq!(usage(args), ((*message).to_owned(), *json), "{args:?}");
     }
-}
-
-#[test]
-fn the_options_of_skill() {
-    let skill = |dir: Option<&str>, print, json| {
-        Parsed::Run(Command::Skill {
-            dir: dir.map(str::to_owned),
-            print,
-            json,
-        })
-    };
-    assert_eq!(parsed(&["skill"]), skill(None, false, false));
-    assert_eq!(
-        parsed(&["skill", "--json", "--print"]),
-        skill(None, true, true)
-    );
-    assert_eq!(
-        parsed(&["skill", "--dir", "a b"]),
-        skill(Some("a b"), false, false)
-    );
-    assert_eq!(
-        parsed(&["skill", "--dir=-x", "--json"]),
-        skill(Some("-x"), false, true)
-    );
-    assert_eq!(
-        parsed(&["skill", "--dir", "--help"]),
-        Parsed::Help(Topic::Skill)
-    );
-    let (message, json) = usage(&["skill", "--dir", "--json"]);
-    assert!(
-        message.starts_with("the option --dir needs a value."),
-        "{message}"
-    );
-    assert!(json);
-    let (message, _) = usage(&["skill", "--dir", "x", "--print"]);
-    assert!(
-        message.starts_with("--print cannot go with --dir."),
-        "{message}"
-    );
-}
-
-#[test]
-fn hook_takes_each_word_and_never_gives_a_usage_error() {
-    let hook = |words: &[&str], json| {
-        Parsed::Run(Command::Hook {
-            words: words.iter().map(|word| (*word).to_owned()).collect(),
-            json,
-        })
-    };
-    assert_eq!(
-        parsed(&["hook", "pre-commit"]),
-        hook(&["pre-commit"], false)
-    );
-    assert_eq!(
-        parsed(&["hook", "post-merge", "0", "--json"]),
-        hook(&["post-merge", "0"], true)
-    );
-    assert_eq!(
-        parsed(&["hook", "--json", "nothing", "--unknown", "a", "b"]),
-        hook(&["nothing", "--unknown", "a", "b"], true)
-    );
-    assert_eq!(parsed(&["hook"]), hook(&[], false));
-    assert_eq!(parsed(&["hook", "--help"]), Parsed::Help(Topic::Hook));
-    assert_eq!(parsed(&["help", "hook"]), Parsed::Help(Topic::Hook));
 }
 
 #[test]

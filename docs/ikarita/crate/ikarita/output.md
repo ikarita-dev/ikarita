@@ -34,34 +34,15 @@ Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita::agents`](agents.md) · approximate · `use` line · [`src/agents.rs:24`](../../../../src/agents.rs#L24)
 - [module `ikarita::cli`](cli.md) · approximate · `use` line, path in the code · [`src/cli.rs:20`](../../../../src/cli.rs#L20)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 9 relations of parts inside · [`src/commands.rs:27`](../../../../src/commands.rs#L27)
-- [module `ikarita::hook`](hook.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook.rs:17`](../../../../src/hook.rs#L17)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 10 relations of parts inside · [`src/commands.rs:28`](../../../../src/commands.rs#L28)
+- [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:22`](../../../../src/descriptions.rs#L22)
+- [module `ikarita::hook`](hook.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook.rs:18`](../../../../src/hook.rs#L18)
 - [module `ikarita::setup`](setup.md) · approximate · `use` line, and 4 relations of parts inside · [`src/setup.rs:29`](../../../../src/setup.rs#L29)
 
 Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita__cli["module cli"]
-  crate__ikarita__commands["module commands"]
-  crate__ikarita__errors["module errors"]
-  crate__ikarita__hook["module hook"]
-  crate__ikarita__messages["module messages"]
-  crate__ikarita__output["module output"]:::this
-  crate__ikarita__setup["module setup"]
-  crate__ikarita__shown["module shown"]
-  crate__ikarita__cli -.-> crate__ikarita__output
-  crate__ikarita__commands -.-> crate__ikarita__output
-  crate__ikarita__hook -.-> crate__ikarita__output
-  crate__ikarita__output -.-> crate__ikarita_model
-  crate__ikarita__output -.-> crate__ikarita__errors
-  crate__ikarita__output -.-> crate__ikarita__messages
-  crate__ikarita__output -.-> crate__ikarita__shown
-  crate__ikarita__setup -.-> crate__ikarita__output
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

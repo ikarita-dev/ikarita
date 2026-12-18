@@ -29,7 +29,8 @@ None.
 
 ## Used by
 
-- [module `ikarita::hook`](../hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:22`](../../../../../src/hook/events.rs#L22)
+- [module `ikarita::agents`](../agents.md) · approximate · `use` line · [`src/agents.rs:26`](../../../../../src/agents.rs#L26)
+- [module `ikarita::hook`](../hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:24`](../../../../../src/hook/events.rs#L24)
 - [module `ikarita::setup::ci_job`](ci_job.md) · approximate · `use` line · [`src/setup/ci_job.rs:14`](../../../../../src/setup/ci_job.rs#L14)
 - [module `ikarita::setup::install`](install.md) · approximate · `use` line · [`src/setup/install.rs:19`](../../../../../src/setup/install.rs#L19)
 
@@ -40,10 +41,12 @@ Indirect: 8 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__agents["module agents"]:::outside
   crate__ikarita__hook["module hook"]:::outside
   crate__ikarita__setup__ci_Ujob["module ci_job"]
   crate__ikarita__setup__install["module install"]
   crate__ikarita__setup__safe_Uwrite["module safe_write"]:::this
+  crate__ikarita__agents -.-> crate__ikarita__setup__safe_Uwrite
   crate__ikarita__hook -.-> crate__ikarita__setup__safe_Uwrite
   crate__ikarita__setup__ci_Ujob -.-> crate__ikarita__setup__safe_Uwrite
   crate__ikarita__setup__install -.-> crate__ikarita__setup__safe_Uwrite

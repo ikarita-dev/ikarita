@@ -87,8 +87,8 @@ impl Git {
 
     /// Writes the bytes as a blob (`git hash-object -w --no-filters`) and
     /// puts it at the path of the index with the mode
-    /// (`git update-index --cacheinfo`). The working folder does not
-    /// change.
+    /// (`git update-index --add --cacheinfo`); a path that the index does
+    /// not have yet is added. The working folder does not change.
     ///
     /// # Errors
     ///
@@ -113,7 +113,7 @@ impl Git {
     }
 
     /// Puts the blob of the hash at the path of the index with the mode
-    /// (`git update-index --cacheinfo <mode>,<hash>,<path>`).
+    /// (`git update-index --add --cacheinfo <mode>,<hash>,<path>`).
     ///
     /// # Errors
     ///
@@ -128,7 +128,7 @@ impl Git {
     ) -> Result<(), GitError> {
         const UPDATE: &str = "git update-index";
         let info = format!("{mode},{hash},{path}");
-        let args = ["update-index", "--cacheinfo", &info];
+        let args = ["update-index", "--add", "--cacheinfo", &info];
         let more = Self::index_var(index);
         succeeded(self.call_with(top, &args, UPDATE, &more, None)?, UPDATE)?;
         Ok(())

@@ -37,3 +37,24 @@ host or vendor:
 - Docs and user-facing text use ASD-STE100 Simplified Technical English.
 - The repository is public: put no private fact in a file (no personal name,
   no local path, no e-mail, no name or code of a private project).
+
+<!-- ikarita:start 0.1.0-alpha.8 -->
+## The map of this repository (ikarita)
+
+`docs/ikarita/` is the map of the architecture of this repository. The tool
+ikarita writes it from the code at each commit.
+
+Before you change code:
+
+1. Read `docs/ikarita/README.md`. Then read the page of each part that you
+   will change, and its "Used by": these parts can break.
+2. When a part that you change has no description ("No description in
+   the code."), write its description in the same change: the doc comment
+   of its language at the top of its file. The skill `ikarita` gives the
+   rule of each language.
+3. Never edit `docs/ikarita/` by hand.
+
+Each commit prints the changed parts with no description, and
+`ikarita check` in CI fails on them. ikarita writes this block and keeps it
+current: do not edit it.
+<!-- ikarita:end -->

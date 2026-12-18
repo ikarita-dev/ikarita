@@ -5,10 +5,12 @@
 
 #![forbid(unsafe_code)]
 
+pub mod agents;
 pub mod change_json;
 pub mod cli;
 pub mod commands;
 pub mod compare;
+pub mod descriptions;
 pub mod errors;
 pub mod folder;
 pub mod history;

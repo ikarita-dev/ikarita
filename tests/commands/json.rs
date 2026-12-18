@@ -147,6 +147,7 @@ fn the_document_of_check() {
             "setup",
             "hooks",
             "hooksMissing",
+            "descriptions",
             "warnings"
         ]
     );
