@@ -321,3 +321,13 @@ fn a_slow_request_is_closed_and_a_real_one_is_answered() {
     assert!(start.elapsed() < Duration::from_secs(15));
     thread.join().expect("the server");
 }
+
+/// The lines that tell the person to stop with Ctrl+C come only when the
+/// state is serving: a signal right after them stops the tool with exit
+/// code 0 (23b), not `128 + n`.
+#[test]
+fn the_state_is_serving_before_the_lines() {
+    let mut seen = None;
+    super::start(|| seen = Some(super::serving()));
+    assert_eq!(seen, Some(true));
+}
