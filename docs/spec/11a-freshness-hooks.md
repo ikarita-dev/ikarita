@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120, specified in 11e), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:25:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:48+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the

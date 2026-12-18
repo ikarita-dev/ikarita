@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:25:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:48+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
