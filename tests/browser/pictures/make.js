@@ -137,6 +137,17 @@ async function scaleTo(page, percent) {
   }
 }
 
+// A picture of the site never cuts a box under the card (D331: the zoom
+// stays when the card opens, so a narrow window puts boxes under it): the
+// frame and each box end at least 16 px to the left of the open card.
+async function besideCard(page, name) {
+  const card = await page.locator('section.card').boundingBox();
+  if (!card) return;
+  const ends = await page.locator('#map .box, #map .frame').evaluateAll((all) => all.map((e) => e.getBoundingClientRect().right));
+  const gap = card.x - Math.max(...ends);
+  if (gap < 16) throw new Error(`${name}: the map ends ${Math.round(gap)} px from the card, not 16 px or more`);
+}
+
 async function pictures(browser, origin, link) {
   // Two tabs of the home page on a phone: the live map in a window of the
   // width of the map (D107), under the bar. The first tab shows the folder
@@ -145,6 +156,7 @@ async function pictures(browser, origin, link) {
   for (const [name, position] of [['structure.webp', 'view=structure&open=dir:crates'], ['impact.webp', 'view=impact&sel=crate:shop-store']]) {
     const page = await mapPage(browser, origin, tab, false);
     await openMap(page, `${origin}/example#${position}`);
+    await besideCard(page, name);
     await save(browser, name, await underBar(page));
     await page.context().close();
   }
@@ -186,12 +198,15 @@ async function pictures(browser, origin, link) {
   await save(browser, 'start.webp', await start.screenshot({ clip: { x: 0, y: 0, width: CLOSE, height: 505 } }));
   await start.context().close();
 
-  // The guide, for a shared link: the whole shared page in a window of
-  // the width of the map (D107), with the line of a shared page,
-  // shop-store selected and its card open, at the fit of the page.
-  const part = await mapPage(browser, origin, { width: 1040, height: 720 }, false);
+  // The guide, for a shared link: the whole shared page, with the line of
+  // a shared page, shop-store selected and its card open, at the fit of
+  // the page. The card keeps the zoom (D331), so the window is 1170 px
+  // wide: the smallest width where the whole picture of crates/ shows
+  // beside the card, with about 25 px on each side of the frame.
+  const part = await mapPage(browser, origin, { width: 1170, height: 720 }, false);
   await openMap(part, link);
   await fitPicture(part);
+  await besideCard(part, 'link.webp');
   await save(browser, 'link.webp', await part.screenshot());
   await part.context().close();
 
@@ -201,6 +216,7 @@ async function pictures(browser, origin, link) {
   const shared = await mapPage(browser, origin, { width: 1440, height: 720 }, false);
   await openMap(shared, link);
   await fitPicture(shared);
+  await besideCard(shared, 'shared.webp');
   await save(browser, 'shared.webp', await shared.screenshot());
   await shared.context().close();
 
