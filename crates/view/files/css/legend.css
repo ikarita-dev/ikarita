@@ -52,7 +52,7 @@
 }
 .legend-entries .role-sign { margin: 3px 0 0 7px; }
 .legend-entries li.word-entry { grid-template-columns: 1fr; gap: 2px; }
-/* The last line: the tool and its version, quiet (D340). */
+/* The last line: the tool and its version, quiet (D345). */
 .legend-version {
   margin: 10px 0 0;
   padding-top: 8px;

@@ -66,7 +66,7 @@ function roleEntries(data) {
 
 // The last line of the panel: the tool and the version of this view. A
 // shared map opens in the view of its version (D84), so the line is the
-// version of the share (D340).
+// version of the share (D345).
 const VERSION_LINE = 'Version: {{NAME}} {{VERSION}}';
 
 // Draws the panel for the view and the picture (20b).

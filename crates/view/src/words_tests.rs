@@ -77,7 +77,7 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
     }
 }
 
-/// 12c, "The legend panel" (D340): the last line of the legend names the
+/// 12c, "The legend panel" (D345): the last line of the legend names the
 /// tool and the version of the view that runs.
 #[test]
 fn the_legend_names_the_version_of_its_view() {

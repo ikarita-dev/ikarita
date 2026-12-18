@@ -100,7 +100,7 @@ test('a link opens at its position, with the line of a shared page', async ({ pa
   await expect(page.locator('#note .snapshot')).toHaveText(
     `Shared snapshot · ${commit} · made ${minute(snapshot.made)} · this link stops on ${minute(share('fleet').expires)}`,
   );
-  // The legend names the version of the view of the share (D340).
+  // The legend names the version of the view of the share (D345).
   await page.click('#facts .legend-button');
   await expect(page.locator('#legend > :last-child')).toHaveText(`Version: ${NAME} ${VERSION}`);
   await page.click('#facts .legend-button');

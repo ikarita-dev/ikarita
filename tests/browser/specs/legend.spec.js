@@ -42,7 +42,7 @@ test('the legend says how many parts have no description only when the number is
   await expect(page.locator('#facts')).not.toContainText('no description');
 });
 
-test('the last line of the legend names the tool and the version of the view (D340)', async ({ page }) => {
+test('the last line of the legend names the tool and the version of the view (D345)', async ({ page }) => {
   // The page of `open` and the page of `open --out`; the shared view is in
   // shared.spec.js.
   for (const file of [pages().shopLocal, pages().shop]) {

@@ -232,7 +232,7 @@ in the panel: see [The card](/spec/12e-page-card.md) (D186).
 
 **From `0.1.0-alpha.9`** the last line of the panel, under the entries,
 names the tool and the version of the view: `Version: ikarita <version>`
-(D340). It is 400 10.5px/14px mono, `--quiet`, with a 1 px `--line`
+(D345). It is 400 10.5px/14px mono, `--quiet`, with a 1 px `--line`
 border above it, 8 px of padding above the text and 10 px of margin above
 the border. The version is the version of the view that runs: the
 version of the tool in the pages of `open` and of `open --out`, and the
