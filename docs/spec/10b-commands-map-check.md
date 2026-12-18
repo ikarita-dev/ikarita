@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:10:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:40+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -140,9 +140,10 @@ Commit docs/ikarita/ with the code.
 3. Only when n is not 0, where n and m are the counts of
    [The core](/spec/07a-core-map.md) (D354): before a description
    template, `<n> of <m> parts have no description. To let agents write
-   them, run: ikarita template` (`it` for one part); after a template
-   (`ikarita.toml`, [23a](/spec/23a-description-templates.md)),
-   `<n> of <m> parts have no description in the code.` The skill tells
+   them, run: ikarita template`; after a template (`ikarita.toml`,
+   [23a](/spec/23a-description-templates.md)), `<n> of <m> parts have no
+   description in the code.` For one part: `1 of <m> parts has` and
+   `write it`. The skill tells
    an agent to write these comments only after a template (D355).
 4. One line names each file that the command wrote and that the person
    commits, in this order: `docs/ikarita/` when the command wrote a file
@@ -282,6 +283,7 @@ ikarita: no description: src/orders/reminders.ts. Write it at the top of the fil
 1. One line for each part, in the order of the map data, at most 20.
    With more parts, one more line:
    `ikarita: no description: <n> more parts; see "Descriptions" in docs/ikarita/README.md.`
+   (`1 more part` for one).
    No total line comes after them (D393).
 2. A line has the place of the part (`<path>`, or `<path>:<line>` for a
    module written inside a file) and the rule of its kind (the table of

@@ -266,9 +266,15 @@ fn text(actions: &[(String, Action)], counts: &Counts, shown: &Shown<'_>) -> Str
             "The map in {folder}/ is current: {files} files, nothing to write.\n"
         ));
     }
+    // `1 of 134 parts has`, `2 of 134 parts have` (10b, line 3).
+    let verb = if counts.no_description == 1 {
+        "has"
+    } else {
+        "have"
+    };
     if counts.no_description != 0 && counts.template {
         text.push_str(&format!(
-            "{} of {} parts have no description in the code.\n",
+            "{} of {} parts {verb} no description in the code.\n",
             counts.no_description, counts.code_parts
         ));
     } else if counts.no_description != 0 {
@@ -278,7 +284,7 @@ fn text(actions: &[(String, Action)], counts: &Counts, shown: &Shown<'_>) -> Str
             "them"
         };
         text.push_str(&format!(
-            "{} of {} parts have no description. To let agents write {them}, run: {NAME} template\n",
+            "{} of {} parts {verb} no description. To let agents write {them}, run: {NAME} template\n",
             counts.no_description, counts.code_parts
         ));
     }

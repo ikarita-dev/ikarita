@@ -29,7 +29,7 @@ None.
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/commands/map.rs:7`](../../../../../src/commands/map.rs#L7)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/commands/map.rs:8`](../../../../../src/commands/map.rs#L8)
 - [module `ikarita::agents`](../agents.md) · approximate · path in the code · [`src/commands/map.rs:143`](../../../../../src/commands/map.rs#L143)
-- [module `ikarita::cli`](../cli.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:288`](../../../../../src/commands/map.rs#L288)
+- [module `ikarita::cli`](../cli.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:294`](../../../../../src/commands/map.rs#L294)
 - [module `ikarita::commands::first_map`](first_map.md) · approximate · `use` line · [`src/commands/map.rs:11`](../../../../../src/commands/map.rs#L11)
 - [module `ikarita::compare`](../compare.md) · approximate · `use` line, path in the code · [`src/commands/map.rs:16`](../../../../../src/commands/map.rs#L16)
 - [module `ikarita::descriptions`](../descriptions.md) · approximate · path in the code · [`src/commands/map.rs:154`](../../../../../src/commands/map.rs#L154)
