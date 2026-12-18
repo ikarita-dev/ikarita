@@ -5,6 +5,7 @@
 mod browser;
 mod page_file;
 mod result;
+mod served;
 
 use std::path::PathBuf;
 
@@ -75,12 +76,15 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     // 3. to 6. The map of now, the compared point, its map, the change,
     // the ages, and the position, step 4.
     let now = Now::make(run, &repository, &position, options.since)?;
+    if let (true, Some(service)) = (options.serve, &service) {
+        return served::serve_page(run, &repository, &now, service, options.template_view);
+    }
     // 7. The snapshot.
     let mode = match target {
         Target::Pages(_) => Mode::Local,
         Target::Out { .. } => Mode::File,
     };
-    let header = now.header(time::now(), mode);
+    let header = now.header(time::now(), mode, false);
     let snapshot = now.json(&header);
     let service = service.map(|address| address.text());
     let page = ikarita_view::local_page(run.version, &snapshot, service.as_deref());

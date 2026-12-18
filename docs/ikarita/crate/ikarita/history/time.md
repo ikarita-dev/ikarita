@@ -28,7 +28,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 4 relations of parts inside · [`src/commands/open.rs:14`](../../../../../src/commands/open.rs#L14)
+- [module `ikarita::commands`](../commands.md) · approximate · 5 relations of parts inside · [`src/commands/open.rs:15`](../../../../../src/commands/open.rs#L15)
 - [module `ikarita::history::ages`](ages.md) · approximate · `use` line · [`src/history/ages.rs:16`](../../../../../src/history/ages.rs#L16)
 - [module `ikarita::history::looks`](looks.md) · approximate · `use` line · [`src/history/looks.rs:14`](../../../../../src/history/looks.rs#L14)
 - [module `ikarita::history::point`](point.md) · approximate · `use` line · [`src/history/point.rs:11`](../../../../../src/history/point.rs#L11)

@@ -38,7 +38,7 @@ Indirect: 2 more parts, through the parts above.
 
 - [module `ikarita::agents`](agents.md) · approximate · `use` line · [`src/agents.rs:22`](../../../../src/agents.rs#L22)
 - [module `ikarita::cli`](cli.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 13 relations of parts inside · [`src/commands.rs:28`](../../../../src/commands.rs#L28)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 14 relations of parts inside · [`src/commands.rs:28`](../../../../src/commands.rs#L28)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:12`](../../../../src/compare.rs#L12)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line, and 1 relation of a part inside · [`src/descriptions.rs:25`](../../../../src/descriptions.rs#L25)
 - [module `ikarita::history`](history.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`src/history.rs:35`](../../../../src/history.rs#L35)
@@ -52,7 +52,7 @@ Indirect: 2 more parts, through the parts above.
 - [module `ikarita::skill`](skill.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/skill.rs:16`](../../../../src/skill.rs#L16)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

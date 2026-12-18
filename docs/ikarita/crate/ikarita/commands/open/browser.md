@@ -32,7 +32,7 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita::commands::open::served`](served.md) · approximate · `use` line · [`src/commands/open/served.rs:8`](../../../../../../src/commands/open/served.rs#L8)
 
 ## Neighbours
 
@@ -40,9 +40,11 @@ None.
 flowchart TB
   crate__ikarita_exec("crate ikarita-exec · library"):::outside
   crate__ikarita__commands__open__browser["module browser"]:::this
+  crate__ikarita__commands__open__served["module served"]
   crate__ikarita__setup["module setup"]:::outside
   crate__ikarita__commands__open__browser -.-> crate__ikarita_exec
   crate__ikarita__commands__open__browser -.-> crate__ikarita__setup
+  crate__ikarita__commands__open__served -.-> crate__ikarita__commands__open__browser
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

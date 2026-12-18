@@ -29,10 +29,12 @@ mod commands {
     pub mod other_repository_case;
     pub mod parse_child;
     pub mod process;
+    pub mod proposed;
     pub mod readers;
     pub mod repository_edges;
     pub mod root_not_utf8;
     pub mod safety;
+    pub mod served;
     pub mod share;
     pub mod signals;
     pub mod skill;

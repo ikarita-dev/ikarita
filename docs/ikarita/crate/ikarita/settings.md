@@ -34,13 +34,15 @@ None.
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/settings.rs:23`](../../../../src/settings.rs#L23)
 - [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/settings.rs:24`](../../../../src/settings.rs#L24)
 
-Indirect: 29 more parts, through the parts above.
+Indirect: 31 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · path in the code, and 4 relations of parts inside · [`src/commands.rs:123`](../../../../src/commands.rs#L123)
+- [module `ikarita::commands`](commands.md) · approximate · path in the code, and 5 relations of parts inside · [`src/commands.rs:123`](../../../../src/commands.rs#L123)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:28`](../../../../src/descriptions.rs#L28)
 - [module `ikarita::hook`](hook.md) · approximate · 2 relations of parts inside · [`src/hook/agents.rs:15`](../../../../src/hook/agents.rs#L15)
+- [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:11`](../../../../src/serve/routes.rs#L11)
+- [module `ikarita::snapshot`](snapshot.md) · approximate · path in the code · [`src/snapshot.rs:137`](../../../../src/snapshot.rs#L137)
 
 Indirect: 7 more parts, through the parts above.
 

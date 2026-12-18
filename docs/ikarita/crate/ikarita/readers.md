@@ -32,7 +32,7 @@ None.
 - [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:123`](../../../../src/commands.rs#L123)
 - [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/parse_child.rs:47`](../../../../src/parse_child.rs#L47)
 
-Indirect: 10 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 

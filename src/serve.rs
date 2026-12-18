@@ -1,0 +1,88 @@
+//! The local server of `open` and `template` in a terminal (23b; D347 to
+//! D350): only the standard library, `127.0.0.1` only, one request at a
+//! time on one thread, the page as one complete file. It stops with
+//! Ctrl+C, SIGTERM or SIGHUP, prints nothing more and exits 0.
+
+pub mod http;
+pub mod routes;
+#[cfg(test)]
+mod tests;
+pub mod top;
+
+use std::io;
+use std::net::{Ipv4Addr, TcpListener, TcpStream};
+use std::sync::atomic::{AtomicBool, Ordering};
+
+use http::{read_request, send};
+use routes::{Site, body_limit};
+
+/// The first port (23b), then the next ones up to `LAST_PORT`, then a port
+/// that the system gives.
+pub const FIRST_PORT: u16 = 4317;
+pub const LAST_PORT: u16 = 4326;
+
+/// True while the server serves: a signal then stops the tool with exit
+/// code 0 (23b), not `128 + n`.
+static SERVING: AtomicBool = AtomicBool::new(false);
+
+/// True while the server serves.
+#[must_use]
+pub fn serving() -> bool {
+    SERVING.load(Ordering::SeqCst)
+}
+
+/// A listener on `127.0.0.1`: the first free port of `ports`, else a
+/// port that the system gives.
+///
+/// # Errors
+///
+/// The error of the system when no port is free.
+pub fn bind(ports: std::ops::RangeInclusive<u16>) -> io::Result<(TcpListener, u16)> {
+    let listener = ports
+        .filter_map(|port| TcpListener::bind((Ipv4Addr::LOCALHOST, port)).ok())
+        .next()
+        .map_or_else(|| TcpListener::bind((Ipv4Addr::LOCALHOST, 0)), Ok)?;
+    let port = listener.local_addr()?.port();
+    Ok((listener, port))
+}
+
+/// A new key: 32 random bytes of the system, as 64 hexadecimal digits.
+///
+/// # Errors
+///
+/// The error of the system random source.
+pub fn new_key() -> io::Result<String> {
+    let mut bytes = [0u8; 32];
+    getrandom::fill(&mut bytes).map_err(|error| io::Error::other(error.to_string()))?;
+    Ok(bytes.iter().map(|byte| format!("{byte:02x}")).collect())
+}
+
+/// Answers one connection: one request, one answer, then the connection
+/// closes. A request that a limit refuses gets no answer.
+pub fn handle(mut stream: TcpStream, site: &Site) {
+    let timed = stream.try_clone();
+    let request = match timed {
+        Ok(timed) => read_request(
+            &mut stream,
+            |left| timed.set_read_timeout(Some(left)),
+            body_limit,
+        ),
+        Err(_) => None,
+    };
+    match request {
+        Some(request) => send(&mut stream, &site.answer(&request)),
+        None => {
+            let _ = stream.shutdown(std::net::Shutdown::Both);
+        }
+    }
+}
+
+/// Serves until a signal stops the tool.
+pub fn serve(listener: &TcpListener, site: &Site) -> ! {
+    SERVING.store(true, Ordering::SeqCst);
+    loop {
+        if let Ok((stream, _)) = listener.accept() {
+            handle(stream, site);
+        }
+    }
+}

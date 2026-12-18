@@ -30,6 +30,19 @@ const fn program() -> &'static str {
 /// is not found, does not start or exits with another code, and in CI.
 #[must_use]
 pub fn open_browser(page: &Path, env: &[(OsString, OsString)]) -> bool {
+    let folder = page.parent().unwrap_or(Path::new("/"));
+    launch_browser(page.as_os_str(), folder, env)
+}
+
+/// Opens the address of the local server in the browser (23b), with the
+/// same rules as a page file.
+#[must_use]
+pub fn open_address(address: &str, env: &[(OsString, OsString)]) -> bool {
+    launch_browser(OsStr::new(address), Path::new("/"), env)
+}
+
+/// Starts the program of the system on the target.
+fn launch_browser(target: &OsStr, folder: &Path, env: &[(OsString, OsString)]) -> bool {
     if in_ci(env) {
         return false;
     }
@@ -41,8 +54,7 @@ pub fn open_browser(page: &Path, env: &[(OsString, OsString)]) -> bool {
     let Some(found) = find_program(program(), path) else {
         return false;
     };
-    let folder = page.parent().unwrap_or(Path::new("/"));
-    let args: [&OsStr; 1] = [page.as_os_str()];
+    let args: [&OsStr; 1] = [target];
     matches!(
         launch(&found, &args, folder, env, WAIT),
         Ok(Launched::Exited(Some(0)) | Launched::Running)

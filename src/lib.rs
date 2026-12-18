@@ -22,8 +22,10 @@ pub mod output;
 pub mod parse_child;
 pub mod places_json;
 pub mod position;
+pub mod proposed;
 pub mod readers;
 pub mod repository;
+pub mod serve;
 pub mod settings;
 pub mod setup;
 pub mod sharing;
@@ -53,8 +55,10 @@ pub fn stop_on_signals() {
     };
     std::thread::spawn(move || {
         if let Some(signal) = signals.forever().next() {
+            // The local server stops with exit code 0 (23b).
+            let code = if serve::serving() { 0 } else { 128 + signal };
             // No child runs on (03e), and no temporary file stays.
-            ikarita_exec::kill_children_and(|| write::stop(128 + signal));
+            ikarita_exec::kill_children_and(|| write::stop(code));
         }
     });
 }

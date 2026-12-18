@@ -203,6 +203,28 @@ pub fn data_block(snapshot: &str) -> String {
 /// without one the script of the mode `file` (D335).
 #[must_use]
 pub fn local_page(version: &str, snapshot: &str, service: Option<&str>) -> String {
+    page(version, snapshot, service, None).0
+}
+
+/// The page that the local server sends (23b, D347): the page of the mode
+/// `local`, which may send requests only to its own server
+/// (`connect-src 'self'`), with the key of the server in a `<meta>` (D348).
+/// Gives the page and its content policy, which the server also sends as
+/// a header. `key` is hexadecimal.
+#[must_use]
+pub fn served_page(version: &str, snapshot: &str, service: &str, key: &str) -> (String, String) {
+    debug_assert!(key.bytes().all(|b| b.is_ascii_hexdigit()));
+    page(version, snapshot, Some(service), Some(key))
+}
+
+/// The page and its policy: with a service, the mode `local`; with a key,
+/// the page of the local server.
+fn page(
+    version: &str,
+    snapshot: &str,
+    service: Option<&str>,
+    key: Option<&str>,
+) -> (String, String) {
     debug_assert!(service.is_none_or(|text| {
         text.bytes()
             .all(|b| b.is_ascii_alphanumeric() || b".:/-[]".contains(&b))
@@ -215,11 +237,20 @@ pub fn local_page(version: &str, snapshot: &str, service: Option<&str>) -> Strin
         Mode::File
     };
     let script = policy::inline_text(&format!("\n{}", script(version, mode)));
-    let mut head = policy::policy_meta(&[&ground, &script], &[&style], service);
+    let connect = if key.is_some() {
+        Some("'self'")
+    } else {
+        service
+    };
+    let content = policy::policy(&[&ground, &script], &[&style], connect);
+    let mut head = format!("<meta http-equiv=\"Content-Security-Policy\" content=\"{content}\">");
     if let Some(service) = service {
         head.push_str(&format!(
             "\n<meta name=\"{NAME}-share-service\" content=\"{service}\">"
         ));
+    }
+    if let Some(key) = key {
+        head.push_str(&format!("\n<meta name=\"{NAME}-key\" content=\"{key}\">"));
     }
     let view = named(HTML, version)
         .replace("{{LICENCE}}", &licence_line(version))
@@ -230,10 +261,11 @@ pub fn local_page(version: &str, snapshot: &str, service: Option<&str>) -> Strin
     // The data goes in last, so that no text of the data is read as a
     // token. The data block is not a script that runs, so the policy
     // needs no hash for it.
-    match view.split_once("{{DATA}}") {
+    let page = match view.split_once("{{DATA}}") {
         Some((before, after)) => format!("{before}{}{after}", data_block(snapshot)),
         None => view,
-    }
+    };
+    (page, content)
 }
 
 /// The scripts of the three modes, one after the other: for the tests of

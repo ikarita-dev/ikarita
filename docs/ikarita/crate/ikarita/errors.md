@@ -32,7 +32,7 @@ None.
 ## Used by
 
 - [module `ikarita::cli`](cli.md) · approximate · `use` line, and 2 relations of parts inside · [`src/cli.rs:18`](../../../../src/cli.rs#L18)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 13 relations of parts inside · [`src/commands.rs:26`](../../../../src/commands.rs#L26)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 14 relations of parts inside · [`src/commands.rs:26`](../../../../src/commands.rs#L26)
 - [module `ikarita::history`](history.md) · approximate · `use` line, and 2 relations of parts inside · [`src/history.rs:34`](../../../../src/history.rs#L34)
 - [module `ikarita::hook`](hook.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:21`](../../../../src/hook/events.rs#L21)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code, and 8 relations of parts inside · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
@@ -43,7 +43,7 @@ None.
 - [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/sharing/answer.rs:8`](../../../../src/sharing/answer.rs#L8)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:17`](../../../../src/write.rs#L17)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 

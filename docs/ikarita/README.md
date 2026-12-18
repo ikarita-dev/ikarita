@@ -20,6 +20,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - SQL tables
 - UTCP entry points
 - addresses whose host is not a fixed text
+  - [`src/commands/open/served.rs:44`](../../src/commands/open/served.rs#L44)
+  - [`src/serve/routes.rs:105`](../../src/serve/routes.rs#L105)
   - [`src/sharing/address.rs:16`](../../src/sharing/address.rs#L16)
 - calls over the network with no fixed address or path in the code
 - calls through a trait
@@ -41,7 +43,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 379 parts have no description in the code.
+0 of 385 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 

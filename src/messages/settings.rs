@@ -70,3 +70,40 @@ pub fn template_state(title: Option<&str>) -> String {
         None => format!("No description template yet. A person chooses it with: {NAME} template"),
     }
 }
+
+/// The two lines of `open` and `template` served by the local server
+/// (23a, 23b). When no browser opens, the first line gives the address
+/// to open.
+#[must_use]
+pub fn served_lines(repository: &str, address: &str, template: bool, opened: bool) -> String {
+    let what = if template {
+        "the description templates"
+    } else {
+        "the map"
+    };
+    let first = if opened {
+        format!("Opened {what} of {repository} in the browser: {address}")
+    } else {
+        format!("The browser could not be opened. Open {what} of {repository} at: {address}")
+    };
+    let second = if template {
+        "Stop with Ctrl+C.".to_owned()
+    } else {
+        format!(
+            "The page can save your description template in {}. Stop with Ctrl+C.",
+            settings_file()
+        )
+    };
+    format!("{first}\n{second}\n")
+}
+
+/// `server-failed`: the local server cannot start (23b).
+#[must_use]
+pub fn server_failed(reason: &str) -> ErrorMessage {
+    ErrorMessage::new(
+        "server-failed",
+        &format!("the local server of the page could not start: {reason}"),
+        &format!("Write the page as a file with: {NAME} open --json"),
+        Vec::new(),
+    )
+}

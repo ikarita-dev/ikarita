@@ -36,7 +36,7 @@ None.
 - [module `ikarita::setup`](setup.md) · approximate · `use` line · [`src/setup.rs:28`](../../../../src/setup.rs#L28)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:18`](../../../../src/write.rs#L18)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Neighbours
 
