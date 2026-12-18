@@ -246,7 +246,10 @@ fn page(
     let mut content = policy::policy(&[&ground, &script], &[&style], connect);
     if key.is_some() {
         // The template view comes from the server itself (D391).
+        // An empty icon: a browser asks no icon of the server (Firefox
+        // asks one of each page that a server sends).
         content = content
+            .replace("default-src 'none';", "default-src 'none'; img-src data:;")
             .replace("script-src ", "script-src 'self' ")
             .replace("style-src ", "style-src 'self' ");
     }
@@ -258,6 +261,7 @@ fn page(
     }
     if let Some(key) = key {
         head.push_str(&format!("\n<meta name=\"{NAME}-key\" content=\"{key}\">"));
+        head.push_str("\n<link rel=\"icon\" href=\"data:,\">");
     }
     // The served page loads the template view next to it, before its own
     // script, which calls it (D391).

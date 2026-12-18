@@ -64,6 +64,8 @@ mod tests {
         assert!(policy.contains("script-src 'self' 'sha256-"));
         assert!(policy.contains("style-src 'self' 'sha256-"));
         assert!(policy.contains("connect-src 'self';"));
+        assert!(policy.starts_with("default-src 'none'; img-src data:;"));
+        assert!(page.contains("<link rel=\"icon\" href=\"data:,\">"));
         let local = local_page("0.1.0", "{}", Some("https://share.example"));
         assert!(!local.contains("/template.js") && !local.contains("'self'"));
     }

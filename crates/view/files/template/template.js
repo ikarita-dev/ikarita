@@ -142,6 +142,8 @@ function makeTemplates(tools, data, stage, go, refresh) {
     try {
       const answer = await ask('/template', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ template: state.pick, custom }) });
       const body = await answer.json().catch(() => null);
+      // Another server on the same port does not know the key of this page.
+      if (answer.status === 403) throw new Error('The map server started again. Reload the page to save.');
       if (!answer.ok) throw new Error(body && body.error ? body.error.message : `The server answered ${answer.status}.`);
       Object.assign(words, { template: state.pick, custom });
       state.failed = false;

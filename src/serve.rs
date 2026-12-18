@@ -4,9 +4,9 @@
 //! Ctrl+C, SIGTERM or SIGHUP, prints nothing more and exits 0.
 
 pub mod http;
-pub mod routes;
 #[cfg(test)]
 mod limits_tests;
+pub mod routes;
 #[cfg(test)]
 mod tests;
 pub mod top;
