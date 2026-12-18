@@ -90,7 +90,7 @@
         "boxes": [
           {
             "part": "js-folder:components",
-            "mark": "uses-direct"
+            "mark": "used-by-direct"
           },
           {
             "part": "vercel-cron:/api/orders",
@@ -102,6 +102,11 @@
             "from": "js-folder:app",
             "to": "js-folder:components",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "used-by-direct"
           },
           {
             "from": "vercel-cron:/api/orders",
@@ -129,6 +134,11 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
+            "mark": "uses-direct"
+          },
+          {
             "from": "vercel-cron:/api/orders",
             "to": "js-folder:app",
             "mark": "used-by-indirect"
@@ -151,6 +161,11 @@
           {
             "from": "js-folder:app",
             "to": "js-folder:components",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app",
             "mark": "uses-indirect"
           },
           {
@@ -189,6 +204,10 @@
         "part": "js-file:app/page.tsx",
         "boxes": [
           {
+            "part": "js-folder:app/api",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-folder:components",
             "mark": "uses-direct"
           }
@@ -198,6 +217,16 @@
             "from": "js-file:app/page.tsx",
             "to": "js-folder:components",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "js-folder:components",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -211,7 +240,7 @@
         "boxes": [
           {
             "part": "js-folder:components",
-            "mark": "uses-direct"
+            "mark": "used-by-direct"
           },
           {
             "part": "vercel-cron:/api/orders",
@@ -228,6 +257,11 @@
             "from": "js-folder:app/api",
             "to": "js-folder:components",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "used-by-direct"
           },
           {
             "from": "vercel-cron:/api/orders",
@@ -255,8 +289,12 @@
         "part": "js-folder:app/api",
         "boxes": [
           {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "js-folder:components",
-            "mark": "uses-direct"
+            "mark": "used-by-direct"
           },
           {
             "part": "vercel-cron:/api/orders",
@@ -265,9 +303,19 @@
         ],
         "lines": [
           {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
             "from": "js-folder:app/api",
             "to": "js-folder:components",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "used-by-direct"
           },
           {
             "from": "vercel-cron:/api/orders",
@@ -309,6 +357,11 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
+            "mark": "uses-direct"
+          },
+          {
             "from": "vercel-cron:/api/orders",
             "to": "js-folder:app/api",
             "mark": "used-by-indirect"
@@ -331,6 +384,11 @@
           {
             "from": "js-folder:app/api",
             "to": "js-folder:components",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api",
             "mark": "uses-indirect"
           },
           {
@@ -440,7 +498,7 @@
         "boxes": [
           {
             "part": "js-folder:components",
-            "mark": "uses-direct"
+            "mark": "used-by-direct"
           },
           {
             "part": "vercel-cron:/api/orders",
@@ -452,6 +510,11 @@
             "from": "js-folder:app/api/auth",
             "to": "js-folder:components",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api/orders",
+            "mark": "used-by-direct"
           },
           {
             "from": "vercel-cron:/api/orders",
@@ -464,6 +527,10 @@
         "part": "js-folder:app/api/auth",
         "boxes": [
           {
+            "part": "js-folder:app/api/orders",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-folder:components",
             "mark": "uses-direct"
           }
@@ -473,6 +540,11 @@
             "from": "js-folder:app/api/auth",
             "to": "js-folder:components",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api/orders",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -485,11 +557,29 @@
         "part": "js-folder:app/api/orders",
         "boxes": [
           {
+            "part": "js-folder:app/api/auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "vercel-cron:/api/orders",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-folder:app/api/auth",
+            "to": "js-folder:components",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api/orders",
+            "mark": "used-by-direct"
+          },
           {
             "from": "vercel-cron:/api/orders",
             "to": "js-folder:app/api/orders",
@@ -503,6 +593,10 @@
           {
             "part": "js-folder:app/api/auth",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/api/orders",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -510,6 +604,11 @@
             "from": "js-folder:app/api/auth",
             "to": "js-folder:components",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:components",
+            "to": "js-folder:app/api/orders",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -686,11 +785,20 @@
         "part": "js-file:app/api/orders/route.ts",
         "boxes": [
           {
+            "part": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "vercel-cron:/api/orders",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-folder:components",
+            "to": "js-file:app/api/orders/route.ts",
+            "mark": "used-by-direct"
+          },
           {
             "from": "vercel-cron:/api/orders",
             "to": "js-file:app/api/orders/route.ts",
@@ -702,15 +810,40 @@
         "part": "js-folder:app/api/orders",
         "boxes": [
           {
+            "part": "js-folder:components",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "vercel-cron:/api/orders",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "js-folder:components",
+            "to": "js-file:app/api/orders/route.ts",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "vercel-cron:/api/orders",
             "to": "js-file:app/api/orders/route.ts",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-file:app/api/orders/route.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:components",
+            "to": "js-file:app/api/orders/route.ts",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -769,15 +902,29 @@
         "part": "js-file:components/Form.tsx",
         "boxes": [
           {
+            "part": "js-file:components/auth.ts",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-folder:app",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "js-file:components/Form.tsx",
+            "to": "js-folder:app",
+            "mark": "uses-direct"
+          },
+          {
             "from": "js-folder:app",
             "to": "js-file:components/Form.tsx",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/auth.ts",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -785,11 +932,25 @@
         "part": "js-file:components/auth.ts",
         "boxes": [
           {
+            "part": "js-file:components/Form.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "js-folder:app",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-file:components/Form.tsx",
+            "to": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-file:components/Form.tsx",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "js-folder:app",
             "to": "js-file:components/auth.ts",
@@ -802,7 +963,7 @@
         "boxes": [
           {
             "part": "js-file:components/Form.tsx",
-            "mark": "uses-direct"
+            "mark": "used-by-direct"
           },
           {
             "part": "js-file:components/auth.ts",
@@ -810,6 +971,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "js-file:components/Form.tsx",
+            "to": "js-folder:app",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-folder:app",
             "to": "js-file:components/Form.tsx",
@@ -831,6 +997,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "js-file:components/Form.tsx",
+            "to": "js-folder:app",
+            "mark": "uses-direct"
+          },
           {
             "from": "js-folder:app",
             "to": "js-file:components/Form.tsx",

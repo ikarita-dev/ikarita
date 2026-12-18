@@ -1,0 +1,5 @@
+{
+  "name": "api",
+  "main": "src/index.ts",
+  "assets": { "directory": "../web/dist" }
+}

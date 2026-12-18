@@ -22,7 +22,9 @@ None.
 
 ## Uses
 
-None.
+- [folder `app`](../app.md) · approximate · 1 relation of a part inside · [`components/Form.tsx:5`](../../../../../components/Form.tsx#L5)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
@@ -34,6 +36,7 @@ None.
 flowchart TB
   js_app___Aroot__components___Pf_Porm_T2etsx["TypeScript file Form.tsx"]:::this
   js_app___Aroot__app["folder app"]:::outside
+  js_app___Aroot__components___Pf_Porm_T2etsx -.-> js_app___Aroot__app
   js_app___Aroot__app --> js_app___Aroot__components___Pf_Porm_T2etsx
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

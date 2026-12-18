@@ -1,0 +1,905 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "website-api-calls · 4 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "website-api-calls",
+          "x": 331.7,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "boxes": [
+        {
+          "part": "js-app:combo",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:lonely",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:web",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:web",
+          "to": "js-app:worker",
+          "removed": false,
+          "path": "M609.2 298C609.2 321.5 371.2 321.5 371.2 345",
+          "arrow": {
+            "x": 371.2,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-app:worker",
+          "to": "js-app:web",
+          "removed": false,
+          "path": "M686.8 305C686.8 328.5 448.8 328.5 448.8 352",
+          "arrow": {
+            "x": 686.8,
+            "y": 298,
+            "direction": "up"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:combo",
+      "width": 380,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 319.6,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "Worker combo · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "website-api-calls",
+          "x": 54,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:combo",
+          "text": "combo",
+          "x": 244.6,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M285.1 64C285.1 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "js-folder:combo/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 87.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:combo/worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 87.8,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:combo/src",
+          "to": "js-folder:combo/worker",
+          "removed": false,
+          "path": "M189.8 298L189.8 345",
+          "arrow": {
+            "x": 189.8,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:lonely",
+      "width": 430,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 370,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "Vite website lonely · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "website-api-calls",
+          "x": 75.3,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:lonely",
+          "text": "lonely",
+          "x": 265.9,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M310.3 64C310.3 95 162 95 162 126L162 142L162 148",
+      "boxes": [
+        {
+          "part": "js-folder:lonely/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 113,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-app:web",
+      "width": 409,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "Vite website web · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "website-api-calls",
+          "x": 72.9,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:web",
+          "text": "web",
+          "x": 263.5,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M299.5 64C299.5 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "boxes": [
+        {
+          "part": "js-folder:web/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 102.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:worker",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 118.2,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:web/src",
+          "to": "js-app:worker",
+          "removed": false,
+          "path": "M204.2 298L204.2 318L204.2 334L204.2 389",
+          "arrow": {
+            "x": 204.2,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:worker",
+      "width": 366,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "Worker api · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "website-api-calls",
+          "x": 51.3,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:worker",
+          "text": "api",
+          "x": 241.9,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M277.9 64C277.9 87 285.6 87 285.6 110L285.6 180C285.6 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "boxes": [
+        {
+          "part": "js-app:web",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96.6,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-folder:worker/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 80.6,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:web",
+          "to": "js-folder:worker/src",
+          "removed": false,
+          "path": "M149.9 172C149.9 203 230.6 203 230.6 234L230.6 250L230.6 248L230.6 292C230.6 297.5 143.8 297.5 143.8 303",
+          "arrow": {
+            "x": 143.8,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:worker/src",
+          "to": "js-app:web",
+          "removed": false,
+          "path": "M215.3 179C215.3 206.5 233.8 206.5 233.8 234L233.8 250L233.8 248L233.8 292C233.8 301 221.4 301 221.4 310",
+          "arrow": {
+            "x": 215.3,
+            "y": 172,
+            "direction": "up"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:combo/src",
+      "width": 429,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 61.7,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 75.7,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "website-api-calls",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:combo",
+          "text": "combo",
+          "x": 220.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:combo/src",
+          "text": "src",
+          "x": 326.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M362.6 64C362.6 95 161.3 95 161.3 126L161.3 142L161.3 148",
+      "boxes": [
+        {
+          "part": "js-file:combo/src/app.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 112.3,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:combo/worker",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 128.3,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:combo/src/app.ts",
+          "to": "js-folder:combo/worker",
+          "removed": false,
+          "path": "M214.3 298L214.3 318L214.3 334L214.3 389",
+          "arrow": {
+            "x": 214.3,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:combo/worker",
+      "width": 446,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 59.3,
+        "y": 242,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 73.3,
+        "y": 256,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder worker · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "website-api-calls",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:combo",
+          "text": "combo",
+          "x": 220.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:combo/worker",
+          "text": "worker",
+          "x": 326.6,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M371 64C371 87 325.7 87 325.7 110L325.7 180C325.7 207 169.7 207 169.7 234L169.7 250L169.7 256",
+      "boxes": [
+        {
+          "part": "js-folder:combo/src",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 136.7,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:combo/worker/index.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 120.7,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:combo/src",
+          "to": "js-file:combo/worker/index.ts",
+          "removed": false,
+          "path": "M222.7 172C222.7 203 283.1 203 283.1 234L283.1 250L283.1 248L283.1 292C283.1 297.5 222.7 297.5 222.7 303",
+          "arrow": {
+            "x": 222.7,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:lonely/src",
+      "width": 429,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 61.7,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 75.7,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "website-api-calls",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:lonely",
+          "text": "lonely",
+          "x": 220.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:lonely/src",
+          "text": "src",
+          "x": 326.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M362.6 64C362.6 95 161.3 95 161.3 126L161.3 142L161.3 148",
+      "boxes": [
+        {
+          "part": "js-file:lonely/src/main.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 112.3,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:web/src",
+      "width": 1058,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 5 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "website-api-calls",
+          "x": 344.7,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:web",
+          "text": "web",
+          "x": 535.3,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:web/src",
+          "text": "src",
+          "x": 641.3,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M677.3 64C677.3 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "js-file:web/src/main.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 427,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:web/src/admin.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:web/src/cdn.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:web/src/forecast.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:web/src/list.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 784,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:worker",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 443,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:web/src/forecast.ts",
+          "to": "js-app:worker",
+          "removed": false,
+          "path": "M648 448L648 468L648 484C648 511.5 496.3 511.5 496.3 539",
+          "arrow": {
+            "x": 496.3,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/list.ts",
+          "to": "js-app:worker",
+          "removed": false,
+          "path": "M886 448L886 468L886 484C886 511.5 561.7 511.5 561.7 539",
+          "arrow": {
+            "x": 561.7,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/main.ts",
+          "to": "js-file:web/src/admin.ts",
+          "removed": false,
+          "path": "M470.9 298C470.9 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/main.ts",
+          "to": "js-file:web/src/cdn.ts",
+          "removed": false,
+          "path": "M509.6 298C509.6 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/main.ts",
+          "to": "js-file:web/src/forecast.ts",
+          "removed": false,
+          "path": "M548.4 298C548.4 321.5 648 321.5 648 345",
+          "arrow": {
+            "x": 648,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:web/src/main.ts",
+          "to": "js-file:web/src/list.ts",
+          "removed": false,
+          "path": "M587.1 298C587.1 321.5 886 321.5 886 345",
+          "arrow": {
+            "x": 886,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:worker/src",
+      "width": 429,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 61.7,
+        "y": 242,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 75.7,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "website-api-calls",
+          "x": 30,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "js-app:worker",
+          "text": "api",
+          "x": 220.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:worker/src",
+          "text": "src",
+          "x": 326.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M362.6 64C362.6 87 317.3 87 317.3 110L317.3 180C317.3 207 161.3 207 161.3 234L161.3 250L161.3 256",
+      "boxes": [
+        {
+          "part": "js-app:web",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 128.3,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:worker/src/index.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 112.3,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:web",
+          "to": "js-file:worker/src/index.ts",
+          "removed": false,
+          "path": "M181.6 172C181.6 203 262.3 203 262.3 234L262.3 250L262.3 248L262.3 292C262.3 297.5 175.5 297.5 175.5 303",
+          "arrow": {
+            "x": 175.5,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:worker/src/index.ts",
+          "to": "js-app:web",
+          "removed": false,
+          "path": "M247 179C247 206.5 265.5 206.5 265.5 234L265.5 250L265.5 248L265.5 292C265.5 301 253.1 301 253.1 310",
+          "arrow": {
+            "x": 247,
+            "y": 172,
+            "direction": "up"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

@@ -25,6 +25,8 @@ No description in the code.
 
 - [folder `components`](../../components.md) · exact · 1 relation of a part inside · [`app/api/auth/[...all]/route.ts:1`](../../../../../../app/api/auth/%5B...all%5D/route.ts#L1)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 None.

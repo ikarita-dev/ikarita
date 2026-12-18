@@ -24,6 +24,8 @@ No description in the code.
 
 - [folder `components`](../components.md) · exact · 1 relation of a part inside · [`app/page.tsx:1`](../../../../../app/page.tsx#L1)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 None.

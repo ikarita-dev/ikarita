@@ -51,6 +51,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
             crate::join::NO_DATA_STORE,
             crate::served::NO_WEBSITE,
             crate::runs::NO_CODE,
+            crate::calls::NO_SERVER,
         ])
         .map(str::to_owned)
         .collect()

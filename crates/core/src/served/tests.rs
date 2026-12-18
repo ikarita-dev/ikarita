@@ -47,7 +47,7 @@ fn run(files: &[&str]) -> Vec<(String, String, FactKind)> {
         },
     ];
     let files: Vec<String> = files.iter().map(|f| (*f).to_owned()).collect();
-    let (uses, entries) = served_uses(&all, &files);
+    let (uses, entries, _) = served_uses(&all, &files);
     assert!(entries.is_empty());
     uses.into_iter()
         .map(|u| (u.from.to_string(), u.to.to_string(), u.fact))

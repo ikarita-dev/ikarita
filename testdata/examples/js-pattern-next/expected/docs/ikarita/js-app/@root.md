@@ -52,7 +52,7 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 1 related part outside and 2 relations.
+This part has 2 parts inside, 1 related part outside and 3 relations.
 
 ```mermaid
 flowchart TB
@@ -62,6 +62,7 @@ flowchart TB
     js_app___Aroot__components["folder components"]
   end
   js_app___Aroot__app --> js_app___Aroot__components
+  js_app___Aroot__components -.-> js_app___Aroot__app
   job__vercel_cron__T2fapi_T2forders --> js_app___Aroot__app
   classDef outside stroke-dasharray:4 3
 ```
@@ -70,8 +71,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [folder `app`](@root/app.md) · No description in the code. · uses 1, used by 1
+- [folder `app`](@root/app.md) · No description in the code. · uses 1, used by 2
 
 ### Row 2
 
-- [folder `components`](@root/components.md) · No description in the code. · uses 0, used by 1
+- [folder `components`](@root/components.md) · No description in the code. · uses 1, used by 1

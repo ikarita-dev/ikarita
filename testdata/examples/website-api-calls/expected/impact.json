@@ -1,0 +1,630 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:combo",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:lonely",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:web",
+        "boxes": [
+          {
+            "part": "js-app:worker",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "js-app:worker",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:worker",
+            "to": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:worker",
+        "boxes": [
+          {
+            "part": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "js-app:worker",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:worker",
+            "to": "js-app:web",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:combo",
+    "selected": [
+      {
+        "part": "js-app:combo",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:combo/src",
+        "boxes": [
+          {
+            "part": "js-folder:combo/worker",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:combo/src",
+            "to": "js-folder:combo/worker",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:combo/worker",
+        "boxes": [
+          {
+            "part": "js-folder:combo/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:combo/src",
+            "to": "js-folder:combo/worker",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:lonely",
+    "selected": [
+      {
+        "part": "js-app:lonely",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:lonely/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:web",
+    "selected": [
+      {
+        "part": "js-app:web",
+        "boxes": [
+          {
+            "part": "js-app:worker",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:web/src",
+            "to": "js-app:worker",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:worker",
+        "boxes": [
+          {
+            "part": "js-folder:web/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:web/src",
+            "to": "js-app:worker",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:web/src",
+        "boxes": [
+          {
+            "part": "js-app:worker",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:web/src",
+            "to": "js-app:worker",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:worker",
+    "selected": [
+      {
+        "part": "js-app:web",
+        "boxes": [
+          {
+            "part": "js-folder:worker/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "js-folder:worker/src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:worker/src",
+            "to": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:worker",
+        "boxes": [
+          {
+            "part": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "js-folder:worker/src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:worker/src",
+            "to": "js-app:web",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:worker/src",
+        "boxes": [
+          {
+            "part": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "js-folder:worker/src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:worker/src",
+            "to": "js-app:web",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:combo/src",
+    "selected": [
+      {
+        "part": "js-file:combo/src/app.ts",
+        "boxes": [
+          {
+            "part": "js-folder:combo/worker",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:combo/src/app.ts",
+            "to": "js-folder:combo/worker",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:combo/src",
+        "boxes": [
+          {
+            "part": "js-folder:combo/worker",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:combo/src/app.ts",
+            "to": "js-folder:combo/worker",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:combo/worker",
+        "boxes": [
+          {
+            "part": "js-file:combo/src/app.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:combo/src/app.ts",
+            "to": "js-folder:combo/worker",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:combo/worker",
+    "selected": [
+      {
+        "part": "js-file:combo/worker/index.ts",
+        "boxes": [
+          {
+            "part": "js-folder:combo/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:combo/src",
+            "to": "js-file:combo/worker/index.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:combo/src",
+        "boxes": [
+          {
+            "part": "js-file:combo/worker/index.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:combo/src",
+            "to": "js-file:combo/worker/index.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:combo/worker",
+        "boxes": [
+          {
+            "part": "js-folder:combo/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:combo/src",
+            "to": "js-file:combo/worker/index.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:lonely/src",
+    "selected": [
+      {
+        "part": "js-file:lonely/src/main.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:lonely/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:web/src",
+    "selected": [
+      {
+        "part": "js-app:worker",
+        "boxes": [
+          {
+            "part": "js-file:web/src/forecast.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:web/src/list.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:web/src/main.ts",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/forecast.ts",
+            "to": "js-app:worker",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:web/src/list.ts",
+            "to": "js-app:worker",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/forecast.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/list.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/admin.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/admin.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/cdn.ts",
+        "boxes": [
+          {
+            "part": "js-file:web/src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/cdn.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/forecast.ts",
+        "boxes": [
+          {
+            "part": "js-app:worker",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:web/src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/forecast.ts",
+            "to": "js-app:worker",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/forecast.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/list.ts",
+        "boxes": [
+          {
+            "part": "js-app:worker",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:web/src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/list.ts",
+            "to": "js-app:worker",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/list.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:web/src/main.ts",
+        "boxes": [
+          {
+            "part": "js-app:worker",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:web/src/admin.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:web/src/cdn.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:web/src/forecast.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:web/src/list.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/forecast.ts",
+            "to": "js-app:worker",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:web/src/list.ts",
+            "to": "js-app:worker",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/admin.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/cdn.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/forecast.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/main.ts",
+            "to": "js-file:web/src/list.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:web/src",
+        "boxes": [
+          {
+            "part": "js-app:worker",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:web/src/forecast.ts",
+            "to": "js-app:worker",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:web/src/list.ts",
+            "to": "js-app:worker",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:worker/src",
+    "selected": [
+      {
+        "part": "js-app:web",
+        "boxes": [
+          {
+            "part": "js-file:worker/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "js-file:worker/src/index.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:worker/src/index.ts",
+            "to": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:worker/src/index.ts",
+        "boxes": [
+          {
+            "part": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "js-file:worker/src/index.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:worker/src/index.ts",
+            "to": "js-app:web",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:worker/src",
+        "boxes": [
+          {
+            "part": "js-app:web",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:web",
+            "to": "js-file:worker/src/index.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:worker/src/index.ts",
+            "to": "js-app:web",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

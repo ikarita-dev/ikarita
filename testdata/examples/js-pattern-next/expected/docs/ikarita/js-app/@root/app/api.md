@@ -29,7 +29,10 @@ No description in the code.
 
 ## Used by
 
+- [folder `components`](../components.md) · approximate · 1 relation of a part inside · [`components/Form.tsx:5`](../../../../../components/Form.tsx#L5)
 - [Vercel cron job `/api/orders`](../../../job/vercel-cron-~2fapi~2forders.md) · exact · 1 relation of a part inside · [`vercel.json:3`](../../../../../vercel.json#L3)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -39,6 +42,7 @@ flowchart TB
   js_app___Aroot__components["folder components"]:::outside
   job__vercel_cron__T2fapi_T2forders>"Vercel cron job /api/orders"]:::outside
   js_app___Aroot__app__api --> js_app___Aroot__components
+  js_app___Aroot__components -.-> js_app___Aroot__app__api
   job__vercel_cron__T2fapi_T2forders --> js_app___Aroot__app__api
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
@@ -46,7 +50,7 @@ flowchart TB
 
 ## Inside
 
-This part has 3 parts inside, 2 related parts outside and 2 relations.
+This part has 3 parts inside, 2 related parts outside and 3 relations.
 
 ```mermaid
 flowchart TB
@@ -58,6 +62,7 @@ flowchart TB
     js_app___Aroot__app__api__orders["folder orders"]
   end
   js_app___Aroot__app__api__auth --> js_app___Aroot__components
+  js_app___Aroot__components -.-> js_app___Aroot__app__api__orders
   job__vercel_cron__T2fapi_T2forders --> js_app___Aroot__app__api__orders
   classDef outside stroke-dasharray:4 3
 ```
@@ -68,4 +73,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [folder `app/api/auth`](api/auth.md) · No description in the code. · uses 1, used by 0
 - [folder `app/api/broken`](api/broken.md) · No description in the code. · uses 0, used by 0
-- [folder `app/api/orders`](api/orders.md) · No description in the code. · uses 0, used by 1
+- [folder `app/api/orders`](api/orders.md) · No description in the code. · uses 0, used by 2

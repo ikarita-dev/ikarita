@@ -1,6 +1,6 @@
 //! The map data of one tree from the facts of the readers (07a): the
 //! check, the join (07e), the join of the jobs (21c), the address join
-//! (22a), the catalog join (21a), the merge, the descriptions, the files and their hashes, what
+//! (22a), the path join (22c), the catalog join (21a), the merge, the descriptions, the files and their hashes, what
 //! the map did not look for, and the final sort.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -8,6 +8,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use ikarita_model::{FORMAT, Map, Part, PartFact, StableName, Tree};
 
 use crate::addresses::address_join;
+use crate::calls::calls_uses;
 use crate::check::check_facts;
 use crate::content::{PartContent, contents};
 use crate::describe::description;
@@ -52,8 +53,12 @@ pub fn build_map(
     }
     check_facts(tree, &all)?;
     let (mut uses, mut joined) = joined_uses(&all);
-    let (served, entries) = served_uses(&all, &tree.files);
+    let (served, entries, servers) = served_uses(&all, &tree.files);
     uses.extend(served);
+    joined.extend(entries);
+    // The line from a website to its API (22c).
+    let (calls, entries) = calls_uses(&all, &servers);
+    uses.extend(calls);
     joined.extend(entries);
     // The join of the jobs (21c).
     let (runs, entries) = runs_uses(&all, &tree.files);

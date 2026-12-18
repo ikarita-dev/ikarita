@@ -1,0 +1,708 @@
+{
+  "format": 4,
+  "parts": [
+    {
+      "name": "js-app:combo",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Worker",
+      "label": "combo",
+      "parent": null,
+      "outputs": [
+        "worker",
+        "website"
+      ],
+      "description": {
+        "summary": "A website and its Worker in one package.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "A website and its Worker in one package.",
+          "place": {
+            "path": "combo/package.json",
+            "line": 1
+          },
+          "lastLine": 1
+        }
+      },
+      "facts": [],
+      "tags": [
+        "vite"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "combo/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "combo/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "combo/index.html",
+        "combo/package.json",
+        "combo/vite.config.ts",
+        "combo/wrangler.jsonc"
+      ]
+    },
+    {
+      "name": "js-app:lonely",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Vite website",
+      "label": "lonely",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "A website whose API is deployed on its own.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "A website whose API is deployed on its own.",
+          "place": {
+            "path": "lonely/package.json",
+            "line": 1
+          },
+          "lastLine": 1
+        }
+      },
+      "facts": [],
+      "tags": [
+        "vite"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "lonely/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "lonely/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lonely/index.html",
+        "lonely/package.json",
+        "lonely/vite.config.ts"
+      ]
+    },
+    {
+      "name": "js-app:web",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Vite website",
+      "label": "web",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The shop website.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The shop website.",
+          "place": {
+            "path": "web/package.json",
+            "line": 1
+          },
+          "lastLine": 1
+        }
+      },
+      "facts": [],
+      "tags": [
+        "vite"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "web/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "web/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/index.html",
+        "web/package.json",
+        "web/vite.config.ts"
+      ]
+    },
+    {
+      "name": "js-app:worker",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Worker",
+      "label": "api",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "The API of the shop, on a Worker.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The API of the shop, on a Worker.",
+          "place": {
+            "path": "worker/package.json",
+            "line": 1
+          },
+          "lastLine": 1
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "worker/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "worker/package.json",
+        "worker/wrangler.jsonc"
+      ]
+    },
+    {
+      "name": "js-file:combo/src/app.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "app.ts",
+      "parent": "js-folder:combo/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "combo/src/app.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "combo/src/app.ts"
+      ]
+    },
+    {
+      "name": "js-file:combo/worker/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:combo/worker",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "worker",
+          "label": "fetch",
+          "pattern": "js-worker-handler",
+          "place": {
+            "path": "combo/worker/index.ts",
+            "line": 2
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "combo/worker/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "combo/worker/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:lonely/src/main.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "main.ts",
+      "parent": "js-folder:lonely/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lonely/src/main.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "lonely/src/main.ts"
+      ]
+    },
+    {
+      "name": "js-file:web/src/admin.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "admin.ts",
+      "parent": "js-folder:web/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/src/admin.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/src/admin.ts"
+      ]
+    },
+    {
+      "name": "js-file:web/src/cdn.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "cdn.ts",
+      "parent": "js-folder:web/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/src/cdn.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/src/cdn.ts"
+      ]
+    },
+    {
+      "name": "js-file:web/src/forecast.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "forecast.ts",
+      "parent": "js-folder:web/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/src/forecast.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/src/forecast.ts"
+      ]
+    },
+    {
+      "name": "js-file:web/src/list.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "list.ts",
+      "parent": "js-folder:web/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/src/list.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/src/list.ts"
+      ]
+    },
+    {
+      "name": "js-file:web/src/main.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "main.ts",
+      "parent": "js-folder:web/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/src/main.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/src/main.ts"
+      ]
+    },
+    {
+      "name": "js-file:worker/src/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:worker/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "worker",
+          "label": "fetch",
+          "pattern": "js-worker-handler",
+          "place": {
+            "path": "worker/src/index.ts",
+            "line": 2
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "worker/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "worker/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-folder:combo/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:combo",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "combo/src/app.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:combo/worker",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "worker",
+      "parent": "js-app:combo",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "combo/worker/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:lonely/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:lonely",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "lonely/src/main.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:web/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:web",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/src/admin.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:worker/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:worker",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "worker/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:combo/src/app.ts",
+      "to": "js-file:combo/worker/index.ts",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "combo/src/app.ts",
+            "line": 1
+          },
+          "name": "/api/items"
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/forecast.ts",
+      "to": "js-file:worker/src/index.ts",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "web/src/forecast.ts",
+            "line": 2
+          },
+          "name": "/api/forecast"
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/list.ts",
+      "to": "js-file:worker/src/index.ts",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "web/src/list.ts",
+            "line": 2
+          },
+          "name": "/api/items"
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/main.ts",
+      "to": "js-file:web/src/admin.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "web/src/main.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/main.ts",
+      "to": "js-file:web/src/cdn.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "web/src/main.ts",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/main.ts",
+      "to": "js-file:web/src/forecast.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "web/src/main.ts",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/main.ts",
+      "to": "js-file:web/src/list.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "web/src/main.ts",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:worker/src/index.ts",
+      "to": "js-app:web",
+      "exact": true,
+      "found": [
+        {
+          "fact": "served-folder",
+          "place": {
+            "path": "worker/wrangler.jsonc",
+            "line": 4
+          },
+          "name": "../web/dist"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls of a website to a path that no part of the map serves",
+      "place": {
+        "path": "lonely/src/main.ts",
+        "line": 1
+      }
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:combo",
+      "reason": "configuration",
+      "files": 1
+    },
+    {
+      "app": "js-app:lonely",
+      "reason": "configuration",
+      "files": 1
+    },
+    {
+      "app": "js-app:web",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}
