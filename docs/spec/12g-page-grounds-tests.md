@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:20:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:22:54+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -242,7 +242,11 @@ and view. For each combination it checks:
    of the element and of its parents, mixed by their alpha.
 6. The card opens on the selected part, lies inside the stage, and the
    selected box is not under it; after a fit with the small card, no box
-   is under the card and no box is under the line of facts.
+   is under the card and no box is under the line of facts. From
+   `0.1.0-alpha.8` (D331), the card keeps the zoom: after a fit with the
+   small card, the selected box is not under the card, no box is under
+   the line of facts, and the head of the frame is not cut at the left
+   side of the stage; other boxes can be under the card.
 7. The address after the steps is the canonical text of the position, and
    a reload shows the same position. The reload runs on ink in the
    window of 1440 × 900, for each level and view and for the first

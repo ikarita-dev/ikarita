@@ -180,9 +180,11 @@ function inPage() {
   return problems;
 }
 
-// The second part of check 6 (12g; 12b, "The fit"): after a fit with the
-// small card, no box is under the card and no box is under the line of
-// facts. It runs inside the page after a click on `Fit`.
+// The second part of check 6 (12g; 12b, "The fit"; D331): after a fit
+// with the small card, the selected box is not under the card, no box is
+// under the line of facts, and the head of the frame starts in the stage.
+// The card keeps the zoom, so other boxes can be under the card. It runs
+// inside the page after a click on `Fit`.
 function afterFit() {
   const problems = [];
   const card = document.querySelector('.card');
@@ -193,11 +195,15 @@ function afterFit() {
   for (const box of document.querySelectorAll('#map .box')) {
     const s = box.querySelector('.shape').getBoundingClientRect();
     for (const [what, c] of covers) {
+      if (what === 'the card' && !box.classList.contains('selected')) continue;
       const x = Math.min(s.right, c.right) - Math.max(s.left, c.left);
       const y = Math.min(s.bottom, c.bottom) - Math.max(s.top, c.top);
       if (x > 0.5 && y > 0.5) problems.push(`6: after a fit, box ${box.dataset.part} is under ${what}`);
     }
   }
+  const head = document.querySelector('#map .frame-head .text');
+  const stage = document.getElementById('stage').getBoundingClientRect();
+  if (head && head.getBoundingClientRect().left < stage.left - 0.5) problems.push('6: after a fit, the head of the frame is cut at the left side of the stage');
   return problems;
 }
 

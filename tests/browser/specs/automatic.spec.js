@@ -58,8 +58,9 @@ for (const [example, key, each] of [['example-shop', 'shop', true], ['example-fl
           const got = { view: now.view, open: now.open, sel: now.sel, hash: now.hash };
           if (JSON.stringify(got) !== JSON.stringify(expected)) problems.push(`${label} 7: shows ${JSON.stringify(got)}`);
           for (const problem of await page.evaluate(inPage)) problems.push(`${label} ${problem}`);
-          // 6. After a fit with the small card, no box is under the card
-          // or under the line of facts. The zoom of the fit stays for the
+          // 6. After a fit with the small card, the selected box is not
+          // under the card, no box is under the line of facts, and the head
+          // of the frame is not cut (D331). The zoom of the fit stays for the
           // next positions, as it does for a reader.
           if (combo.sel !== null) {
             await page.click('#fit');
