@@ -159,6 +159,8 @@ fn the_interactive_page_has_a_part_of_each_role() {
         },
         ages: &[],
         code_links: CodeLinks::default(),
+        descriptions: Default::default(),
+        served: false,
     };
     let snapshot = snapshot_json(&header, &now.map, &views);
     for role in Role::ALL {

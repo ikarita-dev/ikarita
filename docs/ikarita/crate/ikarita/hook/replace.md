@@ -36,7 +36,7 @@ None.
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/hook/replace.rs:18`](../../../../../src/hook/replace.rs#L18)
 - [module `ikarita::setup`](../setup.md) · approximate · 1 relation of a part inside · [`src/hook/replace.rs:19`](../../../../../src/hook/replace.rs#L19)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 

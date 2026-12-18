@@ -62,9 +62,7 @@ fn first_map_text(name: &str, dry_run: bool) -> String {
     }
     let (none, code) = descriptions(&expected_data(name));
     if none != 0 {
-        text.push_str(&format!(
-            "{none} of {code} parts have no description in the code.\n"
-        ));
+        text.push_str(&count_line(none, code));
     }
     if dry_run {
         text.push_str("This repository has no map yet.");
@@ -119,7 +117,7 @@ fn each_example_in_text_and_json(name: &str) {
     let count = if none == 0 {
         String::new()
     } else {
-        format!("{none} of {code} parts have no description in the code.\n")
+        count_line(none, code)
     };
     assert_eq!(
         ran.stdout,
@@ -305,4 +303,16 @@ fn no_count_of_descriptions_with_no_code_part() {
             ran.stdout
         );
     }
+}
+
+/// The count line of `map` before a description template (D354).
+fn count_line(none: usize, code: usize) -> String {
+    let (verb, them) = if none == 1 {
+        ("has", "it")
+    } else {
+        ("have", "them")
+    };
+    format!(
+        "{none} of {code} parts {verb} no description. To let agents write {them}, run: ikarita template\n"
+    )
 }

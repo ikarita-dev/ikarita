@@ -13,6 +13,7 @@ use ikarita_model::NAME;
 
 use crate::commands::open::{Options, open};
 use crate::commands::share::{self, list, share};
+use crate::commands::template::template;
 use crate::commands::{Run, check::check, hooks::hooks, map::map, skill::skill, unshare::unshare};
 use crate::errors::ErrorMessage;
 use crate::hook::hook;
@@ -42,6 +43,10 @@ pub struct Context<'a> {
     pub out_terminal: bool,
     /// True when standard error is a terminal.
     pub err_terminal: bool,
+    /// True when standard input is a terminal: with standard output, a
+    /// person waits at the terminal, so `open` and `template` serve the
+    /// page (D347).
+    pub in_terminal: bool,
 }
 
 /// The exit code of a command that could not do its work (10a).
@@ -77,6 +82,8 @@ pub fn run(context: Context) -> i32 {
         }
         Parsed::Usage { error, json } => (Err(error), json),
         Parsed::Run(command) => {
+            let terminal = (context.in_terminal && context.out_terminal)
+                || test_variable(&context.env, "TEST_TERMINAL");
             let mut run = Run {
                 folder: &context.folder,
                 env: &context.env,
@@ -112,8 +119,15 @@ pub fn run(context: Context) -> i32 {
                         out: out.as_deref(),
                         service: service.as_deref(),
                         json,
+                        serve: terminal && !json && out.is_none(),
+                        template_view: false,
                     };
                     (open(&mut run, &options), json)
+                }
+                Command::Template { name, text, json } => {
+                    let serve = terminal && !json && name.is_none();
+                    let options = (name.as_deref(), text.as_deref());
+                    (template(&mut run, options, serve, json), json)
                 }
                 Command::Share {
                     list: true, json, ..
@@ -159,7 +173,14 @@ pub fn run(context: Context) -> i32 {
 /// run the binary, a build from source, as a release build (11c, "The
 /// builds"). It can only give the behaviour of a release build.
 fn test_release(env: &[(OsString, OsString)]) -> bool {
-    let name = format!("{}_TEST_RELEASE_BUILD", NAME.to_ascii_uppercase());
+    test_variable(env, "TEST_RELEASE_BUILD")
+}
+
+/// True when the variable `<NAME>_<name>` is `1`. `<NAME>_TEST_TERMINAL`
+/// makes `open` and `template` act as in a terminal, for the tests of the
+/// local server (D347).
+fn test_variable(env: &[(OsString, OsString)], name: &str) -> bool {
+    let name = format!("{}_{name}", NAME.to_ascii_uppercase());
     env.iter()
         .rev()
         .find(|(key, _)| key.as_os_str() == name.as_str())

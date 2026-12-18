@@ -3,8 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:08:25+09:00" }
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:48+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -110,9 +109,15 @@ The heading is `What it does`. Its content:
   `From Cargo.toml` or `From package.json` (D231);
   `From the doc comment`, then the doc comment (D147). A block whose text is null
   is not shown.
-- A part with a null description: in italic, `--earth`:
-  `No description in the code. The description of a part is its doc comment.`
-  (D52).
+- A part with a null description (D52, D392): before a description
+  template, in italic, `--earth`: `No description in the code.` In a
+  page that the local server serves, the button `Choose a description
+  template` follows; it opens the template view on this part
+  ([23a](/spec/23a-description-templates.md)). After a template, the
+  same words in normal text and `--text`, then the quiet line (12px,
+  `--quiet`) `Your agent will add the description, using your template,
+  the next time it changes this file.` and no button. While the template
+  view is open, the section shows the preview of the template (23a).
 - After the texts, for an App with an item in `leftOut`, the quiet line
   (12px, `--quiet`; D203, D232): `Not on the map: ` and each reason of
   the App with its number of files, joined with `, `, and a `.`, for
@@ -384,6 +389,7 @@ The card can become large (D102).
 | D48 | Uses, Used by |
 | D49 | Uses, Used by (indirect) |
 | D52 | What it does; Facts |
+| D392 | What it does (a part with no description) |
 | D53 | What it does (the age) |
 | D81 | The large card |
 | D89 | A place in the code (shared page) |

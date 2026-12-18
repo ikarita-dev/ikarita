@@ -3,7 +3,7 @@
 
 // The line of facts: the counts of the level, and the parts with no
 // description (D52).
-function showFacts(node, level, button, notRead) {
+function showFacts(node, level, buttons, notRead) {
   const facts = level.data.facts;
   const items = [
     plural(facts.parts, 'part', 'parts'),
@@ -29,6 +29,6 @@ function showFacts(node, level, button, notRead) {
     append(text, item === earth ? element('span', 'earth', item) : item);
   });
   text.title = all.join(' · ');
-  node.replaceChildren(text, button);
+  node.replaceChildren(text, ...buttons.filter(Boolean));
   node.hidden = false;
 }

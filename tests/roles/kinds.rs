@@ -17,7 +17,7 @@ const PAGE_WORDS: [&str; 1] = ["folder"];
 const FOLDERS: [&str; 3] = ["crates/core/src", "crates/view/src", "crates/view/files"];
 
 fn declared() -> Vec<PartKind> {
-    ikarita::readers::readers()
+    ikarita::readers::readers(None)
         .iter()
         .flat_map(|reader| reader.kinds().iter().copied())
         .collect()

@@ -21,9 +21,39 @@ fn end_line() -> String {
     format!("<!-- {NAME}:end -->")
 }
 
-/// The block of the version, with a LF at the end of each line.
+/// The block of the version, with a LF at the end of each line. Its
+/// rule of the descriptions follows the state of `<name>.toml` (D355):
+/// before a template, agents add no description comments and name
+/// `<name> template` to the person; after it, they write the description
+/// of each file that they change, in the template.
 #[must_use]
-pub fn block(version: &str) -> String {
+pub fn block(version: &str, templated: bool) -> String {
+    let rule = if templated {
+        format!(
+            "2. When a file that you change has no description (\"No description
+   in the code.\"), write its description at the top of the file, in the
+   template of `{NAME}.toml`, in the same change. The first sentence says
+   what the part does for the app. The skill `{NAME}` gives the rule of
+   each language.
+3. Never edit `docs/{NAME}/` by hand.
+
+Each commit prints the changed parts with no description, and
+`{NAME} check` in CI fails on them. {NAME} writes this block and keeps it
+current: do not edit it.
+"
+        )
+    } else {
+        format!(
+            "2. Do not add description comments that nobody asked for: this
+   repository has no description template yet. When the person asks
+   about the missing descriptions, tell them to run `{NAME} template`.
+   Never choose the template yourself.
+3. Never edit `docs/{NAME}/` by hand.
+
+{NAME} writes this block and keeps it current: do not edit it.
+"
+        )
+    };
     format!(
         "{start} {version} -->
 ## The map of this repository ({NAME})
@@ -35,16 +65,7 @@ Before you change code:
 
 1. Read `docs/{NAME}/README.md`. Then read the page of each part that you
    will change, and its \"Used by\": these parts can break.
-2. When a part that you change has no description (\"No description in
-   the code.\"), write its description in the same change: the doc comment
-   of its language at the top of its file. The skill `{NAME}` gives the
-   rule of each language.
-3. Never edit `docs/{NAME}/` by hand.
-
-Each commit prints the changed parts with no description, and
-`{NAME} check` in CI fails on them. {NAME} writes this block and keeps it
-current: do not edit it.
-{end}
+{rule}{end}
 ",
         start = start_text(),
         end = end_line(),
@@ -104,8 +125,8 @@ fn version_of(line: &str) -> Option<Version> {
 /// No file (`None`) gives the block alone. The block takes the line ends
 /// of the file (`\r\n` when the file has one).
 #[must_use]
-pub fn merged(text: Option<&str>, version: &str) -> Merged {
-    let mut new = block(version);
+pub fn merged(text: Option<&str>, version: &str, templated: bool) -> Merged {
+    let mut new = block(version, templated);
     let Some(text) = text else {
         return Merged::Changed(new);
     };

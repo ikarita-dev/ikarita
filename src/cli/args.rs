@@ -11,6 +11,7 @@ use crate::messages::{
 };
 use ikarita_model::NAME;
 use ikarita_share::api::is_id;
+use words::{options, too_many_targets, unknown_template, valued};
 
 /// A command of this version of the tool, with its options.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -37,6 +38,13 @@ pub enum Command {
         since: Option<String>,
         out: Option<String>,
         service: Option<String>,
+        json: bool,
+    },
+    /// `template [doc | plain | custom --text <text>] [--json]` (23a,
+    /// D358): the name of the template is checked here.
+    Template {
+        name: Option<String>,
+        text: Option<String>,
         json: bool,
     },
     /// `share [position] [--days <n>] [--service <address>] [--since
@@ -72,6 +80,7 @@ pub enum Topic {
     Map,
     Check,
     Open,
+    Template,
     Share,
     Unshare,
     Skill,
@@ -91,38 +100,6 @@ pub enum Parsed {
         error: ErrorMessage,
         json: bool,
     },
-}
-
-/// The options that a command takes with no value.
-fn options(topic: Topic) -> &'static [&'static str] {
-    match topic {
-        Topic::Map => &["--dry-run", "--no-skill", "--no-agents", "--json"],
-        Topic::Check | Topic::Open | Topic::Unshare | Topic::Hooks => &["--json"],
-        Topic::Share => &["--list", "--json"],
-        Topic::Skill => &["--print", "--json"],
-        Topic::Tool | Topic::Hook => &[],
-    }
-}
-
-/// The options that a command takes with a value, each with the example
-/// of its value in the message of a missing value (10d); `{name}` stands
-/// for the name of the tool.
-fn valued(topic: Topic) -> &'static [(&'static str, &'static str)] {
-    match topic {
-        Topic::Skill => &[("--dir", "~/.config/example-tool/skills")],
-        Topic::Open => &[
-            ("--since", "HEAD~1"),
-            ("--out", "map.html"),
-            ("--service", "https://{name}.dev"),
-        ],
-        Topic::Share => &[
-            ("--days", "7"),
-            ("--service", "https://{name}.dev"),
-            ("--since", "HEAD~1"),
-        ],
-        Topic::Check => &[("--base", "HEAD~1"), ("--descriptions", "warn")],
-        Topic::Map | Topic::Tool | Topic::Hook | Topic::Hooks | Topic::Unshare => &[],
-    }
 }
 
 fn is_help(word: &str) -> bool {
@@ -235,7 +212,10 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
             seen.push(option);
             continue;
         }
-        if matches!(topic, Topic::Open | Topic::Share | Topic::Unshare) {
+        if matches!(
+            topic,
+            Topic::Open | Topic::Share | Topic::Unshare | Topic::Template
+        ) {
             if position.is_some() {
                 return Err(if topic == Topic::Unshare {
                     too_many_targets(word)
@@ -302,6 +282,28 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
                 json: has("--json"),
             }
         }
+        Topic::Template => {
+            let text = value("--text");
+            match position.as_deref() {
+                None | Some("doc" | "plain" | "custom") => {}
+                Some(other) => return Err(unknown_template(other)),
+            }
+            if text.is_some() && position.as_deref() != Some("custom") {
+                return Err(cannot_go_with(
+                    name,
+                    "--text",
+                    "a template that is not custom",
+                ));
+            }
+            if text.is_none() && position.as_deref() == Some("custom") {
+                return Err(needs_value(name, "--text", "'// {description}'"));
+            }
+            Command::Template {
+                name: position,
+                text,
+                json: has("--json"),
+            }
+        }
         Topic::Unshare => Command::Unshare {
             target: position.ok_or_else(needs_share_argument)?,
             json: has("--json"),
@@ -323,15 +325,6 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
     }))
 }
 
-/// `usage`: a second argument of `unshare`.
-fn too_many_targets(word: &str) -> ErrorMessage {
-    ErrorMessage::new(
-        "usage",
-        &format!("\"{NAME} unshare\" takes one link or identifier and got '{word}'"),
-        &format!("Put a link in single quotes. Run \"{NAME} unshare --help\"."),
-        Vec::new(),
-    )
-}
-
 #[cfg(test)]
 mod tests;
+mod words;

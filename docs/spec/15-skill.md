@@ -115,24 +115,25 @@ and CI runs `ikarita check`. It does not show changes that are not committed.
    can still be related, for example by a call over the network. An
    `approximate` relation comes from a parse of the text, with no type-check;
    an `exact` one from a Cargo dependency, a Go import or a binding name.
-5. Write the description of each part that you change and that has none
-   ("No description in the code."), in the same change (below).
-6. For the data as JSON, run `ikarita map --json --dry-run` (it writes no
-   file). The key `data` inside `map` holds the parts and the relations.
+5. A part that you change says "No description in the code.": see below.
+6. For the data as JSON, run `ikarita map --json --dry-run`.
+   The key `data` inside `map` holds the parts and the relations.
 
 ## Write a missing description
 
-"Descriptions" in the README lists each part with no description. Write
-the doc comment of the language at the top of the module or file on the
-line "Code" of its page. Its first sentence must stand alone: the box on
-the map shows only it. It says what the part does for a developer and,
-when the part calls an outside service, what the user gets from it: "The
-receipt of an order, sent to the customer with Resend." Read the code
-first, and write what the code does now. The rule of each language:
+First read `ikarita.toml` at the root. With no `template` in it, add no
+description comments that nobody asked for. When the person asks about them,
+tell them to run `ikarita template`. Never choose the template. With a
+template, write the description of each part that you change and that has none
+("Descriptions" in the README), in the same change, on the line "Code" of its
+page. Its first sentence must stand alone: the box on the map shows only it.
+It says what the part does for the app; for an outside service, what the user
+gets ("The receipt, sent with Resend"). Read the code first. The rule of each
+language:
 
 - Rust: a `//!` comment at the top of the file (a crate: `src/lib.rs` or
-  `src/main.rs`; the `description` in `Cargo.toml` also counts). In
-  `mod name { … }`, the `//!` lines go first in its braces.
+  `src/main.rs`, or the `description` in `Cargo.toml`); in `mod name { … }`,
+  the `//!` lines go first in its braces.
 - Go package: a comment directly above `package name`, with no empty line
   between, that starts with `// Package name`, in one file, best `doc.go`.
 - Go module: the comment of the Go package in the folder of `go.mod`. With no
@@ -140,18 +141,17 @@ first, and write what the code does now. The rule of each language:
   (the last element of the module path, no version such as `v2`, in lower
   case, only letters and digits), then run `go build .` there. With `.go`
   files but no package, add nothing; tell the person.
-- TypeScript or JavaScript file: `//` lines at the top (after a `#!` line
-  or `"use client"`), with an empty line or an `import` after them. A
-  folder of an App: the same, in its `index` file. An App: the
+- TypeScript or JavaScript file: the template at the top (after a `#!` line or
+  `"use client"`), with an empty line after it: `doc` is `/** @file … */`,
+  `plain` is `//` lines, `custom` is the key `custom` with the description at
+  `{description}`. A folder of an App: its `index` file. An App: the
   `description` in its `package.json`.
 
-A folder that only groups parts (such as `crates/`) has no description:
-write none. A language that `ikarita` does not read yet (for example Ruby,
-Python or PHP) gets no description on the map yet. A commit prints
-`ikarita: no description:` for each part that it changes with no
-description, and `ikarita check` in CI fails on such a part. To repair
-it, write each description that the output names, and commit. Do not
-make the rule a warning unless the person asks.
+Folders that only group parts (such as `crates/`) and languages that
+`ikarita` does not read yet get no description. With a template, a commit
+prints `ikarita: no description:` for each part that it changes with none,
+and `ikarita check` in CI fails on it: write each description that it names,
+then commit. Do not make the rule a warning unless the person asks.
 
 ## The map folder
 
@@ -187,7 +187,7 @@ make the rule a warning unless the person asks.
   Replace an older ikarita item only. Commit it for a person to review.
 - Run `ikarita map` in a repository with no `docs/ikarita/` only when the
   person asks: it sets up the map, the hooks, a CI job and this skill.
-- `ikarita open` opens the map in a browser, for a person.
+- `ikarita open` and `ikarita template` open a browser, for a person.
 ````
 
 The text has 100 lines, the header included (at most 100: the skill stays

@@ -68,11 +68,14 @@ pub fn check(root: &Path, env: &GitEnv) -> Result<Vec<String>, Error> {
     Ok(findings)
 }
 
-/// The files of the code that this task does not look at (16a).
+/// The files of the code that this task does not look at (16a). The
+/// settings file `<name>.toml` at the root is written by the tool, as the
+/// CI job file in `.github/` (23a).
 fn is_scanned(path: &str) -> bool {
     let mut parts: Vec<&str> = path.split('/').collect();
     let file_name = parts.pop().unwrap_or(path);
     path != NAME_FILE
+        && path != format!("{NAME}.toml")
         && !SERVICE_FILES.contains(&path)
         && !path.starts_with(".github/")
         && file_name != "README.md"

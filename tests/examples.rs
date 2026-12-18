@@ -33,7 +33,7 @@ fn each_example_gives_its_expected_files() {
     let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples");
     let variable = std::env::var("IKARITA_UPDATE_EXAMPLES").ok();
     let update = harness::Update::from_variable(variable.as_deref());
-    let readers = ikarita::readers::readers();
+    let readers = ikarita::readers::readers(None);
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
     let run = harness::Run {
         readers: &readers,

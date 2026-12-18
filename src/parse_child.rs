@@ -44,7 +44,7 @@ pub fn serve_when_child(args: &[OsString], version: &str, test: Option<&str>) ->
         return None;
     }
     let id = reader.to_str().and_then(ReaderId::from_text);
-    let server = crate::readers::readers()
+    let server = crate::readers::readers(None)
         .into_iter()
         .find(|item| Some(item.id()) == id)
         .and_then(|item| item.parse_server());

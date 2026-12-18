@@ -73,4 +73,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::setup::ci_job::older`](ci_job/older.md) · The older text of the CI job file (D343): the text that each version of the tool from 0.1.0-alpha.2 to 0.1.0-alpha.8 wrote. · uses 1, used by 0
+- [module `ikarita::setup::ci_job::older`](ci_job/older.md) · The older texts of the CI job file (D343): the text that each version of the tool from 0.1.0-alpha.2 to 0.1.0-alpha.8 wrote, and the text of 0.1.0-alpha.9, which is the text of now with another first line (23a). · uses 1, used by 0

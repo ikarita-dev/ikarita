@@ -155,6 +155,144 @@ fn the_descriptions_of_the_example_js_descriptions() {
 }
 
 #[test]
+fn a_comment_right_after_the_last_import_is_the_file_comment() {
+    // D356, D396: the first comment right after the last import, with an
+    // empty line or nothing after it, or a tag of a file. Two lines of text
+    // directly above a declaration explain the declaration (D396).
+    let cases = [
+        (
+            "a.ts",
+            "import { a } from \"./a\";\nimport b from \"./b\";\n\n// Reads the cart.\n\nexport const x = 1;\n",
+            Some("Reads the cart."),
+        ),
+        (
+            "b.ts",
+            "import a from \"./a\";\n// Reads the cart\n// for the shop.\nexport const x = 1;\n",
+            None,
+        ),
+        (
+            "db.ts",
+            "import { Pool } from \"pg\";\n// Reuse the connection pool across dev hot-reloads; each reload\n// makes the module again.\nconst globalForDb = globalThis;\n",
+            None,
+        ),
+        (
+            "page.tsx",
+            "import { list } from \"./list\";\n// Rendered per request so the list is fresh;\n// the cache would keep it.\nexport const dynamic = \"force-dynamic\";\n",
+            None,
+        ),
+        (
+            "h.ts",
+            "import a from \"./a\";\n// Only the imports, then this.\n",
+            Some("Only the imports, then this."),
+        ),
+        (
+            "c.ts",
+            "import a from \"./a\";\n/** @file Keeps the prices. */\nexport const x = 1;\n",
+            Some("Keeps the prices."),
+        ),
+        (
+            "d.ts",
+            "import a from \"./a\";\n// Adds one.\nexport const x = 1;\n",
+            None,
+        ),
+        (
+            "e.ts",
+            "import a from \"./a\";\nconst y = 2;\n\n// Late.\n\nexport const x = 1;\n",
+            None,
+        ),
+        (
+            "f.ts",
+            "import a from \"./a\";\n// eslint-disable-next-line\n\nexport const x = 1;\n",
+            None,
+        ),
+        (
+            "g.ts",
+            "// The first.\n\nimport a from \"./a\";\n\n// The second.\n\nexport const x = 1;\n",
+            Some("The first."),
+        ),
+    ];
+    for (path, source, expected) in cases {
+        let file = read(path, source);
+        assert_eq!(
+            file.doc.as_ref().map(|doc| doc.text.as_str()),
+            expected,
+            "{path}"
+        );
+    }
+    let file = read("a.ts", cases[0].1);
+    let doc = file.doc.expect("a description");
+    assert_eq!((doc.first_line, doc.last_line), (4, 4));
+}
+
+#[test]
+fn a_section_divider_is_never_the_file_comment() {
+    // D396: a comment whose first line, without its markers, starts with
+    // two or more of `─ ━ - = * # ~ _`, at the top or after the imports.
+    let cases = [
+        "// ── Clients ─────────\n\nexport const x = 1;\n",
+        "// ===== Helpers =====\n\nexport const x = 1;\n",
+        "/* ----- */\n\nexport const x = 1;\n",
+        "/**\n * ━━ Prices ━━\n */\n\nexport const x = 1;\n",
+        "// ## Setup\n// The setup of the tests.\n\nexport const x = 1;\n",
+        "// ~~ Old ~~\n\nexport const x = 1;\n",
+        "// __ Private __\n\nexport const x = 1;\n",
+        "import a from \"./a\";\n\n// ── Clients ─────────\n\nexport const x = 1;\n",
+        "import a from \"./a\";\n\n/** ***** Types ***** */\n\nexport const x = 1;\n",
+    ];
+    for source in cases {
+        assert_eq!(read("a.ts", source).doc, None, "{source}");
+    }
+    // One mark is not a divider, and a divider at the top leaves the
+    // comment after the imports.
+    for (source, expected) in [
+        (
+            "// - Reads the cart.\n\nexport const x = 1;\n",
+            "- Reads the cart.",
+        ),
+        (
+            "// #1 of the shop.\n\nexport const x = 1;\n",
+            "#1 of the shop.",
+        ),
+        (
+            "// ── Imports ──\nimport a from \"./a\";\n\n// Reads the cart.\n\nexport const x = 1;\n",
+            "Reads the cart.",
+        ),
+    ] {
+        assert_eq!(
+            read("a.ts", source)
+                .doc
+                .as_ref()
+                .map(|doc| doc.text.as_str()),
+            Some(expected),
+            "{source}"
+        );
+    }
+}
+
+#[test]
+fn an_export_from_line_counts_as_an_import() {
+    // D356: a barrel with a comment at its top gets that comment.
+    let file = read(
+        "index.ts",
+        "// The tables of the database.\n// One file for each table.\nexport * from \"./users\";\nexport { a } from \"./a\";\n",
+    );
+    assert_eq!(
+        file.doc.as_ref().map(|doc| doc.text.as_str()),
+        Some("The tables of the database.\nOne file for each table.")
+    );
+    let file = read(
+        "index.ts",
+        "export * from \"./users\";\n\n// The tables.\n\nexport const x = 1;\n",
+    );
+    assert_eq!(
+        file.doc.as_ref().map(|doc| doc.text.as_str()),
+        Some("The tables.")
+    );
+    let file = read("x.ts", "// Adds one.\nexport const x = 1;\n");
+    assert_eq!(file.doc, None);
+}
+
+#[test]
 fn over_ten_thousand_imports_the_first_count() {
     let source: String = (0..10_001)
         .map(|n| format!("import \"./m{n}\";\n"))

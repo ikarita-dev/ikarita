@@ -73,10 +73,17 @@ fn the_snapshot_follows_14a() {
             "change",
             "levels",
             "ages",
-            "codeLinks"
+            "codeLinks",
+            "descriptions",
+            "served"
         ]
     );
-    assert_eq!(snapshot["snapshot"], 6);
+    assert_eq!(snapshot["snapshot"], 7);
+    // 23a, "The data": no template yet, a proposed part, not served.
+    assert_eq!(snapshot["descriptions"]["template"], Value::Null);
+    assert_eq!(snapshot["descriptions"]["custom"], Value::Null);
+    assert!(snapshot["descriptions"]["proposed"].is_string());
+    assert_eq!(snapshot["served"], false);
     assert_eq!(snapshot["start"], "open=crate:shop-api");
     assert_eq!(snapshot["uncommitted"], true);
     // 12e, step 5: only the changed file that the map names; the new file

@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the Rust, Go, TypeScript and JavaScript code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T18:01:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:48+09:00" }
 ---
 
 # ikarita
@@ -120,7 +120,8 @@ ikarita map                     # write the map to docs/ikarita/
 ikarita map --dry-run           # see which pages would change; write nothing
 ikarita map --json --dry-run    # the map data as JSON, for an agent
 ikarita check                   # exit 1 when docs/ikarita/ is not current
-ikarita check --base HEAD~1     # also exit 1 for a changed part with no description
+ikarita check --base HEAD~1     # after a template, also exit 1 for a changed part with no description
+ikarita template                # choose how agents write the descriptions
 ikarita open                    # the interactive map in the browser
 ikarita open --out map.html     # the same page as a file to send
 ikarita share --days 7          # a locked link that stops in 7 days
@@ -130,13 +131,16 @@ ikarita skill                   # install the skill again, or in --dir
 
 Commit `docs/ikarita/` with the code. Do not edit it by hand. In CI, run
 `ikarita check`: it fails when the map is not the map of the code, and,
-with the base commit of the change, when a part that the change touches
-has no description. Run `ikarita --help` and `ikarita <command> --help`
+after a description template, with the base commit of the change, when
+a part that the change touches has no description. Run `ikarita --help` and `ikarita <command> --help`
 for each option.
 
 `ikarita open` writes one page that holds everything in the cache folder
-of the user and opens it in the browser. The page contacts nothing until
-you click its button `Share`. One click locks the map in the browser,
+of the user and opens it in the browser. In a terminal, a small server
+on `127.0.0.1` sends the page and waits, so the page can save your
+description template in `ikarita.toml` and show the top of a file; stop
+it with Ctrl+C. The page contacts nothing else until you click its
+button `Share`. One click locks the map in the browser,
 sends only the locked map to the share service, copies the link and
 shows when the link stops, with a button to delete it. With no network,
 the page shows the command to run instead.
@@ -198,22 +202,36 @@ The description of a part is its doc comment in the code. ikarita cannot
 make an agent read the map, so it makes a missing description hard to
 miss and impossible to merge:
 
+- **First choose a description template.** Run `ikarita template` in a
+  terminal: the map opens on the file that the most parts use, and each
+  template shows at the top of that real file. `Doc comment` writes
+  `/** @file … */`, `Plain comment` writes `//` lines, and `Custom` takes
+  your own header with `{description}`. Save writes `ikarita.toml` at the
+  root; commit it. An agent or a script runs `ikarita template doc`,
+  `ikarita template plain` or `ikarita template custom --text '<text>'`.
+  A Rust part keeps `//!` and a Go package keeps `// Package <name>`
+  with each template.
+- Before a template, ikarita only counts the parts with no description
+  and names `ikarita template`; nothing fails, and agents add no
+  description comments. After a template, the lines below name each
+  file, and CI fails on them.
 - Each `ikarita map` writes a short block of rules for any agent into
   `AGENTS.md` at the root, between `<!-- ikarita:start … -->` and
   `<!-- ikarita:end -->`, and keeps it current: read `docs/ikarita/`
-  before you change code, and write the description of each part that you
-  change and that has none. It makes `AGENTS.md` when there is none, and
+  before you change code, and, after a template, write the description of
+  each file that you change and that has none, in the template. It makes `AGENTS.md` when there is none, and
   never changes a line outside the block. It writes the block into
   `CLAUDE.md` too, only when that file exists and does not import
   `AGENTS.md` (`@AGENTS.md`). The hook puts the block into the commit
   only when the file has no other change that is not staged. It does
   nothing in CI, with `ikarita map --no-agents`, or when
   `IKARITA_NO_AGENTS=1` is set.
-- Each commit prints one line for each part that it changes and that has
-  no description, with its file and the comment form of its language:
-  `ikarita: no description: module refunds (src/refunds.rs): write a //! comment at the top of the file.`
+- After a template, each commit prints one line for each part that it
+  changes and that has no description, with its file and the comment
+  form of its language:
+  `ikarita: no description: src/refunds.rs. Write a //! comment at the top of the file.`
   The commit passes.
-- In CI, `ikarita check` fails on such a part. Only the parts that the
+- After a template, `ikarita check` in CI fails on such a part. Only the parts that the
   change touches count, so a repository with many parts with no
   description can start at once. To make it a warning, set the variable
   `IKARITA_DESCRIPTIONS` to `warn` in the settings of the GitHub

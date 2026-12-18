@@ -30,16 +30,18 @@ None.
 - [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/commands/now.rs:10`](../../../../../src/commands/now.rs#L10)
 - [module `ikarita::history`](../history.md) · approximate · `use` line, path in the code · [`src/commands/now.rs:11`](../../../../../src/commands/now.rs#L11)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/commands/now.rs:13`](../../../../../src/commands/now.rs#L13)
-- [module `ikarita::position`](../position.md) · approximate · `use` line · [`src/commands/now.rs:14`](../../../../../src/commands/now.rs#L14)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/commands/now.rs:15`](../../../../../src/commands/now.rs#L15)
-- [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/now.rs:16`](../../../../../src/commands/now.rs#L16)
+- [module `ikarita::position`](../position.md) · approximate · `use` line · [`src/commands/now.rs:15`](../../../../../src/commands/now.rs#L15)
+- [module `ikarita::proposed`](../proposed.md) · approximate · `use` line · [`src/commands/now.rs:16`](../../../../../src/commands/now.rs#L16)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/commands/now.rs:17`](../../../../../src/commands/now.rs#L17)
+- [module `ikarita::settings`](../settings.md) · approximate · `use` line, path in the code · [`src/commands/now.rs:18`](../../../../../src/commands/now.rs#L18)
+- [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code · [`src/commands/now.rs:19`](../../../../../src/commands/now.rs#L19)
 
 ## Used by
 
-- [module `ikarita::commands::open`](open.md) · approximate · `use` line, path in the code · [`src/commands/open.rs:12`](../../../../../src/commands/open.rs#L12)
+- [module `ikarita::commands::open`](open.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/open.rs:13`](../../../../../src/commands/open.rs#L13)
 - [module `ikarita::commands::share`](share.md) · approximate · `use` line, path in the code · [`src/commands/share.rs:13`](../../../../../src/commands/share.rs#L13)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

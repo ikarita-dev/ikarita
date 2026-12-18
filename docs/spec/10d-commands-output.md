@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the commands: JSON and messages"
-description: "Specifies the JSON result of ikarita map, check, open, hooks and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
+description: "Specifies the JSON result of ikarita map, check, open, hooks, skill and template field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T18:22:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:48+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -98,18 +98,22 @@ check { current, noMap, folder, version, files: [FileGroup], counts,
 version   { map, tool }            // map: null when the README has no x-ikarita-version
 FileGroup { path, group }          // group: "different" | "missing" | "extra" | "foreign"
 counts    { same, different, missing, extra, foreign }
-Descriptions { checked, base, mode, reason, missing: [Missing] }
+Descriptions { checked, base, mode, reason, template, missing: [Missing] }
 Missing   { word, label, path, line, rule }
 ```
 
 - `current` is true when the map is current. The exit code is 0 exactly
   when `current` is true and the rule of the descriptions does not fail
-  (`descriptions.mode` is `"warn"`, or `descriptions.missing` is empty).
+  (`descriptions.template` is null, `descriptions.mode` is `"warn"`, or
+  `descriptions.missing` is empty; D354).
   `noMap` is true in the case "no map yet" of `check`.
 - `descriptions` is the rule of the descriptions (`10b`, D342):
   `checked` is true when a base commit was found; `base` is its full
   hash, else null; `mode` is `"fail"` or `"warn"`; `reason` is the reason
-  of the note `descriptions-not-checked`, else null; `missing` holds each
+  of the note `descriptions-not-checked`, else null; `template` is the
+  description template of `ikarita.toml` (`"doc"`, `"plain"` or
+  `"custom"`), else null ([23a](/spec/23a-description-templates.md));
+  `missing` holds each
   part that the change touches and that has no description, in the
   order of the map data: its word, its label, the `path` and the `line`
   (null for a whole file) of its place, and the rule of its kind.
@@ -192,6 +196,22 @@ Target { path, result, before: string | null, message: string | null }
 `text` is the skill text with `--print`, else null. `targets` is `[]`
 with `--print`. `message` is null when `result` is not `refused` or
 `failed`.
+
+## template
+
+The result of `ikarita template --json`, with a name or with none
+([23a](/spec/23a-description-templates.md), D358). `--json` never starts
+the local server.
+
+```text
+template { template, file, changed, warnings: [Warning] }
+```
+
+| Key | Value |
+| --- | --- |
+| `template` | `"doc"`, `"plain"` or `"custom"`; null when the file has no template |
+| `file` | `"ikarita.toml"` |
+| `changed` | true when the command wrote the file; false when it only read it, or the file had that template already |
 
 # The messages
 
@@ -293,8 +313,10 @@ ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the fil
 | `hooks-missing` | warning (`map`, `check`), at each run | a hook does not call `ikarita hook` (`11b`, D121, D188); one line for all the events; `open` and `share` print none. `<folder>` is the folder of the hooks: from the root inside the worktree, `~/<path>` inside the home folder, else absolute | `ikarita: the map does not update at each commit: the git hooks in <folder> do not run ikarita. Run "ikarita hooks" to add them.` when `ikarita hooks` can write the hook of the first such event (no `core.hooksPath`, or a folder outside the worktree that is not of husky, and no script of a hook manager); else `ikarita: the map does not update at each commit: the git hooks of this repository do not run ikarita. Run "ikarita hooks" to see the lines to add.` |
 | `hook-line-needed` | warning (`hooks`) | after its writes, a hook still does not call `ikarita hook` (`11b`, D121, D188); one line for each such event | `ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null \|\| true; … fi`, and for the file of the pre-commit framework `… Add this item to "repos:" in .pre-commit-config.yaml: - {repo: local, hooks: [{id: ikarita-<event>, … stages: [<event>]}]}` (the text ends the message, with no period; the full line and item are in `11b`; the line of `pre-commit` and `pre-merge-commit` prints `hook-no-tool` when `ikarita` is not on the `PATH`) |
 | `setup` | note | each line of the setup and of the repair (`11b`) | the lines of `11b`, "The setup" |
-| `no-description` | note (`map`, the hook `pre-commit`) | a part that the change since `HEAD` touches has no description (`10b`, D341); one line for each part, at most 20, then one line for the others | `ikarita: no description: <word> <label> (<place>): <rule>` and `ikarita: no description: <n> more parts; see "Descriptions" in docs/ikarita/README.md.` |
-| `no-description-total` | note (`map`, the hook `pre-commit`) | after the lines `no-description` | `ikarita: <n> changed part has no description in the code. Write each description in the same change: "ikarita check" in CI fails without it. The skill ikarita gives the rule of each language.` (`<n> changed parts have` for more than one) |
+| `no-description` | note (`map`, the hook `pre-commit`) | after a description template, a part that the change since `HEAD` touches has no description (`10b`, D341, D354); one line for each part, at most 20, then one line for the others | `ikarita: no description: <place>. <rule>` and `ikarita: no description: <n> more parts; see "Descriptions" in docs/ikarita/README.md.` |
+| `no-description-total` | note (`map`, the hook `pre-commit`) | before a description template, the parts that the change since `HEAD` touches have no description (`10b`, D354); the only line | `ikarita: 1 changed part has no description. To let agents write it, run: ikarita template` (`<n> changed parts have` and `them` for more parts) |
+| `settings-bad` | error (`map`, `check`, the hook, `template`); a warning for `open` and `template` in a terminal, which then act as before a template (D393) | `ikarita.toml` cannot be read, or a value breaks a rule (23a) | `ikarita: ikarita.toml:<line>: <reason>. Repair the file, or choose the template again with: ikarita template` |
+| `settings-key-unknown` | warning | `ikarita.toml` has a key that this version does not know; it stays | `ikarita: ikarita.toml:<line>: this version of ikarita does not know the key '<key>'. It stays as it is.` |
 | `descriptions-not-checked` | note (`check`) | `check` has no base commit (`10b`, "The rule of the descriptions"; D343) | `ikarita: the descriptions of the changed parts were not checked: <reason>. The check of the map is not changed.` |
 | `agents-block` | note (`map`, the hook `pre-commit`) | the tool wrote its block in `AGENTS.md` or `CLAUDE.md` (D340) | `map`: `ikarita: wrote the block of ikarita in <file>: the rules for agents.` (the last line of the output names the file to commit, `10b`); the hook, when it put the file into the commit: `ikarita: wrote the block of ikarita in <file>: the rules for agents. It is in this commit.` |
 | `agents-block-unstaged` | note (the hook `pre-commit`) | the hook wrote the block, and the file had changes that are not staged (`11a`) | `ikarita: wrote the block of ikarita in <file>, but <file> has other changes that are not staged, so it is not in this commit. Commit <file>.` |
@@ -324,6 +346,8 @@ always exits 0 (D73; [Freshness: the hooks](/spec/11a-freshness-hooks.md)).
 | `out-is-folder` | error | `--out` names a folder | `ikarita: --out names a folder: <path>. Give the path of a file, for example --out map.html.` |
 | `out-in-map-folder` | error | `--out` is inside `docs/ikarita/` | `ikarita: --out cannot write in docs/ikarita/: ikarita owns this folder. Choose a file outside it.` |
 | `look-not-recorded` | warning | the look cannot be recorded (`13a`) | `ikarita: could not record this look (<reason>). The next open compares as if this look did not happen.` (the text of `13a`) |
+| `server-failed` | error (`open`, `template`) | the local server cannot start (23b, D393) | `ikarita: the local server of the page could not start: <reason>. Write the page as a file with: ikarita open --json` |
+| `usage` | error (`template`) | the text of `--text` breaks a rule of a custom template (D393) | `ikarita: the text of --text is not a custom template: <rule of 23a, with no full stop>. Run "ikarita template --help".` |
 | `compared-map-failed` | warning | the map of the compared point cannot be made (`13a`) | `ikarita: no change to show: the map of <short> could not be made. <message of the error, without "ikarita: ">` |
 
 ## The messages of skill

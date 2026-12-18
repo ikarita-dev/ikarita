@@ -19,6 +19,7 @@ use crate::folder::{Kind, listed};
 use crate::messages::{map_file_case, map_older};
 use crate::output::{Output, Warning, json_document};
 use crate::repository::Repository;
+use crate::settings::Settings;
 use crate::setup::{Report, repair};
 use crate::version::MapVersion;
 use crate::version::stamp::stamp;
@@ -76,6 +77,7 @@ pub fn check(
     let mode = mode_of(options.1, run.env)?;
     let base = base_of(options.0, run.env);
     let repository = Repository::open(run.folder, run.env)?;
+    let settings = Settings::load_noted(&repository.root, run.output)?;
     let (setup, hooks) = repair(&repository, run.env, run.output, true, Report::Short);
     let root = &repository.root;
     let listed = listed(root, &repository.paths);
@@ -129,7 +131,7 @@ pub fn check(
     let descriptions = check_descriptions(
         &repository,
         &made.map,
-        (base.as_deref(), mode),
+        (base.as_deref(), mode, settings.template),
         run.env,
         run.output,
     )?;

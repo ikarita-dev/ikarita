@@ -40,15 +40,6 @@ pub fn policy(scripts: &[&str], styles: &[&str], service: Option<&str>) -> Strin
     )
 }
 
-/// The `<meta>` element of the policy.
-#[must_use]
-pub fn policy_meta(scripts: &[&str], styles: &[&str], service: Option<&str>) -> String {
-    format!(
-        "<meta http-equiv=\"Content-Security-Policy\" content=\"{}\">",
-        policy(scripts, styles, service)
-    )
-}
-
 /// Standard base64 with `=` padding (RFC 4648, section 4), as a hash
 /// source of a policy needs.
 fn base64(bytes: &[u8]) -> String {

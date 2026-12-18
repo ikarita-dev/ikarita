@@ -94,6 +94,7 @@ fn each_command_of_the_text_is_accepted() {
             "ikarita map",
             "ikarita map --json --dry-run",
             "ikarita open",
+            "ikarita template",
         ]
     );
     for span in spans {

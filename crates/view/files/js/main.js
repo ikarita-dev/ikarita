@@ -132,7 +132,19 @@ function startMap(data) {
     open: openLevel,
     show: showPart,
     close: () => select(null),
+    // True after a template is chosen (23a).
+    get templated() { return Boolean(data.descriptions && data.descriptions.template); },
   };
+  // The template view comes from the local server, next to the page
+  // (`template.js`, 23b, D391); a page with no server has none (D392).
+  const served = globalThis.{{NAME}}Templates;
+  const templates = world.template = served && data.served
+    ? served({ element, levelText }, data, stage, showPart, () => {
+      drawFacts();
+      go({ ...state }, { replace: true });
+    })
+    : { bar: () => null, button: () => null, preview: () => null };
+  document.documentElement.classList.toggle('templated', Boolean(data.descriptions && data.descriptions.template));
   const plain = (all) => new Map(all.map((part) => [part.name, part]));
   const tree = makeTree(byId('aside'), {
     repository: data.repository, parts: plain(data.now.parts), removed: plain(change ? change.removedParts : []), open: openLevel, markOf: treeMark,
@@ -155,12 +167,17 @@ function startMap(data) {
     // A part that the view does not show is not selected (12f).
     if (state.sel !== null && boxesOf(svg, state.sel).length === 0) state.sel = null;
     if (state.view === 'change') paintChange(svg, changeMarks(change, level, parts, levels), frameOf(level.places, true));
-    showFacts(byId('facts'), level, legendButton, data.now.notRead || []);
+    drawFacts();
     showLegendFor();
     const picture = pictureOf(placesOf(level, state.view === 'change'), state.view === 'change');
     camera.setPicture(picture.width, picture.height);
     if (focused) focusBox(focused.dataset.part);
     if (hovered !== null) lightPart(svg, hovered, true);
+  }
+
+  // The line of facts of the open level, with the button of the template.
+  function drawFacts() {
+    showFacts(byId('facts'), levelOf(state.open), [templates.bar(), legendButton], data.now.notRead || []);
   }
 
   // The move that shows the selected box left of the small card (12b, "Showing a box").
@@ -285,6 +302,7 @@ function startMap(data) {
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);
+  if (templates.open && /[?&]template/.test(location.search)) templates.open(null);
 }
 
 startGround();

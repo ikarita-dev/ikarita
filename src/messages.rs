@@ -14,11 +14,13 @@ use crate::version::{KeyLine, Version};
 
 mod descriptions;
 mod open;
+mod settings;
 mod share;
 mod skill;
 mod usage;
 pub use descriptions::*;
 pub use open::{bad_position, no_cache_folder, out_in_map_folder, out_is_folder};
+pub use settings::*;
 pub use share::*;
 pub use skill::{
     no_home, skill_foreign, skill_installed, skill_not_file, skill_outdated, skill_places,

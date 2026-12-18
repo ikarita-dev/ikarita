@@ -7,6 +7,8 @@ use ikarita_model::NAME;
 use super::args::Topic;
 use super::listing::{command_lines, example_lines, has_setup};
 
+mod template;
+
 /// The help text of the topic, with LF at the end of each line.
 #[must_use]
 pub fn help(topic: Topic, version: &str) -> String {
@@ -15,6 +17,7 @@ pub fn help(topic: Topic, version: &str) -> String {
         Topic::Map => map(),
         Topic::Check => check(),
         Topic::Open => open(),
+        Topic::Template => template::template(),
         Topic::Share => share(),
         Topic::Unshare => unshare(),
         Topic::Skill => skill(),
@@ -190,10 +193,13 @@ Usage: {NAME} open [position] [--since <revision>] [--out <file>]
                     [--service <address>] [--json]
 
 Makes one page that holds everything, also the changes that are not
-committed, writes it in the cache folder of the user and opens it. The
-change view compares with your last look, or with --since. The page uses
-the network only after a click on Share: then it locks the map and sends
-only the locked map to the share service.
+committed, and opens it. In a terminal, a server on 127.0.0.1 sends the
+page and waits, so the page can save your description template in
+{NAME}.toml; stop it with Ctrl+C. With --json, or with no terminal, the
+page is a file in the cache folder of the user. The change view compares
+with your last look, or with --since. The page uses the network only
+after a click on Share: then it locks the map and sends only the locked
+map to the share service.
 
 Arguments:
   position             Where the page starts: the text after # in the
@@ -210,7 +216,8 @@ Options:
   --json               Print the result as one JSON document
   -h, --help           Show this help
 
-Exit codes: 0 the page is written (also when no browser opens), 2 an error.
+Exit codes: 0 the page is written (also when no browser opens) or the
+server stopped, 2 an error.
 
 Examples:
   {NAME} open

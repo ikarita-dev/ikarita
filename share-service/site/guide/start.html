@@ -34,7 +34,7 @@ new       docs/{{NAME}}/README.md
 new       docs/{{NAME}}/crate/shop-admin.md
 …
 Wrote the map in docs/{{NAME}}/: 33 new, 0 changed, 0 deleted, 0 unchanged.
-5 of 29 parts have no description in the code.
+5 of 29 parts have no description. To let agents write them, run: {{NAME}} template
 Commit docs/{{NAME}}/, .github/workflows/{{NAME}}.yml and AGENTS.md with the code.</code></pre>
 <p>The first map does five things:</p>
 <ul class="g-list">
@@ -42,7 +42,7 @@ Commit docs/{{NAME}}/, .github/workflows/{{NAME}}.yml and AGENTS.md with the cod
 <li>Four git hooks. They write the map again at each commit and merge.</li>
 <li>The merge driver <code>{{NAME}}</code>. At a merge, the hook makes the map of the merge.</li>
 <li><code>.github/workflows/{{NAME}}.yml</code>: a CI job that runs <code>{{NAME}} check</code>.</li>
-<li>A block of rules for agents in <code>AGENTS.md</code>: read the map before a change, and write the missing descriptions. It makes <code>AGENTS.md</code> when there is none, and changes no line outside its block. <code>{{NAME}} map <span class="nw">--no-agents</span></code> or <code>{{NAME_UPPER}}_NO_AGENTS=1</code> stops it.</li>
+<li>A block of rules for agents in <code>AGENTS.md</code>: read the map before a change, and, after a description template, write the missing descriptions. It makes <code>AGENTS.md</code> when there is none, and changes no line outside its block. <code>{{NAME}} map <span class="nw">--no-agents</span></code> or <code>{{NAME_UPPER}}_NO_AGENTS=1</code> stops it.</li>
 </ul>
 </section>
 <section aria-labelledby="commit">

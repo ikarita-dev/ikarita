@@ -45,7 +45,7 @@ fn spec_pages(file: &str) -> Vec<(String, String)> {
 }
 
 fn readers() -> Vec<Box<dyn Reader>> {
-    ikarita::readers::readers()
+    ikarita::readers::readers(None)
 }
 
 fn map(name: &str) -> ikarita_core::CoreMap {
