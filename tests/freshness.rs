@@ -19,6 +19,7 @@ mod freshness {
     pub mod check_hooks;
     pub mod check_limits;
     pub mod descriptions;
+    pub mod descriptions_kinds;
     pub mod events;
     pub mod facts;
     pub mod hook_command;
