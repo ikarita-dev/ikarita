@@ -63,12 +63,22 @@
         "lines": []
       },
       {
+        "part": "js-app:svelte",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "js-app:sveltekit",
         "boxes": [],
         "lines": []
       },
       {
         "part": "js-app:vite",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:vue-cli",
         "boxes": [],
         "lines": []
       },
@@ -270,6 +280,21 @@
     ]
   },
   {
+    "open": "js-app:svelte",
+    "selected": [
+      {
+        "part": "js-app:svelte",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:svelte/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
     "open": "js-app:sveltekit",
     "selected": [
       {
@@ -294,6 +319,21 @@
       },
       {
         "part": "js-folder:vite/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:vue-cli",
+    "selected": [
+      {
+        "part": "js-app:vue-cli",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:vue-cli/src",
         "boxes": [],
         "lines": []
       }
@@ -495,6 +535,26 @@
     ]
   },
   {
+    "open": "js-folder:svelte/src",
+    "selected": [
+      {
+        "part": "js-file:svelte/src/App.svelte",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:svelte/src/main.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:svelte/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
     "open": "js-folder:sveltekit/src",
     "selected": [
       {
@@ -519,6 +579,26 @@
       },
       {
         "part": "js-folder:vite/src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:vue-cli/src",
+    "selected": [
+      {
+        "part": "js-file:vue-cli/src/App.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:vue-cli/src/main.js",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:vue-cli/src",
         "boxes": [],
         "lines": []
       }

@@ -10,7 +10,7 @@ use ikarita_model::LeftOutReason;
 use crate::apps::{Apps, Owner, Source};
 use crate::child::Read;
 use crate::leave::{self, comes_back};
-use crate::paths::{folder_of, is_code, upward};
+use crate::paths::{folder_of, is_source, upward};
 use crate::scan::Repo;
 
 /// One code file of an App, or a loose one: its App and its reason by
@@ -21,10 +21,11 @@ pub(crate) struct Code {
     pub reason: Option<LeftOutReason>,
 }
 
-/// The code files that are not in a crate or a Go module, by path.
+/// The code files and component files that are not in a crate or a Go
+/// module, by path.
 pub(crate) fn plan(repo: &Repo<'_>, apps: &Apps) -> BTreeMap<String, Code> {
     let mut plan = BTreeMap::new();
-    for path in repo.files.iter().filter(|path| is_code(path)) {
+    for path in repo.files.iter().filter(|path| is_source(path)) {
         let (app, place) = match apps.owner(repo, path) {
             Owner::Crate(_) => continue,
             Owner::App(at) => {

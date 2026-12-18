@@ -1,0 +1,538 @@
+{
+  "format": 4,
+  "parts": [
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Vite website",
+      "label": "shop-front",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The start of the shop: it mounts the app with its router.",
+        "docComment": {
+          "text": "The start of the shop: it mounts the app with its router.",
+          "place": {
+            "path": "src/main.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "vite",
+        "vue"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "index.html",
+        "package.json",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/App.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "App.vue",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "The frame of each screen: the bar and the view of the route.",
+        "docComment": {
+          "text": "The frame of each screen: the bar and the view of the route.",
+          "place": {
+            "path": "src/App.vue",
+            "line": 3
+          },
+          "lastLine": 3
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/App.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/App.vue"
+      ]
+    },
+    {
+      "name": "js-file:src/api/cart.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "cart.ts",
+      "parent": "js-folder:src/api",
+      "outputs": [],
+      "description": {
+        "summary": "The cart of the person, from the shop server.",
+        "docComment": {
+          "text": "The cart of the person, from the shop server.",
+          "place": {
+            "path": "src/api/cart.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/api/cart.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/api/cart.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/components/Badge.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Badge.vue",
+      "parent": "js-folder:src/components",
+      "outputs": [],
+      "description": {
+        "summary": "A small round count on an icon.",
+        "docComment": {
+          "text": "A small round count on an icon.",
+          "place": {
+            "path": "src/components/Badge.vue",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/components/Badge.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/components/Badge.vue"
+      ]
+    },
+    {
+      "name": "js-file:src/components/CartList.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "CartList.vue",
+      "parent": "js-folder:src/components",
+      "outputs": [],
+      "description": {
+        "summary": "The list of the items in the cart, with their prices.",
+        "docComment": {
+          "text": "The list of the items in the cart, with their prices.",
+          "place": {
+            "path": "src/components/CartList.vue",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/components/CartList.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/components/CartList.vue"
+      ]
+    },
+    {
+      "name": "js-file:src/components/Legacy.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Legacy.vue",
+      "parent": "js-folder:src/components",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/components/Legacy.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/components/Legacy.vue"
+      ]
+    },
+    {
+      "name": "js-file:src/components/TopBar.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "TopBar.vue",
+      "parent": "js-folder:src/components",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/components/TopBar.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/components/TopBar.vue"
+      ]
+    },
+    {
+      "name": "js-file:src/main.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "main.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "The start of the shop: it mounts the app with its router.",
+        "docComment": {
+          "text": "The start of the shop: it mounts the app with its router.",
+          "place": {
+            "path": "src/main.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/main.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/main.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/router/index.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.ts",
+      "parent": "js-folder:src/router",
+      "outputs": [],
+      "description": {
+        "summary": "The routes of the shop: each path and its view.",
+        "docComment": {
+          "text": "The routes of the shop: each path and its view.",
+          "place": {
+            "path": "src/router/index.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/router/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/router/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/views/Home.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Home.vue",
+      "parent": "js-folder:src/views",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/views/Home.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/views/Home.vue"
+      ]
+    },
+    {
+      "name": "js-folder:src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/App.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src/api",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "api",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/api/cart.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src/components",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "components",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/components/Badge.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src/router",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "router",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "The routes of the shop: each path and its view.",
+        "docComment": {
+          "text": "The routes of the shop: each path and its view.",
+          "place": {
+            "path": "src/router/index.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/router/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src/views",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "views",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/views/Home.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:src/main.ts",
+      "to": "js-file:src/router/index.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.ts",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/views/Home.vue",
+      "to": "js-file:src/api/cart.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/views/Home.vue",
+            "line": 32
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls of a website to a path that no part of the map serves",
+      "place": {
+        "path": "src/api/cart.ts",
+        "line": 4
+      }
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "scripts of component files in a language that the map cannot read",
+      "place": {
+        "path": "src/components/Legacy.vue",
+        "line": 1
+      }
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:.",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

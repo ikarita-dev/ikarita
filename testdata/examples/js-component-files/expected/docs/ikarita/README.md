@@ -17,26 +17,24 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls over the network with no fixed address or path in the code
 - calls through a trait
 - entry points of frameworks with no pattern
-- imports in Vue, Svelte and Astro files
 - outside services and databases that no package of the catalog names
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 
-## Languages that the map cannot read
-
-- Astro: 1 file
-- Vue: 1 file
-
 ## Descriptions
 
-3 of 3 parts have no description in the code.
+7 of 7 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 
 - [Astro website `site`](js-app/@root.md) · [`package.json`](../../package.json)
 - [library `lib`](js-app/lib.md) · [`lib/package.json`](../../lib/package.json)
 - [TypeScript file `lib/a.ts`](js-app/lib/a~2ets.md) · [`lib/a.ts`](../../lib/a.ts)
+- [Vue component `src/Menu.vue`](js-app/@root/src/+m+enu~2evue.md) · [`src/Menu.vue`](../../src/Menu.vue)
+- [Astro component `src/pages/index.astro`](js-app/@root/src/pages/index~2eastro.md) · [`src/pages/index.astro`](../../src/pages/index.astro)
+- [folder `src`](js-app/@root/src.md) · [`src/Menu.vue`](../../src/Menu.vue)
+- [folder `src/pages`](js-app/@root/src/pages.md) · [`src/pages/index.astro`](../../src/pages/index.astro)
 
 ## The top of the repository
 

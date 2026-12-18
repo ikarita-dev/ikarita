@@ -133,6 +133,8 @@ pub(crate) fn words(repo: &Repo<'_>, app: &App, facts: &Facts<'_>) -> Words {
         Some((_, _, word)) => *word,
         None if facts.worker => "Worker",
         None if has_config(repo, folder, "vite") && (vite_index || served) => "Vite website",
+        None if runs_on("vue") && holds(repo, folder, "vue") => "Vue app",
+        None if runs_on("svelte") && holds(repo, folder, "svelte") => "Svelte app",
         None if served && !bin => "website",
         None if bin => "command-line program",
         None if entry && !index && !facts.scripted => "library",
@@ -175,6 +177,16 @@ pub(crate) fn words(repo: &Repo<'_>, app: &App, facts: &Facts<'_>) -> Words {
         outputs,
         tags,
     }
+}
+
+/// True when a file with the extension is in the App folder, at any
+/// depth, in no skipped path (D383).
+fn holds(repo: &Repo<'_>, folder: &str, extension: &str) -> bool {
+    repo.files.iter().any(|path| {
+        crate::paths::extension(path) == Some(extension)
+            && at_or_below(folder, path)
+            && !crate::paths::is_skipped(path)
+    })
 }
 
 #[cfg(test)]

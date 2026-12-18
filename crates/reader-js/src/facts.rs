@@ -12,12 +12,12 @@ use ikarita_model::{
 use crate::apps::{Owner, Source};
 use crate::child::Read;
 use crate::entries::{
-    COMPONENTS, DYNAMIC, ImportEntries, LOADS, OVER_FILES, OVER_IMPORTS, PARTIAL, REFUSED,
+    DYNAMIC, ImportEntries, LOADS, OVER_FILES, OVER_IMPORTS, PARTIAL, REFUSED, UNREAD_SCRIPT,
     UNREADABLE, entry,
 };
 use crate::kinds::{JS_APP, JS_FILE};
 use crate::parts::{AppFacts, parts};
-use crate::paths::{folder_of, is_code, is_component};
+use crate::paths::{folder_of, is_code};
 use crate::resolve::Target;
 use crate::run::Run;
 use crate::scan::Repo;
@@ -151,13 +151,6 @@ pub(crate) fn facts(
     entries.extend(calls.entries);
     entries.extend(imports.finish());
     entries.extend(crate::loose::loose(repo, run));
-    if repo
-        .files
-        .iter()
-        .any(|path| is_component(path) && !crate::paths::is_skipped(path))
-    {
-        entries.push(entry(COMPONENTS, None));
-    }
     let candidates = repo.packages.iter().filter(|(folder, package)| {
         (!package.readable || package.over_limit) && crate::apps::is_candidate(folder)
     });
@@ -213,6 +206,9 @@ fn file_entries(path: &str, read: Option<&Read>) -> Vec<NotLookedFor> {
             }
             if file.partial {
                 list.push(entry(PARTIAL, Some(Place::file(path))));
+            }
+            if let Some(line) = file.unread {
+                list.push(entry(UNREAD_SCRIPT, Some(Place::line(path, line))));
             }
             if file.over {
                 list.push(entry(OVER_IMPORTS, Some(Place::file(path))));

@@ -1,0 +1,6 @@
+<script lang="coffee">
+export default
+  name: "Legacy"
+</script>
+
+<template><p>Old</p></template>

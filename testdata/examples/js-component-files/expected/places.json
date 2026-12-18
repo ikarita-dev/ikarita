@@ -57,6 +57,59 @@
       "lines": []
     },
     {
+      "open": "js-app:.",
+      "width": 423,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 362.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "Astro website site · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-component-files",
+          "x": 75.6,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "site",
+          "x": 274,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M310.6 64C310.6 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "boxes": [
+        {
+          "part": "js-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 109.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
       "open": "js-app:lib",
       "width": 373,
       "height": 328,
@@ -102,6 +155,147 @@
           "changeOnly": false,
           "row": 2,
           "x": 84.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:src",
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-component-files",
+          "x": 102.8,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "site",
+          "x": 301.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 407.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M443.2 64C443.2 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "js-file:src/Menu.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:src/pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:src/pages",
+      "width": 552,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 115.9,
+        "y": 134,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 129.9,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder pages · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-component-files",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "site",
+          "x": 228.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 334.4,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/pages",
+          "text": "pages",
+          "x": 440.4,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M480.9 64C480.9 95 222.7 95 222.7 126L222.7 142L222.7 148",
+      "boxes": [
+        {
+          "part": "js-file:src/pages/index.astro",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 173.7,
           "y": 202,
           "width": 204,
           "height": 96

@@ -51,6 +51,29 @@
       ]
     },
     {
+      "name": "js-file:src/pages/_draft.astro",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Astro component",
+      "label": "_draft.astro",
+      "parent": "js-folder:src/pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/pages/_draft.astro",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/pages/_draft.astro"
+      ]
+    },
+    {
       "name": "js-file:src/pages/api/search.ts",
       "kind": "js-file",
       "role": "inside",
@@ -117,6 +140,38 @@
       ]
     },
     {
+      "name": "js-file:src/pages/index.astro",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Astro component",
+      "label": "index.astro",
+      "parent": "js-folder:src/pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "astro-page",
+          "place": {
+            "path": "src/pages/index.astro",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/pages/index.astro",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/pages/index.astro"
+      ]
+    },
+    {
       "name": "js-folder:src",
       "kind": "js-folder",
       "role": "inside",
@@ -131,7 +186,7 @@
       "entryPoints": [],
       "pages": [],
       "code": {
-        "path": "src/pages/api/search.ts",
+        "path": "src/pages/_draft.astro",
         "line": null
       },
       "span": null,
@@ -152,14 +207,6 @@
       "entryPoints": [],
       "pages": [
         {
-          "label": "/",
-          "pattern": "astro-page",
-          "place": {
-            "path": "src/pages/index.astro",
-            "line": null
-          }
-        },
-        {
           "label": "/about",
           "pattern": "astro-page",
           "place": {
@@ -177,14 +224,12 @@
         }
       ],
       "code": {
-        "path": "src/pages/api/search.ts",
+        "path": "src/pages/_draft.astro",
         "line": null
       },
       "span": null,
       "files": [
-        "src/pages/_draft.astro",
-        "src/pages/about.html",
-        "src/pages/index.astro"
+        "src/pages/about.html"
       ]
     },
     {
@@ -232,10 +277,6 @@
       "place": null
     },
     {
-      "text": "imports in Vue, Svelte and Astro files",
-      "place": null
-    },
-    {
       "text": "outside services and databases that no package of the catalog names",
       "place": null
     },
@@ -259,10 +300,5 @@
       "files": 1
     }
   ],
-  "notRead": [
-    {
-      "language": "Astro",
-      "files": 2
-    }
-  ]
+  "notRead": []
 }

@@ -2,13 +2,13 @@
   "now": [
     {
       "open": null,
-      "width": 1058,
+      "width": 1296,
       "height": 778,
       "rowCount": 6,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 998,
+        "width": 1236,
         "height": 642,
         "heightNow": 642
       },
@@ -17,19 +17,19 @@
         "y": 148,
         "width": 156.8,
         "height": 28,
-        "text": "js-words · 15 parts"
+        "text": "js-words · 17 parts"
       },
       "path": [
         {
           "name": null,
           "text": "js-words",
-          "x": 485.8,
+          "x": 604.8,
           "y": 30,
           "width": 86.4,
           "height": 34
         }
       ],
-      "contains": "M529 64C529 95 122.4 95 122.4 126L122.4 142L122.4 148",
+      "contains": "M648 64C648 95 122.4 95 122.4 126L122.4 142L122.4 148",
       "boxes": [
         {
           "part": "js-app:angular",
@@ -80,9 +80,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
+          "row": 2,
+          "x": 1022,
+          "y": 202,
           "width": 204,
           "height": 96
         },
@@ -92,7 +92,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 308,
+          "x": 70,
           "y": 352,
           "width": 204,
           "height": 96
@@ -103,7 +103,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 546,
+          "x": 308,
           "y": 352,
           "width": 204,
           "height": 96
@@ -114,13 +114,35 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 784,
+          "x": 546,
           "y": 352,
           "width": 204,
           "height": 96
         },
         {
           "part": "js-app:plugin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 784,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:react-router",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 1022,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:server",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -131,7 +153,7 @@
           "height": 96
         },
         {
-          "part": "js-app:react-router",
+          "part": "js-app:site",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -142,7 +164,7 @@
           "height": 96
         },
         {
-          "part": "js-app:server",
+          "part": "js-app:svelte",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -153,7 +175,7 @@
           "height": 96
         },
         {
-          "part": "js-app:site",
+          "part": "js-app:sveltekit",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -164,18 +186,18 @@
           "height": 96
         },
         {
-          "part": "js-app:sveltekit",
+          "part": "js-app:vite",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 189,
-          "y": 652,
+          "row": 4,
+          "x": 1022,
+          "y": 502,
           "width": 204,
           "height": 96
         },
         {
-          "part": "js-app:vite",
+          "part": "js-app:vue-cli",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -858,6 +880,59 @@
       "lines": []
     },
     {
+      "open": "js-app:svelte",
+      "width": 452,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 391.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 257.6,
+        "height": 28,
+        "text": "Svelte app word-svelte · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 101.7,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:svelte",
+          "text": "word-svelte",
+          "x": 222.1,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M286 64C286 95 172.8 95 172.8 126L172.8 142L172.8 148",
+      "boxes": [
+        {
+          "part": "js-folder:svelte/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 123.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
       "open": "js-app:sveltekit",
       "width": 495,
       "height": 328,
@@ -956,6 +1031,59 @@
           "changeOnly": false,
           "row": 2,
           "x": 123.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-app:vue-cli",
+      "width": 438,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 377.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 243.2,
+        "height": 28,
+        "text": "Vue app word-vue-cli · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 90.6,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:vue-cli",
+          "text": "word-vue-cli",
+          "x": 211,
+          "y": 30,
+          "width": 135.6,
+          "height": 34
+        }
+      ],
+      "contains": "M278.8 64C278.8 95 165.6 95 165.6 126L165.6 142L165.6 148",
+      "boxes": [
+        {
+          "part": "js-folder:vue-cli/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 116.6,
           "y": 202,
           "width": 204,
           "height": 96
@@ -1749,6 +1877,78 @@
       "lines": []
     },
     {
+      "open": "js-folder:svelte/src",
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 122.9,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:svelte",
+          "text": "word-svelte",
+          "x": 243.3,
+          "y": 30,
+          "width": 109.8,
+          "height": 34
+        },
+        {
+          "name": "js-folder:svelte/src",
+          "text": "src",
+          "x": 387.1,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M423.1 64C423.1 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "js-file:svelte/src/App.svelte",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:svelte/src/main.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
       "open": "js-folder:sveltekit/src",
       "width": 420,
       "height": 328,
@@ -1863,6 +2063,78 @@
           "changeOnly": false,
           "row": 2,
           "x": 88.3,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:vue-cli/src",
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-words",
+          "x": 119,
+          "y": 30,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:vue-cli",
+          "text": "word-vue-cli",
+          "x": 239.4,
+          "y": 30,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "js-folder:vue-cli/src",
+          "text": "src",
+          "x": 391,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M427 64C427 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "js-file:vue-cli/src/App.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:vue-cli/src/main.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
           "y": 202,
           "width": 204,
           "height": 96

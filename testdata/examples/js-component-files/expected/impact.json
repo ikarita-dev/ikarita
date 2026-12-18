@@ -15,6 +15,21 @@
     ]
   },
   {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
     "open": "js-app:lib",
     "selected": [
       {
@@ -24,6 +39,41 @@
       },
       {
         "part": "js-file:lib/a.ts",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src",
+    "selected": [
+      {
+        "part": "js-file:src/Menu.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/pages",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/pages",
+    "selected": [
+      {
+        "part": "js-file:src/pages/index.astro",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/pages",
         "boxes": [],
         "lines": []
       }

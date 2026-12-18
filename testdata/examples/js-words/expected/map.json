@@ -368,6 +368,34 @@
       ]
     },
     {
+      "name": "js-app:svelte",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Svelte app",
+      "label": "word-svelte",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "svelte"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "svelte/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "svelte/package.json",
+        "svelte/rollup.config.js"
+      ]
+    },
+    {
       "name": "js-app:sveltekit",
       "kind": "js-app",
       "role": "app",
@@ -441,6 +469,44 @@
         "vite/package.json",
         "vite/public/legal.html",
         "vite/vite.config.ts"
+      ]
+    },
+    {
+      "name": "js-app:vue-cli",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Vue app",
+      "label": "word-vue-cli",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "vue"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "vue-cli/public/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "vue-cli/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "vue-cli/package.json",
+        "vue-cli/public/index.html",
+        "vue-cli/vue.config.js"
       ]
     },
     {
@@ -805,6 +871,52 @@
       ]
     },
     {
+      "name": "js-file:svelte/src/App.svelte",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Svelte component",
+      "label": "App.svelte",
+      "parent": "js-folder:svelte/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "svelte/src/App.svelte",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "svelte/src/App.svelte"
+      ]
+    },
+    {
+      "name": "js-file:svelte/src/main.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "main.js",
+      "parent": "js-folder:svelte/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "svelte/src/main.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "svelte/src/main.js"
+      ]
+    },
+    {
       "name": "js-file:sveltekit/src/index.ts",
       "kind": "js-file",
       "role": "inside",
@@ -848,6 +960,52 @@
       "span": null,
       "files": [
         "vite/src/index.ts"
+      ]
+    },
+    {
+      "name": "js-file:vue-cli/src/App.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "App.vue",
+      "parent": "js-folder:vue-cli/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "vue-cli/src/App.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "vue-cli/src/App.vue"
+      ]
+    },
+    {
+      "name": "js-file:vue-cli/src/main.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "main.js",
+      "parent": "js-folder:vue-cli/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "vue-cli/src/main.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "vue-cli/src/main.js"
       ]
     },
     {
@@ -1126,6 +1284,27 @@
       "files": []
     },
     {
+      "name": "js-folder:svelte/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:svelte",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "svelte/src/App.svelte",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "js-folder:sveltekit/src",
       "kind": "js-folder",
       "role": "inside",
@@ -1162,6 +1341,27 @@
       "pages": [],
       "code": {
         "path": "vite/src/index.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:vue-cli/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:vue-cli",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "vue-cli/src/App.vue",
         "line": null
       },
       "span": null,
@@ -1235,12 +1435,22 @@
       "files": 1
     },
     {
+      "app": "js-app:svelte",
+      "reason": "configuration",
+      "files": 1
+    },
+    {
       "app": "js-app:sveltekit",
       "reason": "configuration",
       "files": 1
     },
     {
       "app": "js-app:vite",
+      "reason": "configuration",
+      "files": 1
+    },
+    {
+      "app": "js-app:vue-cli",
       "reason": "configuration",
       "files": 1
     }

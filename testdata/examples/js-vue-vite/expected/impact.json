@@ -1,0 +1,300 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src",
+    "selected": [
+      {
+        "part": "js-file:src/App.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:src/main.ts",
+        "boxes": [
+          {
+            "part": "js-folder:src/router",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-folder:src/router",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/api",
+        "boxes": [
+          {
+            "part": "js-folder:src/views",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src/views",
+            "to": "js-folder:src/api",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/components",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/router",
+        "boxes": [
+          {
+            "part": "js-file:src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-folder:src/router",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/views",
+        "boxes": [
+          {
+            "part": "js-folder:src/api",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src/views",
+            "to": "js-folder:src/api",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/api",
+    "selected": [
+      {
+        "part": "js-file:src/api/cart.ts",
+        "boxes": [
+          {
+            "part": "js-folder:src/views",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src/views",
+            "to": "js-file:src/api/cart.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/api",
+        "boxes": [
+          {
+            "part": "js-folder:src/views",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src/views",
+            "to": "js-file:src/api/cart.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/views",
+        "boxes": [
+          {
+            "part": "js-file:src/api/cart.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src/views",
+            "to": "js-file:src/api/cart.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/components",
+    "selected": [
+      {
+        "part": "js-file:src/components/Badge.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:src/components/CartList.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:src/components/Legacy.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:src/components/TopBar.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/components",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/router",
+    "selected": [
+      {
+        "part": "js-file:src/main.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/router/index.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-file:src/router/index.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/router/index.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-file:src/router/index.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/router",
+        "boxes": [
+          {
+            "part": "js-file:src/main.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/main.ts",
+            "to": "js-file:src/router/index.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/views",
+    "selected": [
+      {
+        "part": "js-file:src/views/Home.vue",
+        "boxes": [
+          {
+            "part": "js-folder:src/api",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/views/Home.vue",
+            "to": "js-folder:src/api",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/api",
+        "boxes": [
+          {
+            "part": "js-file:src/views/Home.vue",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/views/Home.vue",
+            "to": "js-folder:src/api",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/views",
+        "boxes": [
+          {
+            "part": "js-folder:src/api",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/views/Home.vue",
+            "to": "js-folder:src/api",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -17,26 +17,23 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls over the network with no fixed address or path in the code
 - calls through a trait
 - entry points of frameworks with no pattern
-- imports in Vue, Svelte and Astro files
 - outside services and databases that no package of the catalog names
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 
-## Languages that the map cannot read
-
-- Astro: 2 files
-
 ## Descriptions
 
-5 of 6 parts have no description in the code.
+7 of 8 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 
+- [Astro component `src/pages/_draft.astro`](js-app/@root/src/pages/_draft~2eastro.md) · [`src/pages/_draft.astro`](../../src/pages/_draft.astro)
 - [TypeScript file `src/pages/api/search.ts`](js-app/@root/src/pages/api/search~2ets.md) · [`src/pages/api/search.ts`](../../src/pages/api/search.ts)
 - [TypeScript file `src/pages/feed.xml.ts`](js-app/@root/src/pages/feed~2exml~2ets.md) · [`src/pages/feed.xml.ts`](../../src/pages/feed.xml.ts)
-- [folder `src`](js-app/@root/src.md) · [`src/pages/api/search.ts`](../../src/pages/api/search.ts)
-- [folder `src/pages`](js-app/@root/src/pages.md) · [`src/pages/api/search.ts`](../../src/pages/api/search.ts)
+- [Astro component `src/pages/index.astro`](js-app/@root/src/pages/index~2eastro.md) · [`src/pages/index.astro`](../../src/pages/index.astro)
+- [folder `src`](js-app/@root/src.md) · [`src/pages/_draft.astro`](../../src/pages/_draft.astro)
+- [folder `src/pages`](js-app/@root/src/pages.md) · [`src/pages/_draft.astro`](../../src/pages/_draft.astro)
 - [folder `src/pages/api`](js-app/@root/src/pages/api.md) · [`src/pages/api/search.ts`](../../src/pages/api/search.ts)
 
 ## The top of the repository

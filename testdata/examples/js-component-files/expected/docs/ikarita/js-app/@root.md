@@ -21,7 +21,7 @@ Not on the map: 1 configuration file.
 
 ## Entry points and pages
 
-- Page `/` · [`src/pages/index.astro`](../../../src/pages/index.astro)
+- Page `/` · [Astro component `src/pages/index.astro`](@root/src/pages/index~2eastro.md) · [`src/pages/index.astro`](../../../src/pages/index.astro)
 
 ## Uses
 
@@ -34,3 +34,20 @@ None.
 ## Neighbours
 
 None.
+
+## Inside
+
+This part has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph js_app___Aroot ["Astro website site"]
+    js_app___Aroot__src["folder src"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [folder `src`](@root/src.md) · No description in the code. · uses 0, used by 0

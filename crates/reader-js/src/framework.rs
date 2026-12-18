@@ -9,7 +9,7 @@ use ikarita_model::{EntryPoint, Interface, Listed, NotLookedFor, Page, Place};
 
 use crate::child::Read;
 use crate::entries::{NO_METHODS, entry};
-use crate::paths::{extension, file_name, folders_below, in_folder, is_code};
+use crate::paths::{extension, file_name, folders_below, in_folder, is_source};
 
 mod path;
 
@@ -110,9 +110,9 @@ pub(crate) fn framework(
         }) else {
             continue;
         };
-        // A left-out code file is no item (19b); a file that is no code
-        // must not be in a left-out folder.
-        let kept_file = if is_code(path) {
+        // A left-out code or component file is no item (19b); another
+        // file must not be in a left-out folder.
+        let kept_file = if is_source(path) {
             kept.contains(*path)
         } else {
             folders_below(folder, path)
@@ -228,9 +228,8 @@ fn add(found: &mut Found, path: &str, kind: Kind, reads: &HashMap<String, Read>)
 /// read.
 fn static_folder(word: &str) -> Option<&'static str> {
     match word {
-        "Next.js app" | "Astro website" | "Nuxt app" | "React Router app" | "Vite website" => {
-            Some("public")
-        }
+        "Next.js app" | "Astro website" | "Nuxt app" | "React Router app" | "Vite website"
+        | "Vue app" | "Svelte app" => Some("public"),
         "SvelteKit app" => Some("static"),
         _ => None,
     }

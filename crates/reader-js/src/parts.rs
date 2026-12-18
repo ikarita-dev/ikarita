@@ -140,8 +140,8 @@ pub(crate) fn parts(
                 file_name(path),
                 Place::file(path),
             );
-            if is_typescript(path) {
-                "TypeScript file".clone_into(&mut part.word);
+            if let Some(word) = file_word(path) {
+                word.clone_into(&mut part.word);
             }
             part.parent = Some(parent_of(path));
             part.own_files = vec![(*path).to_owned()];
@@ -209,6 +209,18 @@ pub(crate) fn parts(
         parts.push(part);
     }
     Ok((parts, entries))
+}
+
+/// The word of a file part other than `JavaScript file` (19b, 25a):
+/// TypeScript, or the word of the framework of a component file (D379).
+fn file_word(path: &str) -> Option<&'static str> {
+    match crate::paths::extension(path)? {
+        "vue" => Some("Vue component"),
+        "svelte" => Some("Svelte component"),
+        "astro" => Some("Astro component"),
+        _ if is_typescript(path) => Some("TypeScript file"),
+        _ => None,
+    }
 }
 
 /// The files of the list that each App of a framework owns (22c); none

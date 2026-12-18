@@ -43,12 +43,62 @@
     "open": "js-folder:src/routes",
     "selected": [
       {
+        "part": "js-file:src/routes/+layout.svelte",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:src/routes/+page.svelte",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "js-folder:src/routes",
         "boxes": [],
         "lines": []
       },
       {
+        "part": "js-folder:src/routes/(app)",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "js-folder:src/routes/api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/routes/items",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/routes/(app)",
+    "selected": [
+      {
+        "part": "js-folder:src/routes/(app)",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/routes/(app)/settings",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/routes/(app)/settings",
+    "selected": [
+      {
+        "part": "js-file:src/routes/(app)/settings/+page.svelte",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/routes/(app)/settings",
         "boxes": [],
         "lines": []
       }
@@ -79,6 +129,36 @@
       },
       {
         "part": "js-folder:src/routes/api/items",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/routes/items",
+    "selected": [
+      {
+        "part": "js-folder:src/routes/items",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/routes/items/[id=int]",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/routes/items/[id=int]",
+    "selected": [
+      {
+        "part": "js-file:src/routes/items/[id=int]/+page.svelte",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/routes/items/[id=int]",
         "boxes": [],
         "lines": []
       }

@@ -53,6 +53,93 @@
       ]
     },
     {
+      "name": "js-file:src/routes/(app)/settings/+page.svelte",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Svelte component",
+      "label": "+page.svelte",
+      "parent": "js-folder:src/routes/(app)/settings",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/settings",
+          "pattern": "sveltekit-page",
+          "place": {
+            "path": "src/routes/(app)/settings/+page.svelte",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/routes/(app)/settings/+page.svelte",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/routes/(app)/settings/+page.svelte"
+      ]
+    },
+    {
+      "name": "js-file:src/routes/+layout.svelte",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Svelte component",
+      "label": "+layout.svelte",
+      "parent": "js-folder:src/routes",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/routes/+layout.svelte",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/routes/+layout.svelte"
+      ]
+    },
+    {
+      "name": "js-file:src/routes/+page.svelte",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Svelte component",
+      "label": "+page.svelte",
+      "parent": "js-folder:src/routes",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "sveltekit-page",
+          "place": {
+            "path": "src/routes/+page.svelte",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/routes/+page.svelte",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/routes/+page.svelte"
+      ]
+    },
+    {
       "name": "js-file:src/routes/api/items/+server.ts",
       "kind": "js-file",
       "role": "inside",
@@ -104,6 +191,38 @@
       ]
     },
     {
+      "name": "js-file:src/routes/items/[id=int]/+page.svelte",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Svelte component",
+      "label": "+page.svelte",
+      "parent": "js-folder:src/routes/items/[id=int]",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/items/[id=int]",
+          "pattern": "sveltekit-page",
+          "place": {
+            "path": "src/routes/items/[id=int]/+page.svelte",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/routes/items/[id=int]/+page.svelte",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/routes/items/[id=int]/+page.svelte"
+      ]
+    },
+    {
       "name": "js-folder:src",
       "kind": "js-folder",
       "role": "inside",
@@ -118,7 +237,7 @@
       "entryPoints": [],
       "pages": [],
       "code": {
-        "path": "src/routes/api/items/+server.ts",
+        "path": "src/routes/(app)/settings/+page.svelte",
         "line": null
       },
       "span": null,
@@ -137,43 +256,55 @@
       "facts": [],
       "tags": [],
       "entryPoints": [],
-      "pages": [
-        {
-          "label": "/",
-          "pattern": "sveltekit-page",
-          "place": {
-            "path": "src/routes/+page.svelte",
-            "line": null
-          }
-        },
-        {
-          "label": "/items/[id=int]",
-          "pattern": "sveltekit-page",
-          "place": {
-            "path": "src/routes/items/[id=int]/+page.svelte",
-            "line": null
-          }
-        },
-        {
-          "label": "/settings",
-          "pattern": "sveltekit-page",
-          "place": {
-            "path": "src/routes/(app)/settings/+page.svelte",
-            "line": null
-          }
-        }
-      ],
+      "pages": [],
       "code": {
-        "path": "src/routes/api/items/+server.ts",
+        "path": "src/routes/(app)/settings/+page.svelte",
         "line": null
       },
       "span": null,
-      "files": [
-        "src/routes/(app)/settings/+page.svelte",
-        "src/routes/+layout.svelte",
-        "src/routes/+page.svelte",
-        "src/routes/items/[id=int]/+page.svelte"
-      ]
+      "files": []
+    },
+    {
+      "name": "js-folder:src/routes/(app)",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "(app)",
+      "parent": "js-folder:src/routes",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/routes/(app)/settings/+page.svelte",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src/routes/(app)/settings",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "settings",
+      "parent": "js-folder:src/routes/(app)",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/routes/(app)/settings/+page.svelte",
+        "line": null
+      },
+      "span": null,
+      "files": []
     },
     {
       "name": "js-folder:src/routes/api",
@@ -216,6 +347,48 @@
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "js-folder:src/routes/items",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "items",
+      "parent": "js-folder:src/routes",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/routes/items/[id=int]/+page.svelte",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src/routes/items/[id=int]",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "[id=int]",
+      "parent": "js-folder:src/routes/items",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/routes/items/[id=int]/+page.svelte",
+        "line": null
+      },
+      "span": null,
+      "files": []
     }
   ],
   "relations": [],
@@ -238,10 +411,6 @@
     },
     {
       "text": "entry points of frameworks with no pattern",
-      "place": null
-    },
-    {
-      "text": "imports in Vue, Svelte and Astro files",
       "place": null
     },
     {
@@ -268,10 +437,5 @@
       "files": 2
     }
   ],
-  "notRead": [
-    {
-      "language": "Svelte",
-      "files": 4
-    }
-  ]
+  "notRead": []
 }

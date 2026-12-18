@@ -12,7 +12,6 @@ const SKIPPED: [&str; 4] = ["testdata", "node_modules", "target", "vendor"];
 
 /// The extensions, in lowercase, of each language that no reader reads.
 const LANGUAGES: &[(&str, &[&str])] = &[
-    ("Astro", &["astro"]),
     ("C", &["c", "h"]),
     ("C#", &["cs"]),
     ("C++", &["cc", "cpp", "cxx", "hh", "hpp", "hxx"]),
@@ -37,9 +36,7 @@ const LANGUAGES: &[(&str, &[&str])] = &[
     ("Ruby", &["rb"]),
     ("Scala", &["scala"]),
     ("Shell", &["sh", "bash", "zsh"]),
-    ("Svelte", &["svelte"]),
     ("Swift", &["swift"]),
-    ("Vue", &["vue"]),
     ("Zig", &["zig"]),
 ];
 
@@ -103,6 +100,8 @@ mod tests {
             "a.py",
             "b/c.PY",
             "src/Menu.vue",
+            "src/Card.svelte",
+            "src/index.astro",
             "x.rs",
             "y.go",
             "z.ts",
@@ -123,8 +122,7 @@ mod tests {
             [
                 ("C".to_owned(), 1),
                 ("Python".to_owned(), 2),
-                ("Shell".to_owned(), 1),
-                ("Vue".to_owned(), 1)
+                ("Shell".to_owned(), 1)
             ]
         );
     }

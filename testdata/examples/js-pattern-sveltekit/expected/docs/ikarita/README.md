@@ -17,27 +17,30 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls over the network with no fixed address or path in the code
 - calls through a trait
 - entry points of frameworks with no pattern
-- imports in Vue, Svelte and Astro files
 - outside services and databases that no package of the catalog names
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 
-## Languages that the map cannot read
-
-- Svelte: 4 files
-
 ## Descriptions
 
-5 of 6 parts have no description in the code.
+13 of 14 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 
+- [Svelte component `src/routes/(app)/settings/+page.svelte`](js-app/@root/src/routes/~28app~29/settings/~2bpage~2esvelte.md) · [`src/routes/(app)/settings/+page.svelte`](../../src/routes/%28app%29/settings/+page.svelte)
+- [Svelte component `src/routes/+layout.svelte`](js-app/@root/src/routes/~2blayout~2esvelte.md) · [`src/routes/+layout.svelte`](../../src/routes/+layout.svelte)
+- [Svelte component `src/routes/+page.svelte`](js-app/@root/src/routes/~2bpage~2esvelte.md) · [`src/routes/+page.svelte`](../../src/routes/+page.svelte)
 - [TypeScript file `src/routes/api/items/+server.ts`](js-app/@root/src/routes/api/items/~2bserver~2ets.md) · [`src/routes/api/items/+server.ts`](../../src/routes/api/items/+server.ts)
-- [folder `src`](js-app/@root/src.md) · [`src/routes/api/items/+server.ts`](../../src/routes/api/items/+server.ts)
-- [folder `src/routes`](js-app/@root/src/routes.md) · [`src/routes/api/items/+server.ts`](../../src/routes/api/items/+server.ts)
+- [Svelte component `src/routes/items/[id=int]/+page.svelte`](js-app/@root/src/routes/items/~5bid~3dint~5d/~2bpage~2esvelte.md) · [`src/routes/items/[id=int]/+page.svelte`](../../src/routes/items/%5Bid%3Dint%5D/+page.svelte)
+- [folder `src`](js-app/@root/src.md) · [`src/routes/(app)/settings/+page.svelte`](../../src/routes/%28app%29/settings/+page.svelte)
+- [folder `src/routes`](js-app/@root/src/routes.md) · [`src/routes/(app)/settings/+page.svelte`](../../src/routes/%28app%29/settings/+page.svelte)
+- [folder `src/routes/(app)`](js-app/@root/src/routes/~28app~29.md) · [`src/routes/(app)/settings/+page.svelte`](../../src/routes/%28app%29/settings/+page.svelte)
+- [folder `src/routes/(app)/settings`](js-app/@root/src/routes/~28app~29/settings.md) · [`src/routes/(app)/settings/+page.svelte`](../../src/routes/%28app%29/settings/+page.svelte)
 - [folder `src/routes/api`](js-app/@root/src/routes/api.md) · [`src/routes/api/items/+server.ts`](../../src/routes/api/items/+server.ts)
 - [folder `src/routes/api/items`](js-app/@root/src/routes/api/items.md) · [`src/routes/api/items/+server.ts`](../../src/routes/api/items/+server.ts)
+- [folder `src/routes/items`](js-app/@root/src/routes/items.md) · [`src/routes/items/[id=int]/+page.svelte`](../../src/routes/items/%5Bid%3Dint%5D/+page.svelte)
+- [folder `src/routes/items/[id=int]`](js-app/@root/src/routes/items/~5bid~3dint~5d.md) · [`src/routes/items/[id=int]/+page.svelte`](../../src/routes/items/%5Bid%3Dint%5D/+page.svelte)
 
 ## The top of the repository
 
