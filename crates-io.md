@@ -12,13 +12,13 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.7`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.8`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.7` (on the main branch, not released yet):
+New since `0.1.0-alpha.7`:
 
 - Addresses. An address in the code, for example
   `"https://api.stripe.com/v1/charges"` in Rust, Go, TypeScript or
@@ -67,7 +67,7 @@ ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.7
+cargo install ikarita --locked --version 0.1.0-alpha.8
 ```
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
@@ -347,7 +347,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.7+source`). The first release
+with `+source` (for example `0.1.0-alpha.8+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
