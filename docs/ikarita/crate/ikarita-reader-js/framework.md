@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-js::framework"
-description: "The pages and the routes of frameworks (22c, \"The pages and routes of frameworks\"): Next.js (the app router and the pages router), Astro and SvelteKit list their pages and route handlers by the names of their files, with the route path as label (D312, D313)."
+description: "The pages and the routes of frameworks (22c, \"The pages and routes of frameworks\"): Next.js (the app router and the pages router), Astro, SvelteKit and Nuxt (25b, D384) list their pages and route handlers by the names of their files, with the route path as label (D312, D313)."
 x-ikarita-format: "1"
 ---
 
@@ -15,9 +15,9 @@ x-ikarita-format: "1"
 ## What it does
 
 > The pages and the routes of frameworks (22c, "The pages and routes of
-> frameworks"): Next.js (the app router and the pages router), Astro and
-> SvelteKit list their pages and route handlers by the names of their
-> files, with the route path as label (D312, D313).
+> frameworks"): Next.js (the app router and the pages router), Astro,
+> SvelteKit and Nuxt (25b, D384) list their pages and route handlers by
+> the names of their files, with the route path as label (D312, D313).
 
 ## Entry points and pages
 
@@ -28,16 +28,16 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/framework.rs:8`](../../../../crates/reader-js/src/framework.rs#L8)
 - [module `ikarita-reader-js::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/framework.rs:10`](../../../../crates/reader-js/src/framework.rs#L10)
 - [module `ikarita-reader-js::entries`](entries.md) · approximate · `use` line · [`crates/reader-js/src/framework.rs:11`](../../../../crates/reader-js/src/framework.rs#L11)
-- [module `ikarita-reader-js::leave`](leave.md) · approximate · path in the code · [`crates/reader-js/src/framework.rs:120`](../../../../crates/reader-js/src/framework.rs#L120)
+- [module `ikarita-reader-js::leave`](leave.md) · approximate · path in the code · [`crates/reader-js/src/framework.rs:123`](../../../../crates/reader-js/src/framework.rs#L123)
 - [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line · [`crates/reader-js/src/framework.rs:12`](../../../../crates/reader-js/src/framework.rs#L12)
 
 Indirect: 25 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-js::parts`](parts.md) · approximate · path in the code · [`crates/reader-js/src/parts.rs:156`](../../../../crates/reader-js/src/parts.rs#L156)
+- [module `ikarita-reader-js::parts`](parts.md) · approximate · path in the code · [`crates/reader-js/src/parts.rs:158`](../../../../crates/reader-js/src/parts.rs#L158)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

@@ -1,0 +1,381 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src",
+    "selected": [
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/lib",
+        "boxes": [
+          {
+            "part": "js-folder:src/routes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src/routes",
+            "to": "js-folder:src/lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/routes",
+        "boxes": [
+          {
+            "part": "js-folder:src/lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src/routes",
+            "to": "js-folder:src/lib",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/lib",
+    "selected": [
+      {
+        "part": "js-file:src/lib/Counter.svelte",
+        "boxes": [
+          {
+            "part": "js-folder:src/routes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src/routes",
+            "to": "js-file:src/lib/Counter.svelte",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/lib",
+        "boxes": [
+          {
+            "part": "js-folder:src/routes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src/routes",
+            "to": "js-file:src/lib/Counter.svelte",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/routes",
+        "boxes": [
+          {
+            "part": "js-file:src/lib/Counter.svelte",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:src/routes",
+            "to": "js-file:src/lib/Counter.svelte",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/routes",
+    "selected": [
+      {
+        "part": "js-file:src/routes/+layout.svelte",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:src/routes/+page.svelte",
+        "boxes": [
+          {
+            "part": "js-folder:src/lib",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:src/routes/api",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/routes/+page.svelte",
+            "to": "js-folder:src/lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:src/routes/+page.svelte",
+            "to": "js-folder:src/routes/api",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/lib",
+        "boxes": [
+          {
+            "part": "js-file:src/routes/+page.svelte",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/routes/+page.svelte",
+            "to": "js-folder:src/lib",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/routes",
+        "boxes": [
+          {
+            "part": "js-folder:src/lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/routes/+page.svelte",
+            "to": "js-folder:src/lib",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/routes/(app)",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/routes/api",
+        "boxes": [
+          {
+            "part": "js-file:src/routes/+page.svelte",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/routes/+page.svelte",
+            "to": "js-folder:src/routes/api",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/routes/items",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/routes/(app)",
+    "selected": [
+      {
+        "part": "js-folder:src/routes/(app)",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/routes/(app)/settings",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/routes/(app)/settings",
+    "selected": [
+      {
+        "part": "js-file:src/routes/(app)/settings/+page.svelte",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/routes/(app)/settings",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/routes/api",
+    "selected": [
+      {
+        "part": "js-file:src/routes/+page.svelte",
+        "boxes": [
+          {
+            "part": "js-folder:src/routes/api/items",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/routes/+page.svelte",
+            "to": "js-folder:src/routes/api/items",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/routes/api",
+        "boxes": [
+          {
+            "part": "js-file:src/routes/+page.svelte",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/routes/+page.svelte",
+            "to": "js-folder:src/routes/api/items",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/routes/api/items",
+        "boxes": [
+          {
+            "part": "js-file:src/routes/+page.svelte",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/routes/+page.svelte",
+            "to": "js-folder:src/routes/api/items",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/routes/api/items",
+    "selected": [
+      {
+        "part": "js-file:src/routes/+page.svelte",
+        "boxes": [
+          {
+            "part": "js-file:src/routes/api/items/+server.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/routes/+page.svelte",
+            "to": "js-file:src/routes/api/items/+server.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:src/routes/api/items/+server.ts",
+        "boxes": [
+          {
+            "part": "js-file:src/routes/+page.svelte",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/routes/+page.svelte",
+            "to": "js-file:src/routes/api/items/+server.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:src/routes/api/items",
+        "boxes": [
+          {
+            "part": "js-file:src/routes/+page.svelte",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:src/routes/+page.svelte",
+            "to": "js-file:src/routes/api/items/+server.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/routes/items",
+    "selected": [
+      {
+        "part": "js-folder:src/routes/items",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/routes/items/[id=int]",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/routes/items/[id=int]",
+    "selected": [
+      {
+        "part": "js-file:src/routes/items/[id=int]/+page.svelte",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/routes/items/[id=int]",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

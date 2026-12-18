@@ -1,0 +1,479 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 344,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 284,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 149.6,
+        "height": 28,
+        "text": "js-nuxt-2 · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-nuxt-2",
+          "x": 124.9,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        }
+      ],
+      "contains": "M172 64C172 95 118.8 95 118.8 126L118.8 142L118.8 148",
+      "boxes": [
+        {
+          "part": "js-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-app:.",
+      "width": 582,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "Nuxt app people · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-nuxt-2",
+          "x": 182.5,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "people",
+          "x": 310.7,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M355.1 64C355.1 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "boxes": [
+        {
+          "part": "js-folder:layouts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:components",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 189,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:pages",
+          "to": "js-folder:components",
+          "removed": false,
+          "path": "M410 298C410 321.5 291 321.5 291 345",
+          "arrow": {
+            "x": 291,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:components",
+      "width": 416,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 221.6,
+        "height": 28,
+        "text": "folder components · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-nuxt-2",
+          "x": 30.7,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "people",
+          "x": 158.9,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:components",
+          "text": "components",
+          "x": 264.9,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M324.9 64C324.9 87 310.8 87 310.8 110L310.8 180C310.8 207 154.8 207 154.8 234L154.8 250L154.8 256",
+      "boxes": [
+        {
+          "part": "js-folder:pages",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 121.8,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:components/UserCard.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 105.8,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:pages",
+          "to": "js-file:components/UserCard.vue",
+          "removed": false,
+          "path": "M207.8 172C207.8 203 282.6 203 282.6 234L282.6 250L282.6 248L282.6 292C282.6 297.5 207.8 297.5 207.8 303",
+          "arrow": {
+            "x": 207.8,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:layouts",
+      "width": 394,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "folder layouts · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-nuxt-2",
+          "x": 31.6,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "people",
+          "x": 159.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:layouts",
+          "text": "layouts",
+          "x": 265.8,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M314.1 64C314.1 95 144 95 144 126L144 142L144 148",
+      "boxes": [
+        {
+          "part": "js-file:layouts/default.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 95,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:pages",
+      "width": 820,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder pages · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-nuxt-2",
+          "x": 252.4,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "people",
+          "x": 380.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:pages",
+          "text": "pages",
+          "x": 486.6,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M527.1 64C527.1 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "js-file:pages/-draft.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:pages/_.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:pages/index.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:pages/users",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:components",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 324,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:pages/index.vue",
+          "to": "js-folder:components",
+          "removed": false,
+          "path": "M648 298C648 321 550.1 321 550.1 344L550.1 456L550.1 468L550.1 484C550.1 511.5 410 511.5 410 539",
+          "arrow": {
+            "x": 410,
+            "y": 546,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:pages/users",
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder users · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-nuxt-2",
+          "x": 80.4,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "people",
+          "x": 208.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:pages",
+          "text": "pages",
+          "x": 314.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:pages/users",
+          "text": "users",
+          "x": 420.6,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M461.1 64C461.1 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "js-file:pages/users/_id.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:pages/users/index.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

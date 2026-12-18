@@ -210,6 +210,10 @@
       "place": null
     },
     {
+      "text": "components that a template uses with no import line",
+      "place": null
+    },
+    {
       "text": "entry points of frameworks with no pattern",
       "place": null
     },

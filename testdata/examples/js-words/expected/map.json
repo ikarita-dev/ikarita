@@ -1439,6 +1439,17 @@
       "place": null
     },
     {
+      "text": "components and functions that the framework imports with no import line",
+      "place": {
+        "path": "nuxt/package.json",
+        "line": null
+      }
+    },
+    {
+      "text": "components that a template uses with no import line",
+      "place": null
+    },
+    {
       "text": "entry points of frameworks with no pattern",
       "place": null
     },

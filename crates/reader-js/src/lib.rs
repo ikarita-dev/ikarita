@@ -44,6 +44,7 @@ mod resolve;
 mod run;
 mod scan;
 mod stack;
+mod stays_out;
 mod tokens;
 mod tsconfig;
 mod vercel;

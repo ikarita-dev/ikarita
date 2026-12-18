@@ -48,6 +48,7 @@ Indirect: 11 more parts, through the parts above.
 - [module `ikarita-reader-js::parts`](parts.md) · approximate · `use` line · [`crates/reader-js/src/parts.rs:17`](../../../../crates/reader-js/src/parts.rs#L17)
 - [module `ikarita-reader-js::resolve`](resolve.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:10`](../../../../crates/reader-js/src/resolve.rs#L10)
 - [module `ikarita-reader-js::run`](run.md) · approximate · `use` line · [`crates/reader-js/src/run.rs:16`](../../../../crates/reader-js/src/run.rs#L16)
+- [module `ikarita-reader-js::stays_out`](stays_out.md) · approximate · `use` line · [`crates/reader-js/src/stays_out.rs:12`](../../../../crates/reader-js/src/stays_out.rs#L12)
 - [module `ikarita-reader-js::tsconfig`](tsconfig.md) · approximate · `use` line · [`crates/reader-js/src/tsconfig.rs:14`](../../../../crates/reader-js/src/tsconfig.rs#L14)
 - [module `ikarita-reader-js::vercel`](vercel.md) · approximate · `use` line · [`crates/reader-js/src/vercel.rs:18`](../../../../crates/reader-js/src/vercel.rs#L18)
 - [module `ikarita-reader-js::word`](word.md) · approximate · `use` line · [`crates/reader-js/src/word.rs:12`](../../../../crates/reader-js/src/word.rs#L12)

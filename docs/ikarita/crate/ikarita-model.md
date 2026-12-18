@@ -36,7 +36,7 @@ None.
 - [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, `use` line, and 43 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, and 4 relations of parts inside · [`crates/exec/Cargo.toml:11`](../../../crates/exec/Cargo.toml#L11)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, `use` line, path in the code, and 14 relations of parts inside · [`crates/reader-go/Cargo.toml:11`](../../../crates/reader-go/Cargo.toml#L11)
-- [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, `use` line, path in the code, and 17 relations of parts inside · [`crates/reader-js/Cargo.toml:12`](../../../crates/reader-js/Cargo.toml#L12)
+- [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, `use` line, path in the code, and 18 relations of parts inside · [`crates/reader-js/Cargo.toml:12`](../../../crates/reader-js/Cargo.toml#L12)
 - [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency, `use` line, path in the code, and 33 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
 - [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency, `use` line, path in the code, and 8 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:12`](../../../crates/reader-wrangler/Cargo.toml#L12)
 - [crate `ikarita-share`](ikarita-share.md) · exact · Cargo dependency, and 1 relation of a part inside · [`crates/share/Cargo.toml:11`](../../../crates/share/Cargo.toml#L11)

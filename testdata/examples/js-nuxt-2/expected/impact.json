@@ -1,0 +1,215 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-folder:pages",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:pages",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:layouts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:pages",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:pages",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:components",
+    "selected": [
+      {
+        "part": "js-file:components/UserCard.vue",
+        "boxes": [
+          {
+            "part": "js-folder:pages",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:pages",
+            "to": "js-file:components/UserCard.vue",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-folder:pages",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:pages",
+            "to": "js-file:components/UserCard.vue",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:pages",
+        "boxes": [
+          {
+            "part": "js-file:components/UserCard.vue",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:pages",
+            "to": "js-file:components/UserCard.vue",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:layouts",
+    "selected": [
+      {
+        "part": "js-file:layouts/default.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:layouts",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:pages",
+    "selected": [
+      {
+        "part": "js-file:pages/-draft.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:pages/_.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:pages/index.vue",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:pages/index.vue",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:components",
+        "boxes": [
+          {
+            "part": "js-file:pages/index.vue",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:pages/index.vue",
+            "to": "js-folder:components",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:pages",
+        "boxes": [
+          {
+            "part": "js-folder:components",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:pages/index.vue",
+            "to": "js-folder:components",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:pages/users",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:pages/users",
+    "selected": [
+      {
+        "part": "js-file:pages/users/_id.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:pages/users/index.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:pages/users",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

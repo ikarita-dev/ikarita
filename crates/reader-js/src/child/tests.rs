@@ -92,6 +92,9 @@ fn the_limits_hold_for_a_component_file() {
     let template = format!("<template><p>{}</p></template>", "x".repeat(6_000));
     assert_eq!(read("a/Wide.vue", template.as_bytes()), Read::Minified);
     assert_eq!(read("a/Latin.svelte", b"<p>\xe9</p>"), Read::Refused);
+    // A component file of 5 MB is over the limit of 4 MiB (19a).
+    let huge = format!("<template>{}</template>", "<p>a</p>\n".repeat(560_000));
+    assert_eq!(read("a/Huge.vue", huge.as_bytes()), Read::Refused);
     // The tokens of the masked text count: a template has none.
     let long = format!(
         "<template>\n{}</template>\n<script>a();</script>\n",

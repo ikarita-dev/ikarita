@@ -151,6 +151,7 @@ pub(crate) fn facts(
     entries.extend(calls.entries);
     entries.extend(imports.finish());
     entries.extend(crate::loose::loose(repo, run));
+    entries.extend(crate::stays_out::stays_out(repo, run, &kept, &app_facts));
     let candidates = repo.packages.iter().filter(|(folder, package)| {
         (!package.readable || package.over_limit) && crate::apps::is_candidate(folder)
     });

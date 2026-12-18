@@ -40,7 +40,16 @@ fn items(word: &str, files: &[(&str, &str)]) -> (Vec<String>, Vec<String>) {
             list
         })
         .collect();
-    let found = framework(word, ".", &paths, &kept, &|f| folders.contains(f), &reads);
+    let pages = (word == "Nuxt app").then(|| "pages".to_owned());
+    let found = framework(
+        word,
+        ".",
+        pages,
+        &paths,
+        &kept,
+        &|f| folders.contains(f),
+        &reads,
+    );
     let labels = found
         .items
         .iter()

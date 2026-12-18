@@ -1,0 +1,283 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app",
+    "selected": [
+      {
+        "part": "js-file:app/app.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/components",
+        "boxes": [
+          {
+            "part": "js-folder:app/pages",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/pages",
+            "to": "js-folder:app/components",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/composables",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/pages",
+        "boxes": [
+          {
+            "part": "js-folder:app/components",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/pages",
+            "to": "js-folder:app/components",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/components",
+    "selected": [
+      {
+        "part": "js-file:app/components/OrderLines.vue",
+        "boxes": [
+          {
+            "part": "js-folder:app/pages",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/pages",
+            "to": "js-file:app/components/OrderLines.vue",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/components",
+        "boxes": [
+          {
+            "part": "js-folder:app/pages",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/pages",
+            "to": "js-file:app/components/OrderLines.vue",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/pages",
+        "boxes": [
+          {
+            "part": "js-file:app/components/OrderLines.vue",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/pages",
+            "to": "js-file:app/components/OrderLines.vue",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/composables",
+    "selected": [
+      {
+        "part": "js-file:app/composables/useCart.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/composables",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/pages",
+    "selected": [
+      {
+        "part": "js-file:app/pages/[...slug].vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:app/pages/index.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/components",
+        "boxes": [
+          {
+            "part": "js-folder:app/pages/orders",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/pages/orders",
+            "to": "js-folder:app/components",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/pages",
+        "boxes": [
+          {
+            "part": "js-folder:app/components",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/pages/orders",
+            "to": "js-folder:app/components",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/pages/(admin)",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/pages/orders",
+        "boxes": [
+          {
+            "part": "js-folder:app/components",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/pages/orders",
+            "to": "js-folder:app/components",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/pages/(admin)",
+    "selected": [
+      {
+        "part": "js-file:app/pages/(admin)/settings.vue",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/pages/(admin)",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/pages/orders",
+    "selected": [
+      {
+        "part": "js-file:app/pages/orders/[id].vue",
+        "boxes": [
+          {
+            "part": "js-folder:app/components",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/pages/orders/[id].vue",
+            "to": "js-folder:app/components",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/components",
+        "boxes": [
+          {
+            "part": "js-file:app/pages/orders/[id].vue",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/pages/orders/[id].vue",
+            "to": "js-folder:app/components",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/pages/orders",
+        "boxes": [
+          {
+            "part": "js-folder:app/components",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/pages/orders/[id].vue",
+            "to": "js-folder:app/components",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

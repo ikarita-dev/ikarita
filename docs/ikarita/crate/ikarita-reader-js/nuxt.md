@@ -33,6 +33,7 @@ Indirect: 16 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-js::alias`](alias.md) · approximate · path in the code · [`crates/reader-js/src/alias.rs:51`](../../../../crates/reader-js/src/alias.rs#L51)
+- [module `ikarita-reader-js::parts`](parts.md) · approximate · path in the code · [`crates/reader-js/src/parts.rs:157`](../../../../crates/reader-js/src/parts.rs#L157)
 
 Indirect: 16 more parts, through the parts above.
 
@@ -42,10 +43,12 @@ Indirect: 16 more parts, through the parts above.
 flowchart TB
   crate__ikarita_reader_js__alias["module alias"]
   crate__ikarita_reader_js__nuxt["module nuxt"]:::this
+  crate__ikarita_reader_js__parts["module parts"]
   crate__ikarita_reader_js__paths["module paths"]
   crate__ikarita_reader_js__scan["module scan"]
   crate__ikarita_reader_js__alias -.-> crate__ikarita_reader_js__nuxt
   crate__ikarita_reader_js__nuxt -.-> crate__ikarita_reader_js__paths
   crate__ikarita_reader_js__nuxt -.-> crate__ikarita_reader_js__scan
+  crate__ikarita_reader_js__parts -.-> crate__ikarita_reader_js__nuxt
   classDef this stroke-width:3px
 ```

@@ -1,7 +1,7 @@
 //! The pages and the routes of frameworks (22c, "The pages and routes of
-//! frameworks"): Next.js (the app router and the pages router), Astro and
-//! SvelteKit list their pages and route handlers by the names of their
-//! files, with the route path as label (D312, D313).
+//! frameworks"): Next.js (the app router and the pages router), Astro,
+//! SvelteKit and Nuxt (25b, D384) list their pages and route handlers by
+//! the names of their files, with the route path as label (D312, D313).
 
 use std::collections::{BTreeSet, HashMap};
 
@@ -74,12 +74,14 @@ const SVELTEKIT: [(&str, &str); 8] = [
     ("fallback", "ANY"),
 ];
 
-/// The items of the App of `word` in `folder`. `files` are the files of
-/// the list that the App owns; `kept` the kept code files; `has_folder`
-/// tells whether a folder holds a file.
+/// The items of the App of `word` in `folder`. `pages` is the pages folder
+/// of a Nuxt app (25b, "The source folder"); `files` are the files of the
+/// list that the App owns; `kept` the kept code and component files;
+/// `has_folder` tells whether a folder holds a file.
 pub(crate) fn framework(
     word: &str,
     folder: &str,
+    pages: Option<String>,
     files: &[&str],
     kept: &BTreeSet<String>,
     has_folder: &dyn Fn(&str) -> bool,
@@ -102,6 +104,7 @@ pub(crate) fn framework(
         .collect(),
         "Astro website" => vec![(Router::Astro, in_folder(folder, "src/pages"))],
         "SvelteKit app" => vec![(Router::SvelteKit, in_folder(folder, "src/routes"))],
+        "Nuxt app" => pages.map(|root| (Router::Nuxt, root)).into_iter().collect(),
         _ => return found,
     };
     for path in files {
@@ -155,6 +158,10 @@ fn kind_of(router: Router, root: &str, path: &str) -> Option<Kind> {
         Router::Astro => match ext {
             "astro" | "md" | "mdx" | "html" => ("astro-page", None, false),
             "js" | "ts" => ("astro-endpoint", Some((&ASTRO[..], None)), false),
+            _ => return None,
+        },
+        Router::Nuxt => match ext {
+            "vue" | "js" | "jsx" | "ts" | "tsx" => ("nuxt-page", None, false),
             _ => return None,
         },
         Router::SvelteKit => match name {

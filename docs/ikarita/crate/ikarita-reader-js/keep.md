@@ -38,7 +38,7 @@ Indirect: 24 more parts, through the parts above.
 
 - [module `ikarita-reader-js::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/run.rs:13`](../../../../crates/reader-js/src/run.rs#L13)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

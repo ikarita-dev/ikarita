@@ -16,6 +16,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - calls over the network with no fixed address or path in the code
 - calls through a trait
+- components and functions that the framework imports with no import line
+  - [`nuxt/package.json`](../../nuxt/package.json)
+- components that a template uses with no import line
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
 - services that the code reaches by an address from configuration or a variable

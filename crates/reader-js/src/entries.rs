@@ -17,6 +17,9 @@ pub(crate) const DYNAMIC: &str = "imports whose module is not a fixed text";
 pub(crate) const LOADS: &str = "files that JavaScript loads with new URL or import.meta.glob";
 pub(crate) const UNREAD_SCRIPT: &str =
     "scripts of component files in a language that the map cannot read";
+pub(crate) const TEMPLATE_NAMES: &str = "components that a template uses with no import line";
+pub(crate) const AUTO_IMPORTS: &str =
+    "components and functions that the framework imports with no import line";
 pub(crate) const LOOSE: &str = "JavaScript and TypeScript files outside a package and a website";
 pub(crate) const PARTIAL: &str = "JavaScript and TypeScript files that the map reads only in part";
 pub(crate) const OVER_IMPORTS: &str =
@@ -44,6 +47,8 @@ pub fn not_looked_for_texts() -> Vec<String> {
         DYNAMIC,
         LOADS,
         UNREAD_SCRIPT,
+        TEMPLATE_NAMES,
+        AUTO_IMPORTS,
         LOOSE,
         PARTIAL,
         OVER_IMPORTS,

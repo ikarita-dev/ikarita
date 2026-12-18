@@ -153,9 +153,12 @@ pub(crate) fn parts(
         let word = facts[at].words.word;
         // The pages and routes of a framework (22c), on the part of their
         // file, else on its deepest folder part, else on the App.
+        let pages = (word == "Nuxt app")
+            .then(|| in_folder(&crate::nuxt::source_folder(repo, &app.folder), "pages"));
         let found = crate::framework::framework(
             word,
             &app.folder,
+            pages,
             &owned[at],
             kept,
             &|path| repo.folders.contains(path),
@@ -230,7 +233,7 @@ fn framework_files<'r>(repo: &Repo<'r>, apps: &Apps, facts: &[AppFacts<'_>]) -> 
     let framework = |at: usize| {
         matches!(
             facts[at].words.word,
-            "Next.js app" | "Astro website" | "SvelteKit app"
+            "Next.js app" | "Astro website" | "SvelteKit app" | "Nuxt app"
         )
     };
     if !(0..apps.list.len()).any(framework) {

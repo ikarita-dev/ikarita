@@ -7,6 +7,7 @@ pub(crate) enum Router {
     NextPages,
     Astro,
     SvelteKit,
+    Nuxt,
 }
 
 /// The route path of `path` under the routes folder `root`, or `None` when
@@ -24,7 +25,11 @@ pub(crate) fn route_path(
     let file = names.pop()?;
     if !by_folder {
         let stem = file.rsplit_once('.').map_or(file, |(stem, _)| stem);
-        if stem.starts_with('_') {
+        let hidden = match router {
+            Router::Nuxt => stem.starts_with('-'),
+            _ => stem.starts_with('_'),
+        };
+        if hidden {
             return None;
         }
         names.push(stem);
@@ -60,6 +65,8 @@ fn segment(router: Router, name: &str) -> Segment {
         Router::NextApp if group || name.starts_with('@') => Segment::Omit,
         Router::SvelteKit if group => Segment::Omit,
         Router::NextPages | Router::Astro if name.starts_with('_') => Segment::NoItem,
+        Router::Nuxt if name.starts_with('-') => Segment::NoItem,
+        Router::Nuxt if group => Segment::Omit,
         _ => Segment::Keep,
     }
 }
@@ -105,5 +112,26 @@ mod tests {
             kit("src/routes/items/[id=int]/+page.svelte").as_deref(),
             Some("/items/[id=int]")
         );
+    }
+
+    #[test]
+    fn the_route_paths_of_nuxt_as_the_code_writes_them() {
+        let nuxt = |p| route_path(Router::Nuxt, "pages", p, false);
+        for (file, item) in [
+            ("pages/index.vue", Some("/")),
+            ("pages/users/_id.vue", Some("/users/_id")),
+            ("pages/users/[id].vue", Some("/users/[id]")),
+            ("pages/users/index.vue", Some("/users")),
+            ("pages/docs/[...slug].vue", Some("/docs/[...slug]")),
+            ("pages/_.vue", Some("/_")),
+            ("pages/[[lang]]/about.vue", Some("/[[lang]]/about")),
+            ("pages/(admin)/settings.vue", Some("/settings")),
+            ("pages/-draft.vue", None),
+            ("pages/-old/a.vue", None),
+            ("pages/parent.vue", Some("/parent")),
+            ("pages/parent/child.vue", Some("/parent/child")),
+        ] {
+            assert_eq!(nuxt(file).as_deref(), item, "{file}");
+        }
     }
 }

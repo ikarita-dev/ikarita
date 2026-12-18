@@ -1,0 +1,1072 @@
+{
+  "format": 4,
+  "parts": [
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Vue app",
+      "label": "edges",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The start of the odd files: it loads each one.",
+        "docComment": {
+          "text": "The start of the odd files: it loads each one.",
+          "place": {
+            "path": "src/main.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "vue"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "package.json"
+      ]
+    },
+    {
+      "name": "js-app:cli",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Vue app",
+      "label": "edges-cli",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The start of the Vue CLI app.",
+        "docComment": {
+          "text": "The start of the Vue CLI app.",
+          "place": {
+            "path": "cli/src/main.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "vue"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cli/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cli/package.json"
+      ]
+    },
+    {
+      "name": "js-app:laravel",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Vue app",
+      "label": "edges-laravel",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "vite",
+        "vue"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "laravel/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "laravel/package.json",
+        "laravel/vite.config.js"
+      ]
+    },
+    {
+      "name": "js-file:cli/src/App.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "App.vue",
+      "parent": "js-folder:cli/src",
+      "outputs": [],
+      "description": {
+        "summary": "The frame of the Vue CLI app.",
+        "docComment": {
+          "text": "The frame of the Vue CLI app.",
+          "place": {
+            "path": "cli/src/App.vue",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cli/src/App.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cli/src/App.vue"
+      ]
+    },
+    {
+      "name": "js-file:cli/src/components/Hello.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Hello.vue",
+      "parent": "js-folder:cli/src/components",
+      "outputs": [],
+      "description": {
+        "summary": "A greeting for the person.",
+        "docComment": {
+          "text": "A greeting for the person.",
+          "place": {
+            "path": "cli/src/components/Hello.vue",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cli/src/components/Hello.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cli/src/components/Hello.vue"
+      ]
+    },
+    {
+      "name": "js-file:cli/src/main.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "main.js",
+      "parent": "js-folder:cli/src",
+      "outputs": [],
+      "description": {
+        "summary": "The start of the Vue CLI app.",
+        "docComment": {
+          "text": "The start of the Vue CLI app.",
+          "place": {
+            "path": "cli/src/main.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cli/src/main.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cli/src/main.js"
+      ]
+    },
+    {
+      "name": "js-file:laravel/resources/js/Layouts/Main.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Main.vue",
+      "parent": "js-folder:laravel/resources/js/Layouts",
+      "outputs": [],
+      "description": {
+        "summary": "The main layout of the pages.",
+        "docComment": {
+          "text": "The main layout of the pages.",
+          "place": {
+            "path": "laravel/resources/js/Layouts/Main.vue",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "laravel/resources/js/Layouts/Main.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "laravel/resources/js/Layouts/Main.vue"
+      ]
+    },
+    {
+      "name": "js-file:laravel/resources/js/app.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "app.js",
+      "parent": "js-folder:laravel/resources/js",
+      "outputs": [],
+      "description": {
+        "summary": "The start of the pages of the Laravel app.",
+        "docComment": {
+          "text": "The start of the pages of the Laravel app.",
+          "place": {
+            "path": "laravel/resources/js/app.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "laravel/resources/js/app.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "laravel/resources/js/app.js"
+      ]
+    },
+    {
+      "name": "js-file:src/Bom.svelte",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Svelte component",
+      "label": "Bom.svelte",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "A file with a byte order mark.",
+        "docComment": {
+          "text": "A file with a byte order mark.",
+          "place": {
+            "path": "src/Bom.svelte",
+            "line": 2
+          },
+          "lastLine": 2
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Bom.svelte",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Bom.svelte"
+      ]
+    },
+    {
+      "name": "js-file:src/Cart.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Cart.vue",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Cart.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Cart.vue"
+      ]
+    },
+    {
+      "name": "js-file:src/Crlf.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Crlf.vue",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "A file with the line ends of Windows.",
+        "docComment": {
+          "text": "A file with the line ends of Windows.",
+          "place": {
+            "path": "src/Crlf.vue",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Crlf.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Crlf.vue"
+      ]
+    },
+    {
+      "name": "js-file:src/Early.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Early.vue",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "A text in the template that ends it early.",
+        "docComment": {
+          "text": "A text in the template that ends it early.",
+          "place": {
+            "path": "src/Early.vue",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Early.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Early.vue"
+      ]
+    },
+    {
+      "name": "js-file:src/Latin.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Latin.vue",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Latin.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Latin.vue"
+      ]
+    },
+    {
+      "name": "js-file:src/Open.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Open.vue",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "A script with no end tag.",
+        "docComment": {
+          "text": "A script with no end tag.",
+          "place": {
+            "path": "src/Open.vue",
+            "line": 4
+          },
+          "lastLine": 4
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Open.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Open.vue"
+      ]
+    },
+    {
+      "name": "js-file:src/Pug.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Pug.vue",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "A template in Pug.",
+        "docComment": {
+          "text": "A template in Pug.",
+          "place": {
+            "path": "src/Pug.vue",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Pug.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Pug.vue"
+      ]
+    },
+    {
+      "name": "js-file:src/Quoted.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Quoted.vue",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "A text that holds an end tag of a script.",
+        "docComment": {
+          "text": "A text that holds an end tag of a script.",
+          "place": {
+            "path": "src/Quoted.vue",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Quoted.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Quoted.vue"
+      ]
+    },
+    {
+      "name": "js-file:src/logic.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "logic.ts",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "The logic of the cart button, kept out of its component.",
+        "docComment": {
+          "text": "The logic of the cart button, kept out of its component.",
+          "place": {
+            "path": "src/logic.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/logic.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/logic.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/main.js",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "JavaScript file",
+      "label": "main.js",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": {
+        "summary": "The start of the odd files: it loads each one.",
+        "docComment": {
+          "text": "The start of the odd files: it loads each one.",
+          "place": {
+            "path": "src/main.js",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/main.js",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/main.js"
+      ]
+    },
+    {
+      "name": "js-folder:cli/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:cli",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cli/src/App.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:cli/src/components",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "components",
+      "parent": "js-folder:cli/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cli/src/components/Hello.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:laravel/resources",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "resources",
+      "parent": "js-app:laravel",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "laravel/resources/js/Layouts/Main.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:laravel/resources/js",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "js",
+      "parent": "js-folder:laravel/resources",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "laravel/resources/js/Layouts/Main.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:laravel/resources/js/Layouts",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Layouts",
+      "parent": "js-folder:laravel/resources/js",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "laravel/resources/js/Layouts/Main.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Bom.svelte",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:cli/src/App.vue",
+      "to": "js-file:cli/src/components/Hello.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "cli/src/App.vue",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:cli/src/main.js",
+      "to": "js-file:cli/src/App.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "cli/src/main.js",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:laravel/resources/js/app.js",
+      "to": "js-file:laravel/resources/js/Layouts/Main.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "laravel/resources/js/app.js",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/Bom.svelte",
+      "to": "js-file:src/Quoted.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/Bom.svelte",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/Cart.vue",
+      "to": "js-file:src/logic.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/Cart.vue",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/Crlf.vue",
+      "to": "js-file:src/Early.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/Crlf.vue",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/Early.vue",
+      "to": "js-file:src/Crlf.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/Early.vue",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/Open.vue",
+      "to": "js-file:src/Cart.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/Open.vue",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/Pug.vue",
+      "to": "js-file:src/logic.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/Pug.vue",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/Quoted.vue",
+      "to": "js-file:src/Pug.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/Quoted.vue",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/main.js",
+      "to": "js-file:src/Bom.svelte",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.js",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/main.js",
+      "to": "js-file:src/Cart.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.js",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/main.js",
+      "to": "js-file:src/Crlf.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.js",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/main.js",
+      "to": "js-file:src/Early.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.js",
+            "line": 10
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/main.js",
+      "to": "js-file:src/Latin.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.js",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/main.js",
+      "to": "js-file:src/Open.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.js",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/main.js",
+      "to": "js-file:src/Pug.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.js",
+            "line": 11
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/main.js",
+      "to": "js-file:src/Quoted.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.js",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "JavaScript and TypeScript files that the map reads only in part",
+      "place": {
+        "path": "src/Open.vue",
+        "line": null
+      }
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "components that a template uses with no import line",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "files too large or too deeply nested to read",
+      "place": {
+        "path": "src/Latin.vue",
+        "line": null
+      }
+    },
+    {
+      "text": "imports of a file that the map leaves out",
+      "place": {
+        "path": "src/main.js",
+        "line": 8
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:.",
+      "reason": "minified",
+      "files": 1
+    },
+    {
+      "app": "js-app:laravel",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

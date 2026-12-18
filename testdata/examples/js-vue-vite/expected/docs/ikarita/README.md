@@ -18,6 +18,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/api/cart.ts:4`](../../src/api/cart.ts#L4)
 - calls over the network with no fixed address or path in the code
 - calls through a trait
+- components that a template uses with no import line
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
 - scripts of component files in a language that the map cannot read
