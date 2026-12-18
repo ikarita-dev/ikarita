@@ -2,6 +2,40 @@
   "format": 4,
   "parts": [
     {
+      "name": "binary:crates/shop-cli/src/bin/shop-migrate.rs",
+      "kind": "binary",
+      "role": "inside",
+      "form": "plain",
+      "word": "binary",
+      "label": "shop-migrate",
+      "parent": "crate:shop-cli",
+      "outputs": [],
+      "description": {
+        "summary": "The migration tool.",
+        "docComment": {
+          "text": "The migration tool.",
+          "place": {
+            "path": "crates/shop-cli/src/bin/shop-migrate.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shop-cli/src/bin/shop-migrate.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shop-cli/src/bin/shop-migrate.rs"
+      ]
+    },
+    {
       "name": "crate:shop-api",
       "kind": "crate",
       "role": "app",
@@ -74,7 +108,6 @@
       "span": null,
       "files": [
         "crates/shop-cli/Cargo.toml",
-        "crates/shop-cli/src/bin/shop-migrate.rs",
         "crates/shop-cli/src/lib.rs"
       ]
     },

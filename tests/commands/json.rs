@@ -109,7 +109,7 @@ fn the_document_of_map() {
     assert_eq!(result["resolvedConflicts"], false);
     warnings_match_standard_error(result, &ran);
     let files = result["files"].as_array().expect("files");
-    assert_eq!(files.len(), 33);
+    assert_eq!(files.len(), 34);
     let mut paths: Vec<&str> = files
         .iter()
         .filter_map(|file| file["path"].as_str())
@@ -121,7 +121,7 @@ fn the_document_of_map() {
     };
     assert_eq!(paths, sorted);
     paths.dedup();
-    assert_eq!(paths.len(), 33);
+    assert_eq!(paths.len(), 34);
     assert_eq!(files[0]["path"], "docs/ikarita/.gitattributes");
     assert_eq!(files[0]["action"], "new");
     assert_eq!(keys(&ran.stdout, "data", 6)[0], "format");

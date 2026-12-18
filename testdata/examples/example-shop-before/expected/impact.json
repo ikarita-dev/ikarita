@@ -67,6 +67,21 @@
     ]
   },
   {
+    "open": "crate:shop-admin",
+    "selected": [
+      {
+        "part": "binary:crates/shop-admin/src/main.rs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:shop-admin",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
     "open": "crate:shop-api",
     "selected": [
       {

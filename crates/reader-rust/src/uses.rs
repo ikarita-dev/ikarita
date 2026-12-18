@@ -53,7 +53,7 @@ fn collect(
         for (target, target_code) in code.targets.iter().enumerate() {
             for (module, scopes) in modules_of(&target_code.scopes) {
                 let from = if module == ROOT {
-                    Some(&code.name)
+                    Some(target_code.root.as_ref().unwrap_or(&code.name))
                 } else {
                     target_code.modules.get(&module)
                 };
@@ -263,6 +263,8 @@ fn contains(
     false
 }
 
+#[cfg(test)]
+mod binary_tests;
 mod constants;
 mod crate_names;
 

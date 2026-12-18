@@ -16,10 +16,18 @@ const PAGE_WORDS: [&str; 1] = ["folder"];
 /// The folders that know only the roles.
 const FOLDERS: [&str; 3] = ["crates/core/src", "crates/view/src", "crates/view/files"];
 
+/// The kinds that the readers declare. A kind whose value is also the
+/// machine value of an output (the Rust kind `binary` and the output
+/// `binary`, D366) is left out: the core and the view name the output.
 fn declared() -> Vec<PartKind> {
     ikarita::readers::readers()
         .iter()
         .flat_map(|reader| reader.kinds().iter().copied())
+        .filter(|kind| {
+            !ikarita_model::Output::ALL
+                .iter()
+                .any(|output| output.as_str() == kind.value)
+        })
         .collect()
 }
 

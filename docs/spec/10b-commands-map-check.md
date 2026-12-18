@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T18:22:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:53:16+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -128,15 +128,15 @@ new       docs/ikarita/crate/shop-api/routes/refunds.md
 changed   docs/ikarita/README.md
 changed   docs/ikarita/crate/shop-api.md
 deleted   docs/ikarita/crate/shop-api/routes/legacy.md
-Wrote the map in docs/ikarita/: 1 new, 2 changed, 1 deleted, 30 unchanged.
-5 of 29 parts have no description in the code.
+Wrote the map in docs/ikarita/: 1 new, 2 changed, 1 deleted, 31 unchanged.
+5 of 30 parts have no description in the code.
 Commit docs/ikarita/ with the code.
 ```
 
 1. One file line for each file that is `new`, `changed` or `deleted`,
    sorted by path in byte order. No line for an unchanged file.
 2. The summary. When nothing changed:
-   `The map in docs/ikarita/ is current: 33 files, nothing to write.`
+   `The map in docs/ikarita/ is current: 34 files, nothing to write.`
 3. `<n> of <m> parts have no description in the code.`, where n and m are
    the counts of [The core](/spec/07a-core-map.md), only when n is not 0.
    The skill tells an agent to write these doc comments (D58).
@@ -411,14 +411,14 @@ of the file.
 The map is current:
 
 ```text
-The map in docs/ikarita/ is current: 33 files.
+The map in docs/ikarita/ is current: 34 files.
 ```
 
 The map is current, and a part that the change touches has no
 description (mode `fail`, exit 1):
 
 ```text
-The map in docs/ikarita/ is current: 33 files.
+The map in docs/ikarita/ is current: 34 files.
 1 changed part has no description in the code (the change since 3f2a1b0):
   module refunds (crates/shop-api/src/refunds.rs): write a //! comment at the top of the file.
 Write each description in the code, then commit. The skill ikarita gives the rule of each language.

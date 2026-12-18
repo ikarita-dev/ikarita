@@ -48,21 +48,21 @@
     {
       "open": "crate:shop-cli",
       "width": 820,
-      "height": 478,
-      "rowCount": 4,
+      "height": 628,
+      "rowCount": 5,
       "frame": {
         "x": 30,
         "y": 134,
         "width": 760,
-        "height": 342,
-        "heightNow": 342
+        "height": 492,
+        "heightNow": 492
       },
       "head": {
         "x": 44,
         "y": 148,
         "width": 200,
         "height": 28,
-        "text": "crate shop-cli · 5 inside"
+        "text": "crate shop-cli · 7 inside"
       },
       "path": [
         {
@@ -85,7 +85,7 @@
       "contains": "M505.3 64C505.3 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
-          "part": "module:shop-cli::args",
+          "part": "binary:src/bin/shop-migrate.rs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -96,7 +96,7 @@
           "height": 96
         },
         {
-          "part": "module:shop-cli::cli",
+          "part": "binary:src/main.rs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -107,7 +107,7 @@
           "height": 96
         },
         {
-          "part": "module:shop-cli::commands",
+          "part": "module:shop-cli::args",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -118,12 +118,34 @@
           "height": 96
         },
         {
+          "part": "module:shop-cli::cli",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:shop-cli::commands",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
           "part": "module:shop-cli::plan",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 189,
+          "x": 546,
           "y": 352,
           "width": 204,
           "height": 96
@@ -133,9 +155,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 427,
-          "y": 352,
+          "row": 4,
+          "x": 308,
+          "y": 502,
           "width": 204,
           "height": 96
         }

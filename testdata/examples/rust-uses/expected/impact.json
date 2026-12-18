@@ -115,6 +115,31 @@
     "open": "crate:uses-app",
     "selected": [
       {
+        "part": "binary:crates/uses-app/src/main.rs",
+        "boxes": [
+          {
+            "part": "module:uses-app::cli",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:uses-app::model",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "binary:crates/uses-app/src/main.rs",
+            "to": "module:uses-app::cli",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:uses-app::cli",
+            "to": "module:uses-app::model",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
         "part": "crate:uses-app",
         "boxes": [
           {
@@ -305,11 +330,20 @@
         "part": "module:uses-app::cli",
         "boxes": [
           {
+            "part": "binary:crates/uses-app/src/main.rs",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "module:uses-app::model",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "binary:crates/uses-app/src/main.rs",
+            "to": "module:uses-app::cli",
+            "mark": "used-by-direct"
+          },
           {
             "from": "module:uses-app::cli",
             "to": "module:uses-app::model",
@@ -364,6 +398,10 @@
         "part": "module:uses-app::model",
         "boxes": [
           {
+            "part": "binary:crates/uses-app/src/main.rs",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "module:uses-app::api",
             "mark": "used-by-direct"
           },
@@ -377,6 +415,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "binary:crates/uses-app/src/main.rs",
+            "to": "module:uses-app::cli",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "module:uses-app::api",
             "to": "module:uses-app::jobs",

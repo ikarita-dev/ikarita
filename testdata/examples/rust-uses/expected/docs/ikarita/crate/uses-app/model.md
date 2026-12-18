@@ -30,6 +30,8 @@ None.
 - [module `uses-app::cli`](cli.md) · approximate · `use` line · [`crates/uses-app/src/cli.rs:3`](../../../../crates/uses-app/src/cli.rs#L3)
 - [module `uses-app::jobs`](jobs.md) · approximate · `use` line · [`crates/uses-app/src/jobs.rs:10`](../../../../crates/uses-app/src/jobs.rs#L10)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

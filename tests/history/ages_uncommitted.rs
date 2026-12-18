@@ -13,9 +13,9 @@ fn a_changed_description_is_not_committed() {
     let lib = hist.repo.read("src/lib.rs");
     hist.repo
         .write("src/lib.rs", &lib.replace("The notes", "All notes"));
-    let all = ages(&hist);
-    assert_eq!(all[0].state, AgeState::NotCommitted);
-    assert_eq!(all[0].words(), "Description changed, not committed.");
+    let crate_age = age_of(&ages(&hist), "crate:shop-notes");
+    assert_eq!(crate_age.state, AgeState::NotCommitted);
+    assert_eq!(crate_age.words(), "Description changed, not committed.");
 }
 
 #[test]
@@ -34,8 +34,9 @@ fn lines_added_above_the_description_keep_its_age() {
         ),
     );
     let all = ages(&hist);
-    assert_eq!(all[0].state, AgeState::Committed, "{all:?}");
-    assert_eq!(all[0].commit.as_deref(), Some(added.as_str()));
+    let crate_age = age_of(&all, "crate:shop-notes");
+    assert_eq!(crate_age.state, AgeState::Committed, "{all:?}");
+    assert_eq!(crate_age.commit.as_deref(), Some(added.as_str()));
 }
 
 #[test]
@@ -54,7 +55,11 @@ fn lines_removed_inside_the_description_are_a_change() {
     hist.repo
         .write("src/lib.rs", &three.replacen("//!\n", "", 1));
     let all = ages(&hist);
-    assert_eq!(all[0].state, AgeState::NotCommitted, "{all:?}");
+    assert_eq!(
+        age_of(&all, "crate:shop-notes").state,
+        AgeState::NotCommitted,
+        "{all:?}"
+    );
 }
 
 #[test]

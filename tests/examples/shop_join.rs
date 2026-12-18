@@ -40,8 +40,8 @@ fn the_join_gives_the_relations_of_example_shop_to_its_data_stores() {
     let map = map_tree(&tree, &readers, &runner)
         .expect("example-shop can be mapped")
         .map;
-    // 31 parts: 29 code parts and 2 data stores (03f).
-    assert_eq!(map.parts.len(), 31);
+    // 32 parts: 30 code parts and 2 data stores (03f).
+    assert_eq!(map.parts.len(), 32);
     let stores: Vec<String> = map
         .parts
         .iter()

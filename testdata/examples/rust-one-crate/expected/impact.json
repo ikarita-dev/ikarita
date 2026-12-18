@@ -8,5 +8,20 @@
         "lines": []
       }
     ]
+  },
+  {
+    "open": "crate:shop-notes",
+    "selected": [
+      {
+        "part": "binary:src/main.rs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "crate:shop-notes",
+        "boxes": [],
+        "lines": []
+      }
+    ]
   }
 ]

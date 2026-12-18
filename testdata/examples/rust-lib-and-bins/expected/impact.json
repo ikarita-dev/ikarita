@@ -13,6 +13,16 @@
     "open": "crate:shop-cli",
     "selected": [
       {
+        "part": "binary:src/bin/shop-migrate.rs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "binary:src/main.rs",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "crate:shop-cli",
         "boxes": [],
         "lines": []

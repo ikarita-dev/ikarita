@@ -324,4 +324,5 @@ fn index_and_log_are_escaped() {
     assert_eq!(paths(&parts), expected);
 }
 
+mod binary;
 mod later_reader;

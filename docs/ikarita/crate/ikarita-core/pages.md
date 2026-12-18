@@ -25,12 +25,12 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 10 relations of parts inside · [`crates/core/src/pages.rs:18`](../../../../crates/core/src/pages.rs#L18)
-- [module `ikarita-core::addresses`](addresses.md) · approximate · 2 relations of parts inside · [`crates/core/src/pages/names.rs:212`](../../../../crates/core/src/pages/names.rs#L212)
+- [module `ikarita-core::addresses`](addresses.md) · approximate · 2 relations of parts inside · [`crates/core/src/pages/names.rs:219`](../../../../crates/core/src/pages/names.rs#L219)
 - [module `ikarita-core::hash`](hash.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/names.rs:10`](../../../../crates/core/src/pages/names.rs#L10)
 - [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:20`](../../../../crates/core/src/pages.rs#L20)
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:21`](../../../../crates/core/src/pages.rs#L21)
 - [module `ikarita-core::places`](places.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/levels.rs:15`](../../../../crates/core/src/pages/levels.rs#L15)
-- [module `ikarita-core::services`](services.md) · approximate · 2 relations of parts inside · [`crates/core/src/pages/names.rs:212`](../../../../crates/core/src/pages/names.rs#L212)
+- [module `ikarita-core::services`](services.md) · approximate · 2 relations of parts inside · [`crates/core/src/pages/names.rs:219`](../../../../crates/core/src/pages/names.rs#L219)
 
 Indirect: 5 more parts, through the parts above.
 

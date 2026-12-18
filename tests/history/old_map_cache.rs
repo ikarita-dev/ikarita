@@ -33,7 +33,9 @@ fn the_map_of_a_commit_is_kept_and_read_again() {
     assert_eq!(json["commit"], first.as_str());
     let keys: Vec<&String> = json.as_object().expect("an object").keys().collect();
     assert_eq!(keys, ["cache", "commit", "content", "map", "tool"]);
-    let content = &json["content"][0];
+    // The content of each part, by stable name: the binary first (D366).
+    assert_eq!(json["content"][0]["part"], "binary:src/main.rs");
+    let content = &json["content"][1];
     assert_eq!(content["part"], "crate:shop-notes");
     assert!(content["files"][0]["sha256"].is_string());
     assert!(content["span"].is_null());

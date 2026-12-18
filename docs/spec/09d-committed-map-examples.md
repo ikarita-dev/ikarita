@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: examples"
 description: "Gives two files of the committed map of example-shop byte for byte, the README and the page of the crate shop-api, written exactly by the rules of the committed map; the tests are in 09e."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T08:50:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:53:16+09:00" }
 ---
 
 This file is the fourth of five files on the committed map. It gives two
@@ -67,7 +67,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-5 of 29 parts have no description in the code.
+5 of 30 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 

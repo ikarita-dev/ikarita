@@ -11,7 +11,7 @@ pub fn rule_of(part: &Part) -> String {
     let rule = match part.kind.as_str() {
         "crate" => "write a //! comment at the top of the file, or a description in its Cargo.toml",
         "module" if part.span.is_some() => "write //! lines first in the braces of its mod item",
-        "module" => "write a //! comment at the top of the file",
+        "module" | "binary" => "write a //! comment at the top of the file",
         "go-package" => {
             "write a comment that starts with \"// Package <name>\" directly above the package line, in one file of the package (best doc.go)"
         }

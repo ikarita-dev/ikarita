@@ -44,6 +44,59 @@
         }
       ],
       "lines": []
+    },
+    {
+      "open": "crate:shop-notes",
+      "width": 409,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "crate shop-notes · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-one-crate",
+          "x": 60.6,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-notes",
+          "text": "shop-notes",
+          "x": 227.8,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M287.8 64C287.8 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "boxes": [
+        {
+          "part": "binary:src/main.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 102.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
     }
   ],
   "compared": null

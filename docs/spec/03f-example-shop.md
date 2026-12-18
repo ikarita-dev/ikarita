@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the example repository example-shop"
 description: "Specifies the content of the example repository example-shop and of its earlier form example-shop-before: the parts, the relations, the descriptions, the lines that the other spec files use, the Wrangler file, and the differences of the pair."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T09:07:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:53:16+09:00" }
 ---
 
 This file specifies `example-shop`, the small and complete example
@@ -40,7 +40,7 @@ it, by interface type.
 | Stable name | Folder | Outputs | Tags | Entry points and pages |
 | --- | --- | --- | --- | --- |
 | `crate:shop-api` | `crates/shop-api` | `worker` | `axum`, `rmcp`, `worker` | `rest`: `GET /orders/{id}`, `GET /products`, `POST /orders`, `POST /orders/{id}/refund`; `mcp`: `tool find_product`, `tool place_order`; `worker`: `fetch` |
-| `crate:shop-admin` | `crates/shop-admin` | `desktop-app` | `askama`, `tauri` | `desktop`: `command list_orders`, `command set_price`; pages: `pages/orders.html`, `pages/stock.html` |
+| `crate:shop-admin` | `crates/shop-admin` | `desktop-app` | `askama`, `tauri` | pages: `pages/orders.html`, `pages/stock.html`; its binary has `desktop`: `command list_orders`, `command set_price` |
 | `crate:shop-cli` | `crates/shop-cli` | `binary` | `clap` | `cli`: `shop export`, `shop import` |
 | `crate:shop-core` | `crates/shop-core` | `library` | none | none |
 | `crate:shop-notify` | `crates/shop-notify` | `library` | none | none |
@@ -68,16 +68,18 @@ it, by interface type.
 - `tools/sync`: the Go packages `.`, `cmd/sync` (`binary`; `cli`:
   `sync`, from the pattern `cobra-command`; tag `cobra`),
   `internal/diff`, `internal/shopapi`, `internal/supplier`.
-- `shop-admin`, `shop-cli` and `shop-notify` have no parts inside.
+- `shop-admin`: its binary `binary:crates/shop-admin/src/main.rs` (label
+  `shop-admin`), with the commands of `main.rs` (D366, D367).
+- `shop-cli` and `shop-notify` have no parts inside.
 
-In all, 31 parts: 29 code parts and 2 data stores. 5 of the 29 code parts
+In all, 32 parts: 30 code parts and 2 data stores. 5 of the 30 code parts
 have no description: `crate:shop-notify`, `module:shop-api::state`,
 `module:shop-core::money`, `module:shop-store::migrate`,
 `go-package:tools/sync/internal/shopapi`.
 
-The committed map of `example-shop` has 33 files: one page for each of
-the 31 parts, `README.md` and `.gitattributes`. Each count of files of
-the commands (for example `33 files` in the line of `check`) counts
+The committed map of `example-shop` has 34 files: one page for each of
+the 32 parts, `README.md` and `.gitattributes`. Each count of files of
+the commands (for example `34 files` in the line of `check`) counts
 `.gitattributes` as a file.
 
 # The relations inside

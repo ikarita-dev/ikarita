@@ -23,7 +23,7 @@ fn a_fresh_map_is_current() {
     assert_eq!(ran.code, Some(0));
     assert_eq!(
         ran.stdout,
-        "The map in docs/ikarita/ is current: 33 files.\n"
+        "The map in docs/ikarita/ is current: 34 files.\n"
     );
     assert_eq!(ran.stderr, "");
     let ran = repo.run(&["check", "--json"]);
@@ -32,7 +32,7 @@ fn a_fresh_map_is_current() {
     let result = &document["check"];
     assert_eq!(result["current"], true);
     assert_eq!(result["noMap"], false);
-    assert_eq!(result["counts"]["same"], 33);
+    assert_eq!(result["counts"]["same"], 34);
     assert_eq!(result["files"], Value::Array(Vec::new()));
     assert_eq!(result["version"]["map"], env!("CARGO_PKG_VERSION"));
     assert_eq!(result["version"]["tool"], env!("CARGO_PKG_VERSION"));
@@ -78,7 +78,7 @@ fn each_group_fails() {
             &Value::from(1)
         )
     );
-    assert_eq!(counts["same"], 31);
+    assert_eq!(counts["same"], 32);
     assert_eq!(document["check"]["current"], false);
 }
 
@@ -97,7 +97,7 @@ fn a_repository_with_no_map_yet() {
     let result = &document["check"];
     assert_eq!(result["noMap"], true);
     assert_eq!(result["current"], false);
-    assert_eq!(result["counts"]["missing"], 33);
+    assert_eq!(result["counts"]["missing"], 34);
     assert_eq!(result["counts"]["same"], 0);
     assert_eq!(result["version"]["map"], Value::Null);
     let files = result["files"].as_array().expect("files");

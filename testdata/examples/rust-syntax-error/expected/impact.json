@@ -13,6 +13,11 @@
     "open": "crate:shop-parse",
     "selected": [
       {
+        "part": "binary:src/bin/repair.rs",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "crate:shop-parse",
         "boxes": [],
         "lines": []

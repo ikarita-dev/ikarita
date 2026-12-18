@@ -23,8 +23,8 @@ x-ikarita-format: "1"
 
 ## Entry points and pages
 
-- Desktop `command list_orders` · [`crates/shop-admin/src/main.rs:4`](../../../crates/shop-admin/src/main.rs#L4)
-- Desktop `command set_price` · [`crates/shop-admin/src/main.rs:10`](../../../crates/shop-admin/src/main.rs#L10)
+- Desktop `command list_orders` · [binary `crates/shop-admin/src/main.rs`](shop-admin/binary-shop-admin.md) · [`crates/shop-admin/src/main.rs:4`](../../../crates/shop-admin/src/main.rs#L4)
+- Desktop `command set_price` · [binary `crates/shop-admin/src/main.rs`](shop-admin/binary-shop-admin.md) · [`crates/shop-admin/src/main.rs:10`](../../../crates/shop-admin/src/main.rs#L10)
 - Page `pages/orders.html` · [`crates/shop-admin/src/lib.rs:10`](../../../crates/shop-admin/src/lib.rs#L10)
 - Page `pages/stock.html` · [`crates/shop-admin/src/lib.rs:17`](../../../crates/shop-admin/src/lib.rs#L17)
 
@@ -50,3 +50,20 @@ flowchart TB
   crate__shop_admin --> crate__shop_store
   classDef this stroke-width:3px
 ```
+
+## Inside
+
+This part has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph crate__shop_admin ["crate shop-admin · desktop app"]
+    crate__shop_admin__binary_shop_admin["binary shop-admin"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [binary `crates/shop-admin/src/main.rs`](shop-admin/binary-shop-admin.md) · The window of the desktop app, with the commands that it calls. · uses 0, used by 0

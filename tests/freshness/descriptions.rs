@@ -85,7 +85,7 @@ fn check_fails_on_a_changed_part_with_no_description_and_not_on_an_old_one() {
     let short = &fresh.rev("HEAD~1")[..7];
     assert!(
         ran.stdout.ends_with(&format!(
-            "The map in docs/ikarita/ is current: 4 files.\n\
+            "The map in docs/ikarita/ is current: 5 files.\n\
              1 changed part has no description in the code (the change since {short}):\n  \
              module alpha (src/alpha.rs): write a //! comment at the top of the file.\n\
              Write each description in the code, then commit. The skill ikarita gives the rule of each language.\n\
@@ -226,4 +226,32 @@ fn a_module_written_inside_a_file_counts_only_when_its_lines_change() {
         .write("src/lib.rs", &lib.replace("        1\n", "        2\n"));
     fresh.commit("inner line");
     assert_eq!(check(&fresh.repo, "HEAD~1", &[]).code, Some(1));
+}
+
+#[test]
+fn a_touched_binary_of_a_crate_with_a_library_counts_with_its_root_file() {
+    let fresh = Fresh::new();
+    // The binary of `rust-one-crate` has a description: no failure.
+    assert_eq!(check(&fresh.repo, "HEAD", &[]).code, Some(0));
+    fresh.repo.write(
+        "src/main.rs",
+        "fn main() {\n    println!(\"{}\", shop_notes::count(&[]));\n}\n",
+    );
+    fresh.commit("no description");
+    let ran = check(&fresh.repo, "HEAD~1", &[]);
+    assert_eq!(ran.code, Some(1), "{ran:?}");
+    assert!(
+        ran.stdout.contains(
+            "  binary shop-notes (src/main.rs): write a //! comment at the top of the file.\n"
+        ),
+        "{}",
+        ran.stdout
+    );
+    // A change of the library alone does not touch the binary.
+    let lib = fresh.repo.read("src/lib.rs");
+    fresh
+        .repo
+        .write("src/lib.rs", &lib.replace("notes.len()", "notes.len() + 0"));
+    fresh.commit("library");
+    assert_eq!(check(&fresh.repo, "HEAD~1", &[]).code, Some(0));
 }

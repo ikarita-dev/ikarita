@@ -2,6 +2,29 @@
   "format": 4,
   "parts": [
     {
+      "name": "binary:src/bin/repair.rs",
+      "kind": "binary",
+      "role": "inside",
+      "form": "plain",
+      "word": "binary",
+      "label": "repair",
+      "parent": "crate:shop-parse",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/bin/repair.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/bin/repair.rs"
+      ]
+    },
+    {
       "name": "crate:shop-parse",
       "kind": "crate",
       "role": "app",
@@ -43,7 +66,6 @@
       "span": null,
       "files": [
         "Cargo.toml",
-        "src/bin/repair.rs",
         "src/lib.rs"
       ]
     },

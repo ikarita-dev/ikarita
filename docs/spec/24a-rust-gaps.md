@@ -4,7 +4,7 @@ title: "ikarita spec — the Rust gaps of 0.1.0-alpha.11 (Wrangler file of a Wor
 description: "How 0.1.0-alpha.11 closes four gaps of Rust Workers and Rust crates: the join connects a Wrangler file to the App of its main; a binding name in a string constant joins as a literal; the routes of worker::Router are rest entry points owned by the module of their handler; each binary of a crate with a library is a part, so its lines to the library show. Draft for the lead: causes, rules, proposed decisions D361 to D368, examples, tests, order and size."
 tags: [ikarita, spec, alpha-11, rust, wrangler]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:01:29+09:00" }
 ---
 
 This file is the spec of `0.1.0-alpha.11`: issues #7, #14, #15 and #16. Issues #17 and #18 wait for the release of flows, because flows use their facts (small releases).
@@ -164,9 +164,11 @@ snapshot change: the card already lists `rest` entry points.
    path): `binary:src/main.rs`, `binary:src/bin/shop-migrate.rs`. No grammar change.
 4. **Label** the target name. **Parent** the crate. **Own file** the root file (the crate no
    longer owns it). **Place** the root file. **Description** the `//!` of the root file.
-5. **Page path**: the folder of the page of the crate, `/bin-`, F(target name), `.md`. A module
-   name is an identifier with no `-`, so `bin-plan.md` never meets the page `plan.md` of a module
-   `plan` (the case of `rust-lib-and-bins`).
+5. **Page path**: the folder of the page of the crate, `/binary-`, E(target name), `.md`
+   (D369, which changes the `bin-` of this point: the core names no kind, D204; the rule comes
+   from the data: a part whose key is a path below a parent whose key is not a path gets kind
+   `-` E(label)). A module name is an identifier with no `-`, so `binary-plan.md` never meets
+   the page `plan.md` of a module `plan` (the case of `rust-lib-and-bins`).
 6. The modules of a binary (`mod commands;` in `main.rs`) keep their names and their parent, the
    crate: a module can belong to the library and to a binary (02d rule 5), and it cannot have two
    parents.
@@ -177,7 +179,7 @@ snapshot change: the card already lists `rest` entry points.
 8. Entry points, binding names, variables and addresses in the root file now belong to the binary
    part (the owner by place).
 
-**Data.** New parts and relations; `format` stays 4. The committed map gets `bin-<name>.md` pages,
+**Data.** New parts and relations; `format` stays 4. The committed map gets `binary-<name>.md` pages (D369),
 and the `Inside` count of the crate grows. The map of this repository changes:
 `binary:src/main.rs` of the crate `ikarita`, with lines to `parse_child` and the other modules
 that `main.rs` names. No page or snapshot change.
@@ -234,7 +236,7 @@ pub mod store; pub fn run() {}`; `src/main.rs` with `//! Starts the tool.`, `mod
 `src/bin/repair.rs` with no `//!` and `use tool::store;`. Expected: `binary:src/main.rs` (label
 `tool`) → `module:tool::server`, `module:tool::store`, `module:tool::args`;
 `binary:src/bin/repair.rs` → `module:tool::store`; no line for `tool::run()`; the pages
-`crate/tool/bin-tool.md` and `crate/tool/bin-repair.md`.
+`crate/tool/binary-tool.md` and `crate/tool/binary-repair.md` (D369).
 
 **Examples that change** (each expected file is made again and read): `rust-pattern-worker-event`
 (`NAMESPACE` now joins; `GET /stock/:product` and `POST /stock` on the crate); the 16 expected maps
@@ -259,7 +261,7 @@ with the text `routes of worker::Router` (among them `example-shop`, `example-fl
   of items; the website line with `:id` and `*path`.
 - **#16 (reader, committed map):** a library with `src/main.rs`, with `src/bin/*.rs`, with both,
   and a crate with no library (no binary part); a module shared by the library and a binary; a
-  target name with `-`; `bin-<name>.md` next to a module page of the same name; a clap root in
+  target name with `-`; `binary-<name>.md` (D369) next to a module page of the same name; a clap root in
   `main.rs`; `check` with a base commit when a touched binary has no `//!` (D342).
 - **Size:** the tests of `example-fleet` (D338) and of 180 000 bytes (D360) pass with their limits.
 

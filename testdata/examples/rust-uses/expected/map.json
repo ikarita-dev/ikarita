@@ -2,6 +2,40 @@
   "format": 4,
   "parts": [
     {
+      "name": "binary:crates/uses-app/src/main.rs",
+      "kind": "binary",
+      "role": "inside",
+      "form": "plain",
+      "word": "binary",
+      "label": "uses-app",
+      "parent": "crate:uses-app",
+      "outputs": [],
+      "description": {
+        "summary": "The command of the app.",
+        "docComment": {
+          "text": "The command of the app.",
+          "place": {
+            "path": "crates/uses-app/src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/uses-app/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/uses-app/src/main.rs"
+      ]
+    },
+    {
       "name": "crate:uses-app",
       "kind": "crate",
       "role": "app",
@@ -36,8 +70,7 @@
       "span": null,
       "files": [
         "crates/uses-app/Cargo.toml",
-        "crates/uses-app/src/lib.rs",
-        "crates/uses-app/src/main.rs"
+        "crates/uses-app/src/lib.rs"
       ]
     },
     {
@@ -564,6 +597,21 @@
     }
   ],
   "relations": [
+    {
+      "from": "binary:crates/uses-app/src/main.rs",
+      "to": "module:uses-app::cli",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "crates/uses-app/src/main.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
     {
       "from": "crate:uses-app",
       "to": "crate:uses-core",

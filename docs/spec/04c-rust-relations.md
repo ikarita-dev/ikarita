@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: relations"
 description: "How the Rust reader of ikarita v0 makes the relations: Cargo dependencies, use lines and paths in Rust code with the resolution of a path by its text, binding names, and the budget of paths of one file."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:39:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:48:17+09:00" }
 ---
 
 This file is the third of four files on the Rust reader. It specifies the
@@ -158,7 +158,12 @@ target T of crate A:
    exists** (D132). A test module is not a module for this walk.
 3. `to` is the part of that module, or the crate when the walk stays at a
    root.
-4. `from` is the part of M (the crate when M is a root).
+4. `from` is the part of M: the crate when M is a root, except the root
+   of a `bin` target of a crate with a library, where it is the binary
+   part (D367). So containment keeps the lines from the binary to the
+   modules of the library and of the binary. A path to the root of the
+   library (`my_crate::run`) gives the crate, which contains the binary:
+   no line.
 5. Give no fact when `to` is `from` (a path to an item of the same
    module), or when one of them contains the other (see below).
 

@@ -25,7 +25,7 @@ test('the legend panel has only the marks of the view, and no list of limits', a
 });
 
 test('the legend says how many parts have no description only when the number is not 0', async ({ page }) => {
-  // example-shop: 5 of its 29 code parts have no doc comment.
+  // example-shop: 5 of its 30 code parts have no doc comment.
   const shop = pages().shop;
   const data = snapshot(shop);
   const code = data.now.parts.filter((part) => part.role === 'app' || part.role === 'inside');

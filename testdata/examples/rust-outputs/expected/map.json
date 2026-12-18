@@ -2,6 +2,98 @@
   "format": 4,
   "parts": [
     {
+      "name": "binary:crates/out-desktop/src/main.rs",
+      "kind": "binary",
+      "role": "inside",
+      "form": "plain",
+      "word": "binary",
+      "label": "out-desktop",
+      "parent": "crate:out-desktop",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/out-desktop/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/out-desktop/src/main.rs"
+      ]
+    },
+    {
+      "name": "binary:crates/out-lib-and-bin/src/main.rs",
+      "kind": "binary",
+      "role": "inside",
+      "form": "plain",
+      "word": "binary",
+      "label": "out-lib-and-bin",
+      "parent": "crate:out-lib-and-bin",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/out-lib-and-bin/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/out-lib-and-bin/src/main.rs"
+      ]
+    },
+    {
+      "name": "binary:crates/out-worker-and-bin/src/main.rs",
+      "kind": "binary",
+      "role": "inside",
+      "form": "plain",
+      "word": "binary",
+      "label": "out-worker-and-bin",
+      "parent": "crate:out-worker-and-bin",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/out-worker-and-bin/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/out-worker-and-bin/src/main.rs"
+      ]
+    },
+    {
+      "name": "binary:crates/out-worker-and-desktop/src/main.rs",
+      "kind": "binary",
+      "role": "inside",
+      "form": "plain",
+      "word": "binary",
+      "label": "out-worker-and-desktop",
+      "parent": "crate:out-worker-and-desktop",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/out-worker-and-desktop/src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/out-worker-and-desktop/src/main.rs"
+      ]
+    },
+    {
       "name": "crate:out-binary",
       "kind": "crate",
       "role": "app",
@@ -100,8 +192,7 @@
       "span": null,
       "files": [
         "crates/out-desktop/Cargo.toml",
-        "crates/out-desktop/src/lib.rs",
-        "crates/out-desktop/src/main.rs"
+        "crates/out-desktop/src/lib.rs"
       ]
     },
     {
@@ -139,8 +230,7 @@
       "span": null,
       "files": [
         "crates/out-lib-and-bin/Cargo.toml",
-        "crates/out-lib-and-bin/src/lib.rs",
-        "crates/out-lib-and-bin/src/main.rs"
+        "crates/out-lib-and-bin/src/lib.rs"
       ]
     },
     {
@@ -295,8 +385,7 @@
       "span": null,
       "files": [
         "crates/out-worker-and-bin/Cargo.toml",
-        "crates/out-worker-and-bin/src/lib.rs",
-        "crates/out-worker-and-bin/src/main.rs"
+        "crates/out-worker-and-bin/src/lib.rs"
       ]
     },
     {
@@ -337,8 +426,7 @@
       "span": null,
       "files": [
         "crates/out-worker-and-desktop/Cargo.toml",
-        "crates/out-worker-and-desktop/src/lib.rs",
-        "crates/out-worker-and-desktop/src/main.rs"
+        "crates/out-worker-and-desktop/src/lib.rs"
       ]
     },
     {

@@ -102,6 +102,67 @@
       ]
     },
     {
+      "open": "crate:shop-admin",
+      "width": 499,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 75.2,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 89.2,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "crate shop-admin · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "example-shop-before",
+          "x": 30,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "dir:crates",
+          "text": "crates/",
+          "x": 236.2,
+          "y": 30,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "crate:shop-admin",
+          "text": "shop-admin",
+          "x": 348.8,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M408.8 64C408.8 95 196.4 95 196.4 126L196.4 142L196.4 148",
+      "boxes": [
+        {
+          "part": "binary:crates/shop-admin/src/main.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 147.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
       "open": "crate:shop-api",
       "width": 820,
       "height": 630,

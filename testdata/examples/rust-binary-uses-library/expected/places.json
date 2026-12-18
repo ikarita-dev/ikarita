@@ -1,0 +1,192 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 452,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 391.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 257.6,
+        "height": 28,
+        "text": "rust-binary-uses-library · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-binary-uses-library",
+          "x": 120.2,
+          "y": 30,
+          "width": 211.2,
+          "height": 34
+        }
+      ],
+      "contains": "M225.8 64C225.8 95 172.8 95 172.8 126L172.8 142L172.8 148",
+      "boxes": [
+        {
+          "part": "crate:tool",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 123.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "crate:tool",
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "crate tool · 5 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-binary-uses-library",
+          "x": 250.8,
+          "y": 30,
+          "width": 211.2,
+          "height": 34
+        },
+        {
+          "name": "crate:tool",
+          "text": "tool",
+          "x": 496,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M532.6 64C532.6 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "binary:src/main.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 189,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "binary:src/bin/repair.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 427,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:tool::args",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:tool::server",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:tool::store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "binary:src/bin/repair.rs",
+          "to": "module:tool::store",
+          "removed": false,
+          "path": "M529 298C529 321.5 686.8 321.5 686.8 345",
+          "arrow": {
+            "x": 686.8,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "binary:src/main.rs",
+          "to": "module:tool::args",
+          "removed": false,
+          "path": "M239.3 298C239.3 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "binary:src/main.rs",
+          "to": "module:tool::server",
+          "removed": false,
+          "path": "M291 298C291 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "binary:src/main.rs",
+          "to": "module:tool::store",
+          "removed": false,
+          "path": "M342.7 298C342.7 321.5 609.2 321.5 609.2 345",
+          "arrow": {
+            "x": 609.2,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

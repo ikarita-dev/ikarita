@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:55:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T01:01:29+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -359,6 +359,7 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D366 | 2026-12-19 | **Each binary of a crate with a library is a part:** kind `binary`, word `binary`, stable name `binary:<root file>`, label the target name, parent the crate, page `bin-<name>.md` in the folder of the crate. Its modules keep their names and their parent (`24a`). Proposed by the lead on 2026-12-19, under the owner's "default to your recommendation and keep going"; the owner has not confirmed it. |
 | D367 | 2026-12-19 | **The facts of the root file of a binary come from its binary part** (it changes 04c step 4). So `main.rs` has lines to the modules of the library and of the binary; they stay approximate (D48) (`24a`). Proposed by the lead on 2026-12-19, under the owner's "default to your recommendation and keep going"; the owner has not confirmed it. |
 | D368 | 2026-12-19 | **`0.1.0-alpha.11` changes no page code, no snapshot and no `format`.** A new kind and a new pattern are open values; the only new bytes are in the map data (`24a`). Proposed by the lead on 2026-12-19, under the owner's "default to your recommendation and keep going"; the owner has not confirmed it. |
+| D369 | 2026-12-19 | **The page of a binary is kind `-` E(target name) `.md` in the folder of the page of its crate (`binary-tool.md`), not `bin-<name>.md`** (it changes the page of D366). The core knows no kind (D204), so it cannot write `bin-`. The rule comes from the data: a part whose key is a path, below a parent whose key is not a path, gets kind `-` E(label). A module name has no `-`, so the page never meets the page of a module (`24a`, `09a`). Decided by the lead while the owner slept; the owner has not confirmed it. |
 
 # Notes
 
