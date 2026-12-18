@@ -17,7 +17,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls over the network
 - calls through a trait
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
 - imports of a file that the repository does not hold
   - [`src/a.ts:10`](../../src/a.ts#L10)
 - imports of a name that no package.json declares
@@ -26,6 +25,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/a.ts:12`](../../src/a.ts#L12)
 - imports whose module is not a fixed text
   - [`src/a.ts:13`](../../src/a.ts#L13)
+- outside services and databases that no package of the catalog names
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

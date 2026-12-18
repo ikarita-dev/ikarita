@@ -1,7 +1,5 @@
-// The fit, the size and the move of the picture (12b, "The fit, the size
-// and the move"): only the viewBox of the SVG changes, never a place
-// (D96). The scale k is the width of the stage in px divided by the
-// width of the viewBox.
+// The fit, the size and the move of the picture (12b): only the viewBox
+// changes, never a place (D96). The scale k = stage px / viewBox width.
 
 const SMALLEST = 0.25;
 const LARGEST = 3;
@@ -15,9 +13,8 @@ function makeCamera(stage, svg, percent, room) {
   // fit was ever applied (the first layout).
   let top = stage.getBoundingClientRect().top;
   let fitted = false;
-  // Whether the picture is still at the size and place of the last fit:
-  // a move or a size of the reader ends it, a fit starts it again; a move
-  // of the page itself does not change it (12b, "The fit"; D171, D191).
+  // True while the picture is at the last fit: a move or a size of the
+  // reader ends it, a fit starts it (D171, D191).
   let automatic = false;
 
   function size() {
@@ -32,10 +29,8 @@ function makeCamera(stage, svg, percent, room) {
     percent.textContent = `${Math.round(camera.k * 100)}%`;
   }
 
-  // The fit (12b): the level is centred in the free width, and a low
-  // level is a little above the middle. With the small card, the free
-  // width is the space at the left of the card, for each level. `after`
-  // is the move that shows the selected box, which belongs to the fit.
+  // The fit (12b): centred in the free width (left of the small card), a
+  // low level a little above the middle. `after` shows the selected box.
   function fit(after) {
     const { cw, ch } = size();
     const W = camera.width;
@@ -57,10 +52,8 @@ function makeCamera(stage, svg, percent, room) {
     automatic = true;
   }
 
-  // The stage changed its size, and the window did not (12b): the note
-  // shows or goes away. Before the first fit, this is the first layout,
-  // so the picture fits. Else the scale stays, and the picture stays at
-  // its place in the window: the stage only shows more or less of it.
+  // The stage changed its size, not the window (the note, 12b): the first
+  // layout fits; later the scale and the place in the window stay.
   function follow() {
     if (!fitted) {
       fit();
@@ -102,10 +95,8 @@ function makeCamera(stage, svg, percent, room) {
   }
 
   // In a frame the map is first not active: the wheel belongs to the page
-  // around it. A press in the stage makes it active (the press keeps its
-  // own effect); a press outside the stage, the loss of the focus of the
-  // frame, or Escape as its last step make it not active (12b, "The map
-  // in a frame"; D170). In the top window it is always active.
+  // around it. A press in the stage makes it active; a press outside, the
+  // loss of the focus or Escape ends it (D170). The top window: active.
   const framed = inFrame();
   let active = !framed;
   const activate = (on) => {
@@ -152,11 +143,8 @@ function makeCamera(stage, svg, percent, room) {
   };
 }
 
-// A box that must show (12b, "Showing a box"): when it is not completely
-// in the free area of the stage, the picture moves by the smallest amount
-// that shows it, with 16 px of space. The free area is the stage less the
-// room of the small card at the right (`room`, 0 with no small card) and
-// the line of facts at the bottom.
+// A box that must show (12b): the smallest move that shows it with 16 px
+// of space in the free area (the stage less `room` and the line of facts).
 function revealBox(stage, box, camera, room) {
   const s = stage.getBoundingClientRect();
   const r = box.querySelector('.shape').getBoundingClientRect();
@@ -171,10 +159,8 @@ function revealBox(stage, box, camera, room) {
   if (dx !== 0 || dy !== 0) camera.shift(dx, dy);
 }
 
-// The move with the main button on the empty stage (12b). A press and a
-// release less than 3 px apart is a click: `onClick` gets it. In a frame
-// a touch never moves the picture: the browser scrolls the page around
-// it, and a tap is still a click (12b, "The map in a frame"; D170).
+// The move with the main button on the empty stage (12b); less than 3 px
+// is a click. In a frame a touch never moves the picture (D170).
 function followDrag(svg, camera, onClick) {
   const framed = inFrame();
   let press = null;

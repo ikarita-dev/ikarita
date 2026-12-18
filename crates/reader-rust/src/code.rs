@@ -10,8 +10,8 @@ use std::collections::hash_map::Entry;
 
 use syn::visit::{self, Visit};
 use syn::{
-    Attribute, Expr, ExprMethodCall, ImplItem, Item, ItemMod, ItemUse, Lit, Path, TraitItem,
-    UseTree, VisRestricted,
+    Attribute, Expr, ExprCall, ExprMethodCall, ImplItem, Item, ItemMod, ItemUse, Lit, Macro, Path,
+    TraitItem, VisRestricted,
 };
 
 use ikarita_model::StoreKind;
@@ -20,10 +20,14 @@ use crate::attrs::{impl_item_attrs, is_test_item, item_attrs, line, trait_item_a
 use crate::source::unraw;
 
 mod budget;
+mod env;
+mod expand;
 
 #[cfg(test)]
 pub(crate) use budget::PATHS;
 pub(crate) use budget::{OVER_PATHS, PathBudget};
+pub(crate) use env::VariableRead;
+pub(crate) use expand::expand;
 
 /// A path as the text writes it, with the line of its place.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -62,6 +66,8 @@ pub(crate) struct ScopeCode {
     pub uses: Vec<UsePath>,
     pub paths: Vec<CodePath>,
     pub bindings: Vec<BindingCall>,
+    /// The reads of environment variables (21a).
+    pub variables: Vec<VariableRead>,
     /// `extern crate x as y;` at the top level of a file: (x, y).
     pub externs: Vec<(String, String)>,
     /// Each `mod x { … }` inside a function body or a block: its code is
@@ -142,6 +148,13 @@ impl<'b> Collector<'b> {
                     line: path.line,
                 });
             }
+        }
+    }
+
+    /// One read of a variable: each takes one step of the budget.
+    fn variable(&mut self, read: VariableRead) {
+        if self.budget.take() {
+            self.code.variables.push(read);
         }
     }
 
@@ -240,7 +253,24 @@ impl<'ast> Visit<'ast> for Collector<'_> {
         visit::visit_path(self, path);
     }
 
+    fn visit_expr_call(&mut self, call: &'ast ExprCall) {
+        if let Some(read) = env::of_call(call) {
+            self.variable(read);
+        }
+        visit::visit_expr_call(self, call);
+    }
+
+    fn visit_macro(&mut self, mac: &'ast Macro) {
+        if let Some(read) = env::of_macro(mac) {
+            self.variable(read);
+        }
+        visit::visit_macro(self, mac);
+    }
+
     fn visit_expr_method_call(&mut self, call: &'ast ExprMethodCall) {
+        if let Some(read) = env::of_method(call) {
+            self.variable(read);
+        }
         let method = call.method.to_string();
         let kind = BINDING_METHODS
             .iter()
@@ -270,63 +300,6 @@ impl<'ast> Visit<'ast> for Collector<'_> {
             });
         }
         visit::visit_expr_method_call(self, call);
-    }
-}
-
-/// The paths of a `use` tree (04c): `use a::{b, c::d, self};` gives
-/// `a::b`, `a::c::d` and `a`; `use a::b::*;` gives `a::b`; `use a::b as
-/// c;` gives `a::b`. The line of a path is the line of its last name.
-pub(crate) fn expand(
-    tree: &UseTree,
-    leading_colon: bool,
-    prefix: &mut Vec<String>,
-    out: &mut Vec<UsePath>,
-) {
-    let mut push = |segments: Vec<String>, alias: Option<String>, at: usize| {
-        if !segments.is_empty() {
-            out.push(UsePath {
-                path: CodePath {
-                    leading_colon,
-                    segments,
-                    line: line(at),
-                },
-                alias: alias.filter(|alias| alias != "_"),
-            });
-        }
-    };
-    match tree {
-        UseTree::Path(inner) => {
-            prefix.push(unraw(&inner.ident.to_string()));
-            expand(&inner.tree, leading_colon, prefix, out);
-            prefix.pop();
-        }
-        UseTree::Name(name) => {
-            let text = unraw(&name.ident.to_string());
-            let at = name.ident.span().start().line;
-            if text == "self" {
-                push(prefix.clone(), prefix.last().cloned(), at);
-            } else {
-                let mut segments = prefix.clone();
-                segments.push(text.clone());
-                push(segments, Some(text), at);
-            }
-        }
-        UseTree::Rename(rename) => {
-            let text = unraw(&rename.ident.to_string());
-            let alias = unraw(&rename.rename.to_string());
-            let at = rename.ident.span().start().line;
-            let mut segments = prefix.clone();
-            if text != "self" {
-                segments.push(text);
-            }
-            push(segments, Some(alias), at);
-        }
-        UseTree::Glob(glob) => push(prefix.clone(), None, glob.star_token.spans[0].start().line),
-        UseTree::Group(group) => {
-            for item in &group.items {
-                expand(item, leading_colon, prefix, out);
-            }
-        }
     }
 }
 

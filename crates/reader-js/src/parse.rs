@@ -6,13 +6,12 @@
 use serde::{Deserialize, Serialize};
 use tree_sitter::{Language, Node, Parser, Tree};
 
-use crate::doc::{FileDoc, Item, file_doc};
+use crate::doc::{FileDoc, file_doc, items};
+use crate::env::{self, Variable};
+use crate::handlers::{Handler, handlers};
 
 /// The most imports of one file that count (19a).
 pub(crate) const IMPORTS: usize = 10_000;
-
-/// The most nodes at the top of a file that the description looks at.
-const TOP_ITEMS: usize = 64;
 
 /// The kinds of a node of a type: an `import()` inside one is a type, not
 /// an import (19c).
@@ -49,6 +48,15 @@ pub(crate) struct JsFile {
     /// True when the file has more imports than `IMPORTS`.
     pub over: bool,
     pub doc: Option<FileDoc>,
+    /// The environment variables that the file reads with a fixed name
+    /// (21a), in the order of the file.
+    pub variables: Vec<Variable>,
+    /// The first line of a read of a variable whose name is not a fixed
+    /// text.
+    pub env_dynamic: Option<u32>,
+    /// The handlers of its `export default`, for the `main` of a Worker
+    /// (21c).
+    pub handlers: Vec<Handler>,
 }
 
 /// The three parsers of the reader; one for each run.
@@ -116,7 +124,7 @@ impl JsParser {
 }
 
 /// The line (from 1) of a node.
-fn line_of(node: Node<'_>) -> u32 {
+pub(crate) fn line_of(node: Node<'_>) -> u32 {
     u32::try_from(node.start_position().row).map_or(u32::MAX, |row| row.saturating_add(1))
 }
 
@@ -142,6 +150,7 @@ fn facts_of(tree: &Tree, source: &str) -> JsFile {
         }
     } else {
         walk(tree, source, &mut file);
+        file.handlers = handlers(&top, source);
     }
     file.doc = file_doc(&items(&top, source), error);
     file
@@ -204,6 +213,7 @@ fn walk(tree: &Tree, source: &str, file: &mut JsFile) {
             }
             _ => {}
         }
+        env::node(node, source, file);
         if cursor.goto_first_child() {
             continue;
         }
@@ -282,13 +292,13 @@ fn in_a_type(node: Node<'_>) -> bool {
 }
 
 /// The text of a node.
-fn text<'a>(node: Node<'_>, source: &'a str) -> &'a str {
+pub(crate) fn text<'a>(node: Node<'_>, source: &'a str) -> &'a str {
     source.get(node.byte_range()).unwrap_or_default()
 }
 
 /// The value of a string, or of a template with no `${}`; `None` for each
 /// other argument.
-fn fixed_text(node: Node<'_>, source: &str) -> Option<String> {
+pub(crate) fn fixed_text(node: Node<'_>, source: &str) -> Option<String> {
     if !matches!(node.kind(), "string" | "template_string") {
         return None;
     }
@@ -302,38 +312,6 @@ fn fixed_text(node: Node<'_>, source: &str) -> Option<String> {
         }
     }
     Some(value)
-}
-
-/// The nodes at the top of the file, for the description.
-fn items<'a>(top: &[Node<'_>], source: &'a str) -> Vec<Item<'a>> {
-    let mut items = Vec::new();
-    let mut code = false;
-    for node in top.iter().take(TOP_ITEMS) {
-        let item = match node.kind() {
-            "comment" => Item::Comment {
-                text: text(*node, source),
-                first_line: line_of(*node),
-                last_line: u32::try_from(node.end_position().row)
-                    .map_or(u32::MAX, |row| row.saturating_add(1)),
-                end: node.end_byte(),
-            },
-            "hash_bang_line" => Item::Skipped,
-            "expression_statement"
-                if !code && node.named_child(0).is_some_and(|c| c.kind() == "string") =>
-            {
-                Item::Skipped
-            }
-            "import_statement" => Item::Import {
-                line: line_of(*node),
-            },
-            _ => Item::Other {
-                line: line_of(*node),
-            },
-        };
-        code |= matches!(item, Item::Import { .. } | Item::Other { .. });
-        items.push(item);
-    }
-    items
 }
 
 #[cfg(test)]

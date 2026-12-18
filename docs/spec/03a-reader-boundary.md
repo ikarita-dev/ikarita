@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -118,7 +118,9 @@ Tree           { root: AbsoluteFolder, files: [Path] }
 PartKind       { value: string, role: Role, form: Form, word: string }
 Facts          { parts: [PartFact], uses: [UsesFact],
                  notOwned: [Path], notLookedFor: [NotLookedFor],
-                 served: [ServedFact] }
+                 served: [ServedFact],
+                 packages: [PackageFact], variables: [VariableFact],  // 0.1.0-alpha.7 (21a)
+                 runs: [RunsFact] }                                   // 0.1.0-alpha.7 (21c)
 ServedFact     { fromPath: Path, toPath: Path, place: Place, name: string }  // served-folder (19d)
 PartFact       { name, kind, role, form, word, label, parent: StableName | null, outputs: [string],
                  docComment: Text | null, manifestDescription: Text | null,
@@ -216,7 +218,7 @@ skips (see "Skipped folders"):
 | `rust` | `Cargo.toml` |
 | `go` | `go.mod` |
 | `wrangler` | `wrangler.toml`, `wrangler.json` or `wrangler.jsonc` |
-| `js` | `package.json`, `index.html`, or a code file or a component file of [19a](/spec/19a-js-reader.md) |
+| `js` | `package.json`, `index.html`, or a code file or a component file of [19a](/spec/19a-js-reader.md); from `0.1.0-alpha.7` also `vercel.json` ([21c](/spec/21c-jobs.md)) |
 
 The core calls `read` only on a reader that recognises files. So a
 repository with no Go code needs no `go` command (D59). When no reader

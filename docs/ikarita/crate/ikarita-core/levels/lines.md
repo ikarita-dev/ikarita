@@ -28,9 +28,10 @@ None.
 
 ## Uses
 
-- [module `ikarita-core::levels::index`](~69ndex.md) · approximate · `use` line · [`crates/core/src/levels/lines.rs:12`](../../../../../crates/core/src/levels/lines.rs#L12)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/levels/lines.rs:11`](../../../../../crates/core/src/levels/lines.rs#L11)
+- [module `ikarita-core::levels::index`](~69ndex.md) · approximate · `use` line · [`crates/core/src/levels/lines.rs:14`](../../../../../crates/core/src/levels/lines.rs#L14)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
@@ -40,10 +41,13 @@ Indirect: 2 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__levels___T69ndex["module index"]
   crate__ikarita_core__levels__lines["module lines"]:::this
   crate__ikarita_core__levels__one_Umap["module one_map"]
+  crate__ikarita_core__levels__lines -.-> crate__ikarita_model
   crate__ikarita_core__levels__lines -.-> crate__ikarita_core__levels___T69ndex
   crate__ikarita_core__levels__one_Umap -.-> crate__ikarita_core__levels__lines
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

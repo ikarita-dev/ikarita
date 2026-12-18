@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the parts"
 description: "Specifies the tree of parts, the roles, the kinds, the labels, the outputs, the tags, the link to the code, the span of a module written inside a file, the facts of a data store, and the rules of sameness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
 ---
 
 This file is the first of five files on the model of ikarita v0. It
@@ -69,7 +69,12 @@ language, and the list is closed.
   the form and the word of a part. They have no rule for one kind (D204,
   D214). The one exception is the grammar of the stable names of v0
   ([The stable names](/spec/02d-stable-names.md)).
-- No reader gives the roles `outside` and `job` yet.
+- From `0.1.0-alpha.7`, the catalog join of the core gives the outside
+  services and the databases outside Cloudflare
+  ([21a](/spec/21a-services-databases.md)), and the Wrangler and
+  JavaScript readers give the jobs ([21c](/spec/21c-jobs.md)). Their kinds
+  (`service`, `database`, `cron-trigger`, `queue-consumer`, `vercel-cron`)
+  and their facts are in those files.
 
 # Kinds
 
@@ -110,7 +115,7 @@ These things are never parts (D35):
 | An example, a benchmark, a build script (`build.rs`) | Nothing |
 | An environment of a Wrangler configuration | A fact of each data store that it declares |
 | An entry point or a page | An item in a list of the part that owns it (D33) |
-| An external service, a database outside Cloudflare | Nothing in v0 (D33); the map says so |
+| An external service, a database outside Cloudflare | Nothing in v0 (D33); the map says so. From `0.1.0-alpha.7`, a part when a package of the catalog names it ([21a](/spec/21a-services-databases.md), D273) |
 
 A module written inside a file (`mod x { … }`) is a part, the same as a
 module in its own file (D118). A module that is only for tests is not a

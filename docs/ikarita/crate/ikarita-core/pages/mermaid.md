@@ -28,7 +28,7 @@ None.
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line · [`crates/core/src/pages/mermaid.rs:10`](../../../../../crates/core/src/pages/mermaid.rs#L10)
 - [module `ikarita-core::pages::words`](words.md) · approximate · `use` line · [`crates/core/src/pages/mermaid.rs:9`](../../../../../crates/core/src/pages/mermaid.rs#L9)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 

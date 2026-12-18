@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T23:22:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:55:10+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -32,13 +32,14 @@ LevelPicture {
 }
 Box  { part: StableName, band: Band, removed: bool }
 Line { from: StableName, to: StableName, removed: bool }   // "from uses to"
-Band = "code" | "store" | "uses-level" | "used-by-level"
+Band = "code" | "store" | "job" | "uses-level" | "used-by-level"
 ```
 
 | Band | Meaning |
 | --- | --- |
 | `code` | a code part of the level |
-| `store` | a part of the level that is not code: data, an outside service or a job (D204) |
+| `store` | a part of the level that is not code: data, an outside service or a job (D204); from `0.1.0-alpha.7` data or an outside service |
+| `job` | from `0.1.0-alpha.7`, a job of the level (21d, D284) |
 | `uses-level` | a related outside part that uses a part of the level |
 | `used-by-level` | a related outside part that a part of the level uses |
 
@@ -162,7 +163,7 @@ part has rank 0.
    now (the outside boxes count, the box of the open part does not) has
    wider rows. Its **most boxes of a row** is the number n from 6 up that
    makes the larger of 2 × width and 3 × height smallest; the first such n
-   counts. Width = 238 × n. Height = 150 × the rows of the groups 3 to 5
+   counts. Width = 238 × n. Height = 150 × the rows of the groups 2b to 5b
    + 108 × the rows of the groups 1 and 6, with the middle groups and the
    rows that n gives. So the picture fills a window of 3 to 2. Reason: a
    folder of a website can have 80 to 150 files in many thin ranks, and
@@ -170,6 +171,12 @@ part has rank 0.
    D244). In the change view, the rows of that view only are as wide as
    the widest row of now, and at least 6.
 4. Remove the empty rows.
+
+From `0.1.0-alpha.7` a job has the band `job`: the group 2b, after the
+box of the open part and before the code parts of rank top; and group 5
+holds the boxes with the role `data`, then a new group 5b the boxes with
+the role `outside` ([21d](/spec/21d-services-view.md), D284). A picture
+with no job and no outside service keeps its rows.
 
 So a part is above the parts that it uses, the data stores are in the last
 row of the level, and the related outside parts are above and below the

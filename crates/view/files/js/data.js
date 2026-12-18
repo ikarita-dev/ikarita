@@ -2,8 +2,8 @@
 // snapshot in its block, and the page of an error when it cannot be read.
 
 // The versions of the documents that this view knows (14a).
-const SNAPSHOT_VERSION = 4;
-const MAP_FORMAT = 2;
+const SNAPSHOT_VERSION = 5;
+const MAP_FORMAT = 3;
 
 // True when the view knows the values `snapshot` and `now.format` of a
 // snapshot (14a, "The encoding"; 14e, step 5).
@@ -24,9 +24,7 @@ function readData() {
   }
 }
 
-// The page of an error (12a): the three areas stay; the bar keeps the
-// name and the switch of the ground; the aside stays, empty; the message
-// fills the stage.
+// The page of an error (12a): the message fills the stage.
 function showError(message) {
   document.getElementById('main').classList.remove('no-aside');
   document.getElementById('aside').hidden = false;

@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "parts": [
     {
       "name": "js-app:.",
@@ -324,15 +324,19 @@
       "place": null
     },
     {
-      "text": "external services and databases outside Cloudflare",
-      "place": null
-    },
-    {
       "text": "files too large or too deeply nested to read",
       "place": {
         "path": "src/latin.js",
         "line": null
       }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address",
+      "place": null
     },
     {
       "text": "tests, examples, benchmarks and build scripts",

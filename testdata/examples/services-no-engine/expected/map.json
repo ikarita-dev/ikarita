@@ -1,0 +1,256 @@
+{
+  "format": 3,
+  "parts": [
+    {
+      "name": "crate:both",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "both",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "A crate with sqlx and two database features.",
+        "docComment": {
+          "text": "A crate with sqlx and two database features.",
+          "place": {
+            "path": "crates/both/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "A crate with sqlx and two database features.",
+          "place": {
+            "path": "crates/both/Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [
+        "sqlx"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/both/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/both/Cargo.toml",
+        "crates/both/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:plain",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "plain",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "A crate with sqlx and no database feature.",
+        "docComment": {
+          "text": "A crate with sqlx and no database feature.",
+          "place": {
+            "path": "crates/plain/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "A crate with sqlx and no database feature.",
+          "place": {
+            "path": "crates/plain/Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [
+        "sqlx"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/plain/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/plain/Cargo.toml",
+        "crates/plain/src/lib.rs"
+      ]
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sqlx ^0.8 (feature postgres) in crates/both/Cargo.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/both/Cargo.toml",
+        "line": 8
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:sqlite",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "SQLite database",
+      "label": "SQLite",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sqlx ^0.8 (feature sqlite) in crates/both/Cargo.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/both/Cargo.toml",
+        "line": 8
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:both",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/both/Cargo.toml",
+            "line": 8
+          },
+          "name": "sqlx"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/both/src/lib.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "crate:both",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/both/Cargo.toml",
+            "line": 8
+          },
+          "name": "sqlx"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/both/src/lib.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "database packages that do not name their engine",
+      "place": {
+        "path": "crates/plain/Cargo.toml",
+        "line": 8
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

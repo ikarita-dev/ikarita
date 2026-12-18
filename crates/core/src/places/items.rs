@@ -27,6 +27,8 @@ pub(super) struct Item {
     pub path: bool,
     /// The rank of a code part of now; 0 for each other box.
     pub rank: usize,
+    /// A part with the role `outside` (21d).
+    pub outside: bool,
     pub width: f64,
     pub height: f64,
 }
@@ -84,6 +86,7 @@ impl Level {
                     open: false,
                     path: false,
                     rank: 0,
+                    outside: item.outside,
                     width,
                     height,
                 }
@@ -137,6 +140,7 @@ impl Level {
                 open: true,
                 path: false,
                 rank: 0,
+                outside: false,
                 width,
                 height,
             });
@@ -167,6 +171,7 @@ impl Level {
                     open: false,
                     path: true,
                     rank: 0,
+                    outside: false,
                     width,
                     height: PATH_HEIGHT,
                 });

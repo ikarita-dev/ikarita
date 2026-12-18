@@ -35,6 +35,7 @@ fn a_crate(package: &str, targets: Vec<CrateTarget>, normal: &[&str], paths: &[&
                 folder: (*name).to_owned(),
             })
             .collect(),
+        catalog: Vec::new(),
     }
 }
 
@@ -55,7 +56,7 @@ fn facts_of(crates: &[Crate], texts: &[(&str, &str)]) -> (Vec<String>, Vec<NotLo
             add_crate(item, &key, &files, &mut sources, &mut facts).expect("valid names")
         })
         .collect();
-    let (uses, entries) = code_facts(crates, &codes, &facts.parts);
+    let (uses, entries, _) = code_facts(crates, &codes, &facts.parts);
     let shown = uses
         .iter()
         .map(|fact| {

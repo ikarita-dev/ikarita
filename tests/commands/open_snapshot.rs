@@ -76,7 +76,7 @@ fn the_snapshot_follows_14a() {
             "codeLinks"
         ]
     );
-    assert_eq!(snapshot["snapshot"], 4);
+    assert_eq!(snapshot["snapshot"], 5);
     assert_eq!(snapshot["start"], "open=crate:shop-api");
     assert_eq!(snapshot["uncommitted"], true);
     // 12e, step 5: only the changed file that the map names; the new file

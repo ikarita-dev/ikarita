@@ -5,6 +5,7 @@
 use tree_sitter::{Node, Parser, Tree};
 
 use crate::doc::{Comment, FileDoc, file_doc};
+use crate::env::GoVariable;
 use crate::literal::string_value;
 
 /// What the reader takes from a Go file that parses.
@@ -16,6 +17,8 @@ pub(crate) struct GoFile {
     pub imports: Vec<Import>,
     /// The doc comment of the file.
     pub doc: Option<FileDoc>,
+    /// The reads of environment variables (21a).
+    pub variables: Vec<GoVariable>,
 }
 
 /// One `import_spec`: the value of its path (`None` when the literal has
@@ -118,6 +121,7 @@ fn facts_of(tree: &Tree, source: &str) -> Option<GoFile> {
         package,
         imports,
         doc: file_doc(&comments, line_of(clause.start_position().row)),
+        variables: crate::env::variables(tree, source),
     })
 }
 

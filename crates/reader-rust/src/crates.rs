@@ -4,10 +4,10 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::{CrateKey, NotLookedFor, Output, Place};
+use ikarita_model::{CrateKey, Ecosystem, NotLookedFor, Output, Place};
 
 use crate::resolve::parent;
-use crate::workspaces::{Package, Paths, Workspace};
+use crate::workspaces::{Dependency, Package, Paths, Workspace};
 
 /// The kinds of a library target (04a).
 const LIBRARY_KINDS: [&str; 6] = ["lib", "rlib", "dylib", "cdylib", "staticlib", "proc-macro"];
@@ -55,6 +55,22 @@ pub(crate) struct Crate {
     /// Its normal dependencies with a path inside the tree, in the order
     /// of `cargo` (04c).
     pub path_dependencies: Vec<PathDependency>,
+    /// Its normal dependencies that the catalog names (21a).
+    pub catalog: Vec<CatalogDependency>,
+}
+
+/// A normal dependency that the catalog of known packages names (21a).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct CatalogDependency {
+    pub package: String,
+    /// The key in `Cargo.toml`: the rename, or the package name.
+    pub key: String,
+    /// The name of the library in the code (21a, "The extern name").
+    pub extern_name: String,
+    /// The features that the manifest writes, in byte order.
+    pub features: Vec<String>,
+    /// The version requirement, or `None` when the manifest gives none.
+    pub version: Option<String>,
 }
 
 /// A normal dependency with a `path` (04c).
@@ -188,6 +204,7 @@ fn crate_of(
             })
         })
         .collect();
+    let catalog = catalog_dependencies(&package.dependencies);
     let made = Crate {
         package: package.name.clone(),
         folder: parent(&manifest),
@@ -198,8 +215,41 @@ fn crate_of(
         other_files,
         normal,
         path_dependencies,
+        catalog,
     };
     (Some(made), skipped)
+}
+
+/// The normal dependencies that the catalog names, with their extern
+/// names (21a): the rename; else the `lib` of the catalog; else the
+/// package name with each `-` changed to `_`.
+pub(crate) fn catalog_dependencies(dependencies: &[Dependency]) -> Vec<CatalogDependency> {
+    dependencies
+        .iter()
+        .filter(|dependency| dependency.kind.is_none())
+        .filter(|dependency| ikarita_model::catalog().names(Ecosystem::Crates, &dependency.name))
+        .map(|dependency| {
+            let mut features = dependency.features.clone();
+            features.sort();
+            features.dedup();
+            let extern_name = dependency.rename.clone().unwrap_or_else(|| {
+                ikarita_model::catalog()
+                    .lib(&dependency.name)
+                    .map_or_else(|| dependency.name.replace('-', "_"), str::to_owned)
+            });
+            CatalogDependency {
+                package: dependency.name.clone(),
+                key: dependency
+                    .rename
+                    .clone()
+                    .unwrap_or_else(|| dependency.name.clone()),
+                extern_name: extern_name.replace('-', "_"),
+                features,
+                version: (!dependency.req.is_empty() && dependency.req != "*")
+                    .then(|| dependency.req.clone()),
+            }
+        })
+        .collect()
 }
 
 impl Crate {

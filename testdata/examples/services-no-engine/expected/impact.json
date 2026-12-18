@@ -1,0 +1,69 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:both",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:both",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:both",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:plain",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "crate:both",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:both",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "crate:both",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:both",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

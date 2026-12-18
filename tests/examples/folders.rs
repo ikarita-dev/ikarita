@@ -163,9 +163,16 @@ fn the_first_pictures_of_the_examples_of_20a() {
     assert_eq!(boxes.len(), 7);
     assert_eq!(lines.len(), 5);
     assert!(lines.iter().all(|line| line.starts_with("dir:crates -> ")));
+    // `rusqlite` gives a SQLite database (21a).
     let (boxes, lines) = first_picture(&maps["rust-workspace"]);
-    assert_eq!(boxes, ["crate:shop-util", "dir:crates"]);
-    assert_eq!(lines, ["dir:crates -> crate:shop-util"]);
+    assert_eq!(boxes, ["crate:shop-util", "database:sqlite", "dir:crates"]);
+    assert_eq!(
+        lines,
+        [
+            "dir:crates -> crate:shop-util",
+            "dir:crates -> database:sqlite"
+        ]
+    );
     let (boxes, lines) = first_picture(&maps["mixed-binding-join"]);
     assert_eq!(boxes.len(), 4);
     assert_eq!(lines.len(), 5);

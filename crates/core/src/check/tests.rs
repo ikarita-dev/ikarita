@@ -58,6 +58,7 @@ fn valid() -> Vec<ReaderFacts> {
             place: Some(Place::file("src/a.rs")),
         }],
         served: Vec::new(),
+        ..Facts::default()
     };
     let go = Facts {
         parts: vec![part("go-module:.", &GO_MODULE, "go.mod"), package],
@@ -88,6 +89,7 @@ fn uses(from: &str, target: UsesTarget, fact: FactKind) -> UsesFact {
         from: name(from),
         target,
         fact,
+        name: None,
         place: Place::line("src/a.rs", 1),
     }
 }
@@ -102,7 +104,7 @@ fn binding(text: &str) -> UsesTarget {
 
 /// Changes the valid facts of one reader, and gives the message of the
 /// internal error that the check finds.
-fn defect(reader: usize, change: impl FnOnce(&mut Facts)) -> String {
+pub(super) fn defect(reader: usize, change: impl FnOnce(&mut Facts)) -> String {
     let mut all = valid();
     change(&mut all[reader].facts);
     match check_facts(&tree(FILES), &all) {
@@ -111,9 +113,9 @@ fn defect(reader: usize, change: impl FnOnce(&mut Facts)) -> String {
     }
 }
 
-const RUST: usize = 0;
+pub(super) const RUST: usize = 0;
 const GO: usize = 1;
-const WRANGLER: usize = 2;
+pub(super) const WRANGLER: usize = 2;
 
 #[test]
 fn valid_facts_pass() {

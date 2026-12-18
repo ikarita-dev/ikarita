@@ -20,8 +20,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - calls over the network
 - calls through a trait
+- database packages that do not name their engine
+  - [`crates/shop-api/Cargo.toml:11`](../../crates/shop-api/Cargo.toml#L11)
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
+- outside services and databases that no package of the catalog names
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - which Rust code a cfg condition or a feature turns off
@@ -34,7 +37,7 @@ The description of a part is its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 5 parts and 3 relations.
+The top of the repository has 6 parts and 4 relations.
 
 ```mermaid
 flowchart TB
@@ -43,16 +46,18 @@ flowchart TB
   crate__shop_legacy("crate shop-legacy · library")
   crate__shop_store("crate shop-store · library")
   crate__shop_util("crate shop-util · library")
+  data_store__database_sqlite[("SQLite database SQLite")]
   crate__shop_api --> crate__shop_core
   crate__shop_api --> crate__shop_store
   crate__shop_api --> crate__shop_util
+  crate__shop_api --> data_store__database_sqlite
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
 
 ### Row 1
 
-- [crate `shop-api`](crate/shop-api.md) · library · The public API of the shop. · uses 3, used by 0
+- [crate `shop-api`](crate/shop-api.md) · library · The public API of the shop. · uses 4, used by 0
 - [crate `shop-legacy`](crate/shop-legacy.md) · library · The old import of the shop, outside the workspace. · uses 0, used by 0
 
 ### Row 2
@@ -60,3 +65,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [crate `shop-core`](crate/shop-core.md) · library · The core types of the shop. · uses 0, used by 1
 - [crate `shop-store`](crate/shop-store.md) · library · Keeps the orders of the shop. · uses 0, used by 1
 - [crate `shop-util`](crate/shop-util.md) · library · Small helpers that the API needs. · uses 0, used by 1
+
+### Row 3
+
+- [SQLite database `SQLite`](data-store/database-sqlite.md) · SQLite database. · uses 0, used by 1

@@ -1,0 +1,8 @@
+{
+  "name": "orders",
+  "private": true,
+  "description": "The Worker that takes the orders and sends them to the queue.",
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -30,11 +30,11 @@ None.
 - [module `ikarita-core::pages::words`](words.md) · approximate · `use` line · [`crates/core/src/pages/levels.rs:12`](../../../../../crates/core/src/pages/levels.rs#L12)
 - [module `ikarita-core::places`](../places.md) · approximate · `use` line · [`crates/core/src/pages/levels.rs:15`](../../../../../crates/core/src/pages/levels.rs#L15)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::pages::part_page`](part_page.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:7`](../../../../../crates/core/src/pages/part_page.rs#L7)
+- [module `ikarita-core::pages::part_page`](part_page.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:8`](../../../../../crates/core/src/pages/part_page.rs#L8)
 - [module `ikarita-core::pages::readme`](readme.md) · approximate · `use` line · [`crates/core/src/pages/readme.rs:7`](../../../../../crates/core/src/pages/readme.rs#L7)
 
 Indirect: 1 more part, through the parts above.

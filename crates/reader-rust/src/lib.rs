@@ -17,6 +17,7 @@ mod lookup;
 mod manifest;
 mod merge;
 mod module_ids;
+mod packages;
 mod parts;
 mod patterns;
 mod resolve;
@@ -134,9 +135,16 @@ impl ikarita_model::Reader for RustReader {
             }
             let names: Vec<_> = codes.iter().map(|code| code.name.clone()).collect();
             facts.uses = dependency_facts(&found, &names, &read);
-            let (uses, entries) = code_facts(&found, &codes, &facts.parts);
+            let (uses, entries, extra) = code_facts(&found, &codes, &facts.parts);
             facts.uses.extend(uses);
             facts.not_looked_for.extend(entries);
+            let (declared, entries) = packages::declared(&found, &names, &read);
+            let (used, variables, more) = extra.finish(&found);
+            facts.packages = declared;
+            facts.packages.extend(used);
+            facts.variables = variables;
+            facts.not_looked_for.extend(entries);
+            facts.not_looked_for.extend(more);
             if let Some(message) = sources.failure() {
                 return Err(ReaderError::Internal {
                     message: message.to_owned(),
@@ -146,6 +154,8 @@ impl ikarita_model::Reader for RustReader {
         })??;
         facts.parts = parts.parts;
         facts.uses = parts.uses;
+        facts.packages = parts.packages;
+        facts.variables = parts.variables;
         facts.not_owned = parts.not_owned;
         facts.not_owned.extend(split.not_owned);
         facts.not_looked_for.extend(parts.not_looked_for);

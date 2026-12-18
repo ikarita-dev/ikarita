@@ -19,10 +19,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls over the network
 - calls through a trait
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
-- relations between a Worker and the queue that it consumes
+- jobs whose code is not on the map
   - [`workers/b/wrangler.toml:11`](../../workers/b/wrangler.toml#L11)
+- outside services and databases that no package of the catalog names
 - routes of worker::Router
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - which Rust code a cfg condition or a feature turns off
@@ -35,27 +36,33 @@ The description of a part is its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 4 parts and 3 relations.
+The top of the repository has 5 parts and 4 relations.
 
 ```mermaid
 flowchart TB
   crate__worker_a("crate worker-a · Worker")
   data_store__d1_db_a[("D1 database db-a")]
   data_store__d1_db_b[("D1 database db-b")]
+  job__queue_consumer_b>"queue consumer b"]
   data_store__queue_events[("queue events")]
   crate__worker_a --> data_store__d1_db_a
   crate__worker_a --> data_store__d1_db_b
   crate__worker_a --> data_store__queue_events
+  job__queue_consumer_b --> data_store__queue_events
 ```
 
-The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows. The jobs are in the first rows.
 
 ### Row 1
 
-- [crate `worker-a`](crate/worker-a.md) · Worker · The Worker A: it writes the events of each request into its database. · uses 3, used by 0
+- [queue consumer `b`](job/queue-consumer-b.md) · Queue consumer. · uses 1, used by 0
 
 ### Row 2
 
+- [crate `worker-a`](crate/worker-a.md) · Worker · The Worker A: it writes the events of each request into its database. · uses 3, used by 0
+
+### Row 3
+
 - [D1 database `db-a`](data-store/d1-db-a.md) · D1 database: binding `DB`, database name `db-a`. · uses 0, used by 1
 - [D1 database `db-b`](data-store/d1-db-b.md) · D1 database: binding `DB`, binding `MAIN_DB`, database name `db-b`. · uses 0, used by 1
-- [queue `events`](data-store/queue-events.md) · Queue: binding `EVENTS`, queue name `events`. · uses 0, used by 1
+- [queue `events`](data-store/queue-events.md) · Queue: binding `EVENTS`, queue name `events`. · uses 0, used by 2

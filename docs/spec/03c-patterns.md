@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the patterns"
 description: "Specifies what a pattern is, what it receives and gives back, when a reader runs it, the identifiers of the patterns of v0, and how a contributor adds a pattern."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-13T15:58:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:54:44+09:00" }
 ---
 
 This file specifies the boundary of a pattern: what a pattern receives,
@@ -75,6 +75,7 @@ the interface type, or `page`:
 | --- | --- | --- | --- |
 | `axum-route` | `rust` | `rest` | `axum` |
 | `worker-event` | `rust` | `worker` | `worker` |
+| `js-worker-handler` | `js` | `worker` | none (the `main` of a Wrangler file; from `0.1.0-alpha.7`, [21c](/spec/21c-jobs.md), D282) |
 | `rmcp-tool` | `rust` | `mcp` | `rmcp` |
 | `clap-command` | `rust` | `cli` | `clap` |
 | `tauri-command` | `rust` | `desktop` | `tauri` |

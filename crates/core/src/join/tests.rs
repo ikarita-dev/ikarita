@@ -36,6 +36,7 @@ fn dependency(from: &str, to: &str) -> UsesFact {
         from: name(from),
         target: UsesTarget::Part(name(to)),
         fact: FactKind::CargoDependency,
+        name: None,
         place: Place::line("Cargo.toml", 1),
     }
 }
@@ -49,6 +50,7 @@ fn binding(from: &str, kind: StoreKind, binding: &str, path: &str) -> UsesFact {
             name: binding.to_owned(),
         }),
         fact: FactKind::Binding,
+        name: None,
         place: Place::line(path, 3),
     }
 }

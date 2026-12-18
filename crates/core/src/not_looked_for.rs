@@ -5,17 +5,18 @@ use ikarita_model::NotLookedFor;
 
 use crate::run::ReaderFacts;
 
-/// The general entries of v0 (02b). No reader gives them; they are always
+/// The general entries (02b; 21a). No reader gives them; they are always
 /// present, also when a reader did not run. The guide of the site lists
 /// each one (D186), and a test checks it.
-pub const GENERAL: [&str; 8] = [
+pub const GENERAL: [&str; 9] = [
     "calls over the network",
     "calls through a trait",
     "SQL tables",
     "the difference between a read and a write",
     "UTCP entry points",
     "entry points of frameworks with no pattern",
-    "external services and databases outside Cloudflare",
+    "outside services and databases that no package of the catalog names",
+    "services that the code reaches by an address",
     "tests, examples, benchmarks and build scripts",
 ];
 
@@ -46,7 +47,11 @@ pub fn not_looked_for_texts() -> Vec<String> {
     GENERAL
         .iter()
         .copied()
-        .chain([crate::join::NO_DATA_STORE, crate::served::NO_WEBSITE])
+        .chain([
+            crate::join::NO_DATA_STORE,
+            crate::served::NO_WEBSITE,
+            crate::runs::NO_CODE,
+        ])
         .map(str::to_owned)
         .collect()
 }

@@ -35,6 +35,7 @@ Indirect: 1 more part, through the parts above.
 - [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:16`](../../../../crates/model/src/boundary.rs#L16)
 - [module `ikarita-model::check`](check.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/check.rs:10`](../../../../crates/model/src/check.rs#L10)
 - [module `ikarita-model::json`](json.md) · approximate · `use` line · [`crates/model/src/json.rs:17`](../../../../crates/model/src/json.rs#L17)
+- [module `ikarita-model::package`](package.md) · approximate · `use` line · [`crates/model/src/package.rs:6`](../../../../crates/model/src/package.rs#L6)
 - [module `ikarita-model::pattern`](pattern.md) · approximate · `use` line · [`crates/model/src/pattern.rs:7`](../../../../crates/model/src/pattern.rs#L7)
 - [module `ikarita-model::runner`](runner.md) · approximate · `use` line · [`crates/model/src/runner.rs:5`](../../../../crates/model/src/runner.rs#L5)
 
@@ -42,24 +43,4 @@ Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model__boundary["module boundary"]
-  crate__ikarita_model__check["module check"]
-  crate__ikarita_model__json["module json"]
-  crate__ikarita_model__kind["module kind"]
-  crate__ikarita_model__map["module map"]:::this
-  crate__ikarita_model__pattern["module pattern"]
-  crate__ikarita_model__runner["module runner"]
-  crate__ikarita_model__stable_Uname["module stable_name"]
-  crate__ikarita_model__values["module values"]
-  crate__ikarita_model__boundary -.-> crate__ikarita_model__map
-  crate__ikarita_model__check -.-> crate__ikarita_model__map
-  crate__ikarita_model__json -.-> crate__ikarita_model__map
-  crate__ikarita_model__map -.-> crate__ikarita_model__kind
-  crate__ikarita_model__map -.-> crate__ikarita_model__stable_Uname
-  crate__ikarita_model__map -.-> crate__ikarita_model__values
-  crate__ikarita_model__pattern -.-> crate__ikarita_model__map
-  crate__ikarita_model__runner -.-> crate__ikarita_model__map
-  classDef this stroke-width:3px
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

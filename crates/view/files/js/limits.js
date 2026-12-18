@@ -1,8 +1,7 @@
 // The limits of the map on the card (12e, "Not looked for here"; D186).
 
-// The folder that a code part holds ('' is the root), or null: the folder
-// of an app or of a part that is a folder (12d); `a/b` for the module
-// `a/b.rs` or `a/b/mod.rs`; none for a part written inside a file.
+// The folder that a code part holds ('' is the root), or null (12d):
+// `a/b` for the module `a/b.rs` or `a/b/mod.rs`.
 function heldFolder(part) {
   if (part.role === 'app' || isFolderPart(part)) return partFolder(part).join('/');
   return part.code.line === null ? part.code.path.replace(/(\/mod)?\.rs$/, '') : null;

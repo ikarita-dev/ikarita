@@ -56,6 +56,7 @@ fn picture(random: &mut Random) -> LevelPicture {
                 part: StableName::from_text(&format!("part:{at:03}")),
                 band,
                 removed: random.one_in(12),
+                outside: false,
             }
         })
         .collect();

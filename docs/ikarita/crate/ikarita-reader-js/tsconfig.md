@@ -31,14 +31,15 @@ None.
 - [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line · [`crates/reader-js/src/tsconfig.rs:13`](../../../../crates/reader-js/src/tsconfig.rs#L13)
 - [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/tsconfig.rs:14`](../../../../crates/reader-js/src/tsconfig.rs#L14)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-js::packages`](packages.md) · approximate · `use` line · [`crates/reader-js/src/packages.rs:21`](../../../../crates/reader-js/src/packages.rs#L21)
 - [module `ikarita-reader-js::resolve`](resolve.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:10`](../../../../crates/reader-js/src/resolve.rs#L10)
 - [module `ikarita-reader-js::run`](run.md) · approximate · `use` line · [`crates/reader-js/src/run.rs:17`](../../../../crates/reader-js/src/run.rs#L17)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Neighbours
 
@@ -47,11 +48,13 @@ flowchart TB
   crate__ikarita_jsonc("crate ikarita-jsonc · library"):::outside
   crate__ikarita_reader_js__exports["module exports"]
   crate__ikarita_reader_js__manifest["module manifest"]
+  crate__ikarita_reader_js__packages["module packages"]
   crate__ikarita_reader_js__paths["module paths"]
   crate__ikarita_reader_js__resolve["module resolve"]
   crate__ikarita_reader_js__run["module run"]
   crate__ikarita_reader_js__scan["module scan"]
   crate__ikarita_reader_js__tsconfig["module tsconfig"]:::this
+  crate__ikarita_reader_js__packages -.-> crate__ikarita_reader_js__tsconfig
   crate__ikarita_reader_js__resolve -.-> crate__ikarita_reader_js__tsconfig
   crate__ikarita_reader_js__run -.-> crate__ikarita_reader_js__tsconfig
   crate__ikarita_reader_js__tsconfig -.-> crate__ikarita_jsonc

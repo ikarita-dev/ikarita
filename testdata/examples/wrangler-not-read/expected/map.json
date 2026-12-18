@@ -1,6 +1,78 @@
 {
-  "format": 2,
+  "format": 3,
   "parts": [
+    {
+      "name": "cron-trigger:not-read",
+      "kind": "cron-trigger",
+      "role": "job",
+      "form": "plain",
+      "word": "cron trigger",
+      "label": "not-read",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "schedule",
+          "value": "0 3 * * *"
+        },
+        {
+          "name": "environment",
+          "value": "staging: 0 3 * * *"
+        },
+        {
+          "name": "worker",
+          "value": "not-read"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "queue-consumer:not-read",
+      "kind": "queue-consumer",
+      "role": "job",
+      "form": "plain",
+      "word": "queue consumer",
+      "label": "not-read",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "queue",
+          "value": "letters"
+        },
+        {
+          "name": "worker",
+          "value": "not-read"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 34
+      },
+      "span": null,
+      "files": []
+    },
     {
       "name": "queue:letters",
       "kind": "queue",
@@ -40,7 +112,23 @@
       "files": []
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "queue-consumer:not-read",
+      "to": "queue:letters",
+      "exact": true,
+      "found": [
+        {
+          "fact": "consumes",
+          "place": {
+            "path": "wrangler.toml",
+            "line": 34
+          },
+          "name": "letters"
+        }
+      ]
+    }
+  ],
   "notLookedFor": [
     {
       "text": "Analytics Engine datasets",
@@ -157,20 +245,6 @@
       "place": null
     },
     {
-      "text": "cron triggers",
-      "place": {
-        "path": "wrangler.toml",
-        "line": 5
-      }
-    },
-    {
-      "text": "cron triggers",
-      "place": {
-        "path": "wrangler.toml",
-        "line": 39
-      }
-    },
-    {
       "text": "dead-letter queues",
       "place": {
         "path": "wrangler.toml",
@@ -182,8 +256,18 @@
       "place": null
     },
     {
-      "text": "external services and databases outside Cloudflare",
-      "place": null
+      "text": "jobs whose code is not on the map",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 5
+      }
+    },
+    {
+      "text": "jobs whose code is not on the map",
+      "place": {
+        "path": "wrangler.toml",
+        "line": 34
+      }
     },
     {
       "text": "migrations of Durable Objects",
@@ -396,11 +480,8 @@
       }
     },
     {
-      "text": "relations between a Worker and the queue that it consumes",
-      "place": {
-        "path": "wrangler.toml",
-        "line": 34
-      }
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
     },
     {
       "text": "service bindings between Workers",
@@ -415,6 +496,10 @@
         "path": "wrangler.toml",
         "line": 38
       }
+    },
+    {
+      "text": "services that the code reaches by an address",
+      "place": null
     },
     {
       "text": "tests, examples, benchmarks and build scripts",

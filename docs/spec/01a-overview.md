@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -225,6 +225,10 @@ one of them.
 | [19e](/spec/19e-js-examples.md) | TypeScript and JavaScript reader | The example repositories |
 | [20a](/spec/20a-folder-map.md) | The folder map (`0.1.0-alpha.6`) | Which folders are boxes, their pictures, lines, marks, names and positions; the data |
 | [20b](/spec/20b-folder-pictures.md) | The folder map | The path row, the head, the lines and their tests, the folder box, its card, the tree, the legend |
+| [21a](/spec/21a-services-databases.md) | Services, databases and jobs (`0.1.0-alpha.7`) | The package and variable facts of the readers, the catalog join, the service and database parts |
+| [21b](/spec/21b-catalog.md) | Services, databases and jobs | The catalog of known packages: file, format, match, review, first rows |
+| [21c](/spec/21c-jobs.md) | Services, databases and jobs | The jobs of Wrangler and `vercel.json`, and the part that runs a job |
+| [21d](/spec/21d-services-view.md) | Services, databases and jobs | The card, the pictures, the committed pages, the data versions, the size, the speed, what waits |
 
 # Decisions covered
 

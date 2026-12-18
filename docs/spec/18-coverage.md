@@ -4,7 +4,7 @@ title: "ikarita v0 spec — coverage of the decisions"
 description: "Gives, for each decision D1 to D160, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:46:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
 ---
 
 This file is the last file of the spec of v0 (D105); the files `19a` to
@@ -231,6 +231,24 @@ reviewer see that no decision is missing.
 | D247 | What ikarita needs for each language | [14e](/spec/14e-shared-page.md): The pages of the service |
 | D248 | The release profile: `strip`, no link-time optimization | [16b](/spec/16b-tests-release.md): The release |
 | D249 | No double word in the committed map | [09b](/spec/09b-committed-map-pictures.md): No double word |
+| D272 | Code facts only; names of variables, never values | [21a](/spec/21a-services-databases.md): The rules that hold for each fact |
+| D273 | A reviewed catalog; no guess | [21b](/spec/21b-catalog.md): The review of a row |
+| D274 | The catalog: two text files in `ikarita-model` | [21b](/spec/21b-catalog.md): Where it lives; The format |
+| D275 | The match of a package | [21b](/spec/21b-catalog.md): The match |
+| D276 | One database box for each engine | [21a](/spec/21a-services-databases.md): The parts |
+| D277 | One service box for each service | [21a](/spec/21a-services-databases.md): The parts |
+| D278 | The catalog join | [21a](/spec/21a-services-databases.md): The catalog join |
+| D279 | The variables of a service | [21a](/spec/21a-services-databases.md): VariableFact |
+| D280 | A job only from a declared schedule | [21c](/spec/21c-jobs.md): What is a job |
+| D281 | The job parts and the part that runs a job | [21c](/spec/21c-jobs.md): The parts; The relations of a job |
+| D282 | The handlers of a JavaScript Worker | [21c](/spec/21c-jobs.md): The handlers of a JavaScript Worker |
+| D283 | The card proves only; Not known from the code | [21d](/spec/21d-services-view.md): The card |
+| D284 | The places and the pages of the new parts | [21d](/spec/21d-services-view.md): The pictures; The committed map |
+| D285 | The committed map changes; format 3, snapshot 5 | [21d](/spec/21d-services-view.md): The committed map; The data |
+| D286 | The style and the script at 180 KB | [21d](/spec/21d-services-view.md): The size of the style and the script |
+| D287 | The owner's wish and the description comments | [21d](/spec/21d-services-view.md): What the owner asked for |
+| D288 | What waits for 0.1.0-alpha.8 | [21d](/spec/21d-services-view.md): What waits for `0.1.0-alpha.8` |
+| D289 | The speed of the readers | [21d](/spec/21d-services-view.md): The speed |
 
 # Decisions covered
 

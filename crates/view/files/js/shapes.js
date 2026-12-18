@@ -1,7 +1,5 @@
-// The shape of each role (12b, "The shape of each role"; D204): a path in
-// the coordinates of the box, and the extra line of the shape. An app and
-// a part inside an app have a second form, with cut corners (D215). The
-// shape is a symbol of the role (D29, D98).
+// The shape of each role (12b; D29, D98, D204): a path and its extra
+// line. The second form has cut corners (D215).
 
 function roundedRectangle(w, h, r) {
   return `M${r} 0H${w - r}A${r} ${r} 0 0 1 ${w} ${r}V${h - r}A${r} ${r} 0 0 1 ${w - r} ${h}`
@@ -49,10 +47,8 @@ function partIcon(part) {
     paths.map((d, at) => svgElement('path', at ? { class: 'extra', d } : { d })));
 }
 
-// The sign and the name of the two roles that the word of a part does not
-// always make clear (D216): an arrow that leaves a square for an outside
-// service, a clock for a job; and the sign of a folder, whose word says it
-// (20b).
+// The sign and the name of an outside service and a job (D216), and the
+// sign of a folder (20b).
 const ROLE_SIGNS = {
   outside: ['outside service', ['M4.5 1.5H1V10H9.5V6.5', 'M6.5 1H10V4.5', 'M10 1L5 6']],
   job: ['job', ['M5.5 1A4.5 4.5 0 0 1 5.5 10A4.5 4.5 0 0 1 5.5 1Z', 'M5.5 3V5.5L7.5 7']],

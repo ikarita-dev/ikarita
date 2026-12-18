@@ -14,6 +14,7 @@ use std::path::PathBuf;
 
 use crate::kind::{Kind, PartKind};
 use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span, Text};
+use crate::package::{PackageFact, RunsFact, VariableFact};
 use crate::parse::ParseServer;
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
@@ -69,6 +70,12 @@ pub struct Facts {
     /// The folders that a Worker serves (19d): the core joins each one to
     /// the parts of their paths.
     pub served: Vec<ServedFact>,
+    /// The packages of the catalog that the parts declare or use (21a).
+    pub packages: Vec<PackageFact>,
+    /// The environment variables that the parts read (21a).
+    pub variables: Vec<VariableFact>,
+    /// The code that each job runs (21c).
+    pub runs: Vec<RunsFact>,
 }
 
 /// One fact `served-folder` (19d): a "uses" with two paths in place of
@@ -132,6 +139,9 @@ pub struct UsesFact {
     /// different reader (D78). Exactly one of the two, by construction.
     pub target: UsesTarget,
     pub fact: FactKind,
+    /// The name of the item of `found`: the queue of `consumes`, the
+    /// handler or the route of `runs` (21c); `None` for each other fact.
+    pub name: Option<String>,
     pub place: Place,
 }
 
@@ -225,6 +235,9 @@ impl Facts {
         sort_unique(&mut self.not_owned);
         sort_unique(&mut self.not_looked_for);
         sort_unique(&mut self.served);
+        sort_unique(&mut self.packages);
+        sort_unique(&mut self.variables);
+        sort_unique(&mut self.runs);
     }
 
     /// Checks that each stable name is unique (02d).
@@ -293,7 +306,7 @@ impl PartialOrd for SharedName {
 
 /// The order of `uses` (03a): by `from`, then the target, then `fact` in
 /// the order of its table in the spec, then the place (path, then line,
-/// null first).
+/// null first), then the name.
 impl Ord for UsesFact {
     fn cmp(&self, other: &Self) -> Ordering {
         self.from
@@ -301,6 +314,7 @@ impl Ord for UsesFact {
             .then_with(|| self.target.cmp(&other.target))
             .then_with(|| self.fact.cmp(&other.fact))
             .then_with(|| self.place.cmp(&other.place))
+            .then_with(|| self.name.cmp(&other.name))
     }
 }
 

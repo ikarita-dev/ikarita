@@ -4,7 +4,9 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use ikarita_model::{Folder, Page, PartFact, Place, ReaderError, StableName, Text};
+use ikarita_model::{
+    EntryPoint, Folder, Interface, Page, PartFact, Place, ReaderError, StableName, Text,
+};
 
 use crate::apps::{Apps, Owner};
 use crate::child::Read;
@@ -141,6 +143,7 @@ pub(crate) fn parts(
             part.parent = Some(parent_of(path));
             part.own_files = vec![(*path).to_owned()];
             part.doc_comment = doc_text(path, reads);
+            part.entry_points = handlers(repo, path, reads);
             parts.push(part);
         }
         let mut part = app_part(repo, app_name.clone(), &app.folder, &facts[at], kept, reads)?;
@@ -164,6 +167,27 @@ pub(crate) fn parts(
         parts.push(part);
     }
     Ok(parts)
+}
+
+/// The entry points of the handlers of a file that is the `main` of a
+/// Wrangler file (21c, the pattern `js-worker-handler`).
+fn handlers(repo: &Repo<'_>, path: &str, reads: &HashMap<String, Read>) -> Vec<EntryPoint> {
+    let main = repo
+        .workers
+        .iter()
+        .any(|w| w.mains.iter().any(|m| m == path));
+    let Some(Read::File { file, .. }) = reads.get(path).filter(|_| main) else {
+        return Vec::new();
+    };
+    file.handlers
+        .iter()
+        .map(|handler| EntryPoint {
+            interface: Interface::Worker,
+            label: handler.name.clone(),
+            pattern: "js-worker-handler".to_owned(),
+            place: Place::line(path, handler.line),
+        })
+        .collect()
 }
 
 fn internal(error: ikarita_model::NameError) -> ReaderError {

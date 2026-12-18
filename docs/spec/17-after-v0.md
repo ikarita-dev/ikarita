@@ -4,7 +4,7 @@ title: "ikarita v0 spec — after v0, and the doors that stay open"
 description: "Names each thing that comes after v0, so that a builder does not build it, and the door that the design of v0 keeps open for each; lists what is out of scope of ikarita and the rules that protect the doors."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
 ---
 
 This file names each thing that is after v0. A builder of v0 must not
@@ -63,9 +63,9 @@ A new kind does not change the format (D214), and is added by a reader
 | Interfaces as boxes | One box for each interface type of a part ("REST API", "MCP server", "CLI") | named as later during the design | v0 lists each entry point with its interface type (D33, D111). The boxes can be made from these lists with no new reader. |
 | Actors | A box in front of an interface ("Browser", "Agent", "Terminal") | named as later during the design | A fixed rule from the interface type, which v0 already has. |
 | Tables | The tables inside a data store, from `CREATE TABLE` in the migration files | D39, D45 | A data store can later contain parts. In v0 the migration files are only files of the part whose folder holds them. |
-| External services | A payment service, an email service | D33 | The map says `external services and databases outside Cloudflare` in "What the map did not look for" (D46). Such a part would come from a pattern, with a mark that it is not exact. |
+| External services (from known packages: built in `0.1.0-alpha.7`, [21a](/spec/21a-services-databases.md); by an address: `0.1.0-alpha.8`, D288) | A payment service, an email service | D33 | The map says `external services and databases outside Cloudflare` in "What the map did not look for" (D46). Such a part would come from a pattern, with a mark that it is not exact. |
 | Pages as parts | Templates, grouped | named as later during the design | v0 lists each page on the part that owns it, with its place (D33, D106). |
-| Databases outside Cloudflare | From database libraries, a migration folder, a Compose file | named as later during the design | The same entry of "What the map did not look for". The data stores of v0 come only from the Wrangler reader; a new reader can give more. |
+| Databases outside Cloudflare (from database libraries: built in `0.1.0-alpha.7`, [21a](/spec/21a-services-databases.md)) | From database libraries, a migration folder, a Compose file | named as later during the design | The same entry of "What the map did not look for". The data stores of v0 come only from the Wrangler reader; a new reader can give more. |
 | Deployment units | A Compose service, an environment, a cron trigger | D39 | The facts of a data store keep its environments (D35). |
 | Go packages as a tree | The Go packages of a Go module in a tree by their folders | named as later during the design | The stable name `go-package:<package folder>` holds the whole folder ([The stable names](/spec/02d-stable-names.md)). A tree changes `parent` and the files of the pages, never a stable name, so the change view still compares. |
 | The function level | Functions inside a module | D9 | Each kind has its own prefix in the grammar of stable names. A function can get a new kind below `module`, with a name after the module path. |

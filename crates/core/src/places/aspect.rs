@@ -74,12 +74,14 @@ mod tests {
                 part: StableName::from_text(&format!("crate:part-{at:02}")),
                 band: Band::Code,
                 removed: false,
+                outside: false,
             })
             .collect();
         boxes.extend(outside.iter().map(|name| PictureBox {
             part: StableName::from_text(name),
             band: Band::UsedByLevel,
             removed: true,
+            outside: false,
         }));
         LevelPicture {
             open: None,

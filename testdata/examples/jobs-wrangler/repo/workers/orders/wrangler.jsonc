@@ -1,0 +1,11 @@
+// The Worker of the orders: it sends each order to the queue and takes
+// the messages of the queue.
+{
+  "name": "orders",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "queues": {
+    "producers": [{ "binding": "ORDERS", "queue": "orders" }],
+    "consumers": [{ "queue": "orders" }],
+  },
+}

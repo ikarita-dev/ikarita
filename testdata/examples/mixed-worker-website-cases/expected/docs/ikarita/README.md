@@ -19,10 +19,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - calls over the network
 - calls through a trait
 - entry points of frameworks with no pattern
-- external services and databases outside Cloudflare
 - folders that a Worker serves and no website of the map holds
   - [`lost/wrangler.jsonc:3`](../../lost/wrangler.jsonc#L3)
+- outside services and databases that no package of the catalog names
 - routes of worker::Router
+- services that the code reaches by an address
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - which Rust code a cfg condition or a feature turns off

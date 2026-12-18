@@ -1,9 +1,8 @@
 // What lies over the picture (12a): the line of facts with the button
 // `Legend`.
 
-// The line of facts: the counts of now of the level, and the parts with no
-// description when there is one (D52). What the map did not look for is
-// on the card of a part and in the guide (D186).
+// The line of facts: the counts of the level, and the parts with no
+// description (D52).
 function showFacts(node, level, button, notRead) {
   const facts = level.data.facts;
   const items = [

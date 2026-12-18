@@ -29,6 +29,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-wrangler::fields`](fields.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/fields.rs:9`](../../../../crates/reader-wrangler/src/fields.rs#L9)
+- [module `ikarita-reader-wrangler::jobs`](jobs.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/jobs.rs:13`](../../../../crates/reader-wrangler/src/jobs.rs#L13)
 - [module `ikarita-reader-wrangler::parts`](parts.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/parts.rs:11`](../../../../crates/reader-wrangler/src/parts.rs#L11)
 - [module `ikarita-reader-wrangler::stores`](stores.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/stores.rs:9`](../../../../crates/reader-wrangler/src/stores.rs#L9)
 
@@ -39,10 +40,12 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_wrangler__entry["module entry"]:::this
   crate__ikarita_reader_wrangler__fields["module fields"]
+  crate__ikarita_reader_wrangler__jobs["module jobs"]
   crate__ikarita_reader_wrangler__parts["module parts"]
   crate__ikarita_reader_wrangler__stores["module stores"]
   crate__ikarita_reader_wrangler__entry -.-> crate__ikarita_model
   crate__ikarita_reader_wrangler__fields -.-> crate__ikarita_reader_wrangler__entry
+  crate__ikarita_reader_wrangler__jobs -.-> crate__ikarita_reader_wrangler__entry
   crate__ikarita_reader_wrangler__parts -.-> crate__ikarita_reader_wrangler__entry
   crate__ikarita_reader_wrangler__stores -.-> crate__ikarita_reader_wrangler__entry
   classDef this stroke-width:3px

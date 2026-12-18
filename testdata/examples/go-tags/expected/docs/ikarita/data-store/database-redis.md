@@ -1,0 +1,42 @@
+---
+type: Part
+title: "Redis database Redis"
+description: "Redis database."
+x-ikarita-format: "1"
+---
+
+[Map](../README.md) › Redis database `Redis`
+
+# Redis database `Redis`
+
+- Kind: Redis database
+- Code: [`store/store.go:11`](../../../store/store.go#L11)
+
+## What it does
+
+- Package: `github.com/redis/go-redis/v9 in go.mod`
+
+## Not known from the code
+
+- Where the data is kept in production, and whether these parts use one place or several.
+- What data it keeps.
+- What the app does when it is not available.
+- How important it is for the people who use the app.
+
+## Uses
+
+None.
+
+## Used by
+
+- [Go module `example.com/tagged`](../go-module/@root.md) · exact · 1 relation of a part inside · [`store/store.go:11`](../../../store/store.go#L11)
+
+## Neighbours
+
+```mermaid
+flowchart TB
+  data_store__database_redis[("Redis database Redis")]:::this
+  go_module___Aroot{{"Go module example.com/tagged"}}
+  go_module___Aroot --> data_store__database_redis
+  classDef this stroke-width:3px
+```

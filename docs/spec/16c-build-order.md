@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the build order"
 description: "Gives the order in which an agent builds ikarita v0, as steps that can become tickets: for each step the spec files that it implements, what it needs first, its acceptance criteria and the checks that a machine can run."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
 ---
 
 This file is the third of four files on the repository of ikarita. It
@@ -366,6 +366,22 @@ rules.
   example and of ikarita does not change; the size of the script.
 - **Expected files:** `places.json`, `change.json` and `impact.json` of
   each example change once (the folder pictures and the path row).
+
+## 25. Services, databases and jobs
+
+- **Release:** `0.1.0-alpha.7` (D213, D272 to D289).
+- **Spec files:** `21a` to `21d`, and the sections of `02a` to `02d`,
+  `03a`, `06a`, `08a`, `09a`, `12e`, `12g` and `14a` that name them.
+- **Needs:** 24.
+- **Acceptance:** the catalog; the package and variable facts of the
+  three language readers; the catalog join; the jobs; the card with
+  `Not known from the code`; the committed pages; format 3 and the
+  snapshot 5 ([ticket 25](/build/tickets/25-services-and-jobs.md)).
+- **Checks:** the tests of `21a` to `21c`; the size of the script (at
+  most 180 000 bytes); the speed of 1 000 JavaScript files.
+- **Expected files:** each `expected/map.json` changes once (format 3,
+  the general entries); the examples with Wrangler crons or consumers get
+  their jobs.
 
 # Decisions covered
 

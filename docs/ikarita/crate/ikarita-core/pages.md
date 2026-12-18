@@ -29,6 +29,9 @@ None.
 - [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:19`](../../../../crates/core/src/pages.rs#L19)
 - [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:20`](../../../../crates/core/src/pages.rs#L20)
 - [module `ikarita-core::places`](places.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/levels.rs:15`](../../../../crates/core/src/pages/levels.rs#L15)
+- [module `ikarita-core::services`](services.md) · approximate · 2 relations of parts inside · [`crates/core/src/pages/names.rs:211`](../../../../crates/core/src/pages/names.rs#L211)
+
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
@@ -36,26 +39,11 @@ None.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_core__hash["module hash"]
-  crate__ikarita_core__levels["module levels"]
-  crate__ikarita_core__neighbours["module neighbours"]
-  crate__ikarita_core__pages["module pages"]:::this
-  crate__ikarita_core__places["module places"]
-  crate__ikarita_core__pages -.-> crate__ikarita_model
-  crate__ikarita_core__pages -.-> crate__ikarita_core__hash
-  crate__ikarita_core__pages -.-> crate__ikarita_core__levels
-  crate__ikarita_core__pages -.-> crate__ikarita_core__neighbours
-  crate__ikarita_core__pages -.-> crate__ikarita_core__places
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 
-This part has 9 parts inside, 5 related parts outside and 31 relations.
+This part has 9 parts inside, 6 related parts outside and 33 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -64,8 +52,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-core::pages::index`](pages/~69ndex.md) · The index of one level for its pages: each line by its pair, the lines of each box, and the outside boxes. · uses 2, used by 0
-- [module `ikarita-core::pages::names`](pages/names.md) · The path of the page of each part (09a, "The file of each part", D150): the encoding `E` of a name, the encoding `F` of a folder, the path of each role, and the two rules of each segment. · uses 2, used by 0
-- [module `ikarita-core::pages::part_page`](pages/part_page.md) · The page of a part (09c, "The page of a part", D110, D113): the header, the path, the heading and the facts, what it does, the entry points and pages, Uses, Used by, Neighbours and Inside. · uses 6, used by 0
+- [module `ikarita-core::pages::names`](pages/names.md) · The path of the page of each part (09a, "The file of each part", D150): the encoding `E` of a name, the encoding `F` of a folder, the path of each role, and the two rules of each segment. · uses 3, used by 0
+- [module `ikarita-core::pages::part_page`](pages/part_page.md) · The page of a part (09c, "The page of a part", D110, D113): the header, the path, the heading and the facts, what it does, what is not known from the code, the entry points and pages, Uses, Used by, Neighbours and Inside. · uses 6, used by 0
 
 ### Row 2
 
@@ -80,4 +68,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 4
 
 - [module `ikarita-core::pages::text`](pages/text.md) · Text from the code in a page (09a, "A YAML string"; 09c, "Links", "Text from the code"): the code span, the YAML string, the summary on one line, the targets of the links and the quote of a doc comment. · uses 1, used by 4
-- [module `ikarita-core::pages::words`](pages/words.md) · The words of a page (09b, "The words of a page"), the name and the title of a part, and its summary (09a, "The description in the header"). · uses 2, used by 4
+- [module `ikarita-core::pages::words`](pages/words.md) · The words of a page (09b, "The words of a page"), the name and the title of a part, and its summary (09a, "The description in the header"). · uses 3, used by 4

@@ -54,6 +54,33 @@ pub(crate) fn served(path: &str, top: &Node) -> Result<Vec<ServedFact>, ReaderEr
     Ok(facts)
 }
 
+/// The `main` of each scope, from the root: the top level (`None`) first,
+/// then each environment as the file writes it, with the `main` of the
+/// top level when it has none (21c, "The relations of a job").
+///
+/// # Errors
+///
+/// `BrokenManifest` for a key of a scope with a value of the wrong type.
+pub(crate) fn mains(path: &str, top: &Node) -> Result<Vec<(Option<String>, String)>, ReaderError> {
+    let base = path.rsplit_once('/').map_or(".", |(folder, _)| folder);
+    let (top_main, _) = scope(path, top, "")?;
+    let mut mains = vec![(None, top_main.clone())];
+    if let Some(members) = top.member("env").and_then(|env| env.node.members()) {
+        for environment in members {
+            let prefix = format!("env.{}.", environment.key);
+            let (main, _) = scope(path, &environment.node, &prefix)?;
+            mains.push((
+                Some(environment.key.clone()),
+                main.or_else(|| top_main.clone()),
+            ));
+        }
+    }
+    Ok(mains
+        .into_iter()
+        .filter_map(|(scope, main)| Some((scope, join(base, &main?.0)?)))
+        .collect())
+}
+
 /// `main` and the served folder of one scope.
 fn scope(path: &str, table: &Node, prefix: &str) -> Result<(Found, Found), ReaderError> {
     let main = table

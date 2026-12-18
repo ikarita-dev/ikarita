@@ -19,10 +19,30 @@
         ]
       },
       {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "dir:crates",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:crates",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "dir:crates",
         "boxes": [
           {
             "part": "crate:shop-util",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:sqlite",
             "mark": "uses-direct"
           }
         ],
@@ -30,6 +50,11 @@
           {
             "from": "dir:crates",
             "to": "crate:shop-util",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:crates",
+            "to": "database:sqlite",
             "mark": "uses-direct"
           }
         ]
@@ -53,6 +78,10 @@
           {
             "part": "crate:shop-util",
             "mark": "uses-direct"
+          },
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -69,6 +98,11 @@
           {
             "from": "crate:shop-api",
             "to": "crate:shop-util",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "database:sqlite",
             "mark": "uses-direct"
           }
         ]
@@ -127,10 +161,30 @@
         ]
       },
       {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "crate:shop-api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-api",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "dir:crates",
         "boxes": [
           {
             "part": "crate:shop-util",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:sqlite",
             "mark": "uses-direct"
           }
         ],
@@ -138,6 +192,11 @@
           {
             "from": "crate:shop-api",
             "to": "crate:shop-util",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "database:sqlite",
             "mark": "uses-direct"
           }
         ]

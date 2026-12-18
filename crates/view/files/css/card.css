@@ -94,7 +94,9 @@
 .no-description { font-style: italic; color: var(--earth); }
 .age, .removed-since, .left-out { font-size: 12px; color: var(--quiet); }
 .age.earth { color: var(--earth); }
-.facts-list, .neighbours, .entry-list, .limit-list, .inside-list { margin: 0; padding: 0; list-style: none; }
+.facts-list, .neighbours, .entry-list, .limit-list, .inside-list, .not-known-list { margin: 0; padding: 0; list-style: none; }
+.not-known-list li { padding: 2px 0; font-size: 12.5px; color: var(--soft); }
+.not-known-list li::before { content: '– '; }
 .inside-list li { padding: 2px 0; }
 .limit { padding: 3px 0; font-size: 12px; color: var(--soft); }
 .fact { padding: 2px 0; overflow-wrap: anywhere; }
@@ -163,7 +165,7 @@
    content is 760 px wide or more. */
 .card-columns, .column-a, .column-b { display: contents; }
 .card-content { display: flex; flex-direction: column; }
-.about { order: 1; }
+.about, .not-known { order: 1; }
 .tags { order: 2; }
 .entries { order: 3; }
 .uses { order: 4; }

@@ -1,0 +1,1 @@
+{ "name": "c", "description": "An App with a driver of PostgreSQL.", "main": "src/index.ts", "dependencies": { "pg": "^8.12.0" } }

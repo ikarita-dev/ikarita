@@ -31,6 +31,11 @@ pub(crate) struct Repo<'a> {
     /// The HTML files whose text is a page and not a template (19a,
     /// "Step 3", rule 3).
     pub pages: HashSet<&'a str>,
+    /// The providers of each Prisma schema, by its path (21a).
+    pub prisma: BTreeMap<&'a str, Vec<String>>,
+    /// The crons of each `vercel.json`, by its path; `None` for a file
+    /// that cannot be read (21c).
+    pub vercel: BTreeMap<&'a str, Option<Vec<crate::vercel::Cron>>>,
 }
 
 impl<'a> Repo<'a> {
@@ -49,6 +54,8 @@ impl<'a> Repo<'a> {
             workers: Vec::new(),
             scripts: BTreeMap::new(),
             pages: HashSet::new(),
+            prisma: BTreeMap::new(),
+            vercel: BTreeMap::new(),
         };
         for path in files {
             for folder in upward(folder_of(path)) {
@@ -64,8 +71,19 @@ impl<'a> Repo<'a> {
                     let package = Package::read(path, &bytes(path)?);
                     repo.packages.insert(folder_of(path), package);
                 }
+                "vercel.json" => {
+                    repo.vercel
+                        .insert(path, crate::vercel::crons(&bytes(path)?));
+                }
                 "Cargo.toml" | "go.mod" => {
                     repo.manifests.insert(folder_of(path));
+                }
+                name if name.ends_with(".prisma") => {
+                    let bytes = bytes(path)?;
+                    if bytes.len() <= LIMIT {
+                        let text = String::from_utf8_lossy(&bytes);
+                        repo.prisma.insert(path, crate::prisma::providers(&text));
+                    }
                 }
                 _ if is_html(path) => {
                     let bytes = bytes(path)?;

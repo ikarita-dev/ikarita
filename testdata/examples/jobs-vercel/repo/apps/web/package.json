@@ -1,0 +1,8 @@
+{
+  "name": "web",
+  "private": true,
+  "description": "The website of the shop, with its cron routes.",
+  "dependencies": {
+    "next": "^15.0.0"
+  }
+}

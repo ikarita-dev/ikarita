@@ -27,9 +27,9 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-js::parse`](parse.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:300`](../../../../crates/reader-js/src/parse.rs#L300)
+- [module `ikarita-reader-js::parse`](parse.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:310`](../../../../crates/reader-js/src/parse.rs#L310)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Neighbours
 

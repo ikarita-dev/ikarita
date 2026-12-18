@@ -81,8 +81,8 @@ pub fn run_readers(
 }
 
 /// Checks that each part has a kind that its reader declares, with the
-/// role and the form of that kind, and not the kind `dir` (03a, "The core
-/// checks the facts").
+/// role and the form of that kind, and not the kind `dir`, `service` or
+/// `database` (03a, "The core checks the facts"; 21a).
 fn check_kinds(reader: ReaderId, kinds: &[PartKind], facts: &Facts) -> Result<(), CoreError> {
     for part in &facts.parts {
         let declared = kinds.iter().any(|kind| {
@@ -96,6 +96,16 @@ fn check_kinds(reader: ReaderId, kinds: &[PartKind], facts: &Facts) -> Result<()
                 format!(
                     "the part {} with the kind dir, which names a folder",
                     part.name
+                ),
+            ));
+        }
+        // The kinds of the catalog join belong to the core (21a).
+        if crate::services::KINDS.contains(&part.kind.as_str()) {
+            return Err(defect(
+                reader,
+                format!(
+                    "the part {} with the kind {}, which belongs to the catalog join",
+                    part.name, part.kind
                 ),
             ));
         }

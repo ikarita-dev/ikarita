@@ -142,6 +142,7 @@ pub(crate) fn level(
                 part: part.clone(),
                 band,
                 removed: false,
+                outside: index.is_outside_role(at),
             };
             (part, item)
         })
@@ -165,6 +166,7 @@ pub(crate) fn level(
                     part: part.clone(),
                     band,
                     removed: index.find(part).is_none() || !band.is_outside(),
+                    outside: before.index.is_outside_role(at),
                 };
                 all_boxes.insert(part.clone(), item);
             }

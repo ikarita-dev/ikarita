@@ -103,7 +103,7 @@ pub fn problems(placed: &LevelPlaces) -> Vec<String> {
     for item in &placed.boxes {
         let look = match item.band {
             Band::Code => Look::Code,
-            Band::Store => Look::Store,
+            Band::Store | Band::Job => Look::Store,
             Band::UsesLevel | Band::UsedByLevel => Look::Outside,
         };
         let frame = Rect::of(item);

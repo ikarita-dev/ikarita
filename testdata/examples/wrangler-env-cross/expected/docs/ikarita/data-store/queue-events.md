@@ -24,6 +24,13 @@ x-ikarita-format: "1"
 - Wrangler file: [`workers/a/wrangler.toml`](../../../workers/a/wrangler.toml)
 - Wrangler file: [`workers/b/wrangler.toml`](../../../workers/b/wrangler.toml)
 
+## Not known from the code
+
+- Where the data is kept in production, and whether these parts use one place or several.
+- What data it keeps.
+- What the app does when it is not available.
+- How important it is for the people who use the app.
+
 ## Uses
 
 None.
@@ -31,13 +38,16 @@ None.
 ## Used by
 
 - [crate `worker-a`](../crate/worker-a.md) · exact · binding `EVENTS` · [`workers/a/src/lib.rs:9`](../../../workers/a/src/lib.rs#L9)
+- [queue consumer `b`](../job/queue-consumer-b.md) · exact · takes messages from `events-staging` · [`workers/b/wrangler.toml:11`](../../../workers/b/wrangler.toml#L11)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__worker_a("crate worker-a · Worker")
+  job__queue_consumer_b>"queue consumer b"]
   data_store__queue_events[("queue events")]:::this
   crate__worker_a --> data_store__queue_events
+  job__queue_consumer_b --> data_store__queue_events
   classDef this stroke-width:3px
 ```

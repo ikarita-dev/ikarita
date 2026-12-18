@@ -54,6 +54,7 @@ fn check_reader(reader: ReaderId, facts: &Facts, paths: &Paths) -> Result<(), Co
     for path in &facts.not_owned {
         paths.file(path, &|| "notOwned".to_owned())?;
     }
+    check_reader_facts(reader, facts, &parts, paths)?;
     for entry in &facts.not_looked_for {
         if let Some(place) = &entry.place {
             paths.place(place, &|| {
@@ -143,6 +144,44 @@ fn check_part_paths(part: &PartFact, paths: &Paths) -> Result<(), CoreError> {
     Ok(())
 }
 
+/// The `from` of a package or a variable is a code part of the reader;
+/// the job of a `RunsFact` is a job of the reader (21a, 21c).
+fn check_reader_facts(
+    reader: ReaderId,
+    facts: &Facts,
+    parts: &HashMap<&StableName, &PartFact>,
+    paths: &Paths,
+) -> Result<(), CoreError> {
+    let code = |from: &StableName, what: &str| match parts.get(from) {
+        Some(part) if part.role.is_code() => Ok(()),
+        _ => Err(defect(
+            reader,
+            format!("a {what} of {from}, which is not a code part"),
+        )),
+    };
+    for fact in &facts.packages {
+        code(&fact.from, "package")?;
+        paths.place(&fact.place, &|| format!("a package of {}", fact.from))?;
+    }
+    for fact in &facts.variables {
+        code(&fact.from, "variable")?;
+        paths.place(&fact.place, &|| format!("a variable of {}", fact.from))?;
+    }
+    for fact in &facts.runs {
+        if !parts
+            .get(&fact.job)
+            .is_some_and(|job| job.role == Role::Job)
+        {
+            return Err(defect(
+                reader,
+                format!("a job {} that runs code, which is not a job", fact.job),
+            ));
+        }
+        paths.place(&fact.place, &|| format!("the job {}", fact.job))?;
+    }
+    Ok(())
+}
+
 /// The `from` and `to` of a use are parts of the reader, and the fact is
 /// `binding` exactly with `toName`.
 fn check_uses(
@@ -166,6 +205,25 @@ fn check_uses(
         ));
     }
     let shared = matches!(fact.target, UsesTarget::Shared(_));
+    // The core gives `package` and the served folders itself (21a, 19d);
+    // only `consumes` and `runs` of a reader have a name (21c).
+    let core = fact.fact == FactKind::Package || fact.fact.is_served();
+    let named = matches!(fact.fact, FactKind::Consumes | FactKind::Runs);
+    let name = fact.name.as_ref().is_some_and(|name| !name.is_empty());
+    if core || name != named || (!named && fact.name.is_some()) {
+        return Err(defect(
+            reader,
+            format!(
+                "a use from {from} with the fact {} and {}, which no reader can give",
+                fact.fact,
+                if fact.name.is_some() {
+                    "a name"
+                } else {
+                    "no name"
+                }
+            ),
+        ));
+    }
     if shared == (fact.fact == FactKind::Binding) {
         Ok(())
     } else {
@@ -207,5 +265,7 @@ impl Paths<'_> {
     }
 }
 
+#[cfg(test)]
+mod package_tests;
 #[cfg(test)]
 mod tests;

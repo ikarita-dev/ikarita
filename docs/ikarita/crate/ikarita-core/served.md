@@ -30,12 +30,13 @@ None.
 - [module `ikarita-core::merge`](merge.md) · approximate · `use` line · [`crates/core/src/served.rs:11`](../../../../crates/core/src/served.rs#L11)
 - [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/served.rs:12`](../../../../crates/core/src/served.rs#L12)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:19`](../../../../crates/core/src/build.rs#L19)
-- [module `ikarita-core::not_looked_for`](not_looked_for.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:49`](../../../../crates/core/src/not_looked_for.rs#L49)
+- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:21`](../../../../crates/core/src/build.rs#L21)
+- [module `ikarita-core::not_looked_for`](not_looked_for.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:52`](../../../../crates/core/src/not_looked_for.rs#L52)
+- [module `ikarita-core::runs`](runs.md) · approximate · `use` line, path in the code · [`crates/core/src/runs.rs:12`](../../../../crates/core/src/runs.rs#L12)
 
 Indirect: 1 more part, through the parts above.
 
@@ -48,9 +49,11 @@ flowchart TB
   crate__ikarita_core__merge["module merge"]
   crate__ikarita_core__not_Ulooked_Ufor["module not_looked_for"]
   crate__ikarita_core__run["module run"]
+  crate__ikarita_core__runs["module runs"]
   crate__ikarita_core__served["module served"]:::this
   crate__ikarita_core__build -.-> crate__ikarita_core__served
   crate__ikarita_core__not_Ulooked_Ufor -.-> crate__ikarita_core__served
+  crate__ikarita_core__runs -.-> crate__ikarita_core__served
   crate__ikarita_core__served -.-> crate__ikarita_model
   crate__ikarita_core__served -.-> crate__ikarita_core__merge
   crate__ikarita_core__served -.-> crate__ikarita_core__run

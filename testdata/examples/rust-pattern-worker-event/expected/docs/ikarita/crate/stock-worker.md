@@ -30,7 +30,7 @@ x-ikarita-format: "1"
 
 ## Used by
 
-None.
+- [queue consumer `stock-worker`](../job/queue-consumer-stock-worker.md) · exact · runs `queue` · [`wrangler.toml:10`](../../../wrangler.toml#L10)
 
 ## Neighbours
 
@@ -38,6 +38,8 @@ None.
 flowchart TB
   crate__stock_worker("crate stock-worker · Worker"):::this
   data_store__kv__Pstock[("KV namespace STOCK")]
+  job__queue_consumer_stock_worker>"queue consumer stock-worker"]
   crate__stock_worker --> data_store__kv__Pstock
+  job__queue_consumer_stock_worker --> crate__stock_worker
   classDef this stroke-width:3px
 ```

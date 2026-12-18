@@ -8,6 +8,8 @@
 
 use std::collections::{BTreeMap, HashMap};
 
+use ikarita_model::Role;
+
 use super::Band;
 use super::index::Index;
 
@@ -105,6 +107,8 @@ pub(crate) fn boxes(index: &Index, open: Option<usize>, lines: &Lines) -> Vec<(u
     for &at in index.inside(open) {
         let band = if index.is_code(at) {
             Band::Code
+        } else if index.part(at).role == Role::Job {
+            Band::Job
         } else {
             Band::Store
         };

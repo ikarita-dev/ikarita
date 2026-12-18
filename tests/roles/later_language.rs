@@ -69,22 +69,19 @@ fn the_core_makes_a_map_of_the_five_roles() {
         ]
     );
     assert_eq!(Map::from_json(&made.map.to_json()).as_ref(), Ok(&made.map));
-    // The data, the outside service and the job are in the last rows.
+    // The data and the outside service are in the last rows; the job is
+    // in the first rows of the frame (21d).
     let first = &levels(&made.map, None)[0];
-    let last: Vec<&str> = first
-        .boxes
-        .iter()
-        .filter(|item| item.band == Band::Store)
-        .map(|item| item.part.as_str())
-        .collect();
-    assert_eq!(
-        last,
-        [
-            "gem-service:stripe",
-            "postgres:shop",
-            "ruby-cron:shop/nightly"
-        ]
-    );
+    let band = |band: Band| -> Vec<&str> {
+        first
+            .boxes
+            .iter()
+            .filter(|item| item.band == band)
+            .map(|item| item.part.as_str())
+            .collect()
+    };
+    assert_eq!(band(Band::Store), ["gem-service:stripe", "postgres:shop"]);
+    assert_eq!(band(Band::Job), ["ruby-cron:shop/nightly"]);
 }
 
 #[test]
@@ -115,7 +112,7 @@ fn the_committed_pages_show_the_word_the_role_and_the_shape() {
         "[(\"PostgreSQL database shop\")]",
         "[/\"payment API stripe\"/]",
         ">\"scheduled task shop/nightly\"]",
-        "The data stores, the outside services and the jobs are in the last rows.",
+        "The data stores and the outside services are in the last rows. The jobs are in the first rows.",
     ] {
         assert!(readme.contains(shape), "{shape}\n{readme}");
     }

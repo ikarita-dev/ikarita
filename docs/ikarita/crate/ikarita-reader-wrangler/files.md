@@ -27,6 +27,7 @@ None.
 
 ## Used by
 
+- [module `ikarita-reader-wrangler::jobs`](jobs.md) · approximate · `use` line · [`crates/reader-wrangler/src/jobs.rs:15`](../../../../crates/reader-wrangler/src/jobs.rs#L15)
 - [module `ikarita-reader-wrangler::parts`](parts.md) · approximate · `use` line · [`crates/reader-wrangler/src/parts.rs:12`](../../../../crates/reader-wrangler/src/parts.rs#L12)
 
 ## Neighbours
@@ -34,7 +35,9 @@ None.
 ```mermaid
 flowchart TB
   crate__ikarita_reader_wrangler__files["module files"]:::this
+  crate__ikarita_reader_wrangler__jobs["module jobs"]
   crate__ikarita_reader_wrangler__parts["module parts"]
+  crate__ikarita_reader_wrangler__jobs -.-> crate__ikarita_reader_wrangler__files
   crate__ikarita_reader_wrangler__parts -.-> crate__ikarita_reader_wrangler__files
   classDef this stroke-width:3px
 ```

@@ -35,7 +35,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, and 4 relations of parts inside · [`crates/reader-js/Cargo.toml:11`](../../../crates/reader-js/Cargo.toml#L11)
+- [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, and 5 relations of parts inside · [`crates/reader-js/Cargo.toml:11`](../../../crates/reader-js/Cargo.toml#L11)
 - [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency, `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:11`](../../../crates/reader-wrangler/Cargo.toml#L11)
 
 Indirect: 1 more part, through the parts above.

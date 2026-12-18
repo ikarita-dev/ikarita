@@ -1,6 +1,5 @@
-// The lists of the card (12e): the neighbours of a part, made from the
-// lines of its level (14a, "The neighbours on the page"), "Uses", "Used
-// by", and "Entry points and pages".
+// The lists of the card (12e): the neighbours (14a), "Uses", "Used by",
+// and "Entry points and pages".
 
 // A section: a heading, with a count in a chip, then its content.
 function section(cls, title, count, content) {
@@ -8,9 +7,8 @@ function section(cls, title, count, content) {
   return element('section', `card-section ${cls}`, [heading, content]);
 }
 
-// The neighbours of a part S (07b): the lines of now of the level whose
-// open part is the parent of S, and the parts at a depth of 2 or more of
-// the walk of the impact view.
+// The neighbours of a part S (07b): the lines of now of the level of its
+// parent, and the parts at depth 2 or more of the impact walk.
 function neighboursOf(part, levels, relations) {
   const level = levels.get(part.parent === null ? '' : part.parent);
   const lines = [];
@@ -68,9 +66,8 @@ function itemOrder(a, b) {
     || (p.line === null ? -1 : p.line) - (q.line === null ? -1 : q.line);
 }
 
-// "Entry points and pages" of the part and of each part inside it (D33,
-// D111); in the change view with the new and removed items. Null with no
-// item.
+// "Entry points and pages" of the part and its parts inside (D33, D111),
+// or null.
 function entrySection(part, world) {
   const items = [];
   const owners = [part, ...insideParts(part.name, world.parts)];

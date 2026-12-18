@@ -1,0 +1,10 @@
+[package]
+name = "api"
+version = "0.1.0"
+edition = "2021"
+description = "The API of the shop."
+
+[dependencies]
+async-stripe = { version = "0.39", features = ["runtime-tokio-hyper"] }
+shared = { path = "../shared" }
+sqlx = { version = "0.8", features = ["postgres", "runtime-tokio"] }

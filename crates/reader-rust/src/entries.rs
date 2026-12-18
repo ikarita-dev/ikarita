@@ -50,6 +50,8 @@ pub(crate) fn fixed_entries(crates: &[Crate]) -> Vec<NotLookedFor> {
 pub fn not_looked_for_texts() -> Vec<String> {
     let fixed = [
         crate::uses::NOT_LITERAL,
+        crate::packages::NO_ENGINE,
+        crate::packages::ENV_DYNAMIC,
         crate::copies::COPIES,
         crate::workspaces::NOT_INCLUDED,
         crate::walk::NO_FILE,

@@ -1,0 +1,916 @@
+{
+  "format": 3,
+  "parts": [
+    {
+      "name": "crate:api",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "api",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The API of the shop.",
+        "docComment": {
+          "text": "The API of the shop.",
+          "place": {
+            "path": "crates/api/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "The API of the shop.",
+          "place": {
+            "path": "crates/api/Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [
+        "sqlx"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/api/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/api/Cargo.toml",
+        "crates/api/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:shared",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "shared",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "The types that the API and the tools share.",
+        "docComment": {
+          "text": "The types that the API and the tools share.",
+          "place": {
+            "path": "crates/shared/src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "The types that the API and the tools share.",
+          "place": {
+            "path": "crates/shared/Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/shared/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/shared/Cargo.toml",
+        "crates/shared/src/lib.rs"
+      ]
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sqlx ^0.8 (feature postgres) in crates/api/Cargo.toml"
+        },
+        {
+          "name": "variable",
+          "value": "DATABASE_URL"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/api/Cargo.toml",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "go-module:tools/mailer",
+      "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
+      "label": "tools/mailer",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Command mailer sends the mails of the shop.",
+        "docComment": {
+          "text": "Command mailer sends the mails of the shop.",
+          "place": {
+            "path": "tools/mailer/main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/mailer/go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/mailer/go.mod"
+      ]
+    },
+    {
+      "name": "go-package:tools/mailer",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": ".",
+      "parent": "go-module:tools/mailer",
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Command mailer sends the mails of the shop.",
+        "docComment": {
+          "text": "Command mailer sends the mails of the shop.",
+          "place": {
+            "path": "tools/mailer/main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/mailer/main.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/mailer/main.go"
+      ]
+    },
+    {
+      "name": "go-package:tools/mailer/send",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "send",
+      "parent": "go-module:tools/mailer",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package send sends the daily mail.",
+        "docComment": {
+          "text": "Package send sends the daily mail.",
+          "place": {
+            "path": "tools/mailer/send/send.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/mailer/send/send.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "tools/mailer/send/send.go"
+      ]
+    },
+    {
+      "name": "js-app:web",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Vite website",
+      "label": "web",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The shop website.",
+        "docComment": {
+          "text": "The start of the shop website.",
+          "place": {
+            "path": "web/src/main.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "The shop website.",
+          "place": {
+            "path": "web/package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "vite"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "index.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "web/index.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "web/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/index.html",
+        "web/package.json",
+        "web/vite.config.ts"
+      ]
+    },
+    {
+      "name": "js-file:web/src/mail.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "mail.ts",
+      "parent": "js-folder:web/src",
+      "outputs": [],
+      "description": {
+        "summary": "Sends the mail of an order.",
+        "docComment": {
+          "text": "Sends the mail of an order.",
+          "place": {
+            "path": "web/src/mail.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/src/mail.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/src/mail.ts"
+      ]
+    },
+    {
+      "name": "js-file:web/src/main.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "main.ts",
+      "parent": "js-folder:web/src",
+      "outputs": [],
+      "description": {
+        "summary": "The start of the shop website.",
+        "docComment": {
+          "text": "The start of the shop website.",
+          "place": {
+            "path": "web/src/main.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/src/main.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/src/main.ts"
+      ]
+    },
+    {
+      "name": "js-file:web/src/pay.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "pay.ts",
+      "parent": "js-folder:web/src",
+      "outputs": [],
+      "description": {
+        "summary": "Takes the payment of an order.",
+        "docComment": {
+          "text": "Takes the payment of an order.",
+          "place": {
+            "path": "web/src/pay.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/src/pay.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/src/pay.ts"
+      ]
+    },
+    {
+      "name": "js-file:web/src/track.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "track.ts",
+      "parent": "js-folder:web/src",
+      "outputs": [],
+      "description": {
+        "summary": "Counts the visits of the shop.",
+        "docComment": {
+          "text": "Counts the visits of the shop.",
+          "place": {
+            "path": "web/src/track.ts",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/src/track.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "web/src/track.ts"
+      ]
+    },
+    {
+      "name": "js-folder:web/src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:web",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/src/mail.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "module:api::billing",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "billing",
+      "parent": "crate:api",
+      "outputs": [],
+      "description": {
+        "summary": "The bills of the orders.",
+        "docComment": {
+          "text": "The bills of the orders.",
+          "place": {
+            "path": "crates/api/src/billing.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/api/src/billing.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/api/src/billing.rs"
+      ]
+    },
+    {
+      "name": "module:api::db",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "db",
+      "parent": "crate:api",
+      "outputs": [],
+      "description": {
+        "summary": "The orders in the database.",
+        "docComment": {
+          "text": "The orders in the database.",
+          "place": {
+            "path": "crates/api/src/db.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/api/src/db.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/api/src/db.rs"
+      ]
+    },
+    {
+      "name": "service:posthog",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "analytics service",
+      "label": "PostHog",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "posthog-js ^1.150.0 in web/package.json"
+        },
+        {
+          "name": "variable",
+          "value": "VITE_POSTHOG_KEY"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "web/src/track.ts",
+        "line": 2
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:sendgrid",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "email service",
+      "label": "SendGrid",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "github.com/sendgrid/sendgrid-go v3.16.0+incompatible in tools/mailer/go.mod"
+        },
+        {
+          "name": "variable",
+          "value": "SENDGRID_API_KEY"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/mailer/send/send.go",
+        "line": 7
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "@stripe/stripe-js ^4.1.0 in web/package.json"
+        },
+        {
+          "name": "package",
+          "value": "async-stripe ^0.39 in crates/api/Cargo.toml"
+        },
+        {
+          "name": "package",
+          "value": "stripe ^14.2.0 in web/package.json"
+        },
+        {
+          "name": "variable",
+          "value": "STRIPE_SECRET_KEY"
+        },
+        {
+          "name": "variable",
+          "value": "VITE_STRIPE_PUBLISHABLE_KEY"
+        },
+        {
+          "name": "variable-by-name",
+          "value": "STRIPE_WEBHOOK_SECRET"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/api/Cargo.toml",
+        "line": 8
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:api",
+      "to": "crate:shared",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "crates/api/Cargo.toml",
+            "line": 9
+          },
+          "name": null
+        },
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "crates/api/src/lib.rs",
+            "line": 11
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:api",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/api/Cargo.toml",
+            "line": 10
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "crate:api",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/api/Cargo.toml",
+            "line": 8
+          },
+          "name": "async-stripe"
+        }
+      ]
+    },
+    {
+      "from": "go-package:tools/mailer",
+      "to": "go-package:tools/mailer/send",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "tools/mailer/main.go",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:tools/mailer/send",
+      "to": "service:sendgrid",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "tools/mailer/send/send.go",
+            "line": 7
+          },
+          "name": "github.com/sendgrid/sendgrid-go"
+        }
+      ]
+    },
+    {
+      "from": "js-app:web",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/package.json",
+            "line": 7
+          },
+          "name": "@stripe/stripe-js"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/package.json",
+            "line": 9
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/main.ts",
+      "to": "js-file:web/src/mail.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "web/src/main.ts",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/main.ts",
+      "to": "js-file:web/src/pay.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "web/src/main.ts",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/main.ts",
+      "to": "js-file:web/src/track.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "web/src/main.ts",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/main.ts",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/src/main.ts",
+            "line": 2
+          },
+          "name": "@stripe/stripe-js"
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/pay.ts",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/src/pay.ts",
+            "line": 2
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "js-file:web/src/track.ts",
+      "to": "service:posthog",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "web/src/track.ts",
+            "line": 2
+          },
+          "name": "posthog-js"
+        }
+      ]
+    },
+    {
+      "from": "module:api::billing",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/api/src/billing.rs",
+            "line": 3
+          },
+          "name": "async-stripe"
+        }
+      ]
+    },
+    {
+      "from": "module:api::db",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "crates/api/src/db.rs",
+            "line": 6
+          },
+          "name": "sqlx"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:web",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

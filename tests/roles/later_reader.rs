@@ -38,6 +38,7 @@ fn uses(from: &StableName, to: &StableName, fact: FactKind, path: &str, line: u3
         from: from.clone(),
         target: UsesTarget::Part(to.clone()),
         fact,
+        name: None,
         place: Place::line(path, line),
     }
 }

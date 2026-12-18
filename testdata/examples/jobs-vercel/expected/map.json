@@ -1,0 +1,387 @@
+{
+  "format": 3,
+  "parts": [
+    {
+      "name": "js-app:apps/web",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Next.js app",
+      "label": "web",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The website of the shop, with its cron routes.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The website of the shop, with its cron routes.",
+          "place": {
+            "path": "apps/web/package.json",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [
+        "next"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/web/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/web/package.json",
+        "apps/web/vercel.json"
+      ]
+    },
+    {
+      "name": "js-file:apps/web/app/api/cron/daily/route.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "route.ts",
+      "parent": "js-folder:apps/web/app/api/cron/daily",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/web/app/api/cron/daily/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/web/app/api/cron/daily/route.ts"
+      ]
+    },
+    {
+      "name": "js-file:apps/web/app/api/cron/weekly/route.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "route.ts",
+      "parent": "js-folder:apps/web/app/api/cron/weekly",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/web/app/api/cron/weekly/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "apps/web/app/api/cron/weekly/route.ts"
+      ]
+    },
+    {
+      "name": "js-folder:apps/web/app",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "js-app:apps/web",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/web/app/api/cron/daily/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/web/app/api",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "api",
+      "parent": "js-folder:apps/web/app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/web/app/api/cron/daily/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/web/app/api/cron",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "cron",
+      "parent": "js-folder:apps/web/app/api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/web/app/api/cron/daily/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/web/app/api/cron/daily",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "daily",
+      "parent": "js-folder:apps/web/app/api/cron",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/web/app/api/cron/daily/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:apps/web/app/api/cron/weekly",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "weekly",
+      "parent": "js-folder:apps/web/app/api/cron",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/web/app/api/cron/weekly/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "vercel-cron:/api/cron/daily@apps/web",
+      "kind": "vercel-cron",
+      "role": "job",
+      "form": "plain",
+      "word": "Vercel cron job",
+      "label": "/api/cron/daily",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "schedule",
+          "value": "0 17 * * *"
+        },
+        {
+          "name": "schedule",
+          "value": "0 5 * * *"
+        },
+        {
+          "name": "route",
+          "value": "/api/cron/daily"
+        },
+        {
+          "name": "vercel-file",
+          "value": "apps/web/vercel.json"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/web/vercel.json",
+        "line": 3
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "vercel-cron:/api/cron/daily@tools",
+      "kind": "vercel-cron",
+      "role": "job",
+      "form": "plain",
+      "word": "Vercel cron job",
+      "label": "/api/cron/daily",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "schedule",
+          "value": "30 4 * * *"
+        },
+        {
+          "name": "route",
+          "value": "/api/cron/daily"
+        },
+        {
+          "name": "vercel-file",
+          "value": "tools/vercel.json"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "tools/vercel.json",
+        "line": 2
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "vercel-cron:/api/cron/weekly",
+      "kind": "vercel-cron",
+      "role": "job",
+      "form": "plain",
+      "word": "Vercel cron job",
+      "label": "/api/cron/weekly",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "schedule",
+          "value": "0 6 * * 1"
+        },
+        {
+          "name": "route",
+          "value": "/api/cron/weekly"
+        },
+        {
+          "name": "vercel-file",
+          "value": "apps/web/vercel.json"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "apps/web/vercel.json",
+        "line": 5
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "vercel-cron:/api/cron/daily@apps/web",
+      "to": "js-app:apps/web",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "apps/web/vercel.json",
+            "line": 3
+          },
+          "name": "/api/cron/daily"
+        }
+      ]
+    },
+    {
+      "from": "vercel-cron:/api/cron/weekly",
+      "to": "js-app:apps/web",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "apps/web/vercel.json",
+            "line": 5
+          },
+          "name": "/api/cron/weekly"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "jobs whose code is not on the map",
+      "place": {
+        "path": "tools/vercel.json",
+        "line": 2
+      }
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "vercel.json files that cannot be read",
+      "place": {
+        "path": "vercel.json",
+        "line": null
+      }
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

@@ -5,13 +5,15 @@
 //! JSONC with the parser of the crate `jsonc`), reads the entries of each
 //! kind, and gives one part for each data store with its facts and its
 //! shared names (06b). It also gives each folder that a Worker serves
-//! (19d). It runs no command.
+//! (19d), and the jobs of the crons and of the queue consumers (21c). It
+//! runs no command.
 
 #![forbid(unsafe_code)]
 
 mod entry;
 mod fields;
 mod files;
+mod jobs;
 mod kinds;
 mod parts;
 mod served;
@@ -68,6 +70,7 @@ fn read_files(
     let mut wrangler_files = Vec::with_capacity(chosen.files.len());
     let mut served = Vec::new();
     let mut entries = Vec::new();
+    let mut job_files = Vec::with_capacity(chosen.files.len());
     let mut not_looked_for: Vec<NotLookedFor> = chosen
         .replaced
         .iter()
@@ -80,6 +83,7 @@ fn read_files(
         let top = parse_file(path, &bytes(path)?)?;
         let read = fields::fields(path, index, &top)?;
         served.extend(served::served(path, &top)?);
+        job_files.push((read.crons, read.environments, served::mains(path, &top)?));
         entries.extend(read.entries);
         not_looked_for.extend(read.not_looked_for);
         wrangler_files.push(WranglerFile {
@@ -89,12 +93,37 @@ fn read_files(
         });
     }
     let stores = stores::stores(&entries, &wrangler_files, &parts::label);
+    let mut store_parts = parts::parts(&stores, &entries, &wrangler_files)?;
+    // The data store of each entry, by its index (06b, step 4).
+    let mut store_of = vec![None; entries.len()];
+    for (at, store) in stores.iter().enumerate() {
+        for &entry in &store.entries {
+            store_of[entry] = Some(at);
+        }
+    }
+    let files: Vec<jobs::JobFile> = wrangler_files
+        .iter()
+        .zip(&job_files)
+        .map(|(file, (crons, environments, mains))| jobs::JobFile {
+            path: &file.path,
+            name: file.name.as_deref(),
+            crons,
+            environments,
+            mains: mains.clone(),
+        })
+        .collect();
+    let jobs = jobs::jobs(&files, &entries, &|entry| {
+        store_of[entry].map(|at| &store_parts[at].name)
+    })?;
+    store_parts.extend(jobs.parts);
     let mut facts = Facts {
-        parts: parts::parts(&stores, &entries, &wrangler_files)?,
-        uses: Vec::new(),
+        parts: store_parts,
+        uses: jobs.uses,
         not_owned: Vec::new(),
         not_looked_for,
         served,
+        runs: jobs.runs,
+        ..Facts::default()
     };
     facts.sort();
     facts.check_unique_names()?;

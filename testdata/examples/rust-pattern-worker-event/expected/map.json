@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "parts": [
     {
       "name": "crate:stock-worker",
@@ -104,6 +104,40 @@
       "files": []
     },
     {
+      "name": "queue-consumer:stock-worker",
+      "kind": "queue-consumer",
+      "role": "job",
+      "form": "plain",
+      "word": "queue consumer",
+      "label": "stock-worker",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "queue",
+          "value": "stock-updates"
+        },
+        {
+          "name": "worker",
+          "value": "stock-worker"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    },
+    {
       "name": "queue:stock-updates",
       "kind": "queue",
       "role": "data",
@@ -157,6 +191,36 @@
           "name": "STOCK"
         }
       ]
+    },
+    {
+      "from": "queue-consumer:stock-worker",
+      "to": "crate:stock-worker",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "wrangler.toml",
+            "line": 10
+          },
+          "name": "queue"
+        }
+      ]
+    },
+    {
+      "from": "queue-consumer:stock-worker",
+      "to": "queue:stock-updates",
+      "exact": true,
+      "found": [
+        {
+          "fact": "consumes",
+          "place": {
+            "path": "wrangler.toml",
+            "line": 10
+          },
+          "name": "stock-updates"
+        }
+      ]
     }
   ],
   "notLookedFor": [
@@ -196,18 +260,15 @@
       "place": null
     },
     {
-      "text": "external services and databases outside Cloudflare",
+      "text": "outside services and databases that no package of the catalog names",
       "place": null
     },
     {
-      "text": "relations between a Worker and the queue that it consumes",
-      "place": {
-        "path": "wrangler.toml",
-        "line": 10
-      }
+      "text": "routes of worker::Router",
+      "place": null
     },
     {
-      "text": "routes of worker::Router",
+      "text": "services that the code reaches by an address",
       "place": null
     },
     {
