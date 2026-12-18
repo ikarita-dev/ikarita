@@ -9,12 +9,11 @@ generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:30:00+09:00" 
 
 This file is the second of two files on `0.1.0-alpha.10`.
 [23a](/spec/23a-description-templates.md) says what the person sees. This
-file says how the page talks to the tool. Rows marked **(proposed Dnnn)**
-wait for the owner's yes.
+file says how the page talks to the tool. The rows D346 to D360 are in [the decisions](/decisions.md).
 
 # When the page is served
 
-**(proposed D347; it changes D61 for one case)**
+**(D347; it changes D61 for one case)**
 
 | Command | How the page comes | Save |
 | --- | --- | --- |
@@ -36,7 +35,7 @@ wait for the owner's yes.
 
 # The server
 
-**(proposed D348)**
+**(D348)**
 
 - **Only the standard library of Rust**: `std::net::TcpListener`, one
   small HTTP/1.1 reader with `Content-Length`, `Connection: close`, no
@@ -68,7 +67,7 @@ wait for the owner's yes.
 
 ## Safety
 
-**(proposed D348)** Each rule has a test.
+**(D348)** Each rule has a test.
 
 1. **Host**: each request must have `Host: 127.0.0.1:<port>`, else 421.
    This stops a site that points its own name at `127.0.0.1` (DNS
@@ -98,7 +97,7 @@ wait for the owner's yes.
 
 # The top of a file
 
-**(proposed D350)** The page never holds the text of the code: a shared
+**(D350)** The page never holds the text of the code: a shared
 map must not carry code. When the card shows a preview, the page asks the
 server for `GET /top/<stable name>`. The answer has the path, the first
 12 lines of the file (each cut at 200 characters) and the line of the
@@ -107,7 +106,7 @@ time. A file that is not text gives an empty list.
 
 # Share through the server
 
-**(proposed D349)** The share service accepts the page of `open` only
+**(D349)** The share service accepts the page of `open` only
 from the origin `null` (a page from a file). A page from
 `http://127.0.0.1:<port>` has another origin, so the Share button would
 fail. So, in a served page, the Share button sends the locked data to
@@ -130,7 +129,7 @@ added lines only, and Share says the same with `ikarita open`.
 
 # The size
 
-**(proposed D360)** The style and the script stay at most 180 000 bytes
+**(D360)** The style and the script stay at most 180 000 bytes
 in each delivery (D336), with no minification. Free before the work:
 7 241 bytes (`local` 172 759). The prototype's part costs about 5 000.
 The worker measures after the first slice of the page (the section, the

@@ -10,8 +10,7 @@ generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:30:00+09:00" 
 This file is the first of two files on `0.1.0-alpha.10`. The owner accepted
 the design on 2026-12-18 (the plan and the pictures of the prototype
 `templates-proto-2`, kept outside the repository). [23b](/spec/23b-local-server.md)
-says how the page saves the choice. Rows marked **(proposed Dnnn)** wait
-for the owner's yes; they go into [the decisions](/decisions.md) after it.
+says how the page saves the choice. The rows D346 to D360 are in [the decisions](/decisions.md).
 
 The reason: in `0.1.0-alpha.9`, CI fails on a changed part with no
 description (D342). A repository with many such parts (academy: 224 of
@@ -21,7 +20,7 @@ first chooses the form once. Until then, nothing blocks.
 
 # The settings file `ikarita.toml`
 
-**(proposed D346)** `ikarita.toml` at the root of the repository (the
+**(D346)** `ikarita.toml` at the root of the repository (the
 root of git) is the first settings file of ikarita. It changes D57 ("no
 configuration file"). ikarita never needs it: with no file, each command
 works as before a template. In `0.1.0-alpha.10` it has one table:
@@ -49,7 +48,7 @@ template = "doc"
 
 # The templates by language
 
-**(proposed D352)** A template is a choice of the comment form for the
+**(D352)** A template is a choice of the comment form for the
 languages where a person can choose. Rust and Go have one doc comment
 that their own tools read, so they keep it with each template.
 
@@ -68,7 +67,7 @@ that their own tools read, so they keep it with each template.
 
 ## Custom
 
-**(proposed D353)** The text of `custom`:
+**(D353)** The text of `custom`:
 
 1. holds `{description}` exactly once;
 2. is a comment of JavaScript: it starts with `/*` and ends with `*/`
@@ -89,7 +88,7 @@ that does not match the template is read as before (19b).
 
 # The command `ikarita template`
 
-**(proposed D358)**
+**(D358)**
 
 - **In a terminal** (stdin and stdout are terminals, no `--json`): it
   makes the map of now as `open` does, starts the local server
@@ -116,7 +115,7 @@ that does not match the template is read as before (19b).
 
 ## The proposed part
 
-**(proposed D351)** The view opens on one real part, so the person sees
+**(D351)** The view opens on one real part, so the person sees
 the preview on their own code at once:
 
 1. Take each file part (a JavaScript or TypeScript file, a Rust module in
@@ -168,7 +167,7 @@ The pictures of the prototype are the reference for each item.
   ikarita open to save` and is off; `! No template` is hidden; the
   preview shows the added lines only, then the quiet line `The code of
   the file shows when ikarita open serves the map.`
-- **On a phone** (width under 700 px, proposed in D359): the section
+- **On a phone** (width under 700 px, D359): the section
   takes the full width at the top of the stage and the card goes under
   it, as the small card goes on a phone today. The 390 px picture is
   part of the test report.
@@ -183,7 +182,7 @@ The pictures of the prototype are the reference for each item.
 
 ## After a template: no colour
 
-**(proposed D354, the page)**
+**(D354, the page)**
 
 - No orange anywhere: the count of the bottom bar is normal bar text, and
   `! No template` is gone.
@@ -197,7 +196,7 @@ The pictures of the prototype are the reference for each item.
 
 # The words of the terminal, the hook and CI
 
-**(proposed D354, the terminal; it changes D341 and the default of D342)**
+**(D354, the terminal; it changes D341 and the default of D342)**
 Before a template, the terminal only counts and names one command;
 nothing blocks. After a template, each line names the file.
 
@@ -227,7 +226,7 @@ nothing blocks. After a template, each line names the file.
 
 # AGENTS.md and the skill
 
-**(proposed D355; it changes D340 and D344)**
+**(D355; it changes D340 and D344)**
 
 - **Before a template**, the block of `AGENTS.md` and the skill tell
   agents: read the map before you change code; do not add description
@@ -246,7 +245,7 @@ nothing blocks. After a template, each line names the file.
 
 ## The file comment after the imports
 
-**(proposed D356; it changes 19b, "Descriptions")** The JavaScript and
+**(D356; it changes 19b, "Descriptions")** The JavaScript and
 TypeScript reader also takes, when the file has no file comment before
 its code, the first comment that comes right after the last `import`
 (only empty lines between). It is the file comment when an empty line
@@ -265,7 +264,7 @@ template (19b); `db/schema/index.ts` had none only because an
 
 ## The last line of `ikarita map`
 
-**(proposed D357)** The last line names every file that the command
+**(D357)** The last line names every file that the command
 wrote and that the person commits: `.github/workflows/ikarita.yml` is in
 it also when only its version line changed (academy and bookmarks showed
 the bug). A test covers the raise of the version.
