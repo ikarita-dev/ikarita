@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T13:08:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T14:16:38+09:00" }
 ---
 
 ## Question
@@ -136,11 +136,13 @@ The other crates with data files (`ikarita-view` with `files/`,
 `skill/SKILL.md`) also have each file in their package.
 
 The release `0.1.0-alpha.8` (the addresses, the line from a website to
-its API, the pages of frameworks and `Used for`, ticket 26) is prepared,
-and nothing is published. It adds no crate: the list of
-`.github/release/publish-new-crates.sh` is empty, and the sparse index
-has each of the twelve crates (at `0.1.0-alpha.7`), so the job `crates`
-publishes the twelve with Trusted Publishing. The catalog of
+its API, the pages of frameworks and `Used for`, ticket 26) followed on
+2026-12-18 (run 50228489608): each job passed, the twelve crates are on
+crates.io, and its GitHub Release has the same files. It added no crate:
+the list of `.github/release/publish-new-crates.sh` is empty, and the job
+`crates` published the twelve crates with Trusted Publishing. The tag is
+on d69ac5f5, where the workflow `ci` passed for the push of
+`development` and of `main`. The catalog of
 `ikarita-model` now has a third data file, `catalog/hosts.txt`;
 `cargo package --list -p ikarita-model` has `catalog/hosts.txt`,
 `catalog/targets.txt` and `catalog/packages.txt`. The other crates with
