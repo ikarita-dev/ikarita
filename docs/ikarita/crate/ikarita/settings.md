@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::settings"
-description: "The settings file `ikarita.toml` at the root of git (23a, D346): the first settings file of the tool."
+description: "The settings file `<name>.toml` at the root of git (23a, D346): the first settings file of the tool."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The settings file `ikarita.toml` at the root of git (23a, D346): the
+> The settings file `<name>.toml` at the root of git (23a, D346): the
 > first settings file of the tool. Its one table `[descriptions]` holds
 > the description template (`doc`, `plain` or `custom`) and, for
 > `custom`, the text of the template (D353). The tool never needs the
@@ -31,36 +31,22 @@ None.
 - [crate `ikarita-reader-js`](../ikarita-reader-js.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/settings.rs:17`](../../../../src/settings.rs#L17)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/settings.rs:21`](../../../../src/settings.rs#L21)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code · [`src/settings.rs:22`](../../../../src/settings.rs#L22)
-- [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/settings.rs:23`](../../../../src/settings.rs#L23)
+- [module `ikarita::output`](output.md) · approximate · `use` line · [`src/settings.rs:23`](../../../../src/settings.rs#L23)
+- [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/settings.rs:24`](../../../../src/settings.rs#L24)
 
-Indirect: 30 more parts, through the parts above.
+Indirect: 29 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:122`](../../../../src/commands.rs#L122)
+- [module `ikarita::commands`](commands.md) · approximate · path in the code, and 4 relations of parts inside · [`src/commands.rs:123`](../../../../src/commands.rs#L123)
+- [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:28`](../../../../src/descriptions.rs#L28)
+- [module `ikarita::hook`](hook.md) · approximate · 2 relations of parts inside · [`src/hook/agents.rs:15`](../../../../src/hook/agents.rs#L15)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_reader_js("crate ikarita-reader-js · library"):::outside
-  crate__ikarita__commands["module commands"]
-  crate__ikarita__errors["module errors"]
-  crate__ikarita__messages["module messages"]
-  crate__ikarita__settings["module settings"]:::this
-  crate__ikarita__setup["module setup"]
-  crate__ikarita__commands -.-> crate__ikarita__settings
-  crate__ikarita__settings -.-> crate__ikarita_model
-  crate__ikarita__settings -.-> crate__ikarita_reader_js
-  crate__ikarita__settings -.-> crate__ikarita__errors
-  crate__ikarita__settings -.-> crate__ikarita__messages
-  crate__ikarita__settings -.-> crate__ikarita__setup
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 

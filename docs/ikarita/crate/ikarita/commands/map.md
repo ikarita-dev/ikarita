@@ -28,26 +28,27 @@ None.
 - [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/commands/map.rs:6`](../../../../../src/commands/map.rs#L6)
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/commands/map.rs:7`](../../../../../src/commands/map.rs#L7)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/commands/map.rs:8`](../../../../../src/commands/map.rs#L8)
-- [module `ikarita::agents`](../agents.md) · approximate · path in the code · [`src/commands/map.rs:135`](../../../../../src/commands/map.rs#L135)
-- [module `ikarita::cli`](../cli.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:255`](../../../../../src/commands/map.rs#L255)
+- [module `ikarita::agents`](../agents.md) · approximate · path in the code · [`src/commands/map.rs:143`](../../../../../src/commands/map.rs#L143)
+- [module `ikarita::cli`](../cli.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:288`](../../../../../src/commands/map.rs#L288)
 - [module `ikarita::commands::first_map`](first_map.md) · approximate · `use` line · [`src/commands/map.rs:11`](../../../../../src/commands/map.rs#L11)
 - [module `ikarita::compare`](../compare.md) · approximate · `use` line, path in the code · [`src/commands/map.rs:16`](../../../../../src/commands/map.rs#L16)
-- [module `ikarita::descriptions`](../descriptions.md) · approximate · path in the code · [`src/commands/map.rs:138`](../../../../../src/commands/map.rs#L138)
+- [module `ikarita::descriptions`](../descriptions.md) · approximate · path in the code · [`src/commands/map.rs:154`](../../../../../src/commands/map.rs#L154)
 - [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/commands/map.rs:17`](../../../../../src/commands/map.rs#L17)
 - [module `ikarita::folder`](../folder.md) · approximate · `use` line · [`src/commands/map.rs:18`](../../../../../src/commands/map.rs#L18)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/commands/map.rs:20`](../../../../../src/commands/map.rs#L20)
 - [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/commands/map.rs:22`](../../../../../src/commands/map.rs#L22)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line, path in the code · [`src/commands/map.rs:23`](../../../../../src/commands/map.rs#L23)
-- [module `ikarita::setup`](../setup.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/map.rs:25`](../../../../../src/commands/map.rs#L25)
-- [module `ikarita::skill`](../skill.md) · approximate · path in the code · [`src/commands/map.rs:160`](../../../../../src/commands/map.rs#L160)
-- [module `ikarita::version`](../version.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:26`](../../../../../src/commands/map.rs#L26)
-- [module `ikarita::write`](../write.md) · approximate · `use` line · [`src/commands/map.rs:27`](../../../../../src/commands/map.rs#L27)
+- [module `ikarita::settings`](../settings.md) · approximate · `use` line, path in the code · [`src/commands/map.rs:24`](../../../../../src/commands/map.rs#L24)
+- [module `ikarita::setup`](../setup.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/map.rs:26`](../../../../../src/commands/map.rs#L26)
+- [module `ikarita::skill`](../skill.md) · approximate · path in the code · [`src/commands/map.rs:183`](../../../../../src/commands/map.rs#L183)
+- [module `ikarita::version`](../version.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:27`](../../../../../src/commands/map.rs#L27)
+- [module `ikarita::write`](../write.md) · approximate · `use` line · [`src/commands/map.rs:28`](../../../../../src/commands/map.rs#L28)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::cli`](../cli.md) · approximate · `use` line · [`src/cli.rs:16`](../../../../../src/cli.rs#L16)
+- [module `ikarita::cli`](../cli.md) · approximate · `use` line · [`src/cli.rs:17`](../../../../../src/cli.rs#L17)
 
 ## Neighbours
 

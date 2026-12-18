@@ -39,7 +39,7 @@ None.
 - [module `ikarita::commands::open`](open.md) · approximate · `use` line, path in the code · [`src/commands/open.rs:12`](../../../../../src/commands/open.rs#L12)
 - [module `ikarita::commands::share`](share.md) · approximate · `use` line, path in the code · [`src/commands/share.rs:13`](../../../../../src/commands/share.rs#L13)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

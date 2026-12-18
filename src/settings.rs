@@ -1,4 +1,4 @@
-//! The settings file `ikarita.toml` at the root of git (23a, D346): the
+//! The settings file `<name>.toml` at the root of git (23a, D346): the
 //! first settings file of the tool. Its one table `[descriptions]` holds
 //! the description template (`doc`, `plain` or `custom`) and, for
 //! `custom`, the text of the template (D353). The tool never needs the
@@ -13,13 +13,14 @@ use std::fs;
 use std::io;
 use std::path::Path;
 
-use ikarita_model::Tree;
+use ikarita_model::{NAME, Tree};
 use ikarita_reader_js::Custom;
 use serde::Serialize;
 use toml_edit::{Document, DocumentMut, Item, Table, Value};
 
 use crate::errors::ErrorMessage;
 use crate::messages::{Notice, settings_bad, settings_file, settings_key_unknown};
+use crate::output::Output;
 use crate::setup::safe_write::replace_in;
 
 pub use custom::custom_rule;
@@ -180,6 +181,20 @@ impl Settings {
         ))
     }
 
+    /// The settings of the working folder, with a note on standard error
+    /// for each unknown key.
+    ///
+    /// # Errors
+    ///
+    /// `settings-bad`.
+    pub fn load_noted(root: &Path, output: &mut Output) -> Result<Settings, ErrorMessage> {
+        let (settings, notes) = Settings::load(root)?;
+        for note in notes {
+            output.note(note);
+        }
+        Ok(settings)
+    }
+
     /// The custom template as the reader of JavaScript and TypeScript
     /// needs it, with the template `custom`.
     #[must_use]
@@ -213,7 +228,8 @@ pub fn edited(
     template: Template,
     custom: Option<&str>,
 ) -> Result<String, ErrorMessage> {
-    let old = old.unwrap_or("# Settings of ikarita for this repository.\n[descriptions]\n");
+    let new = format!("# Settings of {NAME} for this repository.\n[descriptions]\n");
+    let old = old.unwrap_or(&new);
     let mut document: DocumentMut = old
         .parse()
         .map_err(|_| settings_bad(None, "the file is not TOML"))?;

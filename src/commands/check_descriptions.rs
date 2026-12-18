@@ -2,6 +2,8 @@
 //! base commit, each part that the change since that commit touches and
 //! that has no description fails the check, or only warns in the mode
 //! `warn`. With no base, the rule does not run, and in CI a note says why.
+//! Before a description template (D354), the rule only warns: one line
+//! counts the parts and names `<name> template`.
 
 use std::ffi::OsString;
 
@@ -9,7 +11,7 @@ use ikarita_git::Side;
 use ikarita_model::{Map, NAME};
 use serde::Serialize;
 
-use crate::descriptions::{Change, Missing, missing, parts_have};
+use crate::descriptions::{Change, Missing, count_and_command, missing};
 use crate::errors::ErrorMessage;
 use crate::messages::{
     bad_mode, base_is_zero, base_not_found, base_variable, descriptions_not_checked, mode_variable,
@@ -17,6 +19,7 @@ use crate::messages::{
 };
 use crate::output::Output;
 use crate::repository::Repository;
+use crate::settings::Template;
 use crate::setup::in_ci;
 
 /// What a missing description does to the exit code of `check`.
@@ -38,14 +41,16 @@ pub struct Descriptions {
     pub mode: Mode,
     /// Why the rule did not run.
     pub reason: Option<String>,
+    /// The template of `<name>.toml`; with none, the rule never fails.
+    pub template: Option<Template>,
     pub missing: Vec<Missing>,
 }
 
 impl Descriptions {
-    /// True when the rule fails the check.
+    /// True when the rule fails the check: only after a template.
     #[must_use]
     pub fn fails(&self) -> bool {
-        self.mode == Mode::Fail && !self.missing.is_empty()
+        self.template.is_some() && self.mode == Mode::Fail && !self.missing.is_empty()
     }
 }
 
@@ -96,7 +101,7 @@ pub fn base_of(option: Option<&str>, env: &[(OsString, OsString)]) -> Option<Str
 pub fn check_descriptions(
     repository: &Repository,
     map: &Map,
-    (base, mode): (Option<&str>, Mode),
+    (base, mode, template): (Option<&str>, Mode, Option<Template>),
     env: &[(OsString, OsString)],
     output: &mut Output,
 ) -> Result<Descriptions, ErrorMessage> {
@@ -105,6 +110,7 @@ pub fn check_descriptions(
         base: None,
         mode,
         reason: None,
+        template,
         missing: Vec::new(),
     };
     let reason = match base.map(str::trim) {
@@ -133,29 +139,24 @@ pub fn check_descriptions(
 }
 
 /// The lines of the rule in the text output of `check`, when a part has
-/// no description.
+/// no description: before a template, one warning that counts them and
+/// names `<name> template`; after it, one line for each part.
 #[must_use]
 pub fn text(result: &Descriptions) -> String {
     if result.missing.is_empty() {
         return String::new();
     }
-    let short: String = result
-        .base
-        .as_deref()
-        .unwrap_or_default()
-        .chars()
-        .take(7)
-        .collect();
-    let mut text = format!(
-        "{} no description in the code (the change since {short}):\n",
-        parts_have(result.missing.len())
-    );
-    for part in &result.missing {
-        text.push_str(&format!("  {}\n", part.line_text()));
+    if result.template.is_none() {
+        return format!("warning: {}\n", count_and_command(result.missing.len()));
     }
-    text.push_str(&format!(
-        "Write each description in the code, then commit. The skill {NAME} gives the rule of each language.\n"
-    ));
+    let word = match result.mode {
+        Mode::Fail => "error",
+        Mode::Warn => "warning",
+    };
+    let mut text = String::new();
+    for part in &result.missing {
+        text.push_str(&format!("{word}: no description: {}\n", part.line_text()));
+    }
     match result.mode {
         Mode::Fail => text.push_str(&format!(
             "To make this a warning, set the variable {} to warn (on GitHub: a variable of the repository), or run \"{NAME} check --descriptions warn\".\n",

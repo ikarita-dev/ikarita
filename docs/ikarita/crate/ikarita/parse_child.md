@@ -35,7 +35,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:109`](../../../../src/commands.rs#L109)
+- [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:110`](../../../../src/commands.rs#L110)
 
 Indirect: 10 more parts, through the parts above.
 

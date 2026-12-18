@@ -27,7 +27,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::descriptions`](../../descriptions.md) · approximate · `use` line, path in the code · [`src/descriptions.rs:20`](../../../../../../src/descriptions.rs#L20)
+- [module `ikarita::descriptions`](../../descriptions.md) · approximate · `use` line, path in the code · [`src/descriptions.rs:24`](../../../../../../src/descriptions.rs#L24)
 - [module `ikarita::history::ages::prepare`](prepare.md) · approximate · `use` line, path in the code · [`src/history/ages/prepare.rs:12`](../../../../../../src/history/ages/prepare.rs#L12)
 
 Indirect: 2 more parts, through the parts above.

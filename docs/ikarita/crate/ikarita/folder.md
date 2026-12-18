@@ -29,7 +29,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:26`](../../../../src/commands.rs#L26)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:27`](../../../../src/commands.rs#L27)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:11`](../../../../src/compare.rs#L11)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:13`](../../../../src/hook/folder.rs#L13)
 - [module `ikarita::merge_driver`](merge_driver.md) · approximate · `use` line · [`src/merge_driver.rs:16`](../../../../src/merge_driver.rs#L16)

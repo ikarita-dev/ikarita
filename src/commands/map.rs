@@ -5,7 +5,7 @@
 
 use ikarita_core::map_folder;
 use ikarita_git::Side;
-use ikarita_model::Map;
+use ikarita_model::{Map, NAME};
 use serde::Serialize;
 
 use super::first_map::{first_setup, job_setup, raise, resolve_conflicts, skill_setup};
@@ -21,6 +21,7 @@ use crate::messages::{
 };
 use crate::output::{Warning, json_document};
 use crate::repository::Repository;
+use crate::settings::Settings;
 use crate::setup::ci_job::job_path;
 use crate::setup::{Report, repair};
 use crate::version::stamp::stamp;
@@ -42,6 +43,10 @@ struct Counts {
     parts: usize,
     code_parts: usize,
     no_description: usize,
+    /// True when `<name>.toml` has a template (D354): the words of the
+    /// count line.
+    #[serde(skip)]
+    template: bool,
 }
 
 #[derive(Serialize)]
@@ -73,6 +78,7 @@ pub fn map(
 ) -> Result<i32, ErrorMessage> {
     let repository = Repository::open(run.folder, run.env)?;
     let root = &repository.root;
+    let settings = Settings::load_noted(root, run.output)?;
     let listed = listed(root, &repository.paths);
     let map_version = readme_version_of_tree(root, &listed);
     let stamp = stamp(map_version.as_ref(), run.version, run.release)
@@ -98,7 +104,9 @@ pub fn map(
     if !dry_run {
         write(root, &plan)?;
         if let Some(old) = &stamp.raised {
-            raise(&repository, run.version, old, run.output)?;
+            // The CI job file is written also when only its version line
+            // changed (D357).
+            job_written = raise(&repository, run.version, old, run.output)?;
         }
         if let Some(old) = &stamp.kept {
             run.output.note(version_kept(old, run.version));
@@ -115,7 +123,7 @@ pub fn map(
         );
         setup.extend(done.actions);
         hooks = done.hooks;
-        job_written = done.job_written && !dry_run;
+        job_written |= done.job_written && !dry_run;
     } else if stamp.adopted {
         // The first map of a release build after a build from source
         // (11c, "The builds").
@@ -127,15 +135,29 @@ pub fn map(
             dry_run,
             &mut setup,
         );
-        job_written = written && !dry_run;
+        job_written |= written && !dry_run;
     }
     if !dry_run {
         resolved = resolve_conflicts(&repository, &files, run.output)?;
         // The block of AGENTS.md (D340).
-        agents = crate::agents::blocks_at_map(root, run.env, run.version, no_agents, run.output);
+        agents = crate::agents::blocks_at_map(
+            root,
+            run.env,
+            (run.version, settings.template.is_some()),
+            no_agents,
+            run.output,
+        );
     }
-    // The changed parts with no description (D341).
-    crate::descriptions::note_since_head(&repository, &made.map, Side::Working, run.output);
+    // The changed parts with no description (D341), only after a
+    // template: before it, the count line names the command (D354).
+    if settings.template.is_some() {
+        crate::descriptions::note_since_head(
+            &repository,
+            &made.map,
+            (Side::Working, settings.template),
+            run.output,
+        );
+    }
     let count = |action: Action| {
         plan.actions
             .iter()
@@ -151,6 +173,7 @@ pub fn map(
         parts,
         code_parts,
         no_description,
+        template: settings.template.is_some(),
     };
     // The skill (15, D327), then the note of an installed skill that is
     // still of another version (10b, step 10).
@@ -243,9 +266,19 @@ fn text(actions: &[(String, Action)], counts: &Counts, shown: &Shown<'_>) -> Str
             "The map in {folder}/ is current: {files} files, nothing to write.\n"
         ));
     }
-    if counts.no_description != 0 {
+    if counts.no_description != 0 && counts.template {
         text.push_str(&format!(
             "{} of {} parts have no description in the code.\n",
+            counts.no_description, counts.code_parts
+        ));
+    } else if counts.no_description != 0 {
+        let them = if counts.no_description == 1 {
+            "it"
+        } else {
+            "them"
+        };
+        text.push_str(&format!(
+            "{} of {} parts have no description. To let agents write {them}, run: {NAME} template\n",
             counts.no_description, counts.code_parts
         ));
     }

@@ -30,6 +30,11 @@ pub struct Options<'a> {
     /// `--service`: the share service of the button `Share` (D192).
     pub service: Option<&'a str>,
     pub json: bool,
+    /// In a terminal with no `--json` and no `--out`: serve the page
+    /// from the local server and wait (D347).
+    pub serve: bool,
+    /// `template`: the page opens on the template view (D358).
+    pub template_view: bool,
 }
 
 /// Where the page goes: the cache folder of the user, or `--out`.

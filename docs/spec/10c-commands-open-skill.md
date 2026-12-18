@@ -262,6 +262,53 @@ Examples:
   ikarita skill --print
 ```
 
+# ikarita template
+
+Chooses the description template of the repository and saves it in
+`ikarita.toml` ([Description templates](/spec/23a-description-templates.md),
+D346, D358). In a terminal (standard input and standard output are
+terminals, no `--json`) with no name, it serves the template view of the
+page from the local server ([The local server](/spec/23b-local-server.md))
+and waits. With a name, it writes `ikarita.toml` at once. With no name and
+no terminal, it prints the state and exits 0.
+
+Its help:
+
+```text
+Choose the description template: the form of the comment that agents
+write at the top of each file. ikarita saves it in ikarita.toml.
+
+Usage: ikarita template [doc | plain | custom --text <text>] [--json]
+
+In a terminal, with no name: opens the template view of the map in the
+browser, from a server on 127.0.0.1, and waits. Choose a template, click
+Save, then stop the server with Ctrl+C. Commit ikarita.toml.
+
+With a name, for agents and scripts: writes ikarita.toml at once. With no
+name and no terminal: prints the template of ikarita.toml.
+
+The templates of TypeScript and JavaScript files (Rust keeps //! and Go
+keeps // Package <name>):
+  doc     /** @file <description> */, in three lines
+  plain   // <description>
+  custom  your comment, with {description} exactly one time
+
+Before a template, a changed part with no description is only counted.
+After it, each commit names the part, and "ikarita check" in CI fails.
+
+Options:
+  --text <text>  The text of the template custom
+  --json         Print the result as one JSON document
+  -h, --help     Show this help
+
+Exit codes: 0 success, 2 an error.
+
+Examples:
+  ikarita template
+  ikarita template doc
+  ikarita template custom --text '// Team: web. {description}'
+```
+
 # ikarita share and ikarita unshare
 
 [Sharing: the commands](/spec/14c-share-commands.md) owns the steps, the

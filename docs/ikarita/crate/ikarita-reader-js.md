@@ -67,7 +67,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-reader-js::custom`](ikarita-reader-js/custom.md) · The custom description template (23a, "Custom"; D353): when the file comment of a file matches the template of `ikarita.toml`, its description is only the text at the place of `{description}`. · uses 2, used by 0
+- [module `ikarita-reader-js::custom`](ikarita-reader-js/custom.md) · The custom description template (23a, "Custom"; D353): when the file comment of a file matches the template of `<name>.toml`, its description is only the text at the place of `{description}`. · uses 2, used by 0
 - [module `ikarita-reader-js::facts`](ikarita-reader-js/facts.md) · The facts of a run (19a to 19c): the parts, the relations of the imports and of the `package.json` files, the files that are not owned, and what the map did not look for. · uses 15, used by 0
 
 ### Row 2

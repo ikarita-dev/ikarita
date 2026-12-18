@@ -48,13 +48,13 @@ Before you change code:
 
 1. Read `docs/ikarita/README.md`. Then read the page of each part that you
    will change, and its "Used by": these parts can break.
-2. When a part that you change has no description ("No description in
-   the code."), write its description in the same change: the doc comment
-   of its language at the top of its file. The skill `ikarita` gives the
-   rule of each language.
+2. When a file that you change has no description ("No description
+   in the code."), write its description at the top of the file, in the
+   template of `ikarita.toml`, in the same change. The first sentence says
+   what the part does for the app. The skill `ikarita` gives the rule of
+   each language.
 3. Never edit `docs/ikarita/` by hand.
 
 Each commit prints the changed parts with no description, and
-`ikarita check` in CI fails on them. ikarita writes this block and keeps it
-current: do not edit it.
+`ikarita check` in CI fails on them. ikarita writes this block and keeps it current: do not edit it.
 <!-- ikarita:end -->

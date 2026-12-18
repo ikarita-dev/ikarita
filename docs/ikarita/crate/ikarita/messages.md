@@ -38,9 +38,9 @@ Indirect: 2 more parts, through the parts above.
 
 - [module `ikarita::agents`](agents.md) · approximate · `use` line · [`src/agents.rs:22`](../../../../src/agents.rs#L22)
 - [module `ikarita::cli`](cli.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 12 relations of parts inside · [`src/commands.rs:27`](../../../../src/commands.rs#L27)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 13 relations of parts inside · [`src/commands.rs:28`](../../../../src/commands.rs#L28)
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:12`](../../../../src/compare.rs#L12)
-- [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:21`](../../../../src/descriptions.rs#L21)
+- [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line, and 1 relation of a part inside · [`src/descriptions.rs:25`](../../../../src/descriptions.rs#L25)
 - [module `ikarita::history`](history.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`src/history.rs:35`](../../../../src/history.rs#L35)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 5 relations of parts inside · [`src/hook.rs:17`](../../../../src/hook.rs#L17)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:13`](../../../../src/output.rs#L13)
@@ -73,7 +73,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::messages::history`](messages/history.md) · The messages of the change view (10d; 13a): `since-not-commit`, `look-not-recorded` and `compared-map-failed`. · uses 1, used by 0
 - [module `ikarita::messages::hook_line`](messages/hook_line.md) · The text that a hook of the repository needs (11b, "The check of the hooks"): the line for a hook file and for lefthook and husky, the item of `repos:` for the pre-commit framework, the warning `hook-line-needed` of `hooks` that gives them, and the one short line `hooks-missing` of `map` and `check` (D188). · uses 1, used by 0
 - [module `ikarita::messages::open`](messages/open.md) · The messages of `open` (10d, "The messages of open"): `bad-position`, `no-cache-folder`, `out-is-folder` and `out-in-map-folder`. · uses 3, used by 0
-- [module `ikarita::messages::settings`](messages/settings.md) · The messages of the settings file `ikarita.toml` (23a, D346) and of the command `template` (D358). · uses 2, used by 0
+- [module `ikarita::messages::settings`](messages/settings.md) · The messages of the settings file `<name>.toml` (23a, D346) and of the command `template` (D358). · uses 2, used by 0
 
 ### Row 2
 

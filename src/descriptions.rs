@@ -5,6 +5,10 @@
 //! A part counts only when it can carry a description in the code: a
 //! code part (an App or a part inside an App) that is not a folder. The
 //! rule of "a part that the change touches" is in `touches`.
+//!
+//! Before a description template (D354), the hook and `check` only count
+//! the parts and name `<name> template`; after it, each line names the
+//! file of a part.
 
 mod rules;
 #[cfg(test)]
@@ -21,6 +25,7 @@ use crate::history::ages::hunks::{Mapped, map_range, parse_hunks};
 use crate::messages::Notice;
 use crate::output::Output;
 use crate::repository::Repository;
+use crate::settings::Template;
 use crate::shown::shown;
 
 pub use rules::rule_of;
@@ -43,18 +48,14 @@ pub struct Missing {
 }
 
 impl Missing {
-    /// The text of the part on one line: its word, its label, its place
-    /// and its rule.
+    /// The text of the part on one line: its place and its rule.
     #[must_use]
     pub fn line_text(&self) -> String {
         let place = match self.line {
             Some(line) => format!("{}:{line}", self.path),
             None => self.path.clone(),
         };
-        shown(&format!(
-            "{} {} ({place}): {}",
-            self.word, self.label, self.rule
-        ))
+        shown(&format!("{place}. {}", self.rule))
     }
 }
 
@@ -187,19 +188,32 @@ pub fn missing(map: &Map, change: &Change) -> Result<Vec<Missing>, GitError> {
 /// have no description: for `map` (the working folder) and the hook
 /// `pre-commit` (the index of the commit). This is only a help: when git
 /// fails, nothing is printed.
-pub fn note_since_head(repository: &Repository, map: &Map, side: Side, output: &mut Output) {
+pub fn note_since_head(
+    repository: &Repository,
+    map: &Map,
+    (side, template): (Side, Option<Template>),
+    output: &mut Output,
+) {
     let found = Change::since_head(repository.git(), &repository.root, side)
         .and_then(|change| missing(map, &change));
     if let Ok(found) = found {
-        print_notes(output, &found);
+        print_notes(output, &found, template);
     }
 }
 
-/// The notes of the hook and of `map` (D341): one line for each part,
-/// at most `SHOWN`, then one line for the others, then one line that says
-/// what to do.
-pub fn print_notes(output: &mut Output, missing: &[Missing]) {
+/// The notes of the hook and of `map` (D341, D354). Before a template:
+/// one line that counts the parts and names `<name> template`. After
+/// it: one line for each part, at most `SHOWN`, then one line for the
+/// others.
+pub fn print_notes(output: &mut Output, missing: &[Missing], template: Option<Template>) {
     if missing.is_empty() {
+        return;
+    }
+    if template.is_none() {
+        output.note(Notice {
+            code: "no-description-total",
+            message: count_and_command(missing.len()),
+        });
         return;
     }
     for part in missing.iter().take(SHOWN) {
@@ -217,13 +231,17 @@ pub fn print_notes(output: &mut Output, missing: &[Missing]) {
             ),
         });
     }
-    output.note(Notice {
-        code: "no-description-total",
-        message: format!(
-            "{} no description in the code. Write each description in the same change: \"{NAME} check\" in CI fails without it. The skill {NAME} gives the rule of each language.",
-            parts_have(missing.len())
-        ),
-    });
+}
+
+/// The line before a template (D354): `1 changed part has no
+/// description. To let agents write it, run: <name> template`.
+#[must_use]
+pub fn count_and_command(count: usize) -> String {
+    let them = if count == 1 { "it" } else { "them" };
+    format!(
+        "{} no description. To let agents write {them}, run: {NAME} template",
+        parts_have(count)
+    )
 }
 
 /// `1 changed part has` or `<n> changed parts have`: the start of a

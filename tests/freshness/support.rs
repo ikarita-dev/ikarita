@@ -44,6 +44,17 @@ impl Fresh {
         fresh
     }
 
+    /// `new`, with the description template `doc` in `ikarita.toml`,
+    /// committed (D346, D354).
+    pub fn with_template() -> Fresh {
+        let fresh = Fresh::new();
+        fresh
+            .repo
+            .write("ikarita.toml", "[descriptions]\ntemplate = \"doc\"\n");
+        fresh.commit("template");
+        fresh
+    }
+
     pub fn root(&self) -> &Path {
         &self.repo.root
     }

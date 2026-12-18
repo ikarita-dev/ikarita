@@ -14,6 +14,7 @@ mod commands {
     pub mod git_environment;
     pub mod harness;
     pub mod help;
+    pub mod help_template;
     pub mod json;
     pub mod map;
     pub mod map_folder_edges;

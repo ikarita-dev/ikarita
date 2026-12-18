@@ -1,4 +1,4 @@
-//! The messages of the settings file `ikarita.toml` (23a, D346) and of
+//! The messages of the settings file `<name>.toml` (23a, D346) and of
 //! the command `template` (D358).
 
 use ikarita_model::NAME;
@@ -41,5 +41,32 @@ pub fn settings_key_unknown(line: Option<usize>, key: &str) -> Notice {
         message: format!(
             "{place}: this version of {NAME} does not know the key '{key}'. It stays as it is."
         ),
+    }
+}
+
+/// The line of `template <name>` that wrote the file.
+#[must_use]
+pub fn template_saved(title: &str) -> String {
+    format!(
+        "Saved the description template {title} in {}. Commit it with your next change.",
+        settings_file()
+    )
+}
+
+/// The line of `template <name>` when the file has that template already.
+#[must_use]
+pub fn template_same(title: &str) -> String {
+    format!(
+        "The description template is already {title} ({}).",
+        settings_file()
+    )
+}
+
+/// The line of `template` with no name and no terminal: the state.
+#[must_use]
+pub fn template_state(title: Option<&str>) -> String {
+    match title {
+        Some(title) => format!("Description template: {title} ({}).", settings_file()),
+        None => format!("No description template yet. A person chooses it with: {NAME} template"),
     }
 }

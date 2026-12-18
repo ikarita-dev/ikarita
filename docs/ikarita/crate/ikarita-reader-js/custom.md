@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-js::custom"
-description: "The custom description template (23a, \"Custom\"; D353): when the file comment of a file matches the template of `ikarita.toml`, its description is only the text at the place of `{description}`."
+description: "The custom description template (23a, \"Custom\"; D353): when the file comment of a file matches the template of `<name>.toml`, its description is only the text at the place of `{description}`."
 x-ikarita-format: "1"
 ---
 
@@ -15,7 +15,7 @@ x-ikarita-format: "1"
 ## What it does
 
 > The custom description template (23a, "Custom"; D353): when the file
-> comment of a file matches the template of `ikarita.toml`, its
+> comment of a file matches the template of `<name>.toml`, its
 > description is only the text at the place of `{description}`. The
 > fixed text of the template is not part of it.
 

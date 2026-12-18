@@ -11,6 +11,7 @@ pub mod now;
 pub mod open;
 pub mod share;
 pub mod skill;
+pub mod template;
 pub mod unshare;
 
 use std::ffi::OsString;

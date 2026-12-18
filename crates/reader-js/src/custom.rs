@@ -1,5 +1,5 @@
 //! The custom description template (23a, "Custom"; D353): when the file
-//! comment of a file matches the template of `ikarita.toml`, its
+//! comment of a file matches the template of `<name>.toml`, its
 //! description is only the text at the place of `{description}`. The
 //! fixed text of the template is not part of it.
 

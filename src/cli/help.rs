@@ -7,6 +7,8 @@ use ikarita_model::NAME;
 use super::args::Topic;
 use super::listing::{command_lines, example_lines, has_setup};
 
+mod template;
+
 /// The help text of the topic, with LF at the end of each line.
 #[must_use]
 pub fn help(topic: Topic, version: &str) -> String {
@@ -15,6 +17,7 @@ pub fn help(topic: Topic, version: &str) -> String {
         Topic::Map => map(),
         Topic::Check => check(),
         Topic::Open => open(),
+        Topic::Template => template::template(),
         Topic::Share => share(),
         Topic::Unshare => unshare(),
         Topic::Skill => skill(),

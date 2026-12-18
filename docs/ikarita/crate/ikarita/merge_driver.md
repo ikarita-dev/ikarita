@@ -36,7 +36,7 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::cli`](cli.md) · approximate · `use` line · [`src/cli.rs:19`](../../../../src/cli.rs#L19)
+- [module `ikarita::cli`](cli.md) · approximate · `use` line · [`src/cli.rs:20`](../../../../src/cli.rs#L20)
 
 Indirect: 10 more parts, through the parts above.
 

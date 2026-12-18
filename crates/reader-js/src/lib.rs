@@ -77,7 +77,7 @@ pub struct JsReader {
 }
 
 impl JsReader {
-    /// The reader with the custom template of `ikarita.toml`, if any.
+    /// The reader with the custom template of `<name>.toml`, if any.
     #[must_use]
     pub fn with_custom(custom: Option<Custom>) -> Self {
         JsReader { custom }
