@@ -1,0 +1,39 @@
+# Instructions for agents that work on ikarita
+
+## The purpose: every piece of work must serve it
+
+ikarita lets a person understand their own app again after agents wrote the code.
+It answers four questions from the brief (`docs/brief.md`):
+
+1. What is the architecture now?
+2. What does each part do?
+3. What changed?
+4. What does each part impact?
+
+Before you design, build or review anything, ask: **does this improve the
+understanding of the person who reads the map?** Passing the tests, decoding
+one more file format or reading one more tool is not the goal. When a feature
+does not help a person answer one of the four questions, do not build it, and
+say so.
+
+## For any user, on any stack
+
+ikarita is an open-source tool for any repository, not for one project or one
+person. Design and test each feature for a repository that uses no particular
+host or vendor:
+
+- A source that belongs to one platform (for example a Wrangler file of
+  Cloudflare or `vercel.json`) is one source among others. It is never the
+  only way to find a kind of part.
+- A repository without that platform must still get a useful map, and the
+  map must say clearly what it did not look for.
+- Name the platforms that a feature covers and the ones it does not, in the
+  spec and in the release text.
+
+## The rules of the repository
+
+- The design record is in `docs/`: `docs/brief.md`, `docs/decisions.md`, the
+  spec in `docs/spec/`, the words in `docs/glossary.md`.
+- Docs and user-facing text use ASD-STE100 Simplified Technical English.
+- The repository is public: put no private fact in a file (no personal name,
+  no local path, no e-mail, no name or code of a private project).
