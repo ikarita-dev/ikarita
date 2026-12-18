@@ -1389,7 +1389,38 @@
       "files": []
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "js-file:svelte/src/main.js",
+      "to": "js-file:svelte/src/App.svelte",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "svelte/src/main.js",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:vue-cli/src/main.js",
+      "to": "js-file:vue-cli/src/App.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "vue-cli/src/main.js",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
   "notLookedFor": [
     {
       "text": "SQL tables",

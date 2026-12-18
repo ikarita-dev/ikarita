@@ -38,17 +38,21 @@ The description of a part is its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 2 parts and 0 relations.
+The top of the repository has 2 parts and 1 relation.
 
 ```mermaid
 flowchart TB
   js_app___Aroot("Astro website site")
   js_app__lib("library lib")
+  js_app__lib --> js_app___Aroot
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
 
 ### Row 1
 
-- [Astro website `site`](js-app/@root.md) · No description in the code. · uses 0, used by 0
-- [library `lib`](js-app/lib.md) · No description in the code. · uses 0, used by 0
+- [library `lib`](js-app/lib.md) · No description in the code. · uses 1, used by 0
+
+### Row 2
+
+- [Astro website `site`](js-app/@root.md) · No description in the code. · uses 0, used by 1

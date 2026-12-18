@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [Astro website `site`](../@root.md) · exact · 1 relation of a part inside · [`lib/a.ts:1`](../../../../lib/a.ts#L1)
 
 ## Used by
 
@@ -30,4 +30,11 @@ None.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  js_app___Aroot("Astro website site"):::outside
+  js_app__lib__a_T2ets["TypeScript file a.ts"]:::this
+  js_app__lib__a_T2ets --> js_app___Aroot
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

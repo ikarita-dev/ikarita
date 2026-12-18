@@ -26,8 +26,14 @@ None.
 
 ## Used by
 
-None.
+- [JavaScript file `svelte/src/main.js`](main~2ejs.md) · exact · import · [`svelte/src/main.js:2`](../../../../../svelte/src/main.js#L2)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  js_app__svelte__src___Pa_Ppp_T2esvelte["Svelte component App.svelte"]:::this
+  js_app__svelte__src__main_T2ejs["JavaScript file main.js"]
+  js_app__svelte__src__main_T2ejs --> js_app__svelte__src___Pa_Ppp_T2esvelte
+  classDef this stroke-width:3px
+```

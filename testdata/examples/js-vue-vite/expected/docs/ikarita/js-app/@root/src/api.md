@@ -28,6 +28,8 @@ None.
 
 - [folder `src/views`](views.md) · exact · 1 relation of a part inside · [`src/views/Home.vue:32`](../../../../../src/views/Home.vue#L32)
 
+Indirect: 2 more parts, through the parts above.
+
 ## Neighbours
 
 ```mermaid

@@ -24,12 +24,13 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-js::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/resolve.rs:7`](../../../../crates/reader-js/src/resolve.rs#L7)
-- [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-js/src/resolve.rs:8`](../../../../crates/reader-js/src/resolve.rs#L8)
-- [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:9`](../../../../crates/reader-js/src/resolve.rs#L9)
-- [module `ikarita-reader-js::tsconfig`](tsconfig.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:10`](../../../../crates/reader-js/src/resolve.rs#L10)
+- [module `ikarita-reader-js::alias`](alias.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/resolve.rs:7`](../../../../crates/reader-js/src/resolve.rs#L7)
+- [module `ikarita-reader-js::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/resolve.rs:8`](../../../../crates/reader-js/src/resolve.rs#L8)
+- [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-js/src/resolve.rs:9`](../../../../crates/reader-js/src/resolve.rs#L9)
+- [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:10`](../../../../crates/reader-js/src/resolve.rs#L10)
+- [module `ikarita-reader-js::tsconfig`](tsconfig.md) · approximate · `use` line · [`crates/reader-js/src/resolve.rs:11`](../../../../crates/reader-js/src/resolve.rs#L11)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Used by
 
@@ -39,12 +40,13 @@ Indirect: 11 more parts, through the parts above.
 - [module `ikarita-reader-js::packages`](packages.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/packages.rs:18`](../../../../crates/reader-js/src/packages.rs#L18)
 - [module `ikarita-reader-js::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/run.rs:15`](../../../../crates/reader-js/src/run.rs#L15)
 
-Indirect: 10 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_js__alias["module alias"]
   crate__ikarita_reader_js__apps["module apps"]
   crate__ikarita_reader_js__entries["module entries"]
   crate__ikarita_reader_js__entry["module entry"]
@@ -59,6 +61,7 @@ flowchart TB
   crate__ikarita_reader_js__entry -.-> crate__ikarita_reader_js__resolve
   crate__ikarita_reader_js__facts -.-> crate__ikarita_reader_js__resolve
   crate__ikarita_reader_js__packages -.-> crate__ikarita_reader_js__resolve
+  crate__ikarita_reader_js__resolve -.-> crate__ikarita_reader_js__alias
   crate__ikarita_reader_js__resolve -.-> crate__ikarita_reader_js__apps
   crate__ikarita_reader_js__resolve -.-> crate__ikarita_reader_js__paths
   crate__ikarita_reader_js__resolve -.-> crate__ikarita_reader_js__scan

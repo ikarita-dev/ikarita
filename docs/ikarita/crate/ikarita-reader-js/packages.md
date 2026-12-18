@@ -38,7 +38,7 @@ None.
 - [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/packages.rs:20`](../../../../crates/reader-js/src/packages.rs#L20)
 - [module `ikarita-reader-js::tsconfig`](tsconfig.md) · approximate · `use` line · [`crates/reader-js/src/packages.rs:21`](../../../../crates/reader-js/src/packages.rs#L21)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Used by
 

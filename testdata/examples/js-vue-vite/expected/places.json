@@ -146,17 +146,6 @@
       "contains": "M549.9 64C549.9 95 129.6 95 129.6 126L129.6 142L129.6 148",
       "boxes": [
         {
-          "part": "js-file:src/App.vue",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
           "part": "js-file:src/main.ts",
           "band": "code",
           "removed": false,
@@ -168,13 +157,13 @@
           "height": 96
         },
         {
-          "part": "js-folder:src/components",
+          "part": "js-folder:src/router",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
+          "row": 3,
+          "x": 70,
+          "y": 352,
           "width": 204,
           "height": 96
         },
@@ -185,6 +174,17 @@
           "changeOnly": false,
           "row": 3,
           "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/App.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
           "y": 352,
           "width": 204,
           "height": 96
@@ -201,7 +201,7 @@
           "height": 96
         },
         {
-          "part": "js-folder:src/router",
+          "part": "js-folder:src/components",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -214,23 +214,67 @@
       ],
       "lines": [
         {
+          "from": "js-file:src/App.vue",
+          "to": "js-folder:src/components",
+          "removed": false,
+          "path": "M648 448C648 471.5 567.8 471.5 567.8 495",
+          "arrow": {
+            "x": 567.8,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/main.ts",
+          "to": "js-file:src/App.vue",
+          "removed": false,
+          "path": "M448.8 298C448.8 321.5 648 321.5 648 345",
+          "arrow": {
+            "x": 648,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
           "from": "js-file:src/main.ts",
           "to": "js-folder:src/router",
           "removed": false,
-          "path": "M410 298C410 321 529 321 529 344L529 456L529 495",
+          "path": "M371.2 298C371.2 321.5 172 321.5 172 345",
           "arrow": {
-            "x": 529,
-            "y": 502,
+            "x": 172,
+            "y": 352,
             "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:src/router",
+          "to": "js-folder:src/views",
+          "removed": false,
+          "path": "M274 400L301 400",
+          "arrow": {
+            "x": 308,
+            "y": 400,
+            "direction": "right"
           }
         },
         {
           "from": "js-folder:src/views",
           "to": "js-folder:src/api",
           "removed": false,
-          "path": "M410 448C410 471.5 291 471.5 291 495",
+          "path": "M371.2 448C371.2 471.5 291 471.5 291 495",
           "arrow": {
             "x": 291,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:src/views",
+          "to": "js-folder:src/components",
+          "removed": false,
+          "path": "M448.8 448C448.8 471.5 490.2 471.5 490.2 495",
+          "arrow": {
+            "x": 490.2,
             "y": 502,
             "direction": "down"
           }
@@ -332,18 +376,18 @@
     {
       "open": "js-folder:src/components",
       "width": 820,
-      "height": 478,
-      "rowCount": 4,
+      "height": 586,
+      "rowCount": 5,
       "frame": {
         "x": 30,
-        "y": 134,
+        "y": 242,
         "width": 760,
         "height": 342,
         "heightNow": 342
       },
       "head": {
         "x": 44,
-        "y": 148,
+        "y": 256,
         "width": 221.6,
         "height": 28,
         "text": "folder components · 4 inside"
@@ -382,27 +426,38 @@
           "height": 34
         }
       ],
-      "contains": "M602.9 64C602.9 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "contains": "M602.9 64C602.9 87 410 87 410 110L410 180C410 207 154.8 207 154.8 234L154.8 250L154.8 256",
       "boxes": [
         {
-          "part": "js-file:src/components/Badge.vue",
-          "band": "code",
+          "part": "js-folder:src/views",
+          "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 221,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:src/App.vue",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 427,
+          "y": 118,
+          "width": 172,
+          "height": 54
         },
         {
           "part": "js-file:src/components/CartList.vue",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
+          "row": 3,
+          "x": 70,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -411,9 +466,9 @@
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
+          "row": 3,
+          "x": 308,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -423,19 +478,64 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
+          "x": 546,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/components/Badge.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
           "x": 308,
-          "y": 352,
+          "y": 460,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "js-file:src/App.vue",
+          "to": "js-file:src/components/TopBar.vue",
+          "removed": false,
+          "path": "M513 172C513 203 608.9 203 608.9 234L608.9 250L608.9 248L608.9 292C608.9 297.5 648 297.5 648 303",
+          "arrow": {
+            "x": 648,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/components/CartList.vue",
+          "to": "js-file:src/components/Badge.vue",
+          "removed": false,
+          "path": "M172 406C172 429.5 410 429.5 410 453",
+          "arrow": {
+            "x": 410,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:src/views",
+          "to": "js-file:src/components/CartList.vue",
+          "removed": false,
+          "path": "M307 172C307 203 282.6 203 282.6 234L282.6 250L282.6 248L282.6 292C282.6 297.5 172 297.5 172 303",
+          "arrow": {
+            "x": 172,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
     },
     {
       "open": "js-folder:src/router",
       "width": 535,
-      "height": 436,
-      "rowCount": 4,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
         "x": 103.9,
         "y": 242,
@@ -507,6 +607,17 @@
           "y": 310,
           "width": 204,
           "height": 96
+        },
+        {
+          "part": "js-folder:src/views",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 181.3,
+          "y": 504,
+          "width": 172,
+          "height": 54
         }
       ],
       "lines": [
@@ -520,24 +631,35 @@
             "y": 310,
             "direction": "down"
           }
+        },
+        {
+          "from": "js-file:src/router/index.ts",
+          "to": "js-folder:src/views",
+          "removed": false,
+          "path": "M267.3 406L267.3 426L267.3 442L267.3 497",
+          "arrow": {
+            "x": 267.3,
+            "y": 504,
+            "direction": "down"
+          }
         }
       ]
     },
     {
       "open": "js-folder:src/views",
       "width": 527,
-      "height": 480,
-      "rowCount": 4,
+      "height": 588,
+      "rowCount": 5,
       "frame": {
         "x": 103.6,
-        "y": 134,
+        "y": 242,
         "width": 319.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
         "x": 117.6,
-        "y": 148,
+        "y": 256,
         "width": 185.6,
         "height": 28,
         "text": "folder views · 1 inside"
@@ -576,16 +698,27 @@
           "height": 34
         }
       ],
-      "contains": "M456.3 64C456.3 95 210.4 95 210.4 126L210.4 142L210.4 148",
+      "contains": "M456.3 64C456.3 87 366.4 87 366.4 110L366.4 180C366.4 207 210.4 207 210.4 234L210.4 250L210.4 256",
       "boxes": [
+        {
+          "part": "js-folder:src/router",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 177.4,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
         {
           "part": "js-file:src/views/Home.vue",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
+          "row": 3,
           "x": 161.4,
-          "y": 202,
+          "y": 310,
           "width": 204,
           "height": 96
         },
@@ -594,9 +727,20 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 177.4,
-          "y": 396,
+          "row": 4,
+          "x": 74.4,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-folder:src/components",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 280.4,
+          "y": 504,
           "width": 172,
           "height": 54
         }
@@ -606,10 +750,32 @@
           "from": "js-file:src/views/Home.vue",
           "to": "js-folder:src/api",
           "removed": false,
-          "path": "M263.4 298L263.4 318L263.4 334L263.4 389",
+          "path": "M224.6 406L224.6 426L224.6 442C224.6 469.5 160.4 469.5 160.4 497",
+          "arrow": {
+            "x": 160.4,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/views/Home.vue",
+          "to": "js-folder:src/components",
+          "removed": false,
+          "path": "M302.2 406L302.2 426L302.2 442C302.2 469.5 366.4 469.5 366.4 497",
+          "arrow": {
+            "x": 366.4,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:src/router",
+          "to": "js-file:src/views/Home.vue",
+          "removed": false,
+          "path": "M263.4 172C263.4 203 320.2 203 320.2 234L320.2 250L320.2 248L320.2 292C320.2 297.5 263.4 297.5 263.4 303",
           "arrow": {
             "x": 263.4,
-            "y": 396,
+            "y": 310,
             "direction": "down"
           }
         }

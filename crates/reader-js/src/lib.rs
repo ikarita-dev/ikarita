@@ -12,6 +12,7 @@
 #![forbid(unsafe_code)]
 
 mod address;
+mod alias;
 mod apps;
 mod calls;
 mod child;
@@ -33,6 +34,7 @@ mod literal;
 mod loose;
 mod manifest;
 mod named;
+mod nuxt;
 mod packages;
 mod parse;
 mod parts;

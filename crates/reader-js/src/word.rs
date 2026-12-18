@@ -73,6 +73,40 @@ const TAGS: [&str; 41] = [
     "@modelcontextprotocol/server",
 ];
 
+/// True when the package names the framework as a package that the App
+/// runs on. A library names its framework only in `peerDependencies` or
+/// `devDependencies`: that is no word of the framework (D237). Electron
+/// is the exception: an Electron app has `main` and the package in
+/// `devDependencies`.
+fn runs_on(package: Option<&Package>, name: &str) -> bool {
+    package.is_some_and(|p| {
+        let entry = p.field("main").is_some() || p.field("module").is_some() || p.exports.is_some();
+        if !entry || name == "electron" {
+            p.names(name)
+        } else {
+            [0, 3]
+                .iter()
+                .any(|at| p.lists[*at].iter().any(|d| d.name == name))
+        }
+    })
+}
+
+/// The word of the first rows of "The word": a package name or a
+/// configuration file of a framework, or `None`.
+pub(crate) fn framework_word(
+    repo: &Repo<'_>,
+    folder: &str,
+    package: Option<&Package>,
+) -> Option<&'static str> {
+    NAMED
+        .iter()
+        .find(|(packages, config, _)| {
+            packages.iter().any(|name| runs_on(package, name))
+                || config.is_some_and(|config| has_config(repo, folder, config))
+        })
+        .map(|(_, _, word)| *word)
+}
+
 /// The word, the outputs and the tags of one App.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct Words {
@@ -109,28 +143,10 @@ pub(crate) fn words(repo: &Repo<'_>, app: &App, facts: &Facts<'_>) -> Words {
                 && at_or_below(folder, path)
                 && folder_of(folder_of(path)) == folder
         });
-    // A library names its framework only in `peerDependencies` or
-    // `devDependencies`: that is no word of the framework (D237). Electron
-    // is the exception: an Electron app has `main` and the package in
-    // `devDependencies`.
-    let runs_on = |name: &str| {
-        facts.package.is_some_and(|p| {
-            if !entry || name == "electron" {
-                p.names(name)
-            } else {
-                [0, 3]
-                    .iter()
-                    .any(|at| p.lists[*at].iter().any(|d| d.name == name))
-            }
-        })
-    };
-    let named = NAMED.iter().find(|(packages, config, _)| {
-        packages.iter().any(|name| runs_on(name))
-            || config.is_some_and(|config| has_config(repo, folder, config))
-    });
+    let runs_on = |name: &str| runs_on(facts.package, name);
     let served = facts.served;
-    let word = match named {
-        Some((_, _, word)) => *word,
+    let word = match framework_word(repo, folder, facts.package) {
+        Some(word) => word,
         None if facts.worker => "Worker",
         None if has_config(repo, folder, "vite") && (vite_index || served) => "Vite website",
         None if runs_on("vue") && holds(repo, folder, "vue") => "Vue app",

@@ -539,13 +539,35 @@
     "selected": [
       {
         "part": "js-file:svelte/src/App.svelte",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:svelte/src/main.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:svelte/src/main.js",
+            "to": "js-file:svelte/src/App.svelte",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "js-file:svelte/src/main.js",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:svelte/src/App.svelte",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:svelte/src/main.js",
+            "to": "js-file:svelte/src/App.svelte",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:svelte/src",
@@ -589,13 +611,35 @@
     "selected": [
       {
         "part": "js-file:vue-cli/src/App.vue",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:vue-cli/src/main.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:vue-cli/src/main.js",
+            "to": "js-file:vue-cli/src/App.vue",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "js-file:vue-cli/src/main.js",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:vue-cli/src/App.vue",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:vue-cli/src/main.js",
+            "to": "js-file:vue-cli/src/App.vue",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:vue-cli/src",

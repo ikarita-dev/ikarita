@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-None.
+- [folder `src/views`](../views.md) · exact · 1 relation of a part inside · [`src/router/index.ts:7`](../../../../../../src/router/index.ts#L7)
 
 ## Used by
 
@@ -34,7 +34,9 @@ None.
 flowchart TB
   js_app___Aroot__src__main_T2ets["TypeScript file main.ts"]:::outside
   js_app___Aroot__src__router__index_T2ets["TypeScript file index.ts"]:::this
+  js_app___Aroot__src__views["folder views"]:::outside
   js_app___Aroot__src__main_T2ets --> js_app___Aroot__src__router__index_T2ets
+  js_app___Aroot__src__router__index_T2ets --> js_app___Aroot__src__views
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

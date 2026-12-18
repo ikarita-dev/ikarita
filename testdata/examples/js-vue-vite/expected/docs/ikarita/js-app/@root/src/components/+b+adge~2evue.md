@@ -26,8 +26,16 @@ None.
 
 ## Used by
 
-None.
+- [Vue component `src/components/CartList.vue`](+c+art+l+ist~2evue.md) · exact · import · [`src/components/CartList.vue:4`](../../../../../../src/components/CartList.vue#L4)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  js_app___Aroot__src__components___Pb_Padge_T2evue["Vue component Badge.vue"]:::this
+  js_app___Aroot__src__components___Pc_Part_Pl_Pist_T2evue["Vue component CartList.vue"]
+  js_app___Aroot__src__components___Pc_Part_Pl_Pist_T2evue --> js_app___Aroot__src__components___Pb_Padge_T2evue
+  classDef this stroke-width:3px
+```

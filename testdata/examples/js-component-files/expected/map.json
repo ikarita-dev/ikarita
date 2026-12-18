@@ -175,7 +175,23 @@
       "files": []
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "js-file:lib/a.ts",
+      "to": "js-file:src/Menu.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "lib/a.ts",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
   "notLookedFor": [
     {
       "text": "SQL tables",

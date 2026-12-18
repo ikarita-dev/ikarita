@@ -445,6 +445,51 @@
   ],
   "relations": [
     {
+      "from": "js-file:src/App.vue",
+      "to": "js-file:src/components/TopBar.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/App.vue",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/components/CartList.vue",
+      "to": "js-file:src/components/Badge.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/components/CartList.vue",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/main.ts",
+      "to": "js-file:src/App.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/main.ts",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
       "from": "js-file:src/main.ts",
       "to": "js-file:src/router/index.ts",
       "exact": true,
@@ -460,6 +505,21 @@
       ]
     },
     {
+      "from": "js-file:src/router/index.ts",
+      "to": "js-file:src/views/Home.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/router/index.ts",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
       "from": "js-file:src/views/Home.vue",
       "to": "js-file:src/api/cart.ts",
       "exact": true,
@@ -469,6 +529,21 @@
           "place": {
             "path": "src/views/Home.vue",
             "line": 32
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:src/views/Home.vue",
+      "to": "js-file:src/components/CartList.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "src/views/Home.vue",
+            "line": 31
           },
           "name": null
         }

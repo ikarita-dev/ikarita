@@ -26,8 +26,15 @@ None.
 
 ## Used by
 
-None.
+- [Vue component `src/App.vue`](../+a+pp~2evue.md) · exact · import · [`src/App.vue:5`](../../../../../../src/App.vue#L5)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  js_app___Aroot__src___Pa_Ppp_T2evue["Vue component App.vue"]:::outside
+  js_app___Aroot__src__components___Pt_Pop_Pb_Par_T2evue["Vue component TopBar.vue"]:::this
+  js_app___Aroot__src___Pa_Ppp_T2evue --> js_app___Aroot__src__components___Pt_Pop_Pb_Par_T2evue
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
