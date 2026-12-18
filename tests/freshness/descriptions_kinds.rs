@@ -134,3 +134,38 @@ fn the_parts_of_a_go_module() {
         ran.stdout
     );
 }
+
+#[test]
+fn a_component_file_names_its_script_block_or_an_html_comment() {
+    let repo = mapped("js-vue-vite");
+    for path in [
+        "src/views/Home.vue",
+        "src/components/TopBar.vue",
+        "src/components/Legacy.vue",
+    ] {
+        let text = repo.read(path);
+        repo.write(path, &format!("{text}\n"));
+    }
+    commit_mapped(&repo);
+    let ran = check(&repo, "HEAD~1", &[]);
+    assert_eq!(ran.code, Some(1));
+    for line in [
+        "error: no description: src/views/Home.vue. Write it at the top of its first <script> block, as ikarita.toml says.",
+        "error: no description: src/components/TopBar.vue. Write it in an HTML comment on the first line of the file.",
+        "error: no description: src/components/Legacy.vue. Write it in an HTML comment on the first line of the file.",
+    ] {
+        assert!(ran.stdout.contains(line), "{line}\n{}", ran.stdout);
+    }
+    let astro = mapped("js-component-files");
+    let text = astro.read("src/pages/index.astro");
+    astro.write("src/pages/index.astro", &format!("{text}\n"));
+    commit_mapped(&astro);
+    let ran = check(&astro, "HEAD~1", &[]);
+    assert!(
+        ran.stdout.contains(
+            "error: no description: src/pages/index.astro. Write it at the top of its --- block, as ikarita.toml says."
+        ),
+        "{}",
+        ran.stdout
+    );
+}

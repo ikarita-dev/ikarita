@@ -3,10 +3,17 @@
 //! the line of the first import. The server reads the file of the
 //! working folder at the time of the request. The page never holds the
 //! text of the code.
+//!
+//! In a component file the description goes inside its first script
+//! block (D382): `above` counts the lines of the list before the place
+//! of the comment. When that place is below the first lines, the list
+//! starts at the line of the start tag, and `from` is its line.
 
 use std::fs;
 use std::io::Read as _;
 use std::path::Path;
+
+use ikarita_reader_js::top_of;
 
 /// The lines of the top.
 pub const LINES: usize = 12;
@@ -15,12 +22,24 @@ pub const WIDTH: usize = 200;
 /// The most bytes that the server reads.
 const READ: u64 = 64 * 1024;
 
+/// The highest line of the start tag of a script block for which the list
+/// starts at line 1.
+const NEAR: u32 = 6;
+
 /// The top of a file.
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct Top {
     pub lines: Vec<String>,
     /// The line (from 1) of the first `import`, among the lines read.
     pub import: Option<usize>,
+    /// The number of first lines of the list before the place of the
+    /// description (D382); 0 at the top of the file.
+    pub above: usize,
+    /// The line (from 1) of the first line of the list.
+    pub from: usize,
+    /// For a component file with no script block: `html` (an HTML comment
+    /// on the first line) or `fence` (the `---` lines of Astro).
+    pub form: Option<&'static str>,
 }
 
 /// The top of the file at the path (from the root). A file that is not a
@@ -44,10 +63,65 @@ pub fn top_of_file(root: &Path, path: &str) -> Top {
         .iter()
         .position(|line| line.starts_with("import ") || line.starts_with("import{"))
         .map(|at| at + 1);
+    let (mut above, mut from, mut form) = (0, 1, None);
+    match top_of(path, &text) {
+        Some(ikarita_reader_js::Top::Block { line }) if line <= NEAR => {
+            above = line as usize;
+        }
+        Some(ikarita_reader_js::Top::Block { line }) => {
+            (above, from) = (1, line as usize);
+        }
+        Some(ikarita_reader_js::Top::Html) => form = Some("html"),
+        Some(ikarita_reader_js::Top::Fence) => form = Some("fence"),
+        None => {}
+    }
     let lines = all
         .iter()
+        .skip(from - 1)
         .take(LINES)
         .map(|line| line.trim_end_matches('\r').chars().take(WIDTH).collect())
         .collect();
-    Top { lines, import }
+    Top {
+        lines,
+        import,
+        above,
+        from,
+        form,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::top_of_file;
+
+    fn top(path: &str, text: &str) -> super::Top {
+        let root = std::env::temp_dir().join(format!("ikarita-top-{}", std::process::id()));
+        let full = root.join(path);
+        std::fs::create_dir_all(full.parent().expect("a folder")).expect("folder");
+        std::fs::write(&full, text).expect("write");
+        top_of_file(&root, path)
+    }
+
+    #[test]
+    fn the_place_of_the_description_of_a_component_file() {
+        let near = top(
+            "a/App.vue",
+            "<template><a/></template>\n<script setup lang=\"ts\">\nimport A from \"./A.vue\";\n</script>\n",
+        );
+        assert_eq!((near.above, near.from, near.form), (2, 1, None));
+        let far = format!(
+            "<template>\n{}</template>\n<script setup>\nimport A from \"./A.vue\";\n</script>\n",
+            "<p/>\n".repeat(20)
+        );
+        let far = top("a/Home.vue", &far);
+        assert_eq!((far.above, far.from), (1, 23));
+        assert_eq!(far.lines[0], "<script setup>");
+        assert_eq!(
+            top("a/Badge.vue", "<template><b/></template>\n").form,
+            Some("html")
+        );
+        assert_eq!(top("a/index.astro", "<p/>\n").form, Some("fence"));
+        let code = top("a/b.ts", "import a from \"./a\";\n");
+        assert_eq!((code.above, code.from, code.form), (0, 1, None));
+    }
 }

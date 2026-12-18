@@ -35,7 +35,7 @@ None.
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 18 relations of parts inside · [`Cargo.toml:61`](../../../Cargo.toml#L61)
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 71 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:56`](../../../Cargo.toml#L56)
-- [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, and 4 relations of parts inside · [`Cargo.toml:58`](../../../Cargo.toml#L58)
+- [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, and 6 relations of parts inside · [`Cargo.toml:58`](../../../Cargo.toml#L58)
 - [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency · [`Cargo.toml:55`](../../../Cargo.toml#L55)
 - [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency · [`Cargo.toml:57`](../../../Cargo.toml#L57)
 - [crate `ikarita-share`](ikarita-share.md) · exact · Cargo dependency, and 11 relations of parts inside · [`Cargo.toml:64`](../../../Cargo.toml#L64)
@@ -53,7 +53,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 31 parts inside, 8 related parts outside and 170 relations.
+This part has 31 parts inside, 8 related parts outside and 171 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -72,7 +72,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita::commands`](ikarita/commands.md) · The commands `map` and `check` (10b), and what they share: the map of the working folder, the version rule of the README, and the shapes of their JSON results (10d). · uses 29, used by 4
 - [module `ikarita::proposed`](ikarita/proposed.md) · The proposed part of the template view (23a, "The proposed part"; D351): the view opens on one real file part with no description, so the person sees the preview on their own code at once. · uses 2, used by 1
-- [module `ikarita::serve`](ikarita/serve.md) · The local server of `open` and `template` in a terminal (23b; D347 to D350): only the standard library, `127.0.0.1` only, one request at a time on one thread, the page as one complete file. · uses 5, used by 1
+- [module `ikarita::serve`](ikarita/serve.md) · The local server of `open` and `template` in a terminal (23b; D347 to D350): only the standard library, `127.0.0.1` only, one request at a time on one thread, the page as one complete file. · uses 6, used by 1
 
 ### Row 4
 

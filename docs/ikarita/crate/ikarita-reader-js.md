@@ -41,7 +41,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 4 relations of parts inside · [`Cargo.toml:58`](../../../Cargo.toml#L58)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 6 relations of parts inside · [`Cargo.toml:58`](../../../Cargo.toml#L58)
 
 ## Neighbours
 

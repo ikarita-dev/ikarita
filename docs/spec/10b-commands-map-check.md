@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:01:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:48:24+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -198,9 +198,10 @@ Before you change code:
    will change, and its "Used by": these parts can break.
 2. When a file that you change has no description ("No description
    in the code."), write its description at the top of the file, in the
-   template of `ikarita.toml`, in the same change. The first sentence says
-   what the part does for the app. The skill `ikarita` gives the rule of
-   each language.
+   template of `ikarita.toml`, in the same change. In a .vue, .svelte or
+   .astro file, write it at the top of the first script block (Astro: the
+   --- block). The first sentence says what the part does for the app.
+   The skill `ikarita` gives the rule of each language.
 3. Never edit `docs/ikarita/` by hand.
 
 Each commit prints the changed parts with no description, and
