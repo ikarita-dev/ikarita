@@ -18,7 +18,7 @@ No description in the code.
 
 ## Entry points and pages
 
-None.
+- Page `/` · [TypeScript file `apps/web/app/page.tsx`](app/page~2etsx.md) · [`apps/web/app/page.tsx`](../../../../apps/web/app/page.tsx)
 
 ## Uses
 

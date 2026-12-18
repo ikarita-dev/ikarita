@@ -29,7 +29,7 @@ x-ikarita-format: "1"
 
 ## Uses
 
-- [Next.js app `apps/web`](../js-app/apps-web.md) · exact · runs `/api/cron/daily` · [`apps/web/vercel.json:3`](../../../apps/web/vercel.json#L3)
+- [Next.js app `apps/web`](../js-app/apps-web.md) · exact · 1 relation of a part inside · [`apps/web/vercel.json:3`](../../../apps/web/vercel.json#L3)
 
 ## Used by
 

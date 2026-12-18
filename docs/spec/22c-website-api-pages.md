@@ -4,7 +4,7 @@ title: "ikarita spec — the line from a website to its API, and the pages and r
 description: "How 0.1.0-alpha.8 draws a dashed line from a file of a website that calls a path of its own site (fetch('/api/…')) to the part that serves that path, exactly when the line is drawn and when it is not; and how the TypeScript and JavaScript reader lists the pages and the route handlers of Next.js (app router and pages router), Astro and SvelteKit from their file names, with the route path as label, so that a Vercel cron also reaches its route file. The third of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T09:06:50+09:00" }
 ---
 
 This file is the third of four files on `0.1.0-alpha.8`. It has two
@@ -115,7 +115,7 @@ From the example `js-pattern-next` of ticket 26:
 | `app/page.tsx` | page `/` |
 | `app/(shop)/cart/page.tsx` | page `/cart` |
 | `app/blog/[slug]/page.tsx` | page `/blog/[slug]` |
-| `app/docs/[[...path]]/page.mdx` | page `/docs/[[...path]]`, owner the folder `app/docs/[[...path]]` (an `.mdx` file is no part) |
+| `app/docs/[[...path]]/page.mdx` | page `/docs/[[...path]]`, owner the folder `app`: an `.mdx` file is no part, and the folder `app/docs/[[...path]]` holds no code file, so it is no part (19b) |
 | `app/@modal/(.)photo/[id]/page.tsx` | none: an intercepting route |
 | `app/_lib/page.tsx` | none: a private folder |
 | `app/api/orders/route.ts` with `export async function GET` and `export async function POST` | `GET /api/orders`, `POST /api/orders` |
@@ -236,7 +236,8 @@ The `runs` relation of a Vercel cron job (21c) goes to the App of its
 `rest` entry points of the App and of each part inside it) match the
 cron path, closed, and have one owner, the relation goes to that owner,
 the route file (D315). It stays exact when each segment is equal, and is
-approximate when a dynamic segment matched. Else it stays on the App.
+approximate when a dynamic segment matched: then its fact is `calls`, not
+`runs`, because `runs` is always exact (D321). Else it stays on the App.
 
 # What the map did not look for
 

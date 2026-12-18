@@ -1,0 +1,55 @@
+---
+type: Map
+title: "Map of this repository"
+description: "The map of the architecture of this repository, made from its code by ikarita."
+x-ikarita-format: "1"
+x-ikarita-version: "0.0.0"
+---
+
+# Map of this repository
+
+ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
+
+## What the map did not look for
+
+- SQL tables
+- UTCP entry points
+- calls over the network with no fixed address or path in the code
+- calls through a trait
+- entry points of frameworks with no pattern
+- imports in Vue, Svelte and Astro files
+- outside services and databases that no package of the catalog names
+- services that the code reaches by an address from configuration or a variable
+- tests, examples, benchmarks and build scripts
+- the difference between a read and a write
+
+## Languages that the map cannot read
+
+- Svelte: 4 files
+
+## Descriptions
+
+5 of 6 parts have no description in the code.
+
+The description of a part is its doc comment in the code.
+
+- [TypeScript file `src/routes/api/items/+server.ts`](js-app/@root/src/routes/api/items/~2bserver~2ets.md) · [`src/routes/api/items/+server.ts`](../../src/routes/api/items/+server.ts)
+- [folder `src`](js-app/@root/src.md) · [`src/routes/api/items/+server.ts`](../../src/routes/api/items/+server.ts)
+- [folder `src/routes`](js-app/@root/src/routes.md) · [`src/routes/api/items/+server.ts`](../../src/routes/api/items/+server.ts)
+- [folder `src/routes/api`](js-app/@root/src/routes/api.md) · [`src/routes/api/items/+server.ts`](../../src/routes/api/items/+server.ts)
+- [folder `src/routes/api/items`](js-app/@root/src/routes/api/items.md) · [`src/routes/api/items/+server.ts`](../../src/routes/api/items/+server.ts)
+
+## The top of the repository
+
+The top of the repository has 1 part and 0 relations.
+
+```mermaid
+flowchart TB
+  js_app___Aroot("SvelteKit app store · website")
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle. The data stores are in the last rows.
+
+### Row 1
+
+- [SvelteKit app `store`](js-app/@root.md) · website · The store on SvelteKit. · uses 0, used by 0

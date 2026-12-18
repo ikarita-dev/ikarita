@@ -28,6 +28,7 @@ pub(crate) const PRISMA: &str = "Prisma schemas with no single provider";
 pub(crate) const ENV_DYNAMIC: &str = "environment variables with a name that is not a fixed text";
 pub(crate) const VERCEL: &str = "vercel.json files that cannot be read";
 pub(crate) const NO_CODE: &str = "jobs whose code is not on the map";
+pub(crate) const NO_METHODS: &str = "route files whose methods the map cannot read";
 
 /// Each fixed text of `notLookedFor` that the reader gives (09c): a test
 /// checks that each one is safe as markdown.
@@ -53,6 +54,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         ENV_DYNAMIC,
         VERCEL,
         NO_CODE,
+        NO_METHODS,
         ikarita_model::HOST_NOT_FIXED,
     ]
     .map(str::to_owned)

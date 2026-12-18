@@ -18,7 +18,7 @@ No description in the code.
 
 ## Entry points and pages
 
-None.
+- Page `/` · [`apps/web/app/page.tsx`](../../../../../apps/web/app/page.tsx)
 
 ## Uses
 

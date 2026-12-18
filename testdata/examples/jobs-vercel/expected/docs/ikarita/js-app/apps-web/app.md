@@ -18,7 +18,8 @@ No description in the code.
 
 ## Entry points and pages
 
-None.
+- REST `GET /api/cron/daily` · [TypeScript file `apps/web/app/api/cron/daily/route.ts`](app/api/cron/daily/route~2ets.md) · [`apps/web/app/api/cron/daily/route.ts:2`](../../../../apps/web/app/api/cron/daily/route.ts#L2)
+- REST `GET /api/cron/weekly` · [TypeScript file `apps/web/app/api/cron/weekly/route.ts`](app/api/cron/weekly/route~2ets.md) · [`apps/web/app/api/cron/weekly/route.ts:2`](../../../../apps/web/app/api/cron/weekly/route.ts#L2)
 
 ## Uses
 
@@ -26,25 +27,40 @@ None.
 
 ## Used by
 
-None.
+- [Vercel cron job `/api/cron/daily@apps/web`](../../job/vercel-cron-~2fapi~2fcron~2fdaily@apps-web.md) · exact · 1 relation of a part inside · [`apps/web/vercel.json:3`](../../../../apps/web/vercel.json#L3)
+- [Vercel cron job `/api/cron/weekly`](../../job/vercel-cron-~2fapi~2fcron~2fweekly.md) · exact · 1 relation of a part inside · [`apps/web/vercel.json:5`](../../../../apps/web/vercel.json#L5)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  js_app__apps_web__app["folder app"]:::this
+  job__vercel_cron__T2fapi_T2fcron_T2fdaily_Aapps_web>"Vercel cron job /api/cron/daily@apps/web"]:::outside
+  job__vercel_cron__T2fapi_T2fcron_T2fweekly>"Vercel cron job /api/cron/weekly"]:::outside
+  job__vercel_cron__T2fapi_T2fcron_T2fdaily_Aapps_web --> js_app__apps_web__app
+  job__vercel_cron__T2fapi_T2fcron_T2fweekly --> js_app__apps_web__app
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```
 
 ## Inside
 
-This part has 1 part inside, 0 related parts outside and 0 relations.
+This part has 1 part inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  job__vercel_cron__T2fapi_T2fcron_T2fdaily_Aapps_web>"Vercel cron job /api/cron/daily@apps/web"]:::outside
+  job__vercel_cron__T2fapi_T2fcron_T2fweekly>"Vercel cron job /api/cron/weekly"]:::outside
   subgraph js_app__apps_web__app ["folder app"]
     js_app__apps_web__app__api["folder api"]
   end
+  job__vercel_cron__T2fapi_T2fcron_T2fdaily_Aapps_web --> js_app__apps_web__app__api
+  job__vercel_cron__T2fapi_T2fcron_T2fweekly --> js_app__apps_web__app__api
+  classDef outside stroke-dasharray:4 3
 ```
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
 ### Row 1
 
-- [folder `apps/web/app/api`](app/api.md) · No description in the code. · uses 0, used by 0
+- [folder `apps/web/app/api`](app/api.md) · No description in the code. · uses 0, used by 2

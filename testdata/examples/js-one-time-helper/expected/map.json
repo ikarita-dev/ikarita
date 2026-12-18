@@ -41,7 +41,16 @@
       "facts": [],
       "tags": [],
       "entryPoints": [],
-      "pages": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/page.tsx",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "app/page.tsx",
         "line": null

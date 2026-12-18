@@ -1,0 +1,267 @@
+{
+  "format": 4,
+  "parts": [
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "SvelteKit app",
+      "label": "store",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The store on SvelteKit.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The store on SvelteKit.",
+          "place": {
+            "path": "package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "svelte",
+        "vite"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "package.json",
+        "svelte.config.js",
+        "vite.config.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/routes/api/items/+server.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "+server.ts",
+      "parent": "js-folder:src/routes/api/items",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /api/items",
+          "pattern": "sveltekit-endpoint",
+          "place": {
+            "path": "src/routes/api/items/+server.ts",
+            "line": 9
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/items",
+          "pattern": "sveltekit-endpoint",
+          "place": {
+            "path": "src/routes/api/items/+server.ts",
+            "line": 1
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /api/items",
+          "pattern": "sveltekit-endpoint",
+          "place": {
+            "path": "src/routes/api/items/+server.ts",
+            "line": 5
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/routes/api/items/+server.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/routes/api/items/+server.ts"
+      ]
+    },
+    {
+      "name": "js-folder:src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/routes/api/items/+server.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src/routes",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "routes",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "sveltekit-page",
+          "place": {
+            "path": "src/routes/+page.svelte",
+            "line": null
+          }
+        },
+        {
+          "label": "/items/[id=int]",
+          "pattern": "sveltekit-page",
+          "place": {
+            "path": "src/routes/items/[id=int]/+page.svelte",
+            "line": null
+          }
+        },
+        {
+          "label": "/settings",
+          "pattern": "sveltekit-page",
+          "place": {
+            "path": "src/routes/(app)/settings/+page.svelte",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/routes/api/items/+server.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/routes/(app)/settings/+page.svelte",
+        "src/routes/+layout.svelte",
+        "src/routes/+page.svelte",
+        "src/routes/items/[id=int]/+page.svelte"
+      ]
+    },
+    {
+      "name": "js-folder:src/routes/api",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "api",
+      "parent": "js-folder:src/routes",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/routes/api/items/+server.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src/routes/api/items",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "items",
+      "parent": "js-folder:src/routes/api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/routes/api/items/+server.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "imports in Vue, Svelte and Astro files",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:.",
+      "reason": "configuration",
+      "files": 2
+    }
+  ],
+  "notRead": [
+    {
+      "language": "Svelte",
+      "files": 4
+    }
+  ]
+}

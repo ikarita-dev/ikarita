@@ -98,12 +98,18 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
             None => "serves".to_owned(),
         },
         // 21d, "Uses, Used by": "package `stripe`".
-        FactKind::Package | FactKind::Consumes | FactKind::Runs | FactKind::Address => {
+        FactKind::Package
+        | FactKind::Consumes
+        | FactKind::Runs
+        | FactKind::Address
+        | FactKind::Calls => {
             let word = match fact {
                 FactKind::Package => "package",
                 FactKind::Consumes => "takes messages from",
                 // 22d, "The words": "address `api.nasa.gov`".
                 FactKind::Address => "address",
+                // 22d, "The words": "calls `/api/forecast`".
+                FactKind::Calls => "calls",
                 _ => "runs",
             };
             match name {

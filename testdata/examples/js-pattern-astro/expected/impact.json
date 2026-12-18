@@ -1,0 +1,77 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src",
+    "selected": [
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/pages",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/pages",
+    "selected": [
+      {
+        "part": "js-file:src/pages/feed.xml.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/pages",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/pages/api",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/pages/api",
+    "selected": [
+      {
+        "part": "js-file:src/pages/api/search.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/pages/api",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

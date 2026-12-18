@@ -6,11 +6,11 @@ use std::collections::BTreeMap;
 
 use ikarita_jsonc::Value;
 use ikarita_model::{
-    Fact, FactKind, FactName, Facts, Folder, PartFact, Place, Qualifier, ReaderError, StableName,
-    UsesFact, UsesTarget,
+    Fact, FactKind, FactName, Facts, Folder, Interface, PartFact, Place, Qualifier, ReaderError,
+    StableName, UsesFact, UsesTarget, route_match,
 };
 
-use crate::apps::Apps;
+use crate::apps::{Apps, Owner};
 use crate::entries::{NO_CODE, VERCEL, entry};
 use crate::kinds::{JS_APP, VERCEL_CRON};
 use crate::manifest::json;
@@ -102,15 +102,18 @@ pub(crate) fn add(repo: &Repo<'_>, apps: &Apps, facts: &mut Facts) -> Result<(),
             let name = StableName::from_text(&name);
             let place = Place::line(file, items[0].line);
             match app {
-                Some(app) => facts.uses.push(UsesFact {
-                    from: name.clone(),
-                    target: UsesTarget::Part(
-                        StableName::of_path(&JS_APP, &app.folder).map_err(internal)?,
-                    ),
-                    fact: FactKind::Runs,
-                    name: Some(route.to_owned()),
-                    place: place.clone(),
-                }),
+                Some(app) => {
+                    let app_name = StableName::of_path(&JS_APP, &app.folder).map_err(internal)?;
+                    let (target, fact) = route_owner(repo, apps, &app.folder, &facts.parts, route)
+                        .unwrap_or((app_name, FactKind::Runs));
+                    facts.uses.push(UsesFact {
+                        from: name.clone(),
+                        target: UsesTarget::Part(target),
+                        fact,
+                        name: Some(route.to_owned()),
+                        place: place.clone(),
+                    });
+                }
                 None => facts
                     .not_looked_for
                     .push(entry(NO_CODE, Some(place.clone()))),
@@ -133,6 +136,47 @@ pub(crate) fn add(repo: &Repo<'_>, apps: &Apps, facts: &mut Facts) -> Result<(),
         }
     }
     Ok(())
+}
+
+/// The one owner of the routes of the App in `folder` that match the
+/// path of a cron (D315), with the fact `runs` when each segment is equal
+/// and `calls` when a dynamic segment matched (D321).
+fn route_owner(
+    repo: &Repo<'_>,
+    apps: &Apps,
+    folder: &str,
+    parts: &[PartFact],
+    route: &str,
+) -> Option<(StableName, FactKind)> {
+    let path = route.split(['?', '#']).next().unwrap_or_default();
+    let mut owners: BTreeMap<&StableName, bool> = BTreeMap::new();
+    for part in parts {
+        for entry in &part.entry_points {
+            if entry.interface != Interface::Rest {
+                continue;
+            }
+            let mine = matches!(apps.owner(repo, &entry.place.path), Owner::App(at) if apps.list[at].folder == folder);
+            let Some((_, label)) = entry.label.split_once(' ') else {
+                continue;
+            };
+            if let (true, Some(exact)) = (mine, route_match(label, path, false)) {
+                let known = owners.entry(&part.name).or_default();
+                *known = *known || exact;
+            }
+        }
+    }
+    let mut owners = owners.into_iter();
+    match (owners.next(), owners.next()) {
+        (Some((owner, exact)), None) => Some((
+            owner.clone(),
+            if exact {
+                FactKind::Runs
+            } else {
+                FactKind::Calls
+            },
+        )),
+        _ => None,
+    }
 }
 
 #[cfg(test)]

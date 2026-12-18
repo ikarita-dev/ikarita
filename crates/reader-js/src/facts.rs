@@ -100,7 +100,8 @@ pub(crate) fn facts(
         .iter()
         .map(|facts| facts.words.outputs.contains(&Output::Website))
         .collect();
-    let parts = parts(repo, &run.apps, &kept, &app_facts, &run.reads)?;
+    let (parts, framework_entries) = parts(repo, &run.apps, &kept, &app_facts, &run.reads)?;
+    entries.extend(framework_entries);
     let mut uses = Vec::new();
     let mut imports = ImportEntries::default();
     for path in &kept {

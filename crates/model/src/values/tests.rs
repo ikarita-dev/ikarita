@@ -42,7 +42,8 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "package",
             "consumes",
             "runs",
-            "address"
+            "address",
+            "calls"
         ]
     );
     assert_eq!(
@@ -188,7 +189,8 @@ fn the_facts_with_a_name() {
             FactKind::Package,
             FactKind::Consumes,
             FactKind::Runs,
-            FactKind::Address
+            FactKind::Address,
+            FactKind::Calls
         ]
     );
 }

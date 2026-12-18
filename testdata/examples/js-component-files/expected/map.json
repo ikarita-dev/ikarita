@@ -18,7 +18,16 @@
         "astro"
       ],
       "entryPoints": [],
-      "pages": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "astro-page",
+          "place": {
+            "path": "src/pages/index.astro",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "package.json",
         "line": null

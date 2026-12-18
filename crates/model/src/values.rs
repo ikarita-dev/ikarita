@@ -209,6 +209,10 @@ machine_values! {
         Runs = "runs",
         /// The code holds an address of the used part (22a): approximate.
         Address = "address",
+        /// A file of a website calls a path that the used part serves
+        /// (22c), or a Vercel cron reaches a route by a dynamic segment
+        /// (D321): approximate.
+        Calls = "calls",
     }
 }
 
@@ -299,6 +303,7 @@ impl FactKind {
                 | FactKind::Consumes
                 | FactKind::Runs
                 | FactKind::Address
+                | FactKind::Calls
         )
     }
 

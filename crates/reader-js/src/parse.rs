@@ -64,6 +64,10 @@ pub(crate) struct JsFile {
     pub host_dynamic: Option<u32>,
     /// The request calls with a path of the own site (22c).
     pub path_calls: Vec<PathCall>,
+    /// The names that the file exports at its top (22c).
+    pub named: Vec<crate::named::Named>,
+    /// The line of its first `export default`.
+    pub default_export: Option<u32>,
 }
 
 /// The three parsers of the reader; one for each run.
@@ -160,6 +164,7 @@ fn facts_of(tree: &Tree, source: &str) -> JsFile {
         walk(tree, source, &mut file, &mut collector);
         collector.finish(source, &mut file);
         file.handlers = handlers(&top, source);
+        (file.named, file.default_export) = crate::named::named(&top, source);
     }
     file.doc = file_doc(&items(&top, source), error);
     file

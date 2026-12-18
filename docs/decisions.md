@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T07:49:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T09:06:50+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 ---
 
@@ -311,6 +311,7 @@ verified: { by: "human:adusingi", at: "2026-12-13T10:29:16+09:00" }
 | D318 | 2026-12-18 | **The readers stay fast with addresses: 1 000 JavaScript files in at most 1 second, and the Rust and Go readers at most 5 % slower.** An address is one more test of each string in the walk that each reader already makes; the head is computed only for the arguments of a request call; the joins are linear (`22d`). Proposed by the lead while the owner slept; the owner has not confirmed it. |
 | D319 | 2026-12-18 | **The variables of a service or a web address found by an address are those that its files read, as in `0.1.0-alpha.7`.** The doubt: a file that calls two services shows the key of one on the card of both; the card says "variables that these files read", so it stays true, and a rule by the function can come later (`22a`). Proposed by the lead while the owner slept; the owner has not confirmed it. |
 | D320 | 2026-12-18 | **The first hosts of the catalog have 109 rows, not 107: three rows of `22b` change after a check of each host on a public page of its service.** Meilisearch Cloud names a project `ms-…-1234.fra.meilisearch.io`, so its row is `*.*.meilisearch.io`, not `*.meilisearch.io` (which matched no project host and matched the home page `www.meilisearch.io`); R2 has the host `<account>.eu.r2.cloudflarestorage.com` for a bucket in the EU (`s3`); the Realtime Database of Firebase outside the US has `<db>.<region>.firebasedatabase.app`. The old host `api-inference.huggingface.co` stays: old code still names it, and it is a host of the API. The package rows are 196 (177 of `0.1.0-alpha.7` and 19 new) (`22b`). Decided by the lead while the owner slept; the owner has not confirmed it. |
+| D321 | 2026-12-18 | **A Vercel cron that reaches its route file by a dynamic segment has the fact `calls`, not `runs`.** D315 says that this relation is approximate, but the fact `runs` is always exact (21c). So the reader gives the approximate fact `calls` (22c) with the cron path as its name; with equal segments the fact stays `runs`, exact. The format 4 already has `calls`, so the format does not change. Decided by the lead while the owner slept; the owner has not confirmed it. |
 
 # Notes
 
