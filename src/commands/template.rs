@@ -1,5 +1,5 @@
 //! `<name> template` (23a, D358): the description template of
-//! `ikarita.toml`. With a name, it writes the file at once (for agents and
+//! `<name>.toml`. With a name, it writes the file at once (for agents and
 //! scripts). In a terminal with no name, it serves the template view of
 //! the map (23b). With no name and no terminal, it prints the state.
 

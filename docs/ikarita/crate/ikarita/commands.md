@@ -82,7 +82,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::commands::map`](commands/map.md) · `<name> map` (10b): writes the committed map of the working folder in `docs/<name>/`, or with `--dry-run` only says what it would write. · uses 18, used by 1
 - [module `ikarita::commands::share`](commands/share.md) · `<name> share` (14c, 10c): makes the snapshot of now with the code of `open`, locks it on this computer, sends the locked bytes to the share service, records the delete token, and prints the link with the key after `#`. · uses 13, used by 1
 - [module `ikarita::commands::skill`](commands/skill.md) · `<name> skill` (15, 10c): installs the skill text that is inside the binary in each target, or prints it with `--print`. · uses 6, used by 1
-- [module `ikarita::commands::template`](commands/template.md) · `<name> template` (23a, D358): the description template of `ikarita.toml`. · uses 6, used by 1
+- [module `ikarita::commands::template`](commands/template.md) · `<name> template` (23a, D358): the description template of `<name>.toml`. · uses 6, used by 1
 
 ### Row 2
 

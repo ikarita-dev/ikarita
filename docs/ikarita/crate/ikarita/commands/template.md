@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita::commands::template"
-description: "`<name> template` (23a, D358): the description template of `ikarita.toml`."
+description: "`<name> template` (23a, D358): the description template of `<name>.toml`."
 x-ikarita-format: "1"
 ---
 
@@ -15,7 +15,7 @@ x-ikarita-format: "1"
 ## What it does
 
 > `<name> template` (23a, D358): the description template of
-> `ikarita.toml`. With a name, it writes the file at once (for agents and
+> `<name>.toml`. With a name, it writes the file at once (for agents and
 > scripts). In a terminal with no name, it serves the template view of
 > the map (23b). With no name and no terminal, it prints the state.
 
