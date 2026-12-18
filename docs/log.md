@@ -2,6 +2,7 @@
 
 ## 2026-12-19
 
+- The spec of `0.1.0-alpha.11` (the Rust gaps #7, #14, #15, #16): `24a`, with the rows D361 to D368.
 - The draft spec of `0.1.0-alpha.10` (description templates): `23a` and `23b`, with the proposed rows D346 to D360. They wait for the owner's yes; no product code before it.
 
 ## 2026-12-18

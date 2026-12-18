@@ -235,6 +235,7 @@ one of them.
 | [22d](/spec/22d-addresses-view.md) | Addresses and pages | The card, the pictures, the committed pages, the data versions, the size, the speed, what waits |
 | [23a](/spec/23a-description-templates.md) | Description templates (`0.1.0-alpha.10`) | `ikarita.toml`, `ikarita template`, the template view, the proposed part, the words before and after a template, the file comment after the imports |
 | [23b](/spec/23b-local-server.md) | Description templates | The local server of `open` and `template`, its safety, Share through it, the size, the tests |
+| [24a](/spec/24a-rust-gaps.md) | Rust gaps (`0.1.0-alpha.11`) | The Wrangler file of a Worker by its `main`, binding names in constants, the routes of `worker::Router`, the binary of a crate with a library |
 
 # Decisions covered
 
