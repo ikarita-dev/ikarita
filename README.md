@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the Rust, Go, TypeScript and JavaScript code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:21:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T09:15:09+09:00" }
 ---
 
 # ikarita
@@ -20,51 +20,48 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.6`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.7`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.5`:
+New since `0.1.0-alpha.6`:
 
-- The folder map. A folder of the repository that holds two or more apps
-  is one box on the first picture, for example `crates/` with
-  `11 inside ›`. A click opens the folder as its own picture. So the
-  first picture of a large repository is small: on ikarita it has 5
-  boxes, not 15.
-- Each picture has the boxes of its path at the top, then a frame whose
-  head names the picture and counts its parts, for example
-  `crates/ · 11 inside`. The rows of a picture fit a window of 3 to 2,
-  and a small picture grows up to 150 %.
-- An outside box shows its whole name, and a box never shows one word
-  twice.
-- The card shows the name of the part first, and its kind under it.
-- The committed map in `docs/ikarita/` does not change. A link that you
-  shared with an older version still opens, with the view of that
-  version.
-
-In the next version, `0.1.0-alpha.7` (not published yet):
-
-- Outside services and databases. A package of a reviewed catalog of 58
-  services and database engines, for example `stripe` or `pg`, gives a
-  box such as `payment service Stripe` or `PostgreSQL database`, with a
-  line from each part that uses it. A package that is not in the catalog
-  never makes a service. The card shows the packages and the names of
-  the environment variables that the code reads, never their values.
-- Jobs. A cron of a Wrangler file or of `vercel.json`, and a consumer of
-  a queue, is a box above the code that it runs, with a line to its
+- Outside services and databases. ikarita has a reviewed catalog of 58
+  services and database engines, and of the packages that name them on
+  npm, crates.io and Go modules. When your code depends on such a
+  package, for example `stripe` or `pg`, the map shows a box such as
+  `payment service Stripe` or `PostgreSQL database`, with a line from
+  each part that uses it. This works for each host and each vendor. A
+  package that is not in the catalog never makes a service. The card
+  shows the packages and the names of the environment variables that the
+  code reads, never their values. To add a package, change the two text
+  files in `crates/model/catalog/`.
+- Jobs. A declared schedule is a box above the code that it runs: a cron
+  of a Wrangler file, a consumer of a queue of a Wrangler file, and a
+  cron of `vercel.json`. A job of a Wrangler file has a line to its
   handler.
 - The card of a service, a database and a job has the section
   `Not known from the code`: what the code cannot prove, for example
-  whether a key is set in production.
+  whether a key is set in production, or what the app does when the
+  service fails.
 - When you change the view, the boxes move to their new places in 0.2 s,
   so the eye can follow them. With reduced motion, they jump.
-- The committed map changes on purpose: the pages of the services, the
-  databases and the jobs, and the section `Not known from the code` on
-  each page of a data store.
+- The committed map changes on purpose: it gets the pages of the
+  services, the databases and the jobs, and the section
+  `Not known from the code` on each page of a data store.
 - The release stops before it publishes a crate when one of its crates is
   new on crates.io, so a release is never published in part.
+
+These sources are not read yet. "Known limits" gives the full list.
+
+- A service that the code calls only by a web address, for example with
+  `fetch`, is not on the map yet. It comes in the next version.
+- Jobs come only from Wrangler files and `vercel.json`. A job of another
+  scheduler (for example a cron of a server, a timer in code, or a
+  scheduler package) is not on the map. A cron of `vercel.json` has no
+  line to its route file yet.
 
 What ikarita does not find yet is in "Known limits".
 
@@ -74,7 +71,7 @@ ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.6
+cargo install ikarita --locked --version 0.1.0-alpha.7
 ```
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
@@ -214,8 +211,12 @@ remove `docs/ikarita/` and `.github/workflows/ikarita.yml` in a commit.
 ikarita reads the code with four readers: Rust (the crates and modules of
 a Cargo workspace), Go (the modules and packages), TypeScript and
 JavaScript (the apps, their folders and their code files) and Wrangler
-(the data stores of the Workers, and the websites that they serve). A
-reader only reads files; the Rust reader also runs `cargo metadata`, and
+(the data stores of the Workers, the websites that they serve, and
+their crons and queue consumers). The TypeScript and JavaScript reader
+also reads the crons of `vercel.json`. The Rust, Go, and TypeScript and
+JavaScript readers also give the packages that the code uses. The core
+finds in them the packages of the catalog of outside services and
+databases (`crates/model/catalog/`). A reader only reads files; the Rust reader also runs `cargo metadata`, and
 the Go reader `go list`. No reader builds or runs your code. The core
 turns the facts of the readers into the map data: the parts, their
 relations, the parts inside each part and the place of each box. The same map data gives
@@ -298,19 +299,29 @@ This alpha has these known limits:
 Each limit has an issue in
 [docs/issues](https://github.com/ikarita-dev/ikarita/tree/main/docs/issues).
 
-The map shows the databases, queues and buckets of Cloudflare. From
-`0.1.0-alpha.7` it also shows the outside services and the databases
-that a package of its catalog names, and the jobs of Wrangler and
-`vercel.json`. A service that the code reaches only by an address, and
-the cron jobs of a server, are not on the map yet. The first page of the
-map lists what the map did not look for.
+The map shows the outside services and the databases that a package of
+its catalog names, on npm, crates.io and Go modules, and the databases,
+queues and buckets of a Wrangler file of Cloudflare. It does not show
+yet:
+
+- an outside service or a database that no package of the catalog names;
+- a service that the code reaches only by a web address;
+- the engine of a database that only a configuration file names, for
+  example `drizzle.config.ts`, `sqlc.yaml` or a Compose file.
+
+The jobs come only from two sources: the crons and the queue consumers
+of a Wrangler file, and the crons of `vercel.json`. A cron of a server,
+a timer in code, a scheduler package and the jobs of other hosts are not
+on the map. A schedule of GitHub Actions is CI, not a job of the app. A
+cron of `vercel.json` has no line to its route file yet. The first page
+of the map lists what the map did not look for.
 
 For TypeScript and JavaScript, the map shows the apps, their folders and
 code files, and the imports between them. It does not find yet:
 
 - the routes of a framework, for example Next.js or Express;
 - a call to a web address, for example with `fetch`;
-- the code that uses a database, also a database of Cloudflare;
+- the code that uses a database of a Wrangler file of Cloudflare;
 - the imports in Vue, Svelte and Astro files.
 
 Tests, scripts, configuration files and helpers that only a script uses
@@ -331,7 +342,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.6+source`). The first release
+with `+source` (for example `0.1.0-alpha.7+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that

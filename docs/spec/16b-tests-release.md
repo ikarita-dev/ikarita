@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T21:36:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T09:30:38+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -342,7 +342,7 @@ jobs:
 | `msrv` | Linux x86-64 | `cargo +1.89 build --locked --package ikarita` |
 | `service` | Linux x86-64 | the Rust of `rust-toolchain.toml` and the Node.js of `.node-version`; `cargo install worker-build --version 0.9.0 --locked`; `npm ci` in `share-service/`; `cargo test --locked -p ikarita-share-service` (the unit tests, natively); builds the Worker with `worker-build --release`; `cargo test --locked --test share` |
 | `browser` | Linux x86-64 (`ubuntu-24.04`, the `ubuntu-latest` of now, pinned as the other jobs) | the Rust of `rust-toolchain.toml`, the Go of `.go-version` and the Node.js of `.node-version`; `cargo build --release --locked`; `cargo install worker-build --version 0.9.0 --locked` and `npm ci` in `share-service/` (the shared page, `14e`); `npm ci` and `npx playwright install --with-deps chromium firefox webkit` in a step of its own; `npm test` in `tests/browser/` |
-| `view` | Linux x86-64 | For each folder of `share-service/assets/v/` that the commits of the push or the pull request add: `cargo xtask view --check <version>` (the files of `v/<version>/` and of `assets/site/` are exactly the files and the bytes that the task writes; a missing, changed or extra file fails, also a missing folder). For each folder that existed before: its bytes are the bytes of the commit that added it (`git log --diff-filter=A --format=%H -- <folder>`, the oldest); a change or a removal fails. The commits of the push are those after `github.event.before`, of a pull request those after its base; for a new branch each folder counts as one that existed before. The checkout has the whole history (`fetch-depth: 0`) |
+| `view` | Linux x86-64 | A released view never changes (D84). For each folder of `share-service/assets/v/` whose version has the tag `v<version>`: its files are the files of that tag (`git diff --quiet v<version> -- <folder>`, and no file that git does not track); a changed, missing or extra file fails. For each folder whose version has no tag yet: `cargo xtask view --check <version>` (the files of `v/<version>/` and of `assets/site/` are exactly the files and the bytes that the task writes; a missing, changed or extra file fails), so the view can be made again while the release is prepared, before its tag. A folder of the commit before the push (`github.event.before`) or of the base of a pull request that is not in the checkout fails: a view is never removed. The checkout has the whole history and the tags (`fetch-depth: 0`, `fetch-tags: true`) |
 
 The job `lint` uses the network for `cargo deny` (the database of
 advisories); that is a check of the repository, not a test.

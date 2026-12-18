@@ -7,7 +7,7 @@ x-wayfinder-status: open
 x-wayfinder-blocked-by: ["24"]
 x-ikarita-milestone: "0.1.0-alpha.7"
 tags: [ikarita, build, alpha-7]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:25:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T09:19:59+09:00" }
 ---
 
 ## Question
@@ -120,6 +120,13 @@ release build, `ikarita map --json --dry-run`, the median of 5 runs:
 | 1 000 TypeScript files with 5 imports each | 0.16 s | 0.17 s | at most 1 s |
 | 1 000 TypeScript files, each with `stripe` and `process.env.STRIPE_SECRET_KEY` | 0.13 s | 0.14 s | at most 1 s |
 | The first picture of `example-fleet` (Chromium, median of 5) | — | 15.2 ms | less than 300 ms |
+
+The services, databases and jobs are in the release `0.1.0-alpha.7`,
+which is prepared and not published. It adds no crate. The style and the
+script of a page are 174 466 bytes of 180 000, and the binary has
+12.9 MB. A share of `0.1.0-alpha.6` holds a snapshot 4, and the test of
+the older shares now locks one, so the view of `0.1.0-alpha.6` must open
+it (D263).
 
 ## Related
 
