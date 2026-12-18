@@ -1,0 +1,181 @@
+---
+type: Spec
+title: "ikarita spec — the local server of open and template, its safety, the size and the tests"
+description: "How ikarita open and ikarita template serve the page from 127.0.0.1 in a terminal, so that Save writes ikarita.toml and the card shows the top of a file: the port, the key, the requests, what stays one file, the Share button through the server, what the page does when the server stops, the size within 180 000 bytes, and the tests. The second of two files on 0.1.0-alpha.10."
+tags: [ikarita, spec, alpha-10]
+status: draft
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:30:00+09:00" }
+---
+
+This file is the second of two files on `0.1.0-alpha.10`.
+[23a](/spec/23a-description-templates.md) says what the person sees. This
+file says how the page talks to the tool. Rows marked **(proposed Dnnn)**
+wait for the owner's yes.
+
+# When the page is served
+
+**(proposed D347; it changes D61 for one case)**
+
+| Command | How the page comes | Save |
+| --- | --- | --- |
+| `ikarita open` in a terminal | the local server | yes |
+| `ikarita template` in a terminal | the local server, on the template view | yes |
+| `ikarita open` with no terminal, or with `--json` | one file in the cache folder, as today | no |
+| `ikarita open --out <file>` | one file, as today (D61) | no |
+| a shared map | the share service | no |
+
+- "In a terminal" means that stdin and stdout are terminals. Reason: an
+  agent or a script that runs `ikarita open` must not wait forever. The
+  skill says `open` is for a person (it says so today).
+- **The page stays one file**: the server sends the same complete page
+  (mode `local`, with the flag `served`); it does not split it into
+  files. So D61 stays true for what the page is; only the way it reaches
+  the browser changes.
+- `open` in a terminal still records the look (D138), prints its lines
+  ([23a](/spec/23a-description-templates.md)) and then waits.
+
+# The server
+
+**(proposed D348)**
+
+- **Only the standard library of Rust**: `std::net::TcpListener`, one
+  small HTTP/1.1 reader with `Content-Length`, `Connection: close`, no
+  keep-alive, one request at a time on one thread. No new dependency
+  (16d). The surface is four routes; a library would add more code than it
+  saves.
+- **Address**: `127.0.0.1` only (never `0.0.0.0`, never `::`).
+- **Port**: 4317. When it is busy, 4318 to 4326, then a port that the
+  system gives. The printed address is the real one. The theme of the
+  page is kept by the origin, so the fixed first port keeps it between
+  runs.
+- **No lock.** Two servers (two terminals, the same or two repositories)
+  each take their own port. A Save writes the file safely (below), so the
+  last Save wins; the other page does not know it until it loads again.
+  Reason: a lock adds a stale-lock case and gives the person nothing.
+- **It stops** with Ctrl+C (SIGINT), SIGTERM, or when the terminal closes
+  (SIGHUP). It prints nothing more and exits 0. No idle stop: the person
+  started it and sees it in the terminal.
+
+## The routes
+
+| Route | Answer |
+| --- | --- |
+| `GET /` | the page (`text/html; charset=utf-8`, `Cache-Control: no-store`) |
+| `GET /top/<stable name>` | the top of the file of that part (below), as JSON |
+| `POST /template` | writes `ikarita.toml`; the body is `{ "template": "doc" }` or with `"custom": "<text>"` |
+| `POST /share` | the Share button through the server (below) |
+| each other | 404, with no body |
+
+## Safety
+
+**(proposed D348)** Each rule has a test.
+
+1. **Host**: each request must have `Host: 127.0.0.1:<port>`, else 421.
+   This stops a site that points its own name at `127.0.0.1` (DNS
+   rebinding).
+2. **Key**: the server makes a random key of 32 bytes (OS random) at its
+   start and writes it in the page. Each request but `GET /` must send it
+   in the header `X-Ikarita-Key`, else 403. A page of another origin
+   cannot read our page, and a custom header from another origin needs a
+   preflight, which the server refuses (`OPTIONS` gives 405, with no
+   `Access-Control-*` header).
+3. **Origin**: a `POST` or `DELETE` with an `Origin` header must have
+   `http://127.0.0.1:<port>`, else 403.
+4. **Limits**: a request head of at most 8 KiB, a body of at most 4 KiB
+   (Save) or 2 MiB (Share, D142), 10 seconds to read a request; else the
+   connection closes.
+5. **No path from the request**: `/top/<stable name>` gives only the file
+   of a part that the snapshot of this server has; a name that it does
+   not have gives 404. The server never opens a path that the request
+   gives.
+6. **The write**: `ikarita.toml` is written to a temporary file in the
+   root and renamed over the old file. The server checks the template
+   with the same rules as the command (`settings-bad` gives 400 with the
+   message). It changes only the keys of `[descriptions]` (23a).
+7. The answers have `X-Content-Type-Options: nosniff`, `Referrer-Policy:
+   no-referrer` and a `Content-Security-Policy` that allows only the
+   inline style and script of the page and `connect-src 'self'`.
+
+# The top of a file
+
+**(proposed D350)** The page never holds the text of the code: a shared
+map must not carry code. When the card shows a preview, the page asks the
+server for `GET /top/<stable name>`. The answer has the path, the first
+12 lines of the file (each cut at 200 characters) and the line of the
+first import. The server reads the file of the working folder at that
+time. A file that is not text gives an empty list.
+
+# Share through the server
+
+**(proposed D349)** The share service accepts the page of `open` only
+from the origin `null` (a page from a file). A page from
+`http://127.0.0.1:<port>` has another origin, so the Share button would
+fail. So, in a served page, the Share button sends the locked data to
+the server (`POST /share`), and the server sends it to the share service
+(the address of `--service`, D192), as `ikarita share` does, and gives
+back the answer. The lock stays in the page; the server sees only locked
+bytes. The share service does not change, so a company with its own
+share service (D143) needs no update. `open` uses the network only when
+the person clicks Share, as before (D84).
+
+The other way (the share service also accepts `http://127.0.0.1:*`)
+needs a deploy of the service and an update of each company copy.
+
+# When the server stops
+
+The page in the browser stays complete: the map, the card and the views
+work. Only the calls to the server fail: Save says `The map server
+stopped. Run ikarita template again to save.`, the preview shows the
+added lines only, and Share says the same with `ikarita open`.
+
+# The size
+
+**(proposed D360)** The style and the script stay at most 180 000 bytes
+in each delivery (D336), with no minification. Free before the work:
+7 241 bytes (`local` 172 759). The prototype's part costs about 5 000.
+The worker measures after the first slice of the page (the section, the
+preview and the bottom bar) and reports the three numbers before the
+rest. The template view and the server calls are only in the `local`
+delivery; the `file` and `shared` deliveries get only the words of
+"Before" and "After" and the off button. The data and the HTML of
+`example-fleet` stay at most 285 000 bytes (D338; 1 402 free): the new
+snapshot fields must fit.
+
+# The tests
+
+- **Rust, server**: each rule of "Safety" (Host, key, origin, `OPTIONS`,
+  the limits, an unknown stable name, the write by rename), the port
+  steps when 4317 is busy, the stop.
+- **Rust, settings**: read, write with the other lines kept, the custom
+  rules, a bad value, an unknown key.
+- **Rust, readers and core**: the comment after the imports, `export …
+  from`, the custom template removed from the text, the proposed part
+  (barrel left out, tie, no part), the last line of `map` with the raise.
+- **Freshness tests**: the lines of `map`, the hook and `check` before and
+  after a template, `IKARITA_DESCRIPTIONS=warn` after a template, the
+  block of `AGENTS.md` in each state, an alpha.9 job file at the raise.
+- **Browser tests**: the view from the bottom bar, the card button and
+  `?template`, each pick and the preview, Custom with a bad text, Save
+  against a test server, the server stopped, the read-only page, the
+  colours after a template, the chip, 390, 1440, 1920 and 2560 px, ink and
+  paper.
+- **The command**: `ikarita template doc`, `custom --text`, `--json`, and
+  with no terminal.
+
+# The order of work
+
+1. Settings file, the command with a name, the reader rules, the words
+   of the terminal, the hook, CI, AGENTS.md, the skill, the last line.
+2. The server, `open` and `template` in a terminal, Share through it.
+3. The page: the view, the preview, before and after. Measure the size
+   after its first slice.
+4. The test run on scratchpad copies of the owner's projects, with
+   pictures, before the merge.
+
+# Related
+
+- [Description templates](/spec/23a-description-templates.md)
+- [The commands: open and the skill](/spec/10c-commands-open-skill.md)
+- [Sharing: the commands](/spec/14c-share-commands.md)
+- [The share service: safety](/spec/14f-share-service-safety.md)
+- [The interactive page: grounds and tests](/spec/12g-page-grounds-tests.md)

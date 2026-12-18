@@ -233,6 +233,8 @@ one of them.
 | [22b](/spec/22b-hosts.md) | Addresses and pages | The hosts of the catalog: file, format, match, review, first rows |
 | [22c](/spec/22c-website-api-pages.md) | Addresses and pages | The pages and routes of Next.js, Astro and SvelteKit; the line from a website to its API |
 | [22d](/spec/22d-addresses-view.md) | Addresses and pages | The card, the pictures, the committed pages, the data versions, the size, the speed, what waits |
+| [23a](/spec/23a-description-templates.md) | Description templates (`0.1.0-alpha.10`) | `ikarita.toml`, `ikarita template`, the template view, the proposed part, the words before and after a template, the file comment after the imports |
+| [23b](/spec/23b-local-server.md) | Description templates | The local server of `open` and `template`, its safety, Share through it, the size, the tests |
 
 # Decisions covered
 

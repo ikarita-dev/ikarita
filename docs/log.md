@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-19
+
+- The draft spec of `0.1.0-alpha.10` (description templates): `23a` and `23b`, with the proposed rows D346 to D360. They wait for the owner's yes; no product code before it.
+
 ## 2026-12-18
 
 - The release `0.1.0-alpha.9` is published (run 50273268014, second attempt: the first build for `aarch64-apple-darwin` was cancelled before any step ran): the view and the site on `https://ikarita.dev`, the twelve crates on crates.io (Trusted Publishing, no new crate) and the GitHub Release with the four archives, `SHA256SUMS` and the attestation. The tag `v0.1.0-alpha.9` is on 575bcaac, where the workflow `ci` passed for the push of `development` (run 50267095498) and of `main` (run 50273261923).
