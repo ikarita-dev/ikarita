@@ -79,9 +79,18 @@ pub fn handle(mut stream: TcpStream, site: &Site) {
     }
 }
 
-/// Serves until a signal stops the tool.
-pub fn serve(listener: &TcpListener, site: &Site) -> ! {
+/// Sets the state to serving, then calls `announce`: a signal after the
+/// lines of `announce` (for example "Stop with Ctrl+C.") stops the tool
+/// with exit code 0 (23b).
+fn start(announce: impl FnOnce()) {
     SERVING.store(true, Ordering::SeqCst);
+    announce();
+}
+
+/// Serves until a signal stops the tool. `announce` prints the lines for
+/// the person; it runs only when the state is serving.
+pub fn serve(listener: &TcpListener, site: &Site, announce: impl FnOnce()) -> ! {
+    start(announce);
     loop {
         if let Ok((stream, _)) = listener.accept() {
             handle(stream, site);

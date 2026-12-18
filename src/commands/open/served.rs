@@ -45,13 +45,6 @@ pub fn serve_page(
         if template_view { "?template" } else { "" }
     );
     let opened = open_address(&address, run.env);
-    let repository_name = crate::shown::shown(&now.repository);
-    run.output.result(&served_lines(
-        &repository_name,
-        &address,
-        template_view,
-        opened,
-    ));
     let site = Site {
         port,
         key,
@@ -66,7 +59,15 @@ pub fn serve_page(
         files: now.part_files(),
         forward: forward(service.clone(), run.version.to_owned(), run.env.to_vec()),
     };
-    serve(&listener, &site)
+    let repository_name = crate::shown::shown(&now.repository);
+    serve(&listener, &site, || {
+        run.output.result(&served_lines(
+            &repository_name,
+            &address,
+            template_view,
+            opened,
+        ));
+    })
 }
 
 /// The call of the share service with the share client of the tool (14c),
