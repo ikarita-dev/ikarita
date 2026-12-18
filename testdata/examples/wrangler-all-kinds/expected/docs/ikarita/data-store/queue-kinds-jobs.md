@@ -12,6 +12,10 @@ x-ikarita-format: "1"
 - Kind: queue
 - Code: [`wrangler.toml:19`](../../../wrangler.toml#L19)
 
+## Used for
+
+- [queue consumer `all-kinds`](../job/queue-consumer-all-kinds.md): Queue consumer. Takes messages from `kinds-jobs`.
+
 ## What it does
 
 - Binding: `JOBS`
@@ -24,7 +28,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

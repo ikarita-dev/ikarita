@@ -21,13 +21,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - binding names with no data store in a Wrangler file
   - [`crates/data/src/cache.rs:16`](../../crates/data/src/cache.rs#L16)
-- calls over the network
+- calls over the network with no fixed address or path in the code
 - calls through a trait
 - entry points of frameworks with no pattern
 - net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names
 - routes of worker::Router
-- services that the code reaches by an address
+- services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - which Rust code a cfg condition or a feature turns off

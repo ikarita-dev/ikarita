@@ -1,0 +1,310 @@
+{
+  "format": 4,
+  "parts": [
+    {
+      "name": "go-module:.",
+      "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
+      "label": "example.com/pay",
+      "parent": null,
+      "outputs": [],
+      "description": {
+        "summary": "Command pay takes payments and sends the receipts.",
+        "docComment": {
+          "text": "Command pay takes payments and sends the receipts.",
+          "place": {
+            "path": "main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "go.mod"
+      ]
+    },
+    {
+      "name": "go-package:.",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": ".",
+      "parent": "go-module:.",
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "Command pay takes payments and sends the receipts.",
+        "docComment": {
+          "text": "Command pay takes payments and sends the receipts.",
+          "place": {
+            "path": "main.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "main.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "main.go"
+      ]
+    },
+    {
+      "name": "go-package:weather",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "weather",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package weather reads the forecast.",
+        "docComment": {
+          "text": "Package weather reads the forecast.",
+          "place": {
+            "path": "weather/weather.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "weather/weather.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "weather/weather.go"
+      ]
+    },
+    {
+      "name": "service:postmark",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "email service",
+      "label": "Postmark",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.postmarkapp.com"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "main.go",
+        "line": 12
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.stripe.com"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "main.go",
+        "line": 15
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "web-address:weather.gov",
+      "kind": "web-address",
+      "role": "outside",
+      "form": "plain",
+      "word": "web address",
+      "label": "api.weather.gov",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.weather.gov"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "weather/weather.go",
+        "line": 11
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "go-package:.",
+      "to": "go-package:weather",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "main.go",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:.",
+      "to": "service:postmark",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "main.go",
+            "line": 12
+          },
+          "name": "api.postmarkapp.com"
+        }
+      ]
+    },
+    {
+      "from": "go-package:.",
+      "to": "service:stripe",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "main.go",
+            "line": 15
+          },
+          "name": "api.stripe.com"
+        }
+      ]
+    },
+    {
+      "from": "go-package:weather",
+      "to": "web-address:weather.gov",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "weather/weather.go",
+            "line": 11
+          },
+          "name": "api.weather.gov"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "addresses whose host is not a fixed text",
+      "place": {
+        "path": "main.go",
+        "line": 19
+      }
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "net/http routes on a mux that the map does not know by its type or its constructor",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

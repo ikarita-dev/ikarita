@@ -109,6 +109,26 @@ pub(crate) fn node(node: Node<'_>, source: &str, file: &mut JsFile) {
     }
 }
 
+/// The name of a variable that a node reads with a fixed name, if any:
+/// the head of an argument of a request call (22a, the Wrangler
+/// variables).
+pub(crate) fn read_name(node: Node<'_>, source: &str) -> Option<String> {
+    let field = |name| node.child_by_field_name(name);
+    match node.kind() {
+        "member_expression" => {
+            let (owner, property) = (field("object")?, field("property")?);
+            let object = object(owner, source)?;
+            (property.kind() == "property_identifier" && counts(object, text(property, source)))
+                .then(|| text(property, source).to_owned())
+        }
+        "subscript_expression" => {
+            (object(field("object")?, source)? == Object::Proven).then_some(())?;
+            fixed_text(field("index")?, source)
+        }
+        _ => None,
+    }
+}
+
 /// `Deno.env.get("NAME")`.
 fn deno_get(node: Node<'_>, source: &str, file: &mut JsFile) {
     let Some(function) = node.child_by_field_name("function") else {

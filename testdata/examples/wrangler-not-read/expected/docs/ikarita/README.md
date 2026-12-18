@@ -26,15 +26,10 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - Vectorize indexes
   - [`wrangler.toml:9`](../../wrangler.toml#L9)
   - [`wrangler.toml:43`](../../wrangler.toml#L43)
-- Worker routes and custom domains
-  - [`wrangler.toml:6`](../../wrangler.toml#L6)
-  - [`wrangler.toml:7`](../../wrangler.toml#L7)
-  - [`wrangler.toml:40`](../../wrangler.toml#L40)
-  - [`wrangler.toml:41`](../../wrangler.toml#L41)
 - Workers AI bindings
   - [`wrangler.toml:10`](../../wrangler.toml#L10)
   - [`wrangler.toml:44`](../../wrangler.toml#L44)
-- calls over the network
+- calls over the network with no fixed address or path in the code
 - calls through a trait
 - dead-letter queues
   - [`wrangler.toml:35`](../../wrangler.toml#L35)
@@ -78,7 +73,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - service bindings between Workers
   - [`wrangler.toml:4`](../../wrangler.toml#L4)
   - [`wrangler.toml:38`](../../wrangler.toml#L38)
-- services that the code reaches by an address
+- services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - variables and secrets of a Worker

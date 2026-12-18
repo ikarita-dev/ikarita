@@ -16,9 +16,7 @@ function showFacts(node, level, button, notRead) {
   // The same count as the head and as `N parts`: each box of the frame,
   // a folder and a data store too (D269).
   if (facts.noDescription > 0) {
-    earth = facts.parts === 1
-      ? '1 of 1 part has no description in the code'
-      : `${facts.noDescription} of ${facts.parts} parts have no description in the code`;
+    earth = `${facts.noDescription} of ${plural(facts.parts, 'part', 'parts')} ${facts.noDescription === 1 ? 'has' : 'have'} no description in the code`;
   }
   // The languages that no reader reads, on the first picture (D209).
   if (level.data.open === null && notRead.length > 0) {

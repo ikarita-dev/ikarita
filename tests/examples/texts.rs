@@ -47,7 +47,10 @@ pub fn not_listed(map: &Map) -> Vec<String> {
 fn each_fixed_text_is_safe_as_markdown() {
     let all = all_texts();
     // The general entries, and one text over the limit for each pattern.
-    assert!(all.iter().any(|text| text == "calls over the network"));
+    assert!(
+        all.iter()
+            .any(|text| text == "calls over the network with no fixed address or path in the code")
+    );
     for pattern in [
         "axum-route",
         "askama-template",

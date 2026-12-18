@@ -119,7 +119,7 @@ function pathGroup(places, all, open, go, texts) {
   const nodes = [
     svgElement('rect', { class: 'frame', ...frame }),
     svgElement('path', { class: 'contains', d: places.contains }),
-    svgElement('g', { class: 'frame-head', transform: `translate(${head.x} ${head.y})` },
+    svgElement('g', { class: 'frame-head', 'data-at': `${head.x} ${head.y} ${frame ? frame.x + frame.width - head.width : 0}`, transform: `translate(${head.x} ${head.y})` },
       placedText(head, '', [head.text.slice(0, at), element('span', 'quiet', head.text.slice(at))])),
   ];
   places.path.forEach((item, index) => {
@@ -175,9 +175,6 @@ function drawLevel(svg, view, entering) {
       items: part.folder.items.map((name) => parts.get(name).label).join(', '),
       counts: all && view.counts.get(part.name),
     }) : boxGroup(place, part, look);
-    if (look.insideCount > 0) {
-      group.addEventListener('dblclick', () => view.open(place.part));
-    }
     boxes.appendChild(group);
   }
   const path = pathGroup(places, all, data.open, view.go, view.texts);

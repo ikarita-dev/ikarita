@@ -12,6 +12,10 @@ x-ikarita-format: "1"
 - Kind: D1 database
 - Code: [`workers/api/wrangler.toml:5`](../../../workers/api/wrangler.toml#L5)
 
+## Used for
+
+No part of the code uses it in this map.
+
 ## What it does
 
 - Binding: `MAIN`
@@ -22,7 +26,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

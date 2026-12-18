@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:29:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T08:53:32+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -78,6 +78,10 @@ snapshot; a new run makes a new one.
 
 ## The top level
 
+**From `0.1.0-alpha.8`** the snapshot is version 6: its `now` is map data of format 4 ([22d](/spec/22d-addresses-view.md), "The data", D316).
+
+**From `0.1.0-alpha.8`** the snapshot is version 6: its `now` is map data of format 4 ([22d](/spec/22d-addresses-view.md), "The data"). The map data has the facts `address` and `calls` and the name `host`.
+
 **From `0.1.0-alpha.7`** the snapshot is version 5: its `now` is map data of format 3 ([21d](/spec/21d-services-view.md), "The data", D285).
 
 **From `0.1.0-alpha.6`** the snapshot is version 4: it has the key `folders` after `homeOpen`, one level for each folder, the head, the path and the route `contains` in the places, and the inside counts in `change` ([The folder map](/spec/20a-folder-map.md), "The data", D251). The map data stays format 2.
@@ -110,7 +114,7 @@ place of the relations: see "The lines of a level in the snapshot".
 
 | Key | Content | Owner of the format |
 | --- | --- | --- |
-| `snapshot` | `5` (`1` before D162, `2` before D214, `3` before D251 and D263, `4` before D285) | this file |
+| `snapshot` | `6` (`1` before D162, `2` before D214, `3` before D251 and D263, `4` before D285, `5` before 0.1.0-alpha.8) | this file |
 | `made` | RFC 3339 in UTC with seconds and `Z`: `2026-12-13T08:15:42Z` | this file |
 | `mode` | `local` for `open`, `file` for `open --out`, `shared` for `share`; what it changes | [The interactive page](/spec/12a-interactive-page.md) |
 | `repository` | the name of the repository: the name of the folder of the main worktree, for example `example-shop` | [The core: the map data](/spec/07a-core-map.md) |

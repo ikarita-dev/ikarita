@@ -22,7 +22,7 @@ Not on the map: 1 test, 1 script, 2 helpers.
 
 ## Entry points and pages
 
-None.
+- Page `/` · [TypeScript file `app/page.tsx`](@root/app/page~2etsx.md) · [`app/page.tsx`](../../../app/page.tsx)
 
 ## Uses
 

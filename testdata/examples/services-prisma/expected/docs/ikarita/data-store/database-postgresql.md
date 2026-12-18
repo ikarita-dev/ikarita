@@ -12,6 +12,16 @@ x-ikarita-format: "1"
 - Kind: PostgreSQL database
 - Code: [`a/package.json:1`](../../../a/package.json#L1)
 
+## Used for
+
+`a › src ›`
+
+- [TypeScript file `a/src/index.ts`](../js-app/a/src/index~2ets.md): Reads the orders. Package `@prisma/client`.
+
+`c › src ›`
+
+- [TypeScript file `c/src/index.ts`](../js-app/c/src/index~2ets.md): Reads the stock. Package `pg`.
+
 ## What it does
 
 - Package: `@prisma/client ^5.18.0 in a/package.json`
@@ -22,7 +32,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

@@ -6,7 +6,8 @@
 use std::collections::BTreeMap;
 
 use ikarita_model::{
-    Ecosystem, NotLookedFor, PackageFact, Place, StableName, VariableFact, catalog,
+    AddressFact, Ecosystem, HOST_NOT_FIXED, NotLookedFor, PackageFact, Place, StableName,
+    VariableFact, catalog,
 };
 
 use crate::modules::Module;
@@ -122,6 +123,45 @@ pub(crate) fn facts(
         })
         .collect();
     (used.into_values().collect(), variables, entries)
+}
+
+/// The address facts of the packages (22a): one for each file, host and
+/// `request`, with the lowest line; and the entry of a host that is not a
+/// fixed text, at the first such string of each file.
+pub(crate) fn address_facts(packages: &[ReadPackage]) -> (Vec<AddressFact>, Vec<NotLookedFor>) {
+    let mut lowest: BTreeMap<(StableName, String, bool, String), u32> = BTreeMap::new();
+    let mut entries = Vec::new();
+    for package in packages {
+        for (path, file) in &package.content {
+            for found in &file.addresses {
+                let key = (
+                    package.part.name.clone(),
+                    found.host.clone(),
+                    found.request,
+                    path.clone(),
+                );
+                let line = lowest.entry(key).or_insert(found.line);
+                *line = (*line).min(found.line);
+            }
+            if let Some(line) = file.host_dynamic {
+                entries.push(NotLookedFor {
+                    text: HOST_NOT_FIXED.to_owned(),
+                    place: Some(Place::line(path, line)),
+                });
+            }
+        }
+    }
+    let facts = lowest
+        .into_iter()
+        .map(|((from, host, request, path), line)| AddressFact {
+            from,
+            host,
+            request,
+            variable: None,
+            place: Place::line(&path, line),
+        })
+        .collect();
+    (facts, entries)
 }
 
 #[cfg(test)]

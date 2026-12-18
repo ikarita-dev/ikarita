@@ -1,5 +1,5 @@
 {
-  "format": 3,
+  "format": 4,
   "parts": [
     {
       "name": "js-app:.",
@@ -41,7 +41,16 @@
       "facts": [],
       "tags": [],
       "entryPoints": [],
-      "pages": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/page.tsx",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "app/page.tsx",
         "line": null
@@ -190,7 +199,7 @@
       "place": null
     },
     {
-      "text": "calls over the network",
+      "text": "calls over the network with no fixed address or path in the code",
       "place": null
     },
     {
@@ -206,7 +215,7 @@
       "place": null
     },
     {
-      "text": "services that the code reaches by an address",
+      "text": "services that the code reaches by an address from configuration or a variable",
       "place": null
     },
     {

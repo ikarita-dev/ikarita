@@ -27,34 +27,42 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/served.rs:9`](../../../../crates/core/src/served.rs#L9)
-- [module `ikarita-core::merge`](merge.md) · approximate · `use` line · [`crates/core/src/served.rs:11`](../../../../crates/core/src/served.rs#L11)
-- [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/served.rs:12`](../../../../crates/core/src/served.rs#L12)
+- [module `ikarita-core::calls`](calls.md) · approximate · `use` line, path in the code · [`crates/core/src/served.rs:11`](../../../../crates/core/src/served.rs#L11)
+- [module `ikarita-core::merge`](merge.md) · approximate · `use` line · [`crates/core/src/served.rs:12`](../../../../crates/core/src/served.rs#L12)
+- [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/served.rs:13`](../../../../crates/core/src/served.rs#L13)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:21`](../../../../crates/core/src/build.rs#L21)
+- [module `ikarita-core::addresses`](addresses.md) · approximate · `use` line, path in the code · [`crates/core/src/addresses.rs:15`](../../../../crates/core/src/addresses.rs#L15)
+- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:23`](../../../../crates/core/src/build.rs#L23)
+- [module `ikarita-core::calls`](calls.md) · approximate · `use` line, path in the code · [`crates/core/src/calls.rs:13`](../../../../crates/core/src/calls.rs#L13)
 - [module `ikarita-core::not_looked_for`](not_looked_for.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:52`](../../../../crates/core/src/not_looked_for.rs#L52)
 - [module `ikarita-core::runs`](runs.md) · approximate · `use` line, path in the code · [`crates/core/src/runs.rs:12`](../../../../crates/core/src/runs.rs#L12)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__addresses["module addresses"]
   crate__ikarita_core__build["module build"]
+  crate__ikarita_core__calls["module calls"]
   crate__ikarita_core__merge["module merge"]
   crate__ikarita_core__not_Ulooked_Ufor["module not_looked_for"]
   crate__ikarita_core__run["module run"]
   crate__ikarita_core__runs["module runs"]
   crate__ikarita_core__served["module served"]:::this
+  crate__ikarita_core__addresses -.-> crate__ikarita_core__served
   crate__ikarita_core__build -.-> crate__ikarita_core__served
+  crate__ikarita_core__calls -.-> crate__ikarita_core__served
   crate__ikarita_core__not_Ulooked_Ufor -.-> crate__ikarita_core__served
   crate__ikarita_core__runs -.-> crate__ikarita_core__served
   crate__ikarita_core__served -.-> crate__ikarita_model
+  crate__ikarita_core__served -.-> crate__ikarita_core__calls
   crate__ikarita_core__served -.-> crate__ikarita_core__merge
   crate__ikarita_core__served -.-> crate__ikarita_core__run
   classDef this stroke-width:3px

@@ -1,0 +1,321 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 394,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "js-pattern-astro · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-pattern-astro",
+          "x": 122.6,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        }
+      ],
+      "contains": "M197 64C197 95 144 95 144 126L144 142L144 148",
+      "boxes": [
+        {
+          "part": "js-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 95,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-app:.",
+      "width": 423,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 362.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "Astro website blog · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-pattern-astro",
+          "x": 83.4,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "blog",
+          "x": 266.2,
+          "y": 30,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M302.8 64C302.8 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "boxes": [
+        {
+          "part": "js-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 109.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:src",
+      "width": 421,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 57.8,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 71.8,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-pattern-astro",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "blog",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M354.8 64C354.8 95 157.4 95 157.4 126L157.4 142L157.4 148",
+      "boxes": [
+        {
+          "part": "js-folder:src/pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 108.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:src/pages",
+      "width": 582,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder pages · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-pattern-astro",
+          "x": 53.1,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "blog",
+          "x": 235.9,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 341.9,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/pages",
+          "text": "pages",
+          "x": 447.9,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M488.4 64C488.4 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "js-file:src/pages/feed.xml.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:src/pages/api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:src/pages/api",
+      "width": 633,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 163.8,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 177.8,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder api · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-pattern-astro",
+          "x": 30,
+          "y": 30,
+          "width": 148.8,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "blog",
+          "x": 212.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 318.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/pages",
+          "text": "pages",
+          "x": 424.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/pages/api",
+          "text": "api",
+          "x": 530.8,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M566.8 64C566.8 95 263.4 95 263.4 126L263.4 142L263.4 148",
+      "boxes": [
+        {
+          "part": "js-file:src/pages/api/search.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 214.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    }
+  ],
+  "compared": null
+}

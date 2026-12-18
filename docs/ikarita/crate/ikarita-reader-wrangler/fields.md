@@ -28,6 +28,8 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/fields.rs:7`](../../../../crates/reader-wrangler/src/fields.rs#L7)
 - [module `ikarita-reader-wrangler::entry`](entry.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/fields.rs:9`](../../../../crates/reader-wrangler/src/fields.rs#L9)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [module `ikarita-reader-wrangler::jobs`](jobs.md) · approximate · `use` line · [`crates/reader-wrangler/src/jobs.rs:14`](../../../../crates/reader-wrangler/src/jobs.rs#L14)

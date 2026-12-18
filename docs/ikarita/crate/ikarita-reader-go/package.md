@@ -33,17 +33,17 @@ None.
 - [module `ikarita-reader-go::tags`](tags.md) · approximate · `use` line · [`crates/reader-go/src/package.rs:14`](../../../../crates/reader-go/src/package.rs#L14)
 - [module `ikarita-reader-go::tokens`](tokens.md) · approximate · path in the code · [`crates/reader-go/src/package.rs:45`](../../../../crates/reader-go/src/package.rs#L45)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-go::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/child.rs:18`](../../../../crates/reader-go/src/child.rs#L18)
 - [module `ikarita-reader-go::entries`](entries.md) · approximate · `use` line · [`crates/reader-go/src/entries.rs:11`](../../../../crates/reader-go/src/entries.rs#L11)
-- [module `ikarita-reader-go::packages`](packages.md) · approximate · `use` line · [`crates/reader-go/src/packages.rs:13`](../../../../crates/reader-go/src/packages.rs#L13)
+- [module `ikarita-reader-go::packages`](packages.md) · approximate · `use` line · [`crates/reader-go/src/packages.rs:14`](../../../../crates/reader-go/src/packages.rs#L14)
 - [module `ikarita-reader-go::patterns`](patterns.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/patterns/source.rs:110`](../../../../crates/reader-go/src/patterns/source.rs#L110)
 - [module `ikarita-reader-go::relations`](relations.md) · approximate · `use` line · [`crates/reader-go/src/relations.rs:9`](../../../../crates/reader-go/src/relations.rs#L9)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

@@ -1,0 +1,8 @@
+[package]
+name = "status"
+version = "0.1.0"
+edition = "2021"
+description = "Reads the news of the shop."
+
+[dependencies]
+reqwest = "0.12"

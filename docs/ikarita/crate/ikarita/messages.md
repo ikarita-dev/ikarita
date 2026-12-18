@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · path in the code, and 1 relation of a part inside · [`src/messages.rs:133`](../../../../src/messages.rs#L133)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · path in the code, and 1 relation of a part inside · [`src/messages.rs:136`](../../../../src/messages.rs#L136)
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, path in the code · [`src/messages.rs:8`](../../../../src/messages.rs#L8)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 6 relations of parts inside · [`src/messages.rs:9`](../../../../src/messages.rs#L9)
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/messages/share.rs:5`](../../../../src/messages/share.rs#L5)
@@ -46,7 +46,7 @@ Indirect: 2 more parts, through the parts above.
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/repository.rs:12`](../../../../src/repository.rs#L12)
 - [module `ikarita::setup`](setup.md) · approximate · 7 relations of parts inside · [`src/setup/driver.rs:20`](../../../../src/setup/driver.rs#L20)
 - [module `ikarita::sharing`](sharing.md) · approximate · 3 relations of parts inside · [`src/sharing/answer.rs:11`](../../../../src/sharing/answer.rs#L11)
-- [module `ikarita::skill`](skill.md) · approximate · `use` line, path in the code · [`src/skill.rs:15`](../../../../src/skill.rs#L15)
+- [module `ikarita::skill`](skill.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/skill.rs:16`](../../../../src/skill.rs#L16)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
 
 Indirect: 1 more part, through the parts above.

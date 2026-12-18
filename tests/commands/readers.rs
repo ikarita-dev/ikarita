@@ -249,3 +249,38 @@ fn a_thousand_javascript_files_with_packages_of_the_catalog_have_their_map_in_ti
     assert_eq!(ran.code, Some(0), "{}", ran.stderr);
     assert!(time.as_secs() < 30, "the map took {time:?}");
 }
+
+/// 22d, "The speed" (D318): 1 000 files of about 5 KB in a website, each
+/// with a constant address, a `fetch` of it and a `fetch` of a path, in
+/// the time of the tests above.
+#[test]
+fn a_thousand_javascript_files_with_addresses_and_path_calls_have_their_map_in_time() {
+    let repo = TestRepo::new();
+    repo.write(
+        "package.json",
+        r#"{ "name": "large", "dependencies": { "vite": "7" } }"#,
+    );
+    repo.write(
+        "index.html",
+        "<script type=\"module\" src=\"/src/d0/f0.ts\"></script>\n",
+    );
+    let filler: String = (0..110)
+        .map(|k| format!("export const value{k} = \"a text of the file {k}\";\n"))
+        .collect();
+    for n in 0..1_000 {
+        let to = (n + 1) % 1_000;
+        repo.write(
+            &format!("src/d{}/f{n}.ts", n % 20),
+            &format!(
+                "// File {n}.\n\nimport {{ f{to} }} from \"../d{}/f{to}\";\n\nconst API = \"https://api{n}.acme.dev\";\nexport const f{n} = () => fetch(`${{API}}/items/${{f{to}}}`);\nexport const g{n} = () => fetch(\"/api/items?limit=5\");\n{filler}",
+                to % 20
+            ),
+        );
+    }
+    repo.commit_all();
+    let start = std::time::Instant::now();
+    let ran = repo.run(&["map", "--json", "--dry-run"]);
+    let time = start.elapsed();
+    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
+    assert!(time.as_secs() < 30, "the map took {time:?}");
+}

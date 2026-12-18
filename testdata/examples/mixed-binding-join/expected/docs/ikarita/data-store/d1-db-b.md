@@ -12,6 +12,12 @@ x-ikarita-format: "1"
 - Kind: D1 database
 - Code: [`workers/b/wrangler.toml:6`](../../../workers/b/wrangler.toml#L6)
 
+## Used for
+
+- [crate `lonely`](../crate/lonely.md): The code that no Worker uses. Binding `DB`.
+- [crate `shared-both`](../crate/shared-both.md): The code that both Workers use. Binding `DB`.
+- [crate `worker-b`](../crate/worker-b.md): The Worker B. Binding `DB`.
+
 ## What it does
 
 - Binding: `DB`
@@ -22,7 +28,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

@@ -29,7 +29,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:18`](../../../../crates/core/src/build.rs#L18)
+- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:20`](../../../../crates/core/src/build.rs#L20)
 
 Indirect: 1 more part, through the parts above.
 

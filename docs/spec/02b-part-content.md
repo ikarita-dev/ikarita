@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -65,7 +65,9 @@ Page       { label, pattern, place }
 - `pattern` is the identifier of the pattern that found the item (D79).
   The identifiers of v0 are in [The patterns](/spec/03c-patterns.md).
 - The label of a page is the path of the template as the code writes it,
-  for example `pages/orders.html`.
+  for example `pages/orders.html`. From `0.1.0-alpha.8`, the label of a
+  page of a framework is its route path, for example `/blog/[slug]`, and
+  its place gives the file ([22c](/spec/22c-website-api-pages.md), D313).
 - `place` is the line of the item in the code (D28).
 - Order of entry points: by interface type in the order of the table above,
   then by label in byte order, then by place. Order of pages: by label,
@@ -185,6 +187,8 @@ v0 has one relation: A uses B (D45). It comes only from these facts:
 | `package` | a package of the catalog that a manifest declares or the code imports, from `0.1.0-alpha.7` ([21a](/spec/21a-services-databases.md)) | code part → service or database | yes |
 | `consumes` | a queue consumer of a Wrangler file, from `0.1.0-alpha.7` ([21c](/spec/21c-jobs.md)) | job → queue | yes |
 | `runs` | a job runs the handler or the route of its code, from `0.1.0-alpha.7` ([21c](/spec/21c-jobs.md)) | job → code part | yes |
+| `address` | an address of the code whose host is an own host, a host of the catalog or a web address, from `0.1.0-alpha.8` ([22a](/spec/22a-addresses.md)) | code part → code part, service or web address | no |
+| `calls` | a call of a website to a path that a part serves, from `0.1.0-alpha.8` ([22c](/spec/22c-website-api-pages.md)) | code part → code part | no |
 | `use-line` | a `use` line in Rust code | module or crate → module or crate | no |
 | `path` | a path in Rust code, outside a `use` line | module or crate → module or crate | no |
 
@@ -248,13 +252,13 @@ The general entries of v0 are always present. No reader gives them:
 
 | Text | Reason |
 | --- | --- |
-| `calls over the network` | D45 |
+| `calls over the network` | D45; from `0.1.0-alpha.8` `calls over the network with no fixed address or path in the code` ([22a](/spec/22a-addresses.md)) |
 | `calls through a trait` | D45 |
 | `SQL tables` | D45 |
 | `the difference between a read and a write` | D45 |
 | `UTCP entry points` | D106 |
 | `entry points of frameworks with no pattern` | D106 |
-| `external services and databases outside Cloudflare` | D33; from `0.1.0-alpha.7` replaced by `outside services and databases that no package of the catalog names` and `services that the code reaches by an address` ([21a](/spec/21a-services-databases.md)) |
+| `external services and databases outside Cloudflare` | D33; from `0.1.0-alpha.7` replaced by `outside services and databases that no package of the catalog names` and `services that the code reaches by an address` ([21a](/spec/21a-services-databases.md)); from `0.1.0-alpha.8` the last one is `services that the code reaches by an address from configuration or a variable` ([22a](/spec/22a-addresses.md)) |
 | `tests, examples, benchmarks and build scripts` | D35 |
 
 Each reader adds its own entries (see the reader files). The core adds

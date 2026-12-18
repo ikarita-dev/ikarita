@@ -12,6 +12,16 @@ x-ikarita-format: "1"
 - Kind: KV namespace
 - Code: [`crates/fleet-api/wrangler.toml:27`](../../../crates/fleet-api/wrangler.toml#L27)
 
+## Used for
+
+`fleet-api ›`
+
+- [module `fleet-api::handlers`](../crate/fleet-api/handlers.md): The handlers of the public API of the fleet. Binding `SESSIONS`.
+
+`fleet-auth ›`
+
+- [module `fleet-auth::store`](../crate/fleet-auth/store.md): Where the sign-in of the staff are kept. Binding `SESSIONS`.
+
 ## What it does
 
 - Binding: `SESSIONS`
@@ -25,7 +35,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

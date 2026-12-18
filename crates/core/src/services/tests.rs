@@ -86,7 +86,7 @@ fn two_packages_of_one_service_and_two_ecosystems_give_one_part() {
             Vec::new(),
         ),
     ];
-    let (parts, uses) = catalog_join(&all);
+    let (parts, uses) = catalog_join(&all, &[]);
     assert_eq!(parts.len(), 1);
     let part = &parts[0];
     assert_eq!(part.name, name("service:stripe"));
@@ -135,7 +135,7 @@ fn a_fact_with_no_row_or_with_no_engine_gives_nothing() {
         ],
         Vec::new(),
     )];
-    assert_eq!(catalog_join(&all), (Vec::new(), Vec::new()));
+    assert_eq!(catalog_join(&all, &[]), (Vec::new(), Vec::new()));
 }
 
 #[test]
@@ -148,12 +148,12 @@ fn the_code_is_the_first_declared_fact_else_the_first_used_fact() {
         Vec::new(),
     )];
     assert_eq!(
-        catalog_join(&all).0[0].code,
+        catalog_join(&all, &[]).0[0].code,
         Place::line("web/package.json", 9)
     );
     let all = [reader(ReaderId::Js, vec![used], Vec::new())];
     assert_eq!(
-        catalog_join(&all).0[0].code,
+        catalog_join(&all, &[]).0[0].code,
         Place::line("web/src/pay.ts", 1)
     );
 }
@@ -179,7 +179,7 @@ fn a_database_has_its_feature_and_its_schema_in_its_facts() {
         reader(ReaderId::Js, vec![prisma], Vec::new()),
         reader(ReaderId::Rust, vec![sqlx], Vec::new()),
     ];
-    let (parts, _) = catalog_join(&all);
+    let (parts, _) = catalog_join(&all, &[]);
     assert_eq!(parts.len(), 1);
     assert_eq!(parts[0].name, name("database:postgresql"));
     assert_eq!(
@@ -200,7 +200,7 @@ fn a_database_has_its_feature_and_its_schema_in_its_facts() {
 }
 
 #[test]
-fn the_variables_of_a_service_by_file_and_by_name_never_repeat_and_are_never_a_binding() {
+fn the_variables_of_a_service_match_its_prefix_never_repeat_and_are_never_a_binding() {
     let used = npm("module:web/src/pay", "stripe", false, "web/src/pay.ts", 1);
     let variables = vec![
         variable("module:web/src/pay", "STRIPE_KEY", "web/src/pay.ts"),
@@ -227,12 +227,13 @@ fn the_variables_of_a_service_by_file_and_by_name_never_repeat_and_are_never_a_b
     });
     store.facts.parts.push(d1);
     let all = [reader(ReaderId::Js, vec![used], variables), store];
-    let (parts, _) = catalog_join(&all);
+    let (parts, _) = catalog_join(&all, &[]);
+    // `PRICE_ID` is read by the same file, but it has no prefix of
+    // Stripe: it is not a fact of the service (D323).
     assert_eq!(
         parts[0].facts,
         facts(&[
             (FactName::Package, "stripe ^14.2.0 in web/package.json"),
-            (FactName::Variable, "PRICE_ID"),
             (FactName::Variable, "STRIPE_KEY"),
             (FactName::VariableByName, "STRIPE_WEBHOOK_SECRET"),
         ])

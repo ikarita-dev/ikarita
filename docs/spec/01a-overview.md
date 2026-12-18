@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -229,6 +229,10 @@ one of them.
 | [21b](/spec/21b-catalog.md) | Services, databases and jobs | The catalog of known packages: file, format, match, review, first rows |
 | [21c](/spec/21c-jobs.md) | Services, databases and jobs | The jobs of Wrangler and `vercel.json`, and the part that runs a job |
 | [21d](/spec/21d-services-view.md) | Services, databases and jobs | The card, the pictures, the committed pages, the data versions, the size, the speed, what waits |
+| [22a](/spec/22a-addresses.md) | Addresses and pages (`0.1.0-alpha.8`) | The addresses of the code, the request rule, the own hosts, the address join, the web address part |
+| [22b](/spec/22b-hosts.md) | Addresses and pages | The hosts of the catalog: file, format, match, review, first rows |
+| [22c](/spec/22c-website-api-pages.md) | Addresses and pages | The pages and routes of Next.js, Astro and SvelteKit; the line from a website to its API |
+| [22d](/spec/22d-addresses-view.md) | Addresses and pages | The card, the pictures, the committed pages, the data versions, the size, the speed, what waits |
 
 # Decisions covered
 

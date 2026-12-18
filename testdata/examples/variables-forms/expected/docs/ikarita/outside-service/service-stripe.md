@@ -13,6 +13,20 @@ x-ikarita-format: "1"
 - Role: outside service
 - Code: [`rust/Cargo.toml:8`](../../../rust/Cargo.toml#L8)
 
+## Used for
+
+`forms ›`
+
+- [module `forms::billing`](../crate/forms/billing.md): Uses the payment service. Package `async-stripe`.
+
+`forms-web › src ›`
+
+- [TypeScript file `web/src/pay.ts`](../js-app/web/src/pay~2ets.md): Uses the payment service. Package `stripe`.
+
+`go ›`
+
+- [Go package `go/report`](../go-module/go/report.md): Package report reads each form of a variable. Package `github.com/stripe/stripe-go/v82/customer`.
+
 ## What it does
 
 - Package: `async-stripe ^0.39 in rust/Cargo.toml`
@@ -43,7 +57,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Whether a key of this service is set in production. The map reads the names of variables, never their values.
-- What the app uses this service for.
+- Why the app needs this service, beyond what the descriptions of its users say.
 - What the app does when this service fails or has no key, and which other service can do the same job.
 - How important this service is for the people who use the app.
 

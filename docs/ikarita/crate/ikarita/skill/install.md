@@ -33,16 +33,19 @@ Indirect: 2 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/skill.rs:16`](../../../../../src/commands/skill.rs#L16)
+- [module `ikarita::skill::at_map`](at_map.md) · approximate · `use` line, path in the code · [`src/skill/at_map.rs:14`](../../../../../src/skill/at_map.rs#L14)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita__commands["module commands"]:::outside
+  crate__ikarita__skill__at_Umap["module at_map"]
   crate__ikarita__skill__install["module install"]:::this
   crate__ikarita__skill__mark["module mark"]
   crate__ikarita__write["module write"]:::outside
   crate__ikarita__commands -.-> crate__ikarita__skill__install
+  crate__ikarita__skill__at_Umap -.-> crate__ikarita__skill__install
   crate__ikarita__skill__install -.-> crate__ikarita__skill__mark
   crate__ikarita__skill__install -.-> crate__ikarita__write
   classDef this stroke-width:3px

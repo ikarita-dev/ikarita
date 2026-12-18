@@ -2,7 +2,9 @@
 
 #![forbid(unsafe_code)]
 
+mod addresses;
 mod build;
+mod calls;
 mod change;
 mod check;
 mod content;

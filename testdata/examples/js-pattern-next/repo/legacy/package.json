@@ -1,0 +1,8 @@
+{
+  "name": "legacy",
+  "description": "The old shop, on the pages router.",
+  "private": true,
+  "dependencies": {
+    "next": "^13.0.0"
+  }
+}

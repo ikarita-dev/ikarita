@@ -3,14 +3,14 @@
 //! repository, uses no network and asks no question.
 
 use std::ffi::OsStr;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use ikarita_model::NAME;
 use serde::Serialize;
 
 use super::Run;
 use crate::errors::ErrorMessage;
-use crate::messages::{no_home, skill_foreign, skill_not_file, skill_write_failed};
+use crate::messages::{no_home, skill_foreign, skill_not_file, skill_places, skill_write_failed};
 use crate::output::{Warning, json_document};
 use crate::shown::shown;
 use crate::skill::install::{Outcome, install};
@@ -60,11 +60,16 @@ pub fn skill(
         }
         return Ok(0);
     }
-    let targets = match dir {
-        Some(dir) => vec![target_in(&absolute(run.folder, Path::new(dir)))],
-        None => default_targets(&home(run.env, run.folder).ok_or_else(no_home)?),
+    let home = match dir {
+        Some(_) => None,
+        None => Some(home(run.env, run.folder).ok_or_else(no_home)?),
     };
-    let mut lines = String::new();
+    let targets = match (dir, &home) {
+        (Some(dir), _) => vec![target_in(&absolute(run.folder, Path::new(dir)))],
+        (None, Some(home)) => default_targets(home),
+        (None, None) => Vec::new(),
+    };
+    let mut written = Vec::new();
     let mut results = Vec::new();
     let mut code = 0;
     for path in targets {
@@ -75,7 +80,11 @@ pub fn skill(
                 run.output.error(error);
                 code = 2;
             }
-            None => lines.push_str(&line(&path, &outcome, run.version)),
+            None => written.push((
+                path.clone(),
+                outcome.word(),
+                outcome.before().map(str::to_owned),
+            )),
         }
         results.push(Target {
             path: path.to_string_lossy().into_owned(),
@@ -84,6 +93,7 @@ pub fn skill(
             message: error.map(|error| error.message),
         });
     }
+    let lines = lines(&written, home.as_deref(), run.version);
     if json {
         let result = SkillResult {
             version: run.version,
@@ -109,18 +119,37 @@ fn error_of(path: &Path, outcome: &Outcome) -> Option<ErrorMessage> {
     }
 }
 
-/// The result line of a target that is installed, updated or unchanged
-/// (15, "What it prints"), with no prefix.
-fn line(path: &Path, outcome: &Outcome, version: &str) -> String {
-    let path = shown(&path.to_string_lossy());
-    match outcome {
-        Outcome::Installed => {
-            format!("Installed the skill for {NAME} {version} at {path}.\n")
+/// The result lines (15, "What it prints"; D334), with no prefix: one
+/// line for the installed targets, one for the unchanged targets, and one
+/// for the updated targets of each older version, each line with all its
+/// places in the order of the targets.
+fn lines(
+    written: &[(PathBuf, &str, Option<String>)],
+    home: Option<&Path>,
+    version: &str,
+) -> String {
+    let mut kinds: Vec<(&str, Option<&str>)> = Vec::new();
+    for (_, word, before) in written {
+        if !kinds.contains(&(*word, before.as_deref())) {
+            kinds.push((word, before.as_deref()));
         }
-        Outcome::Updated { before } => {
-            let before = shown(before);
-            format!("Updated the skill at {path} from {NAME} {before} to {version}.\n")
-        }
-        _ => format!("The skill at {path} is already the skill of {NAME} {version}.\n"),
     }
+    let mut text = String::new();
+    for (word, before) in kinds {
+        let paths: Vec<&Path> = written
+            .iter()
+            .filter(|(_, w, b)| *w == word && b.as_deref() == before)
+            .map(|(path, ..)| path.as_path())
+            .collect();
+        let places = shown(&skill_places(&paths, home));
+        text.push_str(&match (word, before) {
+            ("installed", _) => format!("Installed the skill for {NAME} {version} {places}.\n"),
+            ("updated", Some(before)) => {
+                let before = shown(before);
+                format!("Updated the skill {places} from {NAME} {before} to {version}.\n")
+            }
+            _ => format!("The skill {places} is already the skill of {NAME} {version}.\n"),
+        });
+    }
+    text
 }

@@ -41,7 +41,9 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "path",
             "package",
             "consumes",
-            "runs"
+            "runs",
+            "address",
+            "calls"
         ]
     );
     assert_eq!(
@@ -63,6 +65,7 @@ fn each_list_has_the_machine_values_of_the_spec_in_its_order() {
             "worker",
             "wrangler-file",
             "vercel-file",
+            "host",
             "package",
             "schema",
             "variable",
@@ -185,7 +188,9 @@ fn the_facts_with_a_name() {
             FactKind::ServedFolderAbove,
             FactKind::Package,
             FactKind::Consumes,
-            FactKind::Runs
+            FactKind::Runs,
+            FactKind::Address,
+            FactKind::Calls
         ]
     );
 }

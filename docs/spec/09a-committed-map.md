@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -227,7 +227,7 @@ the kinds of a later reader.
 | data store | `data-store/` kind `-` E(label) [`@` F(qualifier)] `.md` |
 | later app | kind `/` F(key) `.md` |
 | later part inside an app | the folder of the page of its parent, `/`, F(label) `.md` |
-| outside service | `outside-service/` then as a data store; for the kinds `service` and `database` of the catalog the name is kind `-` E(key) ([21d](/spec/21d-services-view.md)) |
+| outside service | `outside-service/` then as a data store; for the kinds `service` and `database` of the catalog, and `web-address` (the key is the site), the name is kind `-` E(key) ([21d](/spec/21d-services-view.md), [22d](/spec/22d-addresses-view.md)) |
 | job | `job/` then as a data store |
 
 - K is E(package name) for the crate key `<package name>`, and E(package

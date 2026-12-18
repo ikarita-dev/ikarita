@@ -1,0 +1,5 @@
+{
+  "name": "combo",
+  "main": "worker/index.ts",
+  "assets": { "directory": "./dist" }
+}

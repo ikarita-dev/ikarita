@@ -144,8 +144,9 @@ fn check_part_paths(part: &PartFact, paths: &Paths) -> Result<(), CoreError> {
     Ok(())
 }
 
-/// The `from` of a package or a variable is a code part of the reader;
-/// the job of a `RunsFact` is a job of the reader (21a, 21c).
+/// The `from` of a package, a variable, an address or a path call is a
+/// code part of the reader; the job of a `RunsFact` is a job of the
+/// reader; each place is in the list (21a, 21c, 22a, 22c).
 fn check_reader_facts(
     reader: ReaderId,
     facts: &Facts,
@@ -156,16 +157,34 @@ fn check_reader_facts(
         Some(part) if part.role.is_code() => Ok(()),
         _ => Err(defect(
             reader,
-            format!("a {what} of {from}, which is not a code part"),
+            format!("{what} of {from}, which is not a code part"),
         )),
     };
     for fact in &facts.packages {
-        code(&fact.from, "package")?;
+        code(&fact.from, "a package")?;
         paths.place(&fact.place, &|| format!("a package of {}", fact.from))?;
     }
     for fact in &facts.variables {
-        code(&fact.from, "variable")?;
+        code(&fact.from, "a variable")?;
         paths.place(&fact.place, &|| format!("a variable of {}", fact.from))?;
+    }
+    for fact in &facts.addresses {
+        code(&fact.from, "an address")?;
+        paths.place(&fact.place, &|| format!("an address of {}", fact.from))?;
+    }
+    for fact in &facts.path_calls {
+        code(&fact.from, "a path call")?;
+        paths.place(&fact.place, &|| format!("a path call of {}", fact.from))?;
+    }
+    for place in facts
+        .routes
+        .iter()
+        .map(|fact| &fact.place)
+        .chain(facts.var_addresses.iter().map(|fact| &fact.place))
+    {
+        paths.place(place, &|| {
+            "a route or a variable of a Wrangler file".to_owned()
+        })?;
     }
     for fact in &facts.runs {
         if !parts

@@ -18,13 +18,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - Rust relations through a re-export, a glob import or a method call
 - SQL tables
 - UTCP entry points
-- calls over the network
+- calls over the network with no fixed address or path in the code
 - calls through a trait
 - database packages that do not name their engine
   - [`crates/shop-api/Cargo.toml:11`](../../crates/shop-api/Cargo.toml#L11)
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
-- services that the code reaches by an address
+- services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - which Rust code a cfg condition or a feature turns off

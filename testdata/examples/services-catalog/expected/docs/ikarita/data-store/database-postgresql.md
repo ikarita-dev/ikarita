@@ -12,6 +12,12 @@ x-ikarita-format: "1"
 - Kind: PostgreSQL database
 - Code: [`crates/api/Cargo.toml:10`](../../../crates/api/Cargo.toml#L10)
 
+## Used for
+
+`api ›`
+
+- [module `api::db`](../crate/api/db.md): The orders in the database. Package `sqlx`.
+
 ## What it does
 
 - Package: `sqlx ^0.8 (feature postgres) in crates/api/Cargo.toml`
@@ -20,7 +26,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

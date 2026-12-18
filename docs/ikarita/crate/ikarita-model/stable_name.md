@@ -30,6 +30,7 @@ None.
 
 ## Used by
 
+- [module `ikarita-model::address`](address.md) · approximate · `use` line · [`crates/model/src/address.rs:7`](../../../../crates/model/src/address.rs#L7)
 - [module `ikarita-model::boundary`](boundary.md) · approximate · `use` line · [`crates/model/src/boundary.rs:20`](../../../../crates/model/src/boundary.rs#L20)
 - [module `ikarita-model::check`](check.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/check.rs:12`](../../../../crates/model/src/check.rs#L12)
 - [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/map.rs:11`](../../../../crates/model/src/map.rs#L11)
@@ -40,24 +41,4 @@ Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model__boundary["module boundary"]
-  crate__ikarita_model__check["module check"]
-  crate__ikarita_model__kind["module kind"]
-  crate__ikarita_model__map["module map"]
-  crate__ikarita_model__package["module package"]
-  crate__ikarita_model__path["module path"]
-  crate__ikarita_model__runner["module runner"]
-  crate__ikarita_model__stable_Uname["module stable_name"]:::this
-  crate__ikarita_model__values["module values"]
-  crate__ikarita_model__boundary -.-> crate__ikarita_model__stable_Uname
-  crate__ikarita_model__check -.-> crate__ikarita_model__stable_Uname
-  crate__ikarita_model__map -.-> crate__ikarita_model__stable_Uname
-  crate__ikarita_model__package -.-> crate__ikarita_model__stable_Uname
-  crate__ikarita_model__runner -.-> crate__ikarita_model__stable_Uname
-  crate__ikarita_model__stable_Uname -.-> crate__ikarita_model__kind
-  crate__ikarita_model__stable_Uname -.-> crate__ikarita_model__path
-  crate__ikarita_model__stable_Uname -.-> crate__ikarita_model__values
-  classDef this stroke-width:3px
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

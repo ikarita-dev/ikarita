@@ -8,6 +8,7 @@ use std::collections::{HashMap, HashSet};
 
 use ikarita_model::{FactKind, NotLookedFor, Output, PartFact, Role, ServedFact, StableName};
 
+use crate::calls::Servers;
 use crate::merge::Use;
 use crate::run::ReaderFacts;
 
@@ -123,9 +124,13 @@ impl<'a> Parts<'a> {
     }
 }
 
-/// The facts "uses" of the served folders, and the entries of the folders
-/// that no website holds. `files` are the files of the tree.
-pub(crate) fn served_uses(all: &[ReaderFacts], files: &[String]) -> (Vec<Use>, Vec<NotLookedFor>) {
+/// The facts "uses" of the served folders, the entries of the folders
+/// that no website holds, and the servers of the websites for the path
+/// join (22c). `files` are the files of the tree.
+pub(crate) fn served_uses(
+    all: &[ReaderFacts],
+    files: &[String],
+) -> (Vec<Use>, Vec<NotLookedFor>, Servers) {
     let parts = Parts::new(all);
     let listed: HashSet<&str> = files.iter().map(String::as_str).collect();
     let mut tree: HashSet<&str> = HashSet::new();
@@ -137,6 +142,7 @@ pub(crate) fn served_uses(all: &[ReaderFacts], files: &[String]) -> (Vec<Use>, V
     }
     let mut uses = Vec::new();
     let mut entries = Vec::new();
+    let mut servers = Servers::default();
     for fact in all.iter().flat_map(|facts| &facts.facts.served) {
         let ServedFact {
             from_path,
@@ -199,8 +205,13 @@ pub(crate) fn served_uses(all: &[ReaderFacts], files: &[String]) -> (Vec<Use>, V
             },
         };
         if parts.related(from, &to.name) {
+            // A Worker in the same App as its website (22c, case 2).
+            servers
+                .inner
+                .push((from.clone(), parts.top(&to.name).clone()));
             continue;
         }
+        servers.serves.push((from.clone(), to.name.clone()));
         uses.push(Use {
             from: from.clone(),
             to: to.name.clone(),
@@ -209,7 +220,7 @@ pub(crate) fn served_uses(all: &[ReaderFacts], files: &[String]) -> (Vec<Use>, V
             name: Some(name.clone()),
         });
     }
-    (uses, entries)
+    (uses, entries, servers)
 }
 
 #[cfg(test)]

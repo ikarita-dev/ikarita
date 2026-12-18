@@ -17,14 +17,14 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`templates/new/index.js`](../../templates/new/index.js)
 - SQL tables
 - UTCP entry points
-- calls over the network
+- calls over the network with no fixed address or path in the code
 - calls through a trait
 - configuration files of JavaScript that cannot be read
   - [`packages/bad/package.json`](../../packages/bad/package.json)
   - [`packages/deep/package.json`](../../packages/deep/package.json)
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
-- services that the code reaches by an address
+- services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

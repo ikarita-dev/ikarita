@@ -1,0 +1,268 @@
+{
+  "format": 4,
+  "parts": [
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Astro website",
+      "label": "blog",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The blog on Astro.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The blog on Astro.",
+          "place": {
+            "path": "package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "astro"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/guide/start.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "public/guide/start.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "astro.config.mjs",
+        "package.json",
+        "public/guide/start.html"
+      ]
+    },
+    {
+      "name": "js-file:src/pages/api/search.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "search.ts",
+      "parent": "js-folder:src/pages/api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/search",
+          "pattern": "astro-endpoint",
+          "place": {
+            "path": "src/pages/api/search.ts",
+            "line": 1
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/pages/api/search.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/pages/api/search.ts"
+      ]
+    },
+    {
+      "name": "js-file:src/pages/feed.xml.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "feed.xml.ts",
+      "parent": "js-folder:src/pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /feed.xml",
+          "pattern": "astro-endpoint",
+          "place": {
+            "path": "src/pages/feed.xml.ts",
+            "line": 1
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/pages/feed.xml.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/pages/feed.xml.ts"
+      ]
+    },
+    {
+      "name": "js-folder:src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/pages/api/search.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src/pages",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "pages",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "astro-page",
+          "place": {
+            "path": "src/pages/index.astro",
+            "line": null
+          }
+        },
+        {
+          "label": "/about",
+          "pattern": "astro-page",
+          "place": {
+            "path": "src/pages/about.html",
+            "line": null
+          }
+        },
+        {
+          "label": "/blog/[slug]",
+          "pattern": "astro-page",
+          "place": {
+            "path": "src/pages/blog/[slug].md",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/pages/api/search.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/pages/_draft.astro",
+        "src/pages/about.html",
+        "src/pages/index.astro"
+      ]
+    },
+    {
+      "name": "js-folder:src/pages/api",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "api",
+      "parent": "js-folder:src/pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/pages/api/search.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "imports in Vue, Svelte and Astro files",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "js-app:.",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": [
+    {
+      "language": "Astro",
+      "files": 2
+    }
+  ]
+}

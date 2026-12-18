@@ -35,7 +35,7 @@ pub(crate) enum Read {
     Minified,
     /// The facts of the file; `generated` when one of its first 5 lines
     /// says so (19b).
-    File { generated: bool, file: JsFile },
+    File { generated: bool, file: Box<JsFile> },
 }
 
 /// Why a request has no reply: the error of the reader.
@@ -156,7 +156,7 @@ impl JsServer {
         let file = self.parser.insert(parser).read(path, source);
         let read = Read::File {
             generated: is_generated(source),
-            file,
+            file: Box::new(file),
         };
         (Ok(read), count)
     }

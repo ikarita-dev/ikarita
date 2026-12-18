@@ -1,0 +1,87 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src",
+    "selected": [
+      {
+        "part": "js-folder:src",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/routes",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/routes",
+    "selected": [
+      {
+        "part": "js-folder:src/routes",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/routes/api",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/routes/api",
+    "selected": [
+      {
+        "part": "js-folder:src/routes/api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/routes/api/items",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "js-folder:src/routes/api/items",
+    "selected": [
+      {
+        "part": "js-file:src/routes/api/items/+server.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:src/routes/api/items",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

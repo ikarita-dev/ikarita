@@ -14,12 +14,12 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 - SQL tables
 - UTCP entry points
-- calls over the network
+- calls over the network with no fixed address or path in the code
 - calls through a trait
 - entry points of frameworks with no pattern
 - imports in Vue, Svelte and Astro files
 - outside services and databases that no package of the catalog names
-- services that the code reaches by an address
+- services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

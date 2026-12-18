@@ -16,14 +16,14 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - Go imports that a replace directive sends to a different module
 - SQL tables
 - UTCP entry points
-- calls over the network
+- calls over the network with no fixed address or path in the code
 - calls through a trait
 - chi routes in a router that Mount or Route gets from a variable or a function
 - cobra command trees across Go packages
 - entry points of frameworks with no pattern
 - net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names
-- services that the code reaches by an address
+- services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 

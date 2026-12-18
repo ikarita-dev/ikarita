@@ -16,6 +16,7 @@ mod files;
 mod jobs;
 mod kinds;
 mod parts;
+mod routes;
 mod served;
 mod stores;
 mod toml;
@@ -71,6 +72,7 @@ fn read_files(
     let mut served = Vec::new();
     let mut entries = Vec::new();
     let mut job_files = Vec::with_capacity(chosen.files.len());
+    let mut routes = Vec::new();
     let mut not_looked_for: Vec<NotLookedFor> = chosen
         .replaced
         .iter()
@@ -83,7 +85,11 @@ fn read_files(
         let top = parse_file(path, &bytes(path)?)?;
         let read = fields::fields(path, index, &top)?;
         served.extend(served::served(path, &top)?);
-        job_files.push((read.crons, read.environments, served::mains(path, &top)?));
+        let mains = served::mains(path, &top)?;
+        let (found, route_entries) = routes::routes(path, &top, &mains);
+        routes.extend(found);
+        not_looked_for.extend(route_entries);
+        job_files.push((read.crons, read.environments, mains));
         entries.extend(read.entries);
         not_looked_for.extend(read.not_looked_for);
         wrangler_files.push(WranglerFile {
@@ -123,6 +129,7 @@ fn read_files(
         not_looked_for,
         served,
         runs: jobs.runs,
+        routes,
         ..Facts::default()
     };
     facts.sort();

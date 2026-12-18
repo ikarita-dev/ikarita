@@ -35,36 +35,35 @@ the last commit. It does not show changes that are not committed.
 
 A part with no doc comment says "No description in the code.". The
 section "Descriptions" of the README lists each such part with its file.
-Write the description in the code, as a doc comment:
+Write the doc comment of the language at the top of the module or file on
+the line "Code" of its page. Its first sentence must stand alone: the box
+on the map shows only this sentence. It says what the part does for a
+developer and, when the part calls an outside service, what the user gets
+from it: "The receipt of an order, sent to the customer with Resend." Read
+the code first, and write what the code does now. The rule of each
+language that `{{NAME}}` reads:
 
-- Crate: a `//!` comment at the top of the file on the line "Code" of its
-  page (`src/lib.rs` or `src/main.rs`). The `description` in `Cargo.toml`
-  also counts.
-- Rust module: a `//!` comment at the top of its file. For a module written
-  inside a file (`mod name { … }`), the `//!` lines go first in its braces.
+- Rust: a `//!` comment at the top of the file (a crate: `src/lib.rs` or
+  `src/main.rs`; the `description` in `Cargo.toml` also counts). In
+  `mod name { … }`, the `//!` lines go first in its braces.
 - Go package: a comment directly above `package name`, with no empty line
-  between. It starts with `// Package name`. Put it in one file of the
-  package only, best in `doc.go`.
-- Go module: the description is the comment of the Go package in the
-  folder of `go.mod`. When that folder has no `.go` file, add `doc.go`
-  there with only the comment and the package clause:
+  between, that starts with `// Package name`, in one file, best `doc.go`.
+- Go module: the comment of the Go package in the folder of `go.mod`. When
+  that folder has no `.go` file, add `doc.go` with only the comment and
+  `package <name>`: the last element of the module path, without a version
+  such as `v2`, in lower case, only letters and digits. Then run
+  `go build .` there. When the folder has `.go` files but no package (only
+  tests, or excluded by a build constraint), add nothing; tell the person.
+- TypeScript or JavaScript file: `//` lines at the top (after a `#!` line
+  or `"use client"`), with an empty line or an `import` after them. A
+  folder of an App: the same, in its `index` file. An App: the
+  `description` in its `package.json`.
 
-  ```go
-  // Package fleet syncs the stock of each depot with the supplier.
-  package fleet
-  ```
-
-  The package name is the last element of the module path, without a version
-  element such as `v2`, in lower case, with only letters and digits. This adds
-  one Go package to the map. Then run `go build .` in that folder. When the
-  folder has `.go` files but no package (only test files, or files that a
-  build constraint excludes), do not add `doc.go`. Tell the person.
-
-The first sentence must stand alone. It says what the part does, for a
-developer. The box on the map shows only this sentence. Read the code
-first, and write what the code does now. Add more sentences only when
-they help. Commit the comment as a normal change, so that a person can
-review it. The hook then updates the map.
+A folder that only groups parts (such as `crates/`) has no description:
+write none. A language that `{{NAME}}` does not read yet (for example Ruby,
+Python, Java or PHP) is counted in "not read" and gets no description on
+the map yet. Commit the comment as a normal change, for a person to
+review. The hook then updates the map.
 
 ## The map folder
 
@@ -96,5 +95,6 @@ review it. The hook then updates the map.
   that it names, as it is (in lefthook YAML, as a block scalar of `run:`).
   Replace an older {{NAME}} item only. Commit it for a person to review.
 - Run `{{NAME}} map` in a repository with no `docs/{{NAME}}/` only when
-  the person asks: the first run sets up the map, the hooks and a CI job.
+  the person asks: the first run sets up the map, the hooks, a CI job and
+  this skill.
 - `{{NAME}} open` opens the map in a browser, for a person.

@@ -1,0 +1,87 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:agent-card",
+        "boxes": [
+          {
+            "part": "crate:api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:cli",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "crate:agent-card",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:cli",
+            "to": "crate:api",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:api",
+        "boxes": [
+          {
+            "part": "crate:agent-card",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:cli",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "crate:agent-card",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:cli",
+            "to": "crate:api",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:cli",
+        "boxes": [
+          {
+            "part": "crate:agent-card",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:api",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "crate:agent-card",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:cli",
+            "to": "crate:api",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:status",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]

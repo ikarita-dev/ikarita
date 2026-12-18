@@ -122,8 +122,8 @@ fn each_key_that_is_not_read_gives_its_entry_in_each_scope() {
         })
         .collect();
     texts.sort();
+    // The routes are read by `routes` (22a).
     let expected: Vec<(String, Option<u32>)> = [
-        ("Worker routes and custom domains", 3),
         ("migrations of Durable Objects", 7),
         ("other Wrangler bindings", 5),
         ("other Wrangler bindings", 8),

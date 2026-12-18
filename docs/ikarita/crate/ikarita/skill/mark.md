@@ -30,6 +30,7 @@ None.
 
 ## Used by
 
+- [module `ikarita::skill::at_map`](at_map.md) · approximate · `use` line, path in the code · [`src/skill/at_map.rs:15`](../../../../../src/skill/at_map.rs#L15)
 - [module `ikarita::skill::install`](install.md) · approximate · `use` line, path in the code · [`src/skill/install.rs:11`](../../../../../src/skill/install.rs#L11)
 
 Indirect: 1 more part, through the parts above.
@@ -40,8 +41,10 @@ Indirect: 1 more part, through the parts above.
 flowchart TB
   crate__ikarita_exec("crate ikarita-exec · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__skill__at_Umap["module at_map"]
   crate__ikarita__skill__install["module install"]
   crate__ikarita__skill__mark["module mark"]:::this
+  crate__ikarita__skill__at_Umap -.-> crate__ikarita__skill__mark
   crate__ikarita__skill__install -.-> crate__ikarita__skill__mark
   crate__ikarita__skill__mark -.-> crate__ikarita_exec
   crate__ikarita__skill__mark -.-> crate__ikarita_model

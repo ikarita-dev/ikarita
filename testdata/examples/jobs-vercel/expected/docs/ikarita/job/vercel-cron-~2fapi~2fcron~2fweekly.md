@@ -22,13 +22,13 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Whether this schedule runs in production. A deploy can change it.
-- What the job does.
+- Why the app needs this job, beyond what the description of the part that it runs says.
 - What happens when the job fails.
 - How important it is for the people who use the app.
 
 ## Uses
 
-- [Next.js app `apps/web`](../js-app/apps-web.md) · exact · runs `/api/cron/weekly` · [`apps/web/vercel.json:5`](../../../apps/web/vercel.json#L5)
+- [Next.js app `apps/web`](../js-app/apps-web.md) · exact · 1 relation of a part inside · [`apps/web/vercel.json:5`](../../../apps/web/vercel.json#L5)
 
 ## Used by
 

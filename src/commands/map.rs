@@ -7,7 +7,7 @@ use ikarita_core::map_folder;
 use ikarita_model::Map;
 use serde::Serialize;
 
-use super::first_map::{first_setup, job_setup, raise, resolve_conflicts};
+use super::first_map::{first_setup, job_setup, raise, resolve_conflicts, skill_setup};
 use super::{
     Run, SetupAction, file_line, map_now, part_counts, readme_path, readme_version_of_tree,
     stopped, warn_when_ignored,
@@ -65,7 +65,11 @@ struct MapResult<'a> {
 /// # Errors
 ///
 /// Each error of 10d that stops `map`; then no map file changed (D59).
-pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage> {
+pub fn map(
+    run: &mut Run,
+    (dry_run, no_skill): (bool, bool),
+    json: bool,
+) -> Result<i32, ErrorMessage> {
     let repository = Repository::open(run.folder, run.env)?;
     let root = &repository.root;
     let listed = listed(root, &repository.paths);
@@ -142,7 +146,11 @@ pub fn map(run: &mut Run, dry_run: bool, json: bool) -> Result<i32, ErrorMessage
         code_parts,
         no_description,
     };
-    // The note of an installed skill of another version (15, 10b step 10).
+    // The skill (15, D327), then the note of an installed skill that is
+    // still of another version (10b, step 10).
+    if !dry_run && !no_skill {
+        skill_setup(run, first, &mut setup);
+    }
     for notice in crate::skill::outdated(run.env, run.folder, run.version) {
         run.output.note(notice);
     }

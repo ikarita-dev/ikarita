@@ -44,6 +44,7 @@ Indirect: 21 more parts, through the parts above.
 
 - [module `ikarita::commands`](commands.md) · approximate · 12 relations of parts inside · [`src/commands/check.rs:19`](../../../../src/commands/check.rs#L19)
 - [module `ikarita::hook`](hook.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:23`](../../../../src/hook/events.rs#L23)
+- [module `ikarita::skill`](skill.md) · approximate · 1 relation of a part inside · [`src/skill/at_map.rs:17`](../../../../src/skill/at_map.rs#L17)
 
 Indirect: 4 more parts, through the parts above.
 

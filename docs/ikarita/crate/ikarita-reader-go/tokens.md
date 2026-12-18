@@ -31,7 +31,7 @@ None.
 - [module `ikarita-reader-go::package`](package.md) · approximate · path in the code · [`crates/reader-go/src/package.rs:45`](../../../../crates/reader-go/src/package.rs#L45)
 - [module `ikarita-reader-go::patterns`](patterns.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/patterns/source.rs:15`](../../../../crates/reader-go/src/patterns/source.rs#L15)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Neighbours
 

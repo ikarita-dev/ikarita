@@ -21,7 +21,7 @@ Not on the map: 1 configuration file.
 
 ## Entry points and pages
 
-None.
+- Page `/` · [`src/pages/index.astro`](../../../src/pages/index.astro)
 
 ## Uses
 

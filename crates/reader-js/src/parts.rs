@@ -5,7 +5,8 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::{
-    EntryPoint, Folder, Interface, Page, PartFact, Place, ReaderError, StableName, Text,
+    EntryPoint, Folder, Interface, Listed, NotLookedFor, Page, PartFact, Place, ReaderError,
+    StableName, Text,
 };
 
 use crate::apps::{Apps, Owner};
@@ -71,8 +72,10 @@ pub(crate) fn parts(
     kept: &BTreeSet<String>,
     facts: &[AppFacts<'_>],
     reads: &HashMap<String, Read>,
-) -> Result<Vec<PartFact>, ReaderError> {
+) -> Result<(Vec<PartFact>, Vec<NotLookedFor>), ReaderError> {
     let mut parts = Vec::new();
+    let mut entries = Vec::new();
+    let owned = framework_files(repo, apps, facts);
     // The kept files of each App, in byte order.
     let mut files: Vec<Vec<&str>> = vec![Vec::new(); apps.list.len()];
     for path in kept {
@@ -147,13 +150,52 @@ pub(crate) fn parts(
             parts.push(part);
         }
         let mut part = app_part(repo, app_name.clone(), &app.folder, &facts[at], kept, reads)?;
-        // The pages: each HTML file of the App, on its deepest folder part.
+        let word = facts[at].words.word;
+        // The pages and routes of a framework (22c), on the part of their
+        // file, else on its deepest folder part, else on the App.
+        let found = crate::framework::framework(
+            word,
+            &app.folder,
+            &owned[at],
+            kept,
+            &|path| repo.folders.contains(path),
+            reads,
+        );
+        entries.extend(found.entries);
+        for (path, item) in found.items {
+            let file = name(&JS_FILE, &path)?;
+            let holder = if kept.contains(&path) {
+                Some(file)
+            } else {
+                crate::paths::upward(folder_of(&path))
+                    .find_map(|folder| folders.get(folder).cloned())
+            };
+            let target = match holder {
+                Some(holder) => parts.iter_mut().find(|p| p.name == holder),
+                None => None,
+            };
+            let target = target.unwrap_or(&mut part);
+            match item {
+                Listed::Entry(entry) => target.entry_points.push(entry),
+                Listed::Page(page) => target.pages.push(page),
+            }
+        }
+        let astro_pages = (word == "Astro website").then(|| in_folder(&app.folder, "src/pages"));
+        // The pages: each HTML file of the App, on its deepest folder part;
+        // an HTML file of the pages of Astro is an item of `astro-page`; a
+        // file of the static folder has the path that the website serves.
         for page in repo.scripts.keys().filter(|path| is_html(path)) {
             if apps.owner(repo, page) != Owner::App(at) || !is_page_path(&app.folder, page) {
                 continue;
             }
+            if astro_pages
+                .as_deref()
+                .is_some_and(|root| crate::paths::at_or_below(root, page))
+            {
+                continue;
+            }
             let item = Page {
-                label: relative(&app.folder, page),
+                label: crate::framework::page_label(word, &relative(&app.folder, page)),
                 pattern: "html-page".to_owned(),
                 place: Place::file(page),
             };
@@ -166,7 +208,33 @@ pub(crate) fn parts(
         }
         parts.push(part);
     }
-    Ok(parts)
+    Ok((parts, entries))
+}
+
+/// The files of the list that each App of a framework owns (22c); none
+/// for the other Apps.
+fn framework_files<'r>(repo: &Repo<'r>, apps: &Apps, facts: &[AppFacts<'_>]) -> Vec<Vec<&'r str>> {
+    let mut owned: Vec<Vec<&str>> = vec![Vec::new(); apps.list.len()];
+    let framework = |at: usize| {
+        matches!(
+            facts[at].words.word,
+            "Next.js app" | "Astro website" | "SvelteKit app"
+        )
+    };
+    if !(0..apps.list.len()).any(framework) {
+        return owned;
+    }
+    for path in repo.files {
+        if crate::paths::is_skipped(path) {
+            continue;
+        }
+        if let Owner::App(at) = apps.owner(repo, path)
+            && framework(at)
+        {
+            owned[at].push(path.as_str());
+        }
+    }
+    owned
 }
 
 /// The entry points of the handlers of a file that is the `main` of a

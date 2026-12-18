@@ -33,7 +33,7 @@ None.
 - [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 23 relations of parts inside · [`Cargo.toml:59`](../../../Cargo.toml#L59)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 7 relations of parts inside · [`Cargo.toml:60`](../../../Cargo.toml#L60)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 14 relations of parts inside · [`Cargo.toml:61`](../../../Cargo.toml#L61)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 58 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 59 relations of parts inside · [`Cargo.toml:54`](../../../Cargo.toml#L54)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:56`](../../../Cargo.toml#L56)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency · [`Cargo.toml:58`](../../../Cargo.toml#L58)
 - [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency · [`Cargo.toml:55`](../../../Cargo.toml#L55)
@@ -53,7 +53,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 25 parts inside, 7 related parts outside and 127 relations.
+This part has 25 parts inside, 7 related parts outside and 129 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -70,9 +70,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `ikarita::setup`](ikarita/setup.md) · The setup of freshness (11b, 11c): the hook scripts and their installation, the merge setting, the check of the hooks (D121), and the CI job file. · uses 10, used by 2
+- [module `ikarita::setup`](ikarita/setup.md) · The setup of freshness (11b, 11c): the hook scripts and their installation, the merge setting, the check of the hooks (D121), and the CI job file. · uses 10, used by 3
 - [module `ikarita::sharing`](ikarita/sharing.md) · What `share` and `unshare` need besides the snapshot and the lock (14a, 14c): the address of the service and the argument of `unshare`, the requests to the service, the local record of the shares, and the delete token. · uses 7, used by 1
-- [module `ikarita::skill`](ikarita/skill.md) · The skill (15): the text that tells an agent how to use the tool. · uses 4, used by 3
+- [module `ikarita::skill`](ikarita/skill.md) · The skill (15): the text that tells an agent how to use the tool. · uses 6, used by 3
 
 ### Row 4
 
@@ -103,4 +103,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 7
 
-- [module `ikarita::version`](ikarita/version.md) · The versions of a map (11c, "The versions"): `x-<name>-version` of the README, compared with the version of the tool by the rules of SemVer 2.0 (D157). · uses 1, used by 3
+- [module `ikarita::version`](ikarita/version.md) · The versions of a map (11c, "The versions"): `x-<name>-version` of the README, compared with the version of the tool by the rules of SemVer 2.0 (D157). · uses 1, used by 4

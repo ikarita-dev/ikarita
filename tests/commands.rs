@@ -36,6 +36,7 @@ mod commands {
     pub mod signals;
     pub mod skill;
     pub mod skill_errors;
+    pub mod skill_first_map;
     pub mod skill_map;
     pub mod streams;
     pub mod workspace_edges;

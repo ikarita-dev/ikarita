@@ -84,7 +84,10 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.6` (released), and
   [step 25](/build/tickets/25-services-and-jobs.md) is the services,
   databases and jobs of `0.1.0-alpha.7` (built; the release
-  `0.1.0-alpha.7` is prepared).
+  `0.1.0-alpha.7` is prepared), and
+  [step 26](/build/tickets/26-addresses-and-pages.md) is the addresses,
+  the website calls and the pages of frameworks of `0.1.0-alpha.8`
+  (specified; slices 1 to 6 built).
 
 ## Decisions so far
 

@@ -3,6 +3,7 @@
 
 #![forbid(unsafe_code)]
 
+mod address;
 mod boundary;
 mod catalog;
 mod check;
@@ -14,15 +15,20 @@ mod package;
 mod parse;
 mod path;
 mod pattern;
+mod route;
 mod runner;
 mod stable_name;
 mod stack;
 mod values;
 
+pub use address::{
+    Address, AddressFact, HOST_NOT_FIXED, PathCallFact, RouteFact, VarAddressFact, address_of,
+    is_reserved,
+};
 pub use boundary::{
     Facts, PartFact, PartSharedName, Reader, ServedFact, SharedName, Tree, UsesFact, UsesTarget,
 };
-pub use catalog::{Catalog, CatalogError, PackageRow, Target, catalog};
+pub use catalog::{Catalog, CatalogError, HostRow, PackageRow, Target, catalog};
 pub use check::MapProblem;
 pub use json::ReadError;
 pub use kind::{Kind, PartKind};
@@ -37,6 +43,7 @@ pub use parse::{
 };
 pub use path::is_relative_path;
 pub use pattern::{Budget, Gives, Listed, PatternFound, PatternItem, over_the_limit};
+pub use route::route_match;
 pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};
 pub use stable_name::{CrateKey, Folder, NameError, Qualifier, StableName};
 pub use stack::on_large_stack;

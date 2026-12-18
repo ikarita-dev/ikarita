@@ -147,7 +147,10 @@ fn a_part_with_a_kind_of_the_catalog_join_is_an_internal_error_also_when_declare
     let Err(CoreError::Internal { message }) = result else {
         panic!("an internal error, not {result:?}");
     };
-    assert!(message.contains("belongs to the catalog join"), "{message}");
+    assert!(
+        message.contains("belongs to a join of the core"),
+        "{message}"
+    );
 }
 
 struct Panics;

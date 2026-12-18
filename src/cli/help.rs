@@ -109,16 +109,17 @@ Examples:
 fn map() -> String {
     let setup = if has_setup() {
         format!(
-            "The first map of a repository also installs the git hooks of {NAME} and\nwrites .github/workflows/{NAME}.yml.\n\n"
+            "The first map of a repository also installs the git hooks of {NAME},\nwrites .github/workflows/{NAME}.yml and, when ~/.claude or ~/.agents is\nthere, the skill for agents. Each map updates an older skill of {NAME}.\n\n"
         )
     } else {
         String::new()
     };
+    let upper = NAME.to_ascii_uppercase();
     format!(
         "\
 Write the map of the code to docs/{NAME}/.
 
-Usage: {NAME} map [--dry-run] [--json]
+Usage: {NAME} map [--dry-run] [--no-skill] [--json]
 
 Reads the working folder of this git repository, also the changes that
 are not committed. Writes one markdown page for each part and deletes the
@@ -127,6 +128,7 @@ Never edit docs/{NAME}/ by hand.
 
 {setup}Options:
   --dry-run   Write nothing; print what would change
+  --no-skill  Do not install or update the skill (or {upper}_NO_SKILL=1)
   --json      Print the result and the map data as one JSON document
   -h, --help  Show this help
 

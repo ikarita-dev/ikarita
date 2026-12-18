@@ -12,6 +12,10 @@ x-ikarita-format: "1"
 - Kind: queue
 - Code: [`wrangler.toml:34`](../../../wrangler.toml#L34)
 
+## Used for
+
+- [queue consumer `not-read`](../job/queue-consumer-not-read.md): Queue consumer. Takes messages from `letters`.
+
 ## What it does
 
 - Queue name: `letters`
@@ -22,7 +26,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

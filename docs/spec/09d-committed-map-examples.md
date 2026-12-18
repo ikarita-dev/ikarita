@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: examples"
 description: "Gives two files of the committed map of example-shop byte for byte, the README and the page of the crate shop-api, written exactly by the rules of the committed map; the tests are in 09e."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:29:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T08:50:12+09:00" }
 ---
 
 This file is the fourth of five files on the committed map. It gives two
@@ -51,7 +51,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - Rust relations through a re-export, a glob import or a method call
 - SQL tables
 - UTCP entry points
-- calls over the network
+- calls over the network with no fixed address or path in the code
 - calls through a trait
 - clap commands made with the builder API
 - cobra command trees across Go packages
@@ -59,7 +59,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - net/http routes on a mux that the map does not know by its type or its constructor
 - outside services and databases that no package of the catalog names
 - routes of worker::Router
-- services that the code reaches by an address
+- services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
 - whether a Tauri command is registered

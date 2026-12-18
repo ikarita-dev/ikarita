@@ -10,14 +10,18 @@ use super::{SetupAction, add_map};
 use crate::errors::ErrorMessage;
 use crate::messages::{
     Notice, ci_job_not_release, ci_job_not_written, ci_job_written, conflicts_resolved,
-    hooks_skipped_ci, of_git, version_raised, write_failed,
+    hooks_skipped_ci, of_git, skill_installed, skill_updated, version_raised, write_failed,
 };
 use crate::output::Output;
 use crate::repository::Repository;
 use crate::setup::ci_job::{JobFile, go_mod_of, job_path, job_text, raise_version, write_job};
 use crate::setup::{HookState, Report, check_hooks, in_ci, install};
+use crate::skill::at_map::{Done, skill_at_map};
 use crate::skill::home;
 use std::ffi::OsString;
+use std::path::Path;
+
+use super::Run;
 
 /// What the setup of the first map did.
 pub struct FirstSetup {
@@ -170,4 +174,61 @@ pub fn resolve_conflicts(
     add_map(repository, None, files)?;
     output.note(conflicts_resolved());
     Ok(true)
+}
+
+/// The skill at `map` (15, D327): the first map installs it, each map
+/// updates an older skill of the tool. One note for the installed paths,
+/// one for each older version; a failed write is a warning and never
+/// changes the exit code. Each written target is an action of `setup`.
+pub fn skill_setup(run: &mut Run, first: bool, actions: &mut Vec<SetupAction>) {
+    let done = skill_at_map(run.env, run.folder, run.version, first);
+    let home = home(run.env, run.folder);
+    let installed: Vec<&Path> = done
+        .iter()
+        .filter_map(|item| match item {
+            Done::Installed(path) => Some(path.as_path()),
+            _ => None,
+        })
+        .collect();
+    if !installed.is_empty() {
+        run.output
+            .note(skill_installed(&installed, home.as_deref()));
+    }
+    let mut befores: Vec<&str> = done
+        .iter()
+        .filter_map(|item| match item {
+            Done::Updated { before, .. } => Some(before.as_str()),
+            _ => None,
+        })
+        .collect();
+    befores.dedup();
+    for before in befores {
+        let paths: Vec<&Path> = done
+            .iter()
+            .filter_map(|item| match item {
+                Done::Updated { path, before: b } if b == before => Some(path.as_path()),
+                _ => None,
+            })
+            .collect();
+        run.output
+            .note(skill_updated(before, run.version, &paths, home.as_deref()));
+    }
+    for item in &done {
+        let (action, path) = match item {
+            Done::Installed(path) => ("skill-installed", path),
+            Done::Updated { path, .. } => ("skill-updated", path),
+            Done::Failed { message, .. } => {
+                run.output.warning(Notice {
+                    code: "skill-write-failed",
+                    message: message.clone(),
+                });
+                continue;
+            }
+        };
+        actions.push(SetupAction {
+            action,
+            path: Some(path.to_string_lossy().into_owned()),
+            done: true,
+        });
+    }
 }

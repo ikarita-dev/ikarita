@@ -1,0 +1,3 @@
+name = "shop"
+main = "crates/api/build/index.js"
+routes = [{ pattern = "shop.example.com", custom_domain = true }, "*.example.com/*"]

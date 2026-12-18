@@ -18,7 +18,7 @@ No description in the code.
 
 ## Entry points and pages
 
-None.
+- REST `GET /api/cron/daily` · [`apps/web/app/api/cron/daily/route.ts:2`](../../../../../../../../apps/web/app/api/cron/daily/route.ts#L2)
 
 ## Uses
 
@@ -26,8 +26,15 @@ None.
 
 ## Used by
 
-None.
+- [Vercel cron job `/api/cron/daily@apps/web`](../../../../../../job/vercel-cron-~2fapi~2fcron~2fdaily@apps-web.md) · exact · runs `/api/cron/daily` · [`apps/web/vercel.json:3`](../../../../../../../../apps/web/vercel.json#L3)
 
 ## Neighbours
 
-None.
+```mermaid
+flowchart TB
+  js_app__apps_web__app__api__cron__daily__route_T2ets["TypeScript file route.ts"]:::this
+  job__vercel_cron__T2fapi_T2fcron_T2fdaily_Aapps_web>"Vercel cron job /api/cron/daily@apps/web"]:::outside
+  job__vercel_cron__T2fapi_T2fcron_T2fdaily_Aapps_web --> js_app__apps_web__app__api__cron__daily__route_T2ets
+  classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
+```

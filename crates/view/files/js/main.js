@@ -54,8 +54,7 @@ function startMap(data) {
   let clicked = null;
 
   const levelOf = (open) => levels.get(open === null ? '' : open);
-  // The level of now of a removed part, and its highest removed ancestor,
-  // whose box is there (12f).
+  // The level of now of a removed part, and its highest removed ancestor, whose box is there (12f).
   function removedPlace(name) {
     let part = removed.get(name);
     while (removed.has(part.parent)) part = removed.get(part.parent);
@@ -164,8 +163,7 @@ function startMap(data) {
     if (hovered !== null) lightPart(svg, hovered, true);
   }
 
-  // The move that shows the selected box at the left of the small card
-  // (12b, "Showing a box").
+  // The move that shows the selected box left of the small card (12b, "Showing a box").
   function showSelectedBox() {
     const box = state.sel === null || card.isLarge() ? null : boxesOf(svg, state.sel)[0];
     if (box) revealBox(stage, box, camera, card.room());
@@ -201,9 +199,9 @@ function startMap(data) {
     showPath(byId('path'), data, parts, state.open, pathActions, level && !how.first);
     card.show(state.sel === null ? null : drawn.get(state.sel), removed.has(state.sel), boxesOf(svg, state.sel)[0], world);
     if (level && !how.first) byId('live').textContent = levelWords(data, parts, levelOf(state.open), state.open);
-    // A new view fits again while the picture is at its automatic fit
-    // (12b, "The fit"; D171).
-    if (level || (view && camera.isAutomatic())) fit();
+    // A new view, and a card that opens or closes, fit again while the
+    // picture is at its automatic fit (12b, "The fit"; D171, D326).
+    if (level || (view && camera.isAutomatic()) || camera.roomChanged()) fit();
     else if (chosen) showSelectedBox();
     writeAddress(canonical(state, data.homeOpen), !how.replace && (level || view));
     if (view && !level) motionAfter(svg, before);
@@ -235,9 +233,11 @@ function startMap(data) {
   }
 
   const toggle = (box) => select(state.sel === box.dataset.part ? null : box.dataset.part);
+  let first = null; // A double click opens the box of its first click, also when the fit moved it (D326).
   svg.addEventListener('click', (event) => {
     const box = event.target.closest('.box');
-    if (box) toggle(box);
+    if (event.detail === 2 && first) return openLevel(first);
+    if ((first = box && box.dataset.part)) toggle(box);
   });
   svg.addEventListener('keydown', (event) => {
     const box = event.target.closest('.box');
@@ -269,8 +269,7 @@ function startMap(data) {
   byId('smaller').addEventListener('click', () => camera.scaleAtCentre(0.8));
   byId('larger').addEventListener('click', () => camera.scaleAtCentre(1.25));
   byId('fit').addEventListener('click', fit);
-  // A new size of the window fits again while the picture is at its
-  // automatic fit; else the scale and the place stay (D171).
+  // A new window size fits again at the automatic fit; else the scale and the place stay (D171).
   window.addEventListener('resize', () => {
     if (camera.isAutomatic() || pendingFit) fit();
   });
@@ -291,8 +290,7 @@ function startMap(data) {
 }
 
 startGround();
-// The view of the share service has no data block (16a): it is a shared
-// page (14e).
+// The view of the share service has no data block (16a): a shared page (14e).
 if (document.getElementById('{{NAME}}-data') === null) startShared();
 else {
   const data = readData();

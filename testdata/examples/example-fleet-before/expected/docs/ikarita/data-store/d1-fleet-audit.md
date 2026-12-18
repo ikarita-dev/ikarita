@@ -12,6 +12,20 @@ x-ikarita-format: "1"
 - Kind: D1 database
 - Code: [`crates/fleet-api/wrangler.toml:14`](../../../crates/fleet-api/wrangler.toml#L14)
 
+## Used for
+
+`fleet-billing ›`
+
+- [module `fleet-billing::store`](../crate/fleet-billing/store.md): Where the bills of the customers are kept. Binding `AUDIT`.
+
+`fleet-events ›`
+
+- [module `fleet-events::store`](../crate/fleet-events/store.md): Where the events between the parts are kept. Binding `AUDIT`.
+
+`fleet-storage ›`
+
+- [module `fleet-storage::store`](../crate/fleet-storage/store.md): Where the tables and the files are kept. Binding `AUDIT`.
+
 ## What it does
 
 - Binding: `AUDIT`
@@ -26,7 +40,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

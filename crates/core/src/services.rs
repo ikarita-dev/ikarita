@@ -6,7 +6,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use ikarita_model::{
-    Ecosystem, Fact, FactKind, FactName, PackageFact, PartFact, PartKind, Place, Role,
+    AddressFact, Ecosystem, Fact, FactKind, FactName, PackageFact, PartFact, PartKind, Place, Role,
     SharedNameType, StableName, Target, VariableFact, catalog,
 };
 
@@ -19,7 +19,7 @@ pub(crate) const KINDS: [&str; 2] = ["service", "database"];
 
 /// What the join makes of one target of the catalog.
 struct Found<'a> {
-    target: &'a Target,
+    target: &'static Target,
     /// The place of the first declared fact, and of the first fact.
     declared: Option<&'a Place>,
     first: &'a Place,
@@ -29,9 +29,13 @@ struct Found<'a> {
     files: BTreeSet<&'a str>,
 }
 
-/// The parts `service:` and `database:` and one `Use` of the fact
-/// `package` for each fact that reaches a target.
-pub(crate) fn catalog_join(all: &[ReaderFacts]) -> (Vec<PartFact>, Vec<Use>) {
+/// The parts `service:` and `database:`, one `Use` of the fact `package`
+/// for each fact that reaches a target, and one `Use` of the fact
+/// `address` for each address of a host of the catalog (22a, step 3).
+pub(crate) fn catalog_join<'a>(
+    all: &'a [ReaderFacts],
+    addresses: &[(&'static Target, &'a AddressFact)],
+) -> (Vec<PartFact>, Vec<Use>) {
     let mut packages: Vec<&PackageFact> = all.iter().flat_map(|f| &f.facts.packages).collect();
     packages.sort();
     let mut found: BTreeMap<&str, Found> = BTreeMap::new();
@@ -69,6 +73,19 @@ pub(crate) fn catalog_join(all: &[ReaderFacts]) -> (Vec<PartFact>, Vec<Use>) {
             });
         }
     }
+    for (target, fact) in addresses {
+        let item = found.entry(target.id).or_insert_with(|| Found {
+            target,
+            declared: None,
+            first: &fact.place,
+            facts: BTreeSet::new(),
+            files: BTreeSet::new(),
+        });
+        item.files.insert(&fact.place.path);
+        item.facts
+            .insert(fact_of(FactName::Host, fact.host.clone()));
+        uses.push(crate::addresses::address_use(fact, name_of(target)));
+    }
     let variables = variables(all);
     let parts = found
         .into_values()
@@ -79,7 +96,7 @@ pub(crate) fn catalog_join(all: &[ReaderFacts]) -> (Vec<PartFact>, Vec<Use>) {
 
 /// The variables of all readers, without the binding names of the map:
 /// `env.NAME` in a Worker names a binding too (D279).
-fn variables(all: &[ReaderFacts]) -> Vec<&VariableFact> {
+pub(crate) fn variables(all: &[ReaderFacts]) -> Vec<&VariableFact> {
     let bindings: HashSet<&str> = all
         .iter()
         .flat_map(|f| &f.facts.parts)
@@ -93,8 +110,9 @@ fn variables(all: &[ReaderFacts]) -> Vec<&VariableFact> {
         .collect()
 }
 
-/// The part of one target, with its facts `variable` and
-/// `variable-by-name`.
+/// The part of one target, with its facts `variable` (read by its files)
+/// and `variable-by-name` (read elsewhere), each with a prefix of the
+/// target.
 fn part(item: Found, variables: &[&VariableFact]) -> PartFact {
     let Found {
         target,
@@ -103,14 +121,18 @@ fn part(item: Found, variables: &[&VariableFact]) -> PartFact {
         mut facts,
         files,
     } = item;
+    // A variable of a file of the part belongs to it only with a prefix
+    // of its target (22a, D323): `SHOP_REGION` in the file of a payment
+    // call is not a key of the service.
     let read: BTreeSet<&str> = variables
         .iter()
         .filter(|variable| files.contains(variable.place.path.as_str()))
         .map(|variable| variable.name.as_str())
+        .filter(|name| catalog().owns_by_name(target, name))
         .collect();
     for variable in variables {
         let name = variable.name.as_str();
-        if !read.contains(name) && target.has_prefix_of(name) {
+        if !read.contains(name) && catalog().owns_by_name(target, name) {
             facts.insert(fact_of(FactName::VariableByName, name.to_owned()));
         }
     }

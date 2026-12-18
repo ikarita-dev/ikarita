@@ -5,18 +5,17 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use ikarita_model::{
-    FactKind, Facts, LeftOutReason, NotLookedFor, Place, ReaderError, StableName, UsesFact,
+    FactKind, Facts, LeftOutReason, NotLookedFor, Output, Place, ReaderError, StableName, UsesFact,
     UsesTarget,
 };
 
 use crate::apps::{Owner, Source};
 use crate::child::Read;
 use crate::entries::{
-    COMPONENTS, DYNAMIC, ImportEntries, LOADS, LOOSE, OVER_FILES, OVER_IMPORTS, PARTIAL, REFUSED,
+    COMPONENTS, DYNAMIC, ImportEntries, LOADS, OVER_FILES, OVER_IMPORTS, PARTIAL, REFUSED,
     UNREADABLE, entry,
 };
 use crate::kinds::{JS_APP, JS_FILE};
-use crate::leave;
 use crate::parts::{AppFacts, parts};
 use crate::paths::{folder_of, is_code, is_component};
 use crate::resolve::Target;
@@ -97,7 +96,12 @@ pub(crate) fn facts(
             left_out: left_out.into_iter().collect(),
         });
     }
-    let parts = parts(repo, &run.apps, &kept, &app_facts, &run.reads)?;
+    let websites: Vec<bool> = app_facts
+        .iter()
+        .map(|facts| facts.words.outputs.contains(&Output::Website))
+        .collect();
+    let (parts, framework_entries) = parts(repo, &run.apps, &kept, &app_facts, &run.reads)?;
+    entries.extend(framework_entries);
     let mut uses = Vec::new();
     let mut imports = ImportEntries::default();
     for path in &kept {
@@ -143,8 +147,10 @@ pub(crate) fn facts(
     uses.extend(package_dependencies(repo, run)?);
     let found = crate::packages::found(repo, run, &kept)?;
     entries.extend(found.entries);
+    let calls = crate::calls::calls(repo, run, &kept, &websites)?;
+    entries.extend(calls.entries);
     entries.extend(imports.finish());
-    entries.extend(loose(repo, run));
+    entries.extend(crate::loose::loose(repo, run));
     if repo
         .files
         .iter()
@@ -165,12 +171,15 @@ pub(crate) fn facts(
     let mut facts = Facts {
         parts,
         uses,
-        not_owned: not_owned(repo, run),
+        not_owned: crate::loose::not_owned(repo, run),
         not_looked_for: entries,
         served: Vec::new(),
         packages: found.packages,
         variables: found.variables,
         runs: Vec::new(),
+        addresses: calls.addresses,
+        path_calls: calls.path_calls,
+        ..Facts::default()
     };
     crate::vercel::add(repo, &run.apps, &mut facts)?;
     facts.sort();
@@ -257,82 +266,6 @@ fn package_dependencies(repo: &Repo<'_>, run: &Run) -> Result<Vec<UsesFact>, Rea
         }
     }
     Ok(uses)
-}
-
-/// One entry for each crate, Go module and folder of the root with a code
-/// file that is not left out and in no App: at its first file.
-fn loose(repo: &Repo<'_>, run: &Run) -> Vec<NotLookedFor> {
-    let mut first: BTreeMap<String, &str> = BTreeMap::new();
-    let dropped = |path: &str| {
-        run.dropped
-            .iter()
-            .any(|folder| crate::paths::at_or_below(folder, path))
-    };
-    for path in repo.files.iter().filter(|path| is_code(path)) {
-        let key = match run.apps.owner(repo, path) {
-            Owner::App(_) => continue,
-            Owner::Crate(_) if dropped(path) => continue,
-            Owner::Crate(folder) => {
-                let place = leave::Place {
-                    base: folder,
-                    website: false,
-                    configuration: repo.packages.contains_key(folder_of(path)),
-                };
-                if leave::by_path(path, place).is_some() {
-                    continue;
-                }
-                format!("crate {folder}")
-            }
-            Owner::Loose => {
-                if dropped(path)
-                    || run
-                        .plan
-                        .get(path.as_str())
-                        .is_none_or(|code| code.reason.is_some())
-                {
-                    continue;
-                }
-                let root = path.split_once('/').map_or(".", |(top, _)| top);
-                format!("folder {root}")
-            }
-        };
-        first.entry(key).or_insert(path);
-    }
-    first
-        .into_values()
-        .map(|path| entry(LOOSE, Some(Place::file(path))))
-        .collect()
-}
-
-/// The left-out files of the Apps that no part owns: each left-out code
-/// file but a configuration file in the App folder, and each file in a
-/// folder that the App leaves out by its name (19b, D126).
-fn not_owned(repo: &Repo<'_>, run: &Run) -> Vec<String> {
-    let mut list: Vec<String> = run
-        .status
-        .left
-        .iter()
-        .filter(|(path, reason)| {
-            let own = **reason == LeftOutReason::Configuration
-                && matches!(run.apps.owner(repo, path), Owner::App(at) if folder_of(path) == run.apps.list[at].folder);
-            !own
-        })
-        .map(|(path, _)| path.clone())
-        .collect();
-    for path in repo.files.iter().filter(|path| !is_code(path)) {
-        if let Owner::App(at) = run.apps.owner(repo, path) {
-            let app = &run.apps.list[at];
-            let place = leave::Place {
-                base: &app.folder,
-                website: app.source == Source::Website,
-                configuration: false,
-            };
-            if leave::by_folder(path, place).is_some() {
-                list.push(path.clone());
-            }
-        }
-    }
-    list
 }
 
 #[cfg(test)]

@@ -16,6 +16,8 @@ function makeCamera(stage, svg, percent, room) {
   // True while the picture is at the last fit: a move or a size of the
   // reader ends it, a fit starts it (D171, D191).
   let automatic = false;
+  // The room of the card at the last fit (D326).
+  let fitRoom = 0;
 
   function size() {
     return { cw: stage.clientWidth, ch: stage.clientHeight };
@@ -27,10 +29,16 @@ function makeCamera(stage, svg, percent, room) {
     top = stage.getBoundingClientRect().top;
     svg.setAttribute('viewBox', `${camera.x} ${camera.y} ${cw / camera.k} ${ch / camera.k}`);
     percent.textContent = `${Math.round(camera.k * 100)}%`;
+    // The head of the frame stays at the left side of the stage (D331).
+    const head = svg.querySelector('.frame-head');
+    if (head) {
+      const [x, y, end] = head.dataset.at.split(' ');
+      head.setAttribute('transform', `translate(${Math.max(x, Math.min(camera.x + 8 / camera.k, end))} ${y})`);
+    }
   }
 
-  // The fit (12b): centred in the free width (left of the small card), a
-  // low level a little above the middle. `after` shows the selected box.
+  // The fit (12b): k of the full width, a low level a little above the
+  // middle. `after` shows the selected box.
   function fit(after) {
     const { cw, ch } = size();
     const W = camera.width;
@@ -39,12 +47,12 @@ function makeCamera(stage, svg, percent, room) {
     // The line of facts lies over the bottom of the stage.
     const facts = stage.querySelector('.facts');
     const ah = ch - (facts ? facts.offsetHeight : 0) - 8;
-    const c = room();
-    const free = cw - c;
-    const fitOf = (a) => Math.min(a / W, ah / H, LARGEST_FIT);
-    const k = Math.max(fitOf(free - 16), 0.01);
+    // The card never changes k: a readable picture goes under the card,
+    // from 8 px at the left; else it is centred left of the card (D331).
+    fitRoom = room();
+    const k = Math.max(Math.min((cw - 16) / W, ah / H, LARGEST_FIT), 0.01);
     camera.k = k;
-    camera.x = (W - free / k) / 2;
+    camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;
     camera.y = -Math.max(0, ah / k - H) * 0.35;
     fitted = true;
     apply();
@@ -112,9 +120,10 @@ function makeCamera(stage, svg, percent, room) {
   window.addEventListener('blur', () => activate(false));
 
   // The wheel: with Ctrl or Cmd (and a pinch), the size around the
-  // pointer; without a key, the move. Not active: nothing, not prevented.
+  // pointer; without a key, the move. Not active, or over the card or the
+  // legend: nothing, not prevented, so the card scrolls (D332).
   stage.addEventListener('wheel', (event) => {
-    if (!active) return;
+    if (!active || event.target.closest('.card, .legend')) return;
     event.preventDefault();
     const box = stage.getBoundingClientRect();
     if (event.ctrlKey || event.metaKey) {
@@ -128,6 +137,9 @@ function makeCamera(stage, svg, percent, room) {
     fit,
     follow,
     isAutomatic: () => automatic,
+    // True while the picture is automatic and the card changed the free
+    // width since the fit (12b, D326).
+    roomChanged: () => automatic && fitRoom !== room(),
     // The map in a frame takes the wheel; `release` ends it (Escape).
     isActive: () => framed && active,
     release: () => activate(false),
@@ -139,6 +151,7 @@ function makeCamera(stage, svg, percent, room) {
     setPicture(width, height) {
       camera.width = width;
       camera.height = height;
+      apply();
     },
   };
 }

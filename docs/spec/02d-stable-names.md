@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the stable names"
 description: "Specifies the stable name of each part: the grammar, the crate key, the modules of a crate with several targets, the Go modules and packages, the data stores, and the error when two parts get the same stable name."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 This file is the fourth of five files on the model of ikarita v0. It
@@ -22,6 +22,8 @@ The stable name contains no name of the product.
 ## Grammar
 
 From `0.1.0-alpha.7` the kinds `service` and `database` belong to the catalog join (`service:<id>`, `database:<id>`, [21a](/spec/21a-services-databases.md)), and `store-kind` also holds the jobs of a Wrangler file, `cron-trigger` and `queue-consumer`; `vercel-cron` has the same form with the route as label ([21c](/spec/21c-jobs.md), D281).
+
+From `0.1.0-alpha.8` the kind `web-address` belongs to the address join (`web-address:<site>`, the site of a host in lowercase, [22a](/spec/22a-addresses.md), D306); no reader may declare it.
 
 The kind `dir` is reserved: the page and the position name a folder box `dir:<folder>` ([The folder map](/spec/20a-folder-map.md), D251), so no reader declares it.
 

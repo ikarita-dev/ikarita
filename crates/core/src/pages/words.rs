@@ -98,10 +98,18 @@ pub(crate) fn relation_fact_word(fact: FactKind, name: Option<&str>) -> String {
             None => "serves".to_owned(),
         },
         // 21d, "Uses, Used by": "package `stripe`".
-        FactKind::Package | FactKind::Consumes | FactKind::Runs => {
+        FactKind::Package
+        | FactKind::Consumes
+        | FactKind::Runs
+        | FactKind::Address
+        | FactKind::Calls => {
             let word = match fact {
                 FactKind::Package => "package",
                 FactKind::Consumes => "takes messages from",
+                // 22d, "The words": "address `api.nasa.gov`".
+                FactKind::Address => "address",
+                // 22d, "The words": "calls `/api/forecast`".
+                FactKind::Calls => "calls",
                 _ => "runs",
             };
             match name {
@@ -130,6 +138,7 @@ pub(crate) const fn store_fact_word(name: FactName) -> &'static str {
         FactName::Schema => "Prisma schema",
         FactName::Variable => "Variable that these files read",
         FactName::VariableByName => "Variable with its name",
+        FactName::Host => "Host",
         FactName::Environment => "Environment",
         FactName::Producer => "Producer",
         FactName::Consumer => "Consumer",
@@ -149,10 +158,12 @@ pub(crate) const fn role_word(role: Role) -> Option<&'static str> {
 }
 
 /// The name of a part: the text after the word in its title (09b). It is
-/// the key of its stable name; the label for the root folder, and for a
-/// service and a database, whose key is the id of the catalog (21d).
+/// the key of its stable name; the label for the root folder, for a
+/// service and a database, whose key is the id of the catalog (21d), and
+/// for a web address, whose key is the site (22d).
 pub(crate) fn name(part: &Part) -> &str {
-    if crate::services::KINDS.contains(&part.kind.as_str()) {
+    let kind = part.kind.as_str();
+    if crate::services::KINDS.contains(&kind) || kind == crate::addresses::KIND {
         return &part.label;
     }
     match part.name.key() {
@@ -223,27 +234,32 @@ fn facts_summary(part: &Part) -> String {
     text
 }
 
+/// The line of `## Not known from the code` of a part with a fact `host`
+/// (22d, D308), after the lines of its role.
+pub(crate) const NOT_KNOWN_HOST: &str = "Whether the code calls this address in production. The map found the address as a text in the code.";
+
 /// The lines of `## Not known from the code` of a part that is not code
 /// (21d, D283): fixed texts for each role; the map data does not hold
-/// them. A code part has none.
+/// them. A code part has none. `Used for` shows what the code says of the
+/// purpose, so the line of the purpose names only the rest (D324).
 pub(crate) const fn not_known(role: Role) -> &'static [&'static str] {
     match role {
         Role::App | Role::Inside => &[],
         Role::Outside => &[
             "Whether a key of this service is set in production. The map reads the names of variables, never their values.",
-            "What the app uses this service for.",
+            "Why the app needs this service, beyond what the descriptions of its users say.",
             "What the app does when this service fails or has no key, and which other service can do the same job.",
             "How important this service is for the people who use the app.",
         ],
         Role::Data => &[
             "Where the data is kept in production, and whether these parts use one place or several.",
-            "What data it keeps.",
+            "What data it keeps, beyond what the descriptions of its users say.",
             "What the app does when it is not available.",
             "How important it is for the people who use the app.",
         ],
         Role::Job => &[
             "Whether this schedule runs in production. A deploy can change it.",
-            "What the job does.",
+            "Why the app needs this job, beyond what the description of the part that it runs says.",
             "What happens when the job fails.",
             "How important it is for the people who use the app.",
         ],

@@ -1,16 +1,19 @@
 //! The page of a part (09c, "The page of a part", D110, D113): the
-//! header, the path, the heading and the facts, what it does, what is not
+//! header, the path, the heading and the facts, what it is used for (a
+//! service, a web address or a data store), what it does, what is not
 //! known from the code, the entry points and pages, Uses, Used by,
 //! Neighbours and Inside.
 
-use ikarita_model::{FactName, LeftOut, Part};
+use ikarita_model::{FactName, LeftOut, Part, Role};
 
 use super::levels::level_blocks;
 use super::readme::{README, count};
 use super::relations::{entry_points, neighbours, uses_and_used_by};
 use super::text::{code_link, code_span, one_line, page_link, quote};
+use super::used_for::used_for;
 use super::words::{
-    NO_DESCRIPTION, left_out_line, not_known, outputs, role_word, summary, title, title_span,
+    NO_DESCRIPTION, NOT_KNOWN_HOST, left_out_line, not_known, outputs, role_word, summary, title,
+    title_span,
 };
 use super::{Blocks, Pages, header};
 
@@ -22,6 +25,9 @@ pub(crate) fn page(pages: &Pages, part: &Part) -> String {
     blocks.push(trail(pages, part, &path));
     blocks.push(format!("# {}", title_span(part)));
     blocks.lines(&facts(part, &path));
+    if matches!(part.role, Role::Outside | Role::Data) {
+        used_for(pages, part, &path, &mut blocks);
+    }
     blocks.push("## What it does");
     what_it_does(part, &path, &mut blocks);
     let left_out: Vec<&LeftOut> = pages
@@ -33,7 +39,10 @@ pub(crate) fn page(pages: &Pages, part: &Part) -> String {
     if let Some(line) = left_out_line(&left_out) {
         blocks.push(line);
     }
-    let not_known = not_known(part.role);
+    let mut not_known: Vec<&str> = not_known(part.role).to_vec();
+    if part.facts.iter().any(|fact| fact.name == FactName::Host) {
+        not_known.push(NOT_KNOWN_HOST);
+    }
     if !not_known.is_empty() {
         blocks.push("## Not known from the code");
         let lines: Vec<String> = not_known.iter().map(|line| format!("- {line}")).collect();

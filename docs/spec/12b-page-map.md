@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:29:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:08:11+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -314,6 +314,13 @@ above the line of facts).
 4. The `viewBox` is: width cw / k, height ch / k,
    x = (W − free / k) / 2, y = −26 / k − max(0, ah / k − H) × 0.35.
 
+**From `0.1.0-alpha.8`** (D331) the card never changes k: k = fit(cw − 16),
+with or without the card, and x = (W − max(free, W × k + 16) / k) / 2. So
+a picture that is narrower than the free width is centred at the left of
+the card, and a wider picture starts 8 px from the left side of the stage
+and goes under the card. "Showing a box" then moves the selected box to
+the left of the card.
+
 The structure view and the impact view draw the places of `now` of a
 level when it has them (D271), and the change view draws the places.
 W, H (D171): in the change view, the `width` and `height` of the places.
@@ -340,10 +347,13 @@ reader moved or sized the picture, a selection does not make it
 automatic again.
 
 So the level is centred in the free width, and a low level is a little
-above the middle. When the small card shows, the complete level is at
-its left, for each level: no box is under the card after a fit (D96). In
-a narrow window a large level can then fit below 0.25 (example-fleet at
-1040 × 700 with the tree: 26 %); the reader can make it larger.
+above the middle. Until `0.1.0-alpha.7`, when the small card showed, the
+complete level was at its left, for each level: no box was under the card
+after a fit (D96). From `0.1.0-alpha.8` (D331) the zoom does not count the
+card, so the text of the boxes stays readable: a part of a wide level can
+be under the card, and the selected box is always at its left. In a
+narrow window a large level can fit below 0.25; the reader can make it
+larger.
 
 The page fits the level: when a level is drawn for the first time after
 the open part changed (when the card is small); at the first layout of
@@ -365,10 +375,29 @@ takes the new size of the stage, and its y changes by the move of the top
 of the stage, divided by k. So the zoom and the move of the reader stay
 when a view or a selection changes the note.
 
-The page also does not fit when the card opens, closes, or shows another
-part on the same level: k stays, and the parts do not move (D96), except
-for the move of "Showing a box". After the card closes, the picture
-stays where it is; `Fit` then uses the full width.
+**From `0.1.0-alpha.8`** (D326, D331): while the picture is automatic, the
+page also fits when the small card opens or closes, because the free
+width changes, as it does for a new window. The zoom does not change
+(D331): only x changes, and then "Showing a box" moves the selected box
+to the left of the card. When the card closes, the picture is centred
+in the full width again, at the same zoom. The card that shows another
+part on the same level does not change the free width, so it does not
+fit. (D326 first fitted the level in the free width; at 1440 × 900 the
+zoom went from 84 % to 60 %, and the text of the boxes was too small to
+read.)
+
+**The head of the frame** (D331): when the left side of the frame is
+outside the stage, the head of the frame moves to the right in the
+frame, so that it starts 8 px from the left side of the stage, but never
+past the right side of the frame. So the head is never cut at the left
+side of the stage, after a move of the page or of the reader. Only the
+`transform` of the head changes, at each change of the `viewBox`.
+
+After the reader moved or sized the picture, the page does not fit when
+the card opens, closes, or shows another part on the same level: k
+stays, and the parts do not move (D96), except for the move of "Showing a
+box". After the card closes, the picture stays where it is; `Fit` then
+uses the full width.
 
 ## Showing a box
 
@@ -396,6 +425,12 @@ picture enough to show the box at the left of the card.
 - The wheel without a key moves the picture by deltaX and deltaY px (a
   trackpad moves it in two directions). The page takes the wheel from the
   browser on the stage, when the map is active (below).
+- **From `0.1.0-alpha.8`** (D332, issue 13): over the card (small or
+  large) and the legend, the page does not take the wheel. So the wheel
+  scrolls the content of the card, and the picture does not move. The
+  picture moves only when the pointer is over the map. In a frame, the
+  same: the wheel over the card scrolls the card, not the page around
+  the frame.
 - A press of the main button on the empty stage, then a move, moves the
   picture with the pointer. The pointer is `grab`, and `grabbing` during
   the move. A press and a release less than 3 px apart is a click.
@@ -473,7 +508,8 @@ browser asks for reduced motion, the picture jumps, as in
 | D95 | The box of an outside part; The box of the open part and the frame |
 | D96 | The fit; Showing a box |
 | D170 | The size and the move; The map in a frame |
-| D171, D191, D271 | The fit |
+| D332 | The size and the move |
+| D171, D191, D271, D326, D331 | The fit |
 | D292 | The motion between two views |
 
 # Related

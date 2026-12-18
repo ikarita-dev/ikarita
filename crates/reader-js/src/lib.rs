@@ -11,7 +11,9 @@
 
 #![forbid(unsafe_code)]
 
+mod address;
 mod apps;
+mod calls;
 mod child;
 mod doc;
 mod entries;
@@ -19,13 +21,16 @@ mod entry;
 mod env;
 mod exports;
 mod facts;
+mod framework;
 mod handlers;
 mod html;
 mod keep;
 mod kinds;
 mod leave;
 mod literal;
+mod loose;
 mod manifest;
+mod named;
 mod packages;
 mod parse;
 mod parts;

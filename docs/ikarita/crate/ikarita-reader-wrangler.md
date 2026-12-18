@@ -35,8 +35,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:11`](../../../crates/reader-wrangler/Cargo.toml#L11)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 7 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:12`](../../../crates/reader-wrangler/Cargo.toml#L12)
+- [crate `ikarita-jsonc`](ikarita-jsonc.md) · exact · Cargo dependency, `use` line, path in the code, and 4 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:11`](../../../crates/reader-wrangler/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 8 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:12`](../../../crates/reader-wrangler/Cargo.toml#L12)
 
 ## Used by
 
@@ -58,7 +58,7 @@ flowchart TB
 
 ## Inside
 
-This part has 9 parts inside, 2 related parts outside and 20 relations.
+This part has 10 parts inside, 2 related parts outside and 23 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -73,8 +73,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-reader-wrangler::entry`](ikarita-reader-wrangler/entry.md) · The entries of a Wrangler file (06a, "The keys that the reader reads"): one item of one list of a kind, in one scope, and the lists with their fields. · uses 1, used by 4
 - [module `ikarita-reader-wrangler::fields`](ikarita-reader-wrangler/fields.md) · The keys that the reader reads in one Wrangler file (06a): the scopes, the entries of each list, the Worker names, the entries of `notLookedFor`, and the errors of a key with a wrong value. · uses 3, used by 1
+- [module `ikarita-reader-wrangler::stores`](ikarita-reader-wrangler/stores.md) · Which entries are one data store (06b): the binding sets, their representatives, the identity of each entry, and the steps that put each entry in exactly one data store. · uses 2, used by 1
+
+### Row 3
+
+- [module `ikarita-reader-wrangler::entry`](ikarita-reader-wrangler/entry.md) · The entries of a Wrangler file (06a, "The keys that the reader reads"): one item of one list of a kind, in one scope, and the lists with their fields. · uses 2, used by 4
 - [module `ikarita-reader-wrangler::files`](ikarita-reader-wrangler/files.md) · How the reader finds its files (06a): the candidates, the skipped folders, and the one Wrangler file of each folder. · uses 0, used by 2
 - [module `ikarita-reader-wrangler::kinds`](ikarita-reader-wrangler/kinds.md) · The kinds of the parts of the Wrangler reader (02a, D204): each data store, with the role data and its word, and the two jobs (21c). · uses 1, used by 2
-- [module `ikarita-reader-wrangler::stores`](ikarita-reader-wrangler/stores.md) · Which entries are one data store (06b): the binding sets, their representatives, the identity of each entry, and the steps that put each entry in exactly one data store. · uses 2, used by 1
+- [module `ikarita-reader-wrangler::routes`](ikarita-reader-wrangler/routes.md) · The hosts of the routes of a Wrangler file (22a, "The hosts of the Wrangler routes"; D307): each pattern of `route` and `routes` of each scope gives the host before its first `/`, with the `main` of the scope. · uses 2, used by 1

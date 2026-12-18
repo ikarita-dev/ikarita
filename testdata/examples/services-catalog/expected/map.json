@@ -1,5 +1,5 @@
 {
-  "format": 3,
+  "format": 4,
   "parts": [
     {
       "name": "crate:api",
@@ -522,10 +522,6 @@
         {
           "name": "package",
           "value": "posthog-js ^1.150.0 in web/package.json"
-        },
-        {
-          "name": "variable",
-          "value": "VITE_POSTHOG_KEY"
         }
       ],
       "tags": [],
@@ -594,10 +590,6 @@
         {
           "name": "variable",
           "value": "STRIPE_SECRET_KEY"
-        },
-        {
-          "name": "variable",
-          "value": "VITE_STRIPE_PUBLISHABLE_KEY"
         },
         {
           "name": "variable-by-name",
@@ -869,7 +861,7 @@
       "place": null
     },
     {
-      "text": "calls over the network",
+      "text": "calls over the network with no fixed address or path in the code",
       "place": null
     },
     {
@@ -889,7 +881,7 @@
       "place": null
     },
     {
-      "text": "services that the code reaches by an address",
+      "text": "services that the code reaches by an address from configuration or a variable",
       "place": null
     },
     {

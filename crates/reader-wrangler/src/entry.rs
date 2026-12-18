@@ -129,10 +129,8 @@ pub(crate) const LISTS: [List; 6] = [
 
 /// The keys of a scope that the reader does not read, with the text of
 /// their entry of `notLookedFor` (06a, "What the reader does not read").
-pub(crate) const NOT_READ: [(&str, &str); 27] = [
+pub(crate) const NOT_READ: [(&str, &str); 25] = [
     ("services", "service bindings between Workers"),
-    ("routes", "Worker routes and custom domains"),
-    ("route", "Worker routes and custom domains"),
     ("hyperdrive", "Hyperdrive configurations"),
     ("vectorize", "Vectorize indexes"),
     ("ai", "Workers AI bindings"),
@@ -175,7 +173,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
     let mut texts: Vec<String> = NOT_READ
         .iter()
         .map(|(_, text)| *text)
-        .chain([OTHER, DEAD_LETTER, REPLACED])
+        .chain([OTHER, DEAD_LETTER, REPLACED, crate::routes::ROUTES])
         .map(str::to_owned)
         .collect();
     texts.sort();

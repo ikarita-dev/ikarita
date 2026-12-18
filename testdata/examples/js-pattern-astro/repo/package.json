@@ -1,0 +1,8 @@
+{
+  "name": "blog",
+  "description": "The blog on Astro.",
+  "private": true,
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

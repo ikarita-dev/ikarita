@@ -1,0 +1,1171 @@
+{
+  "format": 4,
+  "parts": [
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Next.js app",
+      "label": "shop",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The shop on Next.js.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The shop on Next.js.",
+          "place": {
+            "path": "package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "next",
+        "react"
+      ],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/help/forms/contact.html",
+          "pattern": "html-page",
+          "place": {
+            "path": "public/help/forms/contact.html",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "package.json",
+        "public/help/forms/contact.html",
+        "vercel.json"
+      ]
+    },
+    {
+      "name": "js-app:legacy",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Next.js app",
+      "label": "legacy",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "The old shop, on the pages router.",
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The old shop, on the pages router.",
+          "place": {
+            "path": "legacy/package.json",
+            "line": 3
+          },
+          "lastLine": 3
+        }
+      },
+      "facts": [],
+      "tags": [
+        "next"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "legacy/package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "legacy/package.json"
+      ]
+    },
+    {
+      "name": "js-file:app/(shop)/cart/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/(shop)/cart",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/cart",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/(shop)/cart/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/(shop)/cart/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/(shop)/cart/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/@modal/(.)photo/[id]/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/@modal/(.)photo/[id]",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/@modal/(.)photo/[id]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/@modal/(.)photo/[id]/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/_lib/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/_lib",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/_lib/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/_lib/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/api/auth/[...all]/route.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "route.ts",
+      "parent": "js-folder:app/api/auth/[...all]",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/auth/[...all]",
+          "pattern": "next-app-route",
+          "place": {
+            "path": "app/api/auth/[...all]/route.ts",
+            "line": 3
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /api/auth/[...all]",
+          "pattern": "next-app-route",
+          "place": {
+            "path": "app/api/auth/[...all]/route.ts",
+            "line": 3
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/api/auth/[...all]/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/api/auth/[...all]/route.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/api/broken/route.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "route.ts",
+      "parent": "js-folder:app/api/broken",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/api/broken/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/api/broken/route.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/api/broken/x.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "x.ts",
+      "parent": "js-folder:app/api/broken",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/api/broken/x.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/api/broken/x.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/api/orders/route.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "route.ts",
+      "parent": "js-folder:app/api/orders",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/orders",
+          "pattern": "next-app-route",
+          "place": {
+            "path": "app/api/orders/route.ts",
+            "line": 1
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /api/orders",
+          "pattern": "next-app-route",
+          "place": {
+            "path": "app/api/orders/route.ts",
+            "line": 5
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/api/orders/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/api/orders/route.ts"
+      ]
+    },
+    {
+      "name": "js-file:app/blog/[slug]/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app/blog/[slug]",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/blog/[slug]",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/blog/[slug]/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/blog/[slug]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/blog/[slug]/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/layout.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "layout.tsx",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/layout.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/layout.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/page.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "page.tsx",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/page.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/page.tsx"
+      ]
+    },
+    {
+      "name": "js-file:app/sitemap.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "sitemap.ts",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/sitemap.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/sitemap.ts"
+      ]
+    },
+    {
+      "name": "js-file:components/Form.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "Form.tsx",
+      "parent": "js-folder:components",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "components/Form.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "components/Form.tsx"
+      ]
+    },
+    {
+      "name": "js-file:components/auth.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "auth.ts",
+      "parent": "js-folder:components",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "components/auth.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "components/auth.ts"
+      ]
+    },
+    {
+      "name": "js-file:legacy/pages/_app.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "_app.tsx",
+      "parent": "js-folder:legacy/pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "legacy/pages/_app.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "legacy/pages/_app.tsx"
+      ]
+    },
+    {
+      "name": "js-file:legacy/pages/api/hello.ts",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "hello.ts",
+      "parent": "js-folder:legacy/pages/api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /api/hello",
+          "pattern": "next-pages-api",
+          "place": {
+            "path": "legacy/pages/api/hello.ts",
+            "line": 1
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "legacy/pages/api/hello.ts",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "legacy/pages/api/hello.ts"
+      ]
+    },
+    {
+      "name": "js-file:legacy/pages/blog/[id].tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "[id].tsx",
+      "parent": "js-folder:legacy/pages/blog",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/blog/[id]",
+          "pattern": "next-pages-page",
+          "place": {
+            "path": "legacy/pages/blog/[id].tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "legacy/pages/blog/[id].tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "legacy/pages/blog/[id].tsx"
+      ]
+    },
+    {
+      "name": "js-file:legacy/pages/index.tsx",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "TypeScript file",
+      "label": "index.tsx",
+      "parent": "js-folder:legacy/pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "next-pages-page",
+          "place": {
+            "path": "legacy/pages/index.tsx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "legacy/pages/index.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "legacy/pages/index.tsx"
+      ]
+    },
+    {
+      "name": "js-folder:app",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/docs/[[...path]]",
+          "pattern": "next-app-page",
+          "place": {
+            "path": "app/docs/[[...path]]/page.mdx",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/(shop)/cart/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/(shop)",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "(shop)",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/(shop)/cart/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/(shop)/cart",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "cart",
+      "parent": "js-folder:app/(shop)",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/(shop)/cart/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/@modal",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "@modal",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/@modal/(.)photo/[id]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/@modal/(.)photo",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "(.)photo",
+      "parent": "js-folder:app/@modal",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/@modal/(.)photo/[id]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/@modal/(.)photo/[id]",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "[id]",
+      "parent": "js-folder:app/@modal/(.)photo",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/@modal/(.)photo/[id]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/_lib",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "_lib",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/_lib/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/api",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "api",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/api/auth/[...all]/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/api/auth",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "auth",
+      "parent": "js-folder:app/api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/api/auth/[...all]/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/api/auth/[...all]",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "[...all]",
+      "parent": "js-folder:app/api/auth",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/api/auth/[...all]/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/api/broken",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "broken",
+      "parent": "js-folder:app/api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/api/broken/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/api/orders",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "orders",
+      "parent": "js-folder:app/api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/api/orders/route.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/blog",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "blog",
+      "parent": "js-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/blog/[slug]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:app/blog/[slug]",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "[slug]",
+      "parent": "js-folder:app/blog",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/blog/[slug]/page.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:components",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "components",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "components/Form.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:legacy/pages",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "pages",
+      "parent": "js-app:legacy",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "legacy/pages/index.tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:legacy/pages/api",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "api",
+      "parent": "js-folder:legacy/pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "legacy/pages/api/hello.ts",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:legacy/pages/blog",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "blog",
+      "parent": "js-folder:legacy/pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "legacy/pages/blog/[id].tsx",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "vercel-cron:/api/orders",
+      "kind": "vercel-cron",
+      "role": "job",
+      "form": "plain",
+      "word": "Vercel cron job",
+      "label": "/api/orders",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "schedule",
+          "value": "0 5 * * *"
+        },
+        {
+          "name": "route",
+          "value": "/api/orders"
+        },
+        {
+          "name": "vercel-file",
+          "value": "vercel.json"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "vercel.json",
+        "line": 3
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "vercel-cron:/api/report",
+      "kind": "vercel-cron",
+      "role": "job",
+      "form": "plain",
+      "word": "Vercel cron job",
+      "label": "/api/report",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "schedule",
+          "value": "0 6 * * *"
+        },
+        {
+          "name": "route",
+          "value": "/api/report"
+        },
+        {
+          "name": "vercel-file",
+          "value": "vercel.json"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "vercel.json",
+        "line": 4
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:app/api/auth/[...all]/route.ts",
+      "to": "js-file:components/auth.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/api/auth/[...all]/route.ts",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/api/broken/route.ts",
+      "to": "js-file:app/api/broken/x.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/api/broken/route.ts",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:app/page.tsx",
+      "to": "js-file:components/Form.tsx",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "app/page.tsx",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "js-file:components/Form.tsx",
+      "to": "js-file:app/api/orders/route.ts",
+      "exact": false,
+      "found": [
+        {
+          "fact": "calls",
+          "place": {
+            "path": "components/Form.tsx",
+            "line": 5
+          },
+          "name": "/api/orders"
+        }
+      ]
+    },
+    {
+      "from": "vercel-cron:/api/orders",
+      "to": "js-file:app/api/orders/route.ts",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "vercel.json",
+            "line": 3
+          },
+          "name": "/api/orders"
+        }
+      ]
+    },
+    {
+      "from": "vercel-cron:/api/report",
+      "to": "js-app:.",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "vercel.json",
+            "line": 4
+          },
+          "name": "/api/report"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "route files whose methods the map cannot read",
+      "place": {
+        "path": "app/api/broken/route.ts",
+        "line": null
+      }
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

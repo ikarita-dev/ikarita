@@ -26,24 +26,26 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/services.rs:9`](../../../../crates/core/src/services.rs#L9)
+- [module `ikarita-core::addresses`](addresses.md) · approximate · path in the code · [`crates/core/src/services.rs:87`](../../../../crates/core/src/services.rs#L87)
 - [module `ikarita-core::merge`](merge.md) · approximate · `use` line · [`crates/core/src/services.rs:13`](../../../../crates/core/src/services.rs#L13)
 - [module `ikarita-core::run`](run.md) · approximate · `use` line · [`crates/core/src/services.rs:14`](../../../../crates/core/src/services.rs#L14)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:22`](../../../../crates/core/src/build.rs#L22)
-- [module `ikarita-core::pages`](pages.md) · approximate · 2 relations of parts inside · [`crates/core/src/pages/names.rs:211`](../../../../crates/core/src/pages/names.rs#L211)
-- [module `ikarita-core::run`](run.md) · approximate · path in the code · [`crates/core/src/run.rs:103`](../../../../crates/core/src/run.rs#L103)
+- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:24`](../../../../crates/core/src/build.rs#L24)
+- [module `ikarita-core::pages`](pages.md) · approximate · 2 relations of parts inside · [`crates/core/src/pages/names.rs:212`](../../../../crates/core/src/pages/names.rs#L212)
+- [module `ikarita-core::run`](run.md) · approximate · path in the code · [`crates/core/src/run.rs:104`](../../../../crates/core/src/run.rs#L104)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__addresses["module addresses"]
   crate__ikarita_core__build["module build"]
   crate__ikarita_core__merge["module merge"]
   crate__ikarita_core__pages["module pages"]
@@ -53,6 +55,7 @@ flowchart TB
   crate__ikarita_core__pages -.-> crate__ikarita_core__services
   crate__ikarita_core__run -.-> crate__ikarita_core__services
   crate__ikarita_core__services -.-> crate__ikarita_model
+  crate__ikarita_core__services -.-> crate__ikarita_core__addresses
   crate__ikarita_core__services -.-> crate__ikarita_core__merge
   crate__ikarita_core__services -.-> crate__ikarita_core__run
   classDef this stroke-width:3px

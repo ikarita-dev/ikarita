@@ -25,6 +25,9 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-wrangler/src/entry.rs:5`](../../../../crates/reader-wrangler/src/entry.rs#L5)
+- [module `ikarita-reader-wrangler::routes`](routes.md) · approximate · path in the code · [`crates/reader-wrangler/src/entry.rs:176`](../../../../crates/reader-wrangler/src/entry.rs#L176)
+
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
@@ -42,8 +45,10 @@ flowchart TB
   crate__ikarita_reader_wrangler__fields["module fields"]
   crate__ikarita_reader_wrangler__jobs["module jobs"]
   crate__ikarita_reader_wrangler__parts["module parts"]
+  crate__ikarita_reader_wrangler__routes["module routes"]
   crate__ikarita_reader_wrangler__stores["module stores"]
   crate__ikarita_reader_wrangler__entry -.-> crate__ikarita_model
+  crate__ikarita_reader_wrangler__entry -.-> crate__ikarita_reader_wrangler__routes
   crate__ikarita_reader_wrangler__fields -.-> crate__ikarita_reader_wrangler__entry
   crate__ikarita_reader_wrangler__jobs -.-> crate__ikarita_reader_wrangler__entry
   crate__ikarita_reader_wrangler__parts -.-> crate__ikarita_reader_wrangler__entry

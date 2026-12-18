@@ -12,6 +12,12 @@ x-ikarita-format: "1"
 - Kind: MySQL database
 - Code: [`store/store.go:6`](../../../store/store.go#L6)
 
+## Used for
+
+`example.com/tagged ›`
+
+- [Go package `store`](../go-module/@root/store.md): Package store keeps the data in databases. Package `github.com/go-sql-driver/mysql`.
+
 ## What it does
 
 - Package: `github.com/go-sql-driver/mysql in go.mod`
@@ -19,7 +25,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

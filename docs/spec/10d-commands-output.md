@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open, hooks and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:26:03+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -316,8 +316,10 @@ The texts of [The skill](/spec/15-skill.md), copied exactly:
 | `no-home` | error | `HOME` is not set and no `--dir`; with `--json`, the result is the error object with this code | `ikarita: HOME is not set. Give the folder with --dir <folder>.` |
 | `skill-foreign` | error (one target) | a different `SKILL.md` | `ikarita: did not write <path>: a different SKILL.md is there. Move it, or install with --dir <folder>.` |
 | `skill-not-file` | error (one target) | a link or not a regular file | `ikarita: did not write <path>: it is not a regular file.` |
-| `skill-write-failed` | error (one target) | the write fails | `ikarita: could not write <path> (<system message>).` |
+| `skill-write-failed` | error (one target) of `skill`; warning of `map` (D327) | the write fails | `ikarita: could not write <path> (<system message>).` |
 | `skill-outdated` | note (`map`, `open`) | an installed skill of a different version | `ikarita: the skill at <path> is for ikarita <its version>, and this is ikarita <tool version>. Run "ikarita skill" to update it.` |
+| `skill-installed` | note (`map`) | the first map installed the skill (D327, D334) | `ikarita: installed the skill for Claude Code (<folder>) and for other agents (<folder>). Set IKARITA_NO_SKILL=1 to stop this.` |
+| `skill-updated` | note (`map`) | a map updated an older skill of ikarita (D327, D334) | `ikarita: updated the skill for other agents (<folder>) from ikarita <its version> to <tool version>.` |
 
 ## The messages of share and unshare
 

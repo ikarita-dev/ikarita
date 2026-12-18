@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: files, Apps, word
 description: "How the TypeScript and JavaScript reader finds its files and its Apps (packages, plain websites, Worker projects), gives their word, outputs and tags, which configuration it reads as data, its parser, its limits and its speed."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:18:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 This file is the first of five files on the TypeScript and JavaScript
@@ -24,7 +24,12 @@ the text names one of them.
 
 **Out of scope of this release** (D213): databases, outside services,
 jobs, addresses in a text, the routes and pages of frameworks, timers.
-The reader gives no entry point.
+The reader gives no entry point. Later releases add them:
+`0.1.0-alpha.7` the packages, variables and jobs
+([21a](/spec/21a-services-databases.md), [21c](/spec/21c-jobs.md)),
+`0.1.0-alpha.8` the addresses, the calls of a website and the pages and
+routes of Next.js, Astro and SvelteKit ([22a](/spec/22a-addresses.md),
+[22c](/spec/22c-website-api-pages.md)).
 
 # Rules for the whole reader
 

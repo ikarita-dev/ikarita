@@ -245,3 +245,35 @@ fn the_pages_of_a_level_with_many_relations_are_fast() {
     assert_eq!(map.relations.len(), 159_180);
     assert!(took < LARGE_LIMIT, "it took {took:?}");
 }
+
+/// `## Used for` (22d, D322): each innermost part that uses the data
+/// store, grouped by the path of its parent, with its description and
+/// how the code reaches it; a part that holds a user is no row.
+#[test]
+fn the_page_of_a_data_store_says_what_uses_it_for() {
+    let map = MapMaker::new()
+        .tops(&["crate:a", "d1:db"])
+        .inside("crate:a", &["module:a::x", "module:a::y"])
+        .inside("module:a::x", &["module:a::x::z"])
+        .uses("crate:a", "d1:db", FactKind::Binding)
+        .uses("module:a::x::z", "d1:db", FactKind::Binding)
+        .uses("module:a::y", "d1:db", FactKind::Binding)
+        .with("module:a::y", |part| part.description = None)
+        .build();
+    let files = map_files(&map, "1.2.3");
+    let page = file(&files, "data-store/d1-db.md");
+    let section = page
+        .split("## Used for\n\n")
+        .nth(1)
+        .and_then(|rest| rest.split("\n\n## ").next())
+        .expect("a section Used for");
+    assert_eq!(
+        section,
+        "`a ›`\n\n\
+         - [module `a::y`](../crate/a/y.md): No description in the code. Binding `B`.\n\n\
+         `a › x ›`\n\n\
+         - [module `a::x::z`](../crate/a/x/z.md): The part z. Binding `B`."
+    );
+    assert!(page.find("## Used for").unwrap() < page.find("## What it does").unwrap());
+    assert!(!file(&files, "crate/a.md").contains("## Used for"));
+}

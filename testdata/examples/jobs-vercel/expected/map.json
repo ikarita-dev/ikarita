@@ -1,5 +1,5 @@
 {
-  "format": 3,
+  "format": 4,
   "parts": [
     {
       "name": "js-app:apps/web",
@@ -52,7 +52,17 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/cron/daily",
+          "pattern": "next-app-route",
+          "place": {
+            "path": "apps/web/app/api/cron/daily/route.ts",
+            "line": 2
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "apps/web/app/api/cron/daily/route.ts",
@@ -75,7 +85,17 @@
       "description": null,
       "facts": [],
       "tags": [],
-      "entryPoints": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/cron/weekly",
+          "pattern": "next-app-route",
+          "place": {
+            "path": "apps/web/app/api/cron/weekly/route.ts",
+            "line": 2
+          }
+        }
+      ],
       "pages": [],
       "code": {
         "path": "apps/web/app/api/cron/weekly/route.ts",
@@ -301,7 +321,7 @@
   "relations": [
     {
       "from": "vercel-cron:/api/cron/daily@apps/web",
-      "to": "js-app:apps/web",
+      "to": "js-file:apps/web/app/api/cron/daily/route.ts",
       "exact": true,
       "found": [
         {
@@ -316,7 +336,7 @@
     },
     {
       "from": "vercel-cron:/api/cron/weekly",
-      "to": "js-app:apps/web",
+      "to": "js-file:apps/web/app/api/cron/weekly/route.ts",
       "exact": true,
       "found": [
         {
@@ -340,7 +360,7 @@
       "place": null
     },
     {
-      "text": "calls over the network",
+      "text": "calls over the network with no fixed address or path in the code",
       "place": null
     },
     {
@@ -363,7 +383,7 @@
       "place": null
     },
     {
-      "text": "services that the code reaches by an address",
+      "text": "services that the code reaches by an address from configuration or a variable",
       "place": null
     },
     {

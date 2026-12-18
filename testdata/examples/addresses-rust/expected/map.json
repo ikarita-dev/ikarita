@@ -1,0 +1,570 @@
+{
+  "format": 4,
+  "parts": [
+    {
+      "name": "crate:reach",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "reach",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "A program that reaches services over the network.",
+        "docComment": {
+          "text": "A program that reaches services over the network.",
+          "place": {
+            "path": "src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "A program that reaches services over the network.",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [
+        "reqwest",
+        "worker"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "src/main.rs"
+      ]
+    },
+    {
+      "name": "module:reach::age",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "age",
+      "parent": "crate:reach",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/age.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/age.rs"
+      ]
+    },
+    {
+      "name": "module:reach::ai",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "ai",
+      "parent": "crate:reach",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/ai.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/ai.rs"
+      ]
+    },
+    {
+      "name": "module:reach::card",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "card",
+      "parent": "crate:reach",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/card.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/card.rs"
+      ]
+    },
+    {
+      "name": "module:reach::edge",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "edge",
+      "parent": "crate:reach",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/edge.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/edge.rs"
+      ]
+    },
+    {
+      "name": "module:reach::mail",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "mail",
+      "parent": "crate:reach",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/mail.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/mail.rs"
+      ]
+    },
+    {
+      "name": "module:reach::space",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "space",
+      "parent": "crate:reach",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/space.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/space.rs"
+      ]
+    },
+    {
+      "name": "module:reach::zip",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "zip",
+      "parent": "crate:reach",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/zip.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/zip.rs"
+      ]
+    },
+    {
+      "name": "service:openai",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "AI service",
+      "label": "OpenAI",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.openai.com"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/ai.rs",
+        "line": 4
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:slack",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "chat service",
+      "label": "Slack",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "hooks.slack.com"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/edge.rs",
+        "line": 8
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:telegram",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "chat service",
+      "label": "Telegram",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.telegram.org"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/edge.rs",
+        "line": 4
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "service:zeptomail",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "email service",
+      "label": "ZeptoMail",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.zeptomail.com"
+        },
+        {
+          "name": "host",
+          "value": "api.zeptomail.eu"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/mail.rs",
+        "line": 4
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "web-address:agify.io",
+      "kind": "web-address",
+      "role": "outside",
+      "form": "plain",
+      "word": "web address",
+      "label": "api.agify.io",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.agify.io"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/age.rs",
+        "line": 17
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "web-address:nasa.gov",
+      "kind": "web-address",
+      "role": "outside",
+      "form": "plain",
+      "word": "web address",
+      "label": "api.nasa.gov",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.nasa.gov"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/space.rs",
+        "line": 1
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "web-address:zippopotam.us",
+      "kind": "web-address",
+      "role": "outside",
+      "form": "plain",
+      "word": "web address",
+      "label": "api.zippopotam.us",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "host",
+          "value": "api.zippopotam.us"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/zip.rs",
+        "line": 2
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "module:reach::age",
+      "to": "web-address:agify.io",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "src/age.rs",
+            "line": 17
+          },
+          "name": "api.agify.io"
+        }
+      ]
+    },
+    {
+      "from": "module:reach::ai",
+      "to": "service:openai",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "src/ai.rs",
+            "line": 4
+          },
+          "name": "api.openai.com"
+        }
+      ]
+    },
+    {
+      "from": "module:reach::edge",
+      "to": "service:slack",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "src/edge.rs",
+            "line": 8
+          },
+          "name": "hooks.slack.com"
+        }
+      ]
+    },
+    {
+      "from": "module:reach::edge",
+      "to": "service:telegram",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "src/edge.rs",
+            "line": 4
+          },
+          "name": "api.telegram.org"
+        }
+      ]
+    },
+    {
+      "from": "module:reach::mail",
+      "to": "service:zeptomail",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "src/mail.rs",
+            "line": 3
+          },
+          "name": "api.zeptomail.eu"
+        },
+        {
+          "fact": "address",
+          "place": {
+            "path": "src/mail.rs",
+            "line": 4
+          },
+          "name": "api.zeptomail.com"
+        }
+      ]
+    },
+    {
+      "from": "module:reach::space",
+      "to": "web-address:nasa.gov",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "src/space.rs",
+            "line": 1
+          },
+          "name": "api.nasa.gov"
+        }
+      ]
+    },
+    {
+      "from": "module:reach::zip",
+      "to": "web-address:zippopotam.us",
+      "exact": false,
+      "found": [
+        {
+          "fact": "address",
+          "place": {
+            "path": "src/zip.rs",
+            "line": 2
+          },
+          "name": "api.zippopotam.us"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "routes of worker::Router",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

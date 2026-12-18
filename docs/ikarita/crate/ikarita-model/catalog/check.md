@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-model::catalog::check"
-description: "The rules between the rows of the catalog (21b, \"The tests\"): a test of the crate runs them on the two files."
+description: "The rules between the rows of the catalog (21b, 22b, \"The tests\"): a test of the crate runs them on the three files."
 x-ikarita-format: "1"
 ---
 
@@ -14,8 +14,8 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The rules between the rows of the catalog (21b, "The tests"): a test
-> of the crate runs them on the two files.
+> The rules between the rows of the catalog (21b, 22b, "The tests"): a
+> test of the crate runs them on the three files.
 
 ## Entry points and pages
 

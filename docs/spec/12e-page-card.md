@@ -3,8 +3,8 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, and the large card."
 tags: [ikarita, spec]
-status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:08:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -24,12 +24,16 @@ and its words come from [The age of a description](/spec/13b-description-age.md)
   top and from the right, 42 px from the bottom (above the line of facts),
   380 px wide (D96). The parts of the map do not move when the card opens
   or closes, and the zoom stays (D96); the page only moves the picture to
-  show the selected box at the left of the card. While the small card
-  shows, a fit (`Fit`, a new level, a new size of the window) puts the
-  complete level in the free width at the left of the card; when the card
-  is closed, a fit uses the full width again
+  show the selected box at the left of the card. From `0.1.0-alpha.8`
+  (D331), a fit with the small card (`Fit`, a new level, a new size of
+  the window, the card that opens or closes) keeps the zoom of a fit
+  with no card, so the text of the boxes stays readable; a part of a
+  wide level can be under the card, and the head of the frame stays at
+  the left side of the stage
   ([The map of a level](/spec/12b-page-map.md), "The fit" and "Showing a
   box").
+- From `0.1.0-alpha.8` (D332, issue 13), the wheel over the card scrolls
+  its body; the picture does not move.
 - The card: background `--raise`, a 1 px border `--text`, no shadow,
   square corners (D98). Its body scrolls: padding 18 px 20 px 28 px. A new
   selected part starts at the top of the body.
@@ -138,6 +142,12 @@ service or a job, or `None.` in italic when it has no fact, in the
 order of [The parts](/spec/02a-parts.md), as `<word> <value>`, the value
 in the code style, `--soft`, 2 px of padding above and below. Such a
 part has no section "What it does": its facts describe it (D52).
+
+From `0.1.0-alpha.8` a web address has the card of an outside service,
+the words `host`, `address` and `calls` are there, a part with a host has
+one more line of what is not known, and `Entry points and pages` shows
+the first 30 items, then `and N more` ([22d](/spec/22d-addresses-view.md),
+D308, D314).
 
 From `0.1.0-alpha.7` a service, a database, a data store and a job also
 have the section `Not known from the code` after `Facts`, with the fixed
@@ -384,6 +394,7 @@ The card can become large (D102).
 | D146 | A place in the code |
 | D147 | What it does (the labels of the two texts of a crate) |
 | D270 | The head of the card |
+| D331, D332 | When the card shows |
 
 # Related
 

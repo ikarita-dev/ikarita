@@ -12,6 +12,10 @@ x-ikarita-format: "1"
 - Kind: PostgreSQL database
 - Code: [`crates/both/Cargo.toml:8`](../../../crates/both/Cargo.toml#L8)
 
+## Used for
+
+- [crate `both`](../crate/both.md): A crate with sqlx and two database features. Package `sqlx`.
+
 ## What it does
 
 - Package: `sqlx ^0.8 (feature postgres) in crates/both/Cargo.toml`
@@ -19,7 +23,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

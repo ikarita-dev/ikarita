@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:04:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:22:54+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -173,7 +173,7 @@ page of `open --out` has neither: it sends nothing.
 
 - 1 KB is 1000 bytes in each limit of this spec.
 - The page of `example-fleet` (154 parts, 140 relations in the folder
-  `crates/`) must be at most 460 KB (460000 bytes; D261). The accepted
+  `crates/`) must be at most 465 KB (465000 bytes; D261, D330). The accepted
   prototype was 293 KB.
 - The style and the script together, without the data, must be at most
   180 KB (180000 bytes; D262, D286), with no minification. The script has no outside
@@ -186,6 +186,10 @@ page of `open --out` has neither: it sends nothing.
   style) runs only after a click, so the first picture does not change.
   The folder map of `0.1.0-alpha.6` set the page to 460 KB and the style
   and the script to 176 KB, from measured needs (D261, D262).
+  `0.1.0-alpha.8` keeps the limit at 180 KB and finds its bytes in the
+  order of [22d](/spec/22d-addresses-view.md) (D317); it sets the page to
+  465 KB, because a full style and script and the snapshot of
+  `example-fleet` do not fit in 460 KB (D330).
   `0.1.0-alpha.7` sets the style and the script to 180 KB (180000 bytes,
   D286) for the card of services, databases and jobs
   ([21d](/spec/21d-services-view.md)).
@@ -238,7 +242,11 @@ and view. For each combination it checks:
    of the element and of its parents, mixed by their alpha.
 6. The card opens on the selected part, lies inside the stage, and the
    selected box is not under it; after a fit with the small card, no box
-   is under the card and no box is under the line of facts.
+   is under the card and no box is under the line of facts. From
+   `0.1.0-alpha.8` (D331), the card keeps the zoom: after a fit with the
+   small card, the selected box is not under the card, no box is under
+   the line of facts, and the head of the frame is not cut at the left
+   side of the stage; other boxes can be under the card.
 7. The address after the steps is the canonical text of the position, and
    a reload shows the same position. The reload runs on ink in the
    window of 1440 × 900, for each level and view and for the first
@@ -348,7 +356,7 @@ and view. For each combination it checks:
 - The size of the page of `example-fleet` and the speed of the first
   drawing (above). The size test makes the page with `open --out`, with
   `example-fleet-before` as the compared point, and fails when the file
-  has more than 460000 bytes. A test of the view fails when the style and
+  has more than 465000 bytes. A test of the view fails when the style and
   the script together have more than 180000 bytes.
 - The content policy: the page has one policy, before each script and
   style; it has only the directives above; each inline script and style

@@ -5,7 +5,8 @@
 use std::collections::BTreeMap;
 
 use ikarita_model::{
-    Ecosystem, NotLookedFor, PackageFact, Place, StableName, VariableFact, catalog,
+    AddressFact, Ecosystem, HOST_NOT_FIXED, NotLookedFor, PackageFact, Place, StableName,
+    VariableFact, catalog,
 };
 
 use crate::code::{CodePath, ScopeCode};
@@ -28,6 +29,11 @@ pub(crate) struct Extra {
     variables: BTreeMap<(StableName, String, String), u32>,
     /// The first line of a name that is not a fixed text, by file.
     dynamic: BTreeMap<String, u32>,
+    /// (from, host, request, variable, file) to the lowest line (22a).
+    addresses: BTreeMap<(StableName, String, bool, Option<String>, String), u32>,
+    /// The first line of an address whose host is not a fixed text, by
+    /// file.
+    host_dynamic: BTreeMap<String, u32>,
 }
 
 impl Extra {
@@ -77,6 +83,50 @@ impl Extra {
                 }
             }
         }
+    }
+
+    /// The addresses of some code (22a).
+    pub(crate) fn addresses(&mut self, from: &StableName, code: &ScopeCode, file: &str) {
+        for found in &code.addresses.addresses {
+            let key = (
+                from.clone(),
+                found.host.clone(),
+                found.request,
+                found.variable.clone(),
+                file.to_owned(),
+            );
+            let line = self.addresses.entry(key).or_insert(found.line);
+            *line = (*line).min(found.line);
+        }
+        if let Some(at) = code.addresses.host_dynamic {
+            let line = self.host_dynamic.entry(file.to_owned()).or_insert(at);
+            *line = (*line).min(at);
+        }
+    }
+
+    /// The address facts, and the entries of a host that is not a fixed
+    /// text.
+    pub(crate) fn address_facts(&mut self) -> (Vec<AddressFact>, Vec<NotLookedFor>) {
+        let facts = std::mem::take(&mut self.addresses)
+            .into_iter()
+            .map(
+                |((from, host, request, variable, file), line)| AddressFact {
+                    from,
+                    host,
+                    request,
+                    variable,
+                    place: Place::line(&file, line),
+                },
+            )
+            .collect();
+        let entries = std::mem::take(&mut self.host_dynamic)
+            .into_iter()
+            .map(|(file, line)| NotLookedFor {
+                text: HOST_NOT_FIXED.to_owned(),
+                place: Some(Place::line(&file, line)),
+            })
+            .collect();
+        (facts, entries)
     }
 
     /// The facts and the entries.
