@@ -181,7 +181,9 @@ test('the HTML of a snapshot is drawn as text', async ({ page }) => {
 // The view of a version never changes, so a share of an older version still
 // opens after the format of the map data went from 1 to 2, to 3 and to 4
 // (D84, D214, D291, D316). From 0.1.0-alpha.6 the first box can be a
-// folder.
+// folder. A share of 0.1.0-alpha.8 has the snapshot version and the format
+// of this version, and still opens with the view of 0.1.0-alpha.8: its
+// legend has no line `Version:` (D345).
 for (const version of olderVersions()) {
   test(`a share of ${version} opens with the view of its version`, async ({ page }) => {
     const problems = await watch(page);
@@ -189,6 +191,9 @@ for (const version of olderVersions()) {
     const view = await page.evaluate(() => [...document.querySelectorAll('script[src]')].map((script) => script.getAttribute('src')));
     expect(view).toEqual([`/v/${version}/ground.js`, `/v/${version}/view.js`]);
     await expect(page.locator('#map .box .kind').first()).toHaveText(/^(crate|Go module|folder|D1 database|KV namespace|R2 bucket|queue|Durable Object)$/);
+    await page.click('#facts .legend-button');
+    await expect(page.locator('#legend')).toBeVisible();
+    await expect(page.locator('#legend')).not.toContainText('Version:');
     expect(await problems()).toEqual([]);
   });
 }

@@ -94,6 +94,7 @@ pub fn map(
     warn_when_ignored(&repository, &files, run.output);
     let mut job_written = false;
     let mut resolved = false;
+    let mut agents = Vec::new();
     if !dry_run {
         write(root, &plan)?;
         if let Some(old) = &stamp.raised {
@@ -131,7 +132,7 @@ pub fn map(
     if !dry_run {
         resolved = resolve_conflicts(&repository, &files, run.output)?;
         // The block of AGENTS.md (D340).
-        crate::agents::blocks_at_map(root, run.env, run.version, no_agents, run.output);
+        agents = crate::agents::blocks_at_map(root, run.env, run.version, no_agents, run.output);
     }
     // The changed parts with no description (D341).
     crate::descriptions::note_since_head(&repository, &made.map, Side::Working, run.output);
@@ -190,6 +191,7 @@ pub fn map(
             first,
             job_written,
             release: run.release,
+            agents: &agents,
         };
         let text = text(&plan.actions, &counts, &shown);
         run.output.result(&text);
@@ -198,7 +200,7 @@ pub fn map(
 }
 
 /// What the text output of `map` shows besides the files and the counts.
-struct Shown {
+struct Shown<'a> {
     files: usize,
     dry_run: bool,
     first: bool,
@@ -206,16 +208,19 @@ struct Shown {
     job_written: bool,
     /// A release build: a build from source writes no CI job file.
     release: bool,
+    /// The files where the command wrote the block for agents (D340).
+    agents: &'a [&'static str],
 }
 
 /// The text output of `map` (10b, "The text output").
-fn text(actions: &[(String, Action)], counts: &Counts, shown: &Shown) -> String {
+fn text(actions: &[(String, Action)], counts: &Counts, shown: &Shown<'_>) -> String {
     let Shown {
         files,
         dry_run,
         first,
         job_written,
         release,
+        agents,
     } = *shown;
     let mut text = String::new();
     for (path, action) in actions {
@@ -256,13 +261,31 @@ fn text(actions: &[(String, Action)], counts: &Counts, shown: &Shown) -> String 
             }
             text.push('\n');
         }
-    } else if wrote && job_written {
-        text.push_str(&format!(
-            "Commit {folder}/ and {} with the code.\n",
-            job_path()
-        ));
-    } else if wrote {
-        text.push_str(&format!("Commit {folder}/ with the code.\n"));
+    } else {
+        // One line names each file that the command wrote and that the
+        // person commits: the map, the CI job file, the files of the
+        // block for agents.
+        let mut written = Vec::new();
+        if wrote {
+            written.push(format!("{folder}/"));
+        }
+        if job_written {
+            written.push(job_path());
+        }
+        written.extend(agents.iter().map(|name| (*name).to_owned()));
+        if let Some(list) = word_list(&written) {
+            text.push_str(&format!("Commit {list} with the code.\n"));
+        }
     }
     text
+}
+
+/// `a`, `a and b`, `a, b and c`; `None` for no name.
+fn word_list(names: &[String]) -> Option<String> {
+    let (last, rest) = names.split_last()?;
+    Some(if rest.is_empty() {
+        last.clone()
+    } else {
+        format!("{} and {last}", rest.join(", "))
+    })
 }

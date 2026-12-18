@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the Rust, Go, TypeScript and JavaScript code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:18:08+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T18:01:22+09:00" }
 ---
 
 # ikarita
@@ -20,38 +20,42 @@ always current. CI checks that the committed map is the map of the code.
 
 ## Status
 
-**Alpha.** The published version is `0.1.0-alpha.8`. It writes and checks
+**Alpha.** The published version is `0.1.0-alpha.9`. It writes and checks
 the map, keeps it current with git hooks and a CI job, opens it as an
 interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.7`:
+New since `0.1.0-alpha.8`:
 
-- Addresses. An address in the code, for example
-  `"https://api.stripe.com/v1/charges"` in Rust, Go, TypeScript or
-  JavaScript, gives a line to its service when a reviewed list of hosts
-  names it. A package and an address of one service give one box. Another
-  host gives a `web address` box, for example `nasa.gov`, only when the
-  same file sends a request to it, so a link in a page gives no box. The
-  map reads the host, never the path, the query or a value.
-- Pages and routes. For Next.js, Astro and SvelteKit, the card of a
-  website lists its pages and its route handlers by their route path,
-  for example `POST /api/orders`. When a file of a website calls a path
-  of its own site, for example `fetch('/api/orders')`, a dashed line goes
-  to the part that serves it. A cron of `vercel.json` now has a line to
-  its route file.
-- `Used for`. The card and the page of an outside service, a web address
-  and a database start with the parts of your code that use it, with the
-  description of each part and how it reaches the service. So you see
-  what each service is for, in your own words.
-- The card of a service shows only the variables whose name has the
-  prefix of the service, for example `STRIPE_`. The card of a web address
-  shows its hosts and no variable.
-- The first `ikarita map` also installs the skill for agents, when
-  `~/.claude` or `~/.agents` is there, and a later `map` updates an older
-  skill of ikarita. The skill tells an agent how to write a missing
-  description in each language that ikarita reads.
+- **ikarita now writes into `AGENTS.md`.** Each `ikarita map` and each
+  commit write a short block of rules for agents into `AGENTS.md` at the
+  root, between `<!-- ikarita:start … -->` and `<!-- ikarita:end -->`.
+  It makes `AGENTS.md` when there is none, and never changes a line
+  outside the block. It also writes the block into `CLAUDE.md`, only when
+  that file exists and does not import `AGENTS.md`. To stop it, run
+  `ikarita map --no-agents` or set `IKARITA_NO_AGENTS=1`. See
+  "Descriptions are part of the work".
+- Each commit prints one line for each part that it changes and that has
+  no description, with the comment form of its language. The commit
+  passes.
+- **CI now fails on a changed part with no description.** `ikarita check`
+  with a base commit fails when the change touches a part that has no
+  description. A part that the change does not touch never counts, so old
+  parts with no description never fail. To make it a warning, set
+  `IKARITA_DESCRIPTIONS` to `warn` as a variable of the GitHub repository,
+  or run `ikarita check --descriptions warn`.
+- The CI job file gives the base commit to `ikarita check`. At the
+  upgrade, a CI job file that you did not change gets the new text. A
+  file that you changed keeps its text and gets only the new line
+  `IKARITA_VERSION`: with no base, the rule of the descriptions does not
+  run, and `ikarita check` says why. To get the rule, add the base by
+  hand (see "The first map sets up the repository").
+- The skill for agents tells an agent to write the description of each
+  part that it changes, and how to repair the failure in CI.
+- The legend of the map ends with the line `Version: ikarita <version>`.
+- Each page of the map holds only the code that it can run, so the pages
+  are smaller.
 
 ikarita reads Rust, Go, TypeScript and JavaScript, Wrangler files and
 `vercel.json`, on any host: the catalog has 63 services and database
@@ -75,7 +79,7 @@ ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not
 supported yet.
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.8
+cargo install ikarita --locked --version 0.1.0-alpha.9
 ```
 
 ikarita needs git 2.31 or later. To read Rust code it also needs `cargo`,
@@ -175,7 +179,12 @@ The first `ikarita map` in a repository also does these steps:
   `ikarita check` at each push and pull request, with the base commit of
   the change. Commit it. At a new version of ikarita, a file that you did
   not change is written again; in a file that you changed, only the line
-  `IKARITA_VERSION` changes.
+  `IKARITA_VERSION` changes. A file of `0.1.0-alpha.8` or older that you
+  changed gives no base commit, so the check of the descriptions does
+  not run. To add it, give the step that runs `ikarita check` the
+  variable `IKARITA_BASE` with the value
+  `${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}`,
+  and give the checkout `fetch-depth: 0`.
 - It installs the skill for agents in `~/.claude/skills/ikarita/` and
   `~/.agents/skills/ikarita/`, each only when `~/.claude` or `~/.agents`
   is there, and prints where. It never writes over a skill that ikarita
@@ -390,7 +399,7 @@ merge on GitHub. The CI job then fails; run `ikarita map` and commit.
 A build from source (a clone, `cargo install --path` or `--git`) is not
 a release: crates.io can lack its version. So it writes no CI job file
 and never raises the version of a map, and a new map gets its version
-with `+source` (for example `0.1.0-alpha.8+source`). The first release
+with `+source` (for example `0.1.0-alpha.9+source`). The first release
 build (from crates.io, or a binary of a release) that runs on that map
 gives it its own version and writes the CI job file. A map that a build
 from source made with a newer version than this alpha still needs that
