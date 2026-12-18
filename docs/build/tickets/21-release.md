@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T00:33:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T09:19:27+09:00" }
 ---
 
 ## Question
@@ -119,6 +119,19 @@ the list of `.github/release/publish-new-crates.sh` is empty, and the job
 `crates` published the twelve crates with Trusted Publishing after its new
 check found each of them in the sparse index. The tag is on fb930c04, where
 the workflow `ci` passed for the push of `development` and of `main`.
+
+The release `0.1.0-alpha.7` (the outside services, databases and jobs,
+ticket 25) is prepared, and nothing is published. It adds no crate: the
+list of `.github/release/publish-new-crates.sh` is empty, and the sparse
+index has each of the twelve crates (at `0.1.0-alpha.6`), so the job
+`crates` publishes the twelve with Trusted Publishing. The catalog of
+`ikarita-model` is two data files, `catalog/targets.txt` and
+`catalog/packages.txt`, that the code reads with `include_str!`.
+`cargo package --list -p ikarita-model` has both, and the step
+`cargo package` of `cargo xtask ci` builds each crate from its package.
+The other crates with data files (`ikarita-view` with `files/`,
+`ikarita-share` with `testdata/lock-vector.json`, `ikarita` with
+`skill/SKILL.md`) also have each file in their package.
 
 **What is built.** `.github/workflows/release.yml`, as
 [16b](/spec/16b-tests-release.md) says ("The release" and "The workflow
