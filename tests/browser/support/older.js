@@ -36,6 +36,16 @@ function snapshotFour() {
   return keptSnapshot('snapshot-4.json');
 }
 
+// A snapshot of version 5 with map data of format 3, as a share of
+// 0.1.0-alpha.7 holds it: the live map of example-shop that 0.1.0-alpha.7
+// made for its site, kept as it was. A snapshot 5 has the outside
+// services, databases and jobs of the catalog, but no facts `address`,
+// `calls` and `host` (map data format 4, D316), so the view of
+// 0.1.0-alpha.8 refuses it and the view of 0.1.0-alpha.7 opens it.
+function snapshotFive() {
+  return keptSnapshot('snapshot-5.json');
+}
+
 function keptSnapshot(file) {
   const text = fs.readFileSync(path.join(__dirname, file), 'utf8');
   return text.split('{{NAME}}').join(NAME);
@@ -43,7 +53,7 @@ function keptSnapshot(file) {
 
 // The form of the snapshot of a share of each older version: a snapshot 2
 // up to 0.1.0-alpha.4, a snapshot 3 in 0.1.0-alpha.5, a snapshot 4 in
-// 0.1.0-alpha.6. A release that
+// 0.1.0-alpha.6, a snapshot 5 in 0.1.0-alpha.7. A release that
 // adds a view to share-service/assets/v/ adds the form of its shares here.
 const OLDER_FORMS = {
   '0.1.0-alpha.2': 'older',
@@ -51,6 +61,7 @@ const OLDER_FORMS = {
   '0.1.0-alpha.4': 'older',
   '0.1.0-alpha.5': 'older-three',
   '0.1.0-alpha.6': 'older-four',
+  '0.1.0-alpha.7': 'older-five',
 };
 
 function olderForm(version) {
@@ -59,4 +70,4 @@ function olderForm(version) {
   return form;
 }
 
-module.exports = { formatOne, snapshotThree, snapshotFour, olderForm };
+module.exports = { formatOne, snapshotThree, snapshotFour, snapshotFive, olderForm };
