@@ -18,6 +18,8 @@ function nextFiles() {
   for (let n = 0; n < NEXT_PAGES; n += 1) {
     files[`app/item-${String(n).padStart(2, '0')}/page.tsx`] = `// The page of item ${n}.\n\nexport default function Page() { return null; }\n`;
   }
+  // One long route, so that its row wraps in the card.
+  files['app/a-long-section-name/with-a-second-long-name/and-a-third/page.tsx'] = '// A long page.\n\nexport default function Page() { return null; }\n';
   return files;
 }
 

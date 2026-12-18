@@ -90,6 +90,12 @@ test('the card lists the first 30 items, and the rest behind and N more', async 
   await more.click();
   await expect(entries.locator('details .entry').first()).toBeVisible();
   await expect(entries.locator('details')).toHaveJSProperty('open', true);
+  // A long row wraps under its label, never under its chip.
+  const under = await entries.evaluate((section) => [...section.querySelectorAll('.entry-head')].filter((head) => {
+    const chip = head.querySelector('.entry-badge').getBoundingClientRect();
+    return [...head.querySelectorAll(':scope > :not(.entry-badge)')].some((item) => [...item.getClientRects()].some((r) => r.left < chip.right));
+  }).length);
+  expect(under).toBe(0);
   expect(await watched.all()).toEqual([]);
 });
 

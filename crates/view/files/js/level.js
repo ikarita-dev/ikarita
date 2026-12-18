@@ -175,9 +175,6 @@ function drawLevel(svg, view, entering) {
       items: part.folder.items.map((name) => parts.get(name).label).join(', '),
       counts: all && view.counts.get(part.name),
     }) : boxGroup(place, part, look);
-    if (look.insideCount > 0) {
-      group.addEventListener('dblclick', () => view.open(place.part));
-    }
     boxes.appendChild(group);
   }
   const path = pathGroup(places, all, data.open, view.go, view.texts);

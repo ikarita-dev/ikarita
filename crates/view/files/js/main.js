@@ -235,9 +235,11 @@ function startMap(data) {
   }
 
   const toggle = (box) => select(state.sel === box.dataset.part ? null : box.dataset.part);
+  let first = null; // A double click opens the box of its first click, also when the fit moved it (D326).
   svg.addEventListener('click', (event) => {
     const box = event.target.closest('.box');
-    if (box) toggle(box);
+    if (event.detail === 2 && first) return openLevel(first);
+    if ((first = box && box.dataset.part)) toggle(box);
   });
   svg.addEventListener('keydown', (event) => {
     const box = event.target.closest('.box');
@@ -259,9 +261,7 @@ function startMap(data) {
     svg.addEventListener(type, light(on));
   }
   followDrag(svg, camera, () => select(null));
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !event.defaultPrevented) escape();
-  });
+  document.addEventListener('keydown', (event) => event.key === 'Escape' && !event.defaultPrevented && escape());
   byId('home').addEventListener('click', (event) => {
     event.preventDefault();
     go({ view: 'structure', open: data.homeOpen, sel: null });
@@ -271,9 +271,7 @@ function startMap(data) {
   byId('fit').addEventListener('click', fit);
   // A new size of the window fits again while the picture is at its
   // automatic fit; else the scale and the place stay (D171).
-  window.addEventListener('resize', () => {
-    if (camera.isAutomatic() || pendingFit) fit();
-  });
+  window.addEventListener('resize', () => (camera.isAutomatic() || pendingFit) && fit());
   new ResizeObserver(() => camera.follow()).observe(stage);
   window.addEventListener('popstate', () => readAddress(false));
   window.addEventListener('hashchange', () => readAddress(false));

@@ -4,7 +4,7 @@ title: "ikarita spec — addresses, website calls and pages on the card, the pic
 description: "What 0.1.0-alpha.8 shows of a service found by an address, the section Used for of a service, a web address and a database, of a web address, of the line from a website to its API and of the pages of frameworks: the exact words of the card and of what is not known, the cap of the list of pages, the place in the pictures, the committed pages and what changes in the committed map of a repository, the map data format 4 and the snapshot 6, the size of the style and the script within 180 000 bytes, the speed, what waits, and the open questions. The last of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T13:15:00+09:00" }
 ---
 
 This file is the last of four files on `0.1.0-alpha.8`.
@@ -123,7 +123,7 @@ The sections of 21d for an outside service: the head, `Used for`,
 | Where | Machine value | Words | Example |
 | --- | --- | --- | --- |
 | A fact of a part | `host` | `host` | `host api.nasa.gov` |
-| A fact of a part | `variable` | `variable that these files read` (21d) | `variable that these files read AGIFY_API_KEY` |
+| A fact of a part | `variable` | `variable that these files read` (21d) | `variable that these files read OPENAI_API_KEY` (a service only, D323) |
 | A fact of a relation | `address` | ``address `<host>` `` | ``approximate: address `api.nasa.gov` `` |
 | A fact of a relation | `calls` | ``calls `<path>` `` | ``approximate: calls `/api/forecast` `` |
 
@@ -231,10 +231,13 @@ At the first `ikarita map` with `0.1.0-alpha.8` (D316):
 | With a Next.js, Astro or SvelteKit App | The items of `## Entry points and pages` of the App, its folders and its files. |
 | With a Vercel cron and a route file | The `Used by` line moves from the page of the App to the page of the route file. |
 
-For ikarita itself: only the two general entries of the README. The code
-of ikarita has no address that counts (the addresses in it are
-`.invalid`, `.example` or not at the start of a string), and it has no
-framework App.
+For ikarita itself: the two general entries of the README, and one entry
+`addresses whose host is not a fixed text` at `src/sharing/address.rs`
+(the address of the share service is made from the name of the tool,
+`format!("https://{NAME}.dev")`). This is right: the host is not a fixed
+text. The code of ikarita has no other address that counts (the
+addresses in it are `.invalid`, `.example` or not at the start of a
+string), and it has no framework App.
 
 For the examples: `js-one-time-helper` and `js-workspace` get the page
 `/` of their Next.js App; `js-folders` has `src/app/[slug]/page.tsx` in an
@@ -270,7 +273,10 @@ of issue 6). The new work of `0.1.0-alpha.8` in the page:
 | **Total** | about 4 000 |
 
 The page of `0.1.0-alpha.7` has 174 466 bytes, so about 5 500 bytes are
-free.
+free. Measured at the build: 179 256 bytes (4 790 more, 744 free), with
+the hanging indent of a long row of `Entry points and pages` and the
+double click that opens the box of its first click when the fit moved
+the picture. The step of D317 that the build needed: none.
 
 **Where the bytes come from, in this order** (D317). The build measures
 the page of `0.1.0-alpha.7` first, and stops after the first step that
