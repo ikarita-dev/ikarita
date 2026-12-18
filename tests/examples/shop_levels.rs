@@ -16,7 +16,7 @@ fn map(name: &str) -> CoreMap {
         .join("testdata/examples")
         .join(name)
         .join("repo");
-    let readers = ikarita::readers::readers();
+    let readers = ikarita::readers::readers(None);
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
     map_of(&repo, &readers).unwrap_or_else(|error| panic!("{name} is mapped: {error}"))
 }

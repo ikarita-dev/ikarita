@@ -4,16 +4,16 @@ title: "ikarita spec — description templates: the command, the view, ikarita.t
 description: "What 0.1.0-alpha.10 adds so that agents write the missing descriptions: the settings file ikarita.toml, the command ikarita template, the template view of the page, the proposed part, the templates by language, the words of the terminal, the hook, CI, AGENTS.md and the skill before and after a template, the file comment after the imports, and the last line of map. The first of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:09:28+09:00" }
 ---
 
 This file is the first of two files on `0.1.0-alpha.10`. The owner accepted
 the design on 2026-12-18 (the plan and the pictures of the prototype
 `templates-proto-2`, kept outside the repository). [23b](/spec/23b-local-server.md)
-says how the page saves the choice. The rows D346 to D360 are in [the decisions](/decisions.md).
+says how the page saves the choice. The rows D346 to D360 and D391 to D395 are in [the decisions](/decisions.md).
 
 The reason: in `0.1.0-alpha.9`, CI fails on a changed part with no
-description (D342). A repository with many such parts (academy: 224 of
+description (D342). A repository with many such parts (for example, 224 of
 290) can then not change code before an agent writes text that nobody
 asked for, in a form that nobody chose. In `0.1.0-alpha.10` the person
 first chooses the form once. Until then, nothing blocks.
@@ -52,7 +52,7 @@ template = "doc"
 languages where a person can choose. Rust and Go have one doc comment
 that their own tools read, so they keep it with each template.
 
-| Template | JavaScript and TypeScript file | Rust module or crate | Go package |
+| Template | JavaScript and TypeScript file | Rust module, binary (D366) or crate | Go package |
 | --- | --- | --- | --- |
 | Doc comment | `/**` + ` * @file {description}` + ` */` | `//! {description}` | `// Package <name> {description}` |
 | Plain comment | `// {description}`, a run of lines | `//! {description}` | `// Package <name> {description}` |
@@ -72,7 +72,9 @@ that their own tools read, so they keep it with each template.
 1. holds `{description}` exactly once;
 2. is a comment of JavaScript: it starts with `/*` and ends with `*/`
    (and has no other `*/`), or each line starts with `//`;
-3. has at most 12 lines and 600 bytes.
+3. has at most 12 lines and 600 bytes;
+4. has `{description}` before each line that starts with `@` (D393), so
+   that the reader can find the description before the tags.
 
 The page checks the rules while the person types; Save is off while a rule
 fails, and one quiet line under the field names the first rule that fails.
@@ -97,9 +99,14 @@ that does not match the template is read as before (19b).
   prints two lines and waits:
 
   ```
-  Opened the description templates of academy-mobayilo in the browser: http://127.0.0.1:4317/
+  Opened the description templates of shop in the browser: http://127.0.0.1:4317/?template
   Stop with Ctrl+C.
   ```
+
+  When the browser cannot be opened, the first line is `The browser
+  could not be opened. Open the description templates of shop at:
+  <address>`. When the server cannot start, the command fails with the
+  error code `server-failed` (D393).
 
 - **After a choice**, it opens the same view with the saved template
   picked; Save is off until the choice changes.
@@ -107,7 +114,11 @@ that does not match the template is read as before (19b).
   `ikarita template plain`, `ikarita template custom --text '<text>'`.
   It writes `ikarita.toml` with no question and prints
   `Saved the description template Doc comment in ikarita.toml. Commit it with your next change.`
-  With `--json`, the result has `template`, `file` and `changed`.
+  With `--json`, the result has `template`, `file` and `changed`. When
+  the file has that template already, it prints `The description
+  template is already Doc comment (ikarita.toml).` A choice that is not
+  `custom` removes the key `custom`. A `--text` that breaks a rule of
+  Custom is a usage error (exit 2) that names the rule (D393).
 - **With no name and no terminal** (an agent): no server. It prints the
   state and exits 0: `Description template: Doc comment (ikarita.toml).`
   or `No description template yet. A person chooses it with: ikarita template`.
@@ -133,8 +144,8 @@ any, because there the choice matters. The tool computes it (Rust) and
 writes its stable name in the snapshot; the page does not compute it.
 
 Note: with the reader change of "The file comment after the imports",
-`lib/session.ts` of academy gets its description, so academy gets
-another proposed part. The test report names it.
+a file with a comment right after its imports gets its description, so a
+repository can get another proposed part. The test report names it.
 
 # The template view of the page
 
@@ -155,30 +166,39 @@ The pictures of the prototype are the reference for each item.
   ([23b](/spec/23b-local-server.md), "The top of a file"). The text of
   `{description}` in the preview is the description of the part when it
   has one, else the quiet words `What this file does, in one sentence.`
-- **A folder card** shows the preview on the first file of the folder,
-  in the order of the tree, that has no description; with none, on its
-  index file; with no index file, the box only.
+- **A folder or app card** (D395) shows the preview on the first file
+  inside it, in the order of the paths, that has no description; with
+  none, on its index file; with no index file, the box only.
+- **Custom** shows a text field and, under it, the first rule that the
+  text breaks (D353, D393): `Write {description} exactly one time.`,
+  `Write a comment: start with /* and end with */, or start each line
+  with //.`, `Use at most 12 lines and 600 bytes.`, `Put {description}
+  before each line that starts with @.` Save is off while a rule is
+  broken.
 - **Save** writes `ikarita.toml` through the local server. Then the
-  section says `Saved in ikarita.toml. Commit it with your next change.`
-  When the server does not answer, it says `The map server stopped. Run
-  ikarita template again to save.`
-- **Where Save cannot work** (a shared map, the page of `open --out`, the
-  page of `open` with no terminal): the button reads `Open the map with
-  ikarita open to save` and is off; `! No template` is hidden; the
-  preview shows the added lines only, then the quiet line `The code of
-  the file shows when ikarita open serves the map.`
-- **On a phone** (width under 700 px, D359): the section
-  takes the full width at the top of the stage and the card goes under
-  it, as the small card goes on a phone today. The 390 px picture is
-  part of the test report.
+  section says `✓ Saved in ikarita.toml. Commit it with your next
+  change.`, and a reload of the page keeps the choice (D394). When the
+  server does not answer, it says `The map server stopped. Run ikarita
+  template again to save.` and Save stays.
+- **Only a served page has the template view** (D391, D392). A shared
+  map, the page of `open --out` and the page of `open` with no terminal
+  have no view, no `! No template` button and no button on the card
+  ("Before a template" and "After a template: no colour" below).
+- **On a phone** (width under 700 px, D395): the section takes the place
+  and the width of the card, above the card, and the page scrolls to it.
+  The page has a minimum width of 1 040 px, so the width of the screen
+  is not the width of the page. The 390 px picture is part of the test
+  report.
 
 ## Before a template
 
-- The bottom bar shows the count in orange (as today) and the button
-  `! No template`, which opens the view on the proposed part.
-- A card with no description says `No description in the code.` and has
-  one button: `Choose a description template`. It opens the view on the
-  part of that card (not the proposed part).
+- The bottom bar shows the count in orange (as today) and, in a served
+  page, the button `! No template`, which opens the view on the proposed
+  part.
+- A card with no description says `No description in the code.` In a
+  served page it has one button: `Choose a description template`. It
+  opens the view on the part of that card (not the proposed part). A
+  page with no server has no button (D392).
 
 ## After a template: no colour
 
@@ -186,8 +206,9 @@ The pictures of the prototype are the reference for each item.
 
 - No orange anywhere: the count of the bottom bar is normal bar text, and
   `! No template` is gone.
-- A quiet chip `✓ Doc comment` (tooltip `Description template: Doc
-  comment. Click to change it.`) in the bottom bar opens the view.
+- In a served page, a quiet chip `✓ Doc comment` (tooltip `Description
+  template: Doc comment. Click to change it.`) in the bottom bar opens
+  the view. A page with no server has no chip (D392).
 - The card of a part with no description says `No description in the
   code.` in normal text, then, in quiet text: `Your agent will add the
   description, using your template, the next time it changes this file.`
@@ -203,9 +224,9 @@ nothing blocks. After a template, each line names the file.
 | Where | Before a template | After a template |
 | --- | --- | --- |
 | `ikarita map` | `224 of 290 parts have no description. To let agents write them, run: ikarita template` | `224 of 290 parts have no description in the code.` (the line of alpha.9) |
-| hook, commit passes | `ikarita: 1 changed part has no description. To let agents write it, run: ikarita template` | `ikarita: no description: lib/invoice-reminders.ts. Write it at the top of the file, as ikarita.toml says.` |
-| `ikarita check` in CI | `warning: 1 changed part has no description. To let agents write it, run: ikarita template` (exit 0) | `error: no description: lib/invoice-reminders.ts. Write it at the top of the file, as ikarita.toml says.` (exit 1) |
-| `ikarita open` in a terminal | `Opened the map of academy-mobayilo in the browser: http://127.0.0.1:4317/` and `The page can save your description template in ikarita.toml. Stop with Ctrl+C.` | the same |
+| hook, commit passes | `ikarita: 1 changed part has no description. To let agents write it, run: ikarita template` | `ikarita: no description: src/orders/reminders.ts. Write it at the top of the file, as ikarita.toml says.` |
+| `ikarita check` in CI | `warning: 1 changed part has no description. To let agents write it, run: ikarita template` (exit 0) | `error: no description: src/orders/reminders.ts. Write it at the top of the file, as ikarita.toml says.` (exit 1) |
+| `ikarita open` in a terminal | `Opened the map of shop in the browser: http://127.0.0.1:4317/` and `The page can save your description template in ikarita.toml. Stop with Ctrl+C.` | the same |
 
 - Each line before a template is shorter than 100 columns. It does not
   start with `ikarita: no description:`, so an agent does not act on it.
@@ -250,12 +271,12 @@ TypeScript reader also takes, when the file has no file comment before
 its code, the first comment that comes right after the last `import`
 (only empty lines between). It is the file comment when an empty line
 comes after it, when it has a tag of step 3 of 19b, or when it has at
-least two lines of text. Academy has about 100 such files; the test
-report gives the count and 20 examples for the owner to read.
+least two lines of text. The test report of the lead gives the count
+in real repositories and 20 examples for the owner to read.
 
 **An `export … from` line counts as an `import`** in step 3 of 19b. So a
 barrel with a comment at its top gets that comment
-(`db/schema/index.ts` of academy).
+(for example a `db/schema/index.ts` that only re-exports its tables).
 
 This answers the open point "Does a `//` block at the top count with the
 Plain comment template?": a run of `//` lines already counts with each
@@ -266,7 +287,7 @@ template (19b); `db/schema/index.ts` had none only because an
 
 **(D357)** The last line names every file that the command
 wrote and that the person commits: `.github/workflows/ikarita.yml` is in
-it also when only its version line changed (academy and bookmarks showed
+it also when only its version line changed (two real repositories showed
 the bug). A test covers the raise of the version.
 
 # The data

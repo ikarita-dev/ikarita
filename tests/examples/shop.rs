@@ -146,7 +146,7 @@ fn a_path_with_no_cargo_stops_with_no_map() {
     let tree = copy.tree.clone();
     let runner = LanguageRunner::with_path(&tree.root, Some(OsString::new()))
         .expect("a runner for the example");
-    let readers = ikarita::readers::readers();
+    let readers = ikarita::readers::readers(None);
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
     let Err(error) = map_tree(&tree, &readers, &runner) else {
         panic!("the run made a map with no cargo");
@@ -194,7 +194,7 @@ fn a_path_with_no_go_stops_with_the_message_of_a_missing_command() {
     let folder = CargoOnly::new();
     let runner = LanguageRunner::with_path(&tree.root, Some(folder.0.clone().into_os_string()))
         .expect("a runner for the example");
-    let readers = ikarita::readers::readers();
+    let readers = ikarita::readers::readers(None);
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
     let Err(error) = map_tree(&tree, &readers, &runner) else {
         panic!("the run made a map with no go");

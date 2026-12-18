@@ -51,6 +51,7 @@ fn each_file_of_the_style_and_the_script_is_listed_one_time() {
 fn each_view_file_has_at_most_350_lines() {
     let mut all = files_in("css");
     all.extend(files_in("js"));
+    all.extend(files_in("template"));
     all.extend(["view.html".to_owned(), "ground.js".to_owned()]);
     for path in all {
         assert!(read(&path).lines().count() <= 350, "{path}");
@@ -68,7 +69,12 @@ fn page() -> String {
 
 #[test]
 fn the_script_never_writes_html_and_never_sets_a_style_attribute() {
-    let code = format!("{}{}", all_scripts("0.1.0"), read("view.html"));
+    let code = format!(
+        "{}{}{}",
+        all_scripts("0.1.0"),
+        read("view.html"),
+        crate::template::script("0.1.0")
+    );
     for forbidden in [
         "innerHTML",
         "outerHTML",
@@ -92,9 +98,10 @@ fn the_page_holds_everything_and_uses_no_network() {
     // neither (D335). The one of a shared page (14e, step 4) is only in the
     // view of the share service. The one of the button Share (D192) is
     // only in a page of the mode `local`; it runs only after a click, and
-    // the content policy of that page allows only its share service.
+    // the content policy of that page allows only its share service, or,
+    // for the page of the local server, only that server (D349).
     let shared_fetch = "await fetch(`${SHARES_ROUTE}${id}`";
-    let send_fetch = "await fetch(`${service}${path}`";
+    let send_fetch = "await fetch(url, {";
     assert!(!page.contains("connect-src"));
     let local = local_page("0.1.0", "{}", Some("https://share.example"));
     assert_eq!(local.matches("fetch(").count(), 1);
@@ -191,7 +198,7 @@ fn no_text_of_the_data_ends_its_block_or_becomes_a_token() {
 #[test]
 fn the_script_knows_the_versions_of_the_documents() {
     let code = script("0.1.0", Mode::File);
-    assert!(code.contains("const SNAPSHOT_VERSION = 6;"));
+    assert!(code.contains("const SNAPSHOT_VERSION = 7;"));
     assert!(code.contains(&format!("const MAP_FORMAT = {FORMAT};")));
 }
 
@@ -201,6 +208,8 @@ fn each_colour_is_a_token_of_the_grounds() {
     let grounds = read("css/grounds.css");
     let mut rest = style("0.1.0").replacen(&grounds, "", 1);
     rest.push_str(&all_scripts("0.1.0"));
+    rest.push_str(&crate::template::script("0.1.0"));
+    rest.push_str(&crate::template::style("0.1.0"));
     for pattern in ["#", "rgb(", "rgba(", "hsl("] {
         for (at, _) in rest.match_indices(pattern) {
             let around = &rest[at.saturating_sub(20)..(at + 12).min(rest.len())];

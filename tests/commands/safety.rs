@@ -39,6 +39,7 @@ fn run_tool(repo: &TestRepo, args: &[&str]) -> (i32, String, String) {
         err: &mut err,
         out_terminal: false,
         err_terminal: false,
+        in_terminal: false,
     });
     (
         code,

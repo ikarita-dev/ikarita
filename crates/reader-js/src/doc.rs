@@ -1,6 +1,9 @@
 //! The file comment of a code file (19b, "Descriptions"; D226): the first
 //! comment that is not for a tool or a licence, when an empty line, an
-//! import or nothing comes after it, or when it has a tag of a file.
+//! import or nothing comes after it, or when it has a tag of a file. With
+//! no such comment, the first comment right after the last import, when
+//! an empty line comes after it, it has a tag of a file, or it has two
+//! lines of text (D356). An `export … from` line counts as an import.
 
 use serde::{Deserialize, Serialize};
 use tree_sitter::Node;
@@ -24,8 +27,9 @@ pub(crate) enum Item<'a> {
     },
     /// The `#!` line, or a directive such as `"use client"`.
     Skipped,
-    /// An `import` statement, with its first line.
-    Import { line: u32 },
+    /// An `import` statement or an `export … from` line, with its first
+    /// and last line.
+    Import { line: u32, last_line: u32 },
     /// Each other statement, with its first line.
     Other { line: u32 },
 }
@@ -72,6 +76,37 @@ pub(crate) fn file_doc(items: &[Item<'_>], error: Option<usize>) -> Option<FileD
             _ => break,
         }
     }
+    comment_at(items, at, error, false).or_else(|| after_imports(items, error))
+}
+
+/// The comment right after the last import before the code (D356).
+fn after_imports(items: &[Item<'_>], error: Option<usize>) -> Option<FileDoc> {
+    let mut last = None;
+    for (at, item) in items.iter().enumerate() {
+        match item {
+            Item::Import { last_line, .. } => last = Some((at, *last_line)),
+            Item::Other { .. } => break,
+            Item::Comment { .. } | Item::Skipped => {}
+        }
+    }
+    let (at, line) = last?;
+    match items.get(at + 1) {
+        Some(Item::Comment {
+            text, first_line, ..
+        }) if *first_line > line && !is_for_a_tool(text) => comment_at(items, at + 1, error, true),
+        _ => None,
+    }
+}
+
+/// The file comment that starts at the item `at`: a comment, or a run of
+/// `//` lines. After the imports (`late`), two lines of text also make it
+/// the file comment, and an import after it does not.
+fn comment_at(
+    items: &[Item<'_>],
+    mut at: usize,
+    error: Option<usize>,
+    late: bool,
+) -> Option<FileDoc> {
     let Some(Item::Comment {
         text,
         first_line,
@@ -108,21 +143,26 @@ pub(crate) fn file_doc(items: &[Item<'_>], error: Option<usize>) -> Option<FileD
         .iter()
         .any(|(_, line)| FILE_TAGS.iter().any(|tag| line.starts_with(tag)));
     let after_ok = match items.get(at) {
-        None | Some(Item::Import { .. }) => true,
+        None | Some(Item::Skipped) => true,
+        Some(Item::Import { line, .. }) => !late || *line > last + 1,
         Some(Item::Comment { first_line, .. } | Item::Other { line: first_line }) => {
             *first_line > last + 1
         }
-        Some(Item::Skipped) => true,
     };
-    if !after_ok && !tagged {
-        return None;
-    }
-    text_of(lines)
+    let doc = text_of(lines)?;
+    let long = late
+        && doc
+            .text
+            .lines()
+            .filter(|line| !line.trim().is_empty())
+            .count()
+            >= 2;
+    (after_ok || tagged || long).then_some(doc)
 }
 
 /// The lines of the comments of a group with no markers, each with its
 /// line in the file.
-fn lines_of(group: &[(&str, u32)]) -> Vec<(u32, String)> {
+pub(crate) fn lines_of(group: &[(&str, u32)]) -> Vec<(u32, String)> {
     let mut lines = Vec::new();
     for (text, first) in group {
         if let Some(rest) = text.strip_prefix("//") {
@@ -147,7 +187,7 @@ fn lines_of(group: &[(&str, u32)]) -> Vec<(u32, String)> {
 
 /// Step 4: each tag line of a file keeps the text after the tag; the text
 /// stops at the first other line that starts with `@`.
-fn text_of(lines: Vec<(u32, String)>) -> Option<FileDoc> {
+pub(crate) fn text_of(lines: Vec<(u32, String)>) -> Option<FileDoc> {
     let mut kept: Vec<(u32, String)> = Vec::new();
     for (number, line) in lines {
         let trimmed = line.trim();
@@ -181,6 +221,11 @@ fn text_of(lines: Vec<(u32, String)>) -> Option<FileDoc> {
     })
 }
 
+/// The last line of a node, from 1.
+fn last_line_of(node: Node<'_>) -> u32 {
+    u32::try_from(node.end_position().row).map_or(u32::MAX, |row| row.saturating_add(1))
+}
+
 /// The nodes at the top of the file, for the description.
 pub(crate) fn items<'a>(top: &[Node<'_>], source: &'a str) -> Vec<Item<'a>> {
     let mut items = Vec::new();
@@ -190,8 +235,7 @@ pub(crate) fn items<'a>(top: &[Node<'_>], source: &'a str) -> Vec<Item<'a>> {
             "comment" => Item::Comment {
                 text: crate::parse::text(*node, source),
                 first_line: line_of(*node),
-                last_line: u32::try_from(node.end_position().row)
-                    .map_or(u32::MAX, |row| row.saturating_add(1)),
+                last_line: last_line_of(*node),
                 end: node.end_byte(),
             },
             "hash_bang_line" => Item::Skipped,
@@ -202,6 +246,11 @@ pub(crate) fn items<'a>(top: &[Node<'_>], source: &'a str) -> Vec<Item<'a>> {
             }
             "import_statement" => Item::Import {
                 line: line_of(*node),
+                last_line: last_line_of(*node),
+            },
+            "export_statement" if node.child_by_field_name("source").is_some() => Item::Import {
+                line: line_of(*node),
+                last_line: last_line_of(*node),
             },
             _ => Item::Other {
                 line: line_of(*node),

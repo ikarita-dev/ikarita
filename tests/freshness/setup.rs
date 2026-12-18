@@ -18,7 +18,7 @@ pub fn spec_job(go_mod: Option<&str>) -> String {
         )
     });
     format!(
-        r#"# Written by ikarita. When you did not change this file, ikarita writes it again at a new version; else it changes only the line IKARITA_VERSION. It checks that docs/ikarita/ is the map of the code and that each changed part has a description.
+        r#"# Written by ikarita. When you did not change this file, ikarita writes it again at a new version; else it changes only the line IKARITA_VERSION. It checks that docs/ikarita/ is the map of the code and, after a description template is chosen in ikarita.toml, that each changed part has a description.
 name: ikarita
 on:
   push:
@@ -67,6 +67,17 @@ pub fn older_job(version: &str) -> String {
     .replace("          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 0 }}\n", "")
     .replace("Check the map and the descriptions\n        env:\n          IKARITA_BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}\n          IKARITA_DESCRIPTIONS: ${{ vars.IKARITA_DESCRIPTIONS }}\n", "Check the map\n")
     .replace("\"0.1.0\"", &format!("\"{version}\""))
+}
+
+/// The CI job file of 0.1.0-alpha.9: the text of now with the first line
+/// of 0.1.0-alpha.9 (23a).
+pub fn alpha_9_job(version: &str) -> String {
+    spec_job(None)
+        .replace(
+            "and, after a description template is chosen in ikarita.toml, that",
+            "and that",
+        )
+        .replace("\"0.1.0\"", &format!("\"{version}\""))
 }
 
 pub const JOB: &str = ".github/workflows/ikarita.yml";

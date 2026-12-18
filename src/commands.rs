@@ -11,6 +11,7 @@ pub mod now;
 pub mod open;
 pub mod share;
 pub mod skill;
+pub mod template;
 pub mod unshare;
 
 use std::ffi::OsString;
@@ -119,7 +120,7 @@ pub fn map_of_tree_with(
                 command, message, ..
             } => internal(&format!("\"{command}\" failed: {message}")),
         })?;
-    let readers = crate::readers::readers();
+    let readers = crate::readers::readers(crate::settings::custom_of_tree(tree));
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
     let made = map_tree(tree, &readers, &runner).map_err(|error| ErrorMessage::of_core(&error))?;
     let files = map_files(&made.map, version);

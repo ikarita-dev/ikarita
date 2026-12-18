@@ -21,6 +21,7 @@ use crate::descriptions::note_since_head;
 use crate::errors::ErrorMessage;
 use crate::messages::{of_git, write_failed};
 use crate::repository::Repository;
+use crate::settings::Settings;
 use crate::setup::safe_write::replace_in;
 use crate::setup::uses_tool;
 use crate::version::readme_version;
@@ -107,11 +108,13 @@ pub fn run_event(
     match event {
         "pre-commit" => {
             let stamp = version_rule(&root, &run)?;
+            let settings = Settings::load_noted(&root, run.output).map_err(Failure::Map)?;
             let map = map_index(&mut run, &repository, &stamp, &env, state)?;
-            // The block of AGENTS.md (D340), then the parts of the commit
-            // with no description (D341).
-            blocks_in_hook(&mut run, &repository);
-            note_since_head(&repository, &map, Side::Index, run.output);
+            // The block of AGENTS.md (D340, D355), then the parts of the
+            // commit with no description (D341, D354).
+            let template = settings.template;
+            blocks_in_hook(&mut run, &repository, template.is_some());
+            note_since_head(&repository, &map, (Side::Index, template), run.output);
             Ok(())
         }
         "pre-merge-commit" => {

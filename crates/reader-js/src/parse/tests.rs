@@ -155,6 +155,83 @@ fn the_descriptions_of_the_example_js_descriptions() {
 }
 
 #[test]
+fn a_comment_right_after_the_last_import_is_the_file_comment() {
+    // D356: the first comment right after the last import, with an empty
+    // line after it, a tag of a file, or two lines of text.
+    let cases = [
+        (
+            "a.ts",
+            "import { a } from \"./a\";\nimport b from \"./b\";\n\n// Reads the cart.\n\nexport const x = 1;\n",
+            Some("Reads the cart."),
+        ),
+        (
+            "b.ts",
+            "import a from \"./a\";\n// Reads the cart\n// for the shop.\nexport const x = 1;\n",
+            Some("Reads the cart\nfor the shop."),
+        ),
+        (
+            "c.ts",
+            "import a from \"./a\";\n/** @file Keeps the prices. */\nexport const x = 1;\n",
+            Some("Keeps the prices."),
+        ),
+        (
+            "d.ts",
+            "import a from \"./a\";\n// Adds one.\nexport const x = 1;\n",
+            None,
+        ),
+        (
+            "e.ts",
+            "import a from \"./a\";\nconst y = 2;\n\n// Late.\n\nexport const x = 1;\n",
+            None,
+        ),
+        (
+            "f.ts",
+            "import a from \"./a\";\n// eslint-disable-next-line\n\nexport const x = 1;\n",
+            None,
+        ),
+        (
+            "g.ts",
+            "// The first.\n\nimport a from \"./a\";\n\n// The second.\n\nexport const x = 1;\n",
+            Some("The first."),
+        ),
+    ];
+    for (path, source, expected) in cases {
+        let file = read(path, source);
+        assert_eq!(
+            file.doc.as_ref().map(|doc| doc.text.as_str()),
+            expected,
+            "{path}"
+        );
+    }
+    let file = read("a.ts", cases[0].1);
+    let doc = file.doc.expect("a description");
+    assert_eq!((doc.first_line, doc.last_line), (4, 4));
+}
+
+#[test]
+fn an_export_from_line_counts_as_an_import() {
+    // D356: a barrel with a comment at its top gets that comment.
+    let file = read(
+        "index.ts",
+        "// The tables of the database.\n// One file for each table.\nexport * from \"./users\";\nexport { a } from \"./a\";\n",
+    );
+    assert_eq!(
+        file.doc.as_ref().map(|doc| doc.text.as_str()),
+        Some("The tables of the database.\nOne file for each table.")
+    );
+    let file = read(
+        "index.ts",
+        "export * from \"./users\";\n\n// The tables.\n\nexport const x = 1;\n",
+    );
+    assert_eq!(
+        file.doc.as_ref().map(|doc| doc.text.as_str()),
+        Some("The tables.")
+    );
+    let file = read("x.ts", "// Adds one.\nexport const x = 1;\n");
+    assert_eq!(file.doc, None);
+}
+
+#[test]
 fn over_ten_thousand_imports_the_first_count() {
     let source: String = (0..10_001)
         .map(|n| format!("import \"./m{n}\";\n"))

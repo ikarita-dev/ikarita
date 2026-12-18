@@ -8,7 +8,7 @@ use crate::harness::TestRepo;
 
 #[test]
 fn a_crate_counts_when_its_manifest_or_its_root_file_changes() {
-    let fresh = Fresh::new();
+    let fresh = Fresh::with_template();
     let lib = fresh.repo.read("src/lib.rs");
     fresh.repo.write(
         "src/lib.rs",
@@ -21,7 +21,7 @@ fn a_crate_counts_when_its_manifest_or_its_root_file_changes() {
     let ran = check(&fresh.repo, "HEAD~1", &[]);
     assert!(
         ran.stdout.contains(
-            "  crate shop-notes (src/lib.rs): write a //! comment at the top of the file, or a description in its Cargo.toml."
+            "error: no description: src/lib.rs. Write a //! comment at the top of the file, or a description in its Cargo.toml."
         ),
         "{}",
         ran.stdout
@@ -45,9 +45,10 @@ fn a_crate_counts_when_its_manifest_or_its_root_file_changes() {
     );
 }
 
-/// The example, committed with its map.
+/// The example with the template `doc`, committed with its map.
 fn mapped(example: &str) -> TestRepo {
     let repo = TestRepo::with_example(example);
+    repo.write("ikarita.toml", "[descriptions]\ntemplate = \"doc\"\n");
     assert_eq!(repo.run(&["map"]).code, Some(0));
     repo.commit_all();
     repo
@@ -75,7 +76,7 @@ fn the_parts_of_a_javascript_app() {
     assert_eq!(ran.code, Some(1));
     assert!(
         ran.stdout.contains(
-            "  TypeScript file main.tsx (src/main.tsx): write // lines at the top of the file, with an empty line after them."
+            "error: no description: src/main.tsx. Write it at the top of the file, as ikarita.toml says."
         ),
         "{}",
         ran.stdout
@@ -87,7 +88,7 @@ fn the_parts_of_a_javascript_app() {
     let ran = check(&repo, "HEAD~1", &[]);
     assert!(
         ran.stdout.contains(
-            "  Vite website shop-web (package.json): write a \"description\" in the package.json, or // lines at the top of its entry file."
+            "error: no description: package.json. Write a \"description\" in the package.json, or write it at the top of its entry file, as ikarita.toml says."
         ),
         "{}",
         ran.stdout
@@ -105,7 +106,7 @@ fn the_parts_of_a_go_module() {
     let ran = check(&repo, "HEAD~1", &[]);
     assert_eq!(ran.code, Some(1), "{ran:?}");
     assert!(
-        ran.stdout.contains("  Go package store (store/shelf.go): write a comment that starts with \"// Package <name>\""),
+        ran.stdout.contains("error: no description: store/shelf.go. Write a comment that starts with \"// Package <name>\""),
         "{}",
         ran.stdout
     );
@@ -122,12 +123,13 @@ fn the_parts_of_a_go_module() {
     let ran = check(&repo, "HEAD~1", &[]);
     assert!(
         ran.stdout
-            .contains("  Go module example.com/inventory (go.mod): write the package comment"),
+            .contains("error: no description: go.mod. Write the package comment"),
         "{}",
         ran.stdout
     );
     assert!(
-        ran.stdout.contains("  Go package . (inventory.go)"),
+        ran.stdout
+            .contains("error: no description: inventory.go. Write a comment"),
         "{}",
         ran.stdout
     );

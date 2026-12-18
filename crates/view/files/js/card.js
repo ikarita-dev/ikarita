@@ -49,7 +49,12 @@ function aboutSection(part, removed, world) {
   const content = [];
   // An app with an output is built from a manifest that can have a text, so
   // its card names the source of each text (D117).
-  if (!text) content.push(element('p', 'no-description', 'No description in the code. The description of a part is its doc comment.'));
+  // Before a template only the words; after it, what the agent will do (23a).
+  if (!text) {
+    content.push(element('p', 'no-description', 'No description in the code.'), world.templated
+      ? element('p', 'agent-will', 'Your agent will add the description, using your template, the next time it changes this file.')
+      : world.template.button(part));
+  }
   else if (part.role !== 'app' || part.outputs.length === 0) content.push(text.docComment ? docText(text.docComment.text) : null);
   else {
     const manifest = text.manifestDescription;
@@ -66,7 +71,7 @@ function aboutSection(part, removed, world) {
   const quiet = removed ? null : leftOutLine(world.leftOut.get(part.name) || []);
   if (quiet) content.push(element('p', 'left-out', quiet));
   if (removed) content.push(element('p', 'removed-since', `Removed since ${(world.compared.commit || '').slice(0, 7)}.`));
-  return section('about', 'What it does', null, content);
+  return section('about', 'What it does', null, (!removed && world.template.preview(part, content)) || content);
 }
 
 // The sections, in the order of the small card; the large card puts

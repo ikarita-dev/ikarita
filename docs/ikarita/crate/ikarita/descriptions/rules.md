@@ -25,6 +25,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/descriptions/rules.rs:5`](../../../../../src/descriptions/rules.rs#L5)
+- [module `ikarita::messages`](../messages.md) · approximate · path in the code · [`src/descriptions/rules.rs:12`](../../../../../src/descriptions/rules.rs#L12)
 
 ## Used by
 
@@ -36,7 +37,9 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__descriptions__rules["module rules"]:::this
+  crate__ikarita__messages["module messages"]:::outside
   crate__ikarita__descriptions__rules -.-> crate__ikarita_model
+  crate__ikarita__descriptions__rules -.-> crate__ikarita__messages
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

@@ -1,8 +1,10 @@
-//! The older text of the CI job file (D343): the text that each version
-//! of the tool from 0.1.0-alpha.2 to 0.1.0-alpha.8 wrote. At a raise of
-//! the version, a file that is exactly this text, with any version and
-//! any `go.mod`, becomes the text of the tool. A file that the person
-//! changed keeps its text; only its line of the version changes.
+//! The older texts of the CI job file (D343): the text that each version
+//! of the tool from 0.1.0-alpha.2 to 0.1.0-alpha.8 wrote, and the text of
+//! 0.1.0-alpha.9, which is the text of now with another first line
+//! (23a). At a raise of the version, a file that is exactly one of these
+//! texts, with any version and any `go.mod`, becomes the text of the
+//! tool. A file that the person changed keeps its text; only its line of
+//! the version changes.
 
 use ikarita_model::NAME;
 
@@ -14,6 +16,21 @@ pub(super) fn first_line() -> String {
         "# Written by {NAME}. {NAME} changes only the line {}_VERSION. It checks that docs/{NAME}/ is the map of the code.",
         NAME.to_ascii_uppercase()
     )
+}
+
+/// The first line of the text of 0.1.0-alpha.9.
+pub(super) fn alpha_9_first_line() -> String {
+    format!(
+        "# Written by {NAME}. When you did not change this file, {NAME} writes it again at a new version; else it changes only the line {}_VERSION. It checks that docs/{NAME}/ is the map of the code and that each changed part has a description.",
+        NAME.to_ascii_uppercase()
+    )
+}
+
+/// The text of 0.1.0-alpha.9 for the version and the `go.mod`.
+fn alpha_9_text(version: &str, go_mod: Option<&str>) -> String {
+    let now = super::job_text(version, go_mod);
+    let rest = now.split_once('\n').map_or("", |(_, rest)| rest);
+    format!("{}\n{rest}", alpha_9_first_line())
 }
 
 /// The older text for the version and the `go.mod`.
@@ -83,13 +100,14 @@ pub(super) fn upgraded(text: &str, version: &str) -> Option<String> {
         Some(rest) => Some(unquoted(rest)?),
         None => None,
     };
-    (older_text(old_version, go_mod.as_deref()) == text)
-        .then(|| super::job_text(version, go_mod.as_deref()))
+    let go_mod = go_mod.as_deref();
+    (older_text(old_version, go_mod) == text || alpha_9_text(old_version, go_mod) == text)
+        .then(|| super::job_text(version, go_mod))
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{older_text, upgraded};
+    use super::{alpha_9_text, older_text, upgraded};
     use crate::setup::ci_job::{job_text, raised_text};
 
     #[test]
@@ -99,6 +117,20 @@ mod tests {
             assert_eq!(upgraded(&old, "0.1.0"), Some(job_text("0.1.0", go)));
             assert_eq!(raised_text(&old, "0.1.0"), Some(job_text("0.1.0", go)));
         }
+    }
+
+    #[test]
+    fn a_file_of_alpha_9_that_nobody_changed_becomes_the_text_of_the_tool() {
+        for go in [None, Some("go.mod")] {
+            let old = alpha_9_text("0.1.0-alpha.9", go);
+            assert_ne!(old, job_text("0.1.0-alpha.9", go));
+            assert_eq!(raised_text(&old, "0.1.0"), Some(job_text("0.1.0", go)));
+        }
+        let changed = alpha_9_text("0.1.0-alpha.9", None).replace("ubuntu-latest", "ubuntu-24.04");
+        assert_eq!(
+            raised_text(&changed, "0.1.0"),
+            Some(alpha_9_text("0.1.0", None).replace("ubuntu-latest", "ubuntu-24.04"))
+        );
     }
 
     #[test]

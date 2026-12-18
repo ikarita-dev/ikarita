@@ -40,4 +40,5 @@ mod freshness {
     pub mod signed;
     pub mod source_build;
     pub mod support;
+    pub mod template_state;
 }

@@ -5,6 +5,7 @@
 mod browser;
 mod page_file;
 mod result;
+mod served;
 
 use std::path::PathBuf;
 
@@ -30,6 +31,11 @@ pub struct Options<'a> {
     /// `--service`: the share service of the button `Share` (D192).
     pub service: Option<&'a str>,
     pub json: bool,
+    /// In a terminal with no `--json` and no `--out`: serve the page
+    /// from the local server and wait (D347).
+    pub serve: bool,
+    /// `template`: the page opens on the template view (D358).
+    pub template_view: bool,
 }
 
 /// Where the page goes: the cache folder of the user, or `--out`.
@@ -70,12 +76,15 @@ pub fn open(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     // 3. to 6. The map of now, the compared point, its map, the change,
     // the ages, and the position, step 4.
     let now = Now::make(run, &repository, &position, options.since)?;
+    if let (true, Some(service)) = (options.serve, &service) {
+        return served::serve_page(run, &repository, &now, service, options.template_view);
+    }
     // 7. The snapshot.
     let mode = match target {
         Target::Pages(_) => Mode::Local,
         Target::Out { .. } => Mode::File,
     };
-    let header = now.header(time::now(), mode);
+    let header = now.header(time::now(), mode, false);
     let snapshot = now.json(&header);
     let service = service.map(|address| address.text());
     let page = ikarita_view::local_page(run.version, &snapshot, service.as_deref());

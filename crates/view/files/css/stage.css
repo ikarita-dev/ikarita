@@ -70,6 +70,7 @@
 }
 .facts .facts-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .facts .earth { color: var(--earth); }
+.templated .facts .earth { color: inherit; }
 
 .size {
   position: absolute;

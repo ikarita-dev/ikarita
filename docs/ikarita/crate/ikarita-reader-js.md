@@ -41,7 +41,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:58`](../../../Cargo.toml#L58)
+- [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 4 relations of parts inside · [`Cargo.toml:58`](../../../Cargo.toml#L58)
 
 ## Neighbours
 
@@ -59,7 +59,7 @@ flowchart TB
 
 ## Inside
 
-This part has 34 parts inside, 2 related parts outside and 137 relations.
+This part has 35 parts inside, 2 related parts outside and 139 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -67,6 +67,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-reader-js::custom`](ikarita-reader-js/custom.md) · The custom description template (23a, "Custom"; D353): when the file comment of a file matches the template of `<name>.toml`, its description is only the text at the place of `{description}`. · uses 2, used by 0
 - [module `ikarita-reader-js::facts`](ikarita-reader-js/facts.md) · The facts of a run (19a to 19c): the parts, the relations of the imports and of the `package.json` files, the files that are not owned, and what the map did not look for. · uses 15, used by 0
 
 ### Row 2
@@ -97,7 +98,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 6
 
 - [module `ikarita-reader-js::address`](ikarita-reader-js/address.md) · The addresses and the path calls of one file (22a, 22c): the walk of `parse` gives each node to `Collector::node`, which keeps the strings, the calls and the bindings of the file; `finish` finds the head of each argument of a request call (the request rule, D305) and gives the facts. · uses 4, used by 1
-- [module `ikarita-reader-js::child`](ikarita-reader-js/child.md) · The parse of the reader in its parse child (19a, "The limits"; 03e; D163). · uses 4, used by 7
+- [module `ikarita-reader-js::child`](ikarita-reader-js/child.md) · The parse of the reader in its parse child (19a, "The limits"; 03e; D163). · uses 4, used by 8
 - [module `ikarita-reader-js::env`](ikarita-reader-js/env.md) · The environment variables that a file reads with a fixed name (21a, "VariableFact"): the name, never its value. · uses 1, used by 2
 - [module `ikarita-reader-js::resolve`](ikarita-reader-js/resolve.md) · How a module name finds a file (19c, "How a module name finds a file"; D224): the first step that applies decides. · uses 4, used by 5
 - [module `ikarita-reader-js::tsconfig`](ikarita-reader-js/tsconfig.md) · The configuration of TypeScript of a file (19c, "The paths of tsconfig"): its `tsconfig.json` or `jsconfig.json`, with the files that it extends or references, and `baseUrl`, `paths`, `outDir` and `rootDir`. · uses 5, used by 3
@@ -112,7 +113,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 8
 
-- [module `ikarita-reader-js::doc`](ikarita-reader-js/doc.md) · The file comment of a code file (19b, "Descriptions"; D226): the first comment that is not for a tool or a licence, when an empty line, an import or nothing comes after it, or when it has a tag of a file. · uses 1, used by 2
+- [module `ikarita-reader-js::doc`](ikarita-reader-js/doc.md) · The file comment of a code file (19b, "Descriptions"; D226): the first comment that is not for a tool or a licence, when an empty line, an import or nothing comes after it, or when it has a tag of a file. · uses 1, used by 3
 - [module `ikarita-reader-js::exports`](ikarita-reader-js/exports.md) · `exports` and `imports` of a `package.json`, and the patterns of the paths of `tsconfig.json` (19c, "Exports and imports", "The paths of tsconfig"): the keys with their targets, and the key that a module name matches. · uses 1, used by 2
 - [module `ikarita-reader-js::handlers`](ikarita-reader-js/handlers.md) · The handlers of a JavaScript Worker (21c, "The handlers of a JavaScript Worker"; D282): each method or property `fetch`, `scheduled`, `queue` or `email` of the `export default` of a file, an object literal or a class. · uses 1, used by 1
 - [module `ikarita-reader-js::html`](ikarita-reader-js/html.md) · What the reader takes from an HTML file (19a, "The configuration that the reader reads as data", "Step 3"): the `src` of each `<script>`, and whether the text is a page or the template of a server. · uses 0, used by 1

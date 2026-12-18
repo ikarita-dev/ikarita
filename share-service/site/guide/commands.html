@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <title>Commands: the guide of {{NAME}}</title>
-<meta name="description" content="Each command of {{NAME}} with its options and examples: map, check, open, share, unshare, skill and hooks.">
+<meta name="description" content="Each command of {{NAME}} with its options and examples: map, check, open, template, share, unshare, skill and hooks.">
 {{HEAD}}
 </head>
 <body>
@@ -24,6 +24,7 @@ Commands:
   map                Write the map of the code to docs/{{NAME}}/
   check              Fail when docs/{{NAME}}/ is not the map of the code
   open [position]    Open the interactive map in the browser
+  template [name]    Choose the form of the descriptions that agents write
   share [position]   Send a locked snapshot to a share service; print a link
   unshare &lt;link&gt;     Delete a shared link now
   skill              Install the skill that tells an agent how to use {{NAME}}
@@ -43,6 +44,7 @@ Examples:
   {{NAME}} map --json --dry-run     print the map data; write nothing
   {{NAME}} check                    in CI: fail when the map is old
   {{NAME}} open 'view=change'       see what changed since your last look
+  {{NAME}} template                 choose the description template
   {{NAME}} share --days 7           make a link that stops after 7 days</code></pre>
 </section>
 <section aria-labelledby="map">
@@ -118,10 +120,13 @@ Usage: {{NAME}} open [position] [--since &lt;revision&gt;] [--out &lt;file&gt;]
                     [--service &lt;address&gt;] [--json]
 
 Makes one page that holds everything, also the changes that are not
-committed, writes it in the cache folder of the user and opens it. The
-change view compares with your last look, or with --since. The page uses
-the network only after a click on Share: then it locks the map and sends
-only the locked map to the share service.
+committed, and opens it. In a terminal, a server on 127.0.0.1 sends the
+page and waits, so the page can save your description template in
+{{NAME}}.toml; stop it with Ctrl+C. With --json, or with no terminal, the
+page is a file in the cache folder of the user. The change view compares
+with your last look, or with --since. The page uses the network only
+after a click on Share: then it locks the map and sends only the locked
+map to the share service.
 
 Arguments:
   position             Where the page starts: the text after # in the
@@ -138,13 +143,50 @@ Options:
   --json               Print the result as one JSON document
   -h, --help           Show this help
 
-Exit codes: 0 the page is written (also when no browser opens), 2 an error.
+Exit codes: 0 the page is written (also when no browser opens) or the
+server stopped, 2 an error.
 
 Examples:
   {{NAME}} open
   {{NAME}} open 'view=change' --since main
   {{NAME}} open --since HEAD        only the changes that are not committed
   {{NAME}} open --out map.html      a file to put on a host or to send</code></pre>
+</section>
+<section aria-labelledby="template">
+<h2 id="template"><a href="#template">{{NAME}} template</a></h2>
+<p>Chooses the form of the descriptions that agents write.</p>
+<pre class="g-out g-help" tabindex="0" aria-label="The help of {{NAME}} template"><code>Choose the description template: the form of the comment that agents
+write at the top of each file. {{NAME}} saves it in {{NAME}}.toml.
+
+Usage: {{NAME}} template [doc | plain | custom --text &lt;text&gt;] [--json]
+
+In a terminal, with no name: opens the template view of the map in the
+browser, from a server on 127.0.0.1, and waits. Choose a template, click
+Save, then stop the server with Ctrl+C. Commit {{NAME}}.toml.
+
+With a name, for agents and scripts: writes {{NAME}}.toml at once. With no
+name and no terminal: prints the template of {{NAME}}.toml.
+
+The templates of TypeScript and JavaScript files (Rust keeps //! and Go
+keeps // Package &lt;name&gt;):
+  doc     /** @file &lt;description&gt; */, in three lines
+  plain   // &lt;description&gt;
+  custom  your comment, with {description} exactly one time
+
+Before a template, a changed part with no description is only counted.
+After it, each commit names the part, and "{{NAME}} check" in CI fails.
+
+Options:
+  --text &lt;text&gt;  The text of the template custom
+  --json         Print the result as one JSON document
+  -h, --help     Show this help
+
+Exit codes: 0 success, 2 an error.
+
+Examples:
+  {{NAME}} template
+  {{NAME}} template doc
+  {{NAME}} template custom --text '// Team: web. {description}'</code></pre>
 </section>
 <section aria-labelledby="share">
 <h2 id="share"><a href="#share">{{NAME}} share</a></h2>

@@ -69,6 +69,9 @@ getrandom = "0.4.4"
 signal-hook = "0.4.6"
 # The lock of the installation of the hooks: an open with no link followed (11b).
 rustix = { version = "1.1.6", default-features = false, features = ["std", "fs"] }
+# The settings file <name>.toml (23a): read with the lines of its
+# values, and written so that each other line and comment stays.
+toml_edit = { version = "0.25.21", default-features = false, features = ["parse", "display"] }
 # The header of a SKILL.md that is there: the mark of the tool (15).
 yaml-rust2 = "0.10.4"
 # The HTTP client of `share` and `unshare` (14c, 16d): rustls with its

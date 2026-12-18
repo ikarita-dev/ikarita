@@ -3,16 +3,20 @@
 //! of the change; a changed file only gets the line of the version. The
 //! same in the hook, in the commit and in the working folder.
 
-use super::setup::{JOB, older_job, set_version, spec_job};
+use super::setup::{JOB, alpha_9_job, older_job, set_version, spec_job};
 use super::support::Fresh;
 use crate::harness::with_spec_version;
 
 /// The example with its map and the older CI job file of 0.0.1,
 /// committed with no hook.
 fn older(changed: bool) -> Fresh {
+    with_job(older_job("0.0.1"), changed)
+}
+
+/// The example with its map and the job file, committed with no hook.
+fn with_job(mut job: String, changed: bool) -> Fresh {
     let fresh = Fresh::new();
     set_version(&fresh, "0.0.1");
-    let mut job = older_job("0.0.1");
     if changed {
         job = job.replace("timeout-minutes: 30", "timeout-minutes: 20");
     }
@@ -53,4 +57,35 @@ fn the_hook_puts_the_new_file_into_the_commit() {
     let committed = fresh.git(&["show", &format!("HEAD:{JOB}")]);
     assert_eq!(with_spec_version(&committed), spec_job(None));
     assert_eq!(fresh.status(), "");
+}
+
+#[test]
+fn a_job_file_of_alpha_9_that_nobody_changed_gets_the_new_first_line() {
+    // 23a: an unchanged job file of 0.1.0-alpha.9 gets the new text at the
+    // raise; the last line of map names it (D357).
+    let fresh = with_job(alpha_9_job("0.0.1"), false);
+    let ran = fresh.tool(&["map"]);
+    assert_eq!(ran.code, Some(0));
+    assert_eq!(with_spec_version(&fresh.repo.read(JOB)), spec_job(None));
+    assert!(
+        ran.stdout
+            .ends_with("Commit docs/ikarita/ and .github/workflows/ikarita.yml with the code.\n"),
+        "{}",
+        ran.stdout
+    );
+}
+
+#[test]
+fn the_last_line_of_map_names_the_job_file_when_only_its_version_changed() {
+    // D357: the file of the tool only gets the line of the version.
+    let fresh = with_job(spec_job(None).replace("\"0.1.0\"", "\"0.0.1\""), false);
+    let ran = fresh.tool(&["map"]);
+    assert_eq!(ran.code, Some(0));
+    assert_eq!(with_spec_version(&fresh.repo.read(JOB)), spec_job(None));
+    assert!(
+        ran.stdout
+            .ends_with("Commit docs/ikarita/ and .github/workflows/ikarita.yml with the code.\n"),
+        "{}",
+        ran.stdout
+    );
 }

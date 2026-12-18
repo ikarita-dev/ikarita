@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: the parts inside 
 description: "How the TypeScript and JavaScript reader makes the folder and file parts of an App, what it leaves out (tests, stories, configuration, scripts, build output, one-time helpers), and where a description comes from."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:12:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:30:00+09:00" }
 ---
 
 This file is the second of five files on the TypeScript and JavaScript
@@ -211,13 +211,25 @@ the App folder.
 2. The next comment is a `/** … */` or `/* … */` block, or a run of `//`
    lines, one on each line.
 3. It is the file comment when one of these is true: an empty line comes
-   after it; an `import` comes after it; nothing comes after it; or it has
-   the tag `@file`, `@fileoverview`, `@module` or `@packageDocumentation`.
+   after it; an `import`, or an `export … from` line, comes after it
+   (D356); nothing comes after it; or it has the tag `@file`,
+   `@fileoverview`, `@module` or `@packageDocumentation`.
    Else it describes the declaration after it, and the file has no
    description.
 4. Remove the markers and, in a block, the ` * ` at the start of each line.
    Remove each tag line of step 3, but keep the text after the tag. The
    text stops at the first other line that starts with `@`.
+5. **After the imports** (D356): when the steps above give no file
+   comment, the first comment that comes right after the last `import`
+   (only empty lines between) is the file comment when an empty line
+   comes after it, when it has a tag of step 3, or when it has at least
+   two lines of text.
+6. **A custom template** (D353): when `ikarita.toml` has a custom
+   template and the file comment matches it, the description is only the
+   text at the place of `{description}`. The fixed text of the template
+   (for example `Summary: ` or ` * Team: web`) is not part of it. A file
+   comment that does not match the template is read by steps 1 to 5
+   ([23a](/spec/23a-description-templates.md), "Custom").
 
 **A run of `//` lines counts**, although it is not a doc comment of the
 language. Reason, from 2 663 real files: 1 046 start with a `//` or `/* */` text for
@@ -235,6 +247,7 @@ text from a name.
 | --- | --- |
 | D35, D203 | What is left out |
 | D52 | Descriptions |
+| D353, D356 | Descriptions (after the imports; a custom template) |
 | D126 | What is left out |
 | D205, D222 | Folders and files |
 | D210 | A folder that holds only one folder |

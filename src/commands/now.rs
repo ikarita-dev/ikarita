@@ -10,10 +10,13 @@ use super::{Run, map_now};
 use crate::errors::ErrorMessage;
 use crate::history::{Compared, DescriptionAge};
 use crate::history::{ComparedPoint, History};
+use crate::messages::Notice;
 use crate::messages::compared_map_failed;
 use crate::position::Position;
+use crate::proposed::proposed;
 use crate::repository::Repository;
-use crate::snapshot::{CodeLinks, Commit, Header, Mode, Views, snapshot_json};
+use crate::settings::Settings;
+use crate::snapshot::{CodeLinks, Commit, Descriptions, Header, Mode, Views, snapshot_json};
 
 /// The snapshot of now, before its time and its mode are set.
 pub struct Now<'a> {
@@ -29,6 +32,8 @@ pub struct Now<'a> {
     pub code_links: CodeLinks,
     /// The words of the compared point: line 3 of `open` (10c).
     pub words: String,
+    /// The description template and the proposed part (23a).
+    pub descriptions: Descriptions,
     map: CoreMap,
     views: Views,
 }
@@ -50,6 +55,15 @@ impl<'a> Now<'a> {
         since: Option<&str>,
     ) -> Result<Now<'a>, ErrorMessage> {
         // The old temporary folders (13a, "The cleanup").
+        // A bad settings file does not stop the page: the template view
+        // can write it again (23a).
+        let settings = Settings::load_noted(&repository.root, run.output).unwrap_or_else(|error| {
+            run.output.warning(Notice {
+                code: error.code,
+                message: error.message,
+            });
+            Settings::default()
+        });
         let history = History::new(repository, run.env, run.version)?;
         history.remove_old_folders();
         // The map of now (the page does not show the version of the map
@@ -73,6 +87,7 @@ impl<'a> Now<'a> {
         if let (Some(message), Some(commit)) = (&failure, &point.commit) {
             run.output.warning(compared_map_failed(commit, message));
         }
+        let history_root = repository.root.clone();
         let repository = repository_name(history.common());
         let views = Views::of(&now, before.as_ref(), &repository);
         // The position, step 4: before the page and before any request.
@@ -89,7 +104,13 @@ impl<'a> Now<'a> {
             Some(message) => first_sentence(&point.failed_words(message)),
             None => point.words(uncommitted),
         };
+        let descriptions = Descriptions {
+            template: settings.template,
+            custom: settings.custom,
+            proposed: proposed(&now.map, &history_root),
+        };
         Ok(Now {
+            descriptions,
             repository,
             commit,
             uncommitted,
@@ -104,9 +125,10 @@ impl<'a> Now<'a> {
         })
     }
 
-    /// The values of the top level, with the time and the mode.
+    /// The values of the top level, with the time and the mode; `served`
+    /// is true for the page of the local server (23b).
     #[must_use]
-    pub fn header(&self, made: i64, mode: Mode) -> Header<'_> {
+    pub fn header(&self, made: i64, mode: Mode, served: bool) -> Header<'_> {
         Header {
             made,
             mode,
@@ -117,7 +139,22 @@ impl<'a> Now<'a> {
             compared: self.compared.clone(),
             ages: &self.ages,
             code_links: self.code_links.clone(),
+            descriptions: self.descriptions.clone(),
+            served,
         }
+    }
+
+    /// The file of each part that has one, by stable name: the only files
+    /// that the local server reads (23b, "Safety", rule 5).
+    #[must_use]
+    pub fn part_files(&self) -> std::collections::HashMap<String, String> {
+        self.map
+            .map
+            .parts
+            .iter()
+            .filter(|part| !part.code.path.is_empty() && !part.code.path.ends_with('/'))
+            .map(|part| (part.name.as_str().to_owned(), part.code.path.clone()))
+            .collect()
     }
 
     /// The bytes of the snapshot with this header (14a, "The encoding").

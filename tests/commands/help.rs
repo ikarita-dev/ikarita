@@ -9,7 +9,7 @@ use super::harness::{TestRepo, with_spec_version};
 
 /// The first block of `text` after the line `after` (and after the line
 /// `under`, when it is given) in the spec file.
-fn spec_block(file: &str, under: Option<&str>, after: &str) -> String {
+pub fn spec_block(file: &str, under: Option<&str>, after: &str) -> String {
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("docs/spec")
         .join(file);
@@ -125,7 +125,7 @@ fn skill_help() -> String {
     )
 }
 
-fn help_of(repo: &TestRepo, args: &[&str]) -> String {
+pub fn help_of(repo: &TestRepo, args: &[&str]) -> String {
     let ran = repo.run(args);
     assert_eq!(ran.code, Some(0), "{args:?}");
     assert_eq!(ran.stderr, "", "{args:?}");

@@ -41,6 +41,7 @@ fn main() {
         err: &mut stderr.lock(),
         out_terminal,
         err_terminal,
+        in_terminal: std::io::stdin().is_terminal(),
     });
     std::process::exit(code);
 }

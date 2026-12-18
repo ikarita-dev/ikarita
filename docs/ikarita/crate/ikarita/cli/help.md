@@ -24,7 +24,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/cli/help.rs:5`](../../../../../src/cli/help.rs#L5)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`src/cli/help.rs:5`](../../../../../src/cli/help.rs#L5)
 - [module `ikarita::cli::args`](args.md) · approximate · `use` line, path in the code · [`src/cli/help.rs:7`](../../../../../src/cli/help.rs#L7)
 - [module `ikarita::cli::listing`](listing.md) · approximate · `use` line · [`src/cli/help.rs:8`](../../../../../src/cli/help.rs#L8)
 
@@ -48,3 +48,23 @@ flowchart TB
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
+
+## Inside
+
+This part has 1 part inside, 1 related part outside and 1 relation.
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  subgraph crate__ikarita__cli__help ["module help"]
+    crate__ikarita__cli__help__template["module template"]
+  end
+  crate__ikarita__cli__help__template -.-> crate__ikarita_model
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita::cli::help::template`](help/template.md) · The help of `template` (23a, D358). · uses 1, used by 0

@@ -20,6 +20,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - SQL tables
 - UTCP entry points
 - addresses whose host is not a fixed text
+  - [`src/commands/open/served.rs:44`](../../src/commands/open/served.rs#L44)
+  - [`src/serve/routes.rs:128`](../../src/serve/routes.rs#L128)
   - [`src/sharing/address.rs:16`](../../src/sharing/address.rs#L16)
 - calls over the network with no fixed address or path in the code
 - calls through a trait
@@ -30,7 +32,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`share-service/wrangler.toml:28`](../../share-service/wrangler.toml#L28)
   - [`share-service/wrangler.toml:78`](../../share-service/wrangler.toml#L78)
 - outside services and databases that no package of the catalog names
-- routes of worker::Router
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the difference between a read and a write
@@ -38,10 +39,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`share-service/wrangler.toml:60`](../../share-service/wrangler.toml#L60)
   - [`share-service/wrangler.toml:69`](../../share-service/wrangler.toml#L69)
 - which Rust code a cfg condition or a feature turns off
+- worker::Router routes that are not in one chain from Router::new
 
 ## Descriptions
 
-0 of 379 parts have no description in the code.
+0 of 394 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 

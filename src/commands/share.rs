@@ -63,7 +63,7 @@ pub fn share(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     let repository = Repository::open(run.folder, run.env)?;
     let _ = repair(&repository, run.env, run.output, true, Report::Silent);
     let now = Now::make(run, &repository, &position, options.since)?;
-    let header = now.header(time::now(), Mode::Shared);
+    let header = now.header(time::now(), Mode::Shared, false);
     let plain = now.json(&header);
     // 4. The lock, with its limits, before any request.
     let locked = lock(plain.as_bytes()).map_err(|error| match error {
