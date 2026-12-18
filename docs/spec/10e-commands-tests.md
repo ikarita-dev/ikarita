@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:55:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:12:40+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -121,6 +121,41 @@ folder, and deletes the folder at the end.
 14. **The first map in CI.** The first `map` with `CI=true` writes the map
     and the CI job file, installs no hook, sets no merge setting, and
     prints the line `hooks-skipped-ci` of `11b`.
+15. **The block of AGENTS.md** (D340; `src/agents/tests.rs`,
+    `tests/freshness/agents.rs`): the block alone in a new `AGENTS.md`;
+    at the end of a file with no block, after one empty line; an older
+    or edited block replaced and each line outside it kept; a newer block
+    kept; broken markers change nothing; `\r\n` kept; `CLAUDE.md` never
+    made, not written when it imports `AGENTS.md`, written when it does
+    not; a symbolic link never written; nothing with `--no-agents`,
+    `IKARITA_NO_AGENTS=1`, `CI=true`, `GITHUB_ACTIONS=true` or
+    `--dry-run`; `check` never writes it and passes without it; the hook
+    puts it into the commit when the file has no other change (status
+    clean after), keeps an unstaged edit of the person out of the commit
+    (note `agents-block-unstaged`), and after `git commit -- <paths>` the
+    real index has the file of `HEAD`. The harness of the tests sets
+    `IKARITA_NO_AGENTS=1`, so the other tests see only their files.
+16. **The descriptions of the changed parts** (D341, D342;
+    `tests/freshness/descriptions.rs`): a commit of a module with no
+    description prints the two notes and passes, and a later commit that
+    does not touch it prints none; `map` names it before the commit and
+    not after; `check --base HEAD~1` fails with the exact text, an old
+    part does not fail a later change, `check` with no base outside CI
+    does not run the rule, and a description repairs it; the mode `warn`
+    by the variable and by the option (the option wins), the JSON key
+    `descriptions`, a wrong mode (exit 2); in CI with no base, an empty
+    base, a zero base, an unknown commit and `HEAD~9`, the note
+    `descriptions-not-checked` and exit 0; a module written inside a
+    file only when its lines change; a crate when its root file or its
+    `Cargo.toml` changes, and not when a binary root file changes; a
+    JavaScript file, an App (its `package.json`) and a folder (never); a
+    new Go package, a Go module (its `go.mod`) and the Go package of its
+    folder.
+17. **The CI job file of an older version** (D343,
+    `tests/freshness/job_upgrade.rs`, `src/setup/ci_job/older.rs`): at a
+    raise by `map` and by the hook (a commit, and a commit of paths), an
+    older file that nobody changed becomes the file of `11c`; a changed
+    older file only gets the line of the version.
 
 # The tests of the skill
 
@@ -192,6 +227,9 @@ The tests of the repository of ikarita check the text of the skill of
 | D70 | Tests (5, 14) |
 | D121 | Tests (12); The tests of the skill |
 | D60, D63 | The tests of the skill |
+| D340 | Tests (15) |
+| D341, D342 | Tests (16) |
+| D343 | Tests (16, 17) |
 
 # Related
 

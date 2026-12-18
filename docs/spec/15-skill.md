@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita: what it is, its complete text and header, where the command ikarita skill installs it, how the first ikarita map installs it and a later map updates it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:26:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:15:44+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -20,6 +20,18 @@ options, the exit codes and the rules of output are in `10c` and `10a`.
 - The skill does two jobs (D58). It tells an agent to read the map before
   it changes code. It tells an agent to write a doc comment where the map
   says "no description in the code".
+- **Descriptions are part of the work** (D344). A step of "Before you
+  change code" tells an agent to write the description of each part that
+  it changes and that has none, in the same change. The skill says that
+  a commit prints the line `ikarita: no description:` for such a part and
+  that `ikarita check` in CI fails on it (D341, D342), how to repair the
+  failure (write each description that the output names, and commit),
+  and that an agent does not make the rule a warning unless the person
+  asks. It names the block of `AGENTS.md` (D340): ikarita owns it, and an
+  agent never edits it by hand. The block is the short form of the rules
+  for any agent, also an agent that does not load skills; it names the
+  skill for the rule of each language. The skill and the block have the
+  version of the tool.
 - **The description for any language** (D328). The skill gives one general
   rule first: the doc comment of the language, at the top of the module or
   the file; its first sentence says what the part does for a developer
@@ -78,7 +90,7 @@ The complete text, after the replacement, with the version `0.1.0`:
 ````markdown
 ---
 name: ikarita
-description: Read and keep the ikarita map of a repository. Use in a repository that has docs/ikarita/ before you change code, to see what the change can break; when the map says "No description in the code."; when git reports a merge conflict in docs/ikarita/; when the CI check of the map fails; when ikarita says that the map does not update at each commit.
+description: Read and keep the ikarita map of a repository. Use in a repository that has docs/ikarita/ before you change code, to see what the change can break and to write the missing descriptions; when the map says "No description in the code."; when git reports a merge conflict in docs/ikarita/; when the CI check of the map or of the descriptions fails; when ikarita says that the map does not update at each commit.
 license: MIT OR Apache-2.0
 metadata:
   ikarita-version: "0.1.0"
@@ -87,9 +99,8 @@ metadata:
 # ikarita
 
 `docs/ikarita/` is the map of the architecture of this repository. The tool
-`ikarita` writes it from the code. A git hook writes it again at each
-commit, and CI runs `ikarita check`. So the map is the map of the code of
-the last commit. It does not show changes that are not committed.
+`ikarita` writes it from the code. A git hook writes it again at each commit,
+and CI runs `ikarita check`. It does not show changes that are not committed.
 
 ## Before you change code
 
@@ -100,38 +111,35 @@ the last commit. It does not show changes that are not committed.
 3. Read "Used by" on each of these pages. These parts use the part, so your
    change can break them. Check them after your change. "Indirect" gives
    the number of parts that use it through other parts.
-4. Read "What the map did not look for". The map shows only the relations
-   that it looks for. Two parts with no line between them can still be
-   related, for example by a call over the network.
-5. An `approximate` relation comes from a parse of the text, with no
-   type-check. An `exact` relation comes from a Cargo dependency, a Go
-   import or a binding name.
+4. Read "What the map did not look for": two parts with no line between them
+   can still be related, for example by a call over the network. An
+   `approximate` relation comes from a parse of the text, with no type-check;
+   an `exact` one from a Cargo dependency, a Go import or a binding name.
+5. Write the description of each part that you change and that has none
+   ("No description in the code."), in the same change (below).
 6. For the data as JSON, run `ikarita map --json --dry-run` (it writes no
    file). The key `data` inside `map` holds the parts and the relations.
 
 ## Write a missing description
 
-A part with no doc comment says "No description in the code.". The
-section "Descriptions" of the README lists each such part with its file.
-Write the doc comment of the language at the top of the module or file on
-the line "Code" of its page. Its first sentence must stand alone: the box
-on the map shows only this sentence. It says what the part does for a
-developer and, when the part calls an outside service, what the user gets
-from it: "The receipt of an order, sent to the customer with Resend." Read
-the code first, and write what the code does now. The rule of each
-language that `ikarita` reads:
+"Descriptions" in the README lists each part with no description. Write
+the doc comment of the language at the top of the module or file on the
+line "Code" of its page. Its first sentence must stand alone: the box on
+the map shows only it. It says what the part does for a developer and,
+when the part calls an outside service, what the user gets from it: "The
+receipt of an order, sent to the customer with Resend." Read the code
+first, and write what the code does now. The rule of each language:
 
 - Rust: a `//!` comment at the top of the file (a crate: `src/lib.rs` or
   `src/main.rs`; the `description` in `Cargo.toml` also counts). In
   `mod name { … }`, the `//!` lines go first in its braces.
 - Go package: a comment directly above `package name`, with no empty line
   between, that starts with `// Package name`, in one file, best `doc.go`.
-- Go module: the comment of the Go package in the folder of `go.mod`. When
-  that folder has no `.go` file, add `doc.go` with only the comment and
-  `package <name>`: the last element of the module path, without a version
-  such as `v2`, in lower case, only letters and digits. Then run
-  `go build .` there. When the folder has `.go` files but no package (only
-  tests, or excluded by a build constraint), add nothing; tell the person.
+- Go module: the comment of the Go package in the folder of `go.mod`. With no
+  `.go` file there, add `doc.go` with only the comment and `package <name>`
+  (the last element of the module path, no version such as `v2`, in lower
+  case, only letters and digits), then run `go build .` there. With `.go`
+  files but no package, add nothing; tell the person.
 - TypeScript or JavaScript file: `//` lines at the top (after a `#!` line
   or `"use client"`), with an empty line or an `import` after them. A
   folder of an App: the same, in its `index` file. An App: the
@@ -139,14 +147,17 @@ language that `ikarita` reads:
 
 A folder that only groups parts (such as `crates/`) has no description:
 write none. A language that `ikarita` does not read yet (for example Ruby,
-Python, Java or PHP) is counted in "not read" and gets no description on
-the map yet. Commit the comment as a normal change, for a person to
-review. The hook then updates the map.
+Python or PHP) gets no description on the map yet. A commit prints
+`ikarita: no description:` for each part that it changes with no
+description, and `ikarita check` in CI fails on such a part. To repair
+it, write each description that the output names, and commit. Do not
+make the rule a warning unless the person asks.
 
 ## The map folder
 
-- `ikarita` owns `docs/ikarita/`. Change the code, and the tool changes
-  the map. Never edit or add a file in that folder by hand.
+- `ikarita` owns `docs/ikarita/` and the block from `<!-- ikarita:start`
+  to `<!-- ikarita:end -->` in `AGENTS.md`. Never edit them by hand, and
+  never add a file in `docs/ikarita/`.
 - A commit updates the map: run no `ikarita map` before a commit.
 - After a merge conflict in `docs/ikarita/`: resolve the conflicts in the
   code, run `ikarita map` (it resolves `docs/ikarita/`), then `git commit`.
@@ -165,6 +176,8 @@ review. The hook then updates the map.
     `git reset -q -- docs/ikarita`, with
     `.github/workflows/ikarita.yml` too when the line names it.
   - `ikarita: docs/ikarita/`: move the file that it names out of there.
+  - `ikarita: no description:`: write the description of that part.
+  - `ikarita: wrote the block of ikarita in`: commit that file.
 - A line `ikarita: the map does not update at each commit` says that a git
   hook does not run ikarita. Tell the person. Run `ikarita hooks` only when
   the person agrees: it can add hooks for all their repositories. For each
@@ -172,21 +185,21 @@ review. The hook then updates the map.
   (`if command -v ikarita` … `fi`, or a YAML item of `repos:`) to the file
   that it names, as it is (in lefthook YAML, as a block scalar of `run:`).
   Replace an older ikarita item only. Commit it for a person to review.
-- Run `ikarita map` in a repository with no `docs/ikarita/` only when
-  the person asks: the first run sets up the map, the hooks, a CI job and
-  this skill.
+- Run `ikarita map` in a repository with no `docs/ikarita/` only when the
+  person asks: it sets up the map, the hooks, a CI job and this skill.
 - `ikarita open` opens the map in a browser, for a person.
 ````
 
 The text has 100 lines, the header included (at most 100: the skill stays
-short).
+short). To keep the limit with the step of D344, some sentences of
+0.1.0-alpha.8 are shorter; no rule was removed.
 
 # The header
 
 | Key | Value | Rule |
 | --- | --- | --- |
 | `name` | `ikarita` | The name of the skill. The format requires that it is the name of the folder that holds `SKILL.md`, so each installation is `<folder>/ikarita/SKILL.md`. |
-| `description` | the text above | At most 1024 characters (a limit of the format). Agent tools load it at each start and use it to decide when to load the skill. It names each trigger: a repository with `docs/ikarita/`, a change of code, a missing description, a merge conflict in the map, a failed check of the map, the short line that the map does not update at each commit, because a git hook does not run the tool (D121, D188). |
+| `description` | the text above | At most 1024 characters (a limit of the format). Agent tools load it at each start and use it to decide when to load the skill. It names each trigger: a repository with `docs/ikarita/`, a change of code, a missing description, a merge conflict in the map, a failed check of the map or of the descriptions, the short line that the map does not update at each commit, because a git hook does not run the tool (D121, D188). |
 | `license` | `MIT OR Apache-2.0` | D63. An optional key of the format. |
 | `metadata` | a map with one key, `ikarita-version` | The version of the tool, as a string in double quotes. |
 
@@ -432,6 +445,7 @@ tests of the skill".
 | D188, D189 | What the skill is; The text (The map folder); The header |
 | D149 | Where ikarita skill installs it; The text (Write a missing description: `doc.go` and `go build .`) |
 | D334 | What it prints (of `ikarita skill` and of the skill at `map`) |
+| D340, D341, D342, D344 | What the skill is; The text (Before you change code, step 5; Write a missing description; The map folder) |
 
 # Related
 

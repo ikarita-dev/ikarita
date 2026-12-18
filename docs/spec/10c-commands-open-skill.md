@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:13:03+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -390,7 +390,10 @@ It always exits 0, also for an unknown event or a wrong argument, so it
 never stops a commit (D73). Another word than the four events, or no
 word, does nothing and prints nothing (with `--json`, the result with
 that word or null as `event`). Run by hand with no `GIT_INDEX_FILE`, it
-uses the index of `git rev-parse --git-path index`. Its help:
+uses the index of `git rev-parse --git-path index`. At `pre-commit` it
+also writes the block of `AGENTS.md` (D340) and prints the notes of the
+changed parts with no description (D341), as `map` does (`10b`, `11a`).
+Its help:
 
 ```text
 Only for the git hooks that ikarita installs. Do not run it yourself.
@@ -427,6 +430,7 @@ The last paragraph is the undo of [Freshness: replacing a commit](/spec/11e-fres
 | D168 | ikarita open, ikarita share (the help names `Share position`) |
 | D192 | ikarita open (step 1, step 8, `--out`, `--service`, the help); ikarita share (the help names the text after `#`) |
 | D188, D189, D190 | ikarita hooks |
+| D340, D341 | ikarita hook (`pre-commit`) |
 
 # Related
 

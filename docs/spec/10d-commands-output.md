@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open, hooks and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:26:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:12:25+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -93,14 +93,26 @@ Warning     { code, message }
 
 ```text
 check { current, noMap, folder, version, files: [FileGroup], counts,
-        setup: [SetupAction], hooks, hooksMissing: [string], warnings: [Warning] }
+        setup: [SetupAction], hooks, hooksMissing: [string],
+        descriptions: Descriptions, warnings: [Warning] }
 version   { map, tool }            // map: null when the README has no x-ikarita-version
 FileGroup { path, group }          // group: "different" | "missing" | "extra" | "foreign"
 counts    { same, different, missing, extra, foreign }
+Descriptions { checked, base, mode, reason, missing: [Missing] }
+Missing   { word, label, path, line, rule }
 ```
 
-- `current` is true exactly when the exit code is 0. `noMap` is true in
-  the case "no map yet" of `check`.
+- `current` is true when the map is current. The exit code is 0 exactly
+  when `current` is true and the rule of the descriptions does not fail
+  (`descriptions.mode` is `"warn"`, or `descriptions.missing` is empty).
+  `noMap` is true in the case "no map yet" of `check`.
+- `descriptions` is the rule of the descriptions (`10b`, D342):
+  `checked` is true when a base commit was found; `base` is its full
+  hash, else null; `mode` is `"fail"` or `"warn"`; `reason` is the reason
+  of the note `descriptions-not-checked`, else null; `missing` holds each
+  part that the change touches and that has no description, in the
+  order of the map data: its word, its label, the `path` and the `line`
+  (null for a whole file) of its place, and the rule of its kind.
 - `files` holds only the files in a group, sorted by `path`. With no map
   yet, `files` holds each map file that the code gives, each in the group
   `missing`.
@@ -281,6 +293,13 @@ ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the fil
 | `hooks-missing` | warning (`map`, `check`), at each run | a hook does not call `ikarita hook` (`11b`, D121, D188); one line for all the events; `open` and `share` print none. `<folder>` is the folder of the hooks: from the root inside the worktree, `~/<path>` inside the home folder, else absolute | `ikarita: the map does not update at each commit: the git hooks in <folder> do not run ikarita. Run "ikarita hooks" to add them.` when `ikarita hooks` can write the hook of the first such event (no `core.hooksPath`, or a folder outside the worktree that is not of husky, and no script of a hook manager); else `ikarita: the map does not update at each commit: the git hooks of this repository do not run ikarita. Run "ikarita hooks" to see the lines to add.` |
 | `hook-line-needed` | warning (`hooks`) | after its writes, a hook still does not call `ikarita hook` (`11b`, D121, D188); one line for each such event | `ikarita: the git hook <event> does not run ikarita, so the map does not stay current. Add this line to <file>: if command -v ikarita >/dev/null 2>&1; then ikarita hook <event> "$@" </dev/null \|\| true; … fi`, and for the file of the pre-commit framework `… Add this item to "repos:" in .pre-commit-config.yaml: - {repo: local, hooks: [{id: ikarita-<event>, … stages: [<event>]}]}` (the text ends the message, with no period; the full line and item are in `11b`; the line of `pre-commit` and `pre-merge-commit` prints `hook-no-tool` when `ikarita` is not on the `PATH`) |
 | `setup` | note | each line of the setup and of the repair (`11b`) | the lines of `11b`, "The setup" |
+| `no-description` | note (`map`, the hook `pre-commit`) | a part that the change since `HEAD` touches has no description (`10b`, D341); one line for each part, at most 20, then one line for the others | `ikarita: no description: <word> <label> (<place>): <rule>` and `ikarita: no description: <n> more parts; see "Descriptions" in docs/ikarita/README.md.` |
+| `no-description-total` | note (`map`, the hook `pre-commit`) | after the lines `no-description` | `ikarita: <n> changed part has no description in the code. Write each description in the same change: "ikarita check" in CI fails without it. The skill ikarita gives the rule of each language.` (`<n> changed parts have` for more than one) |
+| `descriptions-not-checked` | note (`check`) | `check` has no base commit (`10b`, "The rule of the descriptions"; D343) | `ikarita: the descriptions of the changed parts were not checked: <reason>. The check of the map is not changed.` |
+| `agents-block` | note (`map`, the hook `pre-commit`) | the tool wrote its block in `AGENTS.md` or `CLAUDE.md` (D340) | `map`: `ikarita: wrote the block of ikarita in <file>: the rules for agents. Commit it with the code.`; the hook, when it put the file into the commit: `ikarita: wrote the block of ikarita in <file>: the rules for agents. It is in this commit.` |
+| `agents-block-unstaged` | note (the hook `pre-commit`) | the hook wrote the block, and the file had changes that are not staged (`11a`) | `ikarita: wrote the block of ikarita in <file>, but <file> has other changes that are not staged, so it is not in this commit. Commit <file>.` |
+| `agents-block-broken` | note (`map`, the hook) | the marker lines of the file are not one pair | `ikarita: did not change <file>: its lines <!-- ikarita:start … --> and <!-- ikarita:end --> are not one pair. Keep one pair, or remove both.` |
+| `agents-block-not-file` | note (`map`, the hook) | the file is a folder or not UTF-8 text | `ikarita: did not write the block of ikarita in <file>: it is not a regular file.` |
 
 ## The messages of the hook
 
@@ -362,6 +381,7 @@ happens; this table owns the codes and the texts, and `14c` copies them.
 | D71 | The messages of map and check |
 | D82 | open (`mode`) |
 | D84, D85 | The messages of share and unshare |
+| D340, D341, D342, D343 | check (`descriptions`); The messages of map and check (`no-description`, `descriptions-not-checked`, `agents-block`) |
 
 # Related
 

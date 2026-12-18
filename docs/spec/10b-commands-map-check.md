@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:55:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:11:52+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -109,8 +109,16 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
     an older skill of ikarita. Not with `--dry-run`, `--no-skill`, in CI or
     with `IKARITA_NO_SKILL` set. Then the note of the skill when an
     installed skill is still for a different version of the tool.
+11. The block of `AGENTS.md` (D340, "The block of AGENTS.md" below): not
+    with `--dry-run`, `--no-agents`, in CI or with `IKARITA_NO_AGENTS`
+    set.
+12. The changed parts with no description (D341, "The descriptions of
+    the changed parts" below): one note for each part that the change
+    since `HEAD` touches and that has no description. Also with
+    `--dry-run`.
 
-`map` reads no git history (D69). It is idempotent: a second run with no
+`map` reads no git history (D69), except the commit `HEAD` for the notes
+of step 12. It is idempotent: a second run with no
 change of the code writes nothing and prints that the map is current.
 
 ## The text output
@@ -157,29 +165,118 @@ Standard error has the warning `foreign-file` of each foreign file of
 [The commands: JSON and messages](/spec/10d-commands-output.md), which
 `check` gives too, the lines of the setup and of the repair of `11b`, the one line
 `hooks-missing` of the check of the hooks (D121, D188), and the notes of steps
-9 and 10.
+9 to 12.
+
+## The block of AGENTS.md
+
+The rules for any agent are in a block of `AGENTS.md` at the root of the
+repository, which ikarita writes and keeps current (D340). The block
+starts with the line `<!-- ikarita:start <version> -->` and ends with the
+line `<!-- ikarita:end -->`. The version is the version of the tool, as
+the mark of the skill (D344). The text for ikarita 0.1.0:
+
+```markdown
+<!-- ikarita:start 0.1.0 -->
+## The map of this repository (ikarita)
+
+`docs/ikarita/` is the map of the architecture of this repository. The tool
+ikarita writes it from the code at each commit.
+
+Before you change code:
+
+1. Read `docs/ikarita/README.md`. Then read the page of each part that you
+   will change, and its "Used by": these parts can break.
+2. When a part that you change has no description ("No description in
+   the code."), write its description in the same change: the doc comment
+   of its language at the top of its file. The skill `ikarita` gives the
+   rule of each language.
+3. Never edit `docs/ikarita/` by hand.
+
+Each commit prints the changed parts with no description, and
+`ikarita check` in CI fails on them. ikarita writes this block and keeps it
+current: do not edit it.
+<!-- ikarita:end -->
+```
+
+1. **`AGENTS.md`.** With no file, `map` makes it with only the block.
+   With a file and no marker line, the block goes at the end, after one
+   empty line. With one start line before one end line, the lines from
+   the start line to the end line become the block, unless they are the
+   block already or the block has a newer version (a tool never writes
+   over the block of a newer tool). Each line outside the markers stays,
+   byte for byte. The block takes `\r\n` when the file has one.
+2. **`CLAUDE.md`.** Only when it exists: the same rule, except when the
+   file imports `AGENTS.md` (a word `@AGENTS.md` or `@./AGENTS.md`) and
+   has no marker line. The tool never makes `CLAUDE.md`.
+3. Other marker lines (a start line with no end line, two pairs, an end
+   line first) change nothing; the note `agents-block-broken` says so. A
+   symbolic link is left with no note (a link from `CLAUDE.md` to
+   `AGENTS.md` is usual). A folder or a file that is not UTF-8 text is
+   left with the note `agents-block-not-file`.
+4. Each file that the step writes gives the note `agents-block`:
+   `ikarita: wrote the block of ikarita in AGENTS.md: the rules for agents. Commit it with the code.`
+5. Nothing is written in CI (`CI` or `GITHUB_ACTIONS` = `true`), with
+   `--dry-run`, with `--no-agents`, or with the variable
+   `IKARITA_NO_AGENTS` set and not empty: the same rule as the skill
+   (D327). A person who does not want the block sets the variable in the
+   profile of the shell. `check`, `open`, `share` and `unshare` never
+   write it, and `check` never fails because the block is missing or old.
+6. The hook `pre-commit` writes the block too, with its own rule of the
+   index ([Freshness: the hooks](/spec/11a-freshness-hooks.md)).
+
+A file in which a person removed the block gets it again at the next
+`map`: the option and the variable are the ways to keep it out.
+
+## The descriptions of the changed parts
+
+`map` and the hook `pre-commit` name each part that the change touches
+and that has no description in the code (D341). The change of `map` goes
+from `HEAD` to the working folder (the untracked files that git does
+not ignore are new). The change of the hook goes from `HEAD` to the
+index of the commit. With no commit yet, each file is new. "A part that
+the change touches" is the rule of `check` below. The notes, on
+standard error:
+
+```text
+ikarita: no description: module refunds (crates/shop-api/src/refunds.rs): write a //! comment at the top of the file.
+ikarita: 1 changed part has no description in the code. Write each description in the same change: "ikarita check" in CI fails without it. The skill ikarita gives the rule of each language.
+```
+
+1. One line `no-description` for each part, in the order of the map
+   data, at most 20. With more parts, one more line:
+   `ikarita: no description: <n> more parts; see "Descriptions" in docs/ikarita/README.md.`
+2. Then one line `no-description-total` with the count.
+3. A line has the word of the part, its label, its place (`<path>` or
+   `<path>:<line>` for a module written inside a file) and the rule of
+   its kind (the table of "The rule of each kind" below).
+4. The notes never stop `map` or a commit. When git fails, there is no
+   note.
 
 ## The help
 
 ```text
 Write the map of the code to docs/ikarita/.
 
-Usage: ikarita map [--dry-run] [--no-skill] [--json]
+Usage: ikarita map [--dry-run] [--no-skill] [--no-agents] [--json]
 
 Reads the working folder of this git repository, also the changes that
 are not committed. Writes one markdown page for each part and deletes the
 pages of parts that no longer exist. Commit docs/ikarita/ with the code.
 Never edit docs/ikarita/ by hand.
 
+Each map keeps the block of ikarita in AGENTS.md current (the rules for
+agents), and names each changed part with no description in the code.
+
 The first map of a repository also installs the git hooks of ikarita,
 writes .github/workflows/ikarita.yml and, when ~/.claude or ~/.agents is
 there, the skill for agents. Each map updates an older skill of ikarita.
 
 Options:
-  --dry-run   Write nothing; print what would change
-  --no-skill  Do not install or update the skill (or IKARITA_NO_SKILL=1)
-  --json      Print the result and the map data as one JSON document
-  -h, --help  Show this help
+  --dry-run    Write nothing; print what would change
+  --no-skill   Do not install or update the skill (or IKARITA_NO_SKILL=1)
+  --no-agents  Do not write the block in AGENTS.md (or IKARITA_NO_AGENTS=1)
+  --json       Print the result and the map data as one JSON document
+  -h, --help   Show this help
 
 Exit codes: 0 the map is written or already current, 2 an error.
 
@@ -209,8 +306,9 @@ Compares the committed map with the map that the code gives (D57, D68).
    not track and does not ignore), byte for byte. Each file is in one
    group of `09a`: `different`, `missing`, `extra` or `foreign`, or it is
    the same.
-5. Exit 0 when each map file is the same and no file is in a group. Else
-   exit 1.
+5. The rule of the descriptions (D342), only with a base (below).
+6. Exit 0 when each map file is the same, no file is in a group, and the
+   rule of the descriptions does not fail. Else exit 1.
 
 `check` has no check 1 or 2 of the safety rule and never stops with
 `map-folder-blocked`. When `docs` or `docs/ikarita` is a symbolic link
@@ -220,10 +318,86 @@ file in `foreign`, and exits 1. A file under a symbolic link or in
 another git repository inside `docs/ikarita/` is in `foreign` too.
 
 `check` writes nothing in the working folder and never changes the index.
-It reads no git history, so a CI job with only the last commit can run it
-(D69). In CI, the job of `11c` runs `ikarita check` at each push and each
+The check of the map reads no git history, so a CI job with only the
+last commit can run it (D69). Only the rule of the descriptions reads the
+base commit and the change since it. In CI, the job of `11c` runs `ikarita check` at each push and each
 pull request; exit 1 and exit 2 both make the job red. CI does not repair
 the map (D68).
+
+## The rule of the descriptions
+
+**The base.** The option `--base <commit>`, else the variable
+`IKARITA_BASE` when it is set (also empty). The tool resolves it with
+`git rev-parse -q --verify --end-of-options <base>^{commit}`. The CI job
+file of `11c` gives `HEAD^1` for a pull request (the first parent of the
+merge commit that GitHub checks out: the change of the pull request
+only) and `github.event.before` for a push (D343).
+
+**With no base, the rule does not run and does not fail** (D343). The
+check of the map is the same. The note `descriptions-not-checked` says
+why, on standard error:
+
+| Case | The reason in the note |
+| --- | --- |
+| No option and no variable, outside CI | No note |
+| No option and no variable in CI, or an empty base | `no base commit was given (--base or IKARITA_BASE). The CI job file of ikarita gives it` |
+| A base of only `0` (the push of a new branch) | `the push made a new branch, so no commit comes before it. A pull request checks them` |
+| A commit that this clone does not have (a first commit with `HEAD^1`, a shallow clone, a forced push) | `the commit '<base>' is not in this clone (a first commit, or a clone with too little history: use fetch-depth: 0)` |
+
+The line: `ikarita: the descriptions of the changed parts were not checked: <reason>. The check of the map is not changed.`
+
+**The change** goes from the base commit to the working folder:
+`git diff --name-only -z --no-renames --no-relative --no-ext-diff
+--no-textconv --ignore-submodules <base> --`, and each file that git does
+not track and does not ignore. A renamed file is a new file.
+
+**A part that the change touches** (D342). Only a part that can have a
+description in the code counts: a code part (an App, or a part inside an
+App) that is not a folder, and only when it has no description now
+("No description in the code."). A folder, an outside service, a
+database, a job, a web address and a file of a language that no reader
+reads never count. A part with a description never counts. Then:
+
+| Kind | The change touches it when |
+| --- | --- |
+| Rust crate | the root file of its main target (its `code`) or its `Cargo.toml` changed or is new: the two places of its description |
+| Rust module in its own file | its file changed or is new |
+| Rust module written inside a file (`mod x { … }`) | its file is new, or a hunk of `git diff -U0 <base> -- <file>` changes a line of its span or removes lines inside it (the rule of `13b`): a change of another line of the file does not touch it |
+| Go module | its `go.mod` changed or is new |
+| Go package | one of its Go files (`.go` in its files) changed or is new |
+| JavaScript or TypeScript App | the file of its `code` (its `package.json`, else its Wrangler file, its `index.html` or its entry file) changed or is new |
+| JavaScript or TypeScript file | its file changed or is new |
+| A code kind of a later reader | the file of its `code` changed or is new |
+
+A part that is new because of a change of another file (a `mod x;` line
+added for an `x.rs` that was already there) is not touched; its parent
+file is. So the parts that did not change never count, and a repository
+with many parts with no description can adopt the rule at once.
+
+**The mode.** The option `--descriptions <fail|warn>`, else the variable
+`IKARITA_DESCRIPTIONS` when it is set and not empty, else `fail`. Another
+value is a usage error, exit 2:
+`ikarita: --descriptions must be fail or warn, not 'soft'. Run "ikarita check --help".`
+(with the name of the variable when the value comes from it). In the mode
+`fail`, a touched part with no description makes the exit code 1. In
+the mode `warn`, the lines are the same, and the exit code does not
+change. The CI job file gives `IKARITA_DESCRIPTIONS` from a variable of
+the GitHub repository, so a team makes the rule a warning with no change
+of the file.
+
+**The rule of each kind**, at the end of each line of a part:
+
+| Kind | Rule |
+| --- | --- |
+| Rust crate | `write a //! comment at the top of the file, or a description in its Cargo.toml.` |
+| Rust module in its own file | `write a //! comment at the top of the file.` |
+| Rust module written inside a file | `write //! lines first in the braces of its mod item.` |
+| Go package | `write a comment that starts with "// Package <name>" directly above the package line, in one file of the package (best doc.go).` |
+| Go module | `write the package comment of the Go package in the folder of go.mod (best in doc.go).` |
+| App with a `package.json` | `write a "description" in the package.json, or // lines at the top of its entry file.` |
+| App with no `package.json` | `write // lines at the top of its entry file.` |
+| JavaScript or TypeScript file | `write // lines at the top of the file, with an empty line after them.` |
+| Another code kind | `write the doc comment of its language at the top of the file.` |
 
 ## The text output
 
@@ -232,6 +406,24 @@ The map is current:
 ```text
 The map in docs/ikarita/ is current: 33 files.
 ```
+
+The map is current, and a part that the change touches has no
+description (mode `fail`, exit 1):
+
+```text
+The map in docs/ikarita/ is current: 33 files.
+1 changed part has no description in the code (the change since 3f2a1b0):
+  module refunds (crates/shop-api/src/refunds.rs): write a //! comment at the top of the file.
+Write each description in the code, then commit. The skill ikarita gives the rule of each language.
+To make this a warning, set the variable IKARITA_DESCRIPTIONS to warn (on GitHub: a variable of the repository), or run "ikarita check --descriptions warn".
+```
+
+In the mode `warn`, the last line is
+`This is only a warning (the mode warn): the check does not fail on it.`
+The lines of the rule come after the lines of the map, also when the map
+is not current. `<n> changed parts have` for more than one part; each
+part is on its own line, with two spaces first. The short base is its
+first 7 characters.
 
 The map is not current:
 
@@ -255,7 +447,10 @@ the folder, the output is only two lines, and the exit code is 1:
 `Run "ikarita map" and commit the result.`
 With `--json`, each map file that the code gives is in `files`, in the
 group `missing`; the counts agree with `files`; `version.map` is null
-([The commands: JSON and messages](/spec/10d-commands-output.md)).
+([The commands: JSON and messages](/spec/10d-commands-output.md)). The
+key `descriptions` of the JSON result holds the rule: `checked`, `base`
+(the full hash), `mode`, `reason` and `missing` (each part: `word`,
+`label`, `path`, `line`, `rule`).
 
 When the README is older than the tool, `check` prints the note
 `map-older` of `11c` to standard error (not for a build from source,
@@ -265,23 +460,32 @@ group `different`. The other files are compared as usual.
 ## The help
 
 ```text
-Fail when docs/ikarita/ is not the map of the code.
+Fail when docs/ikarita/ is not the map of the code, or when a changed
+part has no description.
 
-Usage: ikarita check [--json]
+Usage: ikarita check [--base <commit>] [--descriptions <fail|warn>] [--json]
 
 Makes the map of the working folder in memory and compares it with the
-files in docs/ikarita/, byte for byte. Writes nothing. Run it in CI at
-each push and each pull request.
+files in docs/ikarita/, byte for byte. With a base commit, it also fails
+when a part that changed since that commit has no description in the
+code; the parts that did not change do not count. Writes nothing. Run it
+in CI at each push and each pull request: the CI job file of ikarita
+gives the base.
 
 Options:
-  --json      Print the result as one JSON document
-  -h, --help  Show this help
+  --base <commit>        The commit before the change (or IKARITA_BASE)
+  --descriptions <mode>  fail (the default), or warn: a changed part with
+                         no description only warns (or IKARITA_DESCRIPTIONS)
+  --json                 Print the result as one JSON document
+  -h, --help             Show this help
 
-Exit codes: 0 the map is current, 1 the map is not current, 2 the check
-could not run.
+Exit codes: 0 the map is current and each changed part has a description,
+1 the map is not current or a changed part has no description, 2 the
+check could not run.
 
 Examples:
   ikarita check
+  ikarita check --base origin/main
   ikarita check --json
 ```
 
@@ -297,6 +501,9 @@ Examples:
 | D70 | ikarita map (steps 3, 8); ikarita check (step 1) |
 | D121 | ikarita map (steps 3, 8); ikarita check (step 1) |
 | D122 | ikarita map (step 9) |
+| D340 | ikarita map (step 11); The block of AGENTS.md |
+| D341 | ikarita map (step 12); The descriptions of the changed parts |
+| D342, D343 | ikarita check (steps 5, 6); The rule of the descriptions |
 
 # Related
 

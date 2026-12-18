@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the CI job, the versions and the tests"
 description: "Specifies the CI job file for GitHub Actions, the versions of a map and the rule that a map never goes back to an older tool, a release build and a build from source, the local files of the tool in a clone, and the tests of freshness."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T01:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:13:27+09:00" }
 ---
 
 This file specifies the CI job file that the first map writes (D68, D70),
@@ -19,7 +19,7 @@ The path is `.github/workflows/ikarita.yml` (D70, D68). The exact content
 for a repository with no Go module, written by ikarita 0.1.0:
 
 ```yaml
-# Written by ikarita. ikarita changes only the line IKARITA_VERSION. It checks that docs/ikarita/ is the map of the code.
+# Written by ikarita. When you did not change this file, ikarita writes it again at a new version; else it changes only the line IKARITA_VERSION. It checks that docs/ikarita/ is the map of the code and that each changed part has a description.
 name: ikarita
 on:
   push:
@@ -38,6 +38,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 0 }}
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache
         with:
@@ -46,12 +47,15 @@ jobs:
       - name: Install ikarita
         if: steps.cache.outputs.cache-hit != 'true'
         run: cargo install ikarita --locked --version "$IKARITA_VERSION"
-      - name: Check the map
+      - name: Check the map and the descriptions
+        env:
+          IKARITA_BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+          IKARITA_DESCRIPTIONS: ${{ vars.IKARITA_DESCRIPTIONS }}
         run: ikarita check
 ```
 
 When the repository has a Go module, the tool puts this step directly
-before "Check the map". `<go.mod>` is the path from the root of the
+before "Check the map and the descriptions". `<go.mod>` is the path from the root of the
 `go.mod` whose `go` line has the highest version, the first in byte order
 of the path for equal versions:
 
@@ -78,9 +82,25 @@ The reasons:
   tag can move to different code; a hash cannot. The hashes are constants
   of each release of ikarita, and a tool such as Dependabot can update
   them.
-- **A checkout of the last commit only** (the default depth 1) is
-  sufficient, because the map depends only on the code of the commit
-  (D69). `persist-credentials: false` keeps the token out of the clone.
+- **The checkout has the base of the change** (D343). The map depends
+  only on the code of the commit (D69), but the rule of the descriptions
+  (D342) needs the commit before the change. For a pull request, GitHub
+  checks out a merge commit of the pull request into its base branch:
+  `fetch-depth: 2` gives its first parent, `HEAD^1`, so the change is
+  exactly the change of the pull request. For a push, the base is
+  `github.event.before`, which can be many commits back: `fetch-depth: 0`
+  gives the whole history. The expression is `pull_request && 2 || 0`,
+  not `push && 0 || 2`: in an expression of GitHub, `0` is false, so the
+  second form always gives `2`. A push that makes a new branch has a
+  `before` of only `0`, and another event has none: then `check` prints
+  why it did not check the descriptions, and does not fail on them
+  (`10b`). `persist-credentials: false` keeps the token out of the clone;
+  the job fetches nothing after the checkout.
+- **The mode comes from a variable of the repository**
+  (`vars.IKARITA_DESCRIPTIONS`, empty when it is not set). A team that
+  wants a warning in place of a failure sets the variable to `warn` in
+  the settings of the repository on GitHub, and the file stays the file
+  of the tool, which the next version can write again.
 - **`cargo install --locked` from crates.io**, not a downloaded binary (D155). A
   version on crates.io never changes, and cargo checks the hash of each
   crate. A pinned SHA-256 of a release binary is not possible: the tool
@@ -100,9 +120,21 @@ The reasons:
 
 When the tool writes the file again: only when the file exists, is a
 regular file with no symbolic link on its path, and its first line is
-the first line above. Then it changes only the value of the line
-`IKARITA_VERSION` (versions, below); when that write fails, `map` stops
-with `write-failed`, exit 2, after it wrote the map. The tool writes the file only at
+the first line above or the first line of the older text (below), and
+only at a raise of the version (versions, below). Then, when the file is
+exactly the older text for its own version and its own `go.mod`, the
+tool writes the text above for its version and that `go.mod` (D343).
+Else it changes only the value of the line `IKARITA_VERSION`, and keeps
+each edit of the person. When that write fails, `map` stops with
+`write-failed`, exit 2, after it wrote the map.
+
+**The older text** is the text that 0.1.0-alpha.2 to 0.1.0-alpha.8
+wrote: the text above with the first line
+`# Written by ikarita. ikarita changes only the line IKARITA_VERSION. It checks that docs/ikarita/ is the map of the code.`,
+no line `fetch-depth`, and the last step `- name: Check the map` with only
+`run: ikarita check`. So a repository of an older version gets the
+base of the change at its first raise to this version, by `map` or by
+the hook, and its CI checks the descriptions from then on. The tool writes the file only at
 the setup, so after a person deleted it the tool never writes it again.
 A build from source writes no file; the first release build that adopts
 its map does the setup of the file then (builds, below).
@@ -133,12 +165,15 @@ file for other hosts is after v0 (D107).
 | `hook` | The failure line of `tool-older` (`11a`); the commit passes | Makes the map | As `map` (the file of the working folder), and also changes the same line in the CI job file of the index of the commit (below), so that the commit and its CI job agree |
 | `check` | Exit 2; `tool-older` | Compares the pages | Exit 1; `map-older` |
 
-**The CI job file in the index (the hook).** `.github/workflows/ikarita.yml`
-is the only path outside `docs/ikarita/` that the hook changes in an
-index, and the hook never stages an unstaged edit of the person: it never
-runs `git add` on that file. It reads the blob of the file in the index
-(`git ls-files -s`, then `git cat-file blob`), changes only the line
-`IKARITA_VERSION` (when the first line is the first line of the tool),
+**The CI job file in the index (the hook).** `.github/workflows/ikarita.yml`,
+`AGENTS.md` and `CLAUDE.md` (D340, `11a`) are the only paths outside
+`docs/ikarita/` that the hook changes in an index, and the hook never
+stages an unstaged edit of the person: it never runs `git add` on these
+files. It reads the blob of the CI job file in the index
+(`git ls-files -s`, then `git cat-file blob`), makes the change of the
+raise above (the text of the tool for an older text that nobody
+changed, else only the line `IKARITA_VERSION`; only when the first line
+is a first line of the tool),
 writes the new blob (`git hash-object -w --no-filters`) and puts it in
 the index with the same mode (`git update-index --cacheinfo`). An index
 with no regular file at that path (no file, a link, a conflict) does not
@@ -344,6 +379,13 @@ repositories that the tests make in a temporary folder:
 - The first `map` with `CI=true`: the map and the CI job file are
   written, no hook and no merge setting, and the one line
   `hooks-skipped-ci` (`11b`).
+- The CI job file of an older version (D343): at a raise by `map` and
+  by the hook (a commit and a commit of paths), an older file that nobody
+  changed becomes the text above; a changed older file only gets the
+  line of the version (`tests/freshness/job_upgrade.rs`). The text of
+  the file for each event is the text above, byte for byte; the base
+  that it gives is tested in `10b` (`check --base`, the variable
+  `IKARITA_BASE`, a zero base, a base that the clone does not have).
 - The `go` version of the CI job file: `1.22` against `1.22.1`, `1.23rc1`
   against `1.23`, a `go.mod` with no `go` line, and a path with a space.
 - `ikarita hook <event> --json` gives one JSON document and exits 0, also
@@ -354,7 +396,7 @@ repositories that the tests make in a temporary folder:
 | Decision | Where in this file |
 | --- | --- |
 | D68 | The CI job file |
-| D69 | The CI job file (depth 1); The local files |
+| D69 | The CI job file (the map needs no history); The local files |
 | D70 | The CI job file |
 | D107 | The CI job file (other hosts) |
 | D113 | The versions |
@@ -363,6 +405,8 @@ repositories that the tests make in a temporary folder:
 | D155 | The CI job file |
 | D157 | The versions (SemVer 2.0 and its order) |
 | D161 | The builds |
+| D340 | The CI job file in the index (the hook) |
+| D342, D343 | The CI job file (the base, the mode, the older text) |
 
 # Related
 
