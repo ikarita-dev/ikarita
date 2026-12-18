@@ -241,13 +241,6 @@
       "place": null
     },
     {
-      "text": "binding names that are not a string literal",
-      "place": {
-        "path": "src/lib.rs",
-        "line": 30
-      }
-    },
-    {
       "text": "calls over the network with no fixed address or path in the code",
       "place": null
     },

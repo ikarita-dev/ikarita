@@ -68,6 +68,8 @@ pub(crate) struct Pos {
 /// relation.
 pub(crate) struct AliasTable {
     resolved: HashMap<String, Option<Pos>>,
+    /// The path of each alias, for a string constant (D363).
+    paths: HashMap<String, CodePath>,
 }
 
 impl Lookup<'_> {
@@ -177,7 +179,11 @@ impl Lookup<'_> {
                 resolved.insert(name.to_owned(), result);
             }
         }
-        AliasTable { resolved }
+        let paths = paths
+            .into_iter()
+            .map(|(alias, path)| (alias.to_owned(), path.clone()))
+            .collect();
+        AliasTable { resolved, paths }
     }
 
     /// Step 1 of the resolution with no alias, then the walk.
@@ -280,5 +286,6 @@ fn is_keyword(name: &str) -> bool {
     matches!(name, "crate" | "self" | "super")
 }
 
+mod constant;
 #[cfg(test)]
 mod tests;

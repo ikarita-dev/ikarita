@@ -1,0 +1,292 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 820,
+      "height": 628,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 250.4,
+        "height": 28,
+        "text": "rust-binding-constants · 5 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-binding-constants",
+          "x": 312.2,
+          "y": 30,
+          "width": 195.6,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 169.2 95 169.2 126L169.2 142L169.2 148",
+      "boxes": [
+        {
+          "part": "crate:files-worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "d1:files",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "kv:CACHE",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "queue:file-jobs",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "r2:files",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:files-worker",
+          "to": "d1:files",
+          "removed": false,
+          "path": "M351.9 298C351.9 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:files-worker",
+          "to": "kv:CACHE",
+          "removed": false,
+          "path": "M429.4 298C429.4 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:files-worker",
+          "to": "queue:file-jobs",
+          "removed": false,
+          "path": "M468.1 298C468.1 321.5 648 321.5 648 345",
+          "arrow": {
+            "x": 648,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:files-worker",
+          "to": "r2:files",
+          "removed": false,
+          "path": "M390.6 298C390.6 321 291 321 291 344L291 456C291 475.5 410 475.5 410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "crate:files-worker",
+      "width": 820,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "crate files-worker · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-binding-constants",
+          "x": 227.4,
+          "y": 30,
+          "width": 195.6,
+          "height": 34
+        },
+        {
+          "name": "crate:files-worker",
+          "text": "files-worker",
+          "x": 457,
+          "y": 30,
+          "width": 135.6,
+          "height": 34
+        }
+      ],
+      "contains": "M524.8 64C524.8 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "boxes": [
+        {
+          "part": "module:files-worker::bad",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:files-worker::cache",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:files-worker::files",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "module:files-worker::config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "kv:CACHE",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 221,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "r2:files",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 427,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:files-worker::cache",
+          "to": "kv:CACHE",
+          "removed": false,
+          "path": "M371.2 298C371.2 321 291 321 291 344L291 456L291 468L291 484C291 511.5 307 511.5 307 539",
+          "arrow": {
+            "x": 307,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:files-worker::cache",
+          "to": "module:files-worker::config",
+          "removed": false,
+          "path": "M448.8 298C448.8 321.5 371.2 321.5 371.2 345",
+          "arrow": {
+            "x": 371.2,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:files-worker::files",
+          "to": "module:files-worker::config",
+          "removed": false,
+          "path": "M609.2 298C609.2 321.5 448.8 321.5 448.8 345",
+          "arrow": {
+            "x": 448.8,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:files-worker::files",
+          "to": "r2:files",
+          "removed": false,
+          "path": "M686.8 298C686.8 321 592.5 321 592.5 344L592.5 456L592.5 468L592.5 484C592.5 511.5 513 511.5 513 539",
+          "arrow": {
+            "x": 513,
+            "y": 546,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

@@ -1,0 +1,519 @@
+{
+  "format": 4,
+  "parts": [
+    {
+      "name": "crate:files-worker",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "files-worker",
+      "parent": null,
+      "outputs": [
+        "worker"
+      ],
+      "description": {
+        "summary": "The Worker that keeps the files.",
+        "docComment": {
+          "text": "The Worker that keeps the files.",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [
+        "worker"
+      ],
+      "entryPoints": [
+        {
+          "interface": "worker",
+          "label": "fetch",
+          "pattern": "worker-event",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 19
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "src/lib.rs",
+        "wrangler.toml"
+      ]
+    },
+    {
+      "name": "d1:files",
+      "kind": "d1",
+      "role": "data",
+      "form": "plain",
+      "word": "D1 database",
+      "label": "files",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "DB"
+        },
+        {
+          "name": "database-name",
+          "value": "files"
+        },
+        {
+          "name": "worker",
+          "value": "files-worker"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "kv:CACHE",
+      "kind": "kv",
+      "role": "data",
+      "form": "plain",
+      "word": "KV namespace",
+      "label": "CACHE",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "CACHE"
+        },
+        {
+          "name": "worker",
+          "value": "files-worker"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 15
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "module:files-worker::bad",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "bad",
+      "parent": "crate:files-worker",
+      "outputs": [],
+      "description": {
+        "summary": "Names of bindings that the map cannot know.",
+        "docComment": {
+          "text": "Names of bindings that the map cannot know.",
+          "place": {
+            "path": "src/bad.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/bad.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/bad.rs"
+      ]
+    },
+    {
+      "name": "module:files-worker::cache",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "cache",
+      "parent": "crate:files-worker",
+      "outputs": [],
+      "description": {
+        "summary": "Keeps the answers for a short time.",
+        "docComment": {
+          "text": "Keeps the answers for a short time.",
+          "place": {
+            "path": "src/cache.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/cache.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/cache.rs"
+      ]
+    },
+    {
+      "name": "module:files-worker::config",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "config",
+      "parent": "crate:files-worker",
+      "outputs": [],
+      "description": {
+        "summary": "The names of the bindings.",
+        "docComment": {
+          "text": "The names of the bindings.",
+          "place": {
+            "path": "src/config.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/config.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/config.rs"
+      ]
+    },
+    {
+      "name": "module:files-worker::files",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "files",
+      "parent": "crate:files-worker",
+      "outputs": [],
+      "description": {
+        "summary": "Reads and writes the files.",
+        "docComment": {
+          "text": "Reads and writes the files.",
+          "place": {
+            "path": "src/files.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/files.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/files.rs"
+      ]
+    },
+    {
+      "name": "queue:file-jobs",
+      "kind": "queue",
+      "role": "data",
+      "form": "plain",
+      "word": "queue",
+      "label": "file-jobs",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "JOBS"
+        },
+        {
+          "name": "queue-name",
+          "value": "file-jobs"
+        },
+        {
+          "name": "producer",
+          "value": "files-worker"
+        },
+        {
+          "name": "worker",
+          "value": "files-worker"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 19
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "r2:files",
+      "kind": "r2",
+      "role": "data",
+      "form": "plain",
+      "word": "R2 bucket",
+      "label": "files",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "binding",
+          "value": "FILES"
+        },
+        {
+          "name": "bucket-name",
+          "value": "files"
+        },
+        {
+          "name": "worker",
+          "value": "files-worker"
+        },
+        {
+          "name": "wrangler-file",
+          "value": "wrangler.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "wrangler.toml",
+        "line": 11
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:files-worker",
+      "to": "d1:files",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 21
+          },
+          "name": "DB"
+        }
+      ]
+    },
+    {
+      "from": "crate:files-worker",
+      "to": "queue:file-jobs",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 22
+          },
+          "name": "JOBS"
+        }
+      ]
+    },
+    {
+      "from": "module:files-worker::cache",
+      "to": "kv:CACHE",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "src/cache.rs",
+            "line": 7
+          },
+          "name": "CACHE"
+        }
+      ]
+    },
+    {
+      "from": "module:files-worker::cache",
+      "to": "module:files-worker::config",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/cache.rs",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:files-worker::files",
+      "to": "module:files-worker::config",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/files.rs",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:files-worker::files",
+      "to": "r2:files",
+      "exact": true,
+      "found": [
+        {
+          "fact": "binding",
+          "place": {
+            "path": "src/files.rs",
+            "line": 9
+          },
+          "name": "FILES"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "binding names that are not a string literal or a string constant",
+      "place": {
+        "path": "src/bad.rs",
+        "line": 12
+      }
+    },
+    {
+      "text": "binding names that are not a string literal or a string constant",
+      "place": {
+        "path": "src/bad.rs",
+        "line": 13
+      }
+    },
+    {
+      "text": "binding names that are not a string literal or a string constant",
+      "place": {
+        "path": "src/bad.rs",
+        "line": 15
+      }
+    },
+    {
+      "text": "binding names that are not a string literal or a string constant",
+      "place": {
+        "path": "src/bad.rs",
+        "line": 16
+      }
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "routes of worker::Router",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

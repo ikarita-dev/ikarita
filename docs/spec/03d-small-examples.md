@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the smaller example repositories"
 description: "Lists the smaller example repositories of ikarita v0: one for each case of a reader, of a pattern and of the places, each with what it proves."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T13:04:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:39:13+09:00" }
 ---
 
 This file lists the smaller example repositories of v0, each with what it
@@ -53,7 +53,8 @@ pattern of v0 has one (D106).
 | Example | What it proves |
 | --- | --- |
 | `rust-pattern-axum-route` | The pattern `axum-route`: routes, several methods, `.nest` with a literal router and with a function, a path that is not a string literal. |
-| `rust-pattern-worker-event` | The pattern `worker-event`: `#[event]` handlers, `worker::Router` routes, binding names as string literals and not. |
+| `rust-pattern-worker-event` | The pattern `worker-event`: `#[event]` handlers, `worker::Router` routes, binding names as string literals and in a string constant. |
+| `rust-binding-constants` | Binding names in string constants (D363): a `const` and a `static` of the module, `&CONST`, a `use` alias, `super::`; the entry for two `cfg` texts, `concat!`, a local `let` and a re-export. |
 | `rust-pattern-rmcp-tool` | The pattern `rmcp-tool`: `#[tool]` with and with no `name`. |
 | `rust-pattern-clap-command` | The pattern `clap-command`: a root with no subcommands, nested subcommands, `name`, `rename_all`, `flatten`, `skip`, an optional subcommand, an enum in a different file. |
 | `rust-pattern-tauri-command` | The pattern `tauri-command`: `#[tauri::command]`, and `#[command]` after `use tauri::command`. |

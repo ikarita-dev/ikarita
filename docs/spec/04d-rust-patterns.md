@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: entry-point patterns"
 description: "The six entry-point patterns of the Rust reader of ikarita v0 (Axum, Worker, rmcp, clap, Tauri, Askama) and the entries of what the Rust reader did not look for."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:17:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:39:21+09:00" }
 ---
 
 This file is the fourth of four files on the Rust reader. It specifies the
@@ -288,7 +288,7 @@ case" is given one time for each place.
 | each case | `Cargo packages that cargo names at another path` | the `Cargo.toml` |
 | each case | `copies of published crates` | the `Cargo.toml` of the copy |
 | each case | `Cargo targets whose root file is not in the tree` | the `Cargo.toml` |
-| each case | `binding names that are not a string literal` | the call |
+| each case | `binding names that are not a string literal or a string constant` | the call |
 | each case | `Axum routes or prefixes that are not a string literal` | the call |
 | each case | `Axum routes with a method router that the map cannot read` | the call |
 | each case | `clap subcommands that the map does not find` | the field |

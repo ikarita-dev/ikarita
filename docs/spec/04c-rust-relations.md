@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the Rust reader: relations"
 description: "How the Rust reader of ikarita v0 makes the relations: Cargo dependencies, use lines and paths in Rust code with the resolution of a path by its text, binding names, and the budget of paths of one file."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-15T23:04:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:39:09+09:00" }
 ---
 
 This file is the third of four files on the Rust reader. It specifies the
@@ -203,7 +203,8 @@ A hostile file can hold a very large number of different paths, and each
 one is a fact that the reader keeps for the run (issue 02, D163). So the
 reader keeps at most **10 000 code facts of one file**, over all its
 scopes: each different path (above), each different `use` path with its
-alias, and each binding call. A copy of a fact that the scope already
+alias, each binding call, and each string constant (`const N: &str` or
+`static N: &str` with a string literal, D363). A copy of a fact that the scope already
 has takes nothing. The code of a test module is not collected and takes
 nothing ([the modules](/spec/04b-rust-modules.md)).
 
@@ -245,10 +246,27 @@ code as the paths (above); a file with a syntax error gives no binding.
    literal. The core joins the name with the
    binding of a data store that the Wrangler reader gives (D78); see
    [the core](/spec/07a-core-map.md).
-3. If the argument is not a string literal (a constant, a variable, a
-   `format!`), give no fact and add the entry `binding names that are not
-   a string literal`, with the place of the call (the line of the name of
-   the method).
+3. If the argument, after one `&` is removed, is a path P, P can name a
+   **string constant** (D363). Resolve P by the rules above (alias table,
+   `self`, `super`, `crate`, a crate name, edition 2015). The names before
+   the last name N must name a module X, and the walk must not stop
+   early. For a path of one name, X is the module M of the call, or, when
+   N is an alias of a `use` path, the module that the names before the
+   last name of that path name (`use crate::config::FILES;` gives X =
+   `config` and N = `FILES`). X can be in another crate of the repository
+   (by a crate name). A re-export is not followed (D132).
+   X must have `const N: &str = "<text>";` or `static N: &str =
+   "<text>";` (any lifetime; a normal or raw string literal) in its code:
+   also inside function bodies, not inside a `mod` in a body, never in a
+   test item. When all such items of N in X have **one** text, the fact
+   is the fact of rule 2 with that text, and the `place` is the line of
+   the first token of the argument.
+3a. Else (not a literal and not such a constant: two texts for N in two
+   `cfg` versions, `concat!`, a `String`, a local `let`, a field, a call,
+   an associated constant such as `Self::DB`, the name of a re-export),
+   give no fact and add the entry `binding names that are not a string
+   literal or a string constant`, with the place of the call (the line of
+   the name of the method).
 4. Several calls in one file with the same `from`, the same kind and the
    same name give one `UsesFact`, with the lowest line.
 
