@@ -4,7 +4,7 @@ title: "ikarita spec 25b — component files: the words Vue app and Svelte app, 
 description: "What 0.1.0-alpha.12 adds after the component files of 25a: the words Vue app and Svelte app, the pages of Nuxt 2, 3 and 4 with their route paths, what stays out, the data and the committed map, the example repositories, the tests, the order of work, size and speed, the open questions with the answers of the lead, and the proposed decision rows D376 to D387. The second of two files on 0.1.0-alpha.12."
 tags: [ikarita, spec, alpha-12]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:59:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T07:17:16+09:00" }
 ---
 
 This file is the second of two files on `0.1.0-alpha.12`.
@@ -290,7 +290,7 @@ The build of 2026-12-19 follows this file, with the departures of D397
 (the fields `above`, `from` and `form` of the preview) and D398 (the
 other points). Measures: 1 000 component files of about 4.7 KB give
 their map in 0.33 s with the release build; the template view has
-16 964 bytes.
+17 013 bytes (16 141 before).
 
 # Decisions covered
 
