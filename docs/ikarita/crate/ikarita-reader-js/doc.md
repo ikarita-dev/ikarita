@@ -18,8 +18,9 @@ x-ikarita-format: "1"
 > comment that is not for a tool or a licence, when an empty line, an
 > import or nothing comes after it, or when it has a tag of a file. With
 > no such comment, the first comment right after the last import, when
-> an empty line comes after it, it has a tag of a file, or it has two
-> lines of text (D356). An `export … from` line counts as an import.
+> an empty line or nothing comes after it, or it has a tag of a file
+> (D356, D396). An `export … from` line counts as an import. A section
+> divider is never the file comment (D396).
 
 ## Entry points and pages
 
@@ -27,7 +28,7 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/doc.rs:11`](../../../../crates/reader-js/src/doc.rs#L11)
+- [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/doc.rs:12`](../../../../crates/reader-js/src/doc.rs#L12)
 
 Indirect: 7 more parts, through the parts above.
 

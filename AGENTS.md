@@ -56,5 +56,6 @@ Before you change code:
 3. Never edit `docs/ikarita/` by hand.
 
 Each commit prints the changed parts with no description, and
-`ikarita check` in CI fails on them. ikarita writes this block and keeps it current: do not edit it.
+`ikarita check` in CI fails on them. ikarita writes this block and keeps it
+current: do not edit it.
 <!-- ikarita:end -->
