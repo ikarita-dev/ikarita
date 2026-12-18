@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/setup/ci_job.rs:11`](../../../../../src/setup/ci_job.rs#L11)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup/ci_job.rs:11`](../../../../../src/setup/ci_job.rs#L11)
 - [crate `ikarita-reader-go`](../../ikarita-reader-go.md) · approximate · `use` line · [`src/setup/ci_job.rs:12`](../../../../../src/setup/ci_job.rs#L12)
 - [module `ikarita::setup::safe_write`](safe_write.md) · approximate · `use` line · [`src/setup/ci_job.rs:14`](../../../../../src/setup/ci_job.rs#L14)
 
@@ -54,3 +54,23 @@ flowchart TB
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
+
+## Inside
+
+This part has 1 part inside, 1 related part outside and 1 relation.
+
+```mermaid
+flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
+  subgraph crate__ikarita__setup__ci_Ujob ["module ci_job"]
+    crate__ikarita__setup__ci_Ujob__older["module older"]
+  end
+  crate__ikarita__setup__ci_Ujob__older -.-> crate__ikarita_model
+  classDef outside stroke-dasharray:4 3
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita::setup::ci_job::older`](ci_job/older.md) · The older text of the CI job file (D343): the text that each version of the tool from 0.1.0-alpha.2 to 0.1.0-alpha.8 wrote. · uses 1, used by 0

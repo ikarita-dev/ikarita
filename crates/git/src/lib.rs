@@ -12,6 +12,8 @@
 #![forbid(unsafe_code)]
 
 mod blob;
+mod changes;
+mod environment;
 mod export;
 mod gitlinks;
 mod history;
@@ -24,37 +26,26 @@ mod version;
 
 use std::ffi::{OsStr, OsString};
 use std::fmt;
-use std::os::unix::ffi::{OsStrExt, OsStringExt};
+use std::os::unix::ffi::OsStringExt;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use ikarita_exec::{Call, CallError, Finished, find_program};
 
 pub use blob::IndexBlob;
+pub use changes::Side;
 pub use export::{Export, Source};
 pub use history::{Lines, StatusEntry};
 pub use replace::{ReplaceError, Replaced};
 pub use temp::{TempFolder, remove_temporary_folders};
 pub use version::{GitVersion, OLDEST};
 
+#[cfg(test)]
+use environment::PATH_VARIABLES;
+use environment::absolute_value;
+
 /// The time limit of each git call (10a).
 pub const LIMIT: Duration = Duration::from_secs(60);
-
-/// The variables of git that hold a path that git reads from the current
-/// folder of the process that set it. Each call runs in another folder
-/// (`-C`), so the tool makes them absolute first. Git reads a relative
-/// `GIT_INDEX_FILE` (the form `.git/index` that git gives to a hook) and
-/// `GIT_ALTERNATE_OBJECT_DIRECTORIES` from the top of the working folder,
-/// where each call that reads them runs: they stay as they are. The rule,
-/// tested with the real git for each variable: the tool sees the same
-/// files as `git ls-files` that the person runs in the same folder with
-/// the same environment.
-const PATH_VARIABLES: [&str; 4] = [
-    "GIT_DIR",
-    "GIT_WORK_TREE",
-    "GIT_OBJECT_DIRECTORY",
-    "GIT_COMMON_DIR",
-];
 
 /// Why a git call gave no result.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -295,20 +286,6 @@ impl Git {
             },
             details: Vec::new(),
         })
-    }
-}
-
-/// The value of a variable, with a relative path of a variable of git made
-/// absolute from the current folder.
-fn absolute_value(key: &OsStr, value: &OsStr, current: &Path) -> OsString {
-    let bytes = value.as_bytes();
-    if PATH_VARIABLES.iter().any(|name| key == *name)
-        && !bytes.is_empty()
-        && !bytes.starts_with(b"/")
-    {
-        current.join(value).into_os_string()
-    } else {
-        value.to_owned()
     }
 }
 

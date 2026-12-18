@@ -40,3 +40,13 @@ function showError(message) {
   box.setAttribute('role', 'alert');
   document.getElementById('stage').appendChild(box);
 }
+
+// The start of a page with its data block: the map, or the page of an
+// error. Each page but a shared link has one: the local page, the page of
+// `open --out` and the live map of the site, which uses the view of the
+// service (16a).
+function startData() {
+  const data = readData();
+  if (data === null) showError('The data in this page cannot be read. Run "{{NAME}} open" again.');
+  else startMap(data);
+}

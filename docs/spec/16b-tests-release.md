@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T09:30:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:17:10+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -268,11 +268,15 @@ How it is built (step 17):
   `open` with no `--out`. The pages are never committed; the folder is
   removed at the end.
 - The project `page-file` runs the tests that need no browser (the size of
-  the page, the privacy tests 1, 2 and 4 of `14a`) one time; the projects
+  the page: its data and HTML, and the style and the script of the page
+  of `open --out` and of the local page, D336, D338; the privacy tests 1,
+  2 and 4 of `14a`) one time; the projects
   `chromium`, `firefox` and `webkit` run the others. A test fails on each
   error of the script, each message of the console, each request and each
   violation of the content policy of its page. No test retries.
-- The speed runs in each job `browser`, only in Chromium.
+- The speed runs in each job `browser`, only in Chromium: each run of the
+  first picture is a new page load, and a second test runs it with the
+  CPU 4 times slower (D339).
 - The tests of the lock (`specs/lock.spec.js`, step 18) open the test
   page of the lock of the view crate from its folder, with the test
   vector of `ikarita-share`; the global setup also locks the snapshot of
@@ -338,7 +342,7 @@ jobs:
 | `lint` | Linux x86-64 | `cargo fmt --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo xtask lines`; `cargo xtask name`; `cargo xtask readme`; `cargo xtask mark`; `cargo deny --workspace check`; `cargo package --workspace --exclude ikarita-share-service --exclude xtask --locked --target-dir target/package-check` (each published package builds from its published form, so each `include_str!` path is inside its package; cargo takes the packaged crates for registry crates of the same version, so after a crate changes it reuses their old build in the target folder and their old unpacked source in `$CARGO_HOME/registry/src/`, in a folder named after the path of the target folder; the CI job uses `target/package-check`, because a fresh runner has neither; `cargo xtask ci` removes `target/package-check` before the step and uses a new subfolder `target/package-check/<unix-nanos>` at each run, so that cargo never reuses an old unpacked source, and it does not touch the cargo cache of the person) |
 | `test` | Linux x86-64, Linux arm64, macOS arm64, macOS x86-64 | `cargo test --locked`, with the Rust of `rust-toolchain.toml`, the Go of `.go-version` and the git of the runner; on Linux x86-64 also `pipx install pre-commit==4.7.0` and `pipx install lefthook==2.3.3` before the tests (the tests of the real hook managers, D200) |
 | `git-2.31` | Linux x86-64 | builds git 2.31.8 from source (kept in the cache of the job), puts it first on the `PATH`, and runs the tests of the commands, freshness and history, and the tests of `ikarita-git` (`-p ikarita-git`) |
-| `map` | Linux x86-64 | `cargo build --locked --package ikarita`, then `target/debug/ikarita check`: the committed map of the repository of ikarita is the map of its code, checked with the tool of the same commit (D151) |
+| `map` | Linux x86-64 | `cargo build --locked --package ikarita`, then `target/debug/ikarita check` with `IKARITA_BASE` as in the CI job file of `11c` (`HEAD^1` for a pull request, `github.event.before` for a push; the checkout has `fetch-depth: 2` for a pull request and `0` for a push): the committed map of the repository of ikarita is the map of its code, checked with the tool of the same commit (D151), and each part that the change touches has a description (D342, D343) |
 | `msrv` | Linux x86-64 | `cargo +1.89 build --locked --package ikarita` |
 | `service` | Linux x86-64 | the Rust of `rust-toolchain.toml` and the Node.js of `.node-version`; `cargo install worker-build --version 0.9.0 --locked`; `npm ci` in `share-service/`; `cargo test --locked -p ikarita-share-service` (the unit tests, natively); builds the Worker with `worker-build --release`; `cargo test --locked --test share` |
 | `browser` | Linux x86-64 (`ubuntu-24.04`, the `ubuntu-latest` of now, pinned as the other jobs) | the Rust of `rust-toolchain.toml`, the Go of `.go-version` and the Node.js of `.node-version`; `cargo build --release --locked`; `cargo install worker-build --version 0.9.0 --locked` and `npm ci` in `share-service/` (the shared page, `14e`); `npm ci` and `npx playwright install --with-deps chromium firefox webkit` in a step of its own; `npm test` in `tests/browser/` |
@@ -634,6 +638,7 @@ the permissions that it needs (`permissions: {}` at the top):
 | D192 | The page (the tests of the button `Share`) |
 | D201 | The release (the version of the site: the address of the style and the script) |
 | D248 | The release (the release profile) |
+| D342, D343 | The CI of the repository of ikarita (the job `map`) |
 
 # Related
 

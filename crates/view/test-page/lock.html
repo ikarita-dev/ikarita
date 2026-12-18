@@ -1,14 +1,16 @@
 <!doctype html>
 <!-- The test page of the lock (14d, "Tests", 2, 3 and 8). It exists only
 in the tests: no page of the tool or of the service holds it, and the
-package of the view crate leaves it out. It loads the unlock file and the
-file of the button Share of the view itself, calls the unlock function
-with locked bytes and a key, stops after the decompression, and reports
-the plain text; and it calls the lock of the button Share. -->
+package of the view crate leaves it out. It loads the lock file, the
+unlock file and the file of the button Share of the view itself, calls the
+unlock function with locked bytes and a key, stops after the
+decompression, and reports the plain text; and it calls the lock of the
+button Share. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>The test page of the lock</title>
+<script src="../files/js/lock.js"></script>
 <script src="../files/js/unlock.js"></script>
 <script src="../files/js/sendshare.js"></script>
 <script>

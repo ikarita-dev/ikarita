@@ -39,7 +39,7 @@ Indirect: 2 more parts, through the parts above.
 
 - [module `ikarita::history::map_cache`](map_cache.md) · approximate · `use` line · [`src/history/map_cache.rs:14`](../../../../../src/history/map_cache.rs#L14)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

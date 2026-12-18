@@ -14,7 +14,7 @@
 //! `open` reads the history only through this module; `map`, `check` and
 //! the hook never read it (D69).
 
-mod ages;
+pub(crate) mod ages;
 mod links;
 pub mod looks;
 mod map_cache;

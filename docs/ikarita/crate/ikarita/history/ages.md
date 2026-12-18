@@ -34,7 +34,7 @@ Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita::descriptions`](../descriptions.md) · approximate · 1 relation of a part inside · [`src/descriptions.rs:20`](../../../../../src/descriptions.rs#L20)
 
 ## Neighbours
 
@@ -42,10 +42,12 @@ None.
 flowchart TB
   crate__ikarita_git("crate ikarita-git · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__descriptions["module descriptions"]:::outside
   crate__ikarita__history__ages["module ages"]:::this
   crate__ikarita__history__map_Ucache["module map_cache"]
   crate__ikarita__history__time["module time"]
   crate__ikarita__messages["module messages"]:::outside
+  crate__ikarita__descriptions -.-> crate__ikarita__history__ages
   crate__ikarita__history__ages -.-> crate__ikarita_git
   crate__ikarita__history__ages -.-> crate__ikarita_model
   crate__ikarita__history__ages -.-> crate__ikarita__history__map_Ucache
@@ -57,12 +59,13 @@ flowchart TB
 
 ## Inside
 
-This part has 4 parts inside, 3 related parts outside and 8 relations.
+This part has 4 parts inside, 4 related parts outside and 9 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_git("crate ikarita-git · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__descriptions["module descriptions"]:::outside
   crate__ikarita__history__map_Ucache["module map_cache"]:::outside
   subgraph crate__ikarita__history__ages ["module ages"]
     crate__ikarita__history__ages__cache["module cache"]
@@ -70,6 +73,7 @@ flowchart TB
     crate__ikarita__history__ages__hunks["module hunks"]
     crate__ikarita__history__ages__prepare["module prepare"]
   end
+  crate__ikarita__descriptions -.-> crate__ikarita__history__ages__hunks
   crate__ikarita__history__ages__cache -.-> crate__ikarita__history__ages__calls
   crate__ikarita__history__ages__cache -.-> crate__ikarita__history__ages__prepare
   crate__ikarita__history__ages__cache -.-> crate__ikarita__history__map_Ucache
@@ -93,5 +97,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `ikarita::history::ages::hunks`](ages/hunks.md) · The hunks of `git diff -U0` and the lines of a range at `HEAD` (13b, "Changes that are not committed", step 4). · uses 0, used by 1
+- [module `ikarita::history::ages::hunks`](ages/hunks.md) · The hunks of `git diff -U0` and the lines of a range at `HEAD` (13b, "Changes that are not committed", step 4). · uses 0, used by 2
 - [module `ikarita::history::ages::prepare`](ages/prepare.md) · From a part of now to the git calls of its age (13b): the ranges of its description at `HEAD`, checked against the changes that are not committed, and what its count reads (its files, or its span). · uses 3, used by 2

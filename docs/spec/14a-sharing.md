@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T08:53:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T15:20:00+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -65,7 +65,8 @@ page, the file and the shared page.
 
 A snapshot is one JSON document. It is the data of the interactive page at
 one moment. The local page and the shared page draw the same document with
-the same view code (D84, D89):
+the same source files of the view (D84, D89); each holds only the script
+files that it can run (D335):
 
 - `ikarita open` makes the snapshot and puts it into the page
   ([The interactive page](/spec/12a-interactive-page.md) says how).

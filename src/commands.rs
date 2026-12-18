@@ -3,6 +3,7 @@
 //! their JSON results (10d).
 
 pub mod check;
+pub mod check_descriptions;
 pub mod first_map;
 pub mod hooks;
 pub mod map;

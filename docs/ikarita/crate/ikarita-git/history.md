@@ -48,14 +48,17 @@ None.
 
 ## Used by
 
+- [module `ikarita-git::changes`](changes.md) · approximate · `use` line · [`crates/git/src/changes.rs:13`](../../../../crates/git/src/changes.rs#L13)
 - [module `ikarita-git::gitlinks`](gitlinks.md) · approximate · `use` line · [`crates/git/src/gitlinks.rs:7`](../../../../crates/git/src/gitlinks.rs#L7)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_git__changes["module changes"]
   crate__ikarita_git__gitlinks["module gitlinks"]
   crate__ikarita_git__history["module history"]:::this
+  crate__ikarita_git__changes -.-> crate__ikarita_git__history
   crate__ikarita_git__gitlinks -.-> crate__ikarita_git__history
   classDef this stroke-width:3px
 ```

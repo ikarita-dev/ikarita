@@ -26,20 +26,21 @@ None.
 - [crate `ikarita-core`](../../ikarita-core.md) · approximate · `use` line · [`src/hook/replace.rs:6`](../../../../../src/hook/replace.rs#L6)
 - [crate `ikarita-git`](../../ikarita-git.md) · approximate · `use` line, path in the code · [`src/hook/replace.rs:7`](../../../../../src/hook/replace.rs#L7)
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/hook/replace.rs:8`](../../../../../src/hook/replace.rs#L8)
-- [module `ikarita::commands`](../commands.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook/replace.rs:14`](../../../../../src/hook/replace.rs#L14)
-- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/hook/replace.rs:15`](../../../../../src/hook/replace.rs#L15)
-- [module `ikarita::hook::events`](events.md) · approximate · `use` line, path in the code · [`src/hook/replace.rs:10`](../../../../../src/hook/replace.rs#L10)
-- [module `ikarita::hook::folder`](folder.md) · approximate · `use` line · [`src/hook/replace.rs:11`](../../../../../src/hook/replace.rs#L11)
-- [module `ikarita::hook::job`](job.md) · approximate · `use` line · [`src/hook/replace.rs:12`](../../../../../src/hook/replace.rs#L12)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/hook/replace.rs:16`](../../../../../src/hook/replace.rs#L16)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/hook/replace.rs:17`](../../../../../src/hook/replace.rs#L17)
-- [module `ikarita::setup`](../setup.md) · approximate · 1 relation of a part inside · [`src/hook/replace.rs:18`](../../../../../src/hook/replace.rs#L18)
+- [module `ikarita::commands`](../commands.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook/replace.rs:15`](../../../../../src/hook/replace.rs#L15)
+- [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/hook/replace.rs:16`](../../../../../src/hook/replace.rs#L16)
+- [module `ikarita::hook::agents`](agents.md) · approximate · `use` line · [`src/hook/replace.rs:10`](../../../../../src/hook/replace.rs#L10)
+- [module `ikarita::hook::events`](events.md) · approximate · `use` line, path in the code · [`src/hook/replace.rs:11`](../../../../../src/hook/replace.rs#L11)
+- [module `ikarita::hook::folder`](folder.md) · approximate · `use` line · [`src/hook/replace.rs:12`](../../../../../src/hook/replace.rs#L12)
+- [module `ikarita::hook::job`](job.md) · approximate · `use` line · [`src/hook/replace.rs:13`](../../../../../src/hook/replace.rs#L13)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/hook/replace.rs:17`](../../../../../src/hook/replace.rs#L17)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/hook/replace.rs:18`](../../../../../src/hook/replace.rs#L18)
+- [module `ikarita::setup`](../setup.md) · approximate · 1 relation of a part inside · [`src/hook/replace.rs:19`](../../../../../src/hook/replace.rs#L19)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::hook::events`](events.md) · approximate · `use` line · [`src/hook/events.rs:15`](../../../../../src/hook/events.rs#L15)
+- [module `ikarita::hook::events`](events.md) · approximate · `use` line · [`src/hook/events.rs:16`](../../../../../src/hook/events.rs#L16)
 
 ## Neighbours
 

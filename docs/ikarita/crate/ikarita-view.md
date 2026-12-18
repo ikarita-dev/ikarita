@@ -27,7 +27,9 @@ The doc comment:
 > 350 lines, joined here in one fixed order at build time. This crate
 > gives the local page of `open`: one file with everything inline (12a),
 > with a content policy that allows only its own inline blocks (12g),
-> and the four files of the view of the share service (`service`).
+> and the four files of the view of the share service (`service`). Each
+> of the three deliveries (`Mode`) holds the same source files, without
+> the script files that it can never run (D335).
 
 ## Entry points and pages
 

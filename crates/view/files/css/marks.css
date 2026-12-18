@@ -13,9 +13,8 @@
 /* A mark on a box: the border, the fill, the words. The mark stays under
    the pointer; the selected box keeps its border --text. */
 .box.marked .shape { fill: var(--mk-wash); stroke: var(--mk); stroke-width: 1.6; }
-.box.marked .shape-extra { stroke: var(--mk); }
+.box.marked .shape-extra, .frame.marked { stroke: var(--mk); }
 .box.m-removed .shape { stroke-dasharray: 7 4; }
-.frame.marked { stroke: var(--mk); }
 .frame.m-affected { stroke-dasharray: 1.6 3.4; }
 .box.m-affected .shape { stroke-dasharray: 1.6 3.4; stroke-linecap: round; stroke-width: 2; }
 .box.indirect .shape { fill: var(--box); stroke-width: 1; }

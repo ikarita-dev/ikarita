@@ -77,7 +77,10 @@ fn each_run_of_map_and_check_warns_and_hook_and_ci_do_not() {
     let ran = fresh.tool(&["hook", "pre-commit"]);
     assert_eq!((ran.code, ran.stderr.as_str()), (Some(0), ""));
     for variable in ["CI", "GITHUB_ACTIONS"] {
-        let ran = fresh.tool_in(fresh.root(), &["check", "--json"], &[(variable, "true")]);
+        // With the base of the CI job (D343), the only other line of
+        // CI, which says that no base was given, is not printed either.
+        let more = [(variable, "true"), ("IKARITA_BASE", "HEAD")];
+        let ran = fresh.tool_in(fresh.root(), &["check", "--json"], &more);
         assert_eq!(ran.stderr, "");
         let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
         assert_eq!(document["check"]["hooks"], "not-checked");

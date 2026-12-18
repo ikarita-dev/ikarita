@@ -102,6 +102,7 @@ fn the_skill_acts_only_on_the_lines_and_repairs_of_the_tool() {
             "ikarita: the map does not update at each commit",
             "Run \"ikarita hooks\"",
         ),
+        ("no-description", "ikarita: no description:", "<rule>"),
     ] {
         let row = row(code);
         let last = row.rsplit("| `").next().expect("the text");
@@ -120,6 +121,8 @@ fn the_skill_acts_only_on_the_lines_and_repairs_of_the_tool() {
         "`ikarita hooks`",
         "`if command -v ikarita`",
         "block scalar",
+        "`ikarita: no description:`",
+        "`ikarita: wrote the block of ikarita in`",
     ] {
         assert!(text.contains(words), "the skill has {words:?}");
     }
@@ -127,6 +130,7 @@ fn the_skill_acts_only_on_the_lines_and_repairs_of_the_tool() {
     let index = row("index-not-updated");
     assert!(index.contains("the index still has the old map"));
     assert!(index.contains("`docs/ikarita`") && index.contains("`.github/workflows/ikarita.yml`"));
+    assert!(row("agents-block").contains("`ikarita: wrote the block of ikarita in <file>"));
 }
 
 fn put(path: &PathBuf, text: &str) {

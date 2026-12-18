@@ -7,7 +7,7 @@ use std::path::Path;
 
 use ikarita_model::{FORMAT, NAME};
 
-use super::{local_page, script, script_files, style, style_files};
+use super::{Mode, all_scripts, local_page, script, script_files, style, style_files};
 
 fn files_in(folder: &str) -> Vec<String> {
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -33,7 +33,7 @@ fn read(path: &str) -> String {
 
 #[test]
 fn each_file_of_the_style_and_the_script_is_listed_one_time() {
-    for (folder, listed) in [("css", style_files()), ("js", script_files())] {
+    for (folder, listed) in [("css", style_files().to_vec()), ("js", script_files())] {
         let mut listed: Vec<String> = listed.iter().map(|name| (*name).to_owned()).collect();
         listed.sort();
         let count = listed.len();
@@ -68,7 +68,7 @@ fn page() -> String {
 
 #[test]
 fn the_script_never_writes_html_and_never_sets_a_style_attribute() {
-    let code = format!("{}{}", script("0.1.0"), read("view.html"));
+    let code = format!("{}{}", all_scripts("0.1.0"), read("view.html"));
     for forbidden in [
         "innerHTML",
         "outerHTML",
@@ -88,18 +88,20 @@ fn the_script_never_writes_html_and_never_sets_a_style_attribute() {
 #[test]
 fn the_page_holds_everything_and_uses_no_network() {
     let page = page();
-    // The view has two fetches. The one of a shared page (14e, step 4)
-    // runs only in the view of the share service, which has no data block.
-    // The one of the button Share (D192) runs only after a click, only in
-    // a page of the mode `local`, whose content policy allows only its
-    // share service; this page of `open --out` has no `connect-src`, so it
-    // can never send either.
+    // The view has two fetches, and this page of `open --out` holds
+    // neither (D335). The one of a shared page (14e, step 4) is only in the
+    // view of the share service. The one of the button Share (D192) is
+    // only in a page of the mode `local`; it runs only after a click, and
+    // the content policy of that page allows only its share service.
     let shared_fetch = "await fetch(`${SHARES_ROUTE}${id}`";
     let send_fetch = "await fetch(`${service}${path}`";
-    assert_eq!(page.matches("fetch(").count(), 2);
-    assert!(page.contains(shared_fetch) && page.contains(send_fetch));
     assert!(!page.contains("connect-src"));
-    let page = page.replace(shared_fetch, "").replace(send_fetch, "");
+    let local = local_page("0.1.0", "{}", Some("https://share.example"));
+    assert_eq!(local.matches("fetch(").count(), 1);
+    assert!(local.contains(send_fetch) && !local.contains(shared_fetch));
+    let shared = script("0.1.0", Mode::Shared);
+    assert_eq!(shared.matches("fetch(").count(), 1);
+    assert!(shared.contains(shared_fetch) && !shared.contains(send_fetch));
     let lower = page.to_ascii_lowercase();
     for forbidden in [
         " src=",
@@ -182,13 +184,13 @@ fn no_text_of_the_data_ends_its_block_or_becomes_a_token() {
     assert!(page.contains("\\u003c/script>\\u003cscript>alert(1)\\u003c/script> {{NAME}}"));
     assert_eq!(page.matches("</script>").count(), 3);
     assert!(!style("0.1.0").contains("</style"));
-    assert!(!script("0.1.0").contains("</script"));
-    assert!(!script("0.1.0").contains("<!--"));
+    assert!(!all_scripts("0.1.0").contains("</script"));
+    assert!(!all_scripts("0.1.0").contains("<!--"));
 }
 
 #[test]
 fn the_script_knows_the_versions_of_the_documents() {
-    let code = script("0.1.0");
+    let code = script("0.1.0", Mode::File);
     assert!(code.contains("const SNAPSHOT_VERSION = 6;"));
     assert!(code.contains(&format!("const MAP_FORMAT = {FORMAT};")));
 }
@@ -198,7 +200,7 @@ fn each_colour_is_a_token_of_the_grounds() {
     // 12g: no colour value outside the tokens of the two grounds.
     let grounds = read("css/grounds.css");
     let mut rest = style("0.1.0").replacen(&grounds, "", 1);
-    rest.push_str(&script("0.1.0"));
+    rest.push_str(&all_scripts("0.1.0"));
     for pattern in ["#", "rgb(", "rgba(", "hsl("] {
         for (at, _) in rest.match_indices(pattern) {
             let around = &rest[at.saturating_sub(20)..(at + 12).min(rest.len())];

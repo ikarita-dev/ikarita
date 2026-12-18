@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:22:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T15:14:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -173,12 +173,22 @@ page of `open --out` has neither: it sends nothing.
 
 - 1 KB is 1000 bytes in each limit of this spec.
 - The page of `example-fleet` (154 parts, 140 relations in the folder
-  `crates/`) must be at most 465 KB (465000 bytes; D261, D330). The accepted
-  prototype was 293 KB.
+  `crates/`) must have at most 285 KB (285000 bytes) of data and HTML,
+  without its style and its script (D338). The accepted prototype was
+  293 KB with its code.
 - The style and the script together, without the data, must be at most
-  180 KB (180000 bytes; D262, D286), with no minification. The script has no outside
-  library (D91).
-- These two limits were set again after the full page existed (slice 17c
+  180 KB (180000 bytes; D262, D286, D336), with no minification. The script has no outside
+  library (D91). The limit applies to each of the three deliveries of the
+  view, and the largest counts (D336): the local page of `open` (mode
+  `local`), the page of `open --out` (mode `file`) and the view of the
+  share service (mode `shared`). Each delivery holds only the script files
+  that it can run (D335), so the three have different sizes. A local page
+  counts its inline blocks (the script of the ground, the style and the
+  script); the view of the service counts its files `ground.js`,
+  `view.css` and `view.js`.
+- Style rules with the same body are one rule, where the joined rule
+  stays clear (D337).
+- These limits were set again after the full page existed (slice 17c
   of step 17), and the snapshot then left out the keys that the page
   never reads (D162). The limit of the style and the script went from
   150 KB to 170 KB for the button `Share` (D195): its code (about 12 KB:
@@ -186,18 +196,25 @@ page of `open --out` has neither: it sends nothing.
   style) runs only after a click, so the first picture does not change.
   The folder map of `0.1.0-alpha.6` set the page to 460 KB and the style
   and the script to 176 KB, from measured needs (D261, D262).
-  `0.1.0-alpha.8` keeps the limit at 180 KB and finds its bytes in the
-  order of [22d](/spec/22d-addresses-view.md) (D317); it sets the page to
-  465 KB, because a full style and script and the snapshot of
-  `example-fleet` do not fit in 460 KB (D330).
   `0.1.0-alpha.7` sets the style and the script to 180 KB (180000 bytes,
   D286) for the card of services, databases and jobs
   ([21d](/spec/21d-services-view.md)).
-- The first picture of `example-fleet` must show in less than 300 ms.
+  `0.1.0-alpha.8` keeps the limit at 180 KB and finds its bytes in the
+  order of [22d](/spec/22d-addresses-view.md) (D317); it sets the page to
+  465 KB, because a full style and script and the snapshot of
+  `example-fleet` do not fit in 460 KB (D330). `0.1.0-alpha.9` gives
+  each limit one thing to measure: the page limit counts only the data
+  and the HTML (D338), and the code limit counts the code of each
+  delivery (D336).
+- The first picture of `example-fleet` must show in less than 300 ms,
+  also with the CPU 4 times slower (D339).
   The measure: in CI on `ubuntu-latest`, with Playwright and Chromium,
   from the moment the file is read (`responseEnd` of the navigation) to
   the first animation frame after the first SVG of the level is in the
-  page; the median of 5 runs. The page draws in its main script, at the
+  page; the median of 5 runs. Each run is a new page load in a new page:
+  a second `goto` to the same address only moves to its `#`. The test
+  with the slower CPU uses `Emulation.setCPUThrottlingRate` with the rate
+  4. The page draws in its main script, at the
   end of the body, so before the event `DOMContentLoaded`: a measure that
   starts at that event would always be 0. A change of the view, of the
   level or of the selected part must draw again in less than 100 ms: from
@@ -356,8 +373,10 @@ and view. For each combination it checks:
 - The size of the page of `example-fleet` and the speed of the first
   drawing (above). The size test makes the page with `open --out`, with
   `example-fleet-before` as the compared point, and fails when the file
-  has more than 465000 bytes. A test of the view fails when the style and
-  the script together have more than 180000 bytes.
+  without its style and its script has more than 285000 bytes (D338). A
+  test of the view crate fails when the style and the script of one of
+  the three deliveries have more than 180000 bytes, and the browser test
+  checks the same for the page of `open --out` and the local page (D336).
 - The content policy: the page has one policy, before each script and
   style; it has only the directives above; each inline script and style
   block of the page matches one hash of it, and each hash matches a
@@ -402,6 +421,11 @@ the test waits 110 ms after each change.
 | D192 | The content policy (`connect-src` of a page of the mode `local`); Other tests of the page (Share) |
 | D193, D194 | Other tests of the page (Share) |
 | D195 | The size and the speed (the limit of the script) |
+| D335 | The size and the speed (the script files of each delivery) |
+| D336 | The size and the speed (the limit of each delivery); The automatic check of the page (the size) |
+| D337 | The size and the speed (style rules with the same body) |
+| D338 | The size and the speed (the page limit counts the data and the HTML); The automatic check of the page (the size) |
+| D339 | The size and the speed (each run is a new page load; the CPU 4 times slower) |
 
 # Related
 

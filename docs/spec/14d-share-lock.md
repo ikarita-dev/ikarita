@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the lock"
 description: "Specifies the lock of a snapshot byte for byte: the compression, AES-256-GCM, the key, the nonce, the layout of the locked bytes, the limits of size, the libraries, the versions of the layout and a test vector."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T15:20:00+09:00" }
 ---
 
 This file specifies the lock of a snapshot: how the tool makes the locked
@@ -205,7 +205,11 @@ ciphertext and the tag of the table.
   the size of the locked bytes before the encryption, so a refused item
   never makes a network request. The binary `ikarita` enables the
   feature; the service never does.
-- **The view.** The script file `js/unlock.js` of the view crate has
+- **The view.** The script file `js/lock.js` of the view crate has the
+  layout (the magic, the header, the largest plain text), the stream of a
+  compression or a decompression with its limit, and the route of the
+  shares: the lock of `Share` and the unlock both use them. The script
+  file `js/unlock.js` has
   `lockFeatures()` (the features of "What the browser needs": a check
   of `crypto.subtle` with `importKey` and `decrypt`, so also of the
   secure context, of `TextDecoder`, and one `new
@@ -217,9 +221,11 @@ ciphertext and the tag of the table.
   data. `keyFromText` gives the 32 bytes of a key in a link, or null when
   the text is not exactly 43 characters of base64url, or when the two
   unused bits of its last character are not zero (so each key has one
-  text only). The file is in the joined script of each page.
-- **The test page.** `crates/view/test-page/lock.html` loads the file
-  `js/unlock.js` of the view itself, calls `keyFromText` and `unlock`,
+  text only). Only the view of the service holds `js/unlock.js`; the
+  local page holds `js/lock.js` for `Share`, and the page of
+  `open --out` holds neither (D335).
+- **The test page.** `crates/view/test-page/lock.html` loads the files
+  `js/lock.js`, `js/unlock.js` and `js/sendshare.js` of the view itself, calls `keyFromText` and `unlock`,
   decodes the plain text, and reports it (or the error). It is only for
   the tests: no page of the tool or of the service holds it, and the
   package of the view crate leaves it out.

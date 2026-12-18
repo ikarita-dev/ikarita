@@ -29,8 +29,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
   color: var(--soft);
   cursor: pointer;
 }
-.tool:hover { border-color: var(--quiet); background: var(--panel-3); color: var(--text); }
-.tool[aria-pressed="true"] { border-color: var(--quiet); background: var(--panel-3); color: var(--text); }
+.tool:hover, .tool[aria-pressed="true"] { border-color: var(--quiet); background: var(--panel-3); color: var(--text); }
 
 /* A segment: one border around its buttons. */
 .segment {

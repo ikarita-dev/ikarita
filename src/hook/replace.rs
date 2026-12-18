@@ -7,6 +7,7 @@ use ikarita_core::{MapFile, map_folder};
 use ikarita_git::{ReplaceError, Source};
 use ikarita_model::{NAME, Tree};
 
+use super::agents::repair_blocks;
 use super::events::{Failure, State, merge_record, version_rule};
 use super::folder::map_into_folder;
 use super::job::{adopt_job, raise_in_index, repair_job_index};
@@ -79,6 +80,7 @@ pub fn post_commit(
     let git_error = |error| Failure::Map(of_git(&error));
     git.repair_index(root, &map_folder()).map_err(git_error)?;
     repair_job_index(repository, run.version)?;
+    repair_blocks(run, repository);
     let subject = git.reflog_subject(root).map_err(git_error)?;
     if !subject.starts_with("cherry-pick: ") && !subject.starts_with("revert: ") {
         return Ok(());
@@ -140,6 +142,7 @@ fn after_replace(
     add_map(repository, None, files)?;
     if raised {
         repair_job_index(repository, run.version)?;
+        repair_blocks(run, repository);
     }
     Ok(())
 }

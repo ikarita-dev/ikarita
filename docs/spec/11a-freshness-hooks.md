@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120, specified in 11e), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T01:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:13:03+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -36,6 +36,10 @@ tests of the repository of ikarita repeat them (`11c`).
   makes CI red.
 - The hook never stops a commit (D73), and it never builds the code and
   never uses the network (D59).
+- At each commit, the hook names each part that the commit touches and
+  that has no description in the code (D341), so that the agent that
+  commits sees it at once in the output of `git commit`. It does not stop
+  the commit: `ikarita check` in CI is the guarantee (D342).
 - At a local merge, and at one `git cherry-pick` or one `git revert`, the
   hook replaces the commit that git just made with the same commit plus
   the new map (D120). Git writes the tree of a merge commit before a hook
@@ -113,8 +117,10 @@ folder of hooks (`core.hooksPath`) or a hook manager adds to its hooks. `<event>
 arguments of git follow it. It reads no standard input, uses no network
 and builds nothing (D59). It always exits 0 (D73). On success it prints
 on standard error only the line of a replaced commit (`11e`), the
-warning `foreign-file` and the note `version-raised` (`11c`). It does
-not install, repair or check hooks.
+warning `foreign-file`, the note `version-raised` (`11c`), and at
+`pre-commit` the notes of the block of `AGENTS.md` (D340) and of the
+changed parts with no description (D341). It does not install, repair
+or check hooks.
 
 With `--json` (D57), standard output holds one JSON document
 ([The commands: JSON and messages](/spec/10d-commands-output.md)); the
@@ -188,7 +194,27 @@ file stays in the index as it is; the hook prints its warning (below).
 
 ## pre-commit
 
-The map of the index. Nothing else.
+1. The map of the index.
+2. The block of `AGENTS.md` (D340), with the rule of `map`
+   ([The commands: map and check](/spec/10b-commands-map-check.md), "The
+   block of AGENTS.md"), not in CI and not with `IKARITA_NO_AGENTS` set.
+   For each file that it writes (`AGENTS.md`, `CLAUDE.md`): when the
+   bytes of the file in the working folder before the write are the bytes
+   of the file in the index of the commit (or neither has the file), the
+   hook puts the new bytes into that index (`git hash-object -w
+   --no-filters`, then `git update-index --add --cacheinfo`, the mode of
+   the index or `100644`), and prints
+   `ikarita: wrote the block of ikarita in AGENTS.md: the rules for agents. It is in this commit.`
+   Else the file has an edit of the person that is not staged: the hook
+   never stages it, the new file stays in the working folder, and the
+   hook prints
+   `ikarita: wrote the block of ikarita in AGENTS.md, but AGENTS.md has other changes that are not staged, so it is not in this commit. Commit AGENTS.md.`
+   The hook never runs `git add` on the file.
+3. The notes of the parts that the commit touches and that have no
+   description (D341): the change from `HEAD` to the index of the commit
+   (`git diff --cached`, the index of `GIT_INDEX_FILE`), and the map of
+   step 1 (`10b`, "The descriptions of the changed parts"). With no
+   `HEAD`, each file of the index is new. When git fails, no note.
 
 ## pre-merge-commit
 
@@ -222,11 +248,16 @@ The replacement after one cherry-pick or one revert (D120):
    `docs/ikarita` that is in `HEAD` or in the real index (a new page
    counts; an untracked file does not), run `git reset -q HEAD -- <it>`.
    Then the CI job file: when the file of the real index differs from the
-   file of `HEAD` only by the line `IKARITA_VERSION` that `pre-commit`
-   raised (the line of the real index changed to the version of the tool
-   gives the bytes of `HEAD`), the real index gets the file of `HEAD`
+   file of `HEAD` only by the change that `pre-commit` made at the raise
+   (the raise of `11c` on the file of the real index gives the bytes of
+   `HEAD`), the real index gets the file of `HEAD`
    (`git update-index --cacheinfo`). Each other staged change stays
-   (`11c`, "The CI job file in the index").
+   (`11c`, "The CI job file in the index"). Then the same for
+   `AGENTS.md` and `CLAUDE.md`, not with `IKARITA_NO_AGENTS` set or in
+   CI: when the file of the real index with the block of the tool
+   (D340) gives the bytes of `HEAD`, the real index gets the file of
+   `HEAD`. So after `git commit <paths>` the block is in the commit, and
+   `git status` shows no change of the file.
 2. `R` = `git reflog -1 --no-show-signature --format=%gs HEAD` (no
    `log.*` setting changes it, `11e`). Continue only when `R` starts
    with `cherry-pick: ` or `revert: `, and none of
@@ -340,6 +371,8 @@ the warning `foreign-file` of `10d`:
 | D122 | The paths that ikarita adds (the repair of [Freshness: merges](/spec/11d-freshness-merges.md)) |
 | D68 | The rule; Which git events give a right map |
 | D73 | Failures of a hook |
+| D340 | The command `ikarita hook <event>`; pre-commit (step 2); post-commit (step 1) |
+| D341, D342 | The rule; pre-commit (step 3) |
 | D107 | post-commit; Which git events give a right map |
 
 # Related

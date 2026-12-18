@@ -54,7 +54,7 @@ pub struct StatusEntry {
 
 /// The pathspec variables of each call with a literal path: each path is
 /// literal, and no global magic of the environment applies.
-const LITERAL: [(&str, &str); 4] = [
+pub(crate) const LITERAL: [(&str, &str); 4] = [
     ("GIT_LITERAL_PATHSPECS", "1"),
     ("GIT_GLOB_PATHSPECS", "0"),
     ("GIT_NOGLOB_PATHSPECS", "0"),

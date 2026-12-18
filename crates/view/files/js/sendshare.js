@@ -1,7 +1,8 @@
 // The button `Share` of a local page (12f, 14c; D192 to D195): one click
 // locks the snapshot (14d), sends only the locked bytes, copies the link
 // and offers the delete. The key is only in the link. No request before
-// the click (12g).
+// the click (12g). Only the local page holds this file; the other pages
+// have `copy.js` in its place (D335).
 
 // The largest locked share (14b), the days of a share (14c), the time
 // that the page waits for the service, and the key of the kept tokens.
@@ -13,11 +14,10 @@ const SEND_ID = /^[A-Za-z0-9_-]{22}$/;
 const SEND_TOKEN = /^[A-Za-z0-9_-]{43}$/;
 const SEND_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 
-// The address of the share service of the page, or null: the page of
-// `open --out` and the view of the service have none (D192).
+// The address of the share service of the page: each local page names
+// it in a `<meta>` (D192).
 function sendService() {
-  const meta = document.querySelector('meta[name="{{NAME}}-share-service"]');
-  return meta ? meta.content : null;
+  return document.querySelector('meta[name="{{NAME}}-share-service"]').content;
 }
 
 // A failure of a share, by the name of its reason (`sendReason`).
@@ -195,7 +195,8 @@ function shareCommand(service, position) {
 }
 
 // The button and its message under the bar.
-function startSend(button, tip, service, position) {
+function startShare(button, tip, position) {
+  const service = sendService();
   button.lastChild.nodeValue = 'Share';
   button.title = `Share a link to this map at this position: the page locks the map and sends only the locked map to ${service}`;
   let busy = false;

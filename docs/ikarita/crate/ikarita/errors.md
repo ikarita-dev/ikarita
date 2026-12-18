@@ -32,17 +32,17 @@ None.
 ## Used by
 
 - [module `ikarita::cli`](cli.md) · approximate · `use` line, and 1 relation of a part inside · [`src/cli.rs:17`](../../../../src/cli.rs#L17)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 11 relations of parts inside · [`src/commands.rs:24`](../../../../src/commands.rs#L24)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, path in the code, and 12 relations of parts inside · [`src/commands.rs:25`](../../../../src/commands.rs#L25)
 - [module `ikarita::history`](history.md) · approximate · `use` line, and 2 relations of parts inside · [`src/history.rs:34`](../../../../src/history.rs#L34)
-- [module `ikarita::hook`](hook.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:19`](../../../../src/hook/events.rs#L19)
-- [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
+- [module `ikarita::hook`](hook.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:21`](../../../../src/hook/events.rs#L21)
+- [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code, and 7 relations of parts inside · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:12`](../../../../src/output.rs#L12)
 - [module `ikarita::position`](position.md) · approximate · `use` line · [`src/position.rs:5`](../../../../src/position.rs#L5)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/repository.rs:11`](../../../../src/repository.rs#L11)
 - [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/sharing/answer.rs:8`](../../../../src/sharing/answer.rs#L8)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:17`](../../../../src/write.rs#L17)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 

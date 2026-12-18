@@ -4,7 +4,7 @@
 
 mod cache;
 mod calls;
-mod hunks;
+pub(crate) mod hunks;
 mod prepare;
 
 use std::path::Path;

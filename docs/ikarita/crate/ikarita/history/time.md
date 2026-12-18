@@ -35,7 +35,7 @@ None.
 - [module `ikarita::sharing`](../sharing.md) · approximate · 2 relations of parts inside · [`src/sharing/answer.rs:9`](../../../../../src/sharing/answer.rs#L9)
 - [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line · [`src/snapshot.rs:14`](../../../../../src/snapshot.rs#L14)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

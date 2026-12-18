@@ -108,6 +108,7 @@ ikarita map                     # write the map to docs/ikarita/
 ikarita map --dry-run           # see which pages would change; write nothing
 ikarita map --json --dry-run    # the map data as JSON, for an agent
 ikarita check                   # exit 1 when docs/ikarita/ is not current
+ikarita check --base HEAD~1     # also exit 1 for a changed part with no description
 ikarita open                    # the interactive map in the browser
 ikarita open --out map.html     # the same page as a file to send
 ikarita share --days 7          # a locked link that stops in 7 days
@@ -116,8 +117,10 @@ ikarita skill                   # install the skill again, or in --dir
 ```
 
 Commit `docs/ikarita/` with the code. Do not edit it by hand. In CI, run
-`ikarita check`: it fails when the map is not the map of the code. Run
-`ikarita --help` and `ikarita <command> --help` for each option.
+`ikarita check`: it fails when the map is not the map of the code, and,
+with the base commit of the change, when a part that the change touches
+has no description. Run `ikarita --help` and `ikarita <command> --help`
+for each option.
 
 `ikarita open` writes one page that holds everything in the cache folder
 of the user and opens it in the browser. The page contacts nothing until
@@ -161,13 +164,44 @@ The first `ikarita map` in a repository also does these steps:
   a merge, a map page keeps the version of the current branch, and the
   hook makes the map of the merge.
 - It writes `.github/workflows/ikarita.yml`, a CI job that runs
-  `ikarita check` at each push and pull request. Commit it.
+  `ikarita check` at each push and pull request, with the base commit of
+  the change. Commit it. At a new version of ikarita, a file that you did
+  not change is written again; in a file that you changed, only the line
+  `IKARITA_VERSION` changes.
 - It installs the skill for agents in `~/.claude/skills/ikarita/` and
   `~/.agents/skills/ikarita/`, each only when `~/.claude` or `~/.agents`
   is there, and prints where. It never writes over a skill that ikarita
   did not write. After an update of ikarita, the next `map` updates the
   skill. It does nothing in CI, with `ikarita map --no-skill`, or when
   `IKARITA_NO_SKILL=1` is set.
+
+### Descriptions are part of the work
+
+The description of a part is its doc comment in the code. ikarita cannot
+make an agent read the map, so it makes a missing description hard to
+miss and impossible to merge:
+
+- Each `ikarita map` writes a short block of rules for any agent into
+  `AGENTS.md` at the root, between `<!-- ikarita:start … -->` and
+  `<!-- ikarita:end -->`, and keeps it current: read `docs/ikarita/`
+  before you change code, and write the description of each part that you
+  change and that has none. It makes `AGENTS.md` when there is none, and
+  never changes a line outside the block. It writes the block into
+  `CLAUDE.md` too, only when that file exists and does not import
+  `AGENTS.md` (`@AGENTS.md`). The hook puts the block into the commit
+  only when the file has no other change that is not staged. It does
+  nothing in CI, with `ikarita map --no-agents`, or when
+  `IKARITA_NO_AGENTS=1` is set.
+- Each commit prints one line for each part that it changes and that has
+  no description, with its file and the comment form of its language:
+  `ikarita: no description: module refunds (src/refunds.rs): write a //! comment at the top of the file.`
+  The commit passes.
+- In CI, `ikarita check` fails on such a part. Only the parts that the
+  change touches count, so a repository with many parts with no
+  description can start at once. To make it a warning, set the variable
+  `IKARITA_DESCRIPTIONS` to `warn` in the settings of the GitHub
+  repository (Settings, Secrets and variables, Actions, Variables), or run
+  `ikarita check --descriptions warn`.
 
 ### When a hook replaces a commit
 
@@ -207,7 +241,8 @@ The hooks that `ikarita hooks` added to a shared folder, such as
 four files whose second line starts with `# Written by ikarita`, and
 move each `before-ikarita/<event>` back. Only `ikarita hooks` writes
 there, so they do not come back. To stop using ikarita in a repository, also
-remove `docs/ikarita/` and `.github/workflows/ikarita.yml` in a commit.
+remove `docs/ikarita/`, `.github/workflows/ikarita.yml` and the block of
+ikarita in `AGENTS.md` in a commit.
 
 ## How it works
 

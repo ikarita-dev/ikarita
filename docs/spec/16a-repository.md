@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T15:47:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T15:20:00+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -176,7 +176,8 @@ clone a release build.
 # The view
 
 The view is the HTML, the style and the script of the interactive page,
-without data. The local page and the share service use one view (D84).
+without data. The local page and the share service use the same source
+files of one view (D84, D335).
 
 - The view has no outside library and no package manager (D91). Each file
   in `crates/view/files/` is written for ikarita.
@@ -186,6 +187,24 @@ without data. The local page and the share service use one view (D84).
   script is `"use strict";` and one function that runs at once, with the
   files inside it in the order of the list. A test checks that each file
   of `files/js/` and `files/css/` is in the list exactly one time.
+- Each of the three deliveries holds only the script files that it can
+  run (D335). `lib.rs` names the files that each mode leaves out:
+
+| Mode | The delivery | The script files that it leaves out |
+| --- | --- | --- |
+| `local` | the local page of `open`, with a share service | `copy.js`, `unlock.js`, `shared.js` |
+| `file` | the page of `open --out`, with no share service | `lock.js`, `unlock.js`, `shared.js`, `sendshare.js` |
+| `shared` | the view of the service: a shared link, and the live map of the site with its data block | `start.js`, `sendshare.js` |
+
+- So `main.js` calls one `startPage` (in `start.js` or `shared.js`) and
+  one `startShare` (in `sendshare.js` or `copy.js`), and each delivery
+  holds one file that defines each. Both forms of `startPage` start from
+  the data block when the page has one (`startData` of `data.js`); only
+  the one of `shared.js` reads a shared link when it has none. A test fails when the code of a mode
+  names a function or a constant that only a file that it leaves out
+  defines. `lock.js` holds what the lock of `Share` and the unlock both
+  use: the layout of a locked snapshot, its stream and the route of the
+  shares.
 - `view.html` holds the order of the file of
   [The interactive page](/spec/12a-interactive-page.md). It has one token
   on a line of its own at each place where the two forms differ:
@@ -200,7 +219,7 @@ without data. The local page and the share service use one view (D84).
 | `{{GROUND}}` | `<script>` with the text of `ground.js` | `<script src="/v/<v>/ground.js"></script>` |
 | `{{STYLE}}` | `<style>` with the joined style | `<link rel="stylesheet" href="/v/<v>/view.css">` |
 | `{{DATA}}` | the data block of `12a`, with the snapshot | nothing |
-| `{{SCRIPT}}` | `<script>` with the joined script | `<script src="/v/<v>/view.js"></script>` |
+| `{{SCRIPT}}` | `<script>` with the joined script of the mode `local` or `file` | `<script src="/v/<v>/view.js"></script>`, the joined script of the mode `shared` |
 
 - So the view of the service is four files: `view.html`, `ground.js`,
   `view.css` and `view.js`. It has no inline script and no inline style,

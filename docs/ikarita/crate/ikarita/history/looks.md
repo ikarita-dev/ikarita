@@ -34,7 +34,7 @@ None.
 - [module `ikarita::history::map_cache`](map_cache.md) · approximate · `use` line · [`src/history/map_cache.rs:13`](../../../../../src/history/map_cache.rs#L13)
 - [module `ikarita::history::point`](point.md) · approximate · `use` line · [`src/history/point.rs:10`](../../../../../src/history/point.rs#L10)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

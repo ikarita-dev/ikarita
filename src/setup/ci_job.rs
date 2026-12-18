@@ -13,6 +13,8 @@ use ikarita_reader_go::GO_MODULE;
 
 use super::safe_write::{writable_place, write_file};
 
+mod older;
+
 /// The path of the CI job file, from the root.
 #[must_use]
 pub fn job_path() -> String {
@@ -20,10 +22,11 @@ pub fn job_path() -> String {
 }
 
 /// The first line of the file: the tool changes a file only when its
-/// first line is this line.
+/// first line is this line, or the first line of an older text
+/// (`older`).
 fn first_line() -> String {
     format!(
-        "# Written by {NAME}. {NAME} changes only the line {}_VERSION. It checks that docs/{NAME}/ is the map of the code.",
+        "# Written by {NAME}. When you did not change this file, {NAME} writes it again at a new version; else it changes only the line {}_VERSION. It checks that docs/{NAME}/ is the map of the code and that each changed part has a description.",
         NAME.to_ascii_uppercase()
     )
 }
@@ -33,17 +36,25 @@ fn version_key() -> String {
     format!("      {}_VERSION: \"", NAME.to_ascii_uppercase())
 }
 
-/// The text of the file for the version of the tool and the `go.mod`
-/// (from the root) of the step `setup-go`, if any.
-#[must_use]
-pub fn job_text(version: &str, go_mod: Option<&str>) -> String {
-    let upper = NAME.to_ascii_uppercase();
-    let go = go_mod.map_or_else(String::new, |path| {
+/// The step `setup-go` for the `go.mod` (from the root), if any: the path
+/// is a YAML string in double quotes.
+fn go_step(go_mod: Option<&str>) -> String {
+    go_mod.map_or_else(String::new, |path| {
         let escaped = path.replace('\\', "\\\\").replace('"', "\\\"");
         format!(
             "      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0\n        with:\n          go-version-file: \"{escaped}\"\n          cache: false\n"
         )
-    });
+    })
+}
+
+/// The text of the file for the version of the tool and the `go.mod`
+/// (from the root) of the step `setup-go`, if any. The check gets the
+/// base commit of the change (D343): the first parent of the merge commit
+/// of a pull request, and the commit before a push; so the checkout has
+/// two commits for a pull request and the whole history for a push.
+#[must_use]
+pub fn job_text(version: &str, go_mod: Option<&str>) -> String {
+    let upper = NAME.to_ascii_uppercase();
     format!(
         "{first}
 name: {NAME}
@@ -64,6 +75,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: ${{{{ github.event_name == 'pull_request' && 2 || 0 }}}}
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache
         with:
@@ -72,11 +84,15 @@ jobs:
       - name: Install {NAME}
         if: steps.cache.outputs.cache-hit != 'true'
         run: cargo install {NAME} --locked --version \"${upper}_VERSION\"
-{go}      - name: Check the map
+{go}      - name: Check the map and the descriptions
+        env:
+          {upper}_BASE: ${{{{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}}}
+          {upper}_DESCRIPTIONS: ${{{{ vars.{upper}_DESCRIPTIONS }}}}
         run: {NAME} check
 ",
         first = first_line(),
         key = version_key(),
+        go = go_step(go_mod),
     )
 }
 
@@ -200,12 +216,20 @@ pub fn raise_version(root: &Path, version: &str) -> io::Result<bool> {
     Ok(true)
 }
 
-/// The text of a CI job file with the value of the line of the version
-/// changed to the version (11c): None when the first line is not the
-/// first line of the tool, or when nothing changes.
+/// The text of a CI job file at a raise of the version (11c): the text
+/// of this version when the file is an older text of the tool that the
+/// person did not change (D343, `older`); else the same file with the
+/// value of the line of the version changed to the version. None when
+/// the first line is not a first line of the tool, or when nothing
+/// changes.
 #[must_use]
 pub fn raised_text(text: &str, version: &str) -> Option<String> {
-    if text.split('\n').next() != Some(first_line().as_str()) {
+    let first = text.split('\n').next().unwrap_or_default();
+    if first == older::first_line() {
+        if let Some(new) = older::upgraded(text, version) {
+            return Some(new);
+        }
+    } else if first != first_line() {
         return None;
     }
     let key = version_key();

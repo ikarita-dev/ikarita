@@ -32,12 +32,13 @@ Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 7 relations of parts inside · [`src/commands.rs:28`](../../../../src/commands.rs#L28)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 8 relations of parts inside · [`src/commands.rs:29`](../../../../src/commands.rs#L29)
+- [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:23`](../../../../src/descriptions.rs#L23)
 - [module `ikarita::history`](history.md) · approximate · `use` line · [`src/history.rs:36`](../../../../src/history.rs#L36)
-- [module `ikarita::hook`](hook.md) · approximate · 4 relations of parts inside · [`src/hook/events.rs:21`](../../../../src/hook/events.rs#L21)
+- [module `ikarita::hook`](hook.md) · approximate · 5 relations of parts inside · [`src/hook/agents.rs:14`](../../../../src/hook/agents.rs#L14)
 - [module `ikarita::setup`](setup.md) · approximate · `use` line, and 4 relations of parts inside · [`src/setup.rs:30`](../../../../src/setup.rs#L30)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 
@@ -46,6 +47,7 @@ flowchart TB
   crate__ikarita_git("crate ikarita-git · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__commands["module commands"]
+  crate__ikarita__descriptions["module descriptions"]
   crate__ikarita__errors["module errors"]
   crate__ikarita__history["module history"]
   crate__ikarita__hook["module hook"]
@@ -53,6 +55,7 @@ flowchart TB
   crate__ikarita__repository["module repository"]:::this
   crate__ikarita__setup["module setup"]
   crate__ikarita__commands -.-> crate__ikarita__repository
+  crate__ikarita__descriptions -.-> crate__ikarita__repository
   crate__ikarita__history -.-> crate__ikarita__repository
   crate__ikarita__hook -.-> crate__ikarita__repository
   crate__ikarita__repository -.-> crate__ikarita_git

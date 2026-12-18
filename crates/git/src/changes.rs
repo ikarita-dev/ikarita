@@ -1,0 +1,128 @@
+//! The calls of the rule of the descriptions (10b, 11a, D341): the commit
+//! of a base, the paths that a change touches, and the hunks of one file.
+//! The change goes from a commit to the working folder (`map`, `check`)
+//! or to the index of the environment (the hook `pre-commit`).
+//!
+//! Each call names the options that its output needs (`--no-renames`,
+//! `--no-relative`, `--no-ext-diff`, `--no-textconv`, `--no-color`), so a
+//! setting of the person changes nothing. With `-z`, git never quotes a
+//! path.
+
+use std::path::Path;
+
+use super::history::{LITERAL, variables};
+use super::{Git, GitError, succeeded};
+
+/// The end of a change: the working folder, with the files that git does
+/// not track and does not ignore, or the index of the environment (the
+/// index of the commit in a hook).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Side {
+    Working,
+    Index,
+}
+
+/// The paths of NUL-separated output, as text.
+fn split_paths(bytes: &[u8]) -> Vec<String> {
+    bytes
+        .split(|byte| *byte == 0)
+        .filter(|path| !path.is_empty())
+        .map(|path| String::from_utf8_lossy(path).into_owned())
+        .collect()
+}
+
+impl Git {
+    /// The full hash of the commit of a revision
+    /// (`git rev-parse -q --verify --end-of-options <revision>^{commit}`),
+    /// or `None` when this clone has no such commit.
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when the call fails for another reason.
+    pub fn commit_of(&self, top: &Path, revision: &str) -> Result<Option<String>, GitError> {
+        self.revision(top, &format!("{revision}^{{commit}}"))
+    }
+
+    /// The paths that differ between the commit `base` and the side:
+    /// `git diff --name-only -z --no-renames [--cached] <base> --`, and for
+    /// the working folder also the files that git does not track and does
+    /// not ignore. A rename is a delete and a new file. With no base (no
+    /// commit yet), each path of the side. Sorted, with no duplicate.
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when a call fails.
+    pub fn changed_paths(
+        &self,
+        top: &Path,
+        base: Option<&str>,
+        side: Side,
+    ) -> Result<Vec<String>, GitError> {
+        let mut paths = match (base, side) {
+            (None, Side::Working) => self
+                .working_paths(top)?
+                .iter()
+                .map(|path| String::from_utf8_lossy(path).into_owned())
+                .collect(),
+            (None, Side::Index) => {
+                const COMMAND: &str = "git ls-files";
+                let args = ["ls-files", "-z", "--cached"];
+                split_paths(&succeeded(self.call(top, &args, COMMAND)?, COMMAND)?.stdout)
+            }
+            (Some(base), side) => {
+                const COMMAND: &str = "git diff";
+                let mut args = vec!["diff", "--name-only", "-z", "--no-renames"];
+                args.extend(["--no-relative", "--no-ext-diff", "--no-textconv"]);
+                args.push("--ignore-submodules");
+                if side == Side::Index {
+                    args.push("--cached");
+                }
+                args.extend([base, "--"]);
+                let finished = succeeded(self.call(top, &args, COMMAND)?, COMMAND)?;
+                let mut paths = split_paths(&finished.stdout);
+                if side == Side::Working {
+                    const OTHERS: &str = "git ls-files";
+                    let args = ["ls-files", "-z", "--others", "--exclude-standard"];
+                    let others = succeeded(self.call(top, &args, OTHERS)?, OTHERS)?;
+                    paths.extend(split_paths(&others.stdout));
+                }
+                paths
+            }
+        };
+        paths.sort();
+        paths.dedup();
+        Ok(paths)
+    }
+
+    /// The hunks of one file between the commit `base` and the side:
+    /// `git diff --no-renames -U0 --inter-hunk-context=0 --no-relative
+    /// --no-color --no-ext-diff --no-textconv [--cached] <base> -- <path>`,
+    /// with a literal path. Gives the output as bytes.
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when the call fails.
+    pub fn file_hunks(
+        &self,
+        top: &Path,
+        base: &str,
+        side: Side,
+        path: &str,
+    ) -> Result<Vec<u8>, GitError> {
+        const COMMAND: &str = "git diff";
+        let mut args = vec!["diff", "--no-renames", "-U0", "--inter-hunk-context=0"];
+        args.extend([
+            "--no-relative",
+            "--no-color",
+            "--no-ext-diff",
+            "--no-textconv",
+        ]);
+        if side == Side::Index {
+            args.push("--cached");
+        }
+        args.extend([base, "--", path]);
+        let more = variables(&LITERAL);
+        let finished = succeeded(self.call_with(top, &args, COMMAND, &more, None)?, COMMAND)?;
+        Ok(finished.stdout)
+    }
+}

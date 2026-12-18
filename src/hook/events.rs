@@ -7,15 +7,17 @@ use std::fs;
 use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 
-use ikarita_git::{Replaced, Source};
-use ikarita_model::{NAME, Tree};
+use ikarita_git::{Replaced, Side, Source};
+use ikarita_model::{Map, NAME, Tree};
 
+use super::agents::blocks_in_hook;
 use super::folder::map_into_folder;
 use super::job::{adopt_job, raise_in_index};
 use super::replace::{post_commit, post_merge};
 use crate::commands::first_map::raise;
 use crate::commands::{Run, add_map, readme_path, stopped};
 use crate::compare::Action;
+use crate::descriptions::note_since_head;
 use crate::errors::ErrorMessage;
 use crate::messages::{of_git, write_failed};
 use crate::repository::Repository;
@@ -105,7 +107,12 @@ pub fn run_event(
     match event {
         "pre-commit" => {
             let stamp = version_rule(&root, &run)?;
-            map_index(&mut run, &repository, &stamp, &env, state)
+            let map = map_index(&mut run, &repository, &stamp, &env, state)?;
+            // The block of AGENTS.md (D340), then the parts of the commit
+            // with no description (D341).
+            blocks_in_hook(&mut run, &repository);
+            note_since_head(&repository, &map, Side::Index, run.output);
+            Ok(())
         }
         "pre-merge-commit" => {
             let stamp = version_rule(&root, &run)?;
@@ -150,14 +157,14 @@ pub(super) fn merge_record(repository: &Repository) -> Result<PathBuf, Failure> 
 
 /// The map of the index (11a): the working folder when it is equal to the
 /// index, else the export of the index; the map files written; the paths
-/// that the tool adds, on the index of the hook.
+/// that the tool adds, on the index of the hook. Gives the map.
 fn map_index(
     run: &mut Run,
     repository: &Repository,
     stamp: &Stamp,
     env: &[(OsString, OsString)],
     state: &mut State,
-) -> Result<(), Failure> {
+) -> Result<Map, Failure> {
     let git = repository.git();
     let root = &repository.root;
     let git_error = |error| Failure::Map(of_git(&error));
@@ -183,7 +190,7 @@ fn map_index(
     if stamp.adopted {
         adopt_job(repository, run.version, &map, run.output);
     }
-    Ok(())
+    Ok(map)
 }
 
 /// A map of an older tool (11c): the CI job file of the working folder

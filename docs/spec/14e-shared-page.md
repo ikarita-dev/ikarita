@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T16:18:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T15:20:00+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -185,17 +185,19 @@ and does not use the files of the release before it from its cache.
 
 # The script of the view in a shared page
 
-The view of the service has no data block, so the joined script of the
-view (the same in the local page, D84) starts the shared page when the
-page has no data block (`js/shared.js`). It keeps the item `k=<key>` and
+The view of the service has no data block. Its joined script has the
+same source files as the local page (D84), but it holds `js/shared.js`
+and not `js/start.js` or `js/sendshare.js` (D335): it starts the shared
+page. The live map of the site uses the same view with a data block, so
+the view starts from the data block when the page has one. It keeps the item `k=<key>` and
 writes it first after `#` at each move
 ([The position](/spec/12f-page-position-keys.md)); the line of the page
 uses the header `Ikarita-Expires` of the answer of step 4. A local page
-always has its data block, so this `fetch` never runs in a local page.
+does not hold `js/shared.js`, so this `fetch` is never in a local page.
 The other `fetch` of the view, of the button `Share`
 (`js/sendshare.js`), runs only after a click in a page of the mode
-`local` that names its share service; the view of the service names
-none, so it never runs there (D192).
+`local` that names its share service (D192); the view of the service and
+the page of `open --out` do not hold that file (D335).
 
 # The pages of the service
 

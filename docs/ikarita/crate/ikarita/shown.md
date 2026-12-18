@@ -30,20 +30,23 @@ None.
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 5 relations of parts inside · [`src/commands/hooks.rs:20`](../../../../src/commands/hooks.rs#L20)
+- [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:24`](../../../../src/descriptions.rs#L24)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/errors.rs:8`](../../../../src/errors.rs#L8)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/output.rs:14`](../../../../src/output.rs#L14)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita__commands["module commands"]
+  crate__ikarita__descriptions["module descriptions"]
   crate__ikarita__errors["module errors"]
   crate__ikarita__output["module output"]
   crate__ikarita__shown["module shown"]:::this
   crate__ikarita__commands -.-> crate__ikarita__shown
+  crate__ikarita__descriptions -.-> crate__ikarita__shown
   crate__ikarita__errors -.-> crate__ikarita__shown
   crate__ikarita__output -.-> crate__ikarita__shown
   classDef this stroke-width:3px

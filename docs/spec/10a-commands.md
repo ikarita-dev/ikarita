@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T08:36:18+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:10:52+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -104,13 +104,17 @@ Before its first other git call, a command that needs a repository runs
 
 # Configuration and input
 
-- There is no configuration file (D57). The tool reads no file of its own
-  in the repository except the committed map, and no file in the home
+- There is no configuration file (D57). An option or an environment
+  variable changes a rule. The tool reads no file of its own in the
+  repository except the committed map, the CI job file and the block of
+  ikarita in `AGENTS.md` and `CLAUDE.md` (D340), and no file in the home
   folder except its own data, its cache and the skill that it installed.
 - Only these environment variables change what a command does: `PATH`,
   `HOME`, `TMPDIR`, `XDG_CACHE_HOME` and `XDG_DATA_HOME` (Linux),
   `NO_COLOR` and `TERM` (colour), `CI` and `GITHUB_ACTIONS` (the hooks,
-  below), `IKARITA_SHARE_SERVICE` (D87), the proxy variables of `share`
+  below), `IKARITA_SHARE_SERVICE` (D87), `IKARITA_NO_SKILL` (D327),
+  `IKARITA_NO_AGENTS` (D340), `IKARITA_BASE` and `IKARITA_DESCRIPTIONS`
+  of `check` (D342, D343), the proxy variables of `share`
   and `unshare` ([Sharing: the commands](/spec/14c-share-commands.md)),
   and the variables of git, which git reads (item 2 above).
 - A command never asks a question and never reads standard input. It
@@ -170,8 +174,8 @@ Before its first other git call, a command that needs a repository runs
 
 | Code | Meaning |
 | --- | --- |
-| 0 | The command did its work. `check`: the map is current. `hooks`: each hook calls `ikarita hook`. `open`: also when the browser could not be opened. `unshare`: also when the share already stopped. Each `--help` and `--version`. |
-| 1 | `check`: the committed map is not the map of the code (D68). `hooks`: a hook still does not call `ikarita hook`, and the command printed the line to add (D188). No other command. |
+| 0 | The command did its work. `check`: the map is current, and with a base each changed part has a description (or the mode is `warn`). `hooks`: each hook calls `ikarita hook`. `open`: also when the browser could not be opened. `unshare`: also when the share already stopped. Each `--help` and `--version`. |
+| 1 | `check`: the committed map is not the map of the code (D68), or with a base a changed part has no description and the mode is `fail` (D342). `hooks`: a hook still does not call `ikarita hook`, and the command printed the line to add (D188). No other command. |
 | 2 | The command could not do its work: a wrong argument, not a git repository, git missing or too old, a reader error, a file that cannot be written, a network error of `share` or `unshare`. |
 | 128 + n | The command was stopped by the signal n (130 for `SIGINT`, 143 for `SIGTERM`). It prints nothing more and no JSON. |
 
@@ -280,8 +284,8 @@ Options:
   --version          Show the version
 
 Each command takes --json: one JSON document on standard output.
-Exit codes: 0 success, 1 check found an old map or hooks found a hook
-that you must change, 2 an error.
+Exit codes: 0 success, 1 check found an old map or a changed part with
+no description, or hooks found a hook that you must change, 2 an error.
 
 Examples:
   ikarita map                      write the map; commit docs/ikarita/
@@ -368,6 +372,7 @@ No command leaves a partial map (D59):
 | D168 | The position text (the word `Share position`) |
 | D192 | The commands (the network of the page of `open`); The position text |
 | D188, D189, D190 | The commands (`hooks`); The repository (the folder as `~/<path>`); Configuration and input (the one short line); Exit codes (`hooks`) |
+| D327, D340, D342, D343 | Configuration and input (the variables; the files that the tool reads); Exit codes (`check`) |
 
 # Related
 

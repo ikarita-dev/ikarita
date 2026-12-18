@@ -88,9 +88,17 @@ pub fn run(context: Context) -> i32 {
                 Command::Map {
                     dry_run,
                     no_skill,
+                    no_agents,
                     json,
-                } => (map(&mut run, (dry_run, no_skill), json), json),
-                Command::Check { json } => (check(&mut run, json), json),
+                } => (map(&mut run, (dry_run, no_skill, no_agents), json), json),
+                Command::Check {
+                    base,
+                    descriptions,
+                    json,
+                } => {
+                    let options = (base.as_deref(), descriptions.as_deref());
+                    (check(&mut run, options, json), json)
+                }
                 Command::Open {
                     position,
                     since,

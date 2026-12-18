@@ -1,11 +1,14 @@
 //! `<name> check` (10b): compares the committed map with the map that the
 //! code gives, byte for byte, and writes nothing in the working folder.
-//! It repairs the setup and checks the hooks first (11b).
+//! It repairs the setup and checks the hooks first (11b). With a base
+//! commit, it also fails when a part that the change touches has no
+//! description (D342, `check_descriptions`).
 
 use ikarita_core::map_folder;
 use ikarita_model::NAME;
 use serde::Serialize;
 
+use super::check_descriptions::{Descriptions, base_of, check_descriptions, mode_of};
 use super::{
     Run, SetupAction, file_line, map_now, readme_path, readme_version_of_tree, stopped,
     warn_when_ignored,
@@ -53,16 +56,25 @@ struct CheckResult<'a> {
     setup: Vec<SetupAction>,
     hooks: &'static str,
     hooks_missing: Vec<String>,
+    descriptions: &'a Descriptions,
     warnings: &'a [Warning],
 }
 
-/// Runs `check`. Gives the exit code: 0 when the map is current, else 1.
+/// Runs `check`. Gives the exit code: 0 when the map is current and the
+/// rule of the descriptions passes, else 1. `options` are the values of
+/// `--base` and `--descriptions`.
 ///
 /// # Errors
 ///
 /// Each error of 10d that stops `check`: then it does not know if the map
 /// is current (exit 2).
-pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
+pub fn check(
+    run: &mut Run,
+    options: (Option<&str>, Option<&str>),
+    json: bool,
+) -> Result<i32, ErrorMessage> {
+    let mode = mode_of(options.1, run.env)?;
+    let base = base_of(options.0, run.env);
     let repository = Repository::open(run.folder, run.env)?;
     let (setup, hooks) = repair(&repository, run.env, run.output, true, Report::Short);
     let root = &repository.root;
@@ -78,7 +90,7 @@ pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
         run.output.note(map_older(map, run.version));
         different.push(readme.clone());
     }
-    let (_, files) = map_now(&repository, run, &stamp.version)?;
+    let (made, files) = map_now(&repository, run, &stamp.version)?;
     warn_when_ignored(&repository, &files, run.output);
     let map_paths: Vec<String> = files
         .iter()
@@ -114,6 +126,13 @@ pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
         }
     }
     let current = found.is_empty();
+    let descriptions = check_descriptions(
+        &repository,
+        &made.map,
+        (base.as_deref(), mode),
+        run.env,
+        run.output,
+    )?;
     if json {
         let result = CheckResult {
             current,
@@ -134,15 +153,21 @@ pub fn check(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
             setup,
             hooks: hooks.hooks,
             hooks_missing: hooks.missing,
+            descriptions: &descriptions,
             warnings: run.output.warnings(),
         };
         let text = json_document("check", &result);
         run.output.result(&text);
     } else {
-        let text = text(run.output, &found, &counts, files.len(), no_map);
+        let mut text = text(run.output, &found, &counts, files.len(), no_map);
+        text.push_str(&super::check_descriptions::text(&descriptions));
         run.output.result(&text);
     }
-    Ok(if current { 0 } else { 1 })
+    Ok(if current && !descriptions.fails() {
+        0
+    } else {
+        1
+    })
 }
 
 /// The text output of `check` (10b, "The text output").

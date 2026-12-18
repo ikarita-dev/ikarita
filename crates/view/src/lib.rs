@@ -6,7 +6,9 @@
 //! 350 lines, joined here in one fixed order at build time. This crate
 //! gives the local page of `open`: one file with everything inline (12a),
 //! with a content policy that allows only its own inline blocks (12g),
-//! and the four files of the view of the share service (`service`).
+//! and the four files of the view of the share service (`service`). Each
+//! of the three deliveries (`Mode`) holds the same source files, without
+//! the script files that it can never run (D335).
 
 #![forbid(unsafe_code)]
 
@@ -41,13 +43,22 @@ const STYLE: (&[&str], &str) = joined!(
     "css/card.css",
 );
 
-/// The script files in their order, and their joined text. The order
-/// matters only for the code that runs at once: `main.js` is last.
-const SCRIPT: (&[&str], &str) = joined!(
+/// The list of the files of a folder of `files/` in their order, each
+/// with its text.
+macro_rules! listed {
+    ($($path:literal),* $(,)?) => {
+        &[$(($path, include_str!(concat!("../files/", $path)))),*]
+    };
+}
+
+/// The script files in their order, each with its text. The order matters
+/// only for the code that runs at once: `main.js` is last.
+const SCRIPT: &[(&str, &str)] = listed!(
     "js/dom.js",
     "js/words.js",
     "js/marks.js",
     "js/data.js",
+    "js/lock.js",
     "js/unlock.js",
     "js/shapes.js",
     "js/code.js",
@@ -72,8 +83,47 @@ const SCRIPT: (&[&str], &str) = joined!(
     "js/copy.js",
     "js/shared.js",
     "js/sendshare.js",
+    "js/start.js",
     "js/main.js",
 );
+
+/// The three deliveries of the view (12a, 16a). Each holds the same source
+/// files, without the script files that it can never run (D335).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Mode {
+    /// The local page of `open`: its button `Share` sends to its share
+    /// service (D192).
+    Local,
+    /// The page of `open --out`: its button `Share position` copies the
+    /// link (D168). It has no share service.
+    File,
+    /// The view of the share service: a shared page, with no data block
+    /// (14e), and the live map of the site, with a data block (16a).
+    Shared,
+}
+
+impl Mode {
+    /// The three modes.
+    pub const ALL: [Self; 3] = [Self::Local, Self::File, Self::Shared];
+
+    /// The script files that a page of this mode can never run (D335).
+    #[must_use]
+    pub fn left_out(self) -> &'static [&'static str] {
+        match self {
+            // No shared page, and `Share` in place of the copy.
+            Self::Local => &["js/unlock.js", "js/shared.js", "js/copy.js"],
+            // No share service and no shared page: no lock and no unlock.
+            Self::File => &[
+                "js/lock.js",
+                "js/unlock.js",
+                "js/shared.js",
+                "js/sendshare.js",
+            ],
+            // Its own start, and the button `Share` is not active (D195).
+            Self::Shared => &["js/start.js", "js/sendshare.js"],
+        }
+    }
+}
 
 /// The HTML of the page, with its tokens.
 const HTML: &str = include_str!("../files/view.html");
@@ -87,10 +137,10 @@ pub fn style_files() -> &'static [&'static str] {
     STYLE.0
 }
 
-/// The files of the script, in their order (16a).
+/// The files of the script, in their order (16a): each file of all modes.
 #[must_use]
-pub fn script_files() -> &'static [&'static str] {
-    SCRIPT.0
+pub fn script_files() -> Vec<&'static str> {
+    SCRIPT.iter().map(|(path, _)| *path).collect()
 }
 
 /// The licence line of the page (12a, "The order of the file").
@@ -114,13 +164,19 @@ pub fn style(version: &str) -> String {
     named(STYLE.1, version)
 }
 
-/// The joined script: `"use strict";` and one function that runs at once,
-/// with the files inside it in the order of the list (16a).
+/// The joined script of a mode: `"use strict";` and one function that
+/// runs at once, with the files of the mode inside it in the order of the
+/// list (16a, D335).
 #[must_use]
-pub fn script(version: &str) -> String {
+pub fn script(version: &str, mode: Mode) -> String {
+    let joined: String = SCRIPT
+        .iter()
+        .filter(|(path, _)| !mode.left_out().contains(path))
+        .map(|(_, text)| *text)
+        .collect();
     format!(
         "\"use strict\";\n(function () {{\n{}}})();\n",
-        named(SCRIPT.1, version)
+        named(&joined, version)
     )
 }
 
@@ -142,7 +198,9 @@ pub fn data_block(snapshot: &str) -> String {
 /// normalised form of 14a (`<scheme>://<host>[:<port>]`, which holds no
 /// character that HTML or a policy reads): the policy allows requests to
 /// it, and a `<meta>` names it for the button `Share` (D192). It is never
-/// in the snapshot (14a, rule 6). The page of `open --out` has none.
+/// in the snapshot (14a, rule 6). The page of `open --out` has none. So a
+/// page with a service has the script of the mode `local`, and a page
+/// without one the script of the mode `file` (D335).
 #[must_use]
 pub fn local_page(version: &str, snapshot: &str, service: Option<&str>) -> String {
     debug_assert!(service.is_none_or(|text| {
@@ -151,7 +209,12 @@ pub fn local_page(version: &str, snapshot: &str, service: Option<&str>) -> Strin
     }));
     let ground = policy::inline_text(named(GROUND, version).trim_end());
     let style = policy::inline_text(&format!("\n{}", style(version)));
-    let script = policy::inline_text(&format!("\n{}", script(version)));
+    let mode = if service.is_some() {
+        Mode::Local
+    } else {
+        Mode::File
+    };
+    let script = policy::inline_text(&format!("\n{}", script(version, mode)));
     let mut head = policy::policy_meta(&[&ground, &script], &[&style], service);
     if let Some(service) = service {
         head.push_str(&format!(
@@ -173,6 +236,15 @@ pub fn local_page(version: &str, snapshot: &str, service: Option<&str>) -> Strin
     }
 }
 
+/// The scripts of the three modes, one after the other: for the tests of
+/// text that each mode has, or that no mode has.
+#[cfg(test)]
+fn all_scripts(version: &str) -> String {
+    Mode::ALL.map(|mode| script(version, mode)).concat()
+}
+
+#[cfg(test)]
+mod modes_tests;
 #[cfg(test)]
 mod page_tests;
 #[cfg(test)]

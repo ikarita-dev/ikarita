@@ -36,8 +36,8 @@ None.
 
 ## Used by
 
-- [module `ikarita::hook::events`](events.md) · approximate · `use` line · [`src/hook/events.rs:13`](../../../../../src/hook/events.rs#L13)
-- [module `ikarita::hook::replace`](replace.md) · approximate · `use` line · [`src/hook/replace.rs:11`](../../../../../src/hook/replace.rs#L11)
+- [module `ikarita::hook::events`](events.md) · approximate · `use` line · [`src/hook/events.rs:14`](../../../../../src/hook/events.rs#L14)
+- [module `ikarita::hook::replace`](replace.md) · approximate · `use` line · [`src/hook/replace.rs:12`](../../../../../src/hook/replace.rs#L12)
 
 ## Neighbours
 
