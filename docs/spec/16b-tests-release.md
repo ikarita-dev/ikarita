@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T09:30:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T15:20:00+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -268,11 +268,15 @@ How it is built (step 17):
   `open` with no `--out`. The pages are never committed; the folder is
   removed at the end.
 - The project `page-file` runs the tests that need no browser (the size of
-  the page, the privacy tests 1, 2 and 4 of `14a`) one time; the projects
+  the page: its data and HTML, and the style and the script of the page
+  of `open --out` and of the local page, D336, D338; the privacy tests 1,
+  2 and 4 of `14a`) one time; the projects
   `chromium`, `firefox` and `webkit` run the others. A test fails on each
   error of the script, each message of the console, each request and each
   violation of the content policy of its page. No test retries.
-- The speed runs in each job `browser`, only in Chromium.
+- The speed runs in each job `browser`, only in Chromium: each run of the
+  first picture is a new page load, and a second test runs it with the
+  CPU 4 times slower (D339).
 - The tests of the lock (`specs/lock.spec.js`, step 18) open the test
   page of the lock of the view crate from its folder, with the test
   vector of `ikarita-share`; the global setup also locks the snapshot of

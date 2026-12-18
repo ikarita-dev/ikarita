@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T21:36:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T15:20:00+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -45,8 +45,10 @@ or the snapshot, the lock and the share service (see
 - The page works when the browser opens it from a `file:` address. It
   works the same from an `http:` or `https:` address (the file way of
   sharing, D82).
-- The same view code (the HTML, the style and the scripts, without the
-  data) is the view of the share service (D84). The local page holds the
+- The same source files of the view (the HTML, the style and the
+  scripts, without the data) give the view of the share service (D84).
+  Each delivery holds only the script files that it can run, so the
+  three scripts are not the same (D335). The local page holds the
   code inline. The share service gives it as four files at `/v/<v>/`:
   `view.html`, `ground.js`, `view.css` and `view.js`, with no inline
   script and no inline style ([The share service](/spec/14b-share-service.md),

@@ -4,7 +4,7 @@ title: "ikarita spec — services, databases and jobs on the card, the pictures 
 description: "What 0.1.0-alpha.7 shows of a service, a database and a job: the exact words of the card and its section of what is not known, the place of the boxes in the folder map, the lines, the committed pages and what changes in the committed map of a repository, the map data format 3 and the snapshot 5, the size of the style and the script, the speed, what the owner asked for that this release does not give with the proposal of the lead, and what waits for 0.1.0-alpha.8. The last of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:42:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T15:20:00+09:00" }
 ---
 
 This file is the last of four files on `0.1.0-alpha.7`. [21a](/spec/21a-services-databases.md)
@@ -233,6 +233,12 @@ code; it never minifies and keeps the comments (D162).
 with about 1 900 bytes left after the estimate. When a slice needs more,
 the build stops and the lead decides between a cut and a decision of the
 owner.
+
+Since `0.1.0-alpha.9` the limit of 180 000 bytes applies to the style and
+the script of each delivery of the view, and each delivery holds only the
+script files that it can run (D335, D336); the page limit of
+`example-fleet` counts only the data and the HTML (D338). See
+[12g](/spec/12g-page-grounds-tests.md), "The size and the speed".
 
 # The speed
 

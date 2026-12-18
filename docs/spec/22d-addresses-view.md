@@ -4,7 +4,7 @@ title: "ikarita spec — addresses, website calls and pages on the card, the pic
 description: "What 0.1.0-alpha.8 shows of a service found by an address, the section Used for of a service, a web address and a database, of a web address, of the line from a website to its API and of the pages of frameworks: the exact words of the card and of what is not known, the cap of the list of pages, the place in the pictures, the committed pages and what changes in the committed map of a repository, the map data format 4 and the snapshot 6, the size of the style and the script within 180 000 bytes, the speed, what waits, and the open questions. The last of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:19:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T15:20:00+09:00" }
 ---
 
 This file is the last of four files on `0.1.0-alpha.8`.
@@ -279,6 +279,12 @@ double click that opens the box of its first click when the fit moved
 the picture. The step of D317 that the build needed: none. After the fix
 round of D331 and D332 (the zoom with the card, the head of the frame,
 the wheel over the card): 179 798 bytes (202 free).
+
+Since `0.1.0-alpha.9` the limit of 180 000 bytes applies to the style and
+the script of each delivery of the view, and each delivery holds only the
+script files that it can run (D335, D336); the page limit of
+`example-fleet` counts only the data and the HTML (D338). See
+[12g](/spec/12g-page-grounds-tests.md), "The size and the speed".
 
 **Where the bytes come from, in this order** (D317). The build measures
 the page of `0.1.0-alpha.7` first, and stops after the first step that
