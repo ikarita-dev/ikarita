@@ -158,11 +158,14 @@ pub fn blocks_at_map(
     version: &str,
     no_agents: bool,
     output: &mut Output,
-) {
+) -> Vec<&'static str> {
     if no_agents || turned_off(env) {
-        return;
+        return Vec::new();
     }
+    let mut names = Vec::new();
     for written in write_blocks(root, version, output) {
         output.note(agents_block_written(written.name));
+        names.push(written.name);
     }
+    names
 }

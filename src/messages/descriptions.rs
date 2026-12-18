@@ -70,9 +70,7 @@ pub fn base_not_found(base: &str) -> String {
 pub fn agents_block_written(path: &str) -> Notice {
     Notice {
         code: "agents-block",
-        message: format!(
-            "wrote the block of {NAME} in {path}: the rules for agents. Commit it with the code."
-        ),
+        message: format!("wrote the block of {NAME} in {path}: the rules for agents."),
     }
 }
 

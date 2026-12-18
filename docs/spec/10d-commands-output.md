@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open, hooks and skill field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:12:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T18:22:29+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -296,7 +296,7 @@ ikarita: crates/shop-api/Cargo.toml: "cargo metadata" refused it. Repair the fil
 | `no-description` | note (`map`, the hook `pre-commit`) | a part that the change since `HEAD` touches has no description (`10b`, D341); one line for each part, at most 20, then one line for the others | `ikarita: no description: <word> <label> (<place>): <rule>` and `ikarita: no description: <n> more parts; see "Descriptions" in docs/ikarita/README.md.` |
 | `no-description-total` | note (`map`, the hook `pre-commit`) | after the lines `no-description` | `ikarita: <n> changed part has no description in the code. Write each description in the same change: "ikarita check" in CI fails without it. The skill ikarita gives the rule of each language.` (`<n> changed parts have` for more than one) |
 | `descriptions-not-checked` | note (`check`) | `check` has no base commit (`10b`, "The rule of the descriptions"; D343) | `ikarita: the descriptions of the changed parts were not checked: <reason>. The check of the map is not changed.` |
-| `agents-block` | note (`map`, the hook `pre-commit`) | the tool wrote its block in `AGENTS.md` or `CLAUDE.md` (D340) | `map`: `ikarita: wrote the block of ikarita in <file>: the rules for agents. Commit it with the code.`; the hook, when it put the file into the commit: `ikarita: wrote the block of ikarita in <file>: the rules for agents. It is in this commit.` |
+| `agents-block` | note (`map`, the hook `pre-commit`) | the tool wrote its block in `AGENTS.md` or `CLAUDE.md` (D340) | `map`: `ikarita: wrote the block of ikarita in <file>: the rules for agents.` (the last line of the output names the file to commit, `10b`); the hook, when it put the file into the commit: `ikarita: wrote the block of ikarita in <file>: the rules for agents. It is in this commit.` |
 | `agents-block-unstaged` | note (the hook `pre-commit`) | the hook wrote the block, and the file had changes that are not staged (`11a`) | `ikarita: wrote the block of ikarita in <file>, but <file> has other changes that are not staged, so it is not in this commit. Commit <file>.` |
 | `agents-block-broken` | note (`map`, the hook) | the marker lines of the file are not one pair | `ikarita: did not change <file>: its lines <!-- ikarita:start … --> and <!-- ikarita:end --> are not one pair. Keep one pair, or remove both.` |
 | `agents-block-not-file` | note (`map`, the hook) | the file is a folder or not UTF-8 text | `ikarita: did not write the block of ikarita in <file>: it is not a regular file.` |

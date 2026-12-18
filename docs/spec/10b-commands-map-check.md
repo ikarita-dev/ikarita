@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:11:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T18:22:29+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -140,10 +140,15 @@ Commit docs/ikarita/ with the code.
 3. `<n> of <m> parts have no description in the code.`, where n and m are
    the counts of [The core](/spec/07a-core-map.md), only when n is not 0.
    The skill tells an agent to write these doc comments (D58).
-4. When the command wrote a file: `Commit docs/ikarita/ with the code.`
-   At the first map, or at the adoption of `11c`, when the CI job file
-   was written, the line is
-   `Commit docs/ikarita/ and .github/workflows/ikarita.yml with the code.`
+4. One line names each file that the command wrote and that the person
+   commits, in this order: `docs/ikarita/` when the command wrote a file
+   of the map; `.github/workflows/ikarita.yml` when it wrote the CI job
+   file (at the first map, or at the adoption of `11c`); `AGENTS.md` and
+   `CLAUDE.md` when it wrote the block for agents in them (step 11, D340).
+   For example `Commit docs/ikarita/ with the code.`, or at a first map
+   `Commit docs/ikarita/, .github/workflows/ikarita.yml and AGENTS.md with the code.`
+   Two names are joined by `and`; more names by commas and a last `and`.
+   When the command wrote none of these files, no line.
 
 With `--dry-run`, lines 1 and 3 are the same, line 2 is
 `Nothing was written (--dry-run): 1 new, 2 changed, 1 deleted, 30 unchanged.`,
@@ -214,7 +219,9 @@ current: do not edit it.
    `AGENTS.md` is usual). A folder or a file that is not UTF-8 text is
    left with the note `agents-block-not-file`.
 4. Each file that the step writes gives the note `agents-block`:
-   `ikarita: wrote the block of ikarita in AGENTS.md: the rules for agents. Commit it with the code.`
+   `ikarita: wrote the block of ikarita in AGENTS.md: the rules for agents.`
+   The last line of the text output names the file to commit (line 4 of
+   "The text output").
 5. Nothing is written in CI (`CI` or `GITHUB_ACTIONS` = `true`), with
    `--dry-run`, with `--no-agents`, or with the variable
    `IKARITA_NO_AGENTS` set and not empty: the same rule as the skill
