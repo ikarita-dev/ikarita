@@ -32,14 +32,14 @@ None.
 - [module `ikarita::places_json`](places_json.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:17`](../../../../src/snapshot.rs#L17)
 - [module `ikarita::snapshot_map`](snapshot_map.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:18`](../../../../src/snapshot.rs#L18)
 
-Indirect: 27 more parts, through the parts above.
+Indirect: 28 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 5 relations of parts inside · [`src/commands/now.rs:16`](../../../../src/commands/now.rs#L16)
 - [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/links.rs:17`](../../../../src/history/links.rs#L17)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 

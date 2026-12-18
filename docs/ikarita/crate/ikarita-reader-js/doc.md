@@ -16,7 +16,10 @@ x-ikarita-format: "1"
 
 > The file comment of a code file (19b, "Descriptions"; D226): the first
 > comment that is not for a tool or a licence, when an empty line, an
-> import or nothing comes after it, or when it has a tag of a file.
+> import or nothing comes after it, or when it has a tag of a file. With
+> no such comment, the first comment right after the last import, when
+> an empty line comes after it, it has a tag of a file, or it has two
+> lines of text (D356). An `export … from` line counts as an import.
 
 ## Entry points and pages
 
@@ -24,12 +27,13 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/doc.rs:8`](../../../../crates/reader-js/src/doc.rs#L8)
+- [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/doc.rs:11`](../../../../crates/reader-js/src/doc.rs#L11)
 
 Indirect: 7 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-js::custom`](custom.md) · approximate · `use` line · [`crates/reader-js/src/custom.rs:9`](../../../../crates/reader-js/src/custom.rs#L9)
 - [module `ikarita-reader-js::parse`](parse.md) · approximate · `use` line · [`crates/reader-js/src/parse.rs:10`](../../../../crates/reader-js/src/parse.rs#L10)
 - [module `ikarita-reader-js::parts`](parts.md) · approximate · `use` line · [`crates/reader-js/src/parts.rs:14`](../../../../crates/reader-js/src/parts.rs#L14)
 
@@ -39,9 +43,11 @@ Indirect: 12 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_js__custom["module custom"]
   crate__ikarita_reader_js__doc["module doc"]:::this
   crate__ikarita_reader_js__parse["module parse"]
   crate__ikarita_reader_js__parts["module parts"]
+  crate__ikarita_reader_js__custom -.-> crate__ikarita_reader_js__doc
   crate__ikarita_reader_js__doc -.-> crate__ikarita_reader_js__parse
   crate__ikarita_reader_js__parse -.-> crate__ikarita_reader_js__doc
   crate__ikarita_reader_js__parts -.-> crate__ikarita_reader_js__doc

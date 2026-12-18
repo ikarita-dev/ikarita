@@ -43,6 +43,7 @@ None.
 - [module `ikarita::position`](position.md) · approximate · 3 relations of parts inside · [`src/commands/now.rs:14`](../../../../src/commands/now.rs#L14)
 - [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/commands.rs:122`](../../../../src/commands.rs#L122)
 - [module `ikarita::repository`](repository.md) · approximate · `use` line, and 8 relations of parts inside · [`src/commands.rs:29`](../../../../src/commands.rs#L29)
+- [module `ikarita::settings`](settings.md) · approximate · path in the code · [`src/commands.rs:122`](../../../../src/commands.rs#L122)
 - [module `ikarita::setup`](setup.md) · approximate · 13 relations of parts inside · [`src/commands/check.rs:22`](../../../../src/commands/check.rs#L22)
 - [module `ikarita::sharing`](sharing.md) · approximate · 12 relations of parts inside · [`src/commands/open.rs:19`](../../../../src/commands/open.rs#L19)
 - [module `ikarita::shown`](shown.md) · approximate · 5 relations of parts inside · [`src/commands/hooks.rs:20`](../../../../src/commands/hooks.rs#L20)
@@ -60,7 +61,7 @@ Indirect: 8 more parts, through the parts above.
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 6 relations of parts inside · [`src/hook.rs:15`](../../../../src/hook.rs#L15)
 - [module `ikarita::setup`](setup.md) · approximate · `use` line, and 3 relations of parts inside · [`src/setup.rs:27`](../../../../src/setup.rs#L27)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 

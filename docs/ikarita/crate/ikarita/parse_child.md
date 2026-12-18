@@ -31,11 +31,13 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`src/parse_child.rs:14`](../../../../src/parse_child.rs#L14)
 - [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/parse_child.rs:47`](../../../../src/parse_child.rs#L47)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · path in the code · [`src/commands.rs:109`](../../../../src/commands.rs#L109)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Neighbours
 

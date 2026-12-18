@@ -15,6 +15,7 @@ mod address;
 mod apps;
 mod calls;
 mod child;
+mod custom;
 mod doc;
 mod entries;
 mod entry;
@@ -49,6 +50,7 @@ mod workers;
 #[cfg(test)]
 mod support;
 
+pub use custom::{Custom, PLACE};
 pub use entries::not_looked_for_texts;
 pub use kinds::{JS_APP, JS_FOLDER};
 
@@ -67,8 +69,20 @@ use crate::stack::STACK;
 use crate::tsconfig::Configs;
 
 /// The TypeScript and JavaScript reader (19a). Its identifier is `js`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct JsReader;
+/// With a custom description template (D353), it removes the fixed text
+/// of the template from each file comment that matches it.
+#[derive(Clone, Debug, Default)]
+pub struct JsReader {
+    custom: Option<Custom>,
+}
+
+impl JsReader {
+    /// The reader with the custom template of `ikarita.toml`, if any.
+    #[must_use]
+    pub fn with_custom(custom: Option<Custom>) -> Self {
+        JsReader { custom }
+    }
+}
 
 impl Reader for JsReader {
     fn id(&self) -> ReaderId {
@@ -107,7 +121,10 @@ impl Reader for JsReader {
             let repo = Repo::new(&tree.files, &bytes)?;
             let mut configs = Configs::new(&repo, &bytes);
             let mut files = JsFiles::new(root.clone(), channel);
-            let found = run::run(&repo, &mut configs, &mut files)?;
+            let mut found = run::run(&repo, &mut configs, &mut files)?;
+            if let Some(custom) = &self.custom {
+                custom::apply(custom, &mut found.reads);
+            }
             facts::facts(&repo, &found, &configs.unreadable)
         })?
     }

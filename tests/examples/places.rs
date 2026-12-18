@@ -127,7 +127,7 @@ const LIMIT: std::time::Duration = std::time::Duration::from_secs(2);
 
 #[test]
 fn the_places_of_example_fleet_are_fast() {
-    let readers = ikarita::readers::readers();
+    let readers = ikarita::readers::readers(None);
     let readers: Vec<&dyn ikarita_model::Reader> = readers.iter().map(AsRef::as_ref).collect();
     let examples = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples");
     let map = |name: &str| {
@@ -171,7 +171,7 @@ fn the_places_of_example_fleet_are_fast() {
 /// box can carry, so each arrow head is seen whole.
 #[test]
 fn no_line_meets_the_word_of_a_mark_in_example_shop_and_example_fleet() {
-    let readers = ikarita::readers::readers();
+    let readers = ikarita::readers::readers(None);
     let readers: Vec<&dyn ikarita_model::Reader> = readers.iter().map(AsRef::as_ref).collect();
     let examples = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples");
     let map = |name: &str| {

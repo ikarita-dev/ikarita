@@ -24,6 +24,7 @@ pub mod places_json;
 pub mod position;
 pub mod readers;
 pub mod repository;
+pub mod settings;
 pub mod setup;
 pub mod sharing;
 pub mod shown;

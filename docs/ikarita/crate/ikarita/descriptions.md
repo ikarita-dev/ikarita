@@ -37,14 +37,14 @@ None.
 - [module `ikarita::repository`](repository.md) · approximate · `use` line · [`src/descriptions.rs:23`](../../../../src/descriptions.rs#L23)
 - [module `ikarita::shown`](shown.md) · approximate · `use` line · [`src/descriptions.rs:24`](../../../../src/descriptions.rs#L24)
 
-Indirect: 26 more parts, through the parts above.
+Indirect: 27 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/check_descriptions.rs:12`](../../../../src/commands/check_descriptions.rs#L12)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:20`](../../../../src/hook/events.rs#L20)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 
