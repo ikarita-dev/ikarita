@@ -10,19 +10,19 @@ const { pages, snapshot, canonical, watch, open, goTo, selectBox } = require('..
 const NOT_KNOWN = {
   outside: [
     'Whether a key of this service is set in production. The map reads the names of variables, never their values.',
-    'What the app uses this service for.',
+    'Why the app needs this service, beyond what the descriptions of its users say.',
     'What the app does when this service fails or has no key, and which other service can do the same job.',
     'How important this service is for the people who use the app.',
   ],
   data: [
     'Where the data is kept in production, and whether these parts use one place or several.',
-    'What data it keeps.',
+    'What data it keeps, beyond what the descriptions of its users say.',
     'What the app does when it is not available.',
     'How important it is for the people who use the app.',
   ],
   job: [
     'Whether this schedule runs in production. A deploy can change it.',
-    'What the job does.',
+    'Why the app needs this job, beyond what the description of the part that it runs says.',
     'What happens when the job fails.',
     'How important it is for the people who use the app.',
   ],
@@ -48,7 +48,7 @@ test('the card of a service has its facts, what the code does not prove, and the
   await expect(card(page).locator('.about .fact').first()).toContainText('package ');
   await expect(card(page).locator('.not-known li')).toHaveText(NOT_KNOWN.outside);
   await expect(card(page).locator('.used-by')).toContainText('package stripe');
-  expect(await sectionTitles(page)).toEqual(['Facts', 'Not known from the code', 'Uses', 'Used by', 'Code']);
+  expect(await sectionTitles(page)).toEqual(['Used for', 'Facts', 'Not known from the code', 'Uses', 'Used by', 'Code']);
   // The large card: Facts, then Not known from the code, then Code in the
   // first column; Uses and Used by in the second.
   await card(page).locator('.card-size').click();
@@ -59,7 +59,7 @@ test('the card of a service has its facts, what the code does not prove, and the
   await selectBox(page, 'database:postgresql');
   await expect(card(page).locator('.card-kind .role-sign')).toHaveCount(0);
   await expect(card(page).locator('.not-known li')).toHaveText(NOT_KNOWN.data);
-  expect(await sectionTitles(page)).toEqual(['Facts', 'Not known from the code', 'Uses', 'Used by', 'Code']);
+  expect(await sectionTitles(page)).toEqual(['Used for', 'Facts', 'Not known from the code', 'Uses', 'Used by', 'Code']);
   // A code part has no such section.
   const data = snapshot(file);
   const home = data.levels.find((level) => level.open === data.homeOpen);

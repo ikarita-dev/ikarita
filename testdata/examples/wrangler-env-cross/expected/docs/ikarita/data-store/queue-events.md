@@ -12,6 +12,11 @@ x-ikarita-format: "1"
 - Kind: queue
 - Code: [`workers/a/wrangler.toml:10`](../../../workers/a/wrangler.toml#L10)
 
+## Used for
+
+- [queue consumer `b`](../job/queue-consumer-b.md): Queue consumer. Takes messages from `events-staging`.
+- [crate `worker-a`](../crate/worker-a.md): The Worker A: it writes the events of each request into its database. Binding `EVENTS`.
+
 ## What it does
 
 - Binding: `EVENTS`
@@ -27,7 +32,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its short line, the command ikarita hooks and the shared hook script (D188 to D190), the setup at the first map and in each other clone, the removal of the hooks by hand, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:55:00+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -640,6 +640,8 @@ Each line is one action of the setup, with a code for the JSON result
 | wrote the CI job file | `ci-job-written` | `.github/workflows/ikarita.yml` |
 | did not write the CI job file | `ci-job-not-written` | `.github/workflows/ikarita.yml` |
 | installed no git hook (in CI) | `hooks-skipped-ci` | null |
+| installed the skill for agents (D327, `15`) | `skill-installed` | the absolute path of the `SKILL.md` |
+| updated the skill for agents (each map, `15`) | `skill-updated` | the absolute path of the `SKILL.md` |
 
 When `CI` or `GITHUB_ACTIONS` is `true`, the first `map` writes the map
 folder and the CI job file, but does not do step 2: it installs no hook,

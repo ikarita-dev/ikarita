@@ -13,6 +13,12 @@ x-ikarita-format: "1"
 - Role: outside service
 - Code: [`src/space.rs:1`](../../../src/space.rs#L1)
 
+## Used for
+
+`reach ›`
+
+- [module `reach::space`](../crate/reach/space.md): No description in the code. Address `api.nasa.gov`.
+
 ## What it does
 
 - Host: `api.nasa.gov`
@@ -20,7 +26,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Whether a key of this service is set in production. The map reads the names of variables, never their values.
-- What the app uses this service for.
+- Why the app needs this service, beyond what the descriptions of its users say.
 - What the app does when this service fails or has no key, and which other service can do the same job.
 - How important this service is for the people who use the app.
 - Whether the code calls this address in production. The map found the address as a text in the code.

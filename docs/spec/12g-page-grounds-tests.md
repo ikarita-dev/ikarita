@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:20:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -173,7 +173,7 @@ page of `open --out` has neither: it sends nothing.
 
 - 1 KB is 1000 bytes in each limit of this spec.
 - The page of `example-fleet` (154 parts, 140 relations in the folder
-  `crates/`) must be at most 460 KB (460000 bytes; D261). The accepted
+  `crates/`) must be at most 465 KB (465000 bytes; D261, D330). The accepted
   prototype was 293 KB.
 - The style and the script together, without the data, must be at most
   180 KB (180000 bytes; D262, D286), with no minification. The script has no outside
@@ -187,7 +187,9 @@ page of `open --out` has neither: it sends nothing.
   The folder map of `0.1.0-alpha.6` set the page to 460 KB and the style
   and the script to 176 KB, from measured needs (D261, D262).
   `0.1.0-alpha.8` keeps the limit at 180 KB and finds its bytes in the
-  order of [22d](/spec/22d-addresses-view.md) (D317).
+  order of [22d](/spec/22d-addresses-view.md) (D317); it sets the page to
+  465 KB, because a full style and script and the snapshot of
+  `example-fleet` do not fit in 460 KB (D330).
   `0.1.0-alpha.7` sets the style and the script to 180 KB (180000 bytes,
   D286) for the card of services, databases and jobs
   ([21d](/spec/21d-services-view.md)).
@@ -350,7 +352,7 @@ and view. For each combination it checks:
 - The size of the page of `example-fleet` and the speed of the first
   drawing (above). The size test makes the page with `open --out`, with
   `example-fleet-before` as the compared point, and fails when the file
-  has more than 460000 bytes. A test of the view fails when the style and
+  has more than 465000 bytes. A test of the view fails when the style and
   the script together have more than 180000 bytes.
 - The content policy: the page has one policy, before each script and
   style; it has only the directives above; each inline script and style

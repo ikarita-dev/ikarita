@@ -13,16 +13,22 @@ x-ikarita-format: "1"
 - Role: outside service
 - Code: [`app/package.json:9`](../../../app/package.json#L9)
 
+## Used for
+
+`app › src ›`
+
+- [TypeScript file `app/src/mail.ts`](../js-app/app/src/mail~2ets.md): No description in the code. Package `resend`, address `api.resend.com`.
+
 ## What it does
 
+- Host: `api.resend.com`
 - Package: `resend ^4.0.0 in app/package.json`
 - Variable that these files read: `RESEND_API_KEY`
-- Host: `api.resend.com`
 
 ## Not known from the code
 
 - Whether a key of this service is set in production. The map reads the names of variables, never their values.
-- What the app uses this service for.
+- Why the app needs this service, beyond what the descriptions of its users say.
 - What the app does when this service fails or has no key, and which other service can do the same job.
 - How important this service is for the people who use the app.
 - Whether the code calls this address in production. The map found the address as a text in the code.

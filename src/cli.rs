@@ -85,7 +85,11 @@ pub fn run(context: Context) -> i32 {
                 output: &mut output,
             };
             match command {
-                Command::Map { dry_run, json } => (map(&mut run, dry_run, json), json),
+                Command::Map {
+                    dry_run,
+                    no_skill,
+                    json,
+                } => (map(&mut run, (dry_run, no_skill), json), json),
                 Command::Check { json } => (check(&mut run, json), json),
                 Command::Open {
                     position,

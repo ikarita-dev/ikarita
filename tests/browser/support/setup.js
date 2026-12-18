@@ -14,6 +14,7 @@ const { hostileSnapshot } = require('./hostile');
 const { folderPages } = require('./folders');
 const { laterPage } = require('./later');
 const { jsPages } = require('./js');
+const { addressPages } = require('./addresses');
 const { formatOne, snapshotThree, snapshotFour, olderForm } = require('./older');
 
 // The remote of the repository of the privacy tests (14a, "Tests", 1): its
@@ -117,6 +118,10 @@ module.exports = async function setup() {
   ScratchRepo.ofExample(scratch, 'services', 'services-catalog').run(['open', '--out', pages.services]);
   pages.jobs = out(scratch, 'jobs.html');
   ScratchRepo.ofExample(scratch, 'jobs', 'jobs-wrangler').run(['open', '--out', pages.jobs]);
+
+  // The addresses, the website line and the pages of frameworks (22a to
+  // 22d), and the section `Used for` (D322).
+  Object.assign(pages, addressPages(scratch, out));
 
   // A map with the five roles, of a language that the tool does not read.
   pages.later = laterPage(out(scratch, 'later.html'));

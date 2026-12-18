@@ -375,16 +375,16 @@
       "description": null,
       "facts": [
         {
+          "name": "host",
+          "value": "api.resend.com"
+        },
+        {
           "name": "package",
           "value": "resend ^4.0.0 in app/package.json"
         },
         {
           "name": "variable",
           "value": "RESEND_API_KEY"
-        },
-        {
-          "name": "host",
-          "value": "api.resend.com"
         }
       ],
       "tags": [],

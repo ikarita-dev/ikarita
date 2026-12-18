@@ -12,6 +12,16 @@ x-ikarita-format: "1"
 - Kind: R2 bucket
 - Code: [`crates/shop-api/wrangler.toml:14`](../../../crates/shop-api/wrangler.toml#L14)
 
+## Used for
+
+`shop-api › routes ›`
+
+- [module `shop-api::routes::products`](../crate/shop-api/routes/products.md): The routes of the product list, with the pictures of the bucket. Binding `FILES`.
+
+`shop-store ›`
+
+- [module `shop-store::files`](../crate/shop-store/files.md): Reads and writes the files of the bucket. Binding `FILES`.
+
 ## What it does
 
 - Binding: `FILES`
@@ -23,7 +33,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

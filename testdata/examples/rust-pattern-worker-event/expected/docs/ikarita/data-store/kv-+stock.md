@@ -12,6 +12,10 @@ x-ikarita-format: "1"
 - Kind: KV namespace
 - Code: [`wrangler.toml:6`](../../../wrangler.toml#L6)
 
+## Used for
+
+- [crate `stock-worker`](../crate/stock-worker.md): The Worker that keeps the stock of the shop. Binding `STOCK`.
+
 ## What it does
 
 - Binding: `STOCK`
@@ -21,7 +25,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

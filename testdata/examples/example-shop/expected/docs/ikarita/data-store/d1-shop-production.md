@@ -12,6 +12,14 @@ x-ikarita-format: "1"
 - Kind: D1 database
 - Code: [`crates/shop-api/wrangler.toml:9`](../../../crates/shop-api/wrangler.toml#L9)
 
+## Used for
+
+`shop-store ›`
+
+- [module `shop-store::migrate`](../crate/shop-store/migrate.md): No description in the code. Binding `DB`.
+- [module `shop-store::orders`](../crate/shop-store/orders.md): Reads and writes the orders. Binding `DB`.
+- [module `shop-store::products`](../crate/shop-store/products.md): Reads and writes the products. Binding `DB`.
+
 ## What it does
 
 - Binding: `DB`
@@ -23,7 +31,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

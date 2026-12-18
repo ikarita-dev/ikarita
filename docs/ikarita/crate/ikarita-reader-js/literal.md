@@ -27,16 +27,19 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-js::parse`](parse.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:310`](../../../../crates/reader-js/src/parse.rs#L310)
+- [module `ikarita-reader-js::address`](address.md) · approximate · 1 relation of a part inside · [`crates/reader-js/src/address/head.rs:139`](../../../../crates/reader-js/src/address/head.rs#L139)
+- [module `ikarita-reader-js::parse`](parse.md) · approximate · path in the code · [`crates/reader-js/src/parse.rs:325`](../../../../crates/reader-js/src/parse.rs#L325)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 13 more parts, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_js__address["module address"]
   crate__ikarita_reader_js__literal["module literal"]:::this
   crate__ikarita_reader_js__parse["module parse"]
+  crate__ikarita_reader_js__address -.-> crate__ikarita_reader_js__literal
   crate__ikarita_reader_js__parse -.-> crate__ikarita_reader_js__literal
   classDef this stroke-width:3px
 ```

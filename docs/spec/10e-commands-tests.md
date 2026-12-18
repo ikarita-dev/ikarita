@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T01:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:55:00+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -173,6 +173,14 @@ The tests of the repository of ikarita check the text of the skill of
 8. **The note.** `ikarita map` in an example with an installed skill of
    a different version prints the note `skill-outdated`; with the same
    version, or with a foreign `SKILL.md`, it prints none.
+9. **`map` and the skill** (D327): the first map with a HOME that has
+   `.claude` and `.agents` installs both targets and prints the note
+   `skill-installed` once; with neither folder it writes nothing and
+   makes no folder; with `--dry-run`, `--no-skill`, `CI=true` or
+   `IKARITA_NO_SKILL=1` it writes nothing; a foreign `SKILL.md` stays as
+   it was; a later map updates an older skill of ikarita (note
+   `skill-updated`) and leaves a newer one; `check` and `open` write no
+   skill.
 
 # Decisions covered
 

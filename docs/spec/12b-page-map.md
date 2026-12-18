@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:29:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:45:00+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -365,10 +365,21 @@ takes the new size of the stage, and its y changes by the move of the top
 of the stage, divided by k. So the zoom and the move of the reader stay
 when a view or a selection changes the note.
 
-The page also does not fit when the card opens, closes, or shows another
-part on the same level: k stays, and the parts do not move (D96), except
-for the move of "Showing a box". After the card closes, the picture
-stays where it is; `Fit` then uses the full width.
+**From `0.1.0-alpha.8`** (D326): while the picture is automatic, the page
+also fits when the small card opens or closes, because the free width
+changes, as it does for a new window. So the complete level is at the
+left of the card, and the head of the frame is never cut at the left side
+of the stage. (Before, the picture of a fit with no card stayed, and the
+move of "Showing a box" moved it to the left by up to the width of the
+card: the left side of the frame and its head left the stage.) The card
+that shows another part on the same level does not change the free
+width, so it does not fit.
+
+After the reader moved or sized the picture, the page does not fit when
+the card opens, closes, or shows another part on the same level: k
+stays, and the parts do not move (D96), except for the move of "Showing a
+box". After the card closes, the picture stays where it is; `Fit` then
+uses the full width.
 
 ## Showing a box
 
@@ -473,7 +484,7 @@ browser asks for reduced motion, the picture jumps, as in
 | D95 | The box of an outside part; The box of the open part and the frame |
 | D96 | The fit; Showing a box |
 | D170 | The size and the move; The map in a frame |
-| D171, D191, D271 | The fit |
+| D171, D191, D271, D326 | The fit |
 | D292 | The motion between two views |
 
 # Related

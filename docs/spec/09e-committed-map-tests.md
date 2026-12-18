@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: more examples and the tests"
 description: "Gives examples of the paths of the pages, the page of a module with no parts inside and the page of a data store of example-shop, written exactly by the rules of the committed map, and the tests of the committed map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T01:29:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T11:10:00+09:00" }
 ---
 
 This file is the fifth of five files on the committed map. It gives
@@ -114,6 +114,7 @@ The Wrangler file is `crates/shop-api/wrangler.toml` of
 [The example repository example-shop](/spec/03f-example-shop.md). The
 three modules `migrate`, `orders` and
 `products` of `shop-store` name the binding `DB`; `migrate.rs` on line 8.
+So `## Used for` (22d, D322) lists the three modules under `shop-store ›`.
 
 ~~~markdown
 ---
@@ -130,6 +131,14 @@ x-ikarita-format: "1"
 - Kind: D1 database
 - Code: [`crates/shop-api/wrangler.toml:9`](../../../crates/shop-api/wrangler.toml#L9)
 
+## Used for
+
+`shop-store ›`
+
+- [module `shop-store::migrate`](../crate/shop-store/migrate.md): No description in the code. Binding `DB`.
+- [module `shop-store::orders`](../crate/shop-store/orders.md): Reads and writes the orders. Binding `DB`.
+- [module `shop-store::products`](../crate/shop-store/products.md): Reads and writes the products. Binding `DB`.
+
 ## What it does
 
 - Binding: `DB`
@@ -141,7 +150,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

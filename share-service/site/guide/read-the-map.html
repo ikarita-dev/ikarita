@@ -72,7 +72,9 @@
 <li>A job runs on a schedule or on a message: a cron of a Wrangler file or of <code>vercel.json</code>, or a consumer of a queue. Its box is in the first row of the frame, above the code that it runs, with a line to that code.</li>
 <li>The card of each of these parts gives its facts, for example the package, the names of the variables that the code reads, or the schedule. The map reads the names of variables, never their values.</li>
 <li>The card also has the section <strong>Not known from the code</strong>. It lists what the code cannot prove, for example whether a key is set in production, or what the app does when the service fails.</li>
+<li>The card of a service, a web address and a database starts with <strong>Used for</strong>: each part of your code that uses it, with the description of that part and how it reaches it. The parts are grouped by their folder. The parts with no description show as one line.</li>
 </ul>
+<figure class="shot g-shot g-card"><img src="/site/img/service.webp" width="380" height="399" loading="lazy" alt="The card of the service Stripe: Used for lists the module billing and the files main.ts and pay.ts, each with its description and the package that it uses."></figure>
 <p>To add a package to the catalog, change the two text files in <a href="https://github.com/{{NAME}}-dev/{{NAME}}/tree/main/crates/model/catalog"><code>crates/model/catalog/</code></a>:</p>
 <ol class="g-list">
 <li>Find the exact name of the package on its registry.</li>
@@ -80,6 +82,16 @@
 <li>Run <code>cargo xtask ci</code>. The test of the catalog says what is wrong.</li>
 <li>In the pull request, give the address of the package and one sentence: what the package talks to.</li>
 </ol>
+</section>
+<section aria-labelledby="addresses">
+<h2 id="addresses"><a href="#addresses">Addresses and pages</a></h2>
+<ul class="g-list">
+<li>An address in the code, for example <code>"https://api.stripe.com/v1/charges"</code>, gives a line to its service when its host is in the catalog of {{NAME}}. Then a package and an address of one service give one box.</li>
+<li>Another host gives a <strong>web address</strong> box, for example <code>nasa.gov</code>, only when the same file sends a request to the address. A link that a person opens gives no box. The card of a web address shows its hosts, never a variable.</li>
+<li>The map reads the host, never the path or the query. A host that is made at run time, for example from a variable, is not on the map. The first page of the map names the file.</li>
+<li>For Next.js, Astro and SvelteKit, the card of a website lists its pages and its routes, with the route path, for example <code>/blog/[slug]</code> or <code>POST /api/orders</code>. A long list shows the first 30 items, and <code>and N more</code> opens the rest.</li>
+<li>When a file of a website calls a path of its own site, for example <code>fetch('/api/orders')</code>, a dashed line goes to the part that serves that path.</li>
+</ul>
 </section>
 <section aria-labelledby="not-there">
 <h2 id="not-there"><a href="#not-there">What is not on the map</a></h2>
@@ -96,7 +108,7 @@
 <li>tests, examples, benchmarks and build scripts</li>
 </ul>
 <p>For Rust, it also does not look for code inside macro calls, relations through a re-export, a glob import or a method call, and code that a <code>cfg</code> condition or a feature turns off.</p>
-<p>For TypeScript and JavaScript, it does not find yet the routes of a framework, a call to a web address, the code that uses a database of Cloudflare, and the imports in Vue, Svelte and Astro files.</p>
+<p>For TypeScript and JavaScript, it does not find yet the routes of Express, Hono, Fastify, Nuxt, Remix and React Router, the code that uses a database of Cloudflare, and the imports in Vue, Svelte and Astro files.</p>
 <p>The line at the bottom of the first picture names the languages that {{NAME}} cannot read, for example <code>not read: Shell 10 files</code>.</p>
 <p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/{{NAME}}/README.md</code>, lists each limit of your map.</p>
 </section>

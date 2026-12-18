@@ -7,7 +7,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
 
 use ikarita_model::{
     AddressFact, Fact, FactKind, FactName, PartFact, PartKind, Place, Role, StableName, Target,
-    VariableFact, catalog, is_reserved,
+    catalog, is_reserved,
 };
 
 use crate::merge::Use;
@@ -213,12 +213,9 @@ pub(crate) fn address_join<'a>(
             None => {}
         }
     }
-    let variables = crate::services::variables(all);
     for (site, list) in web {
         let name = StableName::from_text(&format!("{KIND}:{site}"));
-        found
-            .web_parts
-            .push(web_part(&name, site, &list, &variables));
+        found.web_parts.push(web_part(&name, site, &list));
         found
             .web_uses
             .extend(list.iter().map(|fact| address_use(fact, name.clone())));
@@ -226,16 +223,10 @@ pub(crate) fn address_join<'a>(
     found
 }
 
-/// The part of one web address: its hosts and the variables that its
-/// files read (22a, "The facts of a part").
-fn web_part(
-    name: &StableName,
-    site: &str,
-    list: &[&AddressFact],
-    variables: &[&VariableFact],
-) -> PartFact {
+/// The part of one web address: its hosts. It has no variable: no
+/// prefix names a variable of it (22a, "The facts of a part"; D323).
+fn web_part(name: &StableName, site: &str, list: &[&AddressFact]) -> PartFact {
     let hosts: BTreeSet<&str> = list.iter().map(|fact| fact.host.as_str()).collect();
-    let files: BTreeSet<&str> = list.iter().map(|fact| fact.place.path.as_str()).collect();
     let label = match hosts.iter().collect::<Vec<_>>().as_slice() {
         [one] => **one,
         _ => site,
@@ -243,23 +234,13 @@ fn web_part(
     let kind = PartKind::new(KIND, Role::Outside, "web address");
     let code: &Place = &list[0].place;
     let mut part = PartFact::new(name.clone(), &kind, label, code.clone());
-    let mut facts: BTreeSet<Fact> = hosts
+    part.facts = hosts
         .iter()
         .map(|host| Fact {
             name: FactName::Host,
             value: (*host).to_owned(),
         })
         .collect();
-    facts.extend(
-        variables
-            .iter()
-            .filter(|variable| files.contains(variable.place.path.as_str()))
-            .map(|variable| Fact {
-                name: FactName::Variable,
-                value: variable.name.clone(),
-            }),
-    );
-    part.facts = facts.into_iter().collect();
     part
 }
 

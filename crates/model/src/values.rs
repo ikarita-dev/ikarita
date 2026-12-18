@@ -173,6 +173,9 @@ machine_values! {
         WranglerFile = "wrangler-file",
         /// The `vercel.json` of a Vercel cron job (21c).
         VercelFile = "vercel-file",
+        /// A host of the addresses of a service or a web address (22a):
+        /// the first fact of the part, so its box shows it first (D323).
+        Host = "host",
         /// A package of the catalog of a service or a database (21a).
         Package = "package",
         /// The Prisma schema that gives the engine of a database (21a).
@@ -181,8 +184,6 @@ machine_values! {
         Variable = "variable",
         /// A variable with a prefix of a service or a database (21a).
         VariableByName = "variable-by-name",
-        /// A host of the addresses of a service or a web address (22a).
-        Host = "host",
     }
 }
 

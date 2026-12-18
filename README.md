@@ -3,7 +3,7 @@ type: Readme
 title: ikarita
 description: "ikarita: the map of your code. A command-line tool that writes an always-current map of the Rust, Go, TypeScript and JavaScript code of one repository into the repository, and checks in CI that the map is current. Alpha."
 tags: [ikarita, readme]
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T09:15:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:40:00+09:00" }
 ---
 
 # ikarita
@@ -26,42 +26,46 @@ interactive page (`ikarita open`), shares it as a locked link
 (`ikarita share`), and installs a skill for agents (`ikarita skill`).
 The commands and the format of the map can still change before `0.1.0`.
 
-New since `0.1.0-alpha.6`:
+New since `0.1.0-alpha.7` (on the main branch, not released yet):
 
-- Outside services and databases. ikarita has a reviewed catalog of 58
-  services and database engines, and of the packages that name them on
-  npm, crates.io and Go modules. When your code depends on such a
-  package, for example `stripe` or `pg`, the map shows a box such as
-  `payment service Stripe` or `PostgreSQL database`, with a line from
-  each part that uses it. This works for each host and each vendor. A
-  package that is not in the catalog never makes a service. The card
-  shows the packages and the names of the environment variables that the
-  code reads, never their values. To add a package, change the two text
-  files in `crates/model/catalog/`.
-- Jobs. A declared schedule is a box above the code that it runs: a cron
-  of a Wrangler file, a consumer of a queue of a Wrangler file, and a
-  cron of `vercel.json`. A job of a Wrangler file has a line to its
-  handler.
-- The card of a service, a database and a job has the section
-  `Not known from the code`: what the code cannot prove, for example
-  whether a key is set in production, or what the app does when the
-  service fails.
-- When you change the view, the boxes move to their new places in 0.2 s,
-  so the eye can follow them. With reduced motion, they jump.
-- The committed map changes on purpose: it gets the pages of the
-  services, the databases and the jobs, and the section
-  `Not known from the code` on each page of a data store.
-- The release stops before it publishes a crate when one of its crates is
-  new on crates.io, so a release is never published in part.
+- Addresses. An address in the code, for example
+  `"https://api.stripe.com/v1/charges"` in Rust, Go, TypeScript or
+  JavaScript, gives a line to its service when a reviewed list of hosts
+  names it. A package and an address of one service give one box. Another
+  host gives a `web address` box, for example `nasa.gov`, only when the
+  same file sends a request to it, so a link in a page gives no box. The
+  map reads the host, never the path, the query or a value.
+- Pages and routes. For Next.js, Astro and SvelteKit, the card of a
+  website lists its pages and its route handlers by their route path,
+  for example `POST /api/orders`. When a file of a website calls a path
+  of its own site, for example `fetch('/api/orders')`, a dashed line goes
+  to the part that serves it. A cron of `vercel.json` now has a line to
+  its route file.
+- `Used for`. The card and the page of an outside service, a web address
+  and a database start with the parts of your code that use it, with the
+  description of each part and how it reaches the service. So you see
+  what each service is for, in your own words.
+- The card of a service shows only the variables whose name has the
+  prefix of the service, for example `STRIPE_`. The card of a web address
+  shows its hosts and no variable.
+- The first `ikarita map` also installs the skill for agents, when
+  `~/.claude` or `~/.agents` is there, and a later `map` updates an older
+  skill of ikarita. The skill tells an agent how to write a missing
+  description in each language that ikarita reads.
 
-These sources are not read yet. "Known limits" gives the full list.
+ikarita reads Rust, Go, TypeScript and JavaScript, Wrangler files and
+`vercel.json`, on any host: the catalog has 63 services and database
+engines and their packages on npm, crates.io and Go modules, and the
+hosts of their APIs. These sources are not read yet:
 
-- A service that the code calls only by a web address, for example with
-  `fetch`, is not on the map yet. It comes in the next version.
-- Jobs come only from Wrangler files and `vercel.json`. A job of another
-  scheduler (for example a cron of a server, a timer in code, or a
-  scheduler package) is not on the map. A cron of `vercel.json` has no
-  line to its route file yet.
+- An address whose host is made at run time, for example from a variable
+  or a configuration file. The first page of the map names the file.
+- The routes of Express, Hono, Fastify, Nuxt, Remix and React Router.
+- A job of another scheduler than Wrangler and `vercel.json`, for example
+  a cron of a server or a timer in code.
+- The code of another language, for example Python, Ruby or PHP. The map
+  names it with its number of files, for example `not read: Python 40
+  files`.
 
 What ikarita does not find yet is in "Known limits".
 
@@ -116,7 +120,7 @@ ikarita open                    # the interactive map in the browser
 ikarita open --out map.html     # the same page as a file to send
 ikarita share --days 7          # a locked link that stops in 7 days
 ikarita unshare <link>          # delete that link now
-ikarita skill                   # install the skill for an agent
+ikarita skill                   # install the skill again, or in --dir
 ```
 
 Commit `docs/ikarita/` with the code. Do not edit it by hand. In CI, run
@@ -137,8 +141,9 @@ person who has the complete link can open the map until the link stops
 can delete it early: `ikarita share --list` shows the shares of the
 command, and the message of the page deletes a share of the page.
 `share` and `unshare` are the only commands that use the network.
-`ikarita skill` writes a skill that tells an agent how to read and keep
-the map, one time for each user.
+The first `ikarita map` installs a skill that tells an agent how to read
+and keep the map (below). `ikarita skill` installs it again, or in the
+folder of another agent tool with `--dir`.
 
 ### The first map sets up the repository
 
@@ -165,6 +170,12 @@ The first `ikarita map` in a repository also does these steps:
   hook makes the map of the merge.
 - It writes `.github/workflows/ikarita.yml`, a CI job that runs
   `ikarita check` at each push and pull request. Commit it.
+- It installs the skill for agents in `~/.claude/skills/ikarita/` and
+  `~/.agents/skills/ikarita/`, each only when `~/.claude` or `~/.agents`
+  is there, and prints where. It never writes over a skill that ikarita
+  did not write. After an update of ikarita, the next `map` updates the
+  skill. It does nothing in CI, with `ikarita map --no-skill`, or when
+  `IKARITA_NO_SKILL=1` is set.
 
 ### When a hook replaces a commit
 
@@ -210,13 +221,14 @@ remove `docs/ikarita/` and `.github/workflows/ikarita.yml` in a commit.
 
 ikarita reads the code with four readers: Rust (the crates and modules of
 a Cargo workspace), Go (the modules and packages), TypeScript and
-JavaScript (the apps, their folders and their code files) and Wrangler
+JavaScript (the apps, their folders, their code files, and the pages and
+routes of Next.js, Astro and SvelteKit) and Wrangler
 (the data stores of the Workers, the websites that they serve, and
 their crons and queue consumers). The TypeScript and JavaScript reader
 also reads the crons of `vercel.json`. The Rust, Go, and TypeScript and
-JavaScript readers also give the packages that the code uses. The core
-finds in them the packages of the catalog of outside services and
-databases (`crates/model/catalog/`). A reader only reads files; the Rust reader also runs `cargo metadata`, and
+JavaScript readers also give the packages and the addresses that the
+code uses. The core finds in them the packages and the hosts of the
+catalog of outside services and databases (`crates/model/catalog/`). A reader only reads files; the Rust reader also runs `cargo metadata`, and
 the Go reader `go list`. No reader builds or runs your code. The core
 turns the facts of the readers into the map data: the parts, their
 relations, the parts inside each part and the place of each box. The same map data gives
@@ -304,23 +316,24 @@ its catalog names, on npm, crates.io and Go modules, and the databases,
 queues and buckets of a Wrangler file of Cloudflare. It does not show
 yet:
 
-- an outside service or a database that no package of the catalog names;
-- a service that the code reaches only by a web address;
+- an outside service or a database that no package or host of the
+  catalog names, when the code reaches it with no request call;
+- a service that the code reaches by an address from configuration or a
+  variable;
 - the engine of a database that only a configuration file names, for
   example `drizzle.config.ts`, `sqlc.yaml` or a Compose file.
 
 The jobs come only from two sources: the crons and the queue consumers
 of a Wrangler file, and the crons of `vercel.json`. A cron of a server,
 a timer in code, a scheduler package and the jobs of other hosts are not
-on the map. A schedule of GitHub Actions is CI, not a job of the app. A
-cron of `vercel.json` has no line to its route file yet. The first page
+on the map. A schedule of GitHub Actions is CI, not a job of the app. The first page
 of the map lists what the map did not look for.
 
 For TypeScript and JavaScript, the map shows the apps, their folders and
 code files, and the imports between them. It does not find yet:
 
-- the routes of a framework, for example Next.js or Express;
-- a call to a web address, for example with `fetch`;
+- the routes of Express, Hono, Fastify, Nuxt, Remix and React Router
+  (the pages and routes of Next.js, Astro and SvelteKit are on the map);
 - the code that uses a database of a Wrangler file of Cloudflare;
 - the imports in Vue, Svelte and Astro files.
 

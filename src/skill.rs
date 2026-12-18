@@ -3,6 +3,7 @@
 //! the name and the version, the targets where `skill` installs it, and
 //! the note `skill-outdated` of `map` and `open`.
 
+pub mod at_map;
 pub mod install;
 pub mod mark;
 

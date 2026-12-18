@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T01:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:55:00+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -103,8 +103,12 @@ Writes the committed map of the working folder in `docs/ikarita/` (D57).
    `conflicts-resolved` ([Freshness: merges](/spec/11d-freshness-merges.md),
    D122). In each other case, `map` does not change the index (D68): the
    person or the agent commits.
-10. The note of [The skill](/spec/15-skill.md) when the installed skill is
-    for a different version of the tool.
+10. The skill (D327, [The skill](/spec/15-skill.md), "The skill at
+    `map`"): at the first map, install it in `~/.claude/skills/` and
+    `~/.agents/skills/` when these folders are there; at each map, update
+    an older skill of ikarita. Not with `--dry-run`, `--no-skill`, in CI or
+    with `IKARITA_NO_SKILL` set. Then the note of the skill when an
+    installed skill is still for a different version of the tool.
 
 `map` reads no git history (D69). It is idempotent: a second run with no
 change of the code writes nothing and prints that the map is current.
@@ -160,18 +164,20 @@ Standard error has the warning `foreign-file` of each foreign file of
 ```text
 Write the map of the code to docs/ikarita/.
 
-Usage: ikarita map [--dry-run] [--json]
+Usage: ikarita map [--dry-run] [--no-skill] [--json]
 
 Reads the working folder of this git repository, also the changes that
 are not committed. Writes one markdown page for each part and deletes the
 pages of parts that no longer exist. Commit docs/ikarita/ with the code.
 Never edit docs/ikarita/ by hand.
 
-The first map of a repository also installs the git hooks of ikarita and
-writes .github/workflows/ikarita.yml.
+The first map of a repository also installs the git hooks of ikarita,
+writes .github/workflows/ikarita.yml and, when ~/.claude or ~/.agents is
+there, the skill for agents. Each map updates an older skill of ikarita.
 
 Options:
   --dry-run   Write nothing; print what would change
+  --no-skill  Do not install or update the skill (or IKARITA_NO_SKILL=1)
   --json      Print the result and the map data as one JSON document
   -h, --help  Show this help
 

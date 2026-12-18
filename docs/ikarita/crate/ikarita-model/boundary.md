@@ -30,6 +30,7 @@ None.
 
 ## Uses
 
+- [module `ikarita-model::address`](address.md) · approximate · `use` line · [`crates/model/src/boundary.rs:14`](../../../../crates/model/src/boundary.rs#L14)
 - [module `ikarita-model::kind`](kind.md) · approximate · `use` line, path in the code · [`crates/model/src/boundary.rs:15`](../../../../crates/model/src/boundary.rs#L15)
 - [module `ikarita-model::map`](map.md) · approximate · `use` line · [`crates/model/src/boundary.rs:16`](../../../../crates/model/src/boundary.rs#L16)
 - [module `ikarita-model::package`](package.md) · approximate · `use` line · [`crates/model/src/boundary.rs:17`](../../../../crates/model/src/boundary.rs#L17)
@@ -47,3 +48,20 @@ None.
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
+
+## Inside
+
+This part has 1 part inside, 0 related parts outside and 0 relations.
+
+```mermaid
+flowchart TB
+  subgraph crate__ikarita_model__boundary ["module boundary"]
+    crate__ikarita_model__boundary__order["module order"]
+  end
+```
+
+The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
+
+### Row 1
+
+- [module `ikarita-model::boundary::order`](boundary/order.md) · The order of the lists of the reader boundary (03a). · uses 0, used by 0

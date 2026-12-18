@@ -44,18 +44,15 @@ const INTERFACE_BADGES = [
   ['desktop', 'Desktop'],
 ];
 
-// A fact whose word is its name, as `queue`, has no entry.
+// A fact whose word is its name, as `queue` or `binding`, has no entry:
+// the page shows the name (D317).
 const FACT_WORDS = {
-  binding: 'binding',
   'database-name': 'database name',
   'bucket-name': 'bucket name',
   'queue-name': 'queue name',
   'class-name': 'class name',
   'defined-in': 'defined in',
   'script-name': 'script name',
-  environment: 'environment',
-  producer: 'producer',
-  consumer: 'consumer',
   worker: 'Worker',
   'wrangler-file': 'Wrangler file',
   schema: 'Prisma schema',
@@ -71,29 +68,31 @@ const IMPORTANT = 'How important it is for the people who use the app.';
 const NOT_KNOWN = {
   outside: [
     'Whether a key of this service is set in production. The map reads the names of variables, never their values.',
-    'What the app uses this service for.',
+    'Why the app needs this service, beyond what the descriptions of its users say.',
     'What the app does when this service fails or has no key, and which other service can do the same job.',
     'How important this service is for the people who use the app.',
   ],
   data: [
     'Where the data is kept in production, and whether these parts use one place or several.',
-    'What data it keeps.',
+    'What data it keeps, beyond what the descriptions of its users say.',
     'What the app does when it is not available.',
     IMPORTANT,
   ],
   job: [
     'Whether this schedule runs in production. A deploy can change it.',
-    'What the job does.',
+    'Why the app needs this job, beyond what the description of the part that it runs says.',
     'What happens when the job fails.',
     IMPORTANT,
   ],
 };
 
+// The line of a part with a fact `host` (22d, D308).
+const NOT_KNOWN_HOST = 'Whether the code calls this address in production. The map found the address as a text in the code.';
+
 const FOUND_WORDS = {
   'cargo-dependency': 'Cargo dependency',
   'go-import': 'Go import',
   'package-dependency': 'package dependency',
-  import: 'import',
   'use-line': '`use` line',
   path: 'path in the code',
 };
@@ -133,9 +132,10 @@ function storeFacts(part) {
 function foundWords(line, direct) {
   const words = [];
   for (const item of direct ? direct.found : []) {
-    // A binding, a served folder, a package, a queue and a handler name
-    // their item (19d: "serves `web/dist`"; 21d: "runs `scheduled`").
-    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs' }[item.fact];
+    // A binding, a served folder, a package, a queue, a handler, an
+    // address and a path name their item (19d: "serves `web/dist`"; 21d:
+    // "runs `scheduled`"; 22d: "address `api.nasa.gov`").
+    const named = { binding: 'binding', 'served-folder': 'serves', 'served-folder-above': 'serves', package: 'package', consumes: 'takes messages from', runs: 'runs', address: 'address', calls: 'calls' }[item.fact];
     const word = named
       ? (item.name === null ? named : `${named} \`${item.name}\``)
       : FOUND_WORDS[item.fact] || item.fact;

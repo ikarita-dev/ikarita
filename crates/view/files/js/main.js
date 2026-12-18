@@ -201,9 +201,9 @@ function startMap(data) {
     showPath(byId('path'), data, parts, state.open, pathActions, level && !how.first);
     card.show(state.sel === null ? null : drawn.get(state.sel), removed.has(state.sel), boxesOf(svg, state.sel)[0], world);
     if (level && !how.first) byId('live').textContent = levelWords(data, parts, levelOf(state.open), state.open);
-    // A new view fits again while the picture is at its automatic fit
-    // (12b, "The fit"; D171).
-    if (level || (view && camera.isAutomatic())) fit();
+    // A new view, and a card that opens or closes, fit again while the
+    // picture is at its automatic fit (12b, "The fit"; D171, D326).
+    if (level || (view && camera.isAutomatic()) || camera.roomChanged()) fit();
     else if (chosen) showSelectedBox();
     writeAddress(canonical(state, data.homeOpen), !how.replace && (level || view));
     if (view && !level) motionAfter(svg, before);

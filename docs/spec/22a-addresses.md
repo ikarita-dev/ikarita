@@ -4,7 +4,7 @@ title: "ikarita spec — outside services found by an address in the code"
 description: "How 0.1.0-alpha.8 finds the outside services that the code reaches by an address: what an address is, where it counts and where it does not, the host and nothing more, the request rule for an address that no catalog names, the address facts of the Rust, Go and JavaScript readers, the hosts of the Wrangler routes, the address join of the core, the web address part, the relations and facts, the entries of what the map did not look for, and the tests. The first of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:42:00+09:00" }
 ---
 
 This file is the first of four files on `0.1.0-alpha.8` (D213, D288,
@@ -317,14 +317,19 @@ facts, in this order after the facts of 21a:
 | `name` | Value | From |
 | --- | --- | --- |
 | `host` | a host | each distinct host of the relations `address` to the part |
-| `variable` | a name | each `VariableFact` (21a) whose place is in a file of a fact `address` of this part |
+| `variable` | a name | a service only: each `VariableFact` (21a) whose place is in a file of the part and whose name matches a prefix of its target (D323) |
 
-- A web address has no `variable-by-name`: it has no prefix.
-- The doubt of D319: `variable` is by the file, as in 21a. A file that
-  calls two services (two AI services in one file) gives the key of
-  one on the card of both. The card says "variables that these files
-  read", so the text stays true, but it can mislead. A rule by the
-  function is more exact and costs more; it can come later.
+- The fact `host` is the first fact of a part (02b): the box shows the
+  hosts first.
+- A web address has no `variable` and no `variable-by-name`: it has no
+  prefix (D323).
+- D323 replaces the doubt of D319. A file that calls two services (two
+  AI services in one file) gave the key of one on the card of both; now
+  each service keeps only the variables with its own prefix
+  (`ANTHROPIC_API_KEY` on Anthropic, `OPENAI_API_KEY` on OpenAI), and a
+  variable such as `AI_PROVIDER` or `SHOP_REGION` is a fact of no
+  service. The same rule holds for each service and database of the
+  catalog (21a). A rule by the function can come later.
 
 # What the map did not look for
 

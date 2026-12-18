@@ -71,3 +71,42 @@ pub fn skill_outdated(path: &Path, version: &str, tool: &str) -> Notice {
         ),
     }
 }
+
+/// The note `skill-installed` of `map` (15, D327): the paths of the skill
+/// that the first map installed.
+#[must_use]
+pub fn skill_installed(paths: &[&Path]) -> Notice {
+    Notice {
+        code: "skill-installed",
+        message: format!(
+            "installed the skill for agents at {}. Set {}_NO_SKILL=1 to stop this.",
+            joined(paths),
+            NAME.to_ascii_uppercase()
+        ),
+    }
+}
+
+/// The note `skill-updated` of `map` (15, D327): the paths of an older
+/// skill of the version `before` that the map updated.
+#[must_use]
+pub fn skill_updated(before: &str, tool: &str, paths: &[&Path]) -> Notice {
+    Notice {
+        code: "skill-updated",
+        message: format!(
+            "updated the skill for agents from {NAME} {before} to {tool} at {}.",
+            joined(paths)
+        ),
+    }
+}
+
+/// `a`, `a and b`.
+fn joined(paths: &[&Path]) -> String {
+    let shown: Vec<String> = paths
+        .iter()
+        .map(|path| path.display().to_string())
+        .collect();
+    match shown.split_last() {
+        Some((last, rest)) if !rest.is_empty() => format!("{} and {last}", rest.join(", ")),
+        _ => shown.join(""),
+    }
+}

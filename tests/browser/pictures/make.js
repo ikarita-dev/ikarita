@@ -5,6 +5,7 @@
 // share-service/, and worker-build.
 //
 //   node tests/browser/pictures/make.js
+//   node tests/browser/pictures/make.js service   (only step 4)
 //
 // 1. A scratch copy of example-shop, with example-shop-before as the
 //    compared point, gives the snapshot of the live map of the home page:
@@ -19,10 +20,14 @@
 //    the home page, and writes them to share-service/site/img/ as WebP
 //    (the preview of a link as PNG). It prints the output of `share`, for
 //    the text of the home page.
+// 4. The card of the service Stripe of `services-catalog`, with `Used
+//    for` (22d, D322), from a page of `open --out`: the view of this
+//    build, so a branch can make it before a release.
 
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const { chromium } = require('@playwright/test');
 const { NAME, BINARY, ROOT, ScratchRepo } = require('../support/repo');
 const { startService, stop } = require('../support/service');
@@ -208,11 +213,38 @@ async function pictures(browser, origin, link) {
   await context.close();
 }
 
+// Step 4: the card of an outside service, on the dark ground, with the
+// section Used for at its top.
+async function servicePicture(browser, scratch) {
+  const repo = ScratchRepo.ofExample(scratch, 'services', 'services-catalog', 'shop');
+  const file = path.join(scratch, 'services.html');
+  repo.run(['open', '--out', file]);
+  const page = await mapPage(browser, null, { width: 1040, height: 760 }, false);
+  await openMap(page, `${pathToFileURL(file).href}#sel=service:stripe`);
+  // The head and Used for, down to the line above Facts.
+  const card = await page.locator('section.card').boundingBox();
+  const facts = await page.locator('section.card .card-section.about').boundingBox();
+  await save(browser, 'service.webp', await page.screenshot({ clip: {
+    x: card.x, y: card.y, width: card.width, height: Math.round(facts.y - 14 - card.y),
+  } }));
+  await page.context().close();
+}
+
 async function main() {
   if (!fs.existsSync(BINARY)) throw new Error(`No release build at ${BINARY}. Run "cargo build --release --locked" first.`);
   const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'site-pictures-')));
   let service = null;
   let browser = null;
+  if (process.argv[2] === 'service') {
+    browser = await chromium.launch();
+    try {
+      await servicePicture(browser, scratch);
+    } finally {
+      await browser.close();
+      fs.rmSync(scratch, { recursive: true, force: true });
+    }
+    return;
+  }
   try {
     const shop = ScratchRepo.withComparedPoint(scratch, 'shop', 'example-shop', 'shop');
     const page = path.join(scratch, 'shop.html');
@@ -231,6 +263,7 @@ async function main() {
     // still opens.
     browser = await chromium.launch();
     await pictures(browser, service.origin, link.trim());
+    await servicePicture(browser, scratch);
   } finally {
     if (browser) await browser.close();
     if (service) await stop(service.child);

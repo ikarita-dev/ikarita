@@ -16,7 +16,11 @@ use ikarita_share::api::is_id;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Command {
     /// `map [--dry-run] [--json]`.
-    Map { dry_run: bool, json: bool },
+    Map {
+        dry_run: bool,
+        no_skill: bool,
+        json: bool,
+    },
     /// `check [--json]`.
     Check { json: bool },
     /// `open [position] [--since <revision>] [--out <file>] [--service
@@ -86,7 +90,7 @@ pub enum Parsed {
 /// The options that a command takes with no value.
 fn options(topic: Topic) -> &'static [&'static str] {
     match topic {
-        Topic::Map => &["--dry-run", "--json"],
+        Topic::Map => &["--dry-run", "--no-skill", "--json"],
         Topic::Check | Topic::Open | Topic::Unshare | Topic::Hooks => &["--json"],
         Topic::Share => &["--list", "--json"],
         Topic::Skill => &["--print", "--json"],
@@ -299,6 +303,7 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
         },
         Topic::Map => Command::Map {
             dry_run: has("--dry-run"),
+            no_skill: has("--no-skill"),
             json: has("--json"),
         },
         Topic::Hooks => Command::Hooks {

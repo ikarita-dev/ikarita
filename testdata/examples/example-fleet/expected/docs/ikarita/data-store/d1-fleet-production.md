@@ -12,6 +12,12 @@ x-ikarita-format: "1"
 - Kind: D1 database
 - Code: [`crates/fleet-api/wrangler.toml:9`](../../../crates/fleet-api/wrangler.toml#L9)
 
+## Used for
+
+`fleet-storage ›`
+
+- [module `fleet-storage::store`](../crate/fleet-storage/store.md): Where the tables and the files are kept. Binding `DB`.
+
 ## What it does
 
 - Binding: `DB`
@@ -26,7 +32,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

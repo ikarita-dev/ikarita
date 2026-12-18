@@ -16,6 +16,8 @@ function makeCamera(stage, svg, percent, room) {
   // True while the picture is at the last fit: a move or a size of the
   // reader ends it, a fit starts it (D171, D191).
   let automatic = false;
+  // The room of the card at the last fit (D326).
+  let fitRoom = 0;
 
   function size() {
     return { cw: stage.clientWidth, ch: stage.clientHeight };
@@ -40,6 +42,7 @@ function makeCamera(stage, svg, percent, room) {
     const facts = stage.querySelector('.facts');
     const ah = ch - (facts ? facts.offsetHeight : 0) - 8;
     const c = room();
+    fitRoom = c;
     const free = cw - c;
     const fitOf = (a) => Math.min(a / W, ah / H, LARGEST_FIT);
     const k = Math.max(fitOf(free - 16), 0.01);
@@ -128,6 +131,9 @@ function makeCamera(stage, svg, percent, room) {
     fit,
     follow,
     isAutomatic: () => automatic,
+    // True while the picture is automatic and the card changed the free
+    // width since the fit (12b, D326).
+    roomChanged: () => automatic && fitRoom !== room(),
     // The map in a frame takes the wheel; `release` ends it (Escape).
     isActive: () => framed && active,
     release: () => activate(false),

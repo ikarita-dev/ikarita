@@ -12,6 +12,20 @@ x-ikarita-format: "1"
 - Kind: KV namespace
 - Code: [`crates/fleet-api/wrangler.toml:23`](../../../crates/fleet-api/wrangler.toml#L23)
 
+## Used for
+
+`fleet-dispatch ›`
+
+- [module `fleet-dispatch::handlers`](../crate/fleet-dispatch/handlers.md): The handlers of the dispatch of the drivers. Binding `CACHE`.
+
+`fleet-tracking ›`
+
+- [module `fleet-tracking::store`](../crate/fleet-tracking/store.md): Where the positions of the vehicles are kept. Binding `CACHE`.
+
+`fleet-webhooks ›`
+
+- [module `fleet-webhooks::handlers`](../crate/fleet-webhooks/handlers.md): The handlers of the webhooks of the partners. Binding `CACHE`.
+
 ## What it does
 
 - Binding: `CACHE`
@@ -25,7 +39,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

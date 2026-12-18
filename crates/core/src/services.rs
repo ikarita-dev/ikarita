@@ -110,8 +110,9 @@ pub(crate) fn variables(all: &[ReaderFacts]) -> Vec<&VariableFact> {
         .collect()
 }
 
-/// The part of one target, with its facts `variable` and
-/// `variable-by-name`.
+/// The part of one target, with its facts `variable` (read by its files)
+/// and `variable-by-name` (read elsewhere), each with a prefix of the
+/// target.
 fn part(item: Found, variables: &[&VariableFact]) -> PartFact {
     let Found {
         target,
@@ -120,10 +121,14 @@ fn part(item: Found, variables: &[&VariableFact]) -> PartFact {
         mut facts,
         files,
     } = item;
+    // A variable of a file of the part belongs to it only with a prefix
+    // of its target (22a, D323): `SHOP_REGION` in the file of a payment
+    // call is not a key of the service.
     let read: BTreeSet<&str> = variables
         .iter()
         .filter(|variable| files.contains(variable.place.path.as_str()))
         .map(|variable| variable.name.as_str())
+        .filter(|name| catalog().owns_by_name(target, name))
         .collect();
     for variable in variables {
         let name = variable.name.as_str();

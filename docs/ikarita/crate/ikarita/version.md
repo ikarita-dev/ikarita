@@ -31,8 +31,9 @@ None.
 - [module `ikarita::commands`](commands.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands.rs:30`](../../../../src/commands.rs#L30)
 - [module `ikarita::hook`](hook.md) · approximate · 2 relations of parts inside · [`src/hook/events.rs:24`](../../../../src/hook/events.rs#L24)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/messages.rs:13`](../../../../src/messages.rs#L13)
+- [module `ikarita::skill`](skill.md) · approximate · 1 relation of a part inside · [`src/skill/at_map.rs:18`](../../../../src/skill/at_map.rs#L18)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Neighbours
 
@@ -42,10 +43,12 @@ flowchart TB
   crate__ikarita__commands["module commands"]
   crate__ikarita__hook["module hook"]
   crate__ikarita__messages["module messages"]
+  crate__ikarita__skill["module skill"]
   crate__ikarita__version["module version"]:::this
   crate__ikarita__commands -.-> crate__ikarita__version
   crate__ikarita__hook -.-> crate__ikarita__version
   crate__ikarita__messages -.-> crate__ikarita__version
+  crate__ikarita__skill -.-> crate__ikarita__version
   crate__ikarita__version -.-> crate__ikarita_model
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

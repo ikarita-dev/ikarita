@@ -28,9 +28,10 @@ None.
 
 ## Used by
 
-- [module `ikarita-core::pages::part_page`](part_page.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:11`](../../../../../crates/core/src/pages/part_page.rs#L11)
+- [module `ikarita-core::pages::part_page`](part_page.md) · approximate · `use` line · [`crates/core/src/pages/part_page.rs:12`](../../../../../crates/core/src/pages/part_page.rs#L12)
 - [module `ikarita-core::pages::readme`](readme.md) · approximate · `use` line · [`crates/core/src/pages/readme.rs:8`](../../../../../crates/core/src/pages/readme.rs#L8)
 - [module `ikarita-core::pages::relations`](relations.md) · approximate · `use` line · [`crates/core/src/pages/relations.rs:9`](../../../../../crates/core/src/pages/relations.rs#L9)
+- [module `ikarita-core::pages::used_for`](used_for.md) · approximate · `use` line · [`crates/core/src/pages/used_for.rs:11`](../../../../../crates/core/src/pages/used_for.rs#L11)
 - [module `ikarita-core::pages::words`](words.md) · approximate · `use` line · [`crates/core/src/pages/words.rs:7`](../../../../../crates/core/src/pages/words.rs#L7)
 
 Indirect: 2 more parts, through the parts above.
@@ -44,11 +45,13 @@ flowchart TB
   crate__ikarita_core__pages__readme["module readme"]
   crate__ikarita_core__pages__relations["module relations"]
   crate__ikarita_core__pages__text["module text"]:::this
+  crate__ikarita_core__pages__used_Ufor["module used_for"]
   crate__ikarita_core__pages__words["module words"]
   crate__ikarita_core__pages__part_Upage -.-> crate__ikarita_core__pages__text
   crate__ikarita_core__pages__readme -.-> crate__ikarita_core__pages__text
   crate__ikarita_core__pages__relations -.-> crate__ikarita_core__pages__text
   crate__ikarita_core__pages__text -.-> crate__ikarita_model
+  crate__ikarita_core__pages__used_Ufor -.-> crate__ikarita_core__pages__text
   crate__ikarita_core__pages__words -.-> crate__ikarita_core__pages__text
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

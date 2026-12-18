@@ -13,6 +13,12 @@ x-ikarita-format: "1"
 - Role: outside service
 - Code: [`tools/mailer/send/send.go:7`](../../../tools/mailer/send/send.go#L7)
 
+## Used for
+
+`tools/mailer ›`
+
+- [Go package `tools/mailer/send`](../go-module/tools-mailer/send.md): Package send sends the daily mail. Package `github.com/sendgrid/sendgrid-go`.
+
 ## What it does
 
 - Package: `github.com/sendgrid/sendgrid-go v3.16.0+incompatible in tools/mailer/go.mod`
@@ -21,7 +27,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Whether a key of this service is set in production. The map reads the names of variables, never their values.
-- What the app uses this service for.
+- Why the app needs this service, beyond what the descriptions of its users say.
 - What the app does when this service fails or has no key, and which other service can do the same job.
 - How important this service is for the people who use the app.
 

@@ -10,6 +10,7 @@ mod part_page;
 mod readme;
 mod relations;
 mod text;
+mod used_for;
 mod words;
 
 use std::collections::{HashMap, HashSet};

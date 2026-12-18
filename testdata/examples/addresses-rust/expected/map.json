@@ -329,10 +329,6 @@
       "description": null,
       "facts": [
         {
-          "name": "variable",
-          "value": "AGIFY_API_KEY"
-        },
-        {
           "name": "host",
           "value": "api.agify.io"
         }

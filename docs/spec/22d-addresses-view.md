@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec — addresses, website calls and pages on the card, the pictures and the committed pages"
-description: "What 0.1.0-alpha.8 shows of a service found by an address, of a web address, of the line from a website to its API and of the pages of frameworks: the exact words of the card and of what is not known, the cap of the list of pages, the place in the pictures, the committed pages and what changes in the committed map of a repository, the map data format 4 and the snapshot 6, the size of the style and the script within 180 000 bytes, the speed, what waits, and the open questions. The last of four files on 0.1.0-alpha.8."
+description: "What 0.1.0-alpha.8 shows of a service found by an address, the section Used for of a service, a web address and a database, of a web address, of the line from a website to its API and of the pages of frameworks: the exact words of the card and of what is not known, the cap of the list of pages, the place in the pictures, the committed pages and what changes in the committed map of a repository, the map data format 4 and the snapshot 6, the size of the style and the script within 180 000 bytes, the speed, what waits, and the open questions. The last of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:40:00+09:00" }
 ---
 
 This file is the last of four files on `0.1.0-alpha.8`.
@@ -15,6 +15,92 @@ says how a person sees them. It reuses the card of
 
 # The card
 
+## Used for
+
+The card of an outside service, a web address and a database has a
+section **`Used for`** right after the head, before `Facts` (D322). It
+answers the question of the person: what does the app use this for? The
+code does not say it in one place, but each part that uses the service
+has its own description. So the section lists these parts with their
+descriptions.
+
+- **The rows.** One row for each part that is the `from` of a relation
+  of the map data to the service (the relations of the parts, not the
+  lines of a picture). When a part holds another part that is such a
+  `from`, only the part inside is a row: it says more. For example, a
+  Next.js App has the package in its `package.json`, and its files call
+  the service: the files are the rows.
+- **A row** has three lines:
+  1. the kind word and the label of the part, as a link to the part (as
+     in `Uses`);
+  2. the first sentence of its description, as its box shows it; or
+     `no description in the code`;
+  3. a small line with how the code reaches the service: each fact of the
+     relation once, with its names, in the words of `Uses` and `Used by`
+     (``address `api.zeptomail.com` ``, ``package `postgres` ``).
+- **The groups.** The rows are grouped by the path of their parent: the
+  labels of the parts above the row, from level 1 down, joined by ` › `,
+  with a ` ›` at the end (`shop-worker › auth ›`). A folder of the
+  picture (`crates/`) is not in the path: it only groups boxes. A part of
+  level 1 has an empty path, so its group has no path line. The groups are
+  in the order of the code (12d), and the rows in a group by label.
+- **The fold** (D325). In each group, each row with a description is
+  listed. When two or more rows of the group have no description, they
+  become one line after the rows: ``8 more files in `db › schema` with no
+  description in the code``. The word is `files` when each such row is a
+  file, `modules` when each is a module, else `parts`; `more` is left out
+  when the group has no row with a description (``8 files in `db › schema`
+  with …``), and ``in `<path>` `` is left out when the path is empty. One
+  such row alone stays a row. The parts of the fold are still in `Used
+  by`.
+- **No row.** `No part of the code uses it in this map.` (a D1 database
+  that the code reaches only by a binding that the map does not join).
+- The count chip of the heading is the number of rows, the folded rows
+  included.
+- A removed part (the change view) has no `Used for`.
+
+Example, the card of ZeptoMail of a Rust Worker:
+
+```text
+USED FOR 1
+shop-worker › auth ›
+│ module email
+│ Sends the sign-in link by email.
+│ address `api.zeptomail.com`
+```
+
+**The committed page** has the same section, `## Used for`, after the list
+of the facts of the part and before `## What it does`, with each row and
+no fold (a Markdown page is read by a search, not by a scroll). A group
+is a paragraph with its path in the code style, then a list; each item is
+the link to the page of the part, its description sentence or `No
+description in the code.`, and how the code reaches the service:
+
+```markdown
+## Used for
+
+`shop-worker › auth ›`
+
+- [module `email`](../crate/shop-worker/auth/email.md): Sends the sign-in link by email. Address `api.zeptomail.com`.
+```
+
+The text comes only from the code (D69): the descriptions, the labels,
+the facts.
+
+## The variables of a service
+
+A service of the catalog keeps a fact `variable` only when a file of the
+service reads the variable **and** its name matches a prefix of the
+target, by the longest prefix of 22b (D323). A web address has no fact
+`variable`: it has no prefix. So the box of `nasa.gov` never shows
+`RESEND_API_KEY`, and the box of Stripe never shows `SHOP_REGION`. The
+rule changes the map data, so the box, the card and the committed page
+agree. The rule holds for a database of the catalog too
+(`DATABASE_URL`, `PG…` for PostgreSQL).
+
+The fact `host` is the first fact of a part, so the box of a service or a
+web address shows its hosts first, then its packages and its variables.
+
 ## A service found by an address
 
 The card of 21d, with one more fact and one more line of what is not
@@ -22,8 +108,8 @@ known. A service found by a package and by an address has one card.
 
 ## A web address
 
-The sections of 21d for an outside service: the head, `Facts`, `Not known
-from the code`, `Uses`, `Used by`, `Code`.
+The sections of 21d for an outside service: the head, `Used for`,
+`Facts`, `Not known from the code`, `Uses`, `Used by`, `Code`.
 
 - **The head:** the label (`nasa.gov`, or the one host
   `api.zippopotam.us`), then the kind line: the sign of an
@@ -69,6 +155,15 @@ after the lines of its role (D308):
 The other lines of an outside service hold for a web address too: the
 key, the purpose, the fallback, the importance. The map data does not
 hold these lines (21d).
+
+The line of the purpose changes (D324), because `Used for` now shows what
+the code says about it. The new lines:
+
+| Role | Before | Now |
+| --- | --- | --- |
+| Outside service | `What the app uses this service for.` | `Why the app needs this service, beyond what the descriptions of its users say.` |
+| Data | `What data it keeps.` | `What data it keeps, beyond what the descriptions of its users say.` |
+| Job | `What the job does.` | `Why the app needs this job, beyond what the description of the part that it runs says.` |
 
 ## Entry points and pages: the first 30
 
@@ -116,7 +211,8 @@ A box of a web address is as wide as its label (D266):
 - The key of `web-address:` is the site, as the catalog id is the key of
   `service:` (21d): 09a gets this kind in the same row.
 - The page has the items of a service page (21d): the heading, `- Kind:
-  web address`, `- Role: outside service`, `- Code:`; `## What it does`
+  web address`, `- Role: outside service`, `- Code:`; `## Used for`;
+  `## What it does`
   with one line for each fact; `## Not known from the code` with its lines
   as a list (with the line of the host); `## Uses`, `## Used by` and
   `## Neighbours`.
@@ -169,7 +265,12 @@ of issue 6). The new work of `0.1.0-alpha.8` in the page:
 | The cap of 30 and the `<details>` of `and N more` | 250 |
 | The style of the `<summary>` | 80 |
 | The words `host` and `web address`, the box, the sign, the band | 0: the map data and the page of 21d have them |
-| **Total** | about 540 |
+| `Used for` with its groups and its fold (D322, D325) | about 3 300 |
+| The fit when the card opens or closes (D326) | about 150 |
+| **Total** | about 4 000 |
+
+The page of `0.1.0-alpha.7` has 174 466 bytes, so about 5 500 bytes are
+free.
 
 **Where the bytes come from, in this order** (D317). The build measures
 the page of `0.1.0-alpha.7` first, and stops after the first step that
@@ -224,7 +325,9 @@ Out of scope of `0.1.0-alpha.8` (D300, D312), with no release named:
   server): a Worker that calls it by its address gets a web address box,
   not a line to the App;
 - the method of a call, and the full public suffix list (D306);
-- the variables of a service by the function, not by the file (D319);
+- the variables of a service by the function, not by the file (D319;
+  D323 keeps only the variables whose name matches the service);
+- the Wrangler variables of slice 9 (D309): `0.1.0-alpha.9` (D329);
 - the purpose, the group, the fallback and the importance of a service
   (D287, an open question of `0.1.0-alpha.7`).
 
@@ -238,7 +341,7 @@ Out of scope of `0.1.0-alpha.8` (D300, D312), with no release named:
    for each host?
 3. **The first 30 items** of the list of pages (D314), or no cap?
 4. **The Wrangler variables** (D309): in `0.1.0-alpha.8` (the last slice
-   of ticket 26), or later?
+   of ticket 26), or later? Answered: `0.1.0-alpha.9` (D329).
 
 # Decisions covered
 
@@ -258,6 +361,11 @@ Out of scope of `0.1.0-alpha.8` (D300, D312), with no release named:
 | D317 | The size of the style and the script |
 | D318 | The speed |
 | D319 | What waits |
+| D322, D325 | Used for |
+| D323 | The variables of a service |
+| D324 | Not known from the code |
+| D326 | The size of the style and the script |
+| D329 | What waits; Open questions for the owner |
 
 # Related
 

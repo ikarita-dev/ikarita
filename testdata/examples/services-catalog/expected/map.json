@@ -522,10 +522,6 @@
         {
           "name": "package",
           "value": "posthog-js ^1.150.0 in web/package.json"
-        },
-        {
-          "name": "variable",
-          "value": "VITE_POSTHOG_KEY"
         }
       ],
       "tags": [],
@@ -594,10 +590,6 @@
         {
           "name": "variable",
           "value": "STRIPE_SECRET_KEY"
-        },
-        {
-          "name": "variable",
-          "value": "VITE_STRIPE_PUBLISHABLE_KEY"
         },
         {
           "name": "variable-by-name",

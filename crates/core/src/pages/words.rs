@@ -240,25 +240,26 @@ pub(crate) const NOT_KNOWN_HOST: &str = "Whether the code calls this address in 
 
 /// The lines of `## Not known from the code` of a part that is not code
 /// (21d, D283): fixed texts for each role; the map data does not hold
-/// them. A code part has none.
+/// them. A code part has none. `Used for` shows what the code says of the
+/// purpose, so the line of the purpose names only the rest (D324).
 pub(crate) const fn not_known(role: Role) -> &'static [&'static str] {
     match role {
         Role::App | Role::Inside => &[],
         Role::Outside => &[
             "Whether a key of this service is set in production. The map reads the names of variables, never their values.",
-            "What the app uses this service for.",
+            "Why the app needs this service, beyond what the descriptions of its users say.",
             "What the app does when this service fails or has no key, and which other service can do the same job.",
             "How important this service is for the people who use the app.",
         ],
         Role::Data => &[
             "Where the data is kept in production, and whether these parts use one place or several.",
-            "What data it keeps.",
+            "What data it keeps, beyond what the descriptions of its users say.",
             "What the app does when it is not available.",
             "How important it is for the people who use the app.",
         ],
         Role::Job => &[
             "Whether this schedule runs in production. A deploy can change it.",
-            "What the job does.",
+            "Why the app needs this job, beyond what the description of the part that it runs says.",
             "What happens when the job fails.",
             "How important it is for the people who use the app.",
         ],

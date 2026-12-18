@@ -90,14 +90,18 @@ function entrySection(part, world) {
   }
   if (items.length === 0) return null;
   const badges = new Map(INTERFACE_BADGES);
-  return section('entries', 'Entry points and pages', items.length, element('ul', 'entry-list',
-    items.sort(itemOrder).map(({ item, owner, page, change }) => element('li', 'entry', [
-      element('div', 'entry-head', [
-        element('span', 'badge entry-badge', page ? 'Page' : badges.get(item.interface) || item.interface),
-        element('span', 'entry-label', item.label),
-        owner !== part && [' · ', partLink(owner, 'owner', world.go)],
-        change && element('span', `item-chip m-${change}`, change),
-      ]),
-      element('div', 'entry-place', placeNode(world.links, item.place, change === 'removed')),
-    ]))));
+  const rows = items.sort(itemOrder).map(({ item, owner, page, change }) => element('li', 'entry', [
+    element('div', 'entry-head', [
+      element('span', 'badge entry-badge', page ? 'Page' : badges.get(item.interface) || item.interface),
+      element('span', 'entry-label', item.label),
+      owner !== part && [' · ', partLink(owner, 'owner', world.go)],
+      change && element('span', `item-chip m-${change}`, change),
+    ]),
+    element('div', 'entry-place', placeNode(world.links, item.place, change === 'removed')),
+  ]));
+  // The first 30 items, then the rest behind `and N more` (D314).
+  return section('entries', 'Entry points and pages', items.length, [
+    element('ul', 'entry-list', rows.slice(0, 30)),
+    rows.length > 30 && element('details', 'more-items', [element('summary', null, `and ${rows.length - 30} more`), element('ul', 'entry-list', rows.slice(30))]),
+  ]);
 }

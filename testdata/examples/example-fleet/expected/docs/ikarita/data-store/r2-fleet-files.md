@@ -12,6 +12,20 @@ x-ikarita-format: "1"
 - Kind: R2 bucket
 - Code: [`crates/fleet-api/wrangler.toml:19`](../../../crates/fleet-api/wrangler.toml#L19)
 
+## Used for
+
+`fleet-api ›`
+
+- [module `fleet-api::handlers`](../crate/fleet-api/handlers.md): The handlers of the public API of the fleet. Binding `FILES`.
+
+`fleet-reports ›`
+
+- [module `fleet-reports::handlers`](../crate/fleet-reports/handlers.md): The handlers of the daily reports. Binding `FILES`.
+
+`fleet-storage ›`
+
+- [module `fleet-storage::store`](../crate/fleet-storage/store.md): Where the tables and the files are kept. Binding `FILES`.
+
 ## What it does
 
 - Binding: `FILES`
@@ -26,7 +40,7 @@ x-ikarita-format: "1"
 ## Not known from the code
 
 - Where the data is kept in production, and whether these parts use one place or several.
-- What data it keeps.
+- What data it keeps, beyond what the descriptions of its users say.
 - What the app does when it is not available.
 - How important it is for the people who use the app.
 

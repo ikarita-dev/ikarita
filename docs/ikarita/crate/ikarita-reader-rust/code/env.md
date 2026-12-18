@@ -29,14 +29,16 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita-reader-rust::code::address`](address.md) · approximate · 1 relation of a part inside · [`crates/reader-rust/src/code/address/head.rs:12`](../../../../../crates/reader-rust/src/code/address/head.rs#L12)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_reader_rust__attrs["module attrs"]:::outside
+  crate__ikarita_reader_rust__code__address["module address"]
   crate__ikarita_reader_rust__code__env["module env"]:::this
+  crate__ikarita_reader_rust__code__address -.-> crate__ikarita_reader_rust__code__env
   crate__ikarita_reader_rust__code__env -.-> crate__ikarita_reader_rust__attrs
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

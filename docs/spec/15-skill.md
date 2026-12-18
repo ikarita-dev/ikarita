@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita v0 spec — the skill"
-description: "Specifies the skill of ikarita v0: what it is, its complete text and header, where the command ikarita skill installs it, and how a new version of the tool updates it."
+description: "Specifies the skill of ikarita: what it is, its complete text and header, where the command ikarita skill installs it, how the first ikarita map installs it and a later map updates it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T00:55:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:50:00+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -20,6 +20,16 @@ options, the exit codes and the rules of output are in `10c` and `10a`.
 - The skill does two jobs (D58). It tells an agent to read the map before
   it changes code. It tells an agent to write a doc comment where the map
   says "no description in the code".
+- **The description for any language** (D328). The skill gives one general
+  rule first: the doc comment of the language, at the top of the module or
+  the file; its first sentence says what the part does for a developer
+  and, when the part calls an outside service, what the user gets from it.
+  Then it gives one exact rule for each language that ikarita reads: Rust,
+  Go, TypeScript and JavaScript (the `//` text at the top of a file, D226;
+  the `description` of `package.json`, D231). It says that a folder that
+  only groups parts has no description, and that a language that ikarita
+  does not read yet is counted in `not read` and gets no description on
+  the map yet. When a new reader comes, its rule joins the list.
 - It also gives the rules that follow from the ownership of the map
   folder (D71) and from the merges (D72): an agent never edits a file in
   `docs/ikarita/` by hand, and after a merge conflict in that folder it
@@ -38,8 +48,11 @@ options, the exit codes and the rules of output are in `10c` and `10a`.
 - The binary contains the text of the skill (D60). So the skill and the
   tool always have the same version, and the skill cannot name a command
   that the tool does not have.
-- `ikarita skill` installs it for the developer, one time, not for each
-  repository (D60). The skill is never written into a repository.
+- The first `ikarita map` in a repository installs it for the developer,
+  as it installs the git hooks, and each later `map` updates an older
+  skill of ikarita (D327, "The skill at `map`" below). `ikarita skill`
+  installs it too, also in a folder of `--dir` (D60). The skill is never
+  written into a repository.
 - The skill uses the open `SKILL.md` format of Agent Skills: one markdown
   file with a YAML header that has `name` and `description`, in a folder
   with the name of the skill.
@@ -100,36 +113,35 @@ the last commit. It does not show changes that are not committed.
 
 A part with no doc comment says "No description in the code.". The
 section "Descriptions" of the README lists each such part with its file.
-Write the description in the code, as a doc comment:
+Write the doc comment of the language at the top of the module or file on
+the line "Code" of its page. Its first sentence must stand alone: the box
+on the map shows only this sentence. It says what the part does for a
+developer and, when the part calls an outside service, what the user gets
+from it: "The receipt of an order, sent to the customer with Resend." Read
+the code first, and write what the code does now. The rule of each
+language that `ikarita` reads:
 
-- Crate: a `//!` comment at the top of the file on the line "Code" of its
-  page (`src/lib.rs` or `src/main.rs`). The `description` in `Cargo.toml`
-  also counts.
-- Rust module: a `//!` comment at the top of its file. For a module written
-  inside a file (`mod name { … }`), the `//!` lines go first in its braces.
+- Rust: a `//!` comment at the top of the file (a crate: `src/lib.rs` or
+  `src/main.rs`; the `description` in `Cargo.toml` also counts). In
+  `mod name { … }`, the `//!` lines go first in its braces.
 - Go package: a comment directly above `package name`, with no empty line
-  between. It starts with `// Package name`. Put it in one file of the
-  package only, best in `doc.go`.
-- Go module: the description is the comment of the Go package in the
-  folder of `go.mod`. When that folder has no `.go` file, add `doc.go`
-  there with only the comment and the package clause:
+  between, that starts with `// Package name`, in one file, best `doc.go`.
+- Go module: the comment of the Go package in the folder of `go.mod`. When
+  that folder has no `.go` file, add `doc.go` with only the comment and
+  `package <name>`: the last element of the module path, without a version
+  such as `v2`, in lower case, only letters and digits. Then run
+  `go build .` there. When the folder has `.go` files but no package (only
+  tests, or excluded by a build constraint), add nothing; tell the person.
+- TypeScript or JavaScript file: `//` lines at the top (after a `#!` line
+  or `"use client"`), with an empty line or an `import` after them. A
+  folder of an App: the same, in its `index` file. An App: the
+  `description` in its `package.json`.
 
-  ```go
-  // Package fleet syncs the stock of each depot with the supplier.
-  package fleet
-  ```
-
-  The package name is the last element of the module path, without a version
-  element such as `v2`, in lower case, with only letters and digits. This adds
-  one Go package to the map. Then run `go build .` in that folder. When the
-  folder has `.go` files but no package (only test files, or files that a
-  build constraint excludes), do not add `doc.go`. Tell the person.
-
-The first sentence must stand alone. It says what the part does, for a
-developer. The box on the map shows only this sentence. Read the code
-first, and write what the code does now. Add more sentences only when
-they help. Commit the comment as a normal change, so that a person can
-review it. The hook then updates the map.
+A folder that only groups parts (such as `crates/`) has no description:
+write none. A language that `ikarita` does not read yet (for example Ruby,
+Python, Java or PHP) is counted in "not read" and gets no description on
+the map yet. Commit the comment as a normal change, for a person to
+review. The hook then updates the map.
 
 ## The map folder
 
@@ -161,12 +173,13 @@ review it. The hook then updates the map.
   that it names, as it is (in lefthook YAML, as a block scalar of `run:`).
   Replace an older ikarita item only. Commit it for a person to review.
 - Run `ikarita map` in a repository with no `docs/ikarita/` only when
-  the person asks: the first run sets up the map, the hooks and a CI job.
+  the person asks: the first run sets up the map, the hooks, a CI job and
+  this skill.
 - `ikarita open` opens the map in a browser, for a person.
 ````
 
-The text has 100 lines, the header included. The Go example is for a
-made-up module with the path `example.com/fleet`.
+The text has 100 lines, the header included (at most 100: the skill stays
+short).
 
 # The header
 
@@ -302,19 +315,70 @@ null. `message` is always present: the text of the error line without
 `--print` with `--json` gives the same shape, with the skill text in
 `text` and `targets` `[]`.
 
+# The skill at `map`
+
+From `0.1.0-alpha.8` (D327), `ikarita map` installs and updates the skill,
+so that a person does not need to know about a second command. The
+command `ikarita skill` stays.
+
+## When
+
+`map` does these steps after the map is written (10b, step 10):
+
+1. It does nothing when one of these is true: `--dry-run`; `--no-skill`;
+   `CI` or `GITHUB_ACTIONS` is `true` (a CI job has no agent of the
+   person); the variable `IKARITA_NO_SKILL` is set and not empty; `HOME`
+   is not set or is empty.
+2. The targets: `$HOME/.claude/skills/ikarita/SKILL.md` only when
+   `$HOME/.claude` is a folder, and `$HOME/.agents/skills/ikarita/SKILL.md`
+   only when `$HOME/.agents` is a folder. Unlike `ikarita skill`, `map`
+   never makes the folder `~/.agents`: a person with no agent tool gets no
+   new folder in the home folder.
+3. For each target:
+   - **The first map** of the repository (step 8 of 10b): with no
+     `SKILL.md`, install it (the steps of `ikarita skill` below).
+   - **Each map**: when `SKILL.md` is a file of ikarita (step 4 below)
+     whose mark is an older version than the tool, update it. A file of a
+     newer version stays (the note `skill-outdated` says so); a file with
+     the same version stays.
+   - A foreign file, a link, or a file that is not a regular file: write
+     nothing and print nothing. ikarita never writes over a skill that it
+     did not write (D148, D149). A failed write is the warning
+     `skill-write-failed` of 10d; it never changes the exit code.
+4. `check`, `open`, `share`, `unshare` and the hooks (`ikarita hook`)
+   never write the skill.
+
+"Older" compares the versions of semantic versioning (`0.1.0-alpha.7` is
+older than `0.1.0-alpha.8`, and `0.1.0-alpha.10` is newer than
+`0.1.0-alpha.9`). A mark that is not a version is older.
+
+## What it prints
+
+One line to standard error for all the targets that it wrote, with the
+paths in the order of the targets (`10a`, a note):
+
+- `ikarita: installed the skill for agents at /home/dev/.claude/skills/ikarita/SKILL.md and /home/dev/.agents/skills/ikarita/SKILL.md. Set IKARITA_NO_SKILL=1 to stop this.`
+- `ikarita: updated the skill for agents from ikarita 0.1.0-alpha.7 to 0.1.0-alpha.8 at /home/dev/.claude/skills/ikarita/SKILL.md.`
+
+With `--json`, each written target is one item of `setup` (10d), with the
+`action` `skill-installed` or `skill-updated` and the absolute path in
+`path`.
+
 # A new version of the tool
 
-A new version of the tool has a new text of the skill. The developer runs
-`ikarita skill` again. No command updates the skill by itself, because
-the developer installed it with one explicit command (D60).
+A new version of the tool has a new text of the skill. `ikarita map`
+updates an older skill of ikarita in the default targets (above). A skill
+in a folder of `--dir` is updated only by `ikarita skill --dir`.
 
-So that the developer knows, `ikarita map` and `ikarita open` check the
-default targets at the end of each run:
+So that the developer knows about a skill that `map` does not update,
+`ikarita map` and `ikarita open` check the default targets at the end of
+each run:
 
-1. Look only at the default targets above, and only at a file of ikarita
-   (step 4). With `HOME` not set, skip the check.
-2. When the version of its mark is not the version of the tool, print the
-   note `skill-outdated` to standard error, once for each such file:
+1. Look only at the default targets of `ikarita skill`, and only at a file
+   of ikarita (step 4). With `HOME` not set, skip the check.
+2. When the version of its mark is not the version of the tool (after the
+   update of `map`), print the note `skill-outdated` to standard error,
+   once for each such file:
    `ikarita: the skill at <path> is for ikarita 0.1.0, and this is ikarita 0.2.0. Run "ikarita skill" to update it.`
 3. Print nothing when no skill is installed, and nothing for a skill in a
    folder of `--dir`: the tool does not know it.
@@ -343,7 +407,8 @@ tests of the skill".
 | D55 | What the skill is |
 | D57 | The text (`ikarita map --json --dry-run`) |
 | D58 | What the skill is; The text |
-| D60 | What the skill is; Where ikarita skill installs it; A new version of the tool |
+| D60, D327 | What the skill is; Where ikarita skill installs it; The skill at `map`; A new version of the tool |
+| D328 | What the skill is; The text |
 | D63 | What the skill is; The header |
 | D67, D68 | The text (The map folder) |
 | D71, D72 | What the skill is; The text (The map folder) |

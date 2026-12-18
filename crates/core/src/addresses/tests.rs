@@ -230,3 +230,53 @@ fn a_package_and_an_address_of_one_service_give_one_part() {
     let facts_of: Vec<FactKind> = uses.iter().map(|u| u.fact).collect();
     assert_eq!(facts_of, [FactKind::Package, FactKind::Address]);
 }
+
+/// A variable of the file of an address (22a, D323): a service keeps it
+/// only with its own prefix, a web address never; the host comes first.
+#[test]
+fn a_service_keeps_only_its_own_variables_and_a_web_address_none() {
+    let mut facts = all(
+        vec![
+            address(
+                "crate:cli",
+                "api.resend.com",
+                true,
+                "crates/cli/src/mail.rs",
+            ),
+            address(
+                "crate:cli",
+                "api.supadata.ai",
+                true,
+                "crates/cli/src/mail.rs",
+            ),
+        ],
+        Vec::new(),
+    );
+    for name in ["RESEND_API_KEY", "SUPADATA_API_KEY", "SHOP_REGION"] {
+        facts[0].facts.variables.push(ikarita_model::VariableFact {
+            from: StableName::from_text("crate:cli"),
+            name: name.to_owned(),
+            place: Place::line("crates/cli/src/mail.rs", 9),
+        });
+    }
+    let found = address_join(&facts, &[], &[]);
+    let web: Vec<(FactName, &str)> = found.web_parts[0]
+        .facts
+        .iter()
+        .map(|f| (f.name, f.value.as_str()))
+        .collect();
+    assert_eq!(web, [(FactName::Host, "api.supadata.ai")]);
+    let (parts, _) = catalog_join(&facts, &found.services);
+    let service: Vec<(FactName, &str)> = parts[0]
+        .facts
+        .iter()
+        .map(|f| (f.name, f.value.as_str()))
+        .collect();
+    assert_eq!(
+        service,
+        [
+            (FactName::Host, "api.resend.com"),
+            (FactName::Variable, "RESEND_API_KEY"),
+        ]
+    );
+}

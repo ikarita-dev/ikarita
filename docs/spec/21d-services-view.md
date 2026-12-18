@@ -4,7 +4,7 @@ title: "ikarita spec — services, databases and jobs on the card, the pictures 
 description: "What 0.1.0-alpha.7 shows of a service, a database and a job: the exact words of the card and its section of what is not known, the place of the boxes in the folder map, the lines, the committed pages and what changes in the committed map of a repository, the map data format 3 and the snapshot 5, the size of the style and the script, the speed, what the owner asked for that this release does not give with the proposal of the lead, and what waits for 0.1.0-alpha.8. The last of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:42:00+09:00" }
 ---
 
 This file is the last of four files on `0.1.0-alpha.7`. [21a](/spec/21a-services-databases.md)
@@ -15,7 +15,9 @@ data gets. This file says how a person sees them.
 
 The card of a service, a database and a job has the sections of 12e for a
 part that is not code, in this order: the head, `Facts`, **`Not known
-from the code`** (new), `Uses`, `Used by`, `Code`. It shows only what the
+from the code`** (new), `Uses`, `Used by`, `Code`. From `0.1.0-alpha.8`
+the card of a service and a database has `Used for` after the head
+(D322, `22d`). It shows only what the
 code proves, and it says openly what the code does not prove (D283).
 
 ## The head
@@ -52,21 +54,21 @@ the map data does not hold them.
 **An outside service:**
 
 - `Whether a key of this service is set in production. The map reads the names of variables, never their values.`
-- `What the app uses this service for.`
+- `Why the app needs this service, beyond what the descriptions of its users say.` (D324; before `0.1.0-alpha.8`: `What the app uses this service for.`)
 - `What the app does when this service fails or has no key, and which other service can do the same job.`
 - `How important this service is for the people who use the app.`
 
 **Data** (a database, and also a data store of a Wrangler file):
 
 - `Where the data is kept in production, and whether these parts use one place or several.`
-- `What data it keeps.`
+- `What data it keeps, beyond what the descriptions of its users say.` (D324)
 - `What the app does when it is not available.`
 - `How important it is for the people who use the app.`
 
 **A job:**
 
 - `Whether this schedule runs in production. A deploy can change it.`
-- `What the job does.`
+- `Why the app needs this job, beyond what the description of the part that it runs says.` (D324)
 - `What happens when the job fails.`
 - `How important it is for the people who use the app.`
 

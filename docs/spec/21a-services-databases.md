@@ -4,7 +4,7 @@ title: "ikarita spec — outside services and databases from known packages"
 description: "How 0.1.0-alpha.7 finds the outside services and the databases outside Cloudflare of a repository: the facts that each reader gives (the packages that a manifest declares and the code uses, the names of the environment variables that the code reads), the catalog join of the core, the parts, the relations, the facts, the entries of what the map did not look for, and the tests. The first of four files on 0.1.0-alpha.7."
 tags: [ikarita, spec, alpha-7]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T10:43:00+09:00" }
 ---
 
 This file is the first of four files on `0.1.0-alpha.7` (D213): the roles
@@ -203,7 +203,7 @@ In this order, each value a string (02a, "Facts"; the words are in
 | --- | --- | --- |
 | `package` | `<name> <version> in <manifest>`; with no version, `<name> in <manifest>`; for a Rust dependency matched by a feature, `<name> <version> (feature <feature>) in <manifest>` | each distinct (name, version, manifest, feature) of a fact; the name is the field `package` of the fact (`drizzle-orm`, not `drizzle-orm/pg-core`; for Go the module path of the `require` line) |
 | `schema` | the path of the Prisma schema that gives the provider | the field `schema` of each `@prisma/client` fact matched by a provider |
-| `variable` | a name | each `VariableFact` whose place is in a file of a used fact of this part |
+| `variable` | a name | each `VariableFact` whose place is in a file of a used fact of this part; from `0.1.0-alpha.8` only when its name also starts with a prefix of the target, by the longest prefix (D323) |
 | `variable-by-name` | a name | each other `VariableFact` of the repository whose name starts with a prefix of the target (`STRIPE_`), not already a `variable` |
 
 - The binding names of the map are dropped (above).

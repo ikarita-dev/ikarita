@@ -73,9 +73,13 @@ function aboutSection(part, removed, world) {
 // "Uses" and "Used by" in the second column.
 function cardSections(part, removed, world) {
   const left = [part.folder ? insideSection(part, world) : aboutSection(part, removed, world)];
+  // "Used for" comes first: what the app uses the service for (D322).
+  if (!removed && (part.role === 'outside' || part.role === 'data')) left.unshift(usedForSection(part, world));
   const unknown = NOT_KNOWN[part.role];
   if (unknown) {
-    left.push(section('not-known', 'Not known from the code', null, element('ul', 'not-known-list', unknown.map((text) => element('li', null, text)))));
+    // A host in the code does not prove a call in production (D308).
+    const lines = part.facts.some((fact) => fact.name === 'host') ? [...unknown, NOT_KNOWN_HOST] : unknown;
+    left.push(section('not-known', 'Not known from the code', null, element('ul', 'not-known-list', lines.map((text) => element('li', null, text)))));
   }
   if (part.tags.length > 0) {
     left.push(section('tags', 'Tags', null, element('div', 'tag-list', part.tags.map((tag) => element('span', 'tag', tag)))));
