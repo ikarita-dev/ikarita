@@ -1,7 +1,7 @@
 //! The pages and the routes of frameworks (22c, "The pages and routes of
-//! frameworks"): Next.js (the app router and the pages router), Astro and
-//! SvelteKit list their pages and route handlers by the names of their
-//! files, with the route path as label (D312, D313).
+//! frameworks"): Next.js (the app router and the pages router), Astro,
+//! SvelteKit and Nuxt (25b, D384) list their pages and route handlers by
+//! the names of their files, with the route path as label (D312, D313).
 
 use std::collections::{BTreeSet, HashMap};
 
@@ -9,7 +9,7 @@ use ikarita_model::{EntryPoint, Interface, Listed, NotLookedFor, Page, Place};
 
 use crate::child::Read;
 use crate::entries::{NO_METHODS, entry};
-use crate::paths::{extension, file_name, folders_below, in_folder, is_code};
+use crate::paths::{extension, file_name, folders_below, in_folder, is_source};
 
 mod path;
 
@@ -74,12 +74,14 @@ const SVELTEKIT: [(&str, &str); 8] = [
     ("fallback", "ANY"),
 ];
 
-/// The items of the App of `word` in `folder`. `files` are the files of
-/// the list that the App owns; `kept` the kept code files; `has_folder`
-/// tells whether a folder holds a file.
+/// The items of the App of `word` in `folder`. `pages` is the pages folder
+/// of a Nuxt app (25b, "The source folder"); `files` are the files of the
+/// list that the App owns; `kept` the kept code and component files;
+/// `has_folder` tells whether a folder holds a file.
 pub(crate) fn framework(
     word: &str,
     folder: &str,
+    pages: Option<String>,
     files: &[&str],
     kept: &BTreeSet<String>,
     has_folder: &dyn Fn(&str) -> bool,
@@ -102,6 +104,7 @@ pub(crate) fn framework(
         .collect(),
         "Astro website" => vec![(Router::Astro, in_folder(folder, "src/pages"))],
         "SvelteKit app" => vec![(Router::SvelteKit, in_folder(folder, "src/routes"))],
+        "Nuxt app" => pages.map(|root| (Router::Nuxt, root)).into_iter().collect(),
         _ => return found,
     };
     for path in files {
@@ -110,9 +113,9 @@ pub(crate) fn framework(
         }) else {
             continue;
         };
-        // A left-out code file is no item (19b); a file that is no code
-        // must not be in a left-out folder.
-        let kept_file = if is_code(path) {
+        // A left-out code or component file is no item (19b); another
+        // file must not be in a left-out folder.
+        let kept_file = if is_source(path) {
             kept.contains(*path)
         } else {
             folders_below(folder, path)
@@ -155,6 +158,10 @@ fn kind_of(router: Router, root: &str, path: &str) -> Option<Kind> {
         Router::Astro => match ext {
             "astro" | "md" | "mdx" | "html" => ("astro-page", None, false),
             "js" | "ts" => ("astro-endpoint", Some((&ASTRO[..], None)), false),
+            _ => return None,
+        },
+        Router::Nuxt => match ext {
+            "vue" | "js" | "jsx" | "ts" | "tsx" => ("nuxt-page", None, false),
             _ => return None,
         },
         Router::SvelteKit => match name {
@@ -228,9 +235,8 @@ fn add(found: &mut Found, path: &str, kind: Kind, reads: &HashMap<String, Read>)
 /// read.
 fn static_folder(word: &str) -> Option<&'static str> {
     match word {
-        "Next.js app" | "Astro website" | "Nuxt app" | "React Router app" | "Vite website" => {
-            Some("public")
-        }
+        "Next.js app" | "Astro website" | "Nuxt app" | "React Router app" | "Vite website"
+        | "Vue app" | "Svelte app" => Some("public"),
         "SvelteKit app" => Some("static"),
         _ => None,
     }

@@ -8,7 +8,7 @@ use ikarita_model::{LeftOutReason, NotLookedFor, Place};
 use crate::apps::{Owner, Source};
 use crate::entries::{LOOSE, entry};
 use crate::leave;
-use crate::paths::{folder_of, is_code};
+use crate::paths::{folder_of, is_source};
 use crate::run::Run;
 use crate::scan::Repo;
 
@@ -21,7 +21,7 @@ pub(crate) fn loose(repo: &Repo<'_>, run: &Run) -> Vec<NotLookedFor> {
             .iter()
             .any(|folder| crate::paths::at_or_below(folder, path))
     };
-    for path in repo.files.iter().filter(|path| is_code(path)) {
+    for path in repo.files.iter().filter(|path| is_source(path)) {
         let key = match run.apps.owner(repo, path) {
             Owner::App(_) => continue,
             Owner::Crate(_) if dropped(path) => continue,
@@ -72,7 +72,7 @@ pub(crate) fn not_owned(repo: &Repo<'_>, run: &Run) -> Vec<String> {
         })
         .map(|(path, _)| path.clone())
         .collect();
-    for path in repo.files.iter().filter(|path| !is_code(path)) {
+    for path in repo.files.iter().filter(|path| !is_source(path)) {
         if let Owner::App(at) = run.apps.owner(repo, path) {
             let app = &run.apps.list[at];
             let place = leave::Place {

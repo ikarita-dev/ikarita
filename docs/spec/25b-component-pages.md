@@ -4,7 +4,7 @@ title: "ikarita spec 25b — component files: the words Vue app and Svelte app, 
 description: "What 0.1.0-alpha.12 adds after the component files of 25a: the words Vue app and Svelte app, the pages of Nuxt 2, 3 and 4 with their route paths, what stays out, the data and the committed map, the example repositories, the tests, the order of work, size and speed, the open questions with the answers of the lead, and the proposed decision rows D376 to D387. The second of two files on 0.1.0-alpha.12."
 tags: [ikarita, spec, alpha-12]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:34:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T07:17:16+09:00" }
 ---
 
 This file is the second of two files on `0.1.0-alpha.12`.
@@ -283,6 +283,14 @@ The lead took the recommendation on 2026-12-19 for each question.
 | D385 | 2026-12-19 | **The template of a component and the names that a framework imports with no import line are not read;** the map says so with the general entry `components that a template uses with no import line`, and with the entry `components and functions that the framework imports with no import line` for each Nuxt app or App with `unplugin-vue-components` or `unplugin-auto-import` (`25b`). Proposed by the lead on 2026-12-19, under the owner's "default to your recommendation and keep going"; the owner has not confirmed it. |
 | D386 | 2026-12-19 | **The map data stays format 4 and the snapshot version 7; the committed map changes on purpose** (component pages, imports, page owners, Nuxt pages, words, entries; Vue, Svelte and Astro leave `Languages that the map cannot read`) (`25b`). Proposed by the lead on 2026-12-19, under the owner's "default to your recommendation and keep going"; the owner has not confirmed it. |
 | D387 | 2026-12-19 | **The readers stay fast: 1 000 component files of 5 KB in at most 1 second for `ikarita map`, as D318; no new library, Rust 1.89 stays** (`25b`). Proposed by the lead on 2026-12-19, under the owner's "default to your recommendation and keep going"; the owner has not confirmed it. |
+
+# As built
+
+The build of 2026-12-19 follows this file, with the departures of D397
+(the fields `above`, `from` and `form` of the preview) and D398 (the
+other points). Measures: 1 000 component files of about 4.7 KB give
+their map in 0.33 s with the release build; the template view has
+17 013 bytes (16 141 before).
 
 # Decisions covered
 

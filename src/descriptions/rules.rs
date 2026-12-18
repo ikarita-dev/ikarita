@@ -2,14 +2,56 @@
 //! sentence for each kind of each reader (D328, `15`). The skill gives
 //! the whole rule of each language.
 
+use std::io::Read as _;
+use std::path::Path;
+
 use ikarita_model::Part;
+use ikarita_reader_js::{Top, top_of};
+
+/// The most bytes of a component file that the rule reads: the limit of
+/// the reader (19a).
+const READ: u64 = 4 << 20;
+
+/// The place of the description of a component file part in the working
+/// folder (D382), or `None` for another part or a file that cannot be
+/// read.
+#[must_use]
+pub fn component_top(root: &Path, part: &Part) -> Option<Top> {
+    if part.kind.as_str() != "js-file" {
+        return None;
+    }
+    let path = &part.code.path;
+    let mut bytes = Vec::new();
+    std::fs::File::open(root.join(path))
+        .and_then(|file| file.take(READ).read_to_end(&mut bytes))
+        .ok()?;
+    top_of(path, std::str::from_utf8(&bytes).ok()?)
+}
 
 /// The rule of the part: where its description goes, in the comment form
 /// of its language, as one sentence. A JavaScript or TypeScript part
-/// follows the template of `<name>.toml` (D352, D354).
+/// follows the template of `<name>.toml` (D352, D354); a component file
+/// names its script block, or an HTML comment when it has none (D382).
 #[must_use]
-pub fn rule_of(part: &Part) -> String {
+pub fn rule_of(part: &Part, top: Option<Top>) -> String {
     let settings = crate::messages::settings_file();
+    let extension = part.code.path.rsplit_once('.').map(|(_, end)| end);
+    if part.kind.as_str() == "js-file" {
+        match (extension, top) {
+            (Some("astro"), _) => {
+                return format!("Write it at the top of its --- block, as {settings} says.");
+            }
+            (Some("vue" | "svelte"), Some(Top::Html)) => {
+                return "Write it in an HTML comment on the first line of the file.".to_owned();
+            }
+            (Some("vue" | "svelte"), _) => {
+                return format!(
+                    "Write it at the top of its first <script> block, as {settings} says."
+                );
+            }
+            _ => {}
+        }
+    }
     match part.kind.as_str() {
         "crate" => "Write a //! comment at the top of the file, or a description in its Cargo.toml.".to_owned(),
         "module" if part.span.is_some() => "Write a //! comment at the top of the module.".to_owned(),

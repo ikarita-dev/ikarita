@@ -29,9 +29,9 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-js::child`](child.md) · approximate · `use` line · [`crates/reader-js/src/child.rs:15`](../../../../crates/reader-js/src/child.rs#L15)
+- [module `ikarita-reader-js::child`](child.md) · approximate · `use` line · [`crates/reader-js/src/child.rs:16`](../../../../crates/reader-js/src/child.rs#L16)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Neighbours
 

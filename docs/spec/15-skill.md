@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita: what it is, its complete text and header, where the command ikarita skill installs it, how the first ikarita map installs it and a later map updates it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T16:15:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:48:24+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -106,15 +106,13 @@ and CI runs `ikarita check`. It does not show changes that are not committed.
 
 1. Read `docs/ikarita/README.md`. It shows the top parts of the repository,
    the parts with no description, and "What the map did not look for".
-2. Read the page of each part that you will change. Follow the links of
-   the path and of "Inside" to find it.
-3. Read "Used by" on each of these pages. These parts use the part, so your
-   change can break them. Check them after your change. "Indirect" gives
-   the number of parts that use it through other parts.
-4. Read "What the map did not look for": two parts with no line between them
-   can still be related, for example by a call over the network. An
-   `approximate` relation comes from a parse of the text, with no type-check;
-   an `exact` one from a Cargo dependency, a Go import or a binding name.
+2. Read the page of each part that you change: follow the path and "Inside".
+3. Read "Used by" on these pages: these parts can break with your change;
+   check them after it. "Indirect" counts those that use it through others.
+4. Read "What the map did not look for": two parts with no line can still be
+   related, for example by a call over the network. An `approximate` relation
+   comes from a parse with no type-check; an `exact` one from a Cargo
+   dependency, a Go import or a binding name.
 5. A part that you change says "No description in the code.": see below.
 6. For the data as JSON, run `ikarita map --json --dry-run`.
    The key `data` inside `map` holds the parts and the relations.
@@ -122,14 +120,13 @@ and CI runs `ikarita check`. It does not show changes that are not committed.
 ## Write a missing description
 
 First read `ikarita.toml` at the root. With no `template` in it, add no
-description comments that nobody asked for. When the person asks about them,
+description comments that nobody asked for; when the person asks about them,
 tell them to run `ikarita template`. Never choose the template. With a
 template, write the description of each part that you change and that has none
-("Descriptions" in the README), in the same change, on the line "Code" of its
-page. Its first sentence must stand alone: the box on the map shows only it.
-It says what the part does for the app; for an outside service, what the user
-gets ("The receipt, sent with Resend"). Read the code first. The rule of each
-language:
+("Descriptions" in the README), in the same change, at the "Code" of its page.
+Its first sentence must stand alone (the map box shows only it) and say what
+the part does for the app; for an outside service, what the user gets ("The
+receipt, sent with Resend"). Read the code first. The rule of each language:
 
 - Rust: a `//!` comment at the top of the file (a crate: `src/lib.rs` or
   `src/main.rs`, or the `description` in `Cargo.toml`); in `mod name { … }`,
@@ -146,6 +143,9 @@ language:
   `plain` is `//` lines, `custom` is the key `custom` with the description at
   `{description}`. A folder of an App: its `index` file. An App: the
   `description` in its `package.json`.
+- Vue, Svelte or Astro: the same comment, at the top of the first `<script>`
+  (Astro: the `---` lines at the top; add them if missing). A `.vue` or
+  `.svelte` file with no script: `<!-- … -->` on line 1; add no script for it.
 
 Folders that only group parts (such as `crates/`) and languages that
 `ikarita` does not read yet get no description. With a template, a commit
@@ -192,7 +192,10 @@ then commit. Do not make the rule a warning unless the person asks.
 
 The text has 100 lines, the header included (at most 100: the skill stays
 short). To keep the limit with the step of D344, some sentences of
-0.1.0-alpha.8 are shorter; no rule was removed.
+0.1.0-alpha.8 are shorter; no rule was removed. To keep it with the rule
+of the component files (D382), four sentences of "Before you change code"
+and "Write a missing description" are shorter in 0.1.0-alpha.12; no rule
+was removed.
 
 # The header
 

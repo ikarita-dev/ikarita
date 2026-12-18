@@ -57,6 +57,7 @@ function jsPages(scratch, out) {
     jsLarge: out(scratch, 'js-large.html'),
     jsLeftOut: out(scratch, 'js-left-out.html'),
     jsComponents: out(scratch, 'js-components.html'),
+    jsNotRead: out(scratch, 'js-not-read.html'),
     jsServed: out(scratch, 'js-served.html'),
     jsOne: out(scratch, 'js-one.html'),
     jsSteps: out(scratch, 'js-steps.html'),
@@ -65,6 +66,7 @@ function jsPages(scratch, out) {
   large.run(['open', '--out', pages.jsLarge]);
   ScratchRepo.ofExample(scratch, 'js-left-out', 'js-left-out').run(['open', '--out', pages.jsLeftOut]);
   ScratchRepo.ofExample(scratch, 'js-components', 'js-component-files').run(['open', '--out', pages.jsComponents]);
+  ScratchRepo.ofExample(scratch, 'js-not-read', 'mixed-root-folder').run(['open', '--out', pages.jsNotRead]);
   ScratchRepo.ofExample(scratch, 'js-served', 'mixed-worker-website').run(['open', '--out', pages.jsServed]);
   ScratchRepo.ofExample(scratch, 'js-one', 'js-one-package').run(['open', '--out', pages.jsOne]);
   return pages;

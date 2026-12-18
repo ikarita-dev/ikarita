@@ -1,0 +1,1008 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 820,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "js-component-edges · 3 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-component-edges",
+          "x": 327.8,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [
+        {
+          "part": "js-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:cli",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-app:laravel",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-app:.",
+      "width": 387,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "Vue app edges · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-component-edges",
+          "x": 53.7,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "edges",
+          "x": 252.1,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M292.6 64C292.6 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "boxes": [
+        {
+          "part": "js-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 91.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-app:cli",
+      "width": 416,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "Vue app edges-cli · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-component-edges",
+          "x": 52.5,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:cli",
+          "text": "edges-cli",
+          "x": 250.9,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M307 64C307 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [
+        {
+          "part": "js-folder:cli/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 105.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-app:laravel",
+      "width": 445,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 384.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 250.4,
+        "height": 28,
+        "text": "Vue app edges-laravel · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-component-edges",
+          "x": 51.3,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:laravel",
+          "text": "edges-laravel",
+          "x": 249.7,
+          "y": 30,
+          "width": 143.4,
+          "height": 34
+        }
+      ],
+      "contains": "M321.4 64C321.4 95 169.2 95 169.2 126L169.2 142L169.2 148",
+      "boxes": [
+        {
+          "part": "js-folder:laravel/resources",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 120.2,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:cli/src",
+      "width": 582,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-component-edges",
+          "x": 91.7,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:cli",
+          "text": "edges-cli",
+          "x": 290.1,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:cli/src",
+          "text": "src",
+          "x": 418.3,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M454.3 64C454.3 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "js-file:cli/src/main.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 189,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:cli/src/App.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:cli/src/components",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:cli/src/App.vue",
+          "to": "js-folder:cli/src/components",
+          "removed": false,
+          "path": "M274 400L301 400",
+          "arrow": {
+            "x": 308,
+            "y": 400,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "js-file:cli/src/main.js",
+          "to": "js-file:cli/src/App.vue",
+          "removed": false,
+          "path": "M291 298C291 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:cli/src/components",
+      "width": 613,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 128.5,
+        "y": 242,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 142.5,
+        "y": 256,
+        "width": 221.6,
+        "height": 28,
+        "text": "folder components · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-component-edges",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:cli",
+          "text": "edges-cli",
+          "x": 228.4,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:cli/src",
+          "text": "src",
+          "x": 356.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:cli/src/components",
+          "text": "components",
+          "x": 462.6,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M522.6 64C522.6 87 409 87 409 110L409 180C409 207 253.3 207 253.3 234L253.3 250L253.3 256",
+      "boxes": [
+        {
+          "part": "js-file:cli/src/App.vue",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 220.3,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:cli/src/components/Hello.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 204.3,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:cli/src/App.vue",
+          "to": "js-file:cli/src/components/Hello.vue",
+          "removed": false,
+          "path": "M306.3 172C306.3 203 381.1 203 381.1 234L381.1 250L381.1 248L381.1 292C381.1 297.5 306.3 297.5 306.3 303",
+          "arrow": {
+            "x": 306.3,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:laravel/resources",
+      "width": 530,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 90.8,
+        "y": 134,
+        "width": 348.4,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 104.8,
+        "y": 148,
+        "width": 214.4,
+        "height": 28,
+        "text": "folder resources · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-component-edges",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:laravel",
+          "text": "edges-laravel",
+          "x": 228.4,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:laravel/resources",
+          "text": "resources",
+          "x": 387.8,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M443.9 64C443.9 95 212 95 212 126L212 142L212 148",
+      "boxes": [
+        {
+          "part": "js-folder:laravel/resources/js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 163,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:laravel/resources/js",
+      "width": 618,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 160,
+        "y": 134,
+        "width": 298,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 174,
+        "y": 148,
+        "width": 164,
+        "height": 28,
+        "text": "folder js · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-component-edges",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:laravel",
+          "text": "edges-laravel",
+          "x": 228.4,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:laravel/resources",
+          "text": "resources",
+          "x": 387.8,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:laravel/resources/js",
+          "text": "js",
+          "x": 516,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M552 64C552 95 256 95 256 126L256 142L256 148",
+      "boxes": [
+        {
+          "part": "js-file:laravel/resources/js/app.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 207,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:laravel/resources/js/Layouts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 207,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:laravel/resources/js/app.js",
+          "to": "js-folder:laravel/resources/js/Layouts",
+          "removed": false,
+          "path": "M309 298L309 345",
+          "arrow": {
+            "x": 309,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:laravel/resources/js/Layouts",
+      "width": 749,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 207.3,
+        "y": 242,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 221.3,
+        "y": 256,
+        "width": 200,
+        "height": 28,
+        "text": "folder Layouts · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-component-edges",
+          "x": 30,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:laravel",
+          "text": "edges-laravel",
+          "x": 228.4,
+          "y": 30,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "js-folder:laravel/resources",
+          "text": "resources",
+          "x": 387.8,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:laravel/resources/js",
+          "text": "js",
+          "x": 516,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:laravel/resources/js/Layouts",
+          "text": "Layouts",
+          "x": 622,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M670.3 64C670.3 87 523.1 87 523.1 110L523.1 180C523.1 207 321.3 207 321.3 234L321.3 250L321.3 256",
+      "boxes": [
+        {
+          "part": "js-file:laravel/resources/js/app.js",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 288.3,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:laravel/resources/js/Layouts/Main.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 272.3,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:laravel/resources/js/app.js",
+          "to": "js-file:laravel/resources/js/Layouts/Main.vue",
+          "removed": false,
+          "path": "M374.3 172C374.3 203 438.3 203 438.3 234L438.3 250L438.3 248L438.3 292C438.3 297.5 374.3 297.5 374.3 303",
+          "arrow": {
+            "x": 374.3,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:src",
+      "width": 820,
+      "height": 778,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 642,
+        "heightNow": 642
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 178.4,
+        "height": 28,
+        "text": "folder src · 10 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-component-edges",
+          "x": 221.8,
+          "y": 30,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "edges",
+          "x": 420.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 526.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M562.2 64C562.2 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "boxes": [
+        {
+          "part": "js-file:src/main.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/Bom.svelte",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/Open.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/Quoted.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/Crlf.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/Cart.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/Pug.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/Early.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 70,
+          "y": 652,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/Latin.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 308,
+          "y": 652,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/logic.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 546,
+          "y": 652,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:src/Bom.svelte",
+          "to": "js-file:src/Quoted.vue",
+          "removed": false,
+          "path": "M210.8 352C210.8 326 609.2 319 609.2 345",
+          "arrow": {
+            "x": 609.2,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/Cart.vue",
+          "to": "js-file:src/logic.ts",
+          "removed": false,
+          "path": "M410 598C410 621.5 609.2 621.5 609.2 645",
+          "arrow": {
+            "x": 609.2,
+            "y": 652,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/Crlf.vue",
+          "to": "js-file:src/Early.vue",
+          "removed": false,
+          "path": "M133.2 598C133.2 621.5 120.3 621.5 120.3 645",
+          "arrow": {
+            "x": 120.3,
+            "y": 652,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/Early.vue",
+          "to": "js-file:src/Crlf.vue",
+          "removed": false,
+          "path": "M210.8 605C210.8 628.5 172 628.5 172 652",
+          "arrow": {
+            "x": 210.8,
+            "y": 598,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "js-file:src/Open.vue",
+          "to": "js-file:src/Cart.vue",
+          "removed": false,
+          "path": "M410 448C410 471.5 448.8 471.5 448.8 495",
+          "arrow": {
+            "x": 448.8,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/Pug.vue",
+          "to": "js-file:src/logic.ts",
+          "removed": false,
+          "path": "M648 598C648 621.5 686.8 621.5 686.8 645",
+          "arrow": {
+            "x": 686.8,
+            "y": 652,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/Quoted.vue",
+          "to": "js-file:src/Pug.vue",
+          "removed": false,
+          "path": "M648 448C648 471.5 686.8 471.5 686.8 495",
+          "arrow": {
+            "x": 686.8,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/main.js",
+          "to": "js-file:src/Bom.svelte",
+          "removed": false,
+          "path": "M342.2 298C342.2 321.5 133.2 321.5 133.2 345",
+          "arrow": {
+            "x": 133.2,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/main.js",
+          "to": "js-file:src/Cart.vue",
+          "removed": false,
+          "path": "M400.3 298C400.3 321 292.6 321 292.6 344L292.6 456C292.6 475.5 371.2 475.5 371.2 495",
+          "arrow": {
+            "x": 371.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/main.js",
+          "to": "js-file:src/Crlf.vue",
+          "removed": false,
+          "path": "M361.6 298C361.6 321 286.2 321 286.2 344L286.2 456C286.2 475.5 172 475.5 172 495",
+          "arrow": {
+            "x": 172,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/main.js",
+          "to": "js-file:src/Early.vue",
+          "removed": false,
+          "path": "M380.9 298C380.9 321 289.4 321 289.4 344L289.4 456L289.4 494L289.4 606C289.4 625.5 223.7 625.5 223.7 645",
+          "arrow": {
+            "x": 223.7,
+            "y": 652,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/main.js",
+          "to": "js-file:src/Latin.vue",
+          "removed": false,
+          "path": "M419.7 298C419.7 321 295.8 321 295.8 344L295.8 456C295.8 475 292.6 475 292.6 494L292.6 606C292.6 625.5 410 625.5 410 645",
+          "arrow": {
+            "x": 410,
+            "y": 652,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/main.js",
+          "to": "js-file:src/Open.vue",
+          "removed": false,
+          "path": "M439.1 298C439.1 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/main.js",
+          "to": "js-file:src/Pug.vue",
+          "removed": false,
+          "path": "M458.5 298C458.5 321 529 321 529 344L529 456C529 475.5 609.2 475.5 609.2 495",
+          "arrow": {
+            "x": 609.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/main.js",
+          "to": "js-file:src/Quoted.vue",
+          "removed": false,
+          "path": "M477.8 298C477.8 321.5 686.8 321.5 686.8 345",
+          "arrow": {
+            "x": 686.8,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

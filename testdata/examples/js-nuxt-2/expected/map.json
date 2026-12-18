@@ -1,0 +1,404 @@
+{
+  "format": 4,
+  "parts": [
+    {
+      "name": "js-app:.",
+      "kind": "js-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Nuxt app",
+      "label": "people",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "nuxt"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "package.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "package.json",
+        "tsconfig.json"
+      ]
+    },
+    {
+      "name": "js-file:components/UserCard.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "UserCard.vue",
+      "parent": "js-folder:components",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "components/UserCard.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "components/UserCard.vue"
+      ]
+    },
+    {
+      "name": "js-file:layouts/default.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "default.vue",
+      "parent": "js-folder:layouts",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "layouts/default.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "layouts/default.vue"
+      ]
+    },
+    {
+      "name": "js-file:pages/-draft.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "-draft.vue",
+      "parent": "js-folder:pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pages/-draft.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "pages/-draft.vue"
+      ]
+    },
+    {
+      "name": "js-file:pages/_.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "_.vue",
+      "parent": "js-folder:pages",
+      "outputs": [],
+      "description": {
+        "summary": "The page for each path that no other page has.",
+        "docComment": {
+          "text": "The page for each path that no other page has.",
+          "place": {
+            "path": "pages/_.vue",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/_",
+          "pattern": "nuxt-page",
+          "place": {
+            "path": "pages/_.vue",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "pages/_.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "pages/_.vue"
+      ]
+    },
+    {
+      "name": "js-file:pages/index.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "index.vue",
+      "parent": "js-folder:pages",
+      "outputs": [],
+      "description": {
+        "summary": "The start page: the card of the person who is signed in.",
+        "docComment": {
+          "text": "The start page: the card of the person who is signed in.",
+          "place": {
+            "path": "pages/index.vue",
+            "line": 6
+          },
+          "lastLine": 6
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "nuxt-page",
+          "place": {
+            "path": "pages/index.vue",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "pages/index.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "pages/index.vue"
+      ]
+    },
+    {
+      "name": "js-file:pages/users/_id.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "_id.vue",
+      "parent": "js-folder:pages/users",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/users/_id",
+          "pattern": "nuxt-page",
+          "place": {
+            "path": "pages/users/_id.vue",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "pages/users/_id.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "pages/users/_id.vue"
+      ]
+    },
+    {
+      "name": "js-file:pages/users/index.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "index.vue",
+      "parent": "js-folder:pages/users",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/users",
+          "pattern": "nuxt-page",
+          "place": {
+            "path": "pages/users/index.vue",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "pages/users/index.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "pages/users/index.vue"
+      ]
+    },
+    {
+      "name": "js-folder:components",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "components",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "components/UserCard.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:layouts",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "layouts",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "layouts/default.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:pages",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "pages",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pages/-draft.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:pages/users",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "users",
+      "parent": "js-folder:pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pages/users/_id.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "js-file:pages/index.vue",
+      "to": "js-file:components/UserCard.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "pages/index.vue",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL tables",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "components and functions that the framework imports with no import line",
+      "place": {
+        "path": "package.json",
+        "line": null
+      }
+    },
+    {
+      "text": "components that a template uses with no import line",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the difference between a read and a write",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

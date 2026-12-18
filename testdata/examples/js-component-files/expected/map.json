@@ -18,16 +18,7 @@
         "astro"
       ],
       "entryPoints": [],
-      "pages": [
-        {
-          "label": "/",
-          "pattern": "astro-page",
-          "place": {
-            "path": "src/pages/index.astro",
-            "line": null
-          }
-        }
-      ],
+      "pages": [],
       "code": {
         "path": "package.json",
         "line": null
@@ -35,9 +26,7 @@
       "span": null,
       "files": [
         "astro.config.mjs",
-        "package.json",
-        "src/Menu.vue",
-        "src/pages/index.astro"
+        "package.json"
       ]
     },
     {
@@ -87,9 +76,122 @@
       "files": [
         "lib/a.ts"
       ]
+    },
+    {
+      "name": "js-file:src/Menu.vue",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Vue component",
+      "label": "Menu.vue",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Menu.vue",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/Menu.vue"
+      ]
+    },
+    {
+      "name": "js-file:src/pages/index.astro",
+      "kind": "js-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Astro component",
+      "label": "index.astro",
+      "parent": "js-folder:src/pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "/",
+          "pattern": "astro-page",
+          "place": {
+            "path": "src/pages/index.astro",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "src/pages/index.astro",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/pages/index.astro"
+      ]
+    },
+    {
+      "name": "js-folder:src",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "js-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/Menu.vue",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "js-folder:src/pages",
+      "kind": "js-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "pages",
+      "parent": "js-folder:src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/pages/index.astro",
+        "line": null
+      },
+      "span": null,
+      "files": []
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "js-file:lib/a.ts",
+      "to": "js-file:src/Menu.vue",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "lib/a.ts",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
   "notLookedFor": [
     {
       "text": "SQL tables",
@@ -108,11 +210,11 @@
       "place": null
     },
     {
-      "text": "entry points of frameworks with no pattern",
+      "text": "components that a template uses with no import line",
       "place": null
     },
     {
-      "text": "imports in Vue, Svelte and Astro files",
+      "text": "entry points of frameworks with no pattern",
       "place": null
     },
     {
@@ -139,14 +241,5 @@
       "files": 1
     }
   ],
-  "notRead": [
-    {
-      "language": "Astro",
-      "files": 1
-    },
-    {
-      "language": "Vue",
-      "files": 1
-    }
-  ]
+  "notRead": []
 }

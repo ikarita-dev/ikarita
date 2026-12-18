@@ -1,0 +1,6 @@
+{
+  "name": "edges-cli",
+  "private": true,
+  "dependencies": { "vue": "^2.7.16" },
+  "devDependencies": { "@vue/cli-service": "^5.0.8" }
+}

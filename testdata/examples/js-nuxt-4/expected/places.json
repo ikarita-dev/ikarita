@@ -1,0 +1,672 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 344,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 284,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 149.6,
+        "height": 28,
+        "text": "js-nuxt-4 · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-nuxt-4",
+          "x": 124.9,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        }
+      ],
+      "contains": "M172 64C172 95 118.8 95 118.8 126L118.8 142L118.8 148",
+      "boxes": [
+        {
+          "part": "js-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-app:.",
+      "width": 402,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "Nuxt app orders · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-nuxt-4",
+          "x": 92.1,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "orders",
+          "x": 220.3,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M264.7 64C264.7 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "boxes": [
+        {
+          "part": "js-folder:app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 98.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:app",
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder app · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-nuxt-4",
+          "x": 256.9,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "orders",
+          "x": 385.1,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 491.1,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M527.1 64C527.1 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "js-file:app/app.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:app/composables",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:app/pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:app/components",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:app/pages",
+          "to": "js-folder:app/components",
+          "removed": false,
+          "path": "M648 298C648 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:app/components",
+      "width": 521,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 82.3,
+        "y": 242,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 96.3,
+        "y": 256,
+        "width": 221.6,
+        "height": 28,
+        "text": "folder components · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-nuxt-4",
+          "x": 30,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "orders",
+          "x": 158.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 264.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/components",
+          "text": "components",
+          "x": 370.2,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M430.2 64C430.2 87 363.1 87 363.1 110L363.1 180C363.1 207 207.1 207 207.1 234L207.1 250L207.1 256",
+      "boxes": [
+        {
+          "part": "js-folder:app/pages",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 174.1,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:app/components/OrderLines.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 158.1,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:app/pages",
+          "to": "js-file:app/components/OrderLines.vue",
+          "removed": false,
+          "path": "M260.1 172C260.1 203 334.9 203 334.9 234L334.9 250L334.9 248L334.9 292C334.9 297.5 260.1 297.5 260.1 303",
+          "arrow": {
+            "x": 260.1,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:app/composables",
+      "width": 528,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 82.6,
+        "y": 134,
+        "width": 362.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 96.6,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "folder composables · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-nuxt-4",
+          "x": 30,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "orders",
+          "x": 158.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 264.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/composables",
+          "text": "composables",
+          "x": 370.2,
+          "y": 30,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M434.1 64C434.1 95 211 95 211 126L211 142L211 148",
+      "boxes": [
+        {
+          "part": "js-file:app/composables/useCart.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 162,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:app/pages",
+      "width": 820,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder pages · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-nuxt-4",
+          "x": 199.4,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "orders",
+          "x": 327.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 433.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/pages",
+          "text": "pages",
+          "x": 539.6,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M580.1 64C580.1 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "js-file:app/pages/[...slug].vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:app/pages/index.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:app/pages/(admin)",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:app/pages/orders",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:app/components",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 324,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:app/pages/orders",
+          "to": "js-folder:app/components",
+          "removed": false,
+          "path": "M410 448L410 468L410 484L410 539",
+          "arrow": {
+            "x": 410,
+            "y": 546,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:app/pages/(admin)",
+      "width": 603,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 134.4,
+        "y": 134,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 148.4,
+        "y": 148,
+        "width": 200,
+        "height": 28,
+        "text": "folder (admin) · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-nuxt-4",
+          "x": 30,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "orders",
+          "x": 158.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 264.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/pages",
+          "text": "pages",
+          "x": 370.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/pages/(admin)",
+          "text": "(admin)",
+          "x": 476.2,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M524.5 64C524.5 95 248.4 95 248.4 126L248.4 142L248.4 148",
+      "boxes": [
+        {
+          "part": "js-file:app/pages/(admin)/settings.vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 199.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:app/pages/orders",
+      "width": 595,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 134.1,
+        "y": 134,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 148.1,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder orders · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-nuxt-4",
+          "x": 30,
+          "y": 30,
+          "width": 94.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "orders",
+          "x": 158.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 264.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/pages",
+          "text": "pages",
+          "x": 370.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/pages/orders",
+          "text": "orders",
+          "x": 476.2,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M520.6 64C520.6 95 244.5 95 244.5 126L244.5 142L244.5 148",
+      "boxes": [
+        {
+          "part": "js-file:app/pages/orders/[id].vue",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 195.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:app/components",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 211.5,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/pages/orders/[id].vue",
+          "to": "js-folder:app/components",
+          "removed": false,
+          "path": "M297.5 298L297.5 318L297.5 334L297.5 389",
+          "arrow": {
+            "x": 297.5,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

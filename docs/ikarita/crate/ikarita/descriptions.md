@@ -34,7 +34,7 @@ None.
 
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line · [`src/descriptions.rs:19`](../../../../src/descriptions.rs#L19)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`src/descriptions.rs:20`](../../../../src/descriptions.rs#L20)
-- [crate `ikarita-reader-js`](../ikarita-reader-js.md) · approximate · `use` line · [`src/descriptions.rs:21`](../../../../src/descriptions.rs#L21)
+- [crate `ikarita-reader-js`](../ikarita-reader-js.md) · approximate · `use` line, and 1 relation of a part inside · [`src/descriptions.rs:21`](../../../../src/descriptions.rs#L21)
 - [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/descriptions.rs:24`](../../../../src/descriptions.rs#L24)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line, and 1 relation of a part inside · [`src/descriptions.rs:25`](../../../../src/descriptions.rs#L25)
 - [module `ikarita::output`](output.md) · approximate · `use` line · [`src/descriptions.rs:26`](../../../../src/descriptions.rs#L26)
@@ -58,16 +58,18 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 1 part inside, 2 related parts outside and 2 relations.
+This part has 1 part inside, 3 related parts outside and 3 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_reader_js("crate ikarita-reader-js · library"):::outside
   crate__ikarita__messages["module messages"]:::outside
   subgraph crate__ikarita__descriptions ["module descriptions"]
     crate__ikarita__descriptions__rules["module rules"]
   end
   crate__ikarita__descriptions__rules -.-> crate__ikarita_model
+  crate__ikarita__descriptions__rules -.-> crate__ikarita_reader_js
   crate__ikarita__descriptions__rules -.-> crate__ikarita__messages
   classDef outside stroke-dasharray:4 3
 ```
@@ -76,4 +78,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::descriptions::rules`](descriptions/rules.md) · Where and how to write the description of a part, in one short sentence for each kind of each reader (D328, `15`). · uses 2, used by 0
+- [module `ikarita::descriptions::rules`](descriptions/rules.md) · Where and how to write the description of a part, in one short sentence for each kind of each reader (D328, `15`). · uses 3, used by 0

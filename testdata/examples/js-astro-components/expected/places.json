@@ -1,0 +1,617 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 416,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 355.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 221.6,
+        "height": 28,
+        "text": "js-astro-components · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-astro-components",
+          "x": 121.7,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        }
+      ],
+      "contains": "M207.8 64C207.8 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "boxes": [
+        {
+          "part": "js-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 105.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-app:.",
+      "width": 502,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 442,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 308,
+        "height": 28,
+        "text": "Astro website blog-components · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-astro-components",
+          "x": 68.4,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "blog-components",
+          "x": 274.6,
+          "y": 30,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M354.1 64C354.1 95 198 95 198 126L198 142L198 148",
+      "boxes": [
+        {
+          "part": "js-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 149,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:src",
+      "width": 582,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-astro-components",
+          "x": 64.4,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "blog-components",
+          "x": 270.6,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 445.6,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M481.6 64C481.6 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "boxes": [
+        {
+          "part": "js-folder:src/pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 189,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:src/layouts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:src/scripts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:src/pages",
+          "to": "js-folder:src/layouts",
+          "removed": false,
+          "path": "M252.2 298C252.2 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-folder:src/pages",
+          "to": "js-folder:src/scripts",
+          "removed": false,
+          "path": "M329.8 298C329.8 321.5 410 321.5 410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:src/layouts",
+      "width": 644,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 154.9,
+        "y": 242,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 168.9,
+        "y": 256,
+        "width": 200,
+        "height": 28,
+        "text": "folder layouts · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-astro-components",
+          "x": 30,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "blog-components",
+          "x": 236.2,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 411.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/layouts",
+          "text": "layouts",
+          "x": 517.2,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M565.5 64C565.5 87 440.4 87 440.4 110L440.4 180C440.4 207 268.9 207 268.9 234L268.9 250L268.9 256",
+      "boxes": [
+        {
+          "part": "js-folder:src/pages",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 235.9,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:src/layouts/Base.astro",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 219.9,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:src/pages",
+          "to": "js-file:src/layouts/Base.astro",
+          "removed": false,
+          "path": "M321.9 172C321.9 203 385.9 203 385.9 234L385.9 250L385.9 248L385.9 292C385.9 297.5 321.9 297.5 321.9 303",
+          "arrow": {
+            "x": 321.9,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:src/pages",
+      "width": 820,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder pages · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-astro-components",
+          "x": 125.9,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "blog-components",
+          "x": 332.1,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 507.1,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/pages",
+          "text": "pages",
+          "x": 613.1,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M653.6 64C653.6 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "js-file:src/pages/_draft.astro",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/pages/feed.xml.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/pages/index.astro",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:src/pages/api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:src/layouts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 221,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-folder:src/scripts",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 427,
+          "y": 546,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:src/pages/index.astro",
+          "to": "js-folder:src/layouts",
+          "removed": false,
+          "path": "M609.2 298C609.2 321 529 321 529 344L529 456L529 468L529 484C529 511.5 307 511.5 307 539",
+          "arrow": {
+            "x": 307,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "js-file:src/pages/index.astro",
+          "to": "js-folder:src/scripts",
+          "removed": false,
+          "path": "M686.8 298C686.8 321 592.5 321 592.5 344L592.5 456L592.5 468L592.5 484C592.5 511.5 513 511.5 513 539",
+          "arrow": {
+            "x": 513,
+            "y": 546,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-folder:src/pages/api",
+      "width": 726,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 210,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 224,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder api · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-astro-components",
+          "x": 30,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "blog-components",
+          "x": 236.2,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 411.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/pages",
+          "text": "pages",
+          "x": 517.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/pages/api",
+          "text": "api",
+          "x": 623.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M659.2 64C659.2 95 309.6 95 309.6 126L309.6 142L309.6 148",
+      "boxes": [
+        {
+          "part": "js-file:src/pages/api/search.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 260.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": []
+    },
+    {
+      "open": "js-folder:src/scripts",
+      "width": 644,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 154.9,
+        "y": 242,
+        "width": 334,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 168.9,
+        "y": 256,
+        "width": 200,
+        "height": 28,
+        "text": "folder scripts · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-astro-components",
+          "x": 30,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "js-app:.",
+          "text": "blog-components",
+          "x": 236.2,
+          "y": 30,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src",
+          "text": "src",
+          "x": 411.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:src/scripts",
+          "text": "scripts",
+          "x": 517.2,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M565.5 64C565.5 87 440.4 87 440.4 110L440.4 180C440.4 207 268.9 207 268.9 234L268.9 250L268.9 256",
+      "boxes": [
+        {
+          "part": "js-folder:src/pages",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 235.9,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "js-file:src/scripts/menu.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 219.9,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-folder:src/pages",
+          "to": "js-file:src/scripts/menu.ts",
+          "removed": false,
+          "path": "M321.9 172C321.9 203 385.9 203 385.9 234L385.9 250L385.9 248L385.9 292C385.9 297.5 321.9 297.5 321.9 303",
+          "arrow": {
+            "x": 321.9,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

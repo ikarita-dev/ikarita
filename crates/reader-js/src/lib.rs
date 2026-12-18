@@ -12,9 +12,11 @@
 #![forbid(unsafe_code)]
 
 mod address;
+mod alias;
 mod apps;
 mod calls;
 mod child;
+mod component;
 mod custom;
 mod doc;
 mod entries;
@@ -32,6 +34,7 @@ mod literal;
 mod loose;
 mod manifest;
 mod named;
+mod nuxt;
 mod packages;
 mod parse;
 mod parts;
@@ -41,6 +44,7 @@ mod resolve;
 mod run;
 mod scan;
 mod stack;
+mod stays_out;
 mod tokens;
 mod tsconfig;
 mod vercel;
@@ -50,6 +54,7 @@ mod workers;
 #[cfg(test)]
 mod support;
 
+pub use component::{Top, top_of};
 pub use custom::{Custom, PLACE};
 pub use entries::not_looked_for_texts;
 pub use kinds::{JS_APP, JS_FOLDER};

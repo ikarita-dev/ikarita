@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: the parts inside 
 description: "How the TypeScript and JavaScript reader makes the folder and file parts of an App, what it leaves out (tests, stories, configuration, scripts, build output, one-time helpers), and where a description comes from."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:58:31+09:00" }
 ---
 
 This file is the second of five files on the TypeScript and JavaScript
@@ -42,7 +42,10 @@ Example: `web/src/pages/Home.tsx` in the App `js-app:web` gives
   crate or the Go module (D234).
 - A folder of a nested App belongs to that App. The outer App has no box
   for it.
-- **Files that are not code** (CSS, JSON, pictures, component files) are
+- **A component file** (`.vue`, `.svelte`, `.astro`) is a part as a code
+  file is, with the word `Vue component`, `Svelte component` or `Astro
+  component` (25a, D379).
+- **Files that are not code** (CSS, JSON, pictures) are
   files of the deepest folder part that contains them, by `folder`
   ([The content of a part](/spec/02b-part-content.md)). They are no boxes.
 - **An HTML file is a page** of the deepest folder or App that contains it

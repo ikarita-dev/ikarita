@@ -153,7 +153,8 @@ impl Site {
         let top = top_of_file(&self.root, path);
         Answer::json(
             200,
-            &json!({ "path": path, "lines": top.lines, "import": top.import }),
+            &json!({ "path": path, "lines": top.lines, "import": top.import,
+                "above": top.above, "from": top.from, "form": top.form }),
         )
     }
 

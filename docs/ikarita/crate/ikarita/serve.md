@@ -25,13 +25,14 @@ None.
 
 ## Uses
 
-- [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:224`](../../../../src/serve/routes.rs#L224)
+- [crate `ikarita-reader-js`](../ikarita-reader-js.md) · approximate · 1 relation of a part inside · [`src/serve/top.rs:16`](../../../../src/serve/top.rs#L16)
+- [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:225`](../../../../src/serve/routes.rs#L225)
 - [crate `ikarita-view`](../ikarita-view.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:108`](../../../../src/serve/routes.rs#L108)
 - [module `ikarita::settings`](settings.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:12`](../../../../src/serve/routes.rs#L12)
 - [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:13`](../../../../src/serve/routes.rs#L13)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:14`](../../../../src/serve/routes.rs#L14)
 
-Indirect: 32 more parts, through the parts above.
+Indirect: 31 more parts, through the parts above.
 
 ## Used by
 
@@ -41,52 +42,13 @@ Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_share("crate ikarita-share · library"):::outside
-  crate__ikarita_view("crate ikarita-view · library"):::outside
-  crate__ikarita__commands["module commands"]
-  crate__ikarita__serve["module serve"]:::this
-  crate__ikarita__settings["module settings"]
-  crate__ikarita__sharing["module sharing"]
-  crate__ikarita__snapshot["module snapshot"]
-  crate__ikarita__commands -.-> crate__ikarita__serve
-  crate__ikarita__serve -.-> crate__ikarita_share
-  crate__ikarita__serve -.-> crate__ikarita_view
-  crate__ikarita__serve -.-> crate__ikarita__settings
-  crate__ikarita__serve -.-> crate__ikarita__sharing
-  crate__ikarita__serve -.-> crate__ikarita__snapshot
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 
-This part has 3 parts inside, 6 related parts outside and 8 relations.
+This part has 3 parts inside, 7 related parts outside and 9 relations.
 
-```mermaid
-flowchart TB
-  crate__ikarita_share("crate ikarita-share · library"):::outside
-  crate__ikarita_view("crate ikarita-view · library"):::outside
-  crate__ikarita__commands["module commands"]:::outside
-  crate__ikarita__settings["module settings"]:::outside
-  crate__ikarita__sharing["module sharing"]:::outside
-  crate__ikarita__snapshot["module snapshot"]:::outside
-  subgraph crate__ikarita__serve ["module serve"]
-    crate__ikarita__serve__http["module http"]
-    crate__ikarita__serve__routes["module routes"]
-    crate__ikarita__serve__top["module top"]
-  end
-  crate__ikarita__commands -.-> crate__ikarita__serve__routes
-  crate__ikarita__serve__routes -.-> crate__ikarita_share
-  crate__ikarita__serve__routes -.-> crate__ikarita_view
-  crate__ikarita__serve__routes -.-> crate__ikarita__serve__http
-  crate__ikarita__serve__routes -.-> crate__ikarita__serve__top
-  crate__ikarita__serve__routes -.-> crate__ikarita__settings
-  crate__ikarita__serve__routes -.-> crate__ikarita__sharing
-  crate__ikarita__serve__routes -.-> crate__ikarita__snapshot
-  classDef outside stroke-dasharray:4 3
-```
+The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
@@ -97,4 +59,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [module `ikarita::serve::http`](serve/http.md) · The HTTP/1.1 of the local server (23b, D348): one request on one connection, read with limits of size and time, and one answer with `Connection: close`. · uses 0, used by 1
-- [module `ikarita::serve::top`](serve/top.md) · The top of a file for the preview of the template view (23b, "The top of a file"; D350): the first 12 lines, each cut at 200 characters, and the line of the first import. · uses 0, used by 1
+- [module `ikarita::serve::top`](serve/top.md) · The top of a file for the preview of the template view (23b, "The top of a file"; D350): the first 12 lines, each cut at 200 characters, and the line of the first import. · uses 1, used by 1

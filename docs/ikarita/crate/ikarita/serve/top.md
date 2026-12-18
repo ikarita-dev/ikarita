@@ -19,6 +19,11 @@ x-ikarita-format: "1"
 > the line of the first import. The server reads the file of the
 > working folder at the time of the request. The page never holds the
 > text of the code.
+>
+> In a component file the description goes inside its first script
+> block (D382): `above` counts the lines of the list before the place
+> of the comment. When that place is below the first lines, the list
+> starts at the line of the start tag, and `from` is its line.
 
 ## Entry points and pages
 
@@ -26,7 +31,7 @@ None.
 
 ## Uses
 
-None.
+- [crate `ikarita-reader-js`](../../ikarita-reader-js.md) · approximate · `use` line, path in the code · [`src/serve/top.rs:16`](../../../../../src/serve/top.rs#L16)
 
 ## Used by
 
@@ -38,8 +43,11 @@ Indirect: 1 more part, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_reader_js("crate ikarita-reader-js · library"):::outside
   crate__ikarita__serve__routes["module routes"]
   crate__ikarita__serve__top["module top"]:::this
   crate__ikarita__serve__routes -.-> crate__ikarita__serve__top
+  crate__ikarita__serve__top -.-> crate__ikarita_reader_js
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

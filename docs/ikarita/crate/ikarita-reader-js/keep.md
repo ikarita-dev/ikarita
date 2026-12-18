@@ -32,13 +32,13 @@ None.
 - [module `ikarita-reader-js::paths`](paths.md) · approximate · `use` line · [`crates/reader-js/src/keep.rs:13`](../../../../crates/reader-js/src/keep.rs#L13)
 - [module `ikarita-reader-js::scan`](scan.md) · approximate · `use` line · [`crates/reader-js/src/keep.rs:14`](../../../../crates/reader-js/src/keep.rs#L14)
 
-Indirect: 20 more parts, through the parts above.
+Indirect: 24 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-js::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/run.rs:13`](../../../../crates/reader-js/src/run.rs#L13)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

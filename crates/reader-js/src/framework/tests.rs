@@ -15,7 +15,7 @@ fn items(word: &str, files: &[(&str, &str)]) -> (Vec<String>, Vec<String>) {
     let mut reads = HashMap::new();
     let mut kept = BTreeSet::new();
     for (path, source) in files {
-        if crate::paths::is_code(path) && !path.contains(".test.") {
+        if crate::paths::is_source(path) && !path.contains(".test.") {
             kept.insert((*path).to_owned());
             let file = parser.read(path, source);
             reads.insert(
@@ -40,7 +40,16 @@ fn items(word: &str, files: &[(&str, &str)]) -> (Vec<String>, Vec<String>) {
             list
         })
         .collect();
-    let found = framework(word, ".", &paths, &kept, &|f| folders.contains(f), &reads);
+    let pages = (word == "Nuxt app").then(|| "pages".to_owned());
+    let found = framework(
+        word,
+        ".",
+        pages,
+        &paths,
+        &kept,
+        &|f| folders.contains(f),
+        &reads,
+    );
     let labels = found
         .items
         .iter()

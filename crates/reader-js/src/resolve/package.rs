@@ -3,18 +3,25 @@
 //! `exports`, its fields and its `outDir`.
 
 use super::{Resolver, Target, file_of, kind_of};
-use crate::paths::{at_or_below, in_folder, is_code, join, upward};
+use crate::paths::{at_or_below, in_folder, is_source, join, upward};
 
 impl Resolver<'_, '_, '_> {
-    /// Step 4: a key of `imports` of the nearest `package.json`.
-    pub(super) fn hash(&self, folder: &str, name: &str) -> Target {
+    /// Step 4: a key of `imports` of the nearest `package.json`. In a
+    /// Nuxt app (`framework`), a name that `imports` does not hold is a
+    /// module of the framework (D381).
+    pub(super) fn hash(&self, folder: &str, name: &str, framework: bool) -> Target {
+        let not_held = if framework {
+            Target::Nothing
+        } else {
+            Target::NotHeld
+        };
         let Some((base, package)) =
             upward(folder).find_map(|up| self.repo.packages.get(up).map(|p| (up, p)))
         else {
-            return Target::NotHeld;
+            return not_held;
         };
         let Some(targets) = package.imports.as_ref().and_then(|map| map.find(name)) else {
-            return Target::NotHeld;
+            return not_held;
         };
         for target in targets {
             if !target.starts_with("./") {
@@ -100,8 +107,9 @@ impl Resolver<'_, '_, '_> {
         })
     }
 
-    /// The file of a path when it is not a code file that is left out.
+    /// The file of a path when it is not a code or component file that is
+    /// left out.
     pub(super) fn usable(&self, path: &str) -> Option<String> {
-        file_of(self.repo, path).filter(|found| !(is_code(found) && (self.left)(found)))
+        file_of(self.repo, path).filter(|found| !(is_source(found) && (self.left)(found)))
     }
 }

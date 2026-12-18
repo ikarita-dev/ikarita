@@ -61,8 +61,11 @@ test('the card of an App names the files that are not on the map', async ({ page
 });
 
 test('the first picture names the languages that the map cannot read', async ({ page }) => {
+  await open(page, pages().jsNotRead, 'open=');
+  await expect(page.locator('#facts .facts-text')).toContainText('not read: Shell 1 file');
+  // Since 0.1.0-alpha.12 the map reads Vue, Svelte and Astro files (D379).
   await open(page, pages().jsComponents, 'open=');
-  await expect(page.locator('#facts .facts-text')).toContainText('not read: Astro 1 file, Vue 1 file');
+  await expect(page.locator('#facts .facts-text')).not.toContainText('not read');
   await open(page, pages().shop, 'open=');
   await expect(page.locator('#facts .facts-text')).not.toContainText('not read');
 });

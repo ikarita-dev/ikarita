@@ -1,0 +1,7 @@
+{
+  "name": "word-svelte",
+  "private": true,
+  "scripts": { "build": "rollup -c", "start": "sirv public" },
+  "dependencies": { "sirv-cli": "^2.0.0" },
+  "devDependencies": { "svelte": "^5.0.0", "rollup": "^4.0.0" }
+}

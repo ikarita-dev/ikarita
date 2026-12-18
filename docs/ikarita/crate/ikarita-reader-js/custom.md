@@ -28,7 +28,7 @@ None.
 - [module `ikarita-reader-js::child`](child.md) · approximate · `use` line, path in the code · [`crates/reader-js/src/custom.rs:8`](../../../../crates/reader-js/src/custom.rs#L8)
 - [module `ikarita-reader-js::doc`](doc.md) · approximate · `use` line · [`crates/reader-js/src/custom.rs:9`](../../../../crates/reader-js/src/custom.rs#L9)
 
-Indirect: 10 more parts, through the parts above.
+Indirect: 11 more parts, through the parts above.
 
 ## Used by
 

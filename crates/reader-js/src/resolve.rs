@@ -4,8 +4,9 @@
 
 use std::collections::HashMap;
 
+use crate::alias::{Alias, Aliases};
 use crate::apps::{Apps, Owner, Source};
-use crate::paths::{folder_of, in_folder, is_code, is_component, join, upward};
+use crate::paths::{folder_of, in_folder, is_source, join, upward};
 use crate::scan::Repo;
 use crate::tsconfig::{Configs, split_package};
 
@@ -81,8 +82,6 @@ pub(crate) enum Target {
     /// No relation and no entry: CSS, JSON, a picture, a third party, a
     /// module of the system.
     Nothing,
-    /// A component file: the repository entry says it.
-    Component,
     NotHeld,
     Leaves,
     Undeclared(String),
@@ -97,6 +96,8 @@ pub(crate) struct Resolver<'a, 'r, 'b> {
     /// True for a code file that the path leaves out.
     pub left: &'a dyn Fn(&str) -> bool,
     names: HashMap<String, Vec<usize>>,
+    /// The aliases of each App (D381).
+    aliases: Vec<Aliases>,
 }
 
 /// The file of a path P (19c, "The file of a path"): the first that is in
@@ -134,15 +135,20 @@ pub(crate) fn file_of(repo: &Repo<'_>, path: &str) -> Option<String> {
     ] {
         tries.push(in_folder(path, name));
     }
+    // Vue CLI and Nuxt 2 find `./Cart` as `./Cart.vue` (D380): the last
+    // tries, after each other try failed.
+    if path != "." {
+        tries.push(format!("{path}.vue"));
+    }
+    tries.push(in_folder(path, "index.vue"));
     tries.into_iter().find(|path| repo.has(path))
 }
 
-/// What a found file gives.
+/// What a found file gives: a code file or a component file is a file
+/// (D380).
 fn kind_of(path: String) -> Target {
-    if is_code(&path) {
+    if is_source(&path) {
         Target::File(path)
-    } else if is_component(&path) {
-        Target::Component
     } else {
         Target::Nothing
     }
@@ -165,12 +171,14 @@ impl<'a, 'r, 'b> Resolver<'a, 'r, 'b> {
                 names.entry(name).or_default().push(at);
             }
         }
+        let aliases = apps.list.iter().map(|app| Aliases::of(repo, app)).collect();
         Resolver {
             repo,
             apps,
             configs,
             left,
             names,
+            aliases,
         }
     }
 
@@ -211,7 +219,8 @@ impl<'a, 'r, 'b> Resolver<'a, 'r, 'b> {
                 .map_or(Target::NotHeld, kind_of);
         }
         if name.starts_with('#') {
-            return self.hash(folder, name);
+            let framework = own.is_some_and(|at| self.aliases[at].hash_is_framework());
+            return self.hash(folder, name, framework);
         }
         let mut matched = false;
         if let Some(config) = self.configs.of(folder) {
@@ -233,6 +242,16 @@ impl<'a, 'r, 'b> Resolver<'a, 'r, 'b> {
             {
                 return kind_of(found);
             }
+        }
+        let alias = own.and_then(|at| self.aliases[at].find(name));
+        match alias {
+            Some(_) if matched => {}
+            Some(Alias::Path(path)) => {
+                return file_of(self.repo, &path).map_or(Target::NotHeld, kind_of);
+            }
+            Some(Alias::Leaves) => return Target::Leaves,
+            Some(Alias::Framework) => return Target::Nothing,
+            None => {}
         }
         let (package, rest) = split_package(name);
         match self.app_named(package) {

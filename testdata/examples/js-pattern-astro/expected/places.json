@@ -161,28 +161,28 @@
     },
     {
       "open": "js-folder:src/pages",
-      "width": 582,
-      "height": 328,
-      "rowCount": 3,
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
       "frame": {
         "x": 30,
         "y": 134,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
       },
       "head": {
         "x": 44,
         "y": 148,
         "width": 185.6,
         "height": 28,
-        "text": "folder pages · 2 inside"
+        "text": "folder pages · 4 inside"
       },
       "path": [
         {
           "name": null,
           "text": "js-pattern-astro",
-          "x": 53.1,
+          "x": 172.1,
           "y": 30,
           "width": 148.8,
           "height": 34
@@ -190,7 +190,7 @@
         {
           "name": "js-app:.",
           "text": "blog",
-          "x": 235.9,
+          "x": 354.9,
           "y": 30,
           "width": 72,
           "height": 34
@@ -198,7 +198,7 @@
         {
           "name": "js-folder:src",
           "text": "src",
-          "x": 341.9,
+          "x": 460.9,
           "y": 30,
           "width": 72,
           "height": 34
@@ -206,16 +206,16 @@
         {
           "name": "js-folder:src/pages",
           "text": "pages",
-          "x": 447.9,
+          "x": 566.9,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M488.4 64C488.4 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "contains": "M607.4 64C607.4 95 136.8 95 136.8 126L136.8 142L136.8 148",
       "boxes": [
         {
-          "part": "js-file:src/pages/feed.xml.ts",
+          "part": "js-file:src/pages/_draft.astro",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -226,13 +226,35 @@
           "height": 96
         },
         {
-          "part": "js-folder:src/pages/api",
+          "part": "js-file:src/pages/feed.xml.ts",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 2,
           "x": 308,
           "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-file:src/pages/index.astro",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "js-folder:src/pages/api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
           "width": 204,
           "height": 96
         }

@@ -41,6 +41,12 @@ pub(crate) fn is_typescript(path: &str) -> bool {
     matches!(extension(path), Some("ts" | "tsx" | "mts" | "cts"))
 }
 
+/// True for a file that the reader parses: a code file or a component
+/// file (25a, D379).
+pub(crate) fn is_source(path: &str) -> bool {
+    is_code(path) || is_component(path)
+}
+
 /// True for a component file: `vue`, `svelte`, `astro`.
 pub(crate) fn is_component(path: &str) -> bool {
     extension(path).is_some_and(|extension| COMPONENT.contains(&extension))

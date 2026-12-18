@@ -43,7 +43,17 @@
     "open": "js-folder:src/pages",
     "selected": [
       {
+        "part": "js-file:src/pages/_draft.astro",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "js-file:src/pages/feed.xml.ts",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:src/pages/index.astro",
         "boxes": [],
         "lines": []
       },

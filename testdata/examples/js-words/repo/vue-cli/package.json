@@ -1,0 +1,7 @@
+{
+  "name": "word-vue-cli",
+  "private": true,
+  "scripts": { "serve": "vue-cli-service serve" },
+  "dependencies": { "vue": "^2.7.16" },
+  "devDependencies": { "@vue/cli-service": "^5.0.8" }
+}

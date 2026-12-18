@@ -28,7 +28,7 @@ use crate::repository::Repository;
 use crate::settings::Template;
 use crate::shown::shown;
 
-pub use rules::rule_of;
+pub use rules::{component_top, rule_of};
 
 /// The most parts that the hook and `map` print one by one; a last line
 /// counts the others.
@@ -177,7 +177,7 @@ pub fn missing(map: &Map, change: &Change) -> Result<Vec<Missing>, GitError> {
                 label: part.label.clone(),
                 path: part.code.path.clone(),
                 line: part.code.line,
-                rule: rule_of(part),
+                rule: rule_of(part, component_top(change.top, part)),
             });
         }
     }

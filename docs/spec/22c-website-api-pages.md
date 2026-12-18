@@ -4,7 +4,7 @@ title: "ikarita spec — the line from a website to its API, and the pages and r
 description: "How 0.1.0-alpha.8 draws a dashed line from a file of a website that calls a path of its own site (fetch('/api/…')) to the part that serves that path, exactly when the line is drawn and when it is not; and how the TypeScript and JavaScript reader lists the pages and the route handlers of Next.js (app router and pages router), Astro and SvelteKit from their file names, with the route path as label, so that a Vercel cron also reaches its route file. The third of four files on 0.1.0-alpha.8."
 tags: [ikarita, spec, alpha-8]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T12:12:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:58:31+09:00" }
 ---
 
 This file is the third of four files on `0.1.0-alpha.8`. It has two
@@ -28,9 +28,10 @@ route, and the box of the App gets the badges `REST` and `Page` (D242).
 | A route handler | an entry point of the interface `rest` | `<METHOD> <route path>`, `POST /api/orders`; one item for each method | the file, the line of the export of the method |
 
 - **The owner** of an item is the deepest part that contains its file
-  (02b): the file part of a code file (`page.tsx`, `route.ts`); for a file
-  that is no part (`.astro`, `.svelte`, `.md`, `.mdx`), the deepest folder
-  part that contains it, else the App (as an HTML page, 19b).
+  (02b): the file part of a code file (`page.tsx`, `route.ts`) or of a
+  component file (`index.astro`, `+page.svelte`, since `0.1.0-alpha.12`,
+  D384); for a file that is no part (`.md`, `.mdx`, `.html`), the deepest
+  folder part that contains it, else the App (as an HTML page, 19b).
 - The label of a page of a framework is its route path, not the path of
   its file (a change of 02b, "The fields"); the place gives the file.
 - The order of 02b holds: the entry points by interface, label, place;
@@ -69,6 +70,7 @@ pattern is one App: its kept files and the list of its files.
 | `astro-endpoint` | `rest` | `Astro website` | each file `.js`, `.ts` under `src/pages/` |
 | `sveltekit-page` | `page` | `SvelteKit app` | `+page.svelte` under `src/routes/` |
 | `sveltekit-endpoint` | `rest` | `SvelteKit app` | `+server.js`, `+server.ts` under `src/routes/` |
+| `nuxt-page` | `page` | `Nuxt app` | each `.vue`, `.js`, `.jsx`, `.ts`, `.tsx` file under the pages folder (25b, D384) |
 
 - **The app folder** of Next.js is `app/` in the App folder; when it is
   not there, `src/app/`. **The pages folder** is `pages/`, else

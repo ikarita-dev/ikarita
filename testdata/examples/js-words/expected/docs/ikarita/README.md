@@ -16,6 +16,9 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - calls over the network with no fixed address or path in the code
 - calls through a trait
+- components and functions that the framework imports with no import line
+  - [`nuxt/package.json`](../../nuxt/package.json)
+- components that a template uses with no import line
 - entry points of frameworks with no pattern
 - outside services and databases that no package of the catalog names
 - services that the code reaches by an address from configuration or a variable
@@ -24,7 +27,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-47 of 47 parts have no description in the code.
+55 of 55 parts have no description in the code.
 
 The description of a part is its doc comment in the code.
 
@@ -40,8 +43,10 @@ The description of a part is its doc comment in the code.
 - [React Router app `react-router`](js-app/react~2drouter.md) · [`react-router/package.json`](../../react-router/package.json)
 - [Node.js program `server`](js-app/server.md) · [`server/package.json`](../../server/package.json)
 - [website `site`](js-app/site.md) · [`site/package.json`](../../site/package.json)
+- [Svelte app `svelte`](js-app/svelte.md) · [`svelte/package.json`](../../svelte/package.json)
 - [SvelteKit app `sveltekit`](js-app/sveltekit.md) · [`sveltekit/package.json`](../../sveltekit/package.json)
 - [Vite website `vite`](js-app/vite.md) · [`vite/package.json`](../../vite/package.json)
+- [Vue app `vue-cli`](js-app/vue~2dcli.md) · [`vue-cli/package.json`](../../vue-cli/package.json)
 - [Worker `worker`](js-app/worker.md) · [`worker/package.json`](../../worker/package.json)
 - [TypeScript file `angular/src/index.ts`](js-app/angular/src/index~2ets.md) · [`angular/src/index.ts`](../../angular/src/index.ts)
 - [TypeScript file `astro/src/index.ts`](js-app/astro/src/index~2ets.md) · [`astro/src/index.ts`](../../astro/src/index.ts)
@@ -57,8 +62,12 @@ The description of a part is its doc comment in the code.
 - [TypeScript file `react-router/src/index.ts`](js-app/react~2drouter/src/index~2ets.md) · [`react-router/src/index.ts`](../../react-router/src/index.ts)
 - [TypeScript file `server/src/index.ts`](js-app/server/src/index~2ets.md) · [`server/src/index.ts`](../../server/src/index.ts)
 - [TypeScript file `site/src/index.ts`](js-app/site/src/index~2ets.md) · [`site/src/index.ts`](../../site/src/index.ts)
+- [Svelte component `svelte/src/App.svelte`](js-app/svelte/src/+a+pp~2esvelte.md) · [`svelte/src/App.svelte`](../../svelte/src/App.svelte)
+- [JavaScript file `svelte/src/main.js`](js-app/svelte/src/main~2ejs.md) · [`svelte/src/main.js`](../../svelte/src/main.js)
 - [TypeScript file `sveltekit/src/index.ts`](js-app/sveltekit/src/index~2ets.md) · [`sveltekit/src/index.ts`](../../sveltekit/src/index.ts)
 - [TypeScript file `vite/src/index.ts`](js-app/vite/src/index~2ets.md) · [`vite/src/index.ts`](../../vite/src/index.ts)
+- [Vue component `vue-cli/src/App.vue`](js-app/vue~2dcli/src/+a+pp~2evue.md) · [`vue-cli/src/App.vue`](../../vue-cli/src/App.vue)
+- [JavaScript file `vue-cli/src/main.js`](js-app/vue~2dcli/src/main~2ejs.md) · [`vue-cli/src/main.js`](../../vue-cli/src/main.js)
 - [TypeScript file `worker/src/index.ts`](js-app/worker/src/index~2ets.md) · [`worker/src/index.ts`](../../worker/src/index.ts)
 - [folder `angular/src`](js-app/angular/src.md) · [`angular/src/index.ts`](../../angular/src/index.ts)
 - [folder `astro/src`](js-app/astro/src.md) · [`astro/src/index.ts`](../../astro/src/index.ts)
@@ -72,13 +81,15 @@ The description of a part is its doc comment in the code.
 - [folder `react-router/src`](js-app/react~2drouter/src.md) · [`react-router/src/index.ts`](../../react-router/src/index.ts)
 - [folder `server/src`](js-app/server/src.md) · [`server/src/index.ts`](../../server/src/index.ts)
 - [folder `site/src`](js-app/site/src.md) · [`site/src/index.ts`](../../site/src/index.ts)
+- [folder `svelte/src`](js-app/svelte/src.md) · [`svelte/src/App.svelte`](../../svelte/src/App.svelte)
 - [folder `sveltekit/src`](js-app/sveltekit/src.md) · [`sveltekit/src/index.ts`](../../sveltekit/src/index.ts)
 - [folder `vite/src`](js-app/vite/src.md) · [`vite/src/index.ts`](../../vite/src/index.ts)
+- [folder `vue-cli/src`](js-app/vue~2dcli/src.md) · [`vue-cli/src/App.vue`](../../vue-cli/src/App.vue)
 - [folder `worker/src`](js-app/worker/src.md) · [`worker/src/index.ts`](../../worker/src/index.ts)
 
 ## The top of the repository
 
-The top of the repository has 15 parts and 0 relations.
+The top of the repository has 17 parts and 0 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -104,6 +115,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
+- [Svelte app `svelte`](js-app/svelte.md) · website · No description in the code. · uses 0, used by 0
 - [SvelteKit app `sveltekit`](js-app/sveltekit.md) · website · No description in the code. · uses 0, used by 0
 - [Vite website `vite`](js-app/vite.md) · No description in the code. · uses 0, used by 0
+- [Vue app `vue-cli`](js-app/vue~2dcli.md) · website · No description in the code. · uses 0, used by 0
 - [Worker `worker`](js-app/worker.md) · website · No description in the code. · uses 0, used by 0

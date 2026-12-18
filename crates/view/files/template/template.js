@@ -8,7 +8,7 @@ const TPL_NAMES = { doc: 'Doc comment', plain: 'Plain comment', custom: 'Custom'
 const TPL_FORMS = { doc: '/** @file … */', plain: '// …', custom: 'your header' };
 const TPL_NONE = 'What this file does, in one sentence.';
 const TPL_PLACE = '{description}';
-const TPL_JS = /\.[cm]?[jt]sx?$/;
+const TPL_JS = /\.([cm]?[jt]sx?|vue|svelte|astro)$/;
 
 // The words in lines of at most 40 characters: the first line starts
 // with `first`, each next line with `next`.
@@ -181,15 +181,29 @@ function makeTemplates(tools, data, stage, go, refresh) {
     return undefined;
   }
 
-  // The lines of `Top of <path>`: the added lines in green, then the
-  // first lines of the file.
+  // The lines of `Top of <path>`: the first lines of the file, with the
+  // added lines in green at the place of the description. In a component
+  // file that place is in its first script block (`above`, D382); with
+  // no script block, an HTML comment or the `---` lines of Astro.
   function topLines(file, pick) {
     const text = file.description ? file.description.summary : TPL_NONE;
-    const added = pick ? [...tplComment(pick, file, text, state.custom), ''] : [];
     const found = file.code.line > 1 ? false : top(file);
-    const lines = added.map((line, at) => element('div', 'tpl-add', [element('i', null, `+${at + 1}`), line]));
-    (found ? found.lines.slice(0, 6) : []).forEach((line, at) => lines.push(element('div', null, [element('i', null, `${at + added.length + 1}`), line])));
-    if (found && found.lines.length > 6) lines.push(element('div', null, [element('i'), '…']));
+    const form = found && found.form;
+    let comment = pick ? tplComment(pick, file, text, state.custom) : [];
+    if (pick && form === 'html') comment = tplWrap(text, '<!-- ', '     ').map((line, at, all) => (at === all.length - 1 ? `${line} -->` : line));
+    if (pick && form === 'fence') comment = ['---', ...comment, '---'];
+    const added = pick ? [...comment, ''] : [];
+    const above = found ? found.above || 0 : 0;
+    const from = found ? found.from || 1 : 1;
+    const shown = found ? found.lines.slice(0, Math.max(6, above + 3)) : [];
+    const row = (line, number, kind) => element('div', kind, [element('i', null, number), line]);
+    const lines = from > 1 ? [row('…')] : [];
+    shown.forEach((line, at) => {
+      if (at === above) added.forEach((add, n) => lines.push(row(add, `+${from + above + n}`, 'tpl-add')));
+      lines.push(row(line, `${from + at + (at < above ? 0 : added.length)}`));
+    });
+    if (shown.length <= above) added.forEach((add, n) => lines.push(row(add, `+${from + above + n}`, 'tpl-add')));
+    if (found && found.lines.length > shown.length) lines.push(row('…'));
     return [element('p', 'tpl-on', ['Top of ', element('code', null, file.code.path)]), element('pre', 'tpl-top', lines)];
   }
 

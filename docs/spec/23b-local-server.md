@@ -4,7 +4,7 @@ title: "ikarita spec — the local server of open and template, its safety, the 
 description: "How ikarita open and ikarita template serve the page from 127.0.0.1 in a terminal, so that Save writes ikarita.toml and the card shows the top of a file: the port, the key, the requests, what stays one file, the Share button through the server, what the page does when the server stops, the size within 180 000 bytes, and the tests. The second of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T02:14:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T06:48:19+09:00" }
 ---
 
 This file is the second of two files on `0.1.0-alpha.10`.
@@ -116,6 +116,24 @@ server for `GET /top/<stable name>`. The answer has the path, the first
 12 lines of the file (each cut at 200 characters) and the line of the
 first import. The server reads the file of the working folder at that
 time. A file that is not text gives an empty list.
+
+A component file (`0.1.0-alpha.12`, D382,
+[25a](/spec/25a-component-files.md)) gets its description inside its
+first script block. The answer then has three more fields:
+
+- `above`: the number of first lines of the list before the place of
+  the comment (the lines up to the `>` of the start tag of the first
+  script block, or the first `---` of Astro); 0 for each other file.
+- `from`: the line of the first line of the list. When the start tag is
+  below line 6, the list starts at the start tag (`above` is 1), so the
+  preview shows the place and not the template; else `from` is 1.
+- `form`: `html` for a `.vue` or `.svelte` file with no script block
+  (the preview shows `<!-- … -->` on line 1), `fence` for an `.astro`
+  file with no `---` block (the preview shows `---`, the comment and
+  `---`); else null.
+
+The page draws `…` when `from` is over 1, the lines of `above`, the added
+lines, then the rest.
 
 # Share through the server
 
